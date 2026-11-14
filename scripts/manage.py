@@ -76,13 +76,17 @@ def initialize() -> None:
     print("Created vanilla-based source workspace and original-file baseline.")
 
 
-def deployment_files():
+def deployment_files(source_root: Path | None = None, game_root: Path | None = None):
+    """Every file deploy installs, as (source, target) pairs; the release payload is this set too.
+    The defaults are read at call time, so tests that point SOURCE and GAME elsewhere are honoured."""
+    source_root = SOURCE if source_root is None else source_root
+    game_root = GAME if game_root is None else game_root
     for name in MODULES:
-        yield SOURCE / name, GAME / name
-    mod_source = SOURCE / NAME
+        yield source_root / name, game_root / name
+    mod_source = source_root / NAME
     for source in mod_source.rglob("*"):
         if source.is_file():
-            yield source, GAME / NAME / source.relative_to(mod_source)
+            yield source, game_root / NAME / source.relative_to(mod_source)
 
 
 def deploy() -> None:

@@ -451,7 +451,7 @@ the repository.
   1, 3, 6 and 9 s; the AlynGame intro shows, no stock intro shows; then the 20-start check.
 - [x] **Step 5:** If the engine refuses the override or the codec, rule the fallback of design
   section 8 (`SkipMovies = true`, intro kept as a file) and record it.
-- [ ] **Step 6:** Commit; **CP3:** show the intro and the launcher renders (contact sheet in
+- [x] **Step 6:** Commit; **CP3:** show the intro and the launcher renders (contact sheet in
   `launcher/artifacts/ui/`).
 
 ## Phase 6: release pipeline
@@ -469,12 +469,12 @@ the repository.
   (the Task 10 schema); CLI `python scripts/release.py VERSION --notes FILE [--feed-dir DIR]
   [--package-id ID] [--publish]`.
 
-- [ ] **Step 1: Failing tests:** `test_payload_equals_deploy_set_minus_exclusions`,
+- [x] **Step 1: Failing tests:** `test_payload_equals_deploy_set_minus_exclusions`,
   `test_manifest_hashes_and_sizes_match_files`, `test_generated_aliases_listed`,
   `test_refuses_dirty_tree`, `test_refuses_identity_findings`,
   `test_refuses_failed_manage_check`, `test_requires_notes_file`,
   `test_refuses_version_not_greater_than_last`, `test_publish_requires_flag`.
-- [ ] **Step 2:** Run; fail. **Step 3:** Implement: payload and manifest, `dotnet test`,
+- [x] **Step 2:** Run; fail. **Step 3:** Implement: payload and manifest, `dotnet test`,
   `dotnet publish -c Release -r win-x64 --self-contained`, copy payload, notes and
   `launcher-config.json`, `vpk download github` (unless `--feed-dir`), `vpk pack`, identity check
   over the packed output, and only with `--publish` the upload with the token from
@@ -633,5 +633,14 @@ the repository.
   showed the intro without sound, because the engine plays an intro's sound from its sound banks
   (`audio = "IntroMovies/relic"`), not from the AVI. The intro now ships a bank sound the same way:
   a copy of the stock `relic.bsc` naming `IntroMovies\alyngame` (extracted from `Engine.sga` into
-  the git-ignored `reference/` on demand), and an `fssm`-wrapped MP3. The design's "audio embedded" is superseded;
-  the owner heard the sound in game.
+  the git-ignored `reference/` on demand), and an `fssm`-wrapped MP3. The design's "audio
+  embedded" is superseded; the owner heard the sound in game.
+- Task 16: the payload is `manage.deployment_files()`, made to take its roots as arguments, minus
+  the exclusions, so the deploy set is defined in one place. `config/release.json` also holds
+  `main_exe`, `channel` and `icon`. A `--feed-url` option writes the feed into the packed
+  `launcher-config.json`, because the local end-to-end test needs the installed launcher to read
+  the local feed. The version check reads `releases.win.json` after `vpk download github`, so the
+  checks that need no network run first. The identity check scans the unpacked published folder,
+  because the packed package is compressed and a byte scan would miss its contents. Two tests
+  were added to the plan's list: `test_refuses_a_branch_other_than_main` and
+  `test_release_writes_the_launcher_files`.

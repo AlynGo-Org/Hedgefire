@@ -1,0 +1,57 @@
+# Releasing Hedgefire
+
+A release is one Velopack package that carries both the launcher and the mod: the launcher in
+`current\`, the mod files in `current\payload\` with `payload-manifest.json`. Players install it
+once with `Setup.exe` and the launcher keeps both up to date from the public releases repository
+(`config/release.json`: `releases_repo`, `feed`). Design: `docs/hedgefire-design.md`, sections 10
+and 11.
+
+## Making a release
+
+1. Deploy and check the kit: `python .\scripts\manage.py deploy`, then every runtime case that the
+   changes touch (`docs/runtime-testing.md`).
+2. Write the notes as Markdown bullets in `release-notes/<version>.md`. The launcher shows each
+   `- ` line under "What's new" (at most eight).
+3. Commit everything on `main`.
+4. Build and pack:
+
+   ```powershell
+   python .\scripts\release.py 1.1.0 --notes .\release-notes\1.1.0.md
+   ```
+
+   `release.py` refuses to start unless the tree is clean and on `main`, the identity check over
+   tracked files and history is clean, `manage.py check` passes, the notes have content, and the
+   version is greater than the newest release in the feed. It then:
+   1. downloads the newest release into `releases/feed/`, so that `vpk` can make a delta;
+   2. runs the launcher's tests;
+   3. publishes the launcher self-contained for win-x64 into `releases/<version>/publish/`;
+   4. adds the payload: the files `manage.py deploy` installs, minus `config/release.json`'s
+      `exclude` globs. The unfinished river map is excluded until it is done;
+   5. writes `payload-manifest.json`, `launcher-config.json` (`feed`, `skip_movies: false`) and
+      `release-notes.md`;
+   6. runs the identity check over the published folder;
+   7. packs it with `vpk pack` (package id `AlynGame.Hedgefire`, channel `win`) into
+      `releases/feed/`.
+
+   `releases/` is git-ignored.
+5. Publish, **only with the owner's go-ahead for this release**:
+
+   ```powershell
+   python .\scripts\release.py 1.1.0 --notes .\release-notes\1.1.0.md --publish
+   ```
+
+   `--publish` uploads with `vpk upload github --publish` and tags the release `v<version>`. The
+   GitHub token comes from `gh auth token` (check first that `gh auth status` shows the owner's
+   account) and reaches `vpk` only through its `VPK_TOKEN` environment variable. It is never put on
+   a command line, in a file or in a log.
+6. Tag the source commit `v<version>` and push it to the private source repository. This is a push,
+   so it also needs the owner's go-ahead.
+7. Check the published release from the public URL: the feed (`releases.win.json`) and
+   `Setup.exe` download over HTTPS, and the identity check over the downloaded files is clean.
+
+## Options for tests
+
+`--feed-dir DIR` packs into a local feed folder instead of downloading from GitHub. `--feed-url URL`
+writes that feed into the packed `launcher-config.json`. `--package-id ID` packs under another id.
+The local end-to-end update test uses all three; see the plan's Task 17. Tests:
+`python -m unittest test-release` from `scripts`.
