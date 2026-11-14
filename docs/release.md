@@ -12,7 +12,9 @@ and 11. That repository holds only releases and its README, whose source is
 1. Deploy and check the kit: `python .\scripts\manage.py deploy`, then every runtime case that the
    changes touch (`docs/runtime-testing.md`).
 2. Write the notes as Markdown bullets in `release-notes/<version>.md`. The launcher shows each
-   `- ` line under "What's new" (at most eight).
+   `- ` line under "What's new" (at most eight). Keep each line to about 40 characters, one line in
+   the card: eight such lines show without scrolling, while longer ones wrap and push the last
+   notes out of sight until the player scrolls.
 3. Commit everything on `main`.
 4. Build and pack:
 

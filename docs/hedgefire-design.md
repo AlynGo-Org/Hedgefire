@@ -311,6 +311,9 @@ One fixed-size, borderless window with its own title bar (drag, minimise, close)
 - States: checking, up to date, update available, downloading (progress), installing, syncing
   (progress), ready, game running, game not found, wrong game version, developer install,
   offline, error.
+- What's new: the card grows with its notes down to the bottom bar, keeping the same 28 px as
+  above it, and its list scrolls beyond that; eight one-line notes fit without scrolling. How long
+  a note may be: `docs/release.md`, step 2.
 - Settings view: game folder (change, open), check for updates, about (Hedgefire version,
   AlynGame, `© 2026 AlynGo Ltd. · alyngo.com`).
 - Fonts are open-licensed and bundled with their licence files. Text keeps its contrast over the

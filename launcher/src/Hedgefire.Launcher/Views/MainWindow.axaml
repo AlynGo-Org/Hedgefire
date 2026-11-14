@@ -48,15 +48,19 @@
 
     <!-- Content; disabled while the settings panel is open, so Enter and Tab stay inside it. -->
     <Grid RowDefinitions="34,*,Auto" IsEnabled="{Binding !IsSettingsOpen}">
-      <StackPanel Grid.Row="1" Margin="48,14,0,0" Width="440" HorizontalAlignment="Left" Spacing="28">
+      <!-- The card may grow down to 28 px above the bottom bar (the bottom margin, the same space as above the
+           card); its list scrolls only beyond that. -->
+      <Grid Grid.Row="1" Margin="48,14,0,28" Width="440" HorizontalAlignment="Left" RowDefinitions="Auto,*">
         <Image Source="/Assets/wordmark.png" Width="440" Stretch="Uniform" HorizontalAlignment="Left" />
-        <!-- 380 px wide: the card ends before the soldier's pointing hand in the artwork (x 445). -->
-        <Border x:Name="WhatsNewCard" Classes="card" Width="380" HorizontalAlignment="Left" Padding="22,16,22,10"
+        <!-- 380 px wide: the card ends before the soldier's pointing hand in the artwork (x 445). The narrower
+             right padding plus the list's right margin keep the scroll indicator off the text. -->
+        <Border x:Name="WhatsNewCard" Grid.Row="1" Classes="card" Width="380" Margin="0,28,0,0"
+                HorizontalAlignment="Left" VerticalAlignment="Top" Padding="22,16,12,10"
                 IsVisible="{Binding HasWhatsNew}">
-          <StackPanel Spacing="8">
-            <TextBlock x:Name="WhatsNewTitle" Classes="heading" Text="{Binding WhatsNewTitle}" />
-            <ScrollViewer MaxHeight="196" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-              <ItemsControl ItemsSource="{Binding WhatsNewLines}">
+          <Grid RowDefinitions="Auto,*">
+            <TextBlock x:Name="WhatsNewTitle" Classes="heading" Margin="0,0,0,8" Text="{Binding WhatsNewTitle}" />
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+              <ItemsControl Margin="0,0,10,0" ItemsSource="{Binding WhatsNewLines}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="sys:String">
                     <Grid ColumnDefinitions="18,*" Margin="0,0,0,8">
@@ -69,12 +73,12 @@
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
             </ScrollViewer>
-          </StackPanel>
+          </Grid>
         </Border>
-      </StackPanel>
+      </Grid>
 
       <!-- Bottom bar: game status and version on the left, settings and the big button on the right. -->
-      <Grid Grid.Row="2" Margin="48,0,32,28" ColumnDefinitions="*,Auto,Auto">
+      <Grid x:Name="BottomBar" Grid.Row="2" Margin="48,0,32,28" ColumnDefinitions="*,Auto,Auto">
         <StackPanel Grid.Column="0" VerticalAlignment="Bottom" Spacing="6" Margin="0,0,24,2">
           <TextBlock x:Name="StatusText" Classes="status" Classes.error="{Binding IsErrorStatus}"
                      Text="{Binding StatusText}" ToolTip.Tip="{Binding StatusText}" HorizontalAlignment="Left"

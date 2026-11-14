@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
@@ -5,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Hedgefire.Launcher.Core.Flow;
 using Hedgefire.Launcher.Core.Game;
 using Hedgefire.Launcher.Views;
@@ -16,12 +18,35 @@ public sealed class StateRenderTests
 {
     private const string GameFolder = @"D:\Games\Company of Heroes";
 
-    private static readonly string[] Notes =
+    private const string LongError = @"Could not write Hedgefire\Data\art\ui\textures\hedgefire\loading\loading_c_alias_target_with_a_long_name.rgt: access to the path is denied because another program, probably the game or an antivirus scanner, is holding the file open.";
+
+    /// <summary>The space kept between the What's new card and the bottom bar (as between the wordmark and the card).</summary>
+    private const double CardGap = 28;
+
+    /// <summary>The notes shipped with 1.0.0 (release-notes/1.0.0.md): eight lines, most of them long.</summary>
+    private static readonly string[] ShippedNotes =
     [
-        "Elite Mortar Section: a three-man heavy mortar team for the Wehrmacht",
-        "The camera zooms further out on every map",
-        "Garrisoned buildings slowly repair themselves",
-        "New loading screens and main menu art",
+        "The Hedgefire launcher: one installer, then updates and Play from one window",
+        "US and Wehrmacht snipers cost 1 population instead of 4",
+        "Elite Mortar Section: a six-man US mortar team with 25-pounder shells and triple range",
+        "Snipers see and shoot twice as far; machine guns and infantry anti-tank launchers 1.5 times",
+        "Engineers with the Structure Repair Kit repair the HQ, bunker, machine-gun nest or house they hold",
+        "The camera zooms out 1.5 times further",
+        "New loading screens and main-menu art, changing every launch, and the Hedgefire title",
+        "A new AlynGame and Hedgefire start-up intro",
+    ];
+
+    /// <summary>The most notes the launcher shows (ReleaseNotes.MaxLines), each short enough for one line.</summary>
+    private static readonly string[] ShortNotes =
+    [
+        "Snipers cost 1 population",
+        "A six-man US elite mortar section",
+        "Snipers see and shoot twice as far",
+        "Engineers repair the buildings they hold",
+        "The camera zooms out further",
+        "New loading screens and menu art",
+        "A new start-up intro",
+        "Updates and Play from one window",
     ];
 
     private static readonly LauncherState Ready = new()
@@ -31,7 +56,7 @@ public sealed class StateRenderTests
         InstalledVersion = "1.0.0",
         GameRoot = GameFolder,
         NotesVersion = "1.0.0",
-        NotesLines = Notes,
+        NotesLines = ShippedNotes,
     };
 
     public static TheoryData<string> OtherStates => [.. ReviewStates.Keys];
@@ -45,11 +70,6 @@ public sealed class StateRenderTests
         ["running"] = Ready with { Game = GameStatus.Running },
         ["offline"] = Ready with { Update = UpdateStatus.Failed },
         ["development-build"] = Ready with { InstalledVersion = null, Update = UpdateStatus.Failed },
-        ["error-long"] = Ready with
-        {
-            Game = GameStatus.Error,
-            ErrorMessage = @"Could not write Hedgefire\Data\art\ui\textures\hedgefire\loading\loading_c_alias_target_with_a_long_name.rgt: access to the path is denied because another program, probably the game or an antivirus scanner, is holding the file open.",
-        },
     };
 
     [AvaloniaFact]
@@ -64,6 +84,29 @@ public sealed class StateRenderTests
         Assert.True(screen.Find<Control>("WhatsNewCard").IsVisible);
         Assert.Equal("What's new in 1.0.0", screen.Text("WhatsNewTitle"));
         Assert.Contains("v1.0.0", screen.Text("UpdateText"), StringComparison.Ordinal);
+        AssertCardClearsTheBottomBar(screen);
+    }
+
+    [AvaloniaFact]
+    public void EightShortNotes_AllShowWithoutScrolling()
+    {
+        Assert.Equal(ReleaseNotes.MaxLines, ShortNotes.Length);
+        var screen = Screen.Render("ready-short-notes", Ready with { NotesLines = ShortNotes });
+
+        var card = screen.Find<Border>("WhatsNewCard");
+        var visibleBottom = BottomOf(card, screen.Window) - card.Padding.Bottom;
+        var cutOff = NoteBlocks(card).Where(note => BottomOf(note, screen.Window) > visibleBottom).Select(note => note.Text);
+
+        Assert.Empty(cutOff);
+        AssertCardClearsTheBottomBar(screen);
+    }
+
+    [AvaloniaFact]
+    public void LongError_KeepsTheCardClearOfTheBottomBar()
+    {
+        var screen = Screen.Render("error-long", Ready with { Game = GameStatus.Error, ErrorMessage = LongError });
+
+        AssertCardClearsTheBottomBar(screen);
     }
 
     [AvaloniaFact]
@@ -273,4 +316,21 @@ public sealed class StateRenderTests
 
         Assert.True(File.Exists(screen.Png));
     }
+
+    private static void AssertCardClearsTheBottomBar(Screen screen)
+    {
+        var cardBottom = BottomOf(screen.Find<Border>("WhatsNewCard"), screen.Window);
+        var barTop = TopOf(screen.Find<Grid>("BottomBar"), screen.Window);
+
+        Assert.True(cardBottom + CardGap <= barTop, $"The card ends at {cardBottom:0} and the bottom bar starts at {barTop:0}; at least {CardGap} px must lie between them.");
+    }
+
+    private static IEnumerable<TextBlock> NoteBlocks(Visual card) =>
+        card.GetVisualDescendants().OfType<TextBlock>().Where(text => text.Classes.Contains("note"));
+
+    private static double TopOf(Visual visual, Visual window) =>
+        visual.TranslatePoint(default, window)?.Y ?? throw new InvalidOperationException($"{visual} is not in the window.");
+
+    private static double BottomOf(Visual visual, Visual window) =>
+        visual.TranslatePoint(new Point(0, visual.Bounds.Height), window)?.Y ?? throw new InvalidOperationException($"{visual} is not in the window.");
 }
