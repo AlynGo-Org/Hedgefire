@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -165,6 +166,22 @@ class ReleaseTests(unittest.TestCase):
         self.assertNotIn('gho_made_up_token', ' '.join(upload[0]))
         environment = uploaded.environments[uploaded.commands.index(upload[0])]
         self.assertEqual(environment['VPK_TOKEN'], 'gho_made_up_token')
+
+    def test_relative_paths_reach_vpk_absolute(self):
+        # vpk runs in launcher/, so a path given relative to the caller's folder must be resolved
+        # first (the 1.0.0 dry run failed with "releaseNotes file is not found").
+        runner = FakeRunner()
+        previous = Path.cwd()
+        os.chdir(self.root)
+        try:
+            release.release('1.0.0', Path('notes.md'), feed_dir=Path('feed'), package_id='AlynGame.Hedgefire', run=runner,
+                            workspace=self.workspace, work_root=self.root / 'releases')
+        finally:
+            os.chdir(previous)
+
+        pack = runner.ran('pack')[0]
+        self.assertEqual(Path(pack[pack.index('--releaseNotes') + 1]), self.notes.resolve())
+        self.assertEqual(Path(pack[pack.index('--outputDir') + 1]), self.feed.resolve())
 
     def test_release_writes_the_launcher_files(self):
         runner = FakeRunner()

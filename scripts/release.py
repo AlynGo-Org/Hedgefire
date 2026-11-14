@@ -152,6 +152,9 @@ def release(version: str, notes: Path, *, feed_dir: Path | None = None, feed_url
             workspace: Path = WORKSPACE, work_root: Path = RELEASES) -> dict:
     config = load_config()
     channel = config['channel']
+    # vpk and dotnet run in launcher/, so every path is made absolute before it reaches them.
+    notes, workspace, work_root = notes.resolve(), workspace.resolve(), work_root.resolve()
+    feed_dir = feed_dir.resolve() if feed_dir is not None else None
     check_preconditions(version, notes, run)
 
     feed = feed_dir or work_root / 'feed'
