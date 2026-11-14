@@ -1,5 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
+using Hedgefire.Launcher.Core.Headless;
 using Hedgefire.Launcher.Core.Payload;
 
 namespace Hedgefire.Launcher.Core.Tests.Payload;
@@ -7,6 +9,8 @@ namespace Hedgefire.Launcher.Core.Tests.Payload;
 /// <summary>A payload folder, a game folder and a manifest describing the payload, in one temporary folder.</summary>
 internal sealed class PayloadFixture : IDisposable
 {
+    private static readonly JsonSerializerOptions ManifestJson = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
+
     private readonly TempDir _temp;
     private readonly List<PayloadFile> _files = [];
 
@@ -58,6 +62,10 @@ internal sealed class PayloadFixture : IDisposable
 
     public PayloadManifest Manifest() =>
         new("1.0.0", "2.602.0.199", "Hedgefire", ["Hedgefire.module"], [.. _files], [.. Generated]);
+
+    /// <summary>Writes <see cref="Manifest"/> into the payload folder, where the launcher reads it.</summary>
+    public void WriteManifest() =>
+        File.WriteAllText(System.IO.Path.Combine(PayloadRoot, HeadlessRunner.ManifestFile), JsonSerializer.Serialize(Manifest(), ManifestJson));
 
     public HashCache Cache() => new(CachePath);
 

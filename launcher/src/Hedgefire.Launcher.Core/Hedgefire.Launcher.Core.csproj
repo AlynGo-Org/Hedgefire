@@ -5,6 +5,9 @@
     <RootNamespace>Hedgefire.Launcher.Core</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Velopack" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="Hedgefire.Launcher.Core.Tests" />
   </ItemGroup>
 </Project>

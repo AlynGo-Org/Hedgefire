@@ -1,0 +1,101 @@
+using System.Text.Json;
+using Hedgefire.Launcher.Core.Headless;
+using Hedgefire.Launcher.Core.Payload;
+using Hedgefire.Launcher.Core.Tests.Payload;
+using Hedgefire.Launcher.Core.Updates;
+
+namespace Hedgefire.Launcher.Core.Tests.Headless;
+
+public sealed class HeadlessTests : IDisposable
+{
+    private readonly TempDir _temp = new();
+
+    public void Dispose() => _temp.Dispose();
+
+    [Theory]
+    [InlineData("sync", HeadlessCommand.Sync)]
+    [InlineData("check", HeadlessCommand.Check)]
+    [InlineData("update", HeadlessCommand.Update)]
+    public void HeadlessArgs_ParsesEachCommand(string command, HeadlessCommand expected)
+    {
+        var parsed = HeadlessArgs.Parse(["--headless", command, "--game-root", @"D:\Game Folder", "--result", @"D:\out\result.json"]);
+
+        Assert.NotNull(parsed);
+        Assert.Equal(expected, parsed.Command);
+        Assert.Equal(@"D:\Game Folder", parsed.GameRoot);
+        Assert.Equal(@"D:\out\result.json", parsed.ResultFile);
+    }
+
+    [Fact]
+    public void HeadlessArgs_WithoutHeadless_IsNull()
+    {
+        Assert.Null(HeadlessArgs.Parse([]));
+        Assert.Null(HeadlessArgs.Parse(["--some-velopack-hook"]));
+    }
+
+    [Theory]
+    [InlineData("--headless", "repair", "--game-root", "D:\\g", "--result", "D:\\r.json")]
+    [InlineData("--headless", "sync", "--result", "D:\\r.json")]
+    [InlineData("--headless", "sync", "--game-root", "D:\\g")]
+    public void HeadlessArgs_RejectsUnknownCommand(params string[] args)
+    {
+        Assert.Throws<ArgumentException>(() => HeadlessArgs.Parse(args));
+    }
+
+    [Fact]
+    public async Task Headless_Sync_InstallsPayloadIntoTheGameFolder()
+    {
+        using var fixture = new PayloadFixture();
+        fixture.Add("Hedgefire.module", "[global]").Add("Hedgefire/Data/a.rgd", "a");
+        fixture.WriteManifest();
+        var game = FakeGame.Create(_temp.Path);
+        var result = Path.Combine(_temp.Path, "result.json");
+        var runner = new HeadlessRunner(fixture.PayloadRoot, Path.Combine(_temp.Path, "cache.json"), NoUpdatesExpected);
+
+        var outcome = await runner.RunAsync(new HeadlessArgs(HeadlessCommand.Sync, game, result), TestContext.Current.CancellationToken);
+
+        Assert.Equal(0, outcome.ExitCode);
+        Assert.Equal("a", File.ReadAllText(Path.Combine(game, "Hedgefire", "Data", "a.rgd")));
+        Assert.True(OwnershipMarker.IsOwned(Path.Combine(game, "Hedgefire")));
+        using var report = JsonDocument.Parse(File.ReadAllText(result));
+        Assert.Equal("ok", report.RootElement.GetProperty("status").GetString());
+        Assert.Equal(2, report.RootElement.GetProperty("copied").GetInt32());
+    }
+
+    [Fact]
+    public async Task Headless_Sync_RefusesTheDevelopmentPc()
+    {
+        using var fixture = new PayloadFixture();
+        fixture.Add("Hedgefire/Data/a.rgd", "a");
+        fixture.WriteManifest();
+        var game = FakeGame.Create(_temp.Path);
+        Directory.CreateDirectory(Path.Combine(game, "_Modding", ".git"));
+        var runner = new HeadlessRunner(fixture.PayloadRoot, Path.Combine(_temp.Path, "cache.json"), NoUpdatesExpected);
+
+        var outcome = await runner.RunAsync(new HeadlessArgs(HeadlessCommand.Sync, game, Path.Combine(_temp.Path, "result.json")), TestContext.Current.CancellationToken);
+
+        Assert.Equal(2, outcome.ExitCode);
+        Assert.False(Directory.Exists(Path.Combine(game, "Hedgefire")));
+    }
+
+    [Fact]
+    public async Task Headless_Check_WithBrokenConfig_ReportsTheErrorInTheResultFile()
+    {
+        var result = Path.Combine(_temp.Path, "result.json");
+        var runner = new HeadlessRunner(_temp.Path, Path.Combine(_temp.Path, "cache.json"),
+            () => throw new FileNotFoundException("The launcher's launcher-config.json is missing; reinstall the launcher."));
+
+        var outcome = await runner.RunAsync(new HeadlessArgs(HeadlessCommand.Check, _temp.Path, result), TestContext.Current.CancellationToken);
+
+        Assert.Equal(1, outcome.ExitCode);
+        Assert.Equal("error", outcome.Status);
+        Assert.Contains("launcher-config.json", outcome.Message, StringComparison.Ordinal);
+        var text = File.ReadAllText(result);
+        Assert.Contains("The launcher's launcher-config.json", text, StringComparison.Ordinal);  // readable, not '
+        using var report = JsonDocument.Parse(text);
+        Assert.Equal("error", report.RootElement.GetProperty("status").GetString());
+    }
+
+    /// <summary>A sync never needs the update service; asking for one is a test failure.</summary>
+    private static IUpdateService NoUpdatesExpected() => throw new InvalidOperationException("A sync must not create the update service.");
+}

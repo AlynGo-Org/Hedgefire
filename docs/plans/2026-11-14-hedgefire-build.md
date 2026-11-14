@@ -372,10 +372,10 @@ the repository.
   the executable; headless `Hedgefire.exe --headless (sync|check|update) --game-root DIR --result
   FILE` writing a JSON result, exit 0 success, 2 needs action, 1 error.
 
-- [ ] **Step 1: Failing tests:** `BuildArguments_QuotesNothingAndKeepsOrder`,
+- [x] **Step 1: Failing tests:** `BuildArguments_QuotesNothingAndKeepsOrder`,
   `Config_ReadsFeedAndSkipMovies`, `Config_MissingFile_IsAnError`,
   `HeadlessArgs_ParsesEachCommand`, `HeadlessArgs_RejectsUnknownCommand`.
-- [ ] **Step 2:** Run; fail. **Step 3:** Implement; `Program.Main` calls
+- [x] **Step 2:** Run; fail. **Step 3:** Implement; `Program.Main` calls
   `VelopackApp.Build().Run()` first; Serilog writes to the logs folder. **Step 4:** Pass. Commit.
 
 ## Phase 4: launcher UI
@@ -545,3 +545,28 @@ the repository.
 - Task 6: the front-end check cannot show the main menu (the installed game opens its disc prompt
   and the Relic Online login, which need input), so the owner checks the menu by hand; the loading
   screen was checked in game (run `20261114T114945Z-frontend`).
+- Task 9: the tests use xUnit v3 3.2.2 rather than a newer major, because Avalonia.Headless.XUnit
+  12.1.6 is built against `xunit.v3.extensibility.core` 3.2.2. A repo-local `launcher/nuget.config`
+  (nuget.org only, source mapping `*`) is needed because central package management fails with
+  NU1507 on a machine that has a second package source.
+- Task 9: the tool manifest is `launcher/dotnet-tools.json` and the C# style rules live in the
+  kit's single root `.editorconfig`, not in `launcher/.config/` and `launcher/.editorconfig`
+  (`dotnet tool restore` finds either place). `GameValidation.Hint` is named `SuggestedRoot`, as it
+  holds a folder rather than text. CA1707 is off for test names, which are underscored scenarios;
+  constants and static read-only fields are PascalCase, private fields `_camelCase`.
+- Task 10: a failed write raises `SyncWriteException`, an `IOException` that names the relative
+  path and says whether access was denied, because a locked target throws
+  `UnauthorizedAccessException` rather than `IOException` and Task 14's elevated retry must tell
+  the cases apart.
+- Task 12: `HeadlessArgs`, `HeadlessRunner` and `LauncherPaths` live in Core so tests call them
+  directly; `Program` only wires them. `IUpdateService` also has `IsInstalled` and `ApplyAndExit`
+  (a headless update exits instead of restarting). `GameProcess.Start` takes the `ProcessStartInfo`
+  built by `CreateStartInfo` or `CreateDevKitStartInfo` and disposes the handle, as the launcher
+  closes right after; the tests check the start information without starting a process. The
+  argument and runner tests share `Headless/HeadlessTests.cs`.
+- Task 12: `payload-manifest.json` sits inside `payload\`; the hash cache is
+  `%LocalAppData%\AlynGame\Hedgefire\hash-cache.json`. The runner creates the update service only
+  for `check` and `update`, so a sync needs no `launcher-config.json` (the elevated retry runs a
+  headless sync) and a broken config is reported in the result file. A headless sync refuses an
+  unowned, non-empty mod folder with `needs_action`; the takeover question belongs to the window
+  (Task 14).
