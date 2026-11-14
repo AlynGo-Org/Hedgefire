@@ -1,0 +1,75 @@
+using System.Diagnostics;
+
+namespace Hedgefire.Launcher.Core.Game;
+
+public enum GameValidationStatus
+{
+    Valid,
+    NotFound,
+    WrongVersion,
+    MissingFiles,
+}
+
+/// <param name="Root">The folder that was checked.</param>
+/// <param name="FoundVersion">RelicCOH.exe's file version, when the executable exists.</param>
+/// <param name="Missing">Required files that are absent, relative to the root.</param>
+/// <param name="SuggestedRoot">For a folder inside a valid game folder, that game folder.</param>
+public sealed record GameValidation(
+    GameValidationStatus Status,
+    string Root,
+    Version? FoundVersion,
+    IReadOnlyList<string> Missing,
+    string? SuggestedRoot);
+
+/// <summary>Decides whether a folder holds Company of Heroes: Tales of Valor 2.602, the build Hedgefire targets.</summary>
+public static class GameValidator
+{
+    public const string Executable = "RelicCOH.exe";
+
+    public static readonly Version RequiredVersion = new(2, 602, 0, 199);
+
+    public static readonly IReadOnlyList<string> RequiredFiles = ["RelicCoH.module", Path.Combine("WW2", "Archives", "WW2Data.sga")];
+
+    private const int ParentLevelsSearched = 3;
+
+    public static GameValidation Validate(string root)
+    {
+        ArgumentNullException.ThrowIfNull(root);
+        var executable = Path.Combine(root, Executable);
+        if (!File.Exists(executable))
+        {
+            return new GameValidation(GameValidationStatus.NotFound, root, null, [], FindEnclosingGame(root));
+        }
+
+        var version = ReadVersion(executable);
+        if (version != RequiredVersion)
+        {
+            return new GameValidation(GameValidationStatus.WrongVersion, root, version, [], null);
+        }
+
+        var missing = RequiredFiles.Where(file => !File.Exists(Path.Combine(root, file))).ToList();
+        return missing.Count > 0
+            ? new GameValidation(GameValidationStatus.MissingFiles, root, version, missing, null)
+            : new GameValidation(GameValidationStatus.Valid, root, version, [], null);
+    }
+
+    internal static Version ReadVersion(string executable)
+    {
+        var info = FileVersionInfo.GetVersionInfo(executable);
+        return new Version(info.FileMajorPart, info.FileMinorPart, info.FileBuildPart, info.FilePrivatePart);
+    }
+
+    private static string? FindEnclosingGame(string root)
+    {
+        var directory = new DirectoryInfo(Path.TrimEndingDirectorySeparator(root)).Parent;
+        for (var level = 0; directory is not null && level < ParentLevelsSearched; level++, directory = directory.Parent)
+        {
+            if (Validate(directory.FullName).Status == GameValidationStatus.Valid)
+            {
+                return directory.FullName;
+            }
+        }
+
+        return null;
+    }
+}

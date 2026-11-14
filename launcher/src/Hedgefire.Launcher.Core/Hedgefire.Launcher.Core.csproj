@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Everything the launcher does that needs no window: game discovery and validation, the payload
+       manifest and sync, artwork rotation, settings, the game process and updates. -->
+  <PropertyGroup>
+    <RootNamespace>Hedgefire.Launcher.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Hedgefire.Launcher.Core.Tests" />
+  </ItemGroup>
+</Project>

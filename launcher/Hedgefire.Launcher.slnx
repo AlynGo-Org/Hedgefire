@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Hedgefire.Launcher.Core/Hedgefire.Launcher.Core.csproj" />
+    <Project Path="src/Hedgefire.Launcher/Hedgefire.Launcher.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Hedgefire.Launcher.Core.Tests/Hedgefire.Launcher.Core.Tests.csproj" />
+    <Project Path="tests/Hedgefire.Launcher.UiTests/Hedgefire.Launcher.UiTests.csproj" />
+  </Folder>
+</Solution>

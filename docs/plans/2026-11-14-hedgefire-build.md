@@ -288,15 +288,15 @@ the repository.
   GameLocator.Candidates(string? saved)`; `static bool DevInstall.IsDevInstall(string root)`
   (`_Modding\.git` exists).
 
-- [ ] **Step 1:** Scaffold; `dotnet build` and `dotnet format --verify-no-changes` pass.
-- [ ] **Step 2: Failing tests** (fixtures copy the real `RelicCOH.exe` into a temporary folder
+- [x] **Step 1:** Scaffold; `dotnet build` and `dotnet format --verify-no-changes` pass.
+- [x] **Step 2: Failing tests** (fixtures copy the real `RelicCOH.exe` into a temporary folder
   for the version resource): `Validate_RealLayout_IsValid`,
   `Validate_WrongVersion_ReportsFoundVersion` (a copy of another exe renamed `RelicCOH.exe`),
   `Validate_MissingArchive_ListsIt`, `Validate_Subfolder_IsNotFoundWithHint` (hint names the
   parent when it is valid), `DevInstall_DetectsKit`, `Candidates_PutsSavedFirstAndDropsDuplicates`.
-- [ ] **Step 3:** Run `dotnet test launcher/Hedgefire.Launcher.slnx`; expect failures.
-- [ ] **Step 4:** Implement.
-- [ ] **Step 5:** Tests pass. Commit.
+- [x] **Step 3:** Run `dotnet test launcher/Hedgefire.Launcher.slnx`; expect failures.
+- [x] **Step 4:** Implement.
+- [x] **Step 5:** Tests pass. Commit.
 
 ### Task 10: Manifest and sync
 
