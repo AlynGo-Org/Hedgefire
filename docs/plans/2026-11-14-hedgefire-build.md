@@ -486,16 +486,16 @@ the repository.
 - Create: `scripts/test-release-e2e.py` (not in the fast suite; documented in
   `docs/release.md`)
 
-- [ ] **Step 1:** Pack `0.0.1-e2e` and `0.0.2-e2e` under package id `AlynGame.Hedgefire.E2E`
+- [x] **Step 1:** Pack `0.0.1-e2e` and `0.0.2-e2e` under package id `AlynGame.Hedgefire.E2E`
   into a local feed; serve only the newest release's assets over a local HTTP server, the way
   `releases/latest/download/` behaves.
-- [ ] **Step 2:** Install 0.0.1 silently; `--headless sync` into a fake game folder (copied
+- [x] **Step 2:** Install 0.0.1 silently; `--headless sync` into a fake game folder (copied
   `RelicCOH.exe`, stub descriptors and archive) → manifest matches.
-- [ ] **Step 3:** Publish 0.0.2; `--headless update` → applied as a delta; `--headless sync` →
+- [x] **Step 3:** Publish 0.0.2; `--headless update` → applied as a delta; `--headless sync` →
   matches 0.0.2. A client two versions behind falls back to the full package.
-- [ ] **Step 4:** Uninstall the E2E package; no shortcut or folder left. Rule the feed choice
+- [x] **Step 4:** Uninstall the E2E package; no shortcut or folder left. Rule the feed choice
   (download URL or GitHub source) from the result and set `feed` in `config/release.json`.
-- [ ] **Step 5:** Commit.
+- [x] **Step 5:** Commit.
 
 ## Phase 7: GitHub and the first release
 
@@ -644,3 +644,13 @@ the repository.
   because the packed package is compressed and a byte scan would miss its contents. Two tests
   were added to the plan's list: `test_refuses_a_branch_other_than_main` and
   `test_release_writes_the_launcher_files`.
+- Task 17: the feed stays the plain download URL
+  (`https://github.com/AlynGo-Org/Hedgefire-Releases/releases/latest/download/`) through Velopack's
+  HTTP source, not the GitHub API source. The end-to-end run `e2e-20261114T191717Z` passed all 21
+  checks with only the newest release's files served, the way that URL serves them: the delta
+  applied, and from two versions behind Velopack fell back to the full package after the
+  intermediate delta returned 404. The local server does not reproduce GitHub's redirect to its
+  file host, which Velopack's HTTP client follows; that part is checked after the first upload
+  (Task 18, step 5). The headless update uses `WaitExitThenApplyUpdates` silently and without a
+  restart, so no test opens a window. Three test releases replace the plan's two, because the
+  fallback from two versions behind needs a third.

@@ -49,9 +49,26 @@ and 11.
 7. Check the published release from the public URL: the feed (`releases.win.json`) and
    `Setup.exe` download over HTTPS, and the identity check over the downloaded files is clean.
 
-## Options for tests
+## Testing the pipeline
 
-`--feed-dir DIR` packs into a local feed folder instead of downloading from GitHub. `--feed-url URL`
-writes that feed into the packed `launcher-config.json`. `--package-id ID` packs under another id.
-The local end-to-end update test uses all three; see the plan's Task 17. Tests:
-`python -m unittest test-release` from `scripts`.
+`python -m unittest test-release` (from `scripts`) checks the script with every command faked.
+
+`python .\scripts\test-release-e2e.py` checks the whole update path on this PC, without a window.
+It takes about ten minutes and needs a clean, committed tree. The test packs three test releases
+(`0.0.1-e2e` to `0.0.3-e2e`, package id `AlynGame.Hedgefire.E2E`) into a local feed and serves
+only the newest release's files over a local HTTP server, as GitHub's `releases/latest/download/`
+does. It then:
+
+- installs the first release silently;
+- drives the installed launcher headless through a sync into a fake game folder;
+- updates with a delta, and checks the sync;
+- updates from two versions behind, which must fall back to the full package;
+- uninstalls.
+
+The result goes to `releases/e2e-<stamp>/result.json`. The first run, `e2e-20261114T191717Z`,
+passed all 21 checks. With the intermediate delta missing (404), Velopack fetched the newest full
+package.
+
+These options exist for that test: `--feed-dir DIR` packs into a local feed folder instead of
+downloading from GitHub, `--feed-url URL` writes that feed into the packed `launcher-config.json`,
+and `--package-id ID` packs under another id.
