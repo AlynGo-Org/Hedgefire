@@ -207,8 +207,9 @@ covers both.
   intros) and keep the intro as a standalone video file; the owner is told.
 - As built (2026-11-14): the override works and the probe shows the intro with no stock logo.
   The title scene is in golden-hour daylight, following the owner's CP2 direction, and the parts
-  meet in a hard cut on the impact. The encoding the engine's player accepts, the probe runs and
-  the open sound check are in `docs/intro.md`.
+  meet in a hard cut on the impact. The engine ignores a movie's embedded sound, so the sound
+  comes from the game's sound banks, as the stock intros' does; the owner heard it in game. The
+  encoding the engine's player accepts, the probe runs and the sound files are in `docs/intro.md`.
 
 ## 9. Release content
 

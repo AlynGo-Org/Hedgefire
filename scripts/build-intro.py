@@ -36,11 +36,16 @@ DESIGN = KIT / 'design' / 'hedgefire'
 INTRO_SPEC = DESIGN / 'intro' / 'intro.json'
 MOVIES = KIT / 'workspace' / 'Hedgefire' / 'Movies'
 
+SOUND_DATA = KIT / 'workspace' / 'Hedgefire' / 'Data' / 'sound'
+# The stock Relic intro's sound definition, from Engine\Archives\Engine.sga (sound/intromovies/relic.bsc).
+SOUND_TEMPLATE = KIT / 'reference' / 'engine' / 'sound' / 'intromovies' / 'relic.bsc'
+
 SIZE = (1280, 720)
 FPS = '30000/1001'
 FPS_VALUE = 30000 / 1001
 INTRO_FILE = 'alyngame_intro.avi'
 BLANK_FILE = 'blank.avi'
+SOUND_NAME = 'alyngame'
 STOCK_INTROS = ('RelicIntro.lua', 'ThqIntro.lua', 'NvidiaIntro.lua', 'DivxIntro.lua')
 
 # AlynGo's brand on alyngo.com: page background, text colour; the mark carries its own gradient.
@@ -83,19 +88,40 @@ def run(*args: object) -> bytes:
     return subprocess.run([str(FFMPEG), '-v', 'error', '-y', *map(str, args)], check=True, capture_output=True).stdout
 
 
-def lua_text(movie: str) -> str:
-    return f'movie = "{movie}"\naudio = ""\n'
+def lua_text(movie: str, audio: str = '') -> str:
+    return f'movie = "{movie}"\naudio = "{audio}"\n'
 
 
 def write_lua_overrides(folder: Path) -> list[Path]:
-    """OptionalIntro.lua plays the AlynGame intro; the stock intros play the blank clip."""
+    """OptionalIntro.lua plays the AlynGame intro with its sound from the game's sound banks (the
+    engine does not play a movie's own sound); the stock intros play the silent blank clip."""
     folder.mkdir(parents=True, exist_ok=True)
+    descriptors = [('OptionalIntro.lua', INTRO_FILE, f'IntroMovies/{SOUND_NAME}'), *((stock, BLANK_FILE, '') for stock in STOCK_INTROS)]
     written = []
-    for name, movie in [('OptionalIntro.lua', INTRO_FILE), *((stock, BLANK_FILE) for stock in STOCK_INTROS)]:
+    for name, movie, audio in descriptors:
         path = folder / name
-        path.write_text(lua_text(movie), encoding='ascii', newline='\n')
+        path.write_text(lua_text(movie, audio), encoding='ascii', newline='\n')
         written.append(path)
     return written
+
+
+def sound_definition(template: bytes, name: str) -> bytes:
+    """The stock intro sound definition naming another sound: its only reference to the sound is the
+    length-prefixed string IntroMovies\\relic (the stock files hold no size that depends on it)."""
+    old = b'IntroMovies\\relic'
+    new = f'IntroMovies\\{name}'.encode('ascii')
+    prefixed = struct.pack('<I', len(old)) + old
+    if template.count(prefixed) != 1:
+        raise ValueError('The template is not the stock relic.bsc sound definition.')
+    return template.replace(prefixed, struct.pack('<I', len(new)) + new)
+
+
+def write_sound(source: Path, target: Path) -> None:
+    """The intro's sound as the game's bank format: an 'fssm' header (version 1, value 2) and an MP3
+    stream, as sound/wav/intromovies/relic.smf (128 kbit/s, 44.1 kHz, stereo)."""
+    mp3 = run('-i', source, '-vn', '-c:a', 'libmp3lame', '-b:a', '128k', '-ar', '44100', '-ac', '2', *CLEAN, '-f', 'mp3', '-')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(b'fssm' + struct.pack('<II', 1, 2) + mp3)
 
 
 def encode_avi(source: Path, target: Path, cut: float | None = None) -> None:
@@ -271,15 +297,20 @@ def compose(spec: IntroSpec, target: Path) -> float:
     return title_at
 
 
-def build(spec_path: Path = INTRO_SPEC, movies: Path = MOVIES) -> dict:
+def build(spec_path: Path = INTRO_SPEC, movies: Path = MOVIES, sound: Path = SOUND_DATA) -> dict:
     spec = load_spec(spec_path)
     with tempfile.TemporaryDirectory(prefix='hedgefire-intro-master-') as work:
         master = Path(work) / 'intro.mp4'
         title_at = compose(spec, master)
         encode_avi(master, movies / INTRO_FILE, cut=spec.mark_seconds)
+        write_sound(master, sound / 'wav' / 'intromovies' / f'{SOUND_NAME}.smf')
+    definition = sound / 'intromovies' / f'{SOUND_NAME}.bsc'
+    definition.parent.mkdir(parents=True, exist_ok=True)
+    definition.write_bytes(sound_definition(SOUND_TEMPLATE.read_bytes(), SOUND_NAME))
     write_blank(movies / BLANK_FILE)
     lua = write_lua_overrides(movies)
-    return {'intro': str((movies / INTRO_FILE).relative_to(KIT)), 'title_at': round(title_at, 2), 'lua': [path.name for path in lua]}
+    return {'intro': str((movies / INTRO_FILE).relative_to(KIT)), 'sound': str(definition.relative_to(KIT)),
+            'title_at': round(title_at, 2), 'lua': [path.name for path in lua]}
 
 
 def main(argv: list[str] | None = None) -> int:

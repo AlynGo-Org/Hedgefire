@@ -11,9 +11,17 @@ hedgerow (about 10.5 s). Design: `docs/hedgefire-design.md`, section 8. Art rule
   stock `WW2\Movies` and `Engine\Movies`; a descriptor there wins over the stock one of the same
   name (proved in game, below). `manage.py check` fails if a `Movies` folder exists and is not the
   first movie folder.
-- `Hedgefire/Movies/OptionalIntro.lua` plays `alyngame_intro.avi`; `RelicIntro.lua`,
-  `ThqIntro.lua`, `NvidiaIntro.lua` and `DivxIntro.lua` play `blank.avi` (one black frame), so the
-  stock logos do not show. Every descriptor has `audio = ""`.
+- `Hedgefire/Movies/OptionalIntro.lua` plays `alyngame_intro.avi` with
+  `audio = "IntroMovies/alyngame"`; `RelicIntro.lua`, `ThqIntro.lua`, `NvidiaIntro.lua` and
+  `DivxIntro.lua` play `blank.avi` (one black frame) with `audio = ""`, so the stock logos do not
+  show.
+- The engine does not play a movie's own sound track (the owner heard a silent intro on
+  2026-11-14). Like the stock intros, the sound comes from the game's sound banks:
+  `Hedgefire/Data/sound/intromovies/alyngame.bsc` is the stock `relic.bsc` definition (kept in
+  `reference/engine/sound/intromovies/`, from `Engine\Archives\Engine.sga`) with its one
+  length-prefixed name changed to `IntroMovies\alyngame`; it plays
+  `Hedgefire/Data/sound/wav/intromovies/alyngame.smf`, which is an `fssm` header (version 1, value
+  2) followed by an MP3 stream, as the stock files are. The owner heard it in game on 2026-11-14.
 - The intro plays only without `-nomovies`. `Start-Mod.cmd` and the launcher start the game
   without it; the harness adds it except with `--movies`.
 
@@ -31,8 +39,9 @@ python .\scripts\manage.py deploy
 
 The house video server (LTX-2.5, 30 fps) makes only the two scenes; `build-intro.py` overlays both
 marks from their exact PNGs, finds the impact in the title scene's sound (`title_at: null` in
-`intro.json`; it is at the scene's start), normalises the loudness and encodes. Tests:
-`tools\art-venv\Scripts\python.exe -m unittest test-build-intro` from `scripts`.
+`intro.json`; it is at the scene's start), normalises the loudness, encodes the movie and writes the
+sound bank files. Tests: `tools\art-venv\Scripts\python.exe -m unittest test-build-intro` from
+`scripts`.
 
 ## What the engine's player accepts
 
@@ -61,8 +70,9 @@ about 4 Mbit/s too.
   cut, the title, and no stock logo.
 - The start-up check (`--boots 20`) runs with `-nomovies`; the intro runs above count as movie
   starts.
-- **Sound is not checked by the probe** (captures carry no sound). The stock descriptors take their
-  sound from the game's audio banks (`audio = "IntroMovies/relic"`); ours is the clip's embedded
-  MP3 with `audio = ""`. Whether the engine plays embedded sound needs a person to listen.
+- **Sound is not checked by the probe**: the harness starts the game with `-nosound` and captures
+  carry no sound, so a change to the sound needs a person to listen in a normal start
+  (`Start-Mod.cmd`). On 2026-11-14 such a start (full screen, sound on) showed its window only
+  after about 100 s, against 22 to 42 s for the harness's windowed start.
 - If the engine ever refuses the intro, the fallback in design section 8 applies: start with
   `-nomovies` (the launcher's `skip_movies`) and keep the intro as a file.

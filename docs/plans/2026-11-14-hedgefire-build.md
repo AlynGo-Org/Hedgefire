@@ -628,5 +628,10 @@ the repository.
   `--frontend-screens ... --movies`, not a new `--startup-screens`.
 - Task 15: video clips come in through `import-art.py`, which remuxes them without metadata and
   drops `caller`, `file` and `references` from their sidecars. The Satoshi font is not kept,
-  because its licence forbids redistribution; the composed lockup PNG is the master. Whether the
-  engine plays the clip's embedded sound is not checked by the probe; the owner listens at CP3.
+  because its licence forbids redistribution; the composed lockup PNG is the master.
+- CP3 (2026-11-14): the owner approved the intro and the launcher's states. A normal start
+  showed the intro without sound, because the engine plays an intro's sound from its sound banks
+  (`audio = "IntroMovies/relic"`), not from the AVI. The intro now ships a bank sound the same way:
+  a copy of the stock `relic.bsc` naming `IntroMovies\alyngame`, kept as a template under
+  `reference/engine/`, and an `fssm`-wrapped MP3. The design's "audio embedded" is superseded;
+  the owner heard the sound in game.

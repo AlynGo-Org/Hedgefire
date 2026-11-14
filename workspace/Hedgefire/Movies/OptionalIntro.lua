@@ -1,2 +1,2 @@
 movie = "alyngame_intro.avi"
-audio = ""
+audio = "IntroMovies/alyngame"

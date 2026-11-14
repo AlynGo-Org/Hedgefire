@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261114T134103591179Z",
+  "deployed_at_utc": "20261114T140705544642Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -107,7 +107,7 @@
     },
     {
       "path": "Hedgefire/Movies/OptionalIntro.lua",
-      "sha256": "3898140db85c1d3a59663d7e8061afe9fedf80f09433116de78ed64a9458b48b"
+      "sha256": "aec0db4f7cfa89472015dcecc5c5ea2ffab83dbcb1380a93fbe78dbcd04a41a0"
     },
     {
       "path": "Hedgefire/Movies/RelicIntro.lua",
@@ -1772,6 +1772,14 @@
     {
       "path": "Hedgefire/Data/scar/scarutil.scar",
       "sha256": "78a8af595b979e83f858f6c69fb39391f27feb2910a36a6cf7b1a63abb7971ab"
+    },
+    {
+      "path": "Hedgefire/Data/sound/intromovies/alyngame.bsc",
+      "sha256": "5a31aa3ae4c2e0a21e13811abc4aaf4b1d3fa6d851a9a5ca5aff040387118cf0"
+    },
+    {
+      "path": "Hedgefire/Data/sound/wav/intromovies/alyngame.smf",
+      "sha256": "33e32bf2608cdddc123cc7a8f4a56c1d9936a419b508d14c509a7d4790c56c08"
     },
     {
       "path": "Hedgefire/Data/art/ui/screens/fe_mm_01.screen",

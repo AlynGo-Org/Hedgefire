@@ -3,6 +3,7 @@ tools\\art-venv\\Scripts\\python.exe -m unittest test-build-intro (from scripts)
 import importlib.util
 import json
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
@@ -52,7 +53,7 @@ class BuildIntroTests(unittest.TestCase):
 
         self.assertEqual(sorted(path.name for path in written),
                          ['DivxIntro.lua', 'NvidiaIntro.lua', 'OptionalIntro.lua', 'RelicIntro.lua', 'ThqIntro.lua'])
-        self.assertEqual((self.root / 'OptionalIntro.lua').read_text(encoding='ascii'), 'movie = "alyngame_intro.avi"\naudio = ""\n')
+        self.assertEqual((self.root / 'OptionalIntro.lua').read_text(encoding='ascii'), 'movie = "alyngame_intro.avi"\naudio = "IntroMovies/alyngame"\n')
         for stock in ('RelicIntro.lua', 'ThqIntro.lua', 'NvidiaIntro.lua', 'DivxIntro.lua'):
             self.assertEqual((self.root / stock).read_text(encoding='ascii'), 'movie = "blank.avi"\naudio = ""\n')
 
@@ -69,6 +70,30 @@ class BuildIntroTests(unittest.TestCase):
         self.assertEqual((video['width'], video['height'], video['pix_fmt']), (1280, 720, 'yuv420p'))
         self.assertEqual(video['r_frame_rate'], '30000/1001')
         self.assertEqual((audio['codec_name'], int(audio['sample_rate']), audio['channels']), ('mp3', 48000, 2))
+
+    def test_sound_definition_renames_the_stock_sound(self):
+        # The engine plays an intro's sound from its own banks, not from the AVI (heard in game,
+        # 2026-11-14): sound/intromovies/<name>.bsc names sound/wav/intromovies/<name>.smf.
+        template = b'easb\x00head' + struct.pack('<I', 17) + b'IntroMovies\\relic' + b'\x02tail'
+
+        definition = build_intro.sound_definition(template, 'alyngame')
+
+        self.assertEqual(definition, b'easb\x00head' + struct.pack('<I', 20) + b'IntroMovies\\alyngame' + b'\x02tail')
+        with self.assertRaises(ValueError):
+            build_intro.sound_definition(b'easb without the name', 'alyngame')
+
+    def test_writes_the_sound_as_the_stock_mp3_bank_file(self):
+        target = self.root / 'sound' / 'wav' / 'intromovies' / 'alyngame.smf'
+
+        build_intro.write_sound(self.clip('source.mp4', 2), target)
+
+        data = target.read_bytes()
+        self.assertEqual(data[:12], b'fssm' + struct.pack('<II', 1, 2))
+        mp3 = self.root / 'payload.mp3'
+        mp3.write_bytes(data[12:])
+        audio = probe(mp3)['streams'][0]
+        self.assertEqual((audio['codec_name'], int(audio['sample_rate']), audio['channels']), ('mp3', 44100, 2))
+        self.assertNotIn(b'Lavf', data)
 
     def test_keeps_the_stock_intros_bitrate_and_keyframes(self):
         # The engine's DivX decoder corrupted a 15 Mbit/s title scene without keyframes (probe run
