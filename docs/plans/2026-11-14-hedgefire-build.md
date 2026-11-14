@@ -345,11 +345,11 @@ the repository.
   GameRoot, ArtworkSelection? LastArtwork)`; `class SettingsStore(string directory)` with
   `LauncherSettings Load()` and `void Save(LauncherSettings)`.
 
-- [ ] **Step 1: Failing tests:** `Choose_NeverRepeatsPreviousPerSurface`,
+- [x] **Step 1: Failing tests:** `Choose_NeverRepeatsPreviousPerSurface`,
   `Choose_ReachesAllNineCombinations`, `Apply_WritesEveryCatalogTarget`,
   `Apply_RejectsTamperedVariant`, `Apply_RejectsTargetOutsideAllowedFolders`,
   `Settings_RoundTrip`, `Settings_CorruptFile_IsKeptAsBackupAndDefaultsReturned`.
-- [ ] **Step 2:** Run; fail. **Step 3:** Implement. **Step 4:** Pass. Commit.
+- [x] **Step 2:** Run; fail. **Step 3:** Implement. **Step 4:** Pass. Commit.
 
 ### Task 12: Process, updates, config and headless mode
 
