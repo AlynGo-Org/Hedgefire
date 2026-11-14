@@ -501,16 +501,16 @@ the repository.
 
 ### Task 18: Repositories, first push and 1.0.0 (CP4)
 
-- [ ] **Step 1:** `gh auth status` shows the owner's account active; create
+- [x] **Step 1:** `gh auth status` shows the owner's account active; create
   `AlynGo-Org/Hedgefire` (private) and `AlynGo-Org/Hedgefire-Releases` (public, README per design
   section 12, committed as AlynGame).
-- [ ] **Step 2:** Write `release-notes/1.0.0.md` (features of design section 9).
-- [ ] **Step 3: CP4:** ask the owner to approve the push of `main` and the upload of 1.0.0.
-- [ ] **Step 4:** `git push -u origin main`; `python scripts/release.py 1.0.0 --notes
+- [x] **Step 2:** Write `release-notes/1.0.0.md` (features of design section 9).
+- [x] **Step 3: CP4:** ask the owner to approve the push of `main` and the upload of 1.0.0.
+- [x] **Step 4:** `git push -u origin main`; `python scripts/release.py 1.0.0 --notes
   release-notes/1.0.0.md --publish`; tag `v1.0.0` and push the tag.
-- [ ] **Step 5:** Verify: the feed and `Setup.exe` download over HTTPS from the public URL;
+- [x] **Step 5:** Verify: the feed and `Setup.exe` download over HTTPS from the public URL;
   identity check over the downloaded assets → clean.
-- [ ] **Step 6:** Update `README.md`, `docs/release.md` and the memory notes; final report.
+- [x] **Step 6:** Update `README.md`, `docs/release.md` and the memory notes; final report.
 
 ## Rulings
 
@@ -654,3 +654,11 @@ the repository.
   (Task 18, step 5). The headless update uses `WaitExitThenApplyUpdates` silently and without a
   restart, so no test opens a window. Three test releases replace the plan's two, because the
   fallback from two versions behind needs a third.
+- Task 18: the releases repository's README was pushed before the upload, because an empty
+  repository cannot hold a release tag; its source is `docs/releases-repo/README.md`. The 1.0.0
+  dry run first went into `releases/dryrun-1.0.0`, so the real feed folder stayed empty for the
+  publish run. That dry run found a real defect: relative `--notes` and `--feed-dir` paths did
+  not reach `vpk`. It was fixed with a test (`07ff62f`), which is also the commit tagged
+  `v1.0.0`. CP4 (2026-11-14): the owner approved the source push, the README push and the
+  upload. Release 1.0.0 was published at 20:04 UTC. The step-5 checks, and a silent install
+  with a `--headless check` against the live feed, are recorded in `docs/release.md`.

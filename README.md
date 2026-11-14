@@ -1,9 +1,10 @@
 # Hedgefire modding workspace
 
 **Hedgefire** is a Company of Heroes: Tales of Valor mod by AlynGame
-(© 2026 AlynGo Ltd. · alyngo.com), shared with friends through its own launcher. Identity,
-launcher and releases: `docs/hedgefire-design.md`; making a release: `docs/release.md`; the build
-plan: `docs/plans/`.
+(© 2026 AlynGo Ltd. · alyngo.com), shared with friends through its own launcher. Players install it
+from https://github.com/AlynGo-Org/Hedgefire-Releases (public; 1.0.0 published 2026-11-14); this
+kit is the private repository `AlynGo-Org/Hedgefire`. Identity, launcher and releases:
+`docs/hedgefire-design.md`; making a release: `docs/release.md`; the build plan: `docs/plans/`.
 
 The project targets the installed **Company of Heroes: Tales of Valor 2.602**.
 The base is the original game, not Blitzkrieg or Improved / Back to Basics.

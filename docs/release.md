@@ -50,6 +50,12 @@ and 11. That repository holds only releases and its README, whose source is
 7. Check the published release from the public URL: the feed (`releases.win.json`) and
    `Setup.exe` download over HTTPS, and the identity check over the downloaded files is clean.
 
+## Releases
+
+| Version | Published (UTC) | Source tag | Checks after upload |
+| --- | --- | --- | --- |
+| 1.0.0 | 2026-11-14 20:04 | `v1.0.0` (`07ff62f`) | The feed, `Setup.exe` and the full package were downloaded from `releases/latest/download/` (HTTP 200) and matched the packed files byte for byte; the identity check over them was clean; the public `Setup.exe` was installed silently, `--headless check` against the live feed reported 1.0.0 with no update offered, and it uninstalled cleanly. |
+
 ## Testing the pipeline
 
 `python -m unittest test-release` (from `scripts`) checks the script with every command faked.
