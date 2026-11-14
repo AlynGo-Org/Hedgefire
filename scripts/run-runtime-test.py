@@ -1,0 +1,426 @@
+"""Run one in-game runtime test of Hedgefire without user input.
+
+Starts Company of Heroes in a window with a scripted front end (WorldBuilder's launcher format,
+-init) that opens a skirmish directly. For the run only, the SCAR harness and the test case go
+into the mod's profile data folder, and a small localexec.lua bootstrap in the game folder loads
+them at mission start. The case sets up the scene, checks the result in the simulation, prints
+Hedgefire-TEST lines (SCAR print goes to the session's scarlog) and quits the game. This script
+then reads the session logs and reports.
+
+    python scripts/run-runtime-test.py smoke
+    python scripts/run-runtime-test.py garrison_repair
+    python scripts/run-runtime-test.py --boots 20     start-up check: boot 20 times, count crashes
+    python scripts/run-runtime-test.py --play garrison_repair_us   a prepared skirmish for a person to play
+    python scripts/run-runtime-test.py --frontend-screens 4,12,30 [--movies]   screenshots of the real front end
+
+Documentation: docs/runtime-testing.md. Artifacts: reports/runtime/<run id>/ (not tracked).
+"""
+from __future__ import annotations
+
+import argparse
+import ctypes
+import json
+import re
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+from branding import GAME, KIT, game_running
+from window_capture import capture
+
+RUNTIME = KIT / 'tests' / 'runtime'
+CASES = RUNTIME / 'cases'
+# Prepared scenes for a person to test by hand: same front end and bootstrap, the player's own
+# display and sound settings, and nothing quits on its own.
+SCENES = RUNTIME / 'play'
+PLAY_ARGS = ['-mod', 'Hedgefire', '-dev', '-nomovies']
+RUNS = KIT / 'reports' / 'runtime'
+BOOTSTRAP = GAME / 'localexec.lua'
+BOOTSTRAP_HEADER = '-- Hedgefire runtime test bootstrap.'
+# The scripted front end for one run, also in the game folder: the command line stays short.
+LAUNCHER = GAME / 'hedgefire_launch.lua'
+LAUNCHER_HEADER = '-- Scripted front end for runtime tests'
+# The start-up check's front end quits before any game; a clean start then exits with this code.
+BOOT_LAUNCHER = RUNTIME / 'boot.lua'
+BOOT_EXIT_CODE = 3
+GAME_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-nomovies', '-forceactive', '-nosound']
+# The front-end check runs the game's own front end (no scripted launcher); -nomovies is added
+# unless the check is about the intro movies.
+FRONTEND_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-forceactive', '-nosound']
+RACES = ['allies', 'axis', 'allies_commonwealth', 'axis_panzer_elite']
+CSIDL_PERSONAL = 5
+# A crash in the first seconds (exit code 0xFFFFFFFD) is a defect of the deployed data: the one
+# seen so far came from can_repair on panel-health houses (docs/runtime-testing.md). The start is
+# retried so that the case still reports its checks, the crash reporter it opened is closed, and
+# the run fails.
+STARTUP_CRASH_CODE = 0xFFFFFFFD
+STARTUP_SECONDS = 20
+ATTEMPTS = 3
+
+
+def documents() -> Path:
+    """The user's Documents folder as Windows resolves it (it may be redirected, e.g. to OneDrive)."""
+    buffer = ctypes.create_unicode_buffer(260)
+    if ctypes.windll.shell32.SHGetFolderPathW(None, CSIDL_PERSONAL, None, 0, buffer) != 0:
+        raise RuntimeError('Cannot resolve the Documents folder.')
+    return Path(buffer.value)
+
+
+def profile() -> Path:
+    return documents() / 'My Games' / 'Company of Heroes'
+
+
+def deployment_ok() -> None:
+    """The deployed mod must match the source, or the test would run stale data."""
+    result = subprocess.run([sys.executable, str(KIT / 'scripts' / 'manage.py'), 'check'],
+                            capture_output=True, text=True, check=False)
+    report = json.loads(result.stdout[result.stdout.index('{'):]) if '{' in result.stdout else {}
+    if not report.get('ok'):
+        raise RuntimeError(f'manage.py check failed; deploy first: {report.get("problems") or result.stderr.strip()}')
+
+
+def game_relative(path: Path) -> str:
+    """Path relative to the game folder (the game's working directory), without spaces, because
+    the game's command-line parser splits on spaces."""
+    relative = str(path.resolve().relative_to(GAME.resolve()))
+    if ' ' in relative:
+        raise RuntimeError(f'Runtime test paths must not contain spaces: {relative}')
+    return relative
+
+
+def render(template: Path, target: Path, fields: dict[str, str]) -> None:
+    text = template.read_text(encoding='utf-8')
+    for key, value in fields.items():
+        text = text.replace(f'%{key}%', value)
+    unfilled = sorted(set(re.findall(r'%([A-Z_]+)%', text)))
+    if unfilled:
+        raise RuntimeError(f'{template.name}: unfilled fields {unfilled}')
+    target.write_text(text, encoding='utf-8')
+
+
+class TestFiles:
+    """The bootstrap in the game folder and the SCAR files in the mod's profile data folder,
+    present for one run only. Nothing is overwritten that this tool did not write."""
+
+    def __init__(self, case_file: Path, launcher_fields: dict[str, str]):
+        self.case_file = case_file
+        self.launcher_fields = launcher_fields
+        self.scar = profile() / 'Hedgefire' / 'Data' / 'scar' / 'hedgefire_runtime'
+        self.created: list[Path] = []
+
+    def __enter__(self) -> 'TestFiles':
+        for path, header in ((BOOTSTRAP, BOOTSTRAP_HEADER), (LAUNCHER, LAUNCHER_HEADER)):
+            if path.exists() and not path.read_text(encoding='utf-8', errors='replace').startswith(header):
+                raise RuntimeError(f'{path.name} in the game folder belongs to someone else; move it away first.')
+        try:
+            shutil.rmtree(self.scar, ignore_errors=True)  # a folder of this tool's own, left by a crashed run
+            for folder in reversed([self.scar, *self.scar.parents]):
+                if not folder.exists():
+                    folder.mkdir()
+                    self.created.append(folder)
+            shutil.copy2(RUNTIME / 'harness.scar', self.scar / 'harness.scar')
+            shutil.copy2(self.case_file, self.scar / 'case.scar')
+            render(RUNTIME / 'localexec.lua', BOOTSTRAP, {})
+            render(RUNTIME / 'launcher.lua', LAUNCHER, self.launcher_fields)
+        except BaseException:
+            self.__exit__()  # a half-written set must not reach the player's next game
+            raise
+        return self
+
+    def __exit__(self, *_exc) -> None:
+        BOOTSTRAP.unlink(missing_ok=True)
+        LAUNCHER.unlink(missing_ok=True)
+        shutil.rmtree(self.scar, ignore_errors=True)
+        for folder in reversed(self.created):
+            if folder.exists() and not any(folder.iterdir()):
+                folder.rmdir()
+
+
+class BootFiles:
+    """The start-up check's front end in the game folder, present for one check only."""
+
+    def __enter__(self) -> 'BootFiles':
+        if LAUNCHER.exists() and not LAUNCHER.read_text(encoding='utf-8', errors='replace').startswith(LAUNCHER_HEADER):
+            raise RuntimeError(f'{LAUNCHER.name} in the game folder belongs to someone else; move it away first.')
+        shutil.copy2(BOOT_LAUNCHER, LAUNCHER)
+        return self
+
+    def __exit__(self, *_exc) -> None:
+        LAUNCHER.unlink(missing_ok=True)
+
+
+def close_crash_reporters(since: datetime) -> int:
+    """Close the BugSplat crash reporters that crashes of this run opened, and no others."""
+    stamp = since.astimezone().strftime('%Y-%m-%d %H:%M:%S')
+    script = (f"$since = Get-Date '{stamp}'; $p = Get-Process -Name BsSndRpt -ErrorAction SilentlyContinue | "
+              "Where-Object { $_.StartTime -ge $since }; $p | Stop-Process -Force; ($p | Measure-Object).Count")
+    result = subprocess.run(['powershell.exe', '-NoProfile', '-Command', script], capture_output=True, text=True, check=False)
+    return int(result.stdout.strip() or 0)
+
+
+def parse(run_id: str, logs: list[Path]) -> list[tuple[str, str, str]]:
+    """(log, kind, text) for every Hedgefire-TEST line of this run in the collected logs."""
+    pattern = re.compile(r'Hedgefire-TEST\|' + re.escape(run_id) + r'\|([^|\r\n]+)\|?([^\r\n]*)')
+    lines = []
+    for log in logs:
+        for match in pattern.finditer(log.read_text(encoding='utf-8', errors='replace')):
+            lines.append((log.name, match.group(1), match.group(2)))
+    return lines
+
+
+class CaptureWatcher:
+    """Takes the screenshots a case asks for: follows the session's scarlog while the game runs
+    and captures the game window for every Hedgefire-TEST|<token>|capture|<name> line."""
+
+    def __init__(self, token: str, run_dir: Path):
+        self.pattern = re.compile(r'Hedgefire-TEST\|' + re.escape(token) + r'\|capture\|([^\r\n|]+)')
+        self.run_dir = run_dir
+        self.offset = 0
+        self.log: Path | None = None
+        self.screens: list[dict] = []
+
+    def start(self, started: datetime) -> None:
+        self.started, self.log, self.offset = started, None, 0
+
+    def poll(self, pid: int) -> None:
+        if self.log is None:
+            logs = [path for path in (profile() / 'LogFiles').glob('scarlog.*.txt')
+                    if datetime.fromtimestamp(path.stat().st_mtime, timezone.utc) >= self.started]
+            if not logs:
+                return
+            self.log = max(logs, key=lambda path: path.stat().st_mtime)
+        with self.log.open('rb') as stream:
+            stream.seek(self.offset)
+            text = stream.read().decode('utf-8', errors='replace')
+        complete = text.rfind('\n') + 1  # a line still being written is read next time
+        self.offset += len(text[:complete].encode('utf-8', errors='replace'))
+        for name in self.pattern.findall(text[:complete]):
+            file = self.run_dir / 'screens' / f'{len(self.screens) + 1:02d}-{re.sub(r"[^A-Za-z0-9_-]+", "-", name)}.png'
+            try:
+                self.screens.append({'name': name, 'file': file.relative_to(self.run_dir).as_posix(), 'method': capture(pid, file)})
+            except (OSError, RuntimeError) as error:
+                self.screens.append({'name': name, 'error': str(error)})
+
+
+def launch(command: list[str], timeout: int, watcher: CaptureWatcher | None = None) -> tuple[str, int, list[dict]]:
+    """Start the game, retrying starts that crash in the first seconds. Returns the status
+    (exited or timeout), the exit code and the attempts. The watcher takes requested screenshots."""
+    attempts = []
+    for _ in range(ATTEMPTS):
+        started = datetime.now(timezone.utc)
+        process = subprocess.Popen(command, cwd=GAME)
+        if watcher:
+            watcher.start(started)
+        deadline = time.monotonic() + timeout
+        status = 'exited'
+        while process.poll() is None:
+            if time.monotonic() > deadline:
+                process.kill()
+                process.wait(timeout=60)
+                status = 'timeout'
+                break
+            if watcher:
+                watcher.poll(process.pid)
+            time.sleep(0.5)
+        seconds = (datetime.now(timezone.utc) - started).total_seconds()
+        crashed = status == 'exited' and process.returncode == STARTUP_CRASH_CODE and seconds < STARTUP_SECONDS
+        attempts.append({'seconds': round(seconds, 1), 'exit_code': process.returncode,
+                         'startup_crash': crashed, 'crash_reporters_closed': close_crash_reporters(started) if crashed else 0})
+        if not crashed:
+            return status, process.returncode, attempts
+        time.sleep(2)
+    return 'startup_crash', STARTUP_CRASH_CODE, attempts
+
+
+def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True) -> dict:
+    case_file = CASES / f'{case}.scar'
+    if not case_file.is_file():
+        raise RuntimeError(f'No such case: {case_file.relative_to(KIT)}')
+    if game_running():
+        raise RuntimeError('Company of Heroes is running. Runtime tests never start a second copy; close it first.')
+    if check_deployment:
+        deployment_ok()
+
+    now = datetime.now(timezone.utc)
+    run_id = now.strftime('%Y%m%dT%H%M%SZ') + '-' + case
+    # A short token on the command line: the run id and its log lines use it in game.
+    token = 'T' + now.strftime('%H%M%S')
+    run_dir = RUNS / run_id
+    (run_dir / 'logs').mkdir(parents=True)
+    fields = {'MAP': map_name.lower(), 'RACE': race, 'ENEMY_RACE': enemy_race, 'RUN_ID': token}
+    command = [str(GAME / 'RelicCOH.exe'), *GAME_ARGS, '-init', game_relative(LAUNCHER), '-hedgefire_test', token]
+
+    started = datetime.now(timezone.utc)
+    watcher = CaptureWatcher(token, run_dir)
+    with TestFiles(case_file, fields):
+        shutil.copy2(LAUNCHER, run_dir / 'launcher.lua')  # kept for troubleshooting
+        status, exit_code, attempts = launch(command, timeout, watcher)
+    seconds = round((datetime.now(timezone.utc) - started).total_seconds(), 1)
+
+    collected = []
+    for path in sorted((profile() / 'LogFiles').glob('*.txt')):
+        if datetime.fromtimestamp(path.stat().st_mtime, timezone.utc) >= started:
+            target = run_dir / 'logs' / path.name
+            shutil.copy2(path, target)
+            collected.append(target)
+    lines = parse(token, collected)
+    kinds = [kind for _, kind, _ in lines]
+    failures = [text for _, kind, text in lines if kind == 'fail']
+    startup_crashes = sum(1 for attempt in attempts if attempt['startup_crash'])
+    passed = status == 'exited' and 'done' in kinds and not failures and not startup_crashes
+    result = {
+        'run_id': run_id, 'token': token, 'case': case, 'map': map_name, 'race': race, 'enemy_race': enemy_race,
+        'deployment_checked': check_deployment, 'status': status, 'exit_code': exit_code, 'seconds': seconds,
+        'attempts': attempts, 'startup_crashes': startup_crashes, 'passed': passed, 'screens': watcher.screens,
+        'checks': sum(1 for kind in kinds if kind in ('pass', 'fail')), 'failures': failures,
+        'command': ['RelicCOH.exe', *command[1:]],
+        'logs': [path.name for path in collected],
+        'lines': [f'{kind}|{text}' for _, kind, text in lines],
+    }
+    (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    return result
+
+
+def boot_check(count: int, timeout: int, check_deployment: bool = True) -> dict:
+    """Start the game `count` times with a front end that quits at once, and count start-up crashes.
+    Unlike a case run, a crashed start is not retried: the crash rate is the result."""
+    if game_running():
+        raise RuntimeError('Company of Heroes is running. Runtime tests never start a second copy; close it first.')
+    if check_deployment:
+        deployment_ok()
+    run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-boots'
+    run_dir = RUNS / run_id
+    run_dir.mkdir(parents=True)
+    command = [str(GAME / 'RelicCOH.exe'), *GAME_ARGS, '-init', game_relative(LAUNCHER)]
+    starts = []
+    with BootFiles():
+        for _ in range(count):
+            if game_running():
+                raise RuntimeError('Company of Heroes was started by someone else; the check stopped.')
+            started = datetime.now(timezone.utc)
+            process = subprocess.Popen(command, cwd=GAME)
+            try:
+                exit_code = process.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=60)
+                exit_code = None
+            crashed = exit_code == STARTUP_CRASH_CODE
+            starts.append({'seconds': round((datetime.now(timezone.utc) - started).total_seconds(), 1), 'exit_code': exit_code,
+                           'startup_crash': crashed, 'crash_reporters_closed': close_crash_reporters(started) if crashed else 0})
+            time.sleep(2)
+    crashes = sum(1 for start in starts if start['startup_crash'])
+    clean = sum(1 for start in starts if start['exit_code'] == BOOT_EXIT_CODE)
+    result = {'run_id': run_id, 'boots': count, 'clean': clean, 'startup_crashes': crashes,
+              'other': count - clean - crashes, 'deployment_checked': check_deployment,
+              'passed': clean == count, 'command': ['RelicCOH.exe', *command[1:]], 'starts': starts}
+    (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    return result
+
+
+def frontend(seconds: list[float], movies: bool, check_deployment: bool = True) -> dict:
+    """Start the game's real front end, capture its window at the given seconds after the start, then
+    close the game this check started. With movies the intro movies play (no -nomovies)."""
+    if game_running():
+        raise RuntimeError('Company of Heroes is running. Runtime tests never start a second copy; close it first.')
+    if check_deployment:
+        deployment_ok()
+    run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-frontend'
+    run_dir = RUNS / run_id
+    (run_dir / 'screens').mkdir(parents=True)
+    command = [str(GAME / 'RelicCOH.exe'), *FRONTEND_ARGS, *([] if movies else ['-nomovies'])]
+    started = time.monotonic()
+    process = subprocess.Popen(command, cwd=GAME)
+    screens = []
+    try:
+        for second in sorted(seconds):
+            while time.monotonic() - started < second and process.poll() is None:
+                time.sleep(0.2)
+            if process.poll() is not None:
+                break
+            file = run_dir / 'screens' / f'{second:05.1f}s.png'
+            try:
+                screens.append({'second': second, 'file': file.relative_to(run_dir).as_posix(), 'method': capture(process.pid, file)})
+            except (OSError, RuntimeError) as error:
+                screens.append({'second': second, 'error': str(error)})
+    finally:
+        exit_code = process.poll()  # None: still running when the check ended, as it should be
+        if exit_code is None:
+            process.kill()
+            process.wait(timeout=60)
+    passed = exit_code is None and len(screens) == len(seconds) and all('file' in screen for screen in screens)
+    result = {'run_id': run_id, 'movies': movies, 'deployment_checked': check_deployment, 'passed': passed,
+              'exit_code_before_close': exit_code, 'screens': screens, 'command': ['RelicCOH.exe', *command[1:]]}
+    (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    return result
+
+
+def seconds_list(text: str) -> list[float]:
+    values = [float(part) for part in text.split(',') if part.strip()]
+    if not values or any(value <= 0 for value in values):
+        raise argparse.ArgumentTypeError('give positive seconds, for example 4,12,30')
+    return values
+
+
+def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment: bool = True) -> dict:
+    """Open a prepared skirmish for a person to play, and clean up after they close the game."""
+    scene_file = SCENES / f'{scene}.scar'
+    if not scene_file.is_file():
+        raise RuntimeError(f'No such scene: {scene_file.relative_to(KIT)}')
+    if game_running():
+        raise RuntimeError('Company of Heroes is running; close it first.')
+    if check_deployment:
+        deployment_ok()
+    token = 'P' + datetime.now(timezone.utc).strftime('%H%M%S')
+    fields = {'MAP': map_name.lower(), 'RACE': race, 'ENEMY_RACE': enemy_race, 'RUN_ID': token}
+    command = [str(GAME / 'RelicCOH.exe'), *PLAY_ARGS, '-init', game_relative(LAUNCHER), '-hedgefire_test', token]
+    started = datetime.now(timezone.utc)
+    with TestFiles(scene_file, fields):
+        exit_code = subprocess.Popen(command, cwd=GAME).wait()
+    minutes = round((datetime.now(timezone.utc) - started).total_seconds() / 60, 1)
+    return {'scene': scene, 'map': map_name, 'race': race, 'exit_code': exit_code, 'minutes': minutes,
+            'passed': True, 'note': 'played by hand; the temporary files are removed'}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('case', nargs='?', help='file name in tests/runtime/cases without .scar')
+    parser.add_argument('--boots', type=int, metavar='N', help='start-up check instead of a case: start the game N times and count crashes')
+    parser.add_argument('--play', metavar='SCENE', help='instead of a case: open the scene tests/runtime/play/SCENE.scar for a person to play')
+    parser.add_argument('--frontend-screens', type=seconds_list, metavar='SECONDS',
+                        help='instead of a case: start the real front end and capture it at these seconds (comma-separated)')
+    parser.add_argument('--movies', action='store_true', help='with --frontend-screens: let the intro movies play')
+    parser.add_argument('--map', default='2p_argentan_crossroads', help='multiplayer scenario name (default: %(default)s)')
+    parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')
+    parser.add_argument('--enemy-race', choices=RACES, default='axis', help='race of the AI opponent (default: %(default)s)')
+    parser.add_argument('--timeout', type=int, default=300, help='wall-clock seconds before the game is closed (default: %(default)s)')
+    parser.add_argument('--no-deployment-check', action='store_true',
+                        help='only for bisection experiments that change the deployed mod on purpose; never for a verdict')
+    args = parser.parse_args()
+    if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens)) != 1:
+        parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS')
+    if args.boots is not None and args.boots < 1:
+        parser.error('--boots needs at least one start')
+    if args.movies and args.frontend_screens is None:
+        parser.error('--movies only goes with --frontend-screens')
+    try:
+        if args.frontend_screens is not None:
+            result = frontend(args.frontend_screens, args.movies, not args.no_deployment_check)
+        elif args.play is not None:
+            result = play(args.play, args.map, args.race, args.enemy_race, not args.no_deployment_check)
+        elif args.boots is not None:
+            result = boot_check(args.boots, args.timeout, not args.no_deployment_check)
+        else:
+            result = run(args.case, args.map, args.race, args.enemy_race, args.timeout, not args.no_deployment_check)
+    except (OSError, RuntimeError, ValueError) as error:
+        print(f'Runtime test not run: {error}', file=sys.stderr)
+        return 2
+    print(json.dumps(result, indent=2))
+    return 0 if result['passed'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

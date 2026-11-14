@@ -1,0 +1,124 @@
+-- Garrison repair (docs/garrison-repair.md), one check per link of the chain, for a player HQ and
+-- a player bunker: an engineer squad inside a damaged structure marks it only with the Structure
+-- Repair Kit; the structure's Repair toggle orders the squad to repair, at the vanilla rate, and
+-- switching it off or on stops or restarts the repair; at full health the toggle switches itself
+-- off (the SCAR rule), also when switched on at full health; leaving ends the repair, unmarks the
+-- structure and drops the order. Converted houses: garrison_repair_house.
+-- Run: python scripts/run-runtime-test.py garrison_repair   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+-- US Engineers' vanilla Repair heals 5 hit points per second per squad (probe_repair_rates).
+local VANILLA_RATE = 5
+
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local ORDER = BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair.lua")
+local me = Game_GetLocalPlayer()
+
+-- The steps for one structure of the tester, created at an offset from the tester's start.
+local function scenario(label, ebp, owner, dx, dz)
+	local eg = EGroup_Create("tz_" .. label)
+	local sg = SGroup_Create("tz_" .. label .. "_engineers")
+	local mark = {}
+	local function structure() return EGroup_GetSpawnedEntityAt(eg, 1) end
+	local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+	local function health() return Entity_GetHealth(structure()) end
+	local function remember(key) mark[key] = health() end
+	local function gained(key) return health() - mark[key] end
+	local function name(text) return label .. ": " .. text end
+	local function ordered() return Squad_GetNumSlotItem(squad(), ORDER) > 0 end
+	return {
+		{name = name("setup"), run = function()
+			Util_CreateEntities(owner, eg, BP_GetEntityBlueprint(ebp), TZ_NearStart(dx, dz), 1)
+			Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(dx - 10, dz))
+			Entity_SetHealth(structure(), 0.4)
+			TZ_Log("info", name("health " .. health() .. " of " .. Entity_GetHealthMax(structure())))
+		end},
+		{name = name("enter"), run = function() Cmd_Garrison(sg, eg, false, false, true) end},
+		{name = name("squad inside"), poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 10, required = true},
+		{name = name("no kit yet"), wait = 3, run = function()
+			TZ_Check(name("no mark without the kit"), not Entity_HasUpgrade(structure(), CREW), "crew mark absent")
+		end},
+		{name = name("buy the kit"), run = function() Cmd_InstantUpgrade(sg, KIT) end},
+		{name = name("kit owned"), poll = function() return Squad_HasUpgrade(squad(), KIT) end, timeout = 10, required = true},
+		{name = name("marked by the crew"), poll = function() return Entity_HasUpgrade(structure(), CREW) end, timeout = 10},
+		{name = name("where the engineers are"), run = function()
+			local centre = Entity_GetPosition(structure())
+			local text = "radius " .. Entity_GetRadius(structure()) .. ", engineers at"
+			for i = 0, Squad_Count(squad()) - 1 do
+				text = text .. " " .. World_DistancePointToPoint(centre, Entity_GetPosition(Squad_EntityAt(squad(), i)))
+			end
+			TZ_Log("info", name(text .. " m from the centre, squad at " .. World_DistancePointToPoint(centre, Squad_GetPosition(squad())) .. " m"))
+		end},
+		{name = name("measure while off"), run = function() remember("off") end},
+		{name = name("no repair before the toggle"), wait = 5, run = function()
+			TZ_Check(name("no repair before the toggle"), math.abs(gained("off")) < 0.5, "gained " .. gained("off"))
+		end},
+		{name = name("switch on"), run = function() Cmd_Ability(eg, TOGGLE) end},
+		{name = name("squad ordered to repair"), poll = ordered, timeout = 5, required = true},
+		{name = name("measure while on"), run = function() remember("on"); mark.on_time = World_GetGameTime() end},
+		{name = name("repair while on"), wait = 10, run = function()
+			local rate = gained("on") / (World_GetGameTime() - mark.on_time)
+			TZ_Check(name("repair while on"), gained("on") > 1, "gained " .. gained("on") .. " in 10 s")
+			TZ_Check(name("repair at the vanilla rate"), math.abs(rate - VANILLA_RATE) <= 0.15 * VANILLA_RATE, rate .. " hp/s, vanilla " .. VANILLA_RATE)
+		end},
+		{name = name("switch off"), run = function() Cmd_Ability(eg, TOGGLE) end},
+		{name = name("order withdrawn"), poll = function() return not ordered() end, timeout = 5},
+		{name = name("measure after off"), wait = 1, run = function() remember("stopped") end},
+		{name = name("repair stops"), wait = 5, run = function()
+			TZ_Check(name("repair stops when switched off"), math.abs(gained("stopped")) < 0.5, "gained " .. gained("stopped"))
+		end},
+		{name = name("switch on again"), run = function() Cmd_Ability(eg, TOGGLE) end},
+		{name = name("squad ordered again"), poll = ordered, timeout = 5},
+		{name = name("measure again"), run = function() remember("again") end},
+		{name = name("repair restarts"), wait = 5, run = function()
+			TZ_Check(name("repair restarts"), gained("again") > 1, "gained " .. gained("again") .. " in 5 s")
+		end},
+		-- Full health ends the repair: the SCAR rule switches the toggle off, as vanilla Repair ends.
+		{name = name("nearly full"), run = function() Entity_SetHealth(structure(), 0.99); mark.near_time = World_GetGameTime() end},
+		{name = name("switched off at full health"), poll = function() return not ordered() end, timeout = 15},
+		{name = name("full"), run = function()
+			TZ_Log("info", name("toggle off " .. (World_GetGameTime() - mark.near_time) .. " s after 99 %"))
+			TZ_Check(name("fully repaired when the toggle went off"), Entity_GetHealthPercentage(structure()) >= 1, "health " .. health() .. " of " .. Entity_GetHealthMax(structure()))
+		end},
+		{name = name("switch on at full health"), wait = 1, run = function() Cmd_Ability(eg, TOGGLE) end},
+		{name = name("nothing to repair"), wait = 3, run = function()
+			TZ_Check(name("switched on at full health, the toggle goes off again"), not ordered(), "ordered: " .. tostring(ordered()))
+		end},
+		-- Damaged and switched on again, for the leaving checks.
+		{name = name("damaged again"), run = function() Entity_SetHealth(structure(), 0.4) end},
+		{name = name("switch on before leaving"), wait = 1, run = function() Cmd_Ability(eg, TOGGLE) end},
+		{name = name("ordered before leaving"), poll = ordered, timeout = 5, required = true},
+		{name = name("leave"), wait = 2, run = function() Cmd_UngarrisonSquad(sg) end},
+		{name = name("squad outside"), poll = function() return not Squad_IsInHoldEntity(squad()) end, timeout = 10, required = true},
+		{name = name("order dropped on leaving"), poll = function() return not ordered() end, timeout = 5},
+		{name = name("measure after leaving"), wait = 1, run = function() remember("left") end},
+		{name = name("no repair after leaving"), wait = 5, run = function()
+			TZ_Check(name("no repair after leaving"), math.abs(gained("left")) < 0.5, "gained " .. gained("left"))
+		end},
+		{name = name("crew mark removed on leaving"), poll = function() return not Entity_HasUpgrade(structure(), CREW) end, timeout = 5},
+		-- Diagnosis when the mark stays: does it go once the engineers are far away?
+		{name = name("move away"), run = function() Cmd_Move(sg, TZ_NearStart(dx - 50, dz)) end},
+		{name = name("crew mark removed far away"), poll = function() return not Entity_HasUpgrade(structure(), CREW) end, timeout = 20},
+		{name = name("order dropped far away"), poll = function() return not ordered() end, timeout = 20},
+	}
+end
+
+-- The SCAR rule (imported by the mod's scarutil.scar) is loaded, and no error stopped it.
+local function ruleRuns() return Hedgefire_GarrisonRepair ~= nil and Rule_Exists(Hedgefire_GarrisonRepair_Tick) end
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+	FOW_RevealAll()
+	TZ_Check("SCAR rule loaded", ruleRuns(), "rule " .. tostring(ruleRuns()))
+end}}
+TZ_Append(steps, scenario("hq", "ebps/races/allies/buildings/hq.lua", me, 40, 0))
+TZ_Append(steps, scenario("bunker", "ebps/races/axis/buildings/axis_bunker.lua", me, 30, 35))
+table.insert(steps, {name = "rule still runs", run = function() TZ_Check("SCAR rule still runs", ruleRuns(), "rule " .. tostring(ruleRuns())) end})
+TZ_Run(steps)

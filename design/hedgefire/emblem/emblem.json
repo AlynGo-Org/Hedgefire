@@ -1,0 +1,12 @@
+{
+  "prompt": "This is an RGBA image with transparency. The image is a square emblem design: a circular badge seen straight on, centred in the frame, with no background, no table and no shadow. The badge has a thick outer ring of dark gunmetal steel with a finely brushed, slightly worn surface, a narrow bevel catching a cool grey highlight along its upper-left edge, and four small domed rivets at the top, bottom, left and right. Inside the ring, a deep charcoal field holds a low silhouette of a dense hedgerow formed by three rounded tree crowns side by side across the middle, in dark olive green with subtle leaf texture, standing on a flat band of dark olive ground that fills the lower part of the circle. Behind the trees, a stylised fire of three tall flame tongues rises into the upper half of the field, glowing from a pale yellow core through amber to deep orange, the tips curling slightly to the right, and a few small ember dots float above them. A thin bright orange rim of firelight traces the top edges of the three tree crowns. The shapes are bold and clean so the emblem stays readable at small sizes, and there is no text, no letters and no numbers anywhere. The image has alpha channel and the background is transparent.",
+  "negative_prompt": null,
+  "model": "qwen-image-2.1",
+  "seed": 1677791377,
+  "aspect_ratio": "1:1",
+  "quality": "high",
+  "width": 2048,
+  "height": 2048,
+  "transparent": true,
+  "created": "2026-11-14"
+}

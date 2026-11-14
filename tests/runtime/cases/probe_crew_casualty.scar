@@ -1,0 +1,60 @@
+-- Engine probe: what happens to garrison repair when one engineer of the repairing squad dies
+-- inside? Each engineer runs its own crew mark ability (all_entities), whose end actions unmark
+-- the structure and drop the repair order, so one death might stop the repair for the rest.
+-- Results are info lines; a check fails only if the scene cannot be set up.
+-- Run: python scripts/run-runtime-test.py probe_crew_casualty   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local ORDER = BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair.lua")
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_house")
+local sg = SGroup_Create("tz_engineers")
+local mark = {}
+
+local function house() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function health() return Entity_GetHealth(house()) end
+local function ordered() return Squad_GetNumSlotItem(squad(), ORDER) > 0 end
+local function state(label)
+	TZ_Log("info", label .. ": men=" .. Squad_Count(squad()) .. " inside=" .. tostring(Squad_IsInHoldEntity(squad()))
+		.. " marked=" .. tostring(Entity_HasUpgrade(house(), CREW)) .. " ordered=" .. tostring(ordered()))
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		Util_CreateEntities(nil, eg, HOUSE, TZ_NearStart(30, 0), 1)
+		Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(20, 0))
+		Entity_SetHealth(house(), 0.4)
+	end},
+	{name = "enter", run = function() Cmd_Garrison(sg, eg, false, false, true) end},
+	{name = "squad inside", poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 10, required = true},
+	{name = "buy the kit", run = function() Cmd_InstantUpgrade(sg, KIT) end},
+	{name = "marked", poll = function() return Entity_HasUpgrade(house(), CREW) end, timeout = 10, required = true},
+	{name = "switch on", run = function() Cmd_Ability(eg, TOGGLE) end},
+	{name = "ordered", poll = ordered, timeout = 5, required = true},
+	{name = "measure before", run = function() mark.before = health(); mark.before_time = World_GetGameTime(); state("before the death") end},
+	{name = "rate before", wait = 5, run = function()
+		TZ_Log("info", "rate before the death: " .. (health() - mark.before) / (World_GetGameTime() - mark.before_time) .. " hp/s")
+	end},
+	{name = "one engineer dies", run = function() Entity_Kill(Squad_EntityAt(squad(), 0)) end},
+	{name = "after the death", wait = 3, run = function()
+		state("3 s after the death")
+		mark.after = health()
+		mark.after_time = World_GetGameTime()
+	end},
+	{name = "rate after", wait = 5, run = function()
+		TZ_Log("info", "rate after the death: " .. (health() - mark.after) / (World_GetGameTime() - mark.after_time) .. " hp/s")
+		state("8 s after the death")
+		TZ_Check("scene measured", true, "see the info lines")
+	end},
+})

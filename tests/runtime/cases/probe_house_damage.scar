@@ -1,0 +1,55 @@
+-- Engine probe: does a house take damage? A Sherman of the tester attacks a house owned by the
+-- opponent (so that a plain attack order applies); the house's health and undestroyed panels are
+-- logged every 5 s. Run once with the mod as deployed and once with stock houses to compare
+-- (user report, 2026-11-10: houses take no damage at all).
+-- Run: python scripts/run-runtime-test.py probe_house_damage   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local SHERMAN = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua")
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_house")
+local sg = SGroup_Create("tz_tank")
+local state = {}
+
+local function house() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function alive() return EGroup_Count(eg) > 0 and Entity_IsAlive(house()) end
+local function report(label)
+	if not alive() then
+		TZ_Log("info", label .. ": house destroyed")
+		return
+	end
+	TZ_Log("info", label .. ": health " .. Entity_GetHealth(house()) .. " of " .. Entity_GetHealthMax(house())
+		.. ", panels " .. Entity_GetUndestroyedPanelCount(house()) .. " of " .. Entity_GetTotalPanelCount(house()))
+end
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateEntities(opponent(), eg, HOUSE, TZ_NearStart(45, 0), 1)
+		Util_CreateSquads(me, sg, SHERMAN, TZ_NearStart(15, 0))
+		state.start = Entity_GetHealth(house())
+		report("start")
+	end},
+	{name = "attack", wait = 2, run = function() Cmd_Attack(sg, eg) end},
+}
+for second = 5, 40, 5 do
+	table.insert(steps, {name = "after " .. second .. " s", wait = 5, run = function() report(second .. " s of fire") end})
+end
+table.insert(steps, {name = "verdict", run = function()
+	local now = alive() and Entity_GetHealth(house()) or 0
+	TZ_Check("house takes damage", now < state.start - 1, "health " .. state.start .. " -> " .. now)
+end})
+TZ_Run(steps)

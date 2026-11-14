@@ -1,0 +1,55 @@
+-- Engine probe: how reliably does the crew mark ability mark the house its squad occupies?
+-- Compares the natural order (kit bought outside, then the squad enters) with buying the kit
+-- inside, four houses each, all at once. One check per house.
+-- Run: python scripts/run-runtime-test.py probe_crew_mark
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local cases = {}
+
+local function house(case) return EGroup_GetSpawnedEntityAt(case.eg, 1) end
+local function squad(case) return SGroup_GetSpawnedSquadAt(case.sg, 1) end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		for i = 1, 8 do
+			local case = {label = (i <= 4 and "kit outside " or "kit inside ") .. i, kit_first = i <= 4}
+			case.eg = EGroup_Create("tz_house_" .. i)
+			case.sg = SGroup_Create("tz_engineers_" .. i)
+			local dx, dz = 30 + 25 * math.mod(i - 1, 2), -45 + 25 * math.floor((i - 1) / 2)
+			Util_CreateEntities(nil, case.eg, HOUSE, TZ_NearStart(dx, dz), 1)
+			Util_CreateSquads(me, case.sg, ENGINEERS, TZ_NearStart(dx - 10, dz))
+			if case.kit_first then Cmd_InstantUpgrade(case.sg, KIT) end
+			table.insert(cases, case)
+		end
+	end},
+	{name = "enter", wait = 1, run = function()
+		for _, case in ipairs(cases) do Cmd_Garrison(case.sg, case.eg, false, false, true) end
+	end},
+	{name = "kit inside", wait = 3, run = function()
+		for _, case in ipairs(cases) do
+			if not case.kit_first then Cmd_InstantUpgrade(case.sg, KIT) end
+		end
+	end},
+	{name = "marks", wait = 10, run = function()
+		local start = Player_GetStartingPosition(me)
+		TZ_Log("info", "tester start x=" .. start.x .. " z=" .. start.z .. ", map " .. World_GetWidth() .. " x " .. World_GetLength())
+		for _, case in ipairs(cases) do
+			local inside = Squad_IsInHoldEntity(squad(case))
+			local kit = Squad_HasUpgrade(squad(case), KIT)
+			local ok, owner = pcall(Entity_GetPlayerOwner, house(case))
+			local position = Entity_GetPosition(house(case))
+			TZ_Check(case.label .. ": marked", Entity_HasUpgrade(house(case), CREW), "inside=" .. tostring(inside) .. " kit=" .. tostring(kit)
+				.. " owned=" .. tostring(ok and owner == me) .. " at x=" .. position.x .. " z=" .. position.z)
+		end
+	end},
+})

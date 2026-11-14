@@ -1,0 +1,40 @@
+-- Engine probe: does a house run the panel health system, and does a health regeneration modifier
+-- raise its health? Logs the house's panel counts and health before and after damage and
+-- regeneration. Used to compare deployments (loose attribute files, archive) in the start-up crash
+-- investigation (docs/runtime-testing.md, Crashes). Results are info lines.
+-- Run: python scripts/run-runtime-test.py probe_house_panels
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local REGENERATION = "modifiers\\health_regeneration_modifier.lua"
+local eg = EGroup_Create("tz_house")
+local state = {}
+
+local function house() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function report(label)
+	TZ_Log("info", label .. ": health " .. Entity_GetHealth(house()) .. " of " .. Entity_GetHealthMax(house())
+		.. ", panels " .. Entity_GetUndestroyedPanelCount(house()) .. " of " .. Entity_GetTotalPanelCount(house()))
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		Util_CreateEntities(nil, eg, HOUSE, TZ_NearStart(30, 0), 1)
+		report("new house")
+	end},
+	{name = "damage", wait = 1, run = function()
+		Entity_SetHealth(house(), 0.4)
+	end},
+	{name = "damaged", wait = 2, run = function()
+		report("damaged to 40 %")
+		local modifier = Modifier_Create(MAT_Entity, REGENERATION, MUT_Addition, false, 10, "")
+		state.mod = Modifier_ApplyToEntity(modifier, house())
+		Modifier_AddToEntityTable(house(), state.mod)
+		state.start = Entity_GetHealth(house())
+	end},
+	{name = "regenerating", wait = 5, run = function()
+		report("5 s of regeneration +10")
+		TZ_Log("info", "regeneration gained " .. (Entity_GetHealth(house()) - state.start) .. " in 5 s")
+		TZ_Check("scene measured", true, "see the info lines")
+	end},
+})

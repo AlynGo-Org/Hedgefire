@@ -1,0 +1,17 @@
+{
+  "tool": "Built-in image_gen",
+  "use_case": "stylized-concept",
+  "file": "icon-master.png",
+  "prompt": "Use case: stylized-concept. Asset type: a single square raster unit portrait icon for the production menu of the original Company of Heroes: Tales of Valor (2009), ultimately displayed at only 64 by 64 pixels. Create an original ELITE AMERICAN MORTAR SECTION icon that belongs to the original game's unit icon family: tightly cropped hand-painted realistic WWII US soldier portrait, olive-drab M1 steel helmet with subtle netting, three-quarter view looking left, weathered face on the right half, chin near the lower right. Muted brown, desaturated army olive and warm parchment highlights, rough photopainted edges, dramatic restrained lighting, no modern digital-game gloss. The helmet and face must remain readable at 64 pixels. Preserve transparent negative space at the lower left and irregular clipped edges around the portrait, no square background panel or frame. Add a small simple ivory mortar-tube-and-bipod silhouette in the lower-left negative space and one tiny subdued brass double-chevron badge near the upper left to distinguish an elite mortar squad from the ordinary mortar portrait. Keep these marks large and simple, with no letters or numbers. This is one game-ready icon, centered in a square transparent canvas, not a UI screenshot or an icon sheet. No text, no slogans, no watermark, no blue or neon colors, no explosion scenery, no science-fiction equipment. Use the visual language of the original CoH US mortar/sniper/Ranger portrait icons, not a modern redesign.",
+  "source": "image generated in a Codex session (file not kept)",
+  "native_size": [
+    64,
+    64
+  ],
+  "transparency": true,
+  "master_sha256": "bc98f714e7b0b2486f8654968c16550fdd1e64f482ce043330f8e79ff7f64b3c",
+  "texture_sha256": "e473ea2033fe9672177efc8d6ceba702cb6ca94e7339fa87472a727d23255029",
+  "exported_texture": "workspace/Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_elite_mortar.rgt",
+  "native_preview": "icon-export-preview.png",
+  "export_format": "64x64 DXT5 RGBA; native RGT container"
+}

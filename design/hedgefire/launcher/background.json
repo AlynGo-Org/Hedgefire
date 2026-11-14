@@ -1,0 +1,12 @@
+{
+  "prompt": "The image is a horizontal cinematic war-film poster with photographic realism of two Second World War soldiers on the right third of the frame looking out over sunlit Normandy hedgerow country in bright afternoon daylight, with a calm, open landscape filling the left two thirds and a slightly darker band of ground along the bottom edge. On the right, an American paratrooper in his late twenties with a camouflage-netted steel helmet and an olive-drab jump jacket stands with an M1 Garand rifle slung over his shoulder, and beside him, slightly behind, a British airborne soldier in his thirties with a maroon beret and a mottled camouflage smock points toward the left with an outstretched arm; both are framed from the waist up, their faces lit by the sun and turned toward the left. Their heads sit between one fifth and two fifths of the frame height. Across the left two thirds, a sunlit landscape of green fields divided by tall hedgerows stretches toward a distant stone village with a church spire, a dirt road curves through the fields with a medium tank and a few trucks moving along it, and a single column of grey smoke rises from a burning barn near the horizon. The sky is pale blue with soft white clouds, and a formation of twin-engine transport aircraft crosses the upper right above the soldiers, with a faint old military map texture overlaid lightly on the sky. Along the bottom edge of the frame, the foreground grass and earth bank fall into a soft, slightly darker shade with little detail. There is no text, no lettering, no numbers, no emblems with letters and no watermark anywhere in the image. The lighting is bright, natural afternoon sunlight from the upper left, with crisp highlights on the helmets and faces, soft shadows and light haze over the distant fields. The overall composition keeps the soldiers on the right and leaves the upper-left and lower-left areas open and calm, in natural colours of green, olive, khaki, maroon and sky blue with a warm cinematic grade, highly detailed and realistic.",
+  "negative_prompt": "text, letters, words, numbers, logo, watermark, signature, swastika, SS runes, emblems, insignia, cartoon style, dark night scene",
+  "model": "qwen-image-2.1",
+  "seed": 230134347,
+  "aspect_ratio": "16:9",
+  "quality": "high",
+  "width": 2752,
+  "height": 1536,
+  "transparent": false,
+  "created": "2026-11-14"
+}

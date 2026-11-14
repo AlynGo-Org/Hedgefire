@@ -1,0 +1,11 @@
+{
+  "tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "ok": true,
+  "combinations_checked": 9,
+  "random_draws_checked": 300,
+  "export_pixel_roundtrips": 15,
+  "game_launched": false,
+  "runtime_visual_validation": "User confirmed v1 startup override and reported v1 menu failure; v2 frontend/layout engine checks pending."
+}

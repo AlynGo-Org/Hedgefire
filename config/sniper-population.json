@@ -1,0 +1,13 @@
+{
+  "description": "Sniper population cost: population_ext.personnel_pop on these entities.",
+  "from": 4,
+  "to": 1,
+  "entities": [
+    "ebps/races/allies/soldiers/sniper.rgd",
+    "ebps/races/allies/soldiers/sniper_airborne.rgd",
+    "ebps/races/allies/soldiers/sniper_sp_m07.rgd",
+    "ebps/races/axis/soldiers/sniper.rgd",
+    "ebps/races/axis/soldiers/sniper_sp_m06.rgd",
+    "ebps/races/axis/soldiers/trun_sniper.rgd"
+  ]
+}

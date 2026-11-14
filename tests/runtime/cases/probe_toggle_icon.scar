@@ -1,0 +1,60 @@
+-- Engine probe: does a structure's Repair toggle keep its lit icon while it is on? Screenshots of
+-- garrison_repair_armies showed the button lit on some structures and not on bunkers while they
+-- were repaired. This captures a bunker's panel every half second while its toggle is on, then
+-- after it is switched off. Screenshots only; a check fails only if the scene cannot be set up.
+-- Result (run 20261112T055017Z, revision 10 data: icon_name the plain wrench, ui_alternate_icon
+-- the lit one): the button's centre matched the lit texture's mean colour while the toggle was
+-- off and the plain texture's while it was on, so a toggle shows icon_name while on and
+-- ui_alternate_icon while off. The last two "on" frames show it off: the captures fell behind
+-- the half-second requests and were taken after the switch-off (see docs/runtime-testing.md).
+-- Run: python scripts/run-runtime-test.py probe_toggle_icon --race axis --enemy-race allies
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local PIONEERS = BP_GetSquadBlueprint("sbps/races/axis/soldiers/pioneer_squad.lua")
+local BUNKER = BP_GetEntityBlueprint("ebps/races/axis/buildings/axis_bunker.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local ORDER = BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair.lua")
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_bunker")
+local sg = SGroup_Create("tz_pioneers")
+
+local function bunker() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function capture(name, wait)
+	return {name = "capture " .. name, wait = wait, run = function()
+		TZ_Log("info", name .. ": ordered " .. tostring(Squad_GetNumSlotItem(squad(), ORDER) > 0) .. ", health " .. Entity_GetHealth(bunker())
+			.. ", game time " .. World_GetGameTime())
+		Camera_FocusOnPosition(Entity_GetPosition(bunker()), false)
+		Misc_SelectEntity(bunker())
+		TZ_Capture(name)
+	end}
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		Util_CreateEntities(me, eg, BUNKER, TZ_NearStart(30, 0), 1)
+		Entity_SetHealth(bunker(), 0.2)
+		Util_CreateSquads(me, sg, PIONEERS, TZ_NearStart(18, 0))
+	end},
+	{name = "enter", run = function() Cmd_Garrison(sg, eg, false, false, true) end},
+	{name = "inside", poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 15, required = true},
+	{name = "kit", run = function() Cmd_InstantUpgrade(sg, KIT) end},
+	{name = "marked", poll = function() return Entity_HasUpgrade(bunker(), CREW) end, timeout = 10, required = true},
+	capture("0-off", 1),
+	{name = "switch on", wait = 1, run = function() Cmd_Ability(eg, TOGGLE) end},
+	{name = "ordered", poll = function() return Squad_GetNumSlotItem(squad(), ORDER) > 0 end, timeout = 5, required = true},
+}
+for i = 1, 16 do table.insert(steps, capture(string.format("1-on-%02d", i), 0.5)) end
+TZ_Append(steps, {
+	{name = "switch off", wait = 1, run = function() Cmd_Ability(eg, TOGGLE) end},
+	capture("2-off-after", 2),
+	{name = "done", wait = 2, run = function() TZ_Check("scene measured", true, "look at the screenshots") end},
+})
+TZ_Run(steps)

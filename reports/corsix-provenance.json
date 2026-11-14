@@ -1,0 +1,9 @@
+{
+  "guiStarted": false,
+  "name": "Corsix Mod Studio Definitive Edition",
+  "version": "0.5.8",
+  "sha256": "D3C64A7318F2DB67CC949621F9DC98B11388E145DB45A88E1FEAEF0D5351B4E0",
+  "publisherChecksumVerified": true,
+  "executable": "_Modding/tools/CorsixModStudio/CorsixModStudio-v0.5.8-win-x64/ModStudioDE.exe",
+  "release": "https://github.com/jbelford/CorsixsModStudio/releases/tag/v0.5.8"
+}

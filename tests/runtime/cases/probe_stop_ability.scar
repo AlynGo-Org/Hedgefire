@@ -1,0 +1,72 @@
+-- Engine probe: how does SCAR switch off a structure's toggle? Entity_StopAbility(entity, ability),
+-- as the stock groups.scar calls it (EGroup_StopAbility, unused by the stock scripts), raised the
+-- fatal SCAR error "invalid number of arguments" in garrison repair's rule. This tries other
+-- argument counts inside pcall on a bunker whose Repair toggle is on, and logs after each whether
+-- the squad inside still holds the repair order (the toggle is on). Then Cmd_Ability, which the
+-- harness uses to switch toggles. Info lines; a check fails only if the scene cannot be set up.
+-- Run: python scripts/run-runtime-test.py probe_stop_ability   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local BUNKER = BP_GetEntityBlueprint("ebps/races/axis/buildings/axis_bunker.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local ORDER = BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair.lua")
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_bunker")
+local sg = SGroup_Create("tz_engineers")
+
+local function bunker() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function ordered() return Squad_GetNumSlotItem(squad(), ORDER) > 0 end
+local function try(label, f)
+	local ok, result = pcall(f)
+	TZ_Log("info", label .. ": " .. (ok and ("returned " .. tostring(result)) or ("error " .. tostring(result))))
+end
+local function report(label) TZ_Log("info", label .. ": toggle on " .. tostring(ordered())) end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		Util_CreateEntities(me, eg, BUNKER, TZ_NearStart(30, 0), 1)
+		Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(18, 0))
+		Entity_SetHealth(bunker(), 0.4)
+	end},
+	{name = "enter", run = function() Cmd_Garrison(sg, eg, false, false, true) end},
+	{name = "inside", poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 15, required = true},
+	{name = "kit", run = function() Cmd_InstantUpgrade(sg, KIT) end},
+	{name = "marked", poll = function() return Entity_HasUpgrade(bunker(), CREW) end, timeout = 10, required = true},
+	{name = "switch on", wait = 1, run = function() Cmd_Ability(eg, TOGGLE) end},
+	{name = "on", poll = ordered, timeout = 5, required = true},
+}
+local attempts = {
+	{"Entity_StopAbility(entity, ability, false)", function() return Entity_StopAbility(bunker(), TOGGLE, false) end},
+	{"Entity_StopAbility(entity, ability, true)", function() return Entity_StopAbility(bunker(), TOGGLE, true) end},
+	{"Entity_StopAbility(entity)", function() return Entity_StopAbility(bunker()) end},
+	{"Entity_StopAbility(entity, ability)", function() return Entity_StopAbility(bunker(), TOGGLE) end},
+}
+for i = 1, table.getn(attempts) do
+	local label, f = attempts[i][1], attempts[i][2]
+	table.insert(steps, {name = "try " .. i, run = function()
+		if not ordered() then
+			Cmd_Ability(eg, TOGGLE)
+			TZ_Log("info", "switched on again before trying " .. label)
+		end
+	end})
+	table.insert(steps, {name = "attempt " .. i, wait = 2, run = function() report("before " .. label); try(label, f) end})
+	table.insert(steps, {name = "after " .. i, wait = 2, run = function() report("2 s after " .. label) end})
+end
+TZ_Append(steps, {
+	{name = "command", run = function()
+		if not ordered() then Cmd_Ability(eg, TOGGLE) end
+	end},
+	{name = "Cmd_Ability", wait = 2, run = function() report("before Cmd_Ability"); try("Cmd_Ability(egroup, ability)", function() return Cmd_Ability(eg, TOGGLE) end) end},
+	{name = "after command", wait = 2, run = function() report("2 s after Cmd_Ability") end},
+	{name = "done", run = function() TZ_Check("scene measured", true, "see the info lines") end},
+})
+TZ_Run(steps)

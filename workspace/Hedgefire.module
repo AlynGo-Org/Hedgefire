@@ -1,0 +1,410 @@
+;; //////////////////////////////////////////////////////////////////
+;; File    : RelicCOH.module
+;; Desc    : RelicCOH Mod descriptor file.
+;; 
+;; (c) 2008 Relic Entertainment Inc.
+;; 
+
+[global]
+Name = Hedgefire
+ModFolder = Hedgefire\Data
+LocFolder = Hedgefire\Locale
+
+UIName = Hedgefire
+Description = Hedgefire by AlynGame. (c) 2026 AlynGo Ltd. - alyngo.com
+DllName = WW2Mod
+ModVersion = 0.1
+ScenarioPackFolder = WW2\Scenarios
+SpeechManagerCache = SpeechManagerHedgefire.cache
+
+[game]
+PlayerDropBehavior = aitakeover
+
+[attrib:common]
+folder = Hedgefire\DataAttrib
+archive.01 = WW2\Archives\AttribArchive
+
+[preview:common]
+folder = CoH\DataPreview
+
+[movies:common]
+folder = WW2\Movies
+
+[movies:common:01]
+folder = Engine\Movies
+
+[data:common:01]
+folder = Hedgefire\Data
+
+[data:common:02]
+folder = CoH\Data
+archive.01 = WW2\Archives\WW2Data
+archive.02 = WW2\Archives\WW2Art
+archive.03 = WW2\Archives\WW2Sound
+archive.04 = WW2\Archives\WW2ArtAmbient
+archive.05 = WW2\Archives\OFSPData
+
+[data:common:03]
+folder = WW2\Data
+
+archive.01 = WW2\Maps\2p_argentan_crossroads
+archive.02 = WW2\Maps\2P_D913
+archive.03 = WW2\Maps\2p_kurland_pocket
+
+archive.04 = WW2\Maps\4p_6p_Le_Paradis
+archive.05 = WW2\Maps\4p_Autry
+archive.06 = WW2\Maps\4p_Autry_revised
+archive.07 = WW2\Maps\4p_beaumont
+archive.08 = WW2\Maps\4p_bizory
+archive.09 = WW2\Maps\4P_BloodyGulch
+archive.10 = WW2\Maps\4p_bocage
+archive.11 = WW2\Maps\4p_bretonneux
+archive.12 = WW2\Maps\4p_Crossfire
+archive.13 = WW2\Maps\4p_d_day_plus_seven
+archive.14 = WW2\Maps\4P_D913
+archive.15 = WW2\Maps\4p_HighValley
+archive.16 = WW2\Maps\4p_hinderdam
+archive.17 = WW2\Maps\4p_manor_hill
+archive.18 = WW2\Maps\4p_martainville
+archive.19 = WW2\Maps\4p_normandy
+archive.20 = WW2\Maps\4p_road_to_caen
+archive.21 = WW2\Maps\4p_Saint_Lo
+
+archive.22 = WW2\Maps\6p_Battle_Of_Halbe
+archive.23 = WW2\Maps\6p_Blazing_Lowlands
+archive.24 = WW2\Maps\6p_Blija
+archive.25 = WW2\Maps\6P_BloodyGulch
+archive.26 = WW2\Maps\6p_Caen
+archive.27 = WW2\Maps\6P_Gazala
+archive.28 = WW2\Maps\6P_Gazala_rev
+archive.29 = WW2\Maps\6p_hedgerow_war
+archive.30 = WW2\Maps\6p_Hill_112
+archive.31 = WW2\Maps\6P_Hill112_rev
+archive.32 = WW2\Maps\6p_Hurtgenwald
+archive.33 = WW2\Maps\6p_la_chaudiere
+archive.34 = WW2\Maps\6P_LaChaudiere_rev
+archive.35 = WW2\Maps\6p_LaFiere
+archive.36 = WW2\Maps\6P_LaFiere_rev
+archive.37 = WW2\Maps\6p_Lyon
+archive.38 = WW2\Maps\6p_Mortain
+archive.39 = WW2\Maps\6p_refinery
+archive.40 = WW2\Maps\6p_Reversed_Defence
+archive.41 = WW2\Maps\6p_Road_to_Cherbourg
+archive.42 = WW2\Maps\6p_RoadToCherbourg_rev
+archive.43 = WW2\Maps\6p_Saint_Laurent
+archive.44 = WW2\Maps\6p_St_Hilaire
+archive.45 = WW2\Maps\6p_Trainz
+archive.46 = WW2\Maps\6p_Trun
+archive.47 = WW2\Maps\6p_Valkenswaard
+archive.48 = WW2\Maps\6p_valley_conflict
+archive.49 = WW2\Maps\6p_veules_les_roses
+archive.50 = WW2\Maps\6p_Villers-Bocage
+archive.51 = WW2\Maps\6p_Wolfheze
+
+archive.52 = WW2\Maps\8p_berlin_1945
+archive.53 = WW2\Maps\8p_Chambois
+archive.54 = WW2\Maps\8p_Drachenwald
+archive.55 = WW2\Maps\8p_Dust_and_Stones
+archive.56 = WW2\Maps\8p_fields-of-engagement
+archive.57 = WW2\Maps\8p_gambits_down
+archive.58 = WW2\Maps\8p_Gravesbridge
+archive.59 = WW2\Maps\8p_halfaya_pass
+archive.60 = WW2\Maps\8p_Henschel_Airfield
+archive.61 = WW2\Maps\8p_Hill_192
+archive.62 = WW2\Maps\8p_Hochwaldbresche
+archive.63 = WW2\Maps\8p_Operation_Goodwood
+archive.64 = WW2\Maps\8P_OperationGoodwood_rev
+archive.65 = WW2\Maps\8p_The_Black_Forest
+archive.66 = WW2\Maps\8p_The_Rhine
+archive.67 = WW2\Maps\8p_veules_les_roses
+archive.68 = WW2\Maps\8P_VeulesLesRoses_rev
+archive.69 = WW2\Maps\8p_Vire_River_extended
+
+[data:common:04]
+folder = CoH\Engine\Data
+archive.01 = Engine\Archives\Engine
+
+[data:common:05]
+folder = RelicOnline\Data
+archive.01 = RelicOnline\Archives\RelicOnline
+
+[data:sound_low]
+folder = CoH\DataSoundLow
+archive.01 = WW2\Archives\WW2SoundLow
+
+[data:sound_high]
+folder = CoH\DataSoundHigh
+archive.01 = WW2\Archives\WW2SoundHigh
+
+[data:art_low]
+folder = CoH\DataArtLow
+archive.01 = WW2\Archives\WW2ArtLow
+
+[data:art_high]
+folder = CoH\DataArtHigh
+archive.01 = WW2\Archives\WW2ArtHigh
+
+[locale:english]
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\English
+folder.03 = CoH\Engine\Locale\English
+folder.04 = RelicOnline\Locale\English
+
+[data:english:01]
+folder = CoH\Locale\English\Data
+archive.01 = WW2\Archives\WW2Locale-English
+
+[data:english:02]
+folder = CoH\DataSoundEnglish
+archive.01 = WW2\Archives\WW2SoundSpeechEnglish
+archive.02 = WW2\Archives\WW2AlliesSpeechEnglish
+archive.03 = WW2\Archives\WW2AxisSpeechEnglish
+archive.04 = WW2\Archives\WW2SoundNISEnglish
+archive.05 = WW2\Archives\OFCoreSpeechEnglish
+archive.06 = WW2\Archives\OFFullSpeechEnglish
+
+[data:english:03]
+folder = Engine\Locale\English\Data
+archive.01 = Engine\Archives\EngineEnglish
+
+[locale:german]
+folder.01 = CoH\Locale\German
+folder.02 = CoH\Engine\Locale\German
+folder.03 = RelicOnline\Locale\German
+
+[data:german:01]
+folder = CoH\Locale\German\Data
+archive.01 = WW2\Archives\WW2Locale-German
+
+[data:german:02]
+folder = CoH\DataSoundGerman
+archive.01 = WW2\Archives\WW2SoundSpeechGerman
+archive.02 = WW2\Archives\WW2AlliesSpeechGerman
+archive.03 = WW2\Archives\WW2AxisSpeechGerman
+archive.04 = WW2\Archives\WW2SoundNISGerman
+archive.05 = WW2\Archives\OFCoreSpeechGerman
+archive.06 = WW2\Archives\OFFullSpeechGerman
+
+[data:german:03]
+folder = CoH\Engine\Locale\German\Data
+archive.01 = Engine\Archives\EngineGerman
+
+[locale:french]
+folder.01 = CoH\Locale\French
+folder.02 = CoH\Engine\Locale\French
+folder.03 = RelicOnline\Locale\French
+
+[data:french:01]
+folder = CoH\Locale\French\Data
+archive.01 = WW2\Archives\WW2Locale-French
+
+[data:french:02]
+folder = CoH\DataSoundFrench
+archive.01 = WW2\Archives\WW2SoundSpeechFrench
+archive.02 = WW2\Archives\WW2AlliesSpeechFrench
+archive.03 = WW2\Archives\WW2AxisSpeechFrench
+archive.04 = WW2\Archives\WW2SoundNISFrench
+archive.05 = WW2\Archives\OFCoreSpeechFrench
+archive.06 = WW2\Archives\OFFullSpeechFrench
+
+[data:french:03]
+folder = CoH\Engine\Locale\French\Data
+archive.01 = Engine\Archives\EngineFrench
+
+[locale:spanish]
+folder.01 = CoH\Locale\Spanish
+folder.02 = CoH\Engine\Locale\Spanish
+folder.03 = RelicOnline\Locale\Spanish
+
+[data:spanish:01]
+folder = CoH\Locale\Spanish\Data
+archive.01 = WW2\Archives\WW2Locale-Spanish
+
+[data:spanish:02]
+folder = CoH\DataSoundSpanish
+archive.01 = WW2\Archives\WW2SoundSpeechSpanish
+archive.02 = WW2\Archives\WW2AlliesSpeechSpanish
+archive.03 = WW2\Archives\WW2AxisSpeechSpanish
+archive.04 = WW2\Archives\WW2SoundNISSpanish
+archive.05 = WW2\Archives\OFCoreSpeechSpanish
+archive.06 = WW2\Archives\OFFullSpeechSpanish
+
+[data:spanish:03]
+folder = CoH\Engine\Locale\Spanish\Data
+archive.01 = Engine\Archives\EngineSpanish
+
+[locale:russian]
+folder.01 = CoH\Locale\Russian
+folder.02 = CoH\Engine\Locale\Russian
+folder.03 = RelicOnline\Locale\Russian
+
+[data:russian:01]
+folder = CoH\Locale\Russian\Data
+archive.01 = WW2\Archives\WW2Locale-Russian
+
+[data:russian:02]
+folder = CoH\DataSoundRussian
+archive.01 = WW2\Archives\WW2SoundSpeechRussian
+archive.02 = WW2\Archives\WW2AlliesSpeechRussian
+archive.03 = WW2\Archives\WW2AxisSpeechRussian
+archive.04 = WW2\Archives\WW2SoundNISRussian
+archive.05 = WW2\Archives\OFCoreSpeechRussian
+archive.06 = WW2\Archives\OFFullSpeechRussian
+
+[data:russian:03]
+folder = CoH\Engine\Locale\Russian\Data
+archive.01 = Engine\Archives\EngineRussian
+
+[data:italian:01]
+folder = CoH\Locale\Italian\Data
+archive.01 = WW2\Archives\WW2Locale-Italian
+
+[locale:italian]
+folder.01 = CoH\Locale\Italian
+folder.02 = CoH\Engine\Locale\Italian
+folder.03 = RelicOnline\Locale\Italian
+
+[data:italian:02]
+folder = CoH\DataSoundEnglish
+archive.01 = WW2\Archives\WW2SoundSpeechEnglish
+archive.02 = WW2\Archives\WW2AlliesSpeechEnglish
+archive.03 = WW2\Archives\WW2AxisSpeechEnglish
+archive.04 = WW2\Archives\WW2SoundNISEnglish
+archive.05 = WW2\Archives\OFCoreSpeechEnglish
+archive.06 = WW2\Archives\OFFullSpeechEnglish
+
+[data:italian:03]
+folder = CoH\Engine\Locale\Italian\Data
+archive.01 = Engine\Archives\EngineItalian
+
+[locale:czech]
+folder.01 = CoH\Locale\Czech
+folder.02 = CoH\Engine\Locale\Czech
+folder.03 = RelicOnline\Locale\Czech
+
+[data:czech:01]
+folder = CoH\Locale\Czech\Data
+archive.01 = WW2\Archives\WW2Locale-Czech
+
+[data:czech:02]
+folder = CoH\DataSoundEnglish
+archive.01 = WW2\Archives\WW2SoundSpeechEnglish
+archive.02 = WW2\Archives\WW2AlliesSpeechEnglish
+archive.03 = WW2\Archives\WW2AxisSpeechEnglish
+archive.04 = WW2\Archives\WW2SoundNISEnglish
+archive.05 = WW2\Archives\OFCoreSpeechEnglish
+archive.06 = WW2\Archives\OFFullSpeechEnglish
+
+[data:czech:03]
+folder = CoH\Engine\Locale\Czech\Data
+archive.01 = Engine\Archives\EngineCzech
+
+[locale:polish]
+folder.01 = CoH\Locale\Polish
+folder.02 = CoH\Engine\Locale\Polish
+folder.03 = RelicOnline\Locale\Polish
+
+[data:polish:01]
+folder = CoH\Locale\Polish\Data
+archive.01 = WW2\Archives\WW2Locale-Polish
+
+[data:polish:02]
+folder = CoH\DataSoundEnglish
+archive.01 = WW2\Archives\WW2SoundSpeechEnglish
+archive.02 = WW2\Archives\WW2AlliesSpeechEnglish
+archive.03 = WW2\Archives\WW2AxisSpeechEnglish
+archive.04 = WW2\Archives\WW2SoundNISEnglish
+archive.05 = WW2\Archives\OFCoreSpeechEnglish
+archive.06 = WW2\Archives\OFFullSpeechEnglish
+
+[data:polish:03]
+folder = CoH\Engine\Locale\Polish\Data
+archive.01 = Engine\Archives\EnginePolish
+
+[locale:chinesetrad]
+folder.01 = CoH\Locale\ChineseTrad
+folder.02 = CoH\Engine\Locale\ChineseTrad
+folder.03 = RelicOnline\Locale\ChineseTrad
+
+[data:chinesetrad:01]
+folder = CoH\Locale\ChineseTrad\Data
+archive.01 = WW2\Archives\WW2Locale-ChineseTrad
+
+[data:chinesetrad:02]
+folder = CoH\DataSoundEnglish
+archive.01 = WW2\Archives\WW2SoundSpeechEnglish
+archive.02 = WW2\Archives\WW2AlliesSpeechEnglish
+archive.03 = WW2\Archives\WW2AxisSpeechEnglish
+archive.04 = WW2\Archives\WW2SoundNISEnglish
+archive.05 = WW2\Archives\OFCoreSpeechEnglish
+archive.06 = WW2\Archives\OFFullSpeechEnglish
+
+[data:chinesetrad:03]
+folder = CoH\Engine\Locale\ChineseTrad\Data
+archive.01 = Engine\Archives\EngineChineseTrad
+
+[locale:japanese]
+folder.01 = CoH\Locale\Japanese
+folder.02 = CoH\Engine\Locale\Japanese
+folder.03 = RelicOnline\Locale\Japanese
+
+[data:japanese:01]
+folder = CoH\Locale\Japanese\Data
+archive.01 = WW2\Archives\WW2Locale-Japanese
+
+[data:japanese:02]
+folder = CoH\DataSoundEnglish
+archive.01 = WW2\Archives\WW2SoundSpeechEnglish
+archive.02 = WW2\Archives\WW2AlliesSpeechEnglish
+archive.03 = WW2\Archives\WW2AxisSpeechEnglish
+archive.04 = WW2\Archives\WW2SoundNISEnglish
+archive.05 = WW2\Archives\OFCoreSpeechEnglish
+archive.06 = WW2\Archives\OFFullSpeechEnglish
+
+[data:japanese:03]
+folder = CoH\Engine\Locale\Japanese\Data
+archive.01 = Engine\Archives\EngineJapanese
+
+[locale:korean]
+folder.01 = CoH\Locale\Korean
+folder.02 = CoH\Engine\Locale\Korean
+folder.03 = RelicOnline\Locale\Korean
+
+[data:korean:01]
+folder = CoH\Locale\Korean\Data
+archive.01 = WW2\Archives\WW2Locale-Korean
+
+[data:korean:02]
+folder = CoH\DataSoundEnglish
+archive.01 = WW2\Archives\WW2SoundSpeechEnglish
+archive.02 = WW2\Archives\WW2AlliesSpeechEnglish
+archive.03 = WW2\Archives\WW2AxisSpeechEnglish
+archive.04 = WW2\Archives\WW2SoundNISEnglish
+archive.05 = WW2\Archives\OFCoreSpeechEnglish
+archive.06 = WW2\Archives\OFFullSpeechEnglish
+
+[data:korean:03]
+folder = CoH\Engine\Locale\Korean\Data
+archive.01 = Engine\Archives\EngineKorean
+
+[locale:chineseenglish]
+folder.01 = CoH\Locale\ChineseEnglish
+folder.02 = CoH\Engine\Locale\ChineseEnglish
+folder.03 = RelicOnline\Locale\ChineseEnglish
+
+[data:chineseenglish:01]
+folder = CoH\Locale\ChineseEnglish\Data
+archive.01 = WW2\Archives\WW2Locale-ChineseEnglish
+
+[data:chineseenglish:02]
+folder = CoH\DataSoundEnglish
+archive.01 = WW2\Archives\WW2SoundSpeechEnglish
+archive.02 = WW2\Archives\WW2AlliesSpeechEnglish
+archive.03 = WW2\Archives\WW2AxisSpeechEnglish
+archive.04 = WW2\Archives\WW2SoundNISEnglish
+archive.05 = WW2\Archives\OFCoreSpeechEnglish
+archive.06 = WW2\Archives\OFFullSpeechEnglish
+
+[data:chineseenglish:03]
+folder = CoH\Engine\Locale\ChineseEnglish\Data
+archive.01 = Engine\Archives\ChineseEnglish

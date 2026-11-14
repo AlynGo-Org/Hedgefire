@@ -1,0 +1,12 @@
+{
+  "prompt": "The image is a horizontal cinematic war-film poster with photographic realism of a single British airborne soldier standing at the right side of the frame in bright late-morning daylight, with the whole left half of the frame left as open, sunlit countryside and sky without any figure. The soldier is framed from the chest up, and his body fills the area between about fifty-five and ninety percent of the frame width; his face is at about seventy percent of the width, between one fifth and two fifths of the frame height. He is in his thirties, with a maroon beret worn at an angle, a weathered, clean-shaven face with a small scar on his cheek, and a mottled camouflage smock with canvas webbing and a coiled rope over one shoulder; he holds a compact submachine gun across his chest with both hands and looks toward the left across the open countryside with a calm, focused expression. Behind him on the right, the sunlit ruins of a stone church with a broken bell tower and empty arched windows rise above a low stone wall, with a few green trees and a thin line of grey smoke against a pale blue sky with white clouds. Across the left half of the frame, a sunlit canal, a narrow stone bridge and flat green fields with hedgerows recede toward a hazy horizon under a pale sky with a faint old military map texture overlaid lightly, and the upper-left quarter is calm, plain sky. In the lower-right corner, the soldier's arm and webbing fade into soft, shadowed grass with low contrast. There is no text, no lettering, no numbers, no emblems with letters and no watermark anywhere in the image. The lighting is bright natural late-morning sunlight from the left, with crisp highlights on the beret, the face and the weapon, and soft shadows on the right side of his face. The overall composition is an asymmetric heroic poster with the figure on the right and open space on the left, in natural colours of maroon, khaki, stone beige, green and sky blue with a warm cinematic grade, highly detailed and realistic.",
+  "negative_prompt": "text, letters, words, numbers, logo, watermark, signature, swastika, SS runes, emblems, insignia, user interface, buttons, cartoon style, dark night scene, centred subject",
+  "model": "qwen-image-2.1",
+  "seed": 1640798433,
+  "aspect_ratio": "16:9",
+  "quality": "high",
+  "width": 2752,
+  "height": 1536,
+  "transparent": false,
+  "created": "2026-11-14"
+}

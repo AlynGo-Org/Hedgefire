@@ -1,0 +1,286 @@
+# Runtime testing
+
+How this project tests gameplay changes inside the running game, without user input. Built and
+first used on 2026-11-09 (garrison repair, revision 7). The rules below are binding for every
+gameplay change; the game root's `AGENTS.md` points here.
+
+Data checks (`build-*.js --check`, `manage.py check`) prove that the files are what the build
+planned. They do not prove that the engine does what the design assumed: garrison repair
+revisions 5 and 6, and the first build of revision 7, passed every data check and still failed in
+game. The runtime harness closes that gap for everything the simulation can observe.
+
+## Rules
+
+1. **Every gameplay change passes an in-game case before it is reported as working.** Write or
+   extend a case in `tests/runtime/cases/` that checks each link of the behaviour, deploy, and run
+   it. Report what ran: the case, the race, the number of checks, the run id.
+2. **Standing permission** (user decision, 2026-11-09): automated runs may start the game windowed
+   through this harness at any time, without mouse, keyboard or clipboard. Never while the
+   player's own copy runs (the runner refuses), never close the player's game, and close only the
+   crash reporters that this harness's own crashes opened (the runner does both).
+3. **A verdict needs the deployed source.** The runner refuses to start unless `manage.py check`
+   passes. `--no-deployment-check` exists only for bisection experiments that change the deployed
+   mod on purpose; such a run is never a verdict.
+4. **A start-up crash fails the run.** A change to attribute data also passes the start-up check
+   (`--boots 20`, no crash): one case run sees a start-up crash only when it happens to hit it.
+   See [Crashes](#crashes).
+5. **Look at what the player sees.** The checks read the simulation; for buttons, icons and
+   effects, a case asks for screenshots (`TZ_Capture`) and the agent looks at them before reporting
+   ([Screenshots](#screenshots)). Say what was not looked at ([Limits](#limits)).
+
+## Running a case
+
+From `_Modding`, with the change built and deployed:
+
+```powershell
+python .\scripts\manage.py deploy
+python .\scripts\run-runtime-test.py garrison_repair
+python .\scripts\run-runtime-test.py smoke --race axis --enemy-race allies
+python .\scripts\run-runtime-test.py --boots 20
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `case` | | File name in `tests/runtime/cases/` without `.scar` |
+| `--boots N` | | Instead of a case, the start-up check: start the game N times with a front end that quits at once, and count start-up crashes; a crashed start is not retried |
+| `--play SCENE` | | Instead of a case, a prepared skirmish for a person to test by hand (`tests/runtime/play/SCENE.scar`, for example `garrison_repair_us`): the player's own display and sound settings, nothing quits on its own, and the temporary files go when the game closes |
+| `--frontend-screens SECONDS` | | Instead of a case, the front-end check: start the game's own front end (no scripted launcher), capture its window at these seconds after the start (for example `22,30`), then close the game the check started. The window is not capturable for roughly the first 20 s; the start-up loading screen shows until about 35 s; after that the installed game opens its disc prompt and the Relic Online login over the main menu, which only input can dismiss, so the menu itself is checked by a person |
+| `--movies` | off | With `--frontend-screens`: let the intro movies play (no `-nomovies`), for intro checks |
+| `--map` | `2p_argentan_crossroads` | Multiplayer scenario name |
+| `--race`, `--enemy-race` | `allies`, `axis` | `allies`, `axis`, `allies_commonwealth`, `axis_panzer_elite` |
+| `--timeout` | 300 | Wall-clock seconds before the game is closed |
+| `--no-deployment-check` | off | Bisection only (rule 3) |
+
+A case run takes 45 s (smoke) to about 130 s (garrison repair); a boot about 25 s. The runner
+prints the result and exits with 0 (passed), 1 (failed) or 2 (not run, with the reason). Each run
+leaves `reports/runtime/<UTC stamp>-<case or boots>/` (git-ignored): `result.json` (status, exit
+codes, attempts, start-up crashes, every check line) and, for a case, the launcher it used and the
+session's log files.
+
+The runner's own checks run without the game: `python -m unittest test-run-runtime-test` from
+`scripts`.
+
+## How it works
+
+| Piece | Location | Role |
+| --- | --- | --- |
+| Runner | `scripts/run-runtime-test.py` | Checks preconditions, writes the per-run files, starts the game, takes requested screenshots, collects the logs, writes the verdict |
+| Screenshots | `scripts/window_capture.py` | Captures the game window's client area to PNG (`PrintWindow`, so other windows may cover it; no input, no focus change) |
+| Launcher | `tests/runtime/launcher.lua` | Scripted front end (`-init`): opens a skirmish on the map with the tester and one AI opponent, and quits the application when the game ends |
+| Start-up front end | `tests/runtime/boot.lua` | Quits before any game (`--boots`) |
+| Bootstrap | `tests/runtime/localexec.lua` | Loads the harness and the case at mission start |
+| Harness | `tests/runtime/harness.scar` | Step runner, checks, result lines, quit |
+| Cases | `tests/runtime/cases/*.scar` | One scenario each: set up, act, check |
+
+The runner starts
+`RelicCOH.exe -mod Hedgefire -dev -window -nomovies -forceactive -nosound -init hedgefire_launch.lua -hedgefire_test <token>`.
+For the run only, it writes `hedgefire_launch.lua` and `localexec.lua` into the game folder and
+the harness and case into the mod's profile data folder
+(`Documents\My Games\Company of Heroes\Hedgefire\Data\scar\hedgefire_runtime\`). It removes all
+of them afterwards, also when the run fails, and refuses to overwrite a `localexec.lua` it did not
+write. Nothing is deployed with the mod. The harness stays inert unless the game was started with
+`-hedgefire_test`, so files left behind by a killed run cannot affect a normal game.
+
+In game, the case prints result lines `Hedgefire-TEST|<token>|<kind>|<text>` (kinds `info`, `pass`,
+`fail`, `done`) and calls `Game_QuitApp()`. A run passes when the game exited by itself, the case
+reached `done`, no check failed and the start did not crash.
+
+### Engine facts the harness relies on
+
+Found in the game's own files and confirmed in game on 2026-11-09:
+
+- `-init <file>` runs a scripted front end in the format of WorldBuilder's game launcher
+  (`Script-MELaunch.lua`, embedded in `WorldBuilder.exe`): `SCRIPT_Before` picks the scenario
+  (`SetGameSkirmishMP`, only allowed there), `SCRIPT_Connect` sets up the players,
+  `SCRIPT_After` returning false quits the application when the game ends. The path is relative
+  to the game folder and must not contain spaces: the command line is split on them.
+- `SetPlayerRace` takes a race name. With an index the front end refuses the setup ("game not
+  setup correctly after call to 'SCRIPT_Connect'"). Scenario names come from
+  `GetMPScenarioName(i)`. A front end's `print` goes to the warnings log as
+  `SFE -- (script error) <text>`.
+- In dev mode the game runs `localexec.lua` from its working folder at every mission start, in the
+  console environment, whose `print` is not logged. `autoexec.lua` did not run there, and `-exec`
+  is not a command-line option.
+- `Scar_DoFile` reads only data paths (`data:scar/...`), not file-system paths. The mod's profile
+  folder `My Games\Company of Heroes\Hedgefire\Data\` is mounted into that file system.
+- SCAR `print` goes to `My Games\Company of Heroes\LogFiles\scarlog.<YYYY-MM-DD.HH-MM-SS>.txt`;
+  warnings to `warnings.<stamp>.txt` in the same folder.
+- `Game_QuitApp()` ends the process with exit code 0; a front end that quits in `SCRIPT_Before`
+  with exit code 3.
+- `Misc_IsCommandLineOptionSet` and `Misc_GetCommandLineString` read custom options such as
+  `-hedgefire_test <token>`.
+- A Lua error in a SCAR rule (`FATAL SCAR ERROR ... Execution has been paused` in the scarlog)
+  pauses every script of the game, the harness's too: the case stops logging and the run ends by
+  timeout. Look for the error in the run's `logs/scarlog.*.txt`. `pcall` catches such errors,
+  including those of engine functions called with the wrong number of arguments.
+
+## Writing a case
+
+Start from `tests/runtime/cases/smoke.scar`. A case is a list of steps for `TZ_Run`:
+
+```lua
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+TZ_Run({
+	{name = "setup", run = function() ... end},
+	{name = "squad inside", poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 10, required = true},
+	{name = "repair while on", wait = 10, run = function() TZ_Check("repair while on", gained > 1, "gained " .. gained) end},
+})
+```
+
+- A step has `run` (one call) or `poll` (called every 0.25 game seconds until it returns true; a timeout is a
+  failed check, and `required = true` ends the case there). `wait` delays a step by game seconds.
+  An error inside a step fails the case and ends it. A watchdog ends a case after 600 game seconds.
+- `TZ_Check(name, ok, detail)` records a check; `TZ_Log("info", text)` records a measurement.
+- `TZ_NearStart(dx, dz)` gives a point `dx`, `dz` metres from the tester's start, towards the map
+  centre. Starts are assigned at random; offsets that pointed off the map made area searches miss
+  objects on one start only. On `2p_argentan_crossroads` (288 by 288 m) the starts are near
+  x = ±140.
+- Disable the AI opponents (`AI_Enable(player, false)`) unless the case needs them, and reveal
+  the map (`FOW_RevealAll()`) when objects must be visible.
+- Blueprints: `BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")` and the
+  matching `BP_Get*Blueprint` functions take the `.lua` path of the attribute file.
+- SCAR is Lua 5.0: `table.getn`, `math.mod`, no `#` operator. Rules are keyed by their function,
+  so the harness drives every step from one interval rule; never re-add a rule from inside itself.
+- Check each link of the chain separately (garrison repair: inside, marked, ordered, repairing at
+  the vanilla rate, stopping, unmarked), so that a failure names the broken link.
+
+**Probes** (`probe_*.scar`) measure an engine fact a design depends on, with info lines; they fail
+only when the fact cannot be measured. Facts measured so far, with their probe, are in
+[`blitzkrieg-architecture.md`](blitzkrieg-architecture.md#measured-in-game).
+
+### Screenshots
+
+`TZ_Capture(name)` asks the runner for a screenshot of the game window; give the next step a
+`wait` of a few game seconds, because the request travels through the scarlog, which the runner
+follows while the game runs. The PNGs land in `reports/runtime/<run>/screens/`, listed under
+`screens` in `result.json`. Before a capture, aim the camera and select what the player would
+select, as `ui_garrison_repair.scar` does:
+
+```lua
+Camera_FocusOnPosition(Entity_GetPosition(structure()), false)
+Misc_SelectEntity(structure())
+TZ_Capture("hq-2-repairing")
+```
+
+The full frame is 2560 by 1421 on this machine; the command panel is the bottom right corner.
+Crop and enlarge the area that matters before judging small details (the art environment
+`tools/art-venv` has Pillow). To tell two textures apart (a lit and a plain button), compare the
+mean colour of the button's centre with that of each texture rather than judging by eye
+(`probe_toggle_icon`).
+
+A capture takes about 0.6 s, and the runner takes them one after another, so requests that come
+faster queue up: a frame can show the scene a second or two after its request. In
+`probe_toggle_icon`, the last two of 16 captures requested half a second apart were taken after
+the next step had switched the toggle off. Give the step after a capture a `wait` of a few
+seconds when it changes what the capture must show, and compare the PNG file times with the
+step times when a frame looks wrong.
+
+## Crashes
+
+A crash in the first seconds ends the process with exit code `0xFFFFFFFD` (4294967293) and opens
+the BugSplat reporter (`BsSndRpt.exe`, window "Error Report"); the dump lands in
+`%TEMP%\CoH*.dmp`. The runner retries such a start (up to three attempts) so the case still
+reports its checks, closes the reporters its crashes opened, records each attempt in `result.json`
+and fails the run. The start-up check (`--boots N`) does not retry: it measures the crash rate.
+
+`scripts/read-crash-dumps.py` names, for each dump, the faulting module and offset and the data
+files on the crashing thread's stack, which usually include the file being loaded (setup of its
+git-ignored Python environment in the script's header).
+
+### Overrides of buildings with panel data (2026-11-09 to 2026-11-12)
+
+- **Symptom.** With garrison repair's 246 house overrides deployed as loose files, 12 of 30 starts
+  crashed within two seconds; the stock game crashed in none of 30. Every dump: access violation
+  at `WW2Mod.dll+0x3147d4` while loading a house's panel file
+  (`Data:Art\Models\...\<house>.puax`), in seven different houses.
+- **Cause, in the engine.** A building panel file lists each panel's neighbours by index, and a
+  neighbour of -1 stands for none: 236 of the 254 stock panel files hold such entries (3,012 in
+  all, mostly in `Location1`). The loader treats -1 as "no list" where it turns list offsets into
+  pointers (`WW2Mod.dll+0x3151e3`), but the function it then calls (`+0x314710`) walks the entries
+  of each list without checking for -1, and so reads a value of "panel -1", 32 bytes before the
+  start of the panel array (panels are 136 bytes). That read returns garbage harmlessly unless the
+  array begins a fresh memory page after an unmapped one; then it faults. The stock data and code
+  have the defect; how often it fires depends on the memory layout while the files load.
+- **What raises the rate.** Start-up checks of 15 to 30 starts each (2026-11-09 to 2026-11-11; the
+  last three rows with the runner's `--boots`, the others with the same procedure from a
+  diagnostic script):
+
+  | Deployed | Start-up crashes |
+  | --- | --- |
+  | Stock game, no mod | 0 of 30 |
+  | Mod without any house override | 0 of 15 |
+  | Mod, the 246 houses as unchanged stock copies, loose | 1 of 15 |
+  | Mod, garrison repair's houses, loose | 12 of 30 |
+  | Mod, garrison repair's houses in an attribute archive, file time 0 | 1 of 20, but the houses do not regenerate |
+  | Mod, garrison repair's houses in an attribute archive, file time 2026 | 3 of 20 |
+  | Mod, revision 8: no houses, 31 HQs and 7 bunkers overridden | 2 of 20, both loading `hq_sp_hells_highway` |
+  | Mod, revision 8 without `hq_sp_hells_highway` | 0 of 30 |
+  | Mod, first revision 9 draft: 234 houses overridden, each only with an added ability | 1 crash in one case start (dropped before a start-up check; its houses also lost their damage) |
+  | Mod, revision 9: no houses, 37 structures and 3 conversion upgrades overridden | 0 of 30 (run `20261111T212101Z-boots`) |
+  | Mod, revision 10 experiment: 234 houses with the HQ health settings, written by the fixed RGD writer | 0 of 20 (run `20261111T221844Z-boots`) |
+  | Mod, revision 10 (deployed): the same houses, 37 structures, 3 conversion upgrades | 0 of 30 (run `20261111T224905Z-boots`) |
+
+  Every row with crashes above used overrides written by the unpatched RGD writer. The engine
+  compares the recorded time of an attribute file in dev mode: with time 0 it kept the stock health
+  behaviour of the archived houses (no regeneration, `probe_house_panels`), with a recent time it
+  applied the override, as it does for loose files. The decoded attribute data was identical in all
+  cases (same blueprint checksums in the session's `datacrc` log); the bytes were not.
+- **The trigger, in our tools (found 2026-11-12).** Building files list each panel's vertices in
+  tables keyed 1, 2, 3, ..., which the stock files type `table_int` (101). The bundled RGD Suite
+  reader reports them as plain tables (100), and its writer typed a table `table_int` only when its
+  parent table had numeric keys, so every building file the project rebuilt had panel vertex lists
+  of the wrong type. Every rebuilt house took no damage and then collapsed at once, while a
+  byte-for-byte copy of a stock house behaved like the stock house. With the writer fixed
+  (`patches/rgd-suite-preserve-table-int.patch`; it now rebuilds all 5,268 stock attribute files
+  byte for byte, checked by `scripts/verify-toolchain.js`), 234 house overrides started 20 times
+  without a crash and took damage as expected. The stock engine defect above is still there; the
+  malformed vertex lists most likely exposed it.
+- **What was done.** First an attribute archive: `manage.py deploy` packed the house overrides into
+  `Hedgefire/Archives/HedgefireAttrib.sga` (the stock game and Blitzkrieg ship houses in
+  archives), written by the project's own SGA v4 writer in the layout of the game's `Archive.exe`,
+  which itself crashes on this many files (commit `d292d93`). It lowered the rate to about 1 in 7.
+  Then revision 8 of garrison repair dropped every house override (user decision, 2026-11-10, also
+  because the regeneration flag made houses invulnerable), and the archive was withdrawn. HQs also
+  carry panel data, inside their attribute files; both crashes of the first revision 8 build
+  (2 of 20 starts) happened while loading the campaign HQ `hq_sp_hells_highway`, whose data points
+  to a church's panel file, so it was excluded. The deployed mod then started 30 times without a
+  crash (run `20261111T175226Z-boots`). Revision 10 fixed the writer and overrides the houses again
+  (garrison repair gives them the HQ health settings).
+- **Not fixed in the engine.** The fault is in the stock DLL, which the project keeps unchanged,
+  and the -1 entries are stock data whose meaning (most likely "the ground") other engine code
+  relies on. The player saw no start-up crash in normal launches; the rates above come from
+  harness starts (windowed, no sound, scripted front end, one start right after another).
+- **Open.** The player's own crash of 2026-11-09 19:41 happened during play, at
+  `WW2Mod.dll+0x314252`, in the same panel code (`+0x314240`, reading a panel triangle with an
+  index far out of range). Its cause is not established.
+
+## Limits
+
+- **Screenshots, not checks.** Button placement, icons and effects are verified by looking at
+  screenshots, not by an automatic check; tooltips (they need the mouse) and sounds (`-nosound`)
+  are not covered. A short-lived effect such as a kicker shows in some frames only: take a series
+  of captures half a second apart (`probe_house_kicker.scar`) before concluding that it is absent.
+- **Skirmish only**, on one map. Campaign missions and LAN are not covered; they keep their manual
+  tests (`README.md`).
+- **The squads a case spawns.** `garrison_repair` uses US Engineers; `garrison_repair_armies` runs
+  the Wehrmacht's Pioneers, the Panzer Elite's Panzer Grenadiers and the British Royal Engineers
+  (`--race axis`, `axis_panzer_elite`, `allies_commonwealth`). Other variants (veteran and campaign
+  squads) are covered by data checks and the simulation in the build, not in game.
+- **One opponent.** The launcher sets up one human tester against one AI, so team games (an
+  ally's structures and squads) are not covered.
+- Rates are measured in game seconds over a few seconds, so checks use tolerances (15 % for the
+  repair rate).
+
+## Sources
+
+Online research (2026-11-09) found only manual testing through the `-dev` console
+(Shift+Ctrl+~, for example `FOW_RevealAll`, `Player_SetResource`; Steam discussion
+<https://steamcommunity.com/app/228200/discussions/0/152390014780358357>) and the history of
+`-dev` mode (<https://www.corsix.org/content/company-heroes-patch-2300-and-modding>). No automated
+harness for this game was found. The pieces above come from the game's own files: the launcher
+script inside `WorldBuilder.exe`, and the `localexec.lua` and front-end strings in `RelicCOH.exe`.
+
+Related: [`garrison-repair.md`](garrison-repair.md) (the first feature tested this way),
+[`blitzkrieg-architecture.md`](blitzkrieg-architecture.md) (engine behaviour measured with probes).

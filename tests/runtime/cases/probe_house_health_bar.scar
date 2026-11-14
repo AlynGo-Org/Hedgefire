@@ -1,0 +1,82 @@
+-- Engine probe: what does a converted house's health bar show, and what makes the house fall?
+-- probe_house_set_health showed that Entity_SetHealth raises a house's health but not its health
+-- bar, and leaves destroyed panels destroyed. This logs health, health percentage and undestroyed
+-- panels while a tank fires, after Entity_SetHealth and after Entity_BuildingReset (in WW2Mod.dll,
+-- unused by the stock scripts), with a screenshot at each stage, then lets the tank fire until the
+-- house falls. Info lines; a check fails only if the scene cannot be set up.
+-- Run: python scripts/run-runtime-test.py probe_house_health_bar   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local SHERMAN = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua")
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_house")
+local sg = SGroup_Create("tz_tank")
+local state = {fire = 0}
+
+local function house() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function alive() return EGroup_Count(eg) > 0 and Entity_IsAlive(house()) end
+local function report(label)
+	if not alive() then
+		TZ_Log("info", label .. ": house destroyed")
+		return
+	end
+	TZ_Log("info", label .. ": health " .. Entity_GetHealth(house()) .. " of " .. Entity_GetHealthMax(house())
+		.. ", percentage " .. Entity_GetHealthPercentage(house())
+		.. ", panels " .. Entity_GetUndestroyedPanelCount(house()) .. " of " .. Entity_GetTotalPanelCount(house()))
+end
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+local function look(name)
+	if not alive() then return end
+	Camera_FocusOnPosition(Entity_GetPosition(house()), false)
+	Misc_SelectEntity(house())
+	TZ_Capture(name)
+end
+local function attack()
+	Util_CreateSquads(opponent(), sg, SHERMAN, TZ_NearStart(15, 0))
+	Cmd_Attack(sg, eg)
+end
+local function ceaseFire() SGroup_DestroyAllSquads(sg) end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateEntities(me, eg, HOUSE, TZ_NearStart(45, 0), 1)
+	end},
+	{name = "convert", wait = 2, run = function() Cmd_InstantUpgrade(eg, CONVERT) end},
+	{name = "converted", poll = function() return Entity_HasUpgrade(house(), CONVERT) end, timeout = 10, required = true},
+	{name = "pristine", wait = 1, run = function() report("converted"); look("1-pristine") end},
+	{name = "attack", wait = 3, run = function() attack() end},
+	{name = "4 s", wait = 4, run = function() report("4 s of fire") end},
+	{name = "8 s", wait = 4, run = function() report("8 s of fire"); ceaseFire() end},
+	{name = "damaged", wait = 2, run = function() report("fire stopped"); look("2-damaged") end},
+	{name = "set full", wait = 3, run = function() Entity_SetHealth(house(), 1) end},
+	{name = "after set", wait = 2, run = function() report("after Entity_SetHealth 1"); look("3-after-set-health") end},
+	{name = "reset", wait = 3, run = function()
+		local ok, result = pcall(Entity_BuildingReset, house())
+		TZ_Log("info", "Entity_BuildingReset: " .. (ok and ("returned " .. tostring(result)) or ("error " .. tostring(result))))
+	end},
+	{name = "after reset", wait = 2, run = function() report("after Entity_BuildingReset"); look("4-after-reset") end},
+	{name = "attack until it falls", wait = 3, run = function() attack() end},
+}
+for second = 4, 48, 4 do
+	table.insert(steps, {name = "fire " .. second .. " s", wait = 4, run = function()
+		if alive() then report(second .. " s of the final fire") elseif not state.fell then state.fell = second; report(second .. " s of the final fire") end
+	end})
+end
+table.insert(steps, {name = "verdict", run = function()
+	TZ_Log("info", "the house fell after " .. tostring(state.fell) .. " s of the final fire (nil: still standing)")
+	TZ_Check("scene measured", true, "see the info lines")
+end})
+TZ_Run(steps)

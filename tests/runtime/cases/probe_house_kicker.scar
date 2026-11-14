@@ -1,0 +1,65 @@
+-- Engine probe: does the house toggle's "Repairing" kicker show, and does it repeat? The kicker is a
+-- kicker_message_action with loop_interval in the toggle's start_self_actions. Screenshots right
+-- after switching the toggle on, then a few seconds later. A check fails only if the scene cannot
+-- be set up; look at the screenshots.
+-- Run: python scripts/run-runtime-test.py probe_house_kicker   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local SHERMAN = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair_converted.lua")
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_house")
+local sg = SGroup_Create("tz_engineers")
+local tank = SGroup_Create("tz_tank")
+
+local function house() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+local function capture(name, wait)
+	return {name = "capture " .. name, wait = wait, run = function() TZ_Capture(name) end}
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateEntities(me, eg, HOUSE, TZ_NearStart(55, -25), 1)
+	end},
+	{name = "convert", wait = 1, run = function() Cmd_InstantUpgrade(eg, CONVERT) end},
+	{name = "converted", poll = function() return Entity_HasUpgrade(house(), CONVERT) end, timeout = 10, required = true},
+	{name = "attack", run = function()
+		Util_CreateSquads(opponent(), tank, SHERMAN, TZ_NearStart(25, -25))
+		Cmd_Attack(tank, eg)
+	end},
+	{name = "damaged", poll = function() return Entity_GetUndestroyedPanelCount(house()) <= Entity_GetTotalPanelCount(house()) - 2 end, timeout = 40, required = true},
+	{name = "cease fire", run = function() SGroup_DestroyAllSquads(tank) end},
+	{name = "engineers", run = function() Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(43, -25)) end},
+	{name = "enter", wait = 1, run = function() Cmd_Garrison(sg, eg, false, false, true) end},
+	{name = "inside", poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 20, required = true},
+	{name = "kit", run = function() Cmd_InstantUpgrade(sg, KIT) end},
+	{name = "marked", poll = function() return Entity_HasUpgrade(house(), CREW) end, timeout = 10, required = true},
+	{name = "aim", run = function()
+		Camera_FocusOnPosition(Entity_GetPosition(house()), false)
+		Misc_SelectEntity(house())
+	end},
+	{name = "switch on", wait = 2, run = function() Cmd_Ability(eg, TOGGLE) end},
+	capture("on-0.5s", 0.5), capture("on-1.0s", 0.5), capture("on-1.5s", 0.5), capture("on-2.0s", 0.5),
+	capture("on-2.5s", 0.5), capture("on-3.0s", 0.5), capture("on-3.5s", 0.5), capture("on-4.0s", 0.5),
+	{name = "switch off", wait = 0.5, run = function() Cmd_Ability(eg, TOGGLE) end},
+	capture("off-1s", 1), capture("off-2s", 1), capture("off-3s", 1), capture("off-4s", 1), capture("off-5s", 1),
+	{name = "done", wait = 2, run = function() TZ_Check("scene measured", true, "look at the screenshots") end},
+})

@@ -1,0 +1,62 @@
+-- Engine probe: does the stock game give the improved repair to a Panzer Grenadier squad that
+-- already exists when the player buys Advanced Repair? probe_pe_improvement found that the squad's
+-- in-structure repair stays at 2.25 hp/s then, and that only squads made afterwards get 6.5. This
+-- measures the stock, outside Repair: an existing squad and a squad made after the purchase each
+-- try the improved Repair, then the base Repair, on a damaged bunker. Info lines; a check fails
+-- only if the scene cannot be set up.
+-- Run: python scripts/run-runtime-test.py probe_pe_vanilla_improvement --race axis_panzer_elite --enemy-race allies
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local GRENADIERS = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua")
+local BUNKER = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/axis_bunker.lua")
+local ADVANCED = BP_GetUpgradeBlueprint("upgrade/axis_pe/upgrade_advanced_repair.lua")
+local REPAIR = BP_GetAbilityBlueprint("abilities/repair_ability_pe.lua")
+local IMPROVED = BP_GetAbilityBlueprint("abilities/repair_ability_pe_improved.lua")
+local me = Game_GetLocalPlayer()
+
+local function unit(label, dx, dz)
+	local u = {eg = EGroup_Create("tz_" .. label), sg = SGroup_Create("tz_" .. label .. "_squad"), label = label, dx = dx, dz = dz}
+	function u.bunker() return EGroup_GetSpawnedEntityAt(u.eg, 1) end
+	function u.start() u.health = Entity_GetHealth(u.bunker()); u.time = World_GetGameTime() end
+	function u.rate() return (Entity_GetHealth(u.bunker()) - u.health) / (World_GetGameTime() - u.time) end
+	return u
+end
+local OLD, NEW = unit("existing", 30, 25), unit("new", 30, -25)
+
+local function spawnBunker(u) Util_CreateEntities(me, u.eg, BUNKER, TZ_NearStart(u.dx, u.dz), 1); Entity_SetHealth(u.bunker(), 0.2) end
+local function spawnSquad(u) Util_CreateSquads(me, u.sg, GRENADIERS, TZ_NearStart(u.dx - 6, u.dz)) end
+-- Order a Repair, give the squad time to reach the bunker, measure, then stop it.
+local function tryRepair(u, ability, text)
+	return {
+		{name = u.label .. ": " .. text, run = function() Cmd_Ability(u.sg, ability, u.eg) end},
+		{name = u.label .. ": measure " .. text, wait = 8, run = function() u.start() end},
+		{name = u.label .. ": rate " .. text, wait = 8, run = function()
+			TZ_Log("info", u.label .. " squad, " .. text .. ": " .. u.rate() .. " hp/s")
+			Cmd_Stop(u.sg)
+		end},
+	}
+end
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+	spawnBunker(OLD); spawnBunker(NEW); spawnSquad(OLD)
+end}}
+TZ_Append(steps, tryRepair(OLD, REPAIR, "base Repair before the purchase"))
+TZ_Append(steps, {
+	{name = "purchase", wait = 1, run = function()
+		local ok, problem = pcall(Cmd_InstantUpgrade, me, ADVANCED)
+		TZ_Log("info", "Cmd_InstantUpgrade(player): " .. (ok and "done" or ("error " .. tostring(problem))))
+	end},
+	{name = "owned", poll = function() return Player_HasUpgrade(me, ADVANCED) end, timeout = 10, required = true},
+	{name = "new squad", wait = 1, run = function() spawnSquad(NEW) end},
+})
+TZ_Append(steps, tryRepair(OLD, IMPROVED, "improved Repair after the purchase"))
+TZ_Append(steps, tryRepair(OLD, REPAIR, "base Repair after the purchase"))
+TZ_Append(steps, tryRepair(NEW, IMPROVED, "improved Repair"))
+TZ_Append(steps, tryRepair(NEW, REPAIR, "base Repair"))
+table.insert(steps, {name = "done", run = function() TZ_Check("scene measured", true, "see the info lines") end})
+TZ_Run(steps)

@@ -1,0 +1,12 @@
+{
+  "prompt": "This is an RGBA image with transparency. Extract the word \"HEDGEFIRE\" in the first image onto a transparent background. Keep all nine worn gunmetal steel letters exactly as they are, with their shapes, bevels, scratches, rust specks and the orange ember glow on their lower edges. Remove the charcoal background, the vignette and every floating spark and ember completely, so only the letters remain. The image has alpha channel and the background is transparent.",
+  "negative_prompt": null,
+  "model": "qwen-image-2.1",
+  "seed": 2116220073,
+  "aspect_ratio": "auto",
+  "quality": "high",
+  "width": 2736,
+  "height": 1536,
+  "transparent": true,
+  "created": "2026-11-14"
+}

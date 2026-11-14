@@ -1,0 +1,16 @@
+-- Smoke test: the harness reaches a skirmish mission with the mod, reads basic state and quits.
+-- Run: python scripts/run-runtime-test.py smoke
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+TZ_Run({
+	{name = "mission state", run = function()
+		local player = Game_GetLocalPlayer()
+		TZ_Check("dev mode", Misc_IsCommandLineOptionSet("dev"), "-dev")
+		TZ_Check("local player", player ~= nil, Player_GetRaceName(player))
+		TZ_Log("info", "io=" .. tostring(io) .. "|os=" .. tostring(os))
+	end},
+	{name = "game time advances", wait = 3, run = function()
+		TZ_Check("game time advances", World_GetGameTime() > 0, World_GetGameTime())
+	end},
+})

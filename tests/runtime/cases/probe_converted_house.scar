@@ -1,0 +1,61 @@
+-- Engine probe: a house converted into a player building (stock upgrade convert_ambient_building,
+-- the "house that became an HQ"). Does SCAR convert it, does a health regeneration modifier raise
+-- its health, and how far from its centre do the engineers inside stand? Info lines; a check
+-- fails only if the scene cannot be set up.
+-- Run: python scripts/run-runtime-test.py probe_converted_house   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local REGENERATION = "modifiers\\health_regeneration_modifier.lua"
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_house")
+local sg = SGroup_Create("tz_engineers")
+local state = {}
+
+local function house() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function owner()
+	local ok, player = pcall(Entity_GetPlayerOwner, house())
+	return ok and player == me
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateEntities(me, eg, HOUSE, TZ_NearStart(30, 0), 1)
+		TZ_Log("info", "house owned by the tester: " .. tostring(owner()))
+	end},
+	{name = "convert", wait = 2, run = function() Cmd_InstantUpgrade(eg, CONVERT) end},
+	{name = "converted", poll = function() return Entity_HasUpgrade(house(), CONVERT) end, timeout = 10, required = true},
+	{name = "after conversion", run = function()
+		TZ_Log("info", "converted; owned by the tester: " .. tostring(owner()) .. ", health " .. Entity_GetHealth(house()) .. " of " .. Entity_GetHealthMax(house()))
+		Entity_SetHealth(house(), 0.4)
+		local modifier = Modifier_Create(MAT_Entity, REGENERATION, MUT_Addition, false, 10, "")
+		state.mod = Modifier_ApplyToEntity(modifier, house())
+		Modifier_AddToEntityTable(house(), state.mod)
+		state.start = Entity_GetHealth(house())
+	end},
+	{name = "regeneration", wait = 5, run = function()
+		TZ_Log("info", "regeneration +10 on the converted house gained " .. (Entity_GetHealth(house()) - state.start) .. " in 5 s")
+		Modifier_Remove(state.mod)
+		Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(18, 0))
+	end},
+	{name = "enter", wait = 1, run = function() Cmd_Garrison(sg, eg, false, false, true) end},
+	{name = "squad inside", poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 15, required = true},
+	{name = "distances", wait = 2, run = function()
+		local centre = Entity_GetPosition(house())
+		local text = "radius " .. Entity_GetRadius(house()) .. ", engineers at"
+		for i = 0, Squad_Count(squad()) - 1 do
+			text = text .. " " .. World_DistancePointToPoint(centre, Entity_GetPosition(Squad_EntityAt(squad(), i)))
+		end
+		TZ_Log("info", text .. " m from the centre")
+		TZ_Check("scene measured", true, "see the info lines")
+	end},
+})

@@ -1,0 +1,243 @@
+"""Manage the isolated Hedgefire mod. All paths are relative to this kit."""
+from __future__ import annotations
+
+import argparse
+import configparser
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+
+KIT = Path(__file__).resolve().parents[1]
+GAME = KIT.parent
+SOURCE = KIT / "workspace"
+NAME = "Hedgefire"
+MODULES = [f"{NAME}{suffix}.module" for suffix in ("", "DLC1", "DLC2", "DLC3", "Ops")]
+FOLDERS = ["Data", "DataAttrib/attrib", "Locale/English", "Archives"]
+
+
+def sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def save_json(path: Path, value) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+
+def parse_module(path: Path) -> configparser.ConfigParser:
+    result = configparser.ConfigParser(interpolation=None, strict=True)
+    result.read_string(path.read_text(encoding="utf-8-sig"))
+    return result
+
+
+def initialize() -> None:
+    if any((SOURCE / name).exists() for name in MODULES):
+        raise RuntimeError("Workspace already exists; initialization would overwrite source files.")
+    baseline_paths = list(GAME.glob("*.module")) + [GAME / name for name in (
+        "Locale.ini", "RelicCOH.ini", "RelicCOH.exe", "Archive.exe", "WorldBuilder.exe",
+        "WW2/Archives/AttribArchive.sga",
+    )]
+    baseline = []
+    for path in baseline_paths:
+        baseline.append({"path": path.relative_to(GAME).as_posix(),
+                         "size": path.stat().st_size, "sha256": sha256(path)})
+        if path.suffix.lower() in {".module", ".ini"}:
+            target = KIT / "backups" / "original-descriptors" / path.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+    save_json(KIT / "reports" / "original-baseline.json", baseline)
+
+    text = (GAME / "RelicCoH.module").read_text(encoding="utf-8-sig")
+    text = text.replace("[global]", "[global]\nName = Hedgefire\nModFolder = Hedgefire\\Data\nLocFolder = Hedgefire\\Locale", 1)
+    text = re.sub(r"(?m)^UIName\s*=.*$", "UIName = Hedgefire", text, count=1)
+    text = re.sub(r"(?m)^Description\s*=.*$", "Description = Hedgefire by AlynGame. (c) 2026 AlynGo Ltd. - alyngo.com", text, count=1)
+    text = re.sub(r"(?m)^ModVersion\s*=.*$", "ModVersion = 0.1", text, count=1)
+    text = text.replace("SpeechManagerCoH.cache", "SpeechManagerHedgefire.cache")
+    text = re.sub(r"(\[attrib:common\]\s*\n)folder\s*=\s*\n", lambda m: m[1] + "folder = Hedgefire\\DataAttrib\n", text, count=1)
+    text = re.sub(r"\[data:common:(\d+)\]", lambda m: f"[data:common:{int(m[1]) + 1:02d}]", text)
+    text = text.replace("[data:common:02]", "[data:common:01]\nfolder = Hedgefire\\Data\n\n[data:common:02]", 1)
+    start = text.index("[locale:english]")
+    end = text.index("\n[", start + 1)
+    locale = re.sub(r"folder\.(\d+)", lambda m: f"folder.{int(m[1]) + 1:02d}", text[start:end])
+    locale = locale.replace("[locale:english]", "[locale:english]\nfolder.01 = Hedgefire\\Locale\\English", 1)
+    text = text[:start] + locale + text[end:]
+    SOURCE.mkdir(exist_ok=True)
+    (SOURCE / MODULES[0]).write_text(text, encoding="ascii")
+    for suffix in ("DLC1", "DLC2", "DLC3", "Ops"):
+        original = (GAME / f"Relic{suffix}.module").read_text(encoding="utf-8-sig")
+        original = re.sub(r"(?m)^Parent\s*=.*$", f"Parent = {NAME}", original, count=1)
+        (SOURCE / f"{NAME}{suffix}.module").write_text(original, encoding="ascii")
+    for folder in FOLDERS:
+        (SOURCE / NAME / folder).mkdir(parents=True, exist_ok=True)
+    print("Created vanilla-based source workspace and original-file baseline.")
+
+
+def deployment_files():
+    for name in MODULES:
+        yield SOURCE / name, GAME / name
+    mod_source = SOURCE / NAME
+    for source in mod_source.rglob("*"):
+        if source.is_file():
+            yield source, GAME / NAME / source.relative_to(mod_source)
+
+
+def deploy() -> None:
+    from branding import game_running
+    if game_running():
+        raise RuntimeError('Close Company of Heroes before deploying mod files.')
+    pairs = list(deployment_files())
+    allowed = (GAME / NAME).resolve()
+    if allowed != GAME / NAME:
+        raise RuntimeError("The deployed mod folder must not redirect outside its expected path.")
+    for source, target in pairs:
+        if source.is_symlink() or target.is_symlink():
+            raise RuntimeError(f"Symbolic links are not supported: {source}")
+        if not target.resolve().is_relative_to(GAME):
+            raise RuntimeError(f"Destination outside game folder: {target}")
+        if target.name not in MODULES and not target.resolve().is_relative_to(allowed):
+            raise RuntimeError(f"Destination outside mod folder: {target}")
+        if not source.is_file():
+            raise FileNotFoundError(source)
+    previous_manifest = KIT / "reports" / "deployment.json"
+    if not previous_manifest.exists() and (any(target.exists() for _, target in pairs)
+                                          or (GAME / NAME).exists()):
+        raise RuntimeError("Existing mod has no deployment manifest; refusing to overwrite it.")
+    retired = retired_files(previous_manifest, {target for _, target in pairs}, allowed)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    backup = KIT / "backups" / f"before-deploy-{stamp}"
+    for target in retired:
+        # Deployed earlier, gone from source: move it out of the game into the backup.
+        copy = backup / target.relative_to(GAME)
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(target, copy)
+        remove_emptied_folders(target.parent, allowed)
+    for source, target in pairs:
+        if target.exists() and sha256(source) != sha256(target):
+            copy = backup / target.relative_to(GAME)
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(target, copy)
+    for folder in FOLDERS:
+        (GAME / NAME / folder).mkdir(parents=True, exist_ok=True)
+    manifest = []
+    for source, target in pairs:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists() or sha256(source) != sha256(target):
+            shutil.copy2(source, target)
+        manifest.append({"path": target.relative_to(GAME).as_posix(), "sha256": sha256(target)})
+    save_json(previous_manifest, {"deployed_at_utc": stamp, "files": manifest,
+                                  "retired": [target.relative_to(GAME).as_posix() for target in retired],
+                                  "note": "A file deployed earlier and removed from source is moved to the backup on the next deployment."})
+    print(f"Deployed {len(manifest)} files and retired {len(retired)}; original game files were not replaced.")
+
+
+def remove_emptied_folders(folder: Path, mod: Path) -> None:
+    """Remove the folders that retiring a file left empty, up to but not including the mod folder."""
+    while folder != mod and folder.is_relative_to(mod) and folder.is_dir() and not any(folder.iterdir()):
+        folder.rmdir()
+        folder = folder.parent
+
+
+def retired_files(manifest_path: Path, current: set[Path], allowed: Path) -> list[Path]:
+    """Deployed files from the previous manifest that the source no longer has.
+
+    Only files this kit deployed are candidates, and only while they still match the
+    recorded hash; a file changed in the game folder needs review before it is removed.
+    """
+    if not manifest_path.exists():
+        return []
+    retired = []
+    for item in json.loads(manifest_path.read_text(encoding="utf-8"))["files"]:
+        target = GAME / item["path"]
+        if target in current or not target.exists():
+            continue
+        if not target.resolve().is_relative_to(allowed):
+            raise RuntimeError(f"Refusing to retire a file outside the mod folder: {item['path']}")
+        if sha256(target) != item["sha256"]:
+            raise RuntimeError(f"Deployed file changed since it was deployed; review it before retiring: {item['path']}")
+        retired.append(target)
+    return retired
+
+
+def identity_problems(terms: Path | None = None) -> list[str]:
+    """Forbidden personal or machine identifiers in tracked files or the deployed mod
+    (scripts/check-identity.py; the terms live in the git-ignored .secrets/identity-terms.txt)."""
+    import importlib.util
+    import sys
+    spec = importlib.util.spec_from_file_location('check_identity', Path(__file__).with_name('check-identity.py'))
+    identity = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = identity
+    spec.loader.exec_module(identity)
+    try:
+        patterns = identity.patterns(identity.load_terms(terms or identity.TERMS))
+    except (OSError, ValueError) as error:
+        return [f"Identity check not possible: {error}"]
+    findings = identity.scan_files(KIT, identity.tracked_files(KIT), patterns)
+    root, files = identity.deployed_files()
+    findings += identity.scan_files(root, files, patterns)
+    return [f"Forbidden identifier ({finding.where}) in {finding.path}: term#{finding.term}" for finding in findings]
+
+
+def check() -> None:
+    problems = identity_problems()
+    pending_update = (KIT / 'reports' / 'branding-update-pending.json').exists()
+    for item in json.loads((KIT / "reports" / "original-baseline.json").read_text(encoding="utf-8")):
+        path = GAME / item["path"]
+        if not path.is_file() or sha256(path) != item["sha256"]:
+            problems.append(f"Original file changed: {item['path']}")
+    for name in MODULES:
+        source = SOURCE / name
+        target = GAME / name
+        module = parse_module(source)
+        if name != MODULES[0] and module["global"].get("Parent") != NAME:
+            problems.append(f"Incorrect parent: {name}")
+        if not target.is_file() or sha256(source) != sha256(target):
+            problems.append(f"Source/deployment mismatch: {name}")
+    main = parse_module(SOURCE / MODULES[0])
+    if main["attrib:common"].get("folder") != f"{NAME}\\DataAttrib":
+        problems.append("Attribute override folder is missing.")
+    if main["data:common:01"].get("folder") != f"{NAME}\\Data":
+        problems.append("Data override folder is missing.")
+    if main["locale:english"].get("folder.01") != f"{NAME}\\Locale\\English":
+        problems.append("English localization override folder is missing.")
+    for folder in FOLDERS:
+        if not (GAME / NAME / folder).is_dir():
+            problems.append(f"Missing deployed folder: {folder}")
+    if pending_update:
+        # The editable source may intentionally be newer while a game is running.
+        manifest = json.loads((KIT / 'reports' / 'deployment.json').read_text(encoding='utf-8'))
+        for item in manifest['files']:
+            target = GAME / item['path']
+            if not target.is_file() or sha256(target) != item['sha256']:
+                problems.append(f"Current deployed file changed: {item['path']}")
+    else:
+        for source, target in deployment_files():
+            if not target.is_file() or sha256(source) != sha256(target):
+                problems.append(f"Deployment mismatch: {target.relative_to(GAME)}")
+    if (GAME / NAME / 'Branding' / 'catalog.json').exists():
+        from branding import verify_active
+        problems.extend(verify_active())
+    result = {"ok": not problems, "problems": problems, "base": "Tales of Valor 2.602",
+              "project_language": "English", "game_started": False, "staged_update_pending": pending_update,
+              "runtime_validation": "Pending manual launch and separate Campaign/Skirmish/LAN tests."}
+    save_json(KIT / "reports" / "environment-check.json", result)
+    print(json.dumps(result, indent=2))
+    if problems:
+        raise SystemExit(1)
+
+
+def snapshot() -> None:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    target = KIT / "backups" / f"workspace-{stamp}"
+    shutil.copytree(SOURCE, target)
+    print(f"Source snapshot created: {target}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["init", "deploy", "check", "snapshot"])
+    args = parser.parse_args()
+    {"init": initialize, "deploy": deploy, "check": check, "snapshot": snapshot}[args.command]()

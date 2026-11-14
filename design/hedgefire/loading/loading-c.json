@@ -1,0 +1,12 @@
+{
+  "prompt": "The image is a horizontal cinematic war-film poster with photographic realism of a German tank commander and a British infantryman facing each other across a sunlit, war-damaged Normandy village street in bright afternoon light; the figures and the scene fill the upper two thirds of the frame above a darker old-map band at the bottom. In the centre-right, a German tank commander in his forties rises from the turret hatch of a heavy tank with a long gun, wearing a plain black field cap without any emblem, a headset and a dark wool tank jacket without insignia; he holds binoculars lowered in one hand and looks toward the left, his face lit by the sun. The tank's grey-green hull is dusty and chipped, its tracks stand on broken cobblestones. On the left of the frame, a British infantry soldier in his twenties with a flat steel helmet covered in netting and a khaki battledress crouches behind a broken stone wall, holding a rifle and looking toward the tank with narrowed eyes. Both faces sit between one tenth and one third of the frame height. In the background, a church tower with a damaged roof, half-ruined stone houses with empty windows and a light column of grey smoke stand against a pale blue sky with scattered clouds, and a faint old military map texture with thin grid lines is overlaid lightly across the sky. In the lower third of the frame, the image fades into a continuous band of dark warm sepia old military map texture with faint grid lines and contour shapes, darker toward the bottom edge and free of figures. There is no text, no lettering, no numbers, no emblems or symbols on any uniform or vehicle and no watermark anywhere in the image. The lighting is bright, natural afternoon sunlight from the right, with crisp highlights on the tank's hull and the commander's face, warm reflected light on the stone walls and soft shadows in the street. The overall composition is a tense, readable confrontation framed by sunlit ruins, in natural colours of grey-green, khaki, stone beige and sky blue with a warm cinematic grade, highly detailed and realistic.",
+  "negative_prompt": "text, letters, words, numbers, logo, watermark, signature, swastika, SS runes, emblems, insignia, cross symbol, cartoon style, dark night scene",
+  "model": "qwen-image-2.1",
+  "seed": 119430913,
+  "aspect_ratio": "16:9",
+  "quality": "high",
+  "width": 2752,
+  "height": 1536,
+  "transparent": false,
+  "created": "2026-11-14"
+}

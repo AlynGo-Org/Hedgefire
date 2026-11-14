@@ -1,0 +1,209 @@
+# Hedgefire modding workspace
+
+**Hedgefire** is a Company of Heroes: Tales of Valor mod by AlynGame
+(© 2026 AlynGo Ltd. · alyngo.com), shared with friends through its own launcher. Identity,
+launcher and releases: `docs/hedgefire-design.md`; the build plan: `docs/plans/`.
+
+The project targets the installed **Company of Heroes: Tales of Valor 2.602**.
+The base is the original game, not Blitzkrieg or Improved / Back to Basics.
+All project documentation and new in-game text must be English.
+
+The mod carries the Hedgefire identity: randomized daylight loading and main-menu art and the
+Hedgefire title in the menus (`docs/branding-runtime-fix.md`).
+US and Wehrmacht snipers now use 1 population instead of 4, including their
+campaign variants. See `docs/sniper-population.md` for scope and verification.
+A separate six-person US elite mortar section is available from the Weapons
+Support Center, with 25-pounder shell damage and triple mortar range.
+See `docs/elite-mortar.md` for its composition, price and verification limits.
+Sniper range and sight are doubled; machine-gun and infantry anti-tank launcher
+range and sight are multiplied by 1.5. See `docs/range-sight.md`.
+Engineer squads that buy the Structure Repair Kit (British: Expert Engineer)
+repair the player HQ, bunker, machine-gun nest or converted house they occupy: the structure's own
+panel shows a Repair toggle while they are inside, its health rises as an HQ's does, the spinning
+repair wrench (on a house, a "Repairing" kicker) shows while it is on, and the toggle switches
+itself off at full health. Convertible houses use the HQ health settings, with hit points scaled
+to their stock durability; outside Repair is unchanged. See
+`docs/garrison-repair.md`. The mouse-wheel zoom range is 1.5x wider; see
+`docs/camera-zoom.md`. Features follow the stock game's split: attribute data for mechanics,
+SCAR where it is the game's standard way (rule in the game root's `AGENTS.md`).
+The patterns new features follow, learned from the Blitzkrieg team's mod, are in
+`docs/blitzkrieg-architecture.md`. Multiplayer maps are built with WorldBuilder;
+see `docs/map-making.md`. The first map's agreed design is `docs/river-map-design.md`.
+Shared helpers are in `scripts/lib/` (RGD editing and the shared English UCS file); SCAR
+templates that a build fills in are in `scripts/templates/`.
+Campaign, Skirmish, and LAN are intended targets; each needs its own runtime test.
+Gameplay changes are tested in game by an automated harness that opens a skirmish, checks the
+behaviour through SCAR, takes screenshots on request and quits; every gameplay change must pass
+it: `docs/runtime-testing.md`.
+
+## Installed tools
+
+- **Corsix's Mod Studio: Definitive Edition 0.5.8**, portable Windows x64 build.
+  Source and release: <https://github.com/jbelford/CorsixsModStudio/releases/tag/v0.5.8>.
+  The downloaded ZIP was checked against the publisher's SHA-256 file.
+  Run `Start-Corsix.cmd`, then open the game's `Hedgefire.module`.
+  The GUI has not been launched or visually verified during preparation.
+- **RGD Suite 1.9.8** standalone CLI, pinned to the commit in
+  `reports/rgd-suite-provenance.json`. No VS Code or npm install is required.
+  Source: <https://github.com/CannibalToast/rgd-suite>.
+  Use `rgd.cmd --help`. This tool reads and writes RGD and extracts RGD from SGA.
+  The bundled text serializer has a one-line local fix preserving IEEE negative
+  zero; see `patches/rgd-suite-preserve-negative-zero.patch`. The binary writer has a
+  second local fix: it types integer-keyed tables `table_int` as the stock files do
+  (`patches/rgd-suite-preserve-table-int.patch`). Without it every rebuilt building file
+  carried malformed panel data, and such houses broke in game. Re-apply both patches
+  after reinstalling the suite; `scripts/verify-toolchain.js` must then rebuild every
+  stock file byte for byte.
+- **resvg 0.49.0** (`tools/resvg/`), the reference SVG renderer, used to render the AlynGo
+  mark; the release ZIP was checked against its GitHub asset digest
+  (`reports/resvg-provenance.json`). Art import rules: `design/hedgefire/README.md`.
+- **Python 3.14.3**, **Node.js**, and **Git** were already available on this PC.
+- The game's **WorldBuilder.exe** and **Archive.exe** are already installed.
+  WorldBuilder runs after a one-time setup and saves maps into the mod; Archive.exe
+  has not been started. Setup, the working map workflow and its limits are in
+  `docs/map-making.md`; `scripts/worldbuilder.ps1` drives it without physical input
+  and `scripts/inspect-sgb.py` reads a saved map.
+
+The RGD Suite upstream license and Corsix credits are preserved in its tool
+directory. Corsix includes its own license and resources beside its executable.
+
+## Layout
+
+| Location | Purpose |
+| --- | --- |
+| `workspace/Hedgefire*.module` | Editable mod and Tales of Valor companion descriptors |
+| `workspace/Hedgefire/DataAttrib/attrib/` | Modified unit, squad, ability, upgrade, and weapon RGD files |
+| `workspace/Hedgefire/Data/` | Custom art, UI, scripts, and other game data |
+| `workspace/Hedgefire/Locale/English/` | New English UCS strings |
+| `reference/vanilla/Data/attrib/` | 5,268 RGD files extracted from the installed original archive |
+| `reference/blitzkrieg/` | Blitzkrieg attribute archives extracted for study (base and patch layers); copies into the mod follow the checklist in `docs/blitzkrieg-architecture.md` |
+| `backups/original-descriptors/` | Copies of the pre-existing module and INI files |
+| `reports/original-baseline.json` | SHA-256 baseline of original descriptors, executables, and attribute archive |
+| `reports/` | Provenance, deployment, verification, and active branding reports |
+| `tests/runtime/` | In-game test harness: launcher, bootstrap, SCAR harness and cases (`docs/runtime-testing.md`) |
+| `reports/runtime/` | Artifacts of each in-game test run (not tracked) |
+| `tools/`, `downloads/` | Portable tools and downloaded packages |
+
+Only modified files belong in the mod source. Keep extracted originals in
+`reference/`; the game inherits all other data from its original archives.
+Do not edit Blitzkrieg or Improved data for this project.
+
+## Everyday workflow
+
+Run these commands from this `_Modding` directory:
+
+```powershell
+# Before an edit, preserve the current editable mod.
+python .\scripts\manage.py snapshot
+
+# Inspect or convert an original without changing it.
+.\rgd.cmd info .\reference\vanilla\Data\attrib\sbps\races\allies\soldiers\rifleman_squad.rgd
+.\rgd.cmd to-text .\reference\vanilla\Data\attrib\sbps\races\allies\soldiers\rifleman_squad.rgd -o .\reports\rifleman.rgd.txt
+
+# Put only approved gameplay edits in workspace\Hedgefire, then deploy.
+python .\scripts\manage.py deploy
+python .\scripts\manage.py check
+
+# Test a gameplay change in game (starts the game windowed, no input needed).
+python .\scripts\run-runtime-test.py garrison_repair
+
+# Verify binary (byte for byte) and text conversions on the actual original RGD corpus.
+node .\scripts\verify-toolchain.js
+```
+
+Deployment refuses to write while Company of Heroes is running.
+It copies only the project's own descriptors and content. It backs up
+files it replaces. A file that an earlier deployment installed and that is gone
+from source is moved into the same backup; if its deployed copy changed since, the
+deployment stops for review. Tests: `python -m unittest test-manage` from `scripts`.
+Do not use `manage.py init`
+again: it intentionally refuses to overwrite an existing source workspace.
+
+Use Corsix on the deployed `Hedgefire.module` when desired. If it saves a file
+inside the game's `Hedgefire/` directory, copy that change back into
+`workspace/Hedgefire/` before the next deployment and record it in Git.
+
+The core data areas are `ebps` (individual entities), `sbps` (squads), `weapon`,
+`abilities`, `upgrade`, `racebps`, and `commander_tree`. Adding a recruitable unit
+usually also requires a production-building or call-in reference, a free UI
+position, English strings, requirements, and appropriate AI support.
+
+## First manual launch
+
+The desktop shortcut **Hedgefire (Dev)** runs `Start-Mod.cmd` on this PC; rebuild it with
+`scripts/create-desktop-shortcut.ps1`. Friends install and start Hedgefire with its launcher
+instead (`docs/hedgefire-design.md`).
+
+1. Close any running copy of Company of Heroes.
+2. Run `Start-Mod.cmd` (or the desktop shortcut). It selects artwork before launching `RelicCOH.exe -mod Hedgefire -dev`.
+3. Confirm the main menu opens, then start a small Skirmish.
+4. Separately check the relevant original and Tales of Valor campaigns.
+5. For LAN, install identical game and mod versions on every participant's PC
+   and test a lobby and match. Do not assume stock multiplayer compatibility.
+
+The Hedgefire start-up loading screen was checked in game on 2026-11-14; the main menu opens behind
+the installed game's disc prompt and Relic Online login, so a person checks it. Campaign
+availability and LAN connectivity remain unverified. For campaign changes,
+start with a fresh mission rather than assuming an old save will apply them.
+For diagnostics, use the game's profile `warnings.log` when it is generated.
+
+To play the original game, use the normal game launcher instead of `Start-Mod.cmd`.
+No original game files need restoring for that switch.
+
+## Art and future content
+
+New squad compositions, weapons, stats, abilities, costs, and build menus can be
+developed with the installed tools using existing game assets. Entirely new
+character meshes, rigs, and animations need an additional compatible art pipeline;
+that work is not validated or installed yet. Select those tools when a concrete
+asset request establishes the format and animation requirements.
+
+## Verification limits
+
+File parsing and roundtrip checks prove the data tools can process this installed
+dataset; they do not prove the engine will accept every future mod change.
+The writer rebuilds RGD containers. Check semantic data, version, extra chunks,
+and engine behavior before using it for a new type of game asset.
+
+The Git repository in this kit tracks source, scripts, documentation, and compact
+reports. Downloaded tools, extracted game content, and backups are excluded.
+
+## Hedgefire art
+
+Masters, their layout rules and how images from the house image server are imported:
+`design/hedgefire/README.md`. How the art reaches the front end, the rotation of three loading
+and three menu variants per launch, and the checks: `docs/branding-runtime-fix.md`. Versioned,
+lossless RGT/TGA exports are in `workspace/Hedgefire/Branding/`; active aliases are generated
+only under `../Hedgefire/Data/`, with `reports/branding-state.json` recording the selection.
+The game executables, original archives and stock descriptors remain untouched.
+
+```powershell
+# Rebuild the exports after an approved art change, then install them.
+.\tools\art-venv\Scripts\python.exe .\scripts\export-branding.py
+python .\scripts\launch-mod.py --prepare-only
+python .\scripts\manage.py check
+```
+
+Original UI textures can be inspected without starting the game using
+`scripts/inspect-ui-assets.py` and `scripts/preview-rgt.py`. The latter uses Pillow
+from the isolated `tools/art-venv/` Python environment. Its native image decoder
+supports the raw BGRA/BGR and DXTC texture forms needed for this review; other
+RGT variants require separate validation.
+
+## Sniper population
+
+Six US and Wehrmacht entity overrides set `population_ext.personnel_pop` to 1.
+The British campaign commando sniper already costs 1 and is inherited unchanged.
+Other unit statistics are unchanged. Verify the data without starting the game:
+
+```powershell
+node .\scripts\set-sniper-population.js --check
+python .\scripts\manage.py check
+```
+
+The targets are listed in `config/sniper-population.json`. The same sniper
+entities also carry the sight edit from `docs/range-sight.md`; shared float
+patching lives in `scripts/lib/rgd-edit.js`.
+
+For the runtime check, start a fresh Skirmish through `Start-Mod.cmd` and recruit
+a sniper: used population should rise by 1. Campaign and LAN tests remain separate.

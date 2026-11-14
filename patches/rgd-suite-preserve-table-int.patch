@@ -1,0 +1,16 @@
+--- a/bundled/rgd-tools/dist/writer.js
++++ b/bundled/rgd-tools/dist/writer.js
+@@ -261,7 +261,12 @@
+     // Now write keys
+     for (let i = 0; i < sorted.length; i++) {
+         const entry = sorted[i];
+-        const typeToWrite = (entry.type === types_1.RgdDataType.Table && numeric)
++        // TableInt when the parent table is numeric, or when this table's own keys are all
++        // numeric ($REF aside, at least one): the stock files type building panel 'verts'
++        // tables so. The parent rule alone wrote them as Table (Hedgefire patch).
++        const own = (entry.type === types_1.RgdDataType.Table || entry.type === types_1.RgdDataType.TableInt)
++            ? entry.value.entries.filter(e => e.type !== types_1.RgdDataType.NoData && e.hash !== REF_HASH) : [];
++        const typeToWrite = (entry.type === types_1.RgdDataType.Table && (numeric || (own.length > 0 && isNumericTable(own))))
+             ? types_1.RgdDataType.TableInt
+             : entry.type;
+         // Use existing hash, or compute from name if hash is 0

@@ -1,0 +1,225 @@
+{
+  "description": "Engineers that bought the unlock repair the HQ, bunker or converted house they occupy: the structure shows a Repair toggle on its own panel. See docs/garrison-repair.md.",
+  "revision": 11,
+  "in_structure": {
+    "behaviour": "A player HQ, bunker or machine-gun nest, or a house a player converted into a building (the house that became an HQ), with an unlocked engineer squad inside shows a Repair toggle on its own panel (user decisions, 2026-11-09, 2026-11-10 and 2026-11-11). On: the engineers inside repair it at their squad's vanilla repair rate and keep firing (user decision, 2026-11-07); its health bar grows as an HQ's does (user request, 2026-11-11). An HQ, bunker or nest shows the spinning repair wrench, a converted house a repeating 'Repairing' kicker. Full health, off, or leaving: the repair stops; at full health the toggle switches itself off, and a converted house gets its broken walls back. Unconverted houses show no toggle.",
+    "radius": 5,
+    "unit_types": {
+      "structure": "type_unit_class\\building.lua",
+      "house": "type_unit_class\\ambient_building.lua"
+    },
+    "unit_types_note": "The crew mark and the crew repair reach both: with the HQ health settings (see houses) a regeneration modifier raises a house's health as it raises an HQ's.",
+    "regeneration_hp_per_second_per_value": 8,
+    "rate_note": "Measured in game (tests/runtime/cases/probe_repair_rates.scar, 2026-11-09): a health regeneration modifier of value v heals 8 v hit points per second (the simulation runs 8 ticks per second), and vanilla Repair heals its heal amount in hit points per second per squad, the same for 1 or 3 engineers.",
+    "precedents": {
+      "reach_structures": "Blitzkrieg abilities/axis_ammunitions_supply.rgd runs three area target actions side by side: the one that reaches buildings sets entity_targets = true, the one that reaches vehicles keeps it false. Every area target in the stock and Blitzkrieg data that reaches buildings sets it.",
+      "from_inside": "Vanilla abilities/commonwealth_bren_capture_enable.rgd: an always_on, all_entities ability of infantry inside a Bren carrier finds the carrier with an area target of radius 2. Blitzkrieg abilities/building_submenue_fhq.rgd: a house finds the squads inside it within 5 m.",
+      "order_squads_inside": "Blitzkrieg ebps/races/allies/buildings/allies_slit_trench.rgd and the axis HQs give the soldiers or infantry within 1-5 m a marker slot item through an area target action; abilities require it, and nothing removes it explicitly. Runtime test (2026-11-09): the game removes it when the action ends (toggle off), but not from a squad that walks out of the area while the toggle stays on, so the crew mark's end actions drop it when the squad leaves.",
+      "repair_by_modifier": "Blitzkrieg ebps/races/allies/buildings/triage_center.rgd heals with a health_regeneration_modifier from an area target action. Runtime tests (2026-11-09): heal_action does nothing to a structure reached by an area target, and a requirement_action inside the subactions never ran its ability actions; an exclusive regeneration modifier applied directly repairs at exactly the vanilla rate and goes when the ability ends.",
+      "structure_toggle": "Blitzkrieg abilities/building_submenue_fhq.rgd: a toggle on a house panel, shown by required_entity_upgrade, whose area target action reaches the squads inside the house.",
+      "toggle_icon": "Every stock and Blitzkrieg toggle with a button sets ui_alternate_icon; revision 6 left it empty and the button turned pink in game. Measured in game (tests/runtime/cases/probe_toggle_icon.scar, 2026-11-12): the button shows ui_info.icon_name while the toggle is on and ui_alternate_icon while it is off. The stock names agree (camouflage_toggled: icon_name camouflage_on, ui_alternate_icon camouflage_off), and 32 Blitzkrieg toggles (hold_ground, hmg_camouflage_toggled) put a lit _hover texture in icon_name and the plain one in ui_alternate_icon."
+    },
+    "scope_note": "The player HQs, bunkers and machine-gun nests (ebps/races/**), and every house a player converts into a building (user decision 2026-11-11). The conversion upgrades add the house toggle, as Blitzkrieg adds its forward HQ submenu. Every convertible house takes the HQ health settings (see houses), so that a converted house is repaired as an HQ is (user decision 2026-11-12); a stock house uses the panel health system, whose health bar follows its destroyed panels and which nothing can restore one panel at a time.",
+    "repair_icon": {
+      "state_machine": "Blowtorch_State",
+      "on": "Active",
+      "off": "Inactive",
+      "note": "Vanilla Repair sets Blowtorch_State to Active on its target; the HQ, bunker and nest models play their repair_icon (fx_ui\\repair_ring_01, the spinning wrench) while it is Active. The crew repair applies the same state to the structure through a critical animator_set_state in its area target, undone to Inactive when the repair ends."
+    }
+  },
+  "crew": {
+    "template": "abilities/commonwealth_bren_capture_enable.rgd",
+    "mark": {
+      "kit": "abilities/hedgefire_garrison_crew_kit.rgd",
+      "expert_engineer": "abilities/hedgefire_garrison_crew_expert.rgd"
+    },
+    "mark_note": "One always_on ability per unlock marks the occupied structure; the repair abilities below repair it while the squad holds the repair order.",
+    "variants": [
+      {
+        "vanilla": "abilities/repair_ability.rgd",
+        "file": "abilities/hedgefire_garrison_repair.rgd",
+        "unlock": "kit"
+      },
+      {
+        "vanilla": "abilities/repair_ability_pe.rgd",
+        "file": "abilities/hedgefire_garrison_repair_pe.rgd",
+        "unlock": "kit"
+      },
+      {
+        "vanilla": "abilities/repair_ability_pe.rgd",
+        "file": "abilities/hedgefire_garrison_repair_pe_unimproved.rgd",
+        "unlock": "kit",
+        "while": "unimproved"
+      },
+      {
+        "vanilla": "abilities/repair_ability_pe_improved.rgd",
+        "file": "abilities/hedgefire_garrison_repair_pe_improved.rgd",
+        "unlock": "kit",
+        "while": "improved"
+      },
+      {
+        "vanilla": "abilities/repair_ability_over_repair.rgd",
+        "file": "abilities/hedgefire_garrison_repair_over_repair.rgd",
+        "unlock": "expert_engineer"
+      }
+    ]
+  },
+  "kit_variant_of": {
+    "abilities/repair_ability.rgd": "abilities/repair_ability.rgd",
+    "abilities/repair_ability_pioneer_vet_3.rgd": "abilities/repair_ability.rgd",
+    "abilities/repair_ability_pe.rgd": "abilities/repair_ability_pe.rgd"
+  },
+  "kit_variant_note": "A kit squad statically owns the crew ability of each vanilla repair it owns. Pioneers' veteran repair heals as fast as the base repair (5), so both map to one crew ability. A squad that a repair improvement reaches owns the two gated Panzer Elite crews instead (see improvements).",
+  "toggle": {
+    "file": "abilities/hedgefire_structure_repair.rgd",
+    "template": "abilities/repair_ability.rgd",
+    "ui_group_position": 7,
+    "position_note": "A structure's panel also shows the in-hold abilities of the squads inside it. Position 8 (revision 7 as first built) collided with the Wehrmacht medical kit in game (user session log, 2026-11-09). Position 7 is free on every garrisonable structure and in every in-hold squad ability, and it is where squads show vanilla Repair.",
+    "reserved_positions": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "icons": {
+      "on": "abilities\\icon_ability_allied_repair_hover",
+      "off": "abilities\\icon_ability_allied_repair"
+    },
+    "icons_note": "The button shows ui_info.icon_name while the toggle is on and ui_alternate_icon while it is off (measured, see precedents.toggle_icon), so icon_name takes the lit _hover texture and ui_alternate_icon the plain one, as in Blitzkrieg's toggles: the button lights up while the engineers repair. Revisions 7 to 10 had them the other way round, and the button was lit while off.",
+    "icon_archive": "WW2/Archives/WW2Art.sga",
+    "icon_folder": "Data\\art\\ui\\ingame",
+    "squad_search": {
+      "radius": 5,
+      "unit_type": "infantry",
+      "note": "The forward HQ precedent reaches the squads inside a house with these settings."
+    }
+  },
+  "converted_toggle": {
+    "file": "abilities/hedgefire_structure_repair_converted.rgd",
+    "conversions": [
+      "upgrade/convert_ambient_building.rgd",
+      "upgrade/convert_ambient_building_panzer_elite.rgd",
+      "upgrade/convert_ambient_building_sp_church.rgd"
+    ],
+    "note": "The Repair toggle of houses, for a house that a player converted with the stock upgrade convert_ambient_building (or its Panzer Elite and campaign church versions), the house that became an HQ (user decision, 2026-11-11). Each conversion upgrade adds it to the house with a replace_ability_action that removes nothing, as Blitzkrieg's convert_ambient_building adds building_submenue_fhq (reference/blitzkrieg/base, upgrade/convert_ambient_building.rgd). It shows while the house carries the crew mark and a conversion; Blitzkrieg gates on the same entity upgrade inside nested required_binary_expr (sbps/races/axis/vehicles/50mm_pak38.rgd).",
+    "help_note": "The house toggle's help text says that the broken walls come back once the house is fully repaired.",
+    "kicker": {
+      "string": 5,
+      "colour_rgba": [255, 220, 120, 255],
+      "duration": 1.0,
+      "loop_interval": 1.0,
+      "team_only": false,
+      "note": "House models have no repair icon (no Blowtorch_State), so while the house toggle is on its start_self_actions repeat a floating 'Repairing' kicker above the house. Stock toggles put kicker_message_action in start_self_actions (67 of them, e.g. commonwealth_building_toggle), and the stock button_enemy_vehicle repeats one with loop_interval. A UI decorator was tried first (revision 9 draft): the structure decorator's only art object, boobytrap, showed nothing above a garrisoned house."
+    }
+  },
+  "houses": {
+    "rule": "Every vanilla entity blueprint under ebps/environment/ whose hold accepts infantry by command (hold_infantry, disallow_load_command false, enable_trigger_abilities_in_hold true), whose unit types include ambient_building, that has an ability_ext with a free slot, and whose upgrade_ext offers one of the conversions.",
+    "use_panel_health_system": false,
+    "can_repair": true,
+    "hitpoints_multiplier": 2.45,
+    "note": "The HQ health settings (user decision 2026-11-12): a stock HQ has use_panel_health_system = false and can_repair = true; a house has the opposite. With them a house's health bar shows its hit points, a regeneration modifier repairs it at the vanilla rate, and it falls when its hit points reach 0; its walls still break as it is hit. Everything else in the house file stays stock.",
+    "hitpoints_note": "Measured with a Sherman on plaster_2x1_01 (2026-11-12): each hit took 175 hit points, whatever the house's maximum; the stock house fell after about 7 hits (35 s), the HQ-settings house with its stock 500 hit points after 3 (16 s), and with 1225 (x 2.45) it stood until the 7th. So every panel house's stock hit points are multiplied by 2.45 (user choice: keep the stock durability against tanks). Other weapons were not measured. Two campaign towers (concrete_1x2_tower_01/02_sp_m07) already use hit points in vanilla: they only become repairable and keep their hit points.",
+    "writer_note": "These overrides need the RGD writer patch patches/rgd-suite-preserve-table-int.patch: without it the panel vertex lists of building files were written as plain tables, and every rebuilt house took no damage, then collapsed at once, and starts crashed far more often (revisions 7 and the first revision 9 draft). The build checks that an unchanged rebuild of a stock house is byte-identical."
+  },
+  "scar": {
+    "template": "scripts/templates/garrison-repair.scar",
+    "module": "Data/scar/hedgefire_garrison_repair.scar",
+    "scarutil": "Data/scar/scarutil.scar",
+    "stock_archive": "WW2/Archives/WW2Data.sga",
+    "stock_path": "Data\\scar\\scarutil.scar",
+    "import_after": "import(\"GarrisonBuilding.scar\")",
+    "import_line": "import(\"hedgefire_garrison_repair.scar\")",
+    "interval": 0.5,
+    "note": "Attribute data cannot end a repair at full health (the regeneration modifier has no end of its own) nor rebuild a house's broken walls. A SCAR rule does both, imported by the mod's copy of the stock scarutil.scar, which every mission and win condition imports; Blitzkrieg changes the same file. Every interval, for each structure that holds a squad with the repair order (its toggle is on) and is at full health (Entity_GetHealthPercentage 1): a converted house gets its walls back (Entity_BuildingReset, which keeps the conversion, the owner, the squads inside and the production queue: probe_house_reset), and the structure's toggle is stopped (Entity_StopAbility with three arguments: probe_stop_ability)."
+  },
+  "markers": {
+    "template": "upgrade/ability_lock_out.rgd",
+    "crew": "upgrade/hedgefire_repair_crew.rgd"
+  },
+  "order": {
+    "file": "slot_item/hedgefire_repair_order.rgd",
+    "template": "slot_item/commonwealth_expert_wrench.rgd",
+    "fields": {
+      "slot_size": 0,
+      "can_stack": false,
+      "can_stack_max": 1,
+      "is_entity_user": true,
+      "item_uses": 1,
+      "can_drop": false,
+      "owner_type": "squad",
+      "hardpoint": 1
+    },
+    "fields_note": "The values of the Blitzkrieg marker slot items forward_hq and slit_trench: no slot space, one per squad, never dropped."
+  },
+  "structures": {
+    "rule": "Every vanilla entity blueprint under ebps/races/ whose hold accepts infantry by command (hold_infantry, disallow_load_command false, enable_trigger_abilities_in_hold true), whose unit types include building, and that has an ability_ext with a free slot.",
+    "skipped_note": "Structures without an ability_ext are skipped: adding an extension has no precedent in the stock or Blitzkrieg data.",
+    "excluded": {
+      "ebps/races/axis_panzer_elite/buildings/hq_sp_hells_highway.rgd": "Campaign-only Panzer Elite HQ (Hell's Highway) whose embedded panel data points to another model's panel file (RoughStone_3x5_ChurchOld_02.puax). Every start-up crash of revision 8 (2 of 20 starts, 2026-11-11) and the remaining crashes of the archive experiments happened while the game loaded it."
+    },
+    "health_note": "Every selected player structure is repairable in vanilla (can_repair = true), so the regeneration modifier raises its health with no change to its health flags (bunker measured in game); the build checks it. Houses get the HQ health settings instead (see houses)."
+  },
+  "upgrade": {
+    "file": "upgrade/hedgefire_structure_repair_kit.rgd",
+    "template": "upgrade/allies/items/allies_squad_item_minesweeper.rgd",
+    "munition": 40,
+    "seconds": 20,
+    "ui_group_position": 3,
+    "icon_name": "upgrades/icon_upgrade_cmnw_repair_pack",
+    "squads": [
+      "sbps/races/allies/soldiers/engineer_infantry.rgd",
+      "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
+      "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
+      "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
+      "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
+      "sbps/races/axis/soldiers/pioneer_squad.rgd",
+      "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
+      "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
+      "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
+      "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
+      "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd"
+    ]
+  },
+  "expert_engineer": {
+    "file": "upgrade/allies_cw/items/commonwealth_sgt_expert_engineer.rgd",
+    "note": "British Royal Engineers have one sergeant upgrade slot. The vanilla Expert Engineer (unchanged) unlocks the crew ability of the over-repair it grants.",
+    "squads": [
+      "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
+      "sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd"
+    ]
+  },
+  "improvements": {
+    "upgrades": [
+      "upgrade/axis_pe/upgrade_advanced_repair.rgd",
+      "upgrade/axis_pe/pgrenadier_upgrade_b1u2.rgd"
+    ],
+    "vanilla_from": "abilities/repair_ability_pe.rgd",
+    "vanilla_to": "abilities/repair_ability_pe_improved.rgd",
+    "note": "Two Panzer Elite player upgrades swap a squad's repair_ability_pe for repair_ability_pe_improved (filter actions per squad type). A squad they reach owns both gated crews statically: the 'unimproved' one runs while the player owns none of them, the 'improved' one while it owns one, as Blitzkrieg gives Panzer Grenadiers both repairs gated on the player upgrade. Revisions 7 to 10 added a parallel swap of the crews to the upgrades instead: a squad made after the purchase got it, but a squad that existed already kept the base crew (probe_pe_improvement, probe_pe_ownership, 2026-11-12), most likely because an always_on ability counts as running and requires_removal cannot remove it; the stock swap of its outside Repair did happen."
+  },
+  "retired_files": [
+    "abilities/hedgefire_garrison_repair_cw.rgd",
+    "abilities/hedgefire_garrison_repair_placeholder.rgd",
+    "abilities/hedgefire_garrison_repair_helper.rgd",
+    "abilities/hedgefire_garrison_repair_helper_cw.rgd",
+    "upgrade/hedgefire_garrison_repair_enter.rgd",
+    "upgrade/hedgefire_garrison_repair_exit.rgd",
+    "abilities/hedgefire_repair_ability.rgd",
+    "abilities/hedgefire_repair_ability_pioneer_vet_3.rgd",
+    "abilities/hedgefire_repair_ability_pe.rgd",
+    "abilities/hedgefire_repair_ability_pe_improved.rgd",
+    "abilities/hedgefire_repair_ability_over_repair.rgd",
+    "upgrade/allies_cw/items/commonwealth_sgt_expert_engineer.rgd",
+    "abilities/hedgefire_garrisoned_marker.rgd",
+    "upgrade/hedgefire_garrisoned.rgd",
+    "upgrade/hedgefire_repair_on.rgd"
+  ],
+  "strings": [
+    "Structure Repair Kit",
+    "Lets this squad repair the HQ, bunker or converted house it occupies.",
+    "Select the occupied structure and toggle Repair on its panel. British Royal Engineers get this with Expert Engineer.",
+    "Engineers inside with a Structure Repair Kit (British: Expert Engineer) repair this structure while this is on. They keep firing.",
+    "Engineers inside with a Structure Repair Kit (British: Expert Engineer) repair this house while this is on; once it is fully repaired, its broken walls are rebuilt. They keep firing.",
+    "Repairing"
+  ]
+}

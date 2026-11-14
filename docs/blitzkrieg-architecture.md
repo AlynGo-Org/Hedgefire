@@ -1,0 +1,273 @@
+# Blitzkrieg architecture (reference)
+
+How the Blitzkrieg Mod team builds features on Company of Heroes 2.602, and which of
+their patterns this project adopts. Studied on 2026-11-07 at the user's request.
+
+The base stays the original Tales of Valor data. Blitzkrieg data and assets may be
+copied when useful (user decision, 2026-11-07), only as self-contained copies; see
+[Copying from Blitzkrieg](#copying-from-blitzkrieg).
+
+## Sources and method
+
+Read-only. Nothing in the installed `Blitzkrieg/` folder was changed.
+
+- `Blitzkrieg.module` (Blitzkrieg 5.3.6) and the strings inside `Blitzkrieg Launcher.exe`.
+- Archive listings through the RGD Suite `SgaArchive` reader.
+- SCAR libraries extracted from `BKDataPatch.sga` and compared with the originals in
+  `WW2/Archives/WW2Data.sga`.
+- Attribute archives extracted for study (git-ignored), patch over base:
+
+  ```powershell
+  .\rgd.cmd extract-sga ..\Blitzkrieg\Archives\BKAttrib.sga reference\blitzkrieg\base
+  .\rgd.cmd extract-sga ..\Blitzkrieg\Archives\BKAttribPatch.sga reference\blitzkrieg\patch
+  ```
+
+## Packaging and launch
+
+| Item | Blitzkrieg | This project |
+| --- | --- | --- |
+| Engine code | Stock `WW2Mod` DLL (`DllName = WW2Mod`) | Same |
+| Attributes | Loose `Blitzkrieg\DataAttrib` (30 hot-fix files, no houses) over archive layers `BKAttribMOD1`, `BKAttribPatch`, `BKAttribDLC2`, `BKAttribDLC1`, `BKAttrib` (with its 261 house overrides), then the stock archive. Missing layer names are tolerated and reserved for later patches | Loose `Hedgefire\DataAttrib` over the stock archives, including 234 house overrides (garrison repair) |
+| Data and art | Loose `Blitzkrieg\Data` over `BKDataPatch`, `BKData`, `BKArt*` and the stock archives; one archive per map | Loose `Hedgefire\Data` |
+| Launch | .NET launcher: `RelicCOH.exe -mod Blitzkrieg -dev -nomovies` (or through Steam) | `Start-Mod.cmd`: `RelicCOH.exe -mod Hedgefire -dev` |
+
+Loose override folders and `-dev` are the same deployment model. Archive layers suit a
+large mod that ships patches; this mod is small enough for loose files. Loose house overrides
+once made the game crash at start-up far more often; the cause was this project's RGD writer, which
+wrote the panel vertex lists of building files with the wrong table type
+([crashes](runtime-testing.md#crashes), fixed by `patches/rgd-suite-preserve-table-int.patch`).
+With the fix, 234 loose house overrides start without a crash.
+
+## SCAR scope
+
+Blitzkrieg changes only these SCAR files, and no gameplay mechanic is implemented in SCAR:
+
+- `Data\scar\luaconsts.scar`: blueprint constants for the new units (about 1,250 added
+  lines), so the stock scripts and win conditions can refer to them.
+- `Data\scar\wcutil.scar`: new structures counted by the annihilation win conditions.
+- `Data\scar\scarutil.scar`: comments out the `-dev` cheat script import.
+- `Data\scar\winconditions\`: custom annihilation and victory-point variants.
+
+Features are attribute data, and SCAR stays in its standard places. This project follows the
+same split (rule in the game root's `AGENTS.md`). Its one SCAR rule (garrison repair: ending a
+repair at full health and rebuilding a converted house's walls, which data cannot express) is imported by
+the mod's copy of `scarutil.scar`, the stock file plus one import line, as Blitzkrieg ships its own
+copy of that file.
+
+## Attribute patterns
+
+1. **A dedicated blueprint per use.** Instead of editing a shared stock blueprint,
+   Blitzkrieg adds one per squad or role. Repair alone has about 40 variants
+   (`repair_ability_us_engi`, `_wh`, `_re`, `_cw_sappers`, `_combat_engineer`,
+   `_defensive`, `_westwall`, ...), each with its own button position.
+2. **Static ownership, gated display.** A squad owns every variant it may need.
+   Requirements with reason `usage_and_display` decide which one shows:
+   `required_player_upgrade` (for example `veteran_support_3`, `axis_defense`),
+   `required_squad_upgrade` (marker upgrades, pattern 3), `required_slot_item` (with
+   `display_requirement = true`), `required_entity`, and `required_binary_expr` /
+   `required_unary_expr` combinations. Example: Panzer Grenadiers own both
+   `repair_ability_pe` and `repair_ability_pe_improved`, gated on the player upgrade
+   `upgrade_advanced_repair`; the stock game swaps them instead. Garrison repair (revision 11)
+   gates its two Panzer Elite crew repairs the same way, because a swap did not reach the
+   always_on abilities of squads that already existed ([measured in game](#measured-in-game)).
+   `required_in_state` appears as a top-level requirement only with reason `usage`. Nested
+   inside `required_unary_expr` / `required_binary_expr` it also appears with
+   `usage_and_display`, as `not garrisoned` OR'd with slot-item or marker conditions
+   (`ally_throw_satchel_charge`, `ambush_camo_timed_commandos`). This project's tests
+   showed that a top-level garrisoned display gate does not hide a button (revisions 2 and 3
+   of `docs/garrison-repair.md`), so a state-dependent button here uses a marker (pattern 3).
+3. **State through marker squad upgrades.** An ability adds a marker upgrade when it
+   starts (`upgrade_add`) and removes it when it ends (`upgrade_remove`); other
+   abilities gate on the marker. Examples:
+   - `squad_submenue`: a toggle, usable inside structures, at position 9. It adds
+     `ability_lock_out_submenue`, which switches the visible button set (a submenu).
+   - `hold_ground`: a toggle that adds `ability_lock_out_holdground`, which blocks sprint.
+   - `building_submenue_fhq`: a toggle at position 8 of the panel of a house converted to a
+     forward HQ, shown by `required_entity_upgrade`. Blitzkrieg's `convert_ambient_building`
+     upgrade adds it to the house with a `replace_ability_action` that removes nothing, so no house
+     file needs it. On, it adds `ability_lock_out_submenue_fhq` to the house itself and, through an
+     area target action (radius 5, allied infantry), to the squads inside the house; off removes
+     both.
+   - `axis_stormtrooper_halftrack_medic_aura`: always_on; when its usage requirement
+     (not moving, not in combat) fails, its `end_self_actions` add `ability_lock_out_truck`.
+
+   Marker upgrades: `ability_lock_out`, `_camo`, `_counter_battery`, `_holdground`,
+   `_submenue`, `_submenue_fhq`, `_truck`.
+4. **Permanent progression through swaps.** `replace_ability_action` with
+   `requires_removal = true` in squad veterancy ranks: for example US Engineers swap
+   `repair_ability` for `repair_ability_pioneer_vet_3` at rank 4, and sprint for `_vet3` at rank 3.
+   A player upgrade's swap of an always_on ability reaches only the squads made after it; the
+   squads already on the field keep the old one ([measured in game](#measured-in-game)).
+5. **Effects while garrisoned.** An always_on ability usable inside structures runs a
+   `requirement_action` gated on `required_in_state.garrisoned` and
+   `required_in_cover` (`tp_garrison_cover`), which applies modifiers (`building_camo`).
+6. **Content around a unit.** New blueprints, art in their own archives, strings per
+   language under `Locale\`, constants in `luaconsts.scar`, and AI plans and
+   personalities under `Data\ai` and `Data\squadai`.
+7. **Camera.** A `Data\camera.lua` override with `DistMax = 60`: the same file and value
+   as this project's camera zoom (`docs/camera-zoom.md`).
+8. **Area actions instead of a target click.** `action\ability_action\target.lua` with
+   `area_info` (circle and radius), `do_recalc_targets` and a `target_info` filter runs its
+   `subactions` on every unit it finds around the caster, for as long as the ability runs.
+   Vanilla puts only critical actions in `subactions`; Blitzkrieg also puts ability actions
+   there (`heal_action`, `requirement_action`, `upgrade_add`, `upgrade_remove`, ...).
+   - `commonwealth_hull_down_churchill_avre`: a toggle whose area target (radius 20) runs
+     `heal_action` (5) on every allied vehicle: repair without a target click.
+   - Vanilla `commonwealth_bren_capture_enable`: always_on, `all_entities` and usable inside a
+     hold; British infantry inside a Bren carrier reach the carrier with radius 2. Blitzkrieg's
+     in-garrison `building_camo` also uses `all_entities`.
+   - **`entity_targets` decides what an area search finds.** With `false` it finds squads
+     (infantry, vehicles); every search in the stock and Blitzkrieg data that must reach
+     buildings sets `true`. `axis_ammunitions_supply` shows both side by side: radius 20,
+     `false` for allied vehicles, `true` with `is_building` for buildings.
+   - A `requirement_action` inside the subactions is re-evaluated for each target over time:
+     the Blitzkrieg triage center heals only infantry that stand still. Vanilla
+     `villers_bocage_self_repair` heals inside a `requirement_action` with
+     `kill_action_on_failed_requirements` that stops and restarts the heal with its requirement.
+     Over structures it failed in game: such a `requirement_action` never ran its ability
+     actions, and `heal_action` there did nothing ([measured in game](#measured-in-game)).
+   - Area-applied slot items have no explicit removal anywhere (`slot_item\slit_trench`,
+     `slot_item\forward_hq`): the game removes them when the ability ends, but not from a
+     target that walks out of the area while it still runs ([measured in game](#measured-in-game)).
+     Area-applied `upgrade_add` is not removed either, so the forward HQ removes its upgrades in
+     its end actions.
+
+None of Blitzkrieg's repair abilities works from inside a structure or repairs houses.
+This project's in-structure repair combines patterns 1, 2, 3 and 8 (`docs/garrison-repair.md`).
+
+**Toggle icons.** Every stock and Blitzkrieg toggle with a button sets `ui_alternate_icon`. The
+button shows `ui_info.icon_name` while the toggle is on and `ui_alternate_icon` while it is off
+([measured in game](#measured-in-game)). The stock names follow that rule (`camouflage_toggled`:
+`camouflage_on` / `camouflage_off`; `ambush_camo_toggled`: `_enabled` / `_disabled`; hull down
+shows `hull_down` while off and `hull_down_release` while on), and 32 Blitzkrieg toggles
+(`hold_ground`, `hmg_camouflage_toggled`, `building_submenue`) put a lit `_hover` texture in
+`icon_name` and the plain one in `ui_alternate_icon`, so their button lights up while on. The two
+stock toggles without one have no button. Revision 6 of `docs/garrison-repair.md` left it empty,
+and its button showed a missing (pink) texture.
+
+A targeted ability is not a precedent for acting on the caster's own structure. The Panzer
+Elite building booby trap has `garrison_target` and `enable_in_hold`, but a garrisoned squad
+could not cast a targeted Repair with those flags on its own structure (revision 5 test).
+
+## Measured in game
+
+A precedent shows that the engine accepts a combination; how it behaves is measured with the
+[runtime harness](runtime-testing.md). Probes and cases are in `tests/runtime/cases/`; all
+measured from 2026-11-09 to 2026-11-12, with US units unless a row names another army.
+
+| Behaviour | Measured by |
+| --- | --- |
+| A `health_regeneration_modifier` of value v heals 8 v hit points per second | `probe_repair_rates` |
+| Vanilla Repair heals its `heal_action` amount per second per squad on a structure, the same for one engineer or three (US Engineers: 5) | `probe_repair_rates` |
+| Two regeneration modifiers on one entity add up (two of 0.25: 4 hit points per second) unless they are `exclusive` (2) | `probe_regen_stacking` |
+| A stock house (`regeneration_disabled = true`, `can_repair = false`, panel health system) gains nothing from a regeneration modifier. A house with the HQ health settings (`use_panel_health_system = false`, `can_repair = true`) gains its hit points from one, as an HQ, and shows them on its health bar | `probe_structure_heal`, `probe_converted_house`, `probe_house_hq_health` |
+| `heal_action` in an area target's subactions does nothing to a structure; a `requirement_action` there never ran its ability actions | first build of garrison repair revision 7 |
+| A critical `apply_modifiers_action` placed directly in the subactions works, and its modifier goes when the ability ends | `garrison_repair` |
+| Slot items applied by an area target go when the ability ends, but stay on a squad that walks out of the area while it runs | `garrison_repair` (bunker) |
+| A held house belongs to its occupant and returns to the world on leaving, so a search run on leaving must accept "not enemy", not "allied" | `garrison_repair`, `probe_crew_mark` |
+| A structure's panel shows the in-hold abilities of the squads inside it (the Wehrmacht medical kit at position 8) | the user's session log |
+| An archived attribute file whose recorded time is older than the stock data (time 0) keeps the stock health behaviour of a house (no regeneration), although the loaded attribute values are the override's; with a recent time it behaves like a loose file | `probe_house_panels`, `probe_structure_heal` |
+| Building overrides written by the unpatched RGD writer (panel vertex lists typed `table` instead of `table_int`) raised the rate of a start-up crash in the panel loader; written with the fix, 234 house overrides crashed none of 20 starts | start-up checks (`--boots`), [crashes](runtime-testing.md#crashes) |
+| Player HQ blueprints carry their own panel data inside `building_destruction_ext` (64 to 226 panels each, with -1 neighbours) although `use_panel_health_system` is false; bunkers and nests carry none. The Hell's Highway HQ (`hq_sp_hells_highway`) points to another model's panel file, and loading its override, written by the unpatched RGD writer, caused every start-up crash of the first revision 8 build | the stock attribute files, `read-crash-dumps.py` |
+| Every house override written by the unpatched RGD writer misbehaved: with `regeneration_disabled = false` it took no damage at all (a Sherman fired for 40 s without effect; a stock house fell in 35 s), and with only an added ability, or with the HQ health settings, no panel fell and its health did not drop, then it collapsed at once. A byte-for-byte copy of the stock file behaved like the stock house, and so did the same overrides once written by the fixed writer | `probe_house_damage`, `probe_house_health_bar`, `probe_house_hq_health` (2026-11-10 to 2026-11-12) |
+| A Sherman hit takes 175 hit points from a house with the HQ health settings, whatever its maximum; with the stock 500 the house fell after 3 hits (16 s), with 1225 it stood until the 7th, as many as the stock house took (35 s). Its walls still break, less often than its hit points drop | `probe_house_hq_health`, `probe_house_damage` |
+| A house's health bar follows its destroyed panels (`Entity_GetHealthPercentage`; each of the test house's 14 panels took 2/14), and it falls when enough panels are gone, whatever its health value (it stood 20 s at 0). `Entity_SetHealth` changes the health value only; `Entity_BuildingReset` restores every panel at once and keeps the conversion, the owner, the squad inside and the production queue. No call restores one panel | `probe_house_health_bar`, `probe_house_set_health`, `probe_house_reset` |
+| A conversion upgrade's `replace_ability_action` without removal adds the ability to the converted house (Blitzkrieg's forward HQ pattern) | `garrison_repair_house` |
+| A house's structure decorator shows nothing for a `ui_decorator_action` on its only art object `boobytrap` while the house is garrisoned; a `kicker_message_action` with `loop_interval` in a toggle's `start_self_actions` repeats above the house while the toggle is on and stops when it goes off | `ui_garrison_repair`, `probe_house_kicker` |
+| `Entity_StopAbility` takes three arguments (entity, ability, a boolean; `false` and `true` both switch a toggle off); with two, as the stock `EGroup_StopAbility` passes them, it raises a fatal SCAR error that pauses every script | `probe_stop_ability` |
+| A structure model with a `Repair` behaviour plays its `repair_icon` (`fx_ui\repair_ring_01`, the spinning wrench) while the structure's `Blowtorch_State` is `Active`. Vanilla Repair sets it on its target; a critical `animator_set_state` in an area target sets it too and is undone when the ability ends. HQ, bunker and nest models have the behaviour; ordinary house models do not | `ui_garrison_repair` screenshots, the stock `.rgo` models |
+| When one engineer of a garrisoned squad dies, the other engineers' in-hold abilities keep running: garrison repair's mark and order stay | `probe_crew_casualty` |
+| A toggle's button shows `ui_info.icon_name` while the toggle is on and `ui_alternate_icon` while it is off, also before it was first switched on (the button's centre matched the mean colour of the one texture or the other in every frame) | `probe_toggle_icon`, `ui_garrison_repair` screenshots |
+| A player upgrade's swap (`replace_ability_action` with `requires_removal`, in a filter action per squad type) of an always_on ability reaches only the squads made after the upgrade completed: Panzer Grenadiers that existed kept the old one, also after leaving and entering a structure again, while the swap of their stock Repair did happen. An always_on ability gated by `required_player_upgrade` switches at once on every squad, inside a structure too (2.25 to 6.5 hit points per second at the purchase of Advanced Repair) | `probe_pe_improvement`, `probe_pe_ownership`, `garrison_repair_armies` (Panzer Elite) |
+| `Squad_IsDoingAbility` on an always_on ability tells whether the squad owns it, whether or not its requirements hold. `Cmd_Ability` runs an ability that the squad does not own (a stock Repair the squad had swapped away healed at its own rate), so it cannot test ownership | `probe_pe_ownership`, `probe_pe_vanilla_improvement` |
+| `Cmd_InstantUpgrade(player, upgrade)` buys a player upgrade as the purchase button does: its actions reach the squads, and `Player_HasUpgrade` turns true | `probe_pe_improvement`, `garrison_repair_armies` |
+
+## This project against these patterns (audit, 2026-11-07)
+
+| Feature | Mechanism here | Blitzkrieg pattern | Verdict |
+| --- | --- | --- | --- |
+| Range and sight (`docs/range-sight.md`) | Weapon and sight values in attribute data | Same kind of data edits | Aligned |
+| Sniper population (`docs/sniper-population.md`) | Squad population values | Same | Aligned |
+| Elite mortar (`docs/elite-mortar.md`) | New blueprints, art and strings | 6 | Aligned. Not registered for AI or SCAR; the AI does not build it |
+| Camera zoom (`docs/camera-zoom.md`) | `Data\camera.lua` | 7 | Identical |
+| Branding | Data art overrides and a launcher | Launcher and art archives | Aligned |
+| Garrison repair, revision 11 (`docs/garrison-repair.md`) | Hidden crew abilities of the engineers inside (area search with `entity_targets`) mark the HQ, bunker or house; its Repair toggle, shown by the mark (a house's also by its conversion, which adds the toggle as Blitzkrieg's conversion adds its submenu), gives them a marker slot item; while they hold it, their crew repair applies an exclusive regeneration modifier and the repair icon state to the structure. Panzer Grenadiers own both Panzer Elite crew repairs, gated on the repair improvements. Convertible houses take the stock HQ health settings. One SCAR rule, in `scarutil.scar` as Blitzkrieg changes it, ends a repair at full health and rebuilds a converted house's walls then | 1, 2, 3 and 8 | Aligned; passed in game with all four armies, screenshots checked |
+| Garrison repair, revision 10 (retired) | The same, but the improvement upgrades swapped the Panzer Elite crew repairs (pattern 4), and the toggle's lit icon was its `ui_alternate_icon` | 1, 2, 3, 4 and 8 | Aligned in form; Panzer Grenadiers on the field kept the slower crew repair after Advanced Repair, and the button was lit while off |
+| Garrison repair, revision 9 (retired) | Houses stock; the SCAR rule restored a converted house in one step after the repair work | 1, 2, 3 and 8 | Aligned; the user wants an HQ's gradual repair |
+| Garrison repair, revision 8 (retired) | The same without houses or the SCAR rule | 1, 2, 3 and 8 | Aligned; the repair icon kept spinning after the repair was complete |
+| Garrison repair, revision 6 (retired) | In-structure toggles on the squad with an area heal, shown by unlock and garrison marker squad upgrades | 1, 2, 3, 5 and 8 | Aligned in form, but its search kept `entity_targets = false` and its toggle had no `ui_alternate_icon`; failed in game |
+| Garrison repair, revision 5 (retired) | Dedicated repair copies with booby-trap flags, swapped in with `requires_removal` | 1 and 4 | Aligned in form, but rested on a false precedent; failed in game |
+| Garrison repair, revision 4 (retired) | Entry and exit swaps through hidden marker upgrades and `replace_ability_action` | 3 uses display gates, not swaps | Departed; already retired |
+| Deployment | Loose files, `-dev` | Same model | Aligned |
+
+No rollback is needed.
+
+**Correction.** The revision 3 test (a second repair button outside after buying the
+kit) was read as "a squad-upgrade display gate does not hide a button". Blitzkrieg
+relies on that gate throughout (pattern 3). The revision 3 ability also carried a
+`required_in_state.garrisoned` display gate, which Blitzkrieg never uses for display;
+that gate, not the squad-upgrade gate, explains the visible button.
+
+## Rules for future features
+
+- New behaviour goes in a new `hedgefire_*` blueprint. Edit a shared stock blueprint
+  only when the change must reach every user of it.
+- A button that depends on a state: a marker squad upgrade added and removed by an
+  ability, and `required_squad_upgrade` with `usage_and_display` on the button. Never use
+  `required_in_state` as a display gate.
+- A permanent unlock: `replace_ability_action` with `requires_removal = true`. Not for an
+  always_on ability that squads on the field may already own: give the squads every variant and
+  gate each on the player upgrade (pattern 2).
+- Before relying on an engine behaviour, find a precedent in the stock data or in
+  `reference/blitzkrieg/`, and name it in the feature's documentation. The precedent must
+  show the same action in the same situation (for example, an effect on the caster's own
+  structure from inside it), not only share flags with the new ability.
+- An effect without a target click (an aura, an in-structure repair): an area target action
+  (pattern 8), not a targeted ability. A search that must reach buildings sets
+  `entity_targets = true`; one that reaches squads keeps it false.
+- Every toggle with a button sets `ui_info.icon_name` (shown while on) and `ui_alternate_icon`
+  (shown while off) to textures that exist in the stock archives; a button that lights up while
+  on takes the `_hover` texture as its `icon_name`, as Blitzkrieg's do. The feature's build checks
+  both.
+- A button on a structure: an ability in the structure's `ability_ext`, shown by
+  `required_entity_upgrade` on a marker that units add to it (the forward HQ pattern). Its
+  position must also be free among the in-hold abilities of every squad that can be inside.
+- Repairing or healing a structure without a target click: an exclusive
+  `health_regeneration_modifier` from a critical `apply_modifiers_action` in an area target, not
+  `heal_action`, on structures that are repairable in vanilla; and a critical `animator_set_state`
+  `Blowtorch_State` `Active` beside it, so the structure shows the spinning repair icon.
+- Every engine behaviour a design relies on is checked in game by a case or probe before the
+  feature is reported ([runtime testing](runtime-testing.md)).
+- Rebuild building files (houses, and HQs, which embed panel data) only with the patched RGD
+  writer: `node scripts/verify-toolchain.js` must report every stock file rebuilt byte for byte.
+  Unpatched, it broke the damage of every rebuilt house and raised the start-up crash rate. Run the
+  start-up check after any change to building files, and read the dumps of any crash to name the file.
+- Give a converted house an ability through its conversion upgrade (`replace_ability_action`
+  without removal), as Blitzkrieg does. To make houses repairable, give them the stock HQ health
+  settings (`use_panel_health_system = false`, `can_repair = true`) and scale their hit points to
+  keep their durability; a panel house cannot be repaired gradually.
+- A SCAR rule must never raise an error: a Lua error in a rule pauses every script of the game.
+  Run the rule's body under `pcall`, print the error to the SCAR log, and remove the rule.
+  Confirm each engine function's argument count in game before relying on it.
+
+## Copying from Blitzkrieg
+
+Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
+(user decision, 2026-11-07). For every copied file:
+
+1. Copy it from `reference/blitzkrieg/` (patch layer first, then base) into
+   `workspace/Hedgefire/`. Never mount, read or reference anything under the game's
+   `Blitzkrieg\` folder or its archives at run time.
+2. Follow every reference it contains, recursively: abilities, upgrades, squad and
+   entity blueprints, weapons, slot items, criticals and other attribute files, plus
+   art (textures, icons, models, animations), FX and sounds. A reference that resolves
+   in the stock archives needs nothing; one that resolves only in Blitzkrieg is copied too.
+3. Give copied blueprints `hedgefire_` names where a stock file of the same path exists
+   and must keep its stock behaviour, and update every reference to the new path.
+4. Move Blitzkrieg string IDs into a Hedgefire range in `scripts/lib/localization.js`
+   and update every `screen_name`, `help_text` and `extra_text` that uses them.
+5. Remove or replace gates on Blitzkrieg-only state (for example its `ability_lock_out_*`
+   marker upgrades or player upgrades that this mod does not grant), or the copy will
+   never show.
+6. Verify headlessly that no reference in the mod resolves only to Blitzkrieg data
+   before deploying, then test in game.

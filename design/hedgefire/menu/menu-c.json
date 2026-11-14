@@ -1,0 +1,12 @@
+{
+  "prompt": "The image is a horizontal cinematic war-film poster with photographic realism of a single German tank commander standing in the open turret hatch of a heavy tank at the right side of the frame in bright afternoon daylight, with the whole left half of the frame left as open, sunlit wheat fields and sky without any figure. The commander is framed from the chest up above the turret, and his body fills the area between about fifty-five and eighty-five percent of the frame width; his face is at about seventy percent of the width, between one fifth and two fifths of the frame height. He is in his forties, with a plain black field cap without any emblem, a headset over the cap, a dark wool tank jacket without insignia and binoculars hanging on his chest; one gloved hand rests on the hatch rim and he looks toward the left across the fields with a stern, watchful expression. The tank's turret, painted in dusty grey-green with chipped edges, fills the lower right around him, and its long gun points toward the lower left. Behind him on the right, a second tank and a few infantry figures move along a sunlit country road lined with poplar trees, and a column of light grey smoke rises from a distant farm. Across the left half of the frame, golden wheat fields and green hedgerows recede toward a hazy horizon under a pale blue sky with white clouds and a faint old military map texture overlaid lightly, and the upper-left quarter is calm, plain sky. The lower-right corner is the shadowed side of the tank hull with low contrast. There is no text, no lettering, no numbers, no emblems or symbols on any uniform or vehicle and no watermark anywhere in the image. The lighting is bright natural afternoon sunlight from the left, with crisp highlights on the turret edges and the commander's face and soft shadows under the cap's peak. The overall composition is an asymmetric poster with the figure on the right and open space on the left, in natural colours of grey-green, black, wheat gold and sky blue with a warm cinematic grade, highly detailed and realistic.",
+  "negative_prompt": "text, letters, words, numbers, logo, watermark, signature, swastika, SS runes, emblems, insignia, cross symbol, user interface, buttons, cartoon style, dark night scene, centred subject",
+  "model": "qwen-image-2.1",
+  "seed": 389377710,
+  "aspect_ratio": "16:9",
+  "quality": "high",
+  "width": 2752,
+  "height": 1536,
+  "transparent": false,
+  "created": "2026-11-14"
+}

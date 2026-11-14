@@ -1,0 +1,188 @@
+-- Garrison repair for the armies other than the US (docs/garrison-repair.md), one check per link of
+-- the chain, with the tester's own engineers: Wehrmacht Pioneers and Panzer Elite Panzer Grenadiers
+-- with the Structure Repair Kit, British Royal Engineers (Sappers) with Expert Engineer. For each of
+-- the army's structures (its HQ and bunker; for the British, who have none to garrison, a bunker
+-- they hold) and, where the army can convert houses, a converted house: no mark without the
+-- unlock, marked with it; ordered when switched on; repairing at the squad's vanilla rate; for the
+-- Panzer Elite, at the improved rate as soon as the player buys Advanced Repair while the squad
+-- repairs, and at that rate in every later scenario; stopped when switched off; switched
+-- off by itself at full health (a house with every wall back); unmarked on leaving. Screenshots of
+-- each panel while repairing (the button lit) and at full health (plain). The US: garrison_repair
+-- and garrison_repair_house.
+-- Run: python scripts/run-runtime-test.py garrison_repair_armies --race axis --enemy-race allies
+--      (also --race axis_panzer_elite --enemy-race allies, --race allies_commonwealth --enemy-race axis)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local EXPERT = BP_GetUpgradeBlueprint("upgrade/allies_cw/items/commonwealth_sgt_expert_engineer.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local ORDER = BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair.lua")
+local HOUSE_TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair_converted.lua")
+local SHERMAN = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua")
+local me = Game_GetLocalPlayer()
+
+-- Each army: its engineers, their unlock, their vanilla Repair rate on a structure (hit points per
+-- second, config/garrison-repair.json via the vanilla repair abilities), its structures and its
+-- house conversion. Panzer Elite: the player upgrade that improves the rate.
+local ARMIES = {
+	axis = {squad = "sbps/races/axis/soldiers/pioneer_squad.lua", unlock = KIT, rate = 5,
+		structures = {{"hq", "ebps/races/axis/buildings/hq.lua"}, {"bunker", "ebps/races/axis/buildings/axis_bunker.lua"}},
+		conversion = "upgrade/convert_ambient_building.lua"},
+	axis_panzer_elite = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", unlock = KIT, rate = 2.25,
+		improvement = "upgrade/axis_pe/upgrade_advanced_repair.lua", improved_rate = 6.5,
+		structures = {{"hq", "ebps/races/axis_panzer_elite/buildings/hq.lua"}, {"bunker", "ebps/races/axis_panzer_elite/buildings/axis_bunker.lua"}},
+		conversion = "upgrade/convert_ambient_building_panzer_elite.lua"},
+	allies_commonwealth = {squad = "sbps/races/allies_commonwealth/soldiers/sapper_squad.lua", unlock = EXPERT, rate = 10,
+		structures = {{"bunker", "ebps/races/axis/buildings/axis_bunker.lua"}}},
+}
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+
+-- The steps for one structure or house of the tester. house: a converted house of this army.
+local function scenario(army, label, blueprint, dx, dz, house)
+	local eg = EGroup_Create("tz_" .. label)
+	local sg = SGroup_Create("tz_" .. label .. "_engineers")
+	local tank = SGroup_Create("tz_" .. label .. "_tank")
+	local toggle = house and HOUSE_TOGGLE or TOGGLE
+	local mark = {}
+	local function structure() return EGroup_GetSpawnedEntityAt(eg, 1) end
+	local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+	local function health() return Entity_GetHealth(structure()) end
+	local function remember(key) mark[key] = health(); mark[key .. "_time"] = World_GetGameTime() end
+	local function gained(key) return health() - mark[key] end
+	local function rate(key) return gained(key) / (World_GetGameTime() - mark[key .. "_time"]) end
+	local function name(text) return label .. ": " .. text end
+	local function ordered() return Squad_GetNumSlotItem(squad(), ORDER) > 0 end
+	local function describe()
+		return "health " .. health() .. " of " .. Entity_GetHealthMax(structure()) .. ", walls "
+			.. Entity_GetUndestroyedPanelCount(structure()) .. " of " .. Entity_GetTotalPanelCount(structure())
+	end
+	local function look(text)
+		Camera_FocusOnPosition(Entity_GetPosition(structure()), false)
+		Misc_SelectEntity(structure())
+		TZ_Capture(label .. "-" .. text)
+	end
+	local function checkRate(text, key, expected)
+		local measured = rate(key)
+		TZ_Check(name(text), math.abs(measured - expected) <= 0.15 * expected, measured .. " hp/s, vanilla " .. expected)
+	end
+	-- The squad's vanilla rate now: the improved one once the player owns the improvement.
+	local function currentRate()
+		if army.improvement and Player_HasUpgrade(me, BP_GetUpgradeBlueprint(army.improvement)) then return army.improved_rate end
+		return army.rate
+	end
+	local steps = {{name = name("setup"), run = function() Util_CreateEntities(me, eg, BP_GetEntityBlueprint(blueprint), TZ_NearStart(dx, dz), 1) end}}
+	if house then
+		TZ_Append(steps, {
+			{name = name("convert"), wait = 1, run = function() Cmd_InstantUpgrade(eg, BP_GetUpgradeBlueprint(army.conversion)) end},
+			{name = name("converted"), poll = function() return Entity_HasUpgrade(structure(), BP_GetUpgradeBlueprint(army.conversion)) end, timeout = 10, required = true},
+			{name = name("attack"), run = function()
+				Util_CreateSquads(opponent(), tank, SHERMAN, TZ_NearStart(dx - 30, dz))
+				Cmd_Attack(tank, eg)
+			end},
+			{name = name("damaged"), poll = function()
+				return Entity_GetHealthPercentage(structure()) <= 0.75 and Entity_GetUndestroyedPanelCount(structure()) < Entity_GetTotalPanelCount(structure())
+			end, timeout = 60, required = true},
+			{name = name("cease fire"), run = function() SGroup_DestroyAllSquads(tank); TZ_Log("info", name("damaged: " .. describe())) end},
+		})
+	else
+		table.insert(steps, {name = name("damage"), run = function() Entity_SetHealth(structure(), 0.4); TZ_Log("info", name(describe())) end})
+	end
+	TZ_Append(steps, {
+		{name = name("engineers"), wait = 1, run = function() Util_CreateSquads(me, sg, BP_GetSquadBlueprint(army.squad), TZ_NearStart(dx - 12, dz)) end},
+		{name = name("enter"), wait = 1, run = function() Cmd_Garrison(sg, eg, false, false, true) end},
+		{name = name("squad inside"), poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 20, required = true},
+		{name = name("no unlock yet"), wait = 3, run = function()
+			TZ_Check(name("no mark without the unlock"), not Entity_HasUpgrade(structure(), CREW), "crew mark absent")
+		end},
+		{name = name("unlock"), run = function() Cmd_InstantUpgrade(sg, army.unlock) end},
+		{name = name("unlock owned"), poll = function() return Squad_HasUpgrade(squad(), army.unlock) end, timeout = 10, required = true},
+		{name = name("marked by the crew"), poll = function() return Entity_HasUpgrade(structure(), CREW) end, timeout = 10, required = true},
+		{name = name("measure while off"), run = function() remember("off") end},
+		{name = name("no repair before the toggle"), wait = 5, run = function()
+			TZ_Check(name("no repair before the toggle"), math.abs(gained("off")) < 0.5, "gained " .. gained("off"))
+		end},
+		{name = name("switch on"), run = function() Cmd_Ability(eg, toggle) end},
+		{name = name("squad ordered to repair"), poll = ordered, timeout = 5, required = true},
+		{name = name("measure while on"), run = function() remember("on") end},
+		{name = name("repair at the vanilla rate"), wait = 10, run = function()
+			TZ_Check(name("repair while on"), gained("on") > 1, "gained " .. gained("on") .. " in 10 s")
+			checkRate("repair at the vanilla rate", "on", currentRate())
+			look("repairing")
+		end},
+	})
+	-- Panzer Elite: the player buys the improvement while the squad inside repairs (the purchase
+	-- command, as the game's UI issues it), once, in the first scenario.
+	if army.improvement and not army.improvement_tested then
+		army.improvement_tested = true
+		TZ_Append(steps, {
+			{name = name("improve"), run = function() Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(army.improvement)) end},
+			{name = name("improvement owned"), poll = function() return Player_HasUpgrade(me, BP_GetUpgradeBlueprint(army.improvement)) end, timeout = 10, required = true},
+			{name = name("measure improved"), wait = 2, run = function() remember("improved") end},
+			{name = name("repair at the improved rate"), wait = 10, run = function()
+				checkRate("repair at the improved rate after " .. army.improvement, "improved", army.improved_rate)
+			end},
+		})
+	end
+	-- A screenshot can lag its request by a second or two: keep the toggle on until the
+	-- "repairing" capture is taken.
+	TZ_Append(steps, {
+		{name = name("switch off"), wait = 3, run = function() Cmd_Ability(eg, toggle) end},
+		{name = name("order withdrawn"), poll = function() return not ordered() end, timeout = 5},
+		{name = name("measure after off"), wait = 1, run = function() remember("stopped") end},
+		{name = name("repair stops"), wait = 5, run = function()
+			TZ_Check(name("repair stops when switched off"), math.abs(gained("stopped")) < 0.5, "gained " .. gained("stopped"))
+		end},
+		{name = name("nearly full"), run = function() Entity_SetHealth(structure(), 0.99); Cmd_Ability(eg, toggle) end},
+		{name = name("ordered again"), poll = ordered, timeout = 5, required = true},
+		{name = name("switched off at full health"), poll = function() return not ordered() end, timeout = 20, required = true},
+		{name = name("full"), wait = 1, run = function()
+			TZ_Check(name("fully repaired when the toggle went off"), Entity_GetHealthPercentage(structure()) >= 1, describe())
+			if house then
+				TZ_Check(name("every wall back"), Entity_GetUndestroyedPanelCount(structure()) == Entity_GetTotalPanelCount(structure()), describe())
+				TZ_Check(name("still converted"), Entity_HasUpgrade(structure(), BP_GetUpgradeBlueprint(army.conversion)), describe())
+			end
+			look("full")
+		end},
+		{name = name("leave"), wait = 2, run = function() Cmd_UngarrisonSquad(sg) end},
+		{name = name("squad outside"), poll = function() return not Squad_IsInHoldEntity(squad()) end, timeout = 10, required = true},
+		{name = name("crew mark removed on leaving"), poll = function() return not Entity_HasUpgrade(structure(), CREW) end, timeout = 5},
+		{name = name("move away"), run = function() Cmd_Move(sg, TZ_NearStart(dx - 50, dz)) end},
+	})
+	return steps
+end
+
+-- The SCAR rule (imported by the mod's scarutil.scar) is loaded, and no error stopped it.
+local function ruleRuns() return Hedgefire_GarrisonRepair ~= nil and Rule_Exists(Hedgefire_GarrisonRepair_Tick) end
+
+local race = Player_GetRaceName(me)
+local army = ARMIES[race]
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+	FOW_RevealAll()
+	TZ_Log("info", "tester army: " .. tostring(race))
+	TZ_Check("an army this case covers", army ~= nil, tostring(race))
+	TZ_Check("SCAR rule loaded", ruleRuns(), "rule " .. tostring(ruleRuns()))
+end}}
+if army then
+	local offsets = {hq = {40, 0}, bunker = {30, 35}}
+	for i = 1, table.getn(army.structures) do
+		local label, blueprint = army.structures[i][1], army.structures[i][2]
+		TZ_Append(steps, scenario(army, race .. " " .. label, blueprint, offsets[label][1], offsets[label][2], false))
+	end
+	if army.conversion then
+		TZ_Append(steps, scenario(army, race .. " converted house", "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua", 55, -25, true))
+	end
+end
+table.insert(steps, {name = "rule still runs", run = function() TZ_Check("SCAR rule still runs", ruleRuns(), "rule " .. tostring(ruleRuns())) end})
+TZ_Run(steps)

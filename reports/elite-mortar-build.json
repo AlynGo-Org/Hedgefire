@@ -1,0 +1,159 @@
+{
+  "config": {
+    "id": "hedgefire_elite_mortar",
+    "revision": 2,
+    "name": "Elite Mortar Section",
+    "human_count": 6,
+    "crew_count": 3,
+    "bar_escorts": 1,
+    "thompson_escorts": 1,
+    "officers": 1,
+    "manpower": 600,
+    "munition": 60,
+    "fuel": 0,
+    "population": 12,
+    "production_seconds": 75,
+    "reinforcement_cost_fraction": 0.5,
+    "range_multiplier": 3,
+    "barrage_shells": 4,
+    "barrage_munition": 35,
+    "barrage_recharge_seconds": 45,
+    "automatic_cooldown_seconds": [
+      8,
+      10
+    ],
+    "barrage_cooldown_seconds": [
+      2.5,
+      3
+    ],
+    "leadership_radius": 12,
+    "localization_first_id": 19020000,
+    "impact_fx_source": "weapon/allies_cw/ballistic_weapon/howitzer/cw_25_pounder_howitzer.rgd",
+    "damage_source": "weapon/allies_cw/ballistic_weapon/howitzer/cw_25_pounder_howitzer.rgd",
+    "unit_icon": "units\\unit_hedgefire_elite_mortar",
+    "ui_resource_revision": 4,
+    "unit_selection_group": "mortar",
+    "production_building": "ebps/races/allies/buildings/support_weapons.rgd",
+    "production_table_slot": "squad_04",
+    "production_ui_position": 4
+  },
+  "files": {
+    "squad": "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
+    "crew": "ebps/races/allies/soldiers/hedgefire_mortar_ranger.rgd",
+    "bar": "ebps/races/allies/soldiers/hedgefire_mortar_bar_ranger.rgd",
+    "thompson": "ebps/races/allies/soldiers/hedgefire_mortar_assault_ranger.rgd",
+    "officer": "ebps/races/allies/soldiers/hedgefire_mortar_officer.rgd",
+    "gun": "ebps/props/hedgefire_heavy_mortar.rgd",
+    "automatic": "weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar.rgd",
+    "barrageWeapon": "weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar_barrage.rgd",
+    "smokeWeapon": "weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar_smoke.rgd",
+    "barrage": "abilities/hedgefire_heavy_mortar_barrage.rgd",
+    "smoke": "abilities/hedgefire_heavy_mortar_smoke.rgd",
+    "leadership": "abilities/hedgefire_mortar_officer_leadership.rgd"
+  },
+  "localization": {
+    "file": "Locale/English/Hedgefire.ucs",
+    "first_id": 19020000,
+    "count": 16,
+    "fragment_sha256": "6407592f6a2ab520890415f1bfbac0285592d160cee9e6af4cf79e7b4d466e64"
+  },
+  "assets": [
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
+      "template": "sbps/races/allies/soldiers/mortar_section.rgd",
+      "template_sha256": "5a25c85a57d604152211b2e6f12913baf9e757d50e14ed1bbd2c6eed50b485f8",
+      "sha256": "07a246264f88431d1147bef79070ea4bee9060348ba70704ab12b2cf01250920",
+      "bytes": 40114
+    },
+    {
+      "file": "ebps/races/allies/soldiers/hedgefire_mortar_ranger.rgd",
+      "template": "ebps/races/allies/soldiers/ranger.rgd",
+      "template_sha256": "744eb9349aa3deb86b3f9f0fb591e93623946f6890a8c1909b4cc1c3e71ad453",
+      "sha256": "c0b02c39e7b0d62e970f992d0da98e6f7637a6a4d7a44bba4e9cdc00a122f0ae",
+      "bytes": 44581
+    },
+    {
+      "file": "ebps/races/allies/soldiers/hedgefire_mortar_bar_ranger.rgd",
+      "template": "ebps/races/allies/soldiers/ranger.rgd",
+      "template_sha256": "744eb9349aa3deb86b3f9f0fb591e93623946f6890a8c1909b4cc1c3e71ad453",
+      "sha256": "d910b6851cec17fbcb49a6e50a90ba00c182fafd3f4b254ac693ff77dd5a58b4",
+      "bytes": 44601
+    },
+    {
+      "file": "ebps/races/allies/soldiers/hedgefire_mortar_assault_ranger.rgd",
+      "template": "ebps/races/allies/soldiers/ranger.rgd",
+      "template_sha256": "744eb9349aa3deb86b3f9f0fb591e93623946f6890a8c1909b4cc1c3e71ad453",
+      "sha256": "a42b6e9d6b2ff6128bcb02d6cfbc31eb77b56a6c1daa981ba051ce859f18b08e",
+      "bytes": 44585
+    },
+    {
+      "file": "ebps/races/allies/soldiers/hedgefire_mortar_officer.rgd",
+      "template": "ebps/races/allies/soldiers/ranger.rgd",
+      "template_sha256": "744eb9349aa3deb86b3f9f0fb591e93623946f6890a8c1909b4cc1c3e71ad453",
+      "sha256": "2067545c4efb3c2fc105d06392d1a3aee4121f6f0b6039f3be787daaf51827df",
+      "bytes": 44637
+    },
+    {
+      "file": "ebps/props/hedgefire_heavy_mortar.rgd",
+      "template": "ebps/props/m2_60mm_mortar.rgd",
+      "template_sha256": "85f6b91b6a70104927772997a6874890839362472489ba8579b836c30f6ff028",
+      "sha256": "a39d5bb0eff8f6edc04d0c81c9cc70a0e0065042fbd3cf049d48cea00b71714d",
+      "bytes": 32853
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar.rgd",
+      "template": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd",
+      "template_sha256": "fd21ac1374a6b292c2d0f7e8f1975c0b5a2020dd633bb3ad5e82cbfba1371d1d",
+      "sha256": "24be258c36cdca5fe99578db46475902f24b354f82fe78f0c816bcb47a6bd33d",
+      "bytes": 109112
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar_barrage.rgd",
+      "template": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar_barrage.rgd",
+      "template_sha256": "1ede525e729ba320ee17455f60393c83ffbb2bb371ffa8047c15f54a26955f88",
+      "sha256": "88de262f7208eb0433602def16c89279977cf53a3e2f4a0f1918a2adf4934fdb",
+      "bytes": 109080
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar_smoke.rgd",
+      "template": "weapon/allies/ballistic_weapon/mortar/smoke_m2_60mm_mortar.rgd",
+      "template_sha256": "d767bb16be55790e98dd52fe2755ac2127ef2aa9121d8fb9594eb1cbd599c325",
+      "sha256": "d0f92a4981dfa1d48be328d2ffe48e3e00349019737f7a8a39dc735ae90595d3",
+      "bytes": 109152
+    },
+    {
+      "file": "abilities/hedgefire_heavy_mortar_barrage.rgd",
+      "template": "abilities/ally_sync_mortar_barrage.rgd",
+      "template_sha256": "285d701d32b18209cd53f63f7806e7426ae2d0376ca360daf71af81892f53c9d",
+      "sha256": "a7e2d86423e7d644751eda59d222281dae284b8a661013654ac01ab612a40dbe",
+      "bytes": 8555
+    },
+    {
+      "file": "abilities/hedgefire_heavy_mortar_smoke.rgd",
+      "template": "abilities/ally_mortar_smoke_barrage.rgd",
+      "template_sha256": "163d99ba5f2d3992cf8147214c22fb0af040b28298693a3e0cb4374308a6effb",
+      "sha256": "9b51ec33d973d89561106faee31b643295c79cf5fa24ea282b1c9ff6784a5022",
+      "bytes": 8591
+    },
+    {
+      "file": "abilities/hedgefire_mortar_officer_leadership.rgd",
+      "template": "abilities/ally_leadership_officer.rgd",
+      "template_sha256": "7d66a4a48385422f19069bd10c7124bbf89961e8c6494f43bac99815d0b9bb13",
+      "sha256": "29faedd494b851c3f9cafcbb2b95c0d72101abbc093f296d337c1eb8e2f5cb8d",
+      "bytes": 13488
+    },
+    {
+      "file": "ebps/races/allies/buildings/support_weapons.rgd",
+      "template": "ebps/races/allies/buildings/support_weapons.rgd",
+      "template_sha256": "474cb2a19e5314d84f3863358d5e5648d297d52f7c9fa206630a056eb7424441",
+      "sha256": "bb525dadf6bdd2cbe1dd9678df769f67bf60142ff185fa3847555627cc23570f",
+      "bytes": 29720
+    }
+  ],
+  "game_started": false,
+  "runtime_validation": {
+    "Skirmish": "Pending",
+    "Campaign": "Pending; mission availability varies",
+    "LAN": "Pending identical-mod match"
+  }
+}

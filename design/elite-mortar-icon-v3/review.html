@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elite mortar icon: native style and orientation</title>
+<style>body{margin:40px auto;max-width:900px;padding:0 24px;background:#20211d;color:#eee9dc;font:16px/1.6 system-ui}a{color:#dec99d}figure{margin:24px 0}figcaption{font-size:14px;margin-top:8px}.family{width:720px;max-width:100%;image-rendering:pixelated}</style>
+<h1>Elite mortar icon, revision 3</h1>
+<p>The original mortar portrait is the edit target. Its pose, shoulder framing, white upper-left shell glyph, painted skin and olive palette are retained. Subtle helmet netting and a small veteran star distinguish the elite section.</p>
+<figure><img class="family" src="family-comparison.png" alt="Original mortar, original sniper and revised elite mortar icons"><figcaption>Left to right: original mortar, original sniper, elite mortar. Native 64-pixel textures enlarged together; this is an offscreen comparison.</figcaption></figure>
+<p>The RGT export stores rows bottom-up. The preview decoder reverses that storage transform. Orientation is calibrated against the stock mortar's upper-left glyph and the user's in-game screenshot.</p>
+<h2>Complete UI family</h2><p>The custom build button is accompanied by the original mortar selection portrait and mortar symbol under matching custom filenames. These companions resolve the reported magenta portrait/world badge and blank squad tracker.</p>
+<figure><img src="portrait-preview.png" width="104" height="72" alt="Native mortar selection portrait"><figcaption>Selection portrait, 104 x 72</figcaption></figure>
+<figure><img src="symbol-preview.png" width="36" height="36" alt="Native mortar badge and tracker symbol"><figcaption>World badge and tracker symbol, 36 x 36</figcaption></figure>
+<p><a href="icon-master.png">Edited master</a> · <a href="icon-export-preview.png">Upright native-size preview</a> · <a href="generation.json">Exact image-tool prompt and provenance</a></p>
+<p>Prepared while the game was running. The next Start-Mod.cmd launch after closing the game installs the staged icon. The revised engine appearance still needs confirmation.</p></html>

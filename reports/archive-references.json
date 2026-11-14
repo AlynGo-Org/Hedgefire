@@ -1,0 +1,10 @@
+{
+  "present": 102,
+  "inherited_missing": [
+    {
+      "module": "ValorCustom.module",
+      "archive": "WW2\\Maps\\6p_Villers-Bocage"
+    }
+  ],
+  "new_missing": []
+}

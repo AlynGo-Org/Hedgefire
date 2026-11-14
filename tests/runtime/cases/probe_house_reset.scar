@@ -1,0 +1,78 @@
+-- Engine probe: what else does Entity_BuildingReset do to a converted, garrisoned house?
+-- probe_house_health_bar showed that it is the only SCAR call that restores a house's destroyed
+-- panels (and so its health bar). Garrison repair could restore a converted house with it once the
+-- engineers inside have done the repair work; this checks that the reset keeps the conversion, the
+-- owner, the squad inside and the production queue. Info lines and screenshots; a check fails only
+-- if the scene cannot be set up.
+-- Run: python scripts/run-runtime-test.py probe_house_reset   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local SHERMAN = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua")
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_house")
+local sg = SGroup_Create("tz_engineers")
+local tank = SGroup_Create("tz_tank")
+
+local function house() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function alive() return EGroup_Count(eg) > 0 and Entity_IsAlive(house()) end
+local function report(label)
+	if not alive() then
+		TZ_Log("info", label .. ": house destroyed")
+		return
+	end
+	local inside = SGroup_Count(sg) > 0 and Squad_IsInHoldEntity(squad())
+	TZ_Log("info", label .. ": health " .. Entity_GetHealth(house()) .. ", percentage " .. Entity_GetHealthPercentage(house())
+		.. ", panels " .. Entity_GetUndestroyedPanelCount(house()) .. " of " .. Entity_GetTotalPanelCount(house())
+		.. ", converted " .. tostring(Entity_HasUpgrade(house(), CONVERT))
+		.. ", owned by the tester " .. tostring(Entity_GetPlayerOwner(house()) == me)
+		.. ", engineers inside " .. tostring(inside)
+		.. ", production queue " .. tostring(Entity_HasProductionQueue(house())))
+end
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+local function look(name)
+	if not alive() then return end
+	Camera_FocusOnPosition(Entity_GetPosition(house()), false)
+	Misc_SelectEntity(house())
+	TZ_Capture(name)
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateEntities(me, eg, HOUSE, TZ_NearStart(45, 0), 1)
+	end},
+	{name = "convert", wait = 2, run = function() Cmd_InstantUpgrade(eg, CONVERT) end},
+	{name = "converted", poll = function() return Entity_HasUpgrade(house(), CONVERT) end, timeout = 10, required = true},
+	-- A tank ordered to attack a garrisoned house did not break a panel in 30 s (first run), so the
+	-- house is damaged empty and garrisoned afterwards.
+	{name = "attack", run = function()
+		Util_CreateSquads(opponent(), tank, SHERMAN, TZ_NearStart(15, 0))
+		Cmd_Attack(tank, eg)
+	end},
+	{name = "damaged", poll = function() return Entity_GetUndestroyedPanelCount(house()) <= Entity_GetTotalPanelCount(house()) - 2 end, timeout = 40, required = true},
+	{name = "cease fire", run = function() SGroup_DestroyAllSquads(tank) end},
+	{name = "engineers", wait = 1, run = function() Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(30, 0)) end},
+	{name = "enter", wait = 1, run = function() Cmd_Garrison(sg, eg, false, false, true) end},
+	{name = "inside", poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 20, required = true},
+	{name = "before reset", wait = 2, run = function() report("damaged, garrisoned"); look("1-damaged") end},
+	{name = "reset", wait = 3, run = function() Entity_BuildingReset(house()) end},
+	{name = "after reset", wait = 1, run = function() report("after reset"); look("2-after-reset") end},
+	{name = "later", wait = 5, run = function()
+		report("5 s after reset")
+		TZ_Check("scene measured", true, "see the info lines")
+	end},
+})

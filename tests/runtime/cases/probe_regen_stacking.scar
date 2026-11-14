@@ -1,0 +1,40 @@
+-- Engine probe: do two health regeneration modifiers on one structure stack, and does the
+-- exclusive flag stop that? Garrison repair applies one per engineer inside, while vanilla Repair
+-- heals per squad (probe_repair_rates). Results are info lines in hit points per game second.
+-- Run: python scripts/run-runtime-test.py probe_regen_stacking
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local HOUSE = "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua"
+
+local function twice(label, exclusive, dx, dz)
+	local eg = EGroup_Create("tz_" .. label)
+	local state = {}
+	local function structure() return EGroup_GetSpawnedEntityAt(eg, 1) end
+	return {
+		{name = label .. ": setup", run = function()
+			Util_CreateEntities(nil, eg, BP_GetEntityBlueprint(HOUSE), TZ_NearStart(dx, dz), 1)
+			Entity_SetHealth(structure(), 0.2)
+			for i = 1, 2 do
+				local modifier = Modifier_Create(MAT_Entity, "modifiers\\health_regeneration_modifier.lua", MUT_Addition, exclusive, 0.25, "")
+				Modifier_ApplyToEntity(modifier, structure())
+			end
+			state.health, state.time = Entity_GetHealth(structure()), World_GetGameTime()
+		end},
+		{name = label .. ": measure", wait = 2, run = function()
+			local rate = (Entity_GetHealth(structure()) - state.health) / (World_GetGameTime() - state.time)
+			TZ_Check(label .. ": measured", rate > 0, "two modifiers of 0.25 (exclusive " .. tostring(exclusive) .. ") heal " .. rate .. " hp/s")
+		end},
+	}
+end
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+end}}
+TZ_Append(steps, twice("not exclusive", false, 30, 0))
+TZ_Append(steps, twice("exclusive", true, 30, 20))
+TZ_Run(steps)

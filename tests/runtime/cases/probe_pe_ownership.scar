@@ -1,0 +1,55 @@
+-- Engine probe: which repair abilities does a Panzer Grenadier squad own before and after the player
+-- buys Advanced Repair? The stock swap (repair_ability_pe to repair_ability_pe_improved) and garrison
+-- repair's parallel swap (hedgefire_garrison_repair_pe to _pe_improved) sit in the same filter action.
+-- probe_pe_improvement found the in-structure repair of an existing squad unchanged by the purchase.
+-- This logs ownership of the crew repairs (Squad_IsDoingAbility, true for an owned always_on
+-- ability) and captures the squad's command panel, whose Repair button shows the stock repair's
+-- icon (the wrench, or icon_command_uber_repair when improved): an existing squad before and after
+-- the purchase, and a squad made after it. Info lines and screenshots; a check fails only if the
+-- scene cannot be set up.
+-- Result with revision 10 (run 20261112T053205Z): the existing squad owned the base crew repair
+-- before and after the purchase, the new squad the improved one; the existing squad's stock
+-- Repair button turned into the improved one. From revision 11 the squads own two gated crews
+-- (hedgefire_garrison_repair_pe_unimproved and _pe_improved) instead of hedgefire_garrison_repair_pe,
+-- so this probe then reports the base crew absent and the improved crew owned in every state
+-- (run 20261112T054245Z); probe_pe_improvement measures the rates.
+-- Run: python scripts/run-runtime-test.py probe_pe_ownership --race axis_panzer_elite --enemy-race allies
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local GRENADIERS = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local ADVANCED = BP_GetUpgradeBlueprint("upgrade/axis_pe/upgrade_advanced_repair.lua")
+local CREW = BP_GetAbilityBlueprint("abilities/hedgefire_garrison_repair_pe.lua")
+local CREW_IMPROVED = BP_GetAbilityBlueprint("abilities/hedgefire_garrison_repair_pe_improved.lua")
+local me = Game_GetLocalPlayer()
+local old = SGroup_Create("tz_existing")
+local new = SGroup_Create("tz_new")
+
+local function report(sg, label)
+	local squad = SGroup_GetSpawnedSquadAt(sg, 1)
+	local ok1, base = pcall(Squad_IsDoingAbility, squad, CREW)
+	local ok2, improved = pcall(Squad_IsDoingAbility, squad, CREW_IMPROVED)
+	TZ_Log("info", label .. ": owns crew repair " .. tostring(ok1 and base) .. ", improved crew repair " .. tostring(ok2 and improved))
+	Camera_FocusOnPosition(Squad_GetPosition(squad), false)
+	Misc_SelectSquad(squad, true)
+	TZ_Capture(label)
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		Util_CreateSquads(me, old, GRENADIERS, TZ_NearStart(20, 0))
+	end},
+	{name = "kit", wait = 1, run = function() Cmd_InstantUpgrade(old, KIT) end},
+	{name = "before", wait = 2, run = function() report(old, "1-existing-before") end},
+	{name = "purchase", wait = 3, run = function() Cmd_InstantUpgrade(me, ADVANCED) end},
+	{name = "owned", poll = function() return Player_HasUpgrade(me, ADVANCED) end, timeout = 10, required = true},
+	{name = "after", wait = 2, run = function() report(old, "2-existing-after") end},
+	{name = "new squad", wait = 3, run = function() Util_CreateSquads(me, new, GRENADIERS, TZ_NearStart(20, 10)) end},
+	{name = "new", wait = 2, run = function() report(new, "3-new-after") end},
+	{name = "done", wait = 3, run = function() TZ_Check("scene measured", true, "see the info lines and screenshots") end},
+})

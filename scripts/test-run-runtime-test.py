@@ -1,0 +1,200 @@
+"""Headless checks for run-runtime-test.py: the per-run files and the log parsing. The game is never started."""
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location('run_runtime_test', Path(__file__).with_name('run-runtime-test.py'))
+runner = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(runner)
+
+FIELDS = {'MAP': '2p_argentan_crossroads', 'RACE': 'allies', 'ENEMY_RACE': 'axis', 'RUN_ID': 'T120000'}
+
+
+class TestFilesTests(unittest.TestCase):
+    """The bootstrap, the launcher and the SCAR files exist for one run only and never replace a foreign file."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='runtime-runner-test-')
+        root = Path(self.temporary.name)
+        self.game = root / 'game'
+        self.game.mkdir()
+        self.profile = root / 'My Games' / 'Company of Heroes'
+        self.profile.mkdir(parents=True)
+        self.case = runner.CASES / 'smoke.scar'
+        self.patches = [patch.object(runner, 'BOOTSTRAP', self.game / 'localexec.lua'),
+                        patch.object(runner, 'LAUNCHER', self.game / 'hedgefire_launch.lua'),
+                        patch.object(runner, 'profile', return_value=self.profile)]
+        for item in self.patches:
+            item.start()
+
+    def tearDown(self):
+        for item in self.patches:
+            item.stop()
+        self.temporary.cleanup()
+
+    def test_files_exist_only_during_the_run(self):
+        scar = self.profile / 'Hedgefire' / 'Data' / 'scar' / 'hedgefire_runtime'
+        with runner.TestFiles(self.case, FIELDS):
+            self.assertTrue((self.game / 'localexec.lua').read_text(encoding='utf-8').startswith(runner.BOOTSTRAP_HEADER))
+            launcher = (self.game / 'hedgefire_launch.lua').read_text(encoding='utf-8')
+            self.assertIn('"2p_argentan_crossroads"', launcher)
+            self.assertNotRegex(launcher, r'%[A-Z_]+%')
+            self.assertEqual((scar / 'case.scar').read_bytes(), self.case.read_bytes())
+            self.assertTrue((scar / 'harness.scar').is_file())
+        self.assertEqual(sorted(path.name for path in self.game.iterdir()), [])
+        self.assertFalse((self.profile / 'Hedgefire').exists(), 'folders the run created are removed')
+        self.assertTrue(self.profile.is_dir(), 'the existing profile folder is kept')
+
+    def test_a_foreign_bootstrap_is_refused_and_kept(self):
+        foreign = self.game / 'localexec.lua'
+        foreign.write_text('-- the player\'s own console script\n', encoding='utf-8')
+        with self.assertRaises(RuntimeError):
+            with runner.TestFiles(self.case, FIELDS):
+                self.fail('the run must not start')
+        self.assertEqual(foreign.read_text(encoding='utf-8'), '-- the player\'s own console script\n')
+
+    def test_files_are_removed_when_the_run_fails(self):
+        with self.assertRaises(ValueError):
+            with runner.TestFiles(self.case, FIELDS):
+                raise ValueError('the game could not start')
+        self.assertFalse((self.game / 'localexec.lua').exists())
+        self.assertFalse((self.profile / 'Hedgefire').exists())
+
+    def test_an_unfilled_launcher_field_is_refused_and_nothing_is_left(self):
+        with self.assertRaises(RuntimeError):
+            with runner.TestFiles(self.case, {key: value for key, value in FIELDS.items() if key != 'RACE'}):
+                self.fail('the run must not start')
+        self.assertEqual(sorted(path.name for path in self.game.iterdir()), [])
+        self.assertFalse((self.profile / 'Hedgefire').exists())
+
+
+class BootFilesTests(unittest.TestCase):
+    """The start-up check's front end exists for the check only and never replaces a foreign file."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='runtime-runner-test-')
+        self.launcher = Path(self.temporary.name) / 'hedgefire_launch.lua'
+        self.patch = patch.object(runner, 'LAUNCHER', self.launcher)
+        self.patch.start()
+
+    def tearDown(self):
+        self.patch.stop()
+        self.temporary.cleanup()
+
+    def test_the_front_end_quits_and_is_removed(self):
+        with runner.BootFiles():
+            text = self.launcher.read_text(encoding='utf-8')
+            self.assertTrue(text.startswith(runner.LAUNCHER_HEADER))
+            self.assertIn('return false', text)
+        self.assertFalse(self.launcher.exists())
+
+    def test_a_foreign_launcher_is_refused_and_kept(self):
+        self.launcher.write_text('-- someone else\n', encoding='utf-8')
+        with self.assertRaises(RuntimeError):
+            with runner.BootFiles():
+                self.fail('the check must not start')
+        self.assertEqual(self.launcher.read_text(encoding='utf-8'), '-- someone else\n')
+
+
+class FakeGame:
+    """A game process that runs until it is killed, on a clock that only time.sleep advances."""
+
+    def __init__(self, clock):
+        self.clock, self.pid, self.killed = clock, 4242, False
+
+    def poll(self):
+        return -9 if self.killed else None
+
+    def kill(self):
+        self.killed = True
+
+    def wait(self, timeout=None):
+        return -9
+
+
+class FrontendScreensTests(unittest.TestCase):
+    """The front-end check starts the real front end, captures at the given seconds and closes the game it started."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='runtime-runner-test-')
+        self.now = [0.0]
+        self.commands, self.captures = [], []
+        self.game = FakeGame(self.now)
+
+        def popen(command, cwd):
+            self.commands.append(command)
+            return self.game
+
+        def capture(pid, file):
+            self.captures.append((self.now[0], Path(file).name))
+            return 'printwindow'
+
+        self.patches = [patch.object(runner, 'RUNS', Path(self.temporary.name)),
+                        patch.object(runner, 'game_running', return_value=False),
+                        patch.object(runner, 'deployment_ok'),
+                        patch.object(runner.subprocess, 'Popen', side_effect=popen),
+                        patch.object(runner, 'capture', side_effect=capture),
+                        patch.object(runner.time, 'monotonic', side_effect=lambda: self.now[0]),
+                        patch.object(runner.time, 'sleep', side_effect=lambda s: self.now.__setitem__(0, self.now[0] + s))]
+        for item in self.patches:
+            item.start()
+
+    def tearDown(self):
+        for item in self.patches:
+            item.stop()
+        self.temporary.cleanup()
+
+    def test_captures_the_real_front_end_at_each_second_then_closes_it(self):
+        result = runner.frontend([5, 2], movies=False)
+        command = self.commands[0]
+        self.assertNotIn('-init', command)
+        self.assertIn('-nomovies', command)
+        self.assertEqual(command[1:3], ['-mod', 'Hedgefire'])
+        self.assertEqual([round(second) for second, _ in self.captures], [2, 5])
+        self.assertTrue(self.game.killed, 'the game the check started is closed')
+        self.assertTrue(result['passed'])
+        self.assertEqual([screen['second'] for screen in result['screens']], [2, 5])
+
+    def test_movies_keep_the_intro_movies(self):
+        runner.frontend([1], movies=True)
+        self.assertNotIn('-nomovies', self.commands[0])
+
+    def test_a_game_already_running_is_never_touched(self):
+        with patch.object(runner, 'game_running', return_value=True), self.assertRaises(RuntimeError):
+            runner.frontend([1], movies=False)
+        self.assertEqual(self.commands, [])
+
+
+class ArgumentTests(unittest.TestCase):
+    """A run is exactly one of: a case, the start-up check, a prepared scene, the front-end check."""
+
+    def test_a_case_and_boots_together_are_refused(self):
+        for argv in (['run-runtime-test.py'], ['run-runtime-test.py', 'smoke', '--boots', '3'], ['run-runtime-test.py', '--boots', '0'],
+                     ['run-runtime-test.py', 'smoke', '--frontend-screens', '2,4'], ['run-runtime-test.py', '--frontend-screens', 'two']):
+            with patch('sys.argv', argv), patch('sys.stderr'), self.assertRaises(SystemExit) as raised:
+                runner.main()
+            self.assertEqual(raised.exception.code, 2)
+
+
+class ParseTests(unittest.TestCase):
+    """Only this run's result lines count."""
+
+    def test_lines_of_other_runs_are_ignored(self):
+        with tempfile.TemporaryDirectory(prefix='runtime-runner-test-') as folder:
+            log = Path(folder) / 'scarlog.txt'
+            log.write_text('\n'.join([
+                'Hedgefire-TEST|T110000|fail|left over from an earlier run|detail',
+                'Hedgefire-TEST|T120000|pass|house: repair while on|gained 50 in 10 s',
+                'other output',
+                'Hedgefire-TEST|T120000|fail|bunker: repair stops|gained 3',
+                'Hedgefire-TEST|T120000|done|checks=2|failures=1|time=40',
+            ]), encoding='utf-8')
+            lines = runner.parse('T120000', [log])
+        self.assertEqual([kind for _, kind, _ in lines], ['pass', 'fail', 'done'])
+        self.assertEqual(lines[1][2], 'bunker: repair stops|gained 3')
+
+
+if __name__ == '__main__':
+    unittest.main()

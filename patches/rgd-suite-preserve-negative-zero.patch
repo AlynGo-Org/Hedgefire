@@ -1,0 +1,10 @@
+--- a/bundled/rgd-tools/dist/textFormat.js
++++ b/bundled/rgd-tools/dist/textFormat.js
+@@ -114,6 +114,7 @@
+         case types_1.RgdDataType.Float:
+             // Format float with appropriate precision
+             const f = value;
++            if (Object.is(f, -0)) return '-0.0';
+             if (Number.isInteger(f)) {
+                 return f.toFixed(1);
+             }

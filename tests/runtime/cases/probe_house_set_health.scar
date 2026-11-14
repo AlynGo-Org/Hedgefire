@@ -1,0 +1,71 @@
+-- Engine probe: can SCAR repair a converted house? Houses use the panel health system and a
+-- regeneration modifier does nothing to them (probe_converted_house), so garrison repair revision 9
+-- would raise a converted house's health with Entity_SetHealth. This measures, on a house the
+-- tester converted: whether Entity_SetHealth lowers and raises its health, what it does to the
+-- undestroyed panels, and whether the house still takes damage afterwards. Info lines and two
+-- screenshots (damaged, then set back to full); a check fails only if the scene cannot be set up.
+-- Run: python scripts/run-runtime-test.py probe_house_set_health   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local SHERMAN = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua")
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_house")
+local sg = SGroup_Create("tz_tank")
+local state = {}
+
+local function house() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function alive() return EGroup_Count(eg) > 0 and Entity_IsAlive(house()) end
+local function health() return Entity_GetHealth(house()) end
+local function report(label)
+	if not alive() then
+		TZ_Log("info", label .. ": house destroyed")
+		return
+	end
+	TZ_Log("info", label .. ": health " .. health() .. " of " .. Entity_GetHealthMax(house())
+		.. ", panels " .. Entity_GetUndestroyedPanelCount(house()) .. " of " .. Entity_GetTotalPanelCount(house()))
+end
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+local function look(name)
+	Camera_FocusOnPosition(Entity_GetPosition(house()), false)
+	Misc_SelectEntity(house())
+	TZ_Capture(name)
+end
+local function attack()
+	Util_CreateSquads(opponent(), sg, SHERMAN, TZ_NearStart(15, 0))
+	Cmd_Attack(sg, eg)
+end
+local function ceaseFire() SGroup_DestroyAllSquads(sg) end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateEntities(me, eg, HOUSE, TZ_NearStart(45, 0), 1)
+	end},
+	{name = "convert", wait = 2, run = function() Cmd_InstantUpgrade(eg, CONVERT) end},
+	{name = "converted", poll = function() return Entity_HasUpgrade(house(), CONVERT) end, timeout = 10, required = true},
+	{name = "set 0.8", run = function() report("converted"); Entity_SetHealth(house(), 0.8) end},
+	{name = "set 0.84", wait = 1, run = function() report("after set 0.8"); Entity_SetHealth(house(), 0.84) end},
+	{name = "attack", wait = 1, run = function() report("after set 0.84"); state.before = health(); attack() end},
+	{name = "under fire", wait = 10, run = function() report("10 s of fire"); state.hit = health(); ceaseFire() end},
+	{name = "damaged", wait = 2, run = function() report("fire stopped"); look("house-damaged") end},
+	{name = "set full", wait = 3, run = function() Entity_SetHealth(house(), 1) end},
+	{name = "full", wait = 1, run = function() report("after set 1.0"); state.full = health(); look("house-set-full") end},
+	{name = "attack again", wait = 3, run = function() attack() end},
+	{name = "under fire again", wait = 8, run = function() report("8 s of fire after the set"); state.again = alive() and health() or 0; ceaseFire() end},
+	{name = "verdict", run = function()
+		TZ_Log("info", "fire took " .. (state.before - state.hit) .. "; set 1.0 gave " .. state.full .. "; the second fire took " .. (state.full - state.again))
+		TZ_Check("scene measured", true, "see the info lines")
+	end},
+})

@@ -1,0 +1,46 @@
+-- Engine probe: does Squad_IsDoingAbility report garrison repair's always_on crew abilities while
+-- they run? The SCAR rule of garrison repair would read a squad's repair rate from its running
+-- crew repair. Info lines; a check fails only if the scene cannot be set up.
+-- Run: python scripts/run-runtime-test.py probe_crew_ability_state   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local BUNKER = BP_GetEntityBlueprint("ebps/races/axis/buildings/axis_bunker.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair.lua")
+local MARK = BP_GetAbilityBlueprint("abilities/hedgefire_garrison_crew_kit.lua")
+local REPAIR = BP_GetAbilityBlueprint("abilities/hedgefire_garrison_repair.lua")
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_bunker")
+local sg = SGroup_Create("tz_engineers")
+
+local function bunker() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function report(label)
+	local ok1, mark = pcall(Squad_IsDoingAbility, squad(), MARK)
+	local ok2, repair = pcall(Squad_IsDoingAbility, squad(), REPAIR)
+	TZ_Log("info", label .. ": doing mark=" .. tostring(ok1 and mark or ("error " .. tostring(mark)))
+		.. " doing repair=" .. tostring(ok2 and repair or ("error " .. tostring(repair))))
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		Util_CreateEntities(me, eg, BUNKER, TZ_NearStart(30, 0), 1)
+		Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(18, 0))
+		Entity_SetHealth(bunker(), 0.4)
+	end},
+	{name = "enter", run = function() Cmd_Garrison(sg, eg, false, false, true) end},
+	{name = "inside", poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 15, required = true},
+	{name = "before the kit", wait = 2, run = function() report("inside, no kit") end},
+	{name = "kit", run = function() Cmd_InstantUpgrade(sg, KIT) end},
+	{name = "marked", poll = function() return Entity_HasUpgrade(bunker(), CREW) end, timeout = 10, required = true},
+	{name = "unlocked, off", wait = 2, run = function() report("kit, toggle off"); Cmd_Ability(eg, TOGGLE) end},
+	{name = "toggle on", wait = 3, run = function() report("kit, toggle on") end},
+	{name = "done", run = function() TZ_Check("scene measured", true, "see the info lines") end},
+})

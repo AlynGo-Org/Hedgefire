@@ -1,0 +1,87 @@
+-- Engine probe: when does a Panzer Grenadier squad get the improved repair after the player upgrade
+-- Advanced Repair (upgrade/axis_pe/upgrade_advanced_repair)? garrison_repair_armies found a squad
+-- that was inside and repairing when the upgrade completed still repairing at 2.25 hp/s, while a
+-- squad made after it repaired at 6.5. This measures: (A) a squad inside when the upgrade
+-- completes, before and after it leaves and enters again; (B) a squad that is outside when the
+-- upgrade completes and enters afterwards. Info lines; a check fails only if the scene cannot be
+-- set up.
+-- Results: revision 10 (the upgrade swapped the crew repairs) kept A at 2.25 hp/s after the
+-- purchase, also after A entered again, and B at 2.25 (run 20261112T052636Z). Revision 11 (both
+-- crews owned, gated on the upgrade) gave A 6.5 at the purchase, B 6.5 and A again 6.5 (run
+-- 20261112T054103Z).
+-- Run: python scripts/run-runtime-test.py probe_pe_improvement --race axis_panzer_elite --enemy-race allies
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local GRENADIERS = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua")
+local BUNKER = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/axis_bunker.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local ORDER = BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair.lua")
+local ADVANCED = BP_GetUpgradeBlueprint("upgrade/axis_pe/upgrade_advanced_repair.lua")
+local me = Game_GetLocalPlayer()
+
+local function unit(label, dx, dz)
+	local u = {eg = EGroup_Create("tz_" .. label), sg = SGroup_Create("tz_" .. label .. "_squad"), label = label, dx = dx, dz = dz}
+	function u.bunker() return EGroup_GetSpawnedEntityAt(u.eg, 1) end
+	function u.squad() return SGroup_GetSpawnedSquadAt(u.sg, 1) end
+	function u.ordered() return Squad_GetNumSlotItem(u.squad(), ORDER) > 0 end
+	function u.start() u.health = Entity_GetHealth(u.bunker()); u.time = World_GetGameTime() end
+	function u.rate() return (Entity_GetHealth(u.bunker()) - u.health) / (World_GetGameTime() - u.time) end
+	return u
+end
+local A, B = unit("a", 30, 25), unit("b", 30, -25)
+
+local function setupSteps(u, squadPos)
+	return {
+		{name = u.label .. ": bunker", run = function()
+			Util_CreateEntities(me, u.eg, BUNKER, TZ_NearStart(u.dx, u.dz), 1)
+			Entity_SetHealth(u.bunker(), 0.2)
+			Util_CreateSquads(me, u.sg, GRENADIERS, TZ_NearStart(u.dx - 12, u.dz))
+		end},
+		{name = u.label .. ": kit", wait = 1, run = function() Cmd_InstantUpgrade(u.sg, KIT) end},
+		{name = u.label .. ": kit owned", poll = function() return Squad_HasUpgrade(u.squad(), KIT) end, timeout = 10, required = true},
+	}
+end
+local function enterAndRepair(u, text)
+	return {
+		{name = u.label .. ": enter (" .. text .. ")", run = function() Cmd_Garrison(u.sg, u.eg, false, false, true) end},
+		{name = u.label .. ": inside (" .. text .. ")", poll = function() return Squad_IsInHoldEntity(u.squad()) end, timeout = 20, required = true},
+		{name = u.label .. ": marked (" .. text .. ")", poll = function() return Entity_HasUpgrade(u.bunker(), CREW) end, timeout = 10, required = true},
+		{name = u.label .. ": on (" .. text .. ")", wait = 1, run = function() if not u.ordered() then Cmd_Ability(u.eg, TOGGLE) end end},
+		{name = u.label .. ": ordered (" .. text .. ")", poll = u.ordered, timeout = 5, required = true},
+		{name = u.label .. ": measure (" .. text .. ")", wait = 1, run = function() u.start() end},
+		{name = u.label .. ": rate (" .. text .. ")", wait = 8, run = function() TZ_Log("info", u.label .. ", " .. text .. ": " .. u.rate() .. " hp/s") end},
+	}
+end
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+end}}
+TZ_Append(steps, setupSteps(A))
+TZ_Append(steps, setupSteps(B))
+TZ_Append(steps, enterAndRepair(A, "inside before the upgrade"))
+TZ_Append(steps, {
+	-- The player's purchase command (Command_PlayerUpgrade, instant), as the UI issues it.
+	-- Player_CompleteUpgrade, tried first, gave the improvement only to squads made afterwards.
+	{name = "upgrade", run = function()
+		local ok, problem = pcall(Cmd_InstantUpgrade, me, ADVANCED)
+		TZ_Log("info", "Cmd_InstantUpgrade(player): " .. (ok and "done" or ("error " .. tostring(problem))))
+	end},
+	{name = "upgrade owned", poll = function() return Player_HasUpgrade(me, ADVANCED) end, timeout = 10, required = true},
+	{name = "a: measure after the upgrade", wait = 2, run = function() A.start() end},
+	{name = "a: rate after the upgrade", wait = 8, run = function() TZ_Log("info", "a, inside when the upgrade completed: " .. A.rate() .. " hp/s") end},
+	-- Switched off first: a toggle left on stays on after the squad leaves.
+	{name = "a: switch off", run = function() Cmd_Ability(A.eg, TOGGLE) end},
+	{name = "a: order withdrawn", poll = function() return not A.ordered() end, timeout = 5, required = true},
+	{name = "a: leave", wait = 1, run = function() Cmd_UngarrisonSquad(A.sg) end},
+	{name = "a: outside", poll = function() return not Squad_IsInHoldEntity(A.squad()) end, timeout = 10, required = true},
+})
+TZ_Append(steps, enterAndRepair(B, "outside when the upgrade completed"))
+TZ_Append(steps, enterAndRepair(A, "entered again after the upgrade"))
+table.insert(steps, {name = "done", run = function() TZ_Check("scene measured", true, "see the info lines") end})
+TZ_Run(steps)

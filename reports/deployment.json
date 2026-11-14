@@ -1,0 +1,1823 @@
+{
+  "deployed_at_utc": "20261114T114939922316Z",
+  "files": [
+    {
+      "path": "Hedgefire.module",
+      "sha256": "3eaa4ce33e9ce501e693c904ec1823911bbfaa01e69724266f950e452831e440"
+    },
+    {
+      "path": "HedgefireDLC1.module",
+      "sha256": "62f1c2c9f8cee9ebe6bbd51d4bbe910a6a0f05d270966a85373ddf349748d048"
+    },
+    {
+      "path": "HedgefireDLC2.module",
+      "sha256": "e07d69db8b053072a74d0b77ca9961ddd52d06b1f97151647e9c6f396ab992bd"
+    },
+    {
+      "path": "HedgefireDLC3.module",
+      "sha256": "d2fe1d1fcb1dd2e3be6827513e199f8ee1b58cfa627ba2685430d6154574815c"
+    },
+    {
+      "path": "HedgefireOps.module",
+      "sha256": "64d102f580eb3a6e83f4dfb40ab1b009ecbe68cb2146e5bc2453834fc16f8dcc"
+    },
+    {
+      "path": "Hedgefire/Branding/catalog.json",
+      "sha256": "52dd866fcaa42c14739325d24b41aa61198cae54c4b6020a684d1b695eac5858"
+    },
+    {
+      "path": "Hedgefire/Branding/loading-a-scenario.tga",
+      "sha256": "63dd4bc3303b6803db99fabaa4540b0b33e7fcfd4bf15fa18f18def13fafdcf8"
+    },
+    {
+      "path": "Hedgefire/Branding/loading-a-standard.rgt",
+      "sha256": "6d017c511182add76e94bbe819cda9849459c2e3eb43dc2338bc98b84b2647d2"
+    },
+    {
+      "path": "Hedgefire/Branding/loading-a-wide.rgt",
+      "sha256": "b69f32ddf3407bcceea440ade6c6095c6ca5207186f5067ba16570bc2e779273"
+    },
+    {
+      "path": "Hedgefire/Branding/loading-b-scenario.tga",
+      "sha256": "5ea3e387d20b5b29f4edbadeb64acd9f3cedacd5f636dd49932cadb9695270b6"
+    },
+    {
+      "path": "Hedgefire/Branding/loading-b-standard.rgt",
+      "sha256": "51d1e345daeb674cf2077c3054962bde21ef79d230a37e49f9b28fb21f5b3ee7"
+    },
+    {
+      "path": "Hedgefire/Branding/loading-b-wide.rgt",
+      "sha256": "8066f93f3293218dd8b7a463406393214138bbb354321ae7a335aeacb4ebb2de"
+    },
+    {
+      "path": "Hedgefire/Branding/loading-c-scenario.tga",
+      "sha256": "eab95c18d82e3156786a4a5f10bd400ce60e482c48d8d4bbc1f30faee24cdb5c"
+    },
+    {
+      "path": "Hedgefire/Branding/loading-c-standard.rgt",
+      "sha256": "67304c4d7e9591ae5f33fe285905f96a16d0259e495cbb49356d4a745bdb58a7"
+    },
+    {
+      "path": "Hedgefire/Branding/loading-c-wide.rgt",
+      "sha256": "25c47ef517d78732389a275b05c4671fe075400cf73cc3897626413ecf11267e"
+    },
+    {
+      "path": "Hedgefire/Branding/menu-a-standard.rgt",
+      "sha256": "b9c0fdb0d70b659424d9c9e5e32eb06918fff1e41397440c6750c8c35d32403e"
+    },
+    {
+      "path": "Hedgefire/Branding/menu-a-wide.rgt",
+      "sha256": "571f1269ed86aed8dddcbfc407c2d327053530c5af5f265bd9de8bcb51f63fc7"
+    },
+    {
+      "path": "Hedgefire/Branding/menu-b-standard.rgt",
+      "sha256": "223df188fddbdd10ff62ba473f5b02bbe5d2b19f104eb7e29fee4973abddb511"
+    },
+    {
+      "path": "Hedgefire/Branding/menu-b-wide.rgt",
+      "sha256": "9d8fbb9364197ece33f4d9b3fabf6d9032540395669d1235846b82f94deb1e8b"
+    },
+    {
+      "path": "Hedgefire/Branding/menu-c-standard.rgt",
+      "sha256": "b1af5941d14934da4019039038c3ef732a0a70e47434f27f24893171957b6bd5"
+    },
+    {
+      "path": "Hedgefire/Branding/menu-c-wide.rgt",
+      "sha256": "3264a8593209f0136fee834c97108e4f11d647dbc38d6d58dfb82333b5ef11d5"
+    },
+    {
+      "path": "Hedgefire/Data/camera.lua",
+      "sha256": "a063929203ceba72c324764729c9de6a428bb934ee482813047d9e78c0a9f9a2"
+    },
+    {
+      "path": "Hedgefire/Locale/English/Hedgefire.ucs",
+      "sha256": "bcf88aecfdb6df26540e4a13c660aadad535605044c2feaf3ab9fa5abb712b60"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_garrison_crew_expert.rgd",
+      "sha256": "526741109a55f3c7c9ef625a844119f20169d5256ed2e0204b6d2bee0f2fb7f0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_garrison_crew_kit.rgd",
+      "sha256": "d0f1ea50516b645284071528cf93850ec7715cdc1e167731e928a4de0acdd9b5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_garrison_repair.rgd",
+      "sha256": "ef569b3e8dd128f1a541bf5f4e099154aa4501eb2d19c0819f2c964f87cf6e48"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_garrison_repair_over_repair.rgd",
+      "sha256": "bbc871ca6aeff58c39a1f637273d6ff93e2f4a540ba667e7e088ea4fb9b64969"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_garrison_repair_pe.rgd",
+      "sha256": "8938639721d101b860b0f4f950a12746fa93ce8cd5ae1a73ed4227caab810447"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_garrison_repair_pe_improved.rgd",
+      "sha256": "847c0ed99a5441166e2b84f5afb6b7d94740e5246a2791334937efa3fce83847"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_garrison_repair_pe_unimproved.rgd",
+      "sha256": "6cef37fe7495858c2811c636f880f9c8f796f4616b6ed26e25b02eeada65ea24"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_heavy_mortar_barrage.rgd",
+      "sha256": "a7e2d86423e7d644751eda59d222281dae284b8a661013654ac01ab612a40dbe"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_heavy_mortar_smoke.rgd",
+      "sha256": "9b51ec33d973d89561106faee31b643295c79cf5fa24ea282b1c9ff6784a5022"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_mortar_officer_leadership.rgd",
+      "sha256": "29faedd494b851c3f9cafcbb2b95c0d72101abbc093f296d337c1eb8e2f5cb8d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_structure_repair.rgd",
+      "sha256": "2749e6cc77146ef092e642383594670bac24ebaaba7f9c72f1d2fb0056fb43b8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_structure_repair_converted.rgd",
+      "sha256": "0205b4db61df8508e0ad5a7fcd445f2724f19fe610aa2372de3a6abe41417b0c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/allies_m18_recoilless_rifle.rgd",
+      "sha256": "7f68dc1a69ad8bb1adc258839f6cab810c2c607f3299082481fa1d4ce7ca2c0d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/allies_m9bazooka.rgd",
+      "sha256": "e1e6ab636848f15e402cbfe5c8b127ea6192fe7e90250a16256c554cee26644f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/axis_panzerschreck.rgd",
+      "sha256": "f98f9e55cf121ec2dab0831436542b9fd091f795c4c85662317f7e36eb91eb43"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/axis_panzerschreck_knights_cross.rgd",
+      "sha256": "1e2b6cf4e968287a7ac5499ca8ef1816727db50b49a120e0978f3fe677c74e56"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/commonwealth_piat.rgd",
+      "sha256": "ec031f61f7e417440f8d41bcc977bd21a6b67715b6b677acf9fdbb09599e8437"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/hedgefire_repair_order.rgd",
+      "sha256": "860800b95fbf076d3ae4b4a6dd2d001446153e01064b2fd091c9cb91ee8b8b24"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/la_fiere_allies_m18_recoilless_rifle.rgd",
+      "sha256": "be1deaff98d71ccba583c26259ebb616a14e3e420301dfde0c4023e885aea06b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/panzer_elite_panzerschreck.rgd",
+      "sha256": "e11284853916052beba32ee166ee468ed8afb626d461368647942cc6ff8a8d78"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/panzer_elite_panzerschreck_dropped.rgd",
+      "sha256": "12f5c965b02b7a9e903e3909c4f39acdbc4e380309bda6762791bac6b998e5d4"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/panzer_elite_panzerschreck_no_slot.rgd",
+      "sha256": "f67b996c32e52353df5db9029c22ee60cc2073f8452023b7effdd80a919cf10d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/trun_axis_panzerschreck.rgd",
+      "sha256": "1e1db386554d5bdb106a2568059b7df24db6d1a26a013bc927e7787d01cf48e6"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/villers_bocage_piat.rgd",
+      "sha256": "50a9035ab5c274ed9f8bf09e74106243cd1889735d96c9c030486c02b2734da5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/convert_ambient_building.rgd",
+      "sha256": "f62a3f6f35713915862e34e2ba6c315fe173d89f8f1e12d07f0426c9e9ddccee"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/convert_ambient_building_panzer_elite.rgd",
+      "sha256": "01aa9c0f0ad36a36c9918988bd02ceb9ad8cfc8b8d5866df24d53d90957e2a7b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/convert_ambient_building_sp_church.rgd",
+      "sha256": "02159ab0c287ec4d340ec1e4cba50794e006fdfd11f9f3d9dc4e257ee7bfabf0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/hedgefire_repair_crew.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/hedgefire_structure_repair_kit.rgd",
+      "sha256": "1cbb93e50832ac5460643f67443fb3b647ec987b18b21e9a7ce1be9dcb5c0ee3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/small_arms/machine_gun/heavy_machine_gun/pe_mgnest_50cal.rgd",
+      "sha256": "0a37016e443c6f239c4780fc7ec6661e57be7f8bfc874d9f4b4c5e52efd94e50"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/small_arms/machine_gun/light_machine_gun/mg42_250_halftrack.rgd",
+      "sha256": "580eb2e5bbdd9389eb9b027c95f542600646c270935e8d4d2503c38feb53f82c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/small_arms/machine_gun/light_machine_gun/mg42_hetzer.rgd",
+      "sha256": "ecdef2d324d8d46f85e490d80702001a1b6eb8ad2f4b4ad83de0cf4c1f8efd16"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/small_arms/machine_gun/light_machine_gun/mg42_sdkfz_221.rgd",
+      "sha256": "79a34119a21c4c864f5d168d2973d4a66642eca7d0c16b69bbddd3adf50f2253"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/small_arms/machine_gun/light_machine_gun/mg42_sdkfz_222.rgd",
+      "sha256": "46f204ba9ddacd903beb06eff6b6ec8ac2b49a715ad33f7600b78c32a6c17d39"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/small_arms/machine_gun/light_machine_gun/pe_m1919a4_hull.rgd",
+      "sha256": "479c3391471bd070e386e9579a5ffd82dffa78ba12e82edb92813b4731024be5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/infantry_anti_tank_weapon/pe_infantry_anti_tank.rgd",
+      "sha256": "3b114be94c754d5ad56d5c14586e71d210bb179337cca4543b42d1e45a494b5e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/single_fire/rifle/gewehr_43.rgd",
+      "sha256": "4763d72695836078b4cedd8806ed39103004bcf3f44b980bf3e3df533c3a4885"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/single_fire/rifle/gewehr_43_la_fiere.rgd",
+      "sha256": "cefb35fcc009947b7f36b26ce6e713e822501bd6b4e0fae214334a8768378a76"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/single_fire/rifle/gewehr_43_sp_m06.rgd",
+      "sha256": "f29f4a01996bcca520ff0e172d034794f9d7e6eda67073ea98ed704f36d4289c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg.rgd",
+      "sha256": "d3445211e863d6738957119d6ec553c168e52b3aa3fc5c1732581fbc817f47a8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg_sp_m01_shingle.rgd",
+      "sha256": "fe32a405998274c17ceebb349090d0bb728598dbb98ed1e488a295ee3881f4be"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg_sp_m01_trenchmg.rgd",
+      "sha256": "788f60da5fb04dee26d02639d6a97190f8523d66dc1d425fa3a6f280627de95f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg_sp_m03.rgd",
+      "sha256": "49950fb6bdaca800acb6f578e39458b8d66f64293b71157a1b606b3f4122e91b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg_sp_suppression_only.rgd",
+      "sha256": "d3445211e863d6738957119d6ec553c168e52b3aa3fc5c1732581fbc817f47a8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_mgnest.rgd",
+      "sha256": "c090224b73201226d7d4fb8b82e91cee7cc1c49401c7e6da09e544081b1af41d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_mgnest_building_upgrade.rgd",
+      "sha256": "c82e1f471f0eef8f83271f082cc36d5fffbf2f6a5f9d2af60d42ff510b3b0639"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/sp_gen_mg42_hmg_no_suppression.rgd",
+      "sha256": "c2e44afb3ae7ec24bd2cd094fd13105c774455f4aa0b08b259417aee096aba87"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_coaxial_generic.rgd",
+      "sha256": "533c290de1d35a91b8db8387b963f3da4437bf164791496f34acc89263553ae4"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_hull.rgd",
+      "sha256": "f0fc4f98207243ae0865bcf86351068bd6504033dbe5c1255b540c0524238f47"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_hull_king_tiger.rgd",
+      "sha256": "399168c18c5e48bed116c8b93c19b2973d773d797de20e8c874d42873873bd60"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_lmg.rgd",
+      "sha256": "a98b6a8b70cce4ae8ef0f2d42fe5952a95faba49ba4919a17c7cde74bebe9da2"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_motorcycle_sidecar.rgd",
+      "sha256": "7bb3b41f2a232144414477b64150a13e154cca51ab1e7e63853d2551d459f9f5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted.rgd",
+      "sha256": "fb3d601b1a79c858dcc2df62d03cf3d909be4091e43d1b69b2fe5ded28b2a6b1"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_vehicle.rgd",
+      "sha256": "1483dc089359fcf421bd1dd321048d57553f8d8be36cff38df645a48611848f1"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_vehicle_geschutzwagen.rgd",
+      "sha256": "1483dc089359fcf421bd1dd321048d57553f8d8be36cff38df645a48611848f1"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_vehicle_rear.rgd",
+      "sha256": "ac262e90c7c4015da7f9d9afc0402fc636c815bf414d01382e0121f5ab40592e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/villers_bocage_mg42_coaxial_generic.rgd",
+      "sha256": "faa9dd586b0d31e8e96d22ee78186a64a7a7df5c42e98ce2d8cc8a82d9691423"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/villers_bocage_mg42_coaxial_generic_main.rgd",
+      "sha256": "4c59a1b557670abe56842fce1c28f8098ceb6a6847d7e1b6a7dae967d54a72f5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/villers_bocage_mg42_hull.rgd",
+      "sha256": "8bc0c64f1fcdf969224d9727ebefa001511070ef650b3891df8bea61afa14a46"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/infantry_anti_tank_weapon/panzerschreck_atw.rgd",
+      "sha256": "b20b27815c1b32e255e3852acf5f042896c44569204e4574bee5be589a699443"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/infantry_anti_tank_weapon/panzerschreck_atw_pe.rgd",
+      "sha256": "9a3027de8e812ee9256343ce0933691627edaaf47325a0ad0775a722bd9d854b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/infantry_anti_tank_weapon/trun_panzerschreck_atw.rgd",
+      "sha256": "b20b27815c1b32e255e3852acf5f042896c44569204e4574bee5be589a699443"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/single_fire/rifle/lee_enfield_sniper_rifle_commando.rgd",
+      "sha256": "4d799ec0a441b2913cfe00a3b8f654eb18a6a6468406bb2245b15ae609ef6d17"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_bren.rgd",
+      "sha256": "90574449427b8a741561740e6cddb77b904a1210753ff86b35bf32fdddda1834"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg.rgd",
+      "sha256": "1a44d2540b5c7678d81acd34c148ca327c68d0927160efc529454090308c84fe"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg_dummy.rgd",
+      "sha256": "228ad9d81f189c4e4c1624558094f8a63e0f33f35a360e25f99b9257e3af6793"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg_emplacement.rgd",
+      "sha256": "80f237580e13d3e4de98c526972ecaf9bd71875b451cca06505d2ec97f5b1561"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg_mobile_sp.rgd",
+      "sha256": "1a44d2540b5c7678d81acd34c148ca327c68d0927160efc529454090308c84fe"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg.rgd",
+      "sha256": "f7518fc824eaca54c55923a1ee7a56b3c5749354d39628298e07baa92ac0fc07"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_button_weapon.rgd",
+      "sha256": "c0edb4ad33232fd05498b6cf449d7a37d2e78c4abf9fd6ac6b6e7194b5573797"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_carrier.rgd",
+      "sha256": "39649877ed30ffc8a35bad1f021aa66f628abbbb10056baeb3f263f137094756"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_pintle.rgd",
+      "sha256": "e9b27eefd1df211dd08805c60499310b254329e1d82f8c62cce6ff4b18dd1791"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/light_machine_gun/commonwealth_besa_hull.rgd",
+      "sha256": "0bf16f67d0f8e3786a5ac892eb212237fb2fa8933f5310a2a3196e29c3faa712"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/light_machine_gun/commonwealth_besa_hull_kangaroo.rgd",
+      "sha256": "0bf16f67d0f8e3786a5ac892eb212237fb2fa8933f5310a2a3196e29c3faa712"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/light_machine_gun/commonwealth_coaxial_avre.rgd",
+      "sha256": "1a96666743cf428985c3985f69173195f4284eb09242f70eeb0097ef2b664a81"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/light_machine_gun/commonwealth_coaxial_vehicle.rgd",
+      "sha256": "04bbcaa652d399f353acd44ea20e4463aed24e05617458d4644d94771379eed7"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/machine_gun/light_machine_gun/commonwealth_firefly_hull.rgd",
+      "sha256": "75d108ae48e36bd4c51c38339a78a00d0555c4b5b83666ba74cff6172e739886"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/infantry_anti_tank_weapon/piat.rgd",
+      "sha256": "ac92801c312a16ad4a5425a207bc042599c16a9e7c99bde96a2c4cabc2be023a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/infantry_anti_tank_weapon/villers_bocage_piat.rgd",
+      "sha256": "c7b82ea3174c533d4580f33da96a6a649ab2aef359b08d12c30900613ebd3a5d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/single_fire/rifle/la_fiere_craft_m1903a4_sniper_rifle.rgd",
+      "sha256": "1e8cb642b7156c69c2eaae19572ee97fbbbb097563518b9e90a18fc1b172c531"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/single_fire/rifle/m1903a4_sniper_rifle.rgd",
+      "sha256": "10de6c35d73cab1357b04c82f3e06ca4d64692aab9340a1a525ddb4165eabcb5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/la_fiere_m1917_browning_30_cal_hmg.rgd",
+      "sha256": "7cf3a973cd7abc760544d0b85eb5c8845850ce962ee5837dcab27d0e394f388b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg.rgd",
+      "sha256": "3e900e38cf2f1509a48c6d9fea0e9009bc3825193f9103cd11512a8c0efd732f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg_checkpoint.rgd",
+      "sha256": "3affdc89a9d7151d83be6497f12a01dee8c257f995640d2ee6d2fa372b418503"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_hmg.rgd",
+      "sha256": "0a37016e443c6f239c4780fc7ec6661e57be7f8bfc874d9f4b4c5e52efd94e50"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_m3_halftrack.rgd",
+      "sha256": "091ddd3527608c7839c650a0fa49e08bea5d169d62bbd121e04fda5d7b8cd0bc"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount.rgd",
+      "sha256": "80e43d40b7ec359a854416ec8531e924471a3b31a30982300b4f410bc1715b7e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_hellcat.rgd",
+      "sha256": "80e43d40b7ec359a854416ec8531e924471a3b31a30982300b4f410bc1715b7e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_staghound.rgd",
+      "sha256": "773c082079d5c0496d608dc77fab608d4b8a8fcf723f0375b6a1d3369b451cb3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/mgnest_50cal.rgd",
+      "sha256": "0a37016e443c6f239c4780fc7ec6661e57be7f8bfc874d9f4b4c5e52efd94e50"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/mg_hq50cal.rgd",
+      "sha256": "0a37016e443c6f239c4780fc7ec6661e57be7f8bfc874d9f4b4c5e52efd94e50"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb.rgd",
+      "sha256": "ce9344db2f38b733c9e9ec3dba30db8830aa5ecd3f6a6b55af372b9aa6c19601"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_coaxial_vehicle.rgd",
+      "sha256": "f4639a4947573cef2efa8b7d3f087d8b0b80326e6ea99d45e6bfc0e7491544cb"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_coaxial_vehicle_hellcat.rgd",
+      "sha256": "b1e23406ad24e69160004d6efa29dc9c2aff601a988bad5aec38678075859bae"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_hull.rgd",
+      "sha256": "479c3391471bd070e386e9579a5ffd82dffa78ba12e82edb92813b4731024be5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_lmg.rgd",
+      "sha256": "72a131ac0e1e8bf3a3ab90c2fcb9fcca9cebe2509effeb0e43f8f988c33352a4"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_lmg_checkpoint.rgd",
+      "sha256": "0525dbf8c73b0d0de825e05565ad08e575a087674bbdfc47fe3694bb464f2cf7"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_vehicle.rgd",
+      "sha256": "3d9c26ad52bd0726eccfba61d64962ee30d0df5e676c22b0d577d24b62b56579"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/baker_squad_m18_recoilless_rifle.rgd",
+      "sha256": "86ed941cf1f772c7a2822ab1b735b9245a94492ca1a917342039dbbf97d09658"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/la_fiere_fire_recoiless.rgd",
+      "sha256": "cf2b18a848a084eb99bb35da0b88da73a2219ceac781059d4b63788867a8cb58"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m18_recoilless_rifle.rgd",
+      "sha256": "08315d60506a47cd1fd05dc27348f8cdbf642d8b3e173074a37119bdfd32d050"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m1_bazooka_atw.rgd",
+      "sha256": "00792f488cad53846f4dd9e7da7c9191b976e3721001a62ee8f7b56e08d4262f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar.rgd",
+      "sha256": "24be258c36cdca5fe99578db46475902f24b354f82fe78f0c816bcb47a6bd33d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar_barrage.rgd",
+      "sha256": "88de262f7208eb0433602def16c89279977cf53a3e2f4a0f1918a2adf4934fdb"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar_smoke.rgd",
+      "sha256": "d0f92a4981dfa1d48be328d2ffe48e3e00349019737f7a8a39dc735ae90595d3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
+      "sha256": "5e2770535203d9e0408351121884f6448f55d8873fa54b135a3565159fd3dc0a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
+      "sha256": "087d4f6a1b8d7b5f6f18a828d2e4ab3212632ba051d32f5aa4c192c7d3eba1ef"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
+      "sha256": "6fe3ba01af70afe25495bfd1468041b9e6ccc8f176422805a92c778a2d784e2f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/pioneer_squad.rgd",
+      "sha256": "9c0950ef77bd2a414b20e8c7eaf45f236551e1a3dbc0beee4a7ae7f3b0e3fa1c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
+      "sha256": "dfd8905beba02ddab5e2c00262be8f48f48594515b0e03494f6eda91884ccc85"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
+      "sha256": "c195010d5184dcea35b8b5761573705be2fcc21d597d1d0b9647bce0a2694b75"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd",
+      "sha256": "3bd44520148c47f92d7c037e4b2e25222bed5567fd8e00ce922388d148cd289b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
+      "sha256": "39c437ac7bf5250cd8ebe3ab26c76a420e58fe1fc67e748990542bfe342dcbb9"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/engineer_infantry.rgd",
+      "sha256": "f0c47e5b9db10d753c7c66ef3117576c071de17a15844a5c904209afe9834dd3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
+      "sha256": "76cf04e65c7afa33981b8c15afab952f8079cfcda84ee6bda610e2478948ed92"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
+      "sha256": "f20b0006c3a53a8608e9f7d90bfe8c88d01b4c87b2af399d1cb43fc7e9482452"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
+      "sha256": "4509b43664be3bca5916dd104d95e6a3ef76b1ebd3ed922c2095c4b94f562a1e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
+      "sha256": "07a246264f88431d1147bef79070ea4bee9060348ba70704ab12b2cf01250920"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
+      "sha256": "a0bd59add51869c229807cb379d2b8cded1a587aa07d0c92119a3bf2f8dbf681"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/props/hedgefire_heavy_mortar.rgd",
+      "sha256": "a39d5bb0eff8f6edc04d0c81c9cc70a0e0065042fbd3cf049d48cea00b71714d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/axis_bunker.rgd",
+      "sha256": "fc835f4e2129ba24077aada20ced50bbda34fcbb00e5830d9caf8c8a61c65506"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/axis_bunker_starting_position.rgd",
+      "sha256": "7b139be44e7424a9bc9efad41161f2c9eb74d75b8b0396ebc601fe37ad956156"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq.rgd",
+      "sha256": "69f44cfc6b1a9bb5aaed0eeea690f8f3707b9f7d2cebc01b5eae9eb3314e04ed"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_2.rgd",
+      "sha256": "891486c987e42b9f9e35bf423f96fe8a16c0835824a65b05b83a1bd97f64e2e8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_3.rgd",
+      "sha256": "29056e764fee26859ce304e6ffd12850947ec046e20236810ca52a852dcef066"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_4.rgd",
+      "sha256": "41d4ca46a61e8d14f9a1da28fdc68e71d3234bcce3a1b13b1ca51b4fb9557523"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_5.rgd",
+      "sha256": "34bea131d2636c0f54597c762aa3593ee78f1c952f6016a0620f0424bd7c5a87"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_6.rgd",
+      "sha256": "771e435020d309113ec5bffeba89eba691f3134e2c3b9dec7a771e5d3bb2df2e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_7.rgd",
+      "sha256": "7c05b2231f4d11da74f4e7732c9dd115346e2691da5ef4ddb9c8368d0f7ddae0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_8.rgd",
+      "sha256": "b68e1c1179e908486d479ca3fffab698a60830b6efe5ebf3c9c8fffb43608070"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/axis_bunker.rgd",
+      "sha256": "530a8f8465e74b1602aaf62b86933f2cb6538dc43bbe9f6dbe3733646e950142"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/axis_bunker_starting_position.rgd",
+      "sha256": "08c11262f3f118374823fccc0cf3c7edad7dc61be242af8d63f8411e7a4a4584"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq.rgd",
+      "sha256": "9f97af931533381952115b58c8cafe87212b35dba620ec813afcadced17efa06"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_2.rgd",
+      "sha256": "63a7d53ae59c38c133f974ea059fb2e8f6f1a60c14d70c757b15eab6f1244e31"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_3.rgd",
+      "sha256": "44fee9953b5e155d47c41f16b8190398d8f9fdcecf5c8bfee9b35329439ca2df"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_4.rgd",
+      "sha256": "f9fc1f33a27c90a11ec62a675b58407c54d6caf851ac27956c3ba8f9e511cd11"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_5.rgd",
+      "sha256": "ca7ded8229c31a8713cc78fd005048d0e8f7e6616c03b308170c0e90dca9324b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_6.rgd",
+      "sha256": "60e4ae83715a3803dd6faf362f191fa6098e184f3a4234a23f21a00ab6082a38"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_7.rgd",
+      "sha256": "b46b229bab045ac27bcf71faac2cb28de535253f899744bfccd8868c4e898ca2"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_8.rgd",
+      "sha256": "36ef21b1ad6506d6b0262814648f52e5e26b26171520571cba7f245100cde256"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_sp_m05.rgd",
+      "sha256": "066c4e24cd6db37371c19b4bdae43dfab92d5019e47b70710f5ae6ed0c5ca363"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_sp_m08.rgd",
+      "sha256": "7adf041cb57d60b15db35abaa30e1cc627483fd262c407b40bb229eed4531c63"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_sp_m10.rgd",
+      "sha256": "bfad3a1571455190f5182cecc0dcb57db164e105589db9e8e547a5ff82d0be71"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_sp_noterritory.rgd",
+      "sha256": "82d3c2a5e04d18b8af41869f90aa64c127d6a96a75f8d3fb1cb8c0256929e6e4"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/sp_caen_bunker.rgd",
+      "sha256": "43ca527450679611527a45f5fc81a003bd2e1b0b2141948acc727719c2d611df"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/soldiers/machine_gunner.rgd",
+      "sha256": "413db9b37eb8a5e08a2026aab94d5c9a487fef024aa106f528eadb0f1f960d60"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/soldiers/sniper.rgd",
+      "sha256": "c53273fb80e1f0bdac1c90854c5de0ad123ed3d087a98fc38850167b19a3aeef"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/soldiers/sniper_sp_m06.rgd",
+      "sha256": "ae134a323f1d04a9c7021f2f559a8d4a472d185d3267ca128fc4dc3c1dd9af2c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/soldiers/trun_sniper.rgd",
+      "sha256": "c612f80f5ea7740f9b1358d3e36e80446bc97dfaf5c87863472b5ec579e1715e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies_commonwealth/soldiers/commando_sniper.rgd",
+      "sha256": "3b546f77a684fe90e1b087900118b54c18210c35988f9d625f9b28557d2a98be"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies_commonwealth/soldiers/machine_gun_crew.rgd",
+      "sha256": "1b76b3e62e6e6da86b0a0584cd3708fcbbb4242ca21cdc67a42b1b0478cc9dda"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies_commonwealth/soldiers/machine_gun_crew_mobile.rgd",
+      "sha256": "8f291d6bda45fe4de6ce194d4ec056785dc38e5db5ac4bc3922f3f43f25481ec"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq.rgd",
+      "sha256": "04f9523331786f9ee75707aa1ec396c0aadbeed8970131c0c2c48a2b01ecbabc"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_2.rgd",
+      "sha256": "bdd1d9acc6a3b11adb052f31ce08ab41ef6f6a744f595452114cd036aeb59011"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_3.rgd",
+      "sha256": "e79dc6affba3ebe79165b05b62af0d5f84a40e2610c5c87cef5256cb8d08820f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_4.rgd",
+      "sha256": "08659409706c72bb41f7f6cec8ccf3fadfbcf40541b04c620f1b63592ce8c4ef"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_5.rgd",
+      "sha256": "e875463181ccc623434ba267c1ddeb2cab1e7ca0bf790ce264bfa4f7ce17e2a8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_6.rgd",
+      "sha256": "dc8ab27cc1000b4b8ff8e56ede4591ebb6925596f2b867884f757cc47ff6b60e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_7.rgd",
+      "sha256": "eb03dea8a33313e4ce38987bab65028cb75215ab896539165f27388852e20fc8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_8.rgd",
+      "sha256": "50a9877bd98e28e177fd59d28885f1772616facd99c08998ed0b19cebb172c57"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_sp_m06.rgd",
+      "sha256": "94cf4c2828be2546e77b55fcb6c3487dc875a9a4d7ac6836362634d07a7720fb"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_test_for_ronel.rgd",
+      "sha256": "b2783a66ad8b2899a7197ee9caf2ee1d890d62b95b20f3db016f1f4cc6fdba40"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/machine_gun_nest.rgd",
+      "sha256": "e5282ffba2b3458a915d667a6ca9d2d75b57319c75d931276b9e8ecb25b869b3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/machine_gun_nest_longrange_sp.rgd",
+      "sha256": "b2c0cd7b15d290d167086230d972df05208973e9a6ee243588991a39d74552c6"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/support_weapons.rgd",
+      "sha256": "bb525dadf6bdd2cbe1dd9678df769f67bf60142ff185fa3847555627cc23570f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/hedgefire_mortar_assault_ranger.rgd",
+      "sha256": "a42b6e9d6b2ff6128bcb02d6cfbc31eb77b56a6c1daa981ba051ce859f18b08e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/hedgefire_mortar_bar_ranger.rgd",
+      "sha256": "d910b6851cec17fbcb49a6e50a90ba00c182fafd3f4b254ac693ff77dd5a58b4"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/hedgefire_mortar_officer.rgd",
+      "sha256": "2067545c4efb3c2fc105d06392d1a3aee4121f6f0b6039f3be787daaf51827df"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/hedgefire_mortar_ranger.rgd",
+      "sha256": "c0b02c39e7b0d62e970f992d0da98e6f7637a6a4d7a44bba4e9cdc00a122f0ae"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/la_fiere_able_leader_v0_craft.rgd",
+      "sha256": "33e744022275d970daecde28e3eaa80a0c8f40c8bdc40cbe2f8cc1f7b567b32b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/la_fiere_airborne_hmg_crew.rgd",
+      "sha256": "b0cb101f816dc94a05369d4114dadec5cf2d275ecc9fa330106efa93c8a46f89"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/la_fiere_baker_unit_3_v0.rgd",
+      "sha256": "bc079240d53b3d7c053d66f5c4d52c293808534dad9d8368f206f0f724a70558"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/la_fiere_baker_unit_4_v0.rgd",
+      "sha256": "7e3290657b7fd4ee5b65f217cf1a2758e95fa13cc82e9518de149088c7002ec9"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/machine_gun_crew.rgd",
+      "sha256": "45a6ef62d40fb6a6334e67abeb5c3fa529fbf62e9991161908031b8e229e8d9e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/sniper.rgd",
+      "sha256": "1198562261b982ab53daf5be46297657640ed371d1868ccfa55c137e98271fb5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/sniper_airborne.rgd",
+      "sha256": "a23dad85446af30d69b2e07b05100fc76caa26a0bd5abbb3faf4af9d28fd6d50"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/sniper_sp_m07.rgd",
+      "sha256": "1198562261b982ab53daf5be46297657640ed371d1868ccfa55c137e98271fb5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/caen_tower_01/caen_tower_01.rgd",
+      "sha256": "1c64c25c5441248868288fc6562280411e3639378a0c37cd1e016886c57d1614"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/hq_urban_01/hq_urban_01.rgd",
+      "sha256": "62219ae601b7566a2b3d372d7c95fe3bfaad16f657a090b94dc36c006d76fa1d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/hq_urban_02/hq_urban_02.rgd",
+      "sha256": "b5562fb8dc771617fd37fa32c09d2114fe27f6aa2209d00105a2f8895d7266d0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x2_01/multisub_3x2_01.rgd",
+      "sha256": "809b9c6967e2c244935c8492a9eb16264fc4d07801455888adee33b5d0acd784"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_01/multisub_3x3_01.rgd",
+      "sha256": "dfce492e7266e1817cf754147bfaf9652080aaff811b0bc077ac3a92a647532b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_combo_01/multisub_3x3_combo_01.rgd",
+      "sha256": "f5b4a6b0c800632d661886104990fe4346dfe14fe84bf0994134f1bea7720a33"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_combo_02/multisub_3x3_combo_02.rgd",
+      "sha256": "79801d13fe5a1d83113a9410302e2ac55aac130f8468ced9c6d9de10562911ea"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_4x2_combo_01/multisub_4x2_combo_01.rgd",
+      "sha256": "1327bb118281addaa7ed7210f95a6e0666be0cc88cd43a95f784ff67d7950006"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_4x2_combo_02/multisub_4x2_combo_02.rgd",
+      "sha256": "c6f4e825875099288042f5bb77ea2fbff98aee1a268f6a7f8df01242e1ca3b33"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x2_01/multisub_wdg90_x2_01.rgd",
+      "sha256": "bd8fb9846c31e7062efebbf74df69f65a6dc2b3c7193dbdd42776801d0563572"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x3_01/multisub_wdg90_x3_01.rgd",
+      "sha256": "3d2bff8dad0480eb899d8a3de361260d3987a2fd5903e78b0d22c32eb1c46d89"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x4_01/multisub_wdg90_x4_01.rgd",
+      "sha256": "4c2ae7c91e2fc92f302b8e366a556c14a0a7011fd7c8d5f63458aa5ceca1cc43"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x2_wdg_01/plaster01_1x2_wdg_01.rgd",
+      "sha256": "903c15ae1db9756446399eef171d828a601c0f1c2d09e07753f9f79001dec902"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x3_01/plaster01_1x3_01.rgd",
+      "sha256": "4b3a98c2cebc4445d3fbad3cdbaa9ed855e2c999011f468b996d3a7e40d086bc"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x3_wdg_01/plaster01_1x3_wdg_01.rgd",
+      "sha256": "94adaae85690a871c8af2ec6aaf3a06e0a2c21cbd1e17db10753dfb544b04f64"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x1_booth_01/plaster01_2x1_booth_01.rgd",
+      "sha256": "48abca3fe1d2485f57b087412bf2a64faa69809c2526c3c540e61467b6b0da96"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x1_m06_01/plaster01_2x1_m06_01.rgd",
+      "sha256": "b7aa86b856b84ae47c3eeaf6360e9e8f1c51c57c2c7f537ffbd99f15045cdb1f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_01/plaster01_2x2_01.rgd",
+      "sha256": "689eef3c89af1a6755169ae9f0da16de5b99e2f9c55901ac6c1588da1052ac6a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_02/plaster01_2x2_02.rgd",
+      "sha256": "2aaf6db4db589b0ac41647f9a51c6b4bccee5342050af6249d3de70b4dd347b6"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_3sided_06/plaster01_2x2_3sided_06.rgd",
+      "sha256": "b9305f3326edfd1290bc371cb6beddde40ed4cf03b610f69cb0673f18bf23589"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_3sided_07/plaster01_2x2_3sided_07.rgd",
+      "sha256": "2bee69ee280fac051e2329f81e515b62cee5dc2f4bd1abc2a034929564f55eec"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_corner_01/plaster01_2x2_corner_01.rgd",
+      "sha256": "e4fa3e19ea1495fec58a02ff6ed2eb9b7d7dbdbde3dca337120d2e95c004186d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_wdg_01/plaster01_2x2_wdg_01.rgd",
+      "sha256": "53a272ccd9bba9641c1ca6f17c969f9f84af5af7e281db9eea2af7063fb8f0ed"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_01/plaster01_2x3_01.rgd",
+      "sha256": "64552f582caaa9312617d0c9189f57efac2fe0592d1f39ad61f53ff88b2fa88c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_arch_01/plaster01_2x3_arch_01.rgd",
+      "sha256": "b78ce67c61d8b99fdbf86ac22320b96e989ff8cd5ce04e30da4bbe287154d305"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_cafenorm_01/plaster01_2x3_cafenorm_01.rgd",
+      "sha256": "e2e62b47efcd2f9b595186e052f21aaf8b110ea97e010541204114970c68efe1"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_combo_01/plaster01_2x3_combo_01.rgd",
+      "sha256": "3d65a9ecab60bea8430c5154f105305986fadd3b7722bcd7d1a260a06bbc0bd9"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_corner_01/plaster01_2x3_corner_01.rgd",
+      "sha256": "4ead603782962af4e137b1fbc23b6a103ce84e19cd9328b23120aaabc0de0658"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_wdg_01/plaster01_2x3_wdg_01.rgd",
+      "sha256": "ce126c5469369fc463f26892c3808b5c510bd1df4519616dc1cd4499e3224150"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x1_01/plaster01_3x1_01.rgd",
+      "sha256": "eabcb9c13161f60380c59145378d42623dca158742b32f55cad04d067d3d2f11"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x1_m06_01/plaster01_3x1_m06_01.rgd",
+      "sha256": "1b9c8ce9f2a68920151d02c7a6c5f666ba2c502637caab4c43b6073881352789"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_01/plaster01_3x2_01.rgd",
+      "sha256": "f7d6563fec4b5960db7efad4bc9b0eebcd933f73c2494bd3fbdb54da32cf63f7"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_nis_02/plaster01_3x2_nis_02.rgd",
+      "sha256": "0ff37c4e8dd12a9426377cb73853cc482615ce21f69061ebeb9a4f117d7fcfd3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_shops_01/plaster01_3x2_shops_01.rgd",
+      "sha256": "ed2bf8a602747d4143c77b3db7e09d2c514413bdeb987c77ee72b560b2d9fe9e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_wdg60_01/plaster01_3x2_wdg60_01.rgd",
+      "sha256": "b933d72434d0c5feba531950b4eb38aff6d4ab0489fc98a10d76e3a92971ca39"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_wdg_01/plaster01_3x2_wdg_01.rgd",
+      "sha256": "753e21e6e661a991f0b94429e5f45ae31a0daf75437e61cceeb1da4e21451d0f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_01/plaster01_3x3_01.rgd",
+      "sha256": "88f6d368918d6123ee34254b5f35fbf369b665aca6453b78e3fcadd6d4463903"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_combo_01/plaster01_3x3_combo_01.rgd",
+      "sha256": "df1d1b7c5a967b384f3b5642a3f80221bf4da4dc83c2b822c56b353c8fe9ca50"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_wdg_01/plaster01_3x3_wdg_01.rgd",
+      "sha256": "d1837ecc371d5ca91d9b0662e8ef84561c2fe8f64ecdf403ff8293f34c229feb"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_01/plaster01_4x2_01.rgd",
+      "sha256": "9cb3e50b90fafe15005769b4bd5a9e7eede6b31908f9b3ee96fe653b6d4bc238"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_01/plaster01_4x2_joint_01.rgd",
+      "sha256": "bced0a477e4fdb13da17531b7d5028d8a170834a682cb1daa6165227b74aef2d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_02/plaster01_4x2_joint_02.rgd",
+      "sha256": "1dfe9fde24cfe367035cf46dc10e6e305467d04d2a9a15878980bd49a7162637"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_03/plaster01_4x2_joint_03.rgd",
+      "sha256": "04f6fc287849ec34f371e2e17eba783d449850803fec20014d58eefae6ac95d8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_5x2_joint_01/plaster01_5x2_joint_01.rgd",
+      "sha256": "4450322a9211e757e437ce2c6805023fd60c5fa119653a6817057d8b372a2c84"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_5x2_joint_02/plaster01_5x2_joint_02.rgd",
+      "sha256": "16315d5ec5a69930fb463fa08f6d1d6ed46676bd0cc2b3c5bac44a53f9d34366"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_6x3_01/plaster01_6x3_01.rgd",
+      "sha256": "3daccbc6033698b84b25001454615b787e400ecd014f9e65b6038fa56b7acd3a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x3_01/plaster02_1x3_01.rgd",
+      "sha256": "86769c7bdca369d26e2e74c0cf33de816bf8b4c6c4a620c2d117208afb7eb18b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x3_wdg_01/plaster02_1x3_wdg_01.rgd",
+      "sha256": "010efb65e8b3b478f2a15956aeae61e629c2142b1cb16001915b45e153f51704"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x5_m06tower_01/plaster02_1x5_m06tower_01.rgd",
+      "sha256": "0adae4353a7941fb643c54f0df6c6235d4a7fb9b014a61a722a36a690566f881"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x2_01/plaster02_2x2_01.rgd",
+      "sha256": "3a857710e34c0daef8fed71821cea170b34b987c0617bbcb6fe51dc40eec6400"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x2_3sided_01/plaster02_2x2_3sided_01.rgd",
+      "sha256": "9f4c4bf6d60345fee0cb6820cf1cccf8ab887de989e490aaf8461d067d30613c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_arch_01/plaster02_2x3_arch_01.rgd",
+      "sha256": "83c1613d9ca1679979dbb3c90429c1e82d25ee73290ce06e3ec9d011ae897bcf"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicleft_01/plaster02_2x3_civicleft_01.rgd",
+      "sha256": "fa6aedb7b2530a247db8f0841cfc74d21e89bcf0e520a3bdec1907dedf442563"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicmid_01/plaster02_2x3_civicmid_01.rgd",
+      "sha256": "83042e36f380140a116a18ae7f99414ce48c363dd91dbd587c2bc0a89798bf7c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicright_01/plaster02_2x3_civicright_01.rgd",
+      "sha256": "bd4fb18e26254e8b9d99912afbaded8e094bf9bf6d3cecdd47d28457739910af"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_3x3_01/plaster02_3x3_01.rgd",
+      "sha256": "5119896e4521d26d291aa5e065183471847d2703f54ecfad5d72b83e8f8a271e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_4x2_civic/plaster02_4x2_civic.rgd",
+      "sha256": "38e0e2f376353b978bb56f532da21794288f8510214dde1504004aa4143e8ed0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x2_01/plaster02_5x2_01.rgd",
+      "sha256": "30f0d26373bb316d8d141d0734364d293806878547177a58cc5aaacc1531f12b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x2_m06_01/plaster02_5x2_m06_01.rgd",
+      "sha256": "ca5ace4685ecad2a5e3553af52d27a6f42d46c3dfc924e65c220c4ab72856e57"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x3_manor_01/plaster02_5x3_manor_01.rgd",
+      "sha256": "15deda56c7a458c8155e32e495ad2bdbcab23b5ad9dd82d6d7cf0ca405c4fbff"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x3_manor_02/plaster02_5x3_manor_02.rgd",
+      "sha256": "6fe224b728cfe0ec372bfe322425f714dce63ae78f7ae395845b08a4a8575ade"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_01/plaster02_6x3_civic_01.rgd",
+      "sha256": "1d70b033a2782c147735bd0cb1dc104f6a5e1d3bf0811f88cc5f8d5080e13f84"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02.rgd",
+      "sha256": "38c98e8040d08bb944d5029f2daddf5e5b7f9e510f182426615342510737cba0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_7x3_m06_01/plaster02_7x3_m06_01.rgd",
+      "sha256": "aca8ade688ca7438c31b4afd0d9bdc3761bc2850c03db7931661509b63abc8f9"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_1x3_01/plaster03_1x3_01.rgd",
+      "sha256": "48262995aaa56cb760f08d762e6ba37d029d1e53a71aaa752b9b6eac71f907ea"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_1x3_tower_01/plaster03_1x3_tower_01.rgd",
+      "sha256": "7dc6935a32deb87916217f1f0ad2c7ebf8befa3faf13d0925cef4a6fab581b31"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x1_01/plaster03_2x1_01.rgd",
+      "sha256": "7cdbb42bd71a80bc32936371c121b2c29e85cdf916054b4bfba13888f008b68e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x1_02/plaster03_2x1_02.rgd",
+      "sha256": "73d7cd91e3a69eee823f1fcdf7876bd32ad4ec474993592cd69793ce96601d57"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_01/plaster03_2x2_01.rgd",
+      "sha256": "4281aa547581afe48e27ea58f53943c4c5d0b30feec715e54c11f615fee0e925"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_arch_03/plaster03_2x2_arch_03.rgd",
+      "sha256": "e36c3664d2f69665c7c71ab329fe390dd41996fc5afbf0adec62debd88e8af09"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_ruin_01/plaster03_2x2_ruin_01.rgd",
+      "sha256": "104dbb271c0621931c57027c2fddacafbfdfdc16b8e560e373e873185cf695fc"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.rgd",
+      "sha256": "27ffcbda60f9045d106c8d8afa36356826e64e6f9566851a7121c4858d7cb340"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_garage_01/plaster03_3x1_garage_01.rgd",
+      "sha256": "1f84b9fe413fccb7c94619c42b3dec20dd05b48ba04918b1dce9e9b590b924ab"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_hangar_01/plaster03_3x1_hangar_01.rgd",
+      "sha256": "c59813b4afec5130962e30478ef97fbd9c12978452bfe2f714e96d58a4d3793d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_rural_01/plaster03_3x1_rural_01.rgd",
+      "sha256": "d36015cba7902dc96752bdba7ce7fa06249c9dd4c1ac51d201e156531efcc29f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_01/plaster03_3x2_01.rgd",
+      "sha256": "3c47b6fbe28631ae65b6fcb3349400b9e26563d371f5e5621bc5d3eff4db0ac5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_02/plaster03_3x2_02.rgd",
+      "sha256": "9c03bdbaf7adf162eb587efda51f8321ccd31c231dd1daa86f1dde314e368b63"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_barn_01/plaster03_3x2_barn_01.rgd",
+      "sha256": "e78ddcbf8320155b7c87a6bc86f064c321a5caace7f325dedded2bc41aeb93c0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_01/plaster03_3x3_01.rgd",
+      "sha256": "304c15babf2acf8f0d317667b2381d72f93b8b760411d5976f63b8640af6ba3a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_m10church_01/plaster03_3x3_m10church_01.rgd",
+      "sha256": "8c491dec34c5843f57d2c9ba7169e186aef8d39d96baf8330d055dab67ac2858"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_4x2_01/plaster03_4x2_01.rgd",
+      "sha256": "86c1edb57799c0345776faa47b47665cc00209b9f176fd86d77b17210cacbc9b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_4x3_indu_01/plaster03_4x3_indu_01.rgd",
+      "sha256": "9bcf31649ee694851f30f791a5fedd29b6816a16fbdb06a9c6138b2fdd1847ea"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_1x2_tower_01/plaster04_1x2_tower_01.rgd",
+      "sha256": "26127c2f8ad64d74e3a27350d325e155ed4f9e7b5174fadfc537b1b5e18146e1"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_1x3_01/plaster04_1x3_01.rgd",
+      "sha256": "d573c6aa1a5bec29aa0b89319d9a9b4b3b6b812232820d4b59c9b56447e66be5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x1_garage_01/plaster04_2x1_garage_01.rgd",
+      "sha256": "5a76e9ae73e84fc6e5b2f84b969f46f8917c736821fa8c053e973fe0817e1ab8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_01/plaster04_2x2_01.rgd",
+      "sha256": "ecf30e916578978094f9208c10214f2872add0400ad56e2f375f2ed0ecb044ee"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_02/plaster04_2x2_02.rgd",
+      "sha256": "f86181158671928f2720a24e5ac85243eacdb7cde4f10f843d92d964f335668a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_3sided_01/plaster04_2x2_3sided_01.rgd",
+      "sha256": "71bb71540f785dc9a06ffc480d7eed6e29a5e53786e94b206ba6114247e657d9"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x3_arch_01/plaster04_2x3_arch_01.rgd",
+      "sha256": "264c45cd4beb2aec7b0c642d983dd49024146a61cffc29deee3e126a49fd7924"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x3_fire_01/plaster04_2x3_fire_01.rgd",
+      "sha256": "5d1d524aa2ddd21ec579ec34cdf4507ff5e5e6176ab63c1116e7ca021e96330b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x4_arch_01/plaster04_2x4_arch_01.rgd",
+      "sha256": "fb71df28f2502b60eafcb17ba391ec30af008eadb7b1d4039f15a5b4317d50ed"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x2_tfit_01/plaster04_3x2_tfit_01.rgd",
+      "sha256": "0c058445becdc0825fa5cd69e013d354f8b450b7bc03631e6f53ee8138043c22"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_01/plaster04_3x3_01.rgd",
+      "sha256": "2d41260ccfa0dfeb7b6ac07ada41a84a591dbf2563f7e1e92a705f04d547d2d3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_balcony_01/plaster04_3x3_balcony_01.rgd",
+      "sha256": "8b423993dbfd83807e5015279a2295911b69bb748aa6abbc3a22de2cdb7a1456"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_vari_01/plaster04_3x3_vari_01.rgd",
+      "sha256": "cd848eaa27c7b45ef2c5d22e6775fa743283c640662592d99b428dd1c5da813d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_4x3_tjoint_01/plaster04_4x3_tjoint_01.rgd",
+      "sha256": "86d0e05e96d469fa7435a040a6b226c7ae297f74c03e1f67380216831aca4ffa"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_6x3_train_01/plaster04_6x3_train_01.rgd",
+      "sha256": "297a7811b8b7f686587fba3abd1e2b22618178dfec20e94097100f37d325f4cc"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/windmill_prototype_01/windmill_prototype_01.rgd",
+      "sha256": "530bf89a17296a9d3bca66b959631393d7230d47fc0dfc8b44260dda046496cc"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/hq_rural_01/hq_rural_01.rgd",
+      "sha256": "8d5370dc2147ba10be21950099743f590cf2ee9cb8c752973215f3eef8d11856"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/hq_rural_02/hq_rural_02.rgd",
+      "sha256": "dc9cf89995b67bd9139ed5fe6911de8045ee7dea3793ad3896f4c7a50f3045f3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_1x2_tower_01/roughstone2_1x2_tower_01.rgd",
+      "sha256": "baad57003f9f1d4c22df289c8cf8f406967838dfb64612fc2cb776108d7d5ae0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_2x2_beams_01/roughstone2_2x2_beams_01.rgd",
+      "sha256": "d3e63419f054f154d2f8d591803bdb6597fca42a173309874c23077cdcbe4873"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_2x2_house_01/roughstone2_2x2_house_01.rgd",
+      "sha256": "c9d55d19be02fa905db34445eff57e380466c7a0582cb181b405d1e0de36efe6"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x1_house_01/roughstone2_3x1_house_01.rgd",
+      "sha256": "4228282ea787d306912b6951937fe8a773487a0e0ed66f0ec4b1740f7e373a9f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_01/roughstone2_3x2_house_01.rgd",
+      "sha256": "1c02aec4cf2f02791ea9e4414109c75aa2ebebe9c94a5fa0416ef95d4a226ba2"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_02/roughstone2_3x2_house_02.rgd",
+      "sha256": "0183c3d44b1f386781f8f0ad79a95225660eaf13b94d5d065a83a094b2c05101"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_03/roughstone2_3x3_house_03.rgd",
+      "sha256": "f016a9d09b81dd335dc97738d01920d4460a71ded7063f1e77204d720b3eb527"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_timbers_01/roughstone2_3x2_timbers_01.rgd",
+      "sha256": "1ca671193d208abd81ce34806dc7ac432cad27a6db22d0c7951af47b38b0c853"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_1x2_tower_01/roughstone_1x2_tower_01.rgd",
+      "sha256": "9f2dd4070f467e80e225cad52f50fdc40b13385fc5918643a3d3341f04c55bdf"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x1_chapel_01/roughstone_2x1_chapel_01.rgd",
+      "sha256": "69f03eab6d13b293288ef150fd3e64aeb9cbd9d26e22fca45d61969ad45085cc"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x1_chapel_02/roughstone_2x1_chapel_02.rgd",
+      "sha256": "9c13b8f4e71d9b81abafc6a690c97cb1acb4b4d639a2c66cebd563bf1cf95b91"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x2_house_01/roughstone_2x2_house_01.rgd",
+      "sha256": "3ffae095ecf8e8343595516989708f812d9d145e90af27761ff04eb92d4fdf8a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x3_tower_01/roughstone_2x3_tower_01.rgd",
+      "sha256": "c57edb253f8add6ed9a23a925fcd020c9cf61d29cf597762f0b6a79e59c47ae0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x4_artillery_01/roughstone_2x4_artillery_01.rgd",
+      "sha256": "0792162893b477ee7ea26ec87796acd61389b79ae0b7960910e34d1bdd8a4085"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x1_house_01/roughstone_3x1_house_01.rgd",
+      "sha256": "d2450ccd11f2c81cc6cf3ec3ea2609b368d413c0a1cf6041627fabeaf832a3b9"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x1_house_02/roughstone_3x1_house_02.rgd",
+      "sha256": "713420c8ec704115d7983465e54f9f965566ca64822e2057adf720411337ab16"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_01/roughstone_3x2_barn_01.rgd",
+      "sha256": "40409699aac9b5556a2e5a390588d9e3699ba844260486949103416cfaf02703"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_02/roughstone_3x2_barn_02.rgd",
+      "sha256": "8ecaf08babc2563ae5afdb83ed57ada44e3dbdae449153c866675bd827304bda"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_03/roughstone_3x2_barn_03.rgd",
+      "sha256": "dc9b0349951fcd08b77f53047283b3dbea429023532b63155d9123f399935603"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_house_01/roughstone_3x2_house_01.rgd",
+      "sha256": "ae60fe9ad1705773a9c881eb60b2115bc55d2f1e8093824b05023e805a8088d0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_church_01/roughstone_3x3_church_01.rgd",
+      "sha256": "1d7f373e72e6303db893a05994def8fc3a2f4ab79070f51c3c010a69d95bbd8c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_church_02/roughstone_3x3_church_02.rgd",
+      "sha256": "a04b423bc533c39b952693b7ba7e7fc8965a06e31bb360cd8ec39989de69e48f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_monastery_01/roughstone_3x3_monastery_01.rgd",
+      "sha256": "b4b1a4137d5fb1f8bb0b7e0e3529da1f56dcda75dcc7824ff27cbeb1479beb3a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_churchold_02/roughstone_3x5_churchold_02.rgd",
+      "sha256": "4b7fe5fbb024353e9c1f5841778e8410a539f96520d6afdfbb86117280e9f8e1"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01.rgd",
+      "sha256": "3b29b713a88db82440072fcd50643b2f1b262d3add92f1a9580b1d9712f3419c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x1_garage_01/roughstone_4x1_garage_01.rgd",
+      "sha256": "7bba457642fe797dcaa4ed3719a8ebf0d2b7120eac085bc8a2948897dd68786f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_01/roughstone_4x2_01.rgd",
+      "sha256": "52f7d0ed80965a93fd80c84644bb5db4d3e602339cc029cb570ab52fa3422d77"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_monastery_01/roughstone_4x2_monastery_01.rgd",
+      "sha256": "2019db4302d4d8a86460a626fb1375465c0b12a83e328e2f68a9d438d38e490a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x3_church_01/roughstone_4x3_church_01.rgd",
+      "sha256": "43bd45ec1302a8f7f3d024d1efb33db3a0aec71d5ba6da0ac50498ac934efa0c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_6x5_church_01/roughstone_6x5_church_01.rgd",
+      "sha256": "c70b7fc9293d29b90dd3f009f124b3bcf322c51d9b58a8a6e4d530685391545b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x1_01/roughtimb_2x1_01.rgd",
+      "sha256": "e1a4d7bfc9cae3048143a7a2b275f78bc1da48484e0f580f4457cfbbe4c68bca"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x2_beams_01/roughtimb_2x2_beams_01.rgd",
+      "sha256": "10adbc33a0145a08fef738f6c43580110ea61bab973c446b5e647f8fa4d1a305"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x2_beams_02/roughtimb_2x2_beams_02.rgd",
+      "sha256": "83316fa63ad5258ae0e59948a01f85d3407d89ee362c867aa5e12f16d47bb1fd"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_3x1_01/roughtimb_3x1_01.rgd",
+      "sha256": "603657e1f99e8fe26c0b44b9676c17ad0ee4afc421ec70fde2c03d8e845d7c97"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_3x2_01/roughtimb_3x2_01.rgd",
+      "sha256": "1c429dc5baea4e99817b9e7dbb785cbfae4b337e6c54813c7591129de0f4c213"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x1_garage_01/wood_2x1_garage_01.rgd",
+      "sha256": "5bd7aeaec7e97af08d5cb26572fc32bc9bd0cbe981ba23f38198cc8349841e18"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x2_tower_01/wood_2x2_tower_01.rgd",
+      "sha256": "c84106db89bb02ef93029ed8e53cc00fde75e8c90608223c7477d1db0ac719e2"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x2_tower_02/wood_2x2_tower_02.rgd",
+      "sha256": "274dfa6727db48f2211f713892f72a461a1726388a202d5619132853be360213"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x2_barn_01/wood_3x2_barn_01.rgd",
+      "sha256": "3f5a918733301c79cae501558e0c18fae5cfaedeae8667755e6472c9f5f92a69"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x3_barn_01/wood_3x3_barn_01.rgd",
+      "sha256": "69e0c5684e6a42397a8df264c01f1d349360bff9a57d89ee88ec47fd27f4bafd"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x4_01/wood_3x4_01.rgd",
+      "sha256": "dc86434b844b01c0c5c27d66b51ed6cc7f3e82245ddc7b615e2032d68cb5f03a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x1_01/brick01_2x1_01.rgd",
+      "sha256": "2c3625d34eca2122be71ec1406d26ff0c2a1872ef5cf15ace6a80985d916978a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x2_notchroof_01/brick01_2x2_notchroof_01.rgd",
+      "sha256": "b9238b88fe3797bd745f6550a3666d2df9aef431853a34b5aab1fbed74b0ad39"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x2_slant_01/brick01_2x2_slant_01.rgd",
+      "sha256": "dc1cc8c473bd92c5d6acd96f13e4442397212b22be3d1a11bf518c9f11367047"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x4_notchroof_01/brick01_2x4_notchroof_01.rgd",
+      "sha256": "239b09eed730509314cc76c356920b3824c69e23ffbae328a19c333aa0d2f308"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x1_01/brick01_3x1_01.rgd",
+      "sha256": "67f838622602bb19993326966072d7316ac97f91b2764c1744d6e28e196d8bd7"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x1_02/brick01_3x1_02.rgd",
+      "sha256": "a4116fb8147e1aefdb744d9e7f821287647c126d1ebcf1025f76cdd16ddd00d2"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_loadock_01/brick01_3x2_loadock_01.rgd",
+      "sha256": "afeb0c786143199770f4b992caf2068159c01a6d721e869e8d6323b7ecda8d92"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_train_01/brick01_3x2_train_01.rgd",
+      "sha256": "0fa652e0e88f7c7c6ca64dc0c30574a28353b42335bf9248233c17efb594370e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_tripleroof_01/brick01_3x2_tripleroof_01.rgd",
+      "sha256": "41b97769eafcaa489fe65519a5fbdb1b098eda4f8b7d261f920b3f9a37c1ead4"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x3_module_01/brick01_3x3_module_01.rgd",
+      "sha256": "7a5a58ca983910e62d878794a87f3df85c769fc73dc60b079afe919b7ad414a1"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x4_01/brick01_4x4_01.rgd",
+      "sha256": "753286f3764f997339914fa4dfe3cdc009a87b81c6d14bfc65f9bf85dc50959a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x4_stepped_01/brick01_4x4_stepped_01.rgd",
+      "sha256": "2f7fa791ebab7e97dd2d60fd435355936c548ec8059c261ba767f2ddd2b5a3d8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x5_01/brick01_4x5_01.rgd",
+      "sha256": "7e9373f377b64302e2c9bec8b60bcd0430c3fe4ee2f35636d6da3445738f6be8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_5x4_roundroof_01/brick01_5x4_roundroof_01.rgd",
+      "sha256": "43bda823c97e951a1caf80de4d8a06854d27b50c40eeb7e66aa695205bb98898"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_6x3_01/brick01_6x3_01.rgd",
+      "sha256": "887547961729fb7e8a0df92ec042a1ccffc643e600dd14c11ecd20ca08b00357"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x1_01/bricktile01_2x1_01.rgd",
+      "sha256": "dc49fa69a671a830cb7ff0e85831e7a03c637ea752e44c54a9b27b2efd2a1a7a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x2_01/bricktile01_2x2_01.rgd",
+      "sha256": "4fa78270d9167c4812c4e2b2364cc1746ec4f903bb4ff559ad15940be4b69726"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x2_tower_01/bricktile01_2x2_tower_01.rgd",
+      "sha256": "acd456f52da3a92e52f35b9e4746129ef2f1046a64e1684a2a7a32e0a5c0a966"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x3_01/bricktile01_2x3_01.rgd",
+      "sha256": "db8fa745ba1bae97cdb6a7a5842c80ba1e71c00596f883e149876c613cf2c9e8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x3_roundroof_01/bricktile01_2x3_roundroof_01.rgd",
+      "sha256": "8f30da3ade5a03c88d141e05062b69fb0ac158c4988bdb2e94495a0f7919360c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x1_01/bricktile01_3x1_01.rgd",
+      "sha256": "b5ca6ef6a0109aabaac33c3ccd322e50a359e0b0075cecbb04bb043b4836bcb7"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_01/bricktile01_3x3_01.rgd",
+      "sha256": "a44875d006b7c90919795be55d51bff1466a24b55cff7f67af4a2b458ca0b377"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_02/bricktile01_3x3_02.rgd",
+      "sha256": "6fe15064267e2c9dbeec4fa1f970f5e9171527ee1afd082ad048253f56c0c576"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_mine_01/bricktile01_3x3_mine_01.rgd",
+      "sha256": "5e1839c910122d552208f6993cf72587bf0bddfe3bc1ba4cef5625c490968f09"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_4x1_roundroof_01/bricktile01_4x1_roundroof_01.rgd",
+      "sha256": "97dc766a6075ca1c8979b902b9bb2360039f3104bd08f73c504ac318be74bdd8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_4x3_train_01/bricktile01_4x3_train_01.rgd",
+      "sha256": "4e0d736e584eff994ee2fe120e614a454c108855f7c65e30b63e64ab3a3b5179"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick_01_2x3_control_tower/brick_01_2x3_control_tower.rgd",
+      "sha256": "e620a807f69279c3b46467efa7b89893b91ccf4d4372bd40fe2c9c6f5feed525"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_01/concrete_1x2_tower_01.rgd",
+      "sha256": "eebaaefecfaec8e1ab4bca126cffffd96044acfa04c39792baf4e22a82d11419"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_01/concrete_1x2_tower_01_sp_m07.rgd",
+      "sha256": "1b12169636004a60a684f4afeeb9f38306f9aad35ff2a7d975a786c48635cb62"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_02/concrete_1x2_tower_02.rgd",
+      "sha256": "f41436656da5825fa98cea9ee1242c9497c52cbca8dc8834aaf53f9d391bc644"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_02/concrete_1x2_tower_02_sp_m07.rgd",
+      "sha256": "b1bc8f1446cdc583a21d7ded4b65357e691ab1aa04a24c11a7f63a284e242b16"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_2x1_tower_01/concrete_2x1_tower_01.rgd",
+      "sha256": "59ce996252bba608b51b0a2d92e11f052026ea399722f981a5cee80b821d8aa5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_2x2_tower_01/concrete_2x2_tower_01.rgd",
+      "sha256": "c0b119abf0cff86fa38937f331a1c4c3152106b7d394ed8a4e6944054c3ec9e2"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/hq_01_industrial/hq_01_industrial.rgd",
+      "sha256": "4d900e83fc9c150f2a554ad44a011e4e61ca3b73a0b0d95f209d8a49d1ce2950"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/hq_02_industrial/hq_02_industrial.rgd",
+      "sha256": "f03f2f6931a01ae673909a0704abf3f229cb6c4d77c707d0eec51f2465ed691a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_2x2_house_01/plasterstone_2x2_house_01.rgd",
+      "sha256": "f468a1c547fe55395fbb56c710730926463b878fa21cf77e80b09b73c9abb704"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x1_peaks_01/plasterstone_3x1_peaks_01.rgd",
+      "sha256": "c45a22ea9d70d35f2ed77642f3cf6b6a27c9a9f928b093c62e8f4e79bbdea6e6"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x1_roundroof_01/plasterstone_3x1_roundroof_01.rgd",
+      "sha256": "d7a2f8672e92e3d09e7802477d5c01e53d6bdbffcc36047b87a7214b4b83bc93"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x2_corner_01/plasterstone_3x2_corner_01.rgd",
+      "sha256": "efee257c02ca3a51d3d4483f78cbed3c92dfedfd7a69d464dec89d1404867a23"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/wood_3x1_barracks_01/wood_3x1_barracks_01.rgd",
+      "sha256": "b24f5c708fd9818f4f8e2738be58f44cdb646919fb1ab93aa7b6350277aa8816"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_industrial/buildings/wood_3x2_barracks_01/wood_3x2_barracks_01.rgd",
+      "sha256": "f5eb75a689f0f6dee91a772c68fc730b06c9a81c22b827c6743b4b05f520dbee"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x2_01/alms_brick_2x2_01.rgd",
+      "sha256": "754a9d910dd7a0866113dbcb5298780e21fc7f521c2e26e080436e485d526c7d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.rgd",
+      "sha256": "96e29f7e89db556452607e0c2967f7385166b7c4f805ebaddbf454324ab8b0ec"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_02/alms_brick_2x3_02.rgd",
+      "sha256": "66d20a99ebac6c93bdbdad93c758d4375a7f69a85f19e9d8a67da6793c3f300d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/alms_plaster_2x2_01/alms_plaster_2x2_01.rgd",
+      "sha256": "f8fce402fecd963cfd6902a70928bddaecc69e812e38a5c28c82731a9a24aa1c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/alms_plaster_2x3_01/alms_plaster_2x3_01.rgd",
+      "sha256": "0c0dddb21b156f278384f9b61ac4243c1e7c65af34ad846b61a0523b0c229b44"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_garage_slate_01/brick_2x1_garage_slate_01.rgd",
+      "sha256": "f5ea0a6f7509db4e9b16a4469d2586b18d1c777600a86d0045616dabcb93c8dd"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_shed_slate_01/brick_2x1_shed_slate_01.rgd",
+      "sha256": "1ad23a68c04e868221a8ed5056e173157703e902390f60e274a0b525da8e8654"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_3x1_garage_01/brick_3x1_garage_01.rgd",
+      "sha256": "c334e1915cae7df6077647360444cf3b1c1b8e05dbe5f33d844906309131b700"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_3x2_slateroof_01/brick_3x2_slateroof_01.rgd",
+      "sha256": "f7adbe479a93ccb9afbc9846de9bb9b128a0c98ec540ee212dc4b0178a8fa54c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_3x2_steppedroof_01/brick_3x2_steppedroof_01.rgd",
+      "sha256": "ce608784e554447a7f239deee55f016b8bb775e130b65ea210ccf2c9b4d09f68"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_3x5_church_dark_w_slate_01/brick_3x5_church_dark_w_slate_01.rgd",
+      "sha256": "a53578917c5871215e73aebe7557dbede55aaff70e2867c78ec2c8951a50c07b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_5x2_train_station/brick_5x2_train_station.rgd",
+      "sha256": "7250a2618ae815776e4ec80c439bfba61df0b0c9c8005d0b359903d539798ad3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_6x3_dark_institution_01/brick_6x3_dark_institution_01.rgd",
+      "sha256": "dec41c5e1a6bf52acfb6d32ffba8aa7e0eb73235338b0f2693b6a13134da583f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_cross_church_01/brick_cross_church_01.rgd",
+      "sha256": "9ff2b11f321a3d796db8bc2a8d5b72df8352514fc9ca228170e23fb3c233ccb3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_factory_6x3_01/brick_factory_6x3_01.rgd",
+      "sha256": "35ccb36e067aeaa5229991a773ce7b0e770f6eb86f28b0966979967b3c080ec2"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/brick_trolley_station_01/brick_trolley_station_01.rgd",
+      "sha256": "67257146b7ed73403a180c5226d9d20dc8e048b980c558b2a3eb22ede933c436"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/holland_hq_01/holland_hq_01.rgd",
+      "sha256": "0843db60f0da0b85551d69084d1075c874785518ee2b1e2b5c0c6d574353edb5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/holland_hq_02/holland_hq_02.rgd",
+      "sha256": "51402b9e9c7a6d5cceea26b7f9b811b2536d9c9aa75b621ccf01ae8c08ca9ada"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/multisub_wdg90_x3_01/multisub_wdg90_x3_01.rgd",
+      "sha256": "65aaded0ab7b0bd21090e889e79f24c83e58301729caffc94ba3920e4121d3cb"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.rgd",
+      "sha256": "77e778d2c576e34422e80cbe4075fb38e1659bfedd8940cfe182722dd15e9792"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_1x1_shed_01/plaster_1x1_shed_01.rgd",
+      "sha256": "4bec6b7578930fc2bed481fa75ee591990fb3dffd9bcef1d75b43f41650ca3b7"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.rgd",
+      "sha256": "c4c754f47c0cf2b117a6e7ffd4632597274921775c133908ce028eed6b98eb65"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_02/plaster_2x1_02.rgd",
+      "sha256": "3d43a311ab616e9268a04b5c5705bac991374e94f66f7765dc8a5e080b6ce75f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_garage_redroof_01/plaster_2x1_garage_redroof_01.rgd",
+      "sha256": "efccfa6e1b664e1f747a7c57b97790362beb5dba54e16253e692394e17f79e3a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_shed_oldwood_01/plaster_2x1_shed_oldwood_01.rgd",
+      "sha256": "bd1d67e0d33b258adef58e9adb560667985018687e2c98c44cd1e0661e07ba96"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_shed_redroof_01/plaster_2x1_shed_redroof_01.rgd",
+      "sha256": "e9768ee86f014a92672312461056b7614b53a00592071b01f4cc0c5743925b86"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x2_01/plaster_2x2_01.rgd",
+      "sha256": "b0a9c9a234fa831c3a61a8cc3bd76c1f9331f051d9dd32dc1374dfbd6fc21205"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x1_garage_01/plaster_3x1_garage_01.rgd",
+      "sha256": "c6cfc28014d98bc7006e8c0fc5c21508fa4a2b3ff09921b81c2efef1c7c40a61"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x1_rural_01/plaster_3x1_rural_01.rgd",
+      "sha256": "bbf9893d7bcd554cdc62075be3e2e3e6a75a2f11e94db9501eb500445e362434"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_01/plaster_3x2_01.rgd",
+      "sha256": "f434d3e5836d1fdc719862dea3c4cf854baf1a1aa637eca89a691536a8569396"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_02/plaster_3x2_02.rgd",
+      "sha256": "c33e0474a2fb2321ed1fe1fc0336385008e1e713055ddfd500047653570784b5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_03/plaster_3x2_03.rgd",
+      "sha256": "54f8ac23db27f03c6a4b83e030511086b26b0169adc7925bbe8d2c2ebaf48755"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_04/plaster_3x2_04.rgd",
+      "sha256": "fa4ac115e8038859eda1a8e3f927d6d3a4075250bd3c59fa15b96eef7261de57"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_barn_01/plaster_3x2_barn_01.rgd",
+      "sha256": "f997beb0cc521634ded50c2f20bd9c0f53062a98a9d4767a93e3222a2aa819ce"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_redroof_01/plaster_3x2_redroof_01.rgd",
+      "sha256": "5ee18eedf11d2980763d8dfa89b8df0f8c439dcfb4c3213b94597057d907714e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_steppedroof_01/plaster_3x2_steppedroof_01.rgd",
+      "sha256": "fe5fdb20dd61a0addd0fe5b32f158909e54d774ead08f5fc044aeab02822ae5c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_tfit_01/plaster_3x2_tfit_01.rgd",
+      "sha256": "48e18f27866f978df5cb780dd83555f188c1dcec55740fd754319ad16249d67d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_wdg60_01/plaster_3x2_wdg60_01.rgd",
+      "sha256": "690b19380bd869cdad411728fbe0552f2cf43e6efa1d5fc355c1a4d39e92396f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_wdg_01/plaster_3x2_wdg_01.rgd",
+      "sha256": "c875befd5d81c1a027e1bb4e63a4ddb231c6f328fd19838e05ceeaecc119c129"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_4x2_01/plaster_4x2_01.rgd",
+      "sha256": "647b8b975a0427cb7ba1a631b53ab9c8d752a2b2ae9261b611fd6f95448a2ecc"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_4x2_02/plaster_4x2_02.rgd",
+      "sha256": "5c9df10cbb08772a392f9d5f602b8168cf3dc38673f4380dfc84027c142f2467"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_5x3_manor_01/plaster_5x3_manor_01.rgd",
+      "sha256": "ecf46b8b9e7f56812c634675ad65b86bff2d4a00663934ec176219fe4b04cbd5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/plaster_6x3_01/plaster_6x3_01.rgd",
+      "sha256": "dbd2113af080dbf98557ee5c06837e3915711f833cce481b988a9960a3147231"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/roughstone_3x1_01/roughstone_3x1_01.rgd",
+      "sha256": "d1957844274636e8b99ab6c5c419614953764cf509ff9e45cb975feeb42aec0e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/roughstone_3x2_barn_01/roughstone_3x2_barn_01.rgd",
+      "sha256": "e22ce5b0abde5ab19225b2cfb245b16655a1bbbbf31d0973af00fa2c1dc90309"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/wood01_1x1_shed_01/wood01_1x1_shed_01.rgd",
+      "sha256": "db5ed2e977161f8f0f30e59391dd981493ae9813056b6888c284c77833c796b6"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/wood_1x1_shed_01/wood_1x1_shed_01.rgd",
+      "sha256": "c594573e3e0e7b284037209ad74f68303bba720f584ec15c55704b5095aea887"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_garage_green_w_red_01/wood_2x1_garage_green_w_red_01.rgd",
+      "sha256": "0cc576b73e168731cbd477b13e844744631dcda3f74bbd23baaa3895a7a958c8"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_shed_green_red_01/wood_2x1_shed_green_red_01.rgd",
+      "sha256": "5a22acd96eb6c14a21eaaa5c667d703094ccb2cde2fa96d60f292f9676512698"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/wood_3x1_garage_01/wood_3x1_garage_01.rgd",
+      "sha256": "7d0c1881af9d3a062ea6bd8bfc9dd201ff1164eabd4c9983f44b7aa33003399d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/wood_3x2_green_02/wood_3x2_green_02.rgd",
+      "sha256": "731f66c5c52ecee0e706261703716eadf549b2a53994bec148b63e4cfe4d4d0d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/wood_3x2_green_w_red_01/wood_3x2_green_w_red_01.rgd",
+      "sha256": "3aa4f91292d7b4ede7bcfc9fc589e677083a093be4766cd2be68bd48a2312362"
+    },
+    {
+      "path": "Hedgefire/Data/scar/hedgefire_garrison_repair.scar",
+      "sha256": "ebffe22b5abe3132c1d342a9443ffc1f12637ca74706e0abe01a2b6ca3be1dae"
+    },
+    {
+      "path": "Hedgefire/Data/scar/scarutil.scar",
+      "sha256": "78a8af595b979e83f858f6c69fb39391f27feb2910a36a6cf7b1a63abb7971ab"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/screens/fe_mm_01.screen",
+      "sha256": "8d09d6ceb4fc774f63f1d9c8e3d4d6cdb7dff62c5cc4d6862fb7cc31b8f2e01f"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/hedgefire/empty.rgt",
+      "sha256": "939b1afa909d43e8bc0154a7e8e85c790290f50b8829e7a223620be85ca7c338"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/coh logo.rgt",
+      "sha256": "2c1fe48fa2b8e3b5a2d2c9e1f349990f7da26eb0f064e96f9fd8399e1147f4b0"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/coh_logo_small.rgt",
+      "sha256": "379942ea5ec638ffa5b3ae406b45e4848f21e1499be89a9bd631c53f41e078df"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/coh_of_gold_logo.rgt",
+      "sha256": "5ce84db99d917aa8bcf02432fd1f33d38108a2ec5d60af71bf1fa0ca2a0c90d6"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/coh_of_logo.rgt",
+      "sha256": "e348653d0eac9068f93b920484a7facfb643329935476d94814ddd1747a7dcd4"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/coh_of_logo_gold.rgt",
+      "sha256": "4df102354790a4a94f74993943c9c066a37403ef69a602973b2a128cb2611e02"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/fe_brits.rgt",
+      "sha256": "939b1afa909d43e8bc0154a7e8e85c790290f50b8829e7a223620be85ca7c338"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/fe_character_tov.rgt",
+      "sha256": "939b1afa909d43e8bc0154a7e8e85c790290f50b8829e7a223620be85ca7c338"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/fe_dlc2_usa.rgt",
+      "sha256": "939b1afa909d43e8bc0154a7e8e85c790290f50b8829e7a223620be85ca7c338"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/fe_dlc3_german.rgt",
+      "sha256": "939b1afa909d43e8bc0154a7e8e85c790290f50b8829e7a223620be85ca7c338"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/fe_german.rgt",
+      "sha256": "939b1afa909d43e8bc0154a7e8e85c790290f50b8829e7a223620be85ca7c338"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/fe_usa.rgt",
+      "sha256": "939b1afa909d43e8bc0154a7e8e85c790290f50b8829e7a223620be85ca7c338"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/tov_logo.rgt",
+      "sha256": "0629930b82ea91e2131ca974dc3ae96ff144e1d6cc2d76484f0def7ce93bbea9"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/textures/textures_fe/tov_logo_small.rgt",
+      "sha256": "a6c6ff7ccbad258bcfd519d8208e4cb5efe809eff6c4bcc98aa4973e28a48a72"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/portraits/unit_hedgefire_elite_mortar_portrait.rgt",
+      "sha256": "bb30f697c212fa6cad35ef32da67fb11337abc288cfda87f5a02841c9633864b"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/symbols/unit_hedgefire_elite_mortar_symbol.rgt",
+      "sha256": "e123db4b4f1d375a590cafcb141de45567fd0c1c89fac7a7ff65c82208178fce"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_elite_mortar.rgt",
+      "sha256": "339c7b5c9cfdb5b3573d94b8c0f111c678d4284b02b476c1a66c7124419d734c"
+    }
+  ],
+  "retired": [],
+  "note": "A file deployed earlier and removed from source is moved to the backup on the next deployment."
+}

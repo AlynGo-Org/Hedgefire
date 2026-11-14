@@ -1,0 +1,70 @@
+-- Engine probe: the units of a health regeneration modifier, and the rate of vanilla Repair on a
+-- structure for a full US engineer squad and for a single engineer. Garrison repair uses these
+-- to give the in-structure repair the vanilla rate. Results are info lines (rates in hit points
+-- per game second); a check fails only if a rate cannot be measured.
+-- Run: python scripts/run-runtime-test.py probe_repair_rates
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local HOUSE = "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua"
+local BUNKER = "ebps/races/axis/buildings/axis_bunker.lua"
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local REPAIR = BP_GetAbilityBlueprint("abilities/repair_ability.lua")
+
+local function regeneration(label, value, dx, dz)
+	local eg = EGroup_Create("tz_" .. label)
+	local state = {}
+	local function structure() return EGroup_GetSpawnedEntityAt(eg, 1) end
+	return {
+		{name = label .. ": setup", run = function()
+			Util_CreateEntities(nil, eg, BP_GetEntityBlueprint(HOUSE), TZ_NearStart(dx, dz), 1)
+			Entity_SetHealth(structure(), 0.4)
+			local modifier = Modifier_Create(MAT_Entity, "modifiers\\health_regeneration_modifier.lua", MUT_Addition, false, value, "")
+			state.mod = Modifier_ApplyToEntity(modifier, structure())
+			Modifier_AddToEntityTable(structure(), state.mod)
+			state.health, state.time = Entity_GetHealth(structure()), World_GetGameTime()
+		end},
+		{name = label .. ": measure", wait = 2, run = function()
+			local rate = (Entity_GetHealth(structure()) - state.health) / (World_GetGameTime() - state.time)
+			TZ_Check(label .. ": measured", rate > 0, "regeneration modifier " .. value .. " heals " .. rate .. " hp/s")
+			Modifier_Remove(state.mod)
+		end},
+	}
+end
+
+local function vanilla(label, survivors, dx, dz)
+	local eg = EGroup_Create("tz_" .. label)
+	local sg = SGroup_Create("tz_" .. label .. "_engineers")
+	local state = {}
+	local function structure() return EGroup_GetSpawnedEntityAt(eg, 1) end
+	local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+	return {
+		{name = label .. ": setup", run = function()
+			Util_CreateEntities(me, eg, BP_GetEntityBlueprint(BUNKER), TZ_NearStart(dx, dz), 1)
+			Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(dx - 8, dz))
+			while Squad_Count(squad()) > survivors do Entity_Kill(Squad_EntityAt(squad(), 0)) end
+			Entity_SetHealth(structure(), 0.4)
+			state.health = Entity_GetHealth(structure())
+			Cmd_Ability(sg, REPAIR, eg)
+		end},
+		{name = label .. ": repair starts", poll = function() return Entity_GetHealth(structure()) > state.health end, timeout = 20},
+		{name = label .. ": mark", run = function() state.health, state.time = Entity_GetHealth(structure()), World_GetGameTime() end},
+		{name = label .. ": measure", wait = 6, run = function()
+			local rate = (Entity_GetHealth(structure()) - state.health) / (World_GetGameTime() - state.time)
+			TZ_Check(label .. ": measured", rate > 0, "vanilla Repair by " .. Squad_Count(squad()) .. " engineers heals " .. rate .. " hp/s")
+		end},
+	}
+end
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+end}}
+TZ_Append(steps, regeneration("regeneration 1", 1, 30, 0))
+TZ_Append(steps, regeneration("regeneration 0.25", 0.25, 30, 20))
+TZ_Append(steps, vanilla("repair full squad", 3, 30, 40))
+TZ_Append(steps, vanilla("repair one engineer", 1, 30, 60))
+TZ_Run(steps)

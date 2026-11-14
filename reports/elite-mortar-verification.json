@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "checks": [
+    "All generated files match the build manifest, preserve native headers and have valid CRCs",
+    "Six human loadout slots and a matching six-person team-weapon reinforcement ceiling",
+    "Composition is three Ranger crew, two distinct armed escorts, and exactly one US officer",
+    "The new production option uses a free slot and leaves all existing building data intact",
+    "The icon basename resolves its build, portrait and symbol resources and uses native mortar UI grouping",
+    "Automatic fire, HE barrage and smoke resolve to custom weapons with matching triple range",
+    "Both HE paths use the same native 25-pounder donor for damage and impact effects",
+    "All new blueprint references resolve; inherited reference warnings remain visible",
+    "Custom English strings resolve and their IDs do not collide with installed base-game English files"
+  ],
+  "totals": {
+    "members": 6,
+    "manpower": 600,
+    "munition": 60,
+    "fuel": 0,
+    "population": 12,
+    "production_seconds": 75
+  },
+  "rgd_files": 13,
+  "references": {
+    "checked": 30,
+    "inherited_missing": [],
+    "new_missing": []
+  },
+  "original_english_files_checked": 1,
+  "custom_localization_entries": 16,
+  "game_started": false,
+  "runtime_validation": {
+    "Skirmish": "Pending: recruit, count, reinforce, fire all modes, retreat and lose officer",
+    "Campaign": "Pending: fresh US mission with available Weapons Support Center; scripts may restrict recruitment",
+    "LAN": "Pending: identical files on every peer, lobby and match test"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "description": "Weapon range and sight multipliers. See docs/range-sight.md for scope and exclusions.",
+  "range_bands": ["short", "medium", "long", "distant"],
+  "groups": {
+    "sniper": {
+      "range_multiplier": 2,
+      "sight_multiplier": 2,
+      "weapons": [
+        "weapon/allies/small_arms/single_fire/rifle/m1903a4_sniper_rifle.rgd",
+        "weapon/allies/small_arms/single_fire/rifle/la_fiere_craft_m1903a4_sniper_rifle.rgd",
+        "weapon/axis/small_arms/single_fire/rifle/gewehr_43.rgd",
+        "weapon/axis/small_arms/single_fire/rifle/gewehr_43_la_fiere.rgd",
+        "weapon/axis/small_arms/single_fire/rifle/gewehr_43_sp_m06.rgd",
+        "weapon/allies_cw/small_arms/single_fire/rifle/lee_enfield_sniper_rifle_commando.rgd"
+      ],
+      "sight_entities": [
+        "ebps/races/allies/soldiers/sniper.rgd",
+        "ebps/races/allies/soldiers/sniper_airborne.rgd",
+        "ebps/races/allies/soldiers/sniper_sp_m07.rgd",
+        "ebps/races/allies/soldiers/la_fiere_able_leader_v0_craft.rgd",
+        "ebps/races/allies_commonwealth/soldiers/commando_sniper.rgd",
+        "ebps/races/axis/soldiers/sniper.rgd",
+        "ebps/races/axis/soldiers/sniper_sp_m06.rgd",
+        "ebps/races/axis/soldiers/trun_sniper.rgd"
+      ]
+    },
+    "machine_gun": {
+      "range_multiplier": 1.5,
+      "sight_multiplier": 1.5,
+      "weapons": [
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/la_fiere_m1917_browning_30_cal_hmg.rgd",
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg.rgd",
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg_checkpoint.rgd",
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_hmg.rgd",
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_m3_halftrack.rgd",
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount.rgd",
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_hellcat.rgd",
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_staghound.rgd",
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/mgnest_50cal.rgd",
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/mg_hq50cal.rgd",
+        "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb.rgd",
+        "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_coaxial_vehicle.rgd",
+        "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_coaxial_vehicle_hellcat.rgd",
+        "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_hull.rgd",
+        "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_lmg.rgd",
+        "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_lmg_checkpoint.rgd",
+        "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_vehicle.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_bren.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg_dummy.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg_emplacement.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg_mobile_sp.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_button_weapon.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_carrier.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_pintle.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/commonwealth_besa_hull.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/commonwealth_besa_hull_kangaroo.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/commonwealth_coaxial_avre.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/commonwealth_coaxial_vehicle.rgd",
+        "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/commonwealth_firefly_hull.rgd",
+        "weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg.rgd",
+        "weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg_sp_m01_shingle.rgd",
+        "weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg_sp_m01_trenchmg.rgd",
+        "weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg_sp_m03.rgd",
+        "weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg_sp_suppression_only.rgd",
+        "weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_mgnest.rgd",
+        "weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_mgnest_building_upgrade.rgd",
+        "weapon/axis/small_arms/machine_gun/heavy_machine_gun/sp_gen_mg42_hmg_no_suppression.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_coaxial_generic.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_hull.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_hull_king_tiger.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_lmg.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_motorcycle_sidecar.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_vehicle.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_vehicle_geschutzwagen.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_vehicle_rear.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/villers_bocage_mg42_coaxial_generic.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/villers_bocage_mg42_coaxial_generic_main.rgd",
+        "weapon/axis/small_arms/machine_gun/light_machine_gun/villers_bocage_mg42_hull.rgd",
+        "weapon/axis_pe/small_arms/machine_gun/heavy_machine_gun/pe_mgnest_50cal.rgd",
+        "weapon/axis_pe/small_arms/machine_gun/light_machine_gun/mg42_250_halftrack.rgd",
+        "weapon/axis_pe/small_arms/machine_gun/light_machine_gun/mg42_hetzer.rgd",
+        "weapon/axis_pe/small_arms/machine_gun/light_machine_gun/mg42_sdkfz_221.rgd",
+        "weapon/axis_pe/small_arms/machine_gun/light_machine_gun/mg42_sdkfz_222.rgd",
+        "weapon/axis_pe/small_arms/machine_gun/light_machine_gun/pe_m1919a4_hull.rgd"
+      ],
+      "sight_entities": [
+        "ebps/races/allies/soldiers/machine_gun_crew.rgd",
+        "ebps/races/allies/soldiers/la_fiere_airborne_hmg_crew.rgd",
+        "ebps/races/allies_commonwealth/soldiers/machine_gun_crew.rgd",
+        "ebps/races/allies_commonwealth/soldiers/machine_gun_crew_mobile.rgd",
+        "ebps/races/axis/soldiers/machine_gunner.rgd"
+      ]
+    },
+    "infantry_anti_tank": {
+      "range_multiplier": 1.5,
+      "sight_multiplier": 1.5,
+      "weapons": [
+        "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m1_bazooka_atw.rgd",
+        "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m18_recoilless_rifle.rgd",
+        "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/baker_squad_m18_recoilless_rifle.rgd",
+        "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/la_fiere_fire_recoiless.rgd",
+        "weapon/allies_cw/ballistic_weapon/infantry_anti_tank_weapon/piat.rgd",
+        "weapon/allies_cw/ballistic_weapon/infantry_anti_tank_weapon/villers_bocage_piat.rgd",
+        "weapon/axis/ballistic_weapon/infantry_anti_tank_weapon/panzerschreck_atw.rgd",
+        "weapon/axis/ballistic_weapon/infantry_anti_tank_weapon/panzerschreck_atw_pe.rgd",
+        "weapon/axis/ballistic_weapon/infantry_anti_tank_weapon/trun_panzerschreck_atw.rgd",
+        "weapon/axis_pe/ballistic_weapon/infantry_anti_tank_weapon/pe_infantry_anti_tank.rgd"
+      ],
+      "sight_entities": [
+        "ebps/races/allies/soldiers/la_fiere_baker_unit_3_v0.rgd",
+        "ebps/races/allies/soldiers/la_fiere_baker_unit_4_v0.rgd"
+      ],
+      "sight_slot_items": [
+        "slot_item/allies_m9bazooka.rgd",
+        "slot_item/allies_m18_recoilless_rifle.rgd",
+        "slot_item/la_fiere_allies_m18_recoilless_rifle.rgd",
+        "slot_item/axis_panzerschreck.rgd",
+        "slot_item/axis_panzerschreck_knights_cross.rgd",
+        "slot_item/trun_axis_panzerschreck.rgd",
+        "slot_item/panzer_elite_panzerschreck.rgd",
+        "slot_item/panzer_elite_panzerschreck_dropped.rgd",
+        "slot_item/panzer_elite_panzerschreck_no_slot.rgd",
+        "slot_item/commonwealth_piat.rgd",
+        "slot_item/villers_bocage_piat.rgd"
+      ],
+      "sight_modifier_donor": "slot_item/villers_bocage_commander_slot_item.rgd"
+    }
+  }
+}

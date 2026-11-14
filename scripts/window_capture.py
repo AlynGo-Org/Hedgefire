@@ -1,0 +1,123 @@
+"""Capture the client area of a process's main window to a PNG file (Windows, no extra packages).
+
+Used by run-runtime-test.py for screenshots a runtime case asks for (TZ_Capture). The window is
+rendered with PrintWindow (PW_RENDERFULLCONTENT), which also works while other windows cover it;
+if that yields a black image, the screen area of the window is copied instead. Read-only towards
+the game: no input, no focus change.
+"""
+from __future__ import annotations
+
+import ctypes
+import struct
+import zlib
+from ctypes import wintypes
+from pathlib import Path
+
+user32 = ctypes.WinDLL('user32', use_last_error=True)
+gdi32 = ctypes.WinDLL('gdi32', use_last_error=True)
+PW_RENDERFULLCONTENT = 2
+SRCCOPY = 0x00CC0020
+DIB_RGB_COLORS = 0
+BI_RGB = 0
+user32.GetDC.restype = wintypes.HDC
+user32.GetDC.argtypes = [wintypes.HWND]
+user32.ReleaseDC.argtypes = [wintypes.HWND, wintypes.HDC]
+user32.PrintWindow.argtypes = [wintypes.HWND, wintypes.HDC, wintypes.UINT]
+gdi32.CreateCompatibleDC.restype = wintypes.HDC
+gdi32.CreateCompatibleDC.argtypes = [wintypes.HDC]
+gdi32.CreateCompatibleBitmap.restype = wintypes.HBITMAP
+gdi32.CreateCompatibleBitmap.argtypes = [wintypes.HDC, ctypes.c_int, ctypes.c_int]
+gdi32.SelectObject.restype = wintypes.HGDIOBJ
+gdi32.SelectObject.argtypes = [wintypes.HDC, wintypes.HGDIOBJ]
+gdi32.BitBlt.argtypes = [wintypes.HDC, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, wintypes.HDC, ctypes.c_int, ctypes.c_int, wintypes.DWORD]
+gdi32.GetDIBits.argtypes = [wintypes.HDC, wintypes.HBITMAP, wintypes.UINT, wintypes.UINT, ctypes.c_void_p, ctypes.c_void_p, wintypes.UINT]
+gdi32.DeleteObject.argtypes = [wintypes.HGDIOBJ]
+gdi32.DeleteDC.argtypes = [wintypes.HDC]
+
+
+class BITMAPINFOHEADER(ctypes.Structure):
+    _fields_ = [('biSize', wintypes.DWORD), ('biWidth', wintypes.LONG), ('biHeight', wintypes.LONG),
+                ('biPlanes', wintypes.WORD), ('biBitCount', wintypes.WORD), ('biCompression', wintypes.DWORD),
+                ('biSizeImage', wintypes.DWORD), ('biXPelsPerMeter', wintypes.LONG), ('biYPelsPerMeter', wintypes.LONG),
+                ('biClrUsed', wintypes.DWORD), ('biClrImportant', wintypes.DWORD)]
+
+
+def main_window(pid: int) -> int | None:
+    """The largest visible top-level window of the process."""
+    found: list[tuple[int, int]] = []
+
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    def visit(hwnd, _):
+        owner = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
+        if owner.value == pid and user32.IsWindowVisible(hwnd):
+            rect = wintypes.RECT()
+            user32.GetClientRect(hwnd, ctypes.byref(rect))
+            found.append((rect.right * rect.bottom, hwnd))
+        return True
+
+    user32.EnumWindows(visit, 0)
+    return max(found)[1] if found else None
+
+
+def _pixels(source_dc, width: int, height: int, copy) -> bytes:
+    """BGRA rows, top first, of a bitmap that `copy(memory_dc)` fills."""
+    memory_dc = gdi32.CreateCompatibleDC(source_dc)
+    bitmap = gdi32.CreateCompatibleBitmap(source_dc, width, height)
+    previous = gdi32.SelectObject(memory_dc, bitmap)
+    try:
+        copy(memory_dc)
+        header = BITMAPINFOHEADER(ctypes.sizeof(BITMAPINFOHEADER), width, -height, 1, 32, BI_RGB, 0, 0, 0, 0, 0)
+        buffer = ctypes.create_string_buffer(width * height * 4)
+        gdi32.GetDIBits(memory_dc, bitmap, 0, height, buffer, ctypes.byref(header), DIB_RGB_COLORS)
+        return buffer.raw
+    finally:
+        gdi32.SelectObject(memory_dc, previous)
+        gdi32.DeleteObject(bitmap)
+        gdi32.DeleteDC(memory_dc)
+
+
+def write_png(path: Path, width: int, height: int, bgra: bytes) -> None:
+    rows = bytearray()
+    for y in range(height):
+        row = bgra[y * width * 4:(y + 1) * width * 4]
+        rgb = bytearray(width * 3)
+        rgb[0::3], rgb[1::3], rgb[2::3] = row[2::4], row[1::4], row[0::4]
+        rows += b'\0' + rgb
+
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
+
+    path.write_bytes(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0))
+                     + chunk(b'IDAT', zlib.compress(bytes(rows), 6)) + chunk(b'IEND', b''))
+
+
+def capture(pid: int, path: Path) -> str:
+    """Save the window of `pid` to `path`; returns the method used, or raises RuntimeError."""
+    hwnd = main_window(pid)
+    if hwnd is None:
+        raise RuntimeError(f'No visible window for process {pid}')
+    rect = wintypes.RECT()
+    user32.GetClientRect(hwnd, ctypes.byref(rect))
+    width, height = rect.right, rect.bottom
+    if width <= 0 or height <= 0:
+        raise RuntimeError('The window has no client area')
+    window_dc = user32.GetDC(hwnd)
+    try:
+        pixels = _pixels(window_dc, width, height, lambda dc: user32.PrintWindow(hwnd, dc, PW_RENDERFULLCONTENT))
+        method = 'PrintWindow'
+        if not any(pixels[i] for i in range(0, len(pixels), 97)):
+            origin = wintypes.POINT(0, 0)
+            user32.ClientToScreen(hwnd, ctypes.byref(origin))
+            screen_dc = user32.GetDC(None)
+            try:
+                pixels = _pixels(screen_dc, width, height,
+                                 lambda dc: gdi32.BitBlt(dc, 0, 0, width, height, screen_dc, origin.x, origin.y, SRCCOPY))
+                method = 'screen copy'
+            finally:
+                user32.ReleaseDC(None, screen_dc)
+    finally:
+        user32.ReleaseDC(hwnd, window_dc)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_png(path, width, height, pixels)
+    return method

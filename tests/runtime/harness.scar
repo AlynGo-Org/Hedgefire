@@ -1,0 +1,121 @@
+-- Runtime test helpers (SCAR, Lua 5.0). The localexec.lua bootstrap loads this file into the
+-- mission before the test case. It is never deployed with the mod. See docs/runtime-testing.md.
+--
+-- SCAR print goes to LogFiles/scarlog.<session>.txt in the profile folder. Every result line has
+-- the form  Hedgefire-TEST|<run id>|<kind>|<text>  so that scripts/run-runtime-test.py can read it.
+-- Kinds: info, pass, fail, done.
+--
+-- Inert unless the game was started for a test run (-hedgefire_test <run id>), so a bootstrap left
+-- behind by a crashed run cannot affect a normal game.
+if TZ_HARNESS_LOADED or not Misc_IsCommandLineOptionSet("hedgefire_test") then return end
+TZ_HARNESS_LOADED = true
+
+TZ = {run = Misc_GetCommandLineString("hedgefire_test"), checks = 0, failures = 0, steps = {}, index = 0, finished = false}
+
+function TZ_Log(kind, text)
+	print("Hedgefire-TEST|" .. TZ.run .. "|" .. kind .. "|" .. tostring(text))
+end
+
+function TZ_Check(name, ok, detail)
+	TZ.checks = TZ.checks + 1
+	if ok then
+		TZ_Log("pass", name .. "|" .. tostring(detail))
+	else
+		TZ.failures = TZ.failures + 1
+		TZ_Log("fail", name .. "|" .. tostring(detail))
+	end
+	return ok
+end
+
+-- Ask the runner for a screenshot of the game window (reports/runtime/<run>/screens/). The request
+-- travels through the scarlog, so give it a few game seconds (a `wait` on the next step) before the
+-- scene changes.
+function TZ_Capture(name)
+	TZ_Log("capture", name)
+end
+
+-- Log the summary and quit the application; SCRIPT_After of the launcher ends the session.
+function TZ_Finish()
+	if TZ.finished then return end
+	TZ.finished = true
+	TZ_Log("done", "checks=" .. TZ.checks .. "|failures=" .. TZ.failures .. "|time=" .. World_GetGameTime())
+	Game_QuitApp()
+end
+
+-- Steps run in order, driven by one interval rule (rules are keyed by function, so no rule is
+-- ever re-added from inside itself). A step is {name = ..., wait = game seconds before it,
+-- run = function} or {name = ..., wait = ..., poll = function returning true when done,
+-- timeout = game seconds, required = true if the rest cannot run without it}. A poll that
+-- times out is a failed check; the test goes on unless the step is required. An error in a
+-- step or the watchdog fails the test and ends it.
+function TZ_Run(steps)
+	TZ.steps = steps
+	TZ.index = 0
+	TZ.deadline = World_GetGameTime() + (TZ_WATCHDOG_SECONDS or 600)
+	TZ_Advance()
+	Rule_AddInterval(TZ_Tick, 0.25)
+end
+
+function TZ_Advance()
+	TZ.index = TZ.index + 1
+	local step = TZ.steps[TZ.index]
+	if step == nil then
+		TZ_Finish()
+		return
+	end
+	TZ.due = World_GetGameTime() + (step.wait or 0)
+	TZ.poll_started = nil
+end
+
+function TZ_Tick()
+	if TZ.finished then return end
+	local now = World_GetGameTime()
+	if now > TZ.deadline then
+		TZ_Check("watchdog", false, "the case did not finish in time")
+		TZ_Finish()
+		return
+	end
+	if now < TZ.due then return end
+	local step = TZ.steps[TZ.index]
+	if step.poll ~= nil then
+		if TZ.poll_started == nil then TZ.poll_started = now end
+		local ok, done = pcall(step.poll)
+		if not ok then
+			TZ_Check(step.name, false, "error: " .. tostring(done))
+			TZ_Finish()
+		elseif done then
+			TZ_Check(step.name, true, "after " .. (now - TZ.poll_started) .. " s")
+			TZ_Advance()
+		elseif now - TZ.poll_started > (step.timeout or 30) then
+			TZ_Check(step.name, false, "timed out after " .. (step.timeout or 30) .. " s")
+			if step.required then TZ_Finish() else TZ_Advance() end
+		end
+		return
+	end
+	local ok, err = pcall(step.run)
+	if not ok then
+		TZ_Check(step.name, false, "error: " .. tostring(err))
+		TZ_Finish()
+		return
+	end
+	TZ_Advance()
+end
+
+-- Append the steps of `more` to `list` (Lua 5.0 has no table.move).
+function TZ_Append(list, more)
+	for i = 1, table.getn(more) do table.insert(list, more[i]) end
+	return list
+end
+
+-- A spot dx metres from the local player's start along x and dz along z, both towards the map
+-- centre, whichever start the player got. Offsets that pointed off the map left objects where
+-- area searches do not find them (probe_crew_mark: every mark failed on one start only).
+function TZ_NearStart(dx, dz)
+	local start = Player_GetStartingPosition(Game_GetLocalPlayer())
+	local sx, sz = 1, 1
+	if start.x > 0 then sx = -1 end
+	if start.z > 0 then sz = -1 end
+	return World_Pos(start.x + sx * dx, start.y, start.z + sz * dz)
+end
+
+TZ_Log("info", "harness loaded")

@@ -1,0 +1,7 @@
+{
+  "commit": "d31d2d525669547b23c13a980711e787632f516f",
+  "version": "1.9.8",
+  "sha256": "F78848846C8EE6861446B1F7A72265F3E203CD11984674F1596DD0EB1EE45D15",
+  "source": "https://github.com/CannibalToast/rgd-suite",
+  "localPatch": "patches/rgd-suite-preserve-negative-zero.patch"
+}

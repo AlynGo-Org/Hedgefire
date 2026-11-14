@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "problems": [],
+  "base": "Tales of Valor 2.602",
+  "project_language": "English",
+  "game_started": false,
+  "staged_update_pending": false,
+  "runtime_validation": "Pending manual launch and separate Campaign/Skirmish/LAN tests."
+}

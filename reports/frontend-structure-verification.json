@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "actualRuntimeScreen": "FE_mm_01",
+  "source": "Engine/Archives/Engine.sga",
+  "parsedLua": true,
+  "widgetCount": 77,
+  "widgetsAndHitAreasUnchanged": true,
+  "originalTitleLogoRetained": true,
+  "replacedPortraitLayers": [
+    "art_Brits",
+    "art_USA",
+    "art_German",
+    "art_DLC2_usa",
+    "art_DLC3_german",
+    "art_character_TOV"
+  ],
+  "backgroundTexture": "art/ui/textures/hedgefire/menu",
+  "gameModifiedOrStarted": false
+}

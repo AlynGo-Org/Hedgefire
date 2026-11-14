@@ -1,0 +1,12 @@
+{
+  "prompt": "Typographic logo design on a plain flat charcoal background: the single word \"HEDGEFIRE\" in large uppercase letters centred horizontally and vertically, set in a heavy condensed military stencil typeface with narrow bridges cutting through each letter. The letters are made of worn gunmetal steel with scratched edges and faint rust specks, lit from below by a warm orange ember glow that brightens their lower edges while their upper edges stay cool grey. Small orange sparks and fine embers drift upward around the lower half of the word and fade into the dark background. The letter spacing is slightly wide and even, the word fills about eighty percent of the width, and there is no other text, no tagline, no symbol and no border. The background is an even dark charcoal with a very subtle darker vignette at the corners.",
+  "negative_prompt": null,
+  "model": "flux3-klein",
+  "seed": 332586389,
+  "aspect_ratio": "16:9",
+  "quality": "high",
+  "width": 2736,
+  "height": 1536,
+  "transparent": false,
+  "created": "2026-11-14"
+}

@@ -1,0 +1,122 @@
+-- Engine probe: houses with the HQ health settings (use_panel_health_system = false, can_repair =
+-- true; user suggestion 2026-11-11, to repair converted houses gradually like HQs). Measures, with
+-- the experiment deployed: how a converted house takes a tank's fire, whether the crew repair's
+-- regeneration raises its health and health bar gradually, whether its toggle stops at full
+-- health, and how long an unconverted house stands under fire (a stock house: about 36 s).
+-- Info lines and screenshots; a check fails only if the scene cannot be set up.
+-- Run: python scripts/run-runtime-test.py probe_house_hq_health   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local SHERMAN = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local ORDER = BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair_converted.lua")
+local me = Game_GetLocalPlayer()
+local converted = EGroup_Create("tz_converted")
+local plain = EGroup_Create("tz_plain")
+local sg = SGroup_Create("tz_engineers")
+local tank = SGroup_Create("tz_tank")
+local state = {}
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+local function entity(eg) return EGroup_Count(eg) > 0 and EGroup_GetSpawnedEntityAt(eg, 1) or nil end
+local function alive(eg) return entity(eg) ~= nil and Entity_IsAlive(entity(eg)) end
+local function report(label, eg)
+	if not alive(eg) then TZ_Log("info", label .. ": destroyed"); return end
+	local e = entity(eg)
+	TZ_Log("info", label .. ": health " .. Entity_GetHealth(e) .. " of " .. Entity_GetHealthMax(e) .. ", bar " .. Entity_GetHealthPercentage(e)
+		.. ", panels " .. Entity_GetUndestroyedPanelCount(e) .. " of " .. Entity_GetTotalPanelCount(e))
+end
+local function look(name, eg)
+	if not alive(eg) then return end
+	Camera_FocusOnPosition(Entity_GetPosition(entity(eg)), false)
+	Misc_SelectEntity(entity(eg))
+	TZ_Capture(name)
+end
+local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function ordered() return Squad_GetNumSlotItem(squad(), ORDER) > 0 end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateEntities(me, converted, HOUSE, TZ_NearStart(55, -25), 1)
+	end},
+	{name = "convert", wait = 1, run = function() Cmd_InstantUpgrade(converted, CONVERT) end},
+	{name = "converted", poll = function() return Entity_HasUpgrade(entity(converted), CONVERT) end, timeout = 10, required = true},
+	{name = "attack", run = function()
+		report("converted, before fire", converted)
+		Util_CreateSquads(opponent(), tank, SHERMAN, TZ_NearStart(25, -25))
+		Cmd_Attack(tank, converted)
+		state.fire = World_GetGameTime()
+	end},
+}
+for i = 1, 6 do
+	table.insert(steps, {name = "fire " .. i, wait = 2, run = function() report("converted, " .. (World_GetGameTime() - state.fire) .. " s of fire", converted) end})
+end
+TZ_Append(steps, {
+	{name = "half", poll = function() return not alive(converted) or Entity_GetHealthPercentage(entity(converted)) <= 0.6 end, timeout = 40},
+	{name = "cease fire", run = function() SGroup_DestroyAllSquads(tank); report("converted, fire stopped after " .. (World_GetGameTime() - state.fire) .. " s", converted) end},
+	{name = "look damaged", wait = 2, run = function() look("1-converted-damaged", converted) end},
+	{name = "engineers", wait = 2, run = function() Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(43, -25)) end},
+	{name = "enter", wait = 1, run = function() Cmd_Garrison(sg, converted, false, false, true) end},
+	{name = "inside", poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 20, required = true},
+	{name = "kit", run = function() Cmd_InstantUpgrade(sg, KIT) end},
+	{name = "marked", poll = function() return Entity_HasUpgrade(entity(converted), CREW) end, timeout = 10, required = true},
+	{name = "switch on", wait = 1, run = function()
+		state.on = World_GetGameTime(); state.start = Entity_GetHealth(entity(converted))
+		report("converted, switched on", converted)
+		Cmd_Ability(converted, TOGGLE)
+	end},
+	{name = "ordered", poll = ordered, timeout = 5, required = true},
+	{name = "repair 2s", wait = 2, run = function() report("converted, 2 s of repair", converted) end},
+	{name = "repair 4s", wait = 2, run = function() report("converted, 4 s of repair", converted); look("2-converted-repairing", converted) end},
+	{name = "repair 10s", wait = 6, run = function()
+		local e = entity(converted)
+		TZ_Log("info", "converted: gained " .. (Entity_GetHealth(e) - state.start) .. " in " .. (World_GetGameTime() - state.on) .. " s")
+		report("converted, 10 s of repair", converted)
+		look("3-converted-repairing-later", converted)
+	end},
+	{name = "full", poll = function() return not ordered() end, timeout = 120},
+	{name = "after full", run = function()
+		TZ_Log("info", "converted: toggle off " .. (World_GetGameTime() - state.on) .. " s after switching on")
+		report("converted, toggle off", converted)
+	end},
+	{name = "look full", wait = 1, run = function() look("4-converted-full", converted) end},
+	-- An unconverted house of the opponent under the same fire, until it falls.
+	{name = "plain house", run = function()
+		Util_CreateEntities(opponent(), plain, HOUSE, TZ_NearStart(55, 25), 1)
+		Util_CreateSquads(me, SGroup_Create("tz_my_tank"), SHERMAN, TZ_NearStart(25, 25))
+	end},
+	{name = "attack plain", wait = 1, run = function()
+		Cmd_Attack(SGroup_FromName("tz_my_tank"), plain)
+		state.plain = World_GetGameTime()
+		report("plain, before fire", plain)
+	end},
+})
+for i = 1, 12 do
+	table.insert(steps, {name = "plain fire " .. i, wait = 4, run = function()
+		if alive(plain) then
+			report("plain, " .. (World_GetGameTime() - state.plain) .. " s of fire", plain)
+			if i == 2 then look("5-plain-under-fire", plain) end
+		elseif not state.fell then
+			state.fell = World_GetGameTime() - state.plain
+			TZ_Log("info", "plain: fell within " .. state.fell .. " s of fire")
+		end
+	end})
+end
+table.insert(steps, {name = "done", run = function() TZ_Check("scene measured", true, "see the info lines") end})
+TZ_Run(steps)

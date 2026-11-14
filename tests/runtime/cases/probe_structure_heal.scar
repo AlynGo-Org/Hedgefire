@@ -1,0 +1,49 @@
+-- Engine probe: does a health regeneration modifier raise a structure's health? It is how the
+-- Blitzkrieg triage center heals; heal_action proved unusable on structures reached by an area
+-- target (garrison repair, revision 7 runtime tests). Probes a world-owned house and a player
+-- bunker with the data as deployed.
+-- Run: python scripts/run-runtime-test.py probe_structure_heal
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local REGENERATION = "modifiers\\health_regeneration_modifier.lua"
+local RATE = 10
+
+local function probe(label, ebp, owner, dx, dz)
+	local eg = EGroup_Create("tz_" .. label)
+	local state = {}
+	local function structure() return EGroup_GetSpawnedEntityAt(eg, 1) end
+	local function health() return Entity_GetHealth(structure()) end
+	return {
+		{name = label .. ": setup", run = function()
+			Util_CreateEntities(owner, eg, BP_GetEntityBlueprint(ebp), TZ_NearStart(dx, dz), 1)
+			Entity_SetHealth(structure(), 0.4)
+			local modifier = Modifier_Create(MAT_Entity, REGENERATION, MUT_Addition, false, RATE, "")
+			state.mod = Modifier_ApplyToEntity(modifier, structure())
+			Modifier_AddToEntityTable(structure(), state.mod)
+			state.start = health()
+			TZ_Log("info", label .. ": health " .. state.start .. " of " .. Entity_GetHealthMax(structure()) .. ", regeneration +" .. RATE .. " applied")
+		end},
+		{name = label .. ": regenerates", wait = 5, run = function()
+			local gained = health() - state.start
+			TZ_Check(label .. ": regeneration raises health", gained > 1, "gained " .. gained .. " in 5 s")
+			Modifier_Remove(state.mod)
+			state.after = health()
+		end},
+		{name = label .. ": stops", wait = 3, run = function()
+			local gained = health() - state.after
+			TZ_Check(label .. ": removing the modifier stops it", math.abs(gained) < 0.5, "gained " .. gained .. " in 3 s")
+		end},
+	}
+end
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+end}}
+TZ_Append(steps, probe("house", "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua", nil, 30, 0))
+TZ_Append(steps, probe("bunker", "ebps/races/axis/buildings/axis_bunker.lua", me, 30, 30))
+TZ_Run(steps)

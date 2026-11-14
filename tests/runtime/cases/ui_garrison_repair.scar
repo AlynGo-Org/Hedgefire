@@ -1,0 +1,100 @@
+-- What the player sees of garrison repair (docs/garrison-repair.md): screenshots of a player HQ,
+-- a bunker, a converted house and an unconverted house, each with an unlocked engineer squad
+-- inside and selected so that its panel shows. HQ and bunker: Repair off; on (the lit button and
+-- the spinning repair wrench, the health bar growing); at full health (the toggle switched itself
+-- off); after the squad left. Converted house (HQ health settings): the same, with the Repairing
+-- kicker instead of the wrench, and its broken walls back at full health. Unconverted house: no
+-- Repair button. The screenshots land in reports/runtime/<run>/screens/; look at them.
+-- Run: python scripts/run-runtime-test.py ui_garrison_repair   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local SHERMAN = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua")
+local HOUSE = "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua"
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local ORDER = BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair.lua")
+local HOUSE_TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair_converted.lua")
+local me = Game_GetLocalPlayer()
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+
+-- The steps for one structure or house of the tester. kind: "structure", "converted" or "house".
+local function scenario(label, kind, ebp, dx, dz)
+	local eg = EGroup_Create("tz_" .. label)
+	local sg = SGroup_Create("tz_" .. label .. "_engineers")
+	local tank = SGroup_Create("tz_" .. label .. "_tank")
+	local toggle = kind == "structure" and TOGGLE or HOUSE_TOGGLE
+	local function structure() return EGroup_GetSpawnedEntityAt(eg, 1) end
+	local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+	local function ordered() return Squad_GetNumSlotItem(squad(), ORDER) > 0 end
+	local function capture(name)
+		return {name = label .. ": capture " .. name, wait = 3, run = function()
+			Camera_FocusOnPosition(Entity_GetPosition(structure()), false)
+			Misc_SelectEntity(structure())
+			TZ_Capture(label .. "-" .. name)
+		end}
+	end
+	local steps = {{name = label .. ": setup", run = function() Util_CreateEntities(me, eg, BP_GetEntityBlueprint(ebp), TZ_NearStart(dx, dz), 1) end}}
+	if kind == "structure" then
+		table.insert(steps, {name = label .. ": damage", run = function() Entity_SetHealth(structure(), 0.4) end})
+	elseif kind == "converted" then
+		TZ_Append(steps, {
+			{name = label .. ": convert", wait = 1, run = function() Cmd_InstantUpgrade(eg, CONVERT) end},
+			{name = label .. ": converted", poll = function() return Entity_HasUpgrade(structure(), CONVERT) end, timeout = 10, required = true},
+			{name = label .. ": attack", run = function()
+				Util_CreateSquads(opponent(), tank, SHERMAN, TZ_NearStart(dx - 30, dz))
+				Cmd_Attack(tank, eg)
+			end},
+			{name = label .. ": damaged", poll = function() return Entity_GetHealthPercentage(structure()) <= 0.75 end, timeout = 40, required = true},
+			{name = label .. ": cease fire", run = function() SGroup_DestroyAllSquads(tank) end},
+		})
+	end
+	TZ_Append(steps, {
+		{name = label .. ": engineers", run = function() Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(dx - 12, dz)) end},
+		{name = label .. ": enter", wait = 1, run = function() Cmd_Garrison(sg, eg, false, false, true) end},
+		{name = label .. ": squad inside", poll = function() return Squad_IsInHoldEntity(squad()) end, timeout = 20, required = true},
+		{name = label .. ": buy the kit", run = function() Cmd_InstantUpgrade(sg, KIT) end},
+		{name = label .. ": marked", poll = function() return Entity_HasUpgrade(structure(), CREW) end, timeout = 10, required = true},
+	})
+	if kind == "house" then
+		table.insert(steps, capture("1-no-repair-button"))
+		return steps
+	end
+	TZ_Append(steps, {
+		capture("1-repair-off"),
+		{name = label .. ": switch on", wait = 3, run = function() Cmd_Ability(eg, toggle) end},
+		capture("2-repairing"),
+	})
+	TZ_Append(steps, {
+		capture("3-repairing-later"),
+		{name = label .. ": nearly full", run = function() Entity_SetHealth(structure(), 0.99) end},
+		{name = label .. ": switched itself off", poll = function() return not ordered() end, timeout = 60, required = true},
+		capture(kind == "structure" and "4-full-switched-itself-off" or "4-full-walls-back-switched-itself-off"),
+		{name = label .. ": leave", wait = 3, run = function() Cmd_UngarrisonSquad(sg) end},
+		capture("5-after-leaving"),
+	})
+	return steps
+end
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+	FOW_RevealAll()
+end}}
+TZ_Append(steps, scenario("hq", "structure", "ebps/races/allies/buildings/hq.lua", 40, 0))
+TZ_Append(steps, scenario("bunker", "structure", "ebps/races/axis/buildings/axis_bunker.lua", 30, 40))
+TZ_Append(steps, scenario("converted-house", "converted", HOUSE, 55, -25))
+TZ_Append(steps, scenario("unconverted-house", "house", HOUSE, 55, 25))
+table.insert(steps, {name = "done", wait = 3, run = function() TZ_Check("screens requested", true, "see reports/runtime/<run>/screens") end})
+TZ_Run(steps)

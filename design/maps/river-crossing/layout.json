@@ -1,0 +1,154 @@
+{
+  "map": "8p_hedgefire_river_crossing",
+  "title": "Hedgefire River Crossing",
+  "description": "4v4 river battle, island VP",
+  "size_m": 512,
+  "terrain_m": 768,
+  "river": {
+    "amplitude_m": 40,
+    "width_m": 24,
+    "footbridge_width_m": 15,
+    "wall_m": 4,
+    "bed_m": 6.0,
+    "water_m": 9.5,
+    "bank_m": 12.0
+  },
+  "ford": {
+    "bed_m": 8.8,
+    "width_m": 14,
+    "ramp_m": 12
+  },
+  "island": {
+    "half_length_m": 34,
+    "half_width_m": 22,
+    "arm_width_m": 15,
+    "top_m": 12.0
+  },
+  "bridge_height_m": 8.0,
+  "chokepoint_offset_m": 10,
+  "entry_z_m": 250,
+  "blueprints": {
+    "base_even": "ebps\\gameplay\\starting_position",
+    "base_odd": "ebps\\gameplay\\starting_position_2",
+    "vp": "ebps\\gameplay\\victory_point",
+    "fuel": "ebps\\gameplay\\fuel_point",
+    "mun": "ebps\\gameplay\\munition_point",
+    "point": "ebps\\gameplay\\no_resource_point",
+    "chokepoint": "ebps\\gameplay\\ai_military_chokepoint",
+    "entry": "ebps\\gameplay\\map_entry_point",
+    "bridge": "ebps\\environment\\art_ambient\\bridges\\bridge_35_01",
+    "island_bridge": "ebps\\environment\\art_ambient\\bridges\\bridge_25_01",
+    "footbridge": "ebps\\environment\\art_ambient\\bridges\\foot_bridge_25_01"
+  },
+  "crossings": [
+    {
+      "kind": "bridge",
+      "x": 160
+    },
+    {
+      "kind": "footbridge",
+      "x": 80
+    },
+    {
+      "kind": "ford",
+      "x": 225
+    }
+  ],
+  "bases": [
+    {
+      "player": 0,
+      "x": -180,
+      "z": 215
+    },
+    {
+      "player": 1,
+      "x": -60,
+      "z": 222
+    },
+    {
+      "player": 2,
+      "x": 60,
+      "z": 222
+    },
+    {
+      "player": 3,
+      "x": 180,
+      "z": 215
+    }
+  ],
+  "points": [
+    {
+      "kind": "vp",
+      "x": -150,
+      "z": 25
+    },
+    {
+      "kind": "fuel",
+      "x": -100,
+      "z": 62
+    },
+    {
+      "kind": "fuel",
+      "x": 200,
+      "z": 72
+    },
+    {
+      "kind": "fuel",
+      "x": -225,
+      "z": 120
+    },
+    {
+      "kind": "mun",
+      "x": -210,
+      "z": 165
+    },
+    {
+      "kind": "mun",
+      "x": 0,
+      "z": 125
+    },
+    {
+      "kind": "mun",
+      "x": 115,
+      "z": 105
+    },
+    {
+      "kind": "mun",
+      "x": -40,
+      "z": 45
+    },
+    {
+      "kind": "point",
+      "x": -120,
+      "z": 160
+    },
+    {
+      "kind": "point",
+      "x": 125,
+      "z": 168
+    },
+    {
+      "kind": "point",
+      "x": 232,
+      "z": 140
+    },
+    {
+      "kind": "point",
+      "x": -240,
+      "z": 45
+    },
+    {
+      "kind": "point",
+      "x": 60,
+      "z": 62
+    }
+  ],
+  "centre": [
+    {
+      "kind": "vp",
+      "x": 0,
+      "z": 0
+    }
+  ],
+  "decor": []
+}

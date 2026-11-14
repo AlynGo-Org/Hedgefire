@@ -1,0 +1,107 @@
+[
+  {
+    "path": "Blitzkrieg.module",
+    "size": 18336,
+    "sha256": "8a6eca3f02cf20afbf1b503f47baa951b70863c2859082ede27d5f46448cd3a6"
+  },
+  {
+    "path": "BlitzkriegDLC1.module",
+    "size": 2108,
+    "sha256": "e40f66737a384353583f097330f2f0b9fac6920baa169f59743259be54d84e87"
+  },
+  {
+    "path": "BlitzkriegDLC2.module",
+    "size": 2108,
+    "sha256": "6b361b222dcfc726b3ef542913c6d8be654a4d656054169277953688d6e0db1f"
+  },
+  {
+    "path": "BlitzkriegDLC3.module",
+    "size": 2108,
+    "sha256": "d892dffccbc4fad6bace1aa0f7a69f6ba7b6df829e3a4e05db8330b88f1b117e"
+  },
+  {
+    "path": "BlitzkriegOps.module",
+    "size": 1180,
+    "sha256": "31c3c593268f2b88bacabc85195fd5510f4d6a390cffae76c5e06788a1c3b426"
+  },
+  {
+    "path": "Improved.module",
+    "size": 9396,
+    "sha256": "36963dd3edd970427ab8e85af967ddacfad077f6a99767438990bcb190a30951"
+  },
+  {
+    "path": "ImprovedDLC1.module",
+    "size": 2153,
+    "sha256": "7b1533ddfed7ed3c6751d8c4f3a9d808ce7de44b1c960e465de4d2aad4091af9"
+  },
+  {
+    "path": "ImprovedDLC2.module",
+    "size": 2106,
+    "sha256": "050b0ba67deb59328184a58d587532407567b18a2692d05cabd69431b656323d"
+  },
+  {
+    "path": "ImprovedDLC3.module",
+    "size": 2106,
+    "sha256": "379f2e357454f2594b4afc99d6de9718dd1ee55dee60689fcb9ced2066a13605"
+  },
+  {
+    "path": "ImprovedOPS.module",
+    "size": 1178,
+    "sha256": "3a0656fef9f1f83125908ef473ff91d221ab934a743adc92c8e668a118dbea81"
+  },
+  {
+    "path": "RelicCoH.module",
+    "size": 12205,
+    "sha256": "a5f479e30c276422ef970172271751a4cd3bb5f7d9f36179f78bd3f19f18ed3d"
+  },
+  {
+    "path": "RelicDLC1.module",
+    "size": 2106,
+    "sha256": "9a9271bab6e13b8b43c7d5c42648e4fb4fc3b478549a9dff7348d04479ec0256"
+  },
+  {
+    "path": "RelicDLC2.module",
+    "size": 2106,
+    "sha256": "3db0fd35827713463c0589c9515006056aa844c03b590159c8ed0cc17c41b215"
+  },
+  {
+    "path": "RelicDLC3.module",
+    "size": 2106,
+    "sha256": "b153d98be72b2cf79325ad5aad81d4fed9fd624640887ece02c25dad4531c52f"
+  },
+  {
+    "path": "RelicOps.module",
+    "size": 1228,
+    "sha256": "3a76ec7f2d62ebd3ec31158c5c187a3ec5abd66f1fa5219247cd7cadf8932ea8"
+  },
+  {
+    "path": "Locale.ini",
+    "size": 24,
+    "sha256": "3dd606861151a89283bd2cc5ad1594e683a71afbf8bc3489f1a0d8ef070d4c3e"
+  },
+  {
+    "path": "RelicCOH.ini",
+    "size": 254,
+    "sha256": "0936a1ef83d8faf31c454b18d76a8d09ed916adf5ad6ab02d448053c23158147"
+  },
+  {
+    "path": "RelicCOH.exe",
+    "size": 9268104,
+    "sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3"
+  },
+  {
+    "path": "Archive.exe",
+    "size": 1500552,
+    "sha256": "811ff2e1dac1da9038b2db7cf6daf5c65b48d9ba7bcb4d9b88428f4543e7ca47"
+  },
+  {
+    "path": "WorldBuilder.exe",
+    "size": 7708040,
+    "sha256": "71f9613c18a35e0d5e943bcd705c2bcb41f358c61ebb33d47587e24f087ab8bc"
+  },
+  {
+    "path": "WW2/Archives/AttribArchive.sga",
+    "size": 19479621,
+    "sha256": "d876606260b87dd4f3c1daf5c3c28c3a5c55f337bf3049e8b02f652c2bca85c6"
+  }
+]

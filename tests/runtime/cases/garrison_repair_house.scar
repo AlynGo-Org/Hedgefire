@@ -1,0 +1,166 @@
+-- Garrison repair on houses (docs/garrison-repair.md), one check per link of the chain.
+-- Converted house (the house that became an HQ), with the HQ health settings of revision 10: a
+-- tank damages a house the tester converted; an engineer squad inside marks it only with the
+-- Structure Repair Kit; the house toggle orders the squad to repair; the house's health and health
+-- bar rise at the vanilla rate, as an HQ's do; switching off stops the repair; at full health the
+-- toggle switches itself off and every broken wall is back; leaving unmarks the house.
+-- Unconverted house: the crew marks it, but it has no toggle (only a conversion adds one), so
+-- nobody is ordered to repair it. Player structures: garrison_repair.
+-- Run: python scripts/run-runtime-test.py garrison_repair_house   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+-- US Engineers' vanilla Repair heals 5 hit points per second per squad (probe_repair_rates).
+local VANILLA_RATE = 5
+
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local ENGINEERS = BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local SHERMAN = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua")
+local KIT = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local ORDER = BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair_converted.lua")
+local me = Game_GetLocalPlayer()
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+
+-- A house of the tester at an offset from the start, with an engineer squad that enters it.
+local function house(label, dx, dz)
+	local h = {eg = EGroup_Create("tz_" .. label), sg = SGroup_Create("tz_" .. label .. "_engineers"), tank = SGroup_Create("tz_" .. label .. "_tank"), mark = {}}
+	function h.entity() return EGroup_GetSpawnedEntityAt(h.eg, 1) end
+	function h.squad() return SGroup_GetSpawnedSquadAt(h.sg, 1) end
+	function h.name(text) return label .. ": " .. text end
+	function h.ordered() return Squad_GetNumSlotItem(h.squad(), ORDER) > 0 end
+	function h.health() return Entity_GetHealth(h.entity()) end
+	function h.remember(key) h.mark[key] = h.health(); h.mark[key .. "_time"] = World_GetGameTime() end
+	function h.gained(key) return h.health() - h.mark[key] end
+	function h.describe()
+		return "health " .. h.health() .. " of " .. Entity_GetHealthMax(h.entity()) .. ", bar " .. Entity_GetHealthPercentage(h.entity())
+			.. ", walls " .. Entity_GetUndestroyedPanelCount(h.entity()) .. " of " .. Entity_GetTotalPanelCount(h.entity())
+	end
+	h.create = {name = h.name("setup"), run = function() Util_CreateEntities(me, h.eg, HOUSE, TZ_NearStart(dx, dz), 1) end}
+	h.enter = {
+		{name = h.name("engineers"), run = function() Util_CreateSquads(me, h.sg, ENGINEERS, TZ_NearStart(dx - 12, dz)) end},
+		{name = h.name("enter"), wait = 1, run = function() Cmd_Garrison(h.sg, h.eg, false, false, true) end},
+		{name = h.name("squad inside"), poll = function() return Squad_IsInHoldEntity(h.squad()) end, timeout = 20, required = true},
+	}
+	h.kit = {
+		{name = h.name("no kit yet"), wait = 3, run = function()
+			TZ_Check(h.name("no mark without the kit"), not Entity_HasUpgrade(h.entity(), CREW), "crew mark absent")
+		end},
+		{name = h.name("buy the kit"), run = function() Cmd_InstantUpgrade(h.sg, KIT) end},
+		{name = h.name("kit owned"), poll = function() return Squad_HasUpgrade(h.squad(), KIT) end, timeout = 10, required = true},
+		{name = h.name("marked by the crew"), poll = function() return Entity_HasUpgrade(h.entity(), CREW) end, timeout = 10, required = true},
+	}
+	h.leave = {
+		{name = h.name("leave"), run = function() Cmd_UngarrisonSquad(h.sg) end},
+		{name = h.name("squad outside"), poll = function() return not Squad_IsInHoldEntity(h.squad()) end, timeout = 10, required = true},
+		{name = h.name("crew mark removed on leaving"), poll = function() return not Entity_HasUpgrade(h.entity(), CREW) end, timeout = 5},
+		{name = h.name("move away"), run = function() Cmd_Move(h.sg, TZ_NearStart(dx - 40, dz)) end},
+	}
+	return h
+end
+
+local function converted(label, dx, dz)
+	local h = house(label, dx, dz)
+	local steps = {
+		h.create,
+		{name = h.name("convert"), wait = 1, run = function() Cmd_InstantUpgrade(h.eg, CONVERT) end},
+		{name = h.name("converted"), poll = function() return Entity_HasUpgrade(h.entity(), CONVERT) end, timeout = 10, required = true},
+		{name = h.name("attack"), run = function()
+			h.remember("intact")
+			Util_CreateSquads(opponent(), h.tank, SHERMAN, TZ_NearStart(dx - 30, dz))
+			Cmd_Attack(h.tank, h.eg)
+		end},
+		-- A Sherman takes 175 hit points of 1225 per hit and now and then breaks a wall: fire until
+		-- a quarter of the health and at least one wall are gone, so that the walls' return is seen.
+		{name = h.name("damaged"), poll = function()
+			return Entity_GetHealthPercentage(h.entity()) <= 0.75 and Entity_GetUndestroyedPanelCount(h.entity()) < Entity_GetTotalPanelCount(h.entity())
+		end, timeout = 60, required = true},
+		{name = h.name("cease fire"), run = function()
+			SGroup_DestroyAllSquads(h.tank)
+			TZ_Log("info", h.name("damaged: " .. h.describe()))
+			TZ_Check(h.name("the health bar shows hit points"), math.abs(Entity_GetHealthPercentage(h.entity()) - h.health() / Entity_GetHealthMax(h.entity())) < 0.001, h.describe())
+		end},
+	}
+	TZ_Append(steps, h.enter)
+	TZ_Append(steps, h.kit)
+	TZ_Append(steps, {
+		{name = h.name("measure while off"), wait = 1, run = function() h.remember("off") end},
+		{name = h.name("no repair before the toggle"), wait = 5, run = function()
+			TZ_Check(h.name("no repair before the toggle"), math.abs(h.gained("off")) < 0.5, "gained " .. h.gained("off"))
+		end},
+		{name = h.name("switch on"), run = function() Cmd_Ability(h.eg, TOGGLE) end},
+		{name = h.name("squad ordered to repair"), poll = h.ordered, timeout = 5, required = true},
+		{name = h.name("measure while on"), run = function() h.remember("on") end},
+		{name = h.name("repair while on"), wait = 10, run = function()
+			local rate = h.gained("on") / (World_GetGameTime() - h.mark.on_time)
+			TZ_Log("info", h.name("after 10 s of repair: " .. h.describe()))
+			TZ_Check(h.name("repair while on"), h.gained("on") > 1, "gained " .. h.gained("on") .. " in 10 s")
+			TZ_Check(h.name("repair at the vanilla rate, as an HQ"), math.abs(rate - VANILLA_RATE) <= 0.15 * VANILLA_RATE, rate .. " hp/s, vanilla " .. VANILLA_RATE)
+		end},
+		{name = h.name("switch off"), run = function() Cmd_Ability(h.eg, TOGGLE) end},
+		{name = h.name("order withdrawn"), poll = function() return not h.ordered() end, timeout = 5},
+		{name = h.name("measure after off"), wait = 1, run = function() h.remember("stopped") end},
+		{name = h.name("repair stops"), wait = 5, run = function()
+			TZ_Check(h.name("repair stops when switched off"), math.abs(h.gained("stopped")) < 0.5, "gained " .. h.gained("stopped"))
+		end},
+		-- Full health ends the repair and brings the broken walls back (the SCAR rule).
+		{name = h.name("nearly full"), run = function()
+			TZ_Log("info", h.name("before the last stretch: " .. h.describe()))
+			Entity_SetHealth(h.entity(), 0.99)
+			Cmd_Ability(h.eg, TOGGLE)
+		end},
+		{name = h.name("ordered again"), poll = h.ordered, timeout = 5, required = true},
+		{name = h.name("switched off at full health"), poll = function() return not h.ordered() end, timeout = 20, required = true},
+		{name = h.name("full"), wait = 1, run = function()
+			TZ_Log("info", h.name("toggle off: " .. h.describe()))
+			TZ_Check(h.name("fully repaired when the toggle went off"), Entity_GetHealthPercentage(h.entity()) >= 1, h.describe())
+			TZ_Check(h.name("every wall back"), Entity_GetUndestroyedPanelCount(h.entity()) == Entity_GetTotalPanelCount(h.entity()), h.describe())
+			TZ_Check(h.name("still converted and the tester's"), Entity_HasUpgrade(h.entity(), CONVERT) and Entity_GetPlayerOwner(h.entity()) == me, "converted " .. tostring(Entity_HasUpgrade(h.entity(), CONVERT)))
+			TZ_Check(h.name("engineers still inside"), Squad_IsInHoldEntity(h.squad()), "inside " .. tostring(Squad_IsInHoldEntity(h.squad())))
+		end},
+	})
+	TZ_Append(steps, h.leave)
+	return steps
+end
+
+local function unconverted(label, dx, dz)
+	local h = house(label, dx, dz)
+	local steps = {h.create}
+	TZ_Append(steps, h.enter)
+	TZ_Append(steps, h.kit)
+	TZ_Append(steps, {
+		{name = h.name("try the toggle"), run = function()
+			local ok, problem = pcall(Cmd_Ability, h.eg, TOGGLE)
+			TZ_Log("info", h.name("Cmd_Ability on the unconverted house: " .. (ok and "accepted" or ("refused: " .. tostring(problem)))))
+		end},
+		{name = h.name("no toggle"), wait = 3, run = function()
+			TZ_Check(h.name("nobody ordered to repair an unconverted house"), not h.ordered(), "ordered: " .. tostring(h.ordered()))
+		end},
+	})
+	TZ_Append(steps, h.leave)
+	return steps
+end
+
+-- The SCAR rule (imported by the mod's scarutil.scar) is loaded, and no error stopped it.
+local function ruleRuns() return Hedgefire_GarrisonRepair ~= nil and Rule_Exists(Hedgefire_GarrisonRepair_Tick) end
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+	FOW_RevealAll()
+	TZ_Check("SCAR rule loaded", ruleRuns(), "rule " .. tostring(ruleRuns()))
+end}}
+TZ_Append(steps, converted("converted house", 55, -25))
+TZ_Append(steps, unconverted("unconverted house", 55, 25))
+table.insert(steps, {name = "rule still runs", run = function() TZ_Check("SCAR rule still runs", ruleRuns(), "rule " .. tostring(ruleRuns())) end})
+TZ_Run(steps)

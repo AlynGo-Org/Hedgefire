@@ -1,0 +1,12 @@
+{
+  "prompt": "Remove the second, lower rifle that lies below the sergeant's right hand, so that he holds only the single upper rifle diagonally across his chest with both hands as before. Where the lower rifle was, show the continuation of his olive-drab field jacket, his canvas ammunition belt and the pouches on his hip, with the same lighting and fabric texture. Everything else in the image stays exactly as it is.",
+  "negative_prompt": null,
+  "model": "qwen-image-2.1",
+  "seed": 219106515,
+  "aspect_ratio": "auto",
+  "quality": "high",
+  "width": 2752,
+  "height": 1536,
+  "transparent": false,
+  "created": "2026-11-14"
+}

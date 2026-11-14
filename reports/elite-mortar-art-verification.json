@@ -1,0 +1,532 @@
+{
+  "ok": true,
+  "archive_header_checksums_verified": [
+    "WW2/Archives/WW2Art.sga",
+    "WW2/Archives/WW2ArtHigh.sga"
+  ],
+  "animators": [
+    "Races/Allies/Soldiers/Ranger",
+    "Races/Allies/Soldiers/Officer_Lieutenant"
+  ],
+  "resolved_abp_count": 5,
+  "dependencies": [
+    {
+      "abp": "art/models/races/allies/soldiers/ranger.abp",
+      "reference": "..\\\\..\\\\Common\\\\CompleteMotionTree.abp",
+      "resolved": [
+        "art/models/races/common/completemotiontree.abp"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "BASE\\\\BaseLayout",
+      "resolved": [
+        "art/models/races/common/base/baselayout.rgm"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "BASE\\\\BaseMaterial",
+      "resolved": [
+        "art/models/races/common/base/basematerial.rgm",
+        "art/models/races/common/base/basematerial.rgo",
+        "art/models/races/common/base/basematerial.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "BASE\\\\BaseMotion",
+      "resolved": [
+        "art/models/races/common/base/basemotion.rgm",
+        "art/models/races/common/base/basemotion.rgo",
+        "art/models/races/common/base/basemotion.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "BASE\\\\BaseHead",
+      "resolved": [
+        "art/models/races/common/base/basehead.rgm",
+        "art/models/races/common/base/basehead.rgo",
+        "art/models/races/common/base/basehead.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Soldiers\\\\Giblets\\\\Giblets",
+      "resolved": [
+        "art/models/races/common/soldiers/giblets/giblets.rgm",
+        "art/models/races/common/soldiers/giblets/giblets.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Weapons\\\\Bazooka",
+      "resolved": [
+        "art/models/races/common/weapons/bazooka.rgm",
+        "art/models/races/common/weapons/bazooka.rgo",
+        "art/models/races/common/weapons/bazooka.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Weapons\\\\FLAMETHROWERS",
+      "resolved": [
+        "art/models/races/common/weapons/flamethrowers.rgm",
+        "art/models/races/common/weapons/flamethrowers.rgo",
+        "art/models/races/common/weapons/flamethrowers.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Weapons\\\\GRENADE",
+      "resolved": [
+        "art/models/races/common/weapons/grenade.rgm",
+        "art/models/races/common/weapons/grenade.rgo",
+        "art/models/races/common/weapons/grenade.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Weapons\\\\HEAVY_MACHINE_GUNS_Sync",
+      "resolved": [
+        "art/models/races/common/weapons/heavy_machine_guns_sync.rgm",
+        "art/models/races/common/weapons/heavy_machine_guns_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Weapons\\\\MORTAR_Sync",
+      "resolved": [
+        "art/models/races/common/weapons/mortar_sync.rgm",
+        "art/models/races/common/weapons/mortar_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Weapons\\\\Pistol",
+      "resolved": [
+        "art/models/races/common/weapons/pistol.rgm",
+        "art/models/races/common/weapons/pistol.rgo",
+        "art/models/races/common/weapons/pistol.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Weapons\\\\RIFLE",
+      "resolved": [
+        "art/models/races/common/weapons/rifle.rgm",
+        "art/models/races/common/weapons/rifle.rgo",
+        "art/models/races/common/weapons/rifle.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Weapons\\\\SUB_MACHINE_GUNS",
+      "resolved": [
+        "art/models/races/common/weapons/sub_machine_guns.rgm",
+        "art/models/races/common/weapons/sub_machine_guns.rgo",
+        "art/models/races/common/weapons/sub_machine_guns.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Props\\\\Demolitions",
+      "resolved": [
+        "art/models/races/allies/props/demolitions.rgm",
+        "art/models/races/allies/props/demolitions.rgo",
+        "art/models/races/allies/props/demolitions.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Props\\\\Wire_Cutters",
+      "resolved": [
+        "art/models/races/allies/props/wire_cutters.rgm",
+        "art/models/races/allies/props/wire_cutters.rgo",
+        "art/models/races/allies/props/wire_cutters.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Props\\\\Mine_Detector",
+      "resolved": [
+        "art/models/races/allies/props/mine_detector.rgm",
+        "art/models/races/allies/props/mine_detector.rgo",
+        "art/models/races/allies/props/mine_detector.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Props\\\\Blow_Torch",
+      "resolved": [
+        "art/models/races/allies/props/blow_torch.rgm",
+        "art/models/races/allies/props/blow_torch.rgo",
+        "art/models/races/allies/props/blow_torch.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Props\\\\Shovel_digin",
+      "resolved": [
+        "art/models/races/allies/props/shovel_digin.rgm",
+        "art/models/races/allies/props/shovel_digin.rgo",
+        "art/models/races/allies/props/shovel_digin.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Props\\\\Sandbag",
+      "resolved": [
+        "art/models/races/allies/props/sandbag.rgm",
+        "art/models/races/allies/props/sandbag.rgo",
+        "art/models/races/allies/props/sandbag.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Props\\\\Spool",
+      "resolved": [
+        "art/models/races/allies/props/spool.rgm",
+        "art/models/races/allies/props/spool.rgo",
+        "art/models/races/allies/props/spool.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Axis\\\\Soldiers\\\\Weapons\\\\Tellermine",
+      "resolved": [
+        "art/models/races/axis/soldiers/weapons/tellermine.rgm",
+        "art/models/races/axis/soldiers/weapons/tellermine.rgo",
+        "art/models/races/axis/soldiers/weapons/tellermine.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Soldiers\\\\Weapons\\\\Satchel_Charge",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/satchel_charge.rgm",
+        "art/models/races/allies/soldiers/weapons/satchel_charge.rgo",
+        "art/models/races/allies/soldiers/weapons/satchel_charge.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Props\\\\Parachute",
+      "resolved": [
+        "art/models/races/allies/props/parachute.rgm",
+        "art/models/races/allies/props/parachute.rgo",
+        "art/models/races/allies/props/parachute.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Props\\\\Medic_Kit",
+      "resolved": [
+        "art/models/races/allies/props/medic_kit.rgm",
+        "art/models/races/allies/props/medic_kit.rgo",
+        "art/models/races/allies/props/medic_kit.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Axis\\\\Soldiers\\\\Weapons\\\\Panzerfaust 100",
+      "resolved": [
+        "art/models/races/axis/soldiers/weapons/panzerfaust 100.rgm",
+        "art/models/races/axis/soldiers/weapons/panzerfaust 100.rgo",
+        "art/models/races/axis/soldiers/weapons/panzerfaust 100.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Axis\\\\Soldiers\\\\Weapons\\\\MG42_light",
+      "resolved": [
+        "art/models/races/axis/soldiers/weapons/mg42_light.rgm",
+        "art/models/races/axis/soldiers/weapons/mg42_light.rgo",
+        "art/models/races/axis/soldiers/weapons/mg42_light.rga"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Vehicles\\\\ANTITANK_GUNS_Sync",
+      "resolved": [
+        "art/models/races/common/vehicles/antitank_guns_sync.rgm",
+        "art/models/races/common/vehicles/antitank_guns_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "Vehicles\\\\SyncPoint",
+      "resolved": [
+        "art/models/races/common/vehicles/syncpoint.rgm",
+        "art/models/races/common/vehicles/syncpoint.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Allies\\\\Vehicles\\\\M2A1_105mm_Howitzer\\\\M2A1_105mm_Howitzer_Sync",
+      "resolved": [
+        "art/models/races/allies/vehicles/m2a1_105mm_howitzer/m2a1_105mm_howitzer_sync.rgm",
+        "art/models/races/allies/vehicles/m2a1_105mm_howitzer/m2a1_105mm_howitzer_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Commonwealth\\\\Vehicles\\\\Bofor_40mm\\\\Bofor_40mm_Sync",
+      "resolved": [
+        "art/models/races/commonwealth/vehicles/bofor_40mm/bofor_40mm_sync.rgm",
+        "art/models/races/commonwealth/vehicles/bofor_40mm/bofor_40mm_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Axis\\\\Vehicles\\\\88mmFlakCannon\\\\88mmFlakCannon_Sync",
+      "resolved": [
+        "art/models/races/axis/vehicles/88mmflakcannon/88mmflakcannon_sync.rgm",
+        "art/models/races/axis/vehicles/88mmflakcannon/88mmflakcannon_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Axis\\\\Vehicles\\\\Flakvierling 38 20mm\\\\Flakvierling_Sync",
+      "resolved": [
+        "art/models/races/axis/vehicles/flakvierling 38 20mm/flakvierling_sync.rgm",
+        "art/models/races/axis/vehicles/flakvierling 38 20mm/flakvierling_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/completemotiontree.abp",
+      "reference": "..\\\\Axis\\\\Vehicles\\\\Nebelwerfer\\\\Nebelwerfer_Sync",
+      "resolved": [
+        "art/models/races/axis/vehicles/nebelwerfer/nebelwerfer_sync.rgm",
+        "art/models/races/axis/vehicles/nebelwerfer/nebelwerfer_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/ranger.abp",
+      "reference": "..\\\\..\\\\Common\\\\CommonMeshes.abp",
+      "resolved": [
+        "art/models/races/common/commonmeshes.abp"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Allies\\\\Soldiers\\\\Weapons\\\\M18_57mm_Recoiless_Rifle",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/m18_57mm_recoiless_rifle.rgm",
+        "art/models/races/allies/soldiers/weapons/m18_57mm_recoiless_rifle.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Allies\\\\Soldiers\\\\Weapons\\\\BAR",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/bar.rgm",
+        "art/models/races/allies/soldiers/weapons/bar.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Allies\\\\Soldiers\\\\Weapons\\\\M9_Bazooka",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/m9_bazooka.rgm",
+        "art/models/races/allies/soldiers/weapons/m9_bazooka.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Allies\\\\Soldiers\\\\Weapons\\\\M1A1_Thompson",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/m1a1_thompson.rgm",
+        "art/models/races/allies/soldiers/weapons/m1a1_thompson.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Allies\\\\Soldiers\\\\Weapons\\\\60mmMortar_sync",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/60mmmortar_sync.rgm",
+        "art/models/races/allies/soldiers/weapons/60mmmortar_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Allies\\\\Soldiers\\\\Weapons\\\\30cal_M1917_Browning_Sync",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/30cal_m1917_browning_sync.rgm",
+        "art/models/races/allies/soldiers/weapons/30cal_m1917_browning_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Axis\\\\Soldiers\\\\Weapons\\\\MP40",
+      "resolved": [
+        "art/models/races/axis/soldiers/weapons/mp40.rgm",
+        "art/models/races/axis/soldiers/weapons/mp40.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Axis\\\\Soldiers\\\\Weapons\\\\MP44",
+      "resolved": [
+        "art/models/races/axis/soldiers/weapons/mp44.rgm",
+        "art/models/races/axis/soldiers/weapons/mp44.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Axis\\\\Soldiers\\\\Weapons\\\\Panzerschreck",
+      "resolved": [
+        "art/models/races/axis/soldiers/weapons/panzerschreck.rgm",
+        "art/models/races/axis/soldiers/weapons/panzerschreck.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Axis\\\\Soldiers\\\\Weapons\\\\Granatwerfer_34_sync",
+      "resolved": [
+        "art/models/races/axis/soldiers/weapons/granatwerfer_34_sync.rgm",
+        "art/models/races/axis/soldiers/weapons/granatwerfer_34_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\Axis\\\\Soldiers\\\\Weapons\\\\MG42_Heavy_Tripod_Sync",
+      "resolved": [
+        "art/models/races/axis/soldiers/weapons/mg42_heavy_tripod_sync.rgm",
+        "art/models/races/axis/soldiers/weapons/mg42_heavy_tripod_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\commonwealth\\\\Soldiers\\\\Weapons\\\\Piat_AT_Launcher",
+      "resolved": [
+        "art/models/races/commonwealth/soldiers/weapons/piat_at_launcher.rgm",
+        "art/models/races/commonwealth/soldiers/weapons/piat_at_launcher.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\commonwealth\\\\Soldiers\\\\Weapons\\\\light_MG",
+      "resolved": [
+        "art/models/races/commonwealth/soldiers/weapons/light_mg.rgm",
+        "art/models/races/commonwealth/soldiers/weapons/light_mg.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\commonwealth\\\\Soldiers\\\\Weapons\\\\vickers_HMG_sync",
+      "resolved": [
+        "art/models/races/commonwealth/soldiers/weapons/vickers_hmg_sync.rgm",
+        "art/models/races/commonwealth/soldiers/weapons/vickers_hmg_sync.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/common/commonmeshes.abp",
+      "reference": "..\\\\commonwealth\\\\Soldiers\\\\Weapons\\\\Boys_AT_Rifle",
+      "resolved": [
+        "art/models/races/commonwealth/soldiers/weapons/boys_at_rifle.rgm",
+        "art/models/races/commonwealth/soldiers/weapons/boys_at_rifle.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/ranger.abp",
+      "reference": "CommonItems.abp",
+      "resolved": [
+        "art/models/races/allies/soldiers/commonitems.abp"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/commonitems.abp",
+      "reference": "Weapons\\\\M1_Rifle",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/m1_rifle.rgm",
+        "art/models/races/allies/soldiers/weapons/m1_rifle.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/commonitems.abp",
+      "reference": "Weapons\\\\M1903 Springfield",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/m1903 springfield.rgm",
+        "art/models/races/allies/soldiers/weapons/m1903 springfield.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/commonitems.abp",
+      "reference": "Weapons\\\\M1_Carbine",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/m1_carbine.rgm",
+        "art/models/races/allies/soldiers/weapons/m1_carbine.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/commonitems.abp",
+      "reference": "Weapons\\\\M3_GreaseGun",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/m3_greasegun.rgm",
+        "art/models/races/allies/soldiers/weapons/m3_greasegun.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/ranger.abp",
+      "reference": "Weapons\\\\Mk2 Pineapple Grenade",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/mk2 pineapple grenade.rgm",
+        "art/models/races/allies/soldiers/weapons/mk2 pineapple grenade.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/ranger.abp",
+      "reference": "Ranger\\\\Ranger",
+      "resolved": [
+        "art/models/races/allies/soldiers/ranger/ranger.rgm",
+        "art/models/races/allies/soldiers/ranger/ranger.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/officer_lieutenant.abp",
+      "reference": "..\\\\..\\\\Common\\\\CompleteMotionTree.abp",
+      "resolved": [
+        "art/models/races/common/completemotiontree.abp"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/officer_lieutenant.abp",
+      "reference": "..\\\\..\\\\Common\\\\CommonMeshes.abp",
+      "resolved": [
+        "art/models/races/common/commonmeshes.abp"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/officer_lieutenant.abp",
+      "reference": "Weapons\\\\M1911A1_Colt_45",
+      "resolved": [
+        "art/models/races/allies/soldiers/weapons/m1911a1_colt_45.rgm",
+        "art/models/races/allies/soldiers/weapons/m1911a1_colt_45.rgo"
+      ]
+    },
+    {
+      "abp": "art/models/races/allies/soldiers/officer_lieutenant.abp",
+      "reference": "Officer\\\\Officer",
+      "resolved": [
+        "art/models/races/allies/soldiers/officer/officer.rgm",
+        "art/models/races/allies/soldiers/officer/officer.rgo"
+      ]
+    }
+  ],
+  "required_meshes_and_impacts": [
+    "art/models/races/allies/soldiers/ranger/ranger.rgo",
+    "art/models/races/allies/soldiers/ranger/ranger.rgm",
+    "art/models/races/allies/soldiers/officer/officer.rgo",
+    "art/models/races/allies/soldiers/officer/officer.rgm",
+    "art/actions/weapons/hit_shell_artillery_dirt.action",
+    "art/actions/weapons/hit_shell_artillery_flesh.action",
+    "art/actions/weapons/hit_shell_artillery_armour.action"
+  ],
+  "missing": [],
+  "prior_failure": "V1 used the Officer mesh folder as an animator. Officer_Lieutenant.abp is the native animation/mesh bundle and does exist.",
+  "rejected_v1_animator": "art/models/races/allies/soldiers/officer.abp",
+  "game_started": false,
+  "runtime_validation": "Pending fresh-game check; dependency resolution does not prove engine rendering."
+}

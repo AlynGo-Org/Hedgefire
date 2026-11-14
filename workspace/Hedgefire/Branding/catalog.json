@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "layout_revision": 3,
+  "brand": "Hedgefire",
+  "selection": "independent per launch, no immediate repeat",
+  "surfaces": {
+    "loading": {
+      "variants": {
+        "a": {
+          "wide": {
+            "path": "Branding/loading-a-wide.rgt",
+            "sha256": "b69f32ddf3407bcceea440ade6c6095c6ca5207186f5067ba16570bc2e779273",
+            "width": 1067,
+            "height": 600
+          },
+          "standard": {
+            "path": "Branding/loading-a-standard.rgt",
+            "sha256": "6d017c511182add76e94bbe819cda9849459c2e3eb43dc2338bc98b84b2647d2",
+            "width": 1024,
+            "height": 768
+          },
+          "scenario": {
+            "path": "Branding/loading-a-scenario.tga",
+            "sha256": "63dd4bc3303b6803db99fabaa4540b0b33e7fcfd4bf15fa18f18def13fafdcf8",
+            "width": 2134,
+            "height": 1200
+          }
+        },
+        "b": {
+          "wide": {
+            "path": "Branding/loading-b-wide.rgt",
+            "sha256": "8066f93f3293218dd8b7a463406393214138bbb354321ae7a335aeacb4ebb2de",
+            "width": 1067,
+            "height": 600
+          },
+          "standard": {
+            "path": "Branding/loading-b-standard.rgt",
+            "sha256": "51d1e345daeb674cf2077c3054962bde21ef79d230a37e49f9b28fb21f5b3ee7",
+            "width": 1024,
+            "height": 768
+          },
+          "scenario": {
+            "path": "Branding/loading-b-scenario.tga",
+            "sha256": "5ea3e387d20b5b29f4edbadeb64acd9f3cedacd5f636dd49932cadb9695270b6",
+            "width": 2134,
+            "height": 1200
+          }
+        },
+        "c": {
+          "wide": {
+            "path": "Branding/loading-c-wide.rgt",
+            "sha256": "25c47ef517d78732389a275b05c4671fe075400cf73cc3897626413ecf11267e",
+            "width": 1067,
+            "height": 600
+          },
+          "standard": {
+            "path": "Branding/loading-c-standard.rgt",
+            "sha256": "67304c4d7e9591ae5f33fe285905f96a16d0259e495cbb49356d4a745bdb58a7",
+            "width": 1024,
+            "height": 768
+          },
+          "scenario": {
+            "path": "Branding/loading-c-scenario.tga",
+            "sha256": "eab95c18d82e3156786a4a5f10bd400ce60e482c48d8d4bbc1f30faee24cdb5c",
+            "width": 2134,
+            "height": 1200
+          }
+        }
+      },
+      "targets": [
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_app_loading_wide_2134x1200.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_app_loading_wide_2134x1200_brit.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_app_loading_wide_2134x1200_brit_gold.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_app_loading_wide_2134x1200_german.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_app_loading_wide_2134x1200_german_gold.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_app_loading_wide_2134x1200_gold.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_app_loading_wide_2134x1200_tov.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_app_loading_wide_2134x1200_us.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_app_loading_wide_2134x1200_us_gold.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_application_loading_screen.rgt",
+          "asset": "standard"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_application_loading_screen_wide.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_application_loading_screen_wide_beta.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_application_loading_screen_wide_spdemo.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/scenarios/default_loadscreen.tga",
+          "asset": "scenario"
+        }
+      ]
+    },
+    "menu": {
+      "variants": {
+        "a": {
+          "wide": {
+            "path": "Branding/menu-a-wide.rgt",
+            "sha256": "571f1269ed86aed8dddcbfc407c2d327053530c5af5f265bd9de8bcb51f63fc7",
+            "width": 1067,
+            "height": 600
+          },
+          "standard": {
+            "path": "Branding/menu-a-standard.rgt",
+            "sha256": "b9c0fdb0d70b659424d9c9e5e32eb06918fff1e41397440c6750c8c35d32403e",
+            "width": 1024,
+            "height": 768
+          }
+        },
+        "b": {
+          "wide": {
+            "path": "Branding/menu-b-wide.rgt",
+            "sha256": "9d8fbb9364197ece33f4d9b3fabf6d9032540395669d1235846b82f94deb1e8b",
+            "width": 1067,
+            "height": 600
+          },
+          "standard": {
+            "path": "Branding/menu-b-standard.rgt",
+            "sha256": "223df188fddbdd10ff62ba473f5b02bbe5d2b19f104eb7e29fee4973abddb511",
+            "width": 1024,
+            "height": 768
+          }
+        },
+        "c": {
+          "wide": {
+            "path": "Branding/menu-c-wide.rgt",
+            "sha256": "3264a8593209f0136fee834c97108e4f11d647dbc38d6d58dfb82333b5ef11d5",
+            "width": 1067,
+            "height": 600
+          },
+          "standard": {
+            "path": "Branding/menu-c-standard.rgt",
+            "sha256": "b1af5941d14934da4019039038c3ef732a0a70e47434f27f24893171957b6bd5",
+            "width": 1024,
+            "height": 768
+          }
+        }
+      },
+      "targets": [
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_mainmenu.rgt",
+          "asset": "standard"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_mainmenu_cxp1.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_mainmenu_cxp2.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_mainmenu_cxp3.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_mainmenu_wide.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_mainmenu_wide_2134x1200.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/fe_mainmenu_splash.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_coh.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_cxp1.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/textures_fe/bkg_cxp2.rgt",
+          "asset": "wide"
+        },
+        {
+          "path": "Data/art/ui/textures/hedgefire/menu.rgt",
+          "asset": "wide"
+        }
+      ]
+    }
+  }
+}
