@@ -320,14 +320,14 @@ the repository.
   `bool IsOwned(string gameRoot)`, `void Claim(string gameRoot, string version)`; temporary
   suffix `.hedgefire-tmp`.
 
-- [ ] **Step 1: Failing tests:** `Plan_MissingAndChangedFilesAreCopied`,
+- [x] **Step 1: Failing tests:** `Plan_MissingAndChangedFilesAreCopied`,
   `Plan_ExtraFileInModFolderIsDeleted`, `Plan_GeneratedAliasesAreNeitherCopiedNorDeleted`,
   `Plan_NeverTouchesFilesOutsideModFolderAndDescriptors`, `Plan_RemovesStaleTemporaryFiles`,
   `Plan_UsesCacheWhenSizeAndTimeMatch`, `Apply_ReplacesAtomically`,
   `Apply_LockedTarget_FailsWithoutPartialFile` (target opened with `FileShare.None`),
   `Sync_WorksUnderPathWithSpacesAndPersianLetters`, `Manifest_RejectsPathEscapingTheGameRoot`
   (`..`, absolute, drive-qualified), `Ownership_ClaimThenIsOwned`.
-- [ ] **Step 2:** Run; expect failures. **Step 3:** Implement. **Step 4:** Run; pass. Commit.
+- [x] **Step 2:** Run; expect failures. **Step 3:** Implement. **Step 4:** Run; pass. Commit.
 
 ### Task 11: Artwork rotation and settings
 
