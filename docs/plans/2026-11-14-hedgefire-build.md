@@ -258,12 +258,12 @@ the repository.
 
 ### Task 8: Re-root `main`
 
-- [ ] **Step 1:** `git bundle create backups/history/pre-hedgefire-2026-11-14.bundle --all`;
+- [x] **Step 1:** `git bundle create backups/history/pre-hedgefire-2026-11-14.bundle --all`;
   `git bundle verify` → ok.
-- [ ] **Step 2:** `git checkout --orphan hedgefire-root`, `git commit -m "Hedgefire: initial
+- [x] **Step 2:** `git checkout --orphan hedgefire-root`, `git commit -m "Hedgefire: initial
   import"` (identity AlynGame), `git branch -D main`, `git branch -m main`.
-- [ ] **Step 3:** `git reflog expire --expire=now --all`, `git gc --prune=now`.
-- [ ] **Step 4:** `git log --oneline` shows one commit; `python scripts/check-identity.py
+- [x] **Step 3:** `git reflog expire --expire=now --all`, `git gc --prune=now`.
+- [x] **Step 4:** `git log --oneline` shows one commit; `python scripts/check-identity.py
   --tracked --git --deployed` → exit 0.
 
 ## Phase 3: launcher core
