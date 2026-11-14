@@ -38,7 +38,12 @@ public sealed class VelopackUpdateService : IUpdateService
 
     public void ApplyAndRestart(UpdateOffer offer) => _manager.ApplyUpdatesAndRestart(Info(offer).TargetFullRelease);
 
-    public void ApplyAndExit(UpdateOffer offer) => _manager.ApplyUpdatesAndExit(Info(offer).TargetFullRelease);
+    /// <summary>
+    /// Headless: the updater applies the release once this process has exited, silently and without
+    /// starting the launcher again, so no dialog or window ever opens.
+    /// </summary>
+    public void ApplyAndExit(UpdateOffer offer) =>
+        _manager.WaitExitThenApplyUpdates(Info(offer).TargetFullRelease, silent: true, restart: false);
 
     internal static bool IsGithubRepository(string feed) =>
         Uri.TryCreate(feed, UriKind.Absolute, out var uri)

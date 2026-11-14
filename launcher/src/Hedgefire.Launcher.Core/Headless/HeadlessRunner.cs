@@ -116,8 +116,7 @@ public sealed class HeadlessRunner(string payloadRoot, string hashCacheFile, Fun
 
         await updates.DownloadAsync(offer, new Progress<int>(), cancellationToken).ConfigureAwait(false);
         report["applied_version"] = offer.Version;
-        WriteReport(resultFile, report);  // the process exits while the update is applied
-        updates.ApplyAndExit(offer);
+        updates.ApplyAndExit(offer);  // applied by the updater after this process exits
         return 0;
     }
 

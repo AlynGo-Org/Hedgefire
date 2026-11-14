@@ -20,6 +20,6 @@ public interface IUpdateService
     /// <summary>Installs the downloaded release and starts the launcher again.</summary>
     void ApplyAndRestart(UpdateOffer offer);
 
-    /// <summary>Installs the downloaded release and exits (headless mode).</summary>
+    /// <summary>Headless mode: the downloaded release is installed, silently and without a restart, once this process exits.</summary>
     void ApplyAndExit(UpdateOffer offer);
 }
