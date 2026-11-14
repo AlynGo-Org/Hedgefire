@@ -4,7 +4,8 @@ A release is one Velopack package that carries both the launcher and the mod: th
 `current\`, the mod files in `current\payload\` with `payload-manifest.json`. Players install it
 once with `Setup.exe` and the launcher keeps both up to date from the public releases repository
 (`config/release.json`: `releases_repo`, `feed`). Design: `docs/hedgefire-design.md`, sections 10
-and 11.
+and 11. That repository holds only releases and its README, whose source is
+`docs/releases-repo/README.md`. Notes for each release are in `release-notes/`.
 
 ## Making a release
 
