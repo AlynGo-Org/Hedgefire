@@ -632,6 +632,6 @@ the repository.
 - CP3 (2026-11-14): the owner approved the intro and the launcher's states. A normal start
   showed the intro without sound, because the engine plays an intro's sound from its sound banks
   (`audio = "IntroMovies/relic"`), not from the AVI. The intro now ships a bank sound the same way:
-  a copy of the stock `relic.bsc` naming `IntroMovies\alyngame`, kept as a template under
-  `reference/engine/`, and an `fssm`-wrapped MP3. The design's "audio embedded" is superseded;
+  a copy of the stock `relic.bsc` naming `IntroMovies\alyngame` (extracted from `Engine.sga` into
+  the git-ignored `reference/` on demand), and an `fssm`-wrapped MP3. The design's "audio embedded" is superseded;
   the owner heard the sound in game.

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -37,8 +38,11 @@ INTRO_SPEC = DESIGN / 'intro' / 'intro.json'
 MOVIES = KIT / 'workspace' / 'Hedgefire' / 'Movies'
 
 SOUND_DATA = KIT / 'workspace' / 'Hedgefire' / 'Data' / 'sound'
-# The stock Relic intro's sound definition, from Engine\Archives\Engine.sga (sound/intromovies/relic.bsc).
-SOUND_TEMPLATE = KIT / 'reference' / 'engine' / 'sound' / 'intromovies' / 'relic.bsc'
+# The stock Relic intro's sound definition: extracted from the installed game's
+# Engine\Archives\Engine.sga into the git-ignored reference/ folder the first time it is needed.
+ENGINE_ARCHIVE = KIT.parent / 'Engine' / 'Archives' / 'Engine.sga'
+SOUND_TEMPLATE_ENTRY = 'sound/intromovies/relic.bsc'
+SOUND_TEMPLATE = KIT / 'reference' / 'Engine' / 'sound' / 'intromovies' / 'relic.bsc'
 
 SIZE = (1280, 720)
 FPS = '30000/1001'
@@ -103,6 +107,20 @@ def write_lua_overrides(folder: Path) -> list[Path]:
         path.write_text(lua_text(movie, audio), encoding='ascii', newline='\n')
         written.append(path)
     return written
+
+
+def stock_sound_template() -> bytes:
+    """relic.bsc from the installed game (cached in reference/, which is re-extracted, never tracked)."""
+    if not SOUND_TEMPLATE.is_file():
+        spec = importlib.util.spec_from_file_location('inspect_ui_assets', Path(__file__).with_name('inspect-ui-assets.py'))
+        archives = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = archives
+        spec.loader.exec_module(archives)
+        archives.OUT = KIT / 'reference'
+        sga = archives.Sga(ENGINE_ARCHIVE)
+        entry = next(item for item in sga.entries if item['path'].lower() == SOUND_TEMPLATE_ENTRY)
+        sga.extract(entry)
+    return SOUND_TEMPLATE.read_bytes()
 
 
 def sound_definition(template: bytes, name: str) -> bytes:
@@ -306,7 +324,7 @@ def build(spec_path: Path = INTRO_SPEC, movies: Path = MOVIES, sound: Path = SOU
         write_sound(master, sound / 'wav' / 'intromovies' / f'{SOUND_NAME}.smf')
     definition = sound / 'intromovies' / f'{SOUND_NAME}.bsc'
     definition.parent.mkdir(parents=True, exist_ok=True)
-    definition.write_bytes(sound_definition(SOUND_TEMPLATE.read_bytes(), SOUND_NAME))
+    definition.write_bytes(sound_definition(stock_sound_template(), SOUND_NAME))
     write_blank(movies / BLANK_FILE)
     lua = write_lua_overrides(movies)
     return {'intro': str((movies / INTRO_FILE).relative_to(KIT)), 'sound': str(definition.relative_to(KIT)),

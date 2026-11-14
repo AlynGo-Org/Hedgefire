@@ -17,9 +17,9 @@ hedgerow (about 10.5 s). Design: `docs/hedgefire-design.md`, section 8. Art rule
   show.
 - The engine does not play a movie's own sound track (the owner heard a silent intro on
   2026-11-14). Like the stock intros, the sound comes from the game's sound banks:
-  `Hedgefire/Data/sound/intromovies/alyngame.bsc` is the stock `relic.bsc` definition (kept in
-  `reference/engine/sound/intromovies/`, from `Engine\Archives\Engine.sga`) with its one
-  length-prefixed name changed to `IntroMovies\alyngame`; it plays
+  `Hedgefire/Data/sound/intromovies/alyngame.bsc` is the stock `relic.bsc` definition (from
+  `Engine\Archives\Engine.sga`; `build-intro.py` extracts it into the git-ignored `reference/`
+  when missing) with its one length-prefixed name changed to `IntroMovies\alyngame`; it plays
   `Hedgefire/Data/sound/wav/intromovies/alyngame.smf`, which is an `fssm` header (version 1, value
   2) followed by an MP3 stream, as the stock files are. The owner heard it in game on 2026-11-14.
 - The intro plays only without `-nomovies`. `Start-Mod.cmd` and the launcher start the game
