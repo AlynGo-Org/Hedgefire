@@ -82,6 +82,8 @@ directory. Corsix includes its own license and resources beside its executable.
 | `reports/` | Provenance, deployment, verification, and active branding reports |
 | `tests/runtime/` | In-game test harness: launcher, bootstrap, SCAR harness and cases (`docs/runtime-testing.md`) |
 | `reports/runtime/` | Artifacts of each in-game test run (not tracked) |
+| `launcher/` | The Hedgefire launcher (C#, Avalonia, Velopack): `src/` app and UI-free core, `tests/`, and `artifacts/ui/` state renders (not tracked); design in `docs/hedgefire-design.md` section 10 |
+| `design/hedgefire/` | Art masters (`design/hedgefire/README.md`) |
 | `tools/`, `downloads/` | Portable tools and downloaded packages |
 
 Only modified files belong in the mod source. Keep extracted originals in

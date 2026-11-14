@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every user-facing string of the launcher window (English). Generated class: Hedgefire.Launcher.Resources.Strings. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Hedgefire</value></data>
+  <data name="Minimize" xml:space="preserve"><value>Minimize</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Play" xml:space="preserve"><value>PLAY</value></data>
+  <data name="ChooseFolder" xml:space="preserve"><value>CHOOSE FOLDER</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>TRY AGAIN</value></data>
+  <data name="Update" xml:space="preserve"><value>Update</value></data>
+  <data name="Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="OpenLogs" xml:space="preserve"><value>Open log folder</value></data>
+  <data name="WhatsNewFormat" xml:space="preserve"><value>What's new in {0}</value></data>
+  <data name="VersionFormat" xml:space="preserve"><value>v{0}</value></data>
+  <data name="DevelopmentBuild" xml:space="preserve"><value>Development build</value></data>
+  <data name="Separator" xml:space="preserve"><value> · </value></data>
+  <data name="PercentFormat" xml:space="preserve"><value>{0} {1:0}%</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Checking for updates…</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>Up to date</value></data>
+  <data name="UpdateAvailableFormat" xml:space="preserve"><value>Update {0} available</value></data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve"><value>Downloading {0}…</value></data>
+  <data name="UpdateInstallingFormat" xml:space="preserve"><value>Installing {0}…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Update check failed</value></data>
+  <data name="GameLocating" xml:space="preserve"><value>Looking for Company of Heroes: Tales of Valor…</value></data>
+  <data name="GameReady" xml:space="preserve"><value>Ready to play</value></data>
+  <data name="GameUpdating" xml:space="preserve"><value>Updating Hedgefire…</value></data>
+  <data name="GameNotFound" xml:space="preserve"><value>Company of Heroes: Tales of Valor 2.602 was not found. Choose the game folder.</value></data>
+  <data name="GameWrongVersionFormat" xml:space="preserve"><value>This game is version {0}; Hedgefire needs {1}. Choose another game folder.</value></data>
+  <data name="GameDevMatchesFormat" xml:space="preserve"><value>Developer install · matches {0}</value></data>
+  <data name="GameDevDiffersFormat" xml:space="preserve"><value>Developer install · differs: {0} files</value></data>
+  <data name="GameSyncing" xml:space="preserve"><value>Installing Hedgefire files…</value></data>
+  <data name="GameRunning" xml:space="preserve"><value>Company of Heroes is running</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>SETTINGS</value></data>
+  <data name="GameFolderHeading" xml:space="preserve"><value>Game folder</value></data>
+  <data name="GameFolderNotSet" xml:space="preserve"><value>Not chosen yet</value></data>
+  <data name="Change" xml:space="preserve"><value>Change…</value></data>
+  <data name="Open" xml:space="preserve"><value>Open</value></data>
+  <data name="UpdatesHeading" xml:space="preserve"><value>Updates</value></data>
+  <data name="CheckForUpdates" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>About</value></data>
+  <data name="AboutProductFormat" xml:space="preserve"><value>Hedgefire {0}</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>by AlynGame</value></data>
+  <data name="Copyright" xml:space="preserve"><value>© 2026 AlynGo Ltd. · alyngo.com</value></data>
+  <data name="ChooseFolderTitle" xml:space="preserve"><value>Choose the Company of Heroes: Tales of Valor folder</value></data>
+</root>

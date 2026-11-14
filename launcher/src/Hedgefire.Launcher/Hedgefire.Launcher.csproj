@@ -5,6 +5,8 @@
     <AssemblyName>Hedgefire</AssemblyName>
     <RootNamespace>Hedgefire.Launcher</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\..\design\hedgefire\icon\hedgefire.ico</ApplicationIcon>
+    <NeutralLanguage>en</NeutralLanguage>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
   </PropertyGroup>
@@ -23,5 +25,21 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Hedgefire.Launcher.UiTests" />
+  </ItemGroup>
+  <!-- Window art exported by scripts/export-launcher-assets.py; the icon is the design master itself. -->
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\*.jpg;Assets\*.png;Assets\Fonts\*.ttf" />
+    <AvaloniaResource Include="..\..\..\design\hedgefire\icon\hedgefire.ico" Link="Assets\hedgefire.ico" />
+    <None Update="Assets\Fonts\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Strings.resx compiles to the public class Hedgefire.Launcher.Resources.Strings (used by XAML x:Static). -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Hedgefire.Launcher.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
   </ItemGroup>
 </Project>

@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Hedgefire.Launcher.ViewModels"
+             xmlns:res="using:Hedgefire.Launcher.Resources"
+             x:Class="Hedgefire.Launcher.Views.SettingsView"
+             x:DataType="vm:MainViewModel">
+  <Grid Background="{StaticResource OverlayBrush}">
+    <Border Classes="card" Width="540" Padding="30,20,30,26" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel Spacing="18">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Classes="title" VerticalAlignment="Center" Text="{x:Static res:Strings.SettingsTitle}" />
+          <Button x:Name="CloseSettingsButton" Grid.Column="1" Classes="icon" Width="40" Height="40"
+                  Command="{Binding CloseSettingsCommand}" ToolTip.Tip="{x:Static res:Strings.Close}">
+            <Path Data="{StaticResource CrossGeometry}" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.4" Width="10" Height="10" />
+          </Button>
+        </Grid>
+
+        <StackPanel Spacing="6">
+          <TextBlock Classes="label" Text="{x:Static res:Strings.GameFolderHeading}" />
+          <TextBlock x:Name="GameFolderText" Classes="value" Text="{Binding GameFolderText}"
+                     TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding GameFolderText}" />
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
+            <Button Classes="outline" Command="{Binding ChangeGameFolderCommand}" Content="{x:Static res:Strings.Change}" />
+            <Button Classes="outline" Command="{Binding OpenGameFolderCommand}" Content="{x:Static res:Strings.Open}" />
+          </StackPanel>
+        </StackPanel>
+
+        <Border Classes="rule" />
+
+        <StackPanel Spacing="6">
+          <TextBlock Classes="label" Text="{x:Static res:Strings.UpdatesHeading}" />
+          <TextBlock Classes="value" Text="{Binding UpdateText}" />
+          <Button Classes="outline" HorizontalAlignment="Left" Margin="0,4,0,0"
+                  Command="{Binding CheckUpdatesCommand}" Content="{x:Static res:Strings.CheckForUpdates}" />
+        </StackPanel>
+
+        <Border Classes="rule" />
+
+        <StackPanel Spacing="4">
+          <TextBlock Classes="label" Text="{x:Static res:Strings.AboutHeading}" />
+          <TextBlock x:Name="AboutVersionText" Classes="value" Text="{Binding AboutVersionText}" />
+          <TextBlock Classes="secondary" Text="{x:Static res:Strings.AboutDeveloper}" />
+          <TextBlock x:Name="CopyrightText" Classes="secondary" Text="{x:Static res:Strings.Copyright}" />
+          <Button Classes="link" HorizontalAlignment="Left" Margin="-4,6,0,0"
+                  Command="{Binding OpenLogsCommand}" Content="{x:Static res:Strings.OpenLogs}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

@@ -31,6 +31,11 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 - The AlynGo mark is rendered from its SVG with resvg (`tools/resvg/`, provenance in
   `reports/resvg-provenance.json`), never redrawn by an image model:
   `tools\resvg\resvg.exe -w 2048 -h 2048 design\hedgefire\alyngame\alyngo-mark-1.svg OUT.png`.
+- The launcher window's art is exported with
+  `tools\art-venv\Scripts\python.exe scripts\export-launcher-assets.py` into
+  `launcher/src/Hedgefire.Launcher/Assets/`: the background cover-cropped to 2200×1240 (twice the
+  1100×620 window) as JPEG, the wordmark trimmed to 880 px as PNG, both without metadata. The
+  launcher uses `icon/hedgefire.ico` from here directly.
 - The app icon is built with
   `tools\art-venv\Scripts\python.exe scripts\export-app-icon.py MASTER.png design\hedgefire\icon\hedgefire.ico [--small SMALL.png]`
   (16 to 256 px; sizes of 32 px and below may come from a simpler master).

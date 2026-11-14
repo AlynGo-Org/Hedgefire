@@ -396,15 +396,15 @@ the repository.
   `Play`, `Update`, `CheckUpdates`, `OpenSettings`, `CloseSettings`, `ChangeGameFolder`,
   `OpenGameFolder`, `OpenLogs`.
 
-- [ ] **Step 1: Failing tests** (Avalonia headless with Skia, one render per state to
+- [x] **Step 1: Failing tests** (Avalonia headless with Skia, one render per state to
   `launcher/artifacts/ui/<state>.png`): `Ready_ShowsEnabledPlayAndNoUpdateButton`,
   `UpdateAvailable_ShowsUpdateButtonAndKeepsPlayEnabled`, `Downloading_ShowsProgress`,
   `NotFound_ShowsChooseFolderAction`, `WrongVersion_ShowsFoundAndRequiredVersions`,
   `DeveloperInstall_ShowsMatchState`, `Error_ShowsMessageAndOpenLogs`,
   `Settings_ShowsFolderVersionAndCopyright`, `Enter_TriggersPlayWhenReady`.
-- [ ] **Step 2:** Run; fail. **Step 3:** Implement the window (custom title bar, artwork, scrim,
+- [x] **Step 2:** Run; fail. **Step 3:** Implement the window (custom title bar, artwork, scrim,
   What's new card, bottom bar, settings overlay). **Step 4:** Pass.
-- [ ] **Step 5:** Open every PNG; review as QA, engineer and designer (contrast, spacing,
+- [x] **Step 5:** Open every PNG; review as QA, engineer and designer (contrast, spacing,
   clipping, focus ring, empty notes); fix and re-render. Commit.
 
 ### Task 14: Startup, Play and Update flows
@@ -570,3 +570,23 @@ the repository.
   headless sync) and a broken config is reported in the result file. A headless sync refuses an
   unowned, non-empty mod folder with `needs_action`; the takeover question belongs to the window
   (Task 14).
+- Task 13: `UpdateStatus`, `GameStatus`, an immutable `LauncherState` and `ILauncherActions` live
+  in Core (`Flow/`), not in the app's `ViewModels/States.cs`, because Task 14's flow is UI-free and
+  tested in Core.Tests. The flow publishes whole `LauncherState` snapshots and holds no text; the
+  view model derives every string from `Strings.resx`, so the plan's view-model properties are
+  read-only projections of `State`. Folder picking stays in the window (`IFolderPicker`), and the
+  flow receives the chosen path.
+- Task 13: one primary button runs Play, or "Choose folder" when the game is missing or the wrong
+  version, or "Try again" after an error; Enter presses it and does nothing while the settings
+  panel is open, and Escape closes the panel. Play is disabled while an update downloads or
+  installs, and the status then reads "Updating Hedgefire…". A build that is not installed shows
+  "Development build" and no update state. The What's new card is 380 px wide so the artwork's
+  pointing hand stays visible.
+- Task 13: the window art comes from `scripts/export-launcher-assets.py` (with its test); the icon
+  is linked from `design/hedgefire/icon/`. Display text uses Bebas Neue 2.000 (OFL, bundled, source
+  and hashes in `Assets/Fonts/README.md`) and body text Inter from `Avalonia.Fonts.Inter`; both
+  licences are copied to `licenses\` in the output. `Strings.resx` compiles through MSBuild's
+  strongly typed resource generation, with no `Designer.cs` checked in. Avalonia 12 names are
+  used: `WindowDecorations` and `Bitmap.Save` with encoder options. Beyond the nine planned tests,
+  the UI suite covers empty notes, the running game, the development build, Enter with settings
+  open and the Tab focus ring, and renders the eight remaining states for review (22 tests).
