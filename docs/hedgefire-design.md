@@ -205,6 +205,10 @@ covers both.
   plays and the stock intros do not, and the start-up check must stay crash-free.
 - Fallback if the engine refuses the override or the codec: launch with `-nomovies` (no stock
   intros) and keep the intro as a standalone video file; the owner is told.
+- As built (2026-11-14): the override works and the probe shows the intro with no stock logo.
+  The title scene is in golden-hour daylight, following the owner's CP2 direction, and the parts
+  meet in a hard cut on the impact. The encoding the engine's player accepts, the probe runs and
+  the open sound check are in `docs/intro.md`.
 
 ## 9. Release content
 

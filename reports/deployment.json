@@ -1,9 +1,9 @@
 {
-  "deployed_at_utc": "20261114T114939922316Z",
+  "deployed_at_utc": "20261114T134103591179Z",
   "files": [
     {
       "path": "Hedgefire.module",
-      "sha256": "3eaa4ce33e9ce501e693c904ec1823911bbfaa01e69724266f950e452831e440"
+      "sha256": "e2421af71d9b307dc9785be4a059ef4faa373949add0e3228ab2effa2a1386ee"
     },
     {
       "path": "HedgefireDLC1.module",
@@ -88,6 +88,34 @@
     {
       "path": "Hedgefire/Data/camera.lua",
       "sha256": "a063929203ceba72c324764729c9de6a428bb934ee482813047d9e78c0a9f9a2"
+    },
+    {
+      "path": "Hedgefire/Movies/alyngame_intro.avi",
+      "sha256": "7ea6b020d60687d66c03989155f57a45ce9ed3ff822e8d8b06c841d4cfee5310"
+    },
+    {
+      "path": "Hedgefire/Movies/blank.avi",
+      "sha256": "e9a81f34d975d175d13a9a249ac07dc8d04421d48b19cd17549a8e3005ad335b"
+    },
+    {
+      "path": "Hedgefire/Movies/DivxIntro.lua",
+      "sha256": "20b9fb1981a0050513b65c8bbe5a968325598f9a5706f5e1643ed809f3c32333"
+    },
+    {
+      "path": "Hedgefire/Movies/NvidiaIntro.lua",
+      "sha256": "20b9fb1981a0050513b65c8bbe5a968325598f9a5706f5e1643ed809f3c32333"
+    },
+    {
+      "path": "Hedgefire/Movies/OptionalIntro.lua",
+      "sha256": "3898140db85c1d3a59663d7e8061afe9fedf80f09433116de78ed64a9458b48b"
+    },
+    {
+      "path": "Hedgefire/Movies/RelicIntro.lua",
+      "sha256": "20b9fb1981a0050513b65c8bbe5a968325598f9a5706f5e1643ed809f3c32333"
+    },
+    {
+      "path": "Hedgefire/Movies/ThqIntro.lua",
+      "sha256": "20b9fb1981a0050513b65c8bbe5a968325598f9a5706f5e1643ed809f3c32333"
     },
     {
       "path": "Hedgefire/Locale/English/Hedgefire.ucs",

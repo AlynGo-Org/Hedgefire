@@ -9,7 +9,8 @@ The base is the original game, not Blitzkrieg or Improved / Back to Basics.
 All project documentation and new in-game text must be English.
 
 The mod carries the Hedgefire identity: randomized daylight loading and main-menu art and the
-Hedgefire title in the menus (`docs/branding-runtime-fix.md`).
+Hedgefire title in the menus (`docs/branding-runtime-fix.md`), and an AlynGame and Hedgefire
+start-up intro in place of the stock logos (`docs/intro.md`).
 US and Wehrmacht snipers now use 1 population instead of 4, including their
 campaign variants. See `docs/sniper-population.md` for scope and verification.
 A separate six-person US elite mortar section is available from the Weapons
@@ -57,6 +58,9 @@ it: `docs/runtime-testing.md`.
 - **resvg 0.49.0** (`tools/resvg/`), the reference SVG renderer, used to render the AlynGo
   mark; the release ZIP was checked against its GitHub asset digest
   (`reports/resvg-provenance.json`). Art import rules: `design/hedgefire/README.md`.
+- **ffmpeg 9.0.2** (`tools/ffmpeg/`, the gyan.dev essentials build checked against its published
+  SHA-256, `reports/ffmpeg-provenance.json`), used to import clips and build the start-up intro
+  (`docs/intro.md`).
 - **Python 3.14.3**, **Node.js**, and **Git** were already available on this PC.
 - The game's **WorldBuilder.exe** and **Archive.exe** are already installed.
   WorldBuilder runs after a one-time setup and saves maps into the mod; Archive.exe

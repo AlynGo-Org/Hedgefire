@@ -28,9 +28,12 @@ archive.01 = WW2\Archives\AttribArchive
 folder = CoH\DataPreview
 
 [movies:common]
-folder = WW2\Movies
+folder = Hedgefire\Movies
 
 [movies:common:01]
+folder = WW2\Movies
+
+[movies:common:02]
 folder = Engine\Movies
 
 [data:common:01]

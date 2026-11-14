@@ -5,13 +5,13 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 
 | Folder | Contents |
 | --- | --- |
-| `alyngame/` | The AlynGo mark (`alyngo-mark-1.svg`, from alyngo.com) and its renders; the composed AlynGame mark frame |
+| `alyngame/` | The AlynGo mark (`alyngo-mark-1.svg`, from alyngo.com) and its renders; the AlynGame lockup (`alyngame-mark.png`) and its frame |
 | `drafts/` | Draft candidates shown to the owner before finals |
 | `loading/`, `menu/` | Loading-screen and main-menu masters, variants a, b and c |
 | `launcher/` | The launcher's full-window background |
 | `wordmark/`, `emblem/` | The Hedgefire wordmark and emblem (transparent PNG) |
 | `icon/` | The app icon (`hedgefire.ico`) and its masters |
-| `intro/` | Intro frames and the produced clip |
+| `intro/` | The intro's two scenes from the house video server (`mark-scene.mp4`, `title-scene-motion.mp4`), the title scene's still, and `intro.json`; the build is described in `docs/intro.md` |
 
 ## Layout
 
@@ -28,6 +28,11 @@ is a source; game textures, the launcher's assets and the app icon are exported 
   `python scripts/import-art.py SOURCE.png DESTINATION.png`: the server writes the calling
   machine's name into a PNG text chunk and its JSON sidecar, and the import drops both while
   keeping the pixels byte for byte. The sidecar keeps prompt, model, seed, size and options.
+  Clips from the house video server come in the same way (`SOURCE.mp4 DESTINATION.mp4`): remuxed
+  without metadata, with a sidecar of prompts, model, seed and settings.
+- Neither model draws a brand: the AlynGame lockup is composed from the AlynGo mark and Satoshi
+  Black by `scripts/build-intro.py mark` (the font's licence does not allow keeping it here; the
+  lockup PNG is the master), and the intro overlays both marks from their PNGs.
 - The AlynGo mark is rendered from its SVG with resvg (`tools/resvg/`, provenance in
   `reports/resvg-provenance.json`), never redrawn by an image model:
   `tools\resvg\resvg.exe -w 2048 -h 2048 design\hedgefire\alyngame\alyngo-mark-1.svg OUT.png`.

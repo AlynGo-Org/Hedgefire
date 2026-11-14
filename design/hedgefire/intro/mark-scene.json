@@ -1,0 +1,24 @@
+{
+  "prompts": [
+    "Glowing orange embers drift slowly upward through thin curls of grey smoke against a deep, near-black background, filmed as a close-up from a front-facing angle while the camera remains static. Initially only a few tiny sparks rise from the lower edge of the frame, flickering amber and gold, their light catching the fine, translucent tendrils of smoke that curl and unfold in slow motion. A moment later more embers lift from the bottom left and bottom right corners, tumbling gently and fading as they climb, while a soft, warm glow breathes along the lower edge of the frame as if from an unseen fire below. The centre of the frame stays dark and calm, with only faint wisps of smoke passing slowly through it, lit at their edges with a cool blue-grey sheen. Simultaneously a low, deep cinematic drone hums steadily, the delicate crackle and pop of burning wood sounds close to the camera, and a soft rising whoosh of air swells over the last two seconds. Rich, film-grade colour, crisp fine detail in the sparks, shallow depth of field and gentle film grain give the shot a quiet, premium title-sequence feel."
+  ],
+  "model": "ltx-2.5",
+  "mode": "text",
+  "seed": 1114,
+  "quality": "high",
+  "aspect_ratio": "16:9",
+  "fps": 30.0,
+  "segments": 1,
+  "segment_frames": [
+    153
+  ],
+  "prompt_mode": "native",
+  "negative_prompt": null,
+  "audio_requested": true,
+  "audio_gain_db": 6.9,
+  "width": 1920,
+  "height": 1088,
+  "frames": 153,
+  "duration_s": 5.1,
+  "created": "2026-11-14"
+}

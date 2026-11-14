@@ -203,6 +203,8 @@ def check() -> None:
         problems.append("Data override folder is missing.")
     if main["locale:english"].get("folder.01") != f"{NAME}\\Locale\\English":
         problems.append("English localization override folder is missing.")
+    if (SOURCE / NAME / "Movies").is_dir() and main["movies:common"].get("folder") != f"{NAME}\\Movies":
+        problems.append("The intro movie folder must be the first movie folder.")
     for folder in FOLDERS:
         if not (GAME / NAME / folder).is_dir():
             problems.append(f"Missing deployed folder: {folder}")

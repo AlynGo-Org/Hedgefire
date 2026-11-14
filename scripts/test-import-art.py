@@ -80,6 +80,42 @@ class ImportArtTests(unittest.TestCase):
         self.assertEqual(import_art.import_image(source, destination), {})
         self.assertFalse(destination.with_suffix('.json').exists())
 
+    def test_video_sidecar_keeps_only_what_reproduces_the_clip(self):
+        record = import_art.sanitize_video_sidecar(VIDEO_SIDECAR)
+
+        self.assertEqual(record['prompts'], ['Embers rise through smoke.'])
+        self.assertEqual(record['created'], '2026-11-14')
+        self.assertEqual((record['model'], record['seed'], record['fps'], record['audio_gain_db']), ('ltx-2.5', 1114, 30.0, 6.9))
+        for dropped in ('caller', 'file', 'references', 'bytes', 'title'):
+            self.assertNotIn(dropped, record)
+        self.assertNotIn('made-up-laptop', json.dumps(record))
+
+    @unittest.skipUnless(import_art.FFMPEG.is_file(), 'needs tools/ffmpeg (reports/ffmpeg-provenance.json)')
+    def test_import_video_remuxes_without_metadata(self):
+        import subprocess
+        source = self.root / 'clip.mp4'
+        subprocess.run([str(import_art.FFMPEG), '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=320x180:rate=30:duration=1',
+                        '-metadata', 'comment=made on made-up-laptop', '-c:v', 'libx264', str(source)], check=True)
+        source.with_suffix('.json').write_text(json.dumps(VIDEO_SIDECAR), encoding='utf-8')
+        destination = self.root / 'out' / 'scene.mp4'
+
+        record = import_art.import_video(source, destination)
+
+        self.assertNotIn(b'made-up-laptop', destination.read_bytes())
+        self.assertNotIn(b'made-up-laptop', destination.with_suffix('.json').read_bytes())
+        self.assertEqual(record['seed'], 1114)
+
+
+VIDEO_SIDECAR = {
+    'model': 'ltx-2.5', 'model_name': 'LTX-2.5', 'mode': 'text', 'seed': 1114, 'quality': 'high', 'aspect_ratio': '16:9',
+    'fps': 30.0, 'segments': 1, 'segment_frames': [153], 'prompt_mode': 'native', 'request': 'Embers rise.',
+    'shots': None, 'native_prompts': ['Embers rise through smoke.'], 'negative_prompt': None, 'audio_requested': True,
+    'audio_gain_db': 6.9, 'references': {'images': ['C:/Users/someone/still.png'], 'videos': [], 'audios': []},
+    'title': 'scene', 'seconds': 129.6, 'created': '2026-11-14T15:13:43', 'caller': 'cli@made-up-laptop',
+    'file': 'E:/server/outputs/clip.mp4', 'width': 1920, 'height': 1088, 'frames': 153, 'duration_s': 5.1,
+    'audio': True, 'bytes': 5613691,
+}
+
 
 if __name__ == '__main__':
     unittest.main()

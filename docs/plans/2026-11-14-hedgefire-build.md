@@ -439,17 +439,17 @@ the repository.
   shift down), `scripts/launch-mod.py` (no `-nomovies`), `scripts/run-runtime-test.py`
   (`--startup-screens`)
 
-- [ ] **Step 1:** Install portable ffmpeg in `tools/ffmpeg/` from an official build with its
+- [x] **Step 1:** Install portable ffmpeg in `tools/ffmpeg/` from an official build with its
   published checksum; `ffprobe` the stock `relic_intro.divx` and record its video and audio
   parameters.
-- [ ] **Step 2:** Invoke the `ai-video-engine` skill; produce about 10 s from the AlynGame mark
+- [x] **Step 2:** Invoke the `ai-video-engine` skill; produce about 10 s from the AlynGame mark
   frame and the Hedgefire title frame (smoke, embers, gradient glint, title, sound sting); check
   every second of it.
-- [ ] **Step 3:** Tests `test_encodes_dxgm_fourcc_at_1280x720`, `test_strips_metadata`,
+- [x] **Step 3:** Tests `test_encodes_dxgm_fourcc_at_1280x720`, `test_strips_metadata`,
   `test_writes_five_lua_overrides`; fail; implement `build-intro.py`; pass.
-- [ ] **Step 4:** Build, deploy, and run the start-up probe without `-nomovies`, capturing at
+- [x] **Step 4:** Build, deploy, and run the start-up probe without `-nomovies`, capturing at
   1, 3, 6 and 9 s; the AlynGame intro shows, no stock intro shows; then the 20-start check.
-- [ ] **Step 5:** If the engine refuses the override or the codec, rule the fallback of design
+- [x] **Step 5:** If the engine refuses the override or the codec, rule the fallback of design
   section 8 (`SkipMovies = true`, intro kept as a file) and record it.
 - [ ] **Step 6:** Commit; **CP3:** show the intro and the launcher renders (contact sheet in
   `launcher/artifacts/ui/`).
@@ -610,3 +610,23 @@ the repository.
   A game that exits makes Play available again (checked every 3 s). After an update restarts the
   launcher, the new payload syncs on the next Play. A locked or unreadable settings file means
   defaults, not a crash.
+- Task 15: ffmpeg is the gyan.dev 9.0.2 essentials build (published 2026-09-19), checked against
+  its published SHA-256. The scenes are made with LTX-2.5 at 30 fps rather than the default
+  MiniMax H3, because the stock intros run at 29.97 fps and H3 makes only 24. Neither model draws
+  a brand: the server animates the two scenes, and `build-intro.py` overlays the AlynGame lockup
+  and the wordmark from their PNGs. The title scene is a golden-hour hedgerow rather than dusk,
+  following the owner's CP2 rejection of dark art.
+- Task 15: the parts meet in a hard cut, because a dip to black broke up in the engine's player.
+  The title lands at the cut, since the impact in the generated sound is at the scene's start.
+  The encoding is the one in-game probes found clean (`docs/intro.md`): 4 Mbit/s two-pass, a
+  keyframe every half second and at the cut, no B-frames and no scene-change keyframes; the plan's
+  test list gained `test_keeps_the_stock_intros_bitrate_and_keyframes`,
+  `test_blank_is_one_silent_frame`, `test_loudest_moment_finds_the_boom` and
+  `test_compose_puts_the_mark_then_the_title`. The probe captured every 0.5 s from 22 to 36 s
+  rather than at 1, 3, 6 and 9 s, because the window cannot be captured before 22 to 42 s.
+  `launch-mod.py` already started without `-nomovies`, and the harness option is the existing
+  `--frontend-screens ... --movies`, not a new `--startup-screens`.
+- Task 15: video clips come in through `import-art.py`, which remuxes them without metadata and
+  drops `caller`, `file` and `references` from their sidecars. The Satoshi font is not kept,
+  because its licence forbids redistribution; the composed lockup PNG is the master. Whether the
+  engine plays the clip's embedded sound is not checked by the probe; the owner listens at CP3.

@@ -1,0 +1,9 @@
+{
+  "mark_scene": "mark-scene.mp4",
+  "title_scene": "title-scene-motion.mp4",
+  "mark": "../alyngame/alyngame-mark.png",
+  "wordmark": "../wordmark/wordmark.png",
+  "mark_seconds": 4.6,
+  "title_seconds": 5.8,
+  "title_at": null
+}
