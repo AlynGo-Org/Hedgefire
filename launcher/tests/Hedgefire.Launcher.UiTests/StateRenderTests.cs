@@ -2,9 +2,12 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Hedgefire.Launcher.Core.Flow;
 using Hedgefire.Launcher.Core.Game;
+using Hedgefire.Launcher.Views;
 
 namespace Hedgefire.Launcher.UiTests;
 
@@ -148,6 +151,34 @@ public sealed class StateRenderTests
     }
 
     [AvaloniaFact]
+    public void DeveloperInstall_WithoutPayload_SaysDeveloperInstall()
+    {
+        var screen = Screen.Render("developer-install-no-payload", Ready with { Game = GameStatus.DeveloperInstall });
+
+        Assert.Equal("Developer install", screen.Text("StatusText"));
+    }
+
+    [AvaloniaFact]
+    public async Task ConfirmDialog_AsksAndAnswers()
+    {
+        var owner = Screen.Render("confirm-owner", Ready).Window;
+        var question = new ConfirmQuestion(
+            "REPLACE THE MOD FOLDER?",
+            @"D:\Games\Company of Heroes\Hedgefire already exists, but this launcher did not install it; it may be a copy made by hand. Hedgefire will replace its files with this release and remove the files the release does not have.",
+            "Replace files");
+        var dialog = new ConfirmDialog(question);
+        var answer = dialog.ShowDialog<bool>(owner);
+        Dispatcher.UIThread.RunJobs();
+        dialog.CaptureRenderedFrame()!.Save(Path.Combine(Path.GetDirectoryName(Screen.Render("confirm-base", Ready).Png)!, "confirm-takeover.png"), PngBitmapEncoderOptions.Default);
+
+        Assert.Equal("Replace files", dialog.FindControl<Button>("ConfirmButton")!.Content as string);
+        dialog.FindControl<Button>("ConfirmButton")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.True(await answer);
+    }
+
+    [AvaloniaFact]
     public void Error_ShowsMessageAndOpenLogs()
     {
         const string message = @"Could not write Hedgefire\Data\x.rgd: the file is in use.";
@@ -215,7 +246,7 @@ public sealed class StateRenderTests
 
         Assert.True(primary.IsFocused);
         Assert.Contains(":focus-visible", primary.Classes);
-        screen.Window.CaptureRenderedFrame()!.Save(screen.Png.Replace("ready-tab", "focus-play", StringComparison.Ordinal), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+        screen.Window.CaptureRenderedFrame()!.Save(screen.Png.Replace("ready-tab", "focus-play", StringComparison.Ordinal), PngBitmapEncoderOptions.Default);
     }
 
     [AvaloniaFact]

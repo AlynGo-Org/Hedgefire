@@ -33,7 +33,7 @@ public sealed class HeadlessRunner(string payloadRoot, string hashCacheFile, Fun
         {
             code = args.Command switch
             {
-                HeadlessCommand.Sync => Sync(args.GameRoot, report),
+                HeadlessCommand.Sync => Sync(args.GameRoot, args.TakeOver, report),
                 HeadlessCommand.Check => await CheckAsync(createUpdates(), report, cancellationToken).ConfigureAwait(false),
                 HeadlessCommand.Update => await UpdateAsync(createUpdates(), args.ResultFile, report, cancellationToken).ConfigureAwait(false),
                 _ => throw new ArgumentOutOfRangeException(nameof(args)),
@@ -51,7 +51,7 @@ public sealed class HeadlessRunner(string payloadRoot, string hashCacheFile, Fun
         return new HeadlessOutcome(code, (string)report["status"]!, report.GetValueOrDefault("message") as string);
     }
 
-    private int Sync(string gameRoot, Dictionary<string, object?> report)
+    private int Sync(string gameRoot, bool takeOver, Dictionary<string, object?> report)
     {
         var validation = GameValidator.Validate(gameRoot);
         if (validation.Status != GameValidationStatus.Valid)
@@ -66,7 +66,7 @@ public sealed class HeadlessRunner(string payloadRoot, string hashCacheFile, Fun
 
         var manifest = ManifestReader.Read(Path.Combine(payloadRoot, ManifestFile));
         var modRoot = Path.Combine(gameRoot, manifest.ModFolder);
-        if (Directory.Exists(modRoot) && !OwnershipMarker.IsOwned(modRoot) && Directory.EnumerateFileSystemEntries(modRoot).Any())
+        if (!takeOver && Directory.Exists(modRoot) && !OwnershipMarker.IsOwned(modRoot) && Directory.EnumerateFileSystemEntries(modRoot).Any())
         {
             return NeedsAction(report, "The mod folder exists but the launcher did not install it.");
         }

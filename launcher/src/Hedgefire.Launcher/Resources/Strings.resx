@@ -55,4 +55,12 @@
   <data name="AboutDeveloper" xml:space="preserve"><value>by AlynGame</value></data>
   <data name="Copyright" xml:space="preserve"><value>© 2026 AlynGo Ltd. · alyngo.com</value></data>
   <data name="ChooseFolderTitle" xml:space="preserve"><value>Choose the Company of Heroes: Tales of Valor folder</value></data>
+  <data name="GameDevInstall" xml:space="preserve"><value>Developer install</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TakeoverTitle" xml:space="preserve"><value>REPLACE THE MOD FOLDER?</value></data>
+  <data name="TakeoverMessageFormat" xml:space="preserve"><value>{0} already exists, but this launcher did not install it; it may be a copy made by hand. Hedgefire will replace its files with this release and remove the files the release does not have.</value></data>
+  <data name="TakeoverConfirm" xml:space="preserve"><value>Replace files</value></data>
+  <data name="ElevateTitle" xml:space="preserve"><value>ADMINISTRATOR RIGHTS NEEDED</value></data>
+  <data name="ElevateMessageFormat" xml:space="preserve"><value>Windows does not let the launcher change files in {0}. Hedgefire can update them once with administrator rights; Windows will ask you to allow it.</value></data>
+  <data name="ElevateConfirm" xml:space="preserve"><value>Continue as administrator</value></data>
 </root>

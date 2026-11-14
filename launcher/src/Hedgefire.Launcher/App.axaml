@@ -150,6 +150,17 @@
       <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}" />
     </Style>
 
+    <Style Selector="Button.outline.confirm">
+      <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.outline.confirm:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource AccentHoverBrush}" />
+    </Style>
+    <Style Selector="Button.outline.confirm:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource AccentPressedBrush}" />
+    </Style>
+
     <Style Selector="Button.link">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Foreground" Value="{StaticResource AccentTextBrush}" />

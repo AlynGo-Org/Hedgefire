@@ -5,6 +5,7 @@
     <RootNamespace>Hedgefire.Launcher.Core</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Serilog" />
     <PackageReference Include="Velopack" />
   </ItemGroup>
   <ItemGroup>

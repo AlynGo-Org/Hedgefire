@@ -43,6 +43,16 @@ public sealed class HeadlessTests : IDisposable
     }
 
     [Fact]
+    public void HeadlessArgs_TakeOverFlag_IsParsed()
+    {
+        var parsed = HeadlessArgs.Parse(["--headless", "sync", "--game-root", @"D:\g", "--result", @"D:\r.json", "--take-over"]);
+
+        Assert.NotNull(parsed);
+        Assert.True(parsed.TakeOver);
+        Assert.False(HeadlessArgs.Parse(["--headless", "sync", "--game-root", @"D:\g", "--result", @"D:\r.json"])!.TakeOver);
+    }
+
+    [Fact]
     public async Task Headless_Sync_InstallsPayloadIntoTheGameFolder()
     {
         using var fixture = new PayloadFixture();
@@ -76,6 +86,28 @@ public sealed class HeadlessTests : IDisposable
 
         Assert.Equal(2, outcome.ExitCode);
         Assert.False(Directory.Exists(Path.Combine(game, "Hedgefire")));
+    }
+
+    [Fact]
+    public async Task Headless_Sync_ReplacesAnUnownedModFolderOnlyWithTakeOver()
+    {
+        using var fixture = new PayloadFixture();
+        fixture.Add("Hedgefire/Data/a.rgd", "a");
+        fixture.WriteManifest();
+        var game = FakeGame.Create(_temp.Path);
+        var handCopied = Path.Combine(game, "Hedgefire", "Data", "hand-copied.rgd");
+        Directory.CreateDirectory(Path.GetDirectoryName(handCopied)!);
+        File.WriteAllText(handCopied, "copied by hand");
+        var runner = new HeadlessRunner(fixture.PayloadRoot, Path.Combine(_temp.Path, "cache.json"), NoUpdatesExpected);
+        var result = Path.Combine(_temp.Path, "result.json");
+
+        var refused = await runner.RunAsync(new HeadlessArgs(HeadlessCommand.Sync, game, result), TestContext.Current.CancellationToken);
+        var taken = await runner.RunAsync(new HeadlessArgs(HeadlessCommand.Sync, game, result, TakeOver: true), TestContext.Current.CancellationToken);
+
+        Assert.Equal(2, refused.ExitCode);
+        Assert.Equal(0, taken.ExitCode);
+        Assert.False(File.Exists(handCopied));
+        Assert.True(OwnershipMarker.IsOwned(Path.Combine(game, "Hedgefire")));
     }
 
     [Fact]

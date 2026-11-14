@@ -1,21 +1,91 @@
+using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Threading;
+using Hedgefire.Launcher.Core;
+using Hedgefire.Launcher.Core.Flow;
+using Hedgefire.Launcher.Core.Game;
+using Hedgefire.Launcher.Core.Settings;
+using Hedgefire.Launcher.Core.Updates;
+using Hedgefire.Launcher.ViewModels;
 using Hedgefire.Launcher.Views;
+using Serilog;
 
 namespace Hedgefire.Launcher;
 
 public partial class App : Application
 {
+    private static readonly TimeSpan GameCheckInterval = TimeSpan.FromSeconds(3);
+
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
     public override void OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow();
+            var window = new MainWindow();
+            var flow = CreateFlow(window, desktop);
+            var viewModel = new MainViewModel(flow, new AvaloniaFolderPicker(window)) { State = flow.State };
+            flow.StateChanged += (_, state) => Dispatcher.UIThread.Post(() => viewModel.State = state);
+            window.DataContext = viewModel;
+            window.Opened += async (_, _) => await flow.StartAsync().ConfigureAwait(true);
+            DispatcherTimer.Run(() => CheckGameRunning(flow), GameCheckInterval);
+            desktop.MainWindow = window;
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>The launcher's parts as they run on a player's PC (design section 10).</summary>
+    private static LauncherFlow CreateFlow(MainWindow window, IClassicDesktopStyleApplicationLifetime desktop)
+    {
+        var options = new LauncherFlowOptions(
+            LauncherPaths.PayloadDirectory,
+            LauncherPaths.HashCacheFile,
+            Path.Combine(LauncherPaths.AppDirectory, "release-notes.md"),
+            SkipMovies: ReadConfig()?.SkipMovies ?? false);
+        var ports = new LauncherPorts(
+            new SystemProcesses(),
+            new AvaloniaPrompts(window),
+            new ElevatedHeadlessSync(Environment.ProcessPath ?? throw new InvalidOperationException("The launcher's own path is unknown.")),
+            new CatalogArtworkRotator(new Random()),
+            GameLocator.Discover,
+            () => Dispatcher.UIThread.Post(() => desktop.Shutdown()));
+        return new LauncherFlow(
+            options,
+            new SettingsStore(SettingsStore.DefaultDirectory),
+            () => new VelopackUpdateService(LauncherConfig.Load(LauncherPaths.AppDirectory)),
+            ports,
+            Log.Logger);
+    }
+
+    /// <summary>The intro option; a missing or broken config is reported by the flow, which reads the same file for updates.</summary>
+    private static LauncherConfig? ReadConfig()
+    {
+        try
+        {
+            return LauncherConfig.Load(LauncherPaths.AppDirectory);
+        }
+        catch (Exception error) when (error is IOException or InvalidDataException)
+        {
+            return null;
+        }
+    }
+
+    private static bool CheckGameRunning(LauncherFlow flow)
+    {
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                flow.RefreshGameRunning();
+            }
+            catch (Exception error) when (error is InvalidOperationException or Win32Exception or IOException)
+            {
+                Log.Warning(error, "Could not check whether the game is running");
+            }
+        });
+        return true;
     }
 }

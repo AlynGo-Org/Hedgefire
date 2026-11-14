@@ -418,13 +418,13 @@ the repository.
 - Consumes: Tasks 9 to 12. Produces: `LauncherFlow.StartAsync()`, `PlayAsync()`,
   `UpdateAsync()`, `ChangeGameFolder(string)`.
 
-- [ ] **Step 1: Failing tests:** `Start_NoSavedFolder_LocatesOrAsks`,
+- [x] **Step 1: Failing tests:** `Start_NoSavedFolder_LocatesOrAsks`,
   `Start_DevInstall_NeverWritesAndReportsMatch`, `Play_DevInstall_RunsStartModCmd`,
   `Start_Offline_StaysPlayable`,
   `Play_SyncsRotatesStartsThenCloses`, `Play_GameRunning_IsRefused`,
   `Play_WithUpdateOffered_LaunchesInstalled`, `Update_WhileGameRunning_IsRefused`,
   `Play_FolderNotWritable_OffersElevatedRetry`, `Play_UnownedModFolder_AsksBeforeTakeover`.
-- [ ] **Step 2:** Run; fail. **Step 3:** Implement and bind to `MainViewModel`. **Step 4:** Pass.
+- [x] **Step 2:** Run; fail. **Step 3:** Implement and bind to `MainViewModel`. **Step 4:** Pass.
   Commit.
 
 ## Phase 5: intro
@@ -590,3 +590,23 @@ the repository.
   used: `WindowDecorations` and `Bitmap.Save` with encoder options. Beyond the nine planned tests,
   the UI suite covers empty notes, the running game, the development build, Enter with settings
   open and the Tab focus ring, and renders the eight remaining states for review (22 tests).
+- Task 14: `LauncherFlow` lives in Core (`Flow/LauncherFlow.cs`), not in the app's `Services/`:
+  it has no UI dependency and its tests are in Core.Tests. Everything outside its own files goes
+  through `LauncherPorts`: processes, the player's questions, the elevated sync, artwork rotation,
+  game discovery and closing the launcher. The planned "fakes for update, process and file system"
+  are those ports and temporary folders. `ChangeGameFolder(string)` is
+  `ChangeGameFolderAsync(string)` on `ILauncherActions`; picking a subfolder of the game uses the
+  game folder. Core logs through Serilog's `ILogger`.
+- Task 14: the elevated retry runs `Hedgefire.exe --headless sync` with `runas`, and a new
+  `--take-over` flag carries the player's takeover answer to it. The ownership marker is rewritten
+  only when the sync changed something or the folder was not owned, so an up-to-date install in a
+  protected folder starts without elevation. A failed artwork rotation does not stop Play: it is
+  logged and the game shows the art it showed last, so in a write-protected game folder the art
+  does not rotate.
+- Task 14: in a developer install, "differs: N" counts release files that are missing or
+  different. Extra deployed files do not count, because a release excludes the river map's files.
+  A failed update check or download catches every exception type, because Velopack documents
+  none; it is logged and the window offers a retry, and Play never depends on the update service.
+  A game that exits makes Play available again (checked every 3 s). After an update restarts the
+  launcher, the new payload syncs on the next Play. A locked or unreadable settings file means
+  defaults, not a crash.

@@ -62,9 +62,12 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
         GameStatus.Ready => Strings.GameReady,
         GameStatus.NotFound => Strings.GameNotFound,
         GameStatus.WrongVersion => Format(Strings.GameWrongVersionFormat, State.FoundGameVersion, GameValidator.RequiredVersion),
-        GameStatus.DeveloperInstall => State.DevDifferences is > 0
-            ? Format(Strings.GameDevDiffersFormat, State.DevDifferences)
-            : Format(Strings.GameDevMatchesFormat, State.PayloadVersion),
+        GameStatus.DeveloperInstall => State switch
+        {
+            { PayloadVersion: null } => Strings.GameDevInstall,
+            { DevDifferences: > 0 } => Format(Strings.GameDevDiffersFormat, State.DevDifferences),
+            _ => Format(Strings.GameDevMatchesFormat, State.PayloadVersion),
+        },
         GameStatus.Syncing => WithPercent(Strings.GameSyncing),
         GameStatus.Running => Strings.GameRunning,
         GameStatus.Error => State.ErrorMessage ?? string.Empty,

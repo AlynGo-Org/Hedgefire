@@ -8,11 +8,12 @@ public enum HeadlessCommand
 }
 
 /// <summary>
-/// Hedgefire.exe --headless (sync|check|update) --game-root DIR --result FILE: the launcher's work
-/// without a window, for the release end-to-end test and the elevated sync retry. Writes a JSON
-/// report to FILE; exit code 0 on success, 2 when something needs a person, 1 on an error.
+/// Hedgefire.exe --headless (sync|check|update) --game-root DIR --result FILE [--take-over]: the
+/// launcher's work without a window, for the release end-to-end test and the elevated sync retry.
+/// Writes a JSON report to FILE; exit code 0 on success, 2 when something needs a person, 1 on an
+/// error. --take-over: the player already agreed to replace a mod folder the launcher did not install.
 /// </summary>
-public sealed record HeadlessArgs(HeadlessCommand Command, string GameRoot, string ResultFile)
+public sealed record HeadlessArgs(HeadlessCommand Command, string GameRoot, string ResultFile, bool TakeOver = false)
 {
     private static readonly Dictionary<string, HeadlessCommand> Commands = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -37,7 +38,7 @@ public sealed record HeadlessArgs(HeadlessCommand Command, string GameRoot, stri
             throw new ArgumentException($"Unknown headless command '{name}'; use sync, check or update.", nameof(args));
         }
 
-        return new HeadlessArgs(command, Value(args, "--game-root"), Value(args, "--result"));
+        return new HeadlessArgs(command, Value(args, "--game-root"), Value(args, "--result"), IndexOf(args, "--take-over") >= 0);
     }
 
     private static int IndexOf(IReadOnlyList<string> args, string name)
