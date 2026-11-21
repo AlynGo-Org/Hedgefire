@@ -114,12 +114,11 @@ covers both.
 
 ## 6. Identity and art
 
-- **AlynGame mark.** Built from the real AlynGo mark (`https://alyngo.com/logo/alyngo-mark-1.svg`:
-  an A inside a ring, gradient `#10b981` → `#06b6d4` → `#8b5cf6`) with the wordmark `AlynGame`,
-  composed deterministically rather than by an image model so the parent brand stays exact
-  **(call)**. AlynGo's site uses Satoshi for headings and the near-black `#04080c`.
-- **Hedgefire wordmark and emblem.** Generated on the house image server (owner's instruction for
-  backgrounds and icons), in the theme of section 2. On the main menu the wordmark replaces the
+- **AlynGame mark.** An independent angular A/G emblem and custom AlynGame lettering in the
+  game's weathered bone palette. The AlynGo mark serves as a reference for the open frame and
+  A silhouette. The emblem and lettering combine into one lockup for the loading art and intro.
+- **Hedgefire wordmark and emblem.** The game's title uses original lettering inspired by
+  wartime field signs. On the main menu the wordmark replaces the
   game's title logo **(owner)**: the mod overrides the seven stock logo textures
   (`branding.TITLE_LOGOS`, the four main-menu logos and two pause-menu ones) at their original
   sizes, so `scripts/patch-frontend.js` and its widget checks stay unchanged.
@@ -189,7 +188,7 @@ covers both.
 
 ## 8. Intro
 
-- Content: about 10 s. Smoke and embers; the AlynGame mark resolves with a gradient glint; cut to
+- Content: about 10 s. The AlynGame mark resolves over smoke and embers with a warm glint. Cut to
   the Hedgefire title over a fire-lit hedgerow at dusk; a short sound sting. Produced with the
   house video server from reference stills (the AlynGame mark frame and the Hedgefire title frame).
 - Precedent: neither Blitzkrieg nor Improved ships a movie folder (Blitzkrieg skips the stock

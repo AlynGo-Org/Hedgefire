@@ -14,8 +14,8 @@ main menu with the screen `FE_mm_01` and the `FEMovie` product backgrounds, not 
   `bkg_application_loading_screen*` textures; maps without their own loading art use
   `Data/scenarios/default_loadscreen.tga`. The engine draws a white "LOADING..." label, its
   progress bar and the legal text over the lower part (from about 73 % of the height). Layout
-  revision 4 centres the Hedgefire title and the AlynGame credit above that band. The exporter
-  checks their bounds for the 4:3 crop and darkens the lower map under the live text.
+  revision 5 sets the new Hedgefire title and the independent AlynGame signature above that band.
+  The exporter checks their bounds for the 4:3 crop and darkens the lower map under the live text.
 - **Main menu.** `patch-frontend.js` parses the original screen, gives the empty `bg_new` label a
   full-screen background (`art/ui/textures/hedgefire/menu`), makes the six original portrait
   textures transparent, and checks that nothing else changed: all 77 widgets, their names,
@@ -23,7 +23,19 @@ main menu with the screen `FE_mm_01` and the `FEMovie` product backgrounds, not 
   The three FEMovie product backgrounds receive the selected menu art too.
 - **Title.** The menu's title widgets stay, but the seven stock logo textures they and the pause
   menus draw (`branding.TITLE_LOGOS`) are overridden at their original sizes with the Hedgefire
-  wordmark.
+  wordmark. `Branding/title-strings.json` replaces the English title, Operations tips and unlock
+  messages that used the original expansion name. It also keeps the disc prompt clear about
+  which disc is required. The unlock strings still identify the base game's expansion license
+  requirement.
+
+## English text
+
+The game's localizer rejects UCS files whose ID ranges overlap. For English, `Hedgefire.module`
+therefore points to a generated locale folder in place of the original engine locale folder.
+The kit's deploy command and the launcher build that file from the installed English UCS,
+replacing the listed rows and preserving the other text and line endings. The file stays under
+the player's `Hedgefire/Locale/EnglishBase/`. The source workspace and release payload carry the
+replacement list. The base installation keeps its own locale file for normal play.
 
 Approximate layout of the live main menu at 16:9, from a simulation of the screen file made for
 the earlier art (useful when composing new menu art): the title spans about x 11-56 % and
@@ -44,6 +56,8 @@ descriptors are never edited.
 
 - `scripts/test-branding.py`: every selection, checksums, repeat prevention, the running-game
   guard, the catalog's brand and layout revision, and the seven title-logo overrides.
+- `scripts/run-runtime-test.py branding_strings`: native resolution of all 14 replacements and
+  one inherited campaign name.
 - The exporter's pixel round trips (15 variant textures, 7 logos).
 - In game: `python scripts/run-runtime-test.py --frontend-screens 22,30,50` captures the loading
   screen and the main menu if it opens without a prompt. Inspect the captures to verify the
@@ -53,3 +67,10 @@ descriptors are never edited.
   at 28 and 33 seconds. Menu B showed its background, the Hedgefire title, and the campaign
   and navigation panels at 50 seconds. All six exported scenes were inspected at both
   aspect ratios. The in-game check sampled one variant per surface at the current window size.
+- Revision 5 was checked on 2026-11-22. Runs `20261121T222120Z-frontend` and
+  `20261121T222251Z-frontend` played the new intro and showed the new marks over loading B, with
+  the progress and legal overlays below them. The disc prompt covered the main menu in the
+  available captures. Texture exports and checks cover the title aliases used there and in the
+  pause and tutorial menus.
+- Run `20261121T222639Z-branding_strings` passed 15 checks in Skirmish. The game resolved all
+  14 English replacements and the inherited campaign name.

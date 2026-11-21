@@ -18,14 +18,13 @@ DESIGN = KIT / 'design' / 'hedgefire'
 WORDMARK = DESIGN / 'wordmark' / 'wordmark.png'
 STUDIO_MARK = DESIGN / 'alyngame' / 'alyngame-mark.png'
 TEMPLATES = KIT / 'reference' / 'ui-originals' / 'Engine' / 'art' / 'ui' / 'textures' / 'textures_fe'
-LAYOUT_REVISION = 4
+LAYOUT_REVISION = 5
 # Centre the two marks below the faces. Tuples are (top, width) as fractions of the master.
-LOADING_TITLE = (0.455, 0.46)
-LOADING_STUDIO = (0.663, 0.106)
+LOADING_TITLE = (0.468, 0.48)
+LOADING_STUDIO = (0.637, 0.149)
 LOADING_UI_TOP = 0.73
 # Darken the map under the engine's progress bar and legal copy while keeping its texture visible.
 SCRIM_START, SCRIM_FULL, SCRIM_ALPHA, SCRIM_COLOUR = 0.64, 0.76, 0.34, (16, 13, 10)
-STUDIO_INK = (220, 208, 185)
 reader = runpy.run_path(str(KIT / 'scripts' / 'preview-rgt.py'))
 
 
@@ -135,9 +134,7 @@ def build():
     with Image.open(WORDMARK) as source:
         wordmark = trimmed(source)
     with Image.open(STUDIO_MARK) as source:
-        studio = Image.new('RGBA', source.size, STUDIO_INK)
-        studio.putalpha(source.convert('RGBA').getchannel('A'))
-        studio = trimmed(studio)
+        studio = trimmed(source)
     catalog = {'version': 1, 'layout_revision': LAYOUT_REVISION, 'brand': 'Hedgefire',
                'selection': 'independent per launch, no immediate repeat', 'surfaces': {}}
     loading_aliases = sorted(p.name for p in TEMPLATES.glob('bkg_app*.rgt'))
@@ -187,7 +184,7 @@ def build():
         alias.parent.mkdir(parents=True, exist_ok=True)
         alias.write_bytes(empty)
     (KIT / 'reports' / 'branding-update-pending.json').write_text(json.dumps({
-        'layout_revision': LAYOUT_REVISION, 'reason': 'Recreated campaign-map backgrounds and Hedgefire loading lockup',
+        'layout_revision': LAYOUT_REVISION, 'reason': 'Hedgefire field-letter title and independent AlynGame identity',
         'source_catalog_sha256': hashlib.sha256((ROOT / 'Branding/catalog.json').read_bytes()).hexdigest(),
         'apply_when': 'Next launcher run, after all Company of Heroes instances close'
     }, indent=2) + '\n', encoding='utf-8')

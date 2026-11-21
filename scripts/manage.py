@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 import shutil
 
+import title_localization
+
 KIT = Path(__file__).resolve().parents[1]
 GAME = KIT.parent
 SOURCE = KIT / "workspace"
@@ -106,6 +108,7 @@ def deploy() -> None:
             raise RuntimeError(f"Destination outside mod folder: {target}")
         if not source.is_file():
             raise FileNotFoundError(source)
+    english_title = title_localization.prepare(GAME, SOURCE / NAME)
     previous_manifest = KIT / "reports" / "deployment.json"
     if not previous_manifest.exists() and (any(target.exists() for _, target in pairs)
                                           or (GAME / NAME).exists()):
@@ -124,6 +127,14 @@ def deploy() -> None:
             copy = backup / target.relative_to(GAME)
             copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(target, copy)
+    if english_title:
+        target, data = english_title
+        if not target.is_file() or target.read_bytes() != data:
+            if target.is_file():
+                copy = backup / target.relative_to(GAME)
+                copy.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(target, copy)
+            title_localization.install(target, data)
     for folder in FOLDERS:
         (GAME / NAME / folder).mkdir(parents=True, exist_ok=True)
     manifest = []
@@ -245,6 +256,14 @@ def check() -> None:
     if (GAME / NAME / 'Branding' / 'catalog.json').exists():
         from branding import verify_active
         problems.extend(verify_active())
+    try:
+        english_title = title_localization.prepare(GAME, GAME / NAME)
+        if english_title:
+            target, data = english_title
+            if not target.is_file() or target.read_bytes() != data:
+                problems.append(f"Generated English title strings are out of date: {target.relative_to(GAME)}")
+    except (OSError, ValueError) as error:
+        problems.append(str(error))
     result = {"ok": not problems, "problems": problems, "base": "Tales of Valor 2.602",
               "project_language": "English", "game_started": False, "staged_update_pending": pending_update,
               "runtime_validation": "Pending manual launch and separate Campaign/Skirmish/LAN tests."}

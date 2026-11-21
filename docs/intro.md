@@ -30,8 +30,8 @@ hedgerow (about 10.5 s). Design: `docs/hedgefire-design.md`, section 8. Art rule
 ```powershell
 # Bring a clip from the house video server in without machine metadata (also stills: .png).
 python .\scripts\import-art.py "<server output>.mp4" .\design\hedgefire\intro\<name>.mp4
-# Once, when the AlynGame lockup changes (font: alyngo.com/fonts/satoshi-900.woff2, not kept here).
-.\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py mark --font <satoshi-900.woff2>
+# Rebuild the AlynGame lockup after an edit to the studio emblem or lettering.
+.\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py mark
 # The intro, the blank clip and the five descriptors, from design/hedgefire/intro/intro.json.
 .\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py build
 python .\scripts\manage.py deploy
@@ -56,10 +56,12 @@ frames under that load. Each finding below comes from an in-game probe
 | As above with B-frames (the stock files use packed B-frames, which ffmpeg cannot write) | Glitches in the mark, ghosted letters in the title | `20261114T133403Z-frontend` |
 | No B-frames, keyframe every 0.5 s, 4.5 Mbit/s cap, 500 kbit buffer | Clean except one frame at the dip to black between the parts | `20261114T133628Z-frontend`, `20261114T133831Z-frontend` |
 | The same with a hard cut instead of the dip to black | All 29 captures from 22 s to 36 s clean | `20261114T134109Z-frontend` |
+| New title and studio artwork with the same encoder settings | Access violation in the DivX decoder during the title scene on both starts | `20261121T221410Z-frontend`, `20261121T221935Z-frontend` |
+| New artwork with zero-motion prediction | Both runs played through the intro and reached the front end | `20261121T222120Z-frontend`, `20261121T222251Z-frontend` |
 
-So `encode_avi` writes the last row: MPEG-4 ASP tagged `DXGM`, 1280×720 at 29.97 fps, two
-passes at 4 Mbit/s (cap 4.5, buffer 500 kbit), no B-frames, a keyframe every 15 frames and at the
-cut, no scene-change keyframes, MP3 160 kbit/s at 48 kHz, no metadata. The stock intros run at
+The current `encode_avi` writes MPEG-4 tagged `DXGM` at 1280×720 and 29.97 fps. It uses two
+passes at 4 Mbit/s (cap 4.5, buffer 500 kbit), zero-motion prediction, no B-frames, a keyframe
+every 15 frames and at the cut, and MP3 at 160 kbit/s and 48 kHz. The stock intros run at
 about 4 Mbit/s too.
 
 ## Checking it

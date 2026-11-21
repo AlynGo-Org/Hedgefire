@@ -1,0 +1,20 @@
+{
+  "prompt": "Use case: logo-brand. Create one custom studio signature with only the exact word \"AlynGame\" (capital A, lower-case l y n, capital G, lower-case a m e). Keep this letter case legible. Isolated on a fully transparent background. This signature appears with an emblem as a credit under the title of a WWII Normandy strategy game. Draw 1940s field-sign and wartime letterpress characters with squared shoulders, softly chamfered corners, sturdy strokes, one carefully shaped G opening and light hand-cut detailing. Warm bone ink like #ded0af with sparse fine chips and a touch of muted khaki, like an old painted stencil. Compact straight one-line inscription with a consistent baseline and clear character spacing. Around 4.8:1 width relative to ink height. Every letter reads at small size, and dots, splatter and shadow don't extend past the letters. No icon, badge, frame, bars, tagline, gradients, glow, bevel, metal texture, extra letters, scenery, fake checkerboard or background. Clean transparent letter counters.",
+  "model": "OpenAI built-in image generation",
+  "created": "2026-11-22",
+  "transparent": true,
+  "canvas_size": [
+    2172,
+    724
+  ],
+  "content_crop": [
+    74,
+    179,
+    2101,
+    586
+  ],
+  "width": 2027,
+  "height": 407,
+  "generated_sha256": "2ce586a5a5fc5c79953b1e1881f743481bdb33e81398d2f240cf263b0ddf94ad",
+  "master_sha256": "7e32418c0f34525c974d7c7a1e7a56f9f48d54add475f1f3d9936aa11bb02c32"
+}

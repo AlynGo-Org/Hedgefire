@@ -5,12 +5,12 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 
 | Folder | Contents |
 | --- | --- |
-| `alyngame/` | The AlynGo mark (`alyngo-mark-1.svg`, from alyngo.com) and its renders; the AlynGame lockup (`alyngame-mark.png`) and its frame |
+| `alyngame/` | The AlynGame [emblem](alyngame/emblem.json) and [lettering](alyngame/lettering.json), combined as `alyngame-mark.png`. The AlynGo SVG and render are the parent brand reference. |
 | `drafts/` | Draft candidates shown to the owner before finals |
 | `loading/` | Loading-screen masters and generation records [A](loading/loading-a.json), [B](loading/loading-b.json), [C](loading/loading-c.json) |
 | `menu/` | Main-menu masters and generation records [A](menu/menu-a.json), [B](menu/menu-b.json), [C](menu/menu-c.json) |
 | `launcher/` | The launcher's full-window background |
-| `wordmark/`, `emblem/` | The Hedgefire wordmark and emblem (transparent PNG) |
+| `wordmark/`, `emblem/` | The Hedgefire [title lettering](wordmark/wordmark.json) and app emblem (transparent PNG) |
 | `icon/` | The app icon (`hedgefire.ico`) and its masters |
 | `intro/` | The intro's two scenes from the house video server (`mark-scene.mp4`, `title-scene-motion.mp4`), the title scene's still, and `intro.json`; the build is described in `docs/intro.md` |
 
@@ -19,8 +19,11 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 - The six front-end masters were edited with OpenAI's built-in image generator from the
   approved campaign-map illustrations. Their sidecars record the edit prompts and reference
   hashes. The source layouts, figures, daylight and aged map textures guide the edits.
+- The Hedgefire title uses bone-coloured lettering inspired by wartime field signs. The custom
+  AlynGame letters use the same ink and wear. Its open angular badge shares the parent mark's A and
+  open frame as family features and adds its own shape for the game studio.
 - Loading masters keep the faces above the title. `scripts/export-branding.py` centres the
-  Hedgefire wordmark and a small, single-colour AlynGame credit below them. Both marks fit
+  Hedgefire wordmark and the AlynGame signature below them. Both marks fit
   the 4:3 crop and end above the engine overlay. A light darkening of the lower map keeps the
   loading label, progress bar and legal text readable.
 - Menu masters keep the upper left calm for the title logo and put their figure in the centre
@@ -33,9 +36,8 @@ is a source; game textures, the launcher's assets and the app icon are exported 
   For images from the house image server, the sidecar keeps prompt, model, seed, size and options.
   Clips from the house video server come in the same way (`SOURCE.mp4 DESTINATION.mp4`): remuxed
   without metadata, with a sidecar of prompts, model, seed and settings.
-- Render the brands from their masters. `scripts/build-intro.py mark` composes the AlynGame
-  lockup from the AlynGo mark and Satoshi Black (the font's licence does not allow keeping it
-  here; the lockup PNG is the master). The intro and loading export use the two PNG masters.
+- Run `scripts/build-intro.py mark` to combine the two AlynGame PNGs into the lockup.
+  The intro and loading export share the composed lockup and the Hedgefire wordmark.
 - The AlynGo mark is rendered from its SVG with resvg (`tools/resvg/`, provenance in
   `reports/resvg-provenance.json`), never redrawn by an image model:
   `tools\resvg\resvg.exe -w 2048 -h 2048 design\hedgefire\alyngame\alyngo-mark-1.svg OUT.png`.

@@ -26,11 +26,12 @@ public static class ArtworkRotation
         return new ArtworkSelection(Pick(previous?.Loading, random), Pick(previous?.Menu, random));
     }
 
-    /// <summary>Writes the selection's variants to their alias paths; returns the paths written, relative to the mod folder.</summary>
+    /// <summary>Prepares the English titles and writes the selection's variants to their alias paths.</summary>
     public static IReadOnlyList<string> Apply(string modRoot, ArtworkSelection selection)
     {
         ArgumentNullException.ThrowIfNull(selection);
         var plan = Plan(modRoot, ArtworkCatalog.Load(modRoot), selection);
+        TitleLocalization.Install(modRoot);
         foreach (var (source, target, _) in plan)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);

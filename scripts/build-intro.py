@@ -1,16 +1,16 @@
 """Build Hedgefire's start-up intro (docs/hedgefire-design.md, section 8).
 
-The AlynGame mark resolves over smoke and embers with a gradient glint, then the Hedgefire title
+The AlynGame mark resolves over smoke and embers with a warm glint, then the Hedgefire title
 appears over the burning hedgerow on the sound's impact. The house video server makes only the two
-scenes (design/hedgefire/intro/); both marks are overlaid here from their exact PNGs, so neither
-brand is redrawn by a model. The game plays the result as its optional intro, and the four stock
+scenes (design/hedgefire/intro/). The same PNG marks used in the front end are overlaid here.
+The game plays the result as its optional intro, and the four stock
 intros are replaced by a one-frame blank clip. Needs Pillow and tools/ffmpeg:
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\build-intro.py mark --font satoshi-900.woff2
+    tools\\art-venv\\Scripts\\python.exe scripts\\build-intro.py mark
     tools\\art-venv\\Scripts\\python.exe scripts\\build-intro.py build
 
-`mark` composes design/hedgefire/alyngame/alyngame-mark.png and alyngame-mark-frame.png (the font
-is the one alyngo.com serves, /fonts/satoshi-900.woff2; its licence does not allow keeping it here).
+`mark` combines the AlynGame emblem and lettering in design/hedgefire/alyngame/ into
+alyngame-mark.png and alyngame-mark-frame.png.
 `build` reads design/hedgefire/intro/intro.json and writes workspace/Hedgefire/Movies/:
 alyngame_intro.avi (1280x720 MPEG-4 ASP with FourCC DXGM and MP3, as the stock intros; no
 metadata), blank.avi and the five *Intro.lua overrides.
@@ -28,7 +28,7 @@ import subprocess
 import sys
 import tempfile
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 KIT = Path(__file__).resolve().parents[1]
 FFMPEG = KIT / 'tools' / 'ffmpeg' / 'ffmpeg.exe'
@@ -52,10 +52,8 @@ BLANK_FILE = 'blank.avi'
 SOUND_NAME = 'alyngame'
 STOCK_INTROS = ('RelicIntro.lua', 'ThqIntro.lua', 'NvidiaIntro.lua', 'DivxIntro.lua')
 
-# AlynGo's brand on alyngo.com: page background, text colour; the mark carries its own gradient.
-BRAND_BACKGROUND = (4, 8, 12)
-BRAND_TEXT = (233, 241, 238)
-GLINT_COLOUR = (214, 250, 255)
+BRAND_BACKGROUND = (27, 24, 18)
+GLINT_COLOUR = (240, 229, 202)
 MARK_WIDTH = 560
 WORDMARK_WIDTH = 620
 TITLE_CENTRE_Y = 200
@@ -147,11 +145,12 @@ def encode_avi(source: Path, target: Path, cut: float | None = None) -> None:
 
     What the engine's DivX decoder plays cleanly, found by in-game probes (docs/intro.md): two passes
     at the stock intros' rate (about 4 Mbit/s) with a small buffer, a keyframe every half second and
-    at the cut, no B-frames (the stock files pack them, which ffmpeg cannot), no scene-change
-    keyframe bursts."""
+    at the cut, no B-frames and no scene-change keyframe bursts. The redesigned intro passed
+    the in-game decoder checks with zero-motion prediction."""
     target.parent.mkdir(parents=True, exist_ok=True)
     keyframes = ['-force_key_frames', f'{cut:.3f}'] if cut is not None else []
     video = ['-vf', f'{COVER},fps={FPS},format=yuv420p', '-c:v', 'mpeg4', '-vtag', 'DXGM', '-bf', '0', '-g', '15',
+             '-motion_est', 'zero',
              '-sc_threshold', '1000000000', *keyframes, '-b:v', '4000k', '-maxrate', '4500k', '-bufsize', '500k']
     with tempfile.TemporaryDirectory(prefix='hedgefire-avi-') as work:
         log = Path(work) / 'pass'
@@ -181,28 +180,18 @@ def loudest_moment(source: Path, within: float, window: float = 0.05) -> float:
     return next(index for index, energy in enumerate(energies) if energy >= threshold) * window
 
 
-def compose_mark(mark_png: Path, font_path: Path, target: Path, font_size: int = 240) -> tuple[int, int]:
-    """The AlynGame lockup set as alyngo.com sets AlynGo: the mark at 1.5x the type size, a gap of
-    half the type size, then the name in Satoshi Black with -0.02 em tracking in the site's text colour."""
-    font = ImageFont.truetype(str(font_path), font_size)
-    text = 'AlynGame'
-    tracking = -0.02 * font_size
-    offsets = [font.getlength(text[:index]) + index * tracking for index in range(len(text) + 1)]
-    ascent, descent = font.getmetrics()
-    with Image.open(mark_png) as source:
-        mark = source.convert('RGBA')
-    mark = mark.crop(mark.getchannel('A').getbbox())
-    mark_size = round(font_size * 1.5)
-    mark = mark.resize((round(mark.width * mark_size / mark.height), mark_size), Image.Resampling.LANCZOS)
-    gap = round(font_size * 0.5)
-    height = max(mark.height, ascent + descent)
-    canvas = Image.new('RGBA', (mark.width + gap + math.ceil(offsets[-1]) + font_size, height), (0, 0, 0, 0))
-    canvas.alpha_composite(mark, (0, (height - mark.height) // 2))
-    draw = ImageDraw.Draw(canvas)
-    top = (height - ascent - descent) // 2
-    for index, character in enumerate(text):
-        draw.text((mark.width + gap + offsets[index], top), character, font=font, fill=BRAND_TEXT + (255,))
-    lockup = canvas.crop(canvas.getchannel('A').getbbox())
+def compose_mark(emblem_png: Path, lettering_png: Path, target: Path) -> tuple[int, int]:
+    """Build one AlynGame lockup for the loading screens and intro."""
+    with Image.open(emblem_png) as source:
+        emblem = source.convert('RGBA')
+    with Image.open(lettering_png) as source:
+        lettering = source.convert('RGBA')
+    height = round(lettering.height * 1.20)
+    emblem = emblem.resize((round(emblem.width * height / emblem.height), height), Image.Resampling.LANCZOS)
+    gap = round(lettering.height * 0.25)
+    lockup = Image.new('RGBA', (emblem.width + gap + lettering.width, height), (0, 0, 0, 0))
+    lockup.alpha_composite(emblem, (0, 0))
+    lockup.alpha_composite(lettering, (emblem.width + gap, (height - lettering.height) // 2))
     target.parent.mkdir(parents=True, exist_ok=True)
     lockup.save(target, optimize=True)
     frame = Image.new('RGB', (1920, 1080), BRAND_BACKGROUND)
@@ -233,7 +222,7 @@ def with_opacity(image: Image.Image, opacity: float) -> Image.Image:
 
 
 def render_mark_frames(mark_png: Path, count: int, folder: Path, seconds: float) -> None:
-    """The lockup fades in, a gradient glint sweeps across it, then it fades out."""
+    """The lockup fades in, a warm glint sweeps across it, then it fades out."""
     with Image.open(mark_png) as source:
         lockup = scaled(source.convert('RGBA'), MARK_WIDTH)
     x, y = (SIZE[0] - lockup.width) // 2, (SIZE[1] - lockup.height) // 2
@@ -270,8 +259,9 @@ def render_title_frames(wordmark_png: Path, count: int, folder: Path, title_at: 
     pad = 40
     shadow = Image.new('RGBA', (wordmark.width + pad * 2, wordmark.height + pad * 2), (0, 0, 0, 0))
     shadow_alpha = Image.new('L', shadow.size, 0)
-    shadow_alpha.paste(wordmark.getchannel('A').point(lambda a: round(a * 0.6)), (pad, pad))
-    shadow.putalpha(shadow_alpha.filter(ImageFilter.GaussianBlur(18)))
+    shadow_alpha.paste(wordmark.getchannel('A').point(lambda a: round(a * 0.78)), (pad, pad))
+    edge = shadow_alpha.filter(ImageFilter.MaxFilter(5))
+    shadow.putalpha(ImageChops.lighter(edge, shadow_alpha.filter(ImageFilter.GaussianBlur(12))))
     title = shadow.copy()
     title.alpha_composite(wordmark, (pad, pad))
     for index in range(count):
@@ -334,12 +324,12 @@ def build(spec_path: Path = INTRO_SPEC, movies: Path = MOVIES, sound: Path = SOU
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest='command', required=True)
-    mark = commands.add_parser('mark', help='compose the AlynGame lockup from the AlynGo mark and Satoshi Black')
-    mark.add_argument('--font', type=Path, required=True)
+    commands.add_parser('mark', help='compose the AlynGame lockup from its game emblem and lettering')
     commands.add_parser('build', help='build the intro, the blank clip and the descriptors')
     args = parser.parse_args(argv)
     if args.command == 'mark':
-        size = compose_mark(DESIGN / 'alyngame' / 'alyngo-mark-2048.png', args.font, DESIGN / 'alyngame' / 'alyngame-mark.png')
+        studio = DESIGN / 'alyngame'
+        size = compose_mark(studio / 'emblem.png', studio / 'lettering.png', studio / 'alyngame-mark.png')
         print(json.dumps({'mark': 'design/hedgefire/alyngame/alyngame-mark.png', 'size': list(size)}))
     else:
         print(json.dumps(build()))

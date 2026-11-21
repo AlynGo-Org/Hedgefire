@@ -1,12 +1,20 @@
 {
-  "prompt": "This is an RGBA image with transparency. Extract the word \"HEDGEFIRE\" in the first image onto a transparent background. Keep all nine worn gunmetal steel letters exactly as they are, with their shapes, bevels, scratches, rust specks and the orange ember glow on their lower edges. Remove the charcoal background, the vignette and every floating spark and ember completely, so only the letters remain. The image has alpha channel and the background is transparent.",
-  "negative_prompt": null,
-  "model": "qwen-image-2.1",
-  "seed": 2116220073,
-  "aspect_ratio": "auto",
-  "quality": "high",
-  "width": 2736,
-  "height": 1536,
+  "prompt": "Use case: logo-brand. Create one original game title wordmark, isolated with transparent alpha. Exact lettering: \"HEDGEFIRE\" (H E D G E F I R E). It is the entire title of a WWII Normandy strategy game. Design custom compact headline lettering inspired by 1940s field signage, painted equipment legends and wartime letterpress. Broad ivory strokes with squared shoulders, lightly chamfered corners, a precise angular opening in the G and a strong leg on the R, exceptionally legible silhouettes. One line, a straight baseline, controlled even spacing, about 5:1 outer aspect ratio after transparent margins are trimmed. Predominantly light warm bone ink, like #ded0af, with subtle age and sparse small chips revealing muted khaki pigment. Use restrained dark umber in a very thin keyline only if the silhouette needs it. A small amount of ink density variation within the letters is enough. Let the design feel hand-cut and authoritative without generic hard-edged esports geometry. Straight-on graphic asset with clean alpha and fully transparent letter counters. Fill the width. Exactly nine letters, one word, no other words, subtitle, symbols, badge, bars, underlines, stars, glow, flames, extrusion, metal bevels, plaque, mockup or background.",
+  "model": "OpenAI built-in image generation",
+  "created": "2026-11-22",
   "transparent": true,
-  "created": "2026-11-14"
+  "canvas_size": [
+    2172,
+    724
+  ],
+  "content_crop": [
+    34,
+    185,
+    2151,
+    554
+  ],
+  "width": 2117,
+  "height": 369,
+  "generated_sha256": "4780263c90f18b9b989098f6ae50974deb7b02b6cc111133d23abfd1c797624d",
+  "master_sha256": "bd4ae6c8ac49ec8a0951bd94e3d39f923e21e0cb17249fb64044f2f5d07787e0"
 }

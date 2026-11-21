@@ -150,7 +150,7 @@ archive.01 = WW2\Archives\WW2ArtHigh
 [locale:english]
 folder.01 = Hedgefire\Locale\English
 folder.02 = CoH\Locale\English
-folder.03 = CoH\Engine\Locale\English
+folder.03 = Hedgefire\Locale\EnglishBase
 folder.04 = RelicOnline\Locale\English
 
 [data:english:01]

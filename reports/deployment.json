@@ -1,9 +1,9 @@
 {
-  "deployed_at_utc": "20261121T215250210865Z",
+  "deployed_at_utc": "20261121T222458790619Z",
   "files": [
     {
       "path": "Hedgefire.module",
-      "sha256": "e2421af71d9b307dc9785be4a059ef4faa373949add0e3228ab2effa2a1386ee"
+      "sha256": "c41f1dff0278d35f90ecd1c7dc501f376cd6632c574569effc6d5547838c86cb"
     },
     {
       "path": "HedgefireDLC1.module",
@@ -23,43 +23,43 @@
     },
     {
       "path": "Hedgefire/Branding/catalog.json",
-      "sha256": "951dc7d1758472227cee0d3d49ed93c1fa92b8c9474bf4000697e992d9699201"
+      "sha256": "b1bcb9a0bdfb2efda9b7f4bfd2881eeb86bf7c3e556cfcb837c92c1a9166345b"
     },
     {
       "path": "Hedgefire/Branding/loading-a-scenario.tga",
-      "sha256": "9beac4644b41e27769f4c49453f1ddc356f7f722f1e780fc31de0e6b9b6d2897"
+      "sha256": "80ed43717307162dad3b829e011efa3c11bb55ab7343ef8b025002bbf1454028"
     },
     {
       "path": "Hedgefire/Branding/loading-a-standard.rgt",
-      "sha256": "869d8c32d005197601b0bdb06fcca9ebe06af1f9d8b4ba33524ae7a30002d37c"
+      "sha256": "d0b0aa0dd319a5ea60836d6b1cc63b319d284179635438a82b0ef978d939fa16"
     },
     {
       "path": "Hedgefire/Branding/loading-a-wide.rgt",
-      "sha256": "e11419b2ac35160337fb7d17e219e09eaef3fd01b9f811ae1ea3eb0fc90080a4"
+      "sha256": "4ebf6f9c8aa37f84393ef16e9305e1f8292412108cc4eaac37a6b76841ff537a"
     },
     {
       "path": "Hedgefire/Branding/loading-b-scenario.tga",
-      "sha256": "cbfa67b0ff309cf991feac984ed5746ee445d11987287ddf74277e4f4e17f53a"
+      "sha256": "6c52dfba7c3f2b18ec69fcb24e116de698d2aeefc91364f09eeae2e06efee10e"
     },
     {
       "path": "Hedgefire/Branding/loading-b-standard.rgt",
-      "sha256": "9999205b90b1a9624527b2a495d28f92e69bb0541ae0e3001b78b966f66eeadd"
+      "sha256": "ad923b87154f098cb8a4d0c83ad4f44bff1228c7cf9cc014a78347c56f7347b5"
     },
     {
       "path": "Hedgefire/Branding/loading-b-wide.rgt",
-      "sha256": "95aebc5b0fa5b1a8552f82dbca88f167682620e291785e2c1ba480810f67ca3b"
+      "sha256": "7788895fb26fb1b9e032053466070061ebec0ae97aa86867f8f7669ca9f1d93a"
     },
     {
       "path": "Hedgefire/Branding/loading-c-scenario.tga",
-      "sha256": "d576555bb50c588799f40757582bc7e90c99121a3c03702d4ffc52eaa075f2c8"
+      "sha256": "a706bdeb28507afbaae567171b36cb6385ef46fddc7d66c7d7b41ee0f815f1f7"
     },
     {
       "path": "Hedgefire/Branding/loading-c-standard.rgt",
-      "sha256": "91466c5b2e319d09bdb1936ce524541dd9c59dc74d9f2a8e9f4ff89c9b84eb48"
+      "sha256": "0b678c60d96c37cd997c6dc3cfc8f7bfdb6356127e48e02b99a9c2bc5000471e"
     },
     {
       "path": "Hedgefire/Branding/loading-c-wide.rgt",
-      "sha256": "72c1daf51084c4807b227373154cc687dfb84b497f4422d303320701ce12e027"
+      "sha256": "5d06ca24f38010edd2681d1520ad4252640c0611515915f0b70444418ec9b07f"
     },
     {
       "path": "Hedgefire/Branding/menu-a-standard.rgt",
@@ -86,12 +86,16 @@
       "sha256": "04a82ed2cf0b8f1b6d60505645e2878104e55570b03bef223bf77dd64863d952"
     },
     {
+      "path": "Hedgefire/Branding/title-strings.json",
+      "sha256": "3ecbb30119e2da115635dacc45b99ccf37b011537a114b24f65c54fbdf88305c"
+    },
+    {
       "path": "Hedgefire/Data/camera.lua",
       "sha256": "a063929203ceba72c324764729c9de6a428bb934ee482813047d9e78c0a9f9a2"
     },
     {
       "path": "Hedgefire/Movies/alyngame_intro.avi",
-      "sha256": "7ea6b020d60687d66c03989155f57a45ce9ed3ff822e8d8b06c841d4cfee5310"
+      "sha256": "8e100f468aa0511b0232cbb781e2cd3d56e144fc49be865ca712b0e4944d7fdd"
     },
     {
       "path": "Hedgefire/Movies/blank.avi",
@@ -1791,23 +1795,23 @@
     },
     {
       "path": "Hedgefire/Data/art/ui/textures/textures_fe/coh logo.rgt",
-      "sha256": "2c1fe48fa2b8e3b5a2d2c9e1f349990f7da26eb0f064e96f9fd8399e1147f4b0"
+      "sha256": "af33054ae052ee9e88f974dba5920db8aa0b26d605ec7ffedf14fd7df65ff220"
     },
     {
       "path": "Hedgefire/Data/art/ui/textures/textures_fe/coh_logo_small.rgt",
-      "sha256": "379942ea5ec638ffa5b3ae406b45e4848f21e1499be89a9bd631c53f41e078df"
+      "sha256": "64109858265f8eb47fda73444a24c1c7d90604b3fbe41bd4734600342a2ec9df"
     },
     {
       "path": "Hedgefire/Data/art/ui/textures/textures_fe/coh_of_gold_logo.rgt",
-      "sha256": "5ce84db99d917aa8bcf02432fd1f33d38108a2ec5d60af71bf1fa0ca2a0c90d6"
+      "sha256": "de300ab304d4f8522f55bb0c9fed91723b18e39f4bf4342835088ecad6801b8b"
     },
     {
       "path": "Hedgefire/Data/art/ui/textures/textures_fe/coh_of_logo.rgt",
-      "sha256": "e348653d0eac9068f93b920484a7facfb643329935476d94814ddd1747a7dcd4"
+      "sha256": "bb1c51d1fed6f5404489cc64c130404e95d92d7c725671fd5244a28d28f7e0c6"
     },
     {
       "path": "Hedgefire/Data/art/ui/textures/textures_fe/coh_of_logo_gold.rgt",
-      "sha256": "4df102354790a4a94f74993943c9c066a37403ef69a602973b2a128cb2611e02"
+      "sha256": "4f3c86e5c5bec3ab72f8b738413b8e04fb808237b70fd2a5c631005c5fb48da5"
     },
     {
       "path": "Hedgefire/Data/art/ui/textures/textures_fe/fe_brits.rgt",
@@ -1835,11 +1839,11 @@
     },
     {
       "path": "Hedgefire/Data/art/ui/textures/textures_fe/tov_logo.rgt",
-      "sha256": "0629930b82ea91e2131ca974dc3ae96ff144e1d6cc2d76484f0def7ce93bbea9"
+      "sha256": "c1a13a15b4091ad8debeb7052853778402a47bc7b19d5d75ec48a01bd5268ae2"
     },
     {
       "path": "Hedgefire/Data/art/ui/textures/textures_fe/tov_logo_small.rgt",
-      "sha256": "a6c6ff7ccbad258bcfd519d8208e4cb5efe809eff6c4bcc98aa4973e28a48a72"
+      "sha256": "3c235204ae2c5d825efc33fbd8eaca72aa002e26c051c6a0a7042fb7fefc5b21"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/portraits/unit_hedgefire_elite_mortar_portrait.rgt",

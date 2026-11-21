@@ -1,0 +1,22 @@
+{
+  "prompt": "Use case: logo-brand. Derive a distinct new emblem for the games studio AlynGame from the supplied AlynGo parent symbol. It shares the large angular A and the open circular silhouette as a family clue. Redesign the ring into a compact chamfered field badge with two broad open gaps and the lower right ring segment turning inward as a G crossbar. Give the A a broad, low triangular counter and a solid, flat crossbar with one small directional notch. Make the shapes and break placement visibly different from the parent artwork. An intentional, compact strategy game faction emblem, with the sober feel of a 1940s vehicle marking adapted for a game studio. Use one main flat bone colour (#ded0af), lightly timeworn ink grain and a little muted ochre within the solid shape. High contrast, thick simple shapes that read at 24 pixels. No colour gradients or neon. No extra weapons, laurels, stars, shield behind the badge, extra text, or wordmark. True transparent background, negative space and openings fully clear. One square design, straight on.",
+  "model": "OpenAI built-in image generation",
+  "created": "2026-11-22",
+  "transparent": true,
+  "canvas_size": [
+    1254,
+    1254
+  ],
+  "content_crop": [
+    97,
+    140,
+    1158,
+    1149
+  ],
+  "width": 1061,
+  "height": 1009,
+  "generated_sha256": "b81777f5259f8b19f4f9bdd5777cae6a6ef178837743eb1a3ef46269a04a9452",
+  "master_sha256": "dd3f455d83227ce7e3112f92de37d349379993a09bcdeee934829f2958208c58",
+  "reference": "alyngame/alyngo-mark-2048.png",
+  "reference_sha256": "358438062308a7dffac0301c01ac48ebfaf8413b95cedc1c77413e19f03b0db5"
+}

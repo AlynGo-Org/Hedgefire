@@ -1,0 +1,33 @@
+-- Check the engine's resolution of the mod's English title and help strings.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+TZ_Run({
+	{name = "Hedgefire localization", run = function()
+		local title = Loc_ToAnsi(562008)
+		TZ_Check("game title", title == "Hedgefire", title)
+		for _, id in ipairs({562001, 562011}) do
+			local prompt = Loc_ToAnsi(id)
+			TZ_Check("disc prompt " .. id, prompt == "Insert the original game disc to start %1PRODUCT_NAME%.", prompt)
+		end
+		local expected = {
+			{559233, "A Company of Heroes expansion license"},
+			{600513, "A Company of Heroes expansion license"},
+			{704561, "Hedgefire Operations"},
+			{704562, "Up to six players"},
+			{704567, "In Operation Assault"},
+			{704568, "To select reward vehicles"},
+			{704573, "In Operation Stonewall"},
+			{704580, "Use the Rewards tab"},
+			{713525, "A Company of Heroes expansion license"},
+			{9391704, "A Company of Heroes expansion license"},
+			{9419791, "A Company of Heroes expansion license"},
+		}
+		for _, entry in ipairs(expected) do
+			local text = Loc_ToAnsi(entry[1])
+			TZ_Check("string " .. entry[1], string.sub(text, 1, string.len(entry[2])) == entry[2], text)
+		end
+		local campaign = Loc_ToAnsi(1080)
+		TZ_Check("campaign name", campaign == "Invasion of Normandy", campaign)
+	end},
+})

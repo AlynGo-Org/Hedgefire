@@ -113,7 +113,7 @@ public sealed class ArtworkRotationTests : IDisposable
     }
 
     [Fact]
-    public void Apply_RealCatalog_WritesTwentyFiveAliases()
+    public void Apply_RealCatalog_WritesTwentyFiveAliasesAndLocalizesTheTitle()
     {
         var kit = Path.Combine(TestGame.Root, "_Modding", "workspace", "Hedgefire", "Branding");
         var branding = Path.Combine(ModRoot, "Branding");
@@ -122,10 +122,20 @@ public sealed class ArtworkRotationTests : IDisposable
         {
             File.Copy(file, Path.Combine(branding, Path.GetFileName(file)));
         }
+        var original = Path.Combine("CoH", "Engine", "Locale", "English", "RelicCoH.English.ucs");
+        var testUcs = Path.Combine(_temp.Path, original);
+        Directory.CreateDirectory(Path.GetDirectoryName(testUcs)!);
+        File.Copy(Path.Combine(TestGame.Root, original), testUcs);
+        var stockBytes = File.ReadAllBytes(testUcs);
 
         var written = ArtworkRotation.Apply(ModRoot, new ArtworkSelection('a', 'c'));
 
         Assert.Equal(25, written.Count);
         Assert.Contains("Data/scenarios/default_loadscreen.tga", written);
+        var localized = File.ReadAllText(Path.Combine(ModRoot, "Locale", "EnglishBase", "RelicCoH.English.ucs"));
+        Assert.Contains("562008\tHedgefire\r\n", localized, StringComparison.Ordinal);
+        Assert.DoesNotContain("Tales of Valor", localized, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("1080\tInvasion of Normandy\r\n", localized, StringComparison.Ordinal);
+        Assert.Equal(stockBytes, File.ReadAllBytes(testUcs));
     }
 }
