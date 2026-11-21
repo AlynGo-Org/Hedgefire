@@ -34,6 +34,30 @@ public sealed class GameValidatorTests : IDisposable
     }
 
     [Fact]
+    public void Validate_DisconnectTimeoutBuild_IsValid()
+    {
+        var patched = TestGame.WithFileVersion(_temp.Path, new Version(2, 603, 0, 199));
+        var root = FakeGame.Create(_temp.Path, executableSource: patched);
+
+        var result = GameValidator.Validate(root);
+
+        Assert.Equal(GameValidationStatus.Valid, result.Status);
+        Assert.Equal(new Version(2, 603, 0, 199), result.FoundVersion);
+    }
+
+    [Fact]
+    public void Validate_AnyOtherNeighbourBuild_IsWrongVersion()
+    {
+        var other = TestGame.WithFileVersion(_temp.Path, new Version(2, 604, 0, 199));
+        var root = FakeGame.Create(_temp.Path, executableSource: other);
+
+        var result = GameValidator.Validate(root);
+
+        Assert.Equal(GameValidationStatus.WrongVersion, result.Status);
+        Assert.Equal(new Version(2, 604, 0, 199), result.FoundVersion);
+    }
+
+    [Fact]
     public void Validate_MissingArchive_ListsIt()
     {
         var root = FakeGame.Create(_temp.Path, archive: false);

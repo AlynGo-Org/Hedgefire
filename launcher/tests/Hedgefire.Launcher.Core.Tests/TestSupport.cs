@@ -5,7 +5,38 @@ internal static class TestGame
 {
     public static string Root { get; } = Find();
 
-    public static string Executable => Path.Combine(Root, "RelicCOH.exe");
+    /// <summary>The stock 2.602.0.199 executable: RelicCOH.exe.original when the owner's disconnect-timeout
+    /// patch has turned RelicCOH.exe into 2.603.0.199 (AGENTS.md), otherwise RelicCOH.exe.</summary>
+    public static string Executable
+    {
+        get
+        {
+            var kept = Path.Combine(Root, "RelicCOH.exe.original");
+            return File.Exists(kept) ? kept : Path.Combine(Root, "RelicCOH.exe");
+        }
+    }
+
+    /// <summary>A copy of the stock executable whose fixed file version (the one FileVersionInfo reads) is
+    /// <paramref name="version"/>; the build and revision parts stay 0.199.</summary>
+    public static string WithFileVersion(string folder, Version version)
+    {
+        var bytes = File.ReadAllBytes(Executable);
+        // The signature also occurs in the game's own code, which checks it, so look after the resource's key.
+        var key = bytes.AsSpan().IndexOf(System.Text.Encoding.Unicode.GetBytes("VS_VERSION_INFO"));
+        var at = key < 0 ? -1 : bytes.AsSpan(key).IndexOf(BitConverter.GetBytes(0xFEEF04BDu));
+        if (at < 0)
+        {
+            throw new InvalidOperationException("The executable has no VS_FIXEDFILEINFO.");
+        }
+
+        at += key;
+
+        // dwSignature, dwStrucVersion, then dwFileVersionMS = major << 16 | minor.
+        BitConverter.TryWriteBytes(bytes.AsSpan(at + 8, 4), (uint)(version.Major << 16 | version.Minor));
+        var path = Path.Combine(folder, $"RelicCOH-{version}.exe");
+        File.WriteAllBytes(path, bytes);
+        return path;
+    }
 
     private static string Find()
     {

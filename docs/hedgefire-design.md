@@ -265,8 +265,9 @@ art set and intro.
 
 Use the saved folder; else check plausible locations (retail registry keys if present, common
 install paths); else ask with a folder picker. Valid means `RelicCOH.exe` with FileVersion
-`2.602.0.199`, `RelicCoH.module` and `WW2\Archives\WW2Data.sga` present. A wrong version shows the
-version found and what is required. Settings live in `%AppData%\AlynGame\Hedgefire\settings.json`
+`2.602.0.199`, or `2.603.0.199` (the same build after the owner's disconnect-timeout patch,
+`../_DisconnectTimeout`; AGENTS.md), with `RelicCoH.module` and `WW2\Archives\WW2Data.sga`
+present. A wrong version shows the version found and the official one, 2.602.0.199. Settings live in `%AppData%\AlynGame\Hedgefire\settings.json`
 (outside the Velopack install folder, which updates replace).
 
 ### 10.4 Development PC

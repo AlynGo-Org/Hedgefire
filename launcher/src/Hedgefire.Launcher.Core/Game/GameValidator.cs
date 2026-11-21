@@ -26,7 +26,12 @@ public static class GameValidator
 {
     public const string Executable = "RelicCOH.exe";
 
+    /// <summary>The official build Hedgefire targets; the wrong-version message names it.</summary>
     public static readonly Version RequiredVersion = new(2, 602, 0, 199);
+
+    /// <summary>The builds accepted as that game: the official one, and the same build after the owner's
+    /// disconnect-timeout patch, which calls itself 2.603.0.199 (the standalone tool beside the kit, AGENTS.md).</summary>
+    public static readonly IReadOnlySet<Version> AcceptedVersions = new HashSet<Version> { RequiredVersion, new(2, 603, 0, 199) };
 
     public static readonly IReadOnlyList<string> RequiredFiles = ["RelicCoH.module", Path.Combine("WW2", "Archives", "WW2Data.sga")];
 
@@ -42,7 +47,7 @@ public static class GameValidator
         }
 
         var version = ReadVersion(executable);
-        if (version != RequiredVersion)
+        if (!AcceptedVersions.Contains(version))
         {
             return new GameValidation(GameValidationStatus.WrongVersion, root, version, [], null);
         }
