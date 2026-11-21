@@ -185,13 +185,32 @@ def identity_problems(terms: Path | None = None) -> list[str]:
     return [f"Forbidden identifier ({finding.where}) in {finding.path}: term#{finding.term}" for finding in findings]
 
 
+# RelicCOH.exe may carry the owner's disconnect-timeout patch, made by the standalone
+# _DisconnectTimeout tool outside this kit (AGENTS.md). The tool keeps the untouched file beside it as
+# RelicCOH.exe.original, and that copy is then what the baseline guards.
+PATCHABLE_ORIGINALS = {"RelicCOH.exe"}
+
+
+def original_file_problems(game: Path, baseline: list[dict]) -> list[str]:
+    """The original game files the baseline records that are missing or changed."""
+    problems = []
+    for item in baseline:
+        path = game / item["path"]
+        if path.is_file() and sha256(path) == item["sha256"]:
+            continue
+        kept = path.with_name(path.name + ".original")
+        if (item["path"] in PATCHABLE_ORIGINALS and path.is_file() and kept.is_file()
+                and sha256(kept) == item["sha256"]):
+            continue
+        problems.append(f"Original file changed: {item['path']}")
+    return problems
+
+
 def check() -> None:
     problems = identity_problems()
     pending_update = (KIT / 'reports' / 'branding-update-pending.json').exists()
-    for item in json.loads((KIT / "reports" / "original-baseline.json").read_text(encoding="utf-8")):
-        path = GAME / item["path"]
-        if not path.is_file() or sha256(path) != item["sha256"]:
-            problems.append(f"Original file changed: {item['path']}")
+    baseline = json.loads((KIT / "reports" / "original-baseline.json").read_text(encoding="utf-8"))
+    problems += original_file_problems(GAME, baseline)
     for name in MODULES:
         source = SOURCE / name
         target = GAME / name

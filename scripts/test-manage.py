@@ -26,6 +26,57 @@ class IdentityCheckWiringTests(unittest.TestCase):
         self.assertIn('Identity check not possible', problems[0])
 
 
+class OriginalFileTests(unittest.TestCase):
+    """manage.py check guards the original game files; RelicCOH.exe may carry the owner's disconnect-timeout
+    patch as long as the untouched file is kept beside it as RelicCOH.exe.original (AGENTS.md)."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='manage-originals-test-')
+        self.game = Path(self.temporary.name)
+        self.baseline = []
+        for name in ('RelicCOH.exe', 'WorldBuilder.exe'):
+            (self.game / name).write_bytes(b'original ' + name.encode())
+            self.baseline.append({'path': name, 'sha256': manage.sha256(self.game / name)})
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def patch_file(self, name, keep_original=True):
+        path = self.game / name
+        if keep_original:
+            (self.game / f'{name}.original').write_bytes(path.read_bytes())
+        path.write_bytes(b'patched ' + name.encode())
+
+    def test_untouched_files_pass(self):
+        self.assertEqual(manage.original_file_problems(self.game, self.baseline), [])
+
+    def test_a_patched_executable_passes_when_the_original_is_kept_beside_it(self):
+        self.patch_file('RelicCOH.exe')
+        self.assertEqual(manage.original_file_problems(self.game, self.baseline), [])
+
+    def test_a_patched_executable_without_the_original_is_reported(self):
+        self.patch_file('RelicCOH.exe', keep_original=False)
+        self.assertEqual(manage.original_file_problems(self.game, self.baseline), ['Original file changed: RelicCOH.exe'])
+
+    def test_a_kept_copy_that_is_not_the_original_is_reported(self):
+        self.patch_file('RelicCOH.exe')
+        (self.game / 'RelicCOH.exe.original').write_bytes(b'something else')
+        self.assertEqual(manage.original_file_problems(self.game, self.baseline), ['Original file changed: RelicCOH.exe'])
+
+    def test_other_original_files_may_not_be_patched_even_with_a_kept_copy(self):
+        self.patch_file('WorldBuilder.exe')
+        self.assertEqual(manage.original_file_problems(self.game, self.baseline), ['Original file changed: WorldBuilder.exe'])
+
+    def test_a_missing_original_file_is_reported(self):
+        (self.game / 'WorldBuilder.exe').unlink()
+        self.assertEqual(manage.original_file_problems(self.game, self.baseline), ['Original file changed: WorldBuilder.exe'])
+
+    def test_a_missing_executable_is_reported_even_with_the_original_kept(self):
+        self.patch_file('RelicCOH.exe')
+        (self.game / 'RelicCOH.exe').unlink()
+        self.assertEqual(manage.original_file_problems(self.game, self.baseline), ['Original file changed: RelicCOH.exe'])
+
+
 class DeployRetirementTests(unittest.TestCase):
     """A file that an earlier deployment installed and the source no longer has is moved to the backup."""
 

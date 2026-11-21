@@ -123,8 +123,11 @@ Deployment refuses to write while Company of Heroes is running.
 It copies only the project's own descriptors and content. It backs up
 files it replaces. A file that an earlier deployment installed and that is gone
 from source is moved into the same backup; if its deployed copy changed since, the
-deployment stops for review. Tests: `python -m unittest test-manage` from `scripts`.
-Do not use `manage.py init`
+deployment stops for review. `manage.py check` also compares the original game files with
+`reports/original-baseline.json`. `RelicCOH.exe` may differ only because of the owner's
+disconnect-timeout patch (`../_DisconnectTimeout`, outside this kit), and then only while the
+untouched file sits beside it as `RelicCOH.exe.original`. Tests: `python -m unittest test-manage`
+from `scripts`. Do not use `manage.py init`
 again: it intentionally refuses to overwrite an existing source workspace.
 
 Use Corsix on the deployed `Hedgefire.module` when desired. If it saves a file
