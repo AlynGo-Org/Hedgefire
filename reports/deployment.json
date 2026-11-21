@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261114T140705544642Z",
+  "deployed_at_utc": "20261121T215250210865Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -23,67 +23,67 @@
     },
     {
       "path": "Hedgefire/Branding/catalog.json",
-      "sha256": "52dd866fcaa42c14739325d24b41aa61198cae54c4b6020a684d1b695eac5858"
+      "sha256": "951dc7d1758472227cee0d3d49ed93c1fa92b8c9474bf4000697e992d9699201"
     },
     {
       "path": "Hedgefire/Branding/loading-a-scenario.tga",
-      "sha256": "63dd4bc3303b6803db99fabaa4540b0b33e7fcfd4bf15fa18f18def13fafdcf8"
+      "sha256": "9beac4644b41e27769f4c49453f1ddc356f7f722f1e780fc31de0e6b9b6d2897"
     },
     {
       "path": "Hedgefire/Branding/loading-a-standard.rgt",
-      "sha256": "6d017c511182add76e94bbe819cda9849459c2e3eb43dc2338bc98b84b2647d2"
+      "sha256": "869d8c32d005197601b0bdb06fcca9ebe06af1f9d8b4ba33524ae7a30002d37c"
     },
     {
       "path": "Hedgefire/Branding/loading-a-wide.rgt",
-      "sha256": "b69f32ddf3407bcceea440ade6c6095c6ca5207186f5067ba16570bc2e779273"
+      "sha256": "e11419b2ac35160337fb7d17e219e09eaef3fd01b9f811ae1ea3eb0fc90080a4"
     },
     {
       "path": "Hedgefire/Branding/loading-b-scenario.tga",
-      "sha256": "5ea3e387d20b5b29f4edbadeb64acd9f3cedacd5f636dd49932cadb9695270b6"
+      "sha256": "cbfa67b0ff309cf991feac984ed5746ee445d11987287ddf74277e4f4e17f53a"
     },
     {
       "path": "Hedgefire/Branding/loading-b-standard.rgt",
-      "sha256": "51d1e345daeb674cf2077c3054962bde21ef79d230a37e49f9b28fb21f5b3ee7"
+      "sha256": "9999205b90b1a9624527b2a495d28f92e69bb0541ae0e3001b78b966f66eeadd"
     },
     {
       "path": "Hedgefire/Branding/loading-b-wide.rgt",
-      "sha256": "8066f93f3293218dd8b7a463406393214138bbb354321ae7a335aeacb4ebb2de"
+      "sha256": "95aebc5b0fa5b1a8552f82dbca88f167682620e291785e2c1ba480810f67ca3b"
     },
     {
       "path": "Hedgefire/Branding/loading-c-scenario.tga",
-      "sha256": "eab95c18d82e3156786a4a5f10bd400ce60e482c48d8d4bbc1f30faee24cdb5c"
+      "sha256": "d576555bb50c588799f40757582bc7e90c99121a3c03702d4ffc52eaa075f2c8"
     },
     {
       "path": "Hedgefire/Branding/loading-c-standard.rgt",
-      "sha256": "67304c4d7e9591ae5f33fe285905f96a16d0259e495cbb49356d4a745bdb58a7"
+      "sha256": "91466c5b2e319d09bdb1936ce524541dd9c59dc74d9f2a8e9f4ff89c9b84eb48"
     },
     {
       "path": "Hedgefire/Branding/loading-c-wide.rgt",
-      "sha256": "25c47ef517d78732389a275b05c4671fe075400cf73cc3897626413ecf11267e"
+      "sha256": "72c1daf51084c4807b227373154cc687dfb84b497f4422d303320701ce12e027"
     },
     {
       "path": "Hedgefire/Branding/menu-a-standard.rgt",
-      "sha256": "b9c0fdb0d70b659424d9c9e5e32eb06918fff1e41397440c6750c8c35d32403e"
+      "sha256": "b6e799c1e9fee58d3521401f00b68f4d9d657149d8dc111b2016b8df148baece"
     },
     {
       "path": "Hedgefire/Branding/menu-a-wide.rgt",
-      "sha256": "571f1269ed86aed8dddcbfc407c2d327053530c5af5f265bd9de8bcb51f63fc7"
+      "sha256": "5a775b9b45f2d9c17ac2c19746e7c709b47c1328b958a73801b179114a13ad43"
     },
     {
       "path": "Hedgefire/Branding/menu-b-standard.rgt",
-      "sha256": "223df188fddbdd10ff62ba473f5b02bbe5d2b19f104eb7e29fee4973abddb511"
+      "sha256": "cb247c9bb0342a56b3030cb4180f66390f7e32557549546a68d32278f566c462"
     },
     {
       "path": "Hedgefire/Branding/menu-b-wide.rgt",
-      "sha256": "9d8fbb9364197ece33f4d9b3fabf6d9032540395669d1235846b82f94deb1e8b"
+      "sha256": "0a3933f3650ca3248ca2ac9f999428b068c1163d1890845fa45d2e615f6dbae2"
     },
     {
       "path": "Hedgefire/Branding/menu-c-standard.rgt",
-      "sha256": "b1af5941d14934da4019039038c3ef732a0a70e47434f27f24893171957b6bd5"
+      "sha256": "5bfa0f3601bbc136d52db7cedec6c77a22a7396cdb03ba828e4e07a10b9acc35"
     },
     {
       "path": "Hedgefire/Branding/menu-c-wide.rgt",
-      "sha256": "3264a8593209f0136fee834c97108e4f11d647dbc38d6d58dfb82333b5ef11d5"
+      "sha256": "04a82ed2cf0b8f1b6d60505645e2878104e55570b03bef223bf77dd64863d952"
     },
     {
       "path": "Hedgefire/Data/camera.lua",

@@ -47,7 +47,7 @@ class BrandingTests(unittest.TestCase):
     def test_catalog_brand_is_hedgefire_with_the_hedgefire_art(self):
         catalog = branding.load_catalog(branding.KIT / 'workspace/Hedgefire')
         self.assertEqual(catalog['brand'], 'Hedgefire')
-        self.assertEqual(catalog['layout_revision'], 3)
+        self.assertEqual(catalog['layout_revision'], 4)
 
     def test_title_logos_override_every_stock_logo_at_its_size(self):
         self.assertEqual(len(branding.TITLE_LOGOS), 7)
@@ -172,6 +172,6 @@ if __name__ == '__main__':
     report = {'tests': result.testsRun, 'failures': len(result.failures), 'errors': len(result.errors),
               'ok': result.wasSuccessful(), 'combinations_checked': 9, 'random_draws_checked': 300,
               'export_pixel_roundtrips': 15, 'game_launched': False,
-              'runtime_visual_validation': 'User confirmed v1 startup override and reported v1 menu failure; v2 frontend/layout engine checks pending.'}
+              'runtime_visual_validation': 'See docs/branding-runtime-fix.md for in-game front-end captures.'}
     (branding.KIT / 'reports' / 'branding-verification.json').write_text(json.dumps(report, indent=2) + '\n')
     raise SystemExit(0 if result.wasSuccessful() else 1)

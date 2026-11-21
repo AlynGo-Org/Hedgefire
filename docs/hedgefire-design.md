@@ -123,8 +123,8 @@ covers both.
   game's title logo **(owner)**: the mod overrides the seven stock logo textures
   (`branding.TITLE_LOGOS`, the four main-menu logos and two pause-menu ones) at their original
   sizes, so `scripts/patch-frontend.js` and its widget checks stay unchanged.
-- **Art set**, all generated on the house image server, masters with prompts and seeds kept under
-  `design/hedgefire/` as the current branding masters are:
+- **Art set.** The current masters and generation records live under `design/hedgefire/`.
+  The loading and menu scenes derive from the approved campaign-map illustrations.
 
   | Asset | Use | Sizes |
   | --- | --- | --- |

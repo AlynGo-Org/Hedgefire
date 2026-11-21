@@ -1,12 +1,12 @@
 {
-  "prompt": "Remove the second, lower rifle that lies below the sergeant's right hand, so that he holds only the single upper rifle diagonally across his chest with both hands as before. Where the lower rifle was, show the continuation of his olive-drab field jacket, his canvas ammunition belt and the pouches on his hip, with the same lighting and fabric texture. Everything else in the image stays exactly as it is.",
-  "negative_prompt": null,
-  "model": "qwen-image-2.1",
-  "seed": 219106515,
-  "aspect_ratio": "auto",
-  "quality": "high",
-  "width": 2752,
-  "height": 1536,
+  "prompt": "Use case: precise-object-edit\nInput: the supplied image is the edit target, an original commissioned game illustration. Use the whole image, with its existing 16:9 framing.\nAsset: clean artwork master for a WWII strategy game front end. Preserve the composition, faces, eye lines, proportions, cinematic realism and careful period detail of the reference. Keep the aged Normandy campaign map blended into the smoky daylight scene, worn photographic grain, weathered fabric, khaki, olive and warm neutral stone. Subtle warm daylight and recoverable shadow detail retain the chiaroscuro and print character of the reference. The scene should stay grounded and human.\nDeliver opaque landscape 16:9 artwork. Keep the outer framing and all key faces. Remove all title art, plaques, branding, lettering, and any obsolete title shadows or edges; reconstruct those areas with continuous underlying scenery, coats, dust, and faint map lines. Use sparse contour lines and small abstract cartographic marks, without readable labels. Use plain period uniform details with no political insignia.\nScene: Keep the same netted-helmet American paratrooper large at left of centre, the second soldier slightly behind him, the distant Sherman and men moving through the ruined village on the right, the church spire and the small formation of transport aircraft. Retain the warm break in the cloudy daytime sky, and keep all details on the right at the same scale. Restore the original clothing edges and rubble behind the removed lettering.\nLoading screen constraints: Keep all heads and essential visual story in the upper half. Keep enough visual continuity below the portraits to place a title across the centre at 44–65% from the top in a separate layer. Retain the smooth, naturally darkening blend into a charcoal-sepia field map across the bottom third, low-contrast and uncluttered under the game's loading text. No panel, hard separator, lettering, graphic or watermark.",
+  "model": "OpenAI built-in image generation",
+  "mode": "edit",
+  "reference": "Owner-approved campaign-map illustration",
+  "reference_sha256": "f244e4ccf0d56f0af505653e23e23000b89a97ca04e6d6e06f25afa26e4ab7fc",
+  "master_sha256": "1f037a324caf711002b8d79df0ecc3d9b99a63a7fa0dfd0e786222bce5dbc44f",
+  "width": 1672,
+  "height": 941,
   "transparent": false,
-  "created": "2026-11-14"
+  "created": "2026-11-21"
 }

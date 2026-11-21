@@ -152,9 +152,9 @@ instead (`docs/hedgefire-design.md`).
 5. For LAN, install identical game and mod versions on every participant's PC
    and test a lobby and match. Do not assume stock multiplayer compatibility.
 
-The Hedgefire start-up loading screen was checked in game on 2026-11-14; the main menu opens behind
-the installed game's disc prompt and Relic Online login, so a person checks it. Campaign
-availability and LAN connectivity remain unverified. For campaign changes,
+The Hedgefire start-up loading screen and main menu were checked in game on 2026-11-21
+(see `docs/branding-runtime-fix.md`). Campaign availability and LAN connectivity remain
+unverified. For campaign changes,
 start with a fresh mission rather than assuming an old save will apply them.
 For diagnostics, use the game's profile `warnings.log` when it is generated.
 
@@ -181,7 +181,7 @@ reports. Downloaded tools, extracted game content, and backups are excluded.
 
 ## Hedgefire art
 
-Masters, their layout rules and how images from the house image server are imported:
+Masters, their layout rules and how generated images are imported:
 `design/hedgefire/README.md`. How the art reaches the front end, the rotation of three loading
 and three menu variants per launch, and the checks: `docs/branding-runtime-fix.md`. Versioned,
 lossless RGT/TGA exports are in `workspace/Hedgefire/Branding/`; active aliases are generated

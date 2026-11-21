@@ -16,16 +16,16 @@ KIT = Path(__file__).resolve().parents[1]
 ROOT = KIT / 'workspace' / 'Hedgefire'
 DESIGN = KIT / 'design' / 'hedgefire'
 WORDMARK = DESIGN / 'wordmark' / 'wordmark.png'
+STUDIO_MARK = DESIGN / 'alyngame' / 'alyngame-mark.png'
 TEMPLATES = KIT / 'reference' / 'ui-originals' / 'Engine' / 'art' / 'ui' / 'textures' / 'textures_fe'
-LAYOUT_REVISION = 3
-# Loading screens: per variant, the wordmark's centre x, top and width as fractions of the master,
-# placed over open sky so it never covers a face, and inside the central 75 % of the width that the
-# 4:3 crop keeps (checked in loading_composition).
-LOADING_MARKS = {'a': (0.50, 0.035, 0.36), 'b': (0.68, 0.035, 0.34), 'c': (0.30, 0.035, 0.32)}
-# A dark band under the engine's loading label, progress bar and legal text (white, drawn from about
-# 73 % of the height down): transparent at SCRIM_START, SCRIM_ALPHA from SCRIM_FULL to the bottom.
-SCRIM_START, SCRIM_FULL, SCRIM_ALPHA, SCRIM_COLOUR = 0.62, 0.74, 0.88, (22, 17, 12)
-FOUR_THREE_MARGIN = 0.125
+LAYOUT_REVISION = 4
+# Centre the two marks below the faces. Tuples are (top, width) as fractions of the master.
+LOADING_TITLE = (0.455, 0.46)
+LOADING_STUDIO = (0.663, 0.106)
+LOADING_UI_TOP = 0.73
+# Darken the map under the engine's progress bar and legal copy while keeping its texture visible.
+SCRIM_START, SCRIM_FULL, SCRIM_ALPHA, SCRIM_COLOUR = 0.64, 0.76, 0.34, (16, 13, 10)
+STUDIO_INK = (220, 208, 185)
 reader = runpy.run_path(str(KIT / 'scripts' / 'preview-rgt.py'))
 
 
@@ -65,15 +65,16 @@ def scrim(size):
     return layer
 
 
-def loading_composition(scene, wordmark, variant):
-    centre, top, width = LOADING_MARKS[variant]
-    if centre - width / 2 < FOUR_THREE_MARGIN or centre + width / 2 > 1 - FOUR_THREE_MARGIN:
-        raise ValueError(f'Loading {variant}: the wordmark would be cut by the 4:3 crop')
+def loading_composition(scene, wordmark, studio):
     canvas = scene.convert('RGBA')
     canvas.alpha_composite(scrim(canvas.size))
-    mark = fit(wordmark, canvas.width * width, canvas.height)
-    layer, pad = with_halo(mark, radius=mark.height * 0.08, opacity=0.65)
-    canvas.alpha_composite(layer, (round(canvas.width * centre - mark.width / 2) - pad, round(canvas.height * top) - pad))
+    for artwork, (top, width) in [(wordmark, LOADING_TITLE), (studio, LOADING_STUDIO)]:
+        mark = fit(artwork, canvas.width * width, canvas.height)
+        layer, pad = with_halo(mark, radius=mark.height * 0.065, opacity=0.72)
+        y = round(canvas.height * top) - pad
+        if layer.width > min(canvas.width, canvas.height * 4 / 3) or y + layer.height > canvas.height * LOADING_UI_TOP:
+            raise ValueError('Loading marks must fit the 4:3 crop and stay above the engine loading text')
+        canvas.alpha_composite(layer, ((canvas.width - layer.width) // 2, y))
     return canvas
 
 
@@ -133,6 +134,10 @@ def build():
     (ROOT / 'Branding').mkdir(parents=True, exist_ok=True)
     with Image.open(WORDMARK) as source:
         wordmark = trimmed(source)
+    with Image.open(STUDIO_MARK) as source:
+        studio = Image.new('RGBA', source.size, STUDIO_INK)
+        studio.putalpha(source.convert('RGBA').getchannel('A'))
+        studio = trimmed(studio)
     catalog = {'version': 1, 'layout_revision': LAYOUT_REVISION, 'brand': 'Hedgefire',
                'selection': 'independent per launch, no immediate repeat', 'surfaces': {}}
     loading_aliases = sorted(p.name for p in TEMPLATES.glob('bkg_app*.rgt'))
@@ -151,7 +156,7 @@ def build():
         for variant in 'abc':
             assets = {}
             with Image.open(DESIGN / surface / f'{surface}-{variant}.png') as master:
-                image = loading_composition(master, wordmark, variant) if surface == 'loading' else master.convert('RGBA')
+                image = loading_composition(master, wordmark, studio) if surface == 'loading' else master.convert('RGBA')
             for aspect, template in [('wide', 'bkg_app_loading_wide_2134x1200_tov.rgt' if surface == 'loading' else 'bkg_mainmenu_wide_2134x1200.rgt'),
                                      ('standard', 'bkg_application_loading_screen.rgt' if surface == 'loading' else 'bkg_mainmenu.rgt')]:
                 relative = f'Branding/{surface}-{variant}-{aspect}.rgt'
@@ -182,7 +187,7 @@ def build():
         alias.parent.mkdir(parents=True, exist_ok=True)
         alias.write_bytes(empty)
     (KIT / 'reports' / 'branding-update-pending.json').write_text(json.dumps({
-        'layout_revision': LAYOUT_REVISION, 'reason': 'Hedgefire art: loading screens with the wordmark, menu backgrounds and title logos',
+        'layout_revision': LAYOUT_REVISION, 'reason': 'Recreated campaign-map backgrounds and Hedgefire loading lockup',
         'source_catalog_sha256': hashlib.sha256((ROOT / 'Branding/catalog.json').read_bytes()).hexdigest(),
         'apply_when': 'Next launcher run, after all Company of Heroes instances close'
     }, indent=2) + '\n', encoding='utf-8')

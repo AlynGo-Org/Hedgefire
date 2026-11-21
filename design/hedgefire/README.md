@@ -7,7 +7,8 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 | --- | --- |
 | `alyngame/` | The AlynGo mark (`alyngo-mark-1.svg`, from alyngo.com) and its renders; the AlynGame lockup (`alyngame-mark.png`) and its frame |
 | `drafts/` | Draft candidates shown to the owner before finals |
-| `loading/`, `menu/` | Loading-screen and main-menu masters, variants a, b and c |
+| `loading/` | Loading-screen masters and generation records [A](loading/loading-a.json), [B](loading/loading-b.json), [C](loading/loading-c.json) |
+| `menu/` | Main-menu masters and generation records [A](menu/menu-a.json), [B](menu/menu-b.json), [C](menu/menu-c.json) |
 | `launcher/` | The launcher's full-window background |
 | `wordmark/`, `emblem/` | The Hedgefire wordmark and emblem (transparent PNG) |
 | `icon/` | The app icon (`hedgefire.ico`) and its masters |
@@ -15,24 +16,26 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 
 ## Layout
 
-- Loading masters keep their figures in the upper two thirds; `scripts/export-branding.py`
-  darkens the lower band under the engine's white loading label and legal text and places the
-  wordmark per variant over open sky (`LOADING_MARKS`), inside the central 75 % that the 4:3 crop
-  keeps.
+- The six front-end masters were edited with OpenAI's built-in image generator from the
+  approved campaign-map illustrations. Their sidecars record the edit prompts and reference
+  hashes. The source layouts, figures, daylight and aged map textures guide the edits.
+- Loading masters keep the faces above the title. `scripts/export-branding.py` centres the
+  Hedgefire wordmark and a small, single-colour AlynGame credit below them. Both marks fit
+  the 4:3 crop and end above the engine overlay. A light darkening of the lower map keeps the
+  loading label, progress bar and legal text readable.
 - Menu masters keep the upper left calm for the title logo and put their figure in the centre
   right, between the title and the live navigation menu at the lower right.
 
 ## Rules
 
-- Images come from the house image server (ai-image-engine). Bring each one in with
-  `python scripts/import-art.py SOURCE.png DESTINATION.png`: the server writes the calling
-  machine's name into a PNG text chunk and its JSON sidecar, and the import drops both while
-  keeping the pixels byte for byte. The sidecar keeps prompt, model, seed, size and options.
+- Bring generated images in with `python scripts/import-art.py SOURCE.png DESTINATION.png`.
+  The import removes PNG text and machine metadata while keeping the pixels byte for byte.
+  For images from the house image server, the sidecar keeps prompt, model, seed, size and options.
   Clips from the house video server come in the same way (`SOURCE.mp4 DESTINATION.mp4`): remuxed
   without metadata, with a sidecar of prompts, model, seed and settings.
-- Neither model draws a brand: the AlynGame lockup is composed from the AlynGo mark and Satoshi
-  Black by `scripts/build-intro.py mark` (the font's licence does not allow keeping it here; the
-  lockup PNG is the master), and the intro overlays both marks from their PNGs.
+- Render the brands from their masters. `scripts/build-intro.py mark` composes the AlynGame
+  lockup from the AlynGo mark and Satoshi Black (the font's licence does not allow keeping it
+  here; the lockup PNG is the master). The intro and loading export use the two PNG masters.
 - The AlynGo mark is rendered from its SVG with resvg (`tools/resvg/`, provenance in
   `reports/resvg-provenance.json`), never redrawn by an image model:
   `tools\resvg\resvg.exe -w 2048 -h 2048 design\hedgefire\alyngame\alyngo-mark-1.svg OUT.png`.

@@ -13,8 +13,9 @@ main menu with the screen `FE_mm_01` and the `FEMovie` product backgrounds, not 
 - **Loading screens.** The application loading screen uses the `bkg_app_loading*` and
   `bkg_application_loading_screen*` textures; maps without their own loading art use
   `Data/scenarios/default_loadscreen.tga`. The engine draws a white "LOADING..." label, its
-  progress bar and the legal text over the lower part (from about 73 % of the height), so the
-  export darkens that band.
+  progress bar and the legal text over the lower part (from about 73 % of the height). Layout
+  revision 4 centres the Hedgefire title and the AlynGame credit above that band. The exporter
+  checks their bounds for the 4:3 crop and darkens the lower map under the live text.
 - **Main menu.** `patch-frontend.js` parses the original screen, gives the empty `bg_new` label a
   full-screen background (`art/ui/textures/hedgefire/menu`), makes the six original portrait
   textures transparent, and checks that nothing else changed: all 77 widgets, their names,
@@ -44,7 +45,11 @@ descriptors are never edited.
 - `scripts/test-branding.py`: every selection, checksums, repeat prevention, the running-game
   guard, the catalog's brand and layout revision, and the seven title-logo overrides.
 - The exporter's pixel round trips (15 variant textures, 7 logos).
-- In game: `python scripts/run-runtime-test.py --frontend-screens 22,30` captures the start-up
-  loading screen (checked on 2026-11-14, run `20261114T114945Z-frontend`). After about 35 s the
-  installed game opens its disc prompt and the Relic Online login over the menu, which need
-  input, so the menu itself is checked by a person.
+- In game: `python scripts/run-runtime-test.py --frontend-screens 22,30,50` captures the loading
+  screen and the main menu if it opens without a prompt. Inspect the captures to verify the
+  art and text positions.
+- Revision 4 was checked in the deployed game on 2026-11-21 (`20261121T215303Z-frontend`).
+  Loading C showed the title and studio credit above the native progress and legal overlays
+  at 28 and 33 seconds. Menu B showed its background, the Hedgefire title, and the campaign
+  and navigation panels at 50 seconds. All six exported scenes were inspected at both
+  aspect ratios. The in-game check sampled one variant per surface at the current window size.
