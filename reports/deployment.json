@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261121T224048574076Z",
+  "deployed_at_utc": "20261121T231751788639Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -95,7 +95,7 @@
     },
     {
       "path": "Hedgefire/Movies/alyngame_intro.avi",
-      "sha256": "25d12d916a664cd62d90f510af45b0d0a2d0b5c1e5fc38c65c696ba581f80807"
+      "sha256": "213fad643ab218fe89e4c56d0490c55f0e4f8baaab368bdcf53ca9f7f510d581"
     },
     {
       "path": "Hedgefire/Movies/blank.avi",
@@ -266,8 +266,64 @@
       "sha256": "479c3391471bd070e386e9579a5ffd82dffa78ba12e82edb92813b4731024be5"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/anti_tank_gun/37mm_pak_35_halftrack.rgd",
+      "sha256": "a83c86f2bac6582f94458d780ae72a95bcf861fd2f94b8a42734df88ca538900"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/anti_tank_gun/37mm_pak_35_halftrack_tread_breaker.rgd",
+      "sha256": "7256b35e2faecef73c8b3040813ea800b5256a4b8257f20da0b718d419e998f4"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/anti_tank_gun/75mm_pak_40_marderiii.rgd",
+      "sha256": "fab9d3c0d53399c10643e4dd33f304d824f58da1e0b2e001dc36881b70d30541"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/anti_tank_gun/apcr_37mm_pak_35_halftrack.rgd",
+      "sha256": "798c69d474b5a29965f9c08e2c6cf9ade233039b878c08f82d5554f526cdc245"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/anti_tank_gun/apcr_75mm_pak_40_marderiii.rgd",
+      "sha256": "eaabd3794c1bbff58c39ede43c28e623f19fb28c21ba343c31038db89f1a5757"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/infantry_anti_tank_weapon/pe_infantry_anti_tank.rgd",
       "sha256": "3b114be94c754d5ad56d5c14586e71d210bb179337cca4543b42d1e45a494b5e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/tank_gun/apcr_pak39_hetzer_gun.rgd",
+      "sha256": "a2f6356bb3d1d4c6113dd78e048681a0ff62627302571b3e3d9d0aab7522cd66"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/tank_gun/apcr_pak43_88mm_jagdpanther_gun.rgd",
+      "sha256": "14ac4598b6f4b6e20e02741cba1fb3203a1de0152ef476c7af963c56bc339463"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/tank_gun/apcr_pe_kwk40_75mm_pziv_gun.rgd",
+      "sha256": "dd22979c4ea0dfedf0b15e4050ec0f67876d2f607f492c5e229af71cfee6936f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/tank_gun/apcr_pe_kwk42_75mm_panther_gun.rgd",
+      "sha256": "dd4fdbefc88f1bff86c90e6428a60b3f410fd6063465aef7945f9cab271cb43b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/tank_gun/kwk39_50mm_h35_upgun.rgd",
+      "sha256": "d89e3a2eb99f6653e2c13ab092868f3a7b9998559827c1ccb7a6e788daa8a937"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/tank_gun/pak39_hetzer_gun.rgd",
+      "sha256": "5bed6737f97b2ac4f815c80133cf3abcb255ec9f20d00f11101d9cd9ca77b9b9"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/tank_gun/pak43_88mm_jagdpanther_gun.rgd",
+      "sha256": "46d5615eea2dca4b69bc8ea32c0f7a35c2adddac33452561a55000ad69c3c17e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/tank_gun/pak43_88mm_kingtiger_gun.rgd",
+      "sha256": "03555d71fd6d87b5f2226ecae17b3061437024852c3f34eca85c51f494b4a8a0"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis_pe/ballistic_weapon/tank_gun/pak43_88mm_kingtiger_gun_campaign.rgd",
+      "sha256": "49f40f039576ced06b6ba59562ca93ca5182ad24db73d9ac8ba7aba859057d2d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/single_fire/rifle/gewehr_43.rgd",
@@ -362,6 +418,38 @@
       "sha256": "8bc0c64f1fcdf969224d9727ebefa001511070ef650b3891df8bea61afa14a46"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+      "sha256": "8514fa4ab9360b001cc7e44f43271227a474488019f0b431b236830529198235"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40_geschutzwagen.rgd",
+      "sha256": "4aa186cb86dc10c22c3d9cb72ced8dcb2e9b21fc04c6caccf2bec5b57d954107"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg.rgd",
+      "sha256": "680589100d2c00a010da08753b31f307a91838ab5258807bb09a917e13ab9dee"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg_sp_caen.rgd",
+      "sha256": "1cfa6a93e340d197e6decaca3adfbcc9d870424992eb87f19ed9a7081d74d60a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg_sp_carpiquet.rgd",
+      "sha256": "e53163335a2b3bde5606d6a5a68560205bdd9ffb47c35c24fb1f480c50c607a5"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg_sp_m01.rgd",
+      "sha256": "51acb170802db5e346edbd845012cdba5aa778fb3cbadd59160f5d98e83f893a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/anti_tank_gun/trun_flak36_88mm_atg_v0.rgd",
+      "sha256": "e366191b294e1269562551cbd7c31db4d5ea0a7a2b157c6db1677075fe05b6be"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/anti_tank_gun/trun_flak36_88mm_atg_v1.rgd",
+      "sha256": "6b5d8dc85bbb615519667cbf6b2994430cd5f38fcc4cc114128bd8d2e68f7d72"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/infantry_anti_tank_weapon/panzerschreck_atw.rgd",
       "sha256": "b20b27815c1b32e255e3852acf5f042896c44569204e4574bee5be589a699443"
     },
@@ -372,6 +460,54 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/infantry_anti_tank_weapon/trun_panzerschreck_atw.rgd",
       "sha256": "b20b27815c1b32e255e3852acf5f042896c44569204e4574bee5be589a699443"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/37mm_hotchkiss_gun.rgd",
+      "sha256": "259ecc88d64ce8b1171c205d9dfeb562a7ef144c1c616eb787fc03817fa09a51"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/kwk36_88mm_tiger_gun.rgd",
+      "sha256": "a4ed4a7326562b6a47ba585c14769f2ae5cd916d655f5b2add7a5a66d4ef3948"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/kwk37_pziv_short_barrel.rgd",
+      "sha256": "7a56b47878be72ef7ca199a25000907aca07447f4d44ed043345dc4ffecdb07b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/kwk40_75mm_pziv_gun.rgd",
+      "sha256": "dd22979c4ea0dfedf0b15e4050ec0f67876d2f607f492c5e229af71cfee6936f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/kwk42_75mm_panther_gun.rgd",
+      "sha256": "8592154ba67f12fd487dad78f9887ee4e3e0f1f322c9fcb6cc64f3f251f991e3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/stuh42_105mm_stug_gun.rgd",
+      "sha256": "268cd300de9faeaa2fb014fae5b001e3da66c6769c15d7d374a749c851b09320"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/stuk40_75mm_stug_gun.rgd",
+      "sha256": "61cb555574aa351dbc6d6cfaa8bd4649ace8ec2cacd39c515e268f6ddc31044a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/villers_bocage_kwk36_88mm_tiger_gun_he.rgd",
+      "sha256": "c896421faf2bc2f8e2bb7dfe5e58f9eb08e4757174fc2594dadef32213cc67c4"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/villers_bocage_kwk36_88mm_tiger_gun_he_double.rgd",
+      "sha256": "8372af4c2428959d6978f8cdad0b4ce31b28acebc4cfca442e44608337997060"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/villers_bocage_kwk36_88mm_tiger_gun_pzgr.rgd",
+      "sha256": "ce9aed18c783669c01d6d1cf53e77afaef49d763f768ee80b7d1c8650209238e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/villers_bocage_kwk36_88mm_tiger_gun_pzgr_double.rgd",
+      "sha256": "c6cf95f315a6d1912c150b2497975c1a48dfe6e0120e4ce823bf32a3a0998993"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/ballistic_weapon/tank_gun/villers_bocage_kwk36_88mm_tiger_gun_regular.rgd",
+      "sha256": "3f09162d05818f53c8b2b147cc89549eeeed08709be5a208f37f233a02b4e8a5"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/small_arms/single_fire/rifle/lee_enfield_sniper_rifle_commando.rgd",
@@ -434,12 +570,44 @@
       "sha256": "75d108ae48e36bd4c51c38339a78a00d0555c4b5b83666ba74cff6172e739886"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/anti_tank_gun/cw_17pounder_at.rgd",
+      "sha256": "a5cff11be6ef8fb89f61d182bdd7564e4c5e242fb013cd611b1650b5f2a02ef5"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/infantry_anti_tank_weapon/piat.rgd",
       "sha256": "ac92801c312a16ad4a5425a207bc042599c16a9e7c99bde96a2c4cabc2be023a"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/infantry_anti_tank_weapon/villers_bocage_piat.rgd",
       "sha256": "c7b82ea3174c533d4580f33da96a6a649ab2aef359b08d12c30900613ebd3a5d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun.rgd",
+      "sha256": "2ec87700cbdaa231151457d2593807903ea8d7891df91bf73277e2eb1cd86a91"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_tetrarch_gun.rgd",
+      "sha256": "0a7ecbcbe49ea2d3db41f262d2f4e5b09a2b9029bc54e89dd362e3e857dae250"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/tank_gun/cw_avre_churchill_gun.rgd",
+      "sha256": "3889b169abda409f8c2305dd618163168c715ffb7c0684052bdf0a89edcb4d79"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/tank_gun/cw_close_support_tetrarch_gun.rgd",
+      "sha256": "a375f13ecbc4f24c63735ec09def233460c48199a987bd41779e330279764131"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/tank_gun/cw_m6_37mm_stuart_gun.rgd",
+      "sha256": "31ec1ae977616692ecbe14c2a8e6fc7f413425d062ef447f991040dc6496e00d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd",
+      "sha256": "427440dfc46c398246dec96cf6875c92f11ccee73177af9d9348e9245f0efc77"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies_cw/ballistic_weapon/tank_gun/cw_qf_6_pdr_churchill_gun.rgd",
+      "sha256": "55ea72d18d0adcbc6325e02233c07014b709eb8cf04ca1f6b204ec82a889b5e5"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/single_fire/rifle/la_fiere_craft_m1903a4_sniper_rifle.rgd",
@@ -518,6 +686,14 @@
       "sha256": "3d9c26ad52bd0726eccfba61d64962ee30d0df5e676c22b0d577d24b62b56579"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/anti_tank_gun/la_fiere_m1_57mm_atg.rgd",
+      "sha256": "fbfc8dfab395b67a8ab30abbe0098059716958b100171e1ab09d3ab0f92e67d4"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+      "sha256": "9fa6c691d93c106f25940998e0626963b5cb765be4e9d9b4d3483393eacae228"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/baker_squad_m18_recoilless_rifle.rgd",
       "sha256": "86ed941cf1f772c7a2822ab1b735b9245a94492ca1a917342039dbbf97d09658"
     },
@@ -544,6 +720,30 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar_smoke.rgd",
       "sha256": "d0f92a4981dfa1d48be328d2ffe48e3e00349019737f7a8a39dc735ae90595d3"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/tank_gun/76mm_hellcat_gun.rgd",
+      "sha256": "53d68abe1c9aa32142a41d632d44cd8fa5d6456e194062618f25a651e870d066"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_upgunned.rgd",
+      "sha256": "ced92d59e9741fcfff76271fdf7e9569f8e3943fdbb4c221cf01a8d99dd2a20b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "sha256": "7062f1ecc6126c70e4c3e249b08b567f6b7a8ef1a7bd827fc8893c0face77e7d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_gun.rgd",
+      "sha256": "1f3c5f0752f78eee77e926e82fd15c1ceca4d58bc702cb24fcb1af08a4844c1b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_hvap.rgd",
+      "sha256": "bd41d8d7ee7c2adcc3b95b12b98265d146bdea7cacdc3e09843d5324b5b71270"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/tank_gun/m7_3in_m10_gun.rgd",
+      "sha256": "5dcdbd247f61d31fec55819b5741d61b1e6327585662c4994a72ef28827d46bf"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
@@ -1783,7 +1983,7 @@
     },
     {
       "path": "Hedgefire/Data/sound/wav/intromovies/alyngame.smf",
-      "sha256": "33e32bf2608cdddc123cc7a8f4a56c1d9936a419b508d14c509a7d4790c56c08"
+      "sha256": "dc9431fb29aeee2ca89d47cee6de8e75979769792e48c7f9c5aef7aa6c730af3"
     },
     {
       "path": "Hedgefire/Data/art/ui/screens/fe_mm_01.screen",

@@ -1,0 +1,124 @@
+-- Engine probe: when does a gun fire at a target beyond its own sight, but inside its range?
+-- In cannon_range run 20261121T225421Z a US 57mm AT gun (sight 45 m) did not fire at an enemy
+-- truck 50 m away on a map revealed with FOW_RevealAll, and in the first run of this probe a Marder
+-- III (sight 35 m) did not fire at a truck 55 m away that a sniper beside it saw. So: does an idle
+-- gun acquire targets only inside its own sight, and does an attack order make it fire from where
+-- it stands at what the player sees?
+-- The shooter faces an unarmed Opel Blitz truck at `distance` (beyond its sight, inside its range
+-- with the change deployed). Per scenario: what the player, the gun and the spotter can see; 15 s
+-- left alone; then Cmd_Attack and 15 s more, logging whether it engages, at what distance, whether
+-- it hits, and how far it moved first.
+--   1. a sniper of the tester's side 45 m beside the truck sees it; the map is not revealed;
+--   3. the same sniper 10 m beside the truck (no doubt about its line of sight);
+--   2. no spotter, the map revealed with FOW_RevealAll.
+-- Result (run 20261121T232248Z, lanes clear of hedges): left alone, the Sherman hit the truck from
+-- 60 m when only the sniper saw it, and from 62 m on the revealed map. Earlier runs in blocked
+-- lanes (30 to 50 m from the start) showed no shot and an ordered drive of 45 to 60 m, which was
+-- first misread as "a gun engages only inside its own sight".
+-- Run: python scripts/run-runtime-test.py probe_spotter_vision --race allies --enemy-race axis
+--      python scripts/run-runtime-test.py probe_spotter_vision --race axis_panzer_elite --enemy-race axis
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local SHOOTERS = {
+	allies = {sbp = "sbps/races/allies/vehicles/m4_sherman_squad.lua", distance = 60, sniper = "sbps/races/allies/soldiers/sniper_squad.lua"},
+	axis_panzer_elite = {sbp = "sbps/races/axis_panzer_elite/vehicles/marderiii_squad.lua", distance = 55, sniper = "sbps/races/axis/soldiers/sniper.lua"},
+}
+local TRUCK = BP_GetSquadBlueprint("sbps/races/axis/vehicles/opel_blitz_squad.lua")
+local me = Game_GetLocalPlayer()
+local shooter = SHOOTERS[Player_GetRaceName(me)] or SHOOTERS.allies
+local gun = SGroup_Create("tz_gun")
+local target = SGroup_Create("tz_target")
+local spotter = SGroup_Create("tz_spotter")
+local scene = {}
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+local function first(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+-- Lanes clear of hedges and buildings for 70 m (probe_lane_survey, 2026-11-22): 70, 90 to 130, 150.
+local function spot(lane, distance, side) return TZ_NearStart(15 + distance, lane + (side or 0)) end
+-- Error texts carry newlines, which would cut the result line; keep the first line only.
+local function try(f, a, b, c)
+	local ok, value = pcall(f, a, b, c)
+	if ok then return tostring(value) end
+	local text = string.gsub(tostring(value), "\n.*", "")
+	return "error " .. text
+end
+local function health()
+	if SGroup_CountSpawned(target) == 0 then return 0 end
+	local ok, value = pcall(function() return Entity_GetHealth(Squad_EntityAt(first(target), 0)) end)
+	if ok then return value end
+	return 0
+end
+local function attacking(sg)
+	if SGroup_CountSpawned(sg) == 0 then return false end
+	local ok, value = pcall(Squad_IsAttacking, first(sg), 1)
+	return ok and value == true
+end
+local function vision(label)
+	local truck = first(target)
+	TZ_Log("info", label .. ": player sees (2 args) " .. try(Player_CanSeeSquad, me, truck))
+	TZ_Log("info", label .. ": player sees (3 args) " .. try(Player_CanSeeSquad, me, truck, false))
+	TZ_Log("info", label .. ": gun sees " .. try(Squad_CanSeeSquad, first(gun), truck))
+	TZ_Log("info", label .. ": gun can attack now " .. try(Entity_CanAttackNow, Squad_EntityAt(first(gun), 0), Squad_EntityAt(truck, 0)))
+	if SGroup_CountSpawned(spotter) > 0 then TZ_Log("info", label .. ": spotter sees " .. try(Squad_CanSeeSquad, first(spotter), truck)) end
+end
+local function watchFor(seconds)
+	return function()
+		if attacking(gun) and not scene.engaged then
+			scene.engaged = true
+			if SGroup_CountSpawned(target) > 0 then
+				scene.at = World_DistancePointToPoint(Squad_GetPosition(first(gun)), Squad_GetPosition(first(target)))
+			end
+		end
+		return World_GetGameTime() - scene.since >= seconds
+	end
+end
+
+local function scenario(lane, label, withSpotter, spotterSide)
+	return {
+		{name = label .. " setup", wait = 1, run = function()
+			SGroup_DestroyAllSquads(gun)
+			SGroup_DestroyAllSquads(target)
+			SGroup_DestroyAllSquads(spotter)
+			local here, there = spot(lane, 0), spot(lane, shooter.distance)
+			Util_CreateSquads(me, gun, BP_GetSquadBlueprint(shooter.sbp), here, nil, 1, nil, nil, nil, nil, there)
+			Util_CreateSquads(opponent(), target, TRUCK, there)
+			if withSpotter then Util_CreateSquads(me, spotter, BP_GetSquadBlueprint(shooter.sniper), spot(lane, shooter.distance, spotterSide or 45)) end
+			scene = {start = health(), since = World_GetGameTime(), engaged = false}
+			TZ_Log("info", label .. ": distance " .. World_DistancePointToPoint(Squad_GetPosition(first(gun)), Squad_GetPosition(first(target))))
+		end},
+		{name = label .. " vision", wait = 2, run = function() vision(label) end},
+		{name = label .. " alone", poll = watchFor(15), timeout = 20},
+		{name = label .. " alone result", run = function()
+			TZ_Log("info", label .. ": left alone, engaged " .. tostring(scene.engaged) .. ", truck health " .. scene.start .. " -> " .. health())
+			scene.start, scene.since, scene.engaged = health(), World_GetGameTime(), false
+			scene.from = Squad_GetPosition(first(gun))
+			Cmd_Attack(gun, target)
+		end},
+		{name = label .. " ordered", poll = watchFor(15), timeout = 20},
+		{name = label .. " ordered result", run = function()
+			TZ_Log("info", label .. ": ordered, engaged " .. tostring(scene.engaged) .. " at " .. tostring(scene.at) .. " m, truck health "
+				.. scene.start .. " -> " .. health() .. ", moved " .. World_DistancePointToPoint(scene.from, Squad_GetPosition(first(gun))) .. " m")
+		end},
+	}
+end
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+	local start = Player_GetStartingPosition(me)
+	TZ_Log("info", "tester army: " .. Player_GetRaceName(me) .. ", start " .. start.x .. ", " .. start.z)
+end}}
+TZ_Append(steps, scenario(100, "A lane 100, sniper 12 m beside the truck", true, 12))
+TZ_Append(steps, scenario(110, "B lane 110, sniper 12 m beside the truck", true, 12))
+table.insert(steps, {name = "reveal", run = function() FOW_RevealAll() end})
+TZ_Append(steps, scenario(100, "C lane 100, map revealed, no spotter", false))
+table.insert(steps, {name = "clean up", run = function() SGroup_DestroyAllSquads(gun); SGroup_DestroyAllSquads(target); SGroup_DestroyAllSquads(spotter) end})
+TZ_Run(steps)

@@ -19,7 +19,8 @@ A separate six-person US elite mortar section is available from the Weapons
 Support Center, with 25-pounder shell damage and triple mortar range.
 See `docs/elite-mortar.md` for its composition, price and verification limits.
 Sniper range and sight are doubled; machine-gun and infantry anti-tank launcher
-range and sight are multiplied by 1.5. See `docs/range-sight.md`.
+range and sight are multiplied by 1.5; tank and tank destroyer gun range is doubled and
+anti-tank gun range multiplied by 1.5, with their sight unchanged. See `docs/range-sight.md`.
 Engineer squads that buy the Structure Repair Kit (British: Expert Engineer)
 repair the player HQ, bunker, machine-gun nest or converted house they occupy: the structure's own
 panel shows a Repair toggle while they are inside, its health rises as an HQ's does, the spinning

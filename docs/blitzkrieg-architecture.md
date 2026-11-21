@@ -131,6 +131,13 @@ copy of that file.
      target that walks out of the area while it still runs ([measured in game](#measured-in-game)).
      Area-applied `upgrade_add` is not removed either, so the forward HQ removes its upgrades in
      its end actions.
+9. **Long gun range with short sight.** Blitzkrieg lowers tank sight to 20 m (stock 35) and lengthens
+   cannon range (Sherman 60, Tiger 65), and lets its tanks, tank destroyers and anti-tank infantry see
+   enemy vehicles at 70 to 90 m through `sight_ext.extended_sight` (`extended_sight_radius`, with
+   `extended_sight_target_info` = enemy and `has_unit_type` vehicle); its snipers see enemy infantry at
+   80 m the same way. The stock game uses the mechanism only for Panzer Elite infantry and crews
+   (vehicles at 70 m, `tank_awareness` at 90 m) and the 250 Vampire (infantry at 80 m). This project's
+   tank and anti-tank guns kept their sight instead (user decision, 2026-11-22; `range-sight.md`).
 
 None of Blitzkrieg's repair abilities works from inside a structure or repairs houses.
 This project's in-structure repair combines patterns 1, 2, 3 and 8 (`docs/garrison-repair.md`).
@@ -153,7 +160,7 @@ could not cast a targeted Repair with those flags on its own structure (revision
 
 A precedent shows that the engine accepts a combination; how it behaves is measured with the
 [runtime harness](runtime-testing.md). Probes and cases are in `tests/runtime/cases/`; all
-measured from 2026-11-09 to 2026-11-12, with US units unless a row names another army.
+measured from 2026-11-09 to 2026-11-22, with US units unless a row names another army.
 
 | Behaviour | Measured by |
 | --- | --- |
@@ -181,12 +188,14 @@ measured from 2026-11-09 to 2026-11-12, with US units unless a row names another
 | A player upgrade's swap (`replace_ability_action` with `requires_removal`, in a filter action per squad type) of an always_on ability reaches only the squads made after the upgrade completed: Panzer Grenadiers that existed kept the old one, also after leaving and entering a structure again, while the swap of their stock Repair did happen. An always_on ability gated by `required_player_upgrade` switches at once on every squad, inside a structure too (2.25 to 6.5 hit points per second at the purchase of Advanced Repair) | `probe_pe_improvement`, `probe_pe_ownership`, `garrison_repair_armies` (Panzer Elite) |
 | `Squad_IsDoingAbility` on an always_on ability tells whether the squad owns it, whether or not its requirements hold. `Cmd_Ability` runs an ability that the squad does not own (a stock Repair the squad had swapped away healed at its own rate), so it cannot test ownership | `probe_pe_ownership`, `probe_pe_vanilla_improvement` |
 | `Cmd_InstantUpgrade(player, upgrade)` buys a player upgrade as the purchase button does: its actions reach the squads, and `Player_HasUpgrade` turns true | `probe_pe_improvement`, `garrison_repair_armies` |
+| A gun fires, without an order, at a target that only another squad of its player sees: a Sherman (sight 35 m, range 80 m) hit a truck 60 m away that only a sniper beside the truck saw. On a map revealed with `FOW_RevealAll` it fires at such a target too | `probe_spotter_vision` (run `20261121T232248Z`), `cannon_range` |
+| Hedges and buildings block the line of fire: left alone, a gun does not fire at a target behind them; ordered to attack, it drives closer first (10 to 60 m on `2p_argentan_crossroads`). Runs in blocked lanes were first misread as "a gun engages only inside its own sight"; the same shot fired from 60 m in a clear lane | `probe_lane_survey` (run `20261121T231946Z`), `probe_spotter_vision` |
 
 ## This project against these patterns (audit, 2026-11-07)
 
 | Feature | Mechanism here | Blitzkrieg pattern | Verdict |
 | --- | --- | --- | --- |
-| Range and sight (`docs/range-sight.md`) | Weapon and sight values in attribute data | Same kind of data edits | Aligned |
+| Range and sight (`docs/range-sight.md`) | Weapon and sight values in attribute data | Same kind of data edits; for cannons, extended sight against vehicles (9) | Aligned; the tank and anti-tank guns keep their sight by the user's choice (2026-11-22), so their long shots need a spotter |
 | Sniper population (`docs/sniper-population.md`) | Squad population values | Same | Aligned |
 | Elite mortar (`docs/elite-mortar.md`) | New blueprints, art and strings | 6 | Aligned. Not registered for AI or SCAR; the AI does not build it |
 | Camera zoom (`docs/camera-zoom.md`) | `Data\camera.lua` | 7 | Identical |

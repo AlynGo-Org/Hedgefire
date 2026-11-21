@@ -1,5 +1,6 @@
 'use strict';
-// Scale sniper, machine-gun and infantry anti-tank weapon ranges and their sight.
+// Scale weapon ranges (snipers, machine guns, infantry anti-tank launchers, tank and tank destroyer
+// guns, anti-tank guns) and, for the first three groups, their sight.
 // Scope and exclusions: docs/range-sight.md. Targets: config/range-sight.json.
 //
 //   node scripts/set-range-sight.js --write   build source overrides from vanilla
@@ -88,7 +89,9 @@ const report = {
   files: results.map(({relative, candidate, edits}) => ({file: relative, sha256: lib.sha(candidate), edits})),
   verification: 'Each file decodes to vanilla plus exactly the listed edits; header, non-data chunks and CRC are valid.',
   game_started: false,
-  runtime_validation: {Skirmish: 'Pending user test', Campaign: 'Pending fresh mission test', LAN: 'Pending identical-mod peer test'},
+  runtime_validation: {
+    Skirmish: 'Tank and anti-tank guns: harness case cannon_range, every army (docs/range-sight.md). Snipers, machine guns and launchers: pending user test',
+    Campaign: 'Pending fresh mission test', LAN: 'Pending identical-mod peer test'},
 };
 fs.writeFileSync(path.join(lib.kit, 'reports/range-sight-verification.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source verified',

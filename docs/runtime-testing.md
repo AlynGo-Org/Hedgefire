@@ -145,6 +145,16 @@ TZ_Run({
   so the harness drives every step from one interval rule; never re-add a rule from inside itself.
 - Check each link of the chain separately (garrison repair: inside, marked, ordered, repairing at
   the vanilla rate, stopping, unmarked), so that a failure names the broken link.
+- Long shots need a clear line of fire. On `2p_argentan_crossroads` hedges and buildings block
+  many lanes, and which ones depends on the start: a gun left alone then does not fire, and an
+  ordered one drives closer. `probe_lane_survey` lists the clear lanes from the start it got;
+  `cannon_range` tries several lanes per shot. A shot that only fails proves nothing until the
+  same lane has carried a shot.
+- Arguments measured in game (2026-11-22): `Squad_IsAttacking(squad, seconds)`;
+  `Player_CanSeeSquad(player, squad, all)` needs its third, boolean argument; `Squad_CanSeeSquad`,
+  `Entity_CanSeeEntity` and `Entity_CanAttackNow` refused every two- to four-argument list tried
+  (`probe_lane_survey`). `Util_CreateSquads`'s eleventh argument (`spawn_facing`) sets the
+  direction a squad faces, which matters for guns with a limited arc.
 
 **Probes** (`probe_*.scar`) measure an engine fact a design depends on, with info lines; they fail
 only when the fact cannot be measured. Facts measured so far, with their probe, are in

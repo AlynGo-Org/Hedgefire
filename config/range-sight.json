@@ -127,6 +127,68 @@
         "slot_item/villers_bocage_piat.rgd"
       ],
       "sight_modifier_donor": "slot_item/villers_bocage_commander_slot_item.rgd"
+    },
+    "tank_gun": {
+      "range_multiplier": 2,
+      "sight_multiplier": 1,
+      "weapons": [
+        "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+        "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_upgunned.rgd",
+        "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_gun.rgd",
+        "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_hvap.rgd",
+        "weapon/allies/ballistic_weapon/tank_gun/m7_3in_m10_gun.rgd",
+        "weapon/allies/ballistic_weapon/tank_gun/76mm_hellcat_gun.rgd",
+        "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun.rgd",
+        "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_tetrarch_gun.rgd",
+        "weapon/allies_cw/ballistic_weapon/tank_gun/cw_close_support_tetrarch_gun.rgd",
+        "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd",
+        "weapon/allies_cw/ballistic_weapon/tank_gun/cw_qf_6_pdr_churchill_gun.rgd",
+        "weapon/allies_cw/ballistic_weapon/tank_gun/cw_avre_churchill_gun.rgd",
+        "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m6_37mm_stuart_gun.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/kwk36_88mm_tiger_gun.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/kwk40_75mm_pziv_gun.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/kwk37_pziv_short_barrel.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/kwk42_75mm_panther_gun.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/37mm_hotchkiss_gun.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/stuk40_75mm_stug_gun.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/stuh42_105mm_stug_gun.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/villers_bocage_kwk36_88mm_tiger_gun_regular.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/villers_bocage_kwk36_88mm_tiger_gun_he.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/villers_bocage_kwk36_88mm_tiger_gun_he_double.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/villers_bocage_kwk36_88mm_tiger_gun_pzgr.rgd",
+        "weapon/axis/ballistic_weapon/tank_gun/villers_bocage_kwk36_88mm_tiger_gun_pzgr_double.rgd",
+        "weapon/axis_pe/ballistic_weapon/tank_gun/apcr_pe_kwk40_75mm_pziv_gun.rgd",
+        "weapon/axis_pe/ballistic_weapon/tank_gun/apcr_pe_kwk42_75mm_panther_gun.rgd",
+        "weapon/axis_pe/ballistic_weapon/tank_gun/kwk39_50mm_h35_upgun.rgd",
+        "weapon/axis_pe/ballistic_weapon/tank_gun/pak39_hetzer_gun.rgd",
+        "weapon/axis_pe/ballistic_weapon/tank_gun/apcr_pak39_hetzer_gun.rgd",
+        "weapon/axis_pe/ballistic_weapon/tank_gun/pak43_88mm_jagdpanther_gun.rgd",
+        "weapon/axis_pe/ballistic_weapon/tank_gun/apcr_pak43_88mm_jagdpanther_gun.rgd",
+        "weapon/axis_pe/ballistic_weapon/tank_gun/pak43_88mm_kingtiger_gun.rgd",
+        "weapon/axis_pe/ballistic_weapon/tank_gun/pak43_88mm_kingtiger_gun_campaign.rgd"
+      ]
+    },
+    "anti_tank_gun": {
+      "range_multiplier": 1.5,
+      "sight_multiplier": 1,
+      "weapons": [
+        "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+        "weapon/allies/ballistic_weapon/anti_tank_gun/la_fiere_m1_57mm_atg.rgd",
+        "weapon/allies_cw/ballistic_weapon/anti_tank_gun/cw_17pounder_at.rgd",
+        "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+        "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40_geschutzwagen.rgd",
+        "weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg.rgd",
+        "weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg_sp_caen.rgd",
+        "weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg_sp_carpiquet.rgd",
+        "weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg_sp_m01.rgd",
+        "weapon/axis/ballistic_weapon/anti_tank_gun/trun_flak36_88mm_atg_v0.rgd",
+        "weapon/axis/ballistic_weapon/anti_tank_gun/trun_flak36_88mm_atg_v1.rgd",
+        "weapon/axis_pe/ballistic_weapon/anti_tank_gun/37mm_pak_35_halftrack.rgd",
+        "weapon/axis_pe/ballistic_weapon/anti_tank_gun/37mm_pak_35_halftrack_tread_breaker.rgd",
+        "weapon/axis_pe/ballistic_weapon/anti_tank_gun/apcr_37mm_pak_35_halftrack.rgd",
+        "weapon/axis_pe/ballistic_weapon/anti_tank_gun/75mm_pak_40_marderiii.rgd",
+        "weapon/axis_pe/ballistic_weapon/anti_tank_gun/apcr_75mm_pak_40_marderiii.rgd"
+      ]
     }
   }
 }
