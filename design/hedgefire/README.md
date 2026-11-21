@@ -12,7 +12,7 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 | `launcher/` | The launcher's full-window background |
 | `wordmark/` | The [Company of Heroes line](wordmark/company-of-heroes.json), the [Hedgefire line](wordmark/wordmark.json), and the composed `title-lockup.png` |
 | `emblem/`, `icon/` | The [helmet and hedgerow emblem master](emblem/emblem.json) and the Windows `hedgefire.ico` export |
-| `intro/` | The intro's two scenes from the house video server (`mark-scene.mp4`, `title-scene-motion.mp4`), the title scene's still, and `intro.json`; the build is described in `docs/intro.md` |
+| `intro/` | The Normandy map, landscape and foreground hawthorn plates with their generation records in `map-to-field/`, and the film specification in `intro.json`. See `docs/intro.md`. |
 
 ## Layout
 

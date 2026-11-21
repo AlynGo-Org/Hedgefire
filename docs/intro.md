@@ -1,9 +1,9 @@
 # Start-up intro
 
-The game starts with the AlynGame mark over smoke and embers, then a hard cut on an impact sound
-to Company of Heroes above the Hedgefire edition over a burning Normandy
-hedgerow (about 10.5 s). Design: `docs/hedgefire-design.md`, section 8. Art rules and sources:
-`design/hedgefire/README.md`.
+The 13.1-second film opens on a field map of Normandy in 1944. The AlynGame mark appears beside
+the map while a red pencil line traces the road. A cut carries that bend into the countryside and
+reveals Company of Heroes above Hedgefire. Paper and pencil give way to wind and a quiet original
+score. The film has no dialogue. See `docs/hedgefire-design.md`, section 8.
 
 ## How the game plays it
 
@@ -28,22 +28,21 @@ hedgerow (about 10.5 s). Design: `docs/hedgefire-design.md`, section 8. Art rule
 ## Building it
 
 ```powershell
-# Bring a clip from the house video server in without machine metadata (also stills: .png).
-python .\scripts\import-art.py "<server output>.mp4" .\design\hedgefire\intro\<name>.mp4
 # Rebuild the AlynGame lockup after an edit to the studio emblem or lettering.
 .\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py mark
 # Rebuild the shared two-line title and the game's title textures.
 .\tools\art-venv\Scripts\python.exe .\scripts\export-branding.py
-# The intro, the blank clip and the five descriptors, from design/hedgefire/intro/intro.json.
-.\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py build
+# Build the game files and an optional review MP4 with sound.
+.\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py build --preview reports/runtime/alyngame-map-to-field-preview.mp4
 python .\scripts\manage.py deploy
 ```
 
-The house video server (LTX-2.5, 30 fps) makes only the two scenes; `build-intro.py` overlays both
-marks from their exact PNGs, finds the impact in the title scene's sound (`title_at: null` in
-`intro.json`; it is at the scene's start), normalises the loudness, encodes the movie and writes the
-sound bank files. Tests: `tools\art-venv\Scripts\python.exe -m unittest test-build-intro` from
-`scripts`.
+The three plates and their creation records are under `design/hedgefire/intro/map-to-field/`.
+`scripts/map_intro.py` animates the traced route, camera and foreground foliage from the stills,
+composites the shared AlynGame and game title PNGs and synthesizes the stereo soundtrack.
+`intro.json` sets the shot lengths and artwork paths. `build-intro.py` encodes the game video
+and sound bank from the same master. Run the tests from `scripts` with
+`..\tools\art-venv\Scripts\python.exe -m unittest test-build-intro`.
 
 ## What the engine's player accepts
 
@@ -60,11 +59,13 @@ frames under that load. Each finding below comes from an in-game probe
 | The same with a hard cut instead of the dip to black | All 29 captures from 22 s to 36 s clean | `20261114T134109Z-frontend` |
 | New title and studio artwork with the same encoder settings | Access violation in the DivX decoder during the title scene on both starts | `20261121T221410Z-frontend`, `20261121T221935Z-frontend` |
 | New artwork with zero-motion prediction | Both runs played through the intro and reached the front end | `20261121T222120Z-frontend`, `20261121T222251Z-frontend` |
+| Map-to-field film with zero-motion prediction | Both shots played through; moving foliage and road edges lost detail | `20261121T231244Z-frontend` |
+| Map-to-field film encoded with Xvid | Both shots, the fade and the loading screen played through; the landscape retained more detail | `20261121T231758Z-frontend` |
 
-The current `encode_avi` writes MPEG-4 tagged `DXGM` at 1280×720 and 29.97 fps. It uses two
-passes at 4 Mbit/s (cap 4.5, buffer 500 kbit), zero-motion prediction, no B-frames, a keyframe
-every 15 frames and at the cut, and MP3 at 160 kbit/s and 48 kHz. The stock intros run at
-about 4 Mbit/s too.
+The current `encode_avi` uses Xvid to write MPEG-4 tagged `DXGM` at 1280×720 and 29.97 fps.
+It uses two passes with a target of 4 Mbit/s (cap setting 4.5 Mbit/s, 500 kbit buffer),
+no B-frames, a keyframe interval of 15 frames and a forced keyframe at the cut. The AVI
+carries stereo MP3 at 160 kbit/s and 48 kHz. The stock intros run at about 4 Mbit/s too.
 
 ## Checking it
 
@@ -78,5 +79,6 @@ about 4 Mbit/s too.
   carry no sound, so a change to the sound needs a person to listen in a normal start
   (`Start-Mod.cmd`). On 2026-11-14 such a start (full screen, sound on) showed its window only
   after about 100 s, against 22 to 42 s for the harness's windowed start.
+  The map-to-field sound bank was decoded separately as 13.1 s of stereo MP3.
 - If the engine ever refuses the intro, the fallback in design section 8 applies: start with
   `-nomovies` (the launcher's `skip_movies`) and keep the intro as a file.

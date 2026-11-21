@@ -1,10 +1,8 @@
 """Build Hedgefire's start-up intro (docs/hedgefire-design.md, section 8).
 
-The AlynGame mark resolves over smoke and embers with a warm glint, then the Hedgefire title
-appears over the burning hedgerow on the sound's impact. The house video server makes only the two
-scenes (design/hedgefire/intro/). The same PNG marks used in the front end are overlaid here.
-The game plays the result as its optional intro, and the four stock
-intros are replaced by a one-frame blank clip. Needs Pillow and tools/ffmpeg:
+A traced route leads from a wartime survey map to the same road in Normandy.
+The game plays the film as its optional intro, and the four stock intros
+play a one-frame blank clip. Needs Pillow and tools/ffmpeg:
 
     tools\\art-venv\\Scripts\\python.exe scripts\\build-intro.py mark
     tools\\art-venv\\Scripts\\python.exe scripts\\build-intro.py build
@@ -18,17 +16,18 @@ metadata), blank.avi and the five *Intro.lua overrides.
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
 import importlib.util
 import json
-import math
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import sys
 import tempfile
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image
+
+import map_intro
 
 KIT = Path(__file__).resolve().parents[1]
 FFMPEG = KIT / 'tools' / 'ffmpeg' / 'ffmpeg.exe'
@@ -44,45 +43,29 @@ ENGINE_ARCHIVE = KIT.parent / 'Engine' / 'Archives' / 'Engine.sga'
 SOUND_TEMPLATE_ENTRY = 'sound/intromovies/relic.bsc'
 SOUND_TEMPLATE = KIT / 'reference' / 'Engine' / 'sound' / 'intromovies' / 'relic.bsc'
 
-SIZE = (1280, 720)
-FPS = '30000/1001'
-FPS_VALUE = 30000 / 1001
+SIZE = map_intro.SIZE
+FPS = map_intro.FPS
 INTRO_FILE = 'alyngame_intro.avi'
 BLANK_FILE = 'blank.avi'
 SOUND_NAME = 'alyngame'
 STOCK_INTROS = ('RelicIntro.lua', 'ThqIntro.lua', 'NvidiaIntro.lua', 'DivxIntro.lua')
 
 BRAND_BACKGROUND = (27, 24, 18)
-GLINT_COLOUR = (240, 229, 202)
-MARK_WIDTH = 560
-WORDMARK_WIDTH = 620
-TITLE_CENTRE_Y = 200
 COVER = f'scale={SIZE[0]}:{SIZE[1]}:force_original_aspect_ratio=increase,crop={SIZE[0]}:{SIZE[1]},setsar=1'
 CLEAN = ['-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-flags:a', '+bitexact']
 
 
-@dataclass(frozen=True)
-class IntroSpec:
-    mark_scene: Path
-    title_scene: Path
-    mark: Path
-    wordmark: Path
-    mark_seconds: float
-    title_seconds: float
-    title_at: float | None = None  # seconds into the title scene; None = its loudest moment (the impact)
-
-
-def load_spec(path: Path) -> IntroSpec:
+def load_spec(path: Path) -> map_intro.Film:
     data = json.loads(path.read_text(encoding='utf-8'))
     folder = path.parent
-    return IntroSpec(
-        mark_scene=(folder / data['mark_scene']).resolve(),
-        title_scene=(folder / data['title_scene']).resolve(),
-        mark=(folder / data['mark']).resolve(),
-        wordmark=(folder / data['wordmark']).resolve(),
-        mark_seconds=float(data['mark_seconds']),
-        title_seconds=float(data['title_seconds']),
-        title_at=data.get('title_at'),
+    return map_intro.Film(
+        map_plate=(folder / data['map_plate']).resolve(),
+        field_plate=(folder / data['field_plate']).resolve(),
+        hedge=(folder / data['hedge']).resolve(),
+        studio=(folder / data['studio']).resolve(),
+        title=(folder / data['title']).resolve(),
+        map_seconds=float(data['map_seconds']),
+        field_seconds=float(data['field_seconds']),
     )
 
 
@@ -143,19 +126,19 @@ def write_sound(source: Path, target: Path) -> None:
 def encode_avi(source: Path, target: Path, cut: float | None = None) -> None:
     """The stock intros' format: AVI, MPEG-4 ASP tagged DXGM, 1280x720 at 29.97 fps, MP3; no metadata.
 
-    What the engine's DivX decoder plays cleanly, found by in-game probes (docs/intro.md): two passes
-    at the stock intros' rate (about 4 Mbit/s) with a small buffer, a keyframe every half second and
-    at the cut, no B-frames and no scene-change keyframe bursts. The redesigned intro passed
-    the in-game decoder checks with zero-motion prediction."""
+    Encode near the stock rate in two passes, with frequent keyframes and no B-frames.
+    Xvid preserves more of the moving landscape than native MPEG-4 with zero-motion prediction.
+    See the playback probes in docs/intro.md."""
     target.parent.mkdir(parents=True, exist_ok=True)
     keyframes = ['-force_key_frames', f'{cut:.3f}'] if cut is not None else []
-    video = ['-vf', f'{COVER},fps={FPS},format=yuv420p', '-c:v', 'mpeg4', '-vtag', 'DXGM', '-bf', '0', '-g', '15',
-             '-motion_est', 'zero',
-             '-sc_threshold', '1000000000', *keyframes, '-b:v', '4000k', '-maxrate', '4500k', '-bufsize', '500k']
+    video = ['-vf', f'{COVER},fps={FPS}', '-c:v', 'libxvid', '-me_quality', '5', '-trellis', '1',
+             '-threads', '4', '-vtag', 'DXGM', '-pix_fmt', 'yuv420p', '-g', '15', '-bf', '0',
+             *keyframes, '-b:v', '4000k', '-maxrate', '4500k', '-bufsize', '500k']
     with tempfile.TemporaryDirectory(prefix='hedgefire-avi-') as work:
         log = Path(work) / 'pass'
-        run('-i', source, '-map', '0:v:0', *video, '-pass', '1', '-passlogfile', log, '-an', '-f', 'null', 'NUL')
-        run('-i', source, '-map', '0:v:0', '-map', '0:a:0', *video, '-pass', '2', '-passlogfile', log,
+        inputs = ['-filter_threads', '2', '-i', source, '-map', '0:v:0']
+        run(*inputs, *video, '-pass', '1', '-passlogfile', log, '-an', '-f', 'null', 'NUL')
+        run(*inputs, '-map', '0:a:0', *video, '-pass', '2', '-passlogfile', log,
             '-c:a', 'libmp3lame', '-b:a', '160k', '-ar', '48000', '-ac', '2', *CLEAN, target)
 
 
@@ -164,20 +147,6 @@ def write_blank(target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     run('-f', 'lavfi', '-i', f'color=black:size={SIZE[0]}x{SIZE[1]}:rate={FPS}', '-frames:v', '1',
         '-c:v', 'mpeg4', '-vtag', 'DXGM', '-q:v', '2', '-an', *CLEAN, target)
-
-
-def loudest_moment(source: Path, within: float, window: float = 0.05) -> float:
-    """Onset of the loudest event in the first `within` seconds of the sound (the impact): the first
-    short window that reaches half the energy of the loudest one."""
-    rate = 8000
-    pcm = run('-i', source, '-t', within, '-vn', '-ac', '1', '-ar', rate, '-f', 's16le', '-')
-    samples = struct.unpack(f'<{len(pcm) // 2}h', pcm[:len(pcm) // 2 * 2])
-    size = int(rate * window)
-    energies = [sum(sample * sample for sample in samples[start:start + size]) for start in range(0, len(samples) - size + 1, size)]
-    if not energies:
-        return 0.0
-    threshold = max(energies) / 2
-    return next(index for index, energy in enumerate(energies) if energy >= threshold) * window
 
 
 def compose_mark(emblem_png: Path, lettering_png: Path, target: Path) -> tuple[int, int]:
@@ -205,134 +174,45 @@ def scaled(image: Image.Image, width: int) -> Image.Image:
     return image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS)
 
 
-def ramp(t: float, start: float, end: float) -> float:
-    """0 before start, 1 after end, smooth in between."""
-    if t <= start:
-        return 0.0
-    if t >= end:
-        return 1.0
-    x = (t - start) / (end - start)
-    return x * x * (3 - 2 * x)
-
-
-def with_opacity(image: Image.Image, opacity: float) -> Image.Image:
-    faded = image.copy()
-    faded.putalpha(image.getchannel('A').point(lambda alpha: round(alpha * opacity)))
-    return faded
-
-
-def render_mark_frames(mark_png: Path, count: int, folder: Path, seconds: float) -> None:
-    """The lockup fades in, a warm glint sweeps across it, then it fades out."""
-    with Image.open(mark_png) as source:
-        lockup = scaled(source.convert('RGBA'), MARK_WIDTH)
-    x, y = (SIZE[0] - lockup.width) // 2, (SIZE[1] - lockup.height) // 2
-    alpha = lockup.getchannel('A')
-    band = round(lockup.height * 1.2)
-    # A soft diagonal band, wider than it is bright, moved across the lockup and kept inside its shape.
-    stripe = Image.new('L', (band * 2, lockup.height * 3), 0)
-    stripe_draw = ImageDraw.Draw(stripe)
-    for column in range(band * 2):
-        stripe_draw.line([(column, 0), (column, stripe.height)], fill=round(230 * max(0.0, 1 - abs(column - band) / band) ** 2))
-    stripe = stripe.rotate(-20, resample=Image.Resampling.BICUBIC, expand=False)
-    fade_in, glint, fade_out = (0.11 * seconds, 0.30 * seconds), (0.37 * seconds, 0.59 * seconds), (0.85 * seconds, 0.96 * seconds)
-    for index in range(count):
-        t = index / FPS_VALUE
-        opacity = ramp(t, *fade_in) * (1 - ramp(t, *fade_out))
-        frame = Image.new('RGBA', SIZE, (0, 0, 0, 0))
-        shown = lockup
-        if glint[0] < t < glint[1]:
-            progress = (t - glint[0]) / (glint[1] - glint[0])
-            mask = Image.new('L', lockup.size, 0)
-            mask.paste(stripe, (round(-band * 2 + progress * (lockup.width + band * 2)), -lockup.height))
-            light = Image.new('RGBA', lockup.size, GLINT_COLOUR + (0,))
-            light.putalpha(ImageChops.multiply(mask, alpha))
-            shown = Image.alpha_composite(lockup, light)
-        frame.alpha_composite(with_opacity(shown, opacity), (x, y))
-        frame.save(folder / f'{index:04d}.png', compress_level=1)
-
-
-def render_title_frames(wordmark_png: Path, count: int, folder: Path, title_at: float) -> None:
-    """The wordmark lands on the impact: it fades in while settling from 106 % to its size, over a soft shadow."""
-    with Image.open(wordmark_png) as source:
-        wordmark = source.convert('RGBA')
-    wordmark = scaled(wordmark.crop(wordmark.getchannel('A').getbbox()), WORDMARK_WIDTH)
-    pad = 40
-    shadow = Image.new('RGBA', (wordmark.width + pad * 2, wordmark.height + pad * 2), (0, 0, 0, 0))
-    shadow_alpha = Image.new('L', shadow.size, 0)
-    shadow_alpha.paste(wordmark.getchannel('A').point(lambda a: round(a * 0.78)), (pad, pad))
-    edge = shadow_alpha.filter(ImageFilter.MaxFilter(5))
-    shadow.putalpha(ImageChops.lighter(edge, shadow_alpha.filter(ImageFilter.GaussianBlur(12))))
-    title = shadow.copy()
-    title.alpha_composite(wordmark, (pad, pad))
-    for index in range(count):
-        t = index / FPS_VALUE
-        frame = Image.new('RGBA', SIZE, (0, 0, 0, 0))
-        opacity = ramp(t, title_at, title_at + 0.5)
-        if opacity > 0:
-            scale = 1.06 - 0.06 * ramp(t, title_at, title_at + 0.8)
-            shown = title.resize((round(title.width * scale), round(title.height * scale)), Image.Resampling.BICUBIC)
-            frame.alpha_composite(with_opacity(shown, opacity), ((SIZE[0] - shown.width) // 2, TITLE_CENTRE_Y - shown.height // 2))
-        frame.save(folder / f'{index:04d}.png', compress_level=1)
-
-
-def compose(spec: IntroSpec, target: Path) -> float:
-    """The intro as one high-quality MP4; returns where the title lands in the title scene."""
-    title_at = spec.title_at if spec.title_at is not None else loudest_moment(spec.title_scene, within=2.5)
-    a, b = spec.mark_seconds, spec.title_seconds
-    with tempfile.TemporaryDirectory(prefix='hedgefire-intro-') as work:
-        mark_frames, title_frames = Path(work) / 'mark', Path(work) / 'title'
-        mark_frames.mkdir()
-        title_frames.mkdir()
-        render_mark_frames(spec.mark, math.ceil(a * FPS_VALUE) + 1, mark_frames, a)
-        render_title_frames(spec.wordmark, math.ceil(b * FPS_VALUE) + 1, title_frames, title_at)
-        stereo = 'aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo'
-        graph = ';'.join([
-            f'[0:v]trim=0:{a},setpts=PTS-STARTPTS,fps={FPS},{COVER},format=rgba[mark_scene]',
-            # A hard cut on the impact; a dip to black there broke up in the engine's player (probe runs in docs/intro.md).
-            f'[mark_scene][2:v]overlay=0:0:eof_action=pass,fade=t=in:st=0:d=0.4,format=yuv420p[mark_part]',
-            f'[1:v]trim=0:{b},setpts=PTS-STARTPTS,fps={FPS},{COVER},format=rgba[title_scene]',
-            f'[title_scene][3:v]overlay=0:0:eof_action=pass,fade=t=out:st={b - 0.6}:d=0.6,format=yuv420p[title_part]',
-            f'[0:a]atrim=0:{a},asetpts=PTS-STARTPTS,{stereo},afade=t=in:d=0.4,afade=t=out:st={a - 0.5}:d=0.5[mark_sound]',
-            f'[1:a]atrim=0:{b},asetpts=PTS-STARTPTS,{stereo},afade=t=in:d=0.05,afade=t=out:st={b - 0.8}:d=0.8[title_sound]',
-            '[mark_part][mark_sound][title_part][title_sound]concat=n=2:v=1:a=1[video][joined]',
-            f'[joined]loudnorm=I=-16:TP=-1.5:LRA=11,{stereo}[sound]',
-        ])
-        target.parent.mkdir(parents=True, exist_ok=True)
-        run('-i', spec.mark_scene, '-i', spec.title_scene,
-            '-framerate', FPS, '-i', mark_frames / '%04d.png', '-framerate', FPS, '-i', title_frames / '%04d.png',
-            '-filter_complex', graph, '-map', '[video]', '-map', '[sound]',
-            '-c:v', 'libx264', '-crf', '12', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', *CLEAN, target)
-    return title_at
-
-
-def build(spec_path: Path = INTRO_SPEC, movies: Path = MOVIES, sound: Path = SOUND_DATA) -> dict:
+def build(spec_path: Path = INTRO_SPEC, movies: Path = MOVIES, sound: Path = SOUND_DATA,
+          preview: Path | None = None) -> dict:
     spec = load_spec(spec_path)
-    with tempfile.TemporaryDirectory(prefix='hedgefire-intro-master-') as work:
-        master = Path(work) / 'intro.mp4'
-        title_at = compose(spec, master)
-        encode_avi(master, movies / INTRO_FILE, cut=spec.mark_seconds)
-        write_sound(master, sound / 'wav' / 'intromovies' / f'{SOUND_NAME}.smf')
     definition = sound / 'intromovies' / f'{SOUND_NAME}.bsc'
-    definition.parent.mkdir(parents=True, exist_ok=True)
-    definition.write_bytes(sound_definition(stock_sound_template(), SOUND_NAME))
-    write_blank(movies / BLANK_FILE)
-    lua = write_lua_overrides(movies)
+    track = sound / 'wav' / 'intromovies' / f'{SOUND_NAME}.smf'
+    with tempfile.TemporaryDirectory(prefix='hedgefire-intro-master-') as work:
+        staging = Path(work)
+        master = staging / 'intro.mp4'
+        cut = map_intro.render(spec, master, FFMPEG)
+        encode_avi(master, staging / INTRO_FILE, cut=cut)
+        write_sound(master, staging / track.name)
+        write_blank(staging / BLANK_FILE)
+        (staging / definition.name).write_bytes(sound_definition(stock_sound_template(), SOUND_NAME))
+        lua = write_lua_overrides(staging)
+        for name, target in [(INTRO_FILE, movies / INTRO_FILE), (BLANK_FILE, movies / BLANK_FILE),
+                             (track.name, track), (definition.name, definition),
+                             *((path.name, movies / path.name) for path in lua)]:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(staging / name, target)
+        if preview:
+            preview.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(master, preview)
     return {'intro': str((movies / INTRO_FILE).relative_to(KIT)), 'sound': str(definition.relative_to(KIT)),
-            'title_at': round(title_at, 2), 'lua': [path.name for path in lua]}
+            'cut_at': round(cut, 3), 'lua': [path.name for path in lua]}
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('mark', help='compose the AlynGame lockup from its game emblem and lettering')
-    commands.add_parser('build', help='build the intro, the blank clip and the descriptors')
+    build_parser = commands.add_parser('build', help='build the intro, the blank clip and the descriptors')
+    build_parser.add_argument('--preview', type=Path, help='also save the high-quality MP4 with sound')
     args = parser.parse_args(argv)
     if args.command == 'mark':
         studio = DESIGN / 'alyngame'
         size = compose_mark(studio / 'emblem.png', studio / 'lettering.png', studio / 'alyngame-mark.png')
         print(json.dumps({'mark': 'design/hedgefire/alyngame/alyngame-mark.png', 'size': list(size)}))
     else:
-        print(json.dumps(build()))
+        print(json.dumps(build(preview=args.preview)))
     return 0
 
 

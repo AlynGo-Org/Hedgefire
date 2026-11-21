@@ -135,40 +135,36 @@ class BuildIntroTests(unittest.TestCase):
         self.assertEqual((streams[0]['codec_tag_string'], streams[0]['width'], streams[0]['height']), ('DXGM', 1280, 720))
         self.assertEqual(int(streams[0]['nb_frames']), 1)
 
-    def test_loudest_moment_finds_the_boom(self):
-        boom = self.root / 'boom.mp4'
-        ffmpeg('-f', 'lavfi', '-i', 'color=black:size=320x180:rate=24:duration=3',
-               '-f', 'lavfi', '-i', "aevalsrc='if(between(t,1.2,1.4),0.9*sin(2*PI*60*t),0.02*sin(2*PI*440*t))':s=32000:d=3",
-               '-c:v', 'libx264', '-c:a', 'aac', str(boom))
+    def test_renders_the_studio_on_the_map_then_the_title_over_the_field(self):
+        def art(name, size, colour):
+            path = self.root / name
+            Image.new('RGBA', size, colour).save(path)
+            return path
 
-        moment = build_intro.loudest_moment(boom, within=2.5)
-
-        self.assertAlmostEqual(moment, 1.2, delta=0.1)
-
-    def test_compose_puts_the_mark_then_the_title(self):
-        mark = self.root / 'mark.png'
-        Image.new('RGBA', (400, 100), (16, 185, 129, 255)).save(mark)
-        wordmark = self.root / 'wordmark.png'
-        Image.new('RGBA', (800, 190), (200, 200, 210, 255)).save(wordmark)
-        spec = build_intro.IntroSpec(
-            mark_scene=self.clip('a.mp4', 5, colour='black'), title_scene=self.clip('b.mp4', 6, colour='orange'),
-            mark=mark, wordmark=wordmark, mark_seconds=2.0, title_seconds=2.5, title_at=0.5)
+        map_plate = art('map.png', (1672, 941), (30, 24, 20, 255))
+        field_plate = art('field.png', (1672, 941), (50, 90, 42, 255))
+        hedge = art('hedge.png', (1672, 941), (0, 0, 0, 0))
+        studio = art('studio.png', (400, 100), (16, 185, 129, 255))
+        title = art('title.png', (800, 190), (200, 200, 210, 255))
+        film = build_intro.map_intro.Film(map_plate, field_plate, hedge, studio, title, 2.0, 2.5)
         target = self.root / 'master.mp4'
 
-        build_intro.compose(spec, target)
+        cut = build_intro.map_intro.render(film, target, build_intro.FFMPEG)
 
         info = probe(target)
-        video = next(stream for stream in info['streams'] if stream['codec_type'] == 'video')
+        video, audio = info['streams']
         self.assertEqual((video['width'], video['height']), (1280, 720))
-        self.assertAlmostEqual(float(info['format']['duration']), 4.5, delta=0.15)
-        frames = self.root / 'frames'
-        frames.mkdir()
-        ffmpeg('-ss', '1.4', '-i', str(target), '-frames:v', '1', str(frames / 'mark.png'))
-        ffmpeg('-ss', '3.6', '-i', str(target), '-frames:v', '1', str(frames / 'title.png'))
-        mark_pixel = Image.open(frames / 'mark.png').convert('RGB').getpixel((640, 360))
-        title_pixel = Image.open(frames / 'title.png').convert('RGB').getpixel((640, build_intro.TITLE_CENTRE_Y))
-        self.assertGreater(mark_pixel[1], mark_pixel[0] + 60)  # the green mark is in the middle
-        self.assertGreater(min(title_pixel), 150)  # the light wordmark is over the title scene
+        self.assertEqual((audio['codec_name'], audio['channels']), ('aac', 2))
+        self.assertAlmostEqual(cut, 2.0, delta=0.03)
+        self.assertAlmostEqual(float(info['format']['duration']), 4.5, delta=0.03)
+        ffmpeg('-ss', '1.4', '-i', str(target), '-frames:v', '1', str(self.root / 'map-frame.png'))
+        ffmpeg('-ss', '3.6', '-i', str(target), '-frames:v', '1', str(self.root / 'field-frame.png'))
+        with Image.open(self.root / 'map-frame.png') as frame:
+            mark_pixel = frame.getpixel((185, 337))
+        with Image.open(self.root / 'field-frame.png') as frame:
+            title_pixel = frame.getpixel((413, 303))
+        self.assertGreater(mark_pixel[1], mark_pixel[0] + 60)
+        self.assertGreater(min(title_pixel), 150)
 
 
 if __name__ == '__main__':

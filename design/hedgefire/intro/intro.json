@@ -1,9 +1,9 @@
 {
-  "mark_scene": "mark-scene.mp4",
-  "title_scene": "title-scene-motion.mp4",
-  "mark": "../alyngame/alyngame-mark.png",
-  "wordmark": "../wordmark/title-lockup.png",
-  "mark_seconds": 4.6,
-  "title_seconds": 5.8,
-  "title_at": null
+  "map_plate": "map-to-field/field-map.png",
+  "field_plate": "map-to-field/normandy-lane.png",
+  "hedge": "map-to-field/hawthorn-foreground.png",
+  "studio": "../alyngame/alyngame-mark.png",
+  "title": "../wordmark/title-lockup.png",
+  "map_seconds": 5.7,
+  "field_seconds": 7.4
 }

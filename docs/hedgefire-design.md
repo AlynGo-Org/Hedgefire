@@ -189,14 +189,14 @@ covers both.
 
 ## 8. Intro
 
-- Content: about 10 s. The AlynGame mark resolves over smoke and embers with a warm glint. Cut to
-  the Hedgefire title over a fire-lit hedgerow at dusk; a short sound sting. Produced with the
-  house video server from reference stills (the AlynGame mark frame and the Hedgefire title frame).
+- Content: 13.1 s. AlynGame appears beside a 1944 Normandy field map as a pencil traces a road.
+  A match cut reveals the same road between hedgerows at daybreak, with Company of Heroes above
+  Hedgefire. The stereo sound follows the cut from paper and pencil to open air.
 - Precedent: neither Blitzkrieg nor Improved ships a movie folder (Blitzkrieg skips the stock
   intros with `-nomovies`). The stock modules list `WW2\Movies` before `Engine\Movies`, which
   suggests the first listed folder wins for a file both contain; that is what the probe below
   must confirm.
-- Integration (to prove first): the module lists its own `Hedgefire\Movies` folder before the
+- Integration: the module lists its own `Hedgefire\Movies` folder before the
   stock movie folders; it overrides `OptionalIntro.lua` with the AlynGame intro and the four stock
   intro descriptors with a silent one-frame clip, which mirrors Blitzkrieg's choice to skip the
   stock intros. The intro is encoded as 1280×720 AVI, MPEG-4 ASP video with FourCC `DXGM`, audio
@@ -205,11 +205,8 @@ covers both.
   plays and the stock intros do not, and the start-up check must stay crash-free.
 - Fallback if the engine refuses the override or the codec: launch with `-nomovies` (no stock
   intros) and keep the intro as a standalone video file; the owner is told.
-- As built (2026-11-14): the override works and the probe shows the intro with no stock logo.
-  The title scene is in golden-hour daylight, following the owner's CP2 direction, and the parts
-  meet in a hard cut on the impact. The engine ignores a movie's embedded sound, so the sound
-  comes from the game's sound banks, as the stock intros' does; the owner heard it in game. The
-  encoding the engine's player accepts, the probe runs and the sound files are in `docs/intro.md`.
+- The engine plays the intro sound from its sound banks, as it does for the stock intros. The
+  encoder settings, sound files and playback probes are in `docs/intro.md`.
 
 ## 9. Release content
 

@@ -1,0 +1,9 @@
+{
+  "prompt": "Use case: historical-scene. An original realistic 16:9 widescreen film plate for the end of a quiet World War II strategy-game studio intro. Normandy in summer 1944 at early morning. A high oblique view from above a hedged ridge, looking diagonally down into the countryside, with deep depth into rolling patchwork fields. The visual anchor is ONE pale earthen lane that enters near x=58%, y=95%, bends left near x=53%, y=69%, then curves quite clearly right toward x=74%, y=45%, and meanders up toward a small group of remote, timeworn Norman stone farm buildings near the upper right. The road is visible through the hedges. Historic bocage, layered, tall hedgerows and small uneven fields, damp grass, very light morning mist below the horizon. In the far left and center-left, broad, subdued moss-green and olive fields with shade provide uncluttered negative space for a title to be placed afterward. The bright peach morning light enters from upper right. Earthy palette of warm limestone, restrained ochre and faded olive with charcoal green shade. Authentic live-action cinematographic realism, 1940s countryside, restrained contrast, fine subtle film grain, deep focus. No people, explosions, combat, vehicles, newer buildings, power lines, visible letters, watermark, map overlay, or title. No close foreground leaves; all vegetation belongs to the observed terrain. Composed for 16:9 landscape, edge-to-edge, no bars.",
+  "model": "OpenAI built-in image generation",
+  "width": 1672,
+  "height": 941,
+  "transparent": false,
+  "created": "2026-11-22",
+  "master_sha256": "c11ec0b71dcf60eda38f57c0222b3275f37b7116673f7b9058c855ee2975426c"
+}
