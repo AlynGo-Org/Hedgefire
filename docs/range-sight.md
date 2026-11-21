@@ -45,7 +45,8 @@ change for either.
   sees 35 m and an anti-tank gun 45 m. Measured in game by `cannon_range` (see Runtime acceptance).
   The Blitzkrieg team also lengthened cannon range (Sherman 60, Tiger 65) and cut tank sight
   (35 -> 20), but gave tanks and tank destroyers extended sight against enemy vehicles, 70 to 90 m
-  (`blitzkrieg-architecture.md`, pattern 9); this mod has no such extension.
+  (`blitzkrieg-architecture.md`, pattern 9). Offered that extension after the first build, the user
+  kept sight unchanged (2026-11-22).
 - **Shared weapons.** The Panther gun also arms the Pantherturm map defense, the Sherman gun the
   M4 Crocodile, and the US 57mm weapon the British 6-pounder; all of them change with it.
 - **Excluded:** armored cars (M8, both Staghounds, Sdkfz 234 with its 50mm upgrade, Sdkfz 222)
