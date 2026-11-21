@@ -10,8 +10,8 @@ Name = Hedgefire
 ModFolder = Hedgefire\Data
 LocFolder = Hedgefire\Locale
 
-UIName = Hedgefire
-Description = Hedgefire by AlynGame. (c) 2026 AlynGo Ltd. - alyngo.com
+UIName = Company of Heroes: Hedgefire
+Description = Company of Heroes: Hedgefire by AlynGame. (c) 2026 AlynGo Ltd. - alyngo.com
 DllName = WW2Mod
 ModVersion = 0.1
 ScenarioPackFolder = WW2\Scenarios

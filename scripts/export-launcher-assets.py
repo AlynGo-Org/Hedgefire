@@ -2,7 +2,7 @@
 
 - background: design/hedgefire/launcher/background.png, cover-cropped around its centre to the
   window's 1100x620 aspect at twice that size (sharp on 200 % displays), JPEG without metadata.
-- wordmark: design/hedgefire/wordmark/wordmark.png trimmed to its letters and scaled to twice the
+- wordmark: design/hedgefire/wordmark/title-lockup.png trimmed to its letters and scaled to twice the
   440 px it is shown at, PNG without text chunks.
 
 Needs Pillow, so run it with the art environment:
@@ -59,7 +59,7 @@ def export_wordmark(source: Path, target: Path) -> tuple[int, int]:
 def main() -> int:
     outputs = {
         'background.jpg': export_background(DESIGN / 'launcher' / 'background.png', ASSETS / 'background.jpg'),
-        'wordmark.png': export_wordmark(DESIGN / 'wordmark' / 'wordmark.png', ASSETS / 'wordmark.png'),
+        'wordmark.png': export_wordmark(DESIGN / 'wordmark' / 'title-lockup.png', ASSETS / 'wordmark.png'),
     }
     print(json.dumps({name: f'{size[0]}x{size[1]}' for name, size in outputs.items()}))
     return 0

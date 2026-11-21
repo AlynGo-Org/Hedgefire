@@ -10,8 +10,8 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 | `loading/` | Loading-screen masters and generation records [A](loading/loading-a.json), [B](loading/loading-b.json), [C](loading/loading-c.json) |
 | `menu/` | Main-menu masters and generation records [A](menu/menu-a.json), [B](menu/menu-b.json), [C](menu/menu-c.json) |
 | `launcher/` | The launcher's full-window background |
-| `wordmark/`, `emblem/` | The Hedgefire [title lettering](wordmark/wordmark.json) and app emblem (transparent PNG) |
-| `icon/` | The app icon (`hedgefire.ico`) and its masters |
+| `wordmark/` | The [Company of Heroes line](wordmark/company-of-heroes.json), the [Hedgefire line](wordmark/wordmark.json), and the composed `title-lockup.png` |
+| `emblem/`, `icon/` | The [helmet and hedgerow emblem master](emblem/emblem.json) and the Windows `hedgefire.ico` export |
 | `intro/` | The intro's two scenes from the house video server (`mark-scene.mp4`, `title-scene-motion.mp4`), the title scene's still, and `intro.json`; the build is described in `docs/intro.md` |
 
 ## Layout
@@ -19,11 +19,12 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 - The six front-end masters were edited with OpenAI's built-in image generator from the
   approved campaign-map illustrations. Their sidecars record the edit prompts and reference
   hashes. The source layouts, figures, daylight and aged map textures guide the edits.
-- The Hedgefire title uses bone-coloured lettering inspired by wartime field signs. The custom
+- The game name appears on the first line and Hedgefire, the edition, appears on the second.
+  Both use bone-coloured lettering inspired by wartime field signs. The custom
   AlynGame letters use the same ink and wear. Its open angular badge shares the parent mark's A and
   open frame as family features and adds its own shape for the game studio.
-- Loading masters keep the faces above the title. `scripts/export-branding.py` centres the
-  Hedgefire wordmark and the AlynGame signature below them. Both marks fit
+- Loading masters keep the faces above the title. `scripts/export-branding.py` builds the shared
+  title image from its two lines and centres it above the AlynGame signature. Both marks fit
   the 4:3 crop and end above the engine overlay. A light darkening of the lower map keeps the
   loading label, progress bar and legal text readable.
 - Menu masters keep the upper left calm for the title logo and put their figure in the centre
@@ -41,12 +42,14 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 - The AlynGo mark is rendered from its SVG with resvg (`tools/resvg/`, provenance in
   `reports/resvg-provenance.json`), never redrawn by an image model:
   `tools\resvg\resvg.exe -w 2048 -h 2048 design\hedgefire\alyngame\alyngo-mark-1.svg OUT.png`.
+- Run `scripts/export-branding.py` before rebuilding the intro and launcher art so both use the
+  same title composition as the game.
 - The launcher window's art is exported with
   `tools\art-venv\Scripts\python.exe scripts\export-launcher-assets.py` into
   `launcher/src/Hedgefire.Launcher/Assets/`: the background cover-cropped to 2200×1240 (twice the
   1100×620 window) as JPEG, the wordmark trimmed to 880 px as PNG, both without metadata. The
   launcher uses `icon/hedgefire.ico` from here directly.
 - The app icon is built with
-  `tools\art-venv\Scripts\python.exe scripts\export-app-icon.py MASTER.png design\hedgefire\icon\hedgefire.ico [--small SMALL.png]`
-  (16 to 256 px; sizes of 32 px and below may come from a simpler master).
+  `tools\art-venv\Scripts\python.exe scripts\export-app-icon.py design\hedgefire\emblem\emblem.png design\hedgefire\icon\hedgefire.ico`
+  (seven frames from 16 to 256 px). The helmet silhouette carries the icon at the smallest sizes.
 - `python scripts/check-identity.py --tracked` must stay clean after every import.

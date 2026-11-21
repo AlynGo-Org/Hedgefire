@@ -142,7 +142,7 @@ public sealed class StateRenderTests
         Assert.Contains("42%", screen.Text("UpdateText"), StringComparison.Ordinal);
         Assert.False(screen.Find<Button>("PrimaryButton").IsEffectivelyEnabled);
         Assert.False(screen.Find<Button>("UpdateButton").IsVisible);
-        Assert.Equal("Updating Hedgefire…", screen.Text("StatusText"));  // not "Ready to play" next to a disabled Play
+        Assert.Equal("Updating game files…", screen.Text("StatusText"));
     }
 
     [AvaloniaFact]
@@ -243,7 +243,7 @@ public sealed class StateRenderTests
 
         Assert.True(screen.Find<Control>("SettingsPanel").IsVisible);
         Assert.Equal(GameFolder, screen.Text("GameFolderText"));
-        Assert.Equal("Hedgefire 1.0.0", screen.Text("AboutVersionText"));
+        Assert.Equal("Company of Heroes: Hedgefire 1.0.0", screen.Text("AboutVersionText"));
         Assert.Equal("© 2026 AlynGo Ltd. · alyngo.com", screen.Text("CopyrightText"));
 
         screen.Find<Button>("CloseSettingsButton").Command!.Execute(null);

@@ -1,6 +1,6 @@
 # Hedgefire modding workspace
 
-**Hedgefire** is a Company of Heroes: Tales of Valor mod by AlynGame
+**Company of Heroes: Hedgefire** is a mod for Tales of Valor by AlynGame
 (© 2026 AlynGo Ltd. · alyngo.com), shared with friends through its own launcher. Players install it
 from https://github.com/AlynGo-Org/Hedgefire-Releases (public; 1.0.0 published 2026-11-14); this
 kit is the private repository `AlynGo-Org/Hedgefire`. Identity, launcher and releases:
@@ -141,7 +141,7 @@ position, English strings, requirements, and appropriate AI support.
 
 ## First manual launch
 
-The desktop shortcut **Hedgefire (Dev)** runs `Start-Mod.cmd` on this PC; rebuild it with
+The desktop shortcut **Company of Heroes - Hedgefire (Dev)** runs `Start-Mod.cmd` on this PC. Rebuild it with
 `scripts/create-desktop-shortcut.ps1`. Friends install and start Hedgefire with its launcher
 instead (`docs/hedgefire-design.md`).
 

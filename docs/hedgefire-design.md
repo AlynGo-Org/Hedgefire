@@ -10,7 +10,7 @@ The owner wants to share this mod with friends as a product with its own identit
 kept current by its own launcher. The long-term goal is to change the game's look and gameplay as
 far as the engine allows, so the setup must make shipping frequent changes cheap and safe.
 
-- The product is **Hedgefire**, made by **AlynGame**, the games branch of **AlynGo Ltd.**
+- The product is **Company of Heroes: Hedgefire**, made by **AlynGame**, the games branch of **AlynGo Ltd.**
   (<https://alyngo.com>). **(owner)**
 - The owner's former personal handle, used until now as the mod's brand and identifier prefix, is
   retired and must disappear from everything: art, data, file names, identifiers, scripts, docs,
@@ -26,14 +26,14 @@ far as the engine allows, so the setup must make shipping frequent changes cheap
 | Update policy | Optional: the launcher announces an update and the player chooses; Play stays available with the installed version **(owner)**. |
 | Launcher stack | C# on .NET 10, Avalonia UI, Velopack for install and self-update **(owner)**. |
 | Launcher layout | Artwork fills the window; a bottom bar holds version, status, Update, settings and Play (mockup in section 10.7) **(owner)**. |
-| Name | Hedgefire **(owner)**. Identifier form `Hedgefire`, namespace prefix `hedgefire_` for new data names **(call)**. |
+| Name | Company of Heroes: Hedgefire **(owner)**. The edition and identifier are `Hedgefire`. New data names use the prefix `hedgefire_`. |
 | Visual theme | Cinematic war-film poster realism in daylight: large, realistic soldier portraits (American, British, German) over sunlit Normandy battlefields, natural colours with a warm grade, after the owner's earlier art **(owner)**. A first dusk set was rejected at the art checkpoint as too dark (2026-11-14). |
 | Credits | Developer AlynGame; copyright line `© 2026 AlynGo Ltd. · alyngo.com` **(owner, wording call)**. |
 | Intro | AlynGame logo, then the Hedgefire title, about 10 s with sound **(call, delegated by the owner)**. |
 | GitHub layout | `AlynGo-Org/Hedgefire` private (source), `AlynGo-Org/Hedgefire-Releases` public (release files only) **(owner)**. |
 | Git history | The current history is saved as a local backup bundle; `main` restarts from the cleaned tree, so the retired handle never goes online **(owner)**. |
 | Commit identity | Commits are authored and committed as `AlynGame <noreply@alyngo.com>`; releases are uploaded with the owner's own GitHub account, whose login shows on the public release page **(owner)**. |
-| Menu title | The Hedgefire wordmark replaces the game's title logo on the main menu **(owner)**. |
+| Display title | Company of Heroes on the first line and Hedgefire on the second across the title artwork **(owner)**. |
 | UI language | English, like the game; all strings in resources so a translation can be added later **(call)**. |
 | First version | `1.0.0` **(call)**. |
 
@@ -117,8 +117,9 @@ covers both.
 - **AlynGame mark.** An independent angular A/G emblem and custom AlynGame lettering in the
   game's weathered bone palette. The AlynGo mark serves as a reference for the open frame and
   A silhouette. The emblem and lettering combine into one lockup for the loading art and intro.
-- **Hedgefire wordmark and emblem.** The game's title uses original lettering inspired by
-  wartime field signs. On the main menu the wordmark replaces the
+- **Game title and emblem.** The two-line title uses original lettering inspired by wartime
+  field signs. The Windows icon shows a helmet over a hedgerow in a brass-trimmed badge. On
+  the main menu the title lockup replaces the
   game's title logo **(owner)**: the mod overrides the seven stock logo textures
   (`branding.TITLE_LOGOS`, the four main-menu logos and two pause-menu ones) at their original
   sizes, so `scripts/patch-frontend.js` and its widget checks stay unchanged.
@@ -130,13 +131,13 @@ covers both.
   | Loading screens a, b, c | rotation, as today | 1067×600 and 1024×768 RGT, 2134×1200 TGA |
   | Main-menu backgrounds a, b, c | rotation, as today | 1067×600 and 1024×768 RGT |
   | Launcher background | full window | at least 2× the window size |
-  | Hedgefire wordmark | menu title, loading, launcher, intro end card | transparent PNG; menu title texture at the original logo's size |
-  | Hedgefire emblem / app icon | launcher, `Setup.exe`, shortcuts | ICO 16–256 px |
+  | Company of Heroes and Hedgefire title | menu title, loading, launcher, intro end card | transparent PNG; menu title textures at the original sizes |
+  | Helmet and hedgerow app icon | launcher, `Setup.exe`, shortcuts | ICO 16–256 px |
 
   The engine reserves the bottom of loading screens for its label, progress bar and legal text,
   and the menu keeps its widgets; the existing layout rules in `docs/branding-runtime-fix.md` and
   the export pipeline (`scripts/export-branding.py`) apply, except that the title layer now shows
-  the Hedgefire wordmark.
+  the two-line title.
 - **Media metadata.** The house image server writes the calling machine's name into each PNG
   (a text chunk) and its JSON sidecar (`caller`). Importing a generated image into the project
   strips the PNG's ancillary text chunks and drops that field; video files are remuxed without
@@ -223,10 +224,10 @@ art set and intro.
 
 ### 10.1 Install and self-update
 
-- Velopack package id `AlynGame.Hedgefire`, title `Hedgefire`, authors `AlynGo Ltd.`, main
+- Velopack package id `AlynGame.Hedgefire`, title `Company of Heroes - Hedgefire`, authors `AlynGo Ltd.`, main
   executable `Hedgefire.exe`, the Hedgefire icon; per-user `Setup.exe` installs to
   `%LocalAppData%\AlynGame.Hedgefire` without elevation and creates Desktop and Start-menu
-  shortcuts named `Hedgefire`.
+  shortcuts with that display title.
 - Update source: the public releases repository. Many players in one region share an IP address
   behind carrier NAT, and GitHub's unauthenticated API allows 60 requests per hour per IP, so the
   launcher should read the feed from the plain download URL

@@ -1,0 +1,22 @@
+{
+  "prompt": "Use case: logo-brand. Use the supplied original HEDGEFIRE lettering as the edit input and replace the entire word with one line that reads exactly \"COMPANY OF HEROES\". It will sit above the existing HEDGEFIRE edition lettering in a separate composition. Make fresh, original letterforms for these words in the same visual family as the input: warm weathered bone paint, lightly cut corners, compact straight 1940s field-sign letterforms, sparse muted olive chips and a clean strong silhouette. Keep the exact words in order, with visible word spaces and \"OF\" on the same baseline at a modestly smaller size. Optically balanced straight line, suitable for a game title even at toolbar scale. Fill the horizontal space; target trimmed ink aspect around 8 to 9 to 1. No actual stock logo styling, copied composition, distinctive stock logotype, HEDGEFIRE, subtitle, extra words, marks, artwork, shapes outside the letterforms, glow, soot or plaque. Deliver one word line isolated with genuine transparent alpha, including clean counters and tightly controlled edges.",
+  "model": "OpenAI built-in image generation",
+  "created": "2026-11-22",
+  "width": 2136,
+  "height": 264,
+  "transparent": true,
+  "generated_sha256": "273447267dd2fa30656071e850279e2269c9e5562d4f896637d61e5e45bbd1b0",
+  "master_sha256": "b9c7dbc9f06a2465f9fb21a61be1007f2550832184389b643b8b04a2180211c3",
+  "canvas_size": [
+    2172,
+    724
+  ],
+  "content_crop": [
+    22,
+    223,
+    2158,
+    487
+  ],
+  "reference": "wordmark/wordmark.png",
+  "reference_sha256": "bd4ae6c8ac49ec8a0951bd94e3d39f923e21e0cb17249fb64044f2f5d07787e0"
+}

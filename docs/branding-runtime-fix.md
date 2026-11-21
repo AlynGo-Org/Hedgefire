@@ -14,7 +14,7 @@ main menu with the screen `FE_mm_01` and the `FEMovie` product backgrounds, not 
   `bkg_application_loading_screen*` textures; maps without their own loading art use
   `Data/scenarios/default_loadscreen.tga`. The engine draws a white "LOADING..." label, its
   progress bar and the legal text over the lower part (from about 73 % of the height). Layout
-  revision 5 sets the new Hedgefire title and the independent AlynGame signature above that band.
+  revision 6 sets Company of Heroes above the Hedgefire edition and the AlynGame signature.
   The exporter checks their bounds for the 4:3 crop and darkens the lower map under the live text.
 - **Main menu.** `patch-frontend.js` parses the original screen, gives the empty `bg_new` label a
   full-screen background (`art/ui/textures/hedgefire/menu`), makes the six original portrait
@@ -23,7 +23,8 @@ main menu with the screen `FE_mm_01` and the `FEMovie` product backgrounds, not 
   The three FEMovie product backgrounds receive the selected menu art too.
 - **Title.** The menu's title widgets stay, but the seven stock logo textures they and the pause
   menus draw (`branding.TITLE_LOGOS`) are overridden at their original sizes with the Hedgefire
-  wordmark. `Branding/title-strings.json` replaces the English title, Operations tips and unlock
+  title lockup. Text fields that use a single line display `Company of Heroes: Hedgefire`.
+  `Branding/title-strings.json` replaces the English title, Operations tips and unlock
   messages that used the original expansion name. It also keeps the disc prompt clear about
   which disc is required. The unlock strings still identify the base game's expansion license
   requirement.
@@ -74,3 +75,8 @@ descriptors are never edited.
   pause and tutorial menus.
 - Run `20261121T222639Z-branding_strings` passed 15 checks in Skirmish. The game resolved all
   14 English replacements and the inherited campaign name.
+- Revision 6 was checked on 2026-11-22 in run `20261121T224151Z-frontend`. The same two-line
+  title appeared in the intro, on loading A, and in the main menu with background B. The disc
+  prompt displayed the full name. The loading copy and progress bar remained clear of both
+  title lines and the studio signature. Run `20261121T224059Z-branding_strings` passed all 15
+  localization checks with the full title.

@@ -133,7 +133,7 @@ public sealed class ArtworkRotationTests : IDisposable
         Assert.Equal(25, written.Count);
         Assert.Contains("Data/scenarios/default_loadscreen.tga", written);
         var localized = File.ReadAllText(Path.Combine(ModRoot, "Locale", "EnglishBase", "RelicCoH.English.ucs"));
-        Assert.Contains("562008\tHedgefire\r\n", localized, StringComparison.Ordinal);
+        Assert.Contains("562008\tCompany of Heroes: Hedgefire\r\n", localized, StringComparison.Ordinal);
         Assert.DoesNotContain("Tales of Valor", localized, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("1080\tInvasion of Normandy\r\n", localized, StringComparison.Ordinal);
         Assert.Equal(stockBytes, File.ReadAllBytes(testUcs));

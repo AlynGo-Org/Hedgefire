@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "layout_revision": 5,
+  "layout_revision": 6,
   "brand": "Hedgefire",
   "selection": "independent per launch, no immediate repeat",
   "surfaces": {
@@ -9,19 +9,19 @@
         "a": {
           "wide": {
             "path": "Branding/loading-a-wide.rgt",
-            "sha256": "4ebf6f9c8aa37f84393ef16e9305e1f8292412108cc4eaac37a6b76841ff537a",
+            "sha256": "dd3332f2c6dcf07e7503adc73c3993c769a804d6ce0603917f283165e8d6baa9",
             "width": 1067,
             "height": 600
           },
           "standard": {
             "path": "Branding/loading-a-standard.rgt",
-            "sha256": "d0b0aa0dd319a5ea60836d6b1cc63b319d284179635438a82b0ef978d939fa16",
+            "sha256": "510bfd53baade63d71761e5b1199290bfbd42e8e71e86d0a911987da4c4333b2",
             "width": 1024,
             "height": 768
           },
           "scenario": {
             "path": "Branding/loading-a-scenario.tga",
-            "sha256": "80ed43717307162dad3b829e011efa3c11bb55ab7343ef8b025002bbf1454028",
+            "sha256": "c7c138a8d6a448eef6e8adb839413c0c664be00157b4bfe65c6b8d2400df938d",
             "width": 2134,
             "height": 1200
           }
@@ -29,19 +29,19 @@
         "b": {
           "wide": {
             "path": "Branding/loading-b-wide.rgt",
-            "sha256": "7788895fb26fb1b9e032053466070061ebec0ae97aa86867f8f7669ca9f1d93a",
+            "sha256": "84c4ef7205bbd60a34158f4b4761734edeba8bf533cc089223eefb0c1eef0c6c",
             "width": 1067,
             "height": 600
           },
           "standard": {
             "path": "Branding/loading-b-standard.rgt",
-            "sha256": "ad923b87154f098cb8a4d0c83ad4f44bff1228c7cf9cc014a78347c56f7347b5",
+            "sha256": "22d5606b3de0740548370c7967b4ec133d8bc69ee2af0a3f809ff540d5721c9f",
             "width": 1024,
             "height": 768
           },
           "scenario": {
             "path": "Branding/loading-b-scenario.tga",
-            "sha256": "6c52dfba7c3f2b18ec69fcb24e116de698d2aeefc91364f09eeae2e06efee10e",
+            "sha256": "e73d3f4eb62076a396acb92289bee3bb40ef0bdbb13597fbf962ce64013c0537",
             "width": 2134,
             "height": 1200
           }
@@ -49,19 +49,19 @@
         "c": {
           "wide": {
             "path": "Branding/loading-c-wide.rgt",
-            "sha256": "5d06ca24f38010edd2681d1520ad4252640c0611515915f0b70444418ec9b07f",
+            "sha256": "51ef0183da9224e4e2aab2b0244b38782767d2ef93776ae566a00a219124bd70",
             "width": 1067,
             "height": 600
           },
           "standard": {
             "path": "Branding/loading-c-standard.rgt",
-            "sha256": "0b678c60d96c37cd997c6dc3cfc8f7bfdb6356127e48e02b99a9c2bc5000471e",
+            "sha256": "804aba9cbe0a23b5817de94ba0807ae0713e75369ff7834cb4416db83eee5e71",
             "width": 1024,
             "height": 768
           },
           "scenario": {
             "path": "Branding/loading-c-scenario.tga",
-            "sha256": "a706bdeb28507afbaae567171b36cb6385ef46fddc7d66c7d7b41ee0f815f1f7",
+            "sha256": "318c9aff88ddd61da6124a29d4033f70af1f80d202b7b5f7ef5baac9c97c4df0",
             "width": 2134,
             "height": 1200
           }

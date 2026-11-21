@@ -5,7 +5,7 @@ TZ_CASE_LOADED = true
 TZ_Run({
 	{name = "Hedgefire localization", run = function()
 		local title = Loc_ToAnsi(562008)
-		TZ_Check("game title", title == "Hedgefire", title)
+		TZ_Check("game title", title == "Company of Heroes: Hedgefire", title)
 		for _, id in ipairs({562001, 562011}) do
 			local prompt = Loc_ToAnsi(id)
 			TZ_Check("disc prompt " .. id, prompt == "Insert the original game disc to start %1PRODUCT_NAME%.", prompt)
@@ -13,7 +13,7 @@ TZ_Run({
 		local expected = {
 			{559233, "A Company of Heroes expansion license"},
 			{600513, "A Company of Heroes expansion license"},
-			{704561, "Hedgefire Operations"},
+			{704561, "Operations in Company of Heroes: Hedgefire"},
 			{704562, "Up to six players"},
 			{704567, "In Operation Assault"},
 			{704568, "To select reward vehicles"},

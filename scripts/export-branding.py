@@ -15,13 +15,13 @@ from branding import TITLE_LOGOS
 KIT = Path(__file__).resolve().parents[1]
 ROOT = KIT / 'workspace' / 'Hedgefire'
 DESIGN = KIT / 'design' / 'hedgefire'
-WORDMARK = DESIGN / 'wordmark' / 'wordmark.png'
+TITLE_DIR = DESIGN / 'wordmark'
 STUDIO_MARK = DESIGN / 'alyngame' / 'alyngame-mark.png'
 TEMPLATES = KIT / 'reference' / 'ui-originals' / 'Engine' / 'art' / 'ui' / 'textures' / 'textures_fe'
-LAYOUT_REVISION = 5
-# Centre the two marks below the faces. Tuples are (top, width) as fractions of the master.
-LOADING_TITLE = (0.468, 0.48)
-LOADING_STUDIO = (0.637, 0.149)
+LAYOUT_REVISION = 6
+# Centre the two marks below the faces. Tuples are (top, max width, max height) fractions.
+LOADING_TITLE = (0.423, 0.57, 0.214)
+LOADING_STUDIO = (0.663, 0.149, 0.047)
 LOADING_UI_TOP = 0.73
 # Darken the map under the engine's progress bar and legal copy while keeping its texture visible.
 SCRIM_START, SCRIM_FULL, SCRIM_ALPHA, SCRIM_COLOUR = 0.64, 0.76, 0.34, (16, 13, 10)
@@ -53,6 +53,20 @@ def fit(mark, width, height):
     return mark.resize((max(1, round(mark.width * scale)), max(1, round(mark.height * scale))), Image.Resampling.LANCZOS)
 
 
+def compose_title():
+    """Set the original title lettering above the Hedgefire edition lettering."""
+    with Image.open(TITLE_DIR / 'company-of-heroes.png') as source:
+        game = trimmed(source)
+    with Image.open(TITLE_DIR / 'wordmark.png') as source:
+        edition = fit(trimmed(source), game.width * 0.66, game.height * 0.78)
+    edition_top = game.height + round(game.height * 0.18)
+    title = Image.new('RGBA', (game.width, edition_top + edition.height))
+    title.alpha_composite(game)
+    title.alpha_composite(edition, ((title.width - edition.width) // 2, edition_top))
+    title.save(TITLE_DIR / 'title-lockup.png', optimize=True)
+    return title
+
+
 def scrim(size):
     width, height = size
     ramp = [0 if y < SCRIM_START * height else round(255 * SCRIM_ALPHA * min(1.0, (y - SCRIM_START * height) / ((SCRIM_FULL - SCRIM_START) * height)))
@@ -67,8 +81,8 @@ def scrim(size):
 def loading_composition(scene, wordmark, studio):
     canvas = scene.convert('RGBA')
     canvas.alpha_composite(scrim(canvas.size))
-    for artwork, (top, width) in [(wordmark, LOADING_TITLE), (studio, LOADING_STUDIO)]:
-        mark = fit(artwork, canvas.width * width, canvas.height)
+    for artwork, (top, width, height) in [(wordmark, LOADING_TITLE), (studio, LOADING_STUDIO)]:
+        mark = fit(artwork, canvas.width * width, canvas.height * height)
         layer, pad = with_halo(mark, radius=mark.height * 0.065, opacity=0.72)
         y = round(canvas.height * top) - pad
         if layer.width > min(canvas.width, canvas.height * 4 / 3) or y + layer.height > canvas.height * LOADING_UI_TOP:
@@ -131,8 +145,7 @@ def write_rgt(image, template, relative):
 
 def build():
     (ROOT / 'Branding').mkdir(parents=True, exist_ok=True)
-    with Image.open(WORDMARK) as source:
-        wordmark = trimmed(source)
+    wordmark = compose_title()
     with Image.open(STUDIO_MARK) as source:
         studio = trimmed(source)
     catalog = {'version': 1, 'layout_revision': LAYOUT_REVISION, 'brand': 'Hedgefire',
@@ -184,7 +197,7 @@ def build():
         alias.parent.mkdir(parents=True, exist_ok=True)
         alias.write_bytes(empty)
     (KIT / 'reports' / 'branding-update-pending.json').write_text(json.dumps({
-        'layout_revision': LAYOUT_REVISION, 'reason': 'Hedgefire field-letter title and independent AlynGame identity',
+        'layout_revision': LAYOUT_REVISION, 'reason': 'Company of Heroes title with the Hedgefire edition beneath it',
         'source_catalog_sha256': hashlib.sha256((ROOT / 'Branding/catalog.json').read_bytes()).hexdigest(),
         'apply_when': 'Next launcher run, after all Company of Heroes instances close'
     }, indent=2) + '\n', encoding='utf-8')

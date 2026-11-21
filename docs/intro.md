@@ -1,7 +1,7 @@
 # Start-up intro
 
-Hedgefire replaces the game's start-up logos with its own intro: the AlynGame mark over smoke and
-embers, then a hard cut, on an impact sound, to the Hedgefire title over a burning Normandy
+The game starts with the AlynGame mark over smoke and embers, then a hard cut on an impact sound
+to Company of Heroes above the Hedgefire edition over a burning Normandy
 hedgerow (about 10.5 s). Design: `docs/hedgefire-design.md`, section 8. Art rules and sources:
 `design/hedgefire/README.md`.
 
@@ -32,6 +32,8 @@ hedgerow (about 10.5 s). Design: `docs/hedgefire-design.md`, section 8. Art rule
 python .\scripts\import-art.py "<server output>.mp4" .\design\hedgefire\intro\<name>.mp4
 # Rebuild the AlynGame lockup after an edit to the studio emblem or lettering.
 .\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py mark
+# Rebuild the shared two-line title and the game's title textures.
+.\tools\art-venv\Scripts\python.exe .\scripts\export-branding.py
 # The intro, the blank clip and the five descriptors, from design/hedgefire/intro/intro.json.
 .\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py build
 python .\scripts\manage.py deploy

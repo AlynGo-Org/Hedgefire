@@ -3,6 +3,8 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>Hedgefire</AssemblyName>
+    <AssemblyTitle>Company of Heroes: Hedgefire</AssemblyTitle>
+    <Product>Company of Heroes: Hedgefire</Product>
     <RootNamespace>Hedgefire.Launcher</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\..\design\hedgefire\icon\hedgefire.ico</ApplicationIcon>

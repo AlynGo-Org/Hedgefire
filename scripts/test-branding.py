@@ -47,7 +47,7 @@ class BrandingTests(unittest.TestCase):
     def test_catalog_brand_is_hedgefire_with_the_hedgefire_art(self):
         catalog = branding.load_catalog(branding.KIT / 'workspace/Hedgefire')
         self.assertEqual(catalog['brand'], 'Hedgefire')
-        self.assertEqual(catalog['layout_revision'], 5)
+        self.assertEqual(catalog['layout_revision'], 6)
 
     def test_title_logos_override_every_stock_logo_at_its_size(self):
         self.assertEqual(len(branding.TITLE_LOGOS), 7)

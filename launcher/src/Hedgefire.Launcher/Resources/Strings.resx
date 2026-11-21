@@ -13,7 +13,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AppTitle" xml:space="preserve"><value>Hedgefire</value></data>
+  <data name="AppTitle" xml:space="preserve"><value>Company of Heroes: Hedgefire</value></data>
   <data name="Minimize" xml:space="preserve"><value>Minimize</value></data>
   <data name="Close" xml:space="preserve"><value>Close</value></data>
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
@@ -36,12 +36,12 @@
   <data name="UpdateFailed" xml:space="preserve"><value>Update check failed</value></data>
   <data name="GameLocating" xml:space="preserve"><value>Looking for Company of Heroes: Tales of Valor…</value></data>
   <data name="GameReady" xml:space="preserve"><value>Ready to play</value></data>
-  <data name="GameUpdating" xml:space="preserve"><value>Updating Hedgefire…</value></data>
+  <data name="GameUpdating" xml:space="preserve"><value>Updating game files…</value></data>
   <data name="GameNotFound" xml:space="preserve"><value>Company of Heroes: Tales of Valor 2.602 was not found. Choose the game folder.</value></data>
-  <data name="GameWrongVersionFormat" xml:space="preserve"><value>This game is version {0}; Hedgefire needs {1}. Choose another game folder.</value></data>
+  <data name="GameWrongVersionFormat" xml:space="preserve"><value>This game is version {0}. Version {1} is required. Choose another game folder.</value></data>
   <data name="GameDevMatchesFormat" xml:space="preserve"><value>Developer install · matches {0}</value></data>
   <data name="GameDevDiffersFormat" xml:space="preserve"><value>Developer install · differs: {0} files</value></data>
-  <data name="GameSyncing" xml:space="preserve"><value>Installing Hedgefire files…</value></data>
+  <data name="GameSyncing" xml:space="preserve"><value>Installing game files…</value></data>
   <data name="GameRunning" xml:space="preserve"><value>Company of Heroes is running</value></data>
   <data name="SettingsTitle" xml:space="preserve"><value>SETTINGS</value></data>
   <data name="GameFolderHeading" xml:space="preserve"><value>Game folder</value></data>
@@ -51,16 +51,16 @@
   <data name="UpdatesHeading" xml:space="preserve"><value>Updates</value></data>
   <data name="CheckForUpdates" xml:space="preserve"><value>Check for updates</value></data>
   <data name="AboutHeading" xml:space="preserve"><value>About</value></data>
-  <data name="AboutProductFormat" xml:space="preserve"><value>Hedgefire {0}</value></data>
+  <data name="AboutProductFormat" xml:space="preserve"><value>Company of Heroes: Hedgefire {0}</value></data>
   <data name="AboutDeveloper" xml:space="preserve"><value>by AlynGame</value></data>
   <data name="Copyright" xml:space="preserve"><value>© 2026 AlynGo Ltd. · alyngo.com</value></data>
   <data name="ChooseFolderTitle" xml:space="preserve"><value>Choose the Company of Heroes: Tales of Valor folder</value></data>
   <data name="GameDevInstall" xml:space="preserve"><value>Developer install</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="TakeoverTitle" xml:space="preserve"><value>REPLACE THE MOD FOLDER?</value></data>
-  <data name="TakeoverMessageFormat" xml:space="preserve"><value>{0} already exists, but this launcher did not install it; it may be a copy made by hand. Hedgefire will replace its files with this release and remove the files the release does not have.</value></data>
+  <data name="TakeoverMessageFormat" xml:space="preserve"><value>{0} already exists. It may be a copy made by hand. The launcher will replace its files with this release and remove the files the release does not have.</value></data>
   <data name="TakeoverConfirm" xml:space="preserve"><value>Replace files</value></data>
   <data name="ElevateTitle" xml:space="preserve"><value>ADMINISTRATOR RIGHTS NEEDED</value></data>
-  <data name="ElevateMessageFormat" xml:space="preserve"><value>Windows does not let the launcher change files in {0}. Hedgefire can update them once with administrator rights; Windows will ask you to allow it.</value></data>
+  <data name="ElevateMessageFormat" xml:space="preserve"><value>Windows does not let the launcher change files in {0}. With administrator rights, the launcher can update those files. Windows will ask you to allow it.</value></data>
   <data name="ElevateConfirm" xml:space="preserve"><value>Continue as administrator</value></data>
 </root>

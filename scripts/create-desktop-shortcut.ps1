@@ -8,7 +8,7 @@
 # Usage, from _Modding:  pwsh -File .\scripts\create-desktop-shortcut.ps1
 [CmdletBinding()]
 param(
-    [string]$Name = 'Hedgefire (Dev)'
+    [string]$Name = 'Company of Heroes - Hedgefire (Dev)'
 )
 $ErrorActionPreference = 'Stop'
 
@@ -31,7 +31,7 @@ $shortcut.IconLocation = "$icon,0"
 # Normal window: it closes on success, and on failure Start-Mod.cmd pauses so the
 # error stays readable (a minimised window would hide it).
 $shortcut.WindowStyle = 1
-$shortcut.Description = 'Hedgefire (development build), a Company of Heroes: Tales of Valor mod'
+$shortcut.Description = 'Company of Heroes: Hedgefire (development build)'
 $shortcut.Save()
 
 # Read back and verify.
