@@ -1,0 +1,460 @@
+-- Five-star veterancy in game (docs/veterancy.md; plan docs/plans/2026-11-26-five-star-veterancy.md,
+-- Task 4). Run once per army; the tester's army picks the scenario:
+--   US (allies): ranks 4 and 5 at the combat thresholds (Riflemen 64 / 128, Sherman 60 / 108);
+--     rank 4 self-healing (a rank-4 squad heals, a rank-3 control does not); rank 5 one more
+--     Rifleman, reinforced, and kept after losses; sniper health x1.15 at rank 4 and twice the stock
+--     sight at rank 5; machine gun and jeep sight x1.5; the Sherman's rank-5 health x1.2, sight
+--     x1.5 and its gun hitting a truck at 52 m (stock range 40, rank 5: 60) where a stock Sherman
+--     stays silent.
+--   Wehrmacht (axis): the Kampfkraft purchases: each level raises the group one rank, levels 4 and
+--     5 give ranks 4 and 5 and a squad made afterwards starts at rank 5; the Kampfkraft Center
+--     offers level 4 only after level 3 (screenshots); Grenadiers gain a soldier at rank 5; sniper
+--     health x1.15 at rank 4 and sight x2; MG42, Puma and motorcycle sight; the Panzer IV's health
+--     and sight and its gun hitting a truck at 52 m where a stock Puma (range 40) stays silent.
+--   Panzer Elite: the paths of levels 4 and 5: level 4 refused at rank 3, bought at rank 4, the other
+--     path of the same level refused, level 5 of the other path bought at rank 5; Panzer Grenadiers
+--     gain a soldier at rank 5; the Jagdpanther's rank-5 sight and its gun hitting a truck at 60 m
+--     (stock 45, rank 5: 67.5) where a 222 (40, machine gun 52.5) stays silent; the 222's sight.
+--   British (allies_commonwealth): the Lieutenant (102 / 198) and the Captain (60 / 108) reach
+--     ranks 4 and 5, and rank 5 gives the player 100 manpower and 50 munitions once.
+-- Screenshots: the rank-up message (two frames) and the unit panel at ranks 3, 4 and 5 for each
+-- army's line squad, for a person to compare with the stock ranks.
+-- Run (each needs about 5 to 10 minutes):
+--   python scripts/run-runtime-test.py veterancy_five_ranks --race allies --enemy-race axis --timeout 1200
+--   python scripts/run-runtime-test.py veterancy_five_ranks --race axis --enemy-race axis --timeout 1200
+--   python scripts/run-runtime-test.py veterancy_five_ranks --race axis_panzer_elite --enemy-race axis --timeout 1200
+--   python scripts/run-runtime-test.py veterancy_five_ranks --race allies_commonwealth --enemy-race axis --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1500
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local TRUCK = BP_GetSquadBlueprint("sbps/races/axis/vehicles/opel_blitz_squad.lua")
+-- Lane offsets with a clear line of fire for 70 m, tried in order (docs/runtime-testing.md).
+local LANES = {100, 70, 90, 110, 120, 130, 150}
+local SILENT_SECONDS = 15
+local groups = {}
+local count = 0
+
+local function firstLine(value) return string.gsub(tostring(value), "\n.*", "") end
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function entityOf(sg) return Squad_EntityAt(squadOf(sg), 0) end
+local steps = {}
+-- A squad group now and a step that creates its squad, so every squad appears in step order.
+local function spawn(path, dx, dz)
+	count = count + 1
+	local sg = SGroup_Create("tz_vet_" .. count)
+	table.insert(groups, sg)
+	table.insert(steps, {name = "create " .. path, wait = 1, run = function() Util_CreateSquads(me, sg, BP_GetSquadBlueprint(path), TZ_NearStart(dx, dz)) end})
+	return sg
+end
+local function rank(sg) return Squad_GetVeterancyRank(squadOf(sg)) end
+-- Raise a squad's experience to `total`. Some squads gain only part of what they are given (Panzer
+-- Elite vehicles 90 %, run 20261126T230012Z): the first call measures the share, the next makes up
+-- the rest.
+local function raise(sg, total)
+	local squad = squadOf(sg)
+	local share = 1
+	for attempt = 1, 3 do
+		local before = Squad_GetVeterancyExperience(squad)
+		if before >= total then return end
+		local given = (total - before) / share + 0.01
+		Squad_IncreaseVeterancyExperience(squad, given, false, true)
+		local gained = Squad_GetVeterancyExperience(squad) - before
+		if gained > 0 then share = gained / given end
+	end
+end
+-- The best sight among a squad's entities (a team weapon's crew sees; the weapon does not).
+local function sight(sg)
+	local best = 0
+	local squad = squadOf(sg)
+	for i = 0, Squad_Count(squad) - 1 do
+		local radius = Entity_GetSightOuterRadius(Squad_EntityAt(squad, i))
+		if radius > best then best = radius end
+	end
+	return best
+end
+local function healthMax(sg) return Entity_GetHealthMax(entityOf(sg)) end
+local function near(value, wanted, tolerance) return math.abs(value - wanted) <= (tolerance or 0.01) end
+local function look(sg, name)
+	Camera_FocusOnPosition(Squad_GetPosition(squadOf(sg)), false)
+	pcall(Misc_SelectSquad, squadOf(sg), true)
+	TZ_Capture(name)
+end
+local function checkRank(label, sg, wanted)
+	TZ_Check(label .. " rank " .. wanted, rank(sg) == wanted, "rank " .. tostring(rank(sg)) .. ", experience " .. tostring(Squad_GetVeterancyExperience(squadOf(sg))))
+end
+local function checkSight(label, sg, wanted)
+	local ok, value = pcall(sight, sg)
+	TZ_Check(label .. " sight " .. wanted, ok and near(value, wanted), firstLine(value))
+end
+local function clearAll()
+	for i = 1, table.getn(groups) do SGroup_DestroyAllSquads(groups[i]) end
+end
+
+-- Steps that raise a squad to `xp` and check its rank, with the rank-up message and panel captured.
+local function rankUp(label, sg, xp, wanted, shots)
+	local steps = {{name = label .. " to rank " .. wanted, wait = 1, run = function()
+		if shots then Camera_FocusOnPosition(Squad_GetPosition(squadOf(sg)), false) end
+		raise(sg, xp)
+	end}}
+	if shots then
+		table.insert(steps, {name = label .. " rank " .. wanted .. " message 1", wait = 0.5, run = function() look(sg, shots .. "-rank" .. wanted .. "-message-a") end})
+		table.insert(steps, {name = label .. " rank " .. wanted .. " message 2", wait = 1, run = function() look(sg, shots .. "-rank" .. wanted .. "-message-b") end})
+		table.insert(steps, {name = label .. " rank " .. wanted .. " panel", wait = 3, run = function() look(sg, shots .. "-rank" .. wanted .. "-panel") end})
+	end
+	table.insert(steps, {name = label .. " rank " .. wanted .. " reached", wait = 1, run = function() checkRank(label, sg, wanted) end})
+	return steps
+end
+
+-- One more soldier at rank 5: the maximum grows by one, an instant reinforcement fills it, and after
+-- losing two members the squad reinforces back to the new size.
+local function squadSize(label, sg, before)
+	return {
+		{name = label .. " maximum", wait = 1, run = function()
+			TZ_Check(label .. " maximum " .. before .. " -> " .. (before + 1), Squad_GetMax(squadOf(sg)) == before + 1, "maximum " .. Squad_GetMax(squadOf(sg)) .. ", members " .. Squad_Count(squadOf(sg)))
+			Cmd_InstantReinforceUnit(sg, 1)
+		end},
+		{name = label .. " reinforced", wait = 4, run = function()
+			TZ_Check(label .. " reinforces to " .. (before + 1), Squad_Count(squadOf(sg)) == before + 1, "members " .. Squad_Count(squadOf(sg)))
+			Entity_Kill(Squad_EntityAt(squadOf(sg), 0))
+			Entity_Kill(Squad_EntityAt(squadOf(sg), 1))
+		end},
+		{name = label .. " after losses", wait = 2, run = function() Cmd_InstantReinforceUnit(sg, 2) end},
+		{name = label .. " refilled", wait = 5, run = function()
+			TZ_Check(label .. " refills to " .. (before + 1) .. " after losing two", Squad_Count(squadOf(sg)) == before + 1, "members " .. Squad_Count(squadOf(sg)))
+		end},
+	}
+end
+
+-- Range: a rank-5 `gunPath` (raised to `xp`, or already rank 5 by purchase when xp is nil) must hit
+-- an unarmed enemy truck `distance` metres away, beyond its stock range, in the first lane with a
+-- clear line; then a stock `controlPath` (range below `distance`) must stay silent for 15 s in the
+-- same lane at the same distance. Each lane gets a fresh squad, facing the truck.
+local function rangeSteps(name, gunPath, xp, controlPath, distance)
+	local truck = SGroup_Create("tz_vet_truck_" .. name)
+	local gun = SGroup_Create("tz_vet_gun_" .. name)
+	local control = SGroup_Create("tz_vet_control_" .. name)
+	local shooter = nil
+	local scene = {}
+	local search = {index = 1}
+	local function truckHealth()
+		if SGroup_CountSpawned(truck) == 0 then return 0 end
+		local ok, health = pcall(function() return Entity_GetHealth(Squad_EntityAt(squadOf(truck), 0)) end)
+		if ok then return health end
+		return 0
+	end
+	local function attacking(sg)
+		if SGroup_CountSpawned(sg) == 0 then return false end
+		local ok, value = pcall(Squad_IsAttacking, squadOf(sg), 1)
+		return ok and value == true
+	end
+	local function place(sg, path, lane, raiseTo)
+		SGroup_DestroyAllSquads(truck)
+		SGroup_DestroyAllSquads(sg)
+		local here, there = TZ_NearStart(15, lane), TZ_NearStart(15 + distance, lane)
+		Util_CreateSquads(me, sg, BP_GetSquadBlueprint(path), here, nil, 1, nil, nil, nil, nil, there)
+		if raiseTo then raise(sg, raiseTo) end
+		Util_CreateSquads(opponent(), truck, TRUCK, there)
+		pcall(Squad_SetInvulnerableMinCap, squadOf(truck), 0.5, -1)
+		scene = {start = truckHealth(), placed = World_GetGameTime(), engaged = false, hit = false}
+		TZ_Log("info", name .. ": lane " .. lane .. ", rank " .. rank(sg) .. ", truck measured at " .. World_DistancePointToPoint(Squad_GetPosition(squadOf(sg)), Squad_GetPosition(squadOf(truck))) .. " m")
+	end
+	local function watch(sg)
+		if attacking(sg) then scene.engaged = true end
+		if truckHealth() < scene.start then scene.hit = true end
+	end
+	return {
+		{name = name .. " reach placed", wait = 2, run = function() search.index = 1; place(gun, gunPath, LANES[1], xp) end},
+		{name = name .. " reach lane search", timeout = 30 * table.getn(LANES), poll = function()
+			watch(gun)
+			if scene.hit then return true end
+			local elapsed = World_GetGameTime() - scene.placed
+			if (not scene.engaged and elapsed >= 10) or elapsed >= 25 then
+				TZ_Log("info", name .. ": lane " .. LANES[search.index] .. " gave no hit (engaged " .. tostring(scene.engaged) .. ")")
+				search.index = search.index + 1
+				if search.index > table.getn(LANES) then return true end
+				place(gun, gunPath, LANES[search.index], xp)
+			end
+			return false
+		end},
+		{name = name .. " reach verdict", run = function()
+			TZ_Check(name .. " at rank 5 hits the truck at " .. distance .. " m", scene.hit == true and rank(gun) == 5, "rank " .. rank(gun) .. ", lane " .. tostring(LANES[search.index]) .. ", engaged " .. tostring(scene.engaged) .. ", truck " .. scene.start .. " -> " .. truckHealth())
+			SGroup_DestroyAllSquads(gun)
+		end},
+		{name = name .. " control placed", wait = 2, run = function()
+			if scene.hit then
+				shooter = control
+				place(shooter, controlPath, LANES[search.index], nil)
+			end
+		end},
+		{name = name .. " control watched", timeout = SILENT_SECONDS + 5, poll = function()
+			if not shooter then return true end
+			watch(shooter)
+			return World_GetGameTime() - scene.placed >= SILENT_SECONDS
+		end},
+		{name = name .. " control verdict", run = function()
+			if not shooter then
+				TZ_Check(name .. " control stays silent", false, "no lane gave a clear line")
+				return
+			end
+			TZ_Check(name .. " control (rank " .. rank(shooter) .. ") stays silent at " .. distance .. " m", not scene.engaged and not scene.hit, "engaged " .. tostring(scene.engaged) .. ", truck " .. scene.start .. " -> " .. truckHealth())
+			SGroup_DestroyAllSquads(shooter)
+			SGroup_DestroyAllSquads(truck)
+		end},
+	}
+end
+
+local function setupStep()
+	return {name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 5000)
+		Player_SetResource(me, RT_Munition, 2000)
+		Player_SetResource(me, RT_Fuel, 2000)
+		local start = Player_GetStartingPosition(me)
+		TZ_Log("info", "tester army: " .. tostring(race) .. ", start " .. start.x .. ", " .. start.z)
+	end}
+end
+
+table.insert(steps, setupStep())
+local SC = {}
+
+-- US ---------------------------------------------------------------------------------------------
+function SC.allies()
+	local sherman = spawn("sbps/races/allies/vehicles/m4_sherman_squad.lua", 15, 40)
+	local h = {}
+	TZ_Append(steps, rankUp("Sherman", sherman, 60, 4))
+	table.insert(steps, {name = "Sherman rank 4 health", run = function() h.sherman4 = healthMax(sherman) end})
+	TZ_Append(steps, rankUp("Sherman", sherman, 108, 5))
+	table.insert(steps, {name = "Sherman rank 5 bonuses", run = function()
+		TZ_Check("Sherman rank 5 health x1.2", near(healthMax(sherman) / h.sherman4, 1.2, 0.002), h.sherman4 .. " -> " .. healthMax(sherman))
+		checkSight("Sherman rank 5", sherman, 52.5)
+		SGroup_DestroyAllSquads(sherman)
+	end})
+	TZ_Append(steps, rangeSteps("Sherman", "sbps/races/allies/vehicles/m4_sherman_squad.lua", 108, "sbps/races/allies/vehicles/m4_sherman_squad.lua", 52))
+
+	local riflemen = spawn("sbps/races/allies/soldiers/rifleman_squad.lua", 25, 20)
+	local veterans = spawn("sbps/races/allies/soldiers/rifleman_squad.lua", 25, 35)
+	table.insert(steps, {name = "Riflemen to rank 3", wait = 2, run = function() raise(riflemen, 32); raise(veterans, 32) end})
+	table.insert(steps, {name = "Riflemen rank 3 panel", wait = 2, run = function() checkRank("Riflemen", riflemen, 3); look(riflemen, "us-rank3-panel") end})
+	TZ_Append(steps, rankUp("Riflemen", riflemen, 64, 4, "us"))
+	-- Self-healing: one soldier of the rank-4 squad and one of the rank-3 control at half health.
+	table.insert(steps, {name = "Riflemen wounded", run = function()
+		Entity_SetHealth(entityOf(riflemen), 0.5)
+		Entity_SetHealth(entityOf(veterans), 0.5)
+		h.wounded = {Entity_GetHealth(entityOf(riflemen)), Entity_GetHealth(entityOf(veterans)), World_GetGameTime()}
+	end})
+	table.insert(steps, {name = "Riflemen healing", wait = 10, run = function()
+		local seconds = World_GetGameTime() - h.wounded[3]
+		local own = Entity_GetHealth(entityOf(riflemen)) - h.wounded[1]
+		local control3 = Entity_GetHealth(entityOf(veterans)) - h.wounded[2]
+		local rate = (own - control3) / seconds
+		TZ_Check("Riflemen rank 4 heal about 0.18 hit points a second more than rank 3", rate > 0.12 and rate < 0.26, "rank 4 +" .. own .. ", rank 3 +" .. control3 .. " in " .. seconds .. " s")
+	end})
+	TZ_Append(steps, rankUp("Riflemen", riflemen, 128, 5, "us"))
+	TZ_Append(steps, squadSize("Riflemen", riflemen, 6))
+
+	local sniper = spawn("sbps/races/allies/soldiers/sniper_squad.lua", 35, 20)
+	TZ_Append(steps, rankUp("Sniper", sniper, 32, 3))
+	table.insert(steps, {name = "Sniper rank 3 health", run = function() h.sniper3 = healthMax(sniper) end})
+	TZ_Append(steps, rankUp("Sniper", sniper, 64, 4))
+	table.insert(steps, {name = "Sniper rank 4 health", run = function()
+		TZ_Check("Sniper rank 4 health x1.15", near(healthMax(sniper) / h.sniper3, 1.15, 0.002), h.sniper3 .. " -> " .. healthMax(sniper))
+	end})
+	TZ_Append(steps, rankUp("Sniper", sniper, 128, 5))
+	table.insert(steps, {name = "Sniper rank 5 sight", run = function() checkSight("Sniper rank 5 (stock 35, x2)", sniper, 70) end})
+
+	local mg = spawn("sbps/races/allies/soldiers/heavy_machine_gun_section.lua", 35, 35)
+	TZ_Append(steps, rankUp("Machine gun", mg, 98, 5))
+	table.insert(steps, {name = "Machine gun rank 5 sight", run = function() checkSight("Machine gun rank 5 (stock 35, x1.5)", mg, 52.5) end})
+	local jeep = spawn("sbps/races/allies/vehicles/jeep_squad.lua", 45, 25)
+	TZ_Append(steps, rankUp("Jeep", jeep, 54, 5))
+	table.insert(steps, {name = "Jeep rank 5 sight", run = function() checkSight("Jeep rank 5 (stock 55, x1.5)", jeep, 82.5) end})
+end
+
+-- Wehrmacht -------------------------------------------------------------------------------------
+local function purchases(group, label, sg, ranks, building)
+	local list = {}
+	for level = 1, 5 do
+		local path = "upgrade/axis/veteran_" .. group .. "_" .. level .. ".lua"
+		if level > 3 then path = "upgrade/axis/hedgefire_veteran_" .. group .. "_" .. level .. ".lua" end
+		table.insert(list, {name = label .. " level " .. level, wait = 1, run = function() Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(path)) end})
+		table.insert(list, {name = label .. " level " .. level .. " bought", timeout = 10, poll = function() return Player_HasUpgrade(me, BP_GetUpgradeBlueprint(path)) end, required = true})
+		table.insert(list, {name = label .. " rank after level " .. level, wait = 1, run = function()
+			for i = 1, table.getn(ranks) do checkRank(ranks[i][1] .. " after " .. group .. " level " .. level, ranks[i][2], level) end
+			if ranks[1][3] then ranks[1][3](level) end
+		end})
+		-- The Kampfkraft Center after the purchase offers the next level (none after 5). Its own
+		-- step: captures are taken a moment after their request, after any camera move in the step.
+		if level >= 2 and building then
+			table.insert(list, {name = label .. " Kampfkraft Center after level " .. level, wait = 2, run = function()
+				Camera_FocusOnPosition(Entity_GetPosition(EGroup_GetSpawnedEntityAt(building, 1)), false)
+				Misc_SelectEntity(EGroup_GetSpawnedEntityAt(building, 1))
+				TZ_Capture("axis-kampfkraft-after-" .. group .. "-level" .. level)
+			end})
+		end
+	end
+	return list
+end
+
+function SC.axis()
+	local h = {}
+	local building = EGroup_Create("tz_vet_kampfkraft")
+	local panzer = spawn("sbps/races/axis/vehicles/panzer_iv_squad.lua", 15, 40)
+	TZ_Append(steps, purchases("tank", "Tanks", panzer, {{"Panzer IV", panzer, function(level)
+		if level == 4 then h.panzer4 = healthMax(panzer) end
+		if level == 5 then
+			TZ_Check("Panzer IV rank 5 health x1.2", near(healthMax(panzer) / h.panzer4, 1.2, 0.002), h.panzer4 .. " -> " .. healthMax(panzer))
+			checkSight("Panzer IV rank 5", panzer, 52.5)
+			SGroup_DestroyAllSquads(panzer)
+		end
+	end}}))
+	-- After the level-5 purchase every new Panzer IV is rank 5; the control Puma is still stock.
+	TZ_Append(steps, rangeSteps("Panzer IV", "sbps/races/axis/vehicles/panzer_iv_squad.lua", nil, "sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.lua", 52))
+
+	local grenadiers = spawn("sbps/races/axis/soldiers/grenadier_squad.lua", 25, 20)
+	table.insert(steps, {name = "Kampfkraft Center", run = function()
+		Util_CreateEntities(me, building, BP_GetEntityBlueprint("ebps/races/axis/buildings/quarter_master.lua"), TZ_NearStart(55, 30), 1)
+	end})
+	table.insert(steps, {name = "Grenadiers rank 0 panel", wait = 3, run = function() look(grenadiers, "axis-rank0-panel") end})
+	TZ_Append(steps, purchases("infantry", "Infantry", grenadiers, {{"Grenadiers", grenadiers, function(level)
+		if level >= 3 then
+			Camera_FocusOnPosition(Squad_GetPosition(squadOf(grenadiers)), false)
+			TZ_Capture("axis-rank" .. level .. "-message-a")
+		end
+	end}}, building))
+	table.insert(steps, {name = "Grenadiers rank 5 panel", wait = 3, run = function() look(grenadiers, "axis-rank5-panel") end})
+	TZ_Append(steps, squadSize("Grenadiers", grenadiers, 4))
+	local later = SGroup_Create("tz_vet_later")
+	table.insert(steps, {name = "Grenadiers made after level 5", wait = 2, run = function()
+		Util_CreateSquads(me, later, BP_GetSquadBlueprint("sbps/races/axis/soldiers/grenadier_squad.lua"), TZ_NearStart(25, 50))
+		table.insert(groups, later)
+	end})
+	table.insert(steps, {name = "Grenadiers made after level 5 rank", wait = 2, run = function() checkRank("Grenadiers made after level 5", later, 5) end})
+
+	local sniper = spawn("sbps/races/axis/soldiers/sniper.lua", 35, 20)
+	local mg = spawn("sbps/races/axis/soldiers/heavy_machine_gun_section.lua", 35, 35)
+	TZ_Append(steps, purchases("support", "Support", sniper, {{"Sniper", sniper, function(level)
+		if level == 3 then h.sniper3 = healthMax(sniper) end
+		if level == 4 then TZ_Check("Sniper rank 4 health x1.15", near(healthMax(sniper) / h.sniper3, 1.15, 0.002), h.sniper3 .. " -> " .. healthMax(sniper)) end
+		if level == 5 then
+			checkSight("Sniper rank 5 (stock 40, x2)", sniper, 80)
+			checkSight("MG42 rank 5 (stock 35 + 15, to x1.5)", mg, 52.5)
+		end
+	end}, {"MG42", mg}}))
+
+	local puma = spawn("sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.lua", 45, 20)
+	local bike = spawn("sbps/races/axis/vehicles/motorcycle_squad.lua", 45, 35)
+	TZ_Append(steps, purchases("vehicle", "Vehicles", puma, {{"Puma", puma, function(level)
+		if level == 5 then
+			checkSight("Puma rank 5 (stock 35 + 10, to x1.5)", puma, 52.5)
+			checkSight("Motorcycle rank 5 (stock 55, x1.5)", bike, 82.5)
+		end
+	end}, {"Motorcycle", bike}}))
+end
+
+-- Panzer Elite ----------------------------------------------------------------------------------
+function SC.axis_panzer_elite()
+	local jagdpanther = spawn("sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad.lua", 15, 40)
+	TZ_Append(steps, rankUp("Jagdpanther", jagdpanther, 366, 5))
+	table.insert(steps, {name = "Jagdpanther rank 5 sight", run = function()
+		checkSight("Jagdpanther rank 5", jagdpanther, 52.5)
+		SGroup_DestroyAllSquads(jagdpanther)
+	end})
+	TZ_Append(steps, rangeSteps("Jagdpanther", "sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad.lua", 366, "sbps/races/axis_panzer_elite/vehicles/222_armored_car_squad.lua", 60))
+
+	local pgren = spawn("sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", 25, 20)
+	local function path(kind, level)
+		if level <= 3 then return BP_GetUpgradeBlueprint("upgrade/axis_pe/vet_infantry_" .. kind .. "_" .. level .. ".lua") end
+		return BP_GetUpgradeBlueprint("upgrade/axis_pe/hedgefire_vet_infantry_" .. kind .. "_" .. level .. ".lua")
+	end
+	local function has(kind, level) return Squad_HasUpgrade(squadOf(pgren), path(kind, level)) end
+	for level = 1, 3 do
+		local xp = ({12, 26, 40})[level]
+		TZ_Append(steps, rankUp("Panzer Grenadiers", pgren, xp, level))
+		table.insert(steps, {name = "Panzer Grenadiers offensive " .. level, run = function() Cmd_InstantUpgrade(pgren, path("offensive", level)) end})
+	end
+	table.insert(steps, {name = "Panzer Grenadiers rank 3 panel", wait = 2, run = function()
+		TZ_Check("Panzer Grenadiers own offensive 3", has("offensive", 3), tostring(has("offensive", 3)))
+		look(pgren, "pe-rank3-panel")
+		Cmd_Upgrade(pgren, path("offensive", 4), 1, false)
+	end})
+	table.insert(steps, {name = "level 4 refused at rank 3", wait = 3, run = function()
+		TZ_Check("Panzer Grenadiers cannot buy offensive 4 at rank 3", not has("offensive", 4), tostring(has("offensive", 4)))
+	end})
+	TZ_Append(steps, rankUp("Panzer Grenadiers", pgren, 68, 4, "pe"))
+	table.insert(steps, {name = "buy offensive 4", run = function() Cmd_Upgrade(pgren, path("offensive", 4), 1, false) end})
+	table.insert(steps, {name = "offensive 4 bought", timeout = 10, poll = function() return has("offensive", 4) end})
+	table.insert(steps, {name = "try defensive 4", wait = 1, run = function()
+		TZ_Check("Panzer Grenadiers buy offensive 4 at rank 4", has("offensive", 4), tostring(has("offensive", 4)))
+		look(pgren, "pe-rank4-after-path")
+		Cmd_Upgrade(pgren, path("defensive", 4), 1, false)
+	end})
+	table.insert(steps, {name = "defensive 4 refused", wait = 3, run = function()
+		TZ_Check("Panzer Grenadiers cannot take both paths of level 4", not has("defensive", 4), tostring(has("defensive", 4)))
+	end})
+	TZ_Append(steps, rankUp("Panzer Grenadiers", pgren, 124, 5, "pe"))
+	table.insert(steps, {name = "buy defensive 5", run = function() Cmd_Upgrade(pgren, path("defensive", 5), 1, false) end})
+	table.insert(steps, {name = "defensive 5 bought", timeout = 10, poll = function() return has("defensive", 5) end})
+	table.insert(steps, {name = "defensive 5 check", wait = 1, run = function()
+		TZ_Check("Panzer Grenadiers buy defensive 5 at rank 5 after offensive 4", has("defensive", 5), tostring(has("defensive", 5)))
+		look(pgren, "pe-rank5-after-path")
+	end})
+	TZ_Append(steps, squadSize("Panzer Grenadiers", pgren, 3))
+
+	local car = spawn("sbps/races/axis_panzer_elite/vehicles/222_armored_car_squad.lua", 45, 25)
+	TZ_Append(steps, rankUp("222", car, 134, 5))
+	table.insert(steps, {name = "222 rank 5 sight", run = function() checkSight("222 rank 5 (stock 35, x1.5)", car, 52.5) end})
+end
+
+-- British ------------------------------------------------------------------------------------------
+local function gift(label, sg, xp)
+	local before = {}
+	return {
+		{name = label .. " resources set", wait = 1, run = function()
+			Player_SetResource(me, RT_Manpower, 1000)
+			Player_SetResource(me, RT_Munition, 500)
+			before = {Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition)}
+			raise(sg, xp)
+		end},
+		{name = label .. " gift", wait = 1, run = function()
+			checkRank(label, sg, 5)
+			local manpower = Player_GetResource(me, RT_Manpower) - before[1]
+			local munition = Player_GetResource(me, RT_Munition) - before[2]
+			TZ_Check(label .. " rank 5 gives 100 manpower", manpower >= 100 and manpower < 110, "+" .. manpower)
+			TZ_Check(label .. " rank 5 gives 50 munitions", munition >= 50 and munition < 55, "+" .. munition)
+		end},
+	}
+end
+
+function SC.allies_commonwealth()
+	local lieutenant = spawn("sbps/races/allies_commonwealth/soldiers/lieutenant.lua", 25, 20)
+	TZ_Append(steps, rankUp("Lieutenant", lieutenant, 54, 3))
+	table.insert(steps, {name = "Lieutenant rank 3 panel", wait = 2, run = function() look(lieutenant, "cw-rank3-panel") end})
+	TZ_Append(steps, rankUp("Lieutenant", lieutenant, 102, 4, "cw"))
+	TZ_Append(steps, gift("Lieutenant", lieutenant, 198))
+	table.insert(steps, {name = "Lieutenant rank 5 message", wait = 0.5, run = function() look(lieutenant, "cw-rank5-message-b") end})
+	table.insert(steps, {name = "Lieutenant rank 5 panel", wait = 3, run = function() look(lieutenant, "cw-rank5-panel") end})
+	local captain = spawn("sbps/races/allies_commonwealth/soldiers/captain.lua", 35, 20)
+	TZ_Append(steps, rankUp("Captain", captain, 60, 4))
+	TZ_Append(steps, gift("Captain", captain, 108))
+end
+
+if SC[race] then
+	SC[race]()
+else
+	table.insert(steps, {name = "army", run = function() TZ_Check("an army this case covers", false, tostring(race)) end})
+end
+table.insert(steps, {name = "clean up", wait = 3, run = clearAll})
+TZ_Run(steps)

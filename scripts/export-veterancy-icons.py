@@ -31,7 +31,8 @@ stay stock and only the pixels change. How a master becomes a texture depends on
   sampled at the centres of Codex's own fitted blocks and mapped to the stock button's colours;
   the rest stays the stock level-3 button, and every DXT block outside the box keeps its stock
   bytes.
-Every texture is then placed on its family's stock anchor (rank 3's top line, left edge or centre).
+Every texture is then placed on its family's stock anchor (rank 3's top line, left edge or centre),
+and compressed block by block with Pillow's DXT5 encoder or a direct one, whichever is closer.
 
   tools\\art-venv\\Scripts\\python.exe scripts\\export-veterancy-icons.py            export and verify
   tools\\art-venv\\Scripts\\python.exe scripts\\export-veterancy-icons.py --check    verify only
@@ -210,8 +211,10 @@ def compose(master: Image.Image, family: dict, ranks: list[Image.Image]) -> tupl
         for cx, _ in marks_in_row:
             cells.add((round((cx - origin[0] - j * half) / pitch), j if half else 0))
     assert len(cells) == len(centres), f'Two marks fall on one lattice point: {sorted(cells)}'
-    positions = [(i * pitch + j * half, j * row) for i, j in sorted(cells, key=lambda c: (c[1], c[0]))]
     element = only_opaque(ranks[0], family['floor']).crop(solid_box(ranks[0], family['floor']))
+    if not half:
+        return row_of_marks(len(cells), element, pitch, ranks, cells)
+    positions = [(i * pitch + j * half, j * row) for i, j in sorted(cells, key=lambda c: (c[1], c[0]))]
     left, top = min(p[0] for p in positions), min(p[1] for p in positions)
     width = max(p[0] for p in positions) - left + element.width
     height = max(p[1] for p in positions) - top + element.height
@@ -220,6 +223,32 @@ def compose(master: Image.Image, family: dict, ranks: list[Image.Image]) -> tupl
         group.alpha_composite(element, (x - left, y - top))
     canvas, at = place(group, family['anchor'], ranks[2])
     return canvas, {'lattice_points': sorted(cells), 'at': at}
+
+
+def row_of_marks(count: int, element: Image.Image, pitch: int, ranks: list[Image.Image], cells) -> tuple[Image.Image, dict]:
+    """A row of `count` marks in the span of rank 3's row. The panel draws the strip over the unit's
+    badge, and rank 3's three marks already fill its width: a wider row hung past the badge in game
+    (run 20261126T224741Z). So the marks narrow, keeping their frame and losing fill columns from
+    the middle, with the widest marks that leave at least one pixel between them."""
+    span = solid_box(ranks[2])
+    room = span[2] - span[0]
+    gap = pitch - element.width
+    if count * element.width + (count - 1) * gap <= room:
+        width = element.width
+    else:
+        width = max(w for w in range(3, element.width + 1) if count * w + (count - 1) <= room)
+        gap = (room - count * width) // (count - 1)
+    middle = element.width // 2
+    cut = element.width - width
+    mark = Image.new('RGBA', (width, element.height), (0, 0, 0, 0))
+    mark.paste(element.crop((0, 0, middle - cut // 2 - cut % 2, element.height)), (0, 0))
+    mark.paste(element.crop((middle + cut // 2, 0, element.width, element.height)), (middle - cut // 2 - cut % 2, 0))
+    total = count * width + (count - 1) * gap
+    left = span[0] + (room - total) // 2
+    canvas = Image.new('RGBA', ranks[2].size, (0, 0, 0, 0))
+    for index in range(count):
+        canvas.alpha_composite(mark, (left + index * (width + gap), span[1]))
+    return canvas, {'lattice_points': sorted(cells), 'mark': [width, element.height], 'gap': gap, 'at': [left, span[1]]}
 
 
 def edge_strength(image: Image.Image, box, axis: int) -> list[int]:
@@ -404,6 +433,83 @@ def dds_image(pixels: bytes, width: int, height: int, code: int) -> Image.Image:
     return Image.open(io.BytesIO(b'DDS ' + header + pixels)).convert('RGBA').transpose(Image.Transpose.FLIP_TOP_BOTTOM)
 
 
+def alpha_levels(a0: int, a1: int) -> list[int]:
+    """The DXT5 alpha palette of endpoints a0, a1 (integer interpolation, as decoders do)."""
+    if a0 > a1:
+        return [a0, a1] + [((7 - k) * a0 + k * a1) // 7 for k in range(1, 7)]
+    return [a0, a1] + [((5 - k) * a0 + k * a1) // 5 for k in range(1, 5)] + [0, 255]
+
+
+def colour_levels(c0: int, c1: int) -> list[tuple[int, int, int]]:
+    """The DXT5 colour palette of 5:6:5 endpoints c0, c1 (always the four-colour mode)."""
+    def rgb(c):
+        r, g, b = (c >> 11) & 31, (c >> 5) & 63, c & 31
+        return ((r << 3) | (r >> 2), (g << 2) | (g >> 4), (b << 3) | (b >> 2))
+    p0, p1 = rgb(c0), rgb(c1)
+    return [p0, p1, tuple((2 * p0[i] + p1[i]) // 3 for i in range(3)), tuple((p0[i] + 2 * p1[i]) // 3 for i in range(3))]
+
+
+def to565(colour) -> int:
+    r, g, b = colour[:3]
+    return (round(r * 31 / 255) << 11) | (round(g * 63 / 255) << 5) | round(b * 31 / 255)
+
+
+def block_error(block: bytes, pixels: list[tuple[int, int, int, int]]) -> tuple[int, int]:
+    """Alpha and colour error of one DXT5 block against its 16 pixels (colour weighted by alpha)."""
+    alphas = alpha_levels(block[0], block[1])
+    bits = int.from_bytes(block[2:8], 'little')
+    colours = colour_levels(int.from_bytes(block[8:10], 'little'), int.from_bytes(block[10:12], 'little'))
+    indices = int.from_bytes(block[12:16], 'little')
+    alpha_error = colour_error = 0
+    for k, (r, g, b, a) in enumerate(pixels):
+        alpha_error += (alphas[(bits >> (3 * k)) & 7] - a) ** 2
+        c = colours[(indices >> (2 * k)) & 3]
+        colour_error += a * ((c[0] - r) ** 2 + (c[1] - g) ** 2 + (c[2] - b) ** 2)
+    return alpha_error, colour_error
+
+
+def direct_block(pixels: list[tuple[int, int, int, int]]) -> bytes:
+    """A DXT5 block with alpha endpoints at the block's extremes (the better of both palette modes)
+    and colour endpoints at its two most distant visible colours."""
+    alphas = [p[3] for p in pixels]
+    best = None
+    for a0, a1 in ((max(alphas), min(alphas)), (min(alphas), max(alphas))):
+        levels = alpha_levels(a0, a1)
+        chosen = [min(range(8), key=lambda i: abs(levels[i] - a)) for a in alphas]
+        error = sum((levels[i] - a) ** 2 for i, a in zip(chosen, alphas))
+        if best is None or error < best[0]:
+            best = (error, a0, a1, chosen)
+    _, a0, a1, chosen = best
+    alpha_block = bytes([a0, a1]) + sum(i << (3 * k) for k, i in enumerate(chosen)).to_bytes(6, 'little')
+    visible = [p[:3] for p in pixels if p[3] > 0] or [(0, 0, 0)]
+    far = max(((x, y) for x in visible for y in visible), key=lambda pair: sum((pair[0][i] - pair[1][i]) ** 2 for i in range(3)))
+    c0, c1 = to565(far[0]), to565(far[1])
+    colours = colour_levels(c0, c1)
+    chosen = [min(range(4), key=lambda i: sum((colours[i][j] - p[j]) ** 2 for j in range(3))) for p in pixels]
+    colour_block = c0.to_bytes(2, 'little') + c1.to_bytes(2, 'little') + sum(i << (2 * k) for k, i in enumerate(chosen)).to_bytes(4, 'little')
+    return alpha_block + colour_block
+
+
+def refine_dxt5(encoded: bytes, image: Image.Image) -> bytes:
+    """Per 4 x 4 block, Pillow's encoding or the direct one, whichever is closer to `image` (the
+    stored, bottom-up image). Pillow's alpha endpoints are loose: it stored the stock marks' alpha
+    205 as 164."""
+    width, height = image.size
+    source = list(image.get_flattened_data())
+    out = bytearray(encoded)
+    for by in range(height // 4):
+        for bx in range(width // 4):
+            pixels = [source[(by * 4 + y) * width + bx * 4 + x] for y in range(4) for x in range(4)]
+            start = (by * (width // 4) + bx) * 16
+            current = bytes(out[start:start + 16])
+            mine = direct_block(pixels)
+            old_alpha, old_colour = block_error(current, pixels)
+            new_alpha, new_colour = block_error(mine, pixels)
+            block = (mine[:8] if new_alpha < old_alpha else current[:8]) + (mine[8:] if new_colour < old_colour else current[8:])
+            out[start:start + 16] = block
+    return bytes(out)
+
+
 def encode(image: Image.Image, template_path: Path, changed_box=None) -> tuple[bytes, Image.Image]:
     """The template RGT with its pixels replaced by `image` in the template's DXT format. With
     `changed_box`, every 4 x 4 block outside the box keeps the template's own bytes."""
@@ -413,9 +519,12 @@ def encode(image: Image.Image, template_path: Path, changed_box=None) -> tuple[b
     pixel_format = {14: 'DXT3', 15: 'DXT5'}[code]
     dds = io.BytesIO()
     # CoH stores DXTC rows bottom-up (scripts/preview-rgt.py).
-    image.transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(dds, format='DDS', pixel_format=pixel_format)
+    stored = image.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    stored.save(dds, format='DDS', pixel_format=pixel_format)
     pixels = dds.getvalue()[128:]
     assert len(pixels) == len(old_pixels)
+    if code == 15:
+        pixels = refine_dxt5(pixels, stored)
     if changed_box:
         left, top, right, bottom = changed_box
         size = 16 if code != 13 else 8
@@ -509,7 +618,8 @@ def build(name: str) -> dict:
         runs, stock_runs = marks_on_row(expected), marks_on_row(reference)
         record['marks'] = runs
         assert len(runs) == family['rank'], f'{name}: {len(runs)} marks'
-        assert all((b - a) == (stock_runs[0][1] - stock_runs[0][0]) for a, b in runs), f'{name}: mark widths {runs}'
+        assert all(b - a + 1 == detail['mark'][0] for a, b in runs), f'{name}: mark widths {runs}'
+        assert (runs[0][0], runs[-1][1]) == (stock_runs[0][0], stock_runs[-1][1]), f'{name}: the row leaves rank 3 span {runs}'
     return {'record': record, 'encoded': encoded, 'expected': expected}
 
 

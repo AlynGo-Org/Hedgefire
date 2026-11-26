@@ -31,14 +31,19 @@
      0
     ]
    ],
+   "mark": [
+    7,
+    6
+   ],
+   "gap": 2,
    "at": [
-    9,
+    15,
     13
    ],
    "solid_box": [
-    9,
+    15,
     13,
-    55,
+    49,
     19
    ],
    "stock_solid_box": [
@@ -47,23 +52,23 @@
     49,
     19
    ],
-   "sha256": "bffc29b38e754e1f73bc5d382aefb5cbc7ccd818ed48167ae4d8ef826a7cd140",
+   "sha256": "9af2e94e5664bfff3256c512ef0a41b49b5e46017fe3890ffebc7c558bb0d30c",
    "marks": [
     [
-     9,
-     18
+     15,
+     21
     ],
     [
-     21,
+     24,
      30
     ],
     [
      33,
-     42
+     39
     ],
     [
-     45,
-     54
+     42,
+     48
     ]
    ]
   },
@@ -100,14 +105,19 @@
      0
     ]
    ],
+   "mark": [
+    6,
+    6
+   ],
+   "gap": 1,
    "at": [
-    3,
+    15,
     13
    ],
    "solid_box": [
-    3,
+    15,
     13,
-    61,
+    49,
     19
    ],
    "stock_solid_box": [
@@ -116,27 +126,27 @@
     49,
     19
    ],
-   "sha256": "866fa9509b0a6da8c523c9ca535e148f29193df58af294849f11087abea3bc2f",
+   "sha256": "8c6b3a8546f0c9ad5ced1304452b231477c149b0772fe464bc3159ff50116908",
    "marks": [
     [
-     3,
-     12
-    ],
-    [
      15,
-     24
+     20
     ],
     [
-     27,
-     36
+     22,
+     27
     ],
     [
-     39,
+     29,
+     34
+    ],
+    [
+     36,
+     41
+    ],
+    [
+     43,
      48
-    ],
-    [
-     51,
-     60
     ]
    ]
   },
@@ -169,14 +179,19 @@
      0
     ]
    ],
+   "mark": [
+    13,
+    6
+   ],
+   "gap": 2,
    "at": [
-    24,
+    35,
     13
    ],
    "solid_box": [
-    24,
+    35,
     13,
-    104,
+    93,
     19
    ],
    "stock_solid_box": [
@@ -185,23 +200,23 @@
     93,
     19
    ],
-   "sha256": "2c3f72e424373eac5c001e7785a15fe6d2f8b0f38be7a254e4a2587b090bbf70",
+   "sha256": "cccb51bb15740f66ba3911e9b41fd2222b64b09c8638ef3f611243e1c253722e",
    "marks": [
     [
-     24,
-     37
+     35,
+     47
     ],
     [
-     46,
-     59
+     50,
+     62
     ],
     [
-     68,
-     81
+     65,
+     77
     ],
     [
-     90,
-     103
+     80,
+     92
     ]
    ]
   },
@@ -238,14 +253,19 @@
      0
     ]
    ],
+   "mark": [
+    10,
+    6
+   ],
+   "gap": 2,
    "at": [
-    13,
+    35,
     13
    ],
    "solid_box": [
+    35,
     13,
-    13,
-    115,
+    93,
     19
    ],
    "stock_solid_box": [
@@ -254,27 +274,27 @@
     93,
     19
    ],
-   "sha256": "77f8ca8f998e981aaa78bb88532f6e523c1ff8c0de1a61a7cf60634e8e43e383",
+   "sha256": "76162014aa17b07e3826f87a24040c901d1cdb930e474904d549c1ea5b6142da",
    "marks": [
     [
-     13,
-     26
-    ],
-    [
      35,
-     48
+     44
     ],
     [
-     57,
-     70
+     47,
+     56
     ],
     [
-     79,
+     59,
+     68
+    ],
+    [
+     71,
+     80
+    ],
+    [
+     83,
      92
-    ],
-    [
-     101,
-     114
     ]
    ]
   },
@@ -323,7 +343,7 @@
     42,
     57
    ],
-   "sha256": "2e4ea781acb33b06f7f261e68a9535e3b38c67803d06809278ac4bb094391684"
+   "sha256": "f710c3f8fb231c878860f2b3ba5f4d56b8c54cc0cb06990fb4bdc6530c586f27"
   },
   {
    "texture": "odds/veterancy_axis_taskbar_05",
@@ -374,7 +394,7 @@
     42,
     57
    ],
-   "sha256": "747c8733c0c79fa8995c42150f2e054b0729a6844f87bbe652d96bc415f84a1a"
+   "sha256": "508d9c2ed51b61bf98d89b1e3a66415c5f6186b6034dbfe917cffb1a0cdabe5a"
   },
   {
    "texture": "odds/veterancy_allies_taskbar_04",
@@ -402,7 +422,7 @@
     51,
     58
    ],
-   "sha256": "efc74e1620d411b03ca4ac5beccd6f6e006acab34352567184579ed9fc26ecd0"
+   "sha256": "7aa9f303109231af43fd6033328a7ead600a0cabc2d984d388037531fa6bb1f0"
   },
   {
    "texture": "odds/veterancy_allies_taskbar_05",
@@ -431,7 +451,7 @@
     51,
     58
    ],
-   "sha256": "9957f53a54098faff639a5a0c4f0a96009ba3d9568a9f789ff3ec2ab7b480874"
+   "sha256": "cdede0ff3266a56799f13101eef387a5859f4ccbf7380dea4a11b117dbf6c889"
   },
   {
    "texture": "odds/veterancy_kicker_axis_4",
@@ -479,9 +499,9 @@
    },
    "solid_box": [
     20,
-    16,
-    44,
-    44
+    15,
+    45,
+    43
    ],
    "stock_solid_box": [
     21,
@@ -489,7 +509,7 @@
     43,
     41
    ],
-   "sha256": "2928e73beef447e45f0a0ee01f714318010de48c8c0a6a14abc431d06ba464b0"
+   "sha256": "2478588c2c89575168ce07e0a2824171541486e472e0f2c65a9ddbe0e40e7d61"
   },
   {
    "texture": "odds/veterancy_kicker_axis_5",
@@ -551,7 +571,7 @@
     43,
     41
    ],
-   "sha256": "ffe5264a52510def87e188bd95cb34628dffc6c459db663d3595ba2e96ba4fcc"
+   "sha256": "38fb6c45a4ca3751bc872076625b88c38fba180bac7b16d479d0afeba0b7b9a5"
   },
   {
    "texture": "odds/veterancy_kicker_allies_4",
@@ -588,10 +608,10 @@
     "stock_fit_rms_alpha": 14.3
    },
    "solid_box": [
-    16,
+    14,
     16,
     47,
-    52
+    50
    ],
    "stock_solid_box": [
     18,
@@ -599,7 +619,7 @@
     45,
     47
    ],
-   "sha256": "190dc846d71b0ad8fc9dac6b6d66f8f18f37c1dd6f7f1bcd08c63684a85ab434"
+   "sha256": "df1490cd09a93937176348d11ac9058a762ad294cb8d59bbbd5da29e4552e08c"
   },
   {
    "texture": "odds/veterancy_kicker_allies_5",
@@ -636,9 +656,9 @@
     "stock_fit_rms_alpha": 14.3
    },
    "solid_box": [
-    16,
-    12,
-    48,
+    13,
+    13,
+    50,
     52
    ],
    "stock_solid_box": [
@@ -647,7 +667,7 @@
     45,
     47
    ],
-   "sha256": "fd5d5d37f92f8bd4bcbf39312a8bc64eb00a72baf7b0a01deaa5ace61c79697e"
+   "sha256": "0bb77c414c0591d547092489a07c7de04d1d957942445b73d003fde0783ea64e"
   },
   {
    "texture": "research/icon_research_axis_inf_vet_4",
@@ -684,7 +704,7 @@
     62,
     61
    ],
-   "sha256": "13f904829122ff6fd4e04396a6ddcf9e1f6deea1a396d9c88aa2b082ac74bbfb"
+   "sha256": "f8ecf2c25001a4fa58bb38b6ceaf4ede5e7c25f6f5f1f43f3ee04a454a5d3b1b"
   },
   {
    "texture": "research/icon_research_axis_inf_vet_5",
@@ -721,7 +741,7 @@
     62,
     61
    ],
-   "sha256": "66f9f285c7d5f7b45d84275b5732012573eb9909d6c5fd1cd840ed83b825239d"
+   "sha256": "cbf7fd4734425a975a03f43c46e8b104433ce88d9c699f4bea0e211c074ef3fd"
   },
   {
    "texture": "research/icon_research_axis_support_vet_4",
@@ -758,7 +778,7 @@
     62,
     61
    ],
-   "sha256": "37767c48548cbde560138a3f54e1d27dec280302e1fea196b315c8b38494133d"
+   "sha256": "8db5671b54f88947e8bb72510aa0adf59bc2ca281bb26421c806eb947fc4c401"
   },
   {
    "texture": "research/icon_research_axis_support_vet_5",
@@ -795,7 +815,7 @@
     62,
     61
    ],
-   "sha256": "d1fabbdb7df0ba38a7f20f0b745d7d6ce740083c82838fe3b9215f242cb023a3"
+   "sha256": "6b9050aedfc853e7bb590a8df51719b333e37aee1e8096623c3e5975a2972ed3"
   },
   {
    "texture": "research/icon_research_axis_vehicle_vet_4",
@@ -832,7 +852,7 @@
     62,
     61
    ],
-   "sha256": "19560446a592b914d19bee9f995c8d8892784b1335462d8488c80d53bdef8fe1"
+   "sha256": "e20a13c412057b8e3b360af3644123e55566b53c1b9b0be1529a912c72fe5045"
   },
   {
    "texture": "research/icon_research_axis_vehicle_vet_5",
@@ -869,7 +889,7 @@
     62,
     61
    ],
-   "sha256": "a82bd2d7d786840b197070237a0e6ade292597dbbf934a31ba66e86112852cc5"
+   "sha256": "65579264dbebd40ea938b6e253944cb99f1e9a87c3461ad1cfc4dfccb933a33f"
   },
   {
    "texture": "research/icon_research_axis_tank_vet_4",
@@ -906,7 +926,7 @@
     62,
     62
    ],
-   "sha256": "87fba012ae13190966d2faa9f77ff3156ce7c85e6448ba3f28fffd68a78aefe4"
+   "sha256": "1326f3212f8223231c4b11bdb0e50e7fb0a0059c328151609d324e5abc610414"
   },
   {
    "texture": "research/icon_research_axis_tank_vet_5",
@@ -943,7 +963,7 @@
     62,
     62
    ],
-   "sha256": "6c44c9398cdcc84e19bfe5fc6e789d54f0302cb625b4205774e9c431f72c636b"
+   "sha256": "e603bd11c7a1cc1d1a27a00c65575ac2f33139cb65a0b2c58baeb8c544ced5f1"
   },
   {
    "texture": "upgrades/icon_upgrade_pnze_offense_04",
@@ -986,7 +1006,7 @@
     59,
     47
    ],
-   "sha256": "d9d799184a3e75f23f2e190938a083bc8b2158ce56179dc715fdb1d20e6b4f89"
+   "sha256": "eca17285ec95f2fc6791e584962d627c7e3d5344cf1bab6069b0a181a1b83649"
   },
   {
    "texture": "upgrades/icon_upgrade_pnze_offense_05",
@@ -1029,7 +1049,7 @@
     59,
     47
    ],
-   "sha256": "8a93cac6177c9fc46b10ade60dd1d12560363745eebd7e09428a3129205e44d7"
+   "sha256": "a427120dbeb04c217ddc8fc9a2b1eae61f8e2b5426eda2d4e4f17382e5c3208a"
   },
   {
    "texture": "upgrades/icon_upgrade_pnze_defense_04",
@@ -1072,7 +1092,7 @@
     59,
     50
    ],
-   "sha256": "ff41a28517c99e92cde8847616903c3c9406081754dc072a59d1cd800adc872a"
+   "sha256": "deedd9f94f30a6b912b38baf90e5fc1e2ad7bcaaff43b2ae1c5d58d674996a94"
   },
   {
    "texture": "upgrades/icon_upgrade_pnze_defense_05",
@@ -1115,7 +1135,7 @@
     59,
     50
    ],
-   "sha256": "abc38aeb7577f40dcf1ef0a6a1ed16d5b86569e8ef4251407055817b67897e1a"
+   "sha256": "276200a0e350a693d893efc8513e07adeb16183189d2a6cdada9b6df259519b5"
   }
  ],
  "game_started": false

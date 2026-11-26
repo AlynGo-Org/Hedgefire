@@ -160,8 +160,12 @@ TZ_Run({
   `Entity_CanSeeEntity` and `Entity_CanAttackNow` refused every two- to four-argument list tried.
   `Util_CreateSquads`'s eleventh argument (`spawn_facing`) sets the direction a squad faces, which
   matters for guns with a limited arc. Measured on 2026-11-26: `Squad_IncreaseVeterancyExperience`
-  takes four arguments (squad, experience, `false`, `true`) and refuses two or three;
-  `Misc_SelectSquad(squad, true)` selects a squad, and refuses the squad alone.
+  takes four arguments (squad, experience, `false`, `true`) and refuses two or three, and Panzer
+  Elite vehicles keep only 90 % of what it gives (`veterancy_five_ranks` measures the share and makes
+  up the rest); `Misc_SelectSquad(squad, true)` selects a squad, and refuses the squad alone.
+  `Cmd_Upgrade(sgroup, upgrade, 1, false)` buys a squad upgrade with its requirements checked (a
+  refused one is not bought), `Cmd_InstantUpgrade(sgroup, upgrade)` buys it at once, and
+  `Cmd_InstantReinforceUnit(sgroup, count)` reinforces without cost.
 
 **Probes** (`probe_*.scar`) measure an engine fact a design depends on, with info lines; they fail
 only when the fact cannot be measured. Facts measured so far, with their probe, are in

@@ -126,13 +126,13 @@ the US Riflemen (the Task 2 build later replaces it).
 
 **Files:** `tests/runtime/cases/veterancy_five_ranks.scar`.
 
-- [ ] Per army (`--race allies`, `axis`, `axis_panzer_elite`, `allies_commonwealth`): a squad of
+- [x] Per army (`--race allies`, `axis`, `axis_panzer_elite`, `allies_commonwealth`): a squad of
       each kind reaches ranks 4 and 5 at the planned experience (Wehrmacht: by `Cmd_InstantUpgrade`
       of levels 4 and 5, and a squad built afterwards starts at rank 5); measured bonuses (health,
       sight, squad size, range through a hit beyond the old reach in a clear lane); Panzer Elite
       path buttons at rank 4; officer resource gift; screenshots of panel and message looked at.
-- [ ] `--boots 20`.
-- [ ] Commit.
+- [x] `--boots 20`.
+- [x] Commit.
 
 ### Task 5: Documents
 
