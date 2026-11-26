@@ -1,7 +1,7 @@
 {
   "config": {
     "id": "hedgefire_elite_mortar",
-    "revision": 2,
+    "revision": 3,
     "name": "Elite Mortar Section",
     "human_count": 6,
     "crew_count": 3,
@@ -35,7 +35,9 @@
     "unit_selection_group": "mortar",
     "production_building": "ebps/races/allies/buildings/support_weapons.rgd",
     "production_table_slot": "squad_04",
-    "production_ui_position": 4
+    "production_ui_position": 4,
+    "doctrine_upgrade": "upgrade\\allied_infantry.lua",
+    "max_at_once": 1
   },
   "files": {
     "squad": "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
@@ -54,16 +56,16 @@
   "localization": {
     "file": "Locale/English/Hedgefire.ucs",
     "first_id": 19020000,
-    "count": 16,
-    "fragment_sha256": "6407592f6a2ab520890415f1bfbac0285592d160cee9e6af4cf79e7b4d466e64"
+    "count": 17,
+    "fragment_sha256": "38984d6f3b43da2676456f9cb18fcec3e878720034dcb9704150b68531f6e49e"
   },
   "assets": [
     {
       "file": "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
       "template": "sbps/races/allies/soldiers/mortar_section.rgd",
       "template_sha256": "5a25c85a57d604152211b2e6f12913baf9e757d50e14ed1bbd2c6eed50b485f8",
-      "sha256": "07a246264f88431d1147bef79070ea4bee9060348ba70704ab12b2cf01250920",
-      "bytes": 40114
+      "sha256": "377978435dd6973c30203ec5b864fa5bd4ae29bbe1ac9271bc40ccaa5bb04898",
+      "bytes": 40314
     },
     {
       "file": "ebps/races/allies/soldiers/hedgefire_mortar_ranger.rgd",

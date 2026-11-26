@@ -11,8 +11,7 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Since | Release | Details |
 | --- | --- | --- | --- |
-| Tank and tank destroyer main guns reach twice as far, anti-tank guns 1.5 times as far; sight unchanged | 2026-11-22 | next | [range-sight.md](range-sight.md) |
-| Snipers see and shoot twice as far; machine guns and infantry anti-tank launchers reach 1.5 times as far, and machine-gun crews and launcher carriers see 1.5 times as far | 2026-11-07 | 1.0.0 | [range-sight.md](range-sight.md) |
+| The Elite Mortar Section is offered only with the Infantry Company doctrine, one section at a time | 2026-11-26 | next | [elite-mortar.md](elite-mortar.md) |
 | Engineers with the Structure Repair Kit (British: Expert Engineer) repair the HQ, bunker, machine-gun nest or converted house they hold; convertible houses take the HQ health settings | 2026-11-07 | 1.0.0 | [garrison-repair.md](garrison-repair.md) |
 | US Elite Mortar Section at the Weapons Support Center: six men, 25-pounder shells, triple mortar range | 2026-11-03 | 1.0.0 | [elite-mortar.md](elite-mortar.md) |
 | US and Wehrmacht snipers use 1 population instead of 4, campaign variants included | 2026-11-03 | 1.0.0 | [sniper-population.md](sniper-population.md) |
@@ -45,6 +44,12 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Decided | Details |
 | --- | --- | --- |
-| Five veterancy stars instead of three: each army keeps its own way of earning them (the US by combat, the Wehrmacht by purchase) with two more steps; the mod's range and sight increases move into the stars, from the stock values | 2026-11-26 | design in progress |
-| The Elite Mortar Section only with the Infantry Company doctrine, and one at a time | 2026-11-26 | [elite-mortar.md](elite-mortar.md), once built |
+| Five veterancy stars instead of three. Each army keeps its own way of earning them (the US and the Panzer Elite by combat, the Wehrmacht by purchase, the British only for their officers); stars 1 to 3 keep the stock bonuses, and stars 4 and 5 are new, harder to reach, dearer and strong | 2026-11-26 | [veterancy.md](veterancy.md) (proposal) |
+| Special capabilities offered in the commander trees, as Blitzkrieg does; options added on request | 2026-11-26 | to be designed |
 | A river multiplayer map | 2026-11-09 | [river-map-design.md](river-map-design.md) |
+
+## Removed
+
+| Change | In use | Why |
+| --- | --- | --- |
+| Longer range and sight: snipers x2 (range and sight), machine guns and infantry anti-tank launchers x1.5 (range, crew and carrier sight), tank and tank destroyer guns x2 and anti-tank guns x1.5 (range) | 2026-11-07 to 2026-11-26; the first three groups shipped in 1.0.0 | They were tests (user decision, 2026-11-26). The feature, its page and its tests are in Git history up to commit `d377837`; the engine facts it measured stay in [blitzkrieg-architecture.md](blitzkrieg-architecture.md) and [runtime-testing.md](runtime-testing.md) |

@@ -12,6 +12,7 @@ const {createAndLoadDictionaries} = require(path.join(dist, 'dictionary'));
 const {parseRgd} = require(path.join(dist, 'reader'));
 const {buildRgd} = require(path.join(dist, 'writer'));
 const localization = require('./lib/localization');
+const lib = require('./lib/rgd-edit');
 const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.TXT')]);
 const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
 const destination = path.join(kit, 'workspace/Hedgefire/DataAttrib/attrib');
@@ -107,7 +108,9 @@ const strings = [
   'Lay a smoke screen at triple standard mortar range.',
   'Section Leadership',
   'Officer leadership reduces suppression and improves sight for nearby allied infantry.',
+  'Only one Elite Mortar Section at a time.',
 ];
+const ONE_AT_A_TIME = 16;
 const id = offset => config.localization_first_id + offset;
 const squad = new Asset('sbps/races/allies/soldiers/mortar_section.rgd', files.squad);
 const officerTemplate = new Asset('ebps/races/allies/soldiers/officer_lieutenant.rgd');
@@ -166,6 +169,23 @@ squad.set('squad_reinforce_ext.time_cost_percentage.cost_percentage', config.rei
 // Use the native six-man formation rather than the original three-man wedge.
 const rangerSquad = new Asset('sbps/races/allies/soldiers/ranger_team.rgd');
 squad.copy('squad_formation_ext', rangerSquad);
+// Recruitment rules (user decisions, 2026-11-26). Offered only with the Infantry Company
+// doctrine: its commander tree's lock upgrade gates the button with usage_and_display, as the
+// stock M18 Hellcat is gated by its upgrade. One section at a time: required_squad with
+// max_squad_cap, as the stock Wehrmacht officer limits itself.
+const requirements = lib.fieldAt(squad.data, ['squad_requirement_ext', 'requirement_table']).value;
+for (const slot of ['required_2', 'required_3']) {
+  assert.equal(lib.field(lib.field(requirements, slot).value, '$REF').value, 'requirements\\required_none.lua', `${slot} must be free in the template`);
+}
+const doctrine = lib.replaceNode(requirements, 'required_2', lib.instance('requirements\\required_player_upgrade.lua'));
+lib.setField(doctrine, 'upgrade_name', config.doctrine_upgrade);
+lib.setField(doctrine, 'is_present', true);
+lib.setField(doctrine, 'reason', 'usage_and_display');
+const cap = lib.replaceNode(requirements, 'required_3', lib.instance('requirements\\required_squad.lua'));
+lib.setField(cap, 'squad_name', ref(files.squad));
+lib.setField(cap, 'max_squad_cap', config.max_at_once);
+lib.setField(cap, 'reason', 'usage');
+lib.setField(cap, 'ui_name', id(ONE_AT_A_TIME));
 const gun = new Asset('ebps/props/m2_60mm_mortar.rgd', files.gun);
 // The team-weapon crew ceiling also limits reinforcement, independently of SBPS.
 gun.set('team_weapon_ext.max_capture_crew_size', config.human_count);
@@ -236,7 +256,8 @@ for (const {asset, bytes} of plan) {
   fs.mkdirSync(path.dirname(filename), {recursive: true});
   fs.writeFileSync(filename, bytes);
 }
-localization.writeFeatureStrings('elite-mortar', strings);
+// Revision 3 appended the one-at-a-time message to the 16 strings of revision 2, which it replaces.
+localization.writeFeatureStrings('elite-mortar', strings, [strings.slice(0, ONE_AT_A_TIME).map((text, i) => [id(i), text])]);
 const manifest = {config, files, localization: {file: 'Locale/English/Hedgefire.ucs', first_id: id(0), count: strings.length, fragment_sha256: sha(Buffer.from(fragment))},
   assets: plan.map(({asset, bytes}) => ({file: asset.file, template: asset.base, template_sha256: sha(asset.original), sha256: sha(bytes), bytes: bytes.length})),
   game_started: false, runtime_validation: {Skirmish: 'Pending', Campaign: 'Pending; mission availability varies', LAN: 'Pending identical-mod match'}};

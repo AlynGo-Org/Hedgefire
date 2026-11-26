@@ -3,7 +3,8 @@
 Revision 2 adds a separate US mortar section using existing original
 Tales of Valor 2.602 models, weapons and effects. It is produced at the
 **Weapons Support Center** alongside the stock sniper, HMG and mortar.
-It does not require a commander doctrine. Its English name is
+Revision 3 (user decisions, 2026-11-26) offers it only with the **Infantry Company** doctrine
+and **one section at a time** ([Recruitment rules](#recruitment-rules)). Its English name is
 **Hedgefire Elite Mortar Section**. Its custom portrait icon keeps the original
 olive/brown style with the native mortar-shell glyph and a small helmet star. The master,
 exact generation prompt and native-size preview are in `design/elite-mortar-icon-v3/`.
@@ -128,10 +129,27 @@ existing three build options and all other building attributes are preserved.
 The stock mortar, Rangers, officer prototypes and artillery are inherited
 without global changes. The earlier sniper population edits remain present.
 
+## Recruitment rules
+
+Two requirements in free slots of the squad's `squad_requirement_ext.requirement_table`, both
+following stock precedents:
+
+| Rule | Requirement | Stock precedent |
+| --- | --- | --- |
+| Only with the Infantry Company doctrine | `required_2`: `required_player_upgrade` on `upgrade\allied_infantry.lua` (the lock upgrade of `commander_tree/allied_infantry_tree`), `usage_and_display`, so the button is hidden without it | The M18 Hellcat's button, shown only after its upgrade; the 105mm howitzer, built only with the Infantry Company |
+| One section at a time | `required_3`: `required_squad` with `max_squad_cap` 1 on the section itself, `usage`, so the button stays visible but disabled while one exists; its tooltip reason is "Only one Elite Mortar Section at a time." | The Wehrmacht officer squad |
+
+Measured in game (`elite_mortar_recruitment`, run `20261126T210456Z`, 6 checks, screenshots
+looked at): without a doctrine the Weapons Support Center shows three buttons and an empty
+fourth slot; with the Infantry Company upgrade the section's button appears in slot 4; with one
+section on the field it is greyed out; with the section gone it is enabled again. The case grants
+the doctrine with `Cmd_InstantUpgrade`; choosing it from the commander tree in a real match is
+left to a person.
+
 ## Editing and verification
 
 `config/elite-mortar.json` records the initial balance settings.
-`scripts/build-elite-mortar.js` creates 13 RGD files and 16 English UCS strings.
+`scripts/build-elite-mortar.js` creates 13 RGD files and 17 English UCS strings.
 It checks for independently modified outputs before overwriting them and keeps
 the native RGD header/chunk metadata while rebuilding the attribute payload.
 Keep a snapshot before rebuilding. Run from `_Modding`:
@@ -146,7 +164,7 @@ python .\scripts\manage.py deploy
 python .\scripts\manage.py check
 ```
 
-The verifier checks recruitment, a free UI position, six-member limits in both
+The verifier checks recruitment, the doctrine and one-at-a-time requirements, a free UI position, six-member limits in both
 the squad loadout and mortar prop, prices, hardpoints, all three ranges, the
 complete 25-pounder tables and matching FX donor, leadership, the custom icon
 path, 30 blueprint references, RGD CRCs and English string resolution. Art checks
@@ -157,8 +175,8 @@ checks, not proof of engine behavior.
 
 ## Runtime acceptance still required
 
-- **Skirmish:** select US, construct a Weapons Support Center and recruit the
-  new option. Check the six soldiers, officer model, resource/population counters,
+- **Skirmish:** select US, choose the Infantry Company in the commander tree, construct a Weapons
+  Support Center and recruit the new option. Check the six soldiers, officer model, resource/population counters,
   production time, reinforcement after each role's death, and retreat.
 - Fire automatically with allied spotting and use HE barrage at up to 225
   range. Confirm four shells, the 35-munition charge, cooldown, mortar animations

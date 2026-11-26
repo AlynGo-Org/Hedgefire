@@ -147,14 +147,19 @@ TZ_Run({
   the vanilla rate, stopping, unmarked), so that a failure names the broken link.
 - Long shots need a clear line of fire. On `2p_argentan_crossroads` hedges and buildings block
   many lanes, and which ones depends on the start: a gun left alone then does not fire, and an
-  ordered one drives closer. `probe_lane_survey` lists the clear lanes from the start it got;
-  `cannon_range` tries several lanes per shot. A shot that only fails proves nothing until the
-  same lane has carried a shot.
+  ordered one drives closer. Measured on 2026-11-22 (lanes 20 + 10 k m from the start, towards
+  the centre, 70 m long): from the western start 70, 90 to 130 and 150 were clear; from the
+  eastern start 70 and 100 were clear and 30 to 50 and 110 blocked. A shot that only fails proves
+  nothing until the same lane has carried a shot. The range cases and probes that measured this
+  were withdrawn with the range change; they are in Git history at commit `d377837`.
+- Near the map edge a spawned squad is moved to where it fits, so a distance is what the case
+  measures (`World_DistancePointToPoint` of the two positions), not what it asked for: in a lane
+  150 m from the start, trucks asked for 60 and 75 m away stood 43 and 57 m away.
 - Arguments measured in game (2026-11-22): `Squad_IsAttacking(squad, seconds)`;
   `Player_CanSeeSquad(player, squad, all)` needs its third, boolean argument; `Squad_CanSeeSquad`,
-  `Entity_CanSeeEntity` and `Entity_CanAttackNow` refused every two- to four-argument list tried
-  (`probe_lane_survey`). `Util_CreateSquads`'s eleventh argument (`spawn_facing`) sets the
-  direction a squad faces, which matters for guns with a limited arc.
+  `Entity_CanSeeEntity` and `Entity_CanAttackNow` refused every two- to four-argument list tried.
+  `Util_CreateSquads`'s eleventh argument (`spawn_facing`) sets the direction a squad faces, which
+  matters for guns with a limited arc.
 
 **Probes** (`probe_*.scar`) measure an engine fact a design depends on, with info lines; they fail
 only when the fact cannot be measured. Facts measured so far, with their probe, are in

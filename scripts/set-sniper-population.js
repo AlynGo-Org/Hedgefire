@@ -1,8 +1,7 @@
 'use strict';
 // Sniper population 4 -> 1. Targets: config/sniper-population.json.
-// The same entity files also receive the sniper sight edit from
-// config/range-sight.json; both are float patches composed by scripts/lib/rgd-edit.js,
-// so this script writes and verifies the complete file for each entity.
+// A float patch composed by scripts/lib/rgd-edit.js, which builds the complete file
+// for each entity from vanilla with every feature's float edits.
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');

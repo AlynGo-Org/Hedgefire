@@ -1,0 +1,58 @@
+-- Elite Mortar Section recruitment rules (docs/elite-mortar.md, revision 3; user decisions,
+-- 2026-11-26): the Weapons Support Center offers the section only with the Infantry Company
+-- doctrine (its commander tree's lock upgrade, upgrade/allied_infantry), and only while the player
+-- has no section. The production panel is captured in four states for a person to compare (the
+-- button sits at position 4, after the machine gun, mortar and sniper):
+--   1-no-doctrine       the button is absent;
+--   2-infantry-company  it is present and enabled;
+--   3-one-section       one section exists: it is present but disabled;
+--   4-section-gone      the section is gone: it is enabled again.
+-- The checks read the doctrine and the section count; the screenshots carry the verdict on the
+-- button.
+-- Run: python scripts/run-runtime-test.py elite_mortar_recruitment --race allies --enemy-race axis
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local CENTER = BP_GetEntityBlueprint("ebps/races/allies/buildings/support_weapons.lua")
+local DOCTRINE = BP_GetUpgradeBlueprint("upgrade/allied_infantry.lua")
+local SECTION = BP_GetSquadBlueprint("sbps/races/allies/soldiers/hedgefire_elite_mortar_section.lua")
+local me = Game_GetLocalPlayer()
+local eg = EGroup_Create("tz_center")
+local sg = SGroup_Create("tz_section")
+
+local function center() return EGroup_GetSpawnedEntityAt(eg, 1) end
+local function look(name)
+	Camera_FocusOnPosition(Entity_GetPosition(center()), false)
+	Misc_SelectEntity(center())
+	TZ_Capture(name)
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		Player_SetResource(me, RT_Manpower, 5000)
+		Player_SetResource(me, RT_Munition, 1000)
+		Util_CreateEntities(me, eg, CENTER, TZ_NearStart(40, 25), 1)
+		TZ_Check("tester army is the US", Player_GetRaceName(me) == "allies", Player_GetRaceName(me))
+		TZ_Check("Weapons Support Center stands", EGroup_Count(eg) == 1 and Entity_IsAlive(center()), "count " .. EGroup_Count(eg))
+		TZ_Check("no doctrine chosen yet", not Player_HasUpgrade(me, DOCTRINE), tostring(Player_HasUpgrade(me, DOCTRINE)))
+	end},
+	{name = "panel without a doctrine", wait = 3, run = function() look("1-no-doctrine") end},
+	{name = "choose Infantry Company", wait = 3, run = function() Cmd_InstantUpgrade(me, DOCTRINE) end},
+	{name = "doctrine chosen", poll = function() return Player_HasUpgrade(me, DOCTRINE) end, timeout = 10, required = true},
+	{name = "panel with Infantry Company", wait = 2, run = function() look("2-infantry-company") end},
+	{name = "one section", wait = 3, run = function() Util_CreateSquads(me, sg, SECTION, TZ_NearStart(20, 25)) end},
+	{name = "section exists", wait = 2, run = function()
+		TZ_Check("one section exists", SGroup_CountSpawned(sg) == 1, "sections " .. SGroup_CountSpawned(sg))
+		look("3-one-section")
+	end},
+	{name = "section gone", wait = 3, run = function() SGroup_DestroyAllSquads(sg) end},
+	{name = "panel after the section", wait = 2, run = function()
+		TZ_Check("no section left", SGroup_CountSpawned(sg) == 0, "sections " .. SGroup_CountSpawned(sg))
+		look("4-section-gone")
+	end},
+	{name = "last capture taken", wait = 3, run = function() end},
+})

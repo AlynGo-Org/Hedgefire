@@ -88,7 +88,7 @@ check('Composition is three Ranger crew, two distinct armed escorts, and exactly
   assert.equal(leadership.action_list.start_target_actions.action_01.area_info.radius, 12);
   assert.equal(leadership.action_list.start_target_actions.action_01.die_with_creator, true);
 });
-check('The new production option uses a free slot and leaves all existing building data intact', () => {
+check('The new production option uses a free slot, leaves all existing building data intact, and is offered only with the Infantry Company doctrine and one at a time', () => {
   const building = read(config.production_building), original = read(config.production_building, vanilla);
   assert.equal(original.spawner_ext.squad_table[config.production_table_slot], '');
   assert.equal(building.spawner_ext.squad_table[config.production_table_slot], ref(files.squad));
@@ -101,7 +101,22 @@ check('The new production option uses a free slot and leaves all existing buildi
   }
   building.spawner_ext.squad_table[config.production_table_slot] = '';
   assert.deepEqual(building, original);
-  assert.deepEqual(squad.squad_requirement_ext, read('sbps/races/allies/soldiers/mortar_section.rgd', vanilla).squad_requirement_ext);
+  // Revision 3 (user decisions, 2026-11-26): the template's requirements plus two in free slots.
+  const requirements = structuredClone(squad.squad_requirement_ext);
+  const template = read('sbps/races/allies/soldiers/mortar_section.rgd', vanilla).squad_requirement_ext;
+  const doctrine = requirements.requirement_table.required_2, cap = requirements.requirement_table.required_3;
+  assert.equal(doctrine.$REF, 'requirements\\required_player_upgrade.lua');
+  assert.equal(doctrine.upgrade_name, config.doctrine_upgrade);
+  assert.equal(doctrine.is_present, true);
+  assert.equal(doctrine.reason, 'usage_and_display');
+  assert(fs.existsSync(path.join(vanilla, config.doctrine_upgrade.replaceAll('\\', '/').replace(/\.lua$/, '.rgd'))), 'The doctrine lock upgrade must exist');
+  assert.equal(cap.$REF, 'requirements\\required_squad.lua');
+  assert.equal(cap.squad_name, ref(files.squad));
+  assert.equal(cap.max_squad_cap, config.max_at_once);
+  assert.equal(cap.reason, 'usage');
+  requirements.requirement_table.required_2 = template.requirement_table.required_2;
+  requirements.requirement_table.required_3 = template.requirement_table.required_3;
+  assert.deepEqual(requirements, template);
   assert.equal(squad.squad_ui_ext.icon_name, config.unit_icon);
   const texture = path.join(kit, 'workspace/Hedgefire/Data/art/ui/ingame', config.unit_icon.replaceAll('\\', '/') + '.rgt');
   assert(fs.existsSync(texture), 'The custom production icon must be exported');

@@ -4,7 +4,7 @@
     "All generated files match the build manifest, preserve native headers and have valid CRCs",
     "Six human loadout slots and a matching six-person team-weapon reinforcement ceiling",
     "Composition is three Ranger crew, two distinct armed escorts, and exactly one US officer",
-    "The new production option uses a free slot and leaves all existing building data intact",
+    "The new production option uses a free slot, leaves all existing building data intact, and is offered only with the Infantry Company doctrine and one at a time",
     "The icon basename resolves its build, portrait and symbol resources and uses native mortar UI grouping",
     "Automatic fire, HE barrage and smoke resolve to custom weapons with matching triple range",
     "Both HE paths use the same native 25-pounder donor for damage and impact effects",
@@ -21,12 +21,12 @@
   },
   "rgd_files": 13,
   "references": {
-    "checked": 30,
+    "checked": 32,
     "inherited_missing": [],
     "new_missing": []
   },
   "original_english_files_checked": 1,
-  "custom_localization_entries": 16,
+  "custom_localization_entries": 17,
   "game_started": false,
   "runtime_validation": {
     "Skirmish": "Pending: recruit, count, reinforce, fire all modes, retreat and lose officer",

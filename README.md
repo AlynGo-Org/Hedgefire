@@ -17,11 +17,10 @@ start-up intro in place of the stock logos (`docs/intro.md`).
 US and Wehrmacht snipers now use 1 population instead of 4, including their
 campaign variants. See `docs/sniper-population.md` for scope and verification.
 A separate six-person US elite mortar section is available from the Weapons
-Support Center, with 25-pounder shell damage and triple mortar range.
-See `docs/elite-mortar.md` for its composition, price and verification limits.
-Sniper range and sight are doubled; machine-gun and infantry anti-tank launcher
-range and sight are multiplied by 1.5; tank and tank destroyer gun range is doubled and
-anti-tank gun range multiplied by 1.5, with their sight unchanged. See `docs/range-sight.md`.
+Support Center with the Infantry Company doctrine, one at a time, with 25-pounder shell damage
+and triple mortar range. See `docs/elite-mortar.md` for its composition, price and verification
+limits. Weapon range and sight are the stock values (the earlier increases were tests, withdrawn
+on 2026-11-26; `docs/changes.md`).
 Engineer squads that buy the Structure Repair Kit (British: Expert Engineer)
 repair the player HQ, bunker, machine-gun nest or converted house they occupy: the structure's own
 panel shows a Repair toggle while they are inside, its health rises as an HQ's does, the spinning
@@ -214,9 +213,8 @@ node .\scripts\set-sniper-population.js --check
 python .\scripts\manage.py check
 ```
 
-The targets are listed in `config/sniper-population.json`. The same sniper
-entities also carry the sight edit from `docs/range-sight.md`; shared float
-patching lives in `scripts/lib/rgd-edit.js`.
+The targets are listed in `config/sniper-population.json`; the float patching it uses, shared
+by any feature that patches numbers in the same files, lives in `scripts/lib/rgd-edit.js`.
 
 For the runtime check, start a fresh Skirmish through `Start-Mod.cmd` and recruit
 a sniper: used population should rise by 1. Campaign and LAN tests remain separate.

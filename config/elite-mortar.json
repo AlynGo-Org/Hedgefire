@@ -1,6 +1,6 @@
 {
   "id": "hedgefire_elite_mortar",
-  "revision": 2,
+  "revision": 3,
   "name": "Elite Mortar Section",
   "human_count": 6,
   "crew_count": 3,
@@ -28,5 +28,7 @@
   "unit_selection_group": "mortar",
   "production_building": "ebps/races/allies/buildings/support_weapons.rgd",
   "production_table_slot": "squad_04",
-  "production_ui_position": 4
+  "production_ui_position": 4,
+  "doctrine_upgrade": "upgrade\\allied_infantry.lua",
+  "max_at_once": 1
 }

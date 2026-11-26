@@ -8,12 +8,11 @@
       "before": 4,
       "after": 1,
       "original_sha256": "f04786dfd2a36d76450f40f8add11b75c026b4143724e66341e31e986ba8d5df",
-      "modified_sha256": "1198562261b982ab53daf5be46297657640ed371d1868ccfa55c137e98271fb5",
+      "modified_sha256": "f8158283091bcef4785aae31cda67ac1d153d6896271b450cffd9e84860f5efa",
       "native_bytes_preserved": true,
       "checksum_valid": true,
       "semantic_changes": [
-        "population_ext.personnel_pop",
-        "sight_ext.sight_package.outer_radius"
+        "population_ext.personnel_pop"
       ]
     },
     {
@@ -21,12 +20,11 @@
       "before": 4,
       "after": 1,
       "original_sha256": "dbfb6a29f1999af866855012d8aa80b0408ba1dafe7c21d0d1c12aaa8d8e2dff",
-      "modified_sha256": "a23dad85446af30d69b2e07b05100fc76caa26a0bd5abbb3faf4af9d28fd6d50",
+      "modified_sha256": "6c6774480ab0f79bb43e2ce9ff38601aac69e8d717b71ffa12067305126ce419",
       "native_bytes_preserved": true,
       "checksum_valid": true,
       "semantic_changes": [
-        "population_ext.personnel_pop",
-        "sight_ext.sight_package.outer_radius"
+        "population_ext.personnel_pop"
       ]
     },
     {
@@ -34,12 +32,11 @@
       "before": 4,
       "after": 1,
       "original_sha256": "f04786dfd2a36d76450f40f8add11b75c026b4143724e66341e31e986ba8d5df",
-      "modified_sha256": "1198562261b982ab53daf5be46297657640ed371d1868ccfa55c137e98271fb5",
+      "modified_sha256": "f8158283091bcef4785aae31cda67ac1d153d6896271b450cffd9e84860f5efa",
       "native_bytes_preserved": true,
       "checksum_valid": true,
       "semantic_changes": [
-        "population_ext.personnel_pop",
-        "sight_ext.sight_package.outer_radius"
+        "population_ext.personnel_pop"
       ]
     },
     {
@@ -47,12 +44,11 @@
       "before": 4,
       "after": 1,
       "original_sha256": "b95f1df80e324d5d44caf644be37fe4e18988e76dce045cdb10f03180dd683ce",
-      "modified_sha256": "c53273fb80e1f0bdac1c90854c5de0ad123ed3d087a98fc38850167b19a3aeef",
+      "modified_sha256": "f17f1590c2975f2232c4b3180bd5b46c307d6e973a1b95158b8dbb9fb3961789",
       "native_bytes_preserved": true,
       "checksum_valid": true,
       "semantic_changes": [
-        "population_ext.personnel_pop",
-        "sight_ext.sight_package.outer_radius"
+        "population_ext.personnel_pop"
       ]
     },
     {
@@ -60,12 +56,11 @@
       "before": 4,
       "after": 1,
       "original_sha256": "05770427c5ebe8a5fdba4f4a9fcf00701987610ac90c9be73d9cf8c7b1155325",
-      "modified_sha256": "ae134a323f1d04a9c7021f2f559a8d4a472d185d3267ca128fc4dc3c1dd9af2c",
+      "modified_sha256": "076c35b6feea4acee0d44a552dd66703be6fce3b1937b368c6d7c57f69c71d8a",
       "native_bytes_preserved": true,
       "checksum_valid": true,
       "semantic_changes": [
-        "population_ext.personnel_pop",
-        "sight_ext.sight_package.outer_radius"
+        "population_ext.personnel_pop"
       ]
     },
     {
@@ -73,12 +68,11 @@
       "before": 4,
       "after": 1,
       "original_sha256": "970e139084dfb6d8b83e495ad44b6413aa7e55c5b2de92dd508fb7b5e522a0f3",
-      "modified_sha256": "c612f80f5ea7740f9b1358d3e36e80446bc97dfaf5c87863472b5ec579e1715e",
+      "modified_sha256": "33936c6818df8c60288f5031597635d41559cf9be0a0874c25b46baa08119f25",
       "native_bytes_preserved": true,
       "checksum_valid": true,
       "semantic_changes": [
-        "population_ext.personnel_pop",
-        "sight_ext.sight_package.outer_radius"
+        "population_ext.personnel_pop"
       ]
     }
   ],
