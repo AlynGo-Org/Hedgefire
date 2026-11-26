@@ -136,6 +136,6 @@ the US Riflemen (the Task 2 build later replaces it).
 
 ### Task 5: Documents
 
-- [ ] `docs/veterancy.md` becomes the feature page (built, measured, limits), `docs/changes.md`
+- [x] `docs/veterancy.md` becomes the feature page (built, measured, limits), `docs/changes.md`
       moves the feature from "Decided" to "Gameplay", `README.md` mentions it.
-- [ ] Commit; report once to the user (Persian), with every ruling.
+- [x] Commit; report once to the user (Persian), with every ruling.
