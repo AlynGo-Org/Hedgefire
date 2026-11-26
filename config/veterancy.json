@@ -1,0 +1,106 @@
+{
+  "revision": 1,
+  "design": "docs/veterancy.md",
+  "scope": {
+    "races": ["allies", "axis", "axis_panzer_elite"],
+    "also": [
+      "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
+      "sbps/races/allies_commonwealth/soldiers/captain.rgd"
+    ],
+    "rule": "every squad of these races with three stock ranks and a rank-3 threshold above 0, campaign variants included, and the listed officers"
+  },
+  "thresholds": {
+    "combat": {"rank_4_steps": 2, "rank_5_steps": 6, "rule": "rank 4 = r3 + 2 (r3 - r2), rank 5 = r3 + 6 (r3 - r2)"},
+    "purchase": {"from_rank_3": 1000, "step": 1000, "rule": "a rank 3 of 1000 or more is bought: rank 4 = r3 + 1000, rank 5 = r3 + 2000"}
+  },
+  "kinds": [
+    {"kind": "officer", "squads": ["allies_commonwealth/soldiers/lieutenant.rgd", "allies_commonwealth/soldiers/captain.rgd"]},
+    {"kind": "sniper", "pattern": "sniper", "except": "halftrack"},
+    {"kind": "machine_gun", "pattern": "machine_gun|(^|[/_])mg(_|\\.rgd$)"},
+    {"kind": "artillery", "pattern": "mortar|howitzer|nebelwerfer|calliope|hummel|priest|stuka|artillery|25_pounder"},
+    {"kind": "anti_tank_gun", "pattern": "57mm|pak|88|marder|250_10|geschutzwagen|at_gun"},
+    {"kind": "tank", "pattern": "sherman|pershing|m10|m18|panzer_iv|panther|tiger|stug|hetzer|jagdpanther|hotchkiss|ostwind|wirblewind|crocodile"},
+    {"kind": "light_vehicle", "pattern": "^[^/]+/vehicles/|bofors|quad_20mm", "why": "captured anti-aircraft guns (soldiers/ capture squads) go with the stock anti-aircraft guns, which are vehicles/ squads"},
+    {"kind": "line_infantry", "pattern": "^[^/]+/soldiers/"}
+  ],
+  "bonuses": {
+    "line_infantry": {
+      "rank_4": [{"stat": "accuracy", "times": 1.15}, {"stat": "received_damage", "times": 0.9}, {"stat": "health_regeneration", "plus": 0.022}],
+      "rank_5_signature": [{"stat": "squad_size", "plus_soldiers": 1}],
+      "rank_5": [{"stat": "fire_rate", "times": 1.25}, {"stat": "received_suppression", "times": 0.5}]
+    },
+    "sniper": {
+      "rank_4": [{"stat": "accuracy", "times": 1.2}, {"stat": "health", "times": 1.15}, {"stat": "received_damage", "times": 0.85}],
+      "rank_5_signature": [{"stat": "range", "times_stock": 2}, {"stat": "sight", "times_stock": 2}],
+      "rank_5": [{"stat": "fire_rate", "times": 1.25}]
+    },
+    "machine_gun": {
+      "rank_4": [{"stat": "suppression_dealt", "times": 1.25}, {"stat": "accuracy", "times": 1.15}, {"stat": "received_damage", "times": 0.9}],
+      "rank_5_signature": [{"stat": "range", "times_stock": 1.5}, {"stat": "sight", "times_stock": 1.5}],
+      "rank_5": [{"stat": "received_suppression", "times": 0.5}]
+    },
+    "artillery": {
+      "rank_4": [{"stat": "fire_rate", "times": 1.15}, {"stat": "accuracy", "times": 1.2}],
+      "rank_5_signature": [{"stat": "range", "times_stock": 1.5}, {"stat": "barrage_range", "times_stock": 1.5}],
+      "rank_5": [{"stat": "barrage_recharge", "times": 0.7}]
+    },
+    "anti_tank_gun": {
+      "rank_4": [{"stat": "penetration", "times": 1.25}, {"stat": "received_damage", "times": 0.85}],
+      "rank_5_signature": [{"stat": "range", "times_stock": 1.5}],
+      "rank_5": [{"stat": "accuracy", "times": 1.2}]
+    },
+    "tank": {
+      "rank_4": [{"stat": "reload_rate", "times": 1.15}, {"stat": "received_damage", "times": 0.9}, {"stat": "received_penetration", "times": 0.9}],
+      "rank_5_signature": [{"stat": "range", "times_stock": 1.5}, {"stat": "sight", "times_stock": 1.5}],
+      "rank_5": [{"stat": "health", "times": 1.2}]
+    },
+    "light_vehicle": {
+      "rank_4": [{"stat": "speed", "times": 1.15}, {"stat": "accuracy", "times": 1.2}],
+      "rank_5_signature": [{"stat": "sight", "times_stock": 1.5}],
+      "rank_5": [{"stat": "received_damage", "times": 0.85}, {"stat": "fire_rate", "times": 1.15}]
+    },
+    "officer": {
+      "rank_4": [{"stat": "received_damage", "times": 0.85}, {"stat": "received_accuracy", "times": 0.85}],
+      "rank_5_signature": [{"stat": "resources", "manpower": 100, "munition": 50}],
+      "rank_5": [{"stat": "received_damage", "times": 0.9}]
+    }
+  },
+  "squad_size_fallback": [{"stat": "health", "times": 1.25}],
+  "crew_sight": {"value": 35, "why": "a capture squad holds its weapon alone and takes its crew from the capturing squad; every stock soldier able to crew a weapon has a 35 m sight (survey of 2026-11-26: only medics, repair units and snipers differ)"},
+  "barrage_abilities": "barrage|calliope|rocket",
+  "textures": {
+    "odds/veterancy_generic_lv3": ["odds/veterancy_generic_lv4", "odds/veterancy_generic_lv5"],
+    "odds/veterancy_gnrc_vehicle_lv3": ["odds/veterancy_gnrc_vehicle_lv4", "odds/veterancy_gnrc_vehicle_lv5"],
+    "odds/veterancy_axis_taskbar_03": ["odds/veterancy_axis_taskbar_04", "odds/veterancy_axis_taskbar_05"],
+    "odds/veterancy_allies_taskbar_03": ["odds/veterancy_allies_taskbar_04", "odds/veterancy_allies_taskbar_05"],
+    "odds/veterancy_kicker_axis_3": ["odds/veterancy_kicker_axis_4", "odds/veterancy_kicker_axis_5"],
+    "odds/veterancy_kicker_allies_3": ["odds/veterancy_kicker_allies_4", "odds/veterancy_kicker_allies_5"]
+  },
+  "purchases": {
+    "building": "ebps/races/axis/buildings/quarter_master.rgd",
+    "slots": ["upgrade_13", "upgrade_14", "upgrade_15", "upgrade_16", "upgrade_17", "upgrade_18", "upgrade_19", "upgrade_20"],
+    "groups": {
+      "infantry": {"icon": "research\\icon_research_axis_inf_vet", "levels": [
+        {"manpower": 600, "fuel": 140, "seconds": 75},
+        {"manpower": 900, "fuel": 210, "seconds": 100}]},
+      "support": {"icon": "research\\icon_research_axis_support_vet", "levels": [
+        {"manpower": 500, "fuel": 100, "seconds": 75},
+        {"manpower": 750, "fuel": 150, "seconds": 100}]},
+      "vehicle": {"icon": "research\\icon_research_axis_vehicle_vet", "levels": [
+        {"manpower": 500, "fuel": 100, "seconds": 75},
+        {"manpower": 750, "fuel": 150, "seconds": 100}]},
+      "tank": {"icon": "research\\icon_research_axis_tank_vet", "levels": [
+        {"manpower": 600, "fuel": 140, "seconds": 75},
+        {"manpower": 900, "fuel": 210, "seconds": 100}]}
+    },
+    "cost_rule": "level 4 costs twice level 3 and level 5 three times; the build checks it against the stock level 3"
+  },
+  "paths": {
+    "scale": 1.5,
+    "rule": "each level-3 path bonus 1.5 times as large: x1.15 -> x1.225, x0.9 -> x0.85, -10 -> -15",
+    "icons": {
+      "offensive": "upgrades\\icon_upgrade_pnze_offense",
+      "defensive": "upgrades\\icon_upgrade_pnze_defense"
+    }
+  }
+}

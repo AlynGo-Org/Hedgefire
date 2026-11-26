@@ -1,6 +1,9 @@
 # Five-star veterancy (design)
 
-Status: **proposal for the user's approval** (2026-11-26). Nothing here is built yet.
+Status: **approved by the user on 2026-11-26 and being built** by
+[`plans/2026-11-26-five-star-veterancy.md`](plans/2026-11-26-five-star-veterancy.md): the attribute
+data is built (`scripts/build-veterancy.js`, `config/veterancy.json`); the rank icons and the
+in-game cases follow.
 
 ## Decisions so far (user, 2026-11-26)
 
@@ -92,6 +95,55 @@ first; the above-head field keeps the stock rank-3 texture at ranks 4 and 5.
 - An in-game case per army: ranks 4 and 5 are reached at the planned experience or purchase, their
   bonuses take effect (health, sight, range and squad size read through SCAR), and screenshots of
   the panel and the rank-up message are looked at. Then the start-up check.
+
+## Rulings made during the build
+
+Decided by the agent while executing the approved plan; each says what it costs if wrong.
+
+1. **Which texture goes where.** The probe showed `icon_name` above the heads, `taskbar_icon_name`
+   on the selection panel and `kicker_icon_name` in the rank-up message, so ranks 4 and 5 keep
+   rank 3's `icon_name` and take new panel and message textures, as the plan said. If wrong: one
+   field per family in `config/veterancy.json`.
+2. **One more soldier is a per-squad factor.** `max_squad_size` changes every loadout row (+1 gave
+   the Riflemen two more men), so the build picks, per squad, a multiplication that raises only the
+   largest row by one whether the engine rounds, floors or multiplies the total (Riflemen x1.225).
+   Where no factor does that (rows such as 2 + 1), and for squads of one soldier (an officer, a
+   medic, a Knight's Cross holder, where one more would be a second unique unit), rank 5 gives
+   health +25 % instead. If wrong: `squad_size_fallback` in the configuration.
+3. **Entity modifiers use `apply_to_entity`.** Health with an empty application type did nothing in
+   the probe, so health, regeneration, damage, accuracy and penetration taken, sight and speed are
+   applied to the entities; squad suppression and squad size to the squad; weapon bonuses to
+   `hardpoint_01`, as every stock rank places them. A team weapon's crew therefore carry a range
+   bonus on their own small arms too, as they carry the stock accuracy bonuses. If wrong: the
+   `STATS` table in `scripts/lib/veterancy.js`.
+4. **Squads written by two features.** Garrison repair's engineers and Panzer Grenadiers and the
+   Elite Mortar Section are written by their own builds, which now apply the veterancy layer
+   (`scripts/lib/veterancy.js`); `build-veterancy.js --check` verifies every squad file in the mod
+   source carries it. If wrong: a rebuild of the feature that writes the squad.
+5. **Captured weapons follow their weapon.** Capture squads hold the gun alone and take their crew
+   from the capturing squad, so they are classified by the weapon in their name (machine gun,
+   artillery, anti-tank, anti-aircraft as the stock anti-aircraft guns, which are light vehicles),
+   and a crew sight of 35 m is assumed where no entity sees (every stock soldier able to crew has
+   35 m). Empty generic capture squads count as infantry and take the fallback health.
+6. **Artillery range.** "1.5 times the range" covers every weapon of the entity that owns the
+   barrages (auto-fire, barrage and smoke) and each barrage ability's own range (+50 %), so a
+   rank-5 barrage reaches as far as its auto-fire. The Elite Mortar Section is a US mortar squad and
+   gets the same: 225 -> 337.5 m, more than the width of the 288 m test map. If wrong: exclude it
+   in the configuration.
+7. **Panzer Elite.** Ranks 4 and 5 give nothing by themselves except rank 5's signature, as the
+   stock Panzer Elite ranks give nothing but a marker; the level 4 and 5 paths carry the bonuses.
+   The new rank entries show rank 3's "choose a path" indicator again, which the path purchase
+   switches off as level 3's does; the level 4 and 5 paths do not change the three path pips
+   above the squad (nothing new above heads). Squads whose ranks add a path automatically
+   (Eselschreck, Vampire, the 251 and the Bergetiger) add the level 4 and 5 defensive paths.
+8. **Thresholds by how a squad earns them.** A rank 3 of 1000 or more is bought (Wehrmacht):
+   +1000 and +2000. Every other squad, including the Wehrmacht's captured Hotchkiss (6 / 12 / 18),
+   follows the combat rule.
+9. **Button icons.** The stock Kampfkraft buttons show the level as filled diamonds and the Panzer
+   Elite path buttons as Roman numerals, so levels 4 and 5 get new button icons too (eight
+   Kampfkraft, four path).
+10. **Test and campaign squads** in the stock data (`battle_sim_*`, `_test_*`, mission variants) are
+    included: the rule is the folder, and they cost nothing.
 
 ## Stock veterancy
 

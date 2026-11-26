@@ -86,13 +86,13 @@ reviewed by the agent, as the user asked ("review the design yourself until you 
 **Files:** `tests/runtime/cases/probe_veterancy_ranks.scar`; a temporary hand-built rank-4/5 entry on
 the US Riflemen (the Task 2 build later replaces it).
 
-- [ ] Write the probe: spawn Riflemen; raise experience with `Squad_IncreaseVeterancyExperience`;
+- [x] Write the probe: spawn Riflemen; raise experience with `Squad_IncreaseVeterancyExperience`;
       log `Squad_GetVeterancyRank` after each threshold; at rank 5 log the squad size limit
       (reinforce after losing a man), health and sight; capture the unit panel and the rank-up
       message at ranks 3, 4 and 5 with the panel selected.
-- [ ] Run it, look at the screenshots, record which texture field shows above heads, on the panel
+- [x] Run it, look at the screenshots, record which texture field shows above heads, on the panel
       and in the message, and whether `max_squad_size` +1 in a rank's `squad_actions` works.
-- [ ] Record the facts in `docs/blitzkrieg-architecture.md` (Measured in game) and rule on any
+- [x] Record the facts in `docs/blitzkrieg-architecture.md` (Measured in game) and rule on any
       failed fact (for example, no extra soldier: replace it with health +25 % and record why).
 
 ### Task 2: Configuration and build script
@@ -101,14 +101,14 @@ the US Riflemen (the Task 2 build later replaces it).
 (new range `veterancy`), outputs under `workspace/Hedgefire/DataAttrib/attrib/` and the UCS file,
 `reports/veterancy-build.json`.
 
-- [ ] Configuration: unit-kind patterns, bonus tables, threshold rule, Wehrmacht costs, Panzer
+- [x] Configuration: unit-kind patterns, bonus tables, threshold rule, Wehrmacht costs, Panzer
       Elite scale, officer bonuses, icon names, string ids.
-- [ ] Check mode first: it must fail while the outputs are missing.
-- [ ] Build: ranks 4 and 5 on every squad of the rules; Wehrmacht upgrades and the Kampfkraft
+- [x] Check mode first: it must fail while the outputs are missing.
+- [x] Build: ranks 4 and 5 on every squad of the rules; Wehrmacht upgrades and the Kampfkraft
       Center; Panzer Elite path upgrades and squad lists; officers; strings.
-- [ ] Check mode passes: each output decodes to stock plus the planned additions; references
+- [x] Check mode passes: each output decodes to stock plus the planned additions; references
       resolve; the kind list is in the report.
-- [ ] Commit.
+- [x] Commit.
 
 ### Task 3: Rank icons with Codex
 

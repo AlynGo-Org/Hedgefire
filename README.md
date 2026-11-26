@@ -33,8 +33,12 @@ SCAR where it is the game's standard way (rule in the game root's `AGENTS.md`).
 The patterns new features follow, learned from the Blitzkrieg team's mod, are in
 `docs/blitzkrieg-architecture.md`. Multiplayer maps are built with WorldBuilder;
 see `docs/map-making.md`. The first map's agreed design is `docs/river-map-design.md`.
-Shared helpers are in `scripts/lib/` (RGD editing and the shared English UCS file); SCAR
-templates that a build fills in are in `scripts/templates/`.
+Squads earn five veterancy ranks instead of three, each army in its own stock way (combat,
+Kampfkraft purchases, Panzer Elite paths, British officers only); ranks 4 and 5 are new and strong.
+See `docs/veterancy.md`.
+Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, and the five-star
+veterancy squad layer, which every build that writes a squad file applies); SCAR templates that a
+build fills in are in `scripts/templates/`.
 Campaign, Skirmish, and LAN are intended targets; each needs its own runtime test.
 Gameplay changes are tested in game by an automated harness that opens a skirmish, checks the
 behaviour through SCAR, takes screenshots on request and quits; every gameplay change must pass

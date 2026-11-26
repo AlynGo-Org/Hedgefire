@@ -11,6 +11,7 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Since | Release | Details |
 | --- | --- | --- | --- |
+| Five veterancy ranks instead of three. Each army keeps its way of earning them: the US and the Panzer Elite by combat (the Panzer Elite still choosing a path at each rank), the Wehrmacht by two more Kampfkraft purchases per group, the British only for their Lieutenant and Captain. Ranks 1 to 3 are stock; ranks 4 and 5 are new, harder to reach and strong | 2026-11-26 | next | [veterancy.md](veterancy.md) |
 | The Elite Mortar Section is offered only with the Infantry Company doctrine, one section at a time | 2026-11-26 | next | [elite-mortar.md](elite-mortar.md) |
 | Engineers with the Structure Repair Kit (British: Expert Engineer) repair the HQ, bunker, machine-gun nest or converted house they hold; convertible houses take the HQ health settings | 2026-11-07 | 1.0.0 | [garrison-repair.md](garrison-repair.md) |
 | US Elite Mortar Section at the Weapons Support Center: six men, 25-pounder shells, triple mortar range | 2026-11-03 | 1.0.0 | [elite-mortar.md](elite-mortar.md) |
@@ -44,7 +45,6 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Decided | Details |
 | --- | --- | --- |
-| Five veterancy stars instead of three. Each army keeps its own way of earning them (the US and the Panzer Elite by combat, the Wehrmacht by purchase, the British only for their officers); stars 1 to 3 keep the stock bonuses, and stars 4 and 5 are new, harder to reach, dearer and strong | 2026-11-26 | [veterancy.md](veterancy.md) (proposal) |
 | Special capabilities offered in the commander trees, as Blitzkrieg does; options added on request | 2026-11-26 | to be designed |
 | A river multiplayer map | 2026-11-09 | [river-map-design.md](river-map-design.md) |
 

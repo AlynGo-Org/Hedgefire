@@ -44,6 +44,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
+const veterancy = require('./lib/veterancy');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -513,6 +514,9 @@ const squadFiles = squadList.map(([relative, unlock]) => {
   let kitSlot = null;
   if (unlock === 'kit') kitSlot = addToFirstFree(lib.fieldAt(squad, ['squad_upgrade_ext', 'upgrades']).value, 'upgrade', toRef(kitSpec.file), relative);
   else assert(squadUpgrades(squad).includes(UNLOCK.expert_engineer), `Expert Engineer must be purchasable: ${relative}`);
+  // These squads are in five-star veterancy too, which this build applies to the files it writes
+  // (scripts/lib/veterancy.js; build-veterancy.js --check verifies it).
+  veterancy.apply(relative, squad);
   return {relative, unlock, candidate: lib.rebuild(original, squad), added, kitSlot};
 });
 const structurePlan = selectStructures();
