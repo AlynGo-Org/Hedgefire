@@ -1,0 +1,30 @@
+{
+  "texture": "veterancy_gnrc_vehicle_lv5",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a219e5-e546-7b73-9109-7a6689bd2380",
+  "created": "2026-11-27",
+  "prompt": "Use case: ui-mockup (game UI texture, pixel-art edit)\nAsset type: vehicle veterancy rank marks drawn on the unit badge for a World War II real-time strategy game. Each input is a tiny 128 x 32 pixel texture enlarged 8 times and centred on a square transparent canvas: every texture pixel is a crisp 8 x 8 square block of one flat colour.\nInput images: Image 1: rank 3 (the image to edit). Image 2: rank 1. Image 3: rank 2. All three are the same stock family on a transparent background.\nPrimary request: Make rank 5 of this family: Image 1 with 5 identical marks in the row instead of three.\nSubject: every mark is exactly the wide rectangle of Image 1: a light grey fill (#E0E0E0) inside a near-black frame (#141414) that covers its top and both sides and is open at the bottom; the same size as in Image 1 (14 x 6 texture pixels, so 112 x 48 image pixels) and the same 8-texture-pixel gap between marks (64 image pixels).\nComposition/framing: one horizontal row of 5 marks at exactly the same height as the row in Image 1, centred horizontally on the canvas as Image 1's three marks are centred; the row is wider but every mark and gap keeps its size.\nConstraints: flat colours only; no shadow, glow, gradient or texture; crisp square blocks aligned to the 8-pixel grid of Image 1; genuinely transparent background (alpha 0) everywhere outside the artwork; no text, watermark, signature, frame or extra element; keep the square canvas.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "veterancy_gnrc_vehicle_lv3",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "03e266c29a42ff3d11571bb68ea50e4db6e967a81db5fc2eb95a346d3c38dbaa"
+    },
+    {
+      "image": 2,
+      "texture": "veterancy_gnrc_vehicle_lv1",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "6cc01503fef1db747be582c8fa8f03b77b718ffe6085bab855d830f733c94f8a"
+    },
+    {
+      "image": 3,
+      "texture": "veterancy_gnrc_vehicle_lv2",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "0eb6ecaec8a93391275814a023d265f27a464bfb4166561a5d3f92eb447ef3a2"
+    }
+  ],
+  "reference_form": "each reference decoded, centred on a square transparent canvas and enlarged with nearest-neighbour scaling to 1024 x 1024",
+  "export": "scripts/export-veterancy-icons.py (how this master becomes the texture)"
+}

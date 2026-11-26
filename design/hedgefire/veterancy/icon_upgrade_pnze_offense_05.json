@@ -1,0 +1,30 @@
+{
+  "texture": "icon_upgrade_pnze_offense_05",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a219eb-0757-7520-a8a9-71f33d25032d",
+  "created": "2026-11-27",
+  "prompt": "Use case: ui-mockup (game UI button icon edit)\nAsset type: veterancy path button icon of a World War II real-time strategy game, level 5. The input is a 64 x 64 pixel icon enlarged 16 times: every icon pixel is a 16 x 16 block.\nInput images: Image 1: level 3, showing the Roman numeral \"III\" (the image to edit). Image 2: level 1 (\"I\"). Image 3: level 2 (\"II\").\nPrimary request: Replace the Roman numeral \"III\" at the upper right with \"V\" (letters V), and change nothing else.\nText (verbatim): \"V\"\nSubject: the numeral uses the same white serif capitals, the same black outline, height and baseline as \"III\" in Image 1, right-aligned at the same right edge; the three rifle bullets stay exactly as in Image 1, pixel for pixel.\nConstraints: same palette and pixel-art rendering as Image 1; no other change; genuinely transparent background (alpha 0) everywhere outside the artwork; no text, watermark, signature, frame or extra element; keep the square canvas.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "icon_upgrade_pnze_offense_03",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "6b0ee3e307f2779eadc93f364c1b8c2b8aac90816593f05aed9817bc5a645d2c"
+    },
+    {
+      "image": 2,
+      "texture": "icon_upgrade_pnze_offense_01",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "cdb850efc800dccdbf0478f2b121948f0272222da1c138297e1d9cd121529487"
+    },
+    {
+      "image": 3,
+      "texture": "icon_upgrade_pnze_offense_02",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "3f3f258b4125a85a2630ba35e4578c760c8fb912be9541ddb92c1daa2b480b3d"
+    }
+  ],
+  "reference_form": "each reference decoded, centred on a square transparent canvas and enlarged with nearest-neighbour scaling to 1024 x 1024",
+  "export": "scripts/export-veterancy-icons.py (how this master becomes the texture)"
+}

@@ -1,0 +1,30 @@
+{
+  "texture": "veterancy_generic_lv4",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a219e2-7291-77a3-8368-3be24208ec1a",
+  "created": "2026-11-27",
+  "prompt": "Use case: ui-mockup (game UI texture, pixel-art edit)\nAsset type: veterancy rank marks for a World War II real-time strategy game, drawn on the unit's badge. Each input is a tiny 64 x 64 pixel texture enlarged 16 times: every texture pixel is a crisp 16 x 16 square block of one flat colour, with no anti-aliasing.\nInput images: Image 1: rank 3 (the image to edit). Image 2: rank 1. Image 3: rank 2. All three are the same stock family on a transparent background.\nPrimary request: Make rank 4 of this family: Image 1 with four identical marks in the row instead of three.\nSubject: every mark is exactly the small rectangle of Image 1: a light grey fill (#E0E0E0) inside a near-black frame (#141414) that covers its top and both sides and is open at the bottom; the same size as in Image 1 (10 x 6 texture pixels, so 160 x 96 image pixels) and the same 2-texture-pixel gap between marks (32 image pixels).\nComposition/framing: one horizontal row of four marks at exactly the same height as the row in Image 1, centred horizontally on the canvas as Image 1's three marks are centred. Keep the square canvas; everything else stays transparent.\nConstraints: genuinely transparent background (alpha 0) everywhere outside the marks; flat colours only; no shadow, glow, gradient, texture, text, border, frame or any extra element; crisp square blocks aligned to the 16-pixel grid of Image 1.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "veterancy_generic_lv3",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "0434ffefafcc4399fc895bd21eb96d0f358ed153aaa7f894778369b9a16be798"
+    },
+    {
+      "image": 2,
+      "texture": "veterancy_generic_lv1",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "9eb3d73835ea45c8dc02f405999426c7b71030afcad24c770a8ecc4925c13588"
+    },
+    {
+      "image": 3,
+      "texture": "veterancy_generic_lv2",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "cf372c5299e2158de90169a2904bea35517aa33e1353d9761d3b61ec78086de4"
+    }
+  ],
+  "reference_form": "each reference decoded, centred on a square transparent canvas and enlarged with nearest-neighbour scaling to 1024 x 1024",
+  "export": "scripts/export-veterancy-icons.py (how this master becomes the texture)"
+}

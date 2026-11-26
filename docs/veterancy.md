@@ -144,6 +144,26 @@ Decided by the agent while executing the approved plan; each says what it costs 
    Kampfkraft, four path).
 10. **Test and campaign squads** in the stock data (`battle_sim_*`, `_test_*`, mission variants) are
     included: the rule is the folder, and they cost nothing.
+11. **How Codex's designs become textures.** Codex designed every rank 4 and 5 texture by editing
+    the family's stock rank 3, with ranks 1 and 2 as references (masters and prompts in
+    `design/hedgefire/veterancy/`). Its pixels do not sit on the texture grid exactly, so
+    `scripts/export-veterancy-icons.py` keeps the design and makes the pixels the family's: the
+    panel marks and both kinds of diamonds are the stock rank-1 mark drawn where Codex placed its
+    marks (the stock ranks 2 and 3 are built that way); the US rank-up badge and the button marks
+    are sampled at Codex's own block grid in the family's colours. The officers' panel chevrons
+    extend the stock rank-3 stack by one band per rank, as Codex's design shows, because Codex's
+    own chevrons left the stack's ends open and lost the dark lines between bands. If wrong: a new
+    master, or the family's way in the export script.
+12. **Rank-up badges keep the family's frame and glow.** The image tool returns only opaque or
+    transparent pixels, so Codex drew the marks alone; the export adds the stock 3-pixel black
+    frame to the US badge (Codex drew 1 pixel) and a glow fitted to the stock rank 3 (a blur of the
+    badge, never darker than rank 3's glow). The new button marks carry no soft shadow: a fitted
+    one came out heavy, and the stock one is faint on the dark command panel.
+13. **Layouts.** Rows of marks are centred from rank 4 on, as rank 3's row is: the stock rows grow
+    to the right from a fixed left edge, which leaves no room for a fifth infantry mark. Four
+    diamonds stand as a square, five as on a die. A level-4 Kampfkraft button shows five smaller
+    diamonds with four filled (the stock buttons show the levels still to buy as empty diamonds),
+    level 5 all five filled; three stock-size diamonds in a row would cover the upgrade badge.
 
 ## Stock veterancy
 

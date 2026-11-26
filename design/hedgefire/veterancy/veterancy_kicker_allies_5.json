@@ -1,0 +1,30 @@
+{
+  "texture": "veterancy_kicker_allies_5",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a219f0-2324-7db2-a7eb-a9a55db12b3d",
+  "created": "2026-11-27",
+  "prompt": "Use case: ui-mockup (game UI texture, pixel-art edit)\nAsset type: rank-up message icon that floats above a unit when it reaches a new veterancy rank, for a World War II real-time strategy game. Each input is a tiny 64 x 64 pixel texture enlarged 16 times and centred on a square canvas: every texture pixel is a 16 x 16 block.\nInput images: Image 1: rank 3 (the image to edit). Image 2: rank 1. Image 3: rank 2. All three are the same stock family.\nPrimary request: Make rank 5 of this family: the same badge with 5 stacked chevrons instead of three, rendered exactly like Image 1.\nSubject: 5 steep chevrons of the same width, thickness, angle and light-tan colour as in Image 1, separated by thin near-black lines; the whole stack is enclosed in the same thick near-black outline as Image 1 (about 2 to 3 texture pixels wide), following the V shape at the bottom and the top.\nComposition/framing: the badge is centred on the canvas like Image 1, growing equally upward and downward; The soft dark glow is part of the artwork and must be kept exactly as in Image 1: semi-transparent black, darkest right behind the marks and fading out smoothly over about 10 texture pixels (160 image pixels) all around them, as dark as in Image 1. Only the area beyond the glow is fully transparent.\nConstraints: same pixel-art rendering and palette as Image 1; no text, watermark or extra element; keep the square canvas.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "veterancy_kicker_allies_3",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "aff2662b4d5a0a677e6d666d9dd2e19c8280510dbda0129efbbec4aca96c6098"
+    },
+    {
+      "image": 2,
+      "texture": "veterancy_kicker_allies_1",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "d26cce6246d600f56fdcebf9526a55cfee5b2eedf37860a0f8355d025b5fdb7f"
+    },
+    {
+      "image": 3,
+      "texture": "veterancy_kicker_allies_2",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "8643902c7c450415c7e87674d8f2a911115cbe46ead2c091ebcd0932b1d309b7"
+    }
+  ],
+  "reference_form": "each reference decoded, centred on a square transparent canvas and enlarged with nearest-neighbour scaling to 1024 x 1024",
+  "export": "scripts/export-veterancy-icons.py (how this master becomes the texture)"
+}

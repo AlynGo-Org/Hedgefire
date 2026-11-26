@@ -1,0 +1,30 @@
+{
+  "texture": "icon_research_axis_vehicle_vet_5",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a219e9-eccf-7c60-8f9c-1c0cfc532b1c",
+  "created": "2026-11-27",
+  "prompt": "Use case: ui-mockup (game UI button icon edit)\nAsset type: purchase button icon of a World War II real-time strategy game: the upgrade that raises the veterancy of an armoured car units to level 5 of 5. The input is a 64 x 64 pixel icon enlarged 16 times: every icon pixel is a 16 x 16 block.\nInput images: Image 1: level 3 of 3 (the image to edit; all three diamonds filled). Image 2: level 1 (one filled, two empty). Image 3: level 2 (two filled, one empty).\nPrimary request: Make the level 5 icon of this family: the upper-left level marks become five diamonds, all five diamonds filled white, as all three are filled in Image 1.\nSubject: the diamonds keep the style of Image 1 (white with a dark outline when filled); they may be a little smaller than Image 1's so that all five fit in the same upper-left area: three on top and two tucked below between them, like Image 1's two-over-one arrangement.\nComposition/framing: change only the level marks; the blue round upgrade badge at the upper right and the artwork of an armoured car stay exactly as in Image 1, pixel for pixel; the diamonds must not cover the blue badge.\nConstraints: same palette, lighting and pixel-art rendering as Image 1; genuinely transparent background (alpha 0) everywhere outside the artwork; no text, watermark, signature, frame or extra element; keep the square canvas.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "icon_research_axis_vehicle_vet_3",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "ba81da2d74d3993f95e11d402f33d77036fcd10138d923a0357184d114cbc612"
+    },
+    {
+      "image": 2,
+      "texture": "icon_research_axis_vehicle_vet_1",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "395be7f5a5a64a6031be292785d55647ec8392349236e4a3a95dfd21c3953a60"
+    },
+    {
+      "image": 3,
+      "texture": "icon_research_axis_vehicle_vet_2",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "a6687db67c43fa3c5a6b5625503cb6991482be5a4a2cef08b891f5c19e2cbf5e"
+    }
+  ],
+  "reference_form": "each reference decoded, centred on a square transparent canvas and enlarged with nearest-neighbour scaling to 1024 x 1024",
+  "export": "scripts/export-veterancy-icons.py (how this master becomes the texture)"
+}

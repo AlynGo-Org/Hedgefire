@@ -1,0 +1,30 @@
+{
+  "texture": "veterancy_kicker_axis_5",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a219f0-2377-7100-8c6a-77c55f67b321",
+  "created": "2026-11-27",
+  "prompt": "Use case: ui-mockup (game UI texture, pixel-art edit)\nAsset type: rank-up message icon that floats above a unit when it reaches a new veterancy rank, for a World War II real-time strategy game. Each input is a tiny 64 x 64 pixel texture enlarged 16 times and centred on a square canvas: every texture pixel is a 16 x 16 block.\nInput images: Image 1: rank 3 (the image to edit). Image 2: rank 1. Image 3: rank 2. All three are the same stock family.\nPrimary request: Make rank 5 of this family: five identical diamonds instead of three, rendered exactly like Image 1.\nSubject: every diamond is exactly the tall diamond of Image 1: the same size (9 x 14 texture pixels), light grey fill and dark pixel outline.\nComposition/framing: five diamonds like the five on a die: two on top, one in the middle tucked between them exactly as the lower diamond of Image 1 is tucked between its upper two, and two at the bottom tucked under the middle one the same way; the group is centred on the canvas. The soft dark glow is part of the artwork and must be kept exactly as in Image 1: semi-transparent black, darkest right behind the marks and fading out smoothly over about 10 texture pixels (160 image pixels) all around them, as dark as in Image 1. Only the area beyond the glow is fully transparent.\nConstraints: same pixel-art rendering and palette as Image 1; no text, watermark or extra element; keep the square canvas.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "veterancy_kicker_axis_3",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "fe6d913e6caef4008eebaed35ef01e2f186181ffaa63c62bb934ee8e084e1f40"
+    },
+    {
+      "image": 2,
+      "texture": "veterancy_kicker_axis_1",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "01606109d30254063991052126a8009be043e77edc25c8dbf662c5a47425da23"
+    },
+    {
+      "image": 3,
+      "texture": "veterancy_kicker_axis_2",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "bb3149d498b81c08f69bdba02edc193a63425136637641ee5d6a1c2ed2788c9f"
+    }
+  ],
+  "reference_form": "each reference decoded, centred on a square transparent canvas and enlarged with nearest-neighbour scaling to 1024 x 1024",
+  "export": "scripts/export-veterancy-icons.py (how this master becomes the texture)"
+}

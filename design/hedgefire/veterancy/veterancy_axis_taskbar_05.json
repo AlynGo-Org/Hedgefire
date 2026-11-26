@@ -1,0 +1,30 @@
+{
+  "texture": "veterancy_axis_taskbar_05",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a219e6-e9ac-7c91-bf59-360d40b62b3f",
+  "created": "2026-11-27",
+  "prompt": "Use case: ui-mockup (game UI texture, pixel-art edit)\nAsset type: Panzer Elite veterancy rank diamonds drawn on the unit badge for a World War II real-time strategy game. Each input is a tiny 64 x 64 pixel texture enlarged 16 times and centred on a square transparent canvas: every texture pixel is a crisp 16 x 16 square block of one flat colour.\nInput images: Image 1: rank 3 (the image to edit). Image 2: rank 1. Image 3: rank 2. All three are the same stock family on a transparent background.\nPrimary request: Make rank 5 of this family: 5 identical diamonds instead of three.\nSubject: every diamond is exactly the small diamond of Image 1, the same size (9 x 9 texture pixels), the same near-black pixel outline, light grey fill and slightly darker lower half, drawn with the same stepped pixel edges.\nComposition/framing: five diamonds like the five on a die: two on top, one in the middle tucked between them exactly as the lower diamond of Image 1 is tucked between its upper two, and two at the bottom tucked under the middle one the same way; the group is centred horizontally like the group in Image 1, its top at the same height as Image 1's top row, and it stays inside the canvas.\nConstraints: flat pixel-art colours as in Image 1; no glow, blur or new shading; crisp blocks aligned to the 16-pixel grid of Image 1; genuinely transparent background (alpha 0) everywhere outside the artwork; no text, watermark, signature, frame or extra element; keep the square canvas.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "veterancy_axis_taskbar_03",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "bcb8197c844b97e72cbf03e5484c2d34d50d09d6c90ab6ea7f781f3fb287cb01"
+    },
+    {
+      "image": 2,
+      "texture": "veterancy_axis_taskbar_01",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "f355d8b0a6a5f935744aec636bf37e11c454df3ed5f4ca8ea6c6f46c293fb1a7"
+    },
+    {
+      "image": 3,
+      "texture": "veterancy_axis_taskbar_02",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "9a87489ed25b515932a7a5e13f7ab73c55e3d2b97137ed887aa7905e3a97e236"
+    }
+  ],
+  "reference_form": "each reference decoded, centred on a square transparent canvas and enlarged with nearest-neighbour scaling to 1024 x 1024",
+  "export": "scripts/export-veterancy-icons.py (how this master becomes the texture)"
+}

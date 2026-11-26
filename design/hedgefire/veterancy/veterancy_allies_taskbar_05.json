@@ -1,0 +1,30 @@
+{
+  "texture": "veterancy_allies_taskbar_05",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a219ff-c2df-77b3-a894-d196e9809736",
+  "created": "2026-11-27",
+  "prompt": "Use case: ui-mockup (game UI texture, pixel-art edit)\nAsset type: rank chevrons drawn on the unit badge for a World War II real-time strategy game. Each input is a tiny 64 x 64 pixel texture enlarged 16 times on a square transparent canvas: every texture pixel is a crisp 16 x 16 square block of one flat colour.\nInput images: Image 1: rank 4 of this family, four stacked chevrons (the image to edit). Image 2: the stock rank 3 (three chevrons), the style reference. Image 3: the stock rank 2.\nPrimary request: Make rank 5: Image 1 with exactly one more chevron added directly below its lowest chevron, so the stack has five chevrons.\nSubject: the new chevron repeats the shape, thickness, angle and colours of the chevrons above it, continuing the same alternation of light tan and darker gold, separated by the same near-black pixel lines and outlined at the ends like the others.\nComposition/framing: keep the four existing chevrons exactly where they are in Image 1, pixel for pixel; the new chevron goes below them with the same spacing; the stack stays inside the canvas.\nConstraints: draw on exactly the same 16-pixel block grid as Image 1 (one texture pixel = one 16 x 16 block, never smaller); flat pixel-art colours only; no glow, blur or shading; genuinely transparent background; no text, watermark or extra element; keep the square canvas.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "veterancy_allies_taskbar_04",
+      "source": "this feature's first rank-4 export (2026-11-27, later replaced by the stock-stack build)",
+      "enlarged_sha256": "a5305336c918d399cba946c527edd887909ac960f2a153892f58937751ee5486"
+    },
+    {
+      "image": 2,
+      "texture": "veterancy_allies_taskbar_03",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "a9e8e9b11b2ebcd16cec604013d7995235fa6a3b676a3222ec6bf804cbe17c3e"
+    },
+    {
+      "image": 3,
+      "texture": "veterancy_allies_taskbar_02",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "31d3329633d83e5bf0ba8b98ee55388772dd9564e3d02206b83a8a7787839e00"
+    }
+  ],
+  "reference_form": "each reference decoded, centred on a square transparent canvas and enlarged with nearest-neighbour scaling to 1024 x 1024",
+  "export": "scripts/export-veterancy-icons.py (how this master becomes the texture)"
+}

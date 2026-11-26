@@ -13,6 +13,7 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 | `wordmark/` | The [Company of Heroes line](wordmark/company-of-heroes.json), the [Hedgefire line](wordmark/wordmark.json), and the composed `title-lockup.png` |
 | `emblem/`, `icon/` | The [helmet and hedgerow emblem master](emblem/emblem.json) and the Windows `hedgefire.ico` export |
 | `intro/` | The Normandy map, landscape and foreground hawthorn plates with their generation records in `map-to-field/`, and the film specification in `intro.json`. See `docs/intro.md`. |
+| `veterancy/` | Codex masters of the five-star veterancy textures (ranks 4 and 5 on the unit panel and in the rank-up message, levels 4 and 5 of the Kampfkraft and Panzer Elite path buttons), each with its prompt and references. `scripts/export-veterancy-icons.py` turns them into the game textures; see `docs/veterancy.md`. |
 
 ## Layout
 

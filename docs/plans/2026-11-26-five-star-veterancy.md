@@ -116,11 +116,11 @@ the US Riflemen (the Task 2 build later replaces it).
 `workspace/Hedgefire/Data/art/ui/ingame/odds/*.rgt` (and research icons if needed),
 `reports/veterancy-icons.json`.
 
-- [ ] For each family, give Codex (`codex-imagegen` skill) the stock ranks 1 to 3 as reference
+- [x] For each family, give Codex (`codex-imagegen` skill) the stock ranks 1 to 3 as reference
       images and ask for ranks 4 and 5 in the same family; review at native size beside 1 to 3;
       repeat until right.
-- [ ] Export to RGT in the stock format and size of the family; verify decoded pixels.
-- [ ] Commit.
+- [x] Export to RGT in the stock format and size of the family; verify decoded pixels.
+- [x] Commit.
 
 ### Task 4: In-game cases per army
 
