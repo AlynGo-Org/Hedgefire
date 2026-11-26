@@ -161,7 +161,7 @@ could not cast a targeted Repair with those flags on its own structure (revision
 
 A precedent shows that the engine accepts a combination; how it behaves is measured with the
 [runtime harness](runtime-testing.md). Probes and cases are in `tests/runtime/cases/`; all
-measured from 2026-11-09 to 2026-11-22, with US units unless a row names another army.
+measured from 2026-11-09 to 2026-11-26, with US units unless a row names another army.
 
 | Behaviour | Measured by |
 | --- | --- |
@@ -192,6 +192,10 @@ measured from 2026-11-09 to 2026-11-22, with US units unless a row names another
 | A gun fires, without an order, at a target that only another squad of its player sees: a Sherman (sight 35 m, range 80 m) hit a truck 60 m away that only a sniper beside the truck saw. On a map revealed with `FOW_RevealAll` it fires at such a target too | `probe_spotter_vision` (run `20261121T232248Z`) and `cannon_range`, with the withdrawn range change deployed; both files are in Git history at commit `d377837` |
 | Hedges and buildings block the line of fire: left alone, a gun does not fire at a target behind them; ordered to attack, it drives closer first (10 to 60 m on `2p_argentan_crossroads`). Runs in blocked lanes were first misread as "a gun engages only inside its own sight"; the same shot fired from 60 m in a clear lane | `probe_lane_survey` (run `20261121T231946Z`) and `probe_spotter_vision`, in Git history at commit `d377837` |
 | A squad spawned near the map edge is moved to where it fits: trucks asked for 60 and 75 m away in a lane 150 m from the start stood 43 and 57 m away, and stock guns hit them inside their stock range | `cannon_range` run `20261126T205801Z`, after the range change was withdrawn |
+| A squad reaches veterancy ranks 4 and 5 once its `veterancy_rank_info` has `veterancy_rank_04` and `_05` entries: US Riflemen with entries at 64 and 128 experience reached them (`Squad_GetVeterancyRank` 4, then 5), as Blitzkrieg's five-rank squads imply | `probe_veterancy_ranks` (runs `20261126T212010Z` to `20261126T212542Z`) |
+| A rank entry's `icon_name` is drawn on top of the squad's badge above the heads, its `taskbar_icon_name` on the squad's badge in the selection panel, and its `kicker_icon_name` floats above the unit for about 3 s after the rank-up | `probe_veterancy_ranks` screenshots (run `20261126T212010Z`) |
+| `max_squad_size_modifier` in a rank's `squad_actions` (`apply_to_squad`) changes each loadout row: addition +1 raised the Riflemen (5 riflemen + 1 sergeant) from 6 to 8, multiplication 1.2 from 6 to 7 (`Squad_GetMax`). It raises the maximum only and adds no soldier by itself | `probe_veterancy_ranks` (runs `20261126T212010Z`, `20261126T212333Z`, `20261126T212542Z`) |
+| `health_maximum_modifier` in a rank with an empty `application_type` changed neither `Entity_GetHealthMax` nor `Squad_GetHealthMax`, and neither did the stock US sniper's rank-1 x1.15, which has the same empty field; with `apply_to_entity`, x1.2 raised each rifleman from 55 to 66 (squad 330 to 396). `sight_radius_modifier` x1.5 `apply_to_entity` raised the sight from 35 to 52.5 (`Entity_GetSightOuterRadius`) | `probe_veterancy_ranks` (runs `20261126T212333Z`, `20261126T212542Z`) |
 
 ## This project against these patterns (audit, 2026-11-07)
 

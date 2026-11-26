@@ -1,0 +1,109 @@
+-- Engine probe for five-star veterancy (docs/plans/2026-11-26-five-star-veterancy.md, Task 1). It
+-- ran on 2026-11-26 with temporary probe data, built by hand and replaced by the real build: the
+-- US Riflemen's rank 3 cloned into rank 4 (64 experience, health x1.2) and rank 5 (128,
+-- max_squad_size applied to the squad, sight x1.5 apply_to_entity), each rank naming different
+-- stock textures in icon_name, taskbar_icon_name and kicker_icon_name. It answers:
+--   1. does experience take a squad to ranks 4 and 5 (Squad_IncreaseVeterancyExperience and
+--      Squad_GetVeterancyRank; their argument lists are tried and logged);
+--   2. do the rank-4 and rank-5 modifiers act (health, Squad_GetMax, sight);
+--   3. which texture field is drawn above heads, on the unit panel and in the rank-up message
+--      (screenshots at ranks 3, 4 and 5, a series after each rank-up, with the squad selected).
+-- Results (recorded in docs/blitzkrieg-architecture.md, Measured in game):
+--   - Ranks 4 and 5 were reached at 64 and 128 experience. Squad_IncreaseVeterancyExperience
+--     takes four arguments (squad, experience, false, true); Misc_SelectSquad takes two.
+--   - icon_name is drawn on top of the squad badge above the heads, taskbar_icon_name on the badge
+--     in the selection panel, kicker_icon_name floats above the unit for about 3 s after a rank-up
+--     (screenshots of run 20261126T212010Z).
+--   - max_squad_size +1 (addition) counted once per loadout row: 5 riflemen + 1 sergeant, maximum
+--     6 -> 8 (run 20261126T212010Z); multiplication 1.2 gave 6 -> 7 (runs 20261126T212333Z and
+--     20261126T212542Z). The modifier raises the maximum only; it adds no soldier by itself.
+--   - health_maximum x1.2 with an empty application_type changed nothing, nor did the stock US
+--     sniper's rank-1 x1.15 with the same empty field (run 20261126T212333Z); with apply_to_entity
+--     each soldier went 55 -> 66, the squad 330 -> 396 (run 20261126T212542Z).
+--   - sight_radius x1.5 apply_to_entity: 35 -> 52.5 (runs 20261126T212010Z to 20261126T212542Z).
+-- With the real build in place the case still runs: its only check is that rank 5 is reached.
+-- Run: python scripts/run-runtime-test.py probe_veterancy_ranks --race allies --enemy-race axis
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local SNIPER = BP_GetSquadBlueprint("sbps/races/allies/soldiers/sniper_squad.lua")
+local me = Game_GetLocalPlayer()
+local sg = SGroup_Create("tz_riflemen")
+local sniper = SGroup_Create("tz_sniper")
+
+local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function firstLine(value) return string.gsub(tostring(value), "\n.*", "") end
+local function try(label, f, a, b, c, d)
+	local ok, value = pcall(f, a, b, c, d)
+	TZ_Log("info", label .. ": " .. (ok and ("ok " .. tostring(value)) or ("error " .. firstLine(value))))
+	return ok, value
+end
+local function state(label)
+	local s = squad()
+	local entity = Squad_EntityAt(s, 0)
+	TZ_Log("info", label .. ": rank " .. tostring(Squad_GetVeterancyRank(s)) .. ", experience " .. tostring(Squad_GetVeterancyExperience(s))
+		.. ", members " .. Squad_Count(s) .. ", max " .. tostring(Squad_GetMax(s)) .. ", health max (first) " .. Entity_GetHealthMax(entity)
+		.. ", squad health max " .. tostring(Squad_GetHealthMax(s)) .. ", sight (first) " .. Entity_GetSightOuterRadius(entity))
+end
+-- The stock US sniper gains health x1.15 at rank 1: shows whether the health getters see modifiers.
+local function sniperState(label)
+	local s = SGroup_GetSpawnedSquadAt(sniper, 1)
+	TZ_Log("info", "sniper " .. label .. ": rank " .. tostring(Squad_GetVeterancyRank(s)) .. ", entity health max " .. Entity_GetHealthMax(Squad_EntityAt(s, 0))
+		.. ", squad health max " .. tostring(Squad_GetHealthMax(s)) .. ", health " .. Entity_GetHealth(Squad_EntityAt(s, 0)))
+end
+local function look(name)
+	Camera_FocusOnPosition(Squad_GetPosition(squad()), false)
+	-- Misc_SelectSquad refused one argument; try (squad, true), then select the first soldier.
+	if not pcall(Misc_SelectSquad, squad(), true) then pcall(Misc_SelectEntity, Squad_EntityAt(squad(), 0)) end
+	TZ_Capture(name)
+end
+-- Raise experience to `total`; the first call finds the argument list the engine accepts.
+local function raiseTo(total)
+	local s = squad()
+	local missing = total - Squad_GetVeterancyExperience(s)
+	if missing <= 0 then return end
+	if not TZ_XP_FORM then
+		if try("IncreaseVeterancyExperience(squad, xp)", Squad_IncreaseVeterancyExperience, s, missing) then TZ_XP_FORM = 2; return end
+		if try("IncreaseVeterancyExperience(squad, xp, false)", Squad_IncreaseVeterancyExperience, s, missing, false) then TZ_XP_FORM = 3; return end
+		if try("IncreaseVeterancyExperience(squad, xp, false, true)", Squad_IncreaseVeterancyExperience, s, missing, false, true) then TZ_XP_FORM = 4; return end
+		return
+	end
+	if TZ_XP_FORM == 2 then Squad_IncreaseVeterancyExperience(s, missing)
+	elseif TZ_XP_FORM == 3 then Squad_IncreaseVeterancyExperience(s, missing, false)
+	else Squad_IncreaseVeterancyExperience(s, missing, false, true) end
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateSquads(me, sg, RIFLEMEN, TZ_NearStart(25, 20))
+		Util_CreateSquads(me, sniper, SNIPER, TZ_NearStart(25, 40))
+	end},
+	{name = "rank 0", wait = 2, run = function() state("rank 0"); sniperState("rank 0") end},
+	{name = "sniper to rank 1", run = function() Squad_IncreaseVeterancyExperience(SGroup_GetSpawnedSquadAt(sniper, 1), 8, false, true) end},
+	{name = "sniper rank 1", wait = 1, run = function() sniperState("rank 1") end},
+	{name = "to rank 3", run = function() raiseTo(32) end},
+	{name = "rank 3", wait = 1, run = function() state("rank 3"); look("rank3-a") end},
+	{name = "rank 3 later", wait = 3, run = function() look("rank3-b") end},
+	{name = "to rank 4", wait = 2, run = function() raiseTo(64) end},
+	{name = "rank 4 message 1", wait = 0.5, run = function() look("rank4-a") end},
+	{name = "rank 4 message 2", wait = 1, run = function() look("rank4-b") end},
+	{name = "rank 4", wait = 3, run = function() state("rank 4"); look("rank4-c") end},
+	{name = "to rank 5", wait = 3, run = function() raiseTo(128) end},
+	{name = "rank 5 message 1", wait = 0.5, run = function() look("rank5-a") end},
+	{name = "rank 5 message 2", wait = 1, run = function() look("rank5-b") end},
+	{name = "rank 5", wait = 3, run = function() state("rank 5"); look("rank5-c") end},
+	{name = "lose a man", wait = 2, run = function() Entity_Kill(Squad_EntityAt(squad(), 0)); state("rank 5, one man lost") end},
+	{name = "verdict", wait = 2, run = function()
+		local s = squad()
+		TZ_Check("rank 5 reached", Squad_GetVeterancyRank(s) == 5, "rank " .. tostring(Squad_GetVeterancyRank(s)))
+		state("final")
+	end},
+	{name = "last capture", wait = 3, run = function() end},
+}
+TZ_Run(steps)
