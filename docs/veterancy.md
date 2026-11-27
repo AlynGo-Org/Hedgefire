@@ -97,7 +97,7 @@ officers' and the Panzer Elite panels, which have their own:
 | `research/icon_research_axis_<group>_vet_4`, `_5` | 64 x 64 | Kampfkraft purchase buttons, four groups |
 | `upgrades/icon_upgrade_pnze_offense_04`, `_05`, `defense_04`, `_05` | 64 x 64 | Panzer Elite path buttons (IV, V) |
 
-How Codex's masters became these textures: rulings 11 to 14 and 16.
+How Codex's masters became these textures: rulings 11 to 14, 16 and 17.
 
 **Panzer Elite path marks.** Above a Panzer Elite squad the stock game shows one mark per path
 level chosen (the offensive or defensive mark), and a flashing "choose a path" indicator where the
@@ -244,16 +244,17 @@ Decided by the agent while executing the approved plan; each says what it costs 
     `design/hedgefire/veterancy/`). Its pixels do not sit on the texture grid exactly, so
     `scripts/export-veterancy-icons.py` keeps the design and makes the pixels the family's: the
     panel marks and both kinds of diamonds are the stock rank-1 mark drawn where Codex placed its
-    marks (the stock ranks 2 and 3 are built that way); the US rank-up badge and the button marks
-    are sampled at Codex's own block grid in the family's colours. The officers' panel chevrons
+    marks (the stock ranks 2 and 3 are built that way); the US rank-up badge is sampled at Codex's
+    own block grid in the family's colours; the button marks are built from the stock buttons' own
+    diamond and numeral in Codex's layout (ruling 17). The officers' panel chevrons
     extend the stock rank-3 stack by one band per rank, as Codex's design shows, because Codex's
     own chevrons left the stack's ends open and lost the dark lines between bands. If wrong: a new
     master, or the family's way in the export script.
 12. **Rank-up badges keep the family's frame and glow.** The image tool returns only opaque or
     transparent pixels, so Codex drew the marks alone; the export adds the stock 3-pixel black
     frame to the US badge (Codex drew 1 pixel) and a glow fitted to the stock rank 3 (a blur of the
-    badge, never darker than rank 3's glow). The new button marks carry no soft shadow: a fitted
-    one came out heavy, and the stock one is faint on the dark command panel.
+    badge, never darker than rank 3's glow). The button marks carry the stock diamond's halo and
+    shadow and the stock numeral's outline and shadow (ruling 17).
 13. **Layouts.** The panel draws the rank strip over the unit's badge, and rank 3's three marks
     already fill the badge's width: in game a centred row of four or five stock-size marks hung past
     the badge (run `20261126T224741Z`). So ranks 4 and 5 keep rank 3's span and narrow the marks,
@@ -261,7 +262,7 @@ Decided by the agent while executing the approved plan; each says what it costs 
     14 -> 13 and 10). Four diamonds stand as a square, five as on a die. A level-4 Kampfkraft button
     shows five smaller diamonds with four filled (the stock buttons show the levels still to buy as
     empty diamonds), level 5 all five filled; three stock-size diamonds in a row would cover the
-    upgrade badge.
+    upgrade badge, so the five are the stock diamonds at two thirds of their size (ruling 17).
 14. **Texture compression.** Pillow's DXT5 encoder stored the stock marks' alpha 205 as 164 (the
     marks looked grey); the export keeps, per 4 x 4 block, Pillow's encoding or a direct one with
     the block's own extremes as endpoints, whichever is closer. Re-encoding the stock textures
@@ -282,6 +283,24 @@ Decided by the agent while executing the approved plan; each says what it costs 
     three dots. They have no Codex master (nothing new is drawn above heads): the export draws the
     stock rank-1 dot where the same rank's Panzer Elite diamonds stand (a square, a die), on the
     stock dots' spacing. If wrong: their family in `scripts/export-veterancy-icons.py`.
+17. **The buttons, rebuilt from stock art (2026-11-27).** The user saw in game that the level 4
+    and 5 Kampfkraft button of the support group (the snipers' button) was wrong. The first build
+    sampled Codex's pixels, so every group's diamonds came out jagged in their own way (the support
+    group's like stars, the infantry's with one blurred), and the path buttons' IV and V were heavier
+    than the stock I to III, in a cleared box that cut the bullets' soft shadow. The buttons now take
+    only the layout from Codex's designs:
+    - The stock diamond, filled and empty, is read from the three diamonds of the vehicle buttons,
+      each pixel where no other diamond touches it. The vehicle picture stays clear of them; the
+      export asserts that the sprites rebuild the stock marks within DXT noise.
+    - The three stock diamonds are lifted off each group's level-3 button. Under their partly
+      transparent edge the picture is unmixed; their halo's faint outer ring is cleared.
+    - Five diamonds go on the stock lattice at two thirds of their size, three over two, with the
+      last one empty at level 4. All four groups get the same marks.
+    - IV and V are made of the stock I: the V is two I tops whose stems step inward to a point on
+      the I's baseline. III is lifted with the level-1 button, which shows the same picture
+      without it.
+
+    If wrong: `kampfkraft` and `numeral_button` in `scripts/export-veterancy-icons.py`.
 
 ## Stock veterancy
 

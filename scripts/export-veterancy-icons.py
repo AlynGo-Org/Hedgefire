@@ -29,10 +29,18 @@ stay stock and only the pixels change. How a master becomes a texture depends on
   transparent pixels, so Codex draws the marks alone. The US badge's black frame is 3 pixels where
   Codex draws 1, so 2 are added; the glow is a blur of the badge's silhouette whose radius and
   strength are fitted to the stock rank 3's glow at export time.
-- button (Kampfkraft and path buttons): only the box of the level marks comes from the master,
-  sampled at the centres of Codex's own fitted blocks and mapped to the stock button's colours;
-  the rest stays the stock level-3 button, and every DXT block outside the box keeps its stock
-  bytes.
+- kampfkraft (the Kampfkraft buttons): Codex's designs set the layout (five diamonds, three over
+  two, level 4 with the last one empty); the pixels are the stock diamond's. The export reads the
+  stock diamond, filled and empty, from the vehicle buttons (whose picture stays clear of the
+  diamonds), lifts the three stock diamonds off the group's level-3 button, and draws the five on the
+  stock diamonds' own lattice, shrunk to two thirds so they stay left of the upgrade badge. All four
+  groups get the same marks. (Sampling Codex's own pixels, the first build's way, gave each group
+  differently jagged diamonds, which the user saw in game on 2026-11-27.)
+- numeral (the Panzer Elite path buttons): IV and V in the stock numeral's own pixels: the I is the
+  stock I, and the V is two stock I tops whose stems step inward and meet in a point on the I's
+  baseline, with the I's bottom edge and shadow under it. The stock III is lifted off the level-3
+  button with the level-1 button, which shows the same picture without it.
+Buttons keep every DXT block outside the box of their marks byte for byte.
 Every texture is then placed on its family's stock anchor (rank 3's top line, left edge or centre),
 and compressed block by block with Pillow's DXT5 encoder or a direct one, whichever is closer.
 
@@ -53,7 +61,7 @@ import struct
 import sys
 import zlib
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 KIT = Path(__file__).resolve().parents[1]
 STOCK = KIT / 'reference/ui-originals/WW2Art/art/ui/ingame'
@@ -86,13 +94,41 @@ FAMILIES = [
     # badge, 27, less two 3-pixel frames plus two 1-pixel outlines); 2 pixels of frame are added.
     {'pattern': r'odds/veterancy_kicker_allies_([45])', 'template': 'odds/veterancy_kicker_allies_3', 'way': 'fit',
      'width': 23, 'frame': 2, 'anchor': 'centre', 'glow': True},
-    # Buttons: the boxes hold the level marks: the Kampfkraft diamonds above the unit; the path
-    # numeral, whose stock "III" and its shadow reach row 20 while the top-right corner of the
-    # bullets (to column 45) and of the shield (to column 47) rise into rows 18 to 20.
-    {'pattern': r'research/icon_research_axis_(?:inf|support|vehicle|tank)_vet_([45])', 'way': 'button', 'boxes': [(0, 0, 41, 36)]},
-    {'pattern': r'upgrades/icon_upgrade_pnze_offense_0([45])', 'way': 'button', 'boxes': [(40, 0, 64, 19), (46, 19, 64, 21)]},
-    {'pattern': r'upgrades/icon_upgrade_pnze_defense_0([45])', 'way': 'button', 'boxes': [(40, 0, 64, 18), (48, 18, 64, 21)]},
+    # Buttons: `box` holds every pixel the new marks change (the DXT blocks outside it stay stock):
+    # the Kampfkraft diamonds above the unit, with the faint halo of the stock lower diamond and the
+    # tail of the new upper-right diamond's shadow on the upgrade badge's edge (column 41, inside
+    # the same DXT block column as 40); the path numeral, whose IV reaches two columns left of III.
+    {'pattern': r'research/icon_research_axis_(?:inf|support|vehicle|tank)_vet_([45])', 'way': 'kampfkraft', 'box': (0, 0, 44, 40)},
+    {'pattern': r'upgrades/icon_upgrade_pnze_(?:offense|defense)_0([45])', 'way': 'numeral', 'box': (36, 0, 64, 20)},
 ]
+
+# The stock Kampfkraft diamonds: centres (pixel-corner coordinates) of the two upper diamonds and
+# the lower one, 18 apart and 9 across and down (measured by alignment on the vehicle buttons). A
+# diamond with its dark halo reaches 10.5 (diamond metric) and trails a drop shadow 3 down-right.
+DIAMONDS = {'upper-left': (14.0, 14.0), 'upper-right': (32.0, 14.0), 'lower': (23.0, 23.0)}
+DIAMOND_HALF = 11
+DIAMOND_REACH = 10.5
+DIAMOND_SHADOW = 3
+# On the vehicle buttons the picture starts at row 30 and the upgrade badge at column 41.
+DIAMOND_CLEAN = (41, 30)
+# Levels 4 and 5: five diamonds on the stock lattice, three over two (Codex's layout), shrunk to two
+# thirds so the row of three ends where the stock upper-right diamond does; the first centre keeps
+# the stock upper row's top line. Level 4 leaves the last one (lower right) empty.
+FIVE = [(0, 0), (18, 0), (36, 0), (9, 9), (27, 9)]
+FIVE_SCALE = 2 / 3
+FIVE_FIRST_CENTRE = (10.0, 11.5)
+# The stock marks are lifted off where they cover them; the picture's own pixels stay. Their halo's
+# outer ring (alpha 32 at most, up to 4 past the reach; the sprite cannot hold it, as no placement
+# shows it clear of the others) is cleared too, left of the badge, except within LIFT_KEEP pixels of
+# the picture's opaque body, where faint pixels are the picture's own soft shadow.
+LIFT_WIDEN = 4
+LIFT_FAINT = 32
+LIFT_KEEP = 2
+
+# Path buttons: the stock numeral I stands in columns 52-59, rows 4-18 of the level-1 button,
+# right-aligned on column 59, as II and III are.
+NUMERAL_I = (52, 4, 60, 19)
+NUMERAL_CLEAR = (36, 0, 64, 19)
 
 
 def sha(data: bytes) -> str:
@@ -331,26 +367,195 @@ def fit(master: Image.Image, family: dict, ranks: list[Image.Image]) -> tuple[Im
     return canvas, {'block': [round(step_x, 2), round(step_y, 2)], 'drawing': list(drawing.size), 'at': at}
 
 
-def button_marks(master: Image.Image, box, levels: list[Image.Image]) -> tuple[Image.Image, dict]:
-    """The master's `box` (in texture pixels of the 64 x 64 button) at texture resolution: each
-    pixel takes the centre of the Codex block it falls in, in the stock button's colours."""
-    scale = master.width / levels[2].width
-    area = tuple(round(v * scale) for v in box)
-    step_x, phase_x = fit_grid(edge_strength(master, area, 0), area[0], area[2], scale, spread=0.05)
-    step_y, phase_y = fit_grid(edge_strength(master, area, 1), area[1], area[3], step_x, spread=0.01)
-    palette = palette_of(levels, 128)
-    out = Image.new('RGBA', (box[2] - box[0], box[3] - box[1]))
-    for j in range(out.height):
-        for i in range(out.width):
-            x, y = (box[0] + i + 0.5) * scale, (box[1] + j + 0.5) * scale
-            cx = phase_x + ((x - phase_x) // step_x + 0.5) * step_x
-            cy = phase_y + ((y - phase_y) // step_y + 0.5) * step_y
-            r, g, b, a = master.getpixel((min(master.width - 1, int(cx)), min(master.height - 1, int(cy))))
-            if a < 128:
-                out.putpixel((i, j), (0, 0, 0, 0))
-            else:
-                out.putpixel((i, j), min(palette, key=lambda c: (c[0] - r) ** 2 + (c[1] - g) ** 2 + (c[2] - b) ** 2) + (255,))
-    return out, {'block': [round(step_x, 2), round(step_y, 2)]}
+def diamond_metric(x: int, y: int, centre: tuple[float, float]) -> float:
+    return abs(x + 0.5 - centre[0]) + abs(y + 0.5 - centre[1])
+
+
+def diamond_reaches(x: int, y: int, centre: tuple[float, float], widen: float = 0.0) -> bool:
+    """Whether a stock diamond at `centre`, with its halo and drop shadow, can touch pixel (x, y)."""
+    shadow = (centre[0] + DIAMOND_SHADOW, centre[1] + DIAMOND_SHADOW)
+    return diamond_metric(x, y, centre) <= DIAMOND_REACH + widen or diamond_metric(x, y, shadow) <= DIAMOND_REACH - 1 + widen
+
+
+def diamond_layer(sprites: dict[str, Image.Image], places: dict[str, tuple[float, float]], size=(64, 64)) -> Image.Image:
+    """Sprites composited at their centres, in the stock order (upper diamonds, then the lower one)."""
+    layer = Image.new('RGBA', size, (0, 0, 0, 0))
+    for name, sprite in sprites.items():
+        cx, cy = places[name]
+        piece = Image.new('RGBA', size, (0, 0, 0, 0))
+        piece.paste(sprite, (int(cx - DIAMOND_HALF), int(cy - DIAMOND_HALF)))
+        layer = Image.alpha_composite(layer, piece)
+    return layer
+
+
+_SPRITES: dict[str, Image.Image] = {}
+
+
+def diamond_sprites() -> dict[str, Image.Image]:
+    """The stock Kampfkraft diamond, filled and empty, from the vehicle buttons: each pixel from the
+    first stock diamond that no other diamond touches there (level 1 shows the upper two empty and
+    the lower one filled, level 2 the reverse, level 3 all filled). The few pixels every diamond
+    hides (the shadow's tail under the upgrade badge) take their mirror image across the shadow's
+    diagonal, about which the diamond and its shadow are symmetric."""
+    if _SPRITES:
+        return _SPRITES
+    levels = {level: stock(f'research/icon_research_axis_vehicle_vet_{level}') for level in (1, 2, 3)}
+    sources = {'filled': {'upper-left': levels[3], 'upper-right': levels[3], 'lower': levels[3]},
+               'empty': {'upper-left': levels[1], 'upper-right': levels[1], 'lower': levels[2]}}
+    side = 2 * DIAMOND_HALF
+    for kind, images in sources.items():
+        sprite = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+        hidden = []
+        for j in range(side):
+            for i in range(side):
+                if not diamond_reaches(i, j, (DIAMOND_HALF, DIAMOND_HALF)):
+                    continue
+                for name, image in images.items():
+                    x = int(DIAMONDS[name][0] - DIAMOND_HALF) + i
+                    y = int(DIAMONDS[name][1] - DIAMOND_HALF) + j
+                    if not (0 <= x < DIAMOND_CLEAN[0] and 0 <= y < DIAMOND_CLEAN[1]):
+                        continue
+                    if any(diamond_reaches(x, y, DIAMONDS[other]) for other in DIAMONDS if other != name):
+                        continue
+                    sprite.putpixel((i, j), image.getpixel((x, y)))
+                    break
+                else:
+                    hidden.append((i, j))
+        assert len(hidden) <= 10, f'{kind} diamond: {len(hidden)} pixels hidden at every placement'
+        for i, j in hidden:
+            sprite.putpixel((i, j), sprite.getpixel((j, i)))
+        _SPRITES[kind] = sprite
+    # The sprites must rebuild the stock marks of all three vehicle buttons, up to DXT noise.
+    for level, kinds in ((1, ('empty', 'empty', 'filled')), (2, ('filled', 'filled', 'empty')), (3, ('filled',) * 3)):
+        rebuilt = diamond_layer(dict(zip(DIAMONDS, (_SPRITES[k] for k in kinds))), DIAMONDS)
+        box = (0, 0, DIAMOND_CLEAN[0], DIAMOND_CLEAN[1])
+        error = ImageStat.Stat(ImageChops.difference(rebuilt.crop(box), levels[level].crop(box))).mean
+        assert max(error) <= 6, f'The diamond sprites rebuild level {level} with mean error {error}'
+    return _SPRITES
+
+
+def lift_diamonds(level3: Image.Image) -> tuple[Image.Image, int]:
+    """The level-3 button without its three diamonds. Where the diamonds' layer is partly transparent
+    the picture under it is unmixed (button = diamonds over picture); what is left with less than
+    45 % cover, and anything under a diamond's opaque body, was background. The halo's faintest edge
+    is cleared a little past the reach. Columns from the upgrade badge on stay stock."""
+    sprites = diamond_sprites()
+    marks = diamond_layer({name: sprites['filled'] for name in DIAMONDS}, DIAMONDS)
+    # The picture's opaque body where no stock diamond lies, widened by LIFT_KEEP.
+    body = Image.new('L', level3.size, 0)
+    for y in range(level3.height):
+        for x in range(level3.width):
+            if level3.getpixel((x, y))[3] >= 200 and marks.getpixel((x, y))[3] < 3:
+                body.putpixel((x, y), 255)
+    near_body = body.filter(ImageFilter.MaxFilter(2 * LIFT_KEEP + 1))
+    out = level3.copy()
+    hidden = 0
+    for y in range(level3.height):
+        for x in range(DIAMOND_CLEAN[0]):
+            r, g, b, a = level3.getpixel((x, y))
+            mr, mg, mb, ma = marks.getpixel((x, y))
+            cover, mark = a / 255, ma / 255
+            if mark < 0.01:
+                if (a <= LIFT_FAINT and not near_body.getpixel((x, y))
+                        and any(diamond_reaches(x, y, c, LIFT_WIDEN) for c in DIAMONDS.values())):
+                    out.putpixel((x, y), (0, 0, 0, 0))
+                continue
+            if mark > 0.8:
+                hidden += 1
+                out.putpixel((x, y), (0, 0, 0, 0))
+                continue
+            under = (cover - mark) / (1 - mark)
+            if under < 0.45:
+                out.putpixel((x, y), (0, 0, 0, 0))
+                continue
+            colour = tuple(max(0, min(255, round((c * cover - m * mark) / (under * (1 - mark))))) for c, m in zip((r, g, b), (mr, mg, mb)))
+            out.putpixel((x, y), colour + (round(min(1.0, under) * 255),))
+    return out, hidden
+
+
+def kampfkraft(family: dict) -> tuple[Image.Image, dict]:
+    """A Kampfkraft level 4 or 5 button: the group's level-3 picture and badge with five stock
+    diamonds (`rank` of them filled) in place of the three."""
+    sprites = diamond_sprites()
+    picture, hidden = lift_diamonds(stock(family['template']))
+    width = 2 * DIAMOND_HALF + max(x for x, _ in FIVE)
+    height = 2 * DIAMOND_HALF + max(y for _, y in FIVE)
+    big = Image.new('RGBA', (width, height), (0, 0, 0, 0))
+    for index, (x, y) in enumerate(FIVE):
+        piece = Image.new('RGBA', big.size, (0, 0, 0, 0))
+        piece.paste(sprites['filled' if index < family['rank'] else 'empty'], (x, y))
+        big = Image.alpha_composite(big, piece)
+    size = (round(width * FIVE_SCALE), round(height * FIVE_SCALE))
+    small = big.convert('RGBa').resize(size, Image.Resampling.LANCZOS).convert('RGBA')
+    at = (round(FIVE_FIRST_CENTRE[0] - DIAMOND_HALF * FIVE_SCALE), round(FIVE_FIRST_CENTRE[1] - DIAMOND_HALF * FIVE_SCALE))
+    layer = Image.new('RGBA', picture.size, (0, 0, 0, 0))
+    layer.alpha_composite(small, at)
+    image = Image.alpha_composite(picture, layer)
+    return image, {'diamonds': len(FIVE), 'filled': family['rank'], 'scale': round(FIVE_SCALE, 4), 'at': list(at),
+                   'lifted_opaque_pixels': hidden}
+
+
+def _stronger(new: tuple[int, int, int, int], old: tuple[int, int, int, int]) -> bool:
+    """Where two strokes of a numeral meet: the opaque light core over the opaque grey edge over the
+    partly transparent outline, the more opaque outline first."""
+    def rank(p):
+        r, g, b, a = p
+        return (a >= 250, r + g + b if a >= 250 else 0, a)
+    return rank(new) > rank(old)
+
+
+def _stamp(canvas: Image.Image, x: int, y: int, pixel: tuple[int, int, int, int]) -> None:
+    if pixel[3] and _stronger(pixel, canvas.getpixel((x, y))):
+        canvas.putpixel((x, y), pixel)
+
+
+def numeral_glyph(text: str, level1: Image.Image) -> Image.Image:
+    """IV or V in the stock numeral's pixels. The I is the stock I. The V is two stock I tops (rows 4
+    to 7) eight columns apart whose stems (the I's row-8 pattern: outline, edge, two core columns,
+    edge, outline) step one column inward every two rows and meet in a two-column point on the I's
+    baseline; under the point stand the I's bottom edge and shadow, narrowed to the point."""
+    i_glyph = level1.crop(NUMERAL_I)
+    rows = [[i_glyph.getpixel((c, r)) for c in range(i_glyph.width)] for r in range(i_glyph.height)]
+    stem = rows[4][1:7]
+    v = Image.new('RGBA', (16, i_glyph.height), (0, 0, 0, 0))
+    for offset in (0, 8):
+        for r in range(4):
+            for c, p in enumerate(rows[r]):
+                _stamp(v, offset + c, r, p)
+    for r, first in {4: 1, 5: 1, 6: 2, 7: 2, 8: 3, 9: 3, 10: 4, 11: 4, 12: 5}.items():
+        for start in (first, v.width - len(stem) - first):
+            for c, p in enumerate(stem):
+                _stamp(v, start + c, r, p)
+    for r in (13, 14):
+        narrow = [rows[r][c] for c in (1, 2, 4, 5, 6, 7)]
+        for c, p in enumerate(narrow):
+            _stamp(v, 5 + c, r, p)
+    if text == 'V':
+        return v
+    assert text == 'IV', text
+    glyph = Image.new('RGBA', (6 + v.width, v.height), (0, 0, 0, 0))
+    for source, offset in ((i_glyph, 0), (v, 6)):
+        for y in range(source.height):
+            for x in range(source.width):
+                _stamp(glyph, offset + x, y, source.getpixel((x, y)))
+    return glyph
+
+
+def numeral_button(family: dict) -> tuple[Image.Image, dict]:
+    """A Panzer Elite path button for level 4 or 5: the level-3 picture with IV or V in place of III,
+    right-aligned where the stock numerals are."""
+    level1 = stock(re.sub(r'_03$', '_01', family['template']))
+    image = stock(family['template'])
+    left, top, right, bottom = NUMERAL_CLEAR
+    for y in range(top, bottom):
+        for x in range(left, right):
+            image.putpixel((x, y), level1.getpixel((x, y)) if x < NUMERAL_I[0] else (0, 0, 0, 0))
+    text = {4: 'IV', 5: 'V'}[family['rank']]
+    glyph = numeral_glyph(text, level1)
+    at = (NUMERAL_I[2] - glyph.width, NUMERAL_I[1])
+    layer = Image.new('RGBA', image.size, (0, 0, 0, 0))
+    layer.alpha_composite(glyph, at)
+    return Image.alpha_composite(image, layer), {'numeral': text, 'at': list(at), 'glyph': list(glyph.size)}
 
 
 def stack(master: Image.Image, family: dict, ranks: list[Image.Image]) -> tuple[Image.Image, dict]:
@@ -610,19 +815,15 @@ def build(name: str) -> dict:
     master_path = MASTERS / (Path(family.get('master', name)).name + '.png')
     master = Image.open(master_path).convert('RGBA')
     changed_box = None
-    if family['way'] == 'button':
-        # The new marks carry no soft shadow: a blur fitted to these buttons came out heavy (their
-        # shading is not one blur), and the stock shadow is faint (alpha 73 at most) on the dark
-        # command panel.
-        level3 = stock(family['template'])
-        image = level3.copy()
-        boxes = family['boxes']
-        changed_box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
-        new, detail = button_marks(master, changed_box, ranks_1_to_3(family['template']))
-        for box in boxes:
-            image.paste(new.crop((box[0] - changed_box[0], box[1] - changed_box[1], box[2] - changed_box[0], box[3] - changed_box[1])), box[:2])
-        detail['boxes'] = [list(b) for b in boxes]
-        reference = level3
+    if family['way'] in ('kampfkraft', 'numeral'):
+        reference = stock(family['template'])
+        image, detail = {'kampfkraft': kampfkraft, 'numeral': numeral_button}[family['way']](family)
+        changed_box = family['box']
+        moved = ImageChops.difference(image, reference).getbbox()
+        assert moved is None or (moved[0] >= changed_box[0] and moved[1] >= changed_box[1]
+                                 and moved[2] <= changed_box[2] and moved[3] <= changed_box[3]), \
+            f'{name}: the new marks change pixels {moved} outside the box {changed_box}'
+        detail['box'] = list(changed_box)
     else:
         ranks = ranks_1_to_3(family['template'])
         reference = ranks[2]
