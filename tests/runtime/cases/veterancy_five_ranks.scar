@@ -8,7 +8,8 @@
 --     stays silent.
 --   Wehrmacht (axis): the Kampfkraft purchases: each level raises the group one rank, levels 4 and
 --     5 give ranks 4 and 5 and a squad made afterwards starts at rank 5; the Kampfkraft Center
---     offers level 4 only after level 3 (screenshots); Grenadiers gain a soldier at rank 5; sniper
+--     offers level 4 only after level 3 (screenshots after each infantry, support and vehicle
+--     level, showing the level 4 and 5 buttons); Grenadiers gain a soldier at rank 5; sniper
 --     health x1.15 at rank 4 and sight x2; MG42, Puma and motorcycle sight; the Panzer IV's health
 --     and sight and its gun hitting a truck at 52 m where a stock Puma (range 40) stays silent.
 --   Panzer Elite: the paths of levels 4 and 5: level 4 refused at rank 3, bought at rank 4, the other
@@ -355,7 +356,7 @@ function SC.axis()
 			checkSight("Sniper rank 5 (stock 40, x2)", sniper, 80)
 			checkSight("MG42 rank 5 (stock 35 + 15, to x1.5)", mg, 52.5)
 		end
-	end}, {"MG42", mg}}))
+	end}, {"MG42", mg}}, building))
 
 	local puma = spawn("sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.lua", 45, 20)
 	local bike = spawn("sbps/races/axis/vehicles/motorcycle_squad.lua", 45, 35)
@@ -364,7 +365,7 @@ function SC.axis()
 			checkSight("Puma rank 5 (stock 35 + 10, to x1.5)", puma, 52.5)
 			checkSight("Motorcycle rank 5 (stock 55, x1.5)", bike, 82.5)
 		end
-	end}, {"Motorcycle", bike}}))
+	end}, {"Motorcycle", bike}}, building))
 end
 
 -- Panzer Elite ----------------------------------------------------------------------------------
