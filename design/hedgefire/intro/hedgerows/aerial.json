@@ -1,0 +1,19 @@
+{
+  "use": "first frame of the intro shot over the hedgerow fields",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a21c85-366e-7251-b37d-7e9c7875f830",
+  "created": "2026-11-27",
+  "prompt": "Use case: historical-scene\nAsset type: keyframe (storyboard frame) for a cinematic game intro film; it will be animated by a video model, so it must read as one frozen moment of a real film shot\nInput images: Image 1: style reference only (the same film, its colour grade, light and realism); do not copy its subject or framing.\nPrimary request: Photorealistic cinematic low-altitude aerial shot over Normandy hedgerow country at sunrise, June 1944, with a flight of American fighter planes sweeping away from the camera low over the fields.\nScene/backdrop: a patchwork of small, irregular green and golden fields bounded by thick, dark-green hedgerows, a sunken dirt lane winding between them, a grey stone farmhouse with a slate roof, a small orchard, light mist lying in the hollows; the sun just above the horizon on the left, casting long shadows across the fields and a warm golden sheen on the mist; a bright pale-blue sky with a few soft clouds; far away, two thin columns of grey smoke rise from the horizon.\nSubject: four P-47 Thunderbolt fighter planes in olive drab with black and white invasion stripes on their wings fly in a loose line away from the camera, low over the fields toward the horizon, the nearest one large in the upper right of the frame, the others smaller and further ahead.\nStyle/medium: photorealistic, shot on 35 mm film from a camera aircraft, natural colours, rich greens, warm sunlit highlights, subtle film grain.\nComposition/framing: landscape 16:9; camera about 60 metres above the fields looking forward and slightly down; the horizon sits in the upper third.\nLighting/mood: bright early-morning daylight, clear and hopeful, epic scale.\nConstraints: no text, no letters, no numbers, no aircraft codes or roundels other than plain invasion stripes, no logos, no watermarks; historically plausible 1944 aircraft and landscape.\n",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/intro/hedgerows/sherman.png"
+    }
+  ],
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "ba317645da81f16e190ada3376d7804b48b07697243a15f9f9c41fed3735251b"
+}

@@ -1,0 +1,19 @@
+{
+  "use": "first frame of the intro shot under the game title",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a21c85-3ff4-7042-a711-eef0dd7898d5",
+  "created": "2026-11-27",
+  "prompt": "Use case: historical-scene\nAsset type: keyframe (storyboard frame) for the final shot of a cinematic game intro film; the game's title will be composited into the empty sky later, and a video model will animate the frame\nInput images: Image 1: the same film; keep its Sherman tank with the hedge-cutter prongs and the white star, its American infantrymen, their uniforms and equipment, and its colour grade; it is a reference, not an edit target.\nPrimary request: Photorealistic cinematic wide shot of the American squad advancing across a sunlit Normandy field past a burning hedgerow, with the Sherman rolling behind them, June 1944.\nScene/backdrop: a wide green field after the fight; on the right a long hedgerow burns at its base with bright orange flames and drifting grey-brown smoke; on the left the field opens toward a bright horizon with distant hedgerows, poplars and a stone church spire; a clear, bright, pale-blue sky with a little haze.\nSubject: seen from behind and slightly low, six American infantrymen in M1 helmets with camouflage netting and olive-drab field jackets walk forward in a loose line through knee-high grass with their rifles ready, small figures in the middle distance, their backs to the camera; behind them on the right, the Sherman with hedge-cutter prongs and a single white star rolls forward through the smoke.\nKey details: glowing embers drift through the air in the foreground; sunlight catches the smoke; the grass bends in the wind.\nStyle/medium: photorealistic, shot on 35 mm film with a wide anamorphic lens, natural colours, warm sunlit highlights, subtle film grain.\nComposition/framing: landscape 16:9; camera low in the grass behind the soldiers; the soldiers and the tank occupy the lower half; the whole upper 40 percent of the frame is open, calm sky (space for a title).\nLighting/mood: bright morning daylight, triumphant, epic, hopeful.\nConstraints: no text, no letters, no numbers, no logos, no watermarks, no insignia other than the white star on the tank; every soldier has normal anatomy.\n",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/intro/hedgerows/sherman.png"
+    }
+  ],
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "214f47cf3b2e076b64bec1c376fd19d90c6308b731a1b54dc61839ee7e2bab4f"
+}

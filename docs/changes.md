@@ -32,6 +32,7 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Since | Release | Details |
 | --- | --- | --- | --- |
+| A new launcher background: a Sherman with hedge-cutter prongs and an American squad breaking through a Normandy hedgerow, from the intro's world | 2026-11-27 | next | [hedgefire-design.md](hedgefire-design.md), section 6 |
 | The launcher accepts the patched game 2.603.0.199, and its What's new card uses the full height | 2026-11-21 | 1.0.1 | [hedgefire-design.md](hedgefire-design.md), section 10 |
 | The Hedgefire launcher: one installer, then updates and Play from one window | 2026-11-14 | 1.0.0 | [hedgefire-design.md](hedgefire-design.md), section 10; [release.md](release.md) |
 

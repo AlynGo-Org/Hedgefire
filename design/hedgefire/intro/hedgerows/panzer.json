@@ -1,0 +1,19 @@
+{
+  "use": "first frame of the intro shot of the Panzer IV firing",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a21c85-3b57-71b3-8915-c0fe737f5633",
+  "created": "2026-11-27",
+  "prompt": "Use case: historical-scene\nAsset type: keyframe (storyboard frame) for a cinematic game intro film; it will be animated by a video model, so it must read as one frozen moment of a real film shot\nInput images: Image 1: style reference only (the same film, its colour grade, bright daylight and realism); do not copy its subject.\nPrimary request: Photorealistic cinematic shot of a German Panzer IV tank firing its gun from a Normandy apple orchard, June 1944, at the instant of the shot.\nScene/backdrop: an old apple orchard with gnarled trees and long grass behind a low hedgerow; bright morning sunlight from the upper left slants through the branches; a sunlit field beyond.\nSubject: a German Panzer IV with a long 75 mm gun, side skirts and a three-tone camouflage of dark yellow with olive-green and red-brown patches, completely unmarked, sits half hidden among the trees, angled three-quarters toward the camera with its gun pointing to the right of the frame; at the muzzle a large, bright orange-white muzzle flash bursts out with a ring of grey blast smoke; the blast blows dust, grass and leaves off the ground and shakes leaves and petals from the nearest branches; a commander in a field-grey cap and headphones watches from the open turret hatch.\nStyle/medium: photorealistic, shot on 35 mm film, natural colours, rich greens, subtle film grain, real texture (scratched paint, mud, dust).\nComposition/framing: landscape 16:9; medium-wide shot from a low position in the grass beside the hedge, the tank in the left two thirds, the muzzle flash right of centre.\nLighting/mood: bright daylight with the hot flash; powerful and menacing.\nConstraints: no text, no letters, no numbers, no logos, no watermarks, no swastikas, no SS runes, no crosses and no other insignia or markings on the tank or the crew; historically plausible 1944 equipment; the commander has normal anatomy.\n",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/intro/hedgerows/sherman.png"
+    }
+  ],
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "b2c67433fada8e5cf8a19299d6573677a54172b9a9f8f7b149681840a9384d49"
+}

@@ -272,7 +272,9 @@ present. A wrong version shows the version found and the official one, 2.602.0.1
 If the game folder contains `_Modding\.git`, the launcher runs in developer mode: it never writes
 to the game folder, shows `Developer install`, reports whether the deployed files match its own
 payload manifest (`matches 1.0.0` or `differs: N files`), and Play delegates to `Start-Mod.cmd`.
-`manage.py deploy` stays the only writer on that PC.
+`manage.py deploy` stays the only writer on that PC. There the desktop shortcut opens a launcher
+built from the kit's source (`scripts/create-desktop-shortcut.ps1`, owner's decision of 2026-11-27:
+the game starts through the launcher); it carries no payload and cannot update itself.
 
 ### 10.5 Artwork rotation and Play
 

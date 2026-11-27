@@ -146,12 +146,15 @@ position, English strings, requirements, and appropriate AI support.
 
 ## First manual launch
 
-The desktop shortcut **Company of Heroes - Hedgefire (Dev)** runs `Start-Mod.cmd` on this PC. Rebuild it with
-`scripts/create-desktop-shortcut.ps1`. Friends install and start Hedgefire with its launcher
-instead (`docs/hedgefire-design.md`).
+On this PC, as for players, the game starts through the launcher (owner's decision, 2026-11-27). The
+desktop shortcut **Company of Heroes - Hedgefire (Dev)** opens the launcher built from this kit's
+source, which `scripts/create-desktop-shortcut.ps1` publishes to
+`%LocalAppData%\AlynGame\Hedgefire\dev-launcher` (run it again after a launcher change; that build
+cannot update itself). Here the launcher runs in developer mode, so its Play runs `Start-Mod.cmd`
+(`docs/hedgefire-design.md`, section 10.4). Friends install the launcher with its `Setup.exe`.
 
 1. Close any running copy of Company of Heroes.
-2. Run `Start-Mod.cmd` (or the desktop shortcut). It selects artwork before launching `RelicCOH.exe -mod Hedgefire -dev`.
+2. Open the desktop shortcut and press Play (or run `Start-Mod.cmd` directly). It selects artwork before launching `RelicCOH.exe -mod Hedgefire -dev`.
 3. Confirm the main menu opens, then start a small Skirmish.
 4. Separately check the relevant original and Tales of Valor campaigns.
 5. For LAN, install identical game and mod versions on every participant's PC

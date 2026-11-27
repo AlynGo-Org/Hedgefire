@@ -1,0 +1,19 @@
+{
+  "use": "first frame of the intro shot of the squad under machine-gun fire",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a21c85-38b2-7bd0-a4cf-bdd2507bb515",
+  "created": "2026-11-27",
+  "prompt": "Use case: historical-scene\nAsset type: keyframe (storyboard frame) for a cinematic game intro film; it will be animated by a video model, so it must read as one frozen moment of a real film shot\nInput images: Image 1: the same film; keep its American infantrymen's uniforms, helmets with camouflage netting, equipment, colour grade and bright daylight; it is a reference, not an edit target.\nPrimary request: Photorealistic cinematic ground-level shot of an American infantry squad pinned down behind a Normandy hedgerow while German machine-gun tracers tear through the leaves above them, June 1944.\nScene/backdrop: a sunken dirt lane beside a tall, dense hedgerow of hawthorn and hazel growing on a high earth bank; bright morning sunlight from the upper left falls through the leaves in shafts; dust hangs in the sunbeams.\nSubject: five American infantrymen in M1 helmets with camouflage netting, olive-drab field jackets, webbing and M1 Garand rifles crouch tight against the base of the bank, in a line from the foreground to the background; the nearest soldier, a sergeant in his late twenties with stubble and a dirty face, in sharp focus in the right half of the frame, looks up and to the left toward the top of the hedge and holds his left hand flat, palm down, signalling the men behind him to stay low; the others press their helmets down.\nKey details: three bright orange-red tracer streaks rip horizontally through the top of the hedge, shredding it; torn leaves, twigs and white hawthorn blossom flutter down onto the soldiers; small spurts of earth burst from the top of the bank.\nStyle/medium: photorealistic, shot on 35 mm film with a long lens, shallow depth of field, natural colours, rich greens, warm sunlit highlights, subtle film grain, real texture (sweat, mud, worn webbing).\nComposition/framing: landscape 16:9; camera low in the lane, at the soldiers' eye level; the hedge top and the tracers in the upper third.\nLighting/mood: bright daylight, tense and urgent.\nConstraints: no text, no letters, no numbers, no logos, no watermarks, no insignia; the sergeant's signalling hand has exactly five natural fingers; every soldier has normal anatomy.\n",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/intro/hedgerows/sherman.png"
+    }
+  ],
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "87c743f78fa49bc522d59b2aadd3ac538c3549ac0a6821a400e1360145af3229"
+}

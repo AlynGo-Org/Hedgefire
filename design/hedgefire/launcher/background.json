@@ -1,12 +1,19 @@
 {
-  "prompt": "The image is a horizontal cinematic war-film poster with photographic realism of two Second World War soldiers on the right third of the frame looking out over sunlit Normandy hedgerow country in bright afternoon daylight, with a calm, open landscape filling the left two thirds and a slightly darker band of ground along the bottom edge. On the right, an American paratrooper in his late twenties with a camouflage-netted steel helmet and an olive-drab jump jacket stands with an M1 Garand rifle slung over his shoulder, and beside him, slightly behind, a British airborne soldier in his thirties with a maroon beret and a mottled camouflage smock points toward the left with an outstretched arm; both are framed from the waist up, their faces lit by the sun and turned toward the left. Their heads sit between one fifth and two fifths of the frame height. Across the left two thirds, a sunlit landscape of green fields divided by tall hedgerows stretches toward a distant stone village with a church spire, a dirt road curves through the fields with a medium tank and a few trucks moving along it, and a single column of grey smoke rises from a burning barn near the horizon. The sky is pale blue with soft white clouds, and a formation of twin-engine transport aircraft crosses the upper right above the soldiers, with a faint old military map texture overlaid lightly on the sky. Along the bottom edge of the frame, the foreground grass and earth bank fall into a soft, slightly darker shade with little detail. There is no text, no lettering, no numbers, no emblems with letters and no watermark anywhere in the image. The lighting is bright, natural afternoon sunlight from the upper left, with crisp highlights on the helmets and faces, soft shadows and light haze over the distant fields. The overall composition keeps the soldiers on the right and leaves the upper-left and lower-left areas open and calm, in natural colours of green, olive, khaki, maroon and sky blue with a warm cinematic grade, highly detailed and realistic.",
-  "negative_prompt": "text, letters, words, numbers, logo, watermark, signature, swastika, SS runes, emblems, insignia, cartoon style, dark night scene",
-  "model": "qwen-image-2.1",
-  "seed": 230134347,
-  "aspect_ratio": "16:9",
-  "quality": "high",
-  "width": 2752,
-  "height": 1536,
-  "transparent": false,
-  "created": "2026-11-14"
+  "use": "launcher window background (scripts/export-launcher-assets.py)",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a21c9c-f876-7f50-8b15-1e82116db40a",
+  "created": "2026-11-27",
+  "prompt": "Use case: historical-scene\nAsset type: full-window background artwork of a game launcher (a 1100 x 620 window); the game's title and a text card sit over the left 45 percent behind a dark gradient, and a large button sits at the bottom right\nInput images: Image 1: the same film; keep its Sherman tank with hedge-cutter prongs and the white star, its American infantrymen, their uniforms, helmets with camouflage netting and equipment, and its bright colour grade; it is a reference, not an edit target.\nPrimary request: Photorealistic cinematic key art of the Normandy hedgerow battle, June 1944: an American squad leader and his squad advancing beside a Sherman with hedge-cutter prongs that has just broken through a hedgerow.\nScene/backdrop: bright morning in Normandy bocage country; a long, dense hedgerow on an earth bank runs across the middle distance with a fresh gap torn through it; green fields, poplars and a stone farmhouse in soft haze beyond; pale-blue sky with soft white clouds; thin grey smoke drifts low across the left part of the frame from a burning hedge far away.\nSubject: in the right half of the frame, the Sherman (olive drab, battle-worn, one plain white five-pointed star) rolls out of the gap toward the left with earth and torn hedge on its prongs; in front of it, in the right third, the squad leader, a sergeant in his late twenties in an M1 helmet with camouflage netting and an olive-drab field jacket, seen from the waist up and slightly from below, holds his M1 Garand and looks out to the left with a determined face, sunlit; three more infantrymen advance behind him beside the tank; two P-47 Thunderbolts with invasion stripes cross the sky high above the tank.\nStyle/medium: photorealistic war-film poster realism, shot on 35 mm film with a wide anamorphic lens, natural colours, rich greens, warm sunlit highlights, subtle film grain, real texture.\nComposition/framing: landscape 16:9; every subject stays in the right 55 percent of the frame; the left 45 percent is calm and open (sunlit field, distant hedgerows, drifting smoke and sky) with no figures, no vehicles and little detail, so text can sit on it; the bottom fifth is a soft, slightly darker band of grass with little detail; the sergeant's head sits between one fifth and two fifths of the frame height.\nLighting/mood: bright, clear morning daylight from the upper left; heroic, determined, hopeful.\nConstraints: no text, no letters, no numbers, no logos, no watermarks, no insignia other than the white star on the tank; every person has normal anatomy and hands.\n",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/intro/hedgerows/sherman.png"
+    }
+  ],
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "4ff74d18acf15daa978ed55034fbd481816ff9786d1db45a31698bfce504f4f0"
 }
