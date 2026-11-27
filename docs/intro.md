@@ -93,6 +93,7 @@ frames under that load. Each finding below comes from an in-game probe
 | New artwork with zero-motion prediction | Both runs played through the intro and reached the front end | `20261121T222120Z-frontend`, `20261121T222251Z-frontend` |
 | Map-to-field film with zero-motion prediction | Both shots played through; moving foliage and road edges lost detail | `20261121T231244Z-frontend` |
 | Map-to-field film encoded with Xvid | Both shots, the fade and the loading screen played through; the landscape retained more detail | `20261121T231758Z-frontend` |
+| Hedgerows film, Xvid, a keyframe on every cut | Played through to the title and the fade on both starts, clean, no stock logo, no decoder fault. The first shot ran slow while the game loaded (5 and 7.5 s instead of 2.8 s, embers still moving), then every shot at speed | `20261127T115540Z-frontend`, `20261127T115730Z-frontend` |
 
 The current `encode_avi` uses Xvid to write MPEG-4 tagged `DXGM` at 1280×720 and 29.97 fps.
 It uses two passes with a target of 4 Mbit/s (cap setting 4.5 Mbit/s, 500 kbit buffer),
@@ -115,5 +116,12 @@ carries stereo MP3 at 160 kbit/s and 48 kHz. The stock intros run at about 4 Mbi
   first cut, the hit on it, the machine-gun bursts, the blast, the score's swell and the title hit
   where the edit puts them, at -14.9 LUFS with peaks at -1.6 dBFS. Whether the generated score
   sounds good needs the owner's ears.
+- **Open: sound and picture during the load.** Without sound (the probes), the film's first shot runs
+  slow while the game loads, so the picture falls 2 to 5 s behind the clock. The sound comes from the
+  sound bank, as the stock intros' does. If the player keeps the picture on the sound when sound is
+  on, as the stock narrated movies need, the two stay together; if not, the shots' sounds arrive
+  early. This needs a person listening in a normal start. If they drift, the remedy is a silent black
+  lead-in in a stock intro slot that plays before the film (which slot plays first is not measured
+  yet), long enough to take the load before the film starts.
 - If the engine ever refuses the intro, the fallback in design section 8 applies: start with
   `-nomovies` (the launcher's `skip_movies`) and keep the intro as a file.

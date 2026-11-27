@@ -163,6 +163,15 @@ level 5 after level 4 (the level-4 button with one empty diamond) and nothing af
 Panzer Elite: the path buttons show IV at rank 4 and V at rank 5 and go once bought. Start-up
 check: 20 starts, no crash (run `20261127T074405Z-boots`).
 
+The rebuilt buttons (ruling 17) were looked at in game on 2026-11-27:
+
+- **Wehrmacht** (run `20261127T120108Z`, 65 checks): the Kampfkraft Center shows the infantry,
+  support and vehicle groups' level 4 buttons with five diamonds, the last one empty, and their
+  level 5 buttons with all five filled. Those diamonds match the stock level-1 diamonds of the
+  groups still at level 1 beside them.
+- **Panzer Elite** (run `20261127T120451Z`): the offensive and defensive path buttons show IV and
+  then V in the stock numerals.
+
 ## Limits
 
 - **Measured through SCAR:** ranks, thresholds, purchases, health, regeneration, sight, squad size,
