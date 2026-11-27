@@ -1,0 +1,25 @@
+{
+  "first_image": "aerial.png",
+  "prompts": [
+    "The first frame shows a low aerial view over Normandy hedgerow fields at sunrise in June 1944, with four American P-47 Thunderbolt fighter planes with black and white invasion stripes flying away from the camera toward the horizon. The camera flies steadily forward and slightly downward over the fields, following the planes. The nearest fighter, large in the upper right, roars away from the camera, banks gently to the left and pulls ahead toward the rising sun while the three others fly on in a loose line, growing smaller. Below, the green fields, the dark hedgerows, the stone farmhouse, the orchard and the sunken lane slide under the camera; thin mist drifts in the hollows and the long morning shadows stretch across the grass; two thin smoke columns rise on the horizon. Bright, warm, clear early-morning sunlight, realistic and cinematic. Sound: powerful radial aircraft engines roaring past the camera with a strong doppler sweep, then droning away; wind rushing past the camera. No music and no voices."
+  ],
+  "model": "minimax-h3",
+  "mode": "image",
+  "seed": 2202,
+  "quality": "high",
+  "aspect_ratio": "1672:941",
+  "fps": 24.0,
+  "segments": 1,
+  "segment_frames": [
+    124
+  ],
+  "prompt_mode": "native",
+  "negative_prompt": null,
+  "audio_requested": true,
+  "audio_gain_db": 0.0,
+  "width": 1344,
+  "height": 768,
+  "frames": 124,
+  "duration_s": 5.167,
+  "created": "2026-11-27"
+}

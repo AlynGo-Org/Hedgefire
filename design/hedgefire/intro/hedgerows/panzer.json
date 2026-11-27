@@ -1,19 +1,29 @@
 {
-  "use": "first frame of the intro shot of the Panzer IV firing",
+  "use": "first frame of the intro shot of the Panzer IV firing (the shot animates the shot itself)",
   "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
   "model": "gpt-6.1-sol",
-  "session": "01a21c85-3b57-71b3-8915-c0fe737f5633",
+  "session": "01a21ca2-ba74-7bb0-b2a8-7e6a8870eeed",
   "created": "2026-11-27",
-  "prompt": "Use case: historical-scene\nAsset type: keyframe (storyboard frame) for a cinematic game intro film; it will be animated by a video model, so it must read as one frozen moment of a real film shot\nInput images: Image 1: style reference only (the same film, its colour grade, bright daylight and realism); do not copy its subject.\nPrimary request: Photorealistic cinematic shot of a German Panzer IV tank firing its gun from a Normandy apple orchard, June 1944, at the instant of the shot.\nScene/backdrop: an old apple orchard with gnarled trees and long grass behind a low hedgerow; bright morning sunlight from the upper left slants through the branches; a sunlit field beyond.\nSubject: a German Panzer IV with a long 75 mm gun, side skirts and a three-tone camouflage of dark yellow with olive-green and red-brown patches, completely unmarked, sits half hidden among the trees, angled three-quarters toward the camera with its gun pointing to the right of the frame; at the muzzle a large, bright orange-white muzzle flash bursts out with a ring of grey blast smoke; the blast blows dust, grass and leaves off the ground and shakes leaves and petals from the nearest branches; a commander in a field-grey cap and headphones watches from the open turret hatch.\nStyle/medium: photorealistic, shot on 35 mm film, natural colours, rich greens, subtle film grain, real texture (scratched paint, mud, dust).\nComposition/framing: landscape 16:9; medium-wide shot from a low position in the grass beside the hedge, the tank in the left two thirds, the muzzle flash right of centre.\nLighting/mood: bright daylight with the hot flash; powerful and menacing.\nConstraints: no text, no letters, no numbers, no logos, no watermarks, no swastikas, no SS runes, no crosses and no other insignia or markings on the tank or the crew; historically plausible 1944 equipment; the commander has normal anatomy.\n",
+  "prompt": "Use case: precise-object-edit\nAsset type: keyframe (storyboard frame) for a cinematic game intro film; a video model will animate it\nInput images: Image 1: the image to edit.\nPrimary request: Show the same moment one second earlier, before the gun fires: remove the muzzle flash, the fireball and the ring of blast smoke at the end of the long gun, so the gun barrel and its muzzle brake are fully visible against the sunlit trees and sky; the dust, grass and leaves around the tank lie calm instead of being blown about.\nConstraints: change only the muzzle flash, the blast smoke and the blown dust and leaves; keep everything else exactly the same: the Panzer IV, its camouflage, side skirts, position and angle, the gun's direction, the commander in the hatch, the apple trees, the hedge, the grass, the sunlight, the framing and the colour grade; no text, no letters, no numbers, no logos, no watermarks, no insignia or markings of any kind.\n",
   "references": [
     {
       "image": 1,
-      "path": "design/hedgefire/intro/hedgerows/sherman.png"
+      "what": "the edited frame: the same Codex shot at the instant of firing (record below)"
     }
   ],
+  "edited_from": {
+    "session": "01a21c85-3b57-71b3-8915-c0fe737f5633",
+    "prompt": "Use case: historical-scene\nAsset type: keyframe (storyboard frame) for a cinematic game intro film; it will be animated by a video model, so it must read as one frozen moment of a real film shot\nInput images: Image 1: style reference only (the same film, its colour grade, bright daylight and realism); do not copy its subject.\nPrimary request: Photorealistic cinematic shot of a German Panzer IV tank firing its gun from a Normandy apple orchard, June 1944, at the instant of the shot.\nScene/backdrop: an old apple orchard with gnarled trees and long grass behind a low hedgerow; bright morning sunlight from the upper left slants through the branches; a sunlit field beyond.\nSubject: a German Panzer IV with a long 75 mm gun, side skirts and a three-tone camouflage of dark yellow with olive-green and red-brown patches, completely unmarked, sits half hidden among the trees, angled three-quarters toward the camera with its gun pointing to the right of the frame; at the muzzle a large, bright orange-white muzzle flash bursts out with a ring of grey blast smoke; the blast blows dust, grass and leaves off the ground and shakes leaves and petals from the nearest branches; a commander in a field-grey cap and headphones watches from the open turret hatch.\nStyle/medium: photorealistic, shot on 35 mm film, natural colours, rich greens, subtle film grain, real texture (scratched paint, mud, dust).\nComposition/framing: landscape 16:9; medium-wide shot from a low position in the grass beside the hedge, the tank in the left two thirds, the muzzle flash right of centre.\nLighting/mood: bright daylight with the hot flash; powerful and menacing.\nConstraints: no text, no letters, no numbers, no logos, no watermarks, no swastikas, no SS runes, no crosses and no other insignia or markings on the tank or the crew; historically plausible 1944 equipment; the commander has normal anatomy.\n",
+    "references": [
+      {
+        "image": 1,
+        "path": "design/hedgefire/intro/hedgerows/sherman.png"
+      }
+    ]
+  },
   "size": [
     1672,
     941
   ],
-  "sha256": "b2c67433fada8e5cf8a19299d6573677a54172b9a9f8f7b149681840a9384d49"
+  "sha256": "d7d756df7c93b9e5cc9b6ddaf5153ff42d613b025e073f1c8960b1ed9e7e40f5"
 }

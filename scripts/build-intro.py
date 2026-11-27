@@ -1,6 +1,7 @@
-"""Build Hedgefire's start-up intro (docs/hedgefire-design.md, section 8).
+"""Build Hedgefire's start-up intro (docs/hedgefire-design.md, section 8; docs/intro.md).
 
-A traced route leads from a wartime survey map to the same road in Normandy.
+A 15-second film of the hedgerow fighting in Normandy, cut from generated shots
+(scripts/film_intro.py), opens on the AlynGame mark and ends on the game title.
 The game plays the film as its optional intro, and the four stock intros
 play a one-frame blank clip. Needs Pillow and tools/ffmpeg:
 
@@ -27,7 +28,7 @@ import tempfile
 
 from PIL import Image
 
-import map_intro
+import film_intro
 
 KIT = Path(__file__).resolve().parents[1]
 FFMPEG = KIT / 'tools' / 'ffmpeg' / 'ffmpeg.exe'
@@ -43,8 +44,8 @@ ENGINE_ARCHIVE = KIT.parent / 'Engine' / 'Archives' / 'Engine.sga'
 SOUND_TEMPLATE_ENTRY = 'sound/intromovies/relic.bsc'
 SOUND_TEMPLATE = KIT / 'reference' / 'Engine' / 'sound' / 'intromovies' / 'relic.bsc'
 
-SIZE = map_intro.SIZE
-FPS = map_intro.FPS
+SIZE = film_intro.SIZE
+FPS = film_intro.FPS
 INTRO_FILE = 'alyngame_intro.avi'
 BLANK_FILE = 'blank.avi'
 SOUND_NAME = 'alyngame'
@@ -53,20 +54,6 @@ STOCK_INTROS = ('RelicIntro.lua', 'ThqIntro.lua', 'NvidiaIntro.lua', 'DivxIntro.
 BRAND_BACKGROUND = (27, 24, 18)
 COVER = f'scale={SIZE[0]}:{SIZE[1]}:force_original_aspect_ratio=increase,crop={SIZE[0]}:{SIZE[1]},setsar=1'
 CLEAN = ['-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-flags:a', '+bitexact']
-
-
-def load_spec(path: Path) -> map_intro.Film:
-    data = json.loads(path.read_text(encoding='utf-8'))
-    folder = path.parent
-    return map_intro.Film(
-        map_plate=(folder / data['map_plate']).resolve(),
-        field_plate=(folder / data['field_plate']).resolve(),
-        hedge=(folder / data['hedge']).resolve(),
-        studio=(folder / data['studio']).resolve(),
-        title=(folder / data['title']).resolve(),
-        map_seconds=float(data['map_seconds']),
-        field_seconds=float(data['field_seconds']),
-    )
 
 
 def run(*args: object) -> bytes:
@@ -123,14 +110,14 @@ def write_sound(source: Path, target: Path) -> None:
     target.write_bytes(b'fssm' + struct.pack('<II', 1, 2) + mp3)
 
 
-def encode_avi(source: Path, target: Path, cut: float | None = None) -> None:
+def encode_avi(source: Path, target: Path, cuts: list[float] | None = None) -> None:
     """The stock intros' format: AVI, MPEG-4 ASP tagged DXGM, 1280x720 at 29.97 fps, MP3; no metadata.
 
-    Encode near the stock rate in two passes, with frequent keyframes and no B-frames.
-    Xvid preserves more of the moving landscape than native MPEG-4 with zero-motion prediction.
-    See the playback probes in docs/intro.md."""
+    Encode near the stock rate in two passes, with frequent keyframes, one on every cut, and no
+    B-frames. Xvid preserves more of the moving landscape than native MPEG-4 with zero-motion
+    prediction. See the playback probes in docs/intro.md."""
     target.parent.mkdir(parents=True, exist_ok=True)
-    keyframes = ['-force_key_frames', f'{cut:.3f}'] if cut is not None else []
+    keyframes = ['-force_key_frames', ','.join(f'{cut:.3f}' for cut in cuts)] if cuts else []
     video = ['-vf', f'{COVER},fps={FPS}', '-c:v', 'libxvid', '-me_quality', '5', '-trellis', '1',
              '-threads', '4', '-vtag', 'DXGM', '-pix_fmt', 'yuv420p', '-g', '15', '-bf', '0',
              *keyframes, '-b:v', '4000k', '-maxrate', '4500k', '-bufsize', '500k']
@@ -176,14 +163,14 @@ def scaled(image: Image.Image, width: int) -> Image.Image:
 
 def build(spec_path: Path = INTRO_SPEC, movies: Path = MOVIES, sound: Path = SOUND_DATA,
           preview: Path | None = None) -> dict:
-    spec = load_spec(spec_path)
+    film = film_intro.load(spec_path)
     definition = sound / 'intromovies' / f'{SOUND_NAME}.bsc'
     track = sound / 'wav' / 'intromovies' / f'{SOUND_NAME}.smf'
     with tempfile.TemporaryDirectory(prefix='hedgefire-intro-master-') as work:
         staging = Path(work)
         master = staging / 'intro.mp4'
-        cut = map_intro.render(spec, master, FFMPEG)
-        encode_avi(master, staging / INTRO_FILE, cut=cut)
+        cuts = film_intro.render(film, master, FFMPEG)
+        encode_avi(master, staging / INTRO_FILE, cuts=cuts)
         write_sound(master, staging / track.name)
         write_blank(staging / BLANK_FILE)
         (staging / definition.name).write_bytes(sound_definition(stock_sound_template(), SOUND_NAME))
@@ -197,7 +184,7 @@ def build(spec_path: Path = INTRO_SPEC, movies: Path = MOVIES, sound: Path = SOU
             preview.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(master, preview)
     return {'intro': str((movies / INTRO_FILE).relative_to(KIT)), 'sound': str(definition.relative_to(KIT)),
-            'cut_at': round(cut, 3), 'lua': [path.name for path in lua]}
+            'cuts': [round(cut, 3) for cut in cuts], 'lua': [path.name for path in lua]}
 
 
 def main(argv: list[str] | None = None) -> int:

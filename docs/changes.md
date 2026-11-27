@@ -21,7 +21,7 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Since | Release | Details |
 | --- | --- | --- | --- |
-| The start-up intro is rebuilt around a Normandy field map | 2026-11-22 | next | [intro.md](intro.md) |
+| A 15-second cinematic start-up intro of the hedgerow fighting: the AlynGame mark in embers, P-47s over the bocage, a squad under machine-gun fire, a Sherman breaking through a hedgerow, a Panzer IV firing, and the title over the advancing squad, with an orchestral score (it replaces the unreleased map-to-field intro of 2026-11-22) | 2026-11-27 | next | [intro.md](intro.md) |
 | A redesigned Hedgefire title and AlynGame identity, the full Company of Heroes title and a new game icon | 2026-11-22 | next | [branding-runtime-fix.md](branding-runtime-fix.md) |
 | The campaign-map artwork is back in the front end | 2026-11-21 | next | [branding-runtime-fix.md](branding-runtime-fix.md) |
 | A start-up intro, the AlynGame mark and then the Hedgefire title, in place of the stock logos | 2026-11-14 | 1.0.0 | [intro.md](intro.md) |

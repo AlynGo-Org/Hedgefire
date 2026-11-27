@@ -1,9 +1,0 @@
-{
-  "prompt": "Use case: precise-object-edit. Generate an original transparent foreground layer for a 16:9 realistic historical film shot. A low diagonal hedge of Normandy hawthorn from a camera slightly above it, natural small lobed leaves and tangled fine twigs, very dark muted olive against space. Occupies the bottom-left corner and hugs the very bottom edge, gradually thinning toward the right, with an irregular silhouette and surprisingly delicate scattered leaf clusters. The tallest tips stay in the lowest 26 percent of the image, almost all texture along the bottom 14 percent, left and bottom edges can be cropped. Soft morning rim light from upper right on only a few leaves, subtle shallow depth of field for plants very close to camera. High-fidelity photographic botanical details, quiet and unobtrusive, no dirt mound or rock. Truly transparent alpha, keep the entire upper 70 percent clear. Wide landscape with no opaque sky, solid background, illustration, letter or watermark.",
-  "model": "OpenAI built-in image generation",
-  "width": 1672,
-  "height": 941,
-  "transparent": true,
-  "created": "2026-11-22",
-  "master_sha256": "03f79a600859a85ce905ac883eaa8d2dd634ea4a958cf250fd1470ffd7298f46"
-}

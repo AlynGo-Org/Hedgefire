@@ -1,0 +1,25 @@
+{
+  "first_image": "advance.png",
+  "prompts": [
+    "The first frame shows six American infantrymen seen from behind, advancing in a loose line across a sunlit Normandy field, with a Sherman tank with hedge-cutter prongs rolling forward on the right beside a hedgerow burning at its base. The camera rises slowly and gently pushes forward over the grass behind the soldiers. The soldiers walk steadily away from the camera with their rifles ready; the Sherman rolls forward through the drifting smoke; bright flames flicker along the burning hedge; glowing embers drift through the air in the foreground; the long grass sways in the breeze; the distant church spire and poplars stand in the haze. The wide sky in the upper part of the frame stays clear, bright and calm for the whole shot. Bright, warm morning sunlight, triumphant and epic. Sound: crackling fire close by, the tank's engine rumbling and its tracks clanking, wind moving through the grass, a distant artillery rumble. No music and no voices."
+  ],
+  "model": "minimax-h3",
+  "mode": "image",
+  "seed": 6606,
+  "quality": "high",
+  "aspect_ratio": "1672:941",
+  "fps": 24.0,
+  "segments": 1,
+  "segment_frames": [
+    124
+  ],
+  "prompt_mode": "native",
+  "negative_prompt": null,
+  "audio_requested": true,
+  "audio_gain_db": 1.2,
+  "width": 1344,
+  "height": 768,
+  "frames": 124,
+  "duration_s": 5.167,
+  "created": "2026-11-27"
+}

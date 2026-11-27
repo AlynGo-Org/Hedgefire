@@ -1,0 +1,25 @@
+{
+  "first_image": "sherman.png",
+  "prompts": [
+    "The first frame shows an American M4 Sherman tank with steel hedge-cutter prongs bursting through a dense Normandy hedgerow toward a low camera in bright morning sunlight, with three American infantrymen behind it on the left. The tank lurches forward out of the hedge toward the camera, its front dropping heavily onto the field; clods of earth, roots, branches and leaves fly outward toward the lens; a cloud of sunlit dust billows around the tracks; torn hedge drags from the prongs. The infantrymen on the left run forward beside the tank with their rifles. The commander in the open hatch looks straight ahead. The camera stays low in the grass and shakes as the tank comes close, then slowly tilts up as the hull fills the frame. Sound: a roaring, straining tank engine, squealing and clanking tracks, roots tearing, branches cracking and snapping, earth thumping onto the ground. No music and no voices."
+  ],
+  "model": "minimax-h3",
+  "mode": "image",
+  "seed": 4404,
+  "quality": "high",
+  "aspect_ratio": "1672:941",
+  "fps": 24.0,
+  "segments": 1,
+  "segment_frames": [
+    124
+  ],
+  "prompt_mode": "native",
+  "negative_prompt": null,
+  "audio_requested": true,
+  "audio_gain_db": 0.0,
+  "width": 1344,
+  "height": 768,
+  "frames": 124,
+  "duration_s": 5.167,
+  "created": "2026-11-27"
+}

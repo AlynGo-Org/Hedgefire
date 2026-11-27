@@ -1,0 +1,14 @@
+{
+  "use": "the score under the intro (only the sound of the generated clip is kept; its picture showed an orchestra)",
+  "prompts": [
+    "A wide shot slowly pushes in on a large symphony orchestra performing on a dark concert stage lit by warm amber spotlights, seen from the front at the level of the conductor's podium. The string players bow hard and fast, the brass section raises their instruments, and the timpanist strikes the large kettle drums while the conductor's arms sweep upward. Initially the music is a deep, ominous low brass drone over a pulsing low string ostinato in D minor. A moment later a snare drum rolls in a steady military march rhythm and deep timpani hits land on the beats, and the strings climb in intensity while French horns enter with a noble, heroic theme. After about ten seconds the full orchestra swells with soaring trumpets and crashing cymbals into a triumphant climax and ends on a powerful sustained chord that rings out under the warm light. The sound is only this cinematic orchestral war-film score, rich, loud and clear, recorded close; there are no voices, no talking, no applause and no audience noise."
+  ],
+  "model": "ltx-2.5",
+  "mode": "text",
+  "seed": 1944,
+  "quality": "standard",
+  "fps": 24,
+  "duration_s": 15.042,
+  "audio": "the clip's AAC stream copied without metadata",
+  "created": "2026-11-27"
+}

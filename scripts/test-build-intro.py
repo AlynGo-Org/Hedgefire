@@ -135,36 +135,68 @@ class BuildIntroTests(unittest.TestCase):
         self.assertEqual((streams[0]['codec_tag_string'], streams[0]['width'], streams[0]['height']), ('DXGM', 1280, 720))
         self.assertEqual(int(streams[0]['nb_frames']), 1)
 
-    def test_renders_the_studio_on_the_map_then_the_title_over_the_field(self):
+    def test_forces_a_keyframe_at_every_cut(self):
+        target = self.root / 'cuts.avi'
+
+        build_intro.encode_avi(self.clip('source.mp4', 3), target, cuts=[0.7, 1.9])
+
+        rows = subprocess.run([str(build_intro.FFPROBE), '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                               'frame=pict_type', '-of', 'csv=p=0', str(target)],
+                              check=True, capture_output=True, text=True).stdout.split()
+        for cut in (0.7, 1.9):
+            self.assertEqual(rows[round(cut * 30000 / 1001)], 'I', f'no keyframe at {cut} s')
+
+    def solid_clip(self, name, colour, seconds=3, frequency=440):
+        path = self.root / name
+        ffmpeg('-f', 'lavfi', '-i', f'color=c={colour}:size=1344x768:rate=24:duration={seconds}',
+               '-f', 'lavfi', '-i', f'sine=frequency={frequency}:sample_rate=32000:duration={seconds}',
+               '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', str(path))
+        return path
+
+    def test_cuts_the_shots_and_lays_the_studio_and_title_over_them(self):
         def art(name, size, colour):
             path = self.root / name
             Image.new('RGBA', size, colour).save(path)
             return path
 
-        map_plate = art('map.png', (1672, 941), (30, 24, 20, 255))
-        field_plate = art('field.png', (1672, 941), (50, 90, 42, 255))
-        hedge = art('hedge.png', (1672, 941), (0, 0, 0, 0))
+        film_intro = build_intro.film_intro
+        shots = (film_intro.Shot(self.solid_clip('one.mp4', 'red'), 0.5, 1.5),
+                 film_intro.Shot(self.solid_clip('two.mp4', 'lime', frequency=550), 0.2, 1.2),
+                 film_intro.Shot(self.solid_clip('three.mp4', 'blue', frequency=660), 0.0, 2.0))
         studio = art('studio.png', (400, 100), (16, 185, 129, 255))
-        title = art('title.png', (800, 190), (200, 200, 210, 255))
-        film = build_intro.map_intro.Film(map_plate, field_plate, hedge, studio, title, 2.0, 2.5)
+        title = art('title.png', (800, 190), (230, 230, 230, 255))
+        film = film_intro.Film(shots=shots, studio=studio, title=title)
         target = self.root / 'master.mp4'
 
-        cut = build_intro.map_intro.render(film, target, build_intro.FFMPEG)
+        cuts = film_intro.render(film, target, build_intro.FFMPEG)
 
+        self.assertEqual(len(cuts), 2)
+        self.assertAlmostEqual(cuts[0], 1.5, delta=0.034)
+        self.assertAlmostEqual(cuts[1], 2.7, delta=0.034)
         info = probe(target)
         video, audio = info['streams']
-        self.assertEqual((video['width'], video['height']), (1280, 720))
+        self.assertEqual((video['width'], video['height'], video['r_frame_rate']), (1280, 720, '30000/1001'))
         self.assertEqual((audio['codec_name'], audio['channels']), ('aac', 2))
-        self.assertAlmostEqual(cut, 2.0, delta=0.03)
-        self.assertAlmostEqual(float(info['format']['duration']), 4.5, delta=0.03)
-        ffmpeg('-ss', '1.4', '-i', str(target), '-frames:v', '1', str(self.root / 'map-frame.png'))
-        ffmpeg('-ss', '3.6', '-i', str(target), '-frames:v', '1', str(self.root / 'field-frame.png'))
-        with Image.open(self.root / 'map-frame.png') as frame:
-            mark_pixel = frame.getpixel((185, 337))
-        with Image.open(self.root / 'field-frame.png') as frame:
-            title_pixel = frame.getpixel((413, 303))
-        self.assertGreater(mark_pixel[1], mark_pixel[0] + 60)
-        self.assertGreater(min(title_pixel), 150)
+        self.assertAlmostEqual(float(info['format']['duration']), 4.7, delta=0.05)
+
+        def pixel(seconds, point):
+            frame = self.root / f'frame-{seconds}.png'
+            ffmpeg('-ss', str(seconds), '-i', str(target), '-frames:v', '1', str(frame))
+            with Image.open(frame) as image:
+                return image.convert('RGB').getpixel(point)
+
+        mark = pixel(0.9, (380, 360))      # the first shot, the studio mark at full strength, off its glint
+        beside = pixel(0.9, (100, 360))    # the first shot beside the mark
+        second = pixel(2.1, (640, 360))    # the second shot, no overlay
+        titled = pixel(4.0, (640, 64 + 40))  # the last shot under the title
+        sky = pixel(4.0, (640, 600))       # the last shot below the title
+        last = pixel(4.66, (640, 600))     # the fade to black at the end
+        self.assertGreater(mark[1], mark[0] + 60)
+        self.assertGreater(beside[0], beside[1] + 80)
+        self.assertGreater(second[1], second[0] + 80)
+        self.assertGreater(min(titled), 150)
+        self.assertGreater(sky[2], sky[0] + 80)
+        self.assertLess(max(last), 40)
 
 
 if __name__ == '__main__':

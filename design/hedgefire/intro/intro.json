@@ -1,9 +1,15 @@
 {
-  "map_plate": "map-to-field/field-map.png",
-  "field_plate": "map-to-field/normandy-lane.png",
-  "hedge": "map-to-field/hawthorn-foreground.png",
+  "shots": [
+    {"clip": "hedgerows/embers-shot.mp4", "start": 0.8, "seconds": 2.8, "gain_db": 0},
+    {"clip": "hedgerows/aerial-shot.mp4", "start": 0.25, "seconds": 2.2, "gain_db": -3},
+    {"clip": "hedgerows/squad-shot.mp4", "start": 0.5, "seconds": 2.2, "gain_db": -3},
+    {"clip": "hedgerows/sherman-shot.mp4", "start": 0.05, "seconds": 2.5, "gain_db": -1},
+    {"clip": "hedgerows/panzer-shot.mp4", "start": 0.15, "seconds": 2.0, "gain_db": -2},
+    {"clip": "hedgerows/advance-shot.mp4", "start": 0.95, "seconds": 3.3, "gain_db": 2}
+  ],
+  "score": "hedgerows/score.m4a",
+  "score_gain_db": -10,
+  "score_at": 0.4,
   "studio": "../alyngame/alyngame-mark.png",
-  "title": "../wordmark/title-lockup.png",
-  "map_seconds": 5.7,
-  "field_seconds": 7.4
+  "title": "../wordmark/title-lockup.png"
 }

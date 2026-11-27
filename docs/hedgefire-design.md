@@ -189,9 +189,11 @@ covers both.
 
 ## 8. Intro
 
-- Content: 13.1 s. AlynGame appears beside a 1944 Normandy field map as a pencil traces a road.
-  A match cut reveals the same road between hedgerows at daybreak, with Company of Heroes above
-  Hedgefire. The stereo sound follows the cut from paper and pencil to open air.
+- Content (owner's choice of scenario, 2026-11-27): 15 s of the hedgerow fighting in Normandy in
+  six shots, from the AlynGame mark rising out of embers to the squad advancing past a burning hedge
+  under Company of Heroes above Hedgefire. The shots are Codex keyframes animated with sound on the
+  house video server, under an orchestral score; the brands are composited from their PNGs. Shot
+  list and how it was made: `docs/intro.md`.
 - Precedent: neither Blitzkrieg nor Improved ships a movie folder (Blitzkrieg skips the stock
   intros with `-nomovies`). The stock modules list `WW2\Movies` before `Engine\Movies`, which
   suggests the first listed folder wins for a file both contain; that is what the probe below

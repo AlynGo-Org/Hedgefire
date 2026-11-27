@@ -1,9 +1,44 @@
 # Start-up intro
 
-The 13.1-second film opens on a field map of Normandy in 1944. The AlynGame mark appears beside
-the map while a red pencil line traces the road. A cut carries that bend into the countryside and
-reveals Company of Heroes above Hedgefire. Paper and pencil give way to wind and a quiet original
-score. The film has no dialogue. See `docs/hedgefire-design.md`, section 8.
+The 15-second film tells Hedgefire's story in six shots of the hedgerow fighting in Normandy,
+June 1944 (the owner chose this scenario, "through the hedgerows", on 2026-11-27):
+
+1. The AlynGame mark rises out of embers and smoke, and a glint crosses it.
+2. A flight of P-47 Thunderbolts sweeps low over the bocage at sunrise.
+3. An American squad lies pinned behind a hedgerow while machine-gun tracers shred it.
+4. A Sherman with hedge-cutter prongs smashes through the hedge, with the squad beside it.
+5. A Panzer IV fires from an orchard.
+6. The squad advances past a burning hedge as Company of Heroes above Hedgefire lands with a warm
+   flash.
+
+Each cut has its sound:
+
+- A riser and a low hit lead into the first cut.
+- The orchestral score swells on the Panzer's blast.
+- A deeper hit sounds as the title lands, and the film fades to black.
+
+There is no dialogue. See `docs/hedgefire-design.md`, section 8. It replaces the map-to-field film
+of 2026-11-22, which was never released and which the owner disliked.
+
+## How it was made
+
+- **Storyboard:** Codex drew one keyframe per shot in the art direction (bright daylight, war-film
+  realism, no markings but the Sherman's white star). The first Sherman frame was the reference for
+  the others. Frames and prompts are in `design/hedgefire/intro/hedgerows/<shot>.png` and `.json`.
+- **Motion and sound:** the house video server animated each keyframe with MiniMax H3 (5 s at
+  1344×768 and 24 fps, with sound), in `<shot>-shot.mp4` with their prompts and seeds.
+  - The Panzer shot starts from an edit of its keyframe a moment before the gun fires. The first
+    take started on the flash, and the model dropped the flash within a frame.
+  - In the shot under the title, the edit starts at 0.95 s, after a pink streak the model drew
+    above the tank.
+- **Score:** LTX-2.5 made 15 s of orchestral war-film music, of which only the sound is kept
+  (`score.m4a`). Its swell starts 0.4 s into the film so that it lands on the Panzer's blast.
+- **Edit:** `design/hedgefire/intro/intro.json` sets each shot's stretch of its clip and its sound
+  level, and the score's level and start. `scripts/film_intro.py` renders the master:
+  - hard cuts at 29.97 fps, a light vignette, and a fade from and to black;
+  - the AlynGame mark (`alyngame/alyngame-mark.png`) over the first shot, and the title lockup
+    (`wordmark/title-lockup.png`) over the last, both composited from their exact PNGs;
+  - the shots' own sound, the score and the synthesized accents, levelled to -16 LUFS.
 
 ## How the game plays it
 
@@ -33,15 +68,12 @@ score. The film has no dialogue. See `docs/hedgefire-design.md`, section 8.
 # Rebuild the shared two-line title and the game's title textures.
 .\tools\art-venv\Scripts\python.exe .\scripts\export-branding.py
 # Build the game files and an optional review MP4 with sound.
-.\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py build --preview reports/runtime/alyngame-map-to-field-preview.mp4
+.\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py build --preview reports/runtime/alyngame-hedgerows-preview.mp4
 python .\scripts\manage.py deploy
 ```
 
-The three plates and their creation records are under `design/hedgefire/intro/map-to-field/`.
-`scripts/map_intro.py` animates the traced route, camera and foreground foliage from the stills,
-composites the shared AlynGame and game title PNGs and synthesizes the stereo soundtrack.
-`intro.json` sets the shot lengths and artwork paths. `build-intro.py` encodes the game video
-and sound bank from the same master. Run the tests from `scripts` with
+`build-intro.py` encodes the game video and sound bank from the master that `scripts/film_intro.py`
+renders (above), with a keyframe forced on every cut. Run the tests from `scripts` with
 `..\tools\art-venv\Scripts\python.exe -m unittest test-build-intro`.
 
 ## What the engine's player accepts
@@ -64,7 +96,7 @@ frames under that load. Each finding below comes from an in-game probe
 
 The current `encode_avi` uses Xvid to write MPEG-4 tagged `DXGM` at 1280×720 and 29.97 fps.
 It uses two passes with a target of 4 Mbit/s (cap setting 4.5 Mbit/s, 500 kbit buffer),
-no B-frames, a keyframe interval of 15 frames and a forced keyframe at the cut. The AVI
+no B-frames, a keyframe interval of 15 frames and a forced keyframe at every cut. The AVI
 carries stereo MP3 at 160 kbit/s and 48 kHz. The stock intros run at about 4 Mbit/s too.
 
 ## Checking it
@@ -79,6 +111,9 @@ carries stereo MP3 at 160 kbit/s and 48 kHz. The stock intros run at about 4 Mbi
   carry no sound, so a change to the sound needs a person to listen in a normal start
   (`Start-Mod.cmd`). On 2026-11-14 such a start (full screen, sound on) showed its window only
   after about 100 s, against 22 to 42 s for the harness's windowed start.
-  The map-to-field sound bank was decoded separately as 13.1 s of stereo MP3.
+  The hedgerows film's mix was checked without listening: its spectrogram shows the riser into the
+  first cut, the hit on it, the machine-gun bursts, the blast, the score's swell and the title hit
+  where the edit puts them, at -14.9 LUFS with peaks at -1.6 dBFS. Whether the generated score
+  sounds good needs the owner's ears.
 - If the engine ever refuses the intro, the fallback in design section 8 applies: start with
   `-nomovies` (the launcher's `skip_movies`) and keep the intro as a file.

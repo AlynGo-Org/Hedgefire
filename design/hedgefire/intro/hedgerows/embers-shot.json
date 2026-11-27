@@ -1,0 +1,25 @@
+{
+  "first_image": "embers.png",
+  "prompts": [
+    "The first frame shows glowing orange embers and thin grey smoke rising in darkness above an unseen fire. The camera remains completely static for the whole shot. Embers drift slowly upward from the bottom edge and the lower corners, flickering amber and gold, some sharp near the lens and some soft and out of focus, and fade as they climb. Translucent smoke curls and unfolds slowly through the lower half, lit warm amber from below. The warm glow along the bottom edge breathes gently brighter and dimmer. The wide band across the centre of the frame stays dark, calm and nearly empty for the whole shot. Rich warm colour, fine detail in the sparks, gentle film grain. Sound: the close, soft crackle and pop of a wood fire and a low, steady wind; a deep low rumble of distant artillery far away. No music and no voices."
+  ],
+  "model": "minimax-h3",
+  "mode": "image",
+  "seed": 1101,
+  "quality": "high",
+  "aspect_ratio": "1672:941",
+  "fps": 24.0,
+  "segments": 1,
+  "segment_frames": [
+    124
+  ],
+  "prompt_mode": "native",
+  "negative_prompt": null,
+  "audio_requested": true,
+  "audio_gain_db": 11.6,
+  "width": 1344,
+  "height": 768,
+  "frames": 124,
+  "duration_s": 5.167,
+  "created": "2026-11-27"
+}
