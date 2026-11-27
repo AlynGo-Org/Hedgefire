@@ -18,7 +18,9 @@
 --   British (allies_commonwealth): the Lieutenant (102 / 198) and the Captain (60 / 108) reach
 --     ranks 4 and 5, and rank 5 gives the player 100 manpower and 50 munitions once.
 -- Screenshots: the rank-up message (two frames) and the unit panel at ranks 3, 4 and 5 for each
--- army's line squad, for a person to compare with the stock ranks.
+-- army's line squad, with the marks above its head, for a person to compare with the stock ranks;
+-- the marks above a Sherman (ranks 4 and 5) and a rank-5 Panzer IV; the Panzer Elite path marks
+-- above the Panzer Grenadiers at levels 3 to 5 and above a 222 with all five levels.
 -- Run (each needs about 5 to 10 minutes):
 --   python scripts/run-runtime-test.py veterancy_five_ranks --race allies --enemy-race axis --timeout 1200
 --   python scripts/run-runtime-test.py veterancy_five_ranks --race axis --enemy-race axis --timeout 1200
@@ -234,9 +236,9 @@ local SC = {}
 function SC.allies()
 	local sherman = spawn("sbps/races/allies/vehicles/m4_sherman_squad.lua", 15, 40)
 	local h = {}
-	TZ_Append(steps, rankUp("Sherman", sherman, 60, 4))
+	TZ_Append(steps, rankUp("Sherman", sherman, 60, 4, "us-sherman"))
 	table.insert(steps, {name = "Sherman rank 4 health", run = function() h.sherman4 = healthMax(sherman) end})
-	TZ_Append(steps, rankUp("Sherman", sherman, 108, 5))
+	TZ_Append(steps, rankUp("Sherman", sherman, 108, 5, "us-sherman"))
 	table.insert(steps, {name = "Sherman rank 5 bonuses", run = function()
 		TZ_Check("Sherman rank 5 health x1.2", near(healthMax(sherman) / h.sherman4, 1.2, 0.002), h.sherman4 .. " -> " .. healthMax(sherman))
 		checkSight("Sherman rank 5", sherman, 52.5)
@@ -317,9 +319,10 @@ function SC.axis()
 		if level == 5 then
 			TZ_Check("Panzer IV rank 5 health x1.2", near(healthMax(panzer) / h.panzer4, 1.2, 0.002), h.panzer4 .. " -> " .. healthMax(panzer))
 			checkSight("Panzer IV rank 5", panzer, 52.5)
-			SGroup_DestroyAllSquads(panzer)
+			look(panzer, "axis-panzer-rank5-panel")
 		end
 	end}}))
+	table.insert(steps, {name = "Panzer IV removed", wait = 2, run = function() SGroup_DestroyAllSquads(panzer) end})
 	-- After the level-5 purchase every new Panzer IV is rank 5; the control Puma is still stock.
 	TZ_Append(steps, rangeSteps("Panzer IV", "sbps/races/axis/vehicles/panzer_iv_squad.lua", nil, "sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.lua", 52))
 
@@ -416,6 +419,19 @@ function SC.axis_panzer_elite()
 	local car = spawn("sbps/races/axis_panzer_elite/vehicles/222_armored_car_squad.lua", 45, 25)
 	TZ_Append(steps, rankUp("222", car, 134, 5))
 	table.insert(steps, {name = "222 rank 5 sight", run = function() checkSight("222 rank 5 (stock 35, x1.5)", car, 52.5) end})
+	-- The path marks above a vehicle: five "choose a path" indicators at rank 5, then one mark per
+	-- level bought (offensive 1 to 3 and 5, defensive 4: both kinds of mark in the new places).
+	local function vehiclePath(kind, level)
+		if level <= 3 then return BP_GetUpgradeBlueprint("upgrade/axis_pe/vet_vehicle_" .. kind .. "_" .. level .. ".lua") end
+		return BP_GetUpgradeBlueprint("upgrade/axis_pe/hedgefire_vet_vehicle_" .. kind .. "_" .. level .. ".lua")
+	end
+	local carPaths = {"offensive", "offensive", "offensive", "defensive", "offensive"}
+	table.insert(steps, {name = "222 indicators", wait = 1, run = function() look(car, "pe-222-rank5-indicators") end})
+	for level = 1, 5 do
+		table.insert(steps, {name = "222 path " .. level, wait = 1, run = function() Cmd_Upgrade(car, vehiclePath(carPaths[level], level), 1, false) end})
+		table.insert(steps, {name = "222 path " .. level .. " bought", timeout = 10, poll = function() return Squad_HasUpgrade(squadOf(car), vehiclePath(carPaths[level], level)) end, required = true})
+	end
+	table.insert(steps, {name = "222 five marks", wait = 1, run = function() look(car, "pe-222-five-paths") end})
 end
 
 -- British ------------------------------------------------------------------------------------------

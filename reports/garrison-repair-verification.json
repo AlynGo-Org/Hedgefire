@@ -564,19 +564,19 @@
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry.rgd",
-      "sha256": "e3bb66eaca274e3f89b119de05aca6ca91a3e58664ad5c10b5b519376a304e7f"
+      "sha256": "46113fcb6af54f22b2abe79c63001374d6b56920e0b42ec86dc89ebb2d440677"
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
-      "sha256": "31aa6b9ac5ad732e17be51d9559de824d236b1bb825a27b7b6353ca872367c76"
+      "sha256": "f89c80bda863a3d7db7a88074ff98f03630904bd2b326e7667fd64bcf5b029ea"
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
-      "sha256": "79d99a74e8764d3ed3f012e63d7bd34497527ac27ce7fea710eb89fcb9e1df10"
+      "sha256": "dadebe3e62309d7e324418fed3d97056e748d548035448cd0fc158675e80622c"
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
-      "sha256": "1ab6d45034372b6a0f1cdc20393d0c61a260fbc39ba46a6f81d91e7fd71b7bd7"
+      "sha256": "8e1e72314f0199de591fd9d1fa01d8c5532f44e8be7aa7d740547bd3866cd740"
     },
     {
       "file": "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
@@ -584,27 +584,27 @@
     },
     {
       "file": "sbps/races/axis/soldiers/pioneer_squad.rgd",
-      "sha256": "ebee615526016289fa4afda1b9d574a453d091a3559261c62f3df3655683c226"
+      "sha256": "c189132c1304e054b61af2eeed28bf18c89cf8ff6f746c582a568e69cf7a2dd9"
     },
     {
       "file": "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
-      "sha256": "a639b4a65d0c4ee9f76d4fd2da8de9c615556375e802d6b2e74f44d3bbbe4c5c"
+      "sha256": "5fa171488f6e7e10526299704f51fac203aee3318b91cba1d166007587e05d32"
     },
     {
       "file": "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
-      "sha256": "380d59e696f132090849d29169d4b89098ea10bfbb867ade6a8552e504716272"
+      "sha256": "e604fe0508f856fc0185d3af092bb262e5fa714b2d9072dad4819f5bcb50784a"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
-      "sha256": "574ad16012c4b8ea699f7ff95b692d49a9b82f596be2dabca77f72a1becb094a"
+      "sha256": "981c5a1df86e2a0da1dfbadd364ef6088a6b8d021130f536fbe02bc2d173c3f8"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
-      "sha256": "f8a288452eca933d00c261596bbd5ecee6191c8e6d9e31138a44f3a8e0b903bc"
+      "sha256": "9d94370d30e84780e0eca36adfa9b6e95098555eaf5168f5acc33547ba844d81"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
-      "sha256": "f820b2f9442a2378e9c0dbe4180410ee578a8a9ef6f793d236922a2947149f3a"
+      "sha256": "cf94c42cc84fb481ca4fa75c725f58b8aaf8939ed115d641d1a1ff2743c491f8"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",

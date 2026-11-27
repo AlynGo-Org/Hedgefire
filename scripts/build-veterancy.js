@@ -14,7 +14,11 @@
 //   Center;
 // - the Panzer Elite's level 4 and 5 paths (upgrade/axis_pe/hedgefire_vet_<kind>_<path>_<4|5>),
 //   cloned from level 3 with each bonus 1.5 times as large, needing rank 4 or 5, the level before
-//   on either path and not the other path of the same level;
+//   on either path and not the other path of the same level, each showing its path mark above the
+//   squad in its own place;
+// - the decorator screens and animations with those fourth and fifth path marks
+//   (Data/art/ui/screens/decorators*.screen, Data/art/ui/animations/decorators.lua;
+//   scripts/lib/path-marks.js);
 // - the English strings of the `veterancy` range, and reports/veterancy-build.json.
 // Squads that another build writes (garrison repair's engineers, the Elite Mortar Section) take the
 // layer in that build; --check verifies that every squad file in the mod source carries it.
@@ -24,6 +28,7 @@ const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
 const veterancy = require('./lib/veterancy');
+const pathMarks = require('./lib/path-marks');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -183,6 +188,7 @@ for (const kind of ['infantry', 'vehicle']) {
       const data = structuredClone(lib.parse(original).gameData);
       const bag = lib.field(data, 'upgrade_bag').value;
       const scaled = [];
+      const marks = [];
       for (const action of tables(lib.field(bag, 'actions').value)) {
         const ref = refOf(action.value);
         if (ref === 'action\\upgrade_action\\apply_modifiers_action.lua') {
@@ -192,11 +198,17 @@ for (const kind of ['infantry', 'vehicle']) {
             lib.setField(modifier.value, 'value', value);
           }
         } else if (ref === DECORATOR) {
-          // The level-3 pip above the squad (art object upgrade03) stays: nothing new above heads.
-          // The decorator that switches off the "choose a path" indicator is kept.
-          const objects = tables(action.value).map(e => optional(e.value, 'art_object_name')).filter(Boolean);
-          if (objects.some(o => /^upgrade0\d$/.test(o))) action.value = lib.instance(NO_ACTION);
-          else assert(objects.every(o => /^upgrade_indicator0\d$/.test(o)), `${base}: unexpected decorator ${objects}`);
+          // Level 3 shows its path mark above the squad (art object upgrade03, the path's texture)
+          // and switches off the "choose a path" indicator (upgrade_indicator03); levels 4 and 5
+          // do both in their own places, which the decorator screens below add.
+          for (const slot of tables(action.value)) {
+            const object = optional(slot.value, 'art_object_name');
+            if (!object) continue;
+            const match = /^(upgrade|upgrade_indicator)03$/.exec(object);
+            assert(match, `${base}: unexpected decorator ${object}`);
+            lib.setField(slot.value, 'art_object_name', `${match[1]}0${level}`);
+            marks.push(`${match[1]}0${level}${optional(slot.value, 'enabled') ? ' on' : ' off'}`);
+          }
         } else assert.equal(ref, NO_ACTION, `${base}: unexpected action ${ref}`);
       }
       const requirements = tables(lib.field(bag, 'requirements').value).map(e => e.value).filter(n => refOf(n) !== 'requirements\\required_none.lua');
@@ -229,10 +241,18 @@ for (const kind of ['infantry', 'vehicle']) {
       lib.setField(ui, 'help_text', pathHelpString(kind, pathName));
       lib.setField(ui, 'icon_name', `${config.paths.icons[pathName]}_0${level}`);
       const relative = veterancy.pathUpgradeRef(kind, pathName, level).replace(/\.lua$/, '.rgd').replaceAll('\\', '/');
-      pathFiles.push({relative, kind, path: pathName, level, scaled, candidate: lib.rebuild(original, data)});
+      assert.deepEqual(marks.sort(), [`upgrade0${level} on`, `upgrade_indicator0${level} off`], `${base}: one mark on and the indicator off`);
+      pathFiles.push({relative, kind, path: pathName, level, scaled, marks, candidate: lib.rebuild(original, data)});
     }
   }
 }
+
+// --- Path marks above Panzer Elite squads -------------------------------------------------------
+// The decorator screens and animations with the fourth and fifth path marks. This build writes
+// them when the mod source has none, or holds this build's earlier output.
+const uiFiles = pathMarks.files();
+const previousUi = new Map((previous?.path_marks ?? []).map(item => [item.file, item.sha256]));
+const uiTarget = relative => path.join(pathMarks.TARGET, relative);
 
 // --- Write or verify --------------------------------------------------------------------------
 const allFiles = [...files, ...purchaseFiles, building, ...pathFiles];
@@ -249,6 +269,15 @@ if (write) {
     if (planned.has(relative) || !fs.existsSync(path.join(lib.source, relative))) continue;
     assert(isOwnEarlier(relative), `A file this build wrote earlier was modified independently: ${relative}`);
     fs.unlinkSync(path.join(lib.source, relative));
+  }
+  for (const file of uiFiles) {
+    const filename = uiTarget(file.relative);
+    if (fs.existsSync(filename)) {
+      const current = fs.readFileSync(filename);
+      assert(current.equals(file.candidate) || previousUi.get(`Data/${file.relative}`) === lib.sha(current), `Data/${file.relative} was written by something else`);
+    }
+    fs.mkdirSync(path.dirname(filename), {recursive: true});
+    fs.writeFileSync(filename, file.candidate);
   }
   localization.writeFeatureStrings('veterancy', strings, previous?.strings ? [previous.strings] : []);
 }
@@ -273,6 +302,40 @@ for (const squad of squads) {
   const ranks = data => veterancy.rankEntries(data).filter(e => !veterancy.NEW_RANKS.includes(e.name)).map(e => [e.name, lib.canonical(e.value)]);
   verify(JSON.stringify(ranks(lib.parse(fs.readFileSync(filename)).gameData)) === JSON.stringify(ranks(lib.parse(lib.readVanilla(squad.relative)).gameData)), `${squad.relative}: ranks 1 to 3 differ from stock`);
 }
+for (const file of uiFiles) {
+  const filename = uiTarget(file.relative);
+  verify(fs.existsSync(filename) && fs.readFileSync(filename).equals(file.candidate), `Source differs from the plan: Data/${file.relative}`);
+}
+// Every rank 4 and 5 texture is in the mod source (scripts/export-veterancy-icons.py writes them).
+for (const name of Object.values(config.textures).flat()) verify(fs.existsSync(path.join(pathMarks.TARGET, 'art/ui/ingame', `${name}.rgt`)), `No texture ${name}: run export-veterancy-icons.py`);
+// Every decorator that ranks 4 and 5 or the level 4 and 5 paths switch has its art object in each
+// decorator of both screens, and a decorator that switches one on flashes that art object (one that
+// switches it off may name any flash: the stock vehicle paths name vehicle_upgrade_flash1).
+const screens = uiFiles.filter(f => pathMarks.SCREENS.includes(f.relative)).map(f => pathMarks.artObjects(f.candidate));
+const flashes = pathMarks.flashes(uiFiles.find(f => f.relative === pathMarks.ANIMATIONS).candidate);
+const decorations = [];
+const collect = (where, node) => (function visit(table) {
+  for (const entry of tables(table)) {
+    if (refOf(entry.value) === DECORATOR) {
+      for (const slot of tables(entry.value)) {
+        const object = optional(slot.value, 'art_object_name');
+        if (object) decorations.push({where, object, animation: optional(slot.value, 'enabled') ? optional(slot.value, 'animation_name') : ''});
+      }
+    }
+    visit(entry.value);
+  }
+})(node);
+for (const squad of squads) {
+  const filename = path.join(lib.source, squad.relative);
+  if (!fs.existsSync(filename)) continue;
+  const data = lib.parse(fs.readFileSync(filename)).gameData;
+  for (const entry of veterancy.rankEntries(data).filter(e => veterancy.NEW_RANKS.includes(e.name))) collect(`${squad.relative} ${entry.name}`, entry.value);
+}
+for (const file of pathFiles) collect(file.relative, lib.parse(file.candidate).gameData);
+for (const {where, object, animation} of decorations) {
+  for (const screen of screens) for (const [widget, objects] of screen) verify(objects.has(object), `${where}: no ${object} in ${widget}`);
+  if (animation) verify(flashes.get(animation)?.art === object, `${where}: ${animation} does not flash ${object}`);
+}
 // Every upgrade the squads and the building reference exists.
 const exists = ref => [lib.source, lib.vanilla].some(root => fs.existsSync(path.join(root, ref.replace(/\.lua$/, '.rgd').replaceAll('\\', '/'))));
 for (const squad of squads) for (const ref of [...squad.path_upgrades_listed, ...[...squad.rank4, ...squad.rank5].filter(l => l.startsWith('upgrade_add ')).map(l => `upgrade\\axis_pe\\${l.slice(12)}.lua`)]) verify(exists(ref), `${squad.relative}: missing ${ref}`);
@@ -289,6 +352,8 @@ const summary = {
   earning: Object.fromEntries(count('earning')),
   purchases: purchaseFiles.length,
   paths: pathFiles.length,
+  path_mark_files: uiFiles.length,
+  path_mark_decorators: decorations.length,
 };
 if (write || failures.length === 0) {
   const report = {
@@ -296,7 +361,8 @@ if (write || failures.length === 0) {
     files: allFiles.map(f => ({file: f.relative, sha256: lib.sha(f.candidate)})),
     strings: strings.map((text, i) => [id(i), text]),
     purchases: purchaseFiles.map(({relative, group, level, squads: reached}) => ({file: relative, group, level, squads: reached, cost: config.purchases.groups[group].levels[level - 4]})),
-    paths: pathFiles.map(({relative, kind, path: p, level, scaled}) => ({file: relative, kind, path: p, level, modifiers: scaled})),
+    paths: pathFiles.map(({relative, kind, path: p, level, scaled, marks}) => ({file: relative, kind, path: p, level, modifiers: scaled, marks})),
+    path_marks: uiFiles.map(({relative, candidate, added}) => ({file: `Data/${relative}`, sha256: lib.sha(candidate), added})),
     squads: squads.map(({relative, kind, earning, thresholds, auto_path, path_upgrades_listed, rank4, rank5, written_by}) => ({file: relative, kind, earning, thresholds, auto_path, path_upgrades_listed, rank4, rank5, written_by})),
   };
   if (write) fs.writeFileSync(reportPath, JSON.stringify(report, null, 1) + '\n');

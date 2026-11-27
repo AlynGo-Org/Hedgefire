@@ -1,8 +1,9 @@
 """Export the five-star veterancy textures from their Codex masters (docs/veterancy.md).
 
 Masters and their prompts are in design/hedgefire/veterancy/ (`<name>.png`, `<name>.json`). The list
-of textures comes from config/veterancy.json: the rank 4 and 5 panel and rank-up textures, and the
-level 4 and 5 buttons of the Kampfkraft purchases and the Panzer Elite paths.
+of textures comes from config/veterancy.json: the rank 4 and 5 textures above the heads, on the
+panel and in the rank-up message, and the level 4 and 5 buttons of the Kampfkraft purchases and the
+Panzer Elite paths.
 
 Codex drew each master by editing the family's stock rank 3 (enlarged, centred on a square canvas),
 with ranks 1 and 2 as references. Each texture is written in the stock form of its family: the
@@ -13,7 +14,8 @@ stay stock and only the pixels change. How a master becomes a texture depends on
   3 are copies of the rank-1 mark on a fixed lattice (the infantry marks exactly; the diamonds up
   to compression noise). The export reads the arrangement Codex drew (where its marks are), snaps it
   to that lattice, and draws the stock rank-1 mark there, so the new ranks are pixel for pixel of
-  the family. Rows of marks are centred, as rank 3's row is.
+  the family. Rows of marks are centred, as rank 3's row is. The Panzer Elite dots above the heads
+  have no master: their dots stand where the same rank's Panzer Elite diamonds do.
 - stack (the officers' panel chevrons): Codex's masters show the stack growing by one chevron below
   per rank, but its pixels left the stack's ends open and lost the dark lines between chevrons (in
   rank 5 it drew finer than the texture grid). The stock stack grows that way too: the export
@@ -71,6 +73,11 @@ FAMILIES = [
      'lattice': (22, 0, 1), 'anchor': 'top-centre', 'floor': 128},
     {'pattern': r'odds/veterancy_axis_taskbar_0([45])', 'template': 'odds/veterancy_axis_taskbar_03', 'way': 'compose',
      'lattice': (10, 5, 5), 'anchor': 'top-centre', 'floor': 1},
+    # The Panzer Elite dots above the heads (hidden in game, as the stock ranks' are): no master of
+    # their own; the dots stand as the diamonds of the same rank do (a square, a die). Stock rank 3's
+    # dots sit at (3.5, 2), (11.5, 2) and (7.5, 6).
+    {'pattern': r'odds/veterancy_axis_([45])', 'template': 'odds/veterancy_axis_3', 'way': 'compose',
+     'master': 'odds/veterancy_axis_taskbar_0{rank}', 'lattice': (8, 4, 4), 'anchor': 'top-centre', 'floor': 1},
     {'pattern': r'odds/veterancy_kicker_axis_([45])', 'template': 'odds/veterancy_kicker_axis_3', 'way': 'compose',
      'lattice': (12, 6, 7), 'anchor': 'centre', 'floor': 250, 'glow': True},
     {'pattern': r'odds/veterancy_allies_taskbar_0([45])', 'template': 'odds/veterancy_allies_taskbar_03', 'way': 'stack',
@@ -106,7 +113,10 @@ def family_of(name: str) -> dict:
         if match:
             # A button's template is the same button at level 3.
             template = family.get('template') or re.sub(r'_(0?)[45]$', lambda m: f'_{m.group(1)}3', name)
-            return {**family, 'template': template, 'rank': int(match.group(1))}
+            found = {**family, 'template': template, 'rank': int(match.group(1))}
+            if 'master' in family:
+                found['master'] = family['master'].format(rank=found['rank'])
+            return found
     raise ValueError(f'No family for {name}')
 
 
@@ -183,8 +193,29 @@ def place(drawing: Image.Image, anchor: str, reference: Image.Image) -> tuple[Im
 
 
 def compose(master: Image.Image, family: dict, ranks: list[Image.Image]) -> tuple[Image.Image, dict]:
-    """The stock rank-1 mark drawn on the family lattice where Codex placed its marks."""
-    side = max(ranks[2].size)
+    """The stock rank-1 mark drawn on the family lattice where Codex placed its marks. A family
+    with a `master` of another family's texture (the Panzer Elite dots) takes its marks' lattice
+    points from that master, read on that family's lattice."""
+    source = family_of(family['master']) if 'master' in family else family
+    cells = lattice_cells(master, source, max(stock(source['template']).size))
+    pitch, half, row = family['lattice']
+    element = only_opaque(ranks[0], family['floor']).crop(solid_box(ranks[0], family['floor']))
+    if not half:
+        return row_of_marks(len(cells), element, pitch, ranks, cells)
+    positions = [(i * pitch + j * half, j * row) for i, j in sorted(cells, key=lambda c: (c[1], c[0]))]
+    left, top = min(p[0] for p in positions), min(p[1] for p in positions)
+    width = max(p[0] for p in positions) - left + element.width
+    height = max(p[1] for p in positions) - top + element.height
+    group = Image.new('RGBA', (width, height), (0, 0, 0, 0))
+    for x, y in positions:
+        group.alpha_composite(element, (x - left, y - top))
+    canvas, at = place(group, family['anchor'], ranks[2])
+    return canvas, {'lattice_points': sorted(cells), 'at': at}
+
+
+def lattice_cells(master: Image.Image, family: dict, side: int) -> set[tuple[int, int]]:
+    """The lattice points (column, row) of the marks Codex drew in `master`, a drawing of one of
+    `family`'s textures (`side` pixels across)."""
     scale = master.width / side
     marks = only_opaque(master, 250 if family.get('glow') else 128)
     boxes = component_boxes(marks, minimum=int((scale * 2) ** 2))
@@ -211,18 +242,7 @@ def compose(master: Image.Image, family: dict, ranks: list[Image.Image]) -> tupl
         for cx, _ in marks_in_row:
             cells.add((round((cx - origin[0] - j * half) / pitch), j if half else 0))
     assert len(cells) == len(centres), f'Two marks fall on one lattice point: {sorted(cells)}'
-    element = only_opaque(ranks[0], family['floor']).crop(solid_box(ranks[0], family['floor']))
-    if not half:
-        return row_of_marks(len(cells), element, pitch, ranks, cells)
-    positions = [(i * pitch + j * half, j * row) for i, j in sorted(cells, key=lambda c: (c[1], c[0]))]
-    left, top = min(p[0] for p in positions), min(p[1] for p in positions)
-    width = max(p[0] for p in positions) - left + element.width
-    height = max(p[1] for p in positions) - top + element.height
-    group = Image.new('RGBA', (width, height), (0, 0, 0, 0))
-    for x, y in positions:
-        group.alpha_composite(element, (x - left, y - top))
-    canvas, at = place(group, family['anchor'], ranks[2])
-    return canvas, {'lattice_points': sorted(cells), 'at': at}
+    return cells
 
 
 def row_of_marks(count: int, element: Image.Image, pitch: int, ranks: list[Image.Image], cells) -> tuple[Image.Image, dict]:
@@ -587,7 +607,7 @@ def marks_on_row(image: Image.Image) -> list[tuple[int, int]]:
 def build(name: str) -> dict:
     family = family_of(name)
     template_path = STOCK / (family['template'] + '.rgt')
-    master_path = MASTERS / (Path(name).name + '.png')
+    master_path = MASTERS / (Path(family.get('master', name)).name + '.png')
     master = Image.open(master_path).convert('RGBA')
     changed_box = None
     if family['way'] == 'button':

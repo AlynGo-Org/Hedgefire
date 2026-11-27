@@ -186,6 +186,8 @@ TZ_Capture("hq-2-repairing")
 ```
 
 The full frame is 2560 by 1421 on this machine; the command panel is the bottom right corner.
+`Camera_FocusOnPosition` does not put a squad at the frame's centre (a Panzer Grenadiers squad's
+badge stood about 100 pixels left of it and 150 above), so find the badge in the full frame first.
 Crop and enlarge the area that matters before judging small details (the art environment
 `tools/art-venv` has Pillow). To tell two textures apart (a lit and a plain button), compare the
 mean colour of the button's centre with that of each texture rather than judging by eye
@@ -283,6 +285,8 @@ git-ignored Python environment in the script's header).
   screenshots, not by an automatic check; tooltips (they need the mouse) and sounds (`-nosound`)
   are not covered. A short-lived effect such as a kicker shows in some frames only: take a series
   of captures half a second apart (`probe_house_kicker.scar`) before concluding that it is absent.
+  The Panzer Elite "choose a path" indicator is lit for about 0.3 s in every 2.5 s
+  (`squad_upgrade_flash<n>` in `art/ui/animations/decorators.lua`).
 - **Skirmish only**, on one map. Campaign missions and LAN are not covered; they keep their manual
   tests (`README.md`).
 - **The squads a case spawns.** `garrison_repair` uses US Engineers; `garrison_repair_armies` runs

@@ -7,6 +7,11 @@ approved by the user on 2026-11-26.
 
 **Spec:** [`../veterancy.md`](../veterancy.md) (approved proposal). The spec wins over this plan.
 
+**Corrected after the run (2026-11-27):** this plan kept rank 3's art above the heads at ranks 4 and
+5 ("Rules the build applies", Task 1); the user corrected it, and ranks 4 and 5 now show four and
+five marks there, Panzer Elite squads a fourth and fifth path mark (`../veterancy.md`, rulings 1,
+7 and 15).
+
 **Architecture:** one build script, `scripts/build-veterancy.js` (`--write` / `--check`), reads
 `config/veterancy.json` and the stock attribute data and writes every changed squad, the new
 Wehrmacht and Panzer Elite upgrades, the Kampfkraft Center, and the English strings into

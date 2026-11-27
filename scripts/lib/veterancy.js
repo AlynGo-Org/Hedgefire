@@ -11,8 +11,12 @@
 //
 // Engine facts it relies on (docs/blitzkrieg-architecture.md, Measured in game):
 // - a squad reaches ranks 4 and 5 through `veterancy_rank_04` and `_05` entries;
-// - `icon_name` is the art above the heads (kept as at rank 3: the user wants nothing new there),
-//   `taskbar_icon_name` the selection panel and `kicker_icon_name` the rank-up message;
+// - `icon_name` is the art above the heads, `taskbar_icon_name` the selection panel and
+//   `kicker_icon_name` the rank-up message; ranks 4 and 5 take their family's rank 4 and 5 texture
+//   in all three, so the marks above the heads count the rank as the stock ranks' do;
+// - a Panzer Elite squad's "choose a path" indicator is a decorator on an art object of the
+//   decorator screens (`upgrade_indicator01` to `03`, flashed by `<squad|vehicle>_upgrade_flash<n>`);
+//   ranks 4 and 5 use the fourth and fifth, which build-veterancy.js adds (scripts/lib/path-marks.js);
 // - `health_maximum` needs `apply_to_entity`: with an empty application type it does nothing;
 // - `max_squad_size` changes every loadout row, so one more soldier is a per-squad factor.
 const assert = require('node:assert/strict');
@@ -293,8 +297,8 @@ function barrageAbilities(data, extension = 'ability_ext') {
 }
 
 // An action is kept in a cloned rank when everything it does is a decorator (the Panzer Elite
-// "choose a path" indicator above the squad): the user wants nothing new above units' heads, so
-// ranks 4 and 5 show what rank 3 shows. Every other rank-3 action would apply rank 3 again.
+// "choose a path" indicator above the squad), moved to the rank's own slot by `ownSlot`. Every
+// other rank-3 action would apply rank 3 again.
 function onlyDecorators(node) {
   const kinds = [];
   (function visit(table) {
@@ -305,6 +309,27 @@ function onlyDecorators(node) {
     }
   })({entries: [{name: 'self', value: node}]});
   return kinds.includes(DECORATOR) && kinds.every(ref => ref === DECORATOR || ref === REQUIREMENT_ACTION);
+}
+
+// Rank 3's indicator decorates `upgrade_indicator03` and flashes it with `<squad|vehicle>_upgrade_flash3`;
+// a rank-4 or rank-5 copy shows it in that rank's own place instead.
+function ownSlot(action, rank, label) {
+  (function visit(table) {
+    for (const entry of tables(table)) {
+      if (refOf(entry.value) === DECORATOR) {
+        for (const slot of tables(entry.value)) {
+          const object = optional(slot.value, 'art_object_name');
+          if (!object) continue;
+          assert.equal(object, 'upgrade_indicator03', `${label}: rank 3 decorates ${object}`);
+          lib.setField(slot.value, 'art_object_name', `upgrade_indicator0${rank}`);
+          const animation = optional(slot.value, 'animation_name');
+          assert(/^(squad|vehicle)_upgrade_flash3$/.test(animation), `${label}: rank 3 flashes ${animation}`);
+          lib.setField(slot.value, 'animation_name', animation.replace(/3$/, String(rank)));
+        }
+      }
+      visit(entry.value);
+    }
+  })({entries: [{name: 'self', value: action}]});
 }
 
 function freeActionSlot(table, label) {
@@ -327,14 +352,18 @@ function buildRank(rank3, name, threshold, content, label) {
   const rank = entry.value;
   lib.setField(rank, 'experience_value', threshold);
   const level = NEW_RANKS.indexOf(name);
-  for (const field of ['taskbar_icon_name', 'kicker_icon_name']) {
+  for (const field of ['icon_name', 'taskbar_icon_name', 'kicker_icon_name']) {
     const stock = optional(rank, field);
     const family = config.textures[stock];
     assert(family, `${label}: no rank 4 and 5 textures for ${field} ${stock}`);
     lib.setField(rank, field, family[level]);
   }
   for (const list of ACTION_LISTS) {
-    for (const slot of tables(lib.field(rank, list).value)) if (refOf(slot.value) !== NO_ACTION && !onlyDecorators(slot.value)) slot.value = lib.instance(NO_ACTION);
+    for (const slot of tables(lib.field(rank, list).value)) {
+      if (refOf(slot.value) === NO_ACTION) continue;
+      if (onlyDecorators(slot.value)) ownSlot(slot.value, level + 4, label);
+      else slot.value = lib.instance(NO_ACTION);
+    }
   }
   const squadActions = lib.field(rank, 'squad_actions').value;
   for (let start = 0; start < content.modifiers.length; start += 10) {

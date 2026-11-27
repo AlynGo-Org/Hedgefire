@@ -1,7 +1,7 @@
 {
  "feature": "five-star veterancy",
  "design": "docs/veterancy.md",
- "revision": 1,
+ "revision": 2,
  "summary": {
   "squads": 250,
   "written_here": 239,
@@ -34,964 +34,966 @@
    "purchase": 110
   },
   "purchases": 8,
-  "paths": 8
+  "paths": 8,
+  "path_mark_files": 3,
+  "path_mark_decorators": 112
  },
  "files": [
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry.rgd",
-   "sha256": "c4b3b84e5903b4fe97f4eff04a4e7bf2679ef5dd405e4db0f83316571d755321"
+   "sha256": "da2c7f69e43d23cf236232ad78fda08780096e19cb24435c4355ff2fe9c0d79d"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_at_crew.rgd",
-   "sha256": "a9c4f176af102660056333b63beccacd6100d81db4465021c41284f39417a539"
+   "sha256": "32e1fcd93176c1e08a66686dc45f6e97e0d68c44ac36aebf74d04f491b0e33b2"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp.rgd",
-   "sha256": "d742bf7a37b988f0b4c9482e5049ea03a0566cfe1c89d6c268413d333ef927f6"
+   "sha256": "11f33f8e001b904d64b329c961c64db61b521d054638023331dcd4a56b6377fd"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp_noupgrade.rgd",
-   "sha256": "e92cf01f42e6212d5ecf528b2c1788cb0d91017661f6dbbdc753d4b619ce4a2b"
+   "sha256": "451ab59d8d5640ba34e35e1d4bcd08aae0e6752d704b05cfbf74cd0072146ad1"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_sp_m07.rgd",
-   "sha256": "d6f81c4355fdf1b648052e541a2d2eb4177e97abb1ee1a569267bfa95343e40a"
+   "sha256": "7e5c8740c27679d24566fb15b87e7a04fa76d8a1027c46c35c9b719f4f7d11dd"
   },
   {
    "file": "sbps/races/allies/soldiers/battle_sim_airborne_infantry_recoilless.rgd",
-   "sha256": "7bcc591fd1d1164e0428146ebb9b4938dd9b3923a5dde4a3298a71567da18232"
+   "sha256": "8159d4c75601ed236bb8848e5ae178d5a4255895efbda8c861aaed1ece1f82ae"
   },
   {
    "file": "sbps/races/allies/soldiers/battle_sim_ranger_team_bazooka.rgd",
-   "sha256": "9af2a8d07d6f3f7c02113227b6a27f083d32f1ef4a8f5c90bcbf7d0eec31a08d"
+   "sha256": "9c366589f10a34e80e530927083a228b27f0b0b0f3d653b857ff18a5c73a8b42"
   },
   {
    "file": "sbps/races/allies/soldiers/battle_sim_rifleman_squad_bar.rgd",
-   "sha256": "43a5e4bf175aa1346667c81a0881092a51d776a53da776fd215897f8fc651974"
+   "sha256": "8c0ee8893790e0953ab5edaf43a5a10f9efdeafb35a09aa5baf832c86e1b833f"
   },
   {
    "file": "sbps/races/allies/soldiers/command_platoon.rgd",
-   "sha256": "000dc0043811c416215c718ee02244c68bdc05dd655b77e3eb3a31b57a60541d"
+   "sha256": "519da7c7f310df41af669b332bfb99c7ca07b16e06b45861fdfc313187b140da"
   },
   {
    "file": "sbps/races/allies/soldiers/command_platoon_sp_mckay.rgd",
-   "sha256": "be793d68e7805b5d090649cd5e301f4dc9b1a4521de09ec5b37a21def4cb8f47"
+   "sha256": "ae5abad3c32ae5372e1be33fabb8d5fdac799bcdc1cfad0434cc6595c1a9f425"
   },
   {
    "file": "sbps/races/allies/soldiers/flamethrower_test.rgd",
-   "sha256": "60e8d1f79dadc78d2d966c222c9fef349e773c4130349f6f49b6a2864e5efaf2"
+   "sha256": "8a084c7413a0aca2c9468d031744ec17fb99faf89dd344eb7aec445f3508166c"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
-   "sha256": "475eef4f230267fddb0a45b9da53749275f0f91470e3aad76e8ce88247386af7"
+   "sha256": "0e1120875e75e78e44e4ae42ef2e1150383c24a0944b83f59492d70b1f61fde7"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_airborne_sp.rgd",
-   "sha256": "810aa57b7e3af0f29409cf67bc5e45258d4d249a86b937d92ef3e17eaaec98c9"
+   "sha256": "459534c4bca966e058f61e86378366825e928cbb48188a3ad3281bfa76547818"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_reinforcement.rgd",
-   "sha256": "afd3ad28ae733c639a38df92603fc3521d2e925cbd526350e3e907c1a7f71a9e"
+   "sha256": "5c90bd18d89baa1cc13c2f558a4595cfede5a905de435f19084009350c86eaff"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_sp_m07.rgd",
-   "sha256": "5503dd7a5123a3137be0de98a7fac57d905cb8a09625752904e314000af82a96"
+   "sha256": "3cfe22ef7719f6edae6d78ae4222ea88985ea0ce3d74469e9fca0cdfa2fd77b8"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_sp_reinforcement.rgd",
-   "sha256": "b55632287120095cc785f0e1a1f6aa06bf622c1f2259cff23fb37908f046c22e"
+   "sha256": "987991c214255e913d1182202fc74a13c9c67927bcab84716d52a72f2ad714fc"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad.rgd",
-   "sha256": "55447eb4bcf0d03c72efeee75ca0a6fbddde19f99bd179ea642fa14fd1553ddc"
+   "sha256": "55fbaeb6fc36ebf6533d5aac28ace96408a34c379fa1c89c4756d66f5790c402"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_88.rgd",
-   "sha256": "ff2c929938cc9348b29d70bdbd0e917d8af1947928a1a38d42077cb37c9980d4"
+   "sha256": "08032ade04f1f0b4f0a797918e651fb76230d31edd19b86923f98970479ae785"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery.rgd",
-   "sha256": "aee54ee710dcb6329d3c7c5c0387db00580f4cc9b80bb970e6115ae64b60dd70"
+   "sha256": "3c799e05c43378ceebacc5054f3a25fbf89362b664b166c78169fd6b1496213a"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_25_pounder.rgd",
-   "sha256": "fb059ed891ca2023216f93ed94bf171661192e9cf604bb9948d70d6d4e49e187"
+   "sha256": "88aa4bb72c18c5f54bcd3b0b99e4bb76df4886d4bce6eb520e48876d140e1ac3"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
-   "sha256": "48f7e3c211feac7e8738ff1b8cbf713fc34f5eab7bed86513e2d518ec9dcf6b4"
+   "sha256": "3fe35ee875cbe5762ff0f6c4a4a6a2511fe8be837e1556c9069e658454efada2"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
-   "sha256": "b37602e35930d1fe67e7ee5cdfcab38caa2dcedf3993b2a85a6c13771fea3d26"
+   "sha256": "494e4c1afacc6474ead82fcb2e783d413085cecbb0c192abc143f0c745165279"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
-   "sha256": "f4f58032251a89b68cc0b700abb64ce27f6f94d2fc70c5e6beb1ec38f77424da"
+   "sha256": "a8a8e182d3f80e410cb4753ced1fdf82233d7b07ca125e602f60706c07d6e16a"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_bofors.rgd",
-   "sha256": "08d44ff7d39376d36fb40e2323bb1af0c1379de19754a34e38aeadb72f28d21a"
+   "sha256": "ccb62a14ba8934799981c921a4132a8da39fceb2584401e0b4ded6d1516793b6"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mg.rgd",
-   "sha256": "07a68fd0a4a48c414fbdfa6ae54c58878c030b9100679b637cb4f7a8c1358e73"
+   "sha256": "e8f5e24115bfca288f5f024bfa8103ba31bff0208900e8a1ec55d7e5e01208b8"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar.rgd",
-   "sha256": "aadc96744e94f01cf6d0a974c6a2c809b8056dfb8a7391850628f05b22d95af0"
+   "sha256": "02953003c7460dae7bfd9cd529bb0028fec2126682bed94094ff08a37233500e"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
-   "sha256": "cf7afb955f36850dc6fb8960c509603d00539aa5c6a52d976e113f1833187942"
+   "sha256": "b738f0deae79021f4db1e796c560942d6e1aa263d1bf34e358cd3326616369d2"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_quad_20mm_allies.rgd",
-   "sha256": "928a07f73fca3b7b306318c4d48d75165abb265bc07105ad259d1c5cdcde6280"
+   "sha256": "f0b88801e2147236f49cde05b9cb660b66d9858cd363fa3c190895be8b1b9622"
   },
   {
    "file": "sbps/races/allies/soldiers/la_fiere_heavy_machine_gun_section_airborne.rgd",
-   "sha256": "ac7363d4cfd7600b7d6fd93800a5f3dfe4b4a4a6f6ab292b9443cb6071494ac5"
+   "sha256": "9fb58bdfbac8829c5fc0fe5ff8eb79f1f906e372cd8c32866ccc40b4b2b4631c"
   },
   {
    "file": "sbps/races/allies/soldiers/medic_squad.rgd",
-   "sha256": "64d9b83669ca3aacddf810c0dc10c393cafbc96b92238f93f9116848ff11f4e6"
+   "sha256": "2544f5a9c610b3c707c9cca8a8afc58ea22d2b7cf33ba6655c8803dc738e55e0"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section.rgd",
-   "sha256": "3c7fa23a2b14a5375d8528580ae223385d8550352a0e44bc6d9d9dfcf2d8f3d3"
+   "sha256": "0095c5d7fba8b3ab37085cc8f917fdd4aee8686b6cdcda63eb6a88e61b614ddb"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_airborne.rgd",
-   "sha256": "1a8aaf2c2c52f99997bedfe52c3c4b5990fdc6581722c604c4f9f04482b23dbb"
+   "sha256": "6c6541175002cab9a70caf5fc1bd5f7d44bf62524d5aefa89ac0cf2a847a3f22"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_airborne_sp.rgd",
-   "sha256": "2df87a71259ae7050e1f66c38caf1e4b2d8fdebaf83910db479b86f63380214e"
+   "sha256": "c20c9ceaa0556e817a583ef395cf661f963078015ac20f3282bfae5f82734c08"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_reinforcement.rgd",
-   "sha256": "8d50ec9b633ccde40c85aeffe64eed073860aa980a4aaa5c71e76c86e1820984"
+   "sha256": "b5e11453138ed658fa09722cffa5fb7804bf09805bf3e170594cd52756d0017f"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_sp_m07.rgd",
-   "sha256": "c193a7e4c98f5b59551ae5fefd64d18b8f9334fe71990d1823f0f538d06c71f1"
+   "sha256": "53b4e02677a04d20e9e31144be723f1900de2b8ee510d13a7b8872c4758ad6b5"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_sp_reinforcement.rgd",
-   "sha256": "2065718ebe65b0f8340141f4ad661d065e003f2e98aa209cba4dd4c80ecb27a1"
+   "sha256": "909681eb5373e6d98b1bd930a0cd1421b1d9636bda2f83732c04065e927d4462"
   },
   {
    "file": "sbps/races/allies/soldiers/ranger_team.rgd",
-   "sha256": "09636b8e44f79ca291294c7021d3ed426bc801a2de9313698c17f8abe10d0c4c"
+   "sha256": "1a5273a9ad559c11101bae17cd3e181773d7ef4df30bbc715034cbee3f6c3dd8"
   },
   {
    "file": "sbps/races/allies/soldiers/ranger_team_sp_bazooka.rgd",
-   "sha256": "f68c1d1bbefed0c13150e3c954fb1f37cc5b531206a9f24c1f5acc3214c4e4b1"
+   "sha256": "0a98b1ecb00ee1e7a186fae43087b76d8c42a5a8a1609560a8b8d374bfa44f9b"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad.rgd",
-   "sha256": "1e109e03f270a00559a49ef97c434f7ef9c2566f7c481e7d95b35d86248018c9"
+   "sha256": "0f57f72eceae1ed5643e7b40e83f7926f69d6ac7e53dddc5789d66faea3af00f"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_deadforever_sp.rgd",
-   "sha256": "ed95c94bf0a0d1d96f1c3ab287eca7baaf4d9975fcd7d68269e9a63cb77ede1d"
+   "sha256": "97613c4fddc0314aaf8672365cf81cdb2fbccb2580cc0965cc8c4e5cd3162067"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_reinforcement.rgd",
-   "sha256": "1e109e03f270a00559a49ef97c434f7ef9c2566f7c481e7d95b35d86248018c9"
+   "sha256": "0f57f72eceae1ed5643e7b40e83f7926f69d6ac7e53dddc5789d66faea3af00f"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_sp_m01.rgd",
-   "sha256": "bc507e2a013a6b782fbc4930815124c6841cc9d76b28bc409b47f8785a9c297a"
+   "sha256": "be2072dccd5a28bfece945f6b85b9051b33954a39b9c9bda773be9e4dd594168"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_sp_medic.rgd",
-   "sha256": "90b5a3c8b6029eabf7eb48c80b61ca6c24a90bc55de60da6cacfa16554e401cf"
+   "sha256": "e8564d54725cf0e3071a42c6e54f59a9bc91e5652e1cc974a0c5cb2484662a4a"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_sp_tutorial.rgd",
-   "sha256": "c6ce1ee05d0cbf67367e93c9f08100cf40c8dda5fc64fb20f4c96b9ca0390944"
+   "sha256": "1447427641858236cdf9f6411a1fc3b915eb889de17fffea2d4c9e5dd9f52b1f"
   },
   {
    "file": "sbps/races/allies/soldiers/sniper_squad.rgd",
-   "sha256": "49bafd1159634d1a2bff3d83e5c3ac5fafc8a5d2f9d373c580da03eade72fe53"
+   "sha256": "4e95bfd9749a57f156b0ca871d2a4c0852fdd15220a7524ad7200a02e3a7a395"
   },
   {
    "file": "sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
-   "sha256": "7f484a1c2d7153c7fd20062b83723f9a0fbe27481eb0414b0aac7d3359e021cb"
+   "sha256": "33733e847262c88594f9b0fce4ff27e117c6654d1471e5b1cb088fca041e9316"
   },
   {
    "file": "sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.rgd",
-   "sha256": "ba808542f42d94654d0ace4cc4e1ade221f566a1f18a6f2955984901ad581230"
+   "sha256": "6e18f50150c8b4aa9d4563fc89aee36ada3542b04ebb4093fe64560259431ed3"
   },
   {
    "file": "sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
-   "sha256": "93091573260d16c593569ec2a45b43966aa7398c88626f228fbce3f023b26d13"
+   "sha256": "bbf3e0f5c795ac46df7c38535581a89d4ee16fa1f38d7d8fa5caf72c400b7f4a"
   },
   {
    "file": "sbps/races/allies/vehicles/battle_sim_m3_halftrack_squad_quad.rgd",
-   "sha256": "d9c8666eaff0c2772ccdccb64e2ba42c022171ffa6f784e9a00d83d74914a3b7"
+   "sha256": "155019a7c1a83ef4518de646741e3b19e2cb15ec6b455131824da2d612f84125"
   },
   {
    "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
-   "sha256": "d81c6535ed68eb4cf1e4661faf672e77e3df2cebccdbb3c54901ff644672b2c2"
+   "sha256": "69164be2cfdb47a34afc351f84927870fcb94c506cf16204bc8480bc431045a1"
   },
   {
    "file": "sbps/races/allies/vehicles/eselschreck_squad.rgd",
-   "sha256": "ea80f479ca5dec31f0d080df3bccbf8e83174e90aed62a602768a55e8be754d9"
+   "sha256": "31b7b2a2fcbac135188515f6dde4cd524bccc32f282275b048774bde9f1b5d61"
   },
   {
    "file": "sbps/races/allies/vehicles/jeep_squad.rgd",
-   "sha256": "7e96e5f912e8e9243fe5b40130008160a38bebd5ce215723de2af95f728de265"
+   "sha256": "611592ab2a3f3ee5304a53f2a8ffd17ccc4a58683e4fdd517ccc2834a47eaa8e"
   },
   {
    "file": "sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.rgd",
-   "sha256": "bcf30bd0447b807f93773bfae62a8fd6788b72819379ef939e7fba87facabcb1"
+   "sha256": "02c6763b3b9eca09a205767e00bf507476a105a65554dc814cdd7bb20bcb24bc"
   },
   {
    "file": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
-   "sha256": "21fc037595bb6fdb4a20b9fb2c0d9b15c6df51bb183becffb612fc40b49a84bf"
+   "sha256": "48b998ad68ad3dcfd0be5c379af4ef33ea53a7e781b9c78462ae2a919d53f4a7"
   },
   {
    "file": "sbps/races/allies/vehicles/m10_tank_destroyer_reinforcement.rgd",
-   "sha256": "7d7f75f904794df254fefd729597af4dd177485d4572b6c81dedc6e26dc4336e"
+   "sha256": "cb7cd25b8ab9ffcf204d615b63b6ee5908e8c5d513f14d6fd27dfd9981f82461"
   },
   {
    "file": "sbps/races/allies/vehicles/m18_hellcat.rgd",
-   "sha256": "73446fd8126da445ad5944a93d6a853ce6c75d09604ca820ff30c85b7c415b73"
+   "sha256": "7c2b14ee3714dbf08b1c57c233a31a11f52bce2d5667abb7534bb1d4ccf27526"
   },
   {
    "file": "sbps/races/allies/vehicles/m18_hellcat_reinforcement.rgd",
-   "sha256": "6af1cea64182079610f52ef60a939ae998f89c33cb9e908af28db47ca8c03d57"
+   "sha256": "eee8016e3cde917a4ff6b7c027f97922a3139542e572435b15c266958f0c63c6"
   },
   {
    "file": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
-   "sha256": "558d936f5d43abd7533b2d3a9ac7d67b8794aa297b0325e16986caa28079698a"
+   "sha256": "e680406547879b88be49c82ed1eede7bac4de1fa8c27915cb2f57f680d679455"
   },
   {
    "file": "sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.rgd",
-   "sha256": "6a75882615e67c169488546a31108b8c1198e78999033fcbca299eef5b7fd162"
+   "sha256": "5018325d0a24dcca8f71731a078054b361b49fbf9a18bf1dec69ce4a0d7b0b28"
   },
   {
    "file": "sbps/races/allies/vehicles/m1_57mm_at_squad_reinforcement.rgd",
-   "sha256": "0f2ff8c1c6aa0b3d477564afe22b09a8d3fe986a8848e03ac225f6b55b624418"
+   "sha256": "2702f053765f6639c808b9609531d1519f3d0a87d094e58ab298bf27d2c71f8d"
   },
   {
    "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank.rgd",
-   "sha256": "ad4a268dc11ee698364e62bea47f2df88a117e9d8cd9c5aceffbb27518f58553"
+   "sha256": "cf2b192b7ea1fff1a1a795ee102d8a33935d94fd4d1ffb97690bd62846ec1afc"
   },
   {
    "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_capture.rgd",
-   "sha256": "6b611375fa91f9930bb4b2a692711accec00027633f5193c1029e34bcec8bbc7"
+   "sha256": "008a371e59a0134adc95412563d22cee356bda00e553af54e8fdf61806621fc3"
   },
   {
    "file": "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.rgd",
-   "sha256": "d92994fed63df0269dbfe246f773042e367aa5cfb21a83db780ab88ba1929ebd"
+   "sha256": "a49b353332a579de0d8b2a56e53e08fd87647d1bf847330c532c3ed70adde22d"
   },
   {
    "file": "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad_airborne_sp.rgd",
-   "sha256": "9dd92b8936eefc07b26ae2ed222184f6b51a2827f6cc35836f10fc608a811290"
+   "sha256": "d421d25537bb09c424308109a7d4ae43fedbbc7cce2fe07054bd02c0af9f5ec2"
   },
   {
    "file": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
-   "sha256": "bcb744c403db86fdc569bc7336f1df88591360dc25028a01265297f9a5136095"
+   "sha256": "77bc3c182a267a784f5c264f018057a088badcd562eecb9e29bfa23e19b34326"
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
-   "sha256": "04a3e3dde4f024cbf2097ca93233a43a28ddf1799b528214f91a8aead98bd086"
+   "sha256": "48da6569880a5b0a0c9dd54b54978d3373787058e6ccd9ad9d85b0b840a6ef3e"
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad_calliope.rgd",
-   "sha256": "18cba1c63eb3d02eeed533109a72059433a9d038783465610565e444a3553647"
+   "sha256": "9e998612c1f0d578935471584787c09bafe4a0e676548670d62babe3baf12863"
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad_crocodile.rgd",
-   "sha256": "71e31babaaf1db23c0f534ccad279ec51acd6c98fafc5be3a549dbc7a29c9591"
+   "sha256": "16c0df58e367451301278b0cdcf08c9a32778538fa145e301eb44381fc20d2e1"
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad_sp_m01.rgd",
-   "sha256": "ce490f690cce31479c557bef6298a3f630709cc4941fff2930c9ef3396cd4737"
+   "sha256": "29c7aaaad4e45627dec8b62168c8f3c0d86410024370f65f511c51ac309acb91"
   },
   {
    "file": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
-   "sha256": "d7cb2025f5cd5cd92749870f6ab18dae91ce4ef6bc369ee2729bc274fd0211fe"
+   "sha256": "af3bcca826278b37806fc1f2536dbed8b8d15ea110b2f01a3abcfa044c2d9e48"
   },
   {
    "file": "sbps/races/allies/vehicles/m8_greyhound_squad_reinforcement.rgd",
-   "sha256": "2cfea881502273f4c2e3e77e06df4d18f1f3ce68977448e1e367645c13ed4e28"
+   "sha256": "48a71f1bedb3077ce2eee44ef68cde3597558f031340972875112121431b0e90"
   },
   {
    "file": "sbps/races/allies/vehicles/sp_boat_m_01.rgd",
-   "sha256": "4da3d48030b48772aaaff0001da49540b890e6dffcc6f42cb53ac2874a44c8b2"
+   "sha256": "9e9df1bc131b14745995a5463dfba47575f80259768da8e11f3a487bcd280539"
   },
   {
    "file": "sbps/races/allies/vehicles/sp_deuce_and_half_m05.rgd",
-   "sha256": "607ce6a1688fdf1cdfeb37dea26d0f8af5cd1a5ed4638609216c02a99b143e46"
+   "sha256": "ada01f88909589258a7d79dfbe5d5adae9765f3d6ecc8870990cdd4d9c2a6ebd"
   },
   {
    "file": "sbps/races/allies/vehicles/t17_armoured_car_squad.rgd",
-   "sha256": "62421ccb907c1a7b4c22728f0ef0422946cce06d295284a8474e8ed31c04523d"
+   "sha256": "b5a52f27d019aa9e36cd6029702a9ebf67b2003519c7e47e8481eb2e552251d7"
   },
   {
    "file": "sbps/races/allies/vehicles/t17_squad_reinforcement.rgd",
-   "sha256": "b98626e4ffbe44f6be9e646589b74cab0c20389cbbd1b4a71238d35c0ed64c8c"
+   "sha256": "ba4885f74c045ba7879225f46c1a0e2b71aa2c05108eafb1fc6adfd97b33452a"
   },
   {
    "file": "sbps/races/allies/vehicles/villers_bocage_deuce_and_a_half_cckw_squad.rgd",
-   "sha256": "34a0b2a9f37f4d0aea1e53172f79a9dcc0eb688fc8f067c7aeb2b7989d54353d"
+   "sha256": "36dff506b9f1a7794f3da878ca88bccbeae5dbcfaa6a5925a0fbfc0474403a0e"
   },
   {
    "file": "sbps/races/allies/vehicles/villers_bocage_m3_halftrack_squad.rgd",
-   "sha256": "78cce79826a55d3a2b084993c2a54505c7fbd8a96d3b16d3e761da9e1cad8e4b"
+   "sha256": "79d6477783d40100b49a3d8f624158e0ae97c6afc000376fd2101aa502449161"
   },
   {
    "file": "sbps/races/allies_commonwealth/soldiers/captain.rgd",
-   "sha256": "073be77a9ea5d24996ef0c7f57c24f9f99943bb9abb429e1c0ab7e603a5ba9d1"
+   "sha256": "74b5962097297868188c229ce8e8d532f98432f340dfdc72ca862b1b830f82c0"
   },
   {
    "file": "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
-   "sha256": "b55fefb3f602e36935d909cd2b3745451fee6173ab6a3e63fdcd405dc908cacc"
+   "sha256": "690096094230fdef38da431252db89c9e42a7ae89b479b53bfffabf270ced450"
   },
   {
    "file": "sbps/races/axis/soldiers/battle_sim_grenadier_mg42.rgd",
-   "sha256": "125b0f30b6f6b9f608c3fbd7540d4869598c8b08485788dae1b2f714412839a2"
+   "sha256": "985df75c8ff8b241520f65bb114d25e465af55c6a44ce432cd4064b46a945537"
   },
   {
    "file": "sbps/races/axis/soldiers/battle_sim_grenadier_panzerschreck.rgd",
-   "sha256": "324dee41e0d808812ed168692590abe015694ebd48610cf9bd1ba544733eb885"
+   "sha256": "6294cb80ff94e84732ee56aa3bdbf29f9b1c56ae5f5c4a5655ea8d338b2557fb"
   },
   {
    "file": "sbps/races/axis/soldiers/flame_test_squad.rgd",
-   "sha256": "debd8d494fe9078fc39882b75848ad9d5a8c9b91443aa03d1f1ba3cc1d422df1"
+   "sha256": "7f76e9abc39a38d36075015aeca836a1d1c74288189e52d303781a93294b1328"
   },
   {
    "file": "sbps/races/axis/soldiers/grenadier_squad.rgd",
-   "sha256": "b4dbcb0116ab30682778492d50b203dee710ee3d874ffec970571f22bcaed5f3"
+   "sha256": "3539607ee6bd961ccf8265a226ea51f9dda8ccc76b2f9421090914a66a131506"
   },
   {
    "file": "sbps/races/axis/soldiers/grenadier_squad_2_mg42_sp.rgd",
-   "sha256": "2c70ff0dea034c7e9f4b00eae210033a2bfa8f009076091bc4ccee50f6c0bd59"
+   "sha256": "877f28baa01e45457f6d2841e4db8bd478ea6cbf35f3998163379637b75cffe1"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd",
-   "sha256": "3a2903f0d9602d337330d613691787adc9ad24463b97a2b2b0d707462aeb0c79"
+   "sha256": "065c1ba90e0acf1caacc3efbc23d8bb2a32e084ac69272a3287b85853cf9d418"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01.rgd",
-   "sha256": "fcc235bf84a8107095502bc460f750d001ba6f2dd39b3eb6d5a6255b695aa420"
+   "sha256": "e906adfa6e7b781acf6e6f8b9aa9c17a16a3fa1a6893652538d6fb9a8725d0a7"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_autotarget.rgd",
-   "sha256": "bad8633da045d990cf812b96a545462009ba08cb09214fcf8bbbce5d51db872a"
+   "sha256": "72c2a4d2390a317bb3396d9bbb3baf4eaf68d89466f3857d9c9cfa07b0972f07"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_shingle.rgd",
-   "sha256": "39b5e7657acf9c3cdef18945fa93cbd36147f3e766b2c5d6c41dbf4ae0282a58"
+   "sha256": "4bd29e176a2350ce71ee60dfb4803459558a5ae7f2c48203e598277996e4c84e"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_trenchmg.rgd",
-   "sha256": "a3911a411976e8aaede6e7221183235717077cdbfd93ab1c793cf6eb0927a956"
+   "sha256": "ef03661a8e0fd7dededba6d6eeaac6df9703b7ba5f163c392a619baac4e28230"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m03.rgd",
-   "sha256": "ca4da80fa5b31f96b3f68c199d51fa660d7601c172ad5e65b2015a7780681867"
+   "sha256": "ed775320b72252725b641347c1807748889d307dc4f5e29239e6a3e39825ac04"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad.rgd",
-   "sha256": "8739da7f74b102c31ff55a29f11296386716e153f6639132131698fc43eb17e3"
+   "sha256": "7f73aa8c6472547d82763148b5142c1f25ea6a09f7ff6b986e3c6d8ee3dd339c"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_25_pounder_axis.rgd",
-   "sha256": "aa330318acaa98aa65ece48c15e76d593d95627adc79f4413c16be77f7009bac"
+   "sha256": "b3137926dfe5ff85aef693054a6fac6b211b75653da2d5474e35f06cf9a75fd6"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_88_axis.rgd",
-   "sha256": "158f68ffd6f08e053bcdbe0c01010d1b2ad29f71f3ea11dc6ac7bc95d5b17047"
+   "sha256": "c490cb8ceac03c46f9b12a065f75e28d65c2bad8e43ddcd494918d5a223478c2"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis.rgd",
-   "sha256": "f93b677afca8e2c83fb390faadcc68754a55475d555961e48623f54d8dea8e98"
+   "sha256": "3061d510659dc6d1da782c12af5315763b55e8a0ea2b8006a8196101f3a7ef8a"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
-   "sha256": "e5d49b51e09e923556782916f29e785714fa8d7bc84f99c5c9e4b442a9230876"
+   "sha256": "c3561182f38f9d5ee2b0afcd6df39ceafdb4f0a739f4849e0c6499d065245319"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis.rgd",
-   "sha256": "5e2b4d8b5bae625510994ec549b8898c49cec869500f1e5628606080be86ddcb"
+   "sha256": "c325bcfe14d95a672567049dced741c4c3cdc584ae5b84bf561ee3376c3fa715"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_axis.rgd",
-   "sha256": "aee87432b83bbba3c037a4595843539145ad2cbabf38aefa220726618ac62f49"
+   "sha256": "263dee15bd37a16c39c8f8e01265616625855fb6b940f8d5818d2527b24b17af"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_bofors.rgd",
-   "sha256": "2f9424eb3afa337c895f7ac0e560417ce92706714ef281a1e43951c52bf354c5"
+   "sha256": "e5306f280ea9f16ee686a37625d73357cc89447da97c0d582e081f95b5dce401"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mg_axis.rgd",
-   "sha256": "83591c00ada31a3b7042440e40ff03ab4deca6cae3a0491f2e3fb197b0458a9c"
+   "sha256": "859e028475a331cf6e84280420caa3dcf7b170e24c698574e91c392faa55cdce"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
-   "sha256": "74909ee462745220f0ecfaf2e1fb8608d0880db5044530a51a57ace12f7d559a"
+   "sha256": "5f3274d9e3ace9af2f35fe7cc3213bf2f94e90db070fe1e05d92f1b86a92488f"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
-   "sha256": "20ed5eaac21c85388ca844db359c58cb910acfdb59679c8855754cc1baed5fbe"
+   "sha256": "316a6124b0d63d2f2549901027bec3a882db5647a8164c0105e0d4c68a8bd47a"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_quad_20mm_axis.rgd",
-   "sha256": "68f492fb087b954087f847a37eb811c39ddf06787d89e7c5f851dc5742a9832d"
+   "sha256": "96a45f88c8718979493fab29db7520177eee8953c077dff6053177a689160fd8"
   },
   {
    "file": "sbps/races/axis/soldiers/knights_cross_holder.rgd",
-   "sha256": "f35e4a5f11cdaf78f81edf25ae61c146c0d5ceba82aa72f06f42c3ae53acf506"
+   "sha256": "b2d57a85b4e419e24facd40fbbd80612233011a6bdf5de91591715fb04fdb049"
   },
   {
    "file": "sbps/races/axis/soldiers/knights_cross_holder_single.rgd",
-   "sha256": "2abf75b8190310de12257619e3c587e842443c84eabe24607d25679eb510c81e"
+   "sha256": "750b1f00f939e6b8a222faaf60770308b2bf4c2620d2eaef8d6385c034896c1d"
   },
   {
    "file": "sbps/races/axis/soldiers/luftwaffe_trun_v0_squad.rgd",
-   "sha256": "2f0960f0833e6d61317f4fa096d1dfa80d9e21c1311fed4c095271143db89293"
+   "sha256": "ea87d1b363045b95d3fcc359c9af5b16bfc475f351d3a918dd5de1c4aa1241c4"
   },
   {
    "file": "sbps/races/axis/soldiers/medic_squad.rgd",
-   "sha256": "7b0c18004e7fa9cc4f7edbb1bcfe9123e7a7cf100f73d369bff4f46d4f1e8921"
+   "sha256": "7c3a0aa75d5e3fa99d3ca43d870ce3f074efb78f8cdd2fc77ee87093aea50008"
   },
   {
    "file": "sbps/races/axis/soldiers/mortar_section.rgd",
-   "sha256": "4f6bdcaa8816e8b22fbeb289d0ce1cb81b0f626169bd4330d94eb2b921cfe917"
+   "sha256": "e5204e1ed42f2ba958458c1b54ff9a20615cd3ccdaf41e8416d6260de4c316f4"
   },
   {
    "file": "sbps/races/axis/soldiers/officer_squad.rgd",
-   "sha256": "6db619938dd0ad7032fe682b304e99346b8aa56de48d23a03b90c3e202efafa6"
+   "sha256": "debdcd584d1a952de743619f4a731118b162361c8b268223bd373d896f7ee5f3"
   },
   {
    "file": "sbps/races/axis/soldiers/sniper.rgd",
-   "sha256": "2e47585f79efbc64f42f789c09cece90a0322b2d5fb15782422892f021af71c3"
+   "sha256": "0c20d7f297a24b154412dedd5f1d4b5d1890291fe448040aaea85d7967c7ecbb"
   },
   {
    "file": "sbps/races/axis/soldiers/sniper_sp_m06.rgd",
-   "sha256": "c1d3ff90f29f89e996adc442a36e473651f41d5da743666c566a26268391fcd0"
+   "sha256": "acbdf64423af1e6a2d5203a606859af04f2121472f47f0df5a2ac0616b07d149"
   },
   {
    "file": "sbps/races/axis/soldiers/sp/heavy_machine_gun_section_sp_suppression_only.rgd",
-   "sha256": "3882b00f5821a2ff525e80d6bfe010f1de29cfcaaa1fe6f05152f746bd267c07"
+   "sha256": "42fb81f778a963bf1d111b5cd9eed883068b84cd1c7525e654aeb379f923f2cf"
   },
   {
    "file": "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
-   "sha256": "134ff3c80b091ca3e103103095b55e273188dd086b1d442e5633348ffde1a709"
+   "sha256": "89314cd09691cfeab22a6b6e311434f955947f0d5a00a2be60245df42dbec545"
   },
   {
    "file": "sbps/races/axis/soldiers/sp/sp_gen_heavy_machine_gun_section_no_suppression.rgd",
-   "sha256": "8aca2fc53e75129d8f30aa761ca0c75f92ddfb0cbf49a22fd294a5e4a51ab968"
+   "sha256": "75094f0288e4cd3df732f5632d32ceb8ff1789131f4a60339e7ffea37d0e7b4e"
   },
   {
    "file": "sbps/races/axis/soldiers/sp/sp_gen_mg42_crew.rgd",
-   "sha256": "d88dfaf938c1b9e5db862e5bfec43d7bcc7703a32d40ac93b958d4d11e57f17a"
+   "sha256": "6b80a0d208ace666b0a7813466be88522c521d41fb6c9040cf49669f24aad101"
   },
   {
    "file": "sbps/races/axis/soldiers/sp/sp_gen_weapon_crew.rgd",
-   "sha256": "6d8ec19d076361bfb757b10811c4233cd36b4a60ada6746cfd22ef767bc6054e"
+   "sha256": "b83549a6028f644a50e51ce31038a5f64f64dca262ab92e71710fab9daa0a8c3"
   },
   {
    "file": "sbps/races/axis/soldiers/sp_mortar_section.rgd",
-   "sha256": "6e912d17f3eaf5d1bdd1b508014a4100a9bab7cc4f50f0e07a67c5d34d85876a"
+   "sha256": "370905e1ddc78d953944664e92d395a27fc155ec266ad285eedb2cf3d46867c1"
   },
   {
    "file": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
-   "sha256": "7e3b382ef680403fa3fcae87e9e8d64c93f984e27b02ad26f522bad6b787d7f5"
+   "sha256": "d8398af70e4820f4744a49e7f81790b180efd23d05bae96dee819124d8f30b9f"
   },
   {
    "file": "sbps/races/axis/soldiers/trun_grenadier_squad.rgd",
-   "sha256": "32f74293aa7edcd5b34c5630217831e4b0c10696d8f300adbd865cfdba4b1b42"
+   "sha256": "8ac350934daf1b9aafc714fd4f1253317c6971ac0ff31079f53cb1a6ba32259e"
   },
   {
    "file": "sbps/races/axis/soldiers/trun_heavy_machine_gun_section.rgd",
-   "sha256": "aa62994d6b2000a8d5fe4ed9fb4caa6bde89bdc82839d5a3ad29987625d747bf"
+   "sha256": "3c6324c9bd15e8bbfd47f94dacd349076b78b39a9735bcd05835c3d64df4e6e2"
   },
   {
    "file": "sbps/races/axis/soldiers/trun_sniper.rgd",
-   "sha256": "a848fb2e557eea5bd1a6921f52aabb369985a521e24ce68c26e681475f0eb696"
+   "sha256": "bd73dfe328abb46f591383ec0f55ef4106214248e2e40d18d7c8dbeee287b6de"
   },
   {
    "file": "sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
-   "sha256": "ef39e8f35a8546a751e3bcdb406fe8d27c929912a832f579b2c4e5a75ce661e1"
+   "sha256": "c72ce47f446657a04560280a56981bb3d829ce3a50b93867f91b4ca92ce32981"
   },
   {
    "file": "sbps/races/axis/soldiers/trun_stormtrooper_squad.rgd",
-   "sha256": "7edc0eb3fb10475ab19858ebcbd4e11a60ea4646cab7f9a1bc6e8c95c0ddd6d2"
+   "sha256": "a91169d71a495103b2fcf869dbdedc6c1010e595df787f74282e1c4b2322a178"
   },
   {
    "file": "sbps/races/axis/soldiers/villers_bocage_crew_squad.rgd",
-   "sha256": "b959db72b744817694a29764e57e51d586100c527a8791e03f70b30eb3f1fe9b"
+   "sha256": "55a343872ac02cdcefc9db95372508a904598bacb66f690c38f84a51dfe91e25"
   },
   {
    "file": "sbps/races/axis/soldiers/villers_bocage_voss_squad.rgd",
-   "sha256": "344f1b80b763b28524798e0b9bac9adedf07201b53215bcba38885599f3bf719"
+   "sha256": "d4ce7e9371e168896bdf7f87c7b4eaec03eb7c92d036c0a1eb6753e38ccf0e2c"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
-   "sha256": "6f289b1182098742830c5e8e48524b45d00f4b542ce8f2ca4d688a40b61cbb84"
+   "sha256": "7338f760ccea12b49ac69b335bf550d3a3d42a482b2a9c90f63f89661e536ed0"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_2_panzerfausts_sp.rgd",
-   "sha256": "c777f5337a8671bc2bca255f4083db322805cb7551a2ae77d0d411028ac5c562"
+   "sha256": "fc2926e58b65f9f03410b96ee45ceda2a47b13c7d9dd236b5749fefa3f4f9e8a"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_deadforever_sp.rgd",
-   "sha256": "69ce3297a84552d33a3215cecdc983d0f50e31791357b33aeec1cb9c1630296d"
+   "sha256": "7251a7782fba62125e20d33d73198c5bfc967f3c7327e572e5978fa564d02989"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_no_reinforce_cost.rgd",
-   "sha256": "3e11e81cff1184d0d4ac163fdce83ec2e3b19c6ab624109b3c30477f16d62d14"
+   "sha256": "ecc28bc4f001ed548011ffa47f7b8d46ae58bb38651edc038c4915182ab3b2cc"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_no_retreat.rgd",
-   "sha256": "6f289b1182098742830c5e8e48524b45d00f4b542ce8f2ca4d688a40b61cbb84"
+   "sha256": "7338f760ccea12b49ac69b335bf550d3a3d42a482b2a9c90f63f89661e536ed0"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_sp_noleapfrog.rgd",
-   "sha256": "6f289b1182098742830c5e8e48524b45d00f4b542ce8f2ca4d688a40b61cbb84"
+   "sha256": "7338f760ccea12b49ac69b335bf550d3a3d42a482b2a9c90f63f89661e536ed0"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_trun_v0_squad.rgd",
-   "sha256": "766616ee99dded4bb5741cc93e96f8a83eb188111fc607cb01029f1e63d3f491"
+   "sha256": "d16c62603234ca64a10c3db6e480563e6549a15a9026754fff8113028f443377"
   },
   {
    "file": "sbps/races/axis/soldiers/_test_grenadier_squad.rgd",
-   "sha256": "1b73c726b2fab5c24b33c62bacc6f9805d302fb1542c0624c1ae787725c3bcf2"
+   "sha256": "1aeb55acc3aca22d7d3653a018a835ebfeef7f2d9f691aea2576eb65c8575626"
   },
   {
    "file": "sbps/races/axis/vehicles/150mm_nebelwerfer.rgd",
-   "sha256": "bdb5985e5ce2bc6c75375462ca45a4afc442e7d30905c5a8d24cf16752d6e154"
+   "sha256": "7dd36a31133c2ed4b4e443e439b1ba9dcd2f6c56ee4d37eafd8e6bb063357e49"
   },
   {
    "file": "sbps/races/axis/vehicles/50mm_pak38.rgd",
-   "sha256": "db66cbb261a063bda48068bbe27566ecf2cf32f330c7ce829851769a7d033e17"
+   "sha256": "8afdf7f95bedaf2a6f990a6c9419e5444703eed301682bb4d856f5b73bccca6d"
   },
   {
    "file": "sbps/races/axis/vehicles/50mm_pak38_sp_nocamo.rgd",
-   "sha256": "1a5b1bf36756e18661d578809666c2b006e4afcc688e9f17c658aceb2469abf1"
+   "sha256": "7ae1e890df5f034ce175879f84f48640924701801a6c8c47fa83e1eb3b1ec6f5"
   },
   {
    "file": "sbps/races/axis/vehicles/88_flak_squad.rgd",
-   "sha256": "a625e8e7ce35c4b8b34d7145ccf3297cb705e55deaef84a4e7a4d0b282f7dc3a"
+   "sha256": "88687543076e823384fcc60be45c1127e0134d20c0958556ac488271f3749050"
   },
   {
    "file": "sbps/races/axis/vehicles/88_flak_squad_sp_caen.rgd",
-   "sha256": "c0d5a1c0db7aea0905c7ee4a597f5addce9be8eafdd6a4216bc1ba978f9658f1"
+   "sha256": "11d6b113fcf8203b46460d73ed9dbf88367f66b3a7c4a7fedbf86bf5c6617b5f"
   },
   {
    "file": "sbps/races/axis/vehicles/88_flak_squad_sp_m01.rgd",
-   "sha256": "3c7544c4eb9b07ad988aa7c6de4eb5f017778fda8c3f76a2198e51550088f184"
+   "sha256": "89b8a240e6e515d0ca563e5fb1bcea80481dc21d7949e267a924ad4150a8a826"
   },
   {
    "file": "sbps/races/axis/vehicles/88_flak_squad_sp_m07.rgd",
-   "sha256": "6527f9971a1626f8d870a147299cc0b89a7f2baa8a7c7cf2627f4e5484ae3e5b"
+   "sha256": "40845a89920575a3bd67c9d086b799a5cabc887d0ef5f9c15f990cd5bd93510e"
   },
   {
    "file": "sbps/races/axis/vehicles/88_flak_squad_trun_v0.rgd",
-   "sha256": "7a5b5f8839dcb9bf7fb4050b91273d0f0e11cad7c45bbeba36e36c4536a7da69"
+   "sha256": "96c9335e8291e207e575164aa862851d1b6b21576f64a8bbf37327a20a71cad8"
   },
   {
    "file": "sbps/races/axis/vehicles/axis_schwimmwagen.rgd",
-   "sha256": "a8cc04fafec8921e02d7aa846e0960701abda73245fa37845f694cee537acbc9"
+   "sha256": "1b479898f8acf448557e85e807d9660cbe7ad5049fb003f5647644216516b064"
   },
   {
    "file": "sbps/races/axis/vehicles/battle_sim_puma_50mm.rgd",
-   "sha256": "99adfae7c1d7141b2be5ae79be0862eda3d8744687e130a0ed652dd0ae8bc041"
+   "sha256": "34fc1147f5536836d570a6d9630f8368da75c46fb59488b60fd804f24ec88d8a"
   },
   {
    "file": "sbps/races/axis/vehicles/eselschreck_squad.rgd",
-   "sha256": "ea80f479ca5dec31f0d080df3bccbf8e83174e90aed62a602768a55e8be754d9"
+   "sha256": "31b7b2a2fcbac135188515f6dde4cd524bccc32f282275b048774bde9f1b5d61"
   },
   {
    "file": "sbps/races/axis/vehicles/flak38_quad20mm_aagun_squad.rgd",
-   "sha256": "d9cfdb20e32ee4e24060326bec34994ff36d561b1fb7da6409c4f70ce63b9757"
+   "sha256": "1b5ba491c78b13b302a5732e2bfcfac6fe3d46b0c51ee5be9a06fbe308c74581"
   },
   {
    "file": "sbps/races/axis/vehicles/flak38_quad20mm_aagun_squad_sp_m07.rgd",
-   "sha256": "2fb00c7ed7167c7dc3d0dc20e1f54afb9d3750cc30bbdb51cccbba3d7ef26817"
+   "sha256": "fc723d154b47c08f9166ba25e9ab339a9f56f3fc9aa258c4fa43c208c1613874"
   },
   {
    "file": "sbps/races/axis/vehicles/flak38_quad20mm_aagun_squad_starting_position.rgd",
-   "sha256": "a2c20502598121a5dc44e1fe01b6fd0267dd06dd9189dc9b205130153a80abd6"
+   "sha256": "1cf0c99d8510a0361835a7bef2d085567e204d12fc2e561cda95088f9607f629"
   },
   {
    "file": "sbps/races/axis/vehicles/geschutzwagen_squad.rgd",
-   "sha256": "6b2392c3ba0a610908d4c0f1d19dd1c4030e70ed801eefbc964626cd651dd118"
+   "sha256": "250b228414b205f9a3757cda2263c94a1feb92c087a3f37e059469fbae72a62f"
   },
   {
    "file": "sbps/races/axis/vehicles/goliath_remote_controlled_bomb_squad.rgd",
-   "sha256": "6c6db665d578b51cd51405989b225c9240438b23fa3d04da975c1576e414afe6"
+   "sha256": "8ab2104c53eed41ac3b86bd04e896a337198f9a91d710789d41b1c31e32753ab"
   },
   {
    "file": "sbps/races/axis/vehicles/halftrack_squad.rgd",
-   "sha256": "56d447c8bbbe31286e27fae727dd19d0d5b90d7b1da654489f4373f16e8dbd3d"
+   "sha256": "8ac8bffc34fee98db760f4340048b3c641f8818ae345850c869dc8cad289aa38"
   },
   {
    "file": "sbps/races/axis/vehicles/halftrack_squad_flammenwerfer.rgd",
-   "sha256": "b239452942b6400b79ec3599c5895319cfd5f5ba44c7310982b5681e30a8cfa2"
+   "sha256": "6855b1f1f2b8a8abd511b8dc9b7d67618ac1398256e0d33f36480d03c05d68af"
   },
   {
    "file": "sbps/races/axis/vehicles/halftrack_squad_sp_m02.rgd",
-   "sha256": "93c31c75b06372c566de91265b86d1fb6555d2afbea0a28624eeb22cc6319ac7"
+   "sha256": "a628462df91b9c7a0c502536963f460d3e1739fc14cf718b7cf744203b898e46"
   },
   {
    "file": "sbps/races/axis/vehicles/halftrack_squad_stuka.rgd",
-   "sha256": "b20d8a3b08ae49dff316aea636d9db4904589d773d95b0b783a92408421b3969"
+   "sha256": "c516f134a68692e964622a07842a623a1538e49cb3e76d2f1df70aeccbf6f857"
   },
   {
    "file": "sbps/races/axis/vehicles/halftrack_with_grenadiers.rgd",
-   "sha256": "1751c69a0d8ccd8766b1ffc2554c5209f433b981378a79342e7735ae4f821144"
+   "sha256": "39607dfa75b4f31ef5198d13177699fe5296f73e67c82ada8eca2d4358a6b217"
   },
   {
    "file": "sbps/races/axis/vehicles/hotchkiss_squad.rgd",
-   "sha256": "7ef7eb131511a184ffb0fdb182f3ca27ae4935aca8a1bfe4a1cf58a29479fa97"
+   "sha256": "98b13497bd01c5407645ae45d6b4f08da9095945ffb3649b5c31fc44373e4300"
   },
   {
    "file": "sbps/races/axis/vehicles/howitzer_squad.rgd",
-   "sha256": "7c6a2319cd5a76e5501d84fc5ac03cf7222c9f4811e1cfcd699d4f15b9543afe"
+   "sha256": "90e145ed7f9a95059b1abf7398557b1aa7217d1409821d2a476d26a528067331"
   },
   {
    "file": "sbps/races/axis/vehicles/motorcycle_squad.rgd",
-   "sha256": "81b425327b1c44fac92e78e2cdff0bd670d7543a73f718923269d23c6a51690f"
+   "sha256": "59b246e3aaf2ea3c82d67bf04056b0520444c4aca2be78a42b13a18c5e65c717"
   },
   {
    "file": "sbps/races/axis/vehicles/motorcycle_squad_sp_noweapons.rgd",
-   "sha256": "0acf954e1969b01d19ea7b0f6a893a1ee3d4d8b676e724cf94ca3019de57690a"
+   "sha256": "eeb8b7fc8352a65411252a7969d5a51bab70fe2c0fc3915747f1c7c20304ceec"
   },
   {
    "file": "sbps/races/axis/vehicles/opel_blitz_squad.rgd",
-   "sha256": "9569406ed58b9f498e382b59ae75ad642fd4b345a44d33b95cb6c3940057ae89"
+   "sha256": "1fab3ce9e33e6c6fd314e6135b4d83701a8f6560082d156adc7690cf5afa497c"
   },
   {
    "file": "sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd",
-   "sha256": "e6f9847a1f927af03ffd7930503929a877e8bb24a554d5c738daa1483240c043"
+   "sha256": "7da25e73204074253565916d30facb8ad361d2bc5e9f27cd29d98801b2e965c3"
   },
   {
    "file": "sbps/races/axis/vehicles/panther_sp_m12_squad.rgd",
-   "sha256": "f0902af9b349b0e60c0c65745816c9032fca7b959cd501010a969752fdf24dc7"
+   "sha256": "7225ec2c95a455ce9b34c75a27667ce419ff909030cac2ba87aedbaf808e6d55"
   },
   {
    "file": "sbps/races/axis/vehicles/panther_squad.rgd",
-   "sha256": "de388bd6df6c8a895a3049d23f14bdec91840c5e2b4e9c3234c509855c16bdec"
+   "sha256": "7584eada999be1f74da0b5483ca218e1c3a35c3dc5d4707556fab58c4b5afd4a"
   },
   {
    "file": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
-   "sha256": "d51f874503cadcd3a535d9313d50c0b91beeb28e568c67a688beac8ee6a69b50"
+   "sha256": "6bb15d1863f905ec531b293041aedaacee187eb1946cb1bb29ff6f415160feb4"
   },
   {
    "file": "sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.rgd",
-   "sha256": "0149b3ce04f5b0f1c6e266ac04f075c863bb60e5c81ca3ed9331a13879782476"
+   "sha256": "f2c633c3d776b9ffc90486ebb29cc34d05403a798d684870dcd45e050d30fdfe"
   },
   {
    "file": "sbps/races/axis/vehicles/sp_camo_panther_squad.rgd",
-   "sha256": "b3f6d52f9efe72076a14b04b45cd4c51caaf3cff25142ef3eb579f637dec2051"
+   "sha256": "53b2a99be6da69bc3b450674b50b3abf2aca73a2e7cf2d2944d59662221c73f6"
   },
   {
    "file": "sbps/races/axis/vehicles/sp_m02_halftrack_convoy_squad.rgd",
-   "sha256": "27ad8649b9334fa0d2c1c3e81b4e9cc8c91cc81cde3838c1e8f4a8b770b9acfb"
+   "sha256": "713063197305bc0121e645ea2000d7abf4a3bf2104576ecc10b96eac8d1b8a46"
   },
   {
    "file": "sbps/races/axis/vehicles/sp_m02_motorcycle_convoy_squad.rgd",
-   "sha256": "f10411c8011374c66acf5cd783904e5396322a667e7428c393d161aacd02287d"
+   "sha256": "2a470578b47eaf1c5f98be877b25dd5f87a9dc2a51dcb25e6e876ba94ba5eb19"
   },
   {
    "file": "sbps/races/axis/vehicles/sp_m02_opel_blitz_convoy_squad.rgd",
-   "sha256": "a56df37687114758c6557b4b7a8f5e1d415ea5756b6942ad91b002018cda34ea"
+   "sha256": "12e96ff0d78103accda32861e428df4b8ca162d7ce180211cbd1e83517c12911"
   },
   {
    "file": "sbps/races/axis/vehicles/sp_nowreck_opel_blitz_squad.rgd",
-   "sha256": "43625603320e313dad4bd4c6bce278f04e2681b315cd619a9472e37288a40c3f"
+   "sha256": "1bcd3e49fa169872945b57a3e39f48da899f5f257055e00f5b2967245261068d"
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_sp_m12_squad.rgd",
-   "sha256": "19c9fcd4a495993235c857dc040f21812b25fe865cb652aa69ed963cd6417ea8"
+   "sha256": "981de353fbe80a5d90637f0a8fc0db5a3877a9921f0c12528594ca6d8d7b8cd9"
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad.rgd",
-   "sha256": "b138349213d6a8a68d1a1be8e1f37efc8a8aa6114c67d334b988d7aa05e74adf"
+   "sha256": "987c985b083277c939259c2c65fcff489619cd7bfb1640a6ed404cac5ce15444"
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad_sp_heavycrush.rgd",
-   "sha256": "5feccc73b8b2627ee0ea66d57710219915362404ac3c98309466c09feab3867f"
+   "sha256": "65e30911ccc38f0cb38334ef2d5572b96d0011d23e0df0c38594b9ce2040b3da"
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad_upgrade.rgd",
-   "sha256": "f81a98fab681759282438e8884c9d80a6c4526ab22c2d0927513ec8edd6cb2c8"
+   "sha256": "5141f1122eee5745402c12ccdcee914792b1df113c827068ad390804c2fa1155"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_ace_squad.rgd",
-   "sha256": "822739bec960484c78ce0c88e6cd289cddb82277d292cbfd20d815b6772e2dad"
+   "sha256": "140eba97421a0f879c4ab13b56c9842e664649f37811fa562c51fd0d70ab4329"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_ace_squad_campaign.rgd",
-   "sha256": "c765f71477c7a62538a532a631dc9207876700d6cce7ead9eed8e9eaf4fde2cb"
+   "sha256": "5fcab3431e80697bae2bd14aca2edd16faaccf182807479f301415e4dedf32d9"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_squad.rgd",
-   "sha256": "88b7929c507262368b41f3a10544f8491653a4ec4bc277dfdce2f7ff4a5563d1"
+   "sha256": "24ac557c7ecd2fe25d37c9e69778396575498d633d25d4bc16749418e4455e37"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_squad_reinforcement.rgd",
-   "sha256": "620e0a920021b83a62d0b0aaf7e153efc71c288be09a64a19d301241f8d3cc1b"
+   "sha256": "7293d21445e07d3f1f9d87d3a826efc51708a0e0e7fc1283fdb60fbbd7049064"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_squad_spg_ace.rgd",
-   "sha256": "c61ba8102a7f54ae6ca26826bbfe77d05df031c3885c4087ecc1178b980d7929"
+   "sha256": "b176bcbaae5e4ddea0adaec3778da2b761c6b09c9054ac423c79d38272463f48"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_voss_squad.rgd",
-   "sha256": "5afa38da92429cc3225806212d605b457a2e7beff5008e13af03fab10ebf3b3b"
+   "sha256": "17b4ca3303429c033ea7778d302cd6e3d78300fb5257ddad46d2c584f2470c20"
   },
   {
    "file": "sbps/races/axis/vehicles/trun_50mm_pak38.rgd",
-   "sha256": "5e17b5a9ee669e1f32213e800049b03327fd32463c4d410471ec5fefb5568cbb"
+   "sha256": "bf80640774821245e5b39ac60c5cf268892afca19cdce4545494f74bfe38e6fc"
   },
   {
    "file": "sbps/races/axis/vehicles/trun_goliath_squad.rgd",
-   "sha256": "6c6db665d578b51cd51405989b225c9240438b23fa3d04da975c1576e414afe6"
+   "sha256": "8ab2104c53eed41ac3b86bd04e896a337198f9a91d710789d41b1c31e32753ab"
   },
   {
    "file": "sbps/races/axis/vehicles/trun_halftrack_squad.rgd",
-   "sha256": "99e974949f17ef5dbf6450f67c8d43cc294196296b8d109ac7f7eaca37d62222"
+   "sha256": "48505e8b8d357dd868a2acf58e91fb5332f19bdc2dce10e1657f2e9b76d0b5c3"
   },
   {
    "file": "sbps/races/axis/vehicles/trun_puma_squad.rgd",
-   "sha256": "c3ea0fd8e93985c3725339bcffb457083a953767960741b35d5c7cc40bdf48e4"
+   "sha256": "1940e574d1705dc05b5edcc94b2bf4acb7f10e7bd46fe0f088673c40a9a4029e"
   },
   {
    "file": "sbps/races/axis/vehicles/trun_stug_iv_squad.rgd",
-   "sha256": "9e1764090e4864e965781b1276c6f78cec0e961ae4a4c4b50c9129b1a05f4b31"
+   "sha256": "edcd51911a49da3a0e5421291e90b10ad29d55447993a013c7b26c8326e65949"
   },
   {
    "file": "sbps/races/axis/vehicles/villers_bocage_panzer_iv_squad.rgd",
-   "sha256": "33fce08b6801a5f2a6243c16c288b0968dd64ed0edc1b622c5f1a791066551b5"
+   "sha256": "56d0206927b10f86821399c57d656d59aad9998045d5d4126ba66d354140243b"
   },
   {
    "file": "sbps/races/axis/vehicles/villers_bocage_regular_tiger_squad.rgd",
-   "sha256": "77410d2dd6ca695a60e132d64366873d2314dcea6db42a811d8bb9f6e24a4710"
+   "sha256": "e2c295e6b62688b0f0147e5ce45eaacb9702bced2f70167976e103ecea03955c"
   },
   {
    "file": "sbps/races/axis/vehicles/villers_bocage_schwimmwagen.rgd",
-   "sha256": "dd54a30a71ed19154b5c2a21872210a4d6f376862201248773118cda6127eb4d"
+   "sha256": "439053a92d14c0e914ccd0d08b31e0d043ab95826ffada6a063742f8ade4eba7"
   },
   {
    "file": "sbps/races/axis/vehicles/villers_bocage_tiger_squad.rgd",
-   "sha256": "7b247acf787c76bd761db29c6382cda0a6180183dbe3ef655f35ad576abd3046"
+   "sha256": "30363f7ea7aee9739bdc59f93b5832cb823a94a04c51d6e48eaf866f846da661"
   },
   {
    "file": "sbps/races/axis/vehicles/zug_tiger_piv_squad.rgd",
-   "sha256": "9f1a6f9c78499a2d251d991489705379b28e69603850c0693d498f1986b6d647"
+   "sha256": "054ae891e881ff81e23e20fb38f3203ed6bb20b739432ad71e89ad44181fd5aa"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_section.rgd",
-   "sha256": "1e118ee9699f7f80f368f553e8b6d47da400a3eea323ced19ac2413d3e162509"
+   "sha256": "dd9f4aeae1fa675a75711e23cf87ac09e3b435cf0e2252ccd5eb2d7c0d4e19ed"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad.rgd",
-   "sha256": "5abd4234958619fdde0184abedf39bb1c42e330533e45f297755fe10db7910d6"
+   "sha256": "8a1692c058d8cc83eeed9c83461acce4794105450d1bd5339bd1762cf02cdae8"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_25_pounder_axis_pe.rgd",
-   "sha256": "bc2bd29b206d0ea1cee6976ad920f939486c518c04903020a88a5e0436f057af"
+   "sha256": "5f995e450ee60d50a85ca93f08fd2beb145f4955251754a82acb0772d6c3fc1d"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_88_axis.rgd",
-   "sha256": "a09ce63298495b79eb475bf3f3d1b340779cb74eebee4306a039223e2e3b0397"
+   "sha256": "41924ae31425a9952b658ef934fe387aebf960e45151b397a14cdcf619b07438"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis.rgd",
-   "sha256": "1e42f69e2e4d1731b4092ead5a631706c190a8a2a1bc86ed1e2a13fbc3ce5ce7"
+   "sha256": "14413017671fe056e5249dff7340739413d36e9f384ab975d1cfe60b76d1e3f5"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
-   "sha256": "43d6518895fa74e4c6de184a78079776564af4a90065f217253130006af53106"
+   "sha256": "0d923a9f0db6641a2ea40f8bca04f6ce1d9ee9a3729c084e7641dcc1ae0af2da"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis.rgd",
-   "sha256": "9a898d7ae09fc5f63df8dc4ac3028983a96260a9e52687a5abdc11404ff071e9"
+   "sha256": "0b9aa00810155bf42f8fca92671317fd12408db53a8d1b612f22e4da23e125dd"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_axis.rgd",
-   "sha256": "7240c970fd145f03b90f2bdfcf8db4b27acb00debc11011ff49912277410e0e8"
+   "sha256": "f71817b6548389638bd7a2dd8e6504d643efd664414339a4f95166f566f5dd35"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_bofors.rgd",
-   "sha256": "321abe73e903760e98668ee74ef5704259a94d497cb178abd8b00a2c5581a120"
+   "sha256": "f20dabdd1e812f041f6d55a06149bf36dff0e776666d6865490d86dcebc99261"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mg_axis.rgd",
-   "sha256": "b0af73a2377ade750850d2727725f2622b0c7c32f3b84e1da49f5697b50a9baf"
+   "sha256": "679fecc7c7e9c703d5c485f7578ba70c9d0a7bf2cf64a596bc3ea534d28a204e"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
-   "sha256": "3884b9436079436e690fc842126981427326aabdc5b7a0a35e206415fff2bba3"
+   "sha256": "903929c5f9eb598d1534b4ca454731c3a1ebf29fe0d4400100e031f11d33a3d5"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
-   "sha256": "356418135b5959d66fcb5233f60b17405360e29b162676e33536caa9736af5cd"
+   "sha256": "3b294b934c8e8f379e6099de8a7f7abee8966cc429169cc244205ffd02fd5214"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_quad_20mm_axis.rgd",
-   "sha256": "b3a8e31b413ff84ba4a63f018615e43036267a0d795a4c7dcbbc3eb64bf8091b"
+   "sha256": "fe06b9d1353b021bfdf392b5dc3f18a4bc18c1c6197d927527726350bbf7e7b4"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
-   "sha256": "5891d160b5de24f836af229d6be5570aef90f00460b342d38074b917edd752c1"
+   "sha256": "94e75838b27d67cffad8f9cf001a44255907b42ebc3c15ca87636413ab96f09a"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_trun_v0_squad.rgd",
-   "sha256": "dd38544717e66fd930b16b755115c8c7184a554180ea21a4f190eac98fd1d968"
+   "sha256": "8cc67228f2cc053f8576ae78390f0722d784b9a82a8132651635be700cee0eb1"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/medic_squad.rgd",
-   "sha256": "6fa8873680ef4da51ca9c2bc5028227e6a4417cdd98d9853020370cd4c513ed1"
+   "sha256": "1a6e264d98f03c7254ef3c10159b5d2998b9894661e2c06ff56f4ab6001b0f1d"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
-   "sha256": "404bbfa0efd5e2001ca54a2f0424c9b9798eeb13ffd3c4c7ffbc5a25b54ba397"
+   "sha256": "7696c74244739881463c06a1c7c2920f8a0887c50f80a50a46a5855c5ac5f82f"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/officer_squad.rgd",
-   "sha256": "c2542df368c76f846ce3740184fdaa26adc1f28846111716490d0c1771d21163"
+   "sha256": "fc0dc3c3b7a25353a78eb0e2224e6b46cfc675984ed2e231fabaaf15af234ec3"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
-   "sha256": "f48a8f43cf1533288ab419ef7d45b8e9e07fcd4dca3aa0386b5fe10da66dba9a"
+   "sha256": "8bde9cd483c8b60468b8bd9d8a04535a0bcd1174dded65dcd32d1196e3c91548"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
-   "sha256": "91873af5e8268161d24a0a1224cff4a8b240af94fc63209b00612f8080e87e09"
+   "sha256": "238b76d6831bf7a603e87f34745deff44c3e1fcb370115a8f2c610ad03a03e75"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
-   "sha256": "8af4d0f1a07571b891af7d04818e49e59450dd977072bb7fe16deb96ae5170b0"
+   "sha256": "9e5b1dd33b1880645249c973fdd69efbf9390f1ff6f4f283a26606b9f83c0093"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd",
-   "sha256": "085a96278cabb3708798b6dd3071284742d67790b42477b987ccf3a41c37952e"
+   "sha256": "9efaa3ca58fc76a2a3d7ddf10707502b48e0b76e05da8738cdd02bb1c1cb0c00"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/221_armoured_car_squad.rgd",
-   "sha256": "ea2c74dfdc8ff86411de2cbc84d474e0fffc620abbddc77724151e16834519b0"
+   "sha256": "73fb09a04fdd5b8574397763d45eb64a155251392c655b790764552ceea3471e"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/222_armored_car_squad.rgd",
-   "sha256": "427c8140bd792de47f0c60b80c27b2617399e0e0d317c0e37c382276b1a36181"
+   "sha256": "14697c524a1a6d7f782de57af91f070119e816c775af6eac847587868ee1339f"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/223_armoured_car_squad.rgd",
-   "sha256": "b75a9bfde46d2eda21c9277f2f68e679ad51757ebc7059145c1efcaa47f76d94"
+   "sha256": "b1a340f9433495b30a00f33477283dc3e8c6f9096b4ce67da302501d352ab9e8"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.rgd",
-   "sha256": "bd8dde596c4de32aa6d72ee49453ad6f49cd69fe434e300760978b0895a88fce"
+   "sha256": "e806606c66e71afb8f4a7677124fedd00ee91b387ae6ea48d68cedda3abe96de"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/250_mortar_halftrack_squad.rgd",
-   "sha256": "f6c34ab46a1b818db7ed4a80c87320f0317820e0a8f50ac22c04ef66ec8cde76"
+   "sha256": "778b248a5628aa1d7930cf1a3eef5fb9af0ed1f803bb5cd55b5179bde8edd709"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/250_sniper_halftrack_squad.rgd",
-   "sha256": "2adbda3b7c1c2201b2873365685e69d0871d9c47f3ee4eec26762769d1c2e018"
+   "sha256": "67084102c0a034be8a5fbee5e0aec34f18d2e5e092c2cb960845d88df7bfb8f5"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/250_vampire_halftrack_squad.rgd",
-   "sha256": "957309424b2931db41da1e36ba4ca9f80b9f7918ae986de5fd4b838bd7f79a2e"
+   "sha256": "246e59f7bf23ca8cb552b98e06998785b852694c3c60c9d4e0a9412cb0626bf8"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/251_heavy_halftrack_squad.rgd",
-   "sha256": "09545e17048da4aa5363c64cee5dc17c441312d305e0bb8696dbaa7c50fa6b65"
+   "sha256": "0bdb6c152dc04fdd29f7229275b18405b4a0cff121a8cc8a09869a72c634215c"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
-   "sha256": "e3211c0f03ccf5ca85118f013cf7868c24152a6913895fe2021944a8da5e277a"
+   "sha256": "9b768bb2cd946c26ad8b1d7a97ab332c0d898c6adad3803973349e7fa2606cd9"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/88_flak_squad.rgd",
-   "sha256": "7582c0a46b4fdb69101381d432491bd0999a226b1e3c4b67aa0c9f4b862c8b39"
+   "sha256": "7bdce77c5446bbf6a725bcad6c0280cda56d3056f49a7002a0b32b34632a4b6b"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/bergetiger_squad.rgd",
-   "sha256": "b70b9fc1a6a8934ef13f46f4bfa9a2cf3e042e6045971c2d5c4795ee7c98f64b"
+   "sha256": "8b65fb78eee9469007360a687874131ca4eabe88877d639f02441250372e1a37"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/eselschreck_squad.rgd",
-   "sha256": "ea80f479ca5dec31f0d080df3bccbf8e83174e90aed62a602768a55e8be754d9"
+   "sha256": "31b7b2a2fcbac135188515f6dde4cd524bccc32f282275b048774bde9f1b5d61"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad.rgd",
-   "sha256": "6be3728ab7461c214d76bff2e550ab75dc58be538707b897033b3e6c7b9248ca"
+   "sha256": "ad7151bcc2e490dd8bd73f95b88f86eb5310826e910d127960bd7dabe7d01f94"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad_caen_sp.rgd",
-   "sha256": "ff741cdc38dcb8b2a579aa80af2d52f41996411237455679b8dce3ca79c8d4d1"
+   "sha256": "53e0f9aed5e1a9f81b60a750050bcbd4b5043ba96c0bc9be31268d2c3e39c0e0"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad_starting_position.rgd",
-   "sha256": "3772e7e0c78b6a7d384fa149ad702644f0d863ea1302cac43c107f28bcdd145e"
+   "sha256": "5b6dd16690e833994f746847e53a4b900ab2e25cf27de6cb0d534c5e09d42e6e"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/henschel_ground_squad.rgd",
-   "sha256": "89e378ef47d6bb284efbcb1cbfe07b1673790f6f7f8fc0bf5297450be9992fb9"
+   "sha256": "a74a2fafff2ba0cddb8f8e2235c4433f636687cd666287b983047651e3db1d33"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hetzer_squad.rgd",
-   "sha256": "465463188b100d5f16d1be192076182333387bddd20a52e14f6a70a313e08d88"
+   "sha256": "86b38aa76fc4288d560ef0ade4ca0f96892c851e8d59c98b6bad0ee3385df76c"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hotchkiss_squad.rgd",
-   "sha256": "ce878117f094ec09f9f87254ee4ce9bba76ebf252265dbc60182ce1939cbf578"
+   "sha256": "3e470b95a9910856ec9f53f848f2b6d1a6c1271615fb7086c034f2e409f243f7"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hummel_squad.rgd",
-   "sha256": "d11d0188217860706a2c1c41d2f39f7eeb7ae87838a5cd7258c9f1c5e56aa85b"
+   "sha256": "3e76a9a687d81fcc19bdb2d7f3d59a36b25a4f5e7f48e97988d40614a7bfb914"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad.rgd",
-   "sha256": "f763de609037b8db7f5c748fab13fef187b6625ad68739225b793d5520e6e7ce"
+   "sha256": "da1fb688c1e1b73b0eed92568a894b50b4cd52a7eee71957acb9071c94f5f3bf"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/marderiii_squad.rgd",
-   "sha256": "3a68e2bedf4464952fe70412a90b9ff0489cadb91bb2e5d1960e9c7c2f2f0da4"
+   "sha256": "5ebfbb86ec974cd5423eae7ba1e2f750553bfd145df45e36fc0d25a12efe85e9"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panther_squad.rgd",
-   "sha256": "e0b379152d0621da5cd7286c63ba0b4ad901fad79dfd50e487fa3227c30ac942"
+   "sha256": "1649934a18ba71254d209d777c8db2c2ba914202fc69444e04b52404269f522a"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panzer_elite_schwimmwagen.rgd",
-   "sha256": "995c46add42a4d0158762a00f54427270af444c84aa27bfafbf4e71958497d24"
+   "sha256": "b0dcc89842fb5ceba4cf7fe7c77bc71e424055b562c6518aa755eb88a912b462"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad.rgd",
-   "sha256": "a9c8a98381508eaf4e34e6979b3f046f5bc99f8616f46f6f34b4338cf5ff2e8b"
+   "sha256": "73db1e855279f4edeb432257d1a834ce78cb0f87ec7aca8630c6dcb81001a757"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby.rgd",
-   "sha256": "29c79160c28e650d8a561ec8332d1258ce76f2cdc370d724df687dde5497bac2"
+   "sha256": "6f8ef0aa38d5cbb548ef9050febb74bd62f7c7c5619de4816f18524e64325890"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/recon_squad.rgd",
-   "sha256": "5ee61d7f783e10ba93d56f76fabfa1a7519542b7cd62cd0928a8848a7108e0fe"
+   "sha256": "b93d4aab96e4fc34b1cd3f6a23e92ead766872e9a1769bde2f94c68d97c908bf"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/sp_camo_panther_squad.rgd",
-   "sha256": "94e2fc1e48381ac42993dde3f35f02851edff539739839d8592580e3f1ccfef7"
+   "sha256": "60cf2955b6606013821bb7d9e7930c5a47174808024ddfea3188b59e9493aa35"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.rgd",
-   "sha256": "f64d95fe2babb4f4a1af01729e61b6734fcbbd0a10679ff7431d3d1815cd6372"
+   "sha256": "84b860a6d2ba5e8bd16e93edad50b7332b181ce8b6827339708adf6003ae2ed9"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/wirblewind_flak_panzer_squad.rgd",
-   "sha256": "a39a97f92dad329a1ed5cb0805a7478682c19362f4f5414f55ea29ff6b1b6728"
+   "sha256": "e4223dba95ef4f5e2fd13d2e3ef1988512f596b37065a7b0047d666c3f5e03e5"
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_infantry_4.rgd",
@@ -1031,35 +1033,35 @@
   },
   {
    "file": "upgrade/axis_pe/hedgefire_vet_infantry_offensive_4.rgd",
-   "sha256": "a2c43ac854ffca192c4a92c39355888616b5a1d6239fa7dfd94cb7d0d3fb8859"
+   "sha256": "71fb187cdb1eda207bded8e3a90458a667b2bb3ae6efd1322c76c6ed9cdec1c8"
   },
   {
    "file": "upgrade/axis_pe/hedgefire_vet_infantry_offensive_5.rgd",
-   "sha256": "ca55aa05b9b92c803d6af32a48fca501784179adf900f06ce552400387c3c27d"
+   "sha256": "3aeab38d16caa144862241f517c5b5aa8baa65ee80be0f18a0aed0c20dd3f92b"
   },
   {
    "file": "upgrade/axis_pe/hedgefire_vet_infantry_defensive_4.rgd",
-   "sha256": "ad0c1b0a85d0c370b6a5da04d94d46b148ee2d67928cb52956fbc149cef1a7e9"
+   "sha256": "7bbe24181cf29a7ef52d9576bc1a25341ed326b0b0274ddf607fca07fdc154d1"
   },
   {
    "file": "upgrade/axis_pe/hedgefire_vet_infantry_defensive_5.rgd",
-   "sha256": "f10b42094330a63406315d7495fc859b2f34a2b3e765e3a0752c90791a254b2c"
+   "sha256": "f8b3016874774cb5b7afaff68a394d340bc8107c967571f8da75875010a3c46b"
   },
   {
    "file": "upgrade/axis_pe/hedgefire_vet_vehicle_offensive_4.rgd",
-   "sha256": "13eb5528d124ee04b94800a1b3d15929d1e6922d1659598786a3f099f7f27b51"
+   "sha256": "f723315cd9ce4340cd156140af185e5fb4e1a4230eb07fb30b6263e178857c5b"
   },
   {
    "file": "upgrade/axis_pe/hedgefire_vet_vehicle_offensive_5.rgd",
-   "sha256": "d000aa17515fb83bf137c7fc467a2ad29dcfb36e3520ae5631f46d479c58ae7a"
+   "sha256": "73be6e44934c43fb83e7f0825e3241de740dc4d21208babae2b4eaad36cda2d3"
   },
   {
    "file": "upgrade/axis_pe/hedgefire_vet_vehicle_defensive_4.rgd",
-   "sha256": "9b47e4d6178e819e8b2616e837380bf2386b2e7b3cb0a3a2dfd9290c5a43d769"
+   "sha256": "8e31a582f8ff511167d15c24e6cb668e36b2f1022fd7a1af578663c193820224"
   },
   {
    "file": "upgrade/axis_pe/hedgefire_vet_vehicle_defensive_5.rgd",
-   "sha256": "ea9035ca278862d8c56ee6c892fa84d05ea69ca47dcf9df565508ed35597d9fe"
+   "sha256": "46befc8779cf6023f151231e53f6a1c500c1c11ef84ae8afbeb70ed93f9016fa"
   }
  ],
  "strings": [
@@ -1343,6 +1345,10 @@
     "weapon_penetration_modifier 1.149999976158142 -> 1.225000023841858",
     "accuracy_weapon_modifier 1.149999976158142 -> 1.225000023841858",
     "cooldown_weapon_modifier 0.8999999761581421 -> 0.8500000238418579"
+   ],
+   "marks": [
+    "upgrade04 on",
+    "upgrade_indicator04 off"
    ]
   },
   {
@@ -1355,6 +1361,10 @@
     "weapon_penetration_modifier 1.149999976158142 -> 1.225000023841858",
     "accuracy_weapon_modifier 1.149999976158142 -> 1.225000023841858",
     "cooldown_weapon_modifier 0.8999999761581421 -> 0.8500000238418579"
+   ],
+   "marks": [
+    "upgrade05 on",
+    "upgrade_indicator05 off"
    ]
   },
   {
@@ -1364,6 +1374,10 @@
    "level": 4,
    "modifiers": [
     "received_suppression_squad_modifier 0.8500000238418579 -> 0.7749999761581421"
+   ],
+   "marks": [
+    "upgrade04 on",
+    "upgrade_indicator04 off"
    ]
   },
   {
@@ -1373,6 +1387,10 @@
    "level": 5,
    "modifiers": [
     "received_suppression_squad_modifier 0.8500000238418579 -> 0.7749999761581421"
+   ],
+   "marks": [
+    "upgrade05 on",
+    "upgrade_indicator05 off"
    ]
   },
   {
@@ -1386,6 +1404,10 @@
     "reload_weapon_modifier 0.8999999761581421 -> 0.8500000238418579",
     "accuracy_weapon_modifier 1.149999976158142 -> 1.225000023841858",
     "cooldown_weapon_modifier 0.8999999761581421 -> 0.8500000238418579"
+   ],
+   "marks": [
+    "upgrade04 on",
+    "upgrade_indicator04 off"
    ]
   },
   {
@@ -1399,6 +1421,10 @@
     "reload_weapon_modifier 0.8999999761581421 -> 0.8500000238418579",
     "accuracy_weapon_modifier 1.149999976158142 -> 1.225000023841858",
     "cooldown_weapon_modifier 0.8999999761581421 -> 0.8500000238418579"
+   ],
+   "marks": [
+    "upgrade05 on",
+    "upgrade_indicator05 off"
    ]
   },
   {
@@ -1412,6 +1438,10 @@
     "speed_maximum_modifier 1.149999976158142 -> 1.225000023841858",
     "received_accuracy_modifier 0.949999988079071 -> 0.925000011920929",
     "health_maximum_modifier 1.0499999523162842 -> 1.0750000476837158"
+   ],
+   "marks": [
+    "upgrade04 on",
+    "upgrade_indicator04 off"
    ]
   },
   {
@@ -1425,6 +1455,258 @@
     "speed_maximum_modifier 1.149999976158142 -> 1.225000023841858",
     "received_accuracy_modifier 0.949999988079071 -> 0.925000011920929",
     "health_maximum_modifier 1.0499999523162842 -> 1.0750000476837158"
+   ],
+   "marks": [
+    "upgrade05 on",
+    "upgrade_indicator05 off"
+   ]
+  }
+ ],
+ "path_marks": [
+  {
+   "file": "Data/art/ui/screens/decorators.screen",
+   "sha256": "797e933802905ff3bbcfbf9f7452ce8f69a0ae60604791e4a4c774e210ef7084",
+   "added": [
+    {
+     "widget": "squad_decorator_ui",
+     "name": "upgrade04",
+     "position": [
+      0.41259,
+      0.78546
+     ],
+     "size": [
+      0.07271,
+      0.0595
+     ],
+     "id": 1662182
+    },
+    {
+     "widget": "squad_decorator_ui",
+     "name": "upgrade05",
+     "position": [
+      0.52119,
+      0.78546
+     ],
+     "size": [
+      0.07271,
+      0.0595
+     ],
+     "id": 1662183
+    },
+    {
+     "widget": "squad_decorator_ui",
+     "name": "upgrade_indicator04",
+     "position": [
+      0.413,
+      0.78546
+     ],
+     "size": [
+      0.073,
+      0.0595
+     ],
+     "id": 1662184
+    },
+    {
+     "widget": "squad_decorator_ui",
+     "name": "upgrade_indicator05",
+     "position": [
+      0.521,
+      0.78546
+     ],
+     "size": [
+      0.073,
+      0.0595
+     ],
+     "id": 1662185
+    },
+    {
+     "widget": "vehicle_decorator_ui",
+     "name": "upgrade04",
+     "position": [
+      0.33223,
+      0.41446
+     ],
+     "size": [
+      0.11,
+      0.11
+     ],
+     "id": 1662186
+    },
+    {
+     "widget": "vehicle_decorator_ui",
+     "name": "upgrade05",
+     "position": [
+      0.55223,
+      0.41446
+     ],
+     "size": [
+      0.11,
+      0.11
+     ],
+     "id": 1662187
+    },
+    {
+     "widget": "vehicle_decorator_ui",
+     "name": "upgrade_indicator04",
+     "position": [
+      0.332,
+      0.414
+     ],
+     "size": [
+      0.11,
+      0.11
+     ],
+     "id": 1662188
+    },
+    {
+     "widget": "vehicle_decorator_ui",
+     "name": "upgrade_indicator05",
+     "position": [
+      0.552,
+      0.414
+     ],
+     "size": [
+      0.11,
+      0.11
+     ],
+     "id": 1662189
+    }
+   ]
+  },
+  {
+   "file": "Data/art/ui/screens/decorators_widescreen.screen",
+   "sha256": "17dd36b1a3f2b195f4701d1bfc2d70a83e91314a6af21a8f54e1410fbc6d5e6f",
+   "added": [
+    {
+     "widget": "squad_decorator_ui",
+     "name": "upgrade04",
+     "position": [
+      0.28077,
+      0.73234
+     ],
+     "size": [
+      0.118,
+      0.082
+     ],
+     "id": 1662182
+    },
+    {
+     "widget": "squad_decorator_ui",
+     "name": "upgrade05",
+     "position": [
+      0.59891,
+      0.73234
+     ],
+     "size": [
+      0.118,
+      0.082
+     ],
+     "id": 1662183
+    },
+    {
+     "widget": "squad_decorator_ui",
+     "name": "upgrade_indicator04",
+     "position": [
+      0.28077,
+      0.73234
+     ],
+     "size": [
+      0.11799,
+      0.082
+     ],
+     "id": 1662184
+    },
+    {
+     "widget": "squad_decorator_ui",
+     "name": "upgrade_indicator05",
+     "position": [
+      0.59891,
+      0.73234
+     ],
+     "size": [
+      0.11799,
+      0.082
+     ],
+     "id": 1662185
+    },
+    {
+     "widget": "vehicle_decorator_ui",
+     "name": "upgrade04",
+     "position": [
+      0.18884,
+      0.57723
+     ],
+     "size": [
+      0.15944,
+      0.22046
+     ],
+     "id": 1662186
+    },
+    {
+     "widget": "vehicle_decorator_ui",
+     "name": "upgrade05",
+     "position": [
+      0.60048,
+      0.57723
+     ],
+     "size": [
+      0.15944,
+      0.22046
+     ],
+     "id": 1662187
+    },
+    {
+     "widget": "vehicle_decorator_ui",
+     "name": "upgrade_indicator04",
+     "position": [
+      0.18884,
+      0.57723
+     ],
+     "size": [
+      0.15944,
+      0.22046
+     ],
+     "id": 1662188
+    },
+    {
+     "widget": "vehicle_decorator_ui",
+     "name": "upgrade_indicator05",
+     "position": [
+      0.60048,
+      0.57723
+     ],
+     "size": [
+      0.15944,
+      0.22046
+     ],
+     "id": 1662189
+    }
+   ]
+  },
+  {
+   "file": "Data/art/ui/animations/decorators.lua",
+   "sha256": "c89f02676a29f2b53f941fc141c73f85f0305b2b40e2daf1a4891e3f8ef3d0a7",
+   "added": [
+    {
+     "name": "squad_upgrade_flash4",
+     "widget": "squad_decorator_ui",
+     "art": "upgrade_indicator04"
+    },
+    {
+     "name": "squad_upgrade_flash5",
+     "widget": "squad_decorator_ui",
+     "art": "upgrade_indicator05"
+    },
+    {
+     "name": "vehicle_upgrade_flash4",
+     "widget": "vehicle_decorator_ui",
+     "art": "upgrade_indicator04"
+    },
+    {
+     "name": "vehicle_upgrade_flash5",
+     "widget": "vehicle_decorator_ui",
+     "art": "upgrade_indicator05"
+    }
    ]
   }
  ],

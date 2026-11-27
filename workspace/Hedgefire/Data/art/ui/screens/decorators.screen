@@ -1,0 +1,9786 @@
+Screen =  
+{
+	TooltipWidgets =  
+	{
+		type = "Group",
+		name = "grp_tooltips",
+		position =  
+		{
+			0,
+			0,
+		},
+		HitArea =  
+		{
+			 
+			{
+				type = "Rectangle",
+				size =  
+				{
+					1,
+					1,
+				},
+				position =  
+				{
+					0,
+					0,
+				},
+			},
+		},
+		size =  
+		{
+			1,
+			1,
+		},
+	},
+	version = 4,
+	Widgets =  
+	{
+		type = "Group",
+		name = "grp_screen",
+		position =  
+		{
+			0,
+			0,
+		},
+		HitArea =  
+		{
+			 
+			{
+				type = "Rectangle",
+				size =  
+				{
+					1,
+					1,
+				},
+				position =  
+				{
+					0,
+					0,
+				},
+			},
+		},
+		Children =  
+		{
+			 
+			{
+				type = "Group",
+				HitArea =  
+				{
+				},
+				name = "text_kicker_grp",
+				position =  
+				{
+					0.33799,
+					0.84615,
+				},
+				Children =  
+				{
+					 
+					{
+						type = "TextLabel",
+						text = "$806257",
+						HitArea =  
+						{
+						},
+						name = "kicker_txt",
+						position =  
+						{
+							0,
+							0,
+						},
+						yAlignToParent = "Stretch",
+						xAlignToParent = "Stretch",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Text",
+									textColourBottom =  
+									{
+										255,
+										255,
+										255,
+										255,
+									},
+									shadermode = 0,
+									textColourTop =  
+									{
+										255,
+										255,
+										255,
+										255,
+									},
+									horzAlign = "Centre",
+									ID = 392958,
+									fontname = "impact_14",
+									dropShadow = true,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.32400,
+							0.14863,
+						},
+					},
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.32400,
+					0.14863,
+				},
+			},
+			 
+			{
+				type = "Group",
+				HitArea =  
+				{
+				},
+				name = "upgrade_kicker_grp",
+				position =  
+				{
+					0.47478,
+					0.77565,
+				},
+				Children =  
+				{
+					 
+					{
+						type = "ArtLabel",
+						name = "kicker_upgrade",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							-0.00724,
+							0.02830,
+						},
+						yAlignToParent = "Middle",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_1 ",
+									shadermode = 0,
+									position =  
+									{
+										0.25932,
+										0.26387,
+									},
+									ID = 404340,
+									size =  
+									{
+										0.48136,
+										0.47225,
+									},
+									texture = "art\\ui\\ingame\\kickers\\coh - kicker - upgrade - 1",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.06492,
+							0.08823,
+						},
+					},
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.05044,
+					0.14482,
+				},
+			},
+			 
+			{
+				type = "Group",
+				HitArea =  
+				{
+				},
+				name = "veterancy_kicker_grp",
+				position =  
+				{
+					0.45214,
+					0.70003,
+				},
+				Children =  
+				{
+					 
+					{
+						type = "ArtLabel",
+						name = "kicker_veterancy",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.03286,
+							0.05111,
+						},
+						yAlignToParent = "Middle",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\kickers\\coh - kicker - veterency - 1",
+									ID = 411252,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.03000,
+							0.04000,
+						},
+					},
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.09573,
+					0.14221,
+				},
+			},
+			 
+			{
+				type = "Group",
+				HitArea =  
+				{
+				},
+				name = "resource_kicker_grp",
+				position =  
+				{
+					0.44649,
+					0.62833,
+				},
+				Children =  
+				{
+					 
+					{
+						type = "ArtLabel",
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.01967,
+							0.04308,
+						},
+						HitArea =  
+						{
+						},
+						name = "resource_kicker_art",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\resources\\resource_small_fuel",
+									ID = 411252,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.02516,
+							0.03127,
+						},
+					},
+					 
+					{
+						type = "TextLabel",
+						name = "resource_kicker_txt",
+						position =  
+						{
+							0.04970,
+							0.03284,
+						},
+						HitArea =  
+						{
+							 
+							{
+								type = "Rectangle",
+								size =  
+								{
+									1,
+									1,
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+							},
+						},
+						text = "$806256",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Text",
+									textColourBottom =  
+									{
+										218,
+										255,
+										241,
+										255,
+									},
+									shadermode = 0,
+									textColourTop =  
+									{
+										255,
+										255,
+										255,
+										255,
+									},
+									multiline = false,
+									ID = 606416,
+									fontname = "trebuchet ms bold 18",
+									dropShadow = true,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.05450,
+							0.05175,
+						},
+					},
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.10703,
+					0.11744,
+				},
+			},
+			 
+			{
+				type = "Group",
+				HitArea =  
+				{
+				},
+				name = "projectile_decorator_grp",
+				position =  
+				{
+					0.45555,
+					0.56356,
+				},
+				Children =  
+				{
+					 
+					{
+						type = "TextLabel",
+						text = "$806258",
+						HitArea =  
+						{
+						},
+						name = "projectile_countdown_txt",
+						position =  
+						{
+							0,
+							0,
+						},
+						yAlignToParent = "Stretch",
+						xAlignToParent = "Stretch",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Text",
+									textColourBottom =  
+									{
+										255,
+										0,
+										0,
+										255,
+									},
+									shadermode = 0,
+									textColourTop =  
+									{
+										255,
+										0,
+										0,
+										255,
+									},
+									multiline = false,
+									horzAlign = "Centre",
+									ID = 403856,
+									fontname = "impact_20",
+									dropShadow = true,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.08890,
+							0.13396,
+						},
+					},
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.08890,
+					0.13396,
+				},
+			},
+			 
+			{
+				type = "Group",
+				HitArea =  
+				{
+				},
+				name = "demolition_decorator_grp",
+				position =  
+				{
+					0.43492,
+					0.52040,
+				},
+				Children =  
+				{
+					 
+					{
+						type = "Button",
+						buttonType = "ClickOnRelease",
+						text = "",
+						HitArea =  
+						{
+							 
+							{
+								type = "Rectangle",
+								size =  
+								{
+									1,
+									1,
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+							},
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleButton",
+						},
+						position =  
+						{
+							0.05207,
+							0.02683,
+						},
+						name = "demolition_detonate_btn",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\decorator_demolition",
+									ID = 404486,
+									states =  
+									{
+										"Normal",
+										"Disabled",
+										"Active",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\decorator_demolition_hover",
+									ID = 697857,
+									states =  
+									{
+										"Hover",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.02603,
+							0.03495,
+						},
+					},
+					 
+					{
+						type = "TextLabel",
+						text = "$806261",
+						HitArea =  
+						{
+						},
+						name = "demolition_txt",
+						position =  
+						{
+							0,
+							0.00346,
+						},
+						xAlignToParent = "Stretch",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Text",
+									textColourBottom =  
+									{
+										255,
+										0,
+										0,
+										255,
+									},
+									shadermode = 0,
+									textColourTop =  
+									{
+										255,
+										0,
+										0,
+										255,
+									},
+									horzAlign = "Centre",
+									fontname = "trebuchet ms bold 14",
+									ID = 404571,
+									size =  
+									{
+										1,
+										0.87500,
+									},
+									dropShadow = true,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.13016,
+							0.02671,
+						},
+					},
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.13016,
+					0.06374,
+				},
+			},
+			 
+			{
+				visible = false,
+				type = "Group",
+				HitArea =  
+				{
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				position =  
+				{
+					0.46245,
+					0.48958,
+				},
+				Children =  
+				{
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_squad_entity_decorator_progress",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											235,
+											214,
+											156,
+											192,
+										},
+										ID = 163036,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 163037,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						name = "squad_entity_decorator_progress",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.00755,
+							0.00640,
+						},
+						yAlignToParent = "Middle",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162999,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										12,
+										0,
+										3,
+										255,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 163000,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.06000,
+							0.00545,
+						},
+					},
+				},
+				name = "squad_entity_decorator_grp",
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.07509,
+					0.01825,
+				},
+			},
+			 
+			{
+				type = "Group",
+				HitArea =  
+				{
+				},
+				name = "vehicle_decorator_grp",
+				position =  
+				{
+					0.43301,
+					0.30442,
+				},
+				Children =  
+				{
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.02800,
+							0.09800,
+						},
+						name = "vehicle_decorator_special",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									size =  
+									{
+										1,
+										1.01781,
+									},
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\vehicle_hero_lv1",
+									ID = 1648396,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.07800,
+							0.02600,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.02800,
+							0.09800,
+						},
+						name = "vehicle_hero_wings",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									size =  
+									{
+										1,
+										1.01781,
+									},
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\vehicle_hero_lv1",
+									ID = 1648396,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.07800,
+							0.02620,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.02800,
+							0.09800,
+						},
+						name = "vehicle_decorator_army_item",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									size =  
+									{
+										1,
+										1.01781,
+									},
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\vehicle_army_item_deco_player",
+									ID = 1648396,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.07800,
+							0.02620,
+						},
+					},
+					 
+					{
+						type = "Group",
+						HitArea =  
+						{
+						},
+						name = "vehicle_icon_bounding_box",
+						position =  
+						{
+							0.01693,
+							0.00109,
+						},
+						Children =  
+						{
+							 
+							{
+								visible = false,
+								type = "ArtLabel",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0.05358,
+									0.06221,
+								},
+								name = "vehicle_debuff_icon",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "icon",
+											colour =  
+											{
+												255,
+												0,
+												0,
+												255,
+											},
+											ID = 1647820,
+											texture = "art\\ui\\ingame\\mini_icons\\mini_raid",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.01800,
+									0.02400,
+								},
+							},
+							 
+							{
+								visible = false,
+								type = "ArtLabel",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0.02919,
+									0.06299,
+								},
+								name = "vehicle_buff_icon",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "icon",
+											ID = 1647820,
+											texture = "art\\ui\\ingame\\mini_icons\\mini_raid",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.01800,
+									0.02400,
+								},
+							},
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleGroup",
+						},
+						Presentation =  
+						{
+						},
+						size =  
+						{
+							0.10138,
+							0.09872,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_vehicle_generic_progress_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											230,
+											209,
+											180,
+											255,
+										},
+										ID = 162996,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 162997,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00600,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.04122,
+							0.11524,
+						},
+						name = "vehicle_generic_progress_bar",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162932,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 162933,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.05157,
+							0.00600,
+						},
+					},
+					 
+					{
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_vehicle_crew_health_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											142,
+											255,
+											49,
+											192,
+										},
+										ID = 365881,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 365882,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						name = "vehicle_crew_health_bar",
+						position =  
+						{
+							0.03700,
+							0.11531,
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 365879,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 365880,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.06000,
+							0.00545,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.02040,
+							0.08688,
+						},
+						name = "vehicle_decorator_ui",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									nameID = "vehicle_animated_aura",
+									shadermode = 0,
+									position =  
+									{
+										0.21111,
+										0.08433,
+									},
+									ID = 1630758,
+									size =  
+									{
+										0.56667,
+										0.56667,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "pnze_veterancy_prompt",
+									shadermode = 0,
+									position =  
+									{
+										0.23343,
+										0.18010,
+									},
+									ID = 1639114,
+									size =  
+									{
+										0.54033,
+										0.52704,
+									},
+									texture = "art\\ui\\ingame\\odds\\veterancy_kicker_pnze_prompt",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "animated_aura3",
+									shadermode = 0,
+									position =  
+									{
+										0.10680,
+										0.01336,
+									},
+									ID = 1638502,
+									size =  
+									{
+										0.77500,
+										0.77500,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "animated_aura2",
+									shadermode = 0,
+									position =  
+									{
+										0.10680,
+										0.01336,
+									},
+									ID = 1638501,
+									size =  
+									{
+										0.77500,
+										0.77500,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "animated_aura1",
+									shadermode = 0,
+									position =  
+									{
+										0.10680,
+										0.01336,
+									},
+									ID = 1638500,
+									size =  
+									{
+										0.77500,
+										0.77500,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "follow",
+									shadermode = 0,
+									position =  
+									{
+										0.29891,
+										0.06413,
+									},
+									ID = 411122,
+									size =  
+									{
+										0.39333,
+										0.39333,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade03",
+									shadermode = 0,
+									position =  
+									{
+										0.44223,
+										0.41446,
+									},
+									ID = 1612894,
+									size =  
+									{
+										0.11000,
+										0.11000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade02",
+									shadermode = 0,
+									position =  
+									{
+										0.49723,
+										0.30446,
+									},
+									ID = 1612893,
+									size =  
+									{
+										0.11000,
+										0.11000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade01",
+									shadermode = 0,
+									position =  
+									{
+										0.38723,
+										0.30446,
+									},
+									ID = 1612892,
+									size =  
+									{
+										0.11000,
+										0.11000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_indicator03",
+									shadermode = 0,
+									position =  
+									{
+										0.44200,
+										0.41400,
+									},
+									ID = 1646748,
+									size =  
+									{
+										0.11000,
+										0.11000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_indicator02",
+									shadermode = 0,
+									position =  
+									{
+										0.49700,
+										0.30400,
+									},
+									ID = 1646747,
+									size =  
+									{
+										0.11000,
+										0.11000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_indicator01",
+									shadermode = 0,
+									position =  
+									{
+										0.38700,
+										0.30400,
+									},
+									ID = 1646746,
+									size =  
+									{
+										0.11000,
+										0.11000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade04",
+									shadermode = 0,
+									position =  
+									{
+										0.33223,
+										0.41446,
+									},
+									ID = 1662186,
+									size =  
+									{
+										0.11000,
+										0.11000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade05",
+									shadermode = 0,
+									position =  
+									{
+										0.55223,
+										0.41446,
+									},
+									ID = 1662187,
+									size =  
+									{
+										0.11000,
+										0.11000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_indicator04",
+									shadermode = 0,
+									position =  
+									{
+										0.33200,
+										0.41400,
+									},
+									ID = 1662188,
+									size =  
+									{
+										0.11000,
+										0.11000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_indicator05",
+									shadermode = 0,
+									position =  
+									{
+										0.55200,
+										0.41400,
+									},
+									ID = 1662189,
+									size =  
+									{
+										0.11000,
+										0.11000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "vehicle_aura",
+									shadermode = 0,
+									position =  
+									{
+										0.37423,
+										0.25537,
+									},
+									ID = 1630739,
+									size =  
+									{
+										0.23333,
+										0.23333,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.09375,
+							0.12500,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.02894,
+							0.09575,
+						},
+						name = "vehicle_veterancy_art",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\veterancy_gnrc_vehicle_lv3",
+									ID = 411122,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.07612,
+							0.02507,
+						},
+					},
+					 
+					{
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_vehicle_health_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour = "TestProgressBarProgress",
+										ID = 365881,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 365882,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00487,
+							},
+						},
+						HitArea =  
+						{
+						},
+						name = "vehicle_health_bar",
+						position =  
+						{
+							0.04122,
+							0.11037,
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 365879,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 365880,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.05157,
+							0.00487,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "Group",
+						HitArea =  
+						{
+							 
+							{
+								type = "Rectangle",
+								size =  
+								{
+									1,
+									1,
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+							},
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleGroup",
+						},
+						position =  
+						{
+							0.08336,
+							0.11983,
+						},
+						Children =  
+						{
+							 
+							{
+								type = "ArtLabel",
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0.00147,
+									0.00057,
+								},
+								HitArea =  
+								{
+									 
+									{
+										type = "Rectangle",
+										size =  
+										{
+											1,
+											1,
+										},
+										position =  
+										{
+											0,
+											0,
+										},
+									},
+								},
+								name = "level_box",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "enemy",
+											shadermode = 0,
+											position =  
+											{
+												-0.13719,
+												0.03700,
+											},
+											ID = 1662181,
+											size =  
+											{
+												1.27454,
+												0.95200,
+											},
+											texture = "art\\ui\\ingame\\odds\\operations_level_box_enemy",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "regular",
+											shadermode = 0,
+											position =  
+											{
+												-0.13922,
+												0.03664,
+											},
+											ID = 1661934,
+											size =  
+											{
+												1.27500,
+												0.95153,
+											},
+											texture = "art\\ui\\ingame\\odds\\operations_level_box",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.02243,
+									0.01800,
+								},
+							},
+							 
+							{
+								type = "TextLabel",
+								name = "vehicle_decorator_special_text",
+								position =  
+								{
+									0.00771,
+									0.00375,
+								},
+								HitArea =  
+								{
+									 
+									{
+										type = "Rectangle",
+										size =  
+										{
+											1,
+											1,
+										},
+										position =  
+										{
+											0,
+											0,
+										},
+									},
+								},
+								text = "$806262",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Text",
+											textColourBottom =  
+											{
+												255,
+												255,
+												255,
+												255,
+											},
+											shadermode = 0,
+											textColourTop =  
+											{
+												255,
+												255,
+												255,
+												255,
+											},
+											vertAlign = "Top",
+											ID = 1661460,
+											fontname = "trebuchet ms bold 10",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.01600,
+									0.01624,
+								},
+							},
+						},
+						name = "vehicle_decorator_operations_level",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									size =  
+									{
+										0.91076,
+										0.68068,
+									},
+									position =  
+									{
+										0.08894,
+										0.19483,
+									},
+									shadermode = 0,
+									texture = "",
+									ID = 1661869,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.02932,
+							0.02077,
+						},
+					},
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.13400,
+					0.21504,
+				},
+			},
+			 
+			{
+				visible = false,
+				type = "Group",
+				HitArea =  
+				{
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				position =  
+				{
+					0.45336,
+					0.40861,
+				},
+				Children =  
+				{
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_structure_mine_health_bar_S",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											142,
+											212,
+											97,
+											192,
+										},
+										ID = 162996,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 162997,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.00811,
+							0.01117,
+						},
+						name = "structure_mine_health_bar_S",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162932,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 162933,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.07705,
+							0.00545,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_structure_mine_progress_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											230,
+											209,
+											180,
+											206,
+										},
+										ID = 162996,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 162997,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.00811,
+							0.00555,
+						},
+						name = "structure_mine_progress_bar",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162932,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 162933,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.07705,
+							0.00545,
+						},
+					},
+				},
+				name = "structure_mine_grp",
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.09327,
+					0.02217,
+				},
+			},
+			 
+			{
+				visible = false,
+				type = "Group",
+				HitArea =  
+				{
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				position =  
+				{
+					0.44477,
+					0.38325,
+				},
+				Children =  
+				{
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_generic_progress_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											230,
+											209,
+											180,
+											255,
+										},
+										ID = 162996,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 162997,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.00614,
+							0.00575,
+						},
+						name = "generic_progress_bar",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162932,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 162933,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.09819,
+							0.00545,
+						},
+					},
+				},
+				name = "construction_decorator_grp",
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.11046,
+					0.01695,
+				},
+			},
+			 
+			{
+				visible = false,
+				type = "Group",
+				HitArea =  
+				{
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				position =  
+				{
+					0.43288,
+					0.20183,
+				},
+				Children =  
+				{
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.02769,
+							0.10400,
+						},
+						name = "squad_decorator_special",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\unit_hero_lv1",
+									ID = 1647927,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.07887,
+							0.05300,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.02769,
+							0.10400,
+						},
+						name = "squad_decorator_hero_wings",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\unit_hero_lv1",
+									ID = 1647927,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.07887,
+							0.05300,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.02769,
+							0.10400,
+						},
+						name = "squad_decorator_army_item",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\unit_army_item_deco_player",
+									ID = 1647927,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.07887,
+							0.05300,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.02813,
+							0.10400,
+						},
+						name = "squad_decorator_hero_level",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\unit_hero_lv1",
+									ID = 1647927,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.07887,
+							0.05300,
+						},
+					},
+					 
+					{
+						type = "Group",
+						HitArea =  
+						{
+						},
+						name = "squad_decorator_icon_bounding_box",
+						position =  
+						{
+							0.01803,
+							0.00167,
+						},
+						Children =  
+						{
+							 
+							{
+								visible = false,
+								type = "ArtLabel",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0.05009,
+									0.07423,
+								},
+								name = "squad_debuff_icon",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "icon",
+											colour =  
+											{
+												255,
+												0,
+												0,
+												255,
+											},
+											ID = 1647820,
+											texture = "art\\ui\\ingame\\mini_icons\\mini_raid",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.01800,
+									0.02500,
+								},
+							},
+							 
+							{
+								visible = false,
+								type = "ArtLabel",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0.03008,
+									0.07383,
+								},
+								name = "squad_buff_icon",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "icon",
+											ID = 1647820,
+											texture = "art\\ui\\ingame\\mini_icons\\mini_raid",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.01800,
+									0.02500,
+								},
+							},
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleGroup",
+						},
+						Presentation =  
+						{
+						},
+						size =  
+						{
+							0.09694,
+							0.10175,
+						},
+					},
+					 
+					{
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.04483,
+							0.09141,
+						},
+						name = "squad_decorator_suppressed",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									nameID = "suppressed",
+									colour =  
+									{
+										255,
+										220,
+										0,
+										135,
+									},
+									ID = 417907,
+									texture = "art\\ui\\ingame\\units\\allied_squad_badge_glow",
+									shadermode = 0,
+									states =  
+									{
+										"Normal",
+										"Disabled",
+										"Active",
+										"Hover",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "pinned",
+									colour =  
+									{
+										255,
+										0,
+										0,
+										131,
+									},
+									ID = 417908,
+									texture = "art\\ui\\ingame\\units\\allied_squad_badge_glow",
+									shadermode = 0,
+									states =  
+									{
+										"Normal",
+										"Disabled",
+										"Active",
+										"Hover",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.04460,
+							0.07171,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_squad_decorator_weapon_progress",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											230,
+											209,
+											180,
+											192,
+										},
+										ID = 163036,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 163037,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.02607,
+							0.16012,
+						},
+						name = "squad_decorator_weapon_progress",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162999,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										12,
+										0,
+										3,
+										255,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 163000,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.08212,
+							0.00545,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0,
+							0.01150,
+						},
+						name = "squad_decorator_ui",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									nameID = "squad_animated_aura",
+									shadermode = 0,
+									position =  
+									{
+										0.24652,
+										0.34200,
+									},
+									ID = 1617815,
+									size =  
+									{
+										0.50000,
+										0.35100,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "pnze_veterancy_prompt",
+									shadermode = 0,
+									position =  
+									{
+										0.30662,
+										0.51945,
+									},
+									ID = 1639097,
+									size =  
+									{
+										0.38666,
+										0.25750,
+									},
+									texture = "art\\ui\\ingame\\odds\\veterancy_kicker_pnze_prompt",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "animated_aura3",
+									shadermode = 0,
+									position =  
+									{
+										0.24652,
+										0.32043,
+									},
+									ID = 1618942,
+									size =  
+									{
+										0.50000,
+										0.37000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "animated_aura2",
+									shadermode = 0,
+									position =  
+									{
+										0.24652,
+										0.32043,
+									},
+									ID = 1618712,
+									size =  
+									{
+										0.50000,
+										0.37000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "animated_aura1",
+									shadermode = 0,
+									position =  
+									{
+										0.24652,
+										0.32043,
+									},
+									ID = 1618713,
+									size =  
+									{
+										0.50000,
+										0.37000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "surrender",
+									shadermode = 0,
+									position =  
+									{
+										0.32868,
+										0.29972,
+									},
+									ID = 1608492,
+									size =  
+									{
+										0.34916,
+										0.29250,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "follow",
+									shadermode = 0,
+									position =  
+									{
+										0.37058,
+										0.32312,
+									},
+									ID = 1608493,
+									size =  
+									{
+										0.27002,
+										0.22600,
+									},
+									texture = "art\\ui\\ingame\\kickers\\follow",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade01",
+									shadermode = 0,
+									position =  
+									{
+										0.44173,
+										0.72426,
+									},
+									ID = 1612615,
+									size =  
+									{
+										0.05902,
+										0.05950,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade02",
+									shadermode = 0,
+									position =  
+									{
+										0.49603,
+										0.72426,
+									},
+									ID = 1612616,
+									size =  
+									{
+										0.07271,
+										0.05950,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade03",
+									shadermode = 0,
+									position =  
+									{
+										0.46689,
+										0.78546,
+									},
+									ID = 1612617,
+									size =  
+									{
+										0.07271,
+										0.05950,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_indicator01",
+									shadermode = 0,
+									position =  
+									{
+										0.44200,
+										0.72426,
+									},
+									ID = 1646737,
+									size =  
+									{
+										0.05900,
+										0.05950,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_indicator02",
+									shadermode = 0,
+									position =  
+									{
+										0.49600,
+										0.72426,
+									},
+									ID = 1646739,
+									size =  
+									{
+										0.07300,
+										0.05950,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_indicator03",
+									shadermode = 0,
+									position =  
+									{
+										0.46700,
+										0.78546,
+									},
+									ID = 1646738,
+									size =  
+									{
+										0.07300,
+										0.05950,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade04",
+									shadermode = 0,
+									position =  
+									{
+										0.41259,
+										0.78546,
+									},
+									ID = 1662182,
+									size =  
+									{
+										0.07271,
+										0.05950,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade05",
+									shadermode = 0,
+									position =  
+									{
+										0.52119,
+										0.78546,
+									},
+									ID = 1662183,
+									size =  
+									{
+										0.07271,
+										0.05950,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_indicator04",
+									shadermode = 0,
+									position =  
+									{
+										0.41300,
+										0.78546,
+									},
+									ID = 1662184,
+									size =  
+									{
+										0.07300,
+										0.05950,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "upgrade_indicator05",
+									shadermode = 0,
+									position =  
+									{
+										0.52100,
+										0.78546,
+									},
+									ID = 1662185,
+									size =  
+									{
+										0.07300,
+										0.05950,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "squad_aura1",
+									shadermode = 0,
+									position =  
+									{
+										0.34900,
+										0.39212,
+									},
+									ID = 1618076,
+									size =  
+									{
+										0.29900,
+										0.32000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "squad_aura",
+									shadermode = 0,
+									position =  
+									{
+										0.34900,
+										0.54000,
+									},
+									ID = 1617121,
+									size =  
+									{
+										0.29900,
+										0.25000,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.13425,
+							0.21400,
+						},
+					},
+					 
+					{
+						type = "ArtLabel",
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							-0.00011,
+							0.07343,
+						},
+						HitArea =  
+						{
+						},
+						name = "squad_decorator_aura",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									nameID = "animated_aura",
+									shadermode = 0,
+									position =  
+									{
+										0.34883,
+										0.19572,
+									},
+									ID = 1607551,
+									size =  
+									{
+										0.29945,
+										0.64005,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "aura1",
+									shadermode = 0,
+									position =  
+									{
+										0.34900,
+										0.19570,
+									},
+									ID = 1607550,
+									size =  
+									{
+										0.29918,
+										0.63976,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Graphic",
+									nameID = "aura",
+									shadermode = 0,
+									position =  
+									{
+										0.34900,
+										0.19570,
+									},
+									ID = 1607546,
+									size =  
+									{
+										0.29918,
+										0.63976,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.13446,
+							0.10592,
+						},
+					},
+					 
+					{
+						type = "Group",
+						Children =  
+						{
+							 
+							{
+								type = "ArtLabel",
+								name = "squad_decorator_shadow_U",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+								yAlignToParent = "Stretch",
+								xAlignToParent = "Stretch",
+								Presentation =  
+								{
+								},
+								size =  
+								{
+									0.04459,
+									0.08100,
+								},
+							},
+							 
+							{
+								type = "Button",
+								text = "$806259",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"GameStyles",
+									"CoH_Unit_Icon",
+								},
+								position =  
+								{
+									0.00300,
+									0.00100,
+								},
+								name = "squad_decorator_icon_U",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "icon",
+											shadermode = 0,
+											position =  
+											{
+												0.19200,
+												0.22000,
+											},
+											ID = 242387,
+											size =  
+											{
+												0.62110,
+												0.43500,
+											},
+											texture = "art\\ui\\ingame\\symbols\\unit_allied_engineer_symbol",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "weapon",
+											shadermode = 0,
+											position =  
+											{
+												-0.03128,
+												0.04198,
+											},
+											ID = 332958,
+											size =  
+											{
+												1.06550,
+												0.74600,
+											},
+											texture = "art\\ui\\ingame\\weapons\\weapon_thompson",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04000,
+									0.08000,
+								},
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleGroup",
+						},
+						position =  
+						{
+							0.04483,
+							0.09900,
+						},
+						name = "squad_decorator_icon_grp_U",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+						},
+						size =  
+						{
+							0.04459,
+							0.08100,
+						},
+					},
+					 
+					{
+						type = "Group",
+						Children =  
+						{
+							 
+							{
+								type = "ArtLabel",
+								name = "squad_decorator_shadow_S",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+								yAlignToParent = "Stretch",
+								xAlignToParent = "Stretch",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "squad_decorator_hero_border",
+											shadermode = 0,
+											position =  
+											{
+												0.18432,
+												0.11640,
+											},
+											ID = 1649771,
+											size =  
+											{
+												0.64517,
+												0.52513,
+											},
+											texture = "",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04459,
+									0.08100,
+								},
+							},
+							 
+							{
+								type = "Button",
+								text = "$806260",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"GameStyles",
+									"CoH_Unit_Icon",
+								},
+								position =  
+								{
+									0.00300,
+									0.00100,
+								},
+								name = "squad_decorator_icon_S",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "badge",
+											shadermode = 0,
+											colour =  
+											{
+												0,
+												0,
+												0,
+												106,
+											},
+											position =  
+											{
+												0,
+												-0.00147,
+											},
+											ID = 417795,
+											size =  
+											{
+												1,
+												0.77876,
+											},
+											texture = "art\\ui\\ingame\\units\\allied_squad_badge_player_white",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "suppressed",
+											shadermode = 0,
+											colour =  
+											{
+												255,
+												189,
+												3,
+												135,
+											},
+											position =  
+											{
+												0,
+												-0.00147,
+											},
+											ID = 365743,
+											size =  
+											{
+												1,
+												0.77876,
+											},
+											texture = "art\\ui\\ingame\\units\\allied_squad_badge_player_white",
+											states =  
+											{
+												"Normal",
+												"Disabled",
+												"Active",
+												"Hover",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "pinned",
+											shadermode = 0,
+											colour =  
+											{
+												255,
+												0,
+												0,
+												127,
+											},
+											position =  
+											{
+												0,
+												-0.00147,
+											},
+											ID = 365744,
+											size =  
+											{
+												1,
+												0.77876,
+											},
+											texture = "art\\ui\\ingame\\units\\allied_squad_badge_player_white",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "icon",
+											shadermode = 0,
+											position =  
+											{
+												0.19200,
+												0.22000,
+											},
+											ID = 242387,
+											size =  
+											{
+												0.62110,
+												0.43462,
+											},
+											texture = "art\\ui\\ingame\\symbols\\unit_allied_engineer_symbol",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Text",
+											nameID = "number",
+											shadermode = 0,
+											textColourTop =  
+											{
+												255,
+												255,
+												255,
+												255,
+											},
+											multiline = false,
+											horzAlign = "Centre",
+											fontname = "trebuchet ms bold 10",
+											position =  
+											{
+												0.55849,
+												0.23300,
+											},
+											ID = 242389,
+											textColourBottom =  
+											{
+												231,
+												231,
+												231,
+												255,
+											},
+											size =  
+											{
+												0.28340,
+												0.22110,
+											},
+											states =  
+											{
+												"Normal",
+												"Disabled",
+												"Active",
+												"Hover",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "weapon",
+											shadermode = 0,
+											position =  
+											{
+												-0.04301,
+												0.04249,
+											},
+											ID = 332958,
+											size =  
+											{
+												1.06550,
+												0.74568,
+											},
+											texture = "art\\ui\\ingame\\weapons\\weapon_thompson",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04000,
+									0.08000,
+								},
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleGroup",
+						},
+						position =  
+						{
+							0.04483,
+							0.09900,
+						},
+						name = "squad_decorator_icon_grp_S",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+						},
+						size =  
+						{
+							0.04459,
+							0.08100,
+						},
+					},
+					 
+					{
+						type = "ArtLabel",
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.04775,
+							0.10200,
+						},
+						HitArea =  
+						{
+						},
+						name = "squad_veterancy_art",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									colour =  
+									{
+										255,
+										255,
+										255,
+										195,
+									},
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\veterancy_generic_lv3",
+									ID = 428334,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.03975,
+							0.01905,
+						},
+					},
+					 
+					{
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_squad_team_weapon_decorator_health",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											255,
+											191,
+											0,
+											192,
+										},
+										ID = 103547,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 438096,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00377,
+							},
+						},
+						HitArea =  
+						{
+						},
+						name = "squad_team_weapon_decorator_health",
+						position =  
+						{
+							0.05683,
+							0.11773,
+						},
+						style =  
+						{
+							"GameStyles",
+							"CoH_Unit_Progress",
+						},
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour =  
+									{
+										33,
+										33,
+										33,
+										104,
+									},
+									ID = 417643,
+									states =  
+									{
+										"Normal",
+										"Disabled",
+										"Active",
+										"Hover",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 438095,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.02217,
+							0.00377,
+						},
+					},
+					 
+					{
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_squad_decorator_health",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											140,
+											255,
+											50,
+											192,
+										},
+										ID = 103547,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 438096,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						name = "squad_decorator_health",
+						position =  
+						{
+							0.05683,
+							0.11294,
+						},
+						style =  
+						{
+							"GameStyles",
+							"CoH_Unit_Progress",
+						},
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour =  
+									{
+										33,
+										33,
+										33,
+										187,
+									},
+									ID = 417643,
+									states =  
+									{
+										"Normal",
+										"Disabled",
+										"Active",
+										"Hover",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 438095,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.02200,
+							0.00545,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.05663,
+							0.05473,
+						},
+						name = "squad_decorator_retreat_art",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\decorator_retreat",
+									ID = 164599,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.02100,
+							0.02519,
+						},
+					},
+					 
+					{
+						type = "ArtLabel",
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.04631,
+							0.10753,
+						},
+						HitArea =  
+						{
+						},
+						name = "squad_decorator_cover_art",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									size =  
+									{
+										0.61510,
+										0.63723,
+									},
+									position =  
+									{
+										0.19245,
+										0.18139,
+									},
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\cover\\cover_decorator_negative",
+									ID = 428334,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.01917,
+							0.02616,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "Group",
+						HitArea =  
+						{
+							 
+							{
+								type = "Rectangle",
+								size =  
+								{
+									1,
+									1,
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+							},
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleGroup",
+						},
+						position =  
+						{
+							0.07335,
+							0.12175,
+						},
+						Children =  
+						{
+							 
+							{
+								type = "ArtLabel",
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0.00147,
+									0.00057,
+								},
+								HitArea =  
+								{
+									 
+									{
+										type = "Rectangle",
+										size =  
+										{
+											1,
+											1,
+										},
+										position =  
+										{
+											0,
+											0,
+										},
+									},
+								},
+								name = "squad_level_ box",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "enemy",
+											shadermode = 0,
+											position =  
+											{
+												-0.13719,
+												0.03700,
+											},
+											ID = 1662181,
+											size =  
+											{
+												1.27454,
+												0.95200,
+											},
+											texture = "art\\ui\\ingame\\odds\\operations_level_box_enemy",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "regular",
+											shadermode = 0,
+											position =  
+											{
+												-0.13922,
+												0.03664,
+											},
+											ID = 1661934,
+											size =  
+											{
+												1.27500,
+												0.95153,
+											},
+											texture = "art\\ui\\ingame\\odds\\operations_level_box",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.02243,
+									0.01800,
+								},
+							},
+							 
+							{
+								type = "TextLabel",
+								name = "squad_decorator_special_text",
+								position =  
+								{
+									0.00771,
+									0.00375,
+								},
+								HitArea =  
+								{
+									 
+									{
+										type = "Rectangle",
+										size =  
+										{
+											1,
+											1,
+										},
+										position =  
+										{
+											0,
+											0,
+										},
+									},
+								},
+								text = "$806263",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Text",
+											textColourBottom =  
+											{
+												255,
+												255,
+												255,
+												255,
+											},
+											shadermode = 0,
+											textColourTop =  
+											{
+												255,
+												255,
+												255,
+												255,
+											},
+											vertAlign = "Top",
+											ID = 1661460,
+											fontname = "trebuchet ms bold 10",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.01600,
+									0.01624,
+								},
+							},
+						},
+						name = "squad_decorator_operations_level",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									size =  
+									{
+										0.91076,
+										0.68068,
+									},
+									position =  
+									{
+										0.08894,
+										0.19483,
+									},
+									shadermode = 0,
+									texture = "",
+									ID = 1661869,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.02932,
+							0.02077,
+						},
+					},
+				},
+				name = "squad_decorator_grp",
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.13425,
+					0.20051,
+				},
+			},
+			 
+			{
+				visible = false,
+				type = "Group",
+				HitArea =  
+				{
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				position =  
+				{
+					0.42678,
+					0.19043,
+				},
+				Children =  
+				{
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_strategic_point_capture_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+								 
+								{
+									type = "Rectangle",
+									size =  
+									{
+										1,
+										1,
+									},
+									position =  
+									{
+										0,
+										0,
+									},
+								},
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											255,
+											255,
+											255,
+											255,
+										},
+										ID = 162996,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 162997,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.02258,
+							0.07077,
+						},
+						name = "strategic_point_capture_bar",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162932,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 162933,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.10127,
+							0.00545,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "Button",
+						buttonType = "ClickOnRelease",
+						text = "$806250",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleButton",
+						},
+						position =  
+						{
+							0.05289,
+							0.00916,
+						},
+						name = "strategic_point_icon",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\resources\\flag_munitions",
+									ID = 280857,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.04188,
+							0.05583,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.05405,
+							0.01180,
+						},
+						name = "strategic_point_enemy",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										255,
+										0,
+										0,
+										255,
+									},
+									shadermode = 5,
+									rectangleType = "EllipseFill",
+									ID = 191966,
+									states =  
+									{
+										"Normal",
+										"Disabled",
+										"Active",
+										"Hover",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.03833,
+							0.05111,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.05405,
+							0.01180,
+						},
+						name = "strategic_point_owned",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										98,
+										158,
+										240,
+										255,
+									},
+									shadermode = 5,
+									rectangleType = "EllipseFill",
+									ID = 191937,
+									states =  
+									{
+										"Normal",
+										"Disabled",
+										"Active",
+										"Hover",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.03833,
+							0.05111,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "TextLabel",
+						text = "$806251",
+						HitArea =  
+						{
+						},
+						name = "strategic_point_resource_rate",
+						position =  
+						{
+							0.06892,
+							0.00725,
+						},
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Text",
+									textColourBottom =  
+									{
+										255,
+										255,
+										255,
+										255,
+									},
+									shadermode = 0,
+									textColourTop =  
+									{
+										255,
+										255,
+										255,
+										255,
+									},
+									multiline = false,
+									horzAlign = "Centre",
+									ID = 427813,
+									fontname = "impact_16",
+									dropShadow = true,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.04293,
+							0.02890,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						name = "strategic_point_decorator_ui",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0,
+							0,
+						},
+						yAlignToParent = "Stretch",
+						xAlignToParent = "Stretch",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									nameID = "boobytrap",
+									shadermode = 0,
+									position =  
+									{
+										0.41467,
+										0.31388,
+									},
+									ID = 1608492,
+									size =  
+									{
+										0.17073,
+										0.39877,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.14643,
+							0.08359,
+						},
+					},
+				},
+				name = "strategic_point_grp",
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.14643,
+					0.08359,
+				},
+			},
+			 
+			{
+				visible = false,
+				type = "Group",
+				HitArea =  
+				{
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				position =  
+				{
+					0.43080,
+					0.15559,
+				},
+				Children =  
+				{
+					 
+					{
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_structure_default_health_bar_S",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											142,
+											212,
+											97,
+											192,
+										},
+										ID = 162996,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 162997,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						name = "structure_default_health_bar_S",
+						position =  
+						{
+							0.00954,
+							0.01754,
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162932,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 162933,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.11931,
+							0.00545,
+						},
+					},
+					 
+					{
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_structure_default_progress_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											230,
+											209,
+											180,
+											255,
+										},
+										ID = 162996,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 162997,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						name = "structure_default_progress_bar",
+						position =  
+						{
+							0.00954,
+							0.01210,
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162932,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 162933,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.11931,
+							0.00545,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_structure_casualty_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											225,
+											90,
+											90,
+											192,
+										},
+										ID = 404078,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.00954,
+							0.00629,
+						},
+						name = "structure_casualty_bar",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 404076,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										16,
+										0,
+										4,
+										255,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 404077,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.11931,
+							0.00545,
+						},
+					},
+				},
+				name = "structure_default_grp",
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.13839,
+					0.02719,
+				},
+			},
+			 
+			{
+				type = "Group",
+				HitArea =  
+				{
+				},
+				name = "structure_garrisoned_grp",
+				position =  
+				{
+					0.42351,
+					-0.00016,
+				},
+				Children =  
+				{
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_garrisoned_structure_casualty_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											225,
+											90,
+											90,
+											192,
+										},
+										ID = 404078,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00600,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.01100,
+							0.14083,
+						},
+						name = "garrisoned_structure_casualty_bar",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 404076,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										16,
+										0,
+										4,
+										255,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 404077,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.13100,
+							0.00600,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_garrisoned_structure_health_bar_S",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											162,
+											212,
+											116,
+											192,
+										},
+										ID = 162996,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 162997,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.01097,
+							0.13545,
+						},
+						name = "garrisoned_structure_health_bar_S",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162932,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 162933,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.13104,
+							0.00545,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_garrisoned_structure_capture_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											255,
+											255,
+											255,
+											255,
+										},
+										ID = 162996,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 162997,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.01097,
+							0.13011,
+						},
+						name = "garrisoned_structure_capture_bar",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162932,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 162933,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.13104,
+							0.00545,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ProgressBar",
+						Progress =  
+						{
+							type = "ArtLabel",
+							name = "prgLbl_garrisoned_structure_progress_bar",
+							position =  
+							{
+								0,
+								0,
+							},
+							HitArea =  
+							{
+							},
+							Presentation =  
+							{
+								Art =  
+								{
+									 
+									{
+										type = "Rectangle",
+										shadermode = 0,
+										colour =  
+										{
+											230,
+											210,
+											179,
+											255,
+										},
+										ID = 162996,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+									 
+									{
+										type = "Rectangle",
+										colour =  
+										{
+											0,
+											0,
+											0,
+											192,
+										},
+										shadermode = 0,
+										rectangleType = "Border",
+										ID = 162997,
+										states =  
+										{
+											"Normal",
+											"Active",
+											"Hover",
+											"Disabled",
+										},
+									},
+								},
+							},
+							size =  
+							{
+								0,
+								0.00545,
+							},
+						},
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleProgressBar",
+						},
+						position =  
+						{
+							0.01097,
+							0.13011,
+						},
+						name = "garrisoned_structure_progress_bar",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Rectangle",
+									shadermode = 0,
+									colour = "TestProgressBarBackground",
+									ID = 162932,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+								 
+								{
+									type = "Rectangle",
+									colour =  
+									{
+										0,
+										0,
+										0,
+										192,
+									},
+									shadermode = 0,
+									rectangleType = "Border",
+									ID = 162933,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.13104,
+							0.00545,
+						},
+					},
+					 
+					{
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.05149,
+							0.00201,
+						},
+						name = "strategic_structure_point",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\resources\\flag_victory",
+									ID = 186573,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.05000,
+							0.06392,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0.05149,
+							0.01080,
+						},
+						name = "garrisoned_ambient_use_icon",
+						xAlignToParent = "Middle",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									size =  
+									{
+										0.82812,
+										0.80973,
+									},
+									position =  
+									{
+										0.09379,
+										0.14439,
+									},
+									shadermode = 0,
+									texture = "art\\ui\\ingame\\odds\\ambient_use",
+									ID = 186573,
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.05000,
+							0.06392,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "Group",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleGroup",
+						},
+						position =  
+						{
+							0.10172,
+							0.06990,
+						},
+						Children =  
+						{
+							 
+							{
+								type = "ArtLabel",
+								name = "garrisoned_unit_04_shadow",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+								yAlignToParent = "Stretch",
+								xAlignToParent = "Stretch",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											colour =  
+											{
+												255,
+												255,
+												255,
+												210,
+											},
+											position =  
+											{
+												0,
+												-0.08426,
+											},
+											shadermode = 0,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_shadow",
+											ID = 364637,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "ArtLabel",
+								name = "garrisoned_unit_04_select",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+								yAlignToParent = "Stretch",
+								xAlignToParent = "Stretch",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											colour =  
+											{
+												255,
+												255,
+												255,
+												210,
+											},
+											shadermode = 0,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_select",
+											ID = 364637,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "Button",
+								text = "$806252",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"GameStyles",
+									"CoH_Unit_Icon",
+								},
+								position =  
+								{
+									0,
+									-0.00584,
+								},
+								name = "garrisoned_unit_04_icon",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "select",
+											ID = 304761,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_select",
+											shadermode = 0,
+											states =  
+											{
+												"Active",
+												"Hover",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "HeroBorder",
+											shadermode = 0,
+											position =  
+											{
+												0,
+												-0.01950,
+											},
+											ID = 1649028,
+											size =  
+											{
+												1,
+												1.04811,
+											},
+											texture = "art\\ui\\ingame\\odds\\player_hero_badge_lv5",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "veterancy",
+											size =  
+											{
+												1,
+												0.43000,
+											},
+											ID = 416957,
+											texture = "art\\ui\\ingame\\odds\\veterancy_generic_lv3",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "badge",
+											shadermode = 0,
+											position =  
+											{
+												0,
+												-0.06766,
+											},
+											ID = 242691,
+											size =  
+											{
+												1,
+												1.09630,
+											},
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_base",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "colourMask",
+											ID = 1643073,
+											texture = "",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "icon",
+											shadermode = 0,
+											position =  
+											{
+												0.21776,
+												0.23775,
+											},
+											ID = 242387,
+											size =  
+											{
+												0.58854,
+												0.58929,
+											},
+											texture = "art\\ui\\ingame\\symbols\\unit_allied_engineer_symbol",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "weapon",
+											ID = 332958,
+											texture = "art\\ui\\ingame\\weapons\\weapon_mp44",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Text",
+											nameID = "number",
+											shadermode = 0,
+											textColourTop =  
+											{
+												255,
+												255,
+												255,
+												255,
+											},
+											multiline = false,
+											horzAlign = "Centre",
+											fontname = "trebuchet ms bold 11",
+											size =  
+											{
+												0.15995,
+												0.24213,
+											},
+											position =  
+											{
+												0.62057,
+												0.31991,
+											},
+											ID = 242389,
+											textColourBottom =  
+											{
+												231,
+												231,
+												231,
+												255,
+											},
+											dropShadow = true,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "ProgressBar",
+								Progress =  
+								{
+									type = "ArtLabel",
+									name = "prgLbl_garrisoned_unit_04_health",
+									position =  
+									{
+										0,
+										0,
+									},
+									HitArea =  
+									{
+									},
+									Presentation =  
+									{
+										Art =  
+										{
+											 
+											{
+												type = "Rectangle",
+												shadermode = 0,
+												colour =  
+												{
+													255,
+													255,
+													255,
+													192,
+												},
+												ID = 103547,
+												states =  
+												{
+													"Normal",
+													"Active",
+													"Hover",
+													"Disabled",
+												},
+											},
+											 
+											{
+												type = "Rectangle",
+												shadermode = 0,
+												rectangleType = "Border",
+												ID = 416963,
+												states =  
+												{
+													"Normal",
+													"Active",
+													"Hover",
+													"Disabled",
+												},
+											},
+										},
+									},
+									size =  
+									{
+										0,
+										0.00400,
+									},
+								},
+								HitArea =  
+								{
+								},
+								name = "garrisoned_unit_04_health",
+								position =  
+								{
+									0.01073,
+									0.01050,
+								},
+								style =  
+								{
+									"GameStyles",
+									"CoH_Unit_Progress",
+								},
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Rectangle",
+											shadermode = 0,
+											colour =  
+											{
+												33,
+												33,
+												33,
+												204,
+											},
+											ID = 326432,
+											states =  
+											{
+												"Normal",
+												"Disabled",
+												"Active",
+												"Hover",
+											},
+										},
+										 
+										{
+											type = "Rectangle",
+											shadermode = 0,
+											rectangleType = "Border",
+											ID = 416962,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.02727,
+									0.00400,
+								},
+							},
+						},
+						name = "garrisoned_unit_04",
+						Presentation =  
+						{
+						},
+						size =  
+						{
+							0.04848,
+							0.06923,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "Group",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleGroup",
+						},
+						position =  
+						{
+							0.06857,
+							0.06990,
+						},
+						Children =  
+						{
+							 
+							{
+								type = "ArtLabel",
+								name = "garrisoned_unit_03_shadow",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+								yAlignToParent = "Stretch",
+								xAlignToParent = "Stretch",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											colour =  
+											{
+												255,
+												255,
+												255,
+												210,
+											},
+											position =  
+											{
+												0,
+												-0.08426,
+											},
+											shadermode = 0,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_shadow",
+											ID = 364637,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "ArtLabel",
+								name = "garrisoned_unit_03_select",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+								yAlignToParent = "Stretch",
+								xAlignToParent = "Stretch",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											colour =  
+											{
+												255,
+												255,
+												255,
+												210,
+											},
+											shadermode = 0,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_select",
+											ID = 364637,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "Button",
+								text = "$806253",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"GameStyles",
+									"CoH_Unit_Icon",
+								},
+								position =  
+								{
+									0,
+									-0.00584,
+								},
+								name = "garrisoned_unit_03_icon",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "select",
+											ID = 304761,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_select",
+											shadermode = 0,
+											states =  
+											{
+												"Active",
+												"Hover",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "HeroBorder",
+											shadermode = 0,
+											position =  
+											{
+												0,
+												-0.01950,
+											},
+											ID = 1649028,
+											size =  
+											{
+												1,
+												1.04811,
+											},
+											texture = "art\\ui\\ingame\\odds\\player_hero_badge_lv5",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "veterancy",
+											size =  
+											{
+												1,
+												0.43000,
+											},
+											ID = 416957,
+											texture = "art\\ui\\ingame\\odds\\veterancy_generic_lv3",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "badge",
+											shadermode = 0,
+											position =  
+											{
+												0,
+												-0.06766,
+											},
+											ID = 242691,
+											size =  
+											{
+												1,
+												1.09630,
+											},
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_base",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "colourMask",
+											ID = 1643073,
+											texture = "",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "icon",
+											shadermode = 0,
+											position =  
+											{
+												0.21776,
+												0.23775,
+											},
+											ID = 242387,
+											size =  
+											{
+												0.58854,
+												0.58929,
+											},
+											texture = "art\\ui\\ingame\\symbols\\unit_allied_engineer_symbol",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "weapon",
+											ID = 332958,
+											texture = "art\\ui\\ingame\\weapons\\weapon_mp44",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Text",
+											nameID = "number",
+											shadermode = 0,
+											textColourTop =  
+											{
+												255,
+												255,
+												255,
+												255,
+											},
+											multiline = false,
+											horzAlign = "Centre",
+											fontname = "trebuchet ms bold 11",
+											size =  
+											{
+												0.15995,
+												0.24213,
+											},
+											position =  
+											{
+												0.62057,
+												0.31991,
+											},
+											ID = 242389,
+											textColourBottom =  
+											{
+												231,
+												231,
+												231,
+												255,
+											},
+											dropShadow = true,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "ProgressBar",
+								Progress =  
+								{
+									type = "ArtLabel",
+									name = "prgLbl_garrisoned_unit_03_health",
+									position =  
+									{
+										0,
+										0,
+									},
+									HitArea =  
+									{
+									},
+									Presentation =  
+									{
+										Art =  
+										{
+											 
+											{
+												type = "Rectangle",
+												shadermode = 0,
+												colour =  
+												{
+													255,
+													255,
+													255,
+													192,
+												},
+												ID = 103547,
+												states =  
+												{
+													"Normal",
+													"Active",
+													"Hover",
+													"Disabled",
+												},
+											},
+											 
+											{
+												type = "Rectangle",
+												shadermode = 0,
+												rectangleType = "Border",
+												ID = 416963,
+												states =  
+												{
+													"Normal",
+													"Active",
+													"Hover",
+													"Disabled",
+												},
+											},
+										},
+									},
+									size =  
+									{
+										0,
+										0.00400,
+									},
+								},
+								HitArea =  
+								{
+								},
+								name = "garrisoned_unit_03_health",
+								position =  
+								{
+									0.01073,
+									0.01050,
+								},
+								style =  
+								{
+									"GameStyles",
+									"CoH_Unit_Progress",
+								},
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Rectangle",
+											shadermode = 0,
+											colour =  
+											{
+												33,
+												33,
+												33,
+												204,
+											},
+											ID = 326432,
+											states =  
+											{
+												"Normal",
+												"Disabled",
+												"Active",
+												"Hover",
+											},
+										},
+										 
+										{
+											type = "Rectangle",
+											shadermode = 0,
+											rectangleType = "Border",
+											ID = 416962,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.02727,
+									0.00400,
+								},
+							},
+						},
+						name = "garrisoned_unit_03",
+						Presentation =  
+						{
+						},
+						size =  
+						{
+							0.04848,
+							0.06923,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "Group",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleGroup",
+						},
+						position =  
+						{
+							0.03543,
+							0.06990,
+						},
+						Children =  
+						{
+							 
+							{
+								type = "ArtLabel",
+								name = "garrisoned_unit_02_shadow",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+								yAlignToParent = "Stretch",
+								xAlignToParent = "Stretch",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											colour =  
+											{
+												255,
+												255,
+												255,
+												210,
+											},
+											position =  
+											{
+												0,
+												-0.08426,
+											},
+											shadermode = 0,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_shadow",
+											ID = 364637,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "ArtLabel",
+								name = "garrisoned_unit_02_select",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+								yAlignToParent = "Stretch",
+								xAlignToParent = "Stretch",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											colour =  
+											{
+												255,
+												255,
+												255,
+												210,
+											},
+											shadermode = 0,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_select",
+											ID = 364637,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "Button",
+								text = "$806254",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"GameStyles",
+									"CoH_Unit_Icon",
+								},
+								position =  
+								{
+									0,
+									-0.00584,
+								},
+								name = "garrisoned_unit_02_icon",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "select",
+											ID = 304761,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_select",
+											shadermode = 0,
+											states =  
+											{
+												"Active",
+												"Hover",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "HeroBorder",
+											shadermode = 0,
+											position =  
+											{
+												0,
+												-0.01950,
+											},
+											ID = 1649028,
+											size =  
+											{
+												1,
+												1.04811,
+											},
+											texture = "art\\ui\\ingame\\odds\\player_hero_badge_lv5",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "veterancy",
+											size =  
+											{
+												1,
+												0.43000,
+											},
+											ID = 416957,
+											texture = "art\\ui\\ingame\\odds\\veterancy_generic_lv3",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "badge",
+											shadermode = 0,
+											position =  
+											{
+												0,
+												-0.06766,
+											},
+											ID = 242691,
+											size =  
+											{
+												1,
+												1.09630,
+											},
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_base",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "colourMask",
+											ID = 1643073,
+											texture = "",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "icon",
+											shadermode = 0,
+											position =  
+											{
+												0.21776,
+												0.23775,
+											},
+											ID = 242387,
+											size =  
+											{
+												0.58854,
+												0.58929,
+											},
+											texture = "art\\ui\\ingame\\symbols\\unit_allied_engineer_symbol",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "weapon",
+											ID = 332958,
+											texture = "art\\ui\\ingame\\weapons\\weapon_mp44",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Text",
+											nameID = "number",
+											shadermode = 0,
+											textColourTop =  
+											{
+												255,
+												255,
+												255,
+												255,
+											},
+											multiline = false,
+											horzAlign = "Centre",
+											fontname = "trebuchet ms bold 11",
+											size =  
+											{
+												0.15995,
+												0.24213,
+											},
+											position =  
+											{
+												0.62057,
+												0.31991,
+											},
+											ID = 242389,
+											textColourBottom =  
+											{
+												231,
+												231,
+												231,
+												255,
+											},
+											dropShadow = true,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "ProgressBar",
+								Progress =  
+								{
+									type = "ArtLabel",
+									name = "prgLbl_garrisoned_unit_02_health",
+									position =  
+									{
+										0,
+										0,
+									},
+									HitArea =  
+									{
+									},
+									Presentation =  
+									{
+										Art =  
+										{
+											 
+											{
+												type = "Rectangle",
+												shadermode = 0,
+												colour =  
+												{
+													255,
+													255,
+													255,
+													192,
+												},
+												ID = 103547,
+												states =  
+												{
+													"Normal",
+													"Active",
+													"Hover",
+													"Disabled",
+												},
+											},
+											 
+											{
+												type = "Rectangle",
+												shadermode = 0,
+												rectangleType = "Border",
+												ID = 416963,
+												states =  
+												{
+													"Normal",
+													"Active",
+													"Hover",
+													"Disabled",
+												},
+											},
+										},
+									},
+									size =  
+									{
+										0,
+										0.00400,
+									},
+								},
+								HitArea =  
+								{
+								},
+								name = "garrisoned_unit_02_health",
+								position =  
+								{
+									0.01073,
+									0.01050,
+								},
+								style =  
+								{
+									"GameStyles",
+									"CoH_Unit_Progress",
+								},
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Rectangle",
+											shadermode = 0,
+											colour =  
+											{
+												33,
+												33,
+												33,
+												204,
+											},
+											ID = 326432,
+											states =  
+											{
+												"Normal",
+												"Disabled",
+												"Active",
+												"Hover",
+											},
+										},
+										 
+										{
+											type = "Rectangle",
+											shadermode = 0,
+											rectangleType = "Border",
+											ID = 416962,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.02727,
+									0.00400,
+								},
+							},
+						},
+						name = "garrisoned_unit_02",
+						Presentation =  
+						{
+						},
+						size =  
+						{
+							0.04848,
+							0.06923,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "Group",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleGroup",
+						},
+						position =  
+						{
+							0.00228,
+							0.06990,
+						},
+						Children =  
+						{
+							 
+							{
+								type = "ArtLabel",
+								name = "garrisoned_unit_01_shadow",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+								yAlignToParent = "Stretch",
+								xAlignToParent = "Stretch",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											colour =  
+											{
+												255,
+												255,
+												255,
+												210,
+											},
+											position =  
+											{
+												0,
+												-0.08426,
+											},
+											shadermode = 0,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_shadow",
+											ID = 364637,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "ArtLabel",
+								name = "garrisoned_unit_01_select",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"DefaultStyles",
+									"defStyleLabel",
+								},
+								position =  
+								{
+									0,
+									0,
+								},
+								yAlignToParent = "Stretch",
+								xAlignToParent = "Stretch",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											colour =  
+											{
+												255,
+												255,
+												255,
+												210,
+											},
+											shadermode = 0,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_select",
+											ID = 364637,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "Button",
+								text = "$806255",
+								HitArea =  
+								{
+								},
+								style =  
+								{
+									"GameStyles",
+									"CoH_Unit_Icon",
+								},
+								position =  
+								{
+									0,
+									-0.00584,
+								},
+								name = "garrisoned_unit_01_icon",
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Graphic",
+											nameID = "select",
+											ID = 304761,
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_select",
+											shadermode = 0,
+											states =  
+											{
+												"Active",
+												"Hover",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "HeroBorder",
+											shadermode = 0,
+											position =  
+											{
+												0,
+												-0.01950,
+											},
+											ID = 1649028,
+											size =  
+											{
+												1,
+												1.04811,
+											},
+											texture = "art\\ui\\ingame\\odds\\player_hero_badge_lv5",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "veterancy",
+											size =  
+											{
+												1,
+												0.43000,
+											},
+											ID = 416957,
+											texture = "art\\ui\\ingame\\odds\\veterancy_generic_lv3",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "badge",
+											shadermode = 0,
+											position =  
+											{
+												0,
+												-0.06766,
+											},
+											ID = 242691,
+											size =  
+											{
+												1,
+												1.09630,
+											},
+											texture = "art\\ui\\ingame\\units\\allied_garrisoned_badge_base",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "colourMask",
+											ID = 1643073,
+											texture = "",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "icon",
+											shadermode = 0,
+											position =  
+											{
+												0.21776,
+												0.23775,
+											},
+											ID = 242387,
+											size =  
+											{
+												0.58854,
+												0.58929,
+											},
+											texture = "art\\ui\\ingame\\symbols\\unit_allied_engineer_symbol",
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Graphic",
+											nameID = "weapon",
+											ID = 332958,
+											texture = "art\\ui\\ingame\\weapons\\weapon_mp44",
+											shadermode = 0,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+										 
+										{
+											type = "Text",
+											nameID = "number",
+											shadermode = 0,
+											textColourTop =  
+											{
+												255,
+												255,
+												255,
+												255,
+											},
+											multiline = false,
+											horzAlign = "Centre",
+											fontname = "trebuchet ms bold 11",
+											size =  
+											{
+												0.15995,
+												0.24213,
+											},
+											position =  
+											{
+												0.62057,
+												0.31991,
+											},
+											ID = 242389,
+											textColourBottom =  
+											{
+												231,
+												231,
+												231,
+												255,
+											},
+											dropShadow = true,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.04848,
+									0.06923,
+								},
+							},
+							 
+							{
+								type = "ProgressBar",
+								Progress =  
+								{
+									type = "ArtLabel",
+									name = "prgLbl_garrisoned_unit_01_health",
+									position =  
+									{
+										0,
+										0,
+									},
+									HitArea =  
+									{
+									},
+									Presentation =  
+									{
+										Art =  
+										{
+											 
+											{
+												type = "Rectangle",
+												shadermode = 0,
+												colour =  
+												{
+													255,
+													255,
+													255,
+													192,
+												},
+												ID = 103547,
+												states =  
+												{
+													"Normal",
+													"Active",
+													"Hover",
+													"Disabled",
+												},
+											},
+											 
+											{
+												type = "Rectangle",
+												shadermode = 0,
+												rectangleType = "Border",
+												ID = 416963,
+												states =  
+												{
+													"Normal",
+													"Active",
+													"Hover",
+													"Disabled",
+												},
+											},
+										},
+									},
+									size =  
+									{
+										0,
+										0.00400,
+									},
+								},
+								HitArea =  
+								{
+								},
+								name = "garrisoned_unit_01_health",
+								position =  
+								{
+									0.01073,
+									0.01050,
+								},
+								style =  
+								{
+									"GameStyles",
+									"CoH_Unit_Progress",
+								},
+								Presentation =  
+								{
+									Art =  
+									{
+										 
+										{
+											type = "Rectangle",
+											shadermode = 0,
+											colour =  
+											{
+												33,
+												33,
+												33,
+												204,
+											},
+											ID = 326432,
+											states =  
+											{
+												"Normal",
+												"Disabled",
+												"Active",
+												"Hover",
+											},
+										},
+										 
+										{
+											type = "Rectangle",
+											shadermode = 0,
+											rectangleType = "Border",
+											ID = 416962,
+											states =  
+											{
+												"Normal",
+												"Active",
+												"Hover",
+												"Disabled",
+											},
+										},
+									},
+								},
+								size =  
+								{
+									0.02727,
+									0.00400,
+								},
+							},
+						},
+						name = "garrisoned_unit_01",
+						Presentation =  
+						{
+						},
+						size =  
+						{
+							0.04848,
+							0.06923,
+						},
+					},
+					 
+					{
+						visible = false,
+						type = "ArtLabel",
+						name = "structure_decorator_ui",
+						HitArea =  
+						{
+						},
+						style =  
+						{
+							"DefaultStyles",
+							"defStyleLabel",
+						},
+						position =  
+						{
+							0,
+							0,
+						},
+						yAlignToParent = "Stretch",
+						xAlignToParent = "Stretch",
+						Presentation =  
+						{
+							Art =  
+							{
+								 
+								{
+									type = "Graphic",
+									nameID = "boobytrap",
+									shadermode = 0,
+									position =  
+									{
+										0.41826,
+										0.21157,
+									},
+									ID = 1608492,
+									size =  
+									{
+										0.17129,
+										0.23808,
+									},
+									texture = "",
+									states =  
+									{
+										"Normal",
+										"Active",
+										"Hover",
+										"Disabled",
+									},
+								},
+							},
+						},
+						size =  
+						{
+							0.15299,
+							0.14862,
+						},
+					},
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.15299,
+					0.14862,
+				},
+			},
+			 
+			{
+				visible = false,
+				type = "Group",
+				HitArea =  
+				{
+				},
+				style =  
+				{
+					"DefaultStyles",
+					"defStyleGroup",
+				},
+				position =  
+				{
+					0.29652,
+					0.03756,
+				},
+				name = "position_decorator_grp",
+				Presentation =  
+				{
+				},
+				size =  
+				{
+					0.08323,
+					0.11352,
+				},
+			},
+		},
+		size =  
+		{
+			1,
+			1,
+		},
+	},
+}
+ToolInfo =  
+{
+	version = 3,
+	WidgetInfo =  
+	{
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "grp_screen",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "text_kicker_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "kicker_txt",
+			HitAreaGuides =  
+			{
+			},
+			type = "TextLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "upgrade_kicker_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "kicker_upgrade",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "veterancy_kicker_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "kicker_veterancy",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "resource_kicker_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "resource_kicker_art",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "resource_kicker_txt",
+			HitAreaGuides =  
+			{
+			},
+			type = "TextLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "projectile_decorator_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "projectile_countdown_txt",
+			HitAreaGuides =  
+			{
+			},
+			type = "TextLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "demolition_decorator_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "demolition_detonate_btn",
+			HitAreaGuides =  
+			{
+			},
+			type = "Button",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "demolition_txt",
+			HitAreaGuides =  
+			{
+			},
+			type = "TextLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_entity_decorator_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_entity_decorator_progress",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_squad_entity_decorator_progress",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_decorator_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_decorator_special",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_hero_wings",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_decorator_army_item",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_icon_bounding_box",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_debuff_icon",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_buff_icon",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_generic_progress_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_vehicle_generic_progress_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_crew_health_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_vehicle_crew_health_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_decorator_ui",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_veterancy_art",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_health_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_vehicle_health_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_decorator_operations_level",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "level_box",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "vehicle_decorator_special_text",
+			HitAreaGuides =  
+			{
+			},
+			type = "TextLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "structure_mine_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "structure_mine_health_bar_S",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_structure_mine_health_bar_S",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "structure_mine_progress_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_structure_mine_progress_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "construction_decorator_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "generic_progress_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_generic_progress_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_special",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_hero_wings",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_army_item",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_hero_level",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_icon_bounding_box",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_debuff_icon",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_buff_icon",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			type = "ArtLabel",
+			name = "squad_decorator_suppressed",
+			HitAreaGuides =  
+			{
+			},
+			hidden = true,
+			ArtGuides =  
+			{
+			},
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_weapon_progress",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_squad_decorator_weapon_progress",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_ui",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_aura",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_icon_grp_U",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			type = "ArtLabel",
+			name = "squad_decorator_shadow_U",
+			HitAreaGuides =  
+			{
+			},
+			hidden = true,
+			ArtGuides =  
+			{
+			},
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_icon_U",
+			HitAreaGuides =  
+			{
+			},
+			type = "Button",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_icon_grp_S",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_shadow_S",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_icon_S",
+			HitAreaGuides =  
+			{
+			},
+			type = "Button",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_veterancy_art",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_team_weapon_decorator_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_squad_team_weapon_decorator_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_squad_decorator_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			type = "ArtLabel",
+			name = "squad_decorator_retreat_art",
+			HitAreaGuides =  
+			{
+			},
+			hidden = true,
+			ArtGuides =  
+			{
+			},
+		},
+		 
+		{
+			type = "ArtLabel",
+			name = "squad_decorator_cover_art",
+			HitAreaGuides =  
+			{
+			},
+			hidden = true,
+			ArtGuides =  
+			{
+			},
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_operations_level",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_level_ box",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "squad_decorator_special_text",
+			HitAreaGuides =  
+			{
+			},
+			type = "TextLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "strategic_point_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "strategic_point_capture_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_strategic_point_capture_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "strategic_point_icon",
+			HitAreaGuides =  
+			{
+			},
+			type = "Button",
+		},
+		 
+		{
+			type = "ArtLabel",
+			name = "strategic_point_enemy",
+			HitAreaGuides =  
+			{
+			},
+			hidden = true,
+			ArtGuides =  
+			{
+			},
+		},
+		 
+		{
+			type = "ArtLabel",
+			name = "strategic_point_owned",
+			HitAreaGuides =  
+			{
+			},
+			hidden = true,
+			ArtGuides =  
+			{
+			},
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "strategic_point_resource_rate",
+			HitAreaGuides =  
+			{
+			},
+			type = "TextLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "strategic_point_decorator_ui",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "structure_default_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "structure_default_health_bar_S",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_structure_default_health_bar_S",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "structure_default_progress_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_structure_default_progress_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "structure_casualty_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_structure_casualty_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "structure_garrisoned_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_structure_casualty_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_garrisoned_structure_casualty_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_structure_health_bar_S",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_garrisoned_structure_health_bar_S",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_structure_capture_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_garrisoned_structure_capture_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_structure_progress_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_garrisoned_structure_progress_bar",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			type = "ArtLabel",
+			name = "strategic_structure_point",
+			HitAreaGuides =  
+			{
+			},
+			hidden = true,
+			ArtGuides =  
+			{
+			},
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_ambient_use_icon",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_04",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_04_shadow",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_04_select",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_04_icon",
+			HitAreaGuides =  
+			{
+			},
+			type = "Button",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_04_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_garrisoned_unit_04_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_03",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_03_shadow",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_03_select",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_03_icon",
+			HitAreaGuides =  
+			{
+			},
+			type = "Button",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_03_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_garrisoned_unit_03_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_02",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_02_shadow",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_02_select",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_02_icon",
+			HitAreaGuides =  
+			{
+			},
+			type = "Button",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_02_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_garrisoned_unit_02_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "Component",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_01",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_01_shadow",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_01_select",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_01_icon",
+			HitAreaGuides =  
+			{
+			},
+			type = "Button",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "garrisoned_unit_01_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "ProgressBar",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "prgLbl_garrisoned_unit_01_health",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "structure_decorator_ui",
+			HitAreaGuides =  
+			{
+			},
+			type = "ArtLabel",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "position_decorator_grp",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+		 
+		{
+			ArtGuides =  
+			{
+			},
+			name = "grp_tooltips",
+			HitAreaGuides =  
+			{
+			},
+			type = "Group",
+		},
+	},
+	Guides =  
+	{
+	},
+	ScreenInfo =  
+	{
+		LocaleRange =  
+		{
+			806250,
+			806499,
+		},
+	},
+}

@@ -18,8 +18,11 @@ yet ([`changes.md`](changes.md)).
 - The 20 % per rank idea is dropped. The range and sight increases of 2026-11-07 and 2026-11-22
   were tests and are withdrawn (`changes.md`, Removed); every unit starts from stock values.
 - Rank icons for 4 and 5 are made with Codex in the family of the stock rank 1 to 3 icons, with
-  those icons as references, and reviewed until they pass. The indicator above units' heads keeps
-  the stock design: nothing new is drawn for it.
+  those icons as references, and reviewed until they pass. The marks above units' heads keep the
+  stock design and nothing new is drawn for them, but they count the rank: four marks at rank 4,
+  five at rank 5 (the user, 2026-11-27, correcting a build that kept rank 3's three marks: "only
+  its structure stays; the number of stars must show above the heads", as the first request had
+  said: "as the game's current standard, or as Blitzkrieg does").
 - Future: special capabilities offered in the commander trees, as Blitzkrieg does.
 
 Blitzkrieg ships 175 squads with five ranks and 156 with four on this engine
@@ -77,14 +80,16 @@ capability that no other unit of its kind has. Values multiply the unit's value 
 
 ## Rank icons
 
-Ranks 4 and 5 keep rank 3's art above the units' heads (`icon_name`, as the user asked) and take new
-textures on the selection panel (`taskbar_icon_name`) and in the rank-up message
-(`kicker_icon_name`), in the stock families:
+Ranks 4 and 5 take new textures above the units' heads (`icon_name`), on the selection panel
+(`taskbar_icon_name`) and in the rank-up message (`kicker_icon_name`), in the stock families. As at
+the stock ranks, one texture serves above the heads and on the panel, except for the British
+officers' and the Panzer Elite panels, which have their own:
 
 | Textures | Size | Used for |
 | --- | --- | --- |
-| `odds/veterancy_generic_lv4`, `_lv5` | 64 x 32 | US and Wehrmacht infantry, panel |
-| `odds/veterancy_gnrc_vehicle_lv4`, `_lv5` | 128 x 32 | US and Wehrmacht vehicles, panel |
+| `odds/veterancy_generic_lv4`, `_lv5` | 64 x 32 | above the heads of US and Wehrmacht infantry and the British officers; the infantry's panel |
+| `odds/veterancy_gnrc_vehicle_lv4`, `_lv5` | 128 x 32 | US and Wehrmacht vehicles, above the heads and on the panel |
+| `odds/veterancy_axis_4`, `_5` | 16 x 16 | Panzer Elite, above the heads (hidden by the stock game, as ranks 1 to 3 are) |
 | `odds/veterancy_axis_taskbar_04`, `_05` | 64 x 64 | Panzer Elite, panel |
 | `odds/veterancy_allies_taskbar_04`, `_05` | 64 x 64 | British officers, panel |
 | `odds/veterancy_kicker_allies_4`, `_5` | 64 x 64 | US and British rank-up message (chevrons) |
@@ -92,7 +97,17 @@ textures on the selection panel (`taskbar_icon_name`) and in the rank-up message
 | `research/icon_research_axis_<group>_vet_4`, `_5` | 64 x 64 | Kampfkraft purchase buttons, four groups |
 | `upgrades/icon_upgrade_pnze_offense_04`, `_05`, `defense_04`, `_05` | 64 x 64 | Panzer Elite path buttons (IV, V) |
 
-How Codex's masters became these textures: rulings 11 to 14.
+How Codex's masters became these textures: rulings 11 to 14 and 16.
+
+**Panzer Elite path marks.** Above a Panzer Elite squad the stock game shows one mark per path
+level chosen (the offensive or defensive mark), and a flashing "choose a path" indicator where the
+next mark goes. They are art objects of the squad and vehicle decorators
+(`art/ui/screens/decorators.screen` and `decorators_widescreen.screen`: `upgrade01` to `03`,
+`upgrade_indicator01` to `03`) and flashes in `art/ui/animations/decorators.lua`. The mod adds a
+fourth and fifth of each, copies of the third: the stock marks stand two on a row with the third
+centred below, and marks 4 and 5 stand left and right of mark 3, so level 5 shows two marks over
+three (ruling 15). Ranks 4 and 5 flash the indicator in their own place, and the level 4 and 5
+paths put their mark there.
 
 ## How it is built
 
@@ -104,10 +119,14 @@ How Codex's masters became these textures: rulings 11 to 14.
 - `node scripts/build-veterancy.js --write | --check`: the squads no other feature writes, the eight
   Kampfkraft purchases (`upgrade/axis/hedgefire_veteran_<group>_<4|5>`) and their Kampfkraft Center
   buttons, the eight Panzer Elite paths (`upgrade/axis_pe/hedgefire_vet_<kind>_<path>_<4|5>`), the
-  strings (localization range `veterancy`), and `reports/veterancy-build.json` (every squad's kind,
-  thresholds and rank contents, for review). Check mode also verifies that every squad file in the
-  mod source carries the layer and that ranks 1 to 3 stay stock.
-- `tools\art-venv\Scripts\python.exe scripts\export-veterancy-icons.py [--check]`: the 24 textures
+  strings (localization range `veterancy`), the decorator screens and flashes with the fourth and
+  fifth path marks (`Data/art/ui/screens/decorators*.screen`, `Data/art/ui/animations/decorators.lua`,
+  made by `scripts/lib/path-marks.js` from the stock files in `reference/ui-originals/WW2Art`), and
+  `reports/veterancy-build.json` (every squad's kind, thresholds and rank contents, for review).
+  Check mode also verifies that every squad file in the mod source carries the layer, that ranks 1
+  to 3 stay stock, that every rank 4 and 5 texture exists, and that every path mark the new ranks
+  and paths switch exists in both screens with a flash bound to it.
+- `tools\art-venv\Scripts\python.exe scripts\export-veterancy-icons.py [--check]`: the 26 textures
   from the masters in `design/hedgefire/veterancy/`, and `reports/veterancy-icons.json`.
 - In game: `tests/runtime/cases/veterancy_five_ranks.scar`, once per army (commands in its header),
   then the start-up check (`--boots 20`).
@@ -116,26 +135,33 @@ How Codex's masters became these textures: rulings 11 to 14.
 
 Without the game: `node scripts/build-veterancy.js --check` (250 squads: 69 line infantry, 30
 artillery, 28 anti-tank guns, 19 machine-gun teams, 6 snipers, 39 tanks, 57 light vehicles, 2
-officers; 84 earn ranks by combat, 110 by purchase, 56 through Panzer Elite paths), the garrison
-repair and Elite Mortar checks, `export-veterancy-icons.py --check` (24 textures) and
-`manage.py check`.
+officers; 84 earn ranks by combat, 110 by purchase, 56 through Panzer Elite paths; 112 path-mark
+decorators found in both screens with their flashes), the garrison repair and Elite Mortar checks,
+`export-veterancy-icons.py --check` (26 textures) and `manage.py check`.
 
-In game, `veterancy_five_ranks` on 2026-11-27 (Skirmish, `2p_argentan_crossroads`):
+In game, `veterancy_five_ranks` on 2026-11-27 (Skirmish, `2p_argentan_crossroads`), after the
+correction of the marks above the heads (the first build passed the same checks in runs
+`20261126T230515Z` to `20261126T231254Z`):
 
 | Army | Run | Checks | Measured |
 | --- | --- | --- | --- |
-| US | `20261126T230739Z` | 24 | ranks at 60 / 108 (Sherman) and 64 / 128 (Riflemen); Sherman health x1.2 and sight 52.5 m, and its gun hitting a truck at 51 m where a stock Sherman stayed silent; Riflemen healing 0.176 hit points a second at rank 4 (rank 3: none), one more man (6 -> 7), reinforced and refilled after losing two; sniper health x1.15 and sight 70 m; machine-gun sight 52.5 m; jeep sight 82.5 m |
-| Wehrmacht | `20261126T231012Z` | 65 | each Kampfkraft level raising its group one rank (tanks, infantry, support, vehicles), levels 4 and 5 giving ranks 4 and 5, Grenadiers made after level 5 starting at rank 5; Panzer IV health x1.2, sight 52.5 m and its gun hitting a truck at 52 m where a stock Puma stayed silent; Grenadiers 4 -> 5 men; sniper health x1.15 and sight 80 m; MG42 and Puma sight 52.5 m; motorcycle sight 82.5 m |
-| Panzer Elite | `20261126T230515Z` | 23 | Jagdpanther rank 5 (366), sight 52.5 m and its gun hitting a truck at 60 m where a 222 stayed silent; Panzer Grenadiers: offensive 4 refused at rank 3, bought at rank 4, defensive 4 then refused, defensive 5 bought at rank 5; 3 -> 4 men; 222 sight 52.5 m |
-| British | `20261126T231254Z` | 9 | Lieutenant ranks at 102 / 198 and Captain at 60 / 108; rank 5 gives exactly 100 manpower and 50 munitions, with its message |
+| US | `20261127T073607Z` | 24 | ranks at 60 / 108 (Sherman) and 64 / 128 (Riflemen); Sherman health x1.2 and sight 52.5 m, and its gun hitting a truck at 51 m where a stock Sherman stayed silent; Riflemen healing 0.176 hit points a second at rank 4 (rank 3: none), one more man (6 -> 7), reinforced and refilled after losing two; sniper health x1.15 and sight 70 m; machine-gun sight 52.5 m; jeep sight 82.5 m |
+| Wehrmacht | `20261127T073942Z` | 65 | each Kampfkraft level raising its group one rank (tanks, infantry, support, vehicles), levels 4 and 5 giving ranks 4 and 5, Grenadiers made after level 5 starting at rank 5; Panzer IV health x1.2, sight 52.5 m and its gun hitting a truck at 52 m where a stock Puma stayed silent; Grenadiers 4 -> 5 men; sniper health x1.15 and sight 80 m; MG42 and Puma sight 52.5 m; motorcycle sight 82.5 m |
+| Panzer Elite | `20261127T073111Z` | 28 | Jagdpanther rank 5 (366), sight 52.5 m and its gun hitting a truck at 60 m where a 222 stayed silent; Panzer Grenadiers: offensive 4 refused at rank 3, bought at rank 4, defensive 4 then refused, defensive 5 bought at rank 5; 3 -> 4 men; 222 sight 52.5 m, and the 222 buying the five vehicle paths in turn |
+| British | `20261127T074235Z` | 9 | Lieutenant ranks at 102 / 198 and Captain at 60 / 108; rank 5 gives exactly 100 manpower and 50 munitions, with its message |
 
-The screenshots of every run were looked at. US and British: ranks 4 and 5 keep rank 3's marks
-above the heads, the selection panel shows four and five marks inside the badge (infantry), and
-the rank-up message shows the new chevron badge with its glow (the officers' rank 5 also its
-"Field promotion" message). Wehrmacht: the Kampfkraft Center offers level 4 after level 3 and
+The screenshots of every run were looked at. Above the heads, Riflemen, Grenadiers and the
+Lieutenant show three marks at rank 3, four at rank 4 and five at rank 5, in rank 3's span over
+the health bar; a Sherman shows four and five, a rank-5 Panzer IV five. Panzer Grenadiers show
+their path marks two over one at level 3, two over two after level 4 and two over three after
+level 5 (the defensive shield in the fifth place), and a 222 with all five levels two over three
+with its defensive fourth mark on the left; the fifth "choose a path" indicator was caught
+flashing 0.5 s after the rank-up. The selection panel shows four and five marks inside the badge
+(infantry), and the rank-up message the new chevron badge with its glow (the officers' rank 5 also
+its "Field promotion" message). Wehrmacht: the Kampfkraft Center offers level 4 after level 3 and
 level 5 after level 4 (the level-4 button with one empty diamond) and nothing after level 5.
 Panzer Elite: the path buttons show IV at rank 4 and V at rank 5 and go once bought. Start-up
-check: 20 starts, no crash (run `20261126T231417Z-boots`).
+check: 20 starts, no crash (run `20261127T074405Z-boots`).
 
 ## Limits
 
@@ -147,10 +173,15 @@ check: 20 starts, no crash (run `20261126T231417Z-boots`).
 - **Skirmish only**, one map, one opponent. Campaign missions and LAN are not tested; the campaign
   squads carry the same ranks.
 - **Textures the game does not show here:** the Panzer Elite hide their rank art in the stock game
-  (`hide_ingame_veterancy_art`), so their panel diamonds and rank-up diamonds did not appear, as
-  ranks 1 to 3 do not; the British officers' panel shows no chevrons at any rank; and Wehrmacht
-  ranks bought at the Kampfkraft Center showed no rank-up message, the stock level 3 included. The
-  textures exist so that each family is complete wherever the game draws it.
+  (`hide_ingame_veterancy_art`), so their dots above the heads, panel diamonds and rank-up
+  diamonds did not appear, as ranks 1 to 3 do not; the British officers' panel shows no chevrons
+  at any rank; and Wehrmacht ranks bought at the Kampfkraft Center showed no rank-up message, the
+  stock level 3 included. The textures exist so that each family is complete wherever the game
+  draws it.
+- **Not looked at:** the fourth "choose a path" indicator (it is lit for 0.3 s in every 2.5 s and
+  no frame caught it; it is built as the fifth, which one did), and a rank 4 or 5 squad's marks on
+  the badge of a building it holds (which of the squad's rank textures that badge takes is not
+  known; ranks 4 and 5 name four- and five-mark textures in all three fields).
 - The range bonus is on the squad's main hardpoint, so a team weapon's crew carry it on their own
   small arms too (ruling 3).
 - The Wehrmacht AI may buy levels 4 and 5: they keep level 3's AI settings.
@@ -162,9 +193,11 @@ check: 20 starts, no crash (run `20261126T231417Z-boots`).
 Decided by the agent while executing the approved plan; each says what it costs if wrong.
 
 1. **Which texture goes where.** The probe showed `icon_name` above the heads, `taskbar_icon_name`
-   on the selection panel and `kicker_icon_name` in the rank-up message, so ranks 4 and 5 keep
-   rank 3's `icon_name` and take new panel and message textures, as the plan said. If wrong: one
-   field per family in `config/veterancy.json`.
+   on the selection panel and `kicker_icon_name` in the rank-up message. Ranks 4 and 5 take their
+   family's rank 4 and 5 texture in all three fields, as Blitzkrieg's ranks 4 and 5 do (their
+   `icon_name` and `taskbar_icon_name` are `veterancy_generic_lv4` and `_lv5`). The first build
+   kept rank 3's `icon_name`, reading "nothing new above the heads" as "rank 3's marks"; the user
+   corrected it on 2026-11-27. If wrong: the texture map in `config/veterancy.json`.
 2. **One more soldier is a per-squad factor.** `max_squad_size` changes every loadout row (+1 gave
    the Riflemen two more men), so the build picks, per squad, a multiplication that raises only the
    largest row by one whether the engine rounds, floors or multiplies the total (Riflemen x1.225).
@@ -193,10 +226,11 @@ Decided by the agent while executing the approved plan; each says what it costs 
    in the configuration.
 7. **Panzer Elite.** Ranks 4 and 5 give nothing by themselves except rank 5's signature, as the
    stock Panzer Elite ranks give nothing but a marker; the level 4 and 5 paths carry the bonuses.
-   The new rank entries show rank 3's "choose a path" indicator again, which the path purchase
-   switches off as level 3's does; the level 4 and 5 paths do not change the three path pips
-   above the squad (nothing new above heads). Squads whose ranks add a path automatically
-   (Eselschreck, Vampire, the 251 and the Bergetiger) add the level 4 and 5 defensive paths.
+   The new rank entries flash the "choose a path" indicator in the fourth and fifth mark's place,
+   and the level 4 and 5 paths switch it off and show their mark there, as levels 1 to 3 do in
+   theirs (the first build kept three marks; corrected with ruling 1). Squads whose ranks add a
+   path automatically (Eselschreck, Vampire, the 251 and the Bergetiger) add the level 4 and 5
+   defensive paths.
 8. **Thresholds by how a squad earns them.** A rank 3 of 1000 or more is bought (Wehrmacht):
    +1000 and +2000. Every other squad, including the Wehrmacht's captured Hotchkiss (6 / 12 / 18),
    follows the combat rule.
@@ -232,6 +266,22 @@ Decided by the agent while executing the approved plan; each says what it costs 
     marks looked grey); the export keeps, per 4 x 4 block, Pillow's encoding or a direct one with
     the block's own extremes as endpoints, whichever is closer. Re-encoding the stock textures
     this way is exact for the panel marks and within 18 alpha and 3 colour levels for the others.
+15. **Where path marks 4 and 5 stand.** The stock decorators have three places, two on a row and
+    the third centred below; the mod adds two more on the third's row, left and right of it, as
+    far from it as the second is from the first (`scripts/lib/path-marks.js`). Two rows keep the
+    marks under the unit's badge (in the widescreen layout the lower row of three is exactly the
+    badge's width); a third row would hang lower over the unit. Level 4 shows two marks over two,
+    level 5 two over three. The added art objects are copies of the third with their own name,
+    place and ID, and the added flashes copies of the level-3 flash on the new indicator; nothing
+    else in the three files changes (the build parses its output to verify it). The stock vehicle
+    paths' decorator that switches the indicator off names `vehicle_upgrade_flash1`; the copies
+    keep it, as a decorator that switches off plays nothing. If wrong: the rule in
+    `scripts/lib/path-marks.js`.
+16. **The Panzer Elite dots above the heads.** `veterancy_axis_4` and `_5` are hidden in game, as
+    the stock Panzer Elite dots are, and exist so that a rank 4 or 5 entry never names rank 3's
+    three dots. They have no Codex master (nothing new is drawn above heads): the export draws the
+    stock rank-1 dot where the same rank's Panzer Elite diamonds stand (a square, a die), on the
+    stock dots' spacing. If wrong: their family in `scripts/export-veterancy-icons.py`.
 
 ## Stock veterancy
 

@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "design": "docs/veterancy.md",
   "scope": {
     "races": ["allies", "axis", "axis_panzer_elite"],
@@ -71,6 +71,7 @@
   "textures": {
     "odds/veterancy_generic_lv3": ["odds/veterancy_generic_lv4", "odds/veterancy_generic_lv5"],
     "odds/veterancy_gnrc_vehicle_lv3": ["odds/veterancy_gnrc_vehicle_lv4", "odds/veterancy_gnrc_vehicle_lv5"],
+    "odds/veterancy_axis_3": ["odds/veterancy_axis_4", "odds/veterancy_axis_5"],
     "odds/veterancy_axis_taskbar_03": ["odds/veterancy_axis_taskbar_04", "odds/veterancy_axis_taskbar_05"],
     "odds/veterancy_allies_taskbar_03": ["odds/veterancy_allies_taskbar_04", "odds/veterancy_allies_taskbar_05"],
     "odds/veterancy_kicker_axis_3": ["odds/veterancy_kicker_axis_4", "odds/veterancy_kicker_axis_5"],

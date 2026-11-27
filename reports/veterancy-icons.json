@@ -299,6 +299,104 @@
    ]
   },
   {
+   "texture": "odds/veterancy_axis_4",
+   "target": "workspace/Hedgefire/Data/art/ui/ingame/odds/veterancy_axis_4.rgt",
+   "template": "odds/veterancy_axis_3",
+   "master": "design/hedgefire/veterancy/veterancy_axis_taskbar_04.png",
+   "master_sha256": "a92149ddd3c50bba79c3a27c70d6c2edc4b314fd9011cc9173dea8507c6239c4",
+   "size": [
+    16,
+    16
+   ],
+   "way": "compose",
+   "lattice_points": [
+    [
+     -1,
+     2
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "at": [
+    2,
+    1
+   ],
+   "solid_box": [
+    2,
+    2,
+    14,
+    13
+   ],
+   "stock_solid_box": [
+    2,
+    1,
+    14,
+    8
+   ],
+   "sha256": "0bccfd69910ab7a2000f2135d391a03e0aace293489622a72899d0df3e366d23"
+  },
+  {
+   "texture": "odds/veterancy_axis_5",
+   "target": "workspace/Hedgefire/Data/art/ui/ingame/odds/veterancy_axis_5.rgt",
+   "template": "odds/veterancy_axis_3",
+   "master": "design/hedgefire/veterancy/veterancy_axis_taskbar_05.png",
+   "master_sha256": "a2f7d3118a8f97e6420f8adc184c2f0621cb1ad3ea5af4acc5392abee0bd9b99",
+   "size": [
+    16,
+    16
+   ],
+   "way": "compose",
+   "lattice_points": [
+    [
+     -1,
+     2
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "at": [
+    2,
+    1
+   ],
+   "solid_box": [
+    2,
+    2,
+    14,
+    13
+   ],
+   "stock_solid_box": [
+    2,
+    1,
+    14,
+    8
+   ],
+   "sha256": "b6651984b0003d9fbbe6ae1bf270ed533ec32d57cf2636311c3f1e9d9419588b"
+  },
+  {
    "texture": "odds/veterancy_axis_taskbar_04",
    "target": "workspace/Hedgefire/Data/art/ui/ingame/odds/veterancy_axis_taskbar_04.rgt",
    "template": "odds/veterancy_axis_taskbar_03",
