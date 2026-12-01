@@ -19,6 +19,18 @@ STOCK = KIT.parent / CONFIG['stock']['file']
 BASE = 0x10000000
 
 
+class TemplateTests(unittest.TestCase):
+    def test_routines_are_read_in_order_with_their_offsets_and_anchors(self):
+        template = ('; header\n;@routine a 0x000 anchor=7\n    nop ; one\n;@routine b 0x020\n'
+                    '    jmp {a}\n')
+        parts = build_engine_dll.routines(template)
+        self.assertEqual([(p['name'], p['offset'], p['anchor']) for p in parts], [('a', 0, 7), ('b', 0x20, None)])
+        self.assertEqual(build_engine_dll.routine_source('\n'.join(parts[1]['lines']), a='0x1000'), 'jmp 0x1000\n')
+
+    def test_comments_are_removed_before_assembling(self):
+        self.assertEqual(build_engine_dll.routine_source('; note\n    nop ; why\n\n    ret\n'), 'nop\nret\n')
+
+
 @unittest.skipUnless(STOCK.exists(), 'the installed WW2Mod.dll is needed')
 class EngineBuildTests(unittest.TestCase):
     @classmethod
@@ -27,9 +39,16 @@ class EngineBuildTests(unittest.TestCase):
         cls.output, cls.report = build_engine_dll.build(cls.stock, CONFIG)
         cls.pe = pefile.PE(data=cls.output)
         cls.stock_pe = pefile.PE(data=cls.stock, fast_load=True)
+        cls.cave = BASE + cls.stock_pe.OPTIONAL_HEADER.SizeOfImage
+        cls.routines = {r['name']: r for r in cls.report['routines']}
 
     def offset(self, va):
         return self.pe.get_offset_from_rva(va - BASE)
+
+    def routine_bytes(self, name):
+        routine = self.routines[name]
+        at = self.offset(int(routine['va'], 16))
+        return self.output[at:at + routine['bytes']]
 
     def test_refuses_another_module(self):
         changed = bytearray(self.stock)
@@ -39,22 +58,39 @@ class EngineBuildTests(unittest.TestCase):
 
     def test_refuses_unexpected_stock_bytes(self):
         config = json.loads(json.dumps(CONFIG))
-        config['patches'][0]['stock'] = '0F85D7000001'
+        config['sites'][0]['stock'] = '0F85D7000001'
         with self.assertRaisesRegex(ValueError, '0x101D06A8'):
             build_engine_dll.build(self.stock, config)
 
-    def test_patches_applied(self):
-        for patch in CONFIG['patches']:
-            va, new = int(patch['va'], 16), bytes.fromhex(patch['patched'])
-            self.assertEqual(self.output[self.offset(va):self.offset(va) + len(new)], new, patch['va'])
+    def test_every_site_branches_to_its_routine(self):
+        for site in CONFIG['sites']:
+            va, size = int(site['va'], 16), len(bytes.fromhex(site['stock']))
+            at = self.offset(va)
+            target = int(self.routines[site['to']]['va'], 16)
+            if site['branch'] == 'jne':
+                self.assertEqual(self.output[at:at + 2], b'\x0F\x85', site['va'])
+                self.assertEqual(va + 6 + struct.unpack('<i', self.output[at + 2:at + 6])[0], target, site['va'])
+                length = 6
+            else:
+                self.assertEqual(self.output[at], 0xE9, site['va'])
+                self.assertEqual(va + 5 + struct.unpack('<i', self.output[at + 1:at + 5])[0], target, site['va'])
+                length = 5
+            self.assertEqual(self.output[at + length:at + size], b'\x90' * (size - length), site['va'])
 
-    def test_hook_jumps_to_the_section(self):
-        hook = int(CONFIG['hook']['va'], 16)
-        at = self.offset(hook)
-        self.assertEqual(self.output[at], 0xE9)
-        target = hook + 5 + struct.unpack('<i', self.output[at + 1:at + 5])[0]
-        self.assertEqual(target, BASE + self.stock_pe.OPTIONAL_HEADER.SizeOfImage)
-        self.assertEqual(self.output[at + 5:at + 8], b'\x90' * 3)
+    def test_routines_stand_at_their_offsets_in_the_new_section(self):
+        self.assertEqual(int(self.routines['seat']['va'], 16), self.cave)
+        for name, routine in self.routines.items():
+            self.assertGreaterEqual(int(routine['va'], 16), self.cave, name)
+            self.assertLess(int(routine['va'], 16) + routine['bytes'], self.cave + 0x1000, name)
+
+    def test_anchors_point_after_a_call_to_the_next_instruction(self):
+        for name, routine in self.routines.items():
+            if routine['anchor'] is None:
+                continue
+            code = self.routine_bytes(name)
+            anchor = routine['anchor']
+            self.assertEqual(code[anchor - 5:anchor], b'\xE8\x00\x00\x00\x00', name)
+            self.assertEqual(code[anchor], 0x5D, f'{name}: pop ebp at the anchor')
 
     def test_new_section(self):
         section = self.pe.sections[-1]
@@ -70,8 +106,7 @@ class EngineBuildTests(unittest.TestCase):
         self.assertTrue(self.pe.verify_checksum())
 
     def test_no_relocation_in_changed_bytes(self):
-        changed = [(int(p['va'], 16), len(bytes.fromhex(p['patched']))) for p in CONFIG['patches']]
-        changed.append((int(CONFIG['hook']['va'], 16), 8))
+        changed = [(int(s['va'], 16), len(bytes.fromhex(s['stock']))) for s in CONFIG['sites']]
         for block in self.pe.DIRECTORY_ENTRY_BASERELOC:
             for entry in block.entries:
                 if not entry.type:
@@ -80,19 +115,18 @@ class EngineBuildTests(unittest.TestCase):
                 for start, size in changed:
                     self.assertFalse(start - 3 <= va < start + size, f'relocation at {va:08X} overlaps {start:08X}')
 
-    def test_routine_holds_no_absolute_import_address(self):
+    def test_routines_hold_no_absolute_import_address(self):
         section = self.pe.sections[-1]
-        code = self.output[section.PointerToRawData:section.PointerToRawData + self.report['routine_bytes']]
+        code = self.output[section.PointerToRawData:section.PointerToRawData + section.SizeOfRawData]
         for slot in CONFIG['imports'].values():
             self.assertNotIn(struct.pack('<I', int(slot, 16)), code)
 
-    def test_routine_ends_with_the_replaced_instructions(self):
-        section = self.pe.sections[-1]
-        code = self.output[section.PointerToRawData:section.PointerToRawData + self.report['routine_bytes']]
-        tail = bytes.fromhex(CONFIG['hook']['stock'])
-        self.assertEqual(code[-13:-5], tail)
-        back = int(CONFIG['hook']['back'], 16)
-        jump_at = BASE + section.VirtualAddress + self.report['routine_bytes'] - 5
+    def test_seat_routine_ends_with_the_replaced_instructions(self):
+        hook = next(site for site in CONFIG['sites'] if site['to'] == 'seat')
+        code = self.routine_bytes('seat')
+        self.assertEqual(code[-13:-5], bytes.fromhex(hook['stock']))
+        back = int(hook['va'], 16) + len(bytes.fromhex(hook['stock']))
+        jump_at = int(self.routines['seat']['va'], 16) + self.routines['seat']['bytes'] - 5
         self.assertEqual(code[-5], 0xE9)
         self.assertEqual(jump_at + 5 + struct.unpack('<i', code[-4:])[0], back)
 

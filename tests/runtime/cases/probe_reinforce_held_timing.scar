@@ -1,0 +1,174 @@
+-- Probe: reinforcing a held squad at the edges of timing and room, with Hedgefire's engine module
+-- (base reinforcement, 2026-12-01). The first engine build failed two of these in
+-- base_reinforcement_hold (run 20261201T070913Z); this probe measured why (20261201T071345Z) and
+-- checks the build that keeps the hold's room and leaves a leaving squad alone. US Riflemen.
+--   U  ordered out three seconds after one soldier was ordered: it leaves, the soldier joins outside.
+--   V  ordered out five seconds after the order, so the soldier is ready while the squad walks to
+--      the exit: the squad leaves, and the soldier, whose spawn the engine module refuses while the
+--      squad is being ordered out, joins it outside once it is out (measured: run
+--      20261201T074150Z) or is refunded. The first build seated the squad again and the unload was
+--      lost; a soldier let out to join it during the unload stalled the unload.
+--   P  a halftrack full to its 12 places (4 + 6 + 2): the short squad's order is refused, the
+--      Reinforce check says no, nothing is charged; with one squad out, the check says yes.
+--   S  room when ordered, none when the soldier is ready: the order goes in (10 of 12 places), then
+--      a third squad fills the halftrack; the soldier is not seated outside the hold: the order is
+--      cancelled and refunded, the squad stays inside, and it refills once there is room again.
+-- Run: python scripts/run-runtime-test.py probe_reinforce_held_timing   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local HALFTRACK = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m3_halftrack_squad.lua")
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local steps = {}
+local count = 0
+local start = 0
+
+local function newGroup(label) count = count + 1 return SGroup_Create("tz_rt_" .. label .. "_" .. count) end
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function held(sg) local s = squadOf(sg) return s ~= nil and (Squad_IsInHoldEntity(s) or Squad_IsInHoldSquad(s)) end
+local function size(sg) local s = squadOf(sg) if s == nil then return 0 end return Squad_Count(s) end
+local function kill(sg, n) for i = 1, n do Entity_Kill(Squad_EntityAt(squadOf(sg), 0)) end end
+local function manpower() return Player_GetResource(me, RT_Manpower) end
+local function state(label, sg)
+	local s = squadOf(sg)
+	if s == nil then return label .. " gone" end
+	local ok, command = pcall(Squad_GetActiveCommand, s)
+	return string.format("%s %d of %d, held %s, queue %d, can reinforce now %s, active state %s", label, Squad_Count(s), Squad_GetMax(s), tostring(held(sg)),
+		Squad_GetProductionQueueSize(s), tostring(Squad_CanInstantReinforceNow(s)), ok and tostring(command) or "none")
+end
+local function at() return string.format("t=%.2f", World_GetGameTime() - start) end
+local function spots(sg, position)
+	local s = squadOf(sg)
+	if s == nil then return "-" end
+	local parts = {}
+	for i = 0, Squad_Count(s) - 1 do
+		table.insert(parts, string.format("%.1f", World_DistancePointToPoint(Entity_GetPosition(Squad_EntityAt(s, i)), position)))
+	end
+	return table.concat(parts, " ")
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 5000)
+	end},
+})
+
+-- U and V: ordered out while a soldier is in training.
+local function unloadDuringTraining(label, after, joins)
+	local house, sg = EGroup_Create("tz_rt_house_" .. label), newGroup(label)
+	local last = ""
+	local money = 0
+	return {
+		{name = label .. " house", run = function() Util_CreateEntities(me, house, HOUSE, TZ_NearStart(70, -30), 1) end},
+		{name = label .. " convert", wait = 1, run = function() Cmd_InstantUpgrade(house, CONVERT) end},
+		{name = label .. " squad", wait = 1, run = function() Util_CreateSquads(me, sg, RIFLEMEN, TZ_NearStart(58, -30)) end},
+		{name = label .. " enter", wait = 1, run = function() Cmd_Garrison(sg, house, false, false, true) end},
+		{name = label .. " inside", poll = function() return held(sg) end, timeout = 20, required = true},
+		{name = label .. " order", wait = 1, run = function()
+			kill(sg, 3)
+			start = World_GetGameTime()
+			money = manpower()
+			Cmd_ReinforceUnit(sg, 1)
+			TZ_Log("info", label .. " " .. at() .. " ordered one: " .. state(label, sg))
+		end},
+		{name = label .. " unload", wait = after, run = function()
+			Cmd_UngarrisonSquad(sg)
+			TZ_Log("info", label .. " " .. at() .. " ordered out: " .. state(label, sg))
+		end},
+		{name = label .. " watch", poll = function()
+			local now = state(label, sg) .. ", members at " .. spots(sg, Entity_GetPosition(EGroup_GetSpawnedEntityAt(house, 1)))
+			if now ~= last then TZ_Log("info", label .. " " .. at() .. " " .. now) last = now end
+			return World_GetGameTime() - start > 14
+		end, timeout = 20},
+		{name = label .. " result", run = function()
+			if joins then
+				TZ_Check(label .. ": out with the new soldier", not held(sg) and size(sg) == 4, state(label, sg))
+			else
+				TZ_Check(label .. ": out, the soldier joined outside or refunded", not held(sg) and (size(sg) == 4 or (size(sg) == 3 and manpower() >= money - 1)),
+					state(label, sg) .. string.format(", manpower %.0f -> %.0f", money, manpower()))
+			end
+			SGroup_DestroyAllSquads(sg)
+			EGroup_DestroyAllEntities(house)
+		end},
+	}
+end
+TZ_Append(steps, unloadDuringTraining("U", 3, true))
+TZ_Append(steps, unloadDuringTraining("V", 5, false))
+
+-- P: a full halftrack.
+local track, a1, a2, a3 = newGroup("track"), newGroup("a1"), newGroup("a2"), newGroup("a3")
+local t = {}
+local function board(group) Cmd_Garrison(group, track, false, false, true) end
+TZ_Append(steps, {
+	{name = "P squads", wait = 2, run = function()
+		Util_CreateSquads(me, track, HALFTRACK, TZ_NearStart(40, 75))
+		Util_CreateSquads(me, a1, RIFLEMEN, TZ_NearStart(34, 75))
+		Util_CreateSquads(me, a2, RIFLEMEN, TZ_NearStart(34, 81))
+		Util_CreateSquads(me, a3, RIFLEMEN, TZ_NearStart(34, 69))
+	end},
+	{name = "P trim", wait = 1, run = function() kill(a1, 2) kill(a3, 4) end},
+	{name = "P board", wait = 1, run = function() board(a1) board(a2) board(a3) end},
+	{name = "P aboard", poll = function() return held(a1) and held(a2) and held(a3) end, timeout = 15, required = true},
+	{name = "P order", wait = 1, run = function()
+		TZ_Log("info", "P before: " .. state("a1", a1) .. "; " .. state("a2", a2) .. "; " .. state("a3", a3))
+		TZ_Check("P: the Reinforce check says no in a full hold", not Squad_CanInstantReinforceNow(squadOf(a1)), state("a1", a1))
+		t.manpower = manpower()
+		Cmd_ReinforceUnit(a1, 1)
+		TZ_Log("info", "P right after the order: " .. state("a1", a1))
+	end},
+	{name = "P after", wait = 10, run = function()
+		TZ_Check("P: a full halftrack refuses the order", size(a1) == 4 and held(a1) and Squad_GetProductionQueueSize(squadOf(a1)) == 0
+			and manpower() >= t.manpower - 1, state("a1", a1) .. string.format(", manpower %.0f -> %.0f", t.manpower, manpower()))
+		Cmd_UngarrisonSquad(a3)
+	end},
+	{name = "P room again", wait = 4, run = function()
+		TZ_Check("P: with one squad out, the check says yes", held(a1) and Squad_CanInstantReinforceNow(squadOf(a1)), state("a1", a1) .. "; " .. state("a3", a3))
+	end},
+})
+
+-- S: room when ordered, none when the soldier is ready. a1 4 of 6 and a2 6 of 6 aboard (10 of
+-- 12); a1 is ordered two soldiers; a3 (2) boards right after, which fills the halftrack.
+TZ_Append(steps, {
+	{name = "S a3 away", wait = 1, run = function() SGroup_DestroyAllSquads(a3) end},
+	{name = "S order", wait = 2, run = function()
+		TZ_Log("info", "S before: " .. state("a1", a1) .. "; " .. state("a2", a2))
+		start = World_GetGameTime()
+		t.manpower = manpower()
+		Cmd_ReinforceUnit(a1, 2)
+		TZ_Log("info", "S " .. at() .. " right after the order: " .. state("a1", a1) .. string.format(", manpower %.0f -> %.0f", t.manpower, manpower()))
+		t.charged = t.manpower - manpower()
+	end},
+	{name = "S fill", wait = 1, run = function()
+		Util_CreateSquads(me, a3, RIFLEMEN, TZ_NearStart(34, 69))
+	end},
+	{name = "S fill board", wait = 1, run = function() kill(a3, 4) board(a3) end},
+	{name = "S watch", poll = function()
+		local now = state("a1", a1)
+		if now ~= t.last then TZ_Log("info", "S " .. at() .. " " .. now .. string.format(", manpower %.0f", manpower())) t.last = now end
+		return World_GetGameTime() - start > 16
+	end, timeout = 20},
+	{name = "S result", run = function()
+		TZ_Check("S: no soldier seated outside a full hold", size(a1) == 4 and held(a1) and held(a3), state("a1", a1) .. "; " .. state("a3", a3))
+		TZ_Log("info", string.format("S: charged %.0f at the order; manpower now %.0f (start %.0f): refunded %s", t.charged, manpower(), t.manpower,
+			tostring(manpower() >= t.manpower - 1)))
+		Cmd_UngarrisonSquad(a3)
+	end},
+	{name = "S order again", wait = 4, run = function()
+		TZ_Log("info", "S with room again: " .. state("a1", a1))
+		Cmd_ReinforceUnit(a1, 2)
+	end},
+	{name = "S refills once there is room", poll = function() return size(a1) == 6 end, timeout = 20},
+	{name = "S end", run = function()
+		TZ_Check("S: refilled inside once there was room", size(a1) == 6 and held(a1), state("a1", a1))
+		SGroup_DestroyAllSquads(a1) SGroup_DestroyAllSquads(a2) SGroup_DestroyAllSquads(a3) SGroup_DestroyAllSquads(track)
+	end},
+})
+TZ_Run(steps)

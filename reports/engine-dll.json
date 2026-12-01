@@ -1,26 +1,65 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "2c82e866843b61b80f19881387412e4d7ed1509926626ece085ef765ee76fc60",
-  "output_bytes": 6647808,
+  "output_sha256": "1bd66b7bd065130d6cffcf2a294f5b3bc65074aff9e683219d2f3270670a2390",
+  "output_bytes": 6648320,
   "section_va": "0x10665000",
-  "routine_bytes": 208,
-  "patches": [
+  "routines": [
+    {
+      "name": "seat",
+      "va": "0x10665000",
+      "bytes": 283,
+      "anchor": 7
+    },
+    {
+      "name": "room",
+      "va": "0x10665140",
+      "bytes": 175,
+      "anchor": 6
+    },
+    {
+      "name": "check",
+      "va": "0x10665200",
+      "bytes": 20,
+      "anchor": null
+    },
+    {
+      "name": "produce",
+      "va": "0x10665220",
+      "bytes": 20,
+      "anchor": null
+    },
+    {
+      "name": "spawn",
+      "va": "0x10665240",
+      "bytes": 77,
+      "anchor": null
+    }
+  ],
+  "sites": [
     {
       "va": "0x101D06A8",
-      "purpose": "SquadReinforceProductionItem check (vtable slot +0x50): do not refuse a held squad"
+      "branch": "jne",
+      "to": "check",
+      "purpose": "SquadReinforceProductionItem check (vtable slot +0x50; the Reinforce button and Squad_CanInstantReinforceNow): a held squad is refused only when its hold is full"
     },
     {
       "va": "0x101D082B",
-      "purpose": "SquadReinforceProductionItem can-produce (slot +0x40): let the order for a held squad into the queue"
+      "branch": "jne",
+      "to": "produce",
+      "purpose": "SquadReinforceProductionItem can-produce (slot +0x40): an order for a held squad enters the queue only while its hold has room"
     },
     {
       "va": "0x101D09E9",
-      "purpose": "reinforcement spawn (0x101D09A0): let the finished soldier join a held squad"
+      "branch": "jmp",
+      "to": "spawn",
+      "purpose": "reinforcement spawn (0x101D09A0): the finished soldier joins a held squad while its hold has room; otherwise the order is cancelled and refunded, as the stock test did for every held squad"
+    },
+    {
+      "va": "0x101D0F6D",
+      "branch": "jmp",
+      "to": "seat",
+      "purpose": "after the spawn call at 0x101D0F5E in slot +0x54: seat a held squad again with its new soldier; these three instructions carry no relocation (0x101D0F67 does)"
     }
-  ],
-  "hook": {
-    "va": "0x101D0F6D",
-    "purpose": "after the spawn call at 0x101D0F5E in slot +0x54: run the seating routine; these three instructions carry no relocation (0x101D0F67 does)"
-  }
+  ]
 }

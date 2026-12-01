@@ -1,0 +1,103 @@
+-- Probe: how long does a heavy machine gun team take to leave a house, with and without a
+-- reinforcement inside (base reinforcement, 2026-12-01; base_reinforcement_hold run
+-- 20261201T075434Z saw a reinforced US team still inside 5 s after it was ordered out).
+--   K  control: a full team enters the converted big house and is ordered out 3 s later.
+--   R  a team one man short enters, is reinforced inside to full, and is ordered out 1 s later.
+--   K2, R2  the same with a rifle squad boarding the house with the team, as in
+--      base_reinforcement_hold: the riflemen take the windows and the team the places inside.
+-- Each phase logs, every 0.25 s for 25 s, whether the team is held, its size and active state,
+-- and where its members stand.
+-- Run: python scripts/run-runtime-test.py probe_reinforce_held_team_weapon   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local HMG = BP_GetSquadBlueprint("sbps/races/allies/soldiers/heavy_machine_gun_section.lua")
+local BIG_HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local steps = {}
+local count = 0
+local house = EGroup_Create("tz_tw_house")
+
+local function newGroup(label) count = count + 1 return SGroup_Create("tz_tw_" .. label .. "_" .. count) end
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function held(sg) local s = squadOf(sg) return s ~= nil and (Squad_IsInHoldEntity(s) or Squad_IsInHoldSquad(s)) end
+local function housePos() return Entity_GetPosition(EGroup_GetSpawnedEntityAt(house, 1)) end
+local function state(sg)
+	local s = squadOf(sg)
+	if s == nil then return "gone" end
+	local ok, command = pcall(Squad_GetActiveCommand, s)
+	local parts = {}
+	for i = 0, Squad_Count(s) - 1 do
+		table.insert(parts, string.format("%.1f", World_DistancePointToPoint(Entity_GetPosition(Squad_EntityAt(s, i)), housePos())))
+	end
+	return string.format("%d of %d, held %s, active state %s, at %s", Squad_Count(s), Squad_GetMax(s), tostring(held(sg)),
+		ok and tostring(command) or "none", table.concat(parts, " "))
+end
+
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local function phase(label, lose, withRiflemen)
+	local sg = newGroup(label)
+	local other = newGroup(label .. "_other")
+	local t = {last = ""}
+	local list = {
+		{name = label .. " team", wait = 2, run = function()
+			Util_CreateSquads(me, sg, HMG, TZ_NearStart(58, 20))
+			if withRiflemen then Util_CreateSquads(me, other, RIFLEMEN, TZ_NearStart(58, 14)) end
+		end},
+		{name = label .. " enter", wait = 1, run = function()
+			Cmd_Garrison(sg, house, false, false, true)
+			if withRiflemen then Cmd_Garrison(other, house, false, false, true) end
+		end},
+		{name = label .. " inside", poll = function() return held(sg) end, timeout = 20, required = true},
+	}
+	if lose > 0 then
+		TZ_Append(list, {
+			{name = label .. " losses", wait = 1, run = function() for i = 1, lose do Entity_Kill(Squad_EntityAt(squadOf(sg), 0)) end end},
+			{name = label .. " order", wait = 1, run = function() Cmd_ReinforceUnit(sg, lose) t.ordered = World_GetGameTime() end},
+			{name = label .. " full", poll = function() local s = squadOf(sg) return Squad_Count(s) == Squad_GetMax(s) end, timeout = 40, required = true},
+			{name = label .. " seated", run = function()
+				TZ_Log("info", string.format("%s full after %.1f s: %s", label, World_GetGameTime() - t.ordered, state(sg)))
+			end},
+		})
+	end
+	TZ_Append(list, {
+		{name = label .. " out", wait = lose > 0 and 1 or 3, run = function()
+			TZ_Log("info", label .. " before the order out: " .. state(sg))
+			Cmd_UngarrisonSquad(sg)
+			t.start = World_GetGameTime()
+		end},
+		{name = label .. " watch", poll = function()
+			local now = state(sg)
+			if now ~= t.last then TZ_Log("info", string.format("%s t=%.2f %s", label, World_GetGameTime() - t.start, now)) t.last = now end
+			if not held(sg) and t.out == nil then t.out = World_GetGameTime() - t.start end
+			return World_GetGameTime() - t.start > 25
+		end, timeout = 30},
+		{name = label .. " result", run = function()
+			TZ_Log("info", label .. " left after " .. (t.out and string.format("%.2f s", t.out) or "never (25 s)"))
+			TZ_Check(label .. ": the team leaves within 25 s", t.out ~= nil, state(sg))
+			SGroup_DestroyAllSquads(sg)
+			SGroup_DestroyAllSquads(other)
+		end},
+	})
+	return list
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 5000)
+	end},
+	{name = "house", run = function() Util_CreateEntities(me, house, BIG_HOUSE, TZ_NearStart(70, 20), 1) end},
+	{name = "convert", wait = 1, run = function() Cmd_InstantUpgrade(house, CONVERT) end},
+	{name = "converted", poll = function() return Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(house, 1), CONVERT) end, timeout = 10, required = true},
+})
+TZ_Append(steps, phase("K", 0, false))
+TZ_Append(steps, phase("R", 1, false))
+TZ_Append(steps, phase("K2", 0, true))
+TZ_Append(steps, phase("R2", 1, true))
+TZ_Run(steps)
