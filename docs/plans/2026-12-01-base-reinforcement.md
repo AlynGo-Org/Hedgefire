@@ -1363,17 +1363,21 @@ git commit -m "test: reinforcement from inside for all four armies"
 **Files:**
 - Create: `tests/runtime/cases/ui_base_reinforcement.scar`
 
-- [ ] **Step 1: The HQ button.** The case selects the tester's HQ (`Misc_SelectEntity` on the HQ
+- [x] **Step 1: The HQ button.** The case selects the tester's HQ (`Misc_SelectEntity` on the HQ
   entity found as in the rule) and captures the command card, for each army
-  (`--race`). Look at each capture: the Replacement Depot button at position 12, its icon (Task 8's;
+  (`--race`). Look at each capture: the Replacement Depot button at position 4 (12 turned out to be the rally point), its icon (Task 8's;
   before Task 8 the button may show a missing texture, so run this step again after Task 8).
-- [ ] **Step 2: The Reinforce button of a held squad, by posted clicks** (allowed on 2026-11-30), as
+- [x] **Step 2: The Reinforce button of a held squad, by posted clicks** (allowed on 2026-11-30), as
   measured in run `20261130T211702Z`: run `probe_reinforce_held_ui` in the background, wait for
   `PHASE HOUSE` in the newest scarlog, capture the game window (`mcp__windows-ui__capture_window`),
   click the occupant badge (window coordinates about 1422, 1295 on this PC's 2560 x 1421 client),
   capture, click the Reinforce button (about 1840, 1212), and read the log: the house squad grows by
   one, held. Repeat for the halftrack phase. Report the run id and the captures.
-- [ ] **Step 3: Commit**
+- Results: the button shows at position 4 with its army's icon on all four HQs (runs
+  `20261201T082749Z`, `20261201T082910Z`, `20261201T083018Z`, `20261201T083129Z`); posted clicks
+  (run `20261201T083259Z`): the house squad 3 to 4 with one press, the halftrack's squad 3 to 5
+  with two, each charged, held throughout.
+- [x] **Step 3: Commit**
 
 ```powershell
 git add tests/runtime/cases/ui_base_reinforcement.scar
