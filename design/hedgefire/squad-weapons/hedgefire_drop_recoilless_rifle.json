@@ -1,0 +1,7 @@
+{
+ "design": "docs/squad-weapons.md (Icons and strings)",
+ "source": "the stock texture art/ui/ingame/upgrades/icon_package_recoil.rgt (64 x 64), decoded, with its blue badge and plate (x 40 to 63, y 0 to 38) made transparent",
+ "why": "Codex refused the recoilless rifle twice (OpenAI moderation, output stage) and the house image server was off; the stock render is the family original",
+ "review": "M18 tube from upper left to lower right with the stock soft shadow; nothing of the badge left; the weapon clear of the badge box",
+ "export": "scripts/export-drop-icons.py"
+}

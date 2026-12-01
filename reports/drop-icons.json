@@ -1,0 +1,88 @@
+{
+ "ok": true,
+ "design": "docs/squad-weapons.md",
+ "settings": "config/squad-weapons.json (icons)",
+ "icons": [
+  {
+   "type": "bazooka",
+   "master": "design/hedgefire/squad-weapons/hedgefire_drop_bazooka.png",
+   "master_sha256": "f61b3254e7fafb32f2d5e5e7f9ae5e97db0ab2670791fc7ed7ca581ed8c953c7",
+   "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_bazooka.rgt",
+   "texture_sha256": "d8ab47cc14857e47014f010afa3bd622a23bdbe020e0087d65685c5408547b69"
+  },
+  {
+   "type": "recoilless_rifle",
+   "master": "design/hedgefire/squad-weapons/hedgefire_drop_recoilless_rifle.png",
+   "master_sha256": "7c6f03b417348a97cd37728f0ae203263e052477da784cc402320afa5bb7bb4b",
+   "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_recoilless_rifle.rgt",
+   "texture_sha256": "94cc9c102f6c0f66e6c508b53b842ddb210aabf827628fee5e77b6068bc8b11b"
+  },
+  {
+   "type": "panzerschreck",
+   "master": "design/hedgefire/squad-weapons/hedgefire_drop_panzerschreck.png",
+   "master_sha256": "c6cf00d153acde377db36da09372ae9ca5c6d03d07f2b2f4da112e3d9a1ad379",
+   "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_panzerschreck.rgt",
+   "texture_sha256": "146d50cbc487324fbd590b396231615207065210e05c226c9f9e9fb60157ccd9"
+  },
+  {
+   "type": "piat",
+   "master": "design/hedgefire/squad-weapons/hedgefire_drop_piat.png",
+   "master_sha256": "77870f023b4a0d1857bd04d38d714170c3e29c7531d3d568f195b52ba7f700ab",
+   "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_piat.rgt",
+   "texture_sha256": "cf0d8ebf30db3887fa437176568e7a67dcfbf010e6bc5f7c501b8c9b171b011e"
+  },
+  {
+   "type": "boys_rifle",
+   "master": "design/hedgefire/squad-weapons/hedgefire_drop_boys_rifle.png",
+   "master_sha256": "5bfe8c7571ffea3422ac8b6531265de803b6568c69947b35fd1f79f02773eead",
+   "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_boys_rifle.rgt",
+   "texture_sha256": "b0b1b3da630f514ed0184d085a451118d9d1ba94fd0298d330fbc29297fa8dba"
+  },
+  {
+   "type": "bar",
+   "master": "design/hedgefire/squad-weapons/hedgefire_drop_bar.png",
+   "master_sha256": "973107836ee28b0b8d3f156f0d15bfbae3b88bcb6bae5167c359c57870ab6ffe",
+   "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_bar.rgt",
+   "texture_sha256": "db8ccc1a3b508044548f4e1fa080bc8309afb86f6de3c9ab311cb0a0b2571502"
+  },
+  {
+   "type": "m1919",
+   "master": "design/hedgefire/squad-weapons/hedgefire_drop_m1919.png",
+   "master_sha256": "1224aaf0806afdd4c54e83199bf5845af0811c757029cefd112518ee2cc5536a",
+   "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_m1919.rgt",
+   "texture_sha256": "cdad7d8957b4f3f099c25c1ee8d50f0acd1d4ef75edecea269b6210181192c4a"
+  },
+  {
+   "type": "cal50",
+   "master": "design/hedgefire/squad-weapons/hedgefire_drop_cal50.png",
+   "master_sha256": "1224aaf0806afdd4c54e83199bf5845af0811c757029cefd112518ee2cc5536a",
+   "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_cal50.rgt",
+   "texture_sha256": "cdad7d8957b4f3f099c25c1ee8d50f0acd1d4ef75edecea269b6210181192c4a"
+  },
+  {
+   "type": "mg42",
+   "master": "design/hedgefire/squad-weapons/hedgefire_drop_mg42.png",
+   "master_sha256": "1ddb26412c5ac5999db34ebbfc90496419dc0cb26bacb1372df094f5b3328684",
+   "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_mg42.rgt",
+   "texture_sha256": "b354e434ea07d2cd25e25a71a2ac570f0e2d20b733d13dece817516fb3ea32e8"
+  },
+  {
+   "type": "bren",
+   "master": "design/hedgefire/squad-weapons/hedgefire_drop_bren.png",
+   "master_sha256": "149dfb0c18c5d8d499355f68e11fc4b828fc3bd567f1b133f61858e5292d9694",
+   "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_bren.rgt",
+   "texture_sha256": "64a8eea0d9a99b83403cdd5114eb2d631646ed918efbc88c76884f285bd9625b"
+  }
+ ],
+ "failures": []
+}

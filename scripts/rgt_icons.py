@@ -1,9 +1,11 @@
 """Stock-form RGT icon encoding shared by the icon exports (moved unchanged from
-export-veterancy-icons.py; used by export-upgrade-icons.py too).
+export-veterancy-icons.py; used by export-upgrade-icons.py and export-drop-icons.py too).
 
 A texture is written in the stock form of its family: a stock texture of the same size is the
 template, so the size, the DXT format and the chunk layout stay stock and only the pixels change.
 DXT5 blocks are compressed with Pillow's encoder or a direct one, whichever is closer.
+`fitted()` and `badge_layer()` build an icon from a Codex master and a stock badge (moved from
+export-upgrade-icons.py).
 """
 from __future__ import annotations
 
@@ -25,6 +27,31 @@ def from_master(master: Image.Image, native: tuple[int, int]) -> Image.Image:
     square = master.convert('RGBA').resize((side, side), Image.Resampling.BOX)
     left, top = (side - native[0]) // 2, (side - native[1]) // 2
     return square.crop((left, top, left + native[0], top + native[1]))
+
+
+def badge_layer(stock_root: Path, spec: dict) -> Image.Image:
+    """A transparent layer holding the pixels of `spec['boxes']` of the stock icon `spec['source']`."""
+    source = reader['decode'](stock_root / f"{spec['source']}.rgt").convert('RGBA')
+    layer = Image.new('RGBA', source.size, (0, 0, 0, 0))
+    for box in spec['boxes']:
+        layer.paste(source.crop(tuple(box)), tuple(box[:2]))
+    return layer
+
+
+def fitted(master: Image.Image, box: list[int], size: int = 64, scale: int = 16, alpha_floor: int = 8) -> Image.Image:
+    """The master's subject (alpha above `alpha_floor`) fitted into `box` of a size x size icon,
+    anchored bottom left, on a canvas `scale` times larger, then area-scaled to the icon."""
+    master = master.convert('RGBA')
+    subject_box = master.getchannel('A').point(lambda v: 255 if v > alpha_floor else 0).getbbox()
+    if subject_box is None:
+        raise ValueError('the master is empty')
+    subject = master.crop(subject_box)
+    left, top, right, bottom = (value * scale for value in box)
+    factor = min((right - left) / subject.width, (bottom - top) / subject.height)
+    resized = (max(1, round(subject.width * factor)), max(1, round(subject.height * factor)))
+    canvas = Image.new('RGBA', (size * scale, size * scale), (0, 0, 0, 0))
+    canvas.alpha_composite(subject.resize(resized, Image.Resampling.LANCZOS), (left, bottom - resized[1]))
+    return from_master(canvas, (size, size))
 
 
 def dxt_pixels(template: bytes) -> tuple[bytes, int, int, int]:

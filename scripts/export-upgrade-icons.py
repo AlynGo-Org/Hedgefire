@@ -25,16 +25,13 @@ import sys
 
 from PIL import Image
 
-from rgt_icons import encode, from_master, reader
+from rgt_icons import badge_layer, encode, fitted, reader
 
 KIT = Path(__file__).resolve().parents[1]
 CONFIG = KIT / 'config/base-reinforcement.json'
 STOCK = KIT / 'reference/ui-originals/WW2Art/art/ui/ingame'
 TARGET = KIT / 'workspace/Hedgefire/Data/art/ui/ingame'
 REPORT = KIT / 'reports/upgrade-icons.json'
-SIZE = 64
-SCALE = 16
-ALPHA_FLOOR = 8
 
 
 def sha(data: bytes) -> str:
@@ -46,32 +43,9 @@ def icon_path(icon_name: str) -> str:
     return icon_name.replace('\\', '/')
 
 
-def badge_layer(spec: dict) -> Image.Image:
-    source = reader['decode'](STOCK / f"{spec['source']}.rgt").convert('RGBA')
-    layer = Image.new('RGBA', source.size, (0, 0, 0, 0))
-    for box in spec['boxes']:
-        layer.paste(source.crop(tuple(box)), tuple(box[:2]))
-    return layer
-
-
-def fitted(master: Image.Image, box: list[int]) -> Image.Image:
-    """The master's subject fitted into `box` of a SIZE x SIZE icon, anchored bottom left."""
-    master = master.convert('RGBA')
-    subject_box = master.getchannel('A').point(lambda v: 255 if v > ALPHA_FLOOR else 0).getbbox()
-    if subject_box is None:
-        raise ValueError('the master is empty')
-    subject = master.crop(subject_box)
-    left, top, right, bottom = (value * SCALE for value in box)
-    factor = min((right - left) / subject.width, (bottom - top) / subject.height)
-    size = (max(1, round(subject.width * factor)), max(1, round(subject.height * factor)))
-    canvas = Image.new('RGBA', (SIZE * SCALE, SIZE * SCALE), (0, 0, 0, 0))
-    canvas.alpha_composite(subject.resize(size, Image.Resampling.LANCZOS), (left, bottom - size[1]))
-    return from_master(canvas, (SIZE, SIZE))
-
-
 def build(config: dict) -> list[dict]:
     icons = config['icons']
-    badge = badge_layer(icons['badge'])
+    badge = badge_layer(STOCK, icons['badge'])
     built = []
     for army, spec in config['armies'].items():
         name = icon_path(spec['icon'])

@@ -1,0 +1,13 @@
+{
+ "design": "docs/squad-weapons.md (Icons and strings)",
+ "tool": "Codex image generation through the codex-imagegen skill (2026-12-01)",
+ "prompt": "Use case: stylized-concept\nAsset type: master for a 64 x 64 game ability icon (Company of Heroes command card)\nPrimary request: Redraw the weapon of Image 1 alone: the M1918 Browning Automatic Rifle (BAR) with its wooden stock and box magazine, the same weapon at the same angle and in the same painted 3D render finish and colours, lying diagonally from the upper left to the lower right.\nInput images: Image 1: the stock icon of this weapon (copy only the weapon itself; leave out its blue round badge and any fire, glow or background behind it). Image 2: the stock drop icon of the same family (match its render style, lighting, outline and how much of the square its rifle fills; leave out its tan badge and dark plate).\nScene/backdrop: fully transparent background.\nComposition: square; the weapon large, filling the lower two thirds diagonally; the top right quarter of the square left completely empty.\nConstraints: no background, no fire, no glow, no badge, no text, no frame, no shadow plate, no hands, no soldier; only the weapon.\n",
+ "references": [
+  "stock texture decoded and enlarged 4x: bar-reference.png",
+  "stock texture decoded and enlarged 4x: drop-icon-reference.png"
+ ],
+ "attempt": 1,
+ "cleanup": "alpha 16 and below set to 0",
+ "review": "BAR with wooden stock and magazine, diagonal.",
+ "export": "scripts/export-drop-icons.py"
+}

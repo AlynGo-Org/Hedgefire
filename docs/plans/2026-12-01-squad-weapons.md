@@ -1113,7 +1113,7 @@ console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source v
   other squads no other build writes. If an assertion stops it, fix the cause it names (a free cell,
   a free requirement slot, a missing ground entity) by ruling against the spec, and run again.
 
-- [ ] **Step 8: Read the report against the cases.** In `reports/squad-weapons-verification.json`,
+- [x] **Step 8: Read the report against the cases.** In `reports/squad-weapons-verification.json`,
   `squads[].cells` and `num_slots` for `rifleman_squad`, `airborne_infantry`, `engineer_infantry`,
   `grenadier_squad`, `pioneer_squad`, `panzer_grenadier_squad` and `tommy_squad` must equal the
   tables of Task 2's cases (cells 9/12, 7/12, 9/7, 9/12; full strengths 7, 7, 4, 5, 4, 5, 5). Correct
@@ -1137,7 +1137,7 @@ git commit -m "feat: squad weapons build: one weapon per man, repeatable package
 - Modify: `scripts/build-veterancy.js`, `scripts/build-garrison-repair.js`, `scripts/build-elite-mortar.js`
 - Regenerated: their squad files and reports
 
-- [ ] **Step 1: `scripts/build-veterancy.js`.** Require the layer next to the veterancy one
+- [x] **Step 1: `scripts/build-veterancy.js`.** Require the layer next to the veterancy one
   (`const squadWeapons = require('./lib/squad-weapons');`), and in the squad loop's own branch,
   right after `if (!entry) continue;`, add:
 
@@ -1149,7 +1149,7 @@ git commit -m "feat: squad weapons build: one weapon per man, repeatable package
   Extend the header's last paragraph: "Every squad it writes also takes the squad weapons layer
   (scripts/lib/squad-weapons.js)."
 
-- [ ] **Step 2: `scripts/build-garrison-repair.js`.** Require it next to `veterancy`; after
+- [x] **Step 2: `scripts/build-garrison-repair.js`.** Require it next to `veterancy`; after
   `veterancy.apply(relative, squad);` in `squadFiles` add `squadWeapons.apply(relative, squad);` with
   the comment "These squads carry the squad weapons layer too (scripts/lib/squad-weapons.js;
   build-squad-weapons.js --check verifies it)." In the simulation loop, read the squad's abilities
@@ -1159,11 +1159,11 @@ git commit -m "feat: squad weapons build: one weapon per man, repeatable package
   const built = squadAbilities(squadWeapons.strip(lib.parse(lib.readSource(relative)).gameData));
 ```
 
-- [ ] **Step 3: `scripts/build-elite-mortar.js`.** Require it; after the `veterancy.apply(...)` line add
+- [x] **Step 3: `scripts/build-elite-mortar.js`.** Require it; after the `veterancy.apply(...)` line add
   `squadWeapons.apply(files.squad, squad.data);` (a mortar team holds no items: the layer returns null
   and changes nothing).
 
-- [ ] **Step 4: Rebuild and check everything.**
+- [x] **Step 4: Rebuild and check everything.**
 
 ```powershell
 node scripts/build-veterancy.js --write
@@ -1181,7 +1181,7 @@ node scripts/verify-toolchain.js
 
   Expected: every build `"ok": true`; the toolchain rebuilds every stock file byte for byte.
 
-- [ ] **Step 5: Deploy and the start-up check.**
+- [x] **Step 5: Deploy and the start-up check.**
 
 ```powershell
 python scripts/manage.py deploy
@@ -1191,7 +1191,7 @@ python scripts/run-runtime-test.py --boots 5
 
   Expected: deployed, `"ok": true`, no start-up crash.
 
-- [ ] **Step 6: Run the drop case for all four armies.**
+- [x] **Step 6: Run the drop case for all four armies.**
 
 ```powershell
 python scripts/run-runtime-test.py squad_weapons_drop --race allies
@@ -1205,10 +1205,10 @@ python scripts/run-runtime-test.py squad_weapons_drop --race allies_commonwealth
   keeps: rule on it (the UI case shows whether the held squad's panel offers the button), and record
   it in the spec's measured table.
 
-- [ ] **Step 7: Run the capacity case for all four armies** (`--timeout 900`, the four races).
+- [x] **Step 7: Run the capacity case for all four armies** (`--timeout 900`, the four races).
   Expected: `failures=0` each.
 
-- [ ] **Step 8: Put the defect back once.** Set `"veterancy_soldier": false` and `"weapon_slot_size": 2`
+- [x] **Step 8: Put the defect back once.** Set `"veterancy_soldier": false` and `"weapon_slot_size": 2`
   in the configuration, rebuild (`build-squad-weapons.js --write`, then the three other squad builds),
   deploy, and run the capacity case for `axis`: "pickup: full strength" must fail. Restore both values,
   rebuild and deploy again, and run the case once more: `failures=0`.
@@ -1237,7 +1237,7 @@ git commit -m "feat: every squad build applies the squad weapons layer"
   `reports/drop-icons.json`
 - Modify: `design/hedgefire/README.md` (the masters' row)
 
-- [ ] **Step 1: Move the helpers.** In `scripts/rgt_icons.py` add (with `from PIL import Image`):
+- [x] **Step 1: Move the helpers.** In `scripts/rgt_icons.py` add (with `from PIL import Image`):
 
 ```python
 def badge_layer(stock_root: Path, spec: dict) -> Image.Image:
@@ -1269,12 +1269,12 @@ def fitted(master: Image.Image, box: list[int], size: int = 64, scale: int = 16,
   Run: `tools\art-venv\Scripts\python.exe scripts\export-upgrade-icons.py --check`. Expected:
   `"ok": true`, icons 4 (nothing changed).
 
-- [ ] **Step 2: The reference renders.** For each type with a `render`, and for the stock drop icon,
+- [x] **Step 2: The reference renders.** For each type with a `render`, and for the stock drop icon,
   decode the stock texture to a PNG in the scratchpad:
   `tools\art-venv\Scripts\python.exe scripts\preview-rgt.py reference\ui-originals\WW2Art\art\ui\ingame\<render>.rgt <scratchpad>\<id>-reference.png`
   (extract a missing one first with `python scripts\inspect-ui-assets.py --extract --pattern <path>`).
 
-- [ ] **Step 3: Ten Codex masters** with the `codex-imagegen` skill, one per type, saved as
+- [x] **Step 3: Ten Codex masters** with the `codex-imagegen` skill, one per type, saved as
   `design/hedgefire/squad-weapons/hedgefire_drop_<id>.png`, the prompt and the review in the `.json`
   beside it (the Replacement Depot form). Prompt, with `<weapon>` the type's noun and its army:
 
@@ -1295,7 +1295,7 @@ Constraints: no background, no glow, no badge, no text, no frame, no shadow plat
   the right weapon, the angle, the empty top right, no stray text; redo what fails (at most four
   tries each), and note the review in the `.json`.
 
-- [ ] **Step 4: Write `scripts/export-drop-icons.py`**
+- [x] **Step 4: Write `scripts/export-drop-icons.py`**
 
 ```python
 """Export the Drop icons from their Codex masters (docs/squad-weapons.md, "Icons and strings").
@@ -1383,13 +1383,13 @@ if __name__ == '__main__':
     sys.exit(main())
 ```
 
-- [ ] **Step 5: Export and look.** Run `tools\art-venv\Scripts\python.exe scripts\export-drop-icons.py`
+- [x] **Step 5: Export and look.** Run `tools\art-venv\Scripts\python.exe scripts\export-drop-icons.py`
   (expected `"ok": true`, icons 10), then decode the ten RGT files with `preview-rgt.py`, lay them
   beside the stock drop icon at 3x on one sheet and look: the badge whole and in place, no weapon
   under it, each weapon recognisable at 64 px. Fix a master or `subject_box` and export again until
   they read as one family. Add the row to `design/hedgefire/README.md`.
 
-- [ ] **Step 6: Deploy and commit**
+- [x] **Step 6: Deploy and commit**
 
 ```powershell
 python scripts/manage.py deploy
