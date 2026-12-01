@@ -308,6 +308,36 @@ off unless stated; run ids are folders under `reports/runtime/`.
   (`20261201T142942Z`), no failure.
 - **Start-up** (`--boots 20`, the final build deployed): 20 clean starts, no crash
   (`20261201T174559Z-boots`). This feature changes no building file.
+
+## Manual test scene
+
+A prepared skirmish for testing by hand, one scene for all four armies
+(`tests/runtime/play/squad_weapons.scar`):
+
+```powershell
+python scripts/run-runtime-test.py --play squad_weapons --race allies --enemy-race axis
+python scripts/run-runtime-test.py --play squad_weapons --race axis --enemy-race allies
+python scripts/run-runtime-test.py --play squad_weapons --race axis_panzer_elite --enemy-race allies
+python scripts/run-runtime-test.py --play squad_weapons --race allies_commonwealth --enemy-race axis
+```
+
+Plenty of resources, the map revealed, the opponent's AI off, the research the army's packages need,
+and beside the HQ: a line squad with its army's anti-tank weapon lying beside it, two more than its
+slots; three machine guns; a second line squad; two buyers; a house about 70 m out.
+
+| Army | Line squad (slots) | Lying | Buyers: what repeats |
+| --- | --- | --- | --- |
+| US | Riflemen (7) | 9 bazookas, 3 BARs | Airborne: recoilless rifles 2 per purchase to 7. Engineers: one minesweeper; a flamethrower, then its companion to 4 |
+| Wehrmacht | Grenadiers (5) | 7 Panzerschrecks, 3 MG42s | Grenadiers: Panzerschrecks or MG42s, 1 per purchase, to 5. Pioneers: one minesweeper; flamethrowers to 3 |
+| Panzer Elite | Panzer Grenadiers (4) | 6 Panzerschrecks, 3 MG42s | Panzer Grenadiers twice: Panzerschrecks 1 per purchase to 4, or G43s (2) or MP44s (4); one role per squad |
+| British | Tommies (5) | 7 PIATs, 3 Brens | Tommies: Brens 2, 2, 1 to 5; one package of three. Sappers: PIATs 2, then their companion, to 4; one package of three |
+
+To try: pick the pile up (the squad takes as many as its slots, the rest stays); press a Drop button
+(the weapons of that type land around the squad) and pick them up with the second squad; buy a
+package until its button is gone; take a squad with a weapon into the house and press Drop (nothing
+happens). Checked once as a temporary case for each army (the scene sets up, the line squad picks
+up to its slots and drops, every buyer's first purchase is accepted; runs
+`20261201T180840Z`, `20261201T181005Z`, `20261201T181143Z`, `20261201T181334Z`, no failure).
 - **AI game** (`ai_squad_weapons`, run `20261201T150630Z`): the Wehrmacht tester's side handed to
   the AI (`AI_Enable` raised nothing, but that side held no weapon all game, so it most likely did
   not play) against the stock US AI. Eleven game minutes were recorded before the run's wall-clock
