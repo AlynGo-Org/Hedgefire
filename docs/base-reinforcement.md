@@ -298,7 +298,15 @@ passing), each case passing every check:
 | `ui_base_reinforcement`: the button at position 4 with its icon, looked at | all four | 3 each | `20261201T082749Z` to `20261201T083129Z` |
 | `probe_reinforce_held_ui` with posted clicks: house 3 to 4 with one press, halftrack 3 to 5 with two, charged, held | US | 1 | `20261201T083259Z` |
 
-Start-up checks and the final runs of every case after the last change are in the plan's final task.
+After the last change (the engine module with the room test, the button at position 4), with
+everything deployed: `base_reinforcement_hq` again, US 26, Wehrmacht 26, Panzer Elite 26, British 27
+(runs `20261201T084112Z`, `20261201T084414Z`, `20261201T084719Z`, `20261201T085029Z`); the features
+that share the HQ files and the engine module: `garrison_repair` 46 (`20261201T085413Z`),
+`garrison_repair_armies` Wehrmacht 52, Panzer Elite 54, British 18 (`20261201T085650Z`,
+`20261201T090004Z`, `20261201T090329Z`), `veterancy_five_ranks` US 24, Wehrmacht 65, Panzer Elite
+28, British 9 (`20261201T090503Z` to `20261201T091241Z`); 20 starts without a crash
+(`20261201T091356Z-boots`; also after the HQ files changed, `20261201T065510Z-boots`, and with the
+first module, `20261201T061921Z-boots`).
 
 ## Calls made here (the owner may change them)
 

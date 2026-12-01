@@ -1463,22 +1463,26 @@ git commit -m "docs: base reinforcement built"
 
 ### Task 10: Final verification
 
-- [ ] **Step 1: Builds and tool checks.** `node scripts/build-garrison-repair.js --check`,
+- [x] **Step 1: Builds and tool checks.** `node scripts/build-garrison-repair.js --check`,
   `node scripts/build-veterancy.js --check`, `node scripts/build-base-reinforcement.js --check`,
   `tools\engine-venv\Scripts\python scripts\build-engine-dll.py --check`,
   `tools\art-venv\Scripts\python.exe scripts\export-veterancy-icons.py --check`,
   `tools\art-venv\Scripts\python.exe scripts\export-upgrade-icons.py --check`,
   `node scripts/verify-toolchain.js`. Expected: all pass.
-- [ ] **Step 2: Unit tests.** From `scripts`: `python -m unittest test-manage`,
+- [x] **Step 2: Unit tests.** From `scripts`: `python -m unittest test-manage`,
   `..\tools\engine-venv\Scripts\python -m unittest test-build-engine-dll`,
   `python -m unittest test-run-runtime-test`. Expected: OK.
-- [ ] **Step 3: Deploy and check.** `python scripts/manage.py deploy`, `python scripts/manage.py check`.
-- [ ] **Step 4: Runtime.** `--boots 20` (0 crashes); `base_reinforcement_hold` and
+- [x] **Step 3: Deploy and check.** `python scripts/manage.py deploy`, `python scripts/manage.py check`.
+- [x] **Step 4: Runtime.** `--boots 20` (0 crashes); `base_reinforcement_hold` and
   `base_reinforcement_hq` for the four armies; `garrison_repair`, `garrison_repair_armies` (four
   armies) and `veterancy_five_ranks` (they share the rebuilt HQs and the engine module). Expected:
   every check passes.
-- [ ] **Step 5: Identity.** `python scripts/check-identity.py --tracked --git`: exit 0.
-- [ ] **Step 6: Memory.** Update the project memory (`coh-project-state.md`): base reinforcement
+- [x] **Step 5: Identity.** `python scripts/check-identity.py --tracked --git`: exit 0.
+- [x] **Step 6: Memory.** Update the project memory (`coh-project-state.md`): base reinforcement
   built, the engine module, release still on hold.
-- [ ] **Step 7: Report** once, in Persian: what was built, every suite and case with numbers, every
+- [x] **Step 7: Report** once, in Persian: what was built, every suite and case with numbers, every
   ruling, what is left (LAN by the owner on two PCs; a campaign mission by hand), and the next action.
+
+- Results: every build check and `verify-toolchain.js` (5,268 byte-identical rebuilds) passed; unit
+  tests: `test-manage` 14, `test-build-engine-dll` 13, `test-run-runtime-test` 11,
+  `test-check-identity` 9, all OK; runtime runs as listed in the spec's "Verified" section.
