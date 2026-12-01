@@ -7,7 +7,7 @@
 -- A few seconds after the mission starts: plenty of resources, the map revealed, the opponent's AI
 -- off, the research the army's weapon packages need, and beside the HQ, where the camera goes:
 --   Pick-up: a line squad with two more of its army's anti-tank weapon lying beside it than it has
---   item slots, and three machine guns a little further on.
+--   men (it may hold one per man), and three machine guns a little further on.
 --   Drop: a second line squad, empty, to pick up what the first one drops.
 --   Purchases: two squads whose weapon packages can be bought again until they are full.
 --   Hold: a house further out (70 m), to check that Drop does nothing inside.
@@ -17,29 +17,29 @@ TZ_CASE_LOADED = true
 
 local me = Game_GetLocalPlayer()
 local race = Player_GetRaceName(me)
--- slots: the line squad's item slots (reports/squad-weapons-verification.json); the ground weapons
--- are the stock props the Drop buttons place (docs/squad-weapons.md, "Weapon types").
+-- The ground weapons are the stock props the Drop buttons place (docs/squad-weapons.md, "Weapon
+-- types").
 local RACES = {
 	allies = {
-		line = "sbps/races/allies/soldiers/rifleman_squad.lua", slots = 7,
+		line = "sbps/races/allies/soldiers/rifleman_squad.lua",
 		anti_tank = "allied_m9bazooka_item", machine_gun = "allied_m1918_bar_item",
 		buyers = {"sbps/races/allies/soldiers/airborne_infantry.lua", "sbps/races/allies/soldiers/engineer_infantry.lua"},
 		tech = {},
 	},
 	axis = {
-		line = "sbps/races/axis/soldiers/grenadier_squad.lua", slots = 5,
+		line = "sbps/races/axis/soldiers/grenadier_squad.lua",
 		anti_tank = "axis_panzerschreck_item", machine_gun = "axis_mg42_item",
 		buyers = {"sbps/races/axis/soldiers/grenadier_squad.lua", "sbps/races/axis/soldiers/pioneer_squad.lua"},
 		tech = {"upgrade/axis/research/phase_2.lua", "upgrade/axis/research/phase_3.lua"},
 	},
 	axis_panzer_elite = {
-		line = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", slots = 4,
+		line = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
 		anti_tank = "axis_pe_panzerschreck_item_dropped", machine_gun = "axis_mg42_item",
 		buyers = {"sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua"},
 		tech = {"upgrade/axis_pe/struktur_armaments_upgrade.lua", "upgrade/axis_pe/pgrenadier_upgrade_b2u1.lua"},
 	},
 	allies_commonwealth = {
-		line = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", slots = 5,
+		line = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua",
 		anti_tank = "commonwealth_piat_item", machine_gun = "commonwealth_bren_item",
 		buyers = {"sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", "sbps/races/allies_commonwealth/soldiers/sapper_squad.lua"},
 		tech = {},
@@ -76,8 +76,9 @@ local function scene()
 		Util_CreateSquads(me, second, BP_GetSquadBlueprint(plan.line), TZ_NearStart(28, -2))
 		Util_CreateSquads(me, buyers[1], BP_GetSquadBlueprint(plan.buyers[1]), TZ_NearStart(28, 10))
 		Util_CreateSquads(me, buyers[2], BP_GetSquadBlueprint(plan.buyers[2]), TZ_NearStart(28, 20))
-		-- A 3-wide grid beside the picker, then the machine guns in a row past it.
-		for i = 1, plan.slots + 2 do
+		-- A 3-wide grid beside the picker, two more than its men, then the machine guns in a row past it.
+		local men = Squad_Count(SGroup_GetSpawnedSquadAt(picker, 1))
+		for i = 1, men + 2 do
 			Util_CreateEntities(nil, antiTank, ground(plan.anti_tank), TZ_NearStart(33 + 2 * math.mod(i - 1, 3), -20 + 2 * math.floor((i - 1) / 3)), 1)
 		end
 		for i = 1, 3 do Util_CreateEntities(nil, machineGuns, ground(plan.machine_gun), TZ_NearStart(31 + 2 * i, -9), 1) end

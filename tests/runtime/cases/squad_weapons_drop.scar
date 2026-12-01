@@ -1,11 +1,12 @@
 -- Case: the Drop buttons (docs/squad-weapons.md, "Verification"). Run once per tester race:
 --   python scripts/run-runtime-test.py squad_weapons_drop --race allies|axis|axis_panzer_elite|allies_commonwealth
 -- For each drop type, the race's line squad first loses men (none holds an item yet, so nothing can
--- fall to the ground with them), then picks up three of the type and one weapon of the other role
--- lying beside it (pick-up is limited by the slots only, so it holds spares); its Drop button runs
--- (Cmd_Ability, as a click). Checks: the type is gone, the other weapon stays, three ground weapons
--- of the type lie within 6 m, the order mark is gone. The first type's three are then picked up by
--- an enemy squad. Last, a squad inside a house presses Drop and keeps its weapon.
+-- fall to the ground with them), then picks up `carry` of the type and one weapon of the other role
+-- lying beside it (pick-up is limited by the slots only, so it holds spares; `carry` + 1 fits the
+-- squad's slots, one per man of the full squad); its Drop button runs (Cmd_Ability, as a click).
+-- Checks: the type is gone, the other weapon stays, `carry` ground weapons of the type lie within
+-- 6 m, the order mark is gone. The first type's weapons are then picked up by an enemy squad.
+-- Last, a squad inside a house presses Drop and keeps its weapon.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 900
@@ -13,10 +14,10 @@ TZ_WATCHDOG_SECONDS = 900
 local me = Game_GetLocalPlayer()
 local race = Player_GetRaceName(me)
 local LINE = {
-	allies = {squad = "sbps/races/allies/soldiers/rifleman_squad.lua", anti_tank = 7, machine_gun = 12, die = 3},
-	axis = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", anti_tank = 7, machine_gun = 12, die = 2},
-	axis_panzer_elite = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", anti_tank = 9, machine_gun = 7, die = 2},
-	allies_commonwealth = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", anti_tank = 7, machine_gun = 12, die = 2},
+	allies = {squad = "sbps/races/allies/soldiers/rifleman_squad.lua", anti_tank = 7, machine_gun = 12, die = 3, carry = 3},
+	axis = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", anti_tank = 7, machine_gun = 12, die = 2, carry = 3},
+	axis_panzer_elite = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", anti_tank = 9, machine_gun = 7, die = 2, carry = 2},
+	allies_commonwealth = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", anti_tank = 7, machine_gun = 12, die = 2, carry = 3},
 }
 -- id, role, first slot item, its ground entity (docs/squad-weapons.md, "Weapon types").
 local TYPES = {
@@ -86,7 +87,7 @@ for t = 1, table.getn(TYPES) do
 		{name = id .. ": men lost, weapons laid", wait = 1, run = function()
 			local squad = squadOf(sg)
 			for i = 1, line.die do Entity_Kill(Squad_EntityAt(squad, 0)) end
-			for i = 1, 3 do Util_CreateEntities(nil, lying, GROUND, TZ_NearStart(33 + i, -45 + 9 * t), 1) end
+			for i = 1, line.carry do Util_CreateEntities(nil, lying, GROUND, TZ_NearStart(33 + i, -45 + 9 * t), 1) end
 			Util_CreateEntities(nil, lying, OTHER_GROUND, TZ_NearStart(37, -45 + 9 * t), 1)
 		end},
 		{name = id .. ": pick up", wait = 1, run = function()
@@ -99,11 +100,11 @@ for t = 1, table.getn(TYPES) do
 		end},
 		{name = id .. ": holding", poll = function()
 			local squad = squadOf(sg)
-			return Squad_GetNumSlotItem(squad, ITEM) == 3 and Squad_GetNumSlotItem(squad, OTHER) == 1
+			return Squad_GetNumSlotItem(squad, ITEM) == line.carry and Squad_GetNumSlotItem(squad, OTHER) == 1
 		end, timeout = 30},
 		{name = id .. ": drop", wait = 1, run = function()
 			local squad = squadOf(sg)
-			TZ_Check(id .. ": holds three and the other weapon, with spares", Squad_GetNumSlotItem(squad, ITEM) == 3 and Squad_GetNumSlotItem(squad, OTHER) == 1 and Squad_Count(squad) < 4,
+			TZ_Check(id .. ": holds the type and the other weapon, with spares", Squad_GetNumSlotItem(squad, ITEM) == line.carry and Squad_GetNumSlotItem(squad, OTHER) == 1 and Squad_Count(squad) < line.carry + 1,
 				Squad_Count(squad) .. " men, " .. Squad_GetNumSlotItem(squad, ITEM) .. " of the type, " .. Squad_GetNumSlotItem(squad, OTHER) .. " other")
 			position = Squad_GetPosition(squad)
 			Camera_FocusOnPosition(position, false)
@@ -116,7 +117,7 @@ for t = 1, table.getn(TYPES) do
 			local into = nil
 			if t == 1 then into = enemyGround end
 			local count = groundNear(Squad_GetPosition(squad), GROUND, into)
-			TZ_Check(id .. ": three on the ground", count == 3, count)
+			TZ_Check(id .. ": all of the type on the ground", count == line.carry, count)
 			TZ_Check(id .. ": order mark gone", not Squad_HasUpgrade(squad, markOf(id)), tostring(Squad_HasUpgrade(squad, markOf(id))))
 			TZ_Capture("drop-" .. race .. "-" .. id)
 		end},
@@ -135,7 +136,7 @@ for t = 1, table.getn(TYPES) do
 					Command_SquadEntity(enemy, esg, SCMD_PickUpSlotItem, single, true)
 				end)
 			end},
-			{name = "enemy holds them", poll = function() return Squad_GetNumSlotItem(squadOf(esg), ITEM) == 3 end, timeout = 25},
+			{name = "enemy holds them", poll = function() return Squad_GetNumSlotItem(squadOf(esg), ITEM) == line.carry end, timeout = 25},
 			-- The enemy leaves before the next scene: left there it shoots the next squads.
 			{name = "enemy leaves", wait = 1, run = function() SGroup_DestroyAllSquads(esg) end},
 		})

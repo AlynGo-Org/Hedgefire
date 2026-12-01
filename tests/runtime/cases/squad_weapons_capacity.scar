@@ -1,12 +1,14 @@
 -- Case: one special weapon per man of the full squad (docs/squad-weapons.md, "Verification").
 -- Run once per tester race:
 --   python scripts/run-runtime-test.py squad_weapons_capacity --race allies|axis|axis_panzer_elite|allies_commonwealth --timeout 900
--- Per race: (1) the line squad picks up weapons lying beside it, two more than its full strength;
--- (2) a squad buys its weapon package again and again until refused (Cmd_Upgrade checks the
--- requirements and the fit, as the button does); (3) the race's extra rule: US Engineers and
--- Wehrmacht Pioneers buy a minesweeper and flamethrowers (a second minesweeper is refused), Panzer
--- Grenadiers cannot buy MP44s after Panzerschrecks, Tommies cannot buy rifle grenades after Brens
--- and their sharpshooter's companion leaves their sight as one purchase left it.
+-- Every squad here is fresh, so its men are its full strength, and it may hold exactly that many
+-- weapons: a six-man squad six, not seven (the owner's rule, 2026-12-01).
+-- Per race: (1) the line squad picks up weapons lying beside it, two more than its men; (2) a squad
+-- buys its weapon package again and again until refused (Cmd_Upgrade checks the requirements and
+-- the fit, as the button does); (3) the race's extra rule: US Engineers and Wehrmacht Pioneers buy
+-- a minesweeper and flamethrowers (a second minesweeper is refused), Panzer Grenadiers cannot buy
+-- MP44s after Panzerschrecks, Tommies cannot buy rifle grenades after Brens and their
+-- sharpshooter's companion leaves their sight as one purchase left it.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 900
@@ -18,32 +20,37 @@ local SB = function(p) return BP_GetSquadBlueprint(p) end
 local SI = function(name) return BP_GetSlotItemBlueprint("slot_item/" .. name .. ".lua") end
 local UP = function(p) return BP_GetUpgradeBlueprint(p) end
 local GE = function(name) return BP_GetEntityBlueprint("ebps/gameplay/props/" .. name .. ".lua") end
--- Full strengths from docs/squad-weapons.md, "Capacity" (and reports/squad-weapons-verification.json).
 local RACES = {
 	allies = {
-		pickup = {squad = "sbps/races/allies/soldiers/rifleman_squad.lua", item = "allies_m9bazooka", ground = "allied_m9bazooka_item", full = 7},
-		buy = {squad = "sbps/races/allies/soldiers/airborne_infantry.lua", package = "upgrade/allies/items/allies_paratrooper_anti_tank_package.lua", item = "allies_m18_recoilless_rifle", full = 7},
+		pickup = {squad = "sbps/races/allies/soldiers/rifleman_squad.lua", item = "allies_m9bazooka", ground = "allied_m9bazooka_item"},
+		buy = {squad = "sbps/races/allies/soldiers/airborne_infantry.lua", package = "upgrade/allies/items/allies_paratrooper_anti_tank_package.lua", item = "allies_m18_recoilless_rifle"},
 		tech = {},
 	},
 	axis = {
-		pickup = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", item = "axis_panzerschreck", ground = "axis_panzerschreck_item", full = 5},
-		buy = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", package = "upgrade/axis/items/axis_squad_item_panzerschreck.lua", item = "axis_panzerschreck", full = 5},
+		pickup = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", item = "axis_panzerschreck", ground = "axis_panzerschreck_item"},
+		buy = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", package = "upgrade/axis/items/axis_squad_item_panzerschreck.lua", item = "axis_panzerschreck"},
 		tech = {"upgrade/axis/research/phase_2.lua", "upgrade/axis/research/phase_3.lua"},
 	},
 	axis_panzer_elite = {
-		pickup = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", item = "panzer_elite_panzerschreck_dropped", ground = "axis_pe_panzerschreck_item_dropped", full = 4},
-		buy = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", package = "upgrade/axis_pe/items/panzer_elite_squad_anti_tank_package.lua", item = "panzer_elite_panzerschreck", full = 4},
+		pickup = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", item = "panzer_elite_panzerschreck_dropped", ground = "axis_pe_panzerschreck_item_dropped"},
+		buy = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", package = "upgrade/axis_pe/items/panzer_elite_squad_anti_tank_package.lua", item = "panzer_elite_panzerschreck"},
 		tech = {"upgrade/axis_pe/struktur_armaments_upgrade.lua"},
 	},
 	allies_commonwealth = {
-		pickup = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", item = "commonwealth_piat", ground = "commonwealth_piat_item", full = 5},
-		buy = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", package = "upgrade/allies_cw/items/commonwealth_sgt_bren_package.lua", item = "commonwealth_bren_mark_2", full = 5},
+		pickup = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", item = "commonwealth_piat", ground = "commonwealth_piat_item"},
+		buy = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", package = "upgrade/allies_cw/items/commonwealth_sgt_bren_package.lua", item = "commonwealth_bren_mark_2"},
 		tech = {},
 	},
 }
 local plan = RACES[race]
+-- The men of each fresh squad, read when it is created.
+local men = {}
 
 local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function spawn(sg, blueprint, position)
+	Util_CreateSquads(me, sg, SB(blueprint), position)
+	men[sg] = Squad_Count(squadOf(sg))
+end
 -- A step that buys `package` for `sg` until a purchase is refused (no munitions spent within 2 s),
 -- waiting for each bought one to arrive. `result` gets bought and refused.
 local function buyUntilRefused(name, sg, package, result, tries)
@@ -108,8 +115,8 @@ local picker = SGroup_Create("tz_swc_picker")
 local lying = EGroup_Create("tz_swc_lying")
 TZ_Append(steps, {
 	{name = "pickup: squad and weapons", wait = 1, run = function()
-		Util_CreateSquads(me, picker, SB(plan.pickup.squad), TZ_NearStart(30, -20))
-		for i = 1, plan.pickup.full + 2 do Util_CreateEntities(nil, lying, GE(plan.pickup.ground), TZ_NearStart(32 + math.mod(i, 4), -24 + 2 * i), 1) end
+		spawn(picker, plan.pickup.squad, TZ_NearStart(30, -20))
+		for i = 1, men[picker] + 2 do Util_CreateEntities(nil, lying, GE(plan.pickup.ground), TZ_NearStart(32 + math.mod(i, 4), -24 + 2 * i), 1) end
 	end},
 	{name = "pickup: order", wait = 2, run = function()
 		EGroup_ForEach(lying, function(gid, idx, entity)
@@ -121,7 +128,7 @@ TZ_Append(steps, {
 	end},
 	{name = "pickup: result", wait = 30, run = function()
 		local held = Squad_GetNumSlotItem(squadOf(picker), SI(plan.pickup.item))
-		TZ_Check("pickup: full strength", held == plan.pickup.full, held .. " held, " .. EGroup_CountSpawned(lying) .. " left on the ground")
+		TZ_Check("pickup: one per man", held == men[picker], held .. " held by " .. men[picker] .. " men, " .. EGroup_CountSpawned(lying) .. " left on the ground")
 		TZ_Check("pickup: the rest stays on the ground", EGroup_CountSpawned(lying) == 2, EGroup_CountSpawned(lying))
 	end},
 })
@@ -130,11 +137,11 @@ TZ_Append(steps, {
 local buyer = SGroup_Create("tz_swc_buyer")
 local bought = {}
 TZ_Append(steps, {
-	{name = "buy: squad", wait = 1, run = function() Util_CreateSquads(me, buyer, SB(plan.buy.squad), TZ_NearStart(30, 12)) end},
+	{name = "buy: squad", wait = 1, run = function() spawn(buyer, plan.buy.squad, TZ_NearStart(30, 12)) end},
 	buyUntilRefused("buy: until refused", buyer, UP(plan.buy.package), bought, 8),
 	{name = "buy: result", wait = 1, run = function()
 		local held = Squad_GetNumSlotItem(squadOf(buyer), SI(plan.buy.item))
-		TZ_Check("buy: full strength", held == plan.buy.full, held .. " after " .. bought.bought .. " purchases")
+		TZ_Check("buy: one per man", held == men[buyer], held .. " held by " .. men[buyer] .. " men after " .. bought.bought .. " purchases")
 		TZ_Check("buy: refused once full", bought.refused, tostring(bought.refused))
 	end},
 })
@@ -146,20 +153,19 @@ if race == "allies" or race == "axis" then
 	local FLAMER = {allies = "upgrade/allies/items/allies_m2_flamethrower.lua", axis = "upgrade/axis/items/axis_flammenwerfer42_flamethrower.lua"}
 	local FLAMER_MORE = {allies = "upgrade/allies/items/hedgefire_allies_m2_flamethrower_more.lua", axis = FLAMER.axis}
 	local FLAMER_ITEM = {allies = "allies_m2_flamethrower_item", axis = "axis_flammenwerfer_42_item"}
-	local FULL = {allies = 4, axis = 3}
 	local engineers = SGroup_Create("tz_swc_engineers")
 	local first = {}
 	local more = {}
 	TZ_Append(steps, {
-		{name = "engineers: squad", wait = 1, run = function() Util_CreateSquads(me, engineers, SB(ENGINEERS[race]), TZ_NearStart(30, 36)) end},
+		{name = "engineers: squad", wait = 1, run = function() spawn(engineers, ENGINEERS[race], TZ_NearStart(30, 36)) end},
 		buyUntilRefused("engineers: minesweeper", engineers, UP(SWEEPER[race]), first, 1),
 		buyUntilRefused("engineers: first flamethrower", engineers, UP(FLAMER[race]), first, 1),
 		buyUntilRefused("engineers: more flamethrowers", engineers, UP(FLAMER_MORE[race]), more, 6),
 		{name = "engineers: result", wait = 1, run = function()
 			local squad = squadOf(engineers)
 			local flamers = Squad_GetNumSlotItem(squad, SI(FLAMER_ITEM[race]))
-			TZ_Check("engineers: minesweeper and flamethrowers together", Squad_GetNumSlotItem(squad, SI("minesweeper")) == 1 and flamers == FULL[race],
-				"minesweepers " .. Squad_GetNumSlotItem(squad, SI("minesweeper")) .. ", flamethrowers " .. flamers)
+			TZ_Check("engineers: minesweeper and a flamethrower per man", Squad_GetNumSlotItem(squad, SI("minesweeper")) == 1 and flamers == men[engineers],
+				"minesweepers " .. Squad_GetNumSlotItem(squad, SI("minesweeper")) .. ", flamethrowers " .. flamers .. ", men " .. men[engineers])
 		end},
 	})
 	TZ_Append(steps, refusedOnce("engineers: second minesweeper refused", engineers, UP(SWEEPER[race])))

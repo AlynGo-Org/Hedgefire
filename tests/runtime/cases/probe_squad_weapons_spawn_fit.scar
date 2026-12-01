@@ -1,0 +1,40 @@
+-- Probe (docs/squad-weapons.md, "Capacity correction"): what a Panzer Elite squad holds when a
+-- package gives more weapons than it has men, now that a squad has one slot per man.
+--   python scripts/run-runtime-test.py probe_squad_weapons_spawn_fit --race axis_panzer_elite
+-- (1) The anti-infantry Tank Busters, whose stock data applies an MP44 package of four at spawn.
+-- (2) Panzer Grenadiers buying the MP44 package (four MP44s).
+-- Logged: men and MP44s held; checked: one MP44 per man.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local MP44 = BP_GetSlotItemBlueprint("slot_item/panzer_elite_mp44.lua")
+local busters = SGroup_Create("tz_pssf_busters")
+local grenadiers = SGroup_Create("tz_pssf_grenadiers")
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function held(sg) return Squad_GetNumSlotItem(squadOf(sg), MP44) end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint("upgrade/axis_pe/pgrenadier_upgrade_b2u1.lua"))
+		Player_SetResource(me, RT_Munition, 3000)
+	end},
+	{name = "squads", wait = 1, run = function()
+		Util_CreateSquads(me, busters, BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.lua"), TZ_NearStart(30, -10))
+		Util_CreateSquads(me, grenadiers, BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua"), TZ_NearStart(30, 10))
+	end},
+	{name = "tank busters armed", wait = 3, run = function()
+		TZ_Check("tank busters: one MP44 per man", held(busters) == Squad_Count(squadOf(busters)),
+			held(busters) .. " MP44s, " .. Squad_Count(squadOf(busters)) .. " men")
+		Cmd_Upgrade(grenadiers, BP_GetUpgradeBlueprint("upgrade/axis_pe/items/panzer_elite_squad_mp44_package.lua"), 1, false)
+	end},
+	{name = "MP44s bought", poll = function() return held(grenadiers) > 0 end, timeout = 60},
+	{name = "grenadiers armed", wait = 2, run = function()
+		TZ_Check("panzer grenadiers: one MP44 per man", held(grenadiers) == Squad_Count(squadOf(grenadiers)),
+			held(grenadiers) .. " MP44s, " .. Squad_Count(squadOf(grenadiers)) .. " men")
+	end},
+})

@@ -3,8 +3,8 @@
   "design": "docs/squad-weapons.md",
   "expect": {"squads": 79},
   "capacity": {
-    "rule": "num_slots = the sum of max over the loadout rows that name a soldier, plus 1 where veterancy rank 5 adds a soldier; every weapon item takes 1 slot and every tool 0",
-    "veterancy_soldier": true,
+    "rule": "num_slots = the sum of max over the loadout rows that name a soldier (the owner's rule, 2026-12-01: a six-man squad holds six, so veterancy's rank 5 soldier adds no slot; no stock modifier changes item slots); every weapon item takes 1 slot and every tool 0",
+    "veterancy_soldier": false,
     "weapon_slot_size": 1,
     "tool_slot_size": 0
   },

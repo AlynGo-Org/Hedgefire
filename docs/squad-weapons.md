@@ -39,9 +39,13 @@ checked by hand.
   price and gives what fits (the engine does exactly this, measured below).
 - The design: "approved; write the plan and build it".
 - Capacity, after the measurements below showed that weapons belong to the squad, not to its
-  soldiers: "the squad's full strength". One weapon per man of the full squad, the veterancy
-  soldier included; a squad short of men may hold weapons for its missing men, and the men who join
-  take them.
+  soldiers: "the squad's full strength". One weapon per man of the full squad; a squad short of men
+  may hold weapons for its missing men, and the men who join take them.
+- Capacity corrected after the owner's own test in the manual scene (2026-12-01): "a squad of six
+  could pick up seven weapons; that is wrong and must be fixed". The full strength is the squad's
+  normal one, without veterancy's rank 5 soldier, so a six-man squad holds six. No stock modifier
+  changes a squad's item slots (the 119 in `modifiers/` checked), so a squad at rank 5 keeps the
+  same slots and its extra soldier carries no special weapon.
 
 ## How the stock game holds weapons (measured)
 
@@ -96,10 +100,11 @@ requirement, a requirement on how many of the item the squad owns).
 ## 1. Capacity
 
 - Every infantry squad that can pick items up (`squad_item_slot_ext.can_pick_up` true, `num_slots`
-  above 0) gets `num_slots` = its full strength: the `max` of its loadout rows that name a soldier,
-  plus one where veterancy adds a soldier at rank 5 (`config/veterancy.json`). These are 79 squad
-  blueprints, 36 of them multiplayer; campaign blueprints are included. A squad below rank 5 can
-  therefore hold one weapon more than its men; the man who joins at rank 5 takes it.
+  above 0) gets `num_slots` = its full strength: the `max` of its loadout rows that name a soldier
+  (Riflemen and Airborne 6, Grenadiers 4, Panzer Grenadiers 3, Tommies 5, US Engineers 3, Pioneers
+  2). These are 79 squad blueprints, 36 of them multiplayer; campaign blueprints are included.
+  Veterancy's rank 5 soldier adds no slot (decision; `capacity.veterancy_soldier` false in
+  `config/squad-weapons.json`).
 - Every weapon item (a squad slot item whose `slot_item_bag` has a weapon) takes one slot
   (`slot_size` 1; stock 1, 2 or 4). Tools (minesweepers, demolition charges, the British expert
   wrench) take none (`slot_size` 0, as garrison repair's marker item already does), so engineers hold
@@ -282,7 +287,7 @@ off unless stated; run ids are folders under `reports/runtime/`.
   stayed; three ground weapons of the type lay within 6 m; the order mark was gone. An enemy squad
   picked the first three up. A squad inside a house kept its weapon when its Drop button ran
   (measurement 3). Before the build the case failed at its first Drop (`20261201T125624Z`).
-- **Capacity** (`squad_weapons_capacity`, no failure): US `20261201T132524Z` (Riflemen picked up 7
+- **Capacity, before the correction below** (`squad_weapons_capacity`, no failure): US `20261201T132524Z` (Riflemen picked up 7
   of 9 bazookas; Airborne bought recoilless rifles in four purchases to 7, then were refused; US
   Engineers held a minesweeper and 4 flamethrowers and could not buy a second minesweeper),
   Wehrmacht `20261201T135728Z` (Grenadiers 5 Panzerschrecks picked up and 5 bought; Pioneers a
@@ -308,6 +313,27 @@ off unless stated; run ids are folders under `reports/runtime/`.
   (`20261201T142942Z`), no failure.
 - **Start-up** (`--boots 20`, the final build deployed): 20 clean starts, no crash
   (`20261201T174559Z-boots`). This feature changes no building file.
+- **AI game** (`ai_squad_weapons`, run `20261201T150630Z`): the Wehrmacht tester's side handed to
+  the AI (`AI_Enable` raised nothing, but that side held no weapon all game, so it most likely did
+  not play) against the stock US AI. Eleven game minutes were recorded before the run's wall-clock
+  limit: the US AI armed one Engineer squad (one item from minute 9, two at minute 11) and bought no
+  other weapon package. No repeated purchases in that time; a longer game, or one against a person,
+  may differ.
+- **Capacity correction** (the owner's decision above; every result before it counted veterancy's
+  soldier). `squad_weapons_capacity` now reads the men of each fresh squad and expects exactly one
+  weapon per man. Against the build before the correction it failed 4 checks
+  (`20261201T191925Z-squad_weapons_capacity`: 7 weapons held by 6 Riflemen, 7 bought by 6 Airborne,
+  4 flamethrowers by 3 Engineers). After it, no failure: US `20261201T192958Z` (6 of 8 bazookas by
+  6 men; Airborne 6 in 3 purchases, then refused; Engineers a minesweeper and 3 flamethrowers),
+  Wehrmacht `20261201T193846Z` (4 picked up, 4 bought; Pioneers a minesweeper and 2 flamethrowers),
+  Panzer Elite `20261201T194740Z` (3 and 3; no MP44s after Panzerschrecks), British
+  `20261201T195409Z` (5 and 5; the sharpshooter's companion as before). `squad_weapons_drop`, its
+  Panzer Grenadiers now carrying two of each type beside the other weapon to fit their three slots:
+  `20261201T193512Z`, `20261201T194336Z`, `20261201T195036Z`, `20261201T195751Z`, 64 checks each, no
+  failure. Start-up: 20 clean starts (`20261201T200121Z-boots`). One stock squad starts with more
+  weapons than men: Panzer Elite's anti-infantry Tank Busters (3 men, an MP44 package of 4 applied at
+  spawn), which now start with 3 MP44s; the Panzer Grenadiers' MP44 package of 4 gives 3 for the
+  same reason (`probe_squad_weapons_spawn_fit`, run `20261201T201058Z`).
 
 ## Manual test scene
 
@@ -327,28 +353,23 @@ slots; three machine guns; a second line squad; two buyers; a house about 70 m o
 
 | Army | Line squad (slots) | Lying | Buyers: what repeats |
 | --- | --- | --- | --- |
-| US | Riflemen (7) | 9 bazookas, 3 BARs | Airborne: recoilless rifles 2 per purchase to 7. Engineers: one minesweeper; a flamethrower, then its companion to 4 |
-| Wehrmacht | Grenadiers (5) | 7 Panzerschrecks, 3 MG42s | Grenadiers: Panzerschrecks or MG42s, 1 per purchase, to 5. Pioneers: one minesweeper; flamethrowers to 3 |
-| Panzer Elite | Panzer Grenadiers (4) | 6 Panzerschrecks, 3 MG42s | Panzer Grenadiers twice: Panzerschrecks 1 per purchase to 4, or G43s (2) or MP44s (4); one role per squad |
+| US | Riflemen (6) | 8 bazookas, 3 BARs | Airborne: recoilless rifles 2 per purchase to 6. Engineers: one minesweeper; a flamethrower, then its companion to 3 |
+| Wehrmacht | Grenadiers (4) | 6 Panzerschrecks, 3 MG42s | Grenadiers: Panzerschrecks or MG42s, 1 per purchase, to 4. Pioneers: one minesweeper; flamethrowers to 2 |
+| Panzer Elite | Panzer Grenadiers (3) | 5 Panzerschrecks, 3 MG42s | Panzer Grenadiers twice: Panzerschrecks 1 per purchase to 3, or G43s (2, then what fits) or MP44s (what fits of 4); one role per squad |
 | British | Tommies (5) | 7 PIATs, 3 Brens | Tommies: Brens 2, 2, 1 to 5; one package of three. Sappers: PIATs 2, then their companion, to 4; one package of three |
 
 To try: pick the pile up (the squad takes as many as its slots, the rest stays); press a Drop button
 (the weapons of that type land around the squad) and pick them up with the second squad; buy a
 package until its button is gone; take a squad with a weapon into the house and press Drop (nothing
-happens). Checked once as a temporary case for each army (the scene sets up, the line squad picks
-up to its slots and drops, every buyer's first purchase is accepted; runs
-`20261201T180840Z`, `20261201T181005Z`, `20261201T181143Z`, `20261201T181334Z`, no failure).
-- **AI game** (`ai_squad_weapons`, run `20261201T150630Z`): the Wehrmacht tester's side handed to
-  the AI (`AI_Enable` raised nothing, but that side held no weapon all game, so it most likely did
-  not play) against the stock US AI. Eleven game minutes were recorded before the run's wall-clock
-  limit: the US AI armed one Engineer squad (one item from minute 9, two at minute 11) and bought no
-  other weapon package. No repeated purchases in that time; a longer game, or one against a person,
-  may differ.
+happens). Checked as a temporary case for each army (the scene sets up, the line squad picks up one
+weapon per man and drops them, every buyer's first purchase is accepted): runs `20261201T193725Z`,
+`20261201T194613Z`, `20261201T195249Z`, `20261201T195955Z`, after the capacity correction, no
+failure. The owner played it with the US on 2026-12-01; the capacity correction came from that game.
 
 ## Calls made here (the owner may change them)
 
-1. Full strength includes veterancy's extra soldier, so a squad below rank 5 holds one spare weapon.
-   If wrong: the flag in the configuration.
+1. Changed by the owner on 2026-12-01: full strength no longer includes veterancy's extra soldier
+   ([Decisions](#decisions-user-2026-12-01)).
 2. The three packages that change the squad repeat through companions. If wrong: a list in the
    configuration.
 3. Cells: the preference lists, and the taken and conditional cells, above. If wrong: the preference

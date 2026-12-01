@@ -356,8 +356,8 @@
     {
       "relative": "sbps/races/allies/soldiers/airborne_infantry.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -370,8 +370,8 @@
     {
       "relative": "sbps/races/allies/soldiers/airborne_infantry_at_crew.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 7,
@@ -384,8 +384,8 @@
     {
       "relative": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -398,8 +398,8 @@
     {
       "relative": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp_noupgrade.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -412,8 +412,8 @@
     {
       "relative": "sbps/races/allies/soldiers/airborne_infantry_sp_m07.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -426,8 +426,8 @@
     {
       "relative": "sbps/races/allies/soldiers/battle_sim_airborne_infantry_recoilless.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -440,8 +440,8 @@
     {
       "relative": "sbps/races/allies/soldiers/battle_sim_ranger_team_bazooka.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -454,8 +454,8 @@
     {
       "relative": "sbps/races/allies/soldiers/battle_sim_rifleman_squad_bar.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -468,8 +468,8 @@
     {
       "relative": "sbps/races/allies/soldiers/engineer_infantry.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 11,
@@ -484,8 +484,8 @@
     {
       "relative": "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 11,
@@ -500,8 +500,8 @@
     {
       "relative": "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 12,
@@ -516,8 +516,8 @@
     {
       "relative": "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 11,
@@ -532,8 +532,8 @@
     {
       "relative": "sbps/races/allies/soldiers/flamethrower_test.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 11,
@@ -562,8 +562,8 @@
     {
       "relative": "sbps/races/allies/soldiers/ranger_team.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -576,8 +576,8 @@
     {
       "relative": "sbps/races/allies/soldiers/ranger_team_sp_bazooka.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -590,8 +590,8 @@
     {
       "relative": "sbps/races/allies/soldiers/rifleman_squad.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -604,8 +604,8 @@
     {
       "relative": "sbps/races/allies/soldiers/rifleman_squad_deadforever_sp.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -618,8 +618,8 @@
     {
       "relative": "sbps/races/allies/soldiers/rifleman_squad_reinforcement.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -632,8 +632,8 @@
     {
       "relative": "sbps/races/allies/soldiers/rifleman_squad_sp_m01.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -674,8 +674,8 @@
     {
       "relative": "sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
       "num_slots": [
-        7,
-        7
+        6,
+        6
       ],
       "cells": {
         "anti_tank": 7,
@@ -1012,8 +1012,8 @@
     {
       "relative": "sbps/races/axis/soldiers/battle_sim_grenadier_mg42.rgd",
       "num_slots": [
-        5,
-        5
+        4,
+        4
       ],
       "cells": {
         "anti_tank": 7,
@@ -1026,8 +1026,8 @@
     {
       "relative": "sbps/races/axis/soldiers/battle_sim_grenadier_panzerschreck.rgd",
       "num_slots": [
-        5,
-        5
+        4,
+        4
       ],
       "cells": {
         "anti_tank": 7,
@@ -1040,8 +1040,8 @@
     {
       "relative": "sbps/races/axis/soldiers/flame_test_squad.rgd",
       "num_slots": [
-        3,
-        3
+        2,
+        2
       ],
       "cells": {
         "anti_tank": 11,
@@ -1054,8 +1054,8 @@
     {
       "relative": "sbps/races/axis/soldiers/grenadier_squad.rgd",
       "num_slots": [
-        5,
-        5
+        4,
+        4
       ],
       "cells": {
         "anti_tank": 7,
@@ -1068,8 +1068,8 @@
     {
       "relative": "sbps/races/axis/soldiers/grenadier_squad_2_mg42_sp.rgd",
       "num_slots": [
-        5,
-        5
+        4,
+        4
       ],
       "cells": {
         "anti_tank": 7,
@@ -1082,8 +1082,8 @@
     {
       "relative": "sbps/races/axis/soldiers/knights_cross_holder.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 7,
@@ -1110,8 +1110,8 @@
     {
       "relative": "sbps/races/axis/soldiers/luftwaffe_trun_v0_squad.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 9,
@@ -1124,8 +1124,8 @@
     {
       "relative": "sbps/races/axis/soldiers/pioneer_squad.rgd",
       "num_slots": [
-        3,
-        3
+        2,
+        2
       ],
       "cells": {
         "anti_tank": 11,
@@ -1138,8 +1138,8 @@
     {
       "relative": "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
       "num_slots": [
-        3,
-        3
+        2,
+        2
       ],
       "cells": {
         "anti_tank": 11,
@@ -1152,8 +1152,8 @@
     {
       "relative": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
       "num_slots": [
-        5,
-        5
+        4,
+        4
       ],
       "cells": {
         "anti_tank": 7,
@@ -1166,8 +1166,8 @@
     {
       "relative": "sbps/races/axis/soldiers/trun_grenadier_squad.rgd",
       "num_slots": [
-        5,
-        5
+        4,
+        4
       ],
       "cells": {
         "anti_tank": 7,
@@ -1208,8 +1208,8 @@
     {
       "relative": "sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
       "num_slots": [
-        5,
-        5
+        4,
+        4
       ],
       "cells": {
         "anti_tank": null,
@@ -1222,8 +1222,8 @@
     {
       "relative": "sbps/races/axis/soldiers/trun_stormtrooper_squad.rgd",
       "num_slots": [
-        5,
-        5
+        4,
+        4
       ],
       "cells": {
         "anti_tank": 7,
@@ -1264,8 +1264,8 @@
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 7,
@@ -1278,8 +1278,8 @@
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_2_panzerfausts_sp.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 7,
@@ -1292,8 +1292,8 @@
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_deadforever_sp.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 7,
@@ -1306,8 +1306,8 @@
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_no_reinforce_cost.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 7,
@@ -1320,8 +1320,8 @@
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_no_retreat.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 7,
@@ -1334,8 +1334,8 @@
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_sp_noleapfrog.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 7,
@@ -1348,8 +1348,8 @@
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_trun_v0_squad.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 11,
@@ -1362,8 +1362,8 @@
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 9,
@@ -1376,8 +1376,8 @@
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_trun_v0_squad.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 9,
@@ -1390,8 +1390,8 @@
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
       "num_slots": [
-        5,
-        5
+        4,
+        4
       ],
       "cells": {
         "anti_tank": 7,
@@ -1404,8 +1404,8 @@
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 9,
@@ -1418,8 +1418,8 @@
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 9,
@@ -1432,8 +1432,8 @@
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 9,
@@ -1446,8 +1446,8 @@
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 9,
@@ -1460,8 +1460,8 @@
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
       "num_slots": [
-        4,
-        4
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 9,
@@ -1474,8 +1474,8 @@
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd",
       "num_slots": [
-        6,
-        6
+        5,
+        5
       ],
       "cells": {
         "anti_tank": 7,
