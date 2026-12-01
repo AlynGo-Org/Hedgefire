@@ -1,0 +1,43 @@
+{
+  "texture": "upgrades/icon_upgrade_allied_replacement_depot",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a2304b-b505-79e1-9f5a-345ded96d88c",
+  "created": "2026-12-01",
+  "prompt": "Use case: stylized-concept\nAsset type: an upgrade button icon for the 2006 real-time strategy game Company of Heroes, shown in game at 64 x 64 pixels; draw it large, it is scaled down later\nPrimary request: a new upgrade icon, \"Replacement Depot\" (fresh soldiers arriving to refill squads), in exactly the family of the four reference icons: the same rendering, lighting, palette, contrast, edge treatment and level of detail, so that it passes for one of them.\nInput images: Image 1 to Image 4 are stock icons of this army, style references only; do not copy their subjects.\nSubject: two United States Army riflemen of 1944: M1 steel helmets, olive drab field jackets and trousers, M1 Garand rifles slung over the shoulder. One soldier in front and a second soldier just behind, walking towards the viewer at a three-quarter angle, seen from knees up, rendered like the 3D game renders in the references. A bold white plus sign, flat and clean like the white pictograms of this icon family, stands in the lower left corner.\nStyle details: Faint golden light rays fan out behind the soldiers, as behind the objects in Image 1 and Image 4.\nComposition: square. The soldiers fill the left and lower parts of the square. The upper right quarter of the square stays completely empty and transparent: a round badge is added there afterwards.\nBackground: genuinely transparent. No frame, no backdrop, no ground plane, no box, no vignette.\nConstraints: no text, no letters, no numbers, no logos, no unit insignia; nothing else in the picture; strong, simple silhouettes that stay readable at 64 x 64 pixels.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "icon_upgrade_allied_demolitions",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "84e0f3d737bc8fd7b46330c78ec2327da6459d29a78c29946d4ccc0552da6062"
+    },
+    {
+      "image": 2,
+      "texture": "icon_upgrade_allied_med_kit",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "6cc13a097d18d243f4cacc766db1dc7c3c88baa0d8a28e08fc4b2884e5371daf"
+    },
+    {
+      "image": 3,
+      "texture": "icon_upgrade_allied_wirecutters",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "27300745d8d4fbc0ae3201ef6fd049da559034e5511936b91074bee3286e3cd4"
+    },
+    {
+      "image": 4,
+      "texture": "icon_upgrade_allied_grenade",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "f3b14d7625fe98a5111b31f82fa1c309ff2fff7d63b700eb9c8d6b9e7017b9d0"
+    }
+  ],
+  "reference_form": "each reference decoded and enlarged with Lanczos scaling to 256 x 256",
+  "attempts": [
+    {
+      "attempt": 1,
+      "verdict": "chosen: two US riflemen in M1 helmets with slung Garands, a white plus at the lower left, golden rays behind as in the demolitions and grenade icons; the subject sits in the left half, which the export refits"
+    }
+  ],
+  "master_sha256": "5755b6415c2a42130c56062ec8dee65c4c903a3a0de5ab53251c93a592fa4eea",
+  "export": "scripts/export-upgrade-icons.py (fits the subject, lays the stock upgrade badge over the top right corner)"
+}

@@ -1393,32 +1393,41 @@ git commit -m "test: captures of the Replacement Depot button"
 - Generated: `workspace/Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_{allied,axis,pnze,cmnw}_replacement_depot.rgt`,
   `reports/upgrade-icons.json`
 
-- [ ] **Step 1: References.** Extract the four families' stock icons:
+- [x] **Step 1: References.** Extract the four families' stock icons:
   `tools\art-venv\Scripts\python.exe scripts\inspect-ui-assets.py --extract --pattern "(?i)art/ui/ingame/upgrades/icon_upgrade_(allied|axis|pnze|cmnw)_"`.
   Pick for each army two to four HQ or research upgrade icons (US: `icon_upgrade_allied_demolitions`
   and other `icon_upgrade_allied_*`; Wehrmacht: `icon_upgrade_axis_*`; Panzer Elite:
   `icon_upgrade_pnze_defensive_operations`, `icon_upgrade_pnze_incendiary_grenades`; British:
   `icon_upgrade_cmnw_hq_speed`, `icon_upgrade_cmnw_secured_resourcing`) and render them enlarged
   (`scripts/preview-rgt.py`) as Codex references.
-- [ ] **Step 2: Codex masters** (`codex-imagegen` skill; read Codex's prompting guide first). One
+- [x] **Step 2: Codex masters** (`codex-imagegen` skill; read Codex's prompting guide first). One
   square master per army, `design/hedgefire/base-reinforcement/icon_upgrade_<prefix>_replacement_depot.png`
   with its prompt in `.json`: the army's references as Image 1..n; "a new upgrade icon in exactly
   this family: same frame, palette, lighting, line weight and rendering; subject: replacements
   joining the HQ (soldiers' silhouettes marching in with a plus sign)"; nothing else. Review each at
   64 x 64 beside its references (frame, palette, contrast, readability at icon size); redo until it
   could pass for a stock icon of the army. Record each attempt's verdict in the `.json`.
-- [ ] **Step 3: Move the encoder.** Move `from_master`, `dxt_pixels`, `dds_image`, `alpha_levels`,
+- [x] **Step 3: Move the encoder.** Move `from_master`, `dxt_pixels`, `dds_image`, `alpha_levels`,
   `colour_levels`, `to565`, `block_error`, `direct_block`, `refine_dxt5` and `encode` from
   `scripts/export-veterancy-icons.py` into `scripts/lib/rgt_icons.py` unchanged; import them back in
   the veterancy export. Run `tools\art-venv\Scripts\python.exe scripts\export-veterancy-icons.py --check`.
   Expected: passes (its textures unchanged).
-- [ ] **Step 4: Write `scripts/export-upgrade-icons.py`** (`--write` / `--check`): for each master,
+- [x] **Step 4: Write `scripts/export-upgrade-icons.py`** (`--write` / `--check`): for each master,
   `from_master(master, (64, 64))` then `encode(image, template)` with the family's stock icon as the
   template (format, size and chunk layout stay stock), written to the target above; report the master
   and texture SHA-256 in `reports/upgrade-icons.json`; `--check` re-encodes and compares.
-- [ ] **Step 5: Export, deploy, look.** `--write`, `--check`, `manage.py deploy`, then Task 7 step 1
+- [x] **Step 5: Export, deploy, look.** `--write`, `--check`, `manage.py deploy`, then Task 7 step 1
   again: each HQ's capture shows the new icon, crisp, in its family.
-- [ ] **Step 6: Commit**
+- Rulings while running: (1) the encoder moved to `scripts/rgt_icons.py`, not `scripts/lib/`:
+  the kit's Python modules live beside the scripts (`window_capture.py`, `sgb.py`) and
+  `scripts/lib/` holds the Node modules. (2) Codex draws the subject only, leaving the top right
+  corner empty; the export fits the subject into the icon and lays the stock upgrade badge over
+  it, lifted from the FG42 icon where it stands clear (config `icons.badge`), so the badge is
+  pixel for pixel the stock one. (3) The Wehrmacht family's references are its phase research
+  icons and the MG42 upgrade. (4) The white plus is a little larger than the stock pictograms;
+  kept, as it reads well at 64 x 64. Panzer Elite needed a third Codex run (the first stopped at
+  600 s, the second made no image).
+- [x] **Step 6: Commit**
 
 ```powershell
 git add scripts/lib/rgt_icons.py scripts/export-veterancy-icons.py scripts/export-upgrade-icons.py design/hedgefire/base-reinforcement workspace/Hedgefire/Data/art/ui/ingame/upgrades reports/upgrade-icons.json

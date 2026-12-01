@@ -1,0 +1,43 @@
+{
+  "texture": "upgrades/icon_upgrade_axis_replacement_depot",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a2304d-1308-7713-afa5-72920af9a3c1",
+  "created": "2026-12-01",
+  "prompt": "Use case: stylized-concept\nAsset type: an upgrade button icon for the 2006 real-time strategy game Company of Heroes, shown in game at 64 x 64 pixels; draw it large, it is scaled down later\nPrimary request: a new upgrade icon, \"Replacement Depot\" (fresh soldiers arriving to refill squads), in exactly the family of the four reference icons: the same rendering, lighting, palette, contrast, edge treatment and level of detail, so that it passes for one of them.\nInput images: Image 1 to Image 4 are stock icons of this army, style references only; do not copy their subjects.\nSubject: two German Wehrmacht Grenadiers of 1944: field-grey uniforms, M40 Stahlhelm helmets, Kar98k rifles slung over the shoulder. One soldier in front and a second soldier just behind, walking towards the viewer at a three-quarter angle, seen from knees up, rendered like the 3D game renders in the references. A bold white plus sign, flat and clean like the white pictograms of this icon family, stands in the lower left corner.\nStyle details: The colours are the muted greys, browns and steel tones of the references.\nComposition: square. The soldiers fill the left and lower parts of the square. The upper right quarter of the square stays completely empty and transparent: a round badge is added there afterwards.\nBackground: genuinely transparent. No frame, no backdrop, no ground plane, no box, no vignette.\nConstraints: no text, no letters, no numbers, no logos, no unit insignia; nothing else in the picture; strong, simple silhouettes that stay readable at 64 x 64 pixels.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "building_axis_platoon_support_center_research",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "b77ab04e997d8f370b1270059f8a4e5de3c822f099bceb89911fb1c259974a71"
+    },
+    {
+      "image": 2,
+      "texture": "building_axis_company_support_center_research",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "1107a914cc5e0af52e49ec2ce88ad4e07387941fbd63381d711e1bdeabf04051"
+    },
+    {
+      "image": 3,
+      "texture": "building_axis_battalion_support_center_research",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "299429cd12fa9ef1e1598a9e38170edcc605be62d1be6662c950c76b96d5e4d7"
+    },
+    {
+      "image": 4,
+      "texture": "icon_upgrade_axis_mg42",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "4d1d77ebf6fa76b57e871719687ce6693fe76c7b4ff334c998a53b578f8d44a4"
+    }
+  ],
+  "reference_form": "each reference decoded and enlarged with Lanczos scaling to 256 x 256",
+  "attempts": [
+    {
+      "attempt": 1,
+      "verdict": "chosen: two Grenadiers in field grey and M40 helmets with slung Kar98k rifles, a white plus at the lower left, in the muted greys of the family"
+    }
+  ],
+  "master_sha256": "ee15404ad6323797e748f4045dab089f99660dab1c8b1515d78822b0b226359e",
+  "export": "scripts/export-upgrade-icons.py (fits the subject, lays the stock upgrade badge over the top right corner)"
+}

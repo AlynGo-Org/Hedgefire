@@ -1,0 +1,47 @@
+{
+  "texture": "upgrades/icon_upgrade_pnze_replacement_depot",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a2305e-4ae4-77d2-a8dd-9c551413e3e5",
+  "created": "2026-12-01",
+  "prompt": "Use case: stylized-concept\nAsset type: an upgrade button icon for the 2006 real-time strategy game Company of Heroes, shown in game at 64 x 64 pixels; draw it large, it is scaled down later\nPrimary request: a new upgrade icon, \"Replacement Depot\" (fresh soldiers arriving to refill squads), in exactly the family of the four reference icons: the same rendering, lighting, palette, contrast, edge treatment and level of detail, so that it passes for one of them.\nInput images: Image 1 to Image 4 are stock icons of this army, style references only; do not copy their subjects.\nSubject: two German Panzer Elite Panzergrenadiers of 1944: splinter-pattern camouflage smocks, Stahlhelm helmets with camouflage covers, rifles slung over the shoulder, drawn like the soldiers in Image 3 and Image 4. One soldier in front and a second soldier just behind, walking towards the viewer at a three-quarter angle, seen from knees up, rendered like the 3D game renders in the references. A bold white plus sign, flat and clean like the white pictograms of this icon family, stands in the lower left corner.\nStyle details: The white plus sign is drawn exactly like the white plus sign in Image 3.\nComposition: square. The soldiers fill the left and lower parts of the square. The upper right quarter of the square stays completely empty and transparent: a round badge is added there afterwards.\nBackground: genuinely transparent. No frame, no backdrop, no ground plane, no box, no vignette.\nConstraints: no text, no letters, no numbers, no logos, no unit insignia; nothing else in the picture; strong, simple silhouettes that stay readable at 64 x 64 pixels.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "icon_upgrade_pnze_incendiary_grenades",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "e2d02abd72e1abe6537f89649b6527137084d03edf4bd104cad07dd6eac3b9b6"
+    },
+    {
+      "image": 2,
+      "texture": "icon_upgrade_pnze_defensive_operations",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "3e9c0997e350192451348f2b23af0293c3aeeec11beb1c718b921c0eee92654a"
+    },
+    {
+      "image": 3,
+      "texture": "icon_upgrade_pnze_increase_squad_sizes",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "128c38c5f93e9739c5cf837f72c8876ddec253f2aea1078585dd0d2ec45e34e5"
+    },
+    {
+      "image": 4,
+      "texture": "icon_upgrade_pnze_veteran_sergeant",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "482a198341dddd4776050df78a5e8406ea21ecd74261ece7cd57bef993c1eb37"
+    }
+  ],
+  "reference_form": "each reference decoded and enlarged with Lanczos scaling to 256 x 256",
+  "attempts": [
+    {
+      "attempt": 1,
+      "verdict": "no image: the first run stopped at the 600 s limit, the second finished without generating one"
+    },
+    {
+      "attempt": 2,
+      "verdict": "chosen: two Panzergrenadiers in splinter smocks and covered helmets, rendered like the soldiers of the squad-size and sergeant icons, the white plus drawn like theirs"
+    }
+  ],
+  "master_sha256": "3b426206887d0b60af0fc07d38b2668fde162677b20cea8e6114cfe05a1608f7",
+  "export": "scripts/export-upgrade-icons.py (fits the subject, lays the stock upgrade badge over the top right corner)"
+}

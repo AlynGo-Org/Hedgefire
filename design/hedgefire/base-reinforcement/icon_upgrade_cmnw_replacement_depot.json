@@ -1,0 +1,43 @@
+{
+  "texture": "upgrades/icon_upgrade_cmnw_replacement_depot",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "session": "01a23057-99df-7d62-b8a7-296f2a33acec",
+  "created": "2026-12-01",
+  "prompt": "Use case: stylized-concept\nAsset type: an upgrade button icon for the 2006 real-time strategy game Company of Heroes, shown in game at 64 x 64 pixels; draw it large, it is scaled down later\nPrimary request: a new upgrade icon, \"Replacement Depot\" (fresh soldiers arriving to refill squads), in exactly the family of the four reference icons: the same rendering, lighting, palette, contrast, edge treatment and level of detail, so that it passes for one of them.\nInput images: Image 1 to Image 4 are stock icons of this army, style references only; do not copy their subjects.\nSubject: two British infantrymen of 1944: Brodie steel helmets, khaki battledress with webbing, Lee-Enfield rifles slung over the shoulder. One soldier in front and a second soldier just behind, walking towards the viewer at a three-quarter angle, seen from knees up, rendered like the 3D game renders in the references. A bold white plus sign, flat and clean like the white pictograms of this icon family, stands in the lower left corner.\nStyle details: The white plus sign is drawn exactly like the white plus sign in Image 2.\nComposition: square. The soldiers fill the left and lower parts of the square. The upper right quarter of the square stays completely empty and transparent: a round badge is added there afterwards.\nBackground: genuinely transparent. No frame, no backdrop, no ground plane, no box, no vignette.\nConstraints: no text, no letters, no numbers, no logos, no unit insignia; nothing else in the picture; strong, simple silhouettes that stay readable at 64 x 64 pixels.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "icon_upgrade_cmnw_hq_speed",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "26b7e7dcab2d105b279ed2af9e946b489dc74ed6dfb01fc61860dead9dd77a1b"
+    },
+    {
+      "image": 2,
+      "texture": "icon_upgrade_cmnw_secured_resourcing",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "c470950ebbcbce7121500518ba3912cf061b42654649fe9372104c84a82e79eb"
+    },
+    {
+      "image": 3,
+      "texture": "icon_upgrade_cmnw_signals_group",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "7fba4e1f2f6c1263fbc87d2dcd60734fe9c190c78238c4633f1e01600f026bc9"
+    },
+    {
+      "image": 4,
+      "texture": "icon_upgrade_cmnw_repair_pack",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "b06f7e2a638469dcbc10bb2446470b0a086d0ff46d8ff438aa4b9965cdabcbb8"
+    }
+  ],
+  "reference_form": "each reference decoded and enlarged with Lanczos scaling to 256 x 256",
+  "attempts": [
+    {
+      "attempt": 1,
+      "verdict": "chosen: two British infantrymen in Brodie helmets and khaki battledress with webbing and slung rifles, a white plus at the lower left like the HQ truck icons"
+    }
+  ],
+  "master_sha256": "440afde3f9599f91325bf629c0c96d7649f78f2ab650d63b5411ca4d75d862d1",
+  "export": "scripts/export-upgrade-icons.py (fits the subject, lays the stock upgrade badge over the top right corner)"
+}

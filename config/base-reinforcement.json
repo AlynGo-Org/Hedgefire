@@ -24,6 +24,22 @@
     "count": 33,
     "british": ["ebps/races/allies_commonwealth/vehicles/hq.rgd", "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd"]
   },
+  "icons": {
+    "note": "Exported by scripts/export-upgrade-icons.py from the Codex masters in design/hedgefire/base-reinforcement (one per army, named after the icon). Each icon is written in the stock form of its army's family: the template is a stock 64 x 64 upgrade icon of that army, so size, DXT5 format and chunk layout stay stock. Codex draws the subject only, leaving the top right corner empty; the export fits the subject into subject_box (left, top, right, bottom; bottom-left anchored) and lays the stock upgrade badge over it, as every stock upgrade icon shows it.",
+    "masters": "design/hedgefire/base-reinforcement",
+    "templates": {
+      "allies": "upgrades/icon_upgrade_allied_med_kit",
+      "axis": "upgrades/icon_upgrade_axis_mg42",
+      "axis_panzer_elite": "upgrades/icon_upgrade_pnze_increase_squad_sizes",
+      "allies_commonwealth": "upgrades/icon_upgrade_cmnw_hq_speed"
+    },
+    "badge": {
+      "source": "upgrades/icon_upgrade_pnze_fg42",
+      "boxes": [[41, 0, 64, 25], [42, 25, 64, 37], [44, 37, 64, 39]],
+      "boxes_note": "The badge and its reflection in the FG42 icon, where they stand clear of the rifle (left, top, right, bottom). The BAR icon carries the same badge (784 of 805 pixels equal in rows 0 to 34); the reflection fades out by row 38."
+    },
+    "subject_box": [1, 2, 63, 63]
+  },
   "scar": {
     "template": "scripts/templates/base-reinforcement.scar",
     "module": "Data/scar/hedgefire_base_reinforcement.scar",

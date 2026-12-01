@@ -14,6 +14,7 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 | `emblem/`, `icon/` | The [helmet and hedgerow emblem master](emblem/emblem.json) and the Windows `hedgefire.ico` export |
 | `intro/` | The film specification `intro.json` and, in `hedgerows/`, the six Codex keyframes (`<shot>.png`), the shots the house video server made from them (`<shot>-shot.mp4`) and the score (`score.m4a`), each with its record. See `docs/intro.md`. |
 | `veterancy/` | Codex masters of the five-star veterancy textures (ranks 4 and 5 on the unit panel and in the rank-up message, levels 4 and 5 of the Kampfkraft and Panzer Elite path buttons), each with its prompt and references. `scripts/export-veterancy-icons.py` turns them into the game textures; see `docs/veterancy.md`. |
+| `base-reinforcement/` | Codex masters of the four Replacement Depot upgrade icons, one per army, each with its prompt, references and review. `scripts/export-upgrade-icons.py` fits the drawn subject into the icon, lays the stock upgrade badge over it and writes the game textures; see `docs/base-reinforcement.md`. |
 
 ## Layout
 
