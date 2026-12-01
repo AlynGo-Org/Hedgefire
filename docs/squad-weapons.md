@@ -10,9 +10,11 @@ Two changes to the special weapons that infantry carry, for all four armies:
    puts every weapon of that type on the ground beside the squad, where any squad, own or enemy, can
    pick it up.
 
-Status: **approved by the user on 2026-12-01, then corrected the same day by measurement and the
-user's capacity decision** (below). Nothing is built yet; the build plan is
-[`plans/2026-12-01-squad-weapons.md`](plans/2026-12-01-squad-weapons.md).
+Status: **approved by the user on 2026-12-01, corrected the same day by measurement and the user's
+capacity decision** (below), **built and verified in Skirmish on 2026-12-01** by
+[`plans/2026-12-01-squad-weapons.md`](plans/2026-12-01-squad-weapons.md) (results:
+[Verified](#verified-2026-12-01)). Not released ([`changes.md`](changes.md)); LAN and the campaign are
+checked by hand.
 
 ## Decisions (user, 2026-12-01)
 
@@ -198,12 +200,19 @@ action, no requirement, no button; pattern 3).
 button, no requirement, usable inside a hold) whose six start actions are `fire_and_forget`
 `upgrade_action/slot_item_remove` of that item: each run removes up to six, at once (measured).
 
-**Cells.** Each squad gets one anti-tank cell and one machine-gun cell among the cells its own
+**Cells.** Each squad gets one anti-tank cell and one machine-gun cell among the cells its other
 buttons leave free. The fixed squad controls take cells 1 to 6, and 10 on squads that can plant
-demolitions (stock `Data/game/taskbar.lua`). Preference: anti-tank 9, then 7, 11, 12; machine gun 12,
-then 7, 11, 10. In multiplayer that gives anti-tank 9 (Grenadiers 7) and machine gun 12 (Commandos,
-Panzer Elite infantry and the Luftwaffe squad: 7). A squad that holds two types of one role at once
-shows their buttons in the same cell; the second shows once the first type is dropped.
+demolitions (stock `Data/game/taskbar.lua`); the card also shows the abilities of the squad's
+soldiers (the riflemen's grenade at 9 and sticky bomb at 10, seen in game). An ability without a
+display requirement always shows (greyed while it cannot be used), so its cell is taken; one with a
+display requirement shows only when its condition holds, so its cell is used only when no free one
+is left (the Panzer Grenadiers' 8, 10 and 11, empty in game). Preference: anti-tank 9, then 7, 11,
+12; machine gun 12, then 7, 11, 10. In multiplayer that gives 7 and 12 to most line infantry, 11 and
+12 to the engineers (Pioneers, US and Royal Engineers, Sappers, vehicle crews), 9 and 7 to Panzer
+Grenadiers and Tankbusters, 7 and 11 to the Fallschirmjäger. Five campaign squads whose buttons
+fill the card keep the capacity but get no Drop button for one role or both (listed in
+`reports/squad-weapons-verification.json`). A squad that holds two types of one role at once shows
+their buttons in the same cell.
 
 **The rule.** `hedgefire_squad_weapons.scar`, imported by the mod's `scarutil.scar` beside the two
 existing rules, its body run under `pcall`, every 0.25 s:
@@ -261,16 +270,65 @@ The removal and the mark were measured (above). The feature's own cases of the
 - The start-up check, and the regression cases of veterancy, garrison repair and base reinforcement.
 - Campaign: one mission start with a squad that holds weapons. LAN: by hand.
 
+## Verified (2026-12-01)
+
+Every case ran against the deployed mod, Skirmish on `2p_argentan_crossroads`, the opponent's AI
+off unless stated; run ids are folders under `reports/runtime/`.
+
+- **Drop** (`squad_weapons_drop`, 64 checks each, no failure): US `20261201T144921Z`, Wehrmacht
+  `20261201T145316Z`, Panzer Elite `20261201T145722Z`, British `20261201T150135Z`. For every one of
+  the ten types, a squad holding three of the type and one weapon of the other role, with more
+  weapons than men, pressed its Drop button: the type was gone, spares included; the other weapon
+  stayed; three ground weapons of the type lay within 6 m; the order mark was gone. An enemy squad
+  picked the first three up. A squad inside a house kept its weapon when its Drop button ran
+  (measurement 3). Before the build the case failed at its first Drop (`20261201T125624Z`).
+- **Capacity** (`squad_weapons_capacity`, no failure): US `20261201T132524Z` (Riflemen picked up 7
+  of 9 bazookas; Airborne bought recoilless rifles in four purchases to 7, then were refused; US
+  Engineers held a minesweeper and 4 flamethrowers and could not buy a second minesweeper),
+  Wehrmacht `20261201T135728Z` (Grenadiers 5 Panzerschrecks picked up and 5 bought; Pioneers a
+  minesweeper and 3 flamethrowers), Panzer Elite `20261201T133812Z` (4 and 4; no MP44s after
+  Panzerschrecks), British `20261201T134203Z` (5 PIATs picked up; Brens in purchases of 2, 2 and 1
+  to 5; no rifle grenades after Brens; the sharpshooter's companion gave a second rifle and left
+  the sight at 50 m). Before the build the case failed 4 checks (`20261201T125730Z`); with the
+  defect put back (weapons 2 slots, no veterancy soldier) it failed 4 again (`20261201T134714Z`),
+  and passed once restored.
+- **Cards** (`ui_squad_weapons`, captures read): US `20261201T145152Z`, Wehrmacht
+  `20261201T145608Z`, Panzer Elite `20261201T145951Z`, British `20261201T150354Z`. Both Drop buttons
+  show in their cells with their icons, beside the soldiers' own buttons (the riflemen's grenade and
+  sticky bomb at 9 and 10). With two anti-tank types the shared cell shows one of them (the
+  Panzerschreck for the US, Panzer Elite and British squads, the bazooka for the Wehrmacht's), the
+  other once the first is dropped (measurement 2). A full squad's package buttons are gone. After
+  the sharpshooter the Tommies' panel shows its companion in the package's place and no Bren or
+  rifle grenade button (measurement 1).
+- **Regression** (before the cell fix of commit `7400aad`, which changed only which Drop variant a
+  squad lists; every build's `--check` passed after it): `garrison_repair` 46 checks
+  (`20261201T141012Z`), `garrison_repair_armies` Wehrmacht 52 (`20261201T141251Z`), Panzer Elite 54
+  (`20261201T141557Z`), British 18 (`20261201T141912Z`), `base_reinforcement_hold` 35
+  (`20261201T142101Z`), `base_reinforcement_hq` 26 (`20261201T142543Z`), `veterancy_five_ranks` US 24
+  (`20261201T142942Z`), no failure.
+- **AI game** (`ai_squad_weapons`, run `20261201T150630Z`): the Wehrmacht tester's side handed to
+  the AI (`AI_Enable` raised nothing, but that side held no weapon all game, so it most likely did
+  not play) against the stock US AI. Eleven game minutes were recorded before the run's wall-clock
+  limit: the US AI armed one Engineer squad (one item from minute 9, two at minute 11) and bought no
+  other weapon package. No repeated purchases in that time; a longer game, or one against a person,
+  may differ.
+
 ## Calls made here (the owner may change them)
 
 1. Full strength includes veterancy's extra soldier, so a squad below rank 5 holds one spare weapon.
    If wrong: the flag in the configuration.
 2. The three packages that change the squad repeat through companions. If wrong: a list in the
    configuration.
-3. Cells: anti-tank 9, machine gun 12, with the fallbacks above. If wrong: the preference lists in
-   the configuration.
+3. Cells: the preference lists, and the taken and conditional cells, above. If wrong: the preference
+   lists in the configuration.
 4. Ground weapons land on a 2 m ring around the squad.
 5. The Panzerschreck's Wehrmacht and Panzer Elite variants share one button and icon; each lands as
    its own stock ground entity. The MG42 and its campaign HMG item likewise.
 6. Tools take no slot; the stock "minesweeper or flamethrower" limit of US Engineers and Pioneers
    goes with it (decision "free combination").
+7. Icons: OpenAI's moderation refused the recoilless rifle and the M1919 twice each and the house
+   image server was off, so the recoilless rifle's icon is the stock upgrade render with its blue
+   badge removed, and the M1919 shares the .50 cal render (both campaign-only weapons). If wrong: a
+   new master for either, then `scripts/export-drop-icons.py`.
+8. Five campaign squads whose buttons fill the card (`squads_without_a_drop_cell` in the report)
+   have no Drop button for one role or both.

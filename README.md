@@ -41,10 +41,13 @@ outside, up to the hold's capacity, and the new soldiers take their places insid
 engine module, `Hedgefire\HedgefireMod.dll`, which `scripts/build-engine-dll.py` builds from the stock
 `WW2Mod.dll`. A new HQ upgrade, Replacement Depot, reinforces short squads near the HQ on its own.
 See `docs/base-reinforcement.md`.
+Infantry squads hold one special weapon per man of the full squad, picked up or bought; weapon
+packages can be bought again until the squad is full, and a Drop button per weapon type puts those
+weapons on the ground for any squad to pick up. See `docs/squad-weapons.md`.
 Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
-veterancy squad layer, which every build that writes a squad file applies, the Replacement Depot
-HQ layer, which every build that writes an HQ file applies, and the mod's `scarutil.scar` imports); SCAR templates that a
-build fills in are in `scripts/templates/`.
+veterancy squad layer and the squad weapons layer, which every build that writes a squad file
+applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, and the
+mod's `scarutil.scar` imports); SCAR templates that a build fills in are in `scripts/templates/`.
 Campaign, Skirmish, and LAN are intended targets; each needs its own runtime test.
 Gameplay changes are tested in game by an automated harness that opens a skirmish, checks the
 behaviour through SCAR, takes screenshots on request and quits; every gameplay change must pass

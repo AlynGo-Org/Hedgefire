@@ -1213,12 +1213,12 @@ python scripts/run-runtime-test.py squad_weapons_drop --race allies_commonwealth
   deploy, and run the capacity case for `axis`: "pickup: full strength" must fail. Restore both values,
   rebuild and deploy again, and run the case once more: `failures=0`.
 
-- [ ] **Step 9: Regression.** Run the cases of the features whose squads changed:
+- [x] **Step 9: Regression.** Run the cases of the features whose squads changed:
   `veterancy_five_ranks`, `garrison_repair`, `garrison_repair_armies` (axis, axis_panzer_elite,
   allies_commonwealth), `base_reinforcement_hold` and `base_reinforcement_hq` (allies). Expected:
   `failures=0` each.
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```powershell
 python scripts/check-identity.py --tracked --git
@@ -1403,7 +1403,7 @@ git commit -m "feat: Drop icons in the stock drop icon's family"
 **Files:**
 - Create: `tests/runtime/cases/ui_squad_weapons.scar`, `tests/runtime/cases/ai_squad_weapons.scar`
 
-- [ ] **Step 1: Write `tests/runtime/cases/ui_squad_weapons.scar`**
+- [x] **Step 1: Write `tests/runtime/cases/ui_squad_weapons.scar`**
 
 ```lua
 -- Case: what the player sees (docs/squad-weapons.md, "Verification", UI). Per tester race, one squad
@@ -1472,14 +1472,14 @@ TZ_Append(steps, {{name = "end", wait = 2, run = function() TZ_Check("captures t
 TZ_Run(steps)
 ```
 
-- [ ] **Step 2: Run it for the four armies and look at every capture.** Expected: in "two-roles" a
+- [x] **Step 2: Run it for the four armies and look at every capture.** Expected: in "two-roles" a
   Drop button in each of the squad's two cells with the right icon; in "two-anti-tank-types" one
   anti-tank Drop button (record which type it shows: the spec's measurement 2); in "full" the
   package's button is gone; in "companion" the sharpshooter's button stands where it was and the Bren
   and rifle grenade buttons are gone (measurement 1). Record what was seen in the spec's measured
   table; a capture that shows a defect goes back to the task that owns it.
 
-- [ ] **Step 3: Write `tests/runtime/cases/ai_squad_weapons.scar`**
+- [x] **Step 3: Write `tests/runtime/cases/ai_squad_weapons.scar`**
 
 ```lua
 -- Case: the skirmish AI with lifted weapon limits (docs/squad-weapons.md, decision "unchanged, one
@@ -1520,12 +1520,12 @@ TZ_Append(steps, {{name = "end", wait = 1, run = function() TZ_Check("the AI gam
 TZ_Run(steps)
 ```
 
-- [ ] **Step 4: Run it once** (`--race axis --enemy-race allies --timeout 1200`). Read the log: what
+- [x] **Step 4: Run it once** (`--race axis --enemy-race allies --timeout 1200`). Read the log: what
   each AI bought and held; if `BP_GetName` or `Squad_GetBlueprint` raise, log the squad's game id
   instead and run again. Record a short summary in the spec ("Verified"): purchases far beyond the
   stock (for example every Grenadier with a Panzerschreck) are what the user asked to watch.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 python scripts/check-identity.py --tracked --git
@@ -1539,25 +1539,25 @@ git commit -m "test: squad weapons cards and an AI game"
 - Modify: `docs/squad-weapons.md` (status, "Verified (2026-12-01)"), `docs/changes.md`, `README.md`,
   `docs/blitzkrieg-architecture.md` (audit row), `docs/hedgefire-design.md` if it lists the features
 
-- [ ] **Step 1: `docs/changes.md`**, the first row of "Gameplay":
+- [x] **Step 1: `docs/changes.md`**, the first row of "Gameplay":
 
 ```markdown
 | One special weapon per man of the full squad (picked up or bought) for all four armies' infantry; weapon packages can be bought again until the squad is full; a Drop button for each weapon type a squad holds puts those weapons on the ground for any squad to pick up | 2026-12-01 | next | [squad-weapons.md](squad-weapons.md) |
 ```
 
-- [ ] **Step 2: `README.md`**, after the base reinforcement paragraph: "Infantry squads hold one
+- [x] **Step 2: `README.md`**, after the base reinforcement paragraph: "Infantry squads hold one
   special weapon per man of the full squad, picked up or bought; weapon packages can be bought again
   until the squad is full, and a Drop button per weapon type puts those weapons on the ground for any
   squad to pick up. See `docs/squad-weapons.md`." Add `scripts/lib/squad-weapons.js` to the list of
   shared helpers ("the squad weapons layer, which every build that writes a squad file applies").
 
-- [ ] **Step 3: The architecture audit row** in `docs/blitzkrieg-architecture.md`:
+- [x] **Step 3: The architecture audit row** in `docs/blitzkrieg-architecture.md`:
 
 ```markdown
 | Squad weapons (`docs/squad-weapons.md`) | Item slots and sizes, packages without their caps, one-of-three requirements, companion upgrades (data); Drop buttons that add a marker upgrade, hidden removal abilities, and one SCAR rule in `scarutil.scar` that places the ground weapons as the stock Villers-Bocage drop does | 1, 2 and 3 | Aligned; passed in game with all four armies |
 ```
 
-- [ ] **Step 4: The spec.** Status: "built and verified on 2026-12-01". Add "## Verified (2026-12-01)"
+- [x] **Step 4: The spec.** Status: "built and verified on 2026-12-01". Add "## Verified (2026-12-01)"
   with every case, army, check count and run id, the measurements of the UI case, and the AI summary.
 
 - [ ] **Step 5: The whole set, once.**
@@ -1578,7 +1578,7 @@ python scripts/run-runtime-test.py --boots 20
 
   Expected: every check `"ok": true`, the unit tests pass, 20 starts without a crash.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 python scripts/check-identity.py --tracked --git

@@ -225,6 +225,7 @@ measured from 2026-11-09 to 2026-11-30, with US units unless a row names another
 | Garrison repair, revision 5 (retired) | Dedicated repair copies with booby-trap flags, swapped in with `requires_removal` | 1 and 4 | Aligned in form, but rested on a false precedent; failed in game |
 | Garrison repair, revision 4 (retired) | Entry and exit swaps through hidden marker upgrades and `replace_ability_action` | 3 uses display gates, not swaps | Departed; already retired |
 | Base reinforcement (`docs/base-reinforcement.md`) | Reinforcement from inside: Hedgefire's own copy of the engine module, without the three hold tests of the reinforcement code and with a routine that seats the new soldier. Replacement Depot: one player upgrade per army at its HQs, and one SCAR rule in `scarutil.scar` beside garrison repair's | 1 for the upgrades; none for the engine part, which no data or SCAR can express ([measured](#measured-in-game)) | Aligned where a pattern applies; passed in game with all four armies |
+| Squad weapons (`docs/squad-weapons.md`) | Item slots and sizes, packages without their caps, one-of-three requirements, companion upgrades (data); Drop buttons that add a marker upgrade, hidden removal abilities, and one SCAR rule in `scarutil.scar` that places the ground weapons as the stock Villers-Bocage drop does | 1, 2 and 3 | Aligned; passed in game with all four armies |
 | Deployment | Loose files, `-dev` | Same model | Aligned |
 
 No rollback is needed.
