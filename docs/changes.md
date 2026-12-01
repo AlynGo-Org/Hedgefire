@@ -11,6 +11,7 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Since | Release | Details |
 | --- | --- | --- | --- |
+| Squads inside a structure or vehicle can be reinforced wherever they could be reinforced outside, with the game's own Reinforce button; the new soldiers take their places inside | 2026-12-01 | next | [base-reinforcement.md](base-reinforcement.md) |
 | Five veterancy ranks instead of three. Each army keeps its way of earning them: the US and the Panzer Elite by combat (the Panzer Elite still choosing a path at each rank), the Wehrmacht by two more Kampfkraft purchases per group, the British only for their Lieutenant and Captain. Ranks 1 to 3 are stock; ranks 4 and 5 are new, harder to reach and strong, and show four and five marks above the heads (Panzer Elite: a fourth and fifth path mark); their buttons show five of the stock diamonds (Kampfkraft) and IV and V in the stock numerals (Panzer Elite paths) | 2026-11-26 | next | [veterancy.md](veterancy.md) |
 | The Elite Mortar Section is offered only with the Infantry Company doctrine, one section at a time | 2026-11-26 | next | [elite-mortar.md](elite-mortar.md) |
 | Engineers with the Structure Repair Kit (British: Expert Engineer) repair the HQ, bunker, machine-gun nest or converted house they hold; convertible houses take the HQ health settings | 2026-11-07 | 1.0.0 | [garrison-repair.md](garrison-repair.md) |
@@ -32,6 +33,7 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Since | Release | Details |
 | --- | --- | --- | --- |
+| Hedgefire runs on its own copy of the game's engine module, `Hedgefire\HedgefireMod.dll`, shipped with the mod; the stock `WW2Mod.dll` stays untouched | 2026-12-01 | next | [base-reinforcement.md](base-reinforcement.md) |
 | A new launcher background: a Sherman with hedge-cutter prongs and an American squad breaking through a Normandy hedgerow, from the intro's world | 2026-11-27 | next | [hedgefire-design.md](hedgefire-design.md), section 6 |
 | The launcher accepts the patched game 2.603.0.199, and its What's new card uses the full height | 2026-11-21 | 1.0.1 | [hedgefire-design.md](hedgefire-design.md), section 10 |
 | The Hedgefire launcher: one installer, then updates and Play from one window | 2026-11-14 | 1.0.0 | [hedgefire-design.md](hedgefire-design.md), section 10; [release.md](release.md) |

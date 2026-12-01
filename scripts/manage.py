@@ -40,7 +40,7 @@ def initialize() -> None:
     if any((SOURCE / name).exists() for name in MODULES):
         raise RuntimeError("Workspace already exists; initialization would overwrite source files.")
     baseline_paths = list(GAME.glob("*.module")) + [GAME / name for name in (
-        "Locale.ini", "RelicCOH.ini", "RelicCOH.exe", "Archive.exe", "WorldBuilder.exe",
+        "Locale.ini", "RelicCOH.ini", "RelicCOH.exe", "Archive.exe", "WorldBuilder.exe", "WW2Mod.dll",
         "WW2/Archives/AttribArchive.sga",
     )]
     baseline = []

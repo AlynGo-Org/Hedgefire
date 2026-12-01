@@ -1,25 +1,29 @@
 {
-  "deployed_at_utc": "20261127T115517732904Z",
+  "deployed_at_utc": "20261201T061142599388Z",
   "files": [
     {
       "path": "Hedgefire.module",
-      "sha256": "ee7cbd2e53c959198597c0268de029f58f0bf82ffefe5453774fe1ae752e4e39"
+      "sha256": "f727254647e8ca82ab376da235a30fdfb0a32964e0865d2ddfe78575b5f9e5ac"
     },
     {
       "path": "HedgefireDLC1.module",
-      "sha256": "62f1c2c9f8cee9ebe6bbd51d4bbe910a6a0f05d270966a85373ddf349748d048"
+      "sha256": "e117c46afdee2a3d0f02d4749c804596e4081f9f8db5c6339d1277e778196256"
     },
     {
       "path": "HedgefireDLC2.module",
-      "sha256": "e07d69db8b053072a74d0b77ca9961ddd52d06b1f97151647e9c6f396ab992bd"
+      "sha256": "b79dcfcbed8fcc75cc684ec7dadb6671c213ae844fc83718a1b0d166a15c4024"
     },
     {
       "path": "HedgefireDLC3.module",
-      "sha256": "d2fe1d1fcb1dd2e3be6827513e199f8ee1b58cfa627ba2685430d6154574815c"
+      "sha256": "56dc651e4061c928a867a65a78636a97eb596defdc6142118371afe07caf50c6"
     },
     {
       "path": "HedgefireOps.module",
-      "sha256": "64d102f580eb3a6e83f4dfb40ab1b009ecbe68cb2146e5bc2453834fc16f8dcc"
+      "sha256": "fdd351374b93a7d34b13fcaabe832dd5cfb09b00ea368331930b1b14ff6b4524"
+    },
+    {
+      "path": "Hedgefire/HedgefireMod.dll",
+      "sha256": "2c82e866843b61b80f19881387412e4d7ed1509926626ece085ef765ee76fc60"
     },
     {
       "path": "Hedgefire/Branding/catalog.json",

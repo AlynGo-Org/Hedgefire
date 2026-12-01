@@ -144,5 +144,16 @@ class DeployRetirementTests(unittest.TestCase):
         self.assertTrue(self.retired.exists())
 
 
+class EngineModuleBaselineTests(unittest.TestCase):
+    """Hedgefire runs on its own copy of the engine module (docs/base-reinforcement.md); the stock
+    WW2Mod.dll it is built from must stay untouched, so manage.py check guards it."""
+
+    def test_baseline_guards_the_stock_engine_module(self):
+        baseline = json.loads((manage.KIT / 'reports' / 'original-baseline.json').read_text(encoding='utf-8'))
+        stock = json.loads((manage.KIT / 'config' / 'engine-patch.json').read_text(encoding='utf-8'))['stock']
+        entries = [item for item in baseline if item['path'] == stock['file']]
+        self.assertEqual([item['sha256'] for item in entries], [stock['sha256']])
+
+
 if __name__ == '__main__':
     unittest.main()

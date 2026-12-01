@@ -100,6 +100,11 @@
     "sha256": "71f9613c18a35e0d5e943bcd705c2bcb41f358c61ebb33d47587e24f087ab8bc"
   },
   {
+    "path": "WW2Mod.dll",
+    "size": 6652808,
+    "sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436"
+  },
+  {
     "path": "WW2/Archives/AttribArchive.sga",
     "size": 19479621,
     "sha256": "d876606260b87dd4f3c1daf5c3c28c3a5c55f337bf3049e8b02f652c2bca85c6"

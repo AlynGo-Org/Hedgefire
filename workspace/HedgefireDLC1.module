@@ -10,7 +10,7 @@
 Parent = Hedgefire
 UIName = $1080
 Description = Company of Heroes
-DllName = WW2Mod
+DllName = Hedgefire\HedgefireMod
 ModVersion = 1.0
 LocFolder = DLC1\Locale
 SpeechManagerCache = SpeechManagerDLC1.cache

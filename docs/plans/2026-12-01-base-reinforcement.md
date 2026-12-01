@@ -495,9 +495,9 @@ git commit -m "feat(engine): build Hedgefire's engine module with reinforcement 
 - Modify: `scripts/manage.py`, `scripts/test-manage.py`, `reports/original-baseline.json`
 - Modify (game root, not in the kit's Git): `../AGENTS.md`
 
-- [ ] **Step 1: The failing run is on record:** `probe_reinforce_held` with the stock module failed 2
+- [x] **Step 1: The failing run is on record:** `probe_reinforce_held` with the stock module failed 2
   of 7 checks (run `20261130T185115Z`). No need to repeat it.
-- [ ] **Step 2: Guard the stock module.** `reports/original-baseline.json` (what `manage.py check`
+- [x] **Step 2: Guard the stock module.** `reports/original-baseline.json` (what `manage.py check`
   compares) lists 21 originals and not `WW2Mod.dll`. Write the failing test first, in
   `scripts/test-manage.py`:
 
@@ -516,24 +516,24 @@ class EngineModuleBaselineTests(unittest.TestCase):
   to `reports/original-baseline.json` after checking that the installed file has that SHA-256. Run
   the tests again: OK. Add `scripts/test-manage.py`, `scripts/manage.py` and
   `reports/original-baseline.json` to this task's commit.
-- [ ] **Step 3: Point the five descriptors at the module:** in each, replace the line
+- [x] **Step 3: Point the five descriptors at the module:** in each, replace the line
   `DllName = WW2Mod` with `DllName = Hedgefire\HedgefireMod`.
-- [ ] **Step 4: Deploy and check.** `python scripts/manage.py deploy`, then
+- [x] **Step 4: Deploy and check.** `python scripts/manage.py deploy`, then
   `python scripts/manage.py check`. Expected: deployed with `Hedgefire/HedgefireMod.dll` among the
   files; check passes (the stock `WW2Mod.dll` is unchanged).
-- [ ] **Step 5: Run the probes as verdicts.**
+- [x] **Step 5: Run the probes as verdicts.**
   `python scripts/run-runtime-test.py probe_reinforce_held --timeout 500` (expected
   `done|checks=9|failures=0`, and every held squad logs `can reinforce now true`, which only the
   patched module gives); `probe_reinforce_held_edges` (`failures=0`);
   `probe_reinforce_held_combat` (`failures=0`, both phases hurt the enemy).
-- [ ] **Step 6: Start-up check.** `python scripts/run-runtime-test.py --boots 20`. Expected: 0
+- [x] **Step 6: Start-up check.** `python scripts/run-runtime-test.py --boots 20`. Expected: 0
   start-up crashes.
-- [ ] **Step 7: The game root's `AGENTS.md`.** After the rule on original files, add:
+- [x] **Step 7: The game root's `AGENTS.md`.** After the rule on original files, add:
   `- Hedgefire runs on its own engine module, Hedgefire\HedgefireMod.dll: a patched copy of the stock
   WW2Mod.dll built by _Modding/scripts/build-engine-dll.py (_Modding/docs/base-reinforcement.md). The
   five Hedgefire*.module files name it in DllName; the stock WW2Mod.dll stays untouched (user
   decision, 2026-11-30).`
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```powershell
 git add workspace/Hedgefire.module workspace/HedgefireDLC1.module workspace/HedgefireDLC2.module workspace/HedgefireDLC3.module workspace/HedgefireOps.module scripts/manage.py scripts/test-manage.py reports/original-baseline.json
