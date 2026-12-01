@@ -1,0 +1,126 @@
+-- Probe: follow-up to probe_squad_weapons_engine (docs/squad-weapons.md, "Measured before the build
+-- relies on it"), stock data. Tester race: axis.
+--   F  GE_AbilityExecuted for an ability the squad owns, run with Cmd_Ability: Grenadiers' medical
+--      kit (timed, 60 s, no target) and grenade (targeted, at a spot); and whether
+--      Squad_IsDoingAbility reports the running kit.
+--   Q2 an upgrade bought by a squad short of soldiers: two Volksgrenadiers buy the MP40 package
+--      (+5); then three soldiers join (screenshot: who holds an MP40); then one soldier is killed.
+--      Are the three extra MP40s kept for the newcomers, and what does a death take away?
+--   P2 pick-up beyond the soldiers: three Volksgrenadiers (5 free slots) are ordered to pick up
+--      five bazookas lying beside them.
+-- Run: python scripts/run-runtime-test.py probe_squad_weapons_queue --race axis
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local GRENADIERS = BP_GetSquadBlueprint("sbps/races/axis/soldiers/grenadier_squad.lua")
+local VOLKS = BP_GetSquadBlueprint("sbps/races/axis/soldiers/volksgrenadier_squad.lua")
+local BAZOOKA = BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka.lua")
+local BAZOOKA_GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m9bazooka_item.lua")
+local MP40 = BP_GetSlotItemBlueprint("slot_item/axis_mp40_smg.lua")
+local KIT = BP_GetAbilityBlueprint("abilities/medical_kit.lua")
+local GRENADE = BP_GetAbilityBlueprint("abilities/axis_throw_grenade.lua")
+local PHASE_2 = BP_GetUpgradeBlueprint("upgrade/axis/research/phase_2.lua")
+local PHASE_3 = BP_GetUpgradeBlueprint("upgrade/axis/research/phase_3.lua")
+local MP40_PACKAGE = BP_GetUpgradeBlueprint("upgrade/axis/items/axis_squad_item_volksgrenadier_smg.lua")
+local event_sg = SGroup_Create("tz_swq_event")
+local queue_sg = SGroup_Create("tz_swq_queue")
+local pick_sg = SGroup_Create("tz_swq_pick")
+local ground = EGroup_Create("tz_swq_ground")
+local steps = {}
+local fired = 0
+
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function items(sg, item)
+	local squad = squadOf(sg)
+	if squad == nil then return "gone" end
+	return string.format("%d soldiers, %d items, %d of this kind", Squad_Count(squad), Squad_GetSlotItemCount(squad), Squad_GetNumSlotItem(squad, item))
+end
+local function cutTo(sg, soldiers)
+	local squad = squadOf(sg)
+	while Squad_Count(squad) > soldiers do Entity_Kill(Squad_EntityAt(squad, 0)) end
+end
+local function doing(ability)
+	local ok, result = pcall(Squad_IsDoingAbility, squadOf(event_sg), ability)
+	return ok and tostring(result) or ("raised " .. tostring(result))
+end
+
+function Probe_SquadWeaponsQueue_OnAbility(squad, ability, target)
+	fired = fired + 1
+	TZ_Log("info", "F event at " .. World_GetGameTime() .. ": kit " .. tostring(ability == KIT) .. ", grenade " .. tostring(ability == GRENADE))
+end
+
+local function focus(sg, name)
+	Camera_FocusOnPosition(Squad_GetPosition(squadOf(sg)), false)
+	TZ_Capture(name)
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Cmd_InstantUpgrade(me, PHASE_2)
+		Cmd_InstantUpgrade(me, PHASE_3)
+		Player_SetResource(me, RT_Munition, 800)
+		Util_CreateSquads(me, event_sg, GRENADIERS, TZ_NearStart(30, -10))
+		Util_CreateSquads(me, queue_sg, VOLKS, TZ_NearStart(30, 2))
+		Util_CreateSquads(me, pick_sg, VOLKS, TZ_NearStart(30, 16))
+	end},
+	{name = "F register", wait = 1, run = function()
+		Rule_AddSquadEvent(Probe_SquadWeaponsQueue_OnAbility, squadOf(event_sg), GE_AbilityExecuted)
+		local ok, problem = pcall(Cmd_Ability, event_sg, KIT)
+		TZ_Log("info", "F Cmd_Ability(medical kit) at " .. World_GetGameTime() .. " " .. (ok and "sent" or ("raised " .. tostring(problem))) .. "; doing the kit at once: " .. doing(KIT))
+	end},
+	{name = "F kit later", wait = 1, run = function()
+		TZ_Log("info", "F one second later: events " .. fired .. "; doing the kit: " .. doing(KIT))
+		local ok, problem = pcall(Cmd_Ability, event_sg, GRENADE, TZ_NearStart(45, -10))
+		TZ_Log("info", "F Cmd_Ability(grenade, spot) " .. (ok and "sent" or ("raised " .. tostring(problem))))
+	end},
+	{name = "F grenade later", wait = 6, run = function()
+		TZ_Log("info", "F six seconds later: events " .. fired .. "; doing the grenade: " .. doing(GRENADE) .. "; doing the kit: " .. doing(KIT))
+	end},
+	{name = "Q2 buy", wait = 1, run = function()
+		cutTo(queue_sg, 2)
+		local ok, problem = pcall(Cmd_Upgrade, queue_sg, MP40_PACKAGE, 1, false)
+		TZ_Log("info", "Q2 two soldiers, Cmd_Upgrade(MP40 package) " .. (ok and "sent" or ("raised " .. tostring(problem))))
+	end},
+	{name = "Q2 bought", wait = 32, run = function()
+		TZ_Log("info", "Q2 after the purchase: " .. items(queue_sg, MP40))
+		focus(queue_sg, "q2-two-soldiers-after-purchase")
+	end},
+	{name = "Q2 join", wait = 2, run = function()
+		Cmd_InstantReinforceUnit(queue_sg, 3)
+	end},
+	{name = "Q2 joined", wait = 3, run = function()
+		TZ_Log("info", "Q2 after three soldiers joined: " .. items(queue_sg, MP40))
+		focus(queue_sg, "q2-five-soldiers")
+	end},
+	{name = "Q2 death", wait = 2, run = function()
+		Entity_Kill(Squad_EntityAt(squadOf(queue_sg), 0))
+	end},
+	{name = "Q2 after death", wait = 2, run = function()
+		TZ_Log("info", "Q2 after one death: " .. items(queue_sg, MP40))
+	end},
+	{name = "P2 setup", wait = 1, run = function()
+		cutTo(pick_sg, 3)
+		for i = 1, 5 do Util_CreateEntities(nil, ground, BAZOOKA_GROUND, TZ_NearStart(33 + i, 16), 1) end
+	end},
+	{name = "P2 pick", wait = 2, run = function()
+		TZ_Log("info", "P2 before: " .. items(pick_sg, BAZOOKA) .. ", bazookas on the ground " .. EGroup_CountSpawned(ground))
+		EGroup_ForEach(ground, function(gid, idx, entity)
+			local single = EGroup_CreateIfNotFound("tz_swq_single")
+			EGroup_Clear(single)
+			EGroup_Add(single, entity)
+			pcall(Command_SquadEntity, me, pick_sg, SCMD_PickUpSlotItem, single, true)
+		end)
+	end},
+	{name = "P2 after", wait = 15, run = function()
+		TZ_Log("info", "P2 15 s later: " .. items(pick_sg, BAZOOKA) .. ", bazookas left on the ground " .. EGroup_CountSpawned(ground))
+		focus(pick_sg, "p2-three-volks-after-pickup")
+	end},
+	{name = "end", wait = 2, run = function() TZ_Check("probe ran", true, "see the info lines") end},
+})
+TZ_Run(steps)

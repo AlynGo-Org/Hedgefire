@@ -1,0 +1,276 @@
+# Squad weapons
+
+Two changes to the special weapons that infantry carry, for all four armies:
+
+1. **One special weapon per man.** An infantry squad can hold as many special weapons (bazookas,
+   Panzerschrecks, machine guns, sub-machine guns, ...) as it has men at full strength, whether it
+   picks them up or buys them. Each squad weapon package can be bought again, at its stock price and
+   for its stock amount, until the squad is full.
+2. **Drop.** For each weapon type a squad holds, its command card shows a Drop button. Pressing it
+   puts every weapon of that type on the ground beside the squad, where any squad, own or enemy, can
+   pick it up.
+
+Status: **approved by the user on 2026-12-01, then corrected the same day by measurement and the
+user's capacity decision** (below). Nothing is built yet; the build plan is
+[`plans/2026-12-01-squad-weapons.md`](plans/2026-12-01-squad-weapons.md).
+
+## Decisions (user, 2026-12-01)
+
+- Wanted: "In the game each infantry squad can take only a limited number of weapons: for example,
+  a squad of four can carry only two shoulder-fired rockets. I want this limit lifted, so that
+  weapons can be picked up or bought up to the number of men. I also want a drop ability: a squad
+  can drop a particular weapon it has. This probably needs icons; follow the earlier standards."
+- Purchases: "repeat purchase at the same price". Each purchase gives the package's stock amount
+  and can be repeated until the squad is full.
+- Drop: "one button per weapon type". A button for each weapon type the squad holds; those weapons
+  fall on the ground beside the squad; any squad, own or enemy, can pick them up; one family-style
+  icon per weapon type.
+- Tools: "free combination, one minesweeper". Engineers may hold a minesweeper and flamethrowers
+  together; a squad still has one minesweeper, as in the stock game; nothing is sold that the squad
+  cannot hold.
+- Skirmish AI: "unchanged, one game watched". The AI is not changed; one AI-against-AI skirmish in
+  the tests records what it buys, and any misbehaviour is fixed separately.
+- Weapons that cannot lie on the ground: "no button".
+- US Riflemen: "keep the stock". Their two player-wide BAR and bazooka upgrades stay as they are;
+  they arm their other men by picking weapons up.
+- Last purchase: "allowed, arms the unarmed". A package that only partly fits is sold at the full
+  price and gives what fits (the engine does exactly this, measured below).
+- The design: "approved; write the plan and build it".
+- Capacity, after the measurements below showed that weapons belong to the squad, not to its
+  soldiers: "the squad's full strength". One weapon per man of the full squad, the veterancy
+  soldier included; a squad short of men may hold weapons for its missing men, and the men who join
+  take them.
+
+## How the stock game holds weapons (measured)
+
+Probes in `tests/runtime/cases/`, stock data, 2026-12-01:
+
+| Probe (run) | Case | Result |
+| --- | --- | --- |
+| `probe_weapon_slots` (`20261201T104902Z`) | Three riflemen with five free slots are given five bazookas with `Squad_GiveSlotItem` | Three: this SCAR call gives only to a soldier without an item |
+| `probe_weapon_slots` (`20261201T105059Z`) | Four Grenadiers (4 slots; a Panzerschreck takes 2) pick up four Panzerschrecks | Two: **the item slots** |
+| `probe_squad_weapons_queue` (`20261201T121917Z`) | Three Volksgrenadiers (5 slots) pick up five bazookas | Five: pick-up is limited by the slots only |
+| `probe_squad_weapons_engine` (`20261201T121330Z`), `probe_squad_weapons_queue` | Two Volksgrenadiers buy the MP40 package (+5); three men join; one dies | Five MP40s after the purchase, after the three joined and after the death: **weapons belong to the squad**, its men wield them, spare ones wait for men who join |
+| `probe_squad_weapons_engine` | Grenadiers whose slots are full order the Panzerschreck package | Refused, nothing paid (`validate_actions`) |
+| `probe_squad_weapons_fit` (`20261201T122604Z`) | The same Grenadiers selected | The weapon package buttons are gone from the panel while the slots are full |
+| `probe_squad_weapons_fit` (`20261201T122404Z`) | Tommies with four Brens and one free slot buy the Bren package (+2) | Sold (75 munitions) and gives one Bren |
+| `probe_squad_weapons_engine` | Three Volksgrenadiers are given a minesweeper (2 slots) and three bazookas | All four: a tool takes no man |
+| `probe_squad_weapons_engine` | `SCMD_SlotItemRemove` | Removes every item of the squad within the same call, and places nothing on the ground |
+| `probe_squad_weapons_engine`, `probe_squad_weapons_queue` | `GE_AbilityExecuted` registered on a squad (`Rule_AddSquadEvent`), abilities run with `Cmd_Ability` | Fires for a targeted ability (grenade), not for a timed one without a target (medical kit, the stock drop ability); `Squad_IsDoingAbility` reports the running kit |
+| `probe_squad_weapons_engine` | SCAR functions | `Squad_GetGameID` returns a number; `SGroup_ContainsSquad` takes a squad id, not a squad |
+| `probe_squad_weapons_remove` (`20261201T123613Z`) | A throwaway squad ability with `upgrade_action/slot_item_remove` (bazooka) in its own start actions, run with `Cmd_Ability` | Removes one bazooka at once; with `fire_and_forget` false the bazooka comes back when the ability ends |
+| `probe_squad_weapons_remove` (`20261201T123903Z`) | The same with `fire_and_forget` true: three removals in the start actions; seven inside a `requirement_action`; and `ability_action/upgrade_add` of `upgrade/ability_lock_out` | Three bazookas gone at once and for good, the BAR kept; the wrapped seven took all four, spares included, one tick later; the mark is added, `Squad_RemoveUpgrade` takes it away, the next run adds it again; `Squad_GetSlotItemAt` returns numbers that do not equal `BP_GetSlotItemBlueprint` values |
+
+So the only stock limit is the item slots (`squad_item_slot_ext.num_slots` against each item's
+`slot_item_bag.slot_size`), and the weapon packages add purchase caps (`local_max_limit`, a free-slot
+requirement, a requirement on how many of the item the squad owns).
+
+## Approaches considered
+
+- **Capacity.** Chosen: every infantry squad's slots equal its full strength and every weapon takes
+  one slot, so the engine's own slot check holds one weapon per man everywhere (pick-up, purchase).
+  Rejected: many slots plus a data gate on purchases, which cannot limit pick-ups (they are limited
+  by the slots only) and would give the two paths different rules.
+- **Repeat purchases.** Chosen: the packages lose their caps and the engine's slot check ends them;
+  the three packages that also change the squad take their repeats through a companion upgrade.
+  Rejected: repeating those three as they are, which would stack their modifiers.
+- **Drop.** Chosen: the button leaves an order mark (a marker upgrade, Blitzkrieg pattern 3); a SCAR
+  rule that sees the mark counts the squad's weapons of the type, removes exactly those with a hidden
+  ability of `fire_and_forget` `upgrade_action/slot_item_remove` actions (the action Blitzkrieg runs
+  in an ability's self actions; measured), and only then places the ground weapons, as the stock
+  game's own drop places them (`villersbocage_b_mechanics.scar`: the item's ground entity,
+  `Util_CreateEntities`), and removes the mark. Nothing is lost or doubled: a removal that does not
+  happen leaves the mark for the next pass and places nothing. Rejected: listening to
+  `GE_AbilityExecuted`, which does not fire for a button without a target (measured); removing
+  everything with `SCMD_SlotItemRemove` and giving the rest back, which loses the spare weapons
+  beyond the men alive (`Squad_GiveSlotItem` gives one per soldier, measured); the button removing
+  its type itself, which leaves the rule to guess the count from its previous pass;
+  `ability_action/spawn_entity`, which neither the stock data nor Blitzkrieg uses.
+- **Buttons.** Chosen: two cells per squad, one for anti-tank weapons and one for machine guns; each
+  type's button shows only while the squad holds that type. Rejected: a submenu (Blitzkrieg pattern 3
+  in [`blitzkrieg-architecture.md`](blitzkrieg-architecture.md)), which needs a gate on every
+  ability of every infantry squad.
+
+## 1. Capacity
+
+- Every infantry squad that can pick items up (`squad_item_slot_ext.can_pick_up` true, `num_slots`
+  above 0) gets `num_slots` = its full strength: the `max` of its loadout rows that name a soldier,
+  plus one where veterancy adds a soldier at rank 5 (`config/veterancy.json`). These are 79 squad
+  blueprints, 36 of them multiplayer; campaign blueprints are included. A squad below rank 5 can
+  therefore hold one weapon more than its men; the man who joins at rank 5 takes it.
+- Every weapon item (a squad slot item whose `slot_item_bag` has a weapon) takes one slot
+  (`slot_size` 1; stock 1, 2 or 4). Tools (minesweepers, demolition charges, the British expert
+  wrench) take none (`slot_size` 0, as garrison repair's marker item already does), so engineers hold
+  a minesweeper and flamethrowers together (decision).
+- The squad change is a layer, `scripts/lib/squad-weapons.js`, which every build that writes a squad
+  file applies, as it applies the veterancy layer; the feature's own build writes the other squads
+  and the item files.
+
+## 2. Repeat purchases
+
+A weapon package is a squad upgrade that gives an infantry squad a weapon. The multiplayer weapon
+packages (the build finds them in every squad's upgrade list, campaign squads included):
+
+| Package (`upgrade/...`) | Squads | Gives | Stock cap |
+| --- | --- | --- | --- |
+| `allies/items/allies_paratrooper_anti_tank_package` | Airborne | 2 recoilless rifles | once |
+| `allies/items/allies_rifle_squad_anti_infantry_package` | Rangers | 4 Thompsons | once |
+| `allies/items/allies_m2_flamethrower` | US Engineers | 1 flamethrower | flamethrowers owned (`required_slot_item`, `max_owned` 1); slots |
+| `allies_cw/items/commonwealth_sgt_bren_package` | Tommies | 2 Brens | once; one package of three |
+| `allies_cw/items/commonwealth_sgt_rifle_grenade` | Tommies | 2 rifle grenades | once; one package of three |
+| `allies_cw/items/commonwealth_sgt_recon_team` | Tommies | 1 sharpshooter rifle | once; one package of three |
+| `allies_cw/items/commonwealth_sgt_piat_package` | Royal Engineers, Sappers, vehicle crew | 2 PIATs | once; not with demolitions |
+| `axis/items/axis_squad_item_panzerschreck` | Grenadiers, Stormtroopers | 1 Panzerschreck | slots |
+| `axis/items/axis_squad_item_mg42` | Grenadiers | 1 MG42 | slots |
+| `axis/items/axis_squad_item_mp44` | Stormtroopers | 2 MP44s | twice |
+| `axis/items/axis_squad_item_volksgrenadier_smg` | Volksgrenadiers | 5 MP40s | slots |
+| `axis/items/axis_flammenwerfer42_flamethrower` | Pioneers | 1 flamethrower | flamethrowers owned (`required_slot_item`, `max_owned` 1); slots |
+| `axis_pe/items/panzer_elite_squad_anti_tank_package` | Panzer Grenadiers | 1 Panzerschreck | once; 4 free slots; one role |
+| `axis_pe/items/panzer_elite_squad_mp44_package` | Panzer Grenadiers | 4 MP44s | once; 4 free slots; one role |
+| `axis_pe/items/panzer_elite_squad_g43_package` | Panzer Grenadiers | 2 G43s | 4 free slots; one role |
+| `axis_pe/items/panzer_elite_falschirmjager_fg42_package` | Fallschirmjäger | 4 FG42s | 4 free slots |
+
+- **The caps go.** `local_max_limit` becomes 0, and the free-slot requirement and the requirement on
+  how many of the item the squad owns become `required_none`. Price, time, icon and every other stock
+  requirement stay: tech level, supply, doctrine, Panzer Elite's one role per squad (anti-tank, MP44
+  or G43), the Royal Engineers' PIATs or demolitions, and the Tommies' one package of three.
+- **The engine ends them.** A package is sold while at least one of its weapons fits the squad's
+  slots and gives what fits; with no free slot its button is gone, as in the stock game (measured).
+- **Three packages also change the squad.** The US Engineers' flamethrower (suppression received
+  x1.5), the Royal Engineers' PIATs (range x0.8 on the first hardpoint, and an ability swap) and the
+  Tommies' sharpshooter (sight, camouflage detection and weapon handling). For these three the first
+  purchase is the stock package; each further purchase is a companion upgrade,
+  `hedgefire_<package>_more`, with the same name, icon, price and button position, that gives only
+  the weapons and shows once the squad owns the package (patterns 1 and 2 of
+  [`blitzkrieg-architecture.md`](blitzkrieg-architecture.md)).
+- **Tool packages** (the two minesweepers, the British demolitions and expert engineer) stay one per
+  squad: the Pioneers' minesweeper, which only the slots held to one (`local_max_limit` 0), gets
+  `local_max_limit` 1.
+- **The British one package of three** (Tommies: Brens, rifle grenades or the sharpshooter; Royal
+  Engineers, Sappers and vehicle crews: expert engineer, PIATs or demolitions) is the squads'
+  `number_of_slots` 1 in the stock game, which a repeat purchase or a companion could run into. These
+  squads get `number_of_slots` -1, and each package of a group gets a `required_squad_upgrade` with
+  `is_present` false for each other package of its group (reason `usage_and_display`), the way the
+  stock Panzer Elite packages keep one role.
+- **A stock package with a companion** gets one requirement more: itself absent (`required_squad_upgrade`
+  of its own file, `is_present` false, reason `usage_and_display`), so it leaves the panel once bought
+  and its companion, which needs it present, takes its place.
+- **US Riflemen** keep their two player-wide upgrades (`allies/weapon_package_bar`,
+  `weapon_package_bazooka`, two of each for every rifle squad) and arm their other men by picking
+  weapons up (decision).
+- **The skirmish AI** is unchanged (decision). It buys the same packages and may now buy them more
+  often; it does not use the drop buttons, which carry no AI data.
+
+## 3. Drop
+
+**Weapon types.** The weapons that can lie on the ground (a slot item with a `drop_item_entity`),
+each type with every slot item that is the same weapon:
+
+| Type | Role | Slot items | Ground entity |
+| --- | --- | --- | --- |
+| Bazooka | anti-tank | `allies_m9bazooka` | `allied_m9bazooka_item` |
+| Recoilless rifle | anti-tank | `allies_m18_recoilless_rifle`, `la_fiere_allies_m18_recoilless_rifle` | `allied_m18_recoilless_rifle_item` |
+| Panzerschreck | anti-tank | `axis_panzerschreck`, `axis_panzerschreck_knights_cross`, `trun_axis_panzerschreck` | `axis_panzerschreck_item` |
+| | | `panzer_elite_panzerschreck`, `panzer_elite_panzerschreck_dropped`, `panzer_elite_panzerschreck_no_slot` | `axis_pe_panzerschreck_item_dropped` |
+| PIAT | anti-tank | `commonwealth_piat`, `villers_bocage_piat` | `commonwealth_piat_item` |
+| Boys anti-tank rifle | anti-tank | `commonwealth_boys_at_rifle` | `allied_boys_at_rifle_item` |
+| BAR | machine gun | `allies_m1918_bar` | `allied_m1918_bar_item` |
+| M1919 | machine gun | `allies_m1919_lmg_item` | `allied_m1919_lmg_item` |
+| .50 cal | machine gun | `allies_50cal_hmg_squad_item` | `allied_50cal_hmg_squad_item` |
+| MG42 | machine gun | `axis_mg42`, `axis_mg42_hmg_item` | `axis_mg42_item`, `axis_mg42_hmg_item` |
+| Bren | machine gun | `commonwealth_bren_mark_2` | `commonwealth_bren_item` |
+
+No stock squad buys the M1919 or the .50 cal squad gun, and only campaign squads buy the MG42 HMG
+item; a squad that picks one up can still drop it. The Panzerfaust also has a ground entity but is
+a single-shot item, and the instant-use pick-ups (fuel, ammunition, rations, cigarettes) are not
+weapons; neither gets a button. Weapons without a ground entity (Thompson, MP40, MP44, G43, FG42,
+flamethrowers, rifle grenades, the sharpshooter rifle) get no button (decision).
+
+**Buttons.** Per type, one ability `hedgefire_drop_<type>_<cell>` for each cell its role uses
+(template: the stock drop ability `abilities/sp/villers_bocage_drop_weapons`): timed, no cost, no
+recharge, a squad caster, not usable inside a hold. It shows only while the squad holds the type: a
+`required_slot_item` per slot item of the type, joined by `required_binary_expr` "or", reason
+`usage_and_display` (Blitzkrieg pattern 2). Its one start action adds the type's order mark,
+`upgrade/hedgefire_drop_order_<type>`, a copy of the stock marker `upgrade/ability_lock_out` (no
+action, no requirement, no button; pattern 3).
+
+**Removal.** Per slot item of a drop type, a hidden ability `hedgefire_drop_remove_<item>` (no
+button, no requirement, usable inside a hold) whose six start actions are `fire_and_forget`
+`upgrade_action/slot_item_remove` of that item: each run removes up to six, at once (measured).
+
+**Cells.** Each squad gets one anti-tank cell and one machine-gun cell among the cells its own
+buttons leave free. The fixed squad controls take cells 1 to 6, and 10 on squads that can plant
+demolitions (stock `Data/game/taskbar.lua`). Preference: anti-tank 9, then 7, 11, 12; machine gun 12,
+then 7, 11, 10. In multiplayer that gives anti-tank 9 (Grenadiers 7) and machine gun 12 (Commandos,
+Panzer Elite infantry and the Luftwaffe squad: 7). A squad that holds two types of one role at once
+shows their buttons in the same cell; the second shows once the first type is dropped.
+
+**The rule.** `hedgefire_squad_weapons.scar`, imported by the mod's `scarutil.scar` beside the two
+existing rules, its body run under `pcall`, every 0.25 s:
+
+1. For each squad of each player that holds an item, it looks for the order mark of every drop type
+   (`Squad_HasUpgrade`).
+2. For a marked type it counts the squad's slot items of the type (`Squad_GetNumSlotItem`), runs
+   each held item's removal ability (`Cmd_Ability`) until none is left, at most four runs per item.
+3. When the type is gone, it places one ground entity per removed weapon on a ring around the squad
+   (2 m, then 4 m past eight), at fixed offsets with no random numbers, so every machine of a LAN
+   game places them alike, and removes the mark (`Squad_RemoveUpgrade`). When some are left, it
+   places nothing and keeps the mark for the next pass.
+
+The ground entities belong to the world (`Util_CreateEntities(nil, ...)`, as the stock drop
+creates them), so any squad can pick them up (measured: Grenadiers picked up such Panzerschrecks).
+
+## 4. Icons and strings
+
+- **Icons.** One per type, in the family of the stock drop icon
+  (`abilities/ability_axis_squad_drop_weapon`: a weapon render without background, the tan drop
+  badge on its dark plate in the top right). Codex redraws each weapon from its stock upgrade render
+  (same weapon, angle and finish; transparent background; top right empty), the pipeline of the
+  Replacement Depot icons; the stock drop badge (pixels 36 to 59 by 0 to 30 of the stock icon) is laid
+  over it pixel for pixel, and the stock drop icon is the RGT template (64 x 64, its DXT form). The
+  stock upgrade renders cannot be reused as they are: the bazooka and PIAT ones have a fire
+  background, and their blue badge has another footprint than the drop badge (measured). Masters in
+  `design/hedgefire/squad-weapons/`, RGT exports in `Data/art/ui/ingame/abilities/`.
+- **Strings**, in a new range 19020400 to 19020499: per type "Drop <type, plural>" and "Puts every
+  <type> the squad holds on the ground beside it, where any squad can pick it up."
+
+## Measured before the build relies on it
+
+The removal and the mark were measured (above). The feature's own cases of the
+[runtime harness](runtime-testing.md) measure the rest first:
+
+1. That a companion upgrade takes the stock package's button once the package is bought.
+2. Of two shown abilities in one cell, which one the card shows.
+3. That a Drop button does nothing for a squad inside a hold (`enable_in_hold` false, as the stock
+   drop ability), also when run with `Cmd_Ability`.
+
+## Verification
+
+- `squad_weapons_capacity`, all four armies: squads pick up weapons up to their full strength (four
+  Grenadiers take four Panzerschrecks, not five); packages repeat until the squad is full, then their
+  button is gone; a last purchase gives what fits; companion purchases leave the squad's modifiers as
+  one purchase left them; Panzer Elite's one role and the Tommies' one package of three still hold;
+  engineers hold a minesweeper and flamethrowers together, and a second minesweeper cannot be bought.
+- `squad_weapons_drop`, every type: the type's weapons, spares included, land on the ground as its
+  ground entities; the squad keeps its other weapons; an enemy squad picks the dropped weapons up; no
+  button works inside a hold.
+- `ui_squad_weapons`: screenshots of each army's cards with drop buttons in their cells and their
+  icons, and of a full squad's panel.
+- One AI-against-AI skirmish of several minutes: what each AI buys and holds, recorded in the
+  feature's results (decision: watched, not changed).
+- The start-up check, and the regression cases of veterancy, garrison repair and base reinforcement.
+- Campaign: one mission start with a squad that holds weapons. LAN: by hand.
+
+## Calls made here (the owner may change them)
+
+1. Full strength includes veterancy's extra soldier, so a squad below rank 5 holds one spare weapon.
+   If wrong: the flag in the configuration.
+2. The three packages that change the squad repeat through companions. If wrong: a list in the
+   configuration.
+3. Cells: anti-tank 9, machine gun 12, with the fallbacks above. If wrong: the preference lists in
+   the configuration.
+4. Ground weapons land on a 2 m ring around the squad.
+5. The Panzerschreck's Wehrmacht and Panzer Elite variants share one button and icon; each lands as
+   its own stock ground entity. The MG42 and its campaign HMG item likewise.
+6. Tools take no slot; the stock "minesweeper or flamethrower" limit of US Engineers and Pioneers
+   goes with it (decision "free combination").

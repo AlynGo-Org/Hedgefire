@@ -166,6 +166,14 @@ TZ_Run({
   `Cmd_Upgrade(sgroup, upgrade, 1, false)` buys a squad upgrade with its requirements checked (a
   refused one is not bought), `Cmd_InstantUpgrade(sgroup, upgrade)` buys it at once, and
   `Cmd_InstantReinforceUnit(sgroup, count)` reinforces without cost.
+  Measured on 2026-12-01 (`probe_squad_weapons_*`): `Squad_GetGameID(squad)` returns a number;
+  `SGroup_ContainsSquad` takes a squad id as its second argument and refuses a squad;
+  `Squad_GetSlotItemAt(squad, i)` returns numbers that are not equal to `BP_GetSlotItemBlueprint`
+  values, so count a kind with `Squad_GetNumSlotItem(squad, item)`; `Squad_RemoveUpgrade(squad,
+  upgrade)` removes a squad upgrade; `SCMD_SlotItemRemove` empties a squad within the
+  `Command_Squad` call. A soldier who dies may drop the item he holds (`drop_rate`), so a case that
+  needs a squad with more weapons than men takes the men first and lets the squad pick the weapons
+  up.
 
 **Probes** (`probe_*.scar`) measure an engine fact a design depends on, with info lines; they fail
 only when the fact cannot be measured. Facts measured so far, with their probe, are in

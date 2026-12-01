@@ -1,42 +1,58 @@
 [
   {
     "archive": "WW2/Archives/WW2Art.sga",
-    "path": "art/ui/ingame/abilities/ability_cmnw_mobile_hq.rgt",
-    "offset": 627819916,
-    "compressed": 3067,
-    "size": 3067,
-    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\abilities\\ability_cmnw_mobile_hq.rgt"
+    "path": "art/ui/ingame/upgrades/icon_package_anti_tank.rgt",
+    "offset": 633611073,
+    "compressed": 3613,
+    "size": 3613,
+    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\upgrades\\icon_package_anti_tank.rgt"
   },
   {
     "archive": "WW2/Archives/WW2Art.sga",
-    "path": "art/ui/ingame/abilities/ability_cmnw_secure_hq.rgt",
-    "offset": 627829138,
-    "compressed": 3061,
-    "size": 3061,
-    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\abilities\\ability_cmnw_secure_hq.rgt"
+    "path": "art/ui/ingame/upgrades/icon_package_recoil.rgt",
+    "offset": 633622654,
+    "compressed": 2771,
+    "size": 2771,
+    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\upgrades\\icon_package_recoil.rgt"
   },
   {
     "archive": "WW2/Archives/WW2Art.sga",
-    "path": "art/ui/ingame/research/building_axis_battalion_support_center_research.rgt",
-    "offset": 632342017,
-    "compressed": 3478,
-    "size": 3478,
-    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\research\\building_axis_battalion_support_center_research.rgt"
+    "path": "art/ui/ingame/upgrades/icon_upgrade_allied_bar.rgt",
+    "offset": 633655875,
+    "compressed": 2153,
+    "size": 2153,
+    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\upgrades\\icon_upgrade_allied_bar.rgt"
   },
   {
     "archive": "WW2/Archives/WW2Art.sga",
-    "path": "art/ui/ingame/research/building_axis_company_support_center_research.rgt",
-    "offset": 632345755,
-    "compressed": 3649,
-    "size": 3649,
-    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\research\\building_axis_company_support_center_research.rgt"
+    "path": "art/ui/ingame/upgrades/icon_upgrade_cmnw_bren.rgt",
+    "offset": 633727172,
+    "compressed": 2609,
+    "size": 2609,
+    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\upgrades\\icon_upgrade_cmnw_bren.rgt"
   },
   {
     "archive": "WW2/Archives/WW2Art.sga",
-    "path": "art/ui/ingame/research/building_axis_platoon_support_center_research.rgt",
-    "offset": 632349664,
-    "compressed": 3316,
-    "size": 3316,
-    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\research\\building_axis_platoon_support_center_research.rgt"
+    "path": "art/ui/ingame/upgrades/icon_upgrade_cmnw_piat.rgt",
+    "offset": 633746772,
+    "compressed": 3535,
+    "size": 3535,
+    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\upgrades\\icon_upgrade_cmnw_piat.rgt"
+  },
+  {
+    "archive": "WW2/Archives/WW2Art.sga",
+    "path": "art/ui/ingame/upgrades/package_mg42.rgt",
+    "offset": 633862897,
+    "compressed": 3139,
+    "size": 3139,
+    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\upgrades\\package_mg42.rgt"
+  },
+  {
+    "archive": "WW2/Archives/WW2Art.sga",
+    "path": "art/ui/ingame/upgrades/package_panzerschrek.rgt",
+    "offset": 633872366,
+    "compressed": 2540,
+    "size": 2540,
+    "extracted": "E:\\Games\\Company Of Heroes - Tales Of Valor\\_Modding\\reference\\ui-originals\\WW2Art\\art\\ui\\ingame\\upgrades\\package_panzerschrek.rgt"
   }
 ]

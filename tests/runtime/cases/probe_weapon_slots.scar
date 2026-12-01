@@ -1,0 +1,120 @@
+-- Probe: how the engine limits the special weapons a squad carries, and what its slot item removal
+-- command does (weapon slots design, 2026-12-01). Stock data.
+--   G  Squad_GiveSlotItem: a US rifle squad (5 item slots; a bazooka takes 1) cut to three
+--      soldiers is given five bazookas one by one. Does it take five (more items than soldiers)
+--      or three (one per soldier)?
+--   P  pick-up: Grenadiers (4 slots; a Panzerschreck takes 2) next to four Panzerschrecks lying on
+--      the ground are ordered to pick each up. How many do they carry?
+--   R  removal: SCMD_SlotItemRemove, as the stock campaign sends it to drop weapons. Does it
+--      remove every item, and does anything land on the ground?
+--   Q  the rifle squad of G, empty-handed after R, is given five bazookas again, then three
+--      soldiers join: are weapons given beyond one per soldier kept for the newcomers?
+-- Every line logs the counts; screenshots show who carries what.
+-- Measured (runs 20261201T104902Z, 20261201T105059Z, 20261201T105624Z; docs/squad-weapons.md):
+--   G  three bazookas, one per soldier, although the squad had slots for five.
+--   R  every item removed; nothing on the ground.
+--   P  two Panzerschrecks of four: the item slots (4) bind before the soldiers (4).
+--   Q  three of five; the three soldiers who joined came unarmed: a weapon no soldier can take is
+--      lost.
+-- Run: python scripts/run-runtime-test.py probe_weapon_slots   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local GRENADIERS = BP_GetSquadBlueprint("sbps/races/axis/soldiers/grenadier_squad.lua")
+local BAZOOKA = BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka.lua")
+local SCHRECK = BP_GetSlotItemBlueprint("slot_item/axis_panzerschreck.lua")
+local SCHRECK_GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/axis_panzerschreck_item.lua")
+local BAZOOKA_GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m9bazooka_item.lua")
+local riflemen = SGroup_Create("tz_ws_riflemen")
+local grenadiers = SGroup_Create("tz_ws_grenadiers")
+local ground = EGroup_Create("tz_ws_ground")
+local steps = {}
+
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function items(sg, item)
+	local squad = squadOf(sg)
+	if squad == nil then return "gone" end
+	return string.format("%d soldiers, %d items in all, %d of this kind", Squad_Count(squad), Squad_GetSlotItemCount(squad), Squad_GetNumSlotItem(squad, item))
+end
+local function groundCount(blueprint, position)
+	local count = 0
+	local found = EGroup_CreateIfNotFound("tz_ws_scan")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(me, found, position, 15, OT_Neutral)
+	EGroup_ForEach(found, function(gid, idx, entity) if Entity_GetBlueprint(entity) == blueprint then count = count + 1 end end)
+	return count
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateSquads(me, riflemen, RIFLEMEN, TZ_NearStart(30, -10))
+	end},
+	{name = "G cut to three", wait = 1, run = function()
+		local squad = squadOf(riflemen)
+		for i = 1, 3 do Entity_Kill(Squad_EntityAt(squad, 0)) end
+		TZ_Log("info", "G before: " .. items(riflemen, BAZOOKA))
+	end},
+})
+for i = 1, 5 do
+	table.insert(steps, {name = "G give " .. i, wait = 0.5, run = function()
+		local ok, problem = pcall(Squad_GiveSlotItem, squadOf(riflemen), BAZOOKA)
+		TZ_Log("info", "G after giving bazooka " .. i .. " (" .. (ok and "called" or ("raised " .. tostring(problem))) .. "): " .. items(riflemen, BAZOOKA))
+	end})
+end
+TZ_Append(steps, {
+	{name = "G look", wait = 1, run = function()
+		Camera_FocusOnPosition(Squad_GetPosition(squadOf(riflemen)), false)
+		pcall(Misc_SelectSquad, squadOf(riflemen), true)
+		TZ_Capture("g-riflemen-given-five-bazookas")
+	end},
+	{name = "R remove", wait = 3, run = function()
+		local position = Squad_GetPosition(squadOf(riflemen))
+		TZ_Log("info", "R before: " .. items(riflemen, BAZOOKA) .. ", bazookas on the ground nearby " .. groundCount(BAZOOKA_GROUND, position))
+		local ok, problem = pcall(Command_Squad, me, riflemen, SCMD_SlotItemRemove, false)
+		TZ_Log("info", "R Command_Squad(SCMD_SlotItemRemove) " .. (ok and "sent" or ("raised " .. tostring(problem))))
+	end},
+	{name = "R after", wait = 3, run = function()
+		local position = Squad_GetPosition(squadOf(riflemen))
+		TZ_Log("info", "R 3 s later: " .. items(riflemen, BAZOOKA) .. ", bazookas on the ground nearby " .. groundCount(BAZOOKA_GROUND, position))
+		TZ_Capture("r-after-removal")
+	end},
+	{name = "P grenadiers and four schrecks", wait = 2, run = function()
+		Util_CreateSquads(me, grenadiers, GRENADIERS, TZ_NearStart(30, 25))
+		for i = 1, 4 do Util_CreateEntities(nil, ground, SCHRECK_GROUND, TZ_NearStart(34 + i, 25), 1) end
+	end},
+	{name = "P pick up", wait = 2, run = function()
+		TZ_Log("info", "P before: " .. items(grenadiers, SCHRECK) .. ", schrecks on the ground " .. EGroup_CountSpawned(ground))
+		EGroup_ForEach(ground, function(gid, idx, entity)
+			local single = EGroup_CreateIfNotFound("tz_ws_single")
+			EGroup_Clear(single)
+			EGroup_Add(single, entity)
+			local ok, problem = pcall(Command_SquadEntity, me, grenadiers, SCMD_PickUpSlotItem, single, true)
+			if not ok then TZ_Log("info", "P pick-up order raised " .. tostring(problem)) end
+		end)
+	end},
+	{name = "P after", wait = 15, run = function()
+		TZ_Log("info", "P 15 s later: " .. items(grenadiers, SCHRECK) .. ", schrecks left on the ground " .. EGroup_CountSpawned(ground))
+		Camera_FocusOnPosition(Squad_GetPosition(squadOf(grenadiers)), false)
+		pcall(Misc_SelectSquad, squadOf(grenadiers), true)
+		TZ_Capture("p-grenadiers-after-pickup")
+	end},
+})
+
+TZ_Append(steps, {
+	{name = "Q again", wait = 1, run = function()
+		local squad = squadOf(riflemen)
+		for i = 1, 5 do pcall(Squad_GiveSlotItem, squad, BAZOOKA) end
+		TZ_Log("info", "Q given five more: " .. items(riflemen, BAZOOKA))
+		Cmd_InstantReinforceUnit(riflemen, 3)
+	end},
+	{name = "Q refilled", wait = 3, run = function() TZ_Log("info", "Q after three soldiers joined: " .. items(riflemen, BAZOOKA)) end},
+	{name = "end", wait = 3, run = function() TZ_Check("probe ran", true, "see the info lines") end},
+})
+TZ_Run(steps)

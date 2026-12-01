@@ -1,0 +1,87 @@
+-- Probe: how the engine treats a weapon package that only partly fits, and what the stock panel
+-- shows for a squad whose item slots are full (docs/squad-weapons.md, "Measured before the build
+-- relies on it"), stock data. Two runs:
+--   --race allies_commonwealth  T  Tommies (5 slots, a Bren takes 1) holding four Brens, one slot
+--                                  free, are ordered to buy the Bren package (+2): refused, bought
+--                                  with one Bren, or bought with two?
+--   --race axis                 U  Grenadiers holding two Panzerschrecks (4 slots of 4), selected:
+--                                  a screenshot of the panel with its weapon package buttons.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local sg = SGroup_Create("tz_swf_squad")
+local steps = {}
+local spent = {}
+
+local function squadOf(group) if SGroup_CountSpawned(group) == 0 then return nil end return SGroup_GetSpawnedSquadAt(group, 1) end
+local function items(item)
+	local squad = squadOf(sg)
+	if squad == nil then return "gone" end
+	return string.format("%d soldiers, %d items, %d of this kind", Squad_Count(squad), Squad_GetSlotItemCount(squad), Squad_GetNumSlotItem(squad, item))
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Munition, 500)
+		TZ_Log("info", "race " .. race)
+	end},
+})
+
+if race == "allies_commonwealth" then
+	local TOMMIES = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/tommy_squad.lua")
+	local BREN = BP_GetSlotItemBlueprint("slot_item/commonwealth_bren_mark_2.lua")
+	local PACKAGE = BP_GetUpgradeBlueprint("upgrade/allies_cw/items/commonwealth_sgt_bren_package.lua")
+	TZ_Append(steps, {
+		{name = "T spawn", wait = 1, run = function() Util_CreateSquads(me, sg, TOMMIES, TZ_NearStart(30, 0)) end},
+		{name = "T four Brens", wait = 1, run = function()
+			for i = 1, 4 do Squad_GiveSlotItem(squadOf(sg), BREN) end
+			TZ_Log("info", "T before: " .. items(BREN))
+		end},
+		{name = "T buy", wait = 1, run = function()
+			spent.before = Player_GetResource(me, RT_Munition)
+			local ok, problem = pcall(Cmd_Upgrade, sg, PACKAGE, 1, false)
+			TZ_Log("info", "T Cmd_Upgrade(Bren package) " .. (ok and "sent" or ("raised " .. tostring(problem))))
+		end},
+		{name = "T queued", wait = 3, run = function()
+			TZ_Log("info", "T three seconds later: munitions " .. spent.before .. " -> " .. Player_GetResource(me, RT_Munition) .. " (75 if bought); " .. items(BREN))
+		end},
+		{name = "T done", wait = 35, run = function()
+			TZ_Log("info", "T at the end: " .. items(BREN) .. "; munitions " .. Player_GetResource(me, RT_Munition))
+		end},
+	})
+elseif race == "axis" then
+	local GRENADIERS = BP_GetSquadBlueprint("sbps/races/axis/soldiers/grenadier_squad.lua")
+	local SCHRECK = BP_GetSlotItemBlueprint("slot_item/axis_panzerschreck.lua")
+	local PHASE_2 = BP_GetUpgradeBlueprint("upgrade/axis/research/phase_2.lua")
+	local PHASE_3 = BP_GetUpgradeBlueprint("upgrade/axis/research/phase_3.lua")
+	local function show(name)
+		Camera_FocusOnPosition(Squad_GetPosition(squadOf(sg)), false)
+		pcall(Misc_SelectSquad, squadOf(sg), true)
+		TZ_Capture(name)
+	end
+	TZ_Append(steps, {
+		{name = "U spawn", wait = 1, run = function()
+			Cmd_InstantUpgrade(me, PHASE_2)
+			Cmd_InstantUpgrade(me, PHASE_3)
+			Util_CreateSquads(me, sg, GRENADIERS, TZ_NearStart(30, 0))
+		end},
+		{name = "U empty panel", wait = 2, run = function() show("u-grenadiers-no-weapons") end},
+		{name = "U two schrecks", wait = 2, run = function()
+			Squad_GiveSlotItem(squadOf(sg), SCHRECK)
+			Squad_GiveSlotItem(squadOf(sg), SCHRECK)
+			TZ_Log("info", "U " .. items(SCHRECK))
+		end},
+		{name = "U full panel", wait = 2, run = function() show("u-grenadiers-slots-full") end},
+	})
+end
+TZ_Append(steps, {
+	{name = "end", wait = 3, run = function() TZ_Check("probe ran", true, "see the info lines") end},
+})
+TZ_Run(steps)

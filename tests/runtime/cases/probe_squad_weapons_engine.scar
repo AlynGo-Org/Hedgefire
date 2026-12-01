@@ -1,0 +1,156 @@
+-- Probe: the engine facts the squad weapons build relies on (docs/squad-weapons.md, "Measured
+-- before the build relies on it"), measured on stock data. Tester race: axis.
+--   A  which SCAR functions exist for remembering squads: Squad_GetGameID, SGroup_ContainsSquad.
+--   B  GE_AbilityExecuted registered on one squad (Rule_AddSquadEvent, as the stock
+--      Villers-Bocage drop does) fires for an ability run with Cmd_Ability; the arguments it
+--      passes; whether the rule runs at once or later; the squad's items at that moment.
+--   C  how long SCMD_SlotItemRemove takes to empty a squad.
+--   D  whether a tool takes a soldier: three Volksgrenadiers (5 slots) are given a minesweeper
+--      (2 slots), then three bazookas (1 slot each). A soldier each: two bazookas fit; no
+--      soldier for the tool: three.
+--   E  what an upgrade's validate_actions checks before a purchase (Cmd_Upgrade, requirements
+--      met, munitions to spare):
+--      E1 the Panzerschreck package for Grenadiers whose slots are full (two Panzerschrecks,
+--         4 slots of 4) but who have two unarmed soldiers;
+--      E2 the MP40 package (+5) for Volksgrenadiers cut to two soldiers, with five free slots.
+-- Run: python scripts/run-runtime-test.py probe_squad_weapons_engine --race axis
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local GRENADIERS = BP_GetSquadBlueprint("sbps/races/axis/soldiers/grenadier_squad.lua")
+local VOLKS = BP_GetSquadBlueprint("sbps/races/axis/soldiers/volksgrenadier_squad.lua")
+local BAZOOKA = BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka.lua")
+local SCHRECK = BP_GetSlotItemBlueprint("slot_item/axis_panzerschreck.lua")
+local SWEEPER = BP_GetSlotItemBlueprint("slot_item/minesweeper.lua")
+local MP40 = BP_GetSlotItemBlueprint("slot_item/axis_mp40_smg.lua")
+local DROP = BP_GetAbilityBlueprint("abilities/sp/villers_bocage_drop_weapons.lua")
+local PHASE_2 = BP_GetUpgradeBlueprint("upgrade/axis/research/phase_2.lua")
+local SCHRECK_PACKAGE = BP_GetUpgradeBlueprint("upgrade/axis/items/axis_squad_item_panzerschreck.lua")
+local MP40_PACKAGE = BP_GetUpgradeBlueprint("upgrade/axis/items/axis_squad_item_volksgrenadier_smg.lua")
+local event_sg = SGroup_Create("tz_swe_event")
+local remove_sg = SGroup_Create("tz_swe_remove")
+local tool_sg = SGroup_Create("tz_swe_tool")
+local full_sg = SGroup_Create("tz_swe_full")
+local short_sg = SGroup_Create("tz_swe_short")
+local steps = {}
+local fired = {}
+local removal = {}
+local munitions = {}
+
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function items(sg, item)
+	local squad = squadOf(sg)
+	if squad == nil then return "gone" end
+	return string.format("%d soldiers, %d items, %d of this kind", Squad_Count(squad), Squad_GetSlotItemCount(squad), Squad_GetNumSlotItem(squad, item))
+end
+local function cutTo(sg, soldiers)
+	local squad = squadOf(sg)
+	while Squad_Count(squad) > soldiers do Entity_Kill(Squad_EntityAt(squad, 0)) end
+end
+local function describe(value)
+	local kind = scartype and scartype(value) or type(value)
+	return tostring(kind) .. ":" .. tostring(value)
+end
+
+function Probe_SquadWeapons_OnAbility(a, b, c)
+	table.insert(fired, {time = World_GetGameTime(), a = a, b = b, c = c})
+	TZ_Log("info", "B event at " .. World_GetGameTime() .. ": arguments " .. describe(a) .. ", " .. describe(b) .. ", " .. describe(c)
+		.. "; ability is the drop ability: " .. tostring(b == DROP) .. "; squad items now: " .. items(event_sg, BAZOOKA))
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		TZ_Log("info", "A Squad_GetGameID is " .. type(Squad_GetGameID) .. ", SGroup_ContainsSquad is " .. type(SGroup_ContainsSquad)
+			.. ", Squad_GetPlayerOwner is " .. type(Squad_GetPlayerOwner) .. ", Rule_AddSquadEvent is " .. type(Rule_AddSquadEvent))
+		Util_CreateSquads(me, event_sg, GRENADIERS, TZ_NearStart(30, -12))
+		Util_CreateSquads(me, remove_sg, GRENADIERS, TZ_NearStart(30, -4))
+		Util_CreateSquads(me, tool_sg, VOLKS, TZ_NearStart(30, 4))
+		Util_CreateSquads(me, full_sg, GRENADIERS, TZ_NearStart(30, 12))
+		Util_CreateSquads(me, short_sg, VOLKS, TZ_NearStart(30, 20))
+	end},
+	{name = "A ids", wait = 1, run = function()
+		local squad = squadOf(event_sg)
+		if type(Squad_GetGameID) == "function" then
+			local ok, id = pcall(Squad_GetGameID, squad)
+			TZ_Log("info", "A Squad_GetGameID(squad) " .. (ok and ("= " .. describe(id)) or ("raised " .. tostring(id))))
+		end
+		if type(SGroup_ContainsSquad) == "function" then
+			local ok, found = pcall(SGroup_ContainsSquad, event_sg, squad)
+			local ok2, missing = pcall(SGroup_ContainsSquad, remove_sg, squad)
+			TZ_Log("info", "A SGroup_ContainsSquad own group " .. tostring(ok) .. "/" .. tostring(found) .. ", other group " .. tostring(ok2) .. "/" .. tostring(missing))
+		end
+	end},
+	{name = "B register and fire", wait = 1, run = function()
+		local squad = squadOf(event_sg)
+		Squad_GiveSlotItem(squad, BAZOOKA)
+		Squad_GiveSlotItem(squad, BAZOOKA)
+		local ok, problem = pcall(Rule_AddSquadEvent, Probe_SquadWeapons_OnAbility, squad, GE_AbilityExecuted)
+		TZ_Log("info", "B Rule_AddSquadEvent " .. (ok and "added" or ("raised " .. tostring(problem))))
+		local t = World_GetGameTime()
+		local ok2, problem2 = pcall(Cmd_Ability, event_sg, DROP)
+		TZ_Log("info", "B Cmd_Ability(drop) at " .. t .. " " .. (ok2 and "sent" or ("raised " .. tostring(problem2))) .. "; events so far " .. table.getn(fired))
+	end},
+	{name = "B event seen", poll = function() return table.getn(fired) > 0 end, timeout = 5},
+	{name = "B after", wait = 1, run = function()
+		TZ_Log("info", "B one second later: events " .. table.getn(fired) .. "; squad items " .. items(event_sg, BAZOOKA))
+	end},
+	{name = "C remove", wait = 1, run = function()
+		local squad = squadOf(remove_sg)
+		for i = 1, 3 do Squad_GiveSlotItem(squad, BAZOOKA) end
+		removal.start = World_GetGameTime()
+		TZ_Log("info", "C before: " .. items(remove_sg, BAZOOKA))
+		Command_Squad(me, remove_sg, SCMD_SlotItemRemove, false)
+		TZ_Log("info", "C at once after the command: " .. items(remove_sg, BAZOOKA))
+	end},
+	{name = "C emptied", poll = function()
+		local squad = squadOf(remove_sg)
+		if squad ~= nil and Squad_GetSlotItemCount(squad) == 0 then
+			TZ_Log("info", "C empty after " .. (World_GetGameTime() - removal.start) .. " s")
+			return true
+		end
+		return false
+	end, timeout = 5},
+	{name = "D tool", wait = 1, run = function()
+		cutTo(tool_sg, 3)
+		local squad = squadOf(tool_sg)
+		Squad_GiveSlotItem(squad, SWEEPER)
+		for i = 1, 3 do Squad_GiveSlotItem(squad, BAZOOKA) end
+		TZ_Log("info", "D three soldiers, a minesweeper and three bazookas given: " .. items(tool_sg, BAZOOKA) .. ", minesweepers " .. Squad_GetNumSlotItem(squad, SWEEPER))
+	end},
+	{name = "E setup", wait = 1, run = function()
+		Cmd_InstantUpgrade(me, PHASE_2)
+		Player_SetResource(me, RT_Munition, 500)
+		Squad_GiveSlotItem(squadOf(full_sg), SCHRECK)
+		Squad_GiveSlotItem(squadOf(full_sg), SCHRECK)
+		cutTo(short_sg, 2)
+		TZ_Log("info", "E1 before: " .. items(full_sg, SCHRECK) .. "; E2 before: " .. items(short_sg, MP40) .. "; phase 2 " .. tostring(Player_HasUpgrade(me, PHASE_2)))
+	end},
+	{name = "E1 buy", wait = 1, run = function()
+		munitions.e1 = Player_GetResource(me, RT_Munition)
+		local ok, problem = pcall(Cmd_Upgrade, full_sg, SCHRECK_PACKAGE, 1, false)
+		TZ_Log("info", "E1 Cmd_Upgrade(schreck package) " .. (ok and "sent" or ("raised " .. tostring(problem))))
+	end},
+	{name = "E1 after", wait = 3, run = function()
+		TZ_Log("info", "E1 three seconds later: munitions " .. munitions.e1 .. " -> " .. Player_GetResource(me, RT_Munition) .. " (75 if bought); " .. items(full_sg, SCHRECK))
+	end},
+	{name = "E2 buy", wait = 1, run = function()
+		munitions.e2 = Player_GetResource(me, RT_Munition)
+		local ok, problem = pcall(Cmd_Upgrade, short_sg, MP40_PACKAGE, 1, false)
+		TZ_Log("info", "E2 Cmd_Upgrade(MP40 package) " .. (ok and "sent" or ("raised " .. tostring(problem))))
+	end},
+	{name = "E2 after", wait = 3, run = function()
+		TZ_Log("info", "E2 three seconds later: munitions " .. munitions.e2 .. " -> " .. Player_GetResource(me, RT_Munition) .. " (50 if bought); " .. items(short_sg, MP40))
+	end},
+	{name = "E done", wait = 32, run = function()
+		TZ_Log("info", "E1 at the end: " .. items(full_sg, SCHRECK) .. "; E2 at the end: " .. items(short_sg, MP40) .. "; munitions " .. Player_GetResource(me, RT_Munition)
+			.. "; upgrades owned: E1 " .. tostring(Squad_HasUpgrade(squadOf(full_sg), SCHRECK_PACKAGE)) .. ", E2 " .. tostring(Squad_HasUpgrade(squadOf(short_sg), MP40_PACKAGE)))
+	end},
+	{name = "end", wait = 1, run = function() TZ_Check("probe ran", true, "see the info lines") end},
+})
+TZ_Run(steps)

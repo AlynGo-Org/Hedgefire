@@ -1,0 +1,99 @@
+-- Probe: how a squad ability removes one weapon type and leaves an order mark
+-- (docs/squad-weapons.md, "How the stock game holds weapons"). Needs two throwaway abilities in the
+-- mod, written for the runs and removed after them: copies of abilities/sp/villers_bocage_drop_weapons
+-- without requirement, hedgefire_probe_drop_direct with upgrade_action/slot_item_remove (bazooka)
+-- and ability_action/upgrade_add (upgrade/ability_lock_out) as its own start actions, as Blitzkrieg
+-- places them, and hedgefire_probe_drop_wrapped with both inside a requirement_action (removals in
+-- its upgrade_actions, the mark in its ability_actions). Tester race: allies.
+-- Measured:
+--   run 20261201T123613Z, one removal each, fire_and_forget false: the direct ability took one
+--     bazooka at once and the bazooka came back when the ability ended;
+--   run 20261201T123903Z, fire_and_forget true, three removals (direct) and seven (wrapped): the
+--     direct one took all three bazookas at once, for good, and kept the BAR; the wrapped one took
+--     all four, spares of the dead men included, one tick later; both added the mark,
+--     Squad_RemoveUpgrade took it away and the next run added it again; Squad_GetSlotItemAt returns
+--     numbers that are not equal to BP_GetSlotItemBlueprint values.
+--   R1 six riflemen are given four bazookas and two BARs; three of them die (three men, six items:
+--      three spares). The direct ability runs (Cmd_Ability): how many bazookas and BARs are left,
+--      and does the squad hold the mark?
+--   R2 Squad_RemoveUpgrade takes the mark away; given a bazooka again, the ability runs again: is
+--      the mark added again?
+--   R3 the same as R1 with the wrapped ability on a second squad.
+--   R4 Squad_GetSlotItemAt returns values equal to BP_GetSlotItemBlueprint.
+-- Run: python scripts/run-runtime-test.py probe_squad_weapons_remove   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local BAZOOKA = BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka.lua")
+local BAR = BP_GetSlotItemBlueprint("slot_item/allies_m1918_bar.lua")
+local MARK = BP_GetUpgradeBlueprint("upgrade/ability_lock_out.lua")
+local DIRECT = BP_GetAbilityBlueprint("abilities/hedgefire_probe_drop_direct.lua")
+local WRAPPED = BP_GetAbilityBlueprint("abilities/hedgefire_probe_drop_wrapped.lua")
+local direct_sg = SGroup_Create("tz_swr_direct")
+local wrapped_sg = SGroup_Create("tz_swr_wrapped")
+local steps = {}
+
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function state(sg)
+	local squad = squadOf(sg)
+	if squad == nil then return "gone" end
+	return string.format("%d men, %d items: %d bazookas, %d BARs; mark %s", Squad_Count(squad), Squad_GetSlotItemCount(squad),
+		Squad_GetNumSlotItem(squad, BAZOOKA), Squad_GetNumSlotItem(squad, BAR), tostring(Squad_HasUpgrade(squad, MARK)))
+end
+local function arm(sg)
+	local squad = squadOf(sg)
+	for i = 1, 4 do Squad_GiveSlotItem(squad, BAZOOKA) end
+	for i = 1, 2 do Squad_GiveSlotItem(squad, BAR) end
+	for i = 1, 3 do Entity_Kill(Squad_EntityAt(squad, 0)) end
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateSquads(me, direct_sg, RIFLEMEN, TZ_NearStart(30, -8))
+		Util_CreateSquads(me, wrapped_sg, RIFLEMEN, TZ_NearStart(30, 8))
+	end},
+	{name = "R1 arm", wait = 1, run = function()
+		arm(direct_sg)
+		TZ_Log("info", "R1 before: " .. state(direct_sg))
+		local squad = squadOf(direct_sg)
+		local ids = {}
+		for i = 1, Squad_GetSlotItemCount(squad) do
+			local item = Squad_GetSlotItemAt(squad, i)
+			table.insert(ids, (item == BAZOOKA and "bazooka") or (item == BAR and "BAR") or ("other " .. tostring(item)))
+		end
+		TZ_Log("info", "R4 Squad_GetSlotItemAt: " .. table.concat(ids, ", "))
+	end},
+	{name = "R1 drop", wait = 1, run = function()
+		local ok, problem = pcall(Cmd_Ability, direct_sg, DIRECT)
+		TZ_Log("info", "R1 Cmd_Ability(direct) " .. (ok and "sent" or ("raised " .. tostring(problem))) .. "; at once: " .. state(direct_sg))
+	end},
+	{name = "R1 after", wait = 1, run = function() TZ_Log("info", "R1 one second later: " .. state(direct_sg)) end},
+	{name = "R2 unmark", wait = 1, run = function()
+		local ok, problem = pcall(Squad_RemoveUpgrade, squadOf(direct_sg), MARK)
+		TZ_Log("info", "R2 Squad_RemoveUpgrade " .. (ok and "called" or ("raised " .. tostring(problem))) .. "; now: " .. state(direct_sg))
+		Squad_GiveSlotItem(squadOf(direct_sg), BAZOOKA)
+	end},
+	{name = "R2 again", wait = 2, run = function()
+		TZ_Log("info", "R2 given a bazooka: " .. state(direct_sg))
+		pcall(Cmd_Ability, direct_sg, DIRECT)
+	end},
+	{name = "R2 after", wait = 1, run = function() TZ_Log("info", "R2 one second after the second drop: " .. state(direct_sg)) end},
+	{name = "R3 arm", wait = 1, run = function()
+		arm(wrapped_sg)
+		TZ_Log("info", "R3 before: " .. state(wrapped_sg))
+	end},
+	{name = "R3 drop", wait = 1, run = function()
+		local ok, problem = pcall(Cmd_Ability, wrapped_sg, WRAPPED)
+		TZ_Log("info", "R3 Cmd_Ability(wrapped) " .. (ok and "sent" or ("raised " .. tostring(problem))) .. "; at once: " .. state(wrapped_sg))
+	end},
+	{name = "R3 after", wait = 1, run = function() TZ_Log("info", "R3 one second later: " .. state(wrapped_sg)) end},
+	{name = "end", wait = 1, run = function() TZ_Check("probe ran", true, "see the info lines") end},
+})
+TZ_Run(steps)
