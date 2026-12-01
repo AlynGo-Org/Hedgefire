@@ -1123,7 +1123,7 @@ console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source v
   `lacks the squad weapons layer` lines for squads written by the veterancy, garrison repair and
   elite mortar builds (Task 4 adds the layer to them).
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```powershell
 python scripts/check-identity.py --tracked --git
@@ -1577,6 +1577,12 @@ python scripts/run-runtime-test.py --boots 20
 ```
 
   Expected: every check `"ok": true`, the unit tests pass, 20 starts without a crash.
+
+  Run on 2026-12-01: every build and icon check `"ok": true`, the toolchain rebuilt every stock file,
+  the engine module tests and the 14 `test-manage` tests passed, `manage.py check` ok. The 20 starts
+  are still to run: when this step came, a copy of the game not started by the harness was open
+  (`RelicCOH.exe -dev`), and the harness never runs beside the owner's game. The 5 starts of
+  Task 4 (`20261201T130954Z`) had no crash; this feature changes no building file.
 
 - [x] **Step 6: Commit**
 
