@@ -1441,17 +1441,20 @@ git commit -m "feat: Replacement Depot icons in each army's family"
   `README.md`, `docs/hedgefire-design.md` (section 9, release content: the engine module),
   `docs/blitzkrieg-architecture.md` (audit table row)
 
-- [ ] **Step 1: `docs/changes.md`.** Gameplay:
+- [x] **Step 1: `docs/changes.md`.** Gameplay:
   `| Squads inside a structure or vehicle can be reinforced wherever they could be outside, with the game's own Reinforce button; the new soldiers take their places inside | 2026-12-01 | next | [base-reinforcement.md](base-reinforcement.md) |`
   and `| Replacement Depot, a new HQ upgrade for all four armies (150 manpower, 25 fuel, 45 s): squads short of soldiers near the HQ are reinforced automatically at the normal cost and time | 2026-12-01 | next | [base-reinforcement.md](base-reinforcement.md) |`.
   Distribution: `| Hedgefire runs on its own copy of the game's engine module, Hedgefire\HedgefireMod.dll, shipped with the mod; the stock WW2Mod.dll stays untouched | 2026-12-01 | next | [base-reinforcement.md](base-reinforcement.md) |`.
-- [ ] **Step 2: The spec.** Status to "built on <date> by this plan; not released"; a "Verified" section
+- [x] **Step 2: The spec.** Status to "built on <date> by this plan; not released"; a "Verified" section
   with every case, army, check count and run id; rulings made during the run.
-- [ ] **Step 3: README** (a feature paragraph after the veterancy one, pointing to the spec; the layout
+- [x] **Step 3: README** (a feature paragraph after the veterancy one, pointing to the spec; the layout
   table row for `workspace/Hedgefire/HedgefireMod.dll`), `hedgefire-design.md` section 9 (one line:
   the payload carries the engine module, link to the spec), `blitzkrieg-architecture.md` audit table
   (a row: in-hold reinforcement, engine patch, no Blitzkrieg pattern applies, measured).
-- [ ] **Step 4: Commit**
+- Ruling while running: the `docs/changes.md` lines went into the commits that built each change
+  (Tasks 3 and 5), as the project rule and this plan's global constraints require; this task only
+  makes the in-hold line say "while the hold has room".
+- [x] **Step 4: Commit**
 
 ```powershell
 git add docs/base-reinforcement.md docs/changes.md README.md docs/hedgefire-design.md docs/blitzkrieg-architecture.md

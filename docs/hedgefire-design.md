@@ -217,7 +217,9 @@ its five descriptors), minus the exclusions in `config/release.json`. Initial ex
 river crossing map and its files (unfinished: 15 of 47 build steps open). Test-only files never
 reach the mod folder (the harness writes its files only for a run). Features in `1.0.0`: sniper
 population, elite mortar section, range and sight, garrison repair, camera zoom, the Hedgefire
-art set and intro.
+art set and intro. Since 2026-12-01 the payload also carries Hedgefire's engine module,
+`Hedgefire\HedgefireMod.dll`, which the five descriptors name in `DllName`
+([`base-reinforcement.md`](base-reinforcement.md)); the stock `WW2Mod.dll` is never shipped or changed.
 
 ## 10. Launcher
 

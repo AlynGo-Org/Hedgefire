@@ -11,9 +11,10 @@ Two changes to how squads get their losses replaced, for all four armies:
    runs on its own copy of the game's engine module, `HedgefireMod.dll`, built from the stock
    `WW2Mod.dll`, which stays untouched.
 
-Status: **approved by the user on 2026-12-01**; built by
-[`plans/2026-12-01-base-reinforcement.md`](plans/2026-12-01-base-reinforcement.md). Not released
-([`changes.md`](changes.md)).
+Status: **approved by the user on 2026-12-01; built and verified in Skirmish on 2026-12-01** by
+[`plans/2026-12-01-base-reinforcement.md`](plans/2026-12-01-base-reinforcement.md) (results:
+[Verified](#verified-2026-12-01)). Not released ([`changes.md`](changes.md)); LAN and the campaign are
+checked by hand.
 
 ## Decisions (user, 2026-11-30)
 
@@ -52,7 +53,8 @@ after a retreat, at a price that makes it a choice.
 **Replacement Depot (HQ upgrade).**
 
 - Offered at each army's HQ: the US, Wehrmacht and Panzer Elite headquarters building and the
-  British HQ truck. 150 manpower, 25 fuel, 45 s. Bought once per player.
+  British HQ truck, as the fourth button of the command card's top row, in the army's own icon
+  style. 150 manpower, 25 fuel, 45 s. Bought once per player.
 - Afterwards, whenever one of the player's squads is short of soldiers and inside the reinforce
   radius of one of the player's HQs (25 m), it reinforces on its own: one soldier is ordered, paid
   and trained as if the player had pressed Reinforce; when that soldier has arrived and the squad is
@@ -74,8 +76,11 @@ after a retreat, at a price that makes it a choice.
 - The soldier takes a place inside at once. The squad never steps out. Other squads in the same hold
   stay inside at full strength; the engine may hand out the window places among them again, as it
   does when a squad enters or leaves.
-- A full hold refuses the order: in the test, a halftrack holding 12 of 12 soldiers queued nothing
-  and nothing broke.
+- Up to the hold's capacity: a squad whose hold has no room for one soldier more cannot reinforce
+  (the button is disabled and an order is refused, nothing charged). If the hold fills up while a
+  soldier is in training, that soldier is cancelled and refunded when it is ready.
+- A squad ordered out while a soldier is in training leaves; the soldier joins it outside as soon
+  as it is out.
 
 ## Approaches considered
 
@@ -84,7 +89,7 @@ after a retreat, at a price that makes it a choice.
 | Data only | No data action adds a member to a squad. `resurrect_squad_casualty` only revives recent casualties near the squad; `add_crew_action` adds a vehicle crew model; `garrison_squad_action` makes a new squad inside a halftrack | Impossible |
 | SCAR on the stock engine | Every command tried on a held squad does nothing (table below) | Impossible |
 | Step out and back (SCAR) | The squad unloads, takes the soldiers the moment it is out, and loads again: about 1.5 s of exit animation and under 0.5 s outside, at each arrival | Works, measured; rejected by the user for the engine patch |
-| **Engine patch (chosen)** | Hedgefire's own copy of `WW2Mod.dll` without the three hold tests of the reinforcement code, plus a short routine that seats the new soldier inside | Works, measured |
+| **Engine patch (chosen)** | Hedgefire's own copy of `WW2Mod.dll` whose three hold tests of the reinforcement code ask whether the hold has room instead of refusing, plus a routine that seats the new soldier inside | Works, measured |
 | Swap the squad for a full copy | A new full squad replaces the old one inside | Rejected: breaks control groups, campaign mission tracking, kill counts and ability cooldowns |
 
 ## The engine patch
@@ -112,28 +117,39 @@ Addresses are virtual addresses at the module's preferred base 0x10000000.
 
 ### What the patch changes
 
-| # | Where | Stock bytes | Patched | Effect |
-| --- | --- | --- | --- | --- |
-| 1 | 0x101D06A8 (`jne` after the hold test in the check) | `0F 85 D7 00 00 00` | six `NOP` | the check no longer refuses a held squad |
-| 2 | 0x101D082B (`jne` after the hold test in can-produce) | `0F 85 FB 00 00 00` | six `NOP` | an order for a held squad enters the queue |
-| 3 | 0x101D09E9 (`je` after the hold test in the spawn) | `74 07` | `EB 07` | a finished soldier joins a held squad |
-| 4 | 0x101D0F6D, in slot +0x54 right after the spawn call at 0x101D0F5E | `8B 47 4C 51 8D 5C 24 10` | `JMP` to the seating routine, three `NOP` | the squad is seated again with its new soldier |
+Each of the three hold tests, and the instructions right after the spawn call, branch to a routine
+in a new code section, `.hfcave` (source: `scripts/templates/seat-held-squad.asm`, every routine
+commented there; sites and offsets: `config/engine-patch.json`). Nothing else in the engine changes.
 
-The seating routine (in a new code section, `.hfcave`) runs after every reinforcement spawn. If the
-squad is held, it takes the steps of the engine's own instant unload (0x102FA6C0), without the move
-order that function gives at its end, and then the engine's instant load:
+| Site | Stock | Now | Routine |
+| --- | --- | --- | --- |
+| 0x101D06A8, the check (the Reinforce button, `Squad_CanInstantReinforceNow`) | `jne` refuse when held | `jne` to `check` | a held squad is refused only when its hold has no room for one soldier more |
+| 0x101D082B, can-produce (the order enters the queue) | `jne` refuse when held | `jne` to `produce` | the same |
+| 0x101D09E9, the spawn | `je` over "fail when held" (9 bytes) | `jmp` to `spawn` | a held squad's soldier spawns while the hold has room and the squad is not being ordered out; otherwise the spawn fails as the stock test made it fail |
+| 0x101D0F6D, right after the spawn call at 0x101D0F5E | 8 bytes, three instructions | `jmp` to `seat` | seat the squad again with its new soldier |
 
-1. the holder entity of the squad (0x1037CBD0) and its `HoldExt` (0x10014590);
-2. begin the exit (0x102F9F90: moves the squad from the hold's list of squads to its exiting list);
-3. release every member from the hold (0x102F9EF0, for each entity of the squad);
-4. remove the squad from the hold's books (0x102FA2B0);
-5. load the squad again at once (0x102FA7D0, the instant load of the game's instant-garrison
-   command), which seats every member, the new one too.
+- **Room** (`room`): the hold's `num_slots` against the slots its squads use, counted as the
+  engine's own load test (0x10256720) counts them: the other squads (0x102560B0) plus this one
+  (0x10255C60) plus one. A squad that is not held, or is being ordered out, has room.
+- **Seating** (`seat`): if the squad is held and not being ordered out, it takes the steps of the
+  engine's own instant unload (0x102FA6C0) without the move order that function gives at its end,
+  then the engine's instant load:
+  1. the holder entity of the squad (0x1037CBD0) and its `HoldExt` (0x10014590);
+  2. begin the exit (0x102F9F90: moves the squad from the hold's list of squads to its exiting list);
+  3. release every member from the hold (0x102F9EF0, for each entity of the squad);
+  4. remove the squad from the hold's books (0x102FA2B0);
+  5. load the squad again at once (0x102FA7D0, the instant load of the game's instant-garrison
+     command), which seats every member, the new one too.
+  It then restores every register and runs the three instructions it replaced.
+- **Ordered out**: a squad given an unload order walks to the exit for about a second before the
+  engine begins its exit; meanwhile its active state (the `SquadController`'s +0x20c, as
+  `Squad_GetActiveCommand` reads it) is `SQUADSTATEID_Unload` (9). Seating it then would cancel the
+  unload, and a soldier let out to join it then stalls the unload, the others waiting at the exit;
+  so its soldier's spawn fails, and the engine spawns it again once the squad is out.
+- **A failed spawn**: the engine tries again; a soldier that cannot be placed for several seconds
+  is cancelled and refunded (measured: the stock engine did this for every held squad).
 
-It then restores every register and runs the three instructions it replaced. Nothing else in the
-engine changes.
-
-Rules the build must keep, all learned while building the experiment:
+Rules the build must keep, learned while building the experiment and the module:
 
 - `WW2Mod.dll` has a dynamic base (ASLR, DLL characteristics 0x140): no patched byte may carry a
   relocation (the first hook site, 0x101D0F67, did: 0x101D0F69), and the routine holds no absolute
@@ -147,6 +163,10 @@ Rules the build must keep, all learned while building the experiment:
 - With Frida hooks on the hook site and on 0x101D0F75 the game crashed once (run `20261130T195738Z`,
   an access violation right after the routine); without them it never did. Do not trace those two
   addresses.
+- Each routine is assembled at its own offset in the section; a routine that reads an import slot
+  finds its own address with a call to the next instruction and `pop ebp`, and the build checks that
+  the anchor it was given points there. Keystone reads `;` as a statement separator, so the build
+  removes the template's comments before assembling.
 
 ### Loading and shipping
 
@@ -176,7 +196,8 @@ Rules the build must keep, all learned while building the experiment:
   - British: the HQ trucks `ebps/races/allies_commonwealth/vehicles/hq` and `hq_reinforcement`
     (radius 25; the stock truck upgrades `commonwealth_building_enable_mobile` and
     `commonwealth_building_enable_spawning` change the reinforce radius when the truck packs up and
-    sets up; while it has none the engine refuses and nothing is ordered; to be measured).
+    sets up; a packed truck refills nothing, measured).
+  - The button is at command-card position 4 (see "Calls made here").
 - One SCAR rule, `Data\scar\hedgefire_base_reinforcement.scar`, built from a template in
   `scripts/templates/` and imported by the mod's `scarutil.scar` beside the garrison repair rule
   (`garrison-repair.md`), with the same safety: the body runs under `pcall`, an error is printed to
@@ -200,7 +221,7 @@ Rules the build must keep, all learned while building the experiment:
 - Strings (English, in a new range of `scripts/lib/localization.js`): the upgrade's name and help
   text, and the requirement line if the build needs one.
 
-## Measured (2026-11-30)
+## Measured
 
 US Riflemen on `2p_argentan_crossroads`, runtime harness (`runtime-testing.md`). The experimental
 DLL ran only for the run, through a temporary `DllName`, with the stock `WW2Mod.dll` untouched.
@@ -221,10 +242,20 @@ DLL ran only for the run, through a temporary `DllName`, with the stock `WW2Mod.
 | All four patches: a squad reinforced inside from 3 to 6 fights from the house as a squad that entered normally: both stood at the same places (four windows at 2.3 to 3.1 m from the centre, two places inside at 0 m), both were attacking, and Grenadiers 15 m away lost 35 of 320 hit points in 20 s to the reinforced squad and 10 to the control | `probe_reinforce_held_combat`, `20261130T214023Z` |
 | The game's UI: selecting the house or halftrack shows the hold panel (Capacity 3/6, 3/12); a click on the occupant's badge opens the squad's panel with the game's Reinforce button (`game/taskbar.lua`, `taskbar_hold_selection_panel`: "for allowing squad upgrades in a hold"); one press reinforced the house squad from 3 to 4, two presses the halftrack's squad from 3 to 5, charged 26 each, seated inside; the DLL was loaded from the mod folder | `probe_reinforce_held_ui` with posted clicks, `20261130T211702Z` |
 
-Not measured yet (the build's cases cover them): the Wehrmacht bunker with the Defensive doctrine,
-the 251 and 250 halftracks, the British carriers within an HQ radius, team weapon crews, a save and
-load with an order queued, a held squad whose hold dies while an order is queued, start-up crashes
-with the new DLL (`--boots`), and LAN.
+The rows above were measured with the experimental DLL on 2026-11-30, the rows below with the built
+module on 2026-12-01.
+
+| Fact | Probe, run |
+| --- | --- |
+| The edges probe's "a halftrack holding 12 of 12 refuses the order" was the population cap: with room in the population, the first build let a squad in a full halftrack reinforce, and the squad ended outside with its new soldier, which led to the room test | `probe_reinforce_held_timing`, `20261201T071345Z` |
+| A squad ordered out walks to the exit for about 1 s with active state 9 (`SQUADSTATEID_Unload`) before it leaves the hold; with the first build a soldier ready in that second seated the squad again and the unload was lost | `probe_reinforce_held_timing`, `20261201T071345Z`, `20261201T073759Z` |
+| With the built module: a full halftrack refuses the order and charges nothing, `Squad_CanInstantReinforceNow` is false and turns true once there is room; a hold that fills before the soldier is ready cancels and refunds that soldier; a squad ordered out 3 s or 5 s into the training leaves, and the soldier joins it outside | `probe_reinforce_held_timing`, `20261201T074442Z` |
+| A machine gun team takes 3.5 to 4 s to leave a house, reinforced or not; seated in the house's inside places while another squad holds the windows, it ignores `Cmd_UngarrisonSquad`, reinforced or not (stock behaviour) | `probe_reinforce_held_team_weapon`, `20261201T075919Z`, `20261201T080651Z` |
+| Manpower income on `2p_argentan_crossroads` with the start sector alone is about 4 a second: a squad left at 0 manpower is refilled within seconds unless the manpower is held at 0 | `base_reinforcement_hq`, `20261201T063654Z` |
+| A building's command card shows fixed controls no attribute file names: stop 2, attack ground 3, unload here 5, the veteran squad or build menu 6, rally point 12 (stock `Data/game/taskbar.lua`, `entity_commands`); a button given position 12 does not show | `ui_base_reinforcement`, `20261201T082415Z` |
+
+Not measured: a save and load with an order queued, LAN (two PCs, by the owner) and a campaign
+mission (by hand).
 
 ## Verification
 
@@ -247,6 +278,28 @@ Each run is reported with the case, the army, the number of checks and the run i
 - **Start-up:** `run-runtime-test.py --boots 20` with the new DLL, no crash.
 - **Not automated:** LAN (two PCs, by the owner) and a campaign mission, by hand.
 
+## Verified (2026-12-01)
+
+Skirmish on `2p_argentan_crossroads`, the built module and data deployed (`manage.py check`
+passing), each case passing every check:
+
+| Case | Army | Checks | Run |
+| --- | --- | --- | --- |
+| `base_reinforcement_hq`: no refill without the upgrade; bought at the HQ (150 manpower, 25 fuel, about 45 s); refilled one soldier per order, each charged; nothing outside the radius; nothing queued without manpower, refilled once there is; refilled aboard a transport, held throughout; British: a packed truck refills nothing | US | 26 | `20261201T064046Z` |
+| | Wehrmacht | 26 | `20261201T064402Z` |
+| | Panzer Elite | 26 | `20261201T064732Z` |
+| | British | 27 | `20261201T065116Z` |
+| `base_reinforcement_hold`: each kind of hold the army has, queued and charged, full in time, held throughout, another squad untouched, unloading normally; US edges (full halftrack refused, house destroyed with an order queued); US and Wehrmacht: the reinforced squad fights from the house as one that entered normally | US | 35 | `20261201T081043Z` |
+| | Wehrmacht | 39 | `20261201T081511Z` |
+| | Panzer Elite | 16 | `20261201T081924Z` |
+| | British | 23 | `20261201T082114Z` |
+| `probe_reinforce_held_timing`: ordered out during training, full hold, hold filled before the soldier is ready | US | 14 | `20261201T074442Z` |
+| `probe_reinforce_held`, `_edges`, `_combat` with the built module | US | 9, 6, 7 | `20261201T074720Z`, `20261201T074950Z`, `20261201T075204Z` |
+| `ui_base_reinforcement`: the button at position 4 with its icon, looked at | all four | 3 each | `20261201T082749Z` to `20261201T083129Z` |
+| `probe_reinforce_held_ui` with posted clicks: house 3 to 4 with one press, halftrack 3 to 5 with two, charged, held | US | 1 | `20261201T083259Z` |
+
+Start-up checks and the final runs of every case after the last change are in the plan's final task.
+
 ## Calls made here (the owner may change them)
 
 - The upgrade's name, *Replacement Depot*, after the wartime replacement depots.
@@ -255,11 +308,22 @@ Each run is reported with the case, the army, the number of checks and the run i
 - The automatic order is one soldier at a time, so that nothing is paid in advance for a soldier who
   might not arrive.
 - The rule runs every second: a squad waits at most a second longer than with the button.
-- The upgrade's button is at command-card position 12 on every HQ. A structure's panel shares its
-  grid with the in-hold abilities of the squads inside (8, 9 and 11; position 8 is the Wehrmacht
-  medical kit), 2 to 5 are building controls, 7 is the garrison repair toggle, and the HQs use 1, 2,
-  3, 6, 9, 10 and 11 between them; 12 is free on all 33 and is a stock position (23 stock abilities
-  use it).
+- The upgrade's button is at command-card position 4 on every HQ. A building's card holds fixed
+  controls (stop 2, attack ground 3, unload here 5, the veteran squad or build menu 6, rally point
+  12), shares its grid with the in-hold abilities of the squads inside (8, 9 and 11; position 8 is
+  the Wehrmacht medical kit) and the garrison repair toggle (7), and the HQs' own squads, abilities
+  and upgrades use 1, 2, 3, 6, 9, 10 and 11 between them. Position 12, chosen first from the data
+  alone, is the rally point, and the button did not show.
+- A held squad reinforces only while its hold has room for one soldier more, as the user asked
+  ("up to their capacity"); a soldier whose hold filled while it trained is cancelled and refunded,
+  as the stock engine did for every held squad.
+- A squad ordered out while a soldier trains leaves; its soldier joins it outside (the spawn waits
+  until the squad is out) rather than seating it again, which would cancel the order.
+- The engine module guards its source: the stock `WW2Mod.dll` joined the original files that
+  `manage.py check` verifies (`reports/original-baseline.json`).
+- The icons: Codex drew each army's subject (two replacements walking in, with a white plus) from
+  four stock icons of the family; the stock upgrade badge is laid over them pixel for pixel by the
+  export. The plus is a little larger than the stock pictograms.
 - The seating routine runs for every held squad's reinforcement, whatever ordered it (the button,
   the HQ rule, campaign scripts); a stock script that reinforced a held squad and expected nothing
   now gets the soldiers inside.
@@ -270,106 +334,11 @@ Each run is reported with the case, the army, the number of checks and the run i
 ## Reference: the experiment that passed (2026-11-30)
 
 The DLL measured in runs `20261130T200121Z`, `20261130T200624Z`, `20261130T211702Z` and
-`20261130T214023Z` was built from the stock `WW2Mod.dll` (SHA-256 above) as follows. The build
-script reproduces it; its output's SHA-256 was
-`2c82e866843b61b80f19881387412e4d7ed1509926626ece085ef765ee76fc60` (written as
-`HedgefireSpike.dll`; the name inside the file does not matter to the loader).
-
-1. Patches 1 to 3 (table above), each after checking the stock bytes.
-2. The certificate table (security directory, file offset 0x656E00, 0x1588 bytes, the end of the
-   file) is removed and its directory entry zeroed.
-3. A section header is added after the five stock ones (the header area has room): name `.hfcave`,
-   virtual size 0x1000 at the old `SizeOfImage` (RVA 0x665000, so VA 0x10665000), raw size 0x200
-   at the old end of the file, characteristics 0x60000020 (code, execute, read); `NumberOfSections`
-   becomes 6 and `SizeOfImage` grows by 0x1000. The routine (208 bytes) is its data.
-4. Patch 4: at 0x101D0F6D, `E9` with the displacement to 0x10665000, then three `90`. No relocation
-   entry overlaps those 8 bytes.
-5. The PE checksum is recomputed.
-
-The routine, assembled at 0x10665000 (Intel syntax, as `keystone` takes it). `get_pc` is
-0x10665007; the two import slots are read relative to it, so the code holds no absolute address:
-`ebp - 0x26088b` is 0x1040477C (`EntityGroupTemp::begin() const`) and `ebp - 0x26085b` is
-0x104047AC (`EntityGroupTemp::end() const`). The calls use the engine's own conventions, read from
-its callers: 0x1037CBD0 and 0x10014590 take their argument in `eax`; 0x102F9F90 takes the squad in
-`ebx` and two stack arguments (`ret 8`); 0x102F9EF0 takes the `HoldExt` in `esi` and four
-(`ret 0x10`); 0x102FA2B0 is `thiscall` with one (`ret 4`); 0x102FA7D0 takes the squad in `ecx`, the
-`HoldExt` in `edx` and three (`ret 0xc`), the first pointing at load parameters (1.0f, then zeros).
-
-```asm
-    pushal
-    pushfd
-    call get_pc
-get_pc:
-    pop ebp                          ; ebp = runtime address of get_pc
-    mov eax, edi                     ; edi = the squad (set by the hooked function)
-    call 0x1037CBD0                  ; holder entity, or 0 if the squad is not held
-    test eax, eax
-    je done
-    call 0x10014590                  ; the holder's HoldExt
-    test eax, eax
-    je done
-    mov esi, eax                     ; esi = HoldExt
-    sub esp, 16                      ; scratch: a zero position, then the loop's state
-    xor eax, eax
-    mov dword ptr [esp], eax
-    mov dword ptr [esp + 4], eax
-    mov dword ptr [esp + 8], eax
-    mov dword ptr [esp + 12], eax
-    mov eax, esp
-    push eax                         ; position (any; only picks an exit)
-    push esi                         ; HoldExt
-    mov ebx, edi                     ; squad
-    call 0x102F9F90                  ; begin the exit; returns the exit or 0
-    or ecx, 0xffffffff
-    test eax, eax
-    je have_exit
-    mov ecx, dword ptr [eax + 0x3c]  ; exit index
-have_exit:
-    mov dword ptr [esp + 12], ecx
-    lea ecx, [edi + 0x74]            ; the squad's entity group
-    mov edx, dword ptr [ebp - 0x26088b]
-    call edx                         ; begin()
-    mov dword ptr [esp + 4], eax
-    lea ecx, [edi + 0x74]
-    mov edx, dword ptr [ebp - 0x26085b]
-    call edx                         ; end()
-    mov dword ptr [esp + 8], eax
-release_loop:
-    mov eax, dword ptr [esp + 4]
-    cmp eax, dword ptr [esp + 8]
-    je released
-    push 1
-    push 0
-    push dword ptr [esp + 20]        ; exit index
-    push dword ptr [eax]             ; entity
-    call 0x102F9EF0                  ; release it from the hold
-    add dword ptr [esp + 4], 4
-    jmp release_loop
-released:
-    push edi
-    mov ecx, esi
-    call 0x102FA2B0                  ; remove the squad from the hold's books
-    mov dword ptr [esp], 0x3F800000  ; load parameters: 1.0f, 0, 0, 0
-    xor eax, eax
-    mov dword ptr [esp + 4], eax
-    mov dword ptr [esp + 8], eax
-    mov dword ptr [esp + 12], eax
-    mov eax, esp
-    push 1                           ; trusted
-    push 0
-    push eax
-    mov ecx, edi
-    mov edx, esi
-    call 0x102FA7D0                  ; instant load: seat every member
-    add esp, 16
-done:
-    popfd
-    popal
-    mov eax, dword ptr [edi + 0x4c]  ; the three instructions the hook replaced
-    push ecx
-    lea ebx, [esp + 0x10]
-    jmp 0x101D0F75
-```
+`20261130T214023Z` (SHA-256 `2c82e866843b61b80f19881387412e4d7ed1509926626ece085ef765ee76fc60`,
+written as `HedgefireSpike.dll`) skipped the three hold tests outright and seated the squad with
+what is now the `seat` routine without its unload check. The first build of
+`scripts/build-engine-dll.py` reproduced it byte for byte; the module now built adds the room test
+and the unload check (["What the patch changes"](#what-the-patch-changes)).
 
 The first seating attempt called only 0x102FA2B0 before the load; the load then refused the squad
 because it was still in the hold's list of squads (`CanLoad` at 0x102F96E0, list check at

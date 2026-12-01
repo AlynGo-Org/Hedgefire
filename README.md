@@ -36,8 +36,14 @@ see `docs/map-making.md`. The first map's agreed design is `docs/river-map-desig
 Squads earn five veterancy ranks instead of three, each army in its own stock way (combat,
 Kampfkraft purchases, Panzer Elite paths, British officers only); ranks 4 and 5 are new and strong.
 See `docs/veterancy.md`.
-Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, and the five-star
-veterancy squad layer, which every build that writes a squad file applies); SCAR templates that a
+Squads inside a structure or vehicle reinforce with the game's own button wherever they could
+outside, up to the hold's capacity, and the new soldiers take their places inside: Hedgefire runs on its own copy of the
+engine module, `Hedgefire\HedgefireMod.dll`, which `scripts/build-engine-dll.py` builds from the stock
+`WW2Mod.dll`. A new HQ upgrade, Replacement Depot, reinforces short squads near the HQ on its own.
+See `docs/base-reinforcement.md`.
+Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
+veterancy squad layer, which every build that writes a squad file applies, the Replacement Depot
+HQ layer, which every build that writes an HQ file applies, and the mod's `scarutil.scar` imports); SCAR templates that a
 build fills in are in `scripts/templates/`.
 Campaign, Skirmish, and LAN are intended targets; each needs its own runtime test.
 Gameplay changes are tested in game by an automated harness that opens a skirmish, checks the
@@ -91,6 +97,7 @@ directory. Corsix includes its own license and resources beside its executable.
 | `workspace/Hedgefire/DataAttrib/attrib/` | Modified unit, squad, ability, upgrade, and weapon RGD files |
 | `workspace/Hedgefire/Data/` | Custom art, UI, scripts, and other game data |
 | `workspace/Hedgefire/Locale/English/` | New English UCS strings |
+| `workspace/Hedgefire/HedgefireMod.dll` | Hedgefire's engine module, built from the stock `WW2Mod.dll` by `scripts/build-engine-dll.py` and named in the descriptors' `DllName` (`docs/base-reinforcement.md`) |
 | `reference/vanilla/Data/attrib/` | 5,268 RGD files extracted from the installed original archive |
 | `reference/blitzkrieg/` | Blitzkrieg attribute archives extracted for study (base and patch layers); copies into the mod follow the checklist in `docs/blitzkrieg-architecture.md` |
 | `backups/original-descriptors/` | Copies of the pre-existing module and INI files |
