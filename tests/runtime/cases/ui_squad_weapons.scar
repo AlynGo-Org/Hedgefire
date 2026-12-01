@@ -1,0 +1,64 @@
+-- Case: what the player sees (docs/squad-weapons.md, "Verification", UI). Per tester race, one squad
+-- at a time (the one before is destroyed, so the selection holds only the new one), selected, and
+-- its panel captured: (a) the line squad holding an anti-tank and a machine-gun weapon (two Drop
+-- buttons with their icons); (b) the same holding two anti-tank types (which one the shared cell
+-- shows); (c) the squad's package bought to full strength (its button gone); for the British also
+-- (d) Tommies after the sharpshooter (the companion in its place, Brens and rifle grenades gone).
+-- Run: python scripts/run-runtime-test.py ui_squad_weapons --race <race>
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local LINE = {
+	allies = {"sbps/races/allies/soldiers/rifleman_squad.lua", "upgrade/allies/items/allies_paratrooper_anti_tank_package.lua", "sbps/races/allies/soldiers/airborne_infantry.lua"},
+	axis = {"sbps/races/axis/soldiers/grenadier_squad.lua", "upgrade/axis/items/axis_squad_item_panzerschreck.lua", "sbps/races/axis/soldiers/grenadier_squad.lua"},
+	axis_panzer_elite = {"sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", "upgrade/axis_pe/items/panzer_elite_squad_anti_tank_package.lua", "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua"},
+	allies_commonwealth = {"sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", "upgrade/allies_cw/items/commonwealth_sgt_bren_package.lua", "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua"},
+}
+local TECH = {axis = {"upgrade/axis/research/phase_2.lua", "upgrade/axis/research/phase_3.lua"}, axis_panzer_elite = {"upgrade/axis_pe/struktur_armaments_upgrade.lua"}}
+local SI = function(name) return BP_GetSlotItemBlueprint("slot_item/" .. name .. ".lua") end
+local line = LINE[race]
+local sg = SGroup_Create("tz_swu_squad")
+local steps = {}
+
+local function squadOf() if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function scene(name, blueprint, prepare)
+	TZ_Append(steps, {
+		{name = name .. ": spawn", wait = 1, run = function()
+			SGroup_DestroyAllSquads(sg)
+			Util_CreateSquads(me, sg, BP_GetSquadBlueprint(blueprint), TZ_NearStart(30, 0))
+		end},
+		{name = name .. ": prepare", wait = 1, run = function() prepare(squadOf()) end},
+		{name = name .. ": select", wait = 2, run = function()
+			Camera_FocusOnPosition(Squad_GetPosition(squadOf()), false)
+			Misc_SelectSquad(squadOf(), true)
+		end},
+		{name = name .. ": capture", wait = 2, run = function() TZ_Capture(race .. "-" .. name) end},
+	})
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		for _, upgrade in ipairs(TECH[race] or {}) do Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(upgrade)) end
+		Player_SetResource(me, RT_Munition, 5000)
+		Player_SetResource(me, RT_Manpower, 5000)
+	end},
+})
+scene("two-roles", line[1], function(squad) Squad_GiveSlotItem(squad, SI("allies_m9bazooka")) Squad_GiveSlotItem(squad, SI("axis_mg42")) end)
+scene("two-anti-tank-types", line[1], function(squad) Squad_GiveSlotItem(squad, SI("allies_m9bazooka")) Squad_GiveSlotItem(squad, SI("axis_panzerschreck")) end)
+scene("full", line[3], function(squad)
+	for i = 1, 8 do Cmd_InstantUpgrade(sg, BP_GetUpgradeBlueprint(line[2])) end
+end)
+if race == "allies_commonwealth" then
+	scene("companion", "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", function(squad)
+		Cmd_InstantUpgrade(sg, BP_GetUpgradeBlueprint("upgrade/allies_cw/items/commonwealth_sgt_recon_team.lua"))
+	end)
+end
+TZ_Append(steps, {{name = "end", wait = 2, run = function() TZ_Check("captures taken", true, "see the screens") end}})
+TZ_Run(steps)

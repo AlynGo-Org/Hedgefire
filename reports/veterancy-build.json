@@ -41,35 +41,35 @@
  "files": [
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry.rgd",
-   "sha256": "cd9a983dfcc2d58fc31b9f6c5eab81f8d8b96bd6ae8181f5636e1c4b51b7ae0c"
+   "sha256": "a6bf08c4dff61af2850887fc3a4c6afc300f84c695c9369dfb51dff8d875033f"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_at_crew.rgd",
-   "sha256": "f047d4afb14ea105a04b4504f733965da56af768b4a3efdf4025c99ee79c9494"
+   "sha256": "75634bdd74b68405111fbbfc03c94233c58afd3a6914b98041673209bc5e7854"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp.rgd",
-   "sha256": "4d73c2c74b6bb129c890e268802f28f2e1bfc332b123306f7fcb5a5046c5fd83"
+   "sha256": "afa5fd6c7151e81d1d0f66c7e41e51571d80697651957ea9bec36355f6067dd7"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp_noupgrade.rgd",
-   "sha256": "321bae22ecf586d9a164da56f9d0bea2928247cfa1a9641ad8236a8e37d2db7d"
+   "sha256": "76587c4b54a61eaa4efeb270e20091ebab29694224df7c87d29d4e1ecf04d95a"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_sp_m07.rgd",
-   "sha256": "42e29a768a4ae78a56d5786ae544701608876c58be0230b1dfd7ed0cba14c25d"
+   "sha256": "44a8fd83dc0b2ee76587858845af43082cd4697bbdf6be89e8996a37aef0fba3"
   },
   {
    "file": "sbps/races/allies/soldiers/battle_sim_airborne_infantry_recoilless.rgd",
-   "sha256": "82fca0998b9700ca8a0f27dbeee263647f4cd1c9e893a7c40a9b392fb2a24d60"
+   "sha256": "2bffaa20c315b5150f3a4b31d970b371b2266a9db8d273fefd35fcb4df3dcf3c"
   },
   {
    "file": "sbps/races/allies/soldiers/battle_sim_ranger_team_bazooka.rgd",
-   "sha256": "b05e508459d6059e6c2f95a6f7ddad6a4d5908a56436f1b1e4516bcfa64db786"
+   "sha256": "7d5a0e01c6881d954b36de967f0613911b8c49d61b45066b8c4a373b1c0d491c"
   },
   {
    "file": "sbps/races/allies/soldiers/battle_sim_rifleman_squad_bar.rgd",
-   "sha256": "2463733bb50a6429b52d0ee92e022461a7a38472631d8d3244a7d683a52c7b19"
+   "sha256": "f406154b7729883da06159b56e6920deb2f05c9b808bcf597459cf8db12da20e"
   },
   {
    "file": "sbps/races/allies/soldiers/command_platoon.rgd",
@@ -81,7 +81,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/flamethrower_test.rgd",
-   "sha256": "6800d816f43e8e8aa9cd1f0ca7b64f625419e69d2a646823a15b69ffb97cbc27"
+   "sha256": "1c5e7728f75318eb7e81ec632707d92cfdaddca717133553d68a360dd5813916"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
@@ -185,23 +185,23 @@
   },
   {
    "file": "sbps/races/allies/soldiers/ranger_team.rgd",
-   "sha256": "b5b189412a9466e561831f310632f2293dc7db461ad061d93f69c2c5dfdbc383"
+   "sha256": "09d095c06b6ab0c0516e411c62b1de74d26e33f95c3335da1ee0fdbd0e3655a3"
   },
   {
    "file": "sbps/races/allies/soldiers/ranger_team_sp_bazooka.rgd",
-   "sha256": "db92f6dac8f76e0e440fbc20c25571bf780d9b88a96cbbc0469cd4b5362960cb"
+   "sha256": "28858a22a284b60bab298a1203c995feec6b8e07bb0250e265189e6c67b3f969"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad.rgd",
-   "sha256": "d54eae4a65a31a30de022fa94b8840113ba06124f1c24f952820362ad6e9e394"
+   "sha256": "4e3651b1c79b0b6961e548c77c5898a121a542d081f277590d017d5da10f79fa"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_deadforever_sp.rgd",
-   "sha256": "b73260968a76e342a62bd27d799325569cf2a3da8b08e05085f17fa6cc54297b"
+   "sha256": "b72edebc4e7e44f1cafae4590d20b9217427dee10bd5878d967df7d4397bda6c"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_reinforcement.rgd",
-   "sha256": "d54eae4a65a31a30de022fa94b8840113ba06124f1c24f952820362ad6e9e394"
+   "sha256": "4e3651b1c79b0b6961e548c77c5898a121a542d081f277590d017d5da10f79fa"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_sp_m01.rgd",
@@ -209,11 +209,11 @@
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_sp_medic.rgd",
-   "sha256": "6aecdfcd232cb7585eebce5568d7b467b19d74a36aea1b4526574fa0043940e8"
+   "sha256": "a9d03f9f598ea01e7f2071930a3dbd0e7281c081258816adb15b3b1e6e2a36ca"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_sp_tutorial.rgd",
-   "sha256": "c7afcf36dc47679320d51dc834b67385a37ed8e664b8c81e2ba60980398d3e1f"
+   "sha256": "db2a668588baf14ea4d4bff757e2d8fb39aa1f876d6fec2d11b73a983680a9df"
   },
   {
    "file": "sbps/races/allies/soldiers/sniper_squad.rgd",
@@ -229,7 +229,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
-   "sha256": "30319195554d8d3742c65092774cc883550c621c4330ca91436bd3538a93b632"
+   "sha256": "92796a161df7dec1edf512aad80d99c1cb3e5f65bf5fa222439aebcbbaa5aec2"
   },
   {
    "file": "sbps/races/allies/vehicles/battle_sim_m3_halftrack_squad_quad.rgd",
@@ -349,11 +349,11 @@
   },
   {
    "file": "sbps/races/allies_commonwealth/soldiers/captain.rgd",
-   "sha256": "92146cfc26db6938b10e59b2fecb4f2bc52347ffaf24d2124e0afd28d81eb83c"
+   "sha256": "58ef76a80f9df940fadbed3223973fe90c4a3e36edb45cd41d27c84cfb249145"
   },
   {
    "file": "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
-   "sha256": "01acf98f671d37590cda3956d3f54617a1f6a80ed9a2666bd29fcdca749ae5d6"
+   "sha256": "0b45d3dfa009f36b50f84a91d1dccee576d2675c502563c9b5f9eeed3b7efc5b"
   },
   {
    "file": "sbps/races/axis/soldiers/battle_sim_grenadier_mg42.rgd",
@@ -365,7 +365,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/flame_test_squad.rgd",
-   "sha256": "beb2e35afff318719d0928a47da7093d22dde46efe3ca4c7ed1d784a8578c626"
+   "sha256": "ceaa08c3e91d87b43fa26b32b529a1623065777f708bc002c5f435ff1a98508c"
   },
   {
    "file": "sbps/races/axis/soldiers/grenadier_squad.rgd",
@@ -449,11 +449,11 @@
   },
   {
    "file": "sbps/races/axis/soldiers/knights_cross_holder.rgd",
-   "sha256": "feefa52473f13d49cacccb25b8e0950a7c0453cd4eb62edb92ecf36e68fe0c36"
+   "sha256": "bba218d0d055ce8ad3b050031dec3547e42c26d791635fa3f66d6e576609454e"
   },
   {
    "file": "sbps/races/axis/soldiers/knights_cross_holder_single.rgd",
-   "sha256": "62b66fe0d62175bb02219203740f2f34abb7dca81df833bd562ffe59bc5bde47"
+   "sha256": "113e343211999474a4b4d4e321d4228cc4a21a3ff8db453d001bbede6e3a6e97"
   },
   {
    "file": "sbps/races/axis/soldiers/luftwaffe_trun_v0_squad.rgd",
@@ -485,7 +485,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
-   "sha256": "ea06203a22ef04f7025cbd894480923caa2bc1849d7e86392dbd4cd5ab7bacdd"
+   "sha256": "4cc08f9fd5df24b8f0615c2e93a71f7138641fceb958e9efd16e7b72888d5bd9"
   },
   {
    "file": "sbps/races/axis/soldiers/sp/sp_gen_heavy_machine_gun_section_no_suppression.rgd",
@@ -505,7 +505,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
-   "sha256": "cc19654f2f8d805943b892ceed811c329d8c41671079762c1490a7b883001750"
+   "sha256": "13ca0f17809e0b3e511998b44316ee252814462098eb26bea81bb71f01cd7c4c"
   },
   {
    "file": "sbps/races/axis/soldiers/trun_grenadier_squad.rgd",
@@ -521,47 +521,47 @@
   },
   {
    "file": "sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
-   "sha256": "d139457970593b097a0a43b674479ba6dbc5d1e1225c7d1ab37dcc03c1aa35cf"
+   "sha256": "3ca36c512a3739d4261dd80acd92453be7e82c13ceec81e924932b74144bac2d"
   },
   {
    "file": "sbps/races/axis/soldiers/trun_stormtrooper_squad.rgd",
-   "sha256": "b2560c126addf17edcab2adc8b8170da1a28c8db570ccbadf797ddbd00aeb44a"
+   "sha256": "f87179e53baf554526b32b1665186298074434f60ecbef735d8da2e8df61ccf4"
   },
   {
    "file": "sbps/races/axis/soldiers/villers_bocage_crew_squad.rgd",
-   "sha256": "4b303ca8727f79c4fdd4b8e5cafe5464a74350a49296d4f053c249f78d48be19"
+   "sha256": "55a343872ac02cdcefc9db95372508a904598bacb66f690c38f84a51dfe91e25"
   },
   {
    "file": "sbps/races/axis/soldiers/villers_bocage_voss_squad.rgd",
-   "sha256": "0aec6fcc25449538c29f919091b4eb3ffdcfc715d18bdc341d0745382ef95d4b"
+   "sha256": "cc20c7718de5f16218b72a0a39e54cc52d9b9df30f6d8fd6291525aa141bc787"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
-   "sha256": "82aa092be54776dd46b3c7f29309824602501173206fdd1a41a833603a227d38"
+   "sha256": "95f478b48da44b8a3949dc8e3f2c8a8e6eccf60da43b6f5d334a48dad410d134"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_2_panzerfausts_sp.rgd",
-   "sha256": "a80ce3d6a4a638cfc03e39ac0587e815f7d7ec77a7ed9a9a846222800b6c88cd"
+   "sha256": "1136a2d89c6502186a2108dda16b6573567a3ea7642d7e69b27e25315592b203"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_deadforever_sp.rgd",
-   "sha256": "036063a0285565ee3a5a48462d60398dcb5084ffe8b94ad119251c9fac406121"
+   "sha256": "fcda3c9c07e57b04cf4f5d4809a89e03be42053dab8f68d777b5c07b268c18c5"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_no_reinforce_cost.rgd",
-   "sha256": "f13d562d5ed06442b5033317382ae7a1578aa015de9852536f76f65073490ec4"
+   "sha256": "7206dc0d5941090f62de2b76a73ff3f616e337d12725af67c60d1ab372e1c041"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_no_retreat.rgd",
-   "sha256": "82aa092be54776dd46b3c7f29309824602501173206fdd1a41a833603a227d38"
+   "sha256": "95f478b48da44b8a3949dc8e3f2c8a8e6eccf60da43b6f5d334a48dad410d134"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_sp_noleapfrog.rgd",
-   "sha256": "82aa092be54776dd46b3c7f29309824602501173206fdd1a41a833603a227d38"
+   "sha256": "95f478b48da44b8a3949dc8e3f2c8a8e6eccf60da43b6f5d334a48dad410d134"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_trun_v0_squad.rgd",
-   "sha256": "d171aa6d92550d653a4745be4af0e2134e6942fbf0e189534bf92bc7e45ae0ac"
+   "sha256": "85c5bf1fc13325be06aebd55714fefd917b40a65b98098bc6e1fef2de7dd272b"
   },
   {
    "file": "sbps/races/axis/soldiers/_test_grenadier_squad.rgd",
@@ -865,7 +865,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
-   "sha256": "a8d2b2003783472c02259ec7f36744550023aceb5a89a9d441408cbdd9b397c7"
+   "sha256": "118ae7d3305578e5f0a86edc8176b0e5c369a925d3c92823893028fe38989ed8"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
@@ -877,7 +877,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd",
-   "sha256": "88ef420e24edb9976cd7d162924f999f45e02ded059ac32864bb909a269de31c"
+   "sha256": "4f12af19c455de5e0e193ea22f3fe577244e875261233efdd8c7e80614632047"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/221_armoured_car_squad.rgd",

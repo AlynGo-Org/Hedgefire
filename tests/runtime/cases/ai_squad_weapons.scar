@@ -1,0 +1,38 @@
+-- Case: the skirmish AI with lifted weapon limits (docs/squad-weapons.md, decision "unchanged, one
+-- game watched"). The tester's side is handed to the AI (AI_Enable, logged whether it takes it) and
+-- both AIs play for twelve game minutes; every minute each player's squads that hold items are
+-- logged (blueprint, men, items). Nothing is checked but that the game ran; the log is the record.
+-- Run: python scripts/run-runtime-test.py ai_squad_weapons --timeout 1200
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local steps = {}
+local function nameOf(squad)
+	local ok, name = pcall(function() return BP_GetName(Squad_GetBlueprint(squad)) end)
+	if ok and name ~= nil then return tostring(name) end
+	return "squad " .. tostring(Squad_GetGameID(squad))
+end
+local function record(minute)
+	for p = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(p)
+		local lines = {}
+		SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+			local items = Squad_GetSlotItemCount(squad)
+			if items > 0 then table.insert(lines, nameOf(squad) .. " " .. Squad_Count(squad) .. "/" .. items) end
+		end)
+		TZ_Log("info", "minute " .. minute .. ", player " .. p .. " (" .. Player_GetRaceName(player) .. "): " .. table.concat(lines, "; "))
+	end
+end
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		local ok, problem = pcall(AI_Enable, me, true)
+		TZ_Log("info", "AI_Enable(tester) " .. (ok and "called" or ("raised " .. tostring(problem))))
+	end},
+})
+for minute = 1, 12 do
+	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function() record(minute) end})
+end
+TZ_Append(steps, {{name = "end", wait = 1, run = function() TZ_Check("the AI game ran", true, "see the info lines") end}})
+TZ_Run(steps)

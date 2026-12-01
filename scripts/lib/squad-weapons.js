@@ -52,26 +52,41 @@ function fullStrength(relative, data) {
   return men + (planned?.rank5.modifiers.some(modifier => /max_squad_size/.test(modifier.name)) ? 1 : 0);
 }
 
-// The command-card cells the squad's own shown buttons take: the fixed squad controls, plant
-// demolitions where the squad can, and the positions of its abilities that are not always on.
+// The command-card cells the squad's buttons take, from the fixed squad controls, plant demolitions
+// where the squad can, and the abilities that are not always on, its own and its soldiers' (the card
+// shows an entity's abilities too: the riflemen's grenade at 9). `hard`: a cell some button always
+// shows in (a fixed control, or an ability without a display requirement, which shows greyed while
+// it cannot be used); `soft`: a cell only an ability with a display requirement uses, so it is
+// empty until that ability's condition holds (Panzer Grenadiers: 8, 10 and 11, empty in game).
+const DISPLAY = /display/;
 function takenCells(data) {
-  const taken = new Set(config.cells.fixed);
-  if (optional(data, 'squad_plant_demolition_ext')) taken.add(config.cells.demolitions);
-  for (const entry of optional(optional(data, 'squad_ability_ext'), 'abilities')?.entries ?? []) {
+  const hard = new Set(config.cells.fixed);
+  const soft = new Set();
+  if (optional(data, 'squad_plant_demolition_ext')) hard.add(config.cells.demolitions);
+  const soldiers = tables(optional(optional(data, 'squad_loadout_ext'), 'unit_list'))
+    .map(entry => optional(optional(entry.value, 'type'), 'type')).filter(ebp => typeof ebp === 'string' && ebp.endsWith('.lua'));
+  const entityAbilities = [...new Set(soldiers)].flatMap(ebp => optional(optional(fileData(toRelative(ebp)), 'ability_ext'), 'abilities')?.entries ?? []);
+  for (const entry of [...(optional(optional(data, 'squad_ability_ext'), 'abilities')?.entries ?? []), ...entityAbilities]) {
     if (typeof entry.value !== 'string' || !entry.value.endsWith('.lua') || DROP.test(entry.value)) continue;
     const bag = optional(fileData(toRelative(entry.value)), 'ability_bag');
     const position = optional(bag, 'ui_group_position');
-    if (position > 0 && optional(bag, 'activation') !== 'always_on') taken.add(position);
+    if (!(position > 0) || optional(bag, 'activation') === 'always_on') continue;
+    const gated = tables(optional(bag, 'requirements')).some(e => !/required_none/.test(e.value.reference ?? '') && DISPLAY.test(String(optional(e.value, 'reason'))));
+    (gated ? soft : hard).add(position);
   }
-  return taken;
+  for (const cell of hard) soft.delete(cell);
+  return {hard, soft};
 }
 
-// The squad's anti-tank and machine-gun cells; null for a role that finds no free cell (a squad
-// whose own buttons fill the card gets no Drop button of that role).
+// The squad's anti-tank and machine-gun cells: the first cell of each preference list that no button
+// uses, else the first that only a conditional ability uses; null for a role with neither (a squad
+// whose buttons always fill the card gets no Drop button of that role).
 function cellsFor(relative, data) {
-  const taken = takenCells(data);
-  const antiTank = config.cells.anti_tank.find(cell => !taken.has(cell)) ?? null;
-  const machineGun = config.cells.machine_gun.find(cell => !taken.has(cell) && cell !== antiTank) ?? null;
+  const {hard, soft} = takenCells(data);
+  const pick = (list, other) => list.find(cell => !hard.has(cell) && !soft.has(cell) && cell !== other)
+    ?? list.find(cell => !hard.has(cell) && cell !== other) ?? null;
+  const antiTank = pick(config.cells.anti_tank, null);
+  const machineGun = pick(config.cells.machine_gun, antiTank);
   return {anti_tank: antiTank, machine_gun: machineGun};
 }
 

@@ -13,10 +13,10 @@ TZ_WATCHDOG_SECONDS = 900
 local me = Game_GetLocalPlayer()
 local race = Player_GetRaceName(me)
 local LINE = {
-	allies = {squad = "sbps/races/allies/soldiers/rifleman_squad.lua", anti_tank = 9, machine_gun = 12, die = 3},
+	allies = {squad = "sbps/races/allies/soldiers/rifleman_squad.lua", anti_tank = 7, machine_gun = 12, die = 3},
 	axis = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", anti_tank = 7, machine_gun = 12, die = 2},
 	axis_panzer_elite = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", anti_tank = 9, machine_gun = 7, die = 2},
-	allies_commonwealth = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", anti_tank = 9, machine_gun = 12, die = 2},
+	allies_commonwealth = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", anti_tank = 7, machine_gun = 12, die = 2},
 }
 -- id, role, first slot item, its ground entity (docs/squad-weapons.md, "Weapon types").
 local TYPES = {

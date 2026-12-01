@@ -161,12 +161,22 @@ const reportPath = path.join(lib.kit, 'reports/squad-weapons-verification.json')
 const previousReport = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : null;
 const previousFiles = new Map((previousReport?.files ?? []).map(item => [item.file, item.sha256]));
 const garrisonSquads = new Set(JSON.parse(fs.readFileSync(path.join(lib.kit, 'reports/garrison-repair-verification.json'), 'utf8')).squads.map(s => s.file));
+// Who writes a squad is fixed by responsibility: garrison repair writes its engineers and Panzer
+// Grenadiers, build-veterancy.js every squad its layer plans for, the Elite Mortar build its own
+// squad (not a stock file); this build writes the rest.
 function ownership(relative) {
   if (garrisonSquads.has(relative) || !fs.existsSync(path.join(lib.vanilla, relative))) return 'external';
-  const filename = path.join(lib.source, relative);
-  if (!fs.existsSync(filename)) return 'own';
-  const current = fs.readFileSync(filename);
-  return current.equals(lib.readVanilla(relative)) || previousFiles.get(relative) === lib.sha(current) ? 'own' : 'external';
+  return veterancy.plan(relative, vanillaData(relative)) ? 'external' : 'own';
+}
+// The data without this layer and with its counts zeroed: an earlier build of the layer leaves the
+// same picture, so such a file may be replaced; an edit elsewhere in the file may not.
+function withoutLayer(data) {
+  const copy = layer.strip(data);
+  const slots = get(copy, 'squad_item_slot_ext');
+  if (slots) lib.setField(slots, 'num_slots', 0);
+  const ext = get(copy, 'squad_upgrade_ext');
+  if (ext && typeof get(ext, 'number_of_slots') === 'number') lib.setField(ext, 'number_of_slots', 0);
+  return JSON.stringify(lib.canonical(copy));
 }
 const squadFiles = [];
 const squadEntries = squads.map(({relative}) => {
@@ -175,7 +185,11 @@ const squadEntries = squads.map(({relative}) => {
     const data = structuredClone(lib.parse(original).gameData);
     veterancy.apply(relative, data);
     const entry = layer.apply(relative, data);
-    squadFiles.push({relative, candidate: lib.rebuild(original, data)});
+    const candidate = lib.rebuild(original, data);
+    const filename = path.join(lib.source, relative);
+    const current = fs.existsSync(filename) ? fs.readFileSync(filename) : null;
+    const earlier = current && withoutLayer(lib.parse(current).gameData) === withoutLayer(data) ? [current] : [];
+    squadFiles.push({relative, candidate, earlier});
     return {...entry, written_by: 'build-squad-weapons.js'};
   }
   const filename = path.join(lib.source, relative);
@@ -281,7 +295,7 @@ if (write) {
   for (const file of files) {
     const filename = path.join(lib.source, file.relative);
     const earlier = fs.existsSync(filename) && lib.sha(fs.readFileSync(filename)) === previousFiles.get(file.relative) ? [fs.readFileSync(filename)] : [];
-    lib.writeSource(file.relative, file.candidate, earlier);
+    lib.writeSource(file.relative, file.candidate, [...earlier, ...(file.earlier ?? [])]);
   }
   // A file an earlier build of this feature wrote and this plan no longer has (a type or a size
   // taken out of the configuration) goes, but only while it is exactly what that build wrote;
