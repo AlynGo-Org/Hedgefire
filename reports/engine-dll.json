@@ -1,0 +1,26 @@
+{
+  "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
+  "output": "Hedgefire/HedgefireMod.dll",
+  "output_sha256": "2c82e866843b61b80f19881387412e4d7ed1509926626ece085ef765ee76fc60",
+  "output_bytes": 6647808,
+  "section_va": "0x10665000",
+  "routine_bytes": 208,
+  "patches": [
+    {
+      "va": "0x101D06A8",
+      "purpose": "SquadReinforceProductionItem check (vtable slot +0x50): do not refuse a held squad"
+    },
+    {
+      "va": "0x101D082B",
+      "purpose": "SquadReinforceProductionItem can-produce (slot +0x40): let the order for a held squad into the queue"
+    },
+    {
+      "va": "0x101D09E9",
+      "purpose": "reinforcement spawn (0x101D09A0): let the finished soldier join a held squad"
+    }
+  ],
+  "hook": {
+    "va": "0x101D0F6D",
+    "purpose": "after the spawn call at 0x101D0F5E in slot +0x54: run the seating routine; these three instructions carry no relocation (0x101D0F67 does)"
+  }
+}

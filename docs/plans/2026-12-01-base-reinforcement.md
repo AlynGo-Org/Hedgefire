@@ -94,7 +94,7 @@ going.
   and `tests/runtime/cases/probe_scar_functions.scar`
 - Modify: `docs/blitzkrieg-architecture.md` (the "Measured in game" table)
 
-- [ ] **Step 1: Add the measured facts to the architecture table**, as rows pointing to the spec:
+- [x] **Step 1: Add the measured facts to the architecture table**, as rows pointing to the spec:
 
 ```markdown
 | The engine refuses every reinforcement of a squad that is held, by three tests in `WW2Mod.dll`; no data action or SCAR command adds a member to a held squad, and an order queued outside is cancelled or paused while the squad is held. Without the tests the new soldier stands outside the hold; seating him takes the engine's own exit and instant load | the probes in [`base-reinforcement.md`](base-reinforcement.md#measured-2026-11-30) |
@@ -102,8 +102,8 @@ going.
 | `DllName` in a module descriptor may name a DLL inside the mod folder (`Hedgefire\HedgefireSpike`); `ModManager.dll` loads it by name | `probe_reinforce_held_ui` (run `20261130T211120Z`) |
 ```
 
-- [ ] **Step 2: Identity check.** Run: `python scripts/check-identity.py --tracked --git`. Expected: exit 0.
-- [ ] **Step 3: Commit**
+- [x] **Step 2: Identity check.** Run: `python scripts/check-identity.py --tracked --git`. Expected: exit 0.
+- [x] **Step 3: Commit**
 
 ```powershell
 git add docs/base-reinforcement.md docs/blitzkrieg-architecture.md tests/runtime/cases/probe_reinforce.scar tests/runtime/cases/probe_reinforce_inside.scar tests/runtime/cases/probe_reinforce_exit.scar tests/runtime/cases/probe_reinforce_held.scar tests/runtime/cases/probe_reinforce_held_edges.scar tests/runtime/cases/probe_reinforce_held_combat.scar tests/runtime/cases/probe_reinforce_held_ui.scar tests/runtime/cases/probe_scar_functions.scar
@@ -118,14 +118,14 @@ git commit -m "docs: base reinforcement design and the engine probes behind it"
 - Generated (tracked): `workspace/Hedgefire/HedgefireMod.dll`, `reports/engine-dll.json`
 - Modify: `README.md` (Installed tools)
 
-- [ ] **Step 1: Create the tool environment** (git-ignored, as `tools/diag-venv`):
+- [x] **Step 1: Create the tool environment** (git-ignored, as `tools/diag-venv`):
 
 ```powershell
 python -m venv tools\engine-venv
 tools\engine-venv\Scripts\python -m pip install pefile==2024.8.26 keystone-engine==0.9.2
 ```
 
-- [ ] **Step 2: Write `config/engine-patch.json`**
+- [x] **Step 2: Write `config/engine-patch.json`**
 
 ```json
 {
@@ -144,7 +144,7 @@ tools\engine-venv\Scripts\python -m pip install pefile==2024.8.26 keystone-engin
 }
 ```
 
-- [ ] **Step 3: Write `scripts/templates/seat-held-squad.asm`** — the routine of the spec's reference
+- [x] **Step 3: Write `scripts/templates/seat-held-squad.asm`** — the routine of the spec's reference
   section, with three placeholders the build fills (`{group_begin}` and `{group_end}` are
   `ebp`-relative operands such as `ebp - 0x26088b`, `{back}` the return address):
 
@@ -227,9 +227,10 @@ done:
     jmp {back}
 ```
 
-(Keystone ignores `;` comments; the routine body is exactly the reference's.)
+(Keystone reads `;` as a statement separator, so the build removes every `;` comment before
+assembling; the routine body is exactly the reference's. Ruling made while running the plan.)
 
-- [ ] **Step 4: Write the failing tests `scripts/test-build-engine-dll.py`**
+- [x] **Step 4: Write the failing tests `scripts/test-build-engine-dll.py`**
 
 ```python
 """Tests of scripts/build-engine-dll.py. Run from scripts with the engine environment:
@@ -339,11 +340,11 @@ if __name__ == '__main__':
     unittest.main()
 ```
 
-- [ ] **Step 5: Run the tests to see them fail.** From `scripts`:
+- [x] **Step 5: Run the tests to see them fail.** From `scripts`:
   `..\tools\engine-venv\Scripts\python -m unittest test-build-engine-dll`. Expected: an error that
   `build-engine-dll.py` does not exist.
 
-- [ ] **Step 6: Write `scripts/build-engine-dll.py`**
+- [x] **Step 6: Write `scripts/build-engine-dll.py`**
 
 ```python
 """Hedgefire's engine module: the stock WW2Mod.dll 2.602 without the three hold tests of the
@@ -471,15 +472,15 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv[1:]))
 ```
 
-- [ ] **Step 7: Run the tests.** Same command as Step 5. Expected: `Ran 10 tests ... OK`.
-- [ ] **Step 8: Build.** `tools\engine-venv\Scripts\python scripts\build-engine-dll.py --write`,
+- [x] **Step 7: Run the tests.** Same command as Step 5. Expected: `Ran 10 tests ... OK`.
+- [x] **Step 8: Build.** `tools\engine-venv\Scripts\python scripts\build-engine-dll.py --write`,
   then `--check`. Expected: `matches the build`. Compare the SHA-256 with the experiment's
   `2c82e866843b61b80f19881387412e4d7ed1509926626ece085ef765ee76fc60`: equal is expected (same
   routine, same layout); if it differs, explain the difference byte for byte before going on.
-- [ ] **Step 9: README.** Under "Installed tools", add: `tools/engine-venv` (git-ignored) with
+- [x] **Step 9: README.** Under "Installed tools", add: `tools/engine-venv` (git-ignored) with
   `pefile` 2024.8.26 and `keystone-engine` 0.9.2, created as in Step 1, used by
   `scripts/build-engine-dll.py` (`docs/base-reinforcement.md`).
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```powershell
 git add config/engine-patch.json scripts/templates/seat-held-squad.asm scripts/build-engine-dll.py scripts/test-build-engine-dll.py workspace/Hedgefire/HedgefireMod.dll reports/engine-dll.json README.md

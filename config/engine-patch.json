@@ -1,0 +1,14 @@
+{
+  "note": "Hedgefire's engine module: the stock WW2Mod.dll 2.602 without the three hold tests of the reinforcement code, plus a routine that seats a held squad's new soldier inside. Design: docs/base-reinforcement.md. Addresses are virtual addresses at the preferred base 0x10000000.",
+  "stock": {"file": "WW2Mod.dll", "sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436"},
+  "output": "Hedgefire/HedgefireMod.dll",
+  "patches": [
+    {"va": "0x101D06A8", "stock": "0F85D7000000", "patched": "909090909090", "purpose": "SquadReinforceProductionItem check (vtable slot +0x50): do not refuse a held squad"},
+    {"va": "0x101D082B", "stock": "0F85FB000000", "patched": "909090909090", "purpose": "SquadReinforceProductionItem can-produce (slot +0x40): let the order for a held squad into the queue"},
+    {"va": "0x101D09E9", "stock": "7407", "patched": "EB07", "purpose": "reinforcement spawn (0x101D09A0): let the finished soldier join a held squad"}
+  ],
+  "hook": {"va": "0x101D0F6D", "stock": "8B474C518D5C2410", "back": "0x101D0F75", "purpose": "after the spawn call at 0x101D0F5E in slot +0x54: run the seating routine; these three instructions carry no relocation (0x101D0F67 does)"},
+  "section": {"name": ".hfcave", "characteristics": "0x60000020", "virtual_size": "0x1000"},
+  "imports": {"group_begin": "0x1040477C", "group_end": "0x104047AC"},
+  "template": "scripts/templates/seat-held-squad.asm"
+}

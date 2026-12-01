@@ -68,6 +68,11 @@ it: `docs/runtime-testing.md`.
 - **ffmpeg 9.0.2** (`tools/ffmpeg/`, the gyan.dev essentials build checked against its published
   SHA-256, `reports/ffmpeg-provenance.json`), used to import clips and build the start-up intro
   (`docs/intro.md`).
+- **pefile 2024.8.26** and **keystone-engine 0.9.2** in the git-ignored `tools/engine-venv`
+  (`python -m venv tools\engine-venv`, then
+  `tools\engine-venv\Scripts\python -m pip install pefile==2024.8.26 keystone-engine==0.9.2`),
+  used by `scripts/build-engine-dll.py` to build Hedgefire's engine module
+  (`docs/base-reinforcement.md`).
 - **Python 3.14.3**, **Node.js**, and **Git** were already available on this PC.
 - The game's **WorldBuilder.exe** and **Archive.exe** are already installed.
   WorldBuilder runs after a one-time setup and saves maps into the mod; Archive.exe
