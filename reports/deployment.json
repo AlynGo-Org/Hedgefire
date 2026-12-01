@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261201T063633697116Z",
+  "deployed_at_utc": "20261201T082737071124Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -23,7 +23,7 @@
     },
     {
       "path": "Hedgefire/HedgefireMod.dll",
-      "sha256": "2c82e866843b61b80f19881387412e4d7ed1509926626ece085ef765ee76fc60"
+      "sha256": "1bd66b7bd065130d6cffcf2a294f5b3bc65074aff9e683219d2f3270670a2390"
     },
     {
       "path": "Hedgefire/Branding/catalog.json",
@@ -215,15 +215,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/allies/hedgefire_replacement_depot.rgd",
-      "sha256": "dcdceed0227a63da06bcb672e998307bde2981515b4c790f0439d86ec41466dd"
+      "sha256": "42acc498569700fb71d778b9b55957c86e36adb4b65132e4b81a3905ee98590c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/allies_cw/hedgefire_replacement_depot.rgd",
-      "sha256": "8a19231ce3881c5a33a79f87fa53364cb4d187369b4221a38906b6d9d83e30f6"
+      "sha256": "33765cc0865bceeb4f9dfc13187f18f5ff935a4890abe2a753dc6dd4539cc3c9"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/axis/hedgefire_replacement_depot.rgd",
-      "sha256": "4d5edc97557c1edbc15f341f3efdcbe6b1dc7e233692bbc75fa6e54aa0dd0625"
+      "sha256": "f1a143a8c4bf66199da162d393afdb30d69f3c380fffb85cb84c9d6a9668f5f4"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/axis/hedgefire_veteran_infantry_4.rgd",
@@ -259,7 +259,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/axis_pe/hedgefire_replacement_depot.rgd",
-      "sha256": "126880f96808f6c045a7391dd22187271cbfa9f066402c2960d1dbbca0c29f77"
+      "sha256": "f118396d32e6105a618d586b93444b5996bba76043a53d461bd35c4beabc196d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/axis_pe/hedgefire_vet_infantry_defensive_4.rgd",
@@ -2646,6 +2646,18 @@
       "sha256": "339c7b5c9cfdb5b3573d94b8c0f111c678d4284b02b476c1a66c7124419d734c"
     },
     {
+      "path": "Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_allied_replacement_depot.rgt",
+      "sha256": "a0c8e39f75dd7a304c12731d6b5722f8defce82d0082ab0dea0747307093c9b5"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_axis_replacement_depot.rgt",
+      "sha256": "611d1ee82877ed208ef8f85a8c8000f09135ba58d6cc814771a4fa005f8bbda2"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_cmnw_replacement_depot.rgt",
+      "sha256": "31eb7157ee9b3217ca3e12088cc0f01e85e83cf4b6331e5b37478cb577a19675"
+    },
+    {
       "path": "Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_pnze_defense_04.rgt",
       "sha256": "d328a977251eb729e006cc6f3a4c034a3216ad7decc5135db8c9f03b0f85e37a"
     },
@@ -2660,6 +2672,10 @@
     {
       "path": "Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_pnze_offense_05.rgt",
       "sha256": "fba724b5ec2b44ba23272ebf7c8be1f10e3c74f267fe611a47822d1af9c66178"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_pnze_replacement_depot.rgt",
+      "sha256": "6f3ef37c8b2b77457bddc94baf5dd3573380c0ac2849319a17c2c82a0e2089c2"
     }
   ],
   "retired": [],

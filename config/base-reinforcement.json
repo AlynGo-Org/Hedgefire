@@ -5,8 +5,8 @@
   "manpower": 150,
   "fuel": 25,
   "seconds": 45,
-  "ui_group_position": 12,
-  "position_note": "A structure's panel shares its grid with the in-hold abilities of the squads inside (8, 9, 11 in reports/garrison-repair-verification.json); 2 to 5 are building controls and 7 the garrison repair toggle (config/garrison-repair.json); the HQs use 1, 2, 3, 6, 9, 10 and 11 between them. 12 is free on every HQ and is a stock position (23 stock abilities use it).",
+  "ui_group_position": 4,
+  "position_note": "A building's command card holds fixed controls (config/garrison-repair.json, toggle.reserved_positions: 2, 3, 5, 6 and the rally point at 12), shares its grid with the in-hold abilities of the squads inside (8, 9, 11 in reports/garrison-repair-verification.json) and the garrison repair toggle (7); the HQs' own squads, abilities and upgrades use 1, 2, 3, 6, 9, 10 and 11 between them. 4 is free on every HQ. Position 12, chosen first, is the rally point: the button did not show (ui_base_reinforcement, run 20261201T082415Z).",
   "strings": [
     "Replacement Depot",
     "Squads short of soldiers near your headquarters are reinforced automatically, one soldier at a time, at the normal reinforcement cost and time.",

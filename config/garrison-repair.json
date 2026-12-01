@@ -78,9 +78,11 @@
     "reserved_positions": [
       2,
       3,
-      4,
-      5
+      5,
+      6,
+      12
     ],
+    "reserved_positions_note": "The building panel's fixed controls in the stock Data/game/taskbar.lua (entity_commands): stop 2, attack ground 3, unload here 5, the veteran squad or build menu 6 (and 5), rally point 12. Until 2026-12-01 this list was 2 to 5, a guess that missed the rally point; base reinforcement measured it in game.",
     "icons": {
       "on": "abilities\\icon_ability_allied_repair_hover",
       "off": "abilities\\icon_ability_allied_repair"

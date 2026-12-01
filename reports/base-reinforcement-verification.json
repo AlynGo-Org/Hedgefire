@@ -7,8 +7,8 @@
     "manpower": 150,
     "fuel": 25,
     "seconds": 45,
-    "ui_group_position": 12,
-    "position_note": "A structure's panel shares its grid with the in-hold abilities of the squads inside (8, 9, 11 in reports/garrison-repair-verification.json); 2 to 5 are building controls and 7 the garrison repair toggle (config/garrison-repair.json); the HQs use 1, 2, 3, 6, 9, 10 and 11 between them. 12 is free on every HQ and is a stock position (23 stock abilities use it).",
+    "ui_group_position": 4,
+    "position_note": "A building's command card holds fixed controls (config/garrison-repair.json, toggle.reserved_positions: 2, 3, 5, 6 and the rally point at 12), shares its grid with the in-hold abilities of the squads inside (8, 9, 11 in reports/garrison-repair-verification.json) and the garrison repair toggle (7); the HQs' own squads, abilities and upgrades use 1, 2, 3, 6, 9, 10 and 11 between them. 4 is free on every HQ. Position 12, chosen first, is the rally point: the button did not show (ui_base_reinforcement, run 20261201T082415Z).",
     "files": [
       {
         "file": "upgrade/allies/hedgefire_replacement_depot.rgd",
@@ -240,19 +240,19 @@
   "files": [
     {
       "file": "upgrade/allies/hedgefire_replacement_depot.rgd",
-      "sha256": "dcdceed0227a63da06bcb672e998307bde2981515b4c790f0439d86ec41466dd"
+      "sha256": "42acc498569700fb71d778b9b55957c86e36adb4b65132e4b81a3905ee98590c"
     },
     {
       "file": "upgrade/axis/hedgefire_replacement_depot.rgd",
-      "sha256": "4d5edc97557c1edbc15f341f3efdcbe6b1dc7e233692bbc75fa6e54aa0dd0625"
+      "sha256": "f1a143a8c4bf66199da162d393afdb30d69f3c380fffb85cb84c9d6a9668f5f4"
     },
     {
       "file": "upgrade/axis_pe/hedgefire_replacement_depot.rgd",
-      "sha256": "126880f96808f6c045a7391dd22187271cbfa9f066402c2960d1dbbca0c29f77"
+      "sha256": "f118396d32e6105a618d586b93444b5996bba76043a53d461bd35c4beabc196d"
     },
     {
       "file": "upgrade/allies_cw/hedgefire_replacement_depot.rgd",
-      "sha256": "8a19231ce3881c5a33a79f87fa53364cb4d187369b4221a38906b6d9d83e30f6"
+      "sha256": "33765cc0865bceeb4f9dfc13187f18f5ff935a4890abe2a753dc6dd4539cc3c9"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
