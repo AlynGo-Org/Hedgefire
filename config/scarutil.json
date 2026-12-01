@@ -1,0 +1,8 @@
+{
+  "note": "The mod's Data/scar/scarutil.scar is the stock file plus one import per Hedgefire SCAR module, in this order, right after the stock GarrisonBuilding import. Every mission and win condition imports scarutil.scar; Blitzkrieg changes the same file. Built by scripts/lib/scarutil.js for every build that owns a SCAR module.",
+  "path": "Data/scar/scarutil.scar",
+  "stock_archive": "WW2/Archives/WW2Data.sga",
+  "stock_path": "Data\\scar\\scarutil.scar",
+  "import_after": "import(\"GarrisonBuilding.scar\")",
+  "imports": ["import(\"hedgefire_garrison_repair.scar\")"]
+}

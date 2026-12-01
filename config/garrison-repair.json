@@ -124,12 +124,8 @@
   "scar": {
     "template": "scripts/templates/garrison-repair.scar",
     "module": "Data/scar/hedgefire_garrison_repair.scar",
-    "scarutil": "Data/scar/scarutil.scar",
-    "stock_archive": "WW2/Archives/WW2Data.sga",
-    "stock_path": "Data\\scar\\scarutil.scar",
-    "import_after": "import(\"GarrisonBuilding.scar\")",
-    "import_line": "import(\"hedgefire_garrison_repair.scar\")",
     "interval": 0.5,
+    "scarutil_note": "The mod's scarutil.scar, which imports this module, has one source: config/scarutil.json and scripts/lib/scarutil.js.",
     "note": "Attribute data cannot end a repair at full health (the regeneration modifier has no end of its own) nor rebuild a house's broken walls. A SCAR rule does both, imported by the mod's copy of the stock scarutil.scar, which every mission and win condition imports; Blitzkrieg changes the same file. Every interval, for each structure that holds a squad with the repair order (its toggle is on) and is at full health (Entity_GetHealthPercentage 1): a converted house gets its walls back (Entity_BuildingReset, which keeps the conversion, the owner, the squads inside and the production queue: probe_house_reset), and the structure's toggle is stopped (Entity_StopAbility with three arguments: probe_stop_ability)."
   },
   "markers": {

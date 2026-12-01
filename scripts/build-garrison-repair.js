@@ -45,6 +45,7 @@ const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
 const veterancy = require('./lib/veterancy');
+const scarutilLib = require('./lib/scarutil');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -605,18 +606,14 @@ const scarTemplate = fs.readFileSync(path.join(lib.kit, scarSpec.template), 'lat
 assert.equal(scarTemplate.split(DATA_MARK).length, 2, `${scarSpec.template}: one ${DATA_MARK.trim()} line`);
 assert(!scarTemplate.includes('\r'), `${scarSpec.template}: LF line endings`);
 const scarModule = scarTemplate.replace(DATA_MARK, scarData);
-// The mod's scarutil.scar: the stock file with one import after the stock garrison helper's.
 const {SgaArchive} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/sga'));
-const stockScarutil = new SgaArchive(path.resolve(lib.kit, '..', scarSpec.stock_archive)).extractFile(scarSpec.stock_path).toString('latin1');
-const importAt = stockScarutil.indexOf(scarSpec.import_after);
-assert(importAt >= 0 && stockScarutil.indexOf(scarSpec.import_after, importAt + 1) < 0, `${scarSpec.stock_path}: ${scarSpec.import_after} exactly once`);
-assert(!stockScarutil.includes(scarSpec.import_line), `${scarSpec.stock_path} already imports the module`);
-const lineEnd = stockScarutil.slice(importAt + scarSpec.import_after.length).match(/^\r?\n/)?.[0];
-assert(lineEnd, `${scarSpec.import_after} ends its line`);
-const insertAt = importAt + scarSpec.import_after.length + lineEnd.length;
-const scarutil = stockScarutil.slice(0, insertAt) + scarSpec.import_line + lineEnd + stockScarutil.slice(insertAt);
-assert.equal(path.basename(scarSpec.module), scarSpec.import_line.match(/"([^"]+)"/)[1], 'The import names the module file');
-const dataFiles = [{relative: scarSpec.module, text: scarModule}, {relative: scarSpec.scarutil, text: scarutil}];
+// The mod's scarutil.scar has one source (scripts/lib/scarutil.js, config/scarutil.json): the stock
+// file plus every Hedgefire module's import, this one's among them.
+const moduleImport = `import("${path.basename(scarSpec.module)}")`;
+assert(scarutilLib.imports(moduleImport), `config/scarutil.json lacks ${moduleImport}`);
+const stockScarutil = scarutilLib.stock();
+const scarutil = scarutilLib.build();
+const dataFiles = [{relative: scarSpec.module, text: scarModule}, {relative: scarutilLib.path, text: scarutil}];
 const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
 
 // --- Write or verify -----------------------------------------------------------------
@@ -673,14 +670,14 @@ for (const file of files) assert(lib.readSource(file.relative).equals(file.candi
 for (const relative of config.retired_files) assert(!fs.existsSync(path.join(lib.source, relative)), `Retired file still in source: ${relative}`);
 localization.checkFeatureStrings('garrison-repair', config.strings);
 for (const {relative, text} of dataFiles) assert.equal(fs.readFileSync(dataPath(relative), 'latin1'), text, `${relative} differs from the plan`);
-// Read back from the written files: the mod's scarutil.scar is the stock file plus one import of
-// the module, right after the stock garrison helper's; the module lists the structures that own
-// the structure toggle, and calls what the rule needs.
-const writtenScarutil = fs.readFileSync(dataPath(scarSpec.scarutil), 'latin1').split(/\r?\n/);
-const importLine = writtenScarutil.indexOf(scarSpec.import_line);
-assert(importLine > 0 && writtenScarutil.lastIndexOf(scarSpec.import_line) === importLine, `${scarSpec.scarutil}: imports the module once`);
-assert.equal(writtenScarutil[importLine - 1], scarSpec.import_after, `${scarSpec.scarutil}: imports the module after the stock garrison helper`);
-assert.deepEqual([...writtenScarutil.slice(0, importLine), ...writtenScarutil.slice(importLine + 1)], stockScarutil.split(/\r?\n/), `${scarSpec.scarutil}: otherwise the stock file`);
+// Read back from the written files: the mod's scarutil.scar is the stock file plus the mod's
+// imports, this module's once, right after the stock garrison helper's; the module lists the
+// structures that own the structure toggle, and calls what the rule needs.
+const writtenScarutil = fs.readFileSync(dataPath(scarutilLib.path), 'latin1').split(/\r?\n/);
+const importLine = writtenScarutil.indexOf(moduleImport);
+assert(importLine > 0 && writtenScarutil.lastIndexOf(moduleImport) === importLine, `${scarutilLib.path}: imports the module once`);
+assert.equal(writtenScarutil[importLine - 1 - scarutilLib.importLines.indexOf(moduleImport)], scarutilLib.importAfter, `${scarutilLib.path}: imports the module after the stock garrison helper`);
+assert.deepEqual(writtenScarutil.filter(line => !scarutilLib.importLines.includes(line)), stockScarutil.split(/\r?\n/), `${scarutilLib.path}: otherwise the stock file`);
 const writtenModule = fs.readFileSync(dataPath(scarSpec.module), 'latin1');
 const writtenStructures = [...writtenModule.matchAll(/BP_GetEntityBlueprint\("([^"]+)"\)/g)].map(m => m[1].replace(/\.lua$/, '.rgd'));
 assert.deepEqual(writtenStructures.sort(), structureFiles.map(s => s.relative).sort(), `${scarSpec.module}: the structures that own the structure toggle`);
@@ -1005,7 +1002,7 @@ const report = {
   houses: {count: houseFiles.length, settings: {use_panel_health_system: houseHealth.use_panel_health_system, can_repair: houseHealth.can_repair,
     hitpoints_multiplier: houseHealth.hitpoints_multiplier}, hitpoints: count(houseChecks.map(String)), note: houseHealth.note,
     hitpoints_note: houseHealth.hitpoints_note, writer_note: houseHealth.writer_note},
-  scar: {module: scarSpec.module, scarutil: scarSpec.scarutil, import: scarSpec.import_line, after: scarSpec.import_after, interval: scarSpec.interval,
+  scar: {module: scarSpec.module, scarutil: scarutilLib.path, import: moduleImport, after: scarutilLib.importAfter, interval: scarSpec.interval,
     rule: scarSpec.note},
   upgrade: {file: kitSpec.file, munition: kitSpec.munition, seconds: kitSpec.seconds, ui_group_position: kitSpec.ui_group_position},
   improvements: {upgrades: config.improvements.upgrades, gated_crews: gatedCrew, squads_reached: reachedSquads, note: config.improvements.note},

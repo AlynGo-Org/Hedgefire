@@ -547,7 +547,7 @@ git commit -m "feat(engine): Hedgefire loads its own engine module"
 - Modify: `scripts/build-garrison-repair.js` (around lines 608-619), `config/garrison-repair.json`
   (`scar`: drop `stock_archive`, `stock_path`, `import_after`, `import_line`)
 
-- [ ] **Step 1: Write `config/scarutil.json`**
+- [x] **Step 1: Write `config/scarutil.json`**
 
 ```json
 {
@@ -560,7 +560,7 @@ git commit -m "feat(engine): Hedgefire loads its own engine module"
 }
 ```
 
-- [ ] **Step 2: Write `scripts/lib/scarutil.js`** (the body moves the existing construction out of
+- [x] **Step 2: Write `scripts/lib/scarutil.js`** (the body moves the existing construction out of
   `build-garrison-repair.js` and loops over `imports`):
 
 ```javascript
@@ -593,7 +593,7 @@ const imports = importLine => config.imports.includes(importLine);
 module.exports = {path: config.path, build, imports};
 ```
 
-- [ ] **Step 3: Use it in `build-garrison-repair.js`.** Replace the block from
+- [x] **Step 3: Use it in `build-garrison-repair.js`.** Replace the block from
   `// The mod's scarutil.scar: the stock file with one import after the stock garrison helper's.`
   through the line `const scarutil = ...` with:
 
@@ -607,9 +607,9 @@ const scarutil = scarutilLib.build();
   and change `{relative: scarSpec.scarutil, text: scarutil}` to `{relative: scarutilLib.path, text: scarutil}`.
   Remove the now unused `import_line`, `import_after`, `stock_archive`, `stock_path` from
   `config/garrison-repair.json` and the assertion on `scarSpec.import_line`.
-- [ ] **Step 4: Verify nothing changed.** `node scripts/build-garrison-repair.js --check`. Expected:
+- [x] **Step 4: Verify nothing changed.** `node scripts/build-garrison-repair.js --check`. Expected:
   passes, `Data/scar/scarutil.scar` unchanged byte for byte.
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add config/scarutil.json scripts/lib/scarutil.js scripts/build-garrison-repair.js config/garrison-repair.json
