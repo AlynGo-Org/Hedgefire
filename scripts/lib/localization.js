@@ -18,6 +18,7 @@ const RANGES = {
   'garrison-repair': [19020100, 19020199],
   'veterancy': [19020200, 19020299],
   'base-reinforcement': [19020300, 19020399],
+  'squad-weapons': [19020400, 19020499],
 };
 
 function readEntries() {

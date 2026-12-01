@@ -83,7 +83,7 @@ going.
 - Modify: `docs/blitzkrieg-architecture.md` ("Measured in game"), `docs/runtime-testing.md`
   ("Arguments measured in game")
 
-- [ ] **Step 1: Add the measured facts to the architecture table**, as rows pointing to the spec:
+- [x] **Step 1: Add the measured facts to the architecture table**, as rows pointing to the spec:
 
 ```markdown
 | Weapons belong to the squad: pick-up and purchase are limited by the item slots only (`num_slots` against each item's `slot_size`); spare weapons beyond the men alive stay with the squad, through deaths too, and the men who join take them; `Squad_GiveSlotItem` alone gives only to a soldier without an item; a tool (minesweeper) takes no man. A package whose item does not fit is refused and its button leaves the panel; one that partly fits is sold and gives what fits | the probes in [`squad-weapons.md`](squad-weapons.md#how-the-stock-game-holds-weapons-measured) |
@@ -91,7 +91,7 @@ going.
 | `GE_AbilityExecuted` registered on a squad (`Rule_AddSquadEvent`) fires for a targeted ability run with `Cmd_Ability` (grenade), not for a timed one without a target (medical kit, the stock drop ability); `Squad_IsDoingAbility` reports the running timed ability | `probe_squad_weapons_engine`, `probe_squad_weapons_queue` (runs `20261201T121330Z`, `20261201T121917Z`) |
 ```
 
-- [ ] **Step 2: Add to "Arguments measured in game"** in `docs/runtime-testing.md`, after the
+- [x] **Step 2: Add to "Arguments measured in game"** in `docs/runtime-testing.md`, after the
   sentence on `Cmd_InstantReinforceUnit`:
 
 ```markdown
@@ -103,8 +103,8 @@ going.
   `Command_Squad` call.
 ```
 
-- [ ] **Step 3: Identity check.** Run: `python scripts/check-identity.py --tracked --git`. Expected: exit 0.
-- [ ] **Step 4: Commit**
+- [x] **Step 3: Identity check.** Run: `python scripts/check-identity.py --tracked --git`. Expected: exit 0.
+- [x] **Step 4: Commit**
 
 ```powershell
 git add docs/squad-weapons.md docs/plans/2026-12-01-squad-weapons.md docs/blitzkrieg-architecture.md docs/runtime-testing.md reports/ui-asset-index.json tests/runtime/cases/probe_weapon_slots.scar tests/runtime/cases/probe_squad_weapons_engine.scar tests/runtime/cases/probe_squad_weapons_queue.scar tests/runtime/cases/probe_squad_weapons_fit.scar tests/runtime/cases/probe_squad_weapons_remove.scar
@@ -120,7 +120,7 @@ The cases name the squads' cells and full strengths from the spec's rules; Task 
 agree (Task 3, Step 8). Line squads: US Riflemen (cells 9 and 12, full strength 7), Grenadiers
 (7 and 12, 5), Panzer Grenadiers (9 and 7, 5), Tommies (9 and 12, 5).
 
-- [ ] **Step 1: Write `tests/runtime/cases/squad_weapons_drop.scar`**
+- [x] **Step 1: Write `tests/runtime/cases/squad_weapons_drop.scar`**
 
 ```lua
 -- Case: the Drop buttons (docs/squad-weapons.md, "Verification"). Run once per tester race:
@@ -293,7 +293,7 @@ TZ_Append(steps, {
 TZ_Run(steps)
 ```
 
-- [ ] **Step 2: Write `tests/runtime/cases/squad_weapons_capacity.scar`**
+- [x] **Step 2: Write `tests/runtime/cases/squad_weapons_capacity.scar`**
 
 ```lua
 -- Case: one special weapon per man of the full squad (docs/squad-weapons.md, "Verification").
@@ -485,7 +485,7 @@ end
 TZ_Run(steps)
 ```
 
-- [ ] **Step 3: Run both against the current deployment.** Run:
+- [x] **Step 3: Run both against the current deployment.** Run:
   `python scripts/run-runtime-test.py squad_weapons_drop --race allies` and
   `python scripts/run-runtime-test.py squad_weapons_capacity --race axis --timeout 900`.
   Expected: FAIL. The drop case raises at its first Drop (the abilities do not exist); the capacity
@@ -498,7 +498,7 @@ TZ_Run(steps)
   `scripts/templates/squad-weapons.scar`
 - Modify: `scripts/lib/localization.js` (range), `config/scarutil.json` (import)
 
-- [ ] **Step 1: Write `config/squad-weapons.json`**
+- [x] **Step 1: Write `config/squad-weapons.json`**
 
 ```json
 {
@@ -547,16 +547,16 @@ TZ_Run(steps)
 }
 ```
 
-- [ ] **Step 2: Add the string range** in `scripts/lib/localization.js` `RANGES`, after `base-reinforcement`:
+- [x] **Step 2: Add the string range** in `scripts/lib/localization.js` `RANGES`, after `base-reinforcement`:
 
 ```js
   'squad-weapons': [19020400, 19020499],
 ```
 
-- [ ] **Step 3: Add the import** to `config/scarutil.json` `imports`, after the base reinforcement line:
+- [x] **Step 3: Add the import** to `config/scarutil.json` `imports`, after the base reinforcement line:
   `"import(\"hedgefire_squad_weapons.scar\")"`.
 
-- [ ] **Step 4: Write `scripts/lib/squad-weapons.js`**
+- [x] **Step 4: Write `scripts/lib/squad-weapons.js`**
 
 ```js
 'use strict';
@@ -673,7 +673,7 @@ function strip(data) {
 module.exports = {config, toRef, toRelative, fileData, inScope, fullStrength, cellsFor, apply, strip, abilityRelative, removalRelative, markRelative, companionRelative};
 ```
 
-- [ ] **Step 5: Write `scripts/templates/squad-weapons.scar`**
+- [x] **Step 5: Write `scripts/templates/squad-weapons.scar`**
 
 ```lua
 ----------------------------------------------------------------------------------------------------
@@ -765,7 +765,7 @@ end
 Scar_AddInit(Hedgefire_SquadWeapons_Init)
 ```
 
-- [ ] **Step 6: Write `scripts/build-squad-weapons.js`**
+- [x] **Step 6: Write `scripts/build-squad-weapons.js`**
 
 ```js
 'use strict';
@@ -1108,7 +1108,7 @@ console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source v
   squads: {in_scope: squads.length, written_here: squadFiles.length}}, null, 2));
 ```
 
-- [ ] **Step 7: Build.** Run: `node scripts/build-squad-weapons.js --write`. Expected: `"ok": true`,
+- [x] **Step 7: Build.** Run: `node scripts/build-squad-weapons.js --write`. Expected: `"ok": true`,
   companions 3, marks 10 among the files, the squads written here are the British infantry and the
   other squads no other build writes. If an assertion stops it, fix the cause it names (a free cell,
   a free requirement slot, a missing ground entity) by ruling against the spec, and run again.
@@ -1119,7 +1119,7 @@ console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source v
   tables of Task 2's cases (cells 9/12, 7/12, 9/7, 9/12; full strengths 7, 7, 4, 5, 4, 5, 5). Correct
   the cases where the report differs, and record the ruling.
 
-- [ ] **Step 9: Check.** Run: `node scripts/build-squad-weapons.js --check`. Expected: FAIL only with
+- [x] **Step 9: Check.** Run: `node scripts/build-squad-weapons.js --check`. Expected: FAIL only with
   `lacks the squad weapons layer` lines for squads written by the veterancy, garrison repair and
   elite mortar builds (Task 4 adds the layer to them).
 

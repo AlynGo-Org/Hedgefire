@@ -1,0 +1,168 @@
+-- Case: the Drop buttons (docs/squad-weapons.md, "Verification"). Run once per tester race:
+--   python scripts/run-runtime-test.py squad_weapons_drop --race allies|axis|axis_panzer_elite|allies_commonwealth
+-- For each drop type, the race's line squad first loses men (none holds an item yet, so nothing can
+-- fall to the ground with them), then picks up three of the type and one weapon of the other role
+-- lying beside it (pick-up is limited by the slots only, so it holds spares); its Drop button runs
+-- (Cmd_Ability, as a click). Checks: the type is gone, the other weapon stays, three ground weapons
+-- of the type lie within 6 m, the order mark is gone. The first type's three are then picked up by
+-- an enemy squad. Last, a squad inside a house presses Drop and keeps its weapon.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local LINE = {
+	allies = {squad = "sbps/races/allies/soldiers/rifleman_squad.lua", anti_tank = 9, machine_gun = 12, die = 3},
+	axis = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", anti_tank = 7, machine_gun = 12, die = 2},
+	axis_panzer_elite = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", anti_tank = 9, machine_gun = 7, die = 2},
+	allies_commonwealth = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", anti_tank = 9, machine_gun = 12, die = 2},
+}
+-- id, role, first slot item, its ground entity (docs/squad-weapons.md, "Weapon types").
+local TYPES = {
+	{"bazooka", "anti_tank", "allies_m9bazooka", "allied_m9bazooka_item"},
+	{"recoilless_rifle", "anti_tank", "allies_m18_recoilless_rifle", "allied_m18_recoilless_rifle_item"},
+	{"panzerschreck", "anti_tank", "axis_panzerschreck", "axis_panzerschreck_item"},
+	{"piat", "anti_tank", "commonwealth_piat", "commonwealth_piat_item"},
+	{"boys_rifle", "anti_tank", "commonwealth_boys_at_rifle", "allied_boys_at_rifle_item"},
+	{"bar", "machine_gun", "allies_m1918_bar", "allied_m1918_bar_item"},
+	{"m1919", "machine_gun", "allies_m1919_lmg_item", "allied_m1919_lmg_item"},
+	{"cal50", "machine_gun", "allies_50cal_hmg_squad_item", "allied_50cal_hmg_squad_item"},
+	{"mg42", "machine_gun", "axis_mg42", "axis_mg42_item"},
+	{"bren", "machine_gun", "commonwealth_bren_mark_2", "commonwealth_bren_item"},
+}
+local line = LINE[race]
+local BAR = BP_GetSlotItemBlueprint("slot_item/allies_m1918_bar.lua")
+local BAR_GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m1918_bar_item.lua")
+local BAZOOKA = BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka.lua")
+local BAZOOKA_GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m9bazooka_item.lua")
+local HOUSE = "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua"
+local steps = {}
+local enemy = nil
+local enemyGround = EGroup_Create("tz_swd_enemy_ground")
+
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function dropOf(id, role) return BP_GetAbilityBlueprint("abilities/hedgefire_drop_" .. id .. "_" .. line[role] .. ".lua") end
+local function markOf(id) return BP_GetUpgradeBlueprint("upgrade/hedgefire_drop_order_" .. id .. ".lua") end
+local function groundNear(position, blueprint, into)
+	local found = EGroup_CreateIfNotFound("tz_swd_scan")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(me, found, position, 6, OT_Neutral)
+	local count = 0
+	EGroup_ForEach(found, function(gid, idx, entity)
+		if Entity_GetBlueprint(entity) == blueprint then
+			count = count + 1
+			if into ~= nil then EGroup_Add(into, entity) end
+		end
+	end)
+	return count
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) enemy = player end
+		end
+		FOW_RevealAll()
+		TZ_Check("line squad for " .. race, line ~= nil, race)
+	end},
+})
+
+for t = 1, table.getn(TYPES) do
+	local id, role, itemName, groundName = TYPES[t][1], TYPES[t][2], TYPES[t][3], TYPES[t][4]
+	local ITEM = BP_GetSlotItemBlueprint("slot_item/" .. itemName .. ".lua")
+	local GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/" .. groundName .. ".lua")
+	local OTHER, OTHER_GROUND = BAR, BAR_GROUND
+	if role == "machine_gun" then OTHER, OTHER_GROUND = BAZOOKA, BAZOOKA_GROUND end
+	local sg = SGroup_Create("tz_swd_" .. id)
+	local lying = EGroup_Create("tz_swd_lying_" .. id)
+	local spot = TZ_NearStart(30, -45 + 9 * t)
+	local position = nil
+	TZ_Append(steps, {
+		{name = id .. ": squad", wait = 1, run = function()
+			Util_CreateSquads(me, sg, BP_GetSquadBlueprint(line.squad), spot)
+		end},
+		{name = id .. ": men lost, weapons laid", wait = 1, run = function()
+			local squad = squadOf(sg)
+			for i = 1, line.die do Entity_Kill(Squad_EntityAt(squad, 0)) end
+			for i = 1, 3 do Util_CreateEntities(nil, lying, GROUND, TZ_NearStart(33 + i, -45 + 9 * t), 1) end
+			Util_CreateEntities(nil, lying, OTHER_GROUND, TZ_NearStart(37, -45 + 9 * t), 1)
+		end},
+		{name = id .. ": pick up", wait = 1, run = function()
+			EGroup_ForEach(lying, function(gid, idx, entity)
+				local single = EGroup_CreateIfNotFound("tz_swd_single")
+				EGroup_Clear(single)
+				EGroup_Add(single, entity)
+				Command_SquadEntity(me, sg, SCMD_PickUpSlotItem, single, true)
+			end)
+		end},
+		{name = id .. ": holding", poll = function()
+			local squad = squadOf(sg)
+			return Squad_GetNumSlotItem(squad, ITEM) == 3 and Squad_GetNumSlotItem(squad, OTHER) == 1
+		end, timeout = 30},
+		{name = id .. ": drop", wait = 1, run = function()
+			local squad = squadOf(sg)
+			TZ_Check(id .. ": holds three and the other weapon, with spares", Squad_GetNumSlotItem(squad, ITEM) == 3 and Squad_GetNumSlotItem(squad, OTHER) == 1 and Squad_Count(squad) < 4,
+				Squad_Count(squad) .. " men, " .. Squad_GetNumSlotItem(squad, ITEM) .. " of the type, " .. Squad_GetNumSlotItem(squad, OTHER) .. " other")
+			position = Squad_GetPosition(squad)
+			Cmd_Ability(sg, dropOf(id, role))
+		end},
+		{name = id .. ": dropped", wait = 1.5, run = function()
+			local squad = squadOf(sg)
+			TZ_Check(id .. ": type gone", Squad_GetNumSlotItem(squad, ITEM) == 0, Squad_GetNumSlotItem(squad, ITEM))
+			TZ_Check(id .. ": other weapon kept", Squad_GetNumSlotItem(squad, OTHER) == 1, Squad_GetNumSlotItem(squad, OTHER))
+			local into = nil
+			if t == 1 then into = enemyGround end
+			local count = groundNear(Squad_GetPosition(squad), GROUND, into)
+			TZ_Check(id .. ": three on the ground", count == 3, count)
+			TZ_Check(id .. ": order mark gone", not Squad_HasUpgrade(squad, markOf(id)), tostring(Squad_HasUpgrade(squad, markOf(id))))
+			TZ_Capture("drop-" .. race .. "-" .. id)
+		end},
+	})
+	if t == 1 then
+		local esg = SGroup_Create("tz_swd_enemy")
+		TZ_Append(steps, {
+			{name = "enemy comes", wait = 1, run = function()
+				Util_CreateSquads(enemy, esg, BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), position)
+			end},
+			{name = "enemy picks up", wait = 1, run = function()
+				EGroup_ForEach(enemyGround, function(gid, idx, entity)
+					local single = EGroup_CreateIfNotFound("tz_swd_single")
+					EGroup_Clear(single)
+					EGroup_Add(single, entity)
+					Command_SquadEntity(enemy, esg, SCMD_PickUpSlotItem, single, true)
+				end)
+			end},
+			{name = "enemy holds them", poll = function() return Squad_GetNumSlotItem(squadOf(esg), ITEM) == 3 end, timeout = 25},
+		})
+	end
+	TZ_Append(steps, {
+		{name = id .. ": clear", wait = 1, run = function()
+			SGroup_DestroyAllSquads(sg)
+			local found = EGroup_CreateIfNotFound("tz_swd_clear")
+			EGroup_Clear(found)
+			groundNear(position, GROUND, found)
+			EGroup_DestroyAllEntities(found)
+		end},
+	})
+end
+
+local house = EGroup_Create("tz_swd_house")
+local inside = SGroup_Create("tz_swd_inside")
+TZ_Append(steps, {
+	{name = "hold: house", wait = 1, run = function() Util_CreateEntities(me, house, BP_GetEntityBlueprint(HOUSE), TZ_NearStart(70, -30), 1) end},
+	{name = "hold: squad", wait = 1, run = function()
+		Util_CreateSquads(me, inside, BP_GetSquadBlueprint(line.squad), TZ_NearStart(58, -30))
+	end},
+	{name = "hold: enter", wait = 1, run = function()
+		Squad_GiveSlotItem(squadOf(inside), BAZOOKA)
+		Cmd_Garrison(inside, house, false, false, true)
+	end},
+	{name = "hold: inside", poll = function() return Squad_IsInHoldEntity(squadOf(inside)) end, timeout = 20, required = true},
+	{name = "hold: drop", wait = 1, run = function() Cmd_Ability(inside, dropOf("bazooka", "anti_tank")) end},
+	{name = "hold: kept", wait = 1.5, run = function()
+		TZ_Check("hold: Drop does nothing inside", Squad_GetNumSlotItem(squadOf(inside), BAZOOKA) == 1, Squad_GetNumSlotItem(squadOf(inside), BAZOOKA))
+	end},
+})
+TZ_Run(steps)
