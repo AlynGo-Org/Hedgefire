@@ -634,7 +634,7 @@ seen to fail before the data and the rule exist.
   and `scarutil.scar`; `reports/base-reinforcement-verification.json`,
   `reports/garrison-repair-verification.json`
 
-- [ ] **Step 1: Write the failing case `tests/runtime/cases/base_reinforcement_hq.scar`**
+- [x] **Step 1: Write the failing case `tests/runtime/cases/base_reinforcement_hq.scar`**
 
 ```lua
 -- Base reinforcement: the Replacement Depot, for the army of the run (--race)
@@ -831,14 +831,14 @@ TZ_Append(steps, {
 TZ_Run(steps)
 ```
 
-- [ ] **Step 2: Run it and see it fail.** The deployed mod is Task 3's. Run:
+- [x] **Step 2: Run it and see it fail.** The deployed mod is Task 3's. Run:
   `python scripts/run-runtime-test.py base_reinforcement_hq --race allies --timeout 500`.
   Expected: exit 1, `fail` on "the Replacement Depot rule is loaded" (the module does not exist yet).
 
-- [ ] **Step 3: Add the string range** in `scripts/lib/localization.js`, after `veterancy`:
+- [x] **Step 3: Add the string range** in `scripts/lib/localization.js`, after `veterancy`:
   `'base-reinforcement': [19020300, 19020399],`.
 
-- [ ] **Step 4: Write `config/base-reinforcement.json`**
+- [x] **Step 4: Write `config/base-reinforcement.json`**
 
 ```json
 {
@@ -875,7 +875,7 @@ TZ_Run(steps)
 }
 ```
 
-- [ ] **Step 5: Write the layer `scripts/lib/base-reinforcement.js`**
+- [x] **Step 5: Write the layer `scripts/lib/base-reinforcement.js`**
 
 ```javascript
 'use strict';
@@ -929,7 +929,7 @@ function strip(data) {
 module.exports = {config, isHq, armyOf, upgradeRef, applyHq, strip};
 ```
 
-- [ ] **Step 6: Apply the layer in `build-garrison-repair.js`.** At the top, after
+- [x] **Step 6: Apply the layer in `build-garrison-repair.js`.** At the top, after
   `const veterancy = require('./lib/veterancy');`, add
   `const baseReinforcement = require('./lib/base-reinforcement');`. In the `structureFiles` map,
   after the line `const slot = addToFirstFree(lib.fieldAt(data, ['ability_ext', 'abilities']).value, 'ability', toggleRef, relative);`, add:
@@ -940,7 +940,7 @@ module.exports = {config, isHq, armyOf, upgradeRef, applyHq, strip};
   baseReinforcement.applyHq(relative, data);
 ```
 
-- [ ] **Step 7: Write `scripts/templates/base-reinforcement.scar`**
+- [x] **Step 7: Write `scripts/templates/base-reinforcement.scar`**
 
 ```lua
 ----------------------------------------------------------------------------------------------------
@@ -1056,10 +1056,10 @@ Scar_AddInit(Hedgefire_BaseReinforcement_Init)
 	},
 ```
 
-- [ ] **Step 8: Add the import.** In `config/scarutil.json`, `imports` becomes
+- [x] **Step 8: Add the import.** In `config/scarutil.json`, `imports` becomes
   `["import(\"hedgefire_garrison_repair.scar\")", "import(\"hedgefire_base_reinforcement.scar\")"]`.
 
-- [ ] **Step 9: Write `scripts/build-base-reinforcement.js`**
+- [x] **Step 9: Write `scripts/build-base-reinforcement.js`**
 
 ```javascript
 'use strict';
@@ -1275,29 +1275,37 @@ console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source v
   data_files: dataFiles.length}, null, 2));
 ```
 
-- [ ] **Step 10: See the check fail.** `node scripts/build-base-reinforcement.js --check`. Expected:
+- [x] **Step 10: See the check fail.** `node scripts/build-base-reinforcement.js --check`. Expected:
   exit 1 with `FAIL Source differs from the plan` for the four upgrades and the three HQs, `lacks
   the Replacement Depot layer` for the 30 garrison HQs, the strings and the two data files.
 
-- [ ] **Step 11: Build.** `node scripts/build-garrison-repair.js --write` (rewrites its 30 HQs with the
+- [x] **Step 11: Build.** `node scripts/build-garrison-repair.js --write` (rewrites its 30 HQs with the
   layer and its scarutil.scar with both imports), `node scripts/build-base-reinforcement.js --write`,
   then `node scripts/build-garrison-repair.js --check`, `node scripts/build-base-reinforcement.js --check`,
   `node scripts/build-veterancy.js --check`, `node scripts/verify-toolchain.js`. Expected: all pass;
   verify-toolchain rebuilds every stock file byte for byte.
 
-- [ ] **Step 12: Deploy and run, four armies.** `python scripts/manage.py deploy`,
+- [x] **Step 12: Deploy and run, four armies.** `python scripts/manage.py deploy`,
   `python scripts/manage.py check`, then
   `python scripts/run-runtime-test.py base_reinforcement_hq --race allies --timeout 500` and the
   same with `--race axis`, `--race axis_panzer_elite`, `--race allies_commonwealth`. Expected:
   every check passes in each; the run's scarlog has no "rule stopped". A failing link is debugged
   with `superpowers:systematic-debugging` before anything changes.
 
-- [ ] **Step 13: Start-up check.** HQ files changed: `python scripts/run-runtime-test.py --boots 20`.
+- Rulings while running: (1) `build-garrison-repair.js` reads each structure back and asserted that
+  only its ability list differs from vanilla; it now compares with the Replacement Depot layer
+  stripped (`baseReinforcement.strip`), as the layer's own check verifies it. (2) The case first
+  failed "nothing queued without manpower" (run `20261201T063654Z`): income (about 4 manpower a
+  second, `probe_reinforce`) bought a soldier within the 8 s wait. The case now holds the manpower
+  at 0 at every 0.25 s sample; nothing was ever queued, so the engine refuses an order it cannot
+  pay. Results: US 26 of 26 (`20261201T064046Z`), Wehrmacht 26 of 26 (`20261201T064402Z`), Panzer
+  Elite 26 of 26 (`20261201T064732Z`), British 27 of 27 with the packed truck (`20261201T065116Z`).
+- [x] **Step 13: Start-up check.** HQ files changed: `python scripts/run-runtime-test.py --boots 20`.
   Expected: 0 start-up crashes. A crash loading `hq_sp_hells_highway` (the cause of the revision 8
   crashes, `runtime-testing.md`) is a reason to leave that campaign HQ out of the layer; record it
   as a ruling.
 
-- [ ] **Step 14: Commit** (after `python scripts/check-identity.py --tracked --git` exits 0)
+- [x] **Step 14: Commit** (after `python scripts/check-identity.py --tracked --git` exits 0)
 
 ```powershell
 git add tests/runtime/cases/base_reinforcement_hq.scar scripts/lib/localization.js config/base-reinforcement.json scripts/lib/base-reinforcement.js scripts/build-garrison-repair.js scripts/templates/base-reinforcement.scar config/scarutil.json scripts/build-base-reinforcement.js workspace/Hedgefire/DataAttrib workspace/Hedgefire/Locale workspace/Hedgefire/Data/scar reports/base-reinforcement-verification.json reports/garrison-repair-verification.json

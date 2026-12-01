@@ -17,6 +17,7 @@ const RANGES = {
   'elite-mortar': [19020000, 19020099],
   'garrison-repair': [19020100, 19020199],
   'veterancy': [19020200, 19020299],
+  'base-reinforcement': [19020300, 19020399],
 };
 
 function readEntries() {

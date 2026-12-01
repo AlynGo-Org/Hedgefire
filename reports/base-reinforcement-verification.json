@@ -1,0 +1,295 @@
+{
+  "ok": true,
+  "design": "docs/base-reinforcement.md",
+  "base": "Original Tales of Valor 2.602",
+  "upgrade": {
+    "template": "upgrade/allies/armory_satchel_charge.rgd",
+    "manpower": 150,
+    "fuel": 25,
+    "seconds": 45,
+    "ui_group_position": 12,
+    "position_note": "A structure's panel shares its grid with the in-hold abilities of the squads inside (8, 9, 11 in reports/garrison-repair-verification.json); 2 to 5 are building controls and 7 the garrison repair toggle (config/garrison-repair.json); the HQs use 1, 2, 3, 6, 9, 10 and 11 between them. 12 is free on every HQ and is a stock position (23 stock abilities use it).",
+    "files": [
+      {
+        "file": "upgrade/allies/hedgefire_replacement_depot.rgd",
+        "army": "allies",
+        "icon": "upgrades\\icon_upgrade_allied_replacement_depot"
+      },
+      {
+        "file": "upgrade/axis/hedgefire_replacement_depot.rgd",
+        "army": "axis",
+        "icon": "upgrades\\icon_upgrade_axis_replacement_depot"
+      },
+      {
+        "file": "upgrade/axis_pe/hedgefire_replacement_depot.rgd",
+        "army": "axis_panzer_elite",
+        "icon": "upgrades\\icon_upgrade_pnze_replacement_depot"
+      },
+      {
+        "file": "upgrade/allies_cw/hedgefire_replacement_depot.rgd",
+        "army": "allies_commonwealth",
+        "icon": "upgrades\\icon_upgrade_cmnw_replacement_depot"
+      }
+    ]
+  },
+  "hqs": [
+    {
+      "file": "ebps/races/allies/buildings/hq.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_2.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_3.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_4.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_5.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_6.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_7.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_8.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_sp_m06.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_test_for_ronel.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "radius": 25,
+      "written_by": "build-base-reinforcement.js",
+      "slot": "upgrade_05"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd",
+      "radius": 25,
+      "written_by": "build-base-reinforcement.js",
+      "slot": "upgrade_05"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_2.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_3.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_4.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_5.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_6.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_7.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_8.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_sp_m05.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_sp_m08.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_sp_m10.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_sp_noterritory.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_2.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_3.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_4.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_5.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_6.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_7.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_8.rgd",
+      "radius": 25,
+      "written_by": "build-garrison-repair.js",
+      "slot": null
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_sp_hells_highway.rgd",
+      "radius": 25,
+      "written_by": "build-base-reinforcement.js",
+      "slot": "upgrade_04"
+    }
+  ],
+  "scar": {
+    "module": "Data/scar/hedgefire_base_reinforcement.scar",
+    "import": "import(\"hedgefire_base_reinforcement.scar\")",
+    "interval": 1
+  },
+  "files": [
+    {
+      "file": "upgrade/allies/hedgefire_replacement_depot.rgd",
+      "sha256": "dcdceed0227a63da06bcb672e998307bde2981515b4c790f0439d86ec41466dd"
+    },
+    {
+      "file": "upgrade/axis/hedgefire_replacement_depot.rgd",
+      "sha256": "4d5edc97557c1edbc15f341f3efdcbe6b1dc7e233692bbc75fa6e54aa0dd0625"
+    },
+    {
+      "file": "upgrade/axis_pe/hedgefire_replacement_depot.rgd",
+      "sha256": "126880f96808f6c045a7391dd22187271cbfa9f066402c2960d1dbbca0c29f77"
+    },
+    {
+      "file": "upgrade/allies_cw/hedgefire_replacement_depot.rgd",
+      "sha256": "8a19231ce3881c5a33a79f87fa53364cb4d187369b4221a38906b6d9d83e30f6"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "sha256": "c9974e229c6910d01a876ed20d6681dc829108e29766d0b99e6cb0f1f82094e0"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd",
+      "sha256": "28aeb21da1891813baeaa1c236571f9abe5d13b44c0815d544cddbe1d48157d7"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_sp_hells_highway.rgd",
+      "sha256": "40820d917d3d5a1a7bf5c8c6d79222c66312844cb8c6ee47446ff53bd51433c6"
+    }
+  ],
+  "data_files": [
+    {
+      "file": "Data/scar/hedgefire_base_reinforcement.scar",
+      "sha256": "cc26f5ee89d249c2e2f67a44ec3720ad76248e58db1caf87a541ecdbfca55b99"
+    },
+    {
+      "file": "Data/scar/scarutil.scar",
+      "sha256": "c9b8c89b94c50d3383dca24b38f768d40e6c1f1b85228f41e5188d08afede4d0"
+    }
+  ],
+  "strings": [
+    [
+      19020300,
+      "Replacement Depot"
+    ],
+    [
+      19020301,
+      "Squads short of soldiers near your headquarters are reinforced automatically, one soldier at a time, at the normal reinforcement cost and time."
+    ],
+    [
+      19020302,
+      "Within the headquarters' reinforcement radius. Each soldier is paid when ordered."
+    ]
+  ],
+  "runtime_test": "python scripts/run-runtime-test.py base_reinforcement_hq --race <race> (tests/runtime/cases/base_reinforcement_hq.scar)"
+}

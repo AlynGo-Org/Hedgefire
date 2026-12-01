@@ -46,6 +46,7 @@ const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
 const veterancy = require('./lib/veterancy');
 const scarutilLib = require('./lib/scarutil');
+const baseReinforcement = require('./lib/base-reinforcement');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -529,6 +530,9 @@ const structureFiles = structurePlan.selected.map(({relative, kind}) => {
   const data = structuredClone(lib.parse(original).gameData);
   assert.equal(get(lib.field(data, 'health_ext').value, 'can_repair'), true, `${relative}: not repairable in vanilla`);
   const slot = addToFirstFree(lib.fieldAt(data, ['ability_ext', 'abilities']).value, 'ability', toggleRef, relative);
+  // The HQs offer the Replacement Depot too (scripts/lib/base-reinforcement.js;
+  // build-base-reinforcement.js --check verifies it).
+  baseReinforcement.applyHq(relative, data);
   return {relative, kind, slot, candidate: lib.rebuild(original, data)};
 });
 // The SCAR rule takes a converted house to own the house toggle: every convertible, garrisonable
@@ -836,8 +840,10 @@ const structureChecks = structureFiles.map(({relative, kind}) => {
   assert.deepEqual(built.filter(ref => ref !== toggleRef).sort(), before.sort(), `${relative}: vanilla abilities kept`);
   assert.equal(built.filter(ref => ref === toggleRef).length, 1, `${relative}: one Repair toggle`);
   const vanillaData = lib.parse(lib.readVanilla(relative)).gameData;
-  // Everything but the ability list stays vanilla, the health extension included.
-  const withoutAbilities = data => lib.canonical({entries: data.entries.filter(e => e.name !== 'ability_ext')});
+  // Everything but the ability list stays vanilla, the health extension included; an HQ's upgrade
+  // list also carries the Replacement Depot layer (scripts/lib/base-reinforcement.js), which
+  // build-base-reinforcement.js --check verifies.
+  const withoutAbilities = data => lib.canonical({entries: baseReinforcement.strip(data).entries.filter(e => e.name !== 'ability_ext')});
   assert.deepEqual(withoutAbilities(builtData), withoutAbilities(vanillaData), `${relative}: only the ability list changes`);
   assert.equal(get(lib.field(builtData, 'health_ext').value, 'can_repair'), true, `${relative}: repairable, so the modifier raises its health`);
   assert(relative.startsWith('ebps/races/'), `${relative}: player structures get the structure toggle`);

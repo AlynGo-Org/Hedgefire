@@ -1,0 +1,201 @@
+-- Base reinforcement: the Replacement Depot, for the army of the run (--race)
+-- (docs/base-reinforcement.md, "Verification", HQ upgrade). Checks, in order:
+--   the rule is loaded, the upgrade exists and the HQ is found;
+--   without the upgrade a short squad by the HQ stays short;
+--   the HQ sells the upgrade: 150 manpower and 25 fuel, owned about 45 s later;
+--   with it the squad is refilled one soldier per order, each order charged;
+--   a squad outside the HQ's radius is not refilled;
+--   with no manpower nothing is queued, and the squad is refilled once there is manpower;
+--   a squad aboard a transport in the radius is refilled aboard;
+--   British only: the HQ truck packed up refills nothing;
+--   the rule is still running.
+-- Run: python scripts/run-runtime-test.py base_reinforcement_hq --race <race> --timeout 500
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local ARMIES = {
+	allies = {infantry = "sbps/races/allies/soldiers/rifleman_squad.lua",
+		transport = "sbps/races/allies/vehicles/m3_halftrack_squad.lua",
+		upgrade = "upgrade/allies/hedgefire_replacement_depot.lua"},
+	axis = {infantry = "sbps/races/axis/soldiers/grenadier_squad.lua",
+		transport = "sbps/races/axis/vehicles/halftrack_squad.lua",
+		upgrade = "upgrade/axis/hedgefire_replacement_depot.lua"},
+	axis_panzer_elite = {infantry = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
+		transport = "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.lua",
+		upgrade = "upgrade/axis_pe/hedgefire_replacement_depot.lua"},
+	allies_commonwealth = {infantry = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua",
+		transport = "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad.lua",
+		upgrade = "upgrade/allies_cw/hedgefire_replacement_depot.lua",
+		mobile = "upgrade/allies_cw/commonwealth_building_enable_mobile.lua"},
+}
+local army = ARMIES[race]
+local upgrade = nil
+local hq = nil
+local hqGroup = EGroup_Create("tz_brhq_hq")
+local before = {}
+local count = 0
+local function newGroup(label) count = count + 1 return SGroup_Create("tz_brhq_" .. label .. "_" .. count) end
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function short(sg) local squad = squadOf(sg) return Squad_GetMax(squad) - Squad_Count(squad) end
+local function held(sg) local squad = squadOf(sg) return Squad_IsInHoldEntity(squad) or Squad_IsInHoldSquad(squad) end
+local function manpower() return Player_GetResource(me, RT_Manpower) end
+local function fromHq(sg) return World_DistancePointToPoint(Squad_GetPosition(squadOf(sg)), hq.position) end
+local function describe(sg)
+	return Squad_Count(squadOf(sg)) .. "/" .. Squad_GetMax(squadOf(sg)) .. " at " .. string.format("%.1f", fromHq(sg)) .. " m from the HQ"
+end
+-- A squad of the army's infantry at `position`, with `lose` soldiers killed.
+local function shortSquad(sg, position, lose)
+	Util_CreateSquads(me, sg, BP_GetSquadBlueprint(army.infantry), position)
+	for i = 1, lose do Entity_Kill(Squad_EntityAt(squadOf(sg), 0)) end
+end
+-- Follows a squad every 0.25 s: soldiers that arrive two at once, manpower drops of 10 or more
+-- (an order charged; income only adds), and whether the squad left its hold.
+local function watcher(sg)
+	local w = {last = nil, jumps = 0, charges = 0, mp = nil, held = true}
+	function w.sample()
+		local now = Squad_Count(squadOf(sg))
+		if w.last ~= nil and now - w.last >= 2 then w.jumps = w.jumps + 1 end
+		w.last = now
+		local mp = manpower()
+		if w.mp ~= nil and w.mp - mp >= 10 then w.charges = w.charges + 1 end
+		w.mp = mp
+		if not held(sg) then w.held = false end
+		return short(sg) == 0
+	end
+	return w
+end
+
+local a, b, c, d, e = newGroup("a"), newGroup("b"), newGroup("c"), newGroup("d"), newGroup("e")
+local transport = newGroup("transport")
+local wa, wd = watcher(a), watcher(d)
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 3000)
+		Player_SetResource(me, RT_Fuel, 500)
+		TZ_Log("info", "army " .. tostring(race))
+	end},
+	{name = "army known", poll = function() return army ~= nil end, timeout = 1, required = true},
+	{name = "the Replacement Depot rule is loaded", poll = function()
+		return Hedgefire_BaseReinforcement ~= nil and Hedgefire_BaseReinforcement_Hqs ~= nil
+	end, timeout = 2, required = true},
+	{name = "the upgrade exists", poll = function()
+		local ok, found = pcall(BP_GetUpgradeBlueprint, army.upgrade)
+		if ok and found ~= nil then upgrade = found end
+		return upgrade ~= nil
+	end, timeout = 1, required = true},
+	{name = "the HQ is found", poll = function()
+		local hqs = Hedgefire_BaseReinforcement_Hqs(me)
+		if table.getn(hqs) > 0 then hq = hqs[1] end
+		return hq ~= nil
+	end, timeout = 5, required = true},
+	{name = "squad A by the HQ", run = function()
+		EGroup_Add(hqGroup, hq.entity)
+		TZ_Log("info", "HQ radius " .. hq.radius .. ", " .. string.format("%.1f", World_DistancePointToPoint(hq.position, TZ_NearStart(0, 0))) .. " m from the start")
+		shortSquad(a, TZ_NearStart(12, 8), 2)
+	end},
+	{name = "A placed", wait = 1, run = function()
+		TZ_Check("A is inside the HQ's radius", fromHq(a) < hq.radius - 3, describe(a))
+	end},
+	{name = "no refill without the upgrade", wait = 10, run = function()
+		TZ_Check("no refill without the upgrade", short(a) == 2, describe(a))
+	end},
+	{name = "buy at the HQ", run = function()
+		before.manpower, before.fuel, before.ordered = manpower(), Player_GetResource(me, RT_Fuel), World_GetGameTime()
+		local ok, problem = pcall(Cmd_Upgrade, hqGroup, upgrade, 1, false)
+		TZ_Check("the HQ takes the order", ok, tostring(problem))
+	end},
+	{name = "charged", wait = 2, run = function()
+		local paidManpower, paidFuel = before.manpower - manpower(), before.fuel - Player_GetResource(me, RT_Fuel)
+		TZ_Check("the upgrade costs 150 manpower and 25 fuel", paidManpower >= 140 and paidManpower <= 150 and paidFuel >= 20 and paidFuel <= 25,
+			string.format("paid %.0f manpower and %.0f fuel, income included", paidManpower, paidFuel))
+	end},
+	-- Sampling A from here gives the refill's manpower a baseline after the upgrade was paid.
+	{name = "owned", poll = function() wa.sample() return Player_HasUpgrade(me, upgrade) end, timeout = 60, required = true},
+	{name = "research time", run = function()
+		local took = World_GetGameTime() - before.ordered
+		TZ_Check("the research takes about 45 s", took >= 43 and took <= 50, string.format("%.1f s", took))
+	end},
+	{name = "A refills", poll = wa.sample, timeout = 30},
+	{name = "A refilled", run = function()
+		TZ_Check("A refilled", short(a) == 0, describe(a))
+		TZ_Check("one soldier at a time", wa.jumps == 0, wa.jumps .. " jumps")
+		TZ_Check("each soldier charged", wa.charges == 2, wa.charges .. " charges")
+	end},
+	{name = "squad B outside the radius", run = function() shortSquad(b, TZ_NearStart(70, 70), 2) end},
+	{name = "B placed", wait = 1, run = function()
+		TZ_Check("B is outside the HQ's radius", fromHq(b) > hq.radius + 5, describe(b))
+	end},
+	{name = "nothing outside the radius", wait = 15, run = function()
+		TZ_Check("nothing outside the radius", short(b) == 2 and not Squad_IsReinforcing(squadOf(b)), describe(b))
+		SGroup_DestroyAllSquads(b)
+	end},
+	-- Income brings about 4 manpower a second (probe_reinforce), a soldier's cost in about 6 s, so
+	-- the manpower is held at 0 at every sample while C waits.
+	{name = "no manpower", run = function()
+		Player_SetResource(me, RT_Manpower, 0)
+		shortSquad(c, TZ_NearStart(12, -8), 2)
+		before.poor, before.queued = World_GetGameTime(), false
+	end},
+	{name = "C waits without manpower", poll = function()
+		Player_SetResource(me, RT_Manpower, 0)
+		local squad = squadOf(c)
+		if Squad_IsReinforcing(squad) or Squad_GetProductionQueueSize(squad) > 0 then before.queued = true end
+		return World_GetGameTime() - before.poor >= 8
+	end, timeout = 10},
+	{name = "nothing queued without manpower", run = function()
+		TZ_Check("C is inside the HQ's radius", fromHq(c) < hq.radius - 3, describe(c))
+		TZ_Check("nothing queued without manpower", short(c) == 2 and not before.queued,
+			describe(c) .. ", queued at some sample " .. tostring(before.queued))
+		Player_SetResource(me, RT_Manpower, 3000)
+	end},
+	{name = "C refills once there is manpower", poll = function() return short(c) == 0 end, timeout = 20},
+	{name = "C refilled", run = function() TZ_Check("refilled once there is manpower", short(c) == 0, describe(c)) end},
+	{name = "a transport and squad D", run = function()
+		Util_CreateSquads(me, transport, BP_GetSquadBlueprint(army.transport), TZ_NearStart(16, 0))
+		Util_CreateSquads(me, d, BP_GetSquadBlueprint(army.infantry), TZ_NearStart(10, 2))
+	end},
+	{name = "D boards", wait = 1, run = function() Cmd_Garrison(d, transport, false, false, true) end},
+	{name = "D aboard", poll = function() return held(d) end, timeout = 15, required = true},
+	{name = "D loses two", wait = 1, run = function()
+		for i = 1, 2 do Entity_Kill(Squad_EntityAt(squadOf(d), 0)) end
+		TZ_Log("info", "D " .. describe(d) .. ", the transport " .. string.format("%.1f", World_DistancePointToPoint(Squad_GetPosition(squadOf(transport)), hq.position)) .. " m from the HQ")
+	end},
+	{name = "D refills aboard", poll = wd.sample, timeout = 25},
+	{name = "D refilled", run = function()
+		TZ_Check("refilled aboard", short(d) == 0, describe(d))
+		TZ_Check("aboard throughout", wd.held and held(d), "held now " .. tostring(held(d)) .. ", throughout " .. tostring(wd.held))
+	end},
+}
+if army ~= nil and army.mobile ~= nil then
+	TZ_Append(steps, {
+		{name = "pack the truck", run = function()
+			local ok, problem = pcall(Cmd_InstantUpgrade, hqGroup, BP_GetUpgradeBlueprint(army.mobile))
+			TZ_Log("info", "pack-up upgrade on the HQ truck: " .. (ok and "called" or ("raised " .. tostring(problem))))
+		end},
+		{name = "E by the packed truck", wait = 3, run = function()
+			before.packed = Entity_HasUpgrade(hq.entity, BP_GetUpgradeBlueprint(army.mobile))
+			TZ_Log("info", "the truck carries the mobile upgrade: " .. tostring(before.packed))
+			shortSquad(e, TZ_NearStart(12, 8), 2)
+		end},
+		{name = "a packed truck refills nothing", wait = 15, run = function()
+			if before.packed then
+				TZ_Check("a packed truck refills nothing", short(e) == 2, describe(e))
+			else
+				TZ_Log("info", "SCAR could not pack the truck: not measured")
+			end
+		end},
+	})
+end
+TZ_Append(steps, {
+	{name = "the rule is still running", run = function()
+		TZ_Check("the rule is still running", Rule_Exists(Hedgefire_BaseReinforcement_Tick), "")
+	end},
+})
+TZ_Run(steps)

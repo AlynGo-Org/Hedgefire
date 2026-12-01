@@ -1,0 +1,32 @@
+{
+  "note": "Replacement Depot (docs/base-reinforcement.md): a player upgrade at each army's HQ; while a player owns it, the SCAR rule gives each of their squads that is short of soldiers within an HQ's reinforce radius the game's own reinforcement order, one soldier at a time. Numbers: user decision 2026-11-30.",
+  "template": "upgrade/allies/armory_satchel_charge.rgd",
+  "template_note": "A stock player upgrade bought at the US HQ with no requirement and no action: owning it is the whole effect, as for this upgrade.",
+  "manpower": 150,
+  "fuel": 25,
+  "seconds": 45,
+  "ui_group_position": 12,
+  "position_note": "A structure's panel shares its grid with the in-hold abilities of the squads inside (8, 9, 11 in reports/garrison-repair-verification.json); 2 to 5 are building controls and 7 the garrison repair toggle (config/garrison-repair.json); the HQs use 1, 2, 3, 6, 9, 10 and 11 between them. 12 is free on every HQ and is a stock position (23 stock abilities use it).",
+  "strings": [
+    "Replacement Depot",
+    "Squads short of soldiers near your headquarters are reinforced automatically, one soldier at a time, at the normal reinforcement cost and time.",
+    "Within the headquarters' reinforcement radius. Each soldier is paid when ordered."
+  ],
+  "strings_note": "The upgrade's name, help text and extra text, in that order (IDs 19020300 to 19020302).",
+  "armies": {
+    "allies": {"upgrade": "upgrade/allies/hedgefire_replacement_depot.rgd", "icon": "upgrades\\icon_upgrade_allied_replacement_depot"},
+    "axis": {"upgrade": "upgrade/axis/hedgefire_replacement_depot.rgd", "icon": "upgrades\\icon_upgrade_axis_replacement_depot"},
+    "axis_panzer_elite": {"upgrade": "upgrade/axis_pe/hedgefire_replacement_depot.rgd", "icon": "upgrades\\icon_upgrade_pnze_replacement_depot"},
+    "allies_commonwealth": {"upgrade": "upgrade/allies_cw/hedgefire_replacement_depot.rgd", "icon": "upgrades\\icon_upgrade_cmnw_replacement_depot"}
+  },
+  "hqs": {
+    "rule": "ebps/races/{allies,axis,axis_panzer_elite}/buildings/hq*.rgd except hq_wreck*, and the British HQ trucks below: 33 blueprints, every one with spawner_ext.reinforce_radius > 0. Not the British glider HQs (a doctrine call-in).",
+    "count": 33,
+    "british": ["ebps/races/allies_commonwealth/vehicles/hq.rgd", "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd"]
+  },
+  "scar": {
+    "template": "scripts/templates/base-reinforcement.scar",
+    "module": "Data/scar/hedgefire_base_reinforcement.scar",
+    "interval": 1.0
+  }
+}

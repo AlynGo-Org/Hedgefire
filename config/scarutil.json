@@ -4,5 +4,5 @@
   "stock_archive": "WW2/Archives/WW2Data.sga",
   "stock_path": "Data\\scar\\scarutil.scar",
   "import_after": "import(\"GarrisonBuilding.scar\")",
-  "imports": ["import(\"hedgefire_garrison_repair.scar\")"]
+  "imports": ["import(\"hedgefire_garrison_repair.scar\")", "import(\"hedgefire_base_reinforcement.scar\")"]
 }
