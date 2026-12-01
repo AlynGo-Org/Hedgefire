@@ -1,0 +1,76 @@
+-- Probe: what the player sees and can press for a held squad that is short of soldiers (base
+-- reinforcement design, 2026-11-30). Misc_SelectSquad does not select a squad inside a hold
+-- (probe_reinforce_held, probe_reinforce_held_edges), so this selects what the player clicks:
+-- the converted house (Misc_SelectEntity), then the halftrack (Misc_SelectSquad). Each phase
+-- holds for 60 s, long enough for a person, or a posted click, to press the occupant's badge in
+-- the hold panel and then the Reinforce button. The case logs the squads' sizes every 5 s, so a
+-- press shows in the result.
+-- US Riflemen, three soldiers short, inside a converted house far from the HQ, and a second
+-- squad aboard a halftrack.
+-- Run: python scripts/run-runtime-test.py probe_reinforce_held_ui   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local HALFTRACK = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m3_halftrack_squad.lua")
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+
+local house = EGroup_Create("tz_ru_house")
+local housed = SGroup_Create("tz_ru_housed")
+local halftrack = SGroup_Create("tz_ru_halftrack")
+local carried = SGroup_Create("tz_ru_carried")
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function held(sg) local s = squadOf(sg) return Squad_IsInHoldEntity(s) or Squad_IsInHoldSquad(s) end
+local function sizes()
+	return "house squad " .. Squad_Count(squadOf(housed)) .. " (held " .. tostring(held(housed)) .. "), carried squad "
+		.. Squad_Count(squadOf(carried)) .. " (held " .. tostring(held(carried)) .. "), manpower "
+		.. string.format("%.0f", Player_GetResource(me, RT_Manpower))
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 3000)
+	end},
+	{name = "house", run = function() Util_CreateEntities(me, house, HOUSE, TZ_NearStart(70, -30), 1) end},
+	{name = "convert", wait = 1, run = function() Cmd_InstantUpgrade(house, CONVERT) end},
+	{name = "squads", wait = 1, run = function()
+		Util_CreateSquads(me, housed, RIFLEMEN, TZ_NearStart(58, -30))
+		Util_CreateSquads(me, halftrack, HALFTRACK, TZ_NearStart(40, 75))
+		Util_CreateSquads(me, carried, RIFLEMEN, TZ_NearStart(34, 75))
+	end},
+	{name = "enter", wait = 1, run = function()
+		Cmd_Garrison(housed, house, false, false, true)
+		Cmd_Garrison(carried, halftrack, false, false, true)
+	end},
+	{name = "inside", poll = function() return held(housed) and held(carried) end, timeout = 20, required = true},
+	{name = "lose three", wait = 1, run = function()
+		for i = 1, 3 do Entity_Kill(Squad_EntityAt(squadOf(housed), 0)) end
+		for i = 1, 3 do Entity_Kill(Squad_EntityAt(squadOf(carried), 0)) end
+	end},
+	{name = "phase house", wait = 2, run = function()
+		Camera_FocusOnPosition(Entity_GetPosition(EGroup_GetSpawnedEntityAt(house, 1)), false)
+		local ok, problem = pcall(Misc_SelectEntity, EGroup_GetSpawnedEntityAt(house, 1))
+		TZ_Log("info", "PHASE HOUSE: Misc_SelectEntity(house) " .. (ok and "called" or ("raised " .. tostring(problem))) .. "; " .. sizes())
+		TZ_Capture("ui-house-selected")
+	end},
+}
+for i = 1, 12 do
+	table.insert(steps, {name = "house " .. (5 * i) .. " s", wait = 5, run = function() TZ_Log("info", "house phase +" .. (5 * i) .. " s: " .. sizes()) end})
+end
+table.insert(steps, {name = "phase halftrack", run = function()
+	Camera_FocusOnPosition(Squad_GetPosition(squadOf(halftrack)), false)
+	local ok, problem = pcall(Misc_SelectSquad, squadOf(halftrack), true)
+	TZ_Log("info", "PHASE HALFTRACK: Misc_SelectSquad(halftrack) " .. (ok and "called" or ("raised " .. tostring(problem))) .. "; " .. sizes())
+	TZ_Capture("ui-halftrack-selected")
+end})
+for i = 1, 12 do
+	table.insert(steps, {name = "halftrack " .. (5 * i) .. " s", wait = 5, run = function() TZ_Log("info", "halftrack phase +" .. (5 * i) .. " s: " .. sizes()) end})
+end
+TZ_Run(steps)

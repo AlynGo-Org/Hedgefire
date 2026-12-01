@@ -1,0 +1,254 @@
+-- Probe: reinforcing a squad that is inside a structure or aboard a vehicle (design of base
+-- reinforcement, 2026-11-30). The game's own reinforce command refuses such a squad
+-- (probe_reinforce). This measures the parts another way could use:
+--   S  Squad_GetReinforceCost: does it exist? (A Dawn of War leftover script calls it.)
+--   F  The stock action scar_function_call: called with which arguments? A stock ability that uses
+--      it (sp_tut_exitbutton_basic, function Basic_ExitMenu) is run on a squad with Cmd_Ability,
+--      which runs abilities a squad does not own (docs/blitzkrieg-architecture.md, measured).
+--   I  Cmd_InstantReinforceUnit on a squad inside a converted house and aboard a halftrack.
+--   P  Cmd_InstantReinforceUnitPos (the same command with a spawn position) on such squads.
+--   O  Out and back: despawn the held squad, spawn it beside its hold, reinforce it at once and
+--      load it again at once, all in one step.
+--   Q  The game's own queue: a squad beside the converted house orders two soldiers with the
+--      normal command, then enters the house at once. Does the queue go on, and where do the
+--      soldiers go?
+--   W  Warp: Squad_SetPosition moves the held squad beside its hold. Does that take it out of the
+--      hold? Then reinforce one at once and load it again at once: first all in one step (W1),
+--      then one command per step (W2).
+-- Run: python scripts/run-runtime-test.py probe_reinforce_inside   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local HALFTRACK = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m3_halftrack_squad.lua")
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local CALLER = BP_GetAbilityBlueprint("abilities/sp/sp_tut_exitbutton_basic.lua")
+local steps = {}
+local count = 0
+
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function describe(sg)
+	local squad = squadOf(sg)
+	if squad == nil then return "no spawned squad (" .. SGroup_Count(sg) .. " in the group)" end
+	local where = "?"
+	local ok, position = pcall(Squad_GetPosition, squad)
+	if ok then where = string.format("%.1f, %.1f", position.x, position.z) end
+	local reinforcing = "?"
+	local fine, value = pcall(Squad_IsReinforcing, squad)
+	if fine then reinforcing = tostring(value) end
+	local canNow = "?"
+	local okNow, now = pcall(Squad_CanInstantReinforceNow, squad)
+	if okNow then canNow = tostring(now) end
+	local queue = "?"
+	local okQueue, size = pcall(Squad_GetProductionQueueSize, squad)
+	if okQueue then queue = tostring(size) end
+	return "members " .. Squad_Count(squad) .. " of " .. Squad_GetMax(squad) .. ", inside " .. tostring(Squad_IsInHoldEntity(squad))
+		.. ", aboard " .. tostring(Squad_IsInHoldSquad(squad)) .. ", reinforcing " .. reinforcing .. ", can instant now " .. canNow
+		.. ", queue " .. queue .. ", at " .. where
+		.. ", manpower " .. string.format("%.1f", Player_GetResource(me, RT_Manpower))
+end
+local function look(sg, name)
+	local squad = squadOf(sg)
+	if squad ~= nil then Camera_FocusOnPosition(Squad_GetPosition(squad), false) end
+	TZ_Capture(name)
+end
+local function newGroup(label)
+	count = count + 1
+	return SGroup_Create("tz_ri_" .. label .. "_" .. count)
+end
+local function loseTwo(sg)
+	Entity_Kill(Squad_EntityAt(squadOf(sg), 0))
+	Entity_Kill(Squad_EntityAt(squadOf(sg), 1))
+end
+
+-- Every argument the stock action passes, as text.
+function Basic_ExitMenu(...)
+	local parts = {}
+	for i = 1, arg.n do
+		local value = arg[i]
+		local text = scartype ~= nil and tostring(scartype(value)) or "?"
+		table.insert(parts, i .. ": " .. type(value) .. " scartype " .. text)
+	end
+	TZ_Log("info", "Basic_ExitMenu called with " .. arg.n .. " argument(s): " .. table.concat(parts, "; "))
+	TZ_CALLED = (TZ_CALLED or 0) + 1
+end
+
+-- A squad held in `hold` (an EGroup of a house or an SGroup of a vehicle), two soldiers short.
+local function heldSquad(label, sg, hold, at)
+	return {
+		{name = label .. ": squad", run = function() Util_CreateSquads(me, sg, RIFLEMEN, at) end},
+		{name = label .. ": enters", wait = 1, run = function() Cmd_Garrison(sg, hold, false, false, true) end},
+		{name = label .. ": held", poll = function() local s = squadOf(sg) return Squad_IsInHoldEntity(s) or Squad_IsInHoldSquad(s) end, timeout = 20, required = true},
+		{name = label .. ": lose two", wait = 1, run = function() loseTwo(sg) end},
+	}
+end
+
+-- Log the squad now, half a second later (with a capture) and five seconds later.
+local function watch(label, sg, capture)
+	return {
+		{name = label .. ": 0.5 s", wait = 0.5, run = function() TZ_Log("info", label .. " 0.5 s after: " .. describe(sg)); look(sg, capture) end},
+		{name = label .. ": 5.5 s", wait = 5, run = function() TZ_Log("info", label .. " 5.5 s after: " .. describe(sg)) end},
+	}
+end
+
+-- Out and back in one step: despawn, spawn beside the hold, reinforce one at once, load at once.
+local function outAndBack(label, sg, hold)
+	return {name = label .. ": out and back", wait = 2, run = function()
+		local squad = squadOf(sg)
+		TZ_Log("info", label .. " before: " .. describe(sg))
+		local pos = Squad_GetPosition(squad)
+		Squad_DeSpawn(squad)
+		local okInside, inside = pcall(Squad_IsInHoldEntity, squad)
+		local okAboard, aboard = pcall(Squad_IsInHoldSquad, squad)
+		TZ_Log("info", label .. " despawned: inside " .. tostring(inside) .. (okInside and "" or " (raised)")
+			.. ", aboard " .. tostring(aboard) .. (okAboard and "" or " (raised)"))
+		Squad_Spawn(squad, pos)
+		TZ_Log("info", label .. " spawned: " .. describe(sg))
+		Cmd_InstantReinforceUnit(sg, 1)
+		Cmd_Garrison(sg, hold, false, false, true)
+		TZ_Log("info", label .. " same step, after the commands: " .. describe(sg))
+	end}
+end
+
+-- W1: warp beside the hold, reinforce one at once and load at once, all in one step.
+local function warpInOneStep(label, sg, hold, beside)
+	return {name = label .. ": warp, reinforce, load", wait = 2, run = function()
+		local squad = squadOf(sg)
+		TZ_Log("info", label .. " before: " .. describe(sg))
+		Squad_SetPosition(squad, beside, beside)
+		TZ_Log("info", label .. " right after the warp: " .. describe(sg))
+		Cmd_InstantReinforceUnit(sg, 1)
+		Cmd_Garrison(sg, hold, false, false, true)
+		TZ_Log("info", label .. " same step, after the commands: " .. describe(sg))
+	end}
+end
+
+-- W2: the same, one command per step (a quarter of a second apart).
+local function warpInSteps(label, sg, hold, beside)
+	return {
+		{name = label .. ": warp", wait = 2, run = function()
+			TZ_Log("info", label .. " before: " .. describe(sg))
+			Squad_SetPosition(squadOf(sg), beside, beside)
+			TZ_Log("info", label .. " right after the warp: " .. describe(sg))
+		end},
+		{name = label .. ": reinforce", wait = 0.25, run = function()
+			TZ_Log("info", label .. " 0.25 s after the warp: " .. describe(sg))
+			Cmd_InstantReinforceUnit(sg, 1)
+		end},
+		{name = label .. ": load", wait = 0.25, run = function()
+			TZ_Log("info", label .. " 0.25 s after the reinforce command: " .. describe(sg))
+			Cmd_Garrison(sg, hold, false, false, true)
+		end},
+		{name = label .. ": loaded", wait = 0.25, run = function() TZ_Log("info", label .. " 0.25 s after the load command: " .. describe(sg)) end},
+	}
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 3000)
+	end},
+})
+
+-- S: Squad_GetReinforceCost.
+local costGroup = newGroup("cost")
+TZ_Append(steps, {
+	{name = "S squad", run = function() Util_CreateSquads(me, costGroup, RIFLEMEN, TZ_NearStart(70, 40)) end},
+	{name = "S Squad_GetReinforceCost", wait = 1, run = function()
+		local ok, value = pcall(function() return Squad_GetReinforceCost(squadOf(costGroup), RT_Manpower) end)
+		TZ_Log("info", "S Squad_GetReinforceCost(squad, RT_Manpower): " .. (ok and ("returned " .. tostring(value)) or ("raised " .. tostring(value))))
+	end},
+	-- F: scar_function_call.
+	{name = "F run the stock caller", run = function()
+		local ok, problem = pcall(Cmd_Ability, costGroup, CALLER)
+		TZ_Log("info", "F Cmd_Ability with sp_tut_exitbutton_basic " .. (ok and "sent" or ("raised " .. tostring(problem))))
+	end},
+	{name = "F caller called", wait = 3, run = function() TZ_Log("info", "F Basic_ExitMenu calls: " .. tostring(TZ_CALLED)) end},
+})
+
+-- The converted house, far from the HQ.
+local house = EGroup_Create("tz_ri_house")
+TZ_Append(steps, {
+	{name = "house", run = function() Util_CreateEntities(me, house, HOUSE, TZ_NearStart(70, -30), 1) end},
+	{name = "convert", wait = 1, run = function() Cmd_InstantUpgrade(house, CONVERT) end},
+	{name = "converted", poll = function() return Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(house, 1), CONVERT) end, timeout = 10, required = true},
+})
+
+-- I and P in the house.
+local housed = newGroup("housed")
+TZ_Append(steps, heldSquad("I house", housed, house, TZ_NearStart(58, -30)))
+TZ_Append(steps, {{name = "I house: command", wait = 2, run = function() TZ_Log("info", "I house before: " .. describe(housed)); Cmd_InstantReinforceUnit(housed, 1) end}})
+TZ_Append(steps, watch("I house", housed, "probe-house-instant"))
+TZ_Append(steps, {{name = "P house: command", run = function()
+	TZ_Log("info", "P house before: " .. describe(housed))
+	Cmd_InstantReinforceUnitPos(housed, 1, Squad_GetPosition(squadOf(housed)))
+end}})
+TZ_Append(steps, watch("P house", housed, "probe-house-pos"))
+-- O in the house.
+TZ_Append(steps, {outAndBack("O house", housed, house)})
+TZ_Append(steps, watch("O house", housed, "probe-house-out-and-back"))
+TZ_Append(steps, {{name = "O house: leave", run = function() Cmd_UngarrisonSquad(housed) end},
+	{name = "O house: outside", poll = function() return not Squad_IsInHoldEntity(squadOf(housed)) end, timeout = 15},
+	{name = "O house: walked out", wait = 3, run = function() TZ_Log("info", "O house after leaving: " .. describe(housed)) end}})
+
+-- Q: the game's own queue, then into the house at once.
+local queued = newGroup("queued")
+TZ_Append(steps, {
+	{name = "Q squad", run = function() Util_CreateSquads(me, queued, RIFLEMEN, TZ_NearStart(62, -22)) end},
+	{name = "Q lose two", wait = 2, run = function() loseTwo(queued) end},
+	{name = "Q command", wait = 2, run = function()
+		TZ_Log("info", "Q before: " .. describe(queued))
+		Cmd_ReinforceUnit(queued, 2)
+	end},
+	{name = "Q enter at once", wait = 0.5, run = function()
+		TZ_Log("info", "Q 0.5 s after the command: " .. describe(queued))
+		Cmd_Garrison(queued, house, false, false, true)
+	end},
+	{name = "Q held", poll = function() return Squad_IsInHoldEntity(squadOf(queued)) end, timeout = 10},
+	{name = "Q 3 s", wait = 2.5, run = function() TZ_Log("info", "Q 3 s after the command: " .. describe(queued)); look(queued, "probe-queue-then-house-3s") end},
+	{name = "Q 8 s", wait = 5, run = function() TZ_Log("info", "Q 8 s after the command: " .. describe(queued)); look(queued, "probe-queue-then-house-8s") end},
+	{name = "Q 15 s", wait = 7, run = function() TZ_Log("info", "Q 15 s after the command: " .. describe(queued)); look(queued, "probe-queue-then-house-15s") end},
+	{name = "Q leave", run = function() Cmd_UngarrisonSquad(queued) end},
+	{name = "Q outside", poll = function() return not Squad_IsInHoldEntity(squadOf(queued)) end, timeout = 15},
+	{name = "Q after leaving", wait = 8, run = function() TZ_Log("info", "Q 8 s after leaving: " .. describe(queued)) end},
+})
+
+-- W in the house.
+local warped = newGroup("warped")
+TZ_Append(steps, heldSquad("W1 house", warped, house, TZ_NearStart(58, -36)))
+TZ_Append(steps, {warpInOneStep("W1 house", warped, house, TZ_NearStart(60, -36))})
+TZ_Append(steps, watch("W1 house", warped, "probe-house-warp-one-step"))
+TZ_Append(steps, {{name = "W2 house: lose one", run = function() Entity_Kill(Squad_EntityAt(squadOf(warped), 0)) end}})
+TZ_Append(steps, warpInSteps("W2 house", warped, house, TZ_NearStart(60, -36)))
+TZ_Append(steps, watch("W2 house", warped, "probe-house-warp-steps"))
+
+-- I, P and O aboard a halftrack.
+local halftrack = newGroup("halftrack")
+local carried = newGroup("carried")
+TZ_Append(steps, {{name = "halftrack", run = function() Util_CreateSquads(me, halftrack, HALFTRACK, TZ_NearStart(40, 75)) end}})
+TZ_Append(steps, heldSquad("I aboard", carried, halftrack, TZ_NearStart(34, 75)))
+TZ_Append(steps, {{name = "I aboard: command", wait = 2, run = function() TZ_Log("info", "I aboard before: " .. describe(carried)); Cmd_InstantReinforceUnit(carried, 1) end}})
+TZ_Append(steps, watch("I aboard", carried, "probe-aboard-instant"))
+TZ_Append(steps, {{name = "P aboard: command", run = function()
+	TZ_Log("info", "P aboard before: " .. describe(carried))
+	Cmd_InstantReinforceUnitPos(carried, 1, Squad_GetPosition(squadOf(carried)))
+end}})
+TZ_Append(steps, watch("P aboard", carried, "probe-aboard-pos"))
+TZ_Append(steps, {outAndBack("O aboard", carried, halftrack)})
+TZ_Append(steps, watch("O aboard", carried, "probe-aboard-out-and-back"))
+-- W aboard.
+TZ_Append(steps, {warpInOneStep("W1 aboard", carried, halftrack, TZ_NearStart(34, 75))})
+TZ_Append(steps, watch("W1 aboard", carried, "probe-aboard-warp-one-step"))
+TZ_Append(steps, {{name = "W2 aboard: lose one", run = function()
+	local squad = squadOf(carried)
+	if Squad_Count(squad) >= Squad_GetMax(squad) then Entity_Kill(Squad_EntityAt(squad, 0)) end
+end}})
+TZ_Append(steps, warpInSteps("W2 aboard", carried, halftrack, TZ_NearStart(34, 75)))
+TZ_Append(steps, watch("W2 aboard", carried, "probe-aboard-warp-steps"))
+TZ_Run(steps)

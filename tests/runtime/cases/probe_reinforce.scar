@@ -1,0 +1,162 @@
+-- Probe: what the game's own reinforce command does (design of base reinforcement, 2026-11-30).
+-- For the tester's army it measures Cmd_ReinforceUnit, the command the Reinforce button sends:
+--   A  near the HQ (inside its 25 m reinforce radius): accepted? manpower spent, time per soldier;
+--   B  far from every reinforcement point: refused?
+--   C  inside a structure that is a reinforcement point (a converted house; Wehrmacht: also its
+--      bunker after the Defensive doctrine's first unlock, axis_defense_01): accepted?
+--   D  loaded in a transport halftrack that is a reinforcement point: accepted?
+--   E  near the HQ with too little manpower: refused, or queued?
+-- and captures the garrisoned squad's command card (does the stock Reinforce button show inside?).
+-- Run: python scripts/run-runtime-test.py probe_reinforce --race allies   (also axis, axis_panzer_elite)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local ARMY = {
+	allies = {infantry = "sbps/races/allies/soldiers/rifleman_squad.lua", halftrack = "sbps/races/allies/vehicles/m3_halftrack_squad.lua",
+		convert = "upgrade/convert_ambient_building.lua"},
+	axis = {infantry = "sbps/races/axis/soldiers/grenadier_squad.lua", halftrack = "sbps/races/axis/vehicles/halftrack_squad.lua",
+		convert = "upgrade/convert_ambient_building.lua", bunker = "ebps/races/axis/buildings/axis_bunker.lua", doctrine = "upgrade/axis_defense_01.lua"},
+	axis_panzer_elite = {infantry = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
+		halftrack = "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.lua", convert = "upgrade/convert_ambient_building_panzer_elite.lua"},
+}
+local army = ARMY[race]
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local steps = {}
+local count = 0
+
+local function manpower() return Player_GetResource(me, RT_Manpower) end
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function members(sg) return Squad_Count(squadOf(sg)) end
+local function describe(sg)
+	local squad = squadOf(sg)
+	local reinforcing = "?"
+	local ok, value = pcall(Squad_IsReinforcing, squad)
+	if ok then reinforcing = tostring(value) end
+	return "members " .. Squad_Count(squad) .. " of " .. Squad_GetMax(squad) .. ", manpower " .. manpower()
+		.. ", reinforcing " .. reinforcing .. ", inside " .. tostring(Squad_IsInHoldEntity(squad)) .. ", aboard " .. tostring(Squad_IsInHoldSquad(squad))
+end
+local function look(sg, name)
+	Camera_FocusOnPosition(Squad_GetPosition(squadOf(sg)), false)
+	pcall(Misc_SelectSquad, squadOf(sg), true)
+	TZ_Capture(name)
+end
+local function newGroup(label)
+	count = count + 1
+	return SGroup_Create("tz_rf_" .. label .. "_" .. count)
+end
+
+-- Kill two soldiers, send the reinforce command for two, and watch for `seconds`.
+local function trial(label, sg, seconds, captureName)
+	local t = {}
+	local list = {
+		{name = label .. ": lose two", wait = 1, run = function()
+			Entity_Kill(Squad_EntityAt(squadOf(sg), 0))
+			Entity_Kill(Squad_EntityAt(squadOf(sg), 1))
+		end},
+		{name = label .. ": command", wait = 2, run = function()
+			t.before = members(sg)
+			t.money = manpower()
+			t.start = World_GetGameTime()
+			TZ_Log("info", label .. ": before the command: " .. describe(sg))
+			local ok, problem = pcall(Cmd_ReinforceUnit, sg, 2)
+			TZ_Log("info", label .. ": Cmd_ReinforceUnit " .. (ok and "sent" or ("raised " .. tostring(problem))))
+		end},
+		{name = label .. ": half a second later", wait = 0.5, run = function()
+			TZ_Log("info", label .. ": 0.5 s after the command: " .. describe(sg) .. ", spent " .. (t.money - manpower()))
+			if captureName then look(sg, captureName) end
+		end},
+		{name = label .. ": first soldier", poll = function() return members(sg) > t.before end, timeout = seconds},
+		{name = label .. ": after the first", run = function()
+			TZ_Log("info", label .. ": first soldier after " .. (World_GetGameTime() - t.start) .. " s: " .. describe(sg) .. ", spent " .. (t.money - manpower()))
+		end},
+		{name = label .. ": full", poll = function() return members(sg) >= t.before + 2 end, timeout = seconds},
+		{name = label .. ": result", run = function()
+			TZ_Log("info", label .. ": after " .. (World_GetGameTime() - t.start) .. " s: " .. describe(sg) .. ", spent " .. (t.money - manpower()))
+		end},
+	}
+	return list
+end
+
+table.insert(steps, {name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+	FOW_RevealAll()
+	Player_SetResource(me, RT_Manpower, 3000)
+	TZ_Check("an army this probe covers", army ~= nil, tostring(race))
+end})
+
+if army then
+	-- A: near the HQ.
+	local nearHq = newGroup("near_hq")
+	table.insert(steps, {name = "near HQ squad", run = function() Util_CreateSquads(me, nearHq, BP_GetSquadBlueprint(army.infantry), TZ_NearStart(12, 10)) end})
+	TZ_Append(steps, trial("A near the HQ", nearHq, 40, "probe-near-hq-command-card"))
+
+	-- E: near the HQ, too little manpower.
+	local poor = newGroup("poor")
+	table.insert(steps, {name = "poor squad", run = function() Util_CreateSquads(me, poor, BP_GetSquadBlueprint(army.infantry), TZ_NearStart(16, 6)) end})
+	table.insert(steps, {name = "E poor: manpower 5", wait = 2, run = function() Player_SetResource(me, RT_Manpower, 5) end})
+	TZ_Append(steps, trial("E near the HQ with 5 manpower", poor, 12))
+	table.insert(steps, {name = "E poor: manpower back", run = function()
+		TZ_Log("info", "E: queue after 12 s with 5 manpower: " .. describe(poor))
+		Player_SetResource(me, RT_Manpower, 3000)
+	end})
+	table.insert(steps, {name = "E poor: after manpower returns", wait = 15, run = function() TZ_Log("info", "E: 15 s after the manpower came back: " .. describe(poor)) end})
+
+	-- B: far from every reinforcement point.
+	local far = newGroup("far")
+	table.insert(steps, {name = "far squad", run = function() Util_CreateSquads(me, far, BP_GetSquadBlueprint(army.infantry), TZ_NearStart(70, 70)) end})
+	TZ_Append(steps, trial("B far away", far, 15))
+
+	-- C: inside a converted house far from the HQ.
+	local house = EGroup_Create("tz_rf_house")
+	local housed = newGroup("housed")
+	TZ_Append(steps, {
+		{name = "house", run = function() Util_CreateEntities(me, house, HOUSE, TZ_NearStart(70, -30), 1) end},
+		{name = "convert", wait = 1, run = function() Cmd_InstantUpgrade(house, BP_GetUpgradeBlueprint(army.convert)) end},
+		{name = "converted", poll = function() return Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(house, 1), BP_GetUpgradeBlueprint(army.convert)) end, timeout = 10},
+		{name = "house squad", run = function() Util_CreateSquads(me, housed, BP_GetSquadBlueprint(army.infantry), TZ_NearStart(58, -30)) end},
+		{name = "house squad enters", wait = 1, run = function() Cmd_Garrison(housed, house, false, false, true) end},
+		{name = "house squad inside", poll = function() return Squad_IsInHoldEntity(squadOf(housed)) end, timeout = 20, required = true},
+	})
+	TZ_Append(steps, trial("C inside a converted house", housed, 30, "probe-inside-house-command-card"))
+	TZ_Append(steps, {
+		{name = "C: leave", run = function() Cmd_UngarrisonSquad(housed) end},
+		{name = "C: outside", poll = function() return not Squad_IsInHoldEntity(squadOf(housed)) end, timeout = 10},
+	})
+	TZ_Append(steps, trial("C next to the converted house", housed, 30, "probe-beside-house-command-card"))
+
+	-- D: beside, then loaded in, a transport halftrack far from the HQ (a vehicle loads squads
+	-- through its squad group: Cmd_Garrison with an SGroup sends Command_SquadSquadLoad).
+	local halftrack = newGroup("halftrack")
+	local carried = newGroup("carried")
+	TZ_Append(steps, {
+		{name = "halftrack", run = function() Util_CreateSquads(me, halftrack, BP_GetSquadBlueprint(army.halftrack), TZ_NearStart(40, 75)) end},
+		{name = "carried squad", wait = 1, run = function() Util_CreateSquads(me, carried, BP_GetSquadBlueprint(army.infantry), TZ_NearStart(34, 75)) end},
+	})
+	TZ_Append(steps, trial("D beside a halftrack", carried, 20, "probe-beside-halftrack-command-card"))
+	TZ_Append(steps, {
+		{name = "carried squad boards", wait = 1, run = function() Cmd_Garrison(carried, halftrack, false, false, true) end},
+		{name = "carried squad aboard", poll = function() return Squad_IsInHoldSquad(squadOf(carried)) end, timeout = 20},
+	})
+	TZ_Append(steps, trial("D aboard a halftrack", carried, 30, "probe-aboard-halftrack-command-card"))
+
+	-- C': the Wehrmacht bunker after the Defensive doctrine's first unlock.
+	if army.bunker then
+		local bunker = EGroup_Create("tz_rf_bunker")
+		local bunkered = newGroup("bunkered")
+		TZ_Append(steps, {
+			{name = "doctrine unlock", run = function() Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(army.doctrine)) end},
+			{name = "doctrine owned", poll = function() return Player_HasUpgrade(me, BP_GetUpgradeBlueprint(army.doctrine)) end, timeout = 10},
+			{name = "bunker", run = function() Util_CreateEntities(me, bunker, BP_GetEntityBlueprint(army.bunker), TZ_NearStart(25, 100), 1) end},
+			{name = "bunker squad", wait = 1, run = function() Util_CreateSquads(me, bunkered, BP_GetSquadBlueprint(army.infantry), TZ_NearStart(25, 90)) end},
+			{name = "bunker squad enters", wait = 1, run = function() Cmd_Garrison(bunkered, bunker, false, false, true) end},
+			{name = "bunker squad inside", poll = function() return Squad_IsInHoldEntity(squadOf(bunkered)) end, timeout = 20},
+		})
+		TZ_Append(steps, trial("C' inside the bunker", bunkered, 30, "probe-inside-bunker-command-card"))
+	end
+end
+TZ_Run(steps)

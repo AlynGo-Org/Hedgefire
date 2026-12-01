@@ -1,0 +1,153 @@
+-- Probe: edges of reinforcing a held squad with an engine build that allows it (base
+-- reinforcement design, 2026-11-30; see probe_reinforce_held for the plain case). US Riflemen.
+--   U  command card: a held squad, three soldiers short, selected. Does the game's own Reinforce
+--      button show?
+--   T  two squads in one converted house: the first is reinforced. Does the second stay seated?
+--   C  capacity: a halftrack (12 places) holds three squads with 12 soldiers in all, one of them
+--      short of its full strength. What happens when that one is reinforced?
+--   F  under fire: the house squad is reinforced while enemy Grenadiers shoot at the house. Does
+--      it stay inside and keep firing?
+-- Every check line says what was measured; members' distances from the hold tell inside (about
+-- 0 to 3.5 m for this house, 0 m aboard) from outside.
+-- Run: python scripts/run-runtime-test.py probe_reinforce_held_edges   (tester race: allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local HALFTRACK = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m3_halftrack_squad.lua")
+local GRENADIERS = BP_GetSquadBlueprint("sbps/races/axis/soldiers/grenadier_squad.lua")
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local BIG_HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.lua")
+local CONVERT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")
+local steps = {}
+local count = 0
+
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function held(sg) local s = squadOf(sg) return s ~= nil and (Squad_IsInHoldEntity(s) or Squad_IsInHoldSquad(s)) end
+local function newGroup(label) count = count + 1 return SGroup_Create("tz_re_" .. label .. "_" .. count) end
+local function kill(sg, n) for i = 1, n do Entity_Kill(Squad_EntityAt(squadOf(sg), 0)) end end
+local function where(sg, holdPos)
+	local squad = squadOf(sg)
+	if squad == nil then return "no squad" end
+	local parts = {}
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		if Entity_IsSpawned(entity) then
+			table.insert(parts, string.format("%.1f", World_DistancePointToPoint(Entity_GetPosition(entity), holdPos)))
+		else
+			table.insert(parts, "despawned")
+		end
+	end
+	return Squad_Count(squad) .. " of " .. Squad_GetMax(squad) .. ", held " .. tostring(held(sg)) .. ", at " .. table.concat(parts, " ")
+end
+local function entityPos(eg) return Entity_GetPosition(EGroup_GetSpawnedEntityAt(eg, 1)) end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false); enemy = player end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 5000)
+	end},
+})
+
+-- U and T: a big converted house with two squads, far from the HQ.
+local house = EGroup_Create("tz_re_house")
+local first = newGroup("first")
+local second = newGroup("second")
+TZ_Append(steps, {
+	{name = "house", run = function() Util_CreateEntities(me, house, BIG_HOUSE, TZ_NearStart(70, -30), 1) end},
+	{name = "convert", wait = 1, run = function() Cmd_InstantUpgrade(house, CONVERT) end},
+	{name = "converted", poll = function() return Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(house, 1), CONVERT) end, timeout = 10, required = true},
+	{name = "squads", run = function()
+		Util_CreateSquads(me, first, RIFLEMEN, TZ_NearStart(58, -30))
+		Util_CreateSquads(me, second, RIFLEMEN, TZ_NearStart(58, -24))
+	end},
+	{name = "squads enter", wait = 1, run = function()
+		Cmd_Garrison(first, house, false, false, true)
+		Cmd_Garrison(second, house, false, false, true)
+	end},
+	{name = "both inside", poll = function() return held(first) and held(second) end, timeout = 20, required = true},
+	{name = "U lose three", wait = 1, run = function() kill(first, 3) end},
+	{name = "U select", wait = 2, run = function()
+		Camera_FocusOnPosition(entityPos(house), false)
+		local ok, problem = pcall(Misc_SelectSquad, squadOf(first), true)
+		TZ_Log("info", "U Misc_SelectSquad " .. (ok and "called" or ("raised " .. tostring(problem))))
+	end},
+	{name = "U capture", wait = 2, run = function() TZ_Capture("edges-held-selected-command-card") end},
+	{name = "T reinforce the first", wait = 3, run = function()
+		TZ_Log("info", "T before: first " .. where(first, entityPos(house)) .. "; second " .. where(second, entityPos(house)))
+		Cmd_ReinforceUnit(first, 3)
+	end},
+	{name = "T after", wait = 20, run = function()
+		local a, b = where(first, entityPos(house)), where(second, entityPos(house))
+		TZ_Log("info", "T 20 s later: first " .. a .. "; second " .. b)
+		TZ_Check("T first full and inside", Squad_Count(squadOf(first)) == Squad_GetMax(squadOf(first)) and held(first), a)
+		TZ_Check("T second untouched and inside", Squad_Count(squadOf(second)) == Squad_GetMax(squadOf(second)) and held(second), b)
+		TZ_Capture("edges-two-squads")
+	end},
+})
+
+-- F: under fire.
+local attackers = newGroup("attackers")
+TZ_Append(steps, {
+	{name = "F lose two", run = function() kill(first, 2) end},
+	{name = "F enemy", wait = 1, run = function() Util_CreateSquads(enemy, attackers, GRENADIERS, TZ_NearStart(95, -30)) end},
+	{name = "F fight", wait = 4, run = function()
+		TZ_Log("info", "F before: first " .. where(first, entityPos(house)) .. ", under attack " .. tostring(Squad_IsUnderAttack(squadOf(first), 5)))
+		Cmd_ReinforceUnit(first, 2)
+	end},
+	{name = "F during", wait = 8, run = function()
+		TZ_Log("info", "F 8 s later: first " .. where(first, entityPos(house)) .. ", attacking " .. tostring(Squad_IsAttacking(squadOf(first), 3)))
+		TZ_Capture("edges-under-fire")
+	end},
+	{name = "F after", wait = 8, run = function()
+		local a = where(first, entityPos(house))
+		TZ_Log("info", "F 16 s later: first " .. a .. ", attacking " .. tostring(Squad_IsAttacking(squadOf(first), 3)))
+		TZ_Check("F reinforced under fire and still inside", held(first) and Squad_Count(squadOf(first)) >= 5, a)
+	end},
+	{name = "F end", run = function() SGroup_Kill(attackers) end},
+})
+
+-- C: a full halftrack.
+local halftrack = newGroup("halftrack")
+local a1, a2, a3 = newGroup("aboard1"), newGroup("aboard2"), newGroup("aboard3")
+local function halftrackPos() return Squad_GetPosition(squadOf(halftrack)) end
+TZ_Append(steps, {
+	{name = "C halftrack", wait = 2, run = function() Util_CreateSquads(me, halftrack, HALFTRACK, TZ_NearStart(40, 75)) end},
+	{name = "C squads", wait = 1, run = function()
+		Util_CreateSquads(me, a1, RIFLEMEN, TZ_NearStart(34, 75))
+		Util_CreateSquads(me, a2, RIFLEMEN, TZ_NearStart(34, 81))
+		Util_CreateSquads(me, a3, RIFLEMEN, TZ_NearStart(34, 69))
+	end},
+	{name = "C trim", wait = 1, run = function()
+		kill(a1, 2)   -- 4 of 6
+		kill(a3, 4)   -- 2 of 6: 4 + 6 + 2 = 12 places, the halftrack's capacity
+	end},
+	{name = "C board", wait = 1, run = function()
+		Cmd_Garrison(a1, halftrack, false, false, true)
+		Cmd_Garrison(a2, halftrack, false, false, true)
+		Cmd_Garrison(a3, halftrack, false, false, true)
+	end},
+	{name = "C aboard", wait = 2, run = function()
+		TZ_Log("info", "C aboard: a1 " .. where(a1, halftrackPos()) .. "; a2 " .. where(a2, halftrackPos()) .. "; a3 " .. where(a3, halftrackPos()))
+	end},
+	{name = "C reinforce a1", run = function()
+		local ok, problem = pcall(Cmd_ReinforceUnit, a1, 1)
+		TZ_Log("info", "C Cmd_ReinforceUnit on a1 " .. (ok and "sent" or ("raised " .. tostring(problem))) .. "; queue " .. tostring(Squad_GetProductionQueueSize(squadOf(a1))))
+	end},
+	{name = "C after", wait = 10, run = function()
+		TZ_Log("info", "C 10 s later: a1 " .. where(a1, halftrackPos()) .. "; a2 " .. where(a2, halftrackPos()) .. "; a3 " .. where(a3, halftrackPos()))
+		TZ_Check("C every squad in a consistent state", true, "see the info lines")
+		TZ_Capture("edges-full-halftrack")
+	end},
+	{name = "C unload all", run = function() Cmd_UngarrisonSquad(a1); Cmd_UngarrisonSquad(a2); Cmd_UngarrisonSquad(a3) end},
+	{name = "C unloaded", wait = 5, run = function()
+		TZ_Log("info", "C after unloading: a1 " .. where(a1, halftrackPos()) .. "; a2 " .. where(a2, halftrackPos()) .. "; a3 " .. where(a3, halftrackPos()))
+	end},
+})
+TZ_Run(steps)

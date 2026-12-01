@@ -1,0 +1,43 @@
+-- Probe: every global name the game's SCAR environment offers (base reinforcement design,
+-- 2026-11-30). The engine's own functions are documented nowhere in the game's files, and the
+-- stock scripts use only some of them; this lists what exists, so a design relies on a name only
+-- after the list shows it. Functions are listed by name, other values with their value.
+-- Run: python scripts/run-runtime-test.py probe_scar_functions
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local LINE = 1200
+
+local function emit(kind, names)
+	local line = ""
+	for i = 1, table.getn(names) do
+		local piece = names[i]
+		if string.len(line) + string.len(piece) + 1 > LINE then
+			TZ_Log("info", kind .. "|" .. line)
+			line = ""
+		end
+		if line == "" then line = piece else line = line .. " " .. piece end
+	end
+	if line ~= "" then TZ_Log("info", kind .. "|" .. line) end
+end
+
+TZ_Run({
+	{name = "globals", run = function()
+		local functions = {}
+		local values = {}
+		for name, value in pairs(_G) do
+			if type(name) == "string" then
+				if type(value) == "function" then
+					table.insert(functions, name)
+				elseif type(value) == "number" or type(value) == "string" or type(value) == "boolean" then
+					table.insert(values, name .. "=" .. tostring(value))
+				end
+			end
+		end
+		table.sort(functions)
+		table.sort(values)
+		TZ_Log("info", "functions " .. table.getn(functions) .. ", values " .. table.getn(values))
+		emit("function", functions)
+		emit("value", values)
+	end},
+})

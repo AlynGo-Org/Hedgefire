@@ -161,7 +161,7 @@ could not cast a targeted Repair with those flags on its own structure (revision
 
 A precedent shows that the engine accepts a combination; how it behaves is measured with the
 [runtime harness](runtime-testing.md). Probes and cases are in `tests/runtime/cases/`; all
-measured from 2026-11-09 to 2026-11-26, with US units unless a row names another army.
+measured from 2026-11-09 to 2026-11-30, with US units unless a row names another army.
 
 | Behaviour | Measured by |
 | --- | --- |
@@ -199,6 +199,9 @@ measured from 2026-11-09 to 2026-11-26, with US units unless a row names another
 | A rank's `range_weapon_modifier` on `hardpoint_01` lengthens the range at which the gun engages on its own: a rank-5 Sherman (40 -> 60 m), Panzer IV (40 -> 60 m) and Jagdpanther (45 -> 67.5 m) hit an unarmed truck at 51 to 60 m where a stock gun of 40 m stayed silent. A rank's `max_squad_size` factor lets `Cmd_InstantReinforceUnit` fill the new size, and the squad refills to it after losses (Riflemen 7, Grenadiers 5, Panzer Grenadiers 4); a rank's `health_regeneration_modifier` +0.022 `apply_to_entity` heals 0.176 hit points a second | `veterancy_five_ranks` (runs in `docs/veterancy.md`) |
 | A mod's copies of `art/ui/screens/decorators.screen` and `decorators_widescreen.screen` replace the stock ones in game: art objects added to the squad and vehicle decorators (`upgrade04`, `upgrade05`) show the texture a path upgrade's `ui_decorator_action` gives them, and an added indicator (`upgrade_indicator05`) flashed with an added flash of the mod's copy of `art/ui/animations/decorators.lua` (caught fading 0.5 s after the rank-up). Buying any squad upgrade floats the stock upgrade kicker (a blue circle with an arrow) above the squad for a few seconds | `veterancy_five_ranks` (run `20261127T073111Z`) |
 | The selection panel draws a squad's rank strip (64 x 32) over its badge, and rank 3's three marks fill the badge's width: a wider row hung past it. Panzer Elite squads (`hide_ingame_veterancy_art`) show neither panel marks nor a rank-up message, and the British officers no panel marks, at any rank; Wehrmacht ranks bought at the Kampfkraft Center showed no rank-up message in captures 1.5 s after the purchase, the stock level 3 included | `veterancy_five_ranks` screenshots |
+| The engine refuses every reinforcement of a squad that is held, by three tests in `WW2Mod.dll`; no data action or SCAR command adds a member to a held squad, and an order queued outside is cancelled or paused while the squad is held. Without the tests the new soldier stands outside the hold; seating the new soldier takes the engine's own exit and instant load | the probes in [`base-reinforcement.md`](base-reinforcement.md#measured-2026-11-30) |
+| A hold's panel shows its occupants' badges; a click on a badge opens that squad's own panel, with its Reinforce button (`game/taskbar.lua`, `taskbar_hold_selection_panel`) | `probe_reinforce_held_ui` with posted clicks (run `20261130T211702Z`) |
+| `DllName` in a module descriptor may name a DLL inside the mod folder (`Hedgefire\HedgefireSpike`); `ModManager.dll` loads it by name | `probe_reinforce_held_ui` (run `20261130T211120Z`) |
 
 ## This project against these patterns (audit, 2026-11-07)
 
