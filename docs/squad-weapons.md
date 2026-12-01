@@ -306,6 +306,8 @@ off unless stated; run ids are folders under `reports/runtime/`.
   (`20261201T141557Z`), British 18 (`20261201T141912Z`), `base_reinforcement_hold` 35
   (`20261201T142101Z`), `base_reinforcement_hq` 26 (`20261201T142543Z`), `veterancy_five_ranks` US 24
   (`20261201T142942Z`), no failure.
+- **Start-up** (`--boots 20`, the final build deployed): 20 clean starts, no crash
+  (`20261201T174559Z-boots`). This feature changes no building file.
 - **AI game** (`ai_squad_weapons`, run `20261201T150630Z`): the Wehrmacht tester's side handed to
   the AI (`AI_Enable` raised nothing, but that side held no weapon all game, so it most likely did
   not play) against the stock US AI. Eleven game minutes were recorded before the run's wall-clock

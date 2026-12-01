@@ -1560,7 +1560,7 @@ git commit -m "test: squad weapons cards and an AI game"
 - [x] **Step 4: The spec.** Status: "built and verified on 2026-12-01". Add "## Verified (2026-12-01)"
   with every case, army, check count and run id, the measurements of the UI case, and the AI summary.
 
-- [ ] **Step 5: The whole set, once.**
+- [x] **Step 5: The whole set, once.**
 
 ```powershell
 node scripts/build-veterancy.js --check
@@ -1580,9 +1580,9 @@ python scripts/run-runtime-test.py --boots 20
 
   Run on 2026-12-01: every build and icon check `"ok": true`, the toolchain rebuilt every stock file,
   the engine module tests and the 14 `test-manage` tests passed, `manage.py check` ok. The 20 starts
-  are still to run: when this step came, a copy of the game not started by the harness was open
-  (`RelicCOH.exe -dev`), and the harness never runs beside the owner's game. The 5 starts of
-  Task 4 (`20261201T130954Z`) had no crash; this feature changes no building file.
+  waited until the owner closed a copy of the game the harness had not started (`RelicCOH.exe -dev`;
+  the harness never runs beside the owner's game), then ran the same evening: 20 clean starts, no
+  crash (`20261201T174559Z-boots`, `manage.py check` ok before it).
 
 - [x] **Step 6: Commit**
 
