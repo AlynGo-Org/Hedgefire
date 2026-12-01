@@ -283,6 +283,15 @@ if (write) {
     const earlier = fs.existsSync(filename) && lib.sha(fs.readFileSync(filename)) === previousFiles.get(file.relative) ? [fs.readFileSync(filename)] : [];
     lib.writeSource(file.relative, file.candidate, earlier);
   }
+  // A file an earlier build of this feature wrote and this plan no longer has (a type or a size
+  // taken out of the configuration) goes, but only while it is exactly what that build wrote;
+  // otherwise another build owns it now, or it was edited, and it stays for its owner to check.
+  const planned = new Set(files.map(file => file.relative));
+  for (const [relative, sha] of previousFiles) {
+    const filename = path.join(lib.source, relative);
+    if (planned.has(relative) || !fs.existsSync(filename) || lib.sha(fs.readFileSync(filename)) !== sha) continue;
+    fs.unlinkSync(filename);
+  }
   localization.writeFeatureStrings('squad-weapons', strings, previousReport?.strings ? [previousReport.strings] : []);
   for (const {relative, text} of dataFiles) {
     const filename = dataPath(relative);

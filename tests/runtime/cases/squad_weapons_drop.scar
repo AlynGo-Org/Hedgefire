@@ -106,6 +106,7 @@ for t = 1, table.getn(TYPES) do
 			TZ_Check(id .. ": holds three and the other weapon, with spares", Squad_GetNumSlotItem(squad, ITEM) == 3 and Squad_GetNumSlotItem(squad, OTHER) == 1 and Squad_Count(squad) < 4,
 				Squad_Count(squad) .. " men, " .. Squad_GetNumSlotItem(squad, ITEM) .. " of the type, " .. Squad_GetNumSlotItem(squad, OTHER) .. " other")
 			position = Squad_GetPosition(squad)
+			Camera_FocusOnPosition(position, false)
 			Cmd_Ability(sg, dropOf(id, role))
 		end},
 		{name = id .. ": dropped", wait = 1.5, run = function()
@@ -135,6 +136,8 @@ for t = 1, table.getn(TYPES) do
 				end)
 			end},
 			{name = "enemy holds them", poll = function() return Squad_GetNumSlotItem(squadOf(esg), ITEM) == 3 end, timeout = 25},
+			-- The enemy leaves before the next scene: left there it shoots the next squads.
+			{name = "enemy leaves", wait = 1, run = function() SGroup_DestroyAllSquads(esg) end},
 		})
 	end
 	TZ_Append(steps, {

@@ -496,7 +496,6 @@
     "abilities/hedgefire_repair_ability_pe.rgd",
     "abilities/hedgefire_repair_ability_pe_improved.rgd",
     "abilities/hedgefire_repair_ability_over_repair.rgd",
-    "upgrade/allies_cw/items/commonwealth_sgt_expert_engineer.rgd",
     "abilities/hedgefire_garrisoned_marker.rgd",
     "upgrade/hedgefire_garrisoned.rgd",
     "upgrade/hedgefire_repair_on.rgd"
@@ -564,31 +563,31 @@
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry.rgd",
-      "sha256": "46113fcb6af54f22b2abe79c63001374d6b56920e0b42ec86dc89ebb2d440677"
+      "sha256": "dddd877d29ffc174cd5f0c9ce929fbfba3c6bf8c592b2bcb50302811b3fe9f4b"
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
-      "sha256": "f89c80bda863a3d7db7a88074ff98f03630904bd2b326e7667fd64bcf5b029ea"
+      "sha256": "bdef574a8245997fb750f2786090c7a6669d868140c4c041cc29fdef6e728974"
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
-      "sha256": "dadebe3e62309d7e324418fed3d97056e748d548035448cd0fc158675e80622c"
+      "sha256": "55ca05d197bb9b5389562bdcb81b9d58bd5278a571b79c7d6f8a0c693e9fad80"
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
-      "sha256": "8e1e72314f0199de591fd9d1fa01d8c5532f44e8be7aa7d740547bd3866cd740"
+      "sha256": "c4f7f4b69e8c88f4e4a9f14603b690a088fb151a4802ec9152fe7f562ff830ab"
     },
     {
       "file": "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
-      "sha256": "a0bd59add51869c229807cb379d2b8cded1a587aa07d0c92119a3bf2f8dbf681"
+      "sha256": "cae57ff6ad9dd591036ea69b3297994afb3980d19e76500716ff9b61e5c3ea8b"
     },
     {
       "file": "sbps/races/axis/soldiers/pioneer_squad.rgd",
-      "sha256": "c189132c1304e054b61af2eeed28bf18c89cf8ff6f746c582a568e69cf7a2dd9"
+      "sha256": "94e7c2dd144bac53580e233a33f38ad5c80070ab8b68c2d19eca6a05b3276f5a"
     },
     {
       "file": "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
-      "sha256": "5fa171488f6e7e10526299704f51fac203aee3318b91cba1d166007587e05d32"
+      "sha256": "d38cd8ec7ba5d157543e7be02d4760acb7230633e2769d2ac2aabaa92ac0b9be"
     },
     {
       "file": "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
@@ -596,23 +595,23 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
-      "sha256": "981c5a1df86e2a0da1dfbadd364ef6088a6b8d021130f536fbe02bc2d173c3f8"
+      "sha256": "1dda2a3efed37d28b97ccb809d42d73966bf42901e8f930846c575b7953b8fd1"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
-      "sha256": "9d94370d30e84780e0eca36adfa9b6e95098555eaf5168f5acc33547ba844d81"
+      "sha256": "a027e6809977dcb9a4a019925a2936e13dd50464eae94ba88f698253e2111745"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
-      "sha256": "cf94c42cc84fb481ca4fa75c725f58b8aaf8939ed115d641d1a1ff2743c491f8"
+      "sha256": "3a850728a40913b054a455ad09783ab11b6298c64b7871e959367190dc0dab3a"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
-      "sha256": "39c437ac7bf5250cd8ebe3ab26c76a420e58fe1fc67e748990542bfe342dcbb9"
+      "sha256": "e6fafb5a18054a62e119f16b443ce311c5022a0e4e7eedd5d0a14ef73a3f0a23"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd",
-      "sha256": "3bd44520148c47f92d7c037e4b2e25222bed5567fd8e00ce922388d148cd289b"
+      "sha256": "a7931345c065e1be489efaabfd2a97ee39276b134bf2c5b886d67bea67afc86d"
     },
     {
       "file": "ebps/races/allies/buildings/hq.rgd",
@@ -1706,7 +1705,7 @@
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "c9b8c89b94c50d3383dca24b38f768d40e6c1f1b85228f41e5188d08afede4d0"
+      "sha256": "a25071efcdda4cdf306741288975fee32747d6d0c3dc68a4a3fb7e4c36b018c5"
     }
   ],
   "strings": [

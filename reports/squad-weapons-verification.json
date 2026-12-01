@@ -1,0 +1,2048 @@
+{
+  "ok": true,
+  "design": "docs/squad-weapons.md",
+  "base": "Original Tales of Valor 2.602",
+  "items": [
+    {
+      "file": "slot_item/allies_m18_recoilless_rifle.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/allies_m2_flamethrower_item.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/axis_flammenwerfer_42_item.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/axis_mg42.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/axis_panzerschreck.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/commonwealth_boys_at_rifle.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/commonwealth_demo_charges.rgd",
+      "slot_size": [
+        2,
+        0
+      ]
+    },
+    {
+      "file": "slot_item/commonwealth_expert_wrench.rgd",
+      "slot_size": [
+        2,
+        0
+      ]
+    },
+    {
+      "file": "slot_item/commonwealth_piat.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/commonwealth_sharpshooter_rifle.rgd",
+      "slot_size": [
+        4,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/la_fiere_allies_m18_recoilless_rifle.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/minesweeper.rgd",
+      "slot_size": [
+        2,
+        0
+      ]
+    },
+    {
+      "file": "slot_item/panzer_elite_g43.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/panzer_elite_panzerschreck.rgd",
+      "slot_size": [
+        4,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/panzer_elite_panzerschreck_dropped.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "slot_item/villers_bocage_piat.rgd",
+      "slot_size": [
+        2,
+        1
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "file": "upgrade/allies/items/allies_paratrooper_anti_tank_package.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/allies_m18_recoilless_rifle.rgd",
+        "slot_item/allies_m18_recoilless_rifle.rgd"
+      ],
+      "squads": 7,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/allies/items/allies_rifle_squad_anti_infantry_package.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/allies_thompson_smg.rgd",
+        "slot_item/allies_thompson_smg.rgd",
+        "slot_item/allies_thompson_smg.rgd",
+        "slot_item/allies_thompson_smg.rgd"
+      ],
+      "squads": 3,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/allies/items/allies_m2_flamethrower.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/allies_m2_flamethrower_item.rgd"
+      ],
+      "squads": 5,
+      "written": true,
+      "companion": "upgrade/allies/items/hedgefire_allies_m2_flamethrower_more.rgd"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_minesweeper.rgd",
+      "kind": "tool",
+      "gives": [
+        "slot_item/minesweeper.rgd"
+      ],
+      "squads": 5,
+      "written": false,
+      "companion": null
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_expert_engineer.rgd",
+      "kind": "tool",
+      "gives": [
+        "slot_item/commonwealth_expert_wrench.rgd"
+      ],
+      "squads": 4,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_piat_package.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/commonwealth_piat.rgd",
+        "slot_item/commonwealth_piat.rgd"
+      ],
+      "squads": 4,
+      "written": true,
+      "companion": "upgrade/allies_cw/items/hedgefire_commonwealth_sgt_piat_package_more.rgd"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_demolitions.rgd",
+      "kind": "tool",
+      "gives": [
+        "slot_item/minesweeper.rgd",
+        "slot_item/commonwealth_demo_charges.rgd"
+      ],
+      "squads": 4,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_rifle_grenade.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/commonwealth_rifle_grenade.rgd",
+        "slot_item/commonwealth_rifle_grenade.rgd"
+      ],
+      "squads": 4,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_recon_team.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/commonwealth_sharpshooter_rifle.rgd"
+      ],
+      "squads": 4,
+      "written": true,
+      "companion": "upgrade/allies_cw/items/hedgefire_commonwealth_sgt_recon_team_more.rgd"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_bren_package.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/commonwealth_bren_mark_2.rgd",
+        "slot_item/commonwealth_bren_mark_2.rgd"
+      ],
+      "squads": 4,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_mg42.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/axis_mg42.rgd"
+      ],
+      "squads": 8,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_panzerschreck.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/axis_panzerschreck.rgd"
+      ],
+      "squads": 10,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis/items/axis_flammenwerfer42_flamethrower.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/axis_flammenwerfer_42_item.rgd"
+      ],
+      "squads": 3,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_minesweeper.rgd",
+      "kind": "tool",
+      "gives": [
+        "slot_item/minesweeper.rgd"
+      ],
+      "squads": 4,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_mp44.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/axis_mp44.rgd",
+        "slot_item/axis_mp44.rgd"
+      ],
+      "squads": 2,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_volksgrenadier_smg.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/axis_mp40_smg.rgd",
+        "slot_item/axis_mp40_smg.rgd",
+        "slot_item/axis_mp40_smg.rgd",
+        "slot_item/axis_mp40_smg.rgd",
+        "slot_item/axis_mp40_smg.rgd"
+      ],
+      "squads": 7,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_volksgrenadier_smg_trun_v0.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/axis_mp40_smg.rgd",
+        "slot_item/axis_mp40_smg.rgd",
+        "slot_item/axis_mp40_smg.rgd",
+        "slot_item/axis_mp40_smg.rgd",
+        "slot_item/axis_mp40_smg.rgd"
+      ],
+      "squads": 1,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis_pe/items/panzer_elite_falschirmjager_fg42_package.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/panzer_elite_falschirmjager_fg42.rgd",
+        "slot_item/panzer_elite_falschirmjager_fg42.rgd",
+        "slot_item/panzer_elite_falschirmjager_fg42.rgd",
+        "slot_item/panzer_elite_falschirmjager_fg42.rgd"
+      ],
+      "squads": 1,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis_pe/items/panzer_elite_squad_mp44_package.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/panzer_elite_mp44.rgd",
+        "slot_item/panzer_elite_mp44.rgd",
+        "slot_item/panzer_elite_mp44.rgd",
+        "slot_item/panzer_elite_mp44.rgd"
+      ],
+      "squads": 3,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis_pe/items/panzer_elite_squad_g43_package.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/panzer_elite_g43.rgd",
+        "slot_item/panzer_elite_g43.rgd"
+      ],
+      "squads": 3,
+      "written": true,
+      "companion": null
+    },
+    {
+      "file": "upgrade/axis_pe/items/panzer_elite_squad_anti_tank_package.rgd",
+      "kind": "weapon",
+      "gives": [
+        "slot_item/panzer_elite_panzerschreck.rgd"
+      ],
+      "squads": 3,
+      "written": true,
+      "companion": null
+    }
+  ],
+  "squads": [
+    {
+      "relative": "sbps/races/allies/soldiers/airborne_infantry.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/airborne_infantry_at_crew.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp_noupgrade.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/airborne_infantry_sp_m07.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/battle_sim_airborne_infantry_recoilless.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/battle_sim_ranger_team_bazooka.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/battle_sim_rifleman_squad_bar.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/engineer_infantry.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies/items/allies_m2_flamethrower.rgd"
+      ],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies/items/allies_m2_flamethrower.rgd"
+      ],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies/items/allies_m2_flamethrower.rgd"
+      ],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies/items/allies_m2_flamethrower.rgd"
+      ],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/flamethrower_test.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies/items/allies_m2_flamethrower.rgd"
+      ],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/ranger_team.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/ranger_team_sp_bazooka.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/rifleman_squad.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/rifleman_squad_deadforever_sp.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/rifleman_squad_reinforcement.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/rifleman_squad_sp_m01.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/rifleman_squad_sp_medic.rgd",
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/rifleman_squad_sp_tutorial.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/captain.rgd",
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd",
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/commando_squad_57mm_sp.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/commando_squad_mg42_sp.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/commando_squad_no_veterancy_bonus.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/commando_squad_sniper_sp.rgd",
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies_cw/items/commonwealth_sgt_piat_package.rgd"
+      ],
+      "upgrade_count_unlimited": true,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/flamethrower_test.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies_cw/items/commonwealth_sgt_piat_package.rgd"
+      ],
+      "upgrade_count_unlimited": true,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/infantry_piper_squad.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies_cw/items/commonwealth_sgt_recon_team.rgd"
+      ],
+      "upgrade_count_unlimited": true,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/lieutenant_sp_m08.rgd",
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/rifleman_squad_reinforcement.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies_cw/items/commonwealth_sgt_recon_team.rgd"
+      ],
+      "upgrade_count_unlimited": true,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/sapper_anim_test_squad.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 11,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies_cw/items/commonwealth_sgt_piat_package.rgd"
+      ],
+      "upgrade_count_unlimited": true,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad.rgd",
+      "num_slots": [
+        2,
+        2
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies_cw/items/commonwealth_sgt_recon_team.rgd"
+      ],
+      "upgrade_count_unlimited": true,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies_cw/items/commonwealth_sgt_recon_team.rgd"
+      ],
+      "upgrade_count_unlimited": true,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/tommy_squad_starting.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/vehicle_crew_squad.rgd",
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [
+        "upgrade/allies_cw/items/commonwealth_sgt_piat_package.rgd"
+      ],
+      "upgrade_count_unlimited": true,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/_test_grenadier_squad.rgd",
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/battle_sim_grenadier_mg42.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/battle_sim_grenadier_panzerschreck.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/flame_test_squad.rgd",
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/grenadier_squad.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/grenadier_squad_2_mg42_sp.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/knights_cross_holder.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/knights_cross_holder_single.rgd",
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/luftwaffe_trun_v0_squad.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/pioneer_squad.rgd",
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/trun_grenadier_squad.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": null,
+        "machine_gun": null
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/trun_stormtrooper_squad.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/villers_bocage_crew_squad.rgd",
+      "num_slots": [
+        2,
+        2
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/villers_bocage_voss_squad.rgd",
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_2_panzerfausts_sp.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_deadforever_sp.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_no_reinforce_cost.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_no_retreat.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_sp_noleapfrog.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/volksgrenadier_trun_v0_squad.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_trun_v0_squad.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd",
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    }
+  ],
+  "squads_without_a_drop_cell": [
+    "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd"
+  ],
+  "abilities": [
+    "abilities/hedgefire_drop_bazooka_7.rgd",
+    "abilities/hedgefire_drop_bazooka_9.rgd",
+    "abilities/hedgefire_drop_bazooka_11.rgd",
+    "abilities/hedgefire_drop_recoilless_rifle_7.rgd",
+    "abilities/hedgefire_drop_recoilless_rifle_9.rgd",
+    "abilities/hedgefire_drop_recoilless_rifle_11.rgd",
+    "abilities/hedgefire_drop_panzerschreck_7.rgd",
+    "abilities/hedgefire_drop_panzerschreck_9.rgd",
+    "abilities/hedgefire_drop_panzerschreck_11.rgd",
+    "abilities/hedgefire_drop_piat_7.rgd",
+    "abilities/hedgefire_drop_piat_9.rgd",
+    "abilities/hedgefire_drop_piat_11.rgd",
+    "abilities/hedgefire_drop_boys_rifle_7.rgd",
+    "abilities/hedgefire_drop_boys_rifle_9.rgd",
+    "abilities/hedgefire_drop_boys_rifle_11.rgd",
+    "abilities/hedgefire_drop_bar_7.rgd",
+    "abilities/hedgefire_drop_bar_12.rgd",
+    "abilities/hedgefire_drop_m1919_7.rgd",
+    "abilities/hedgefire_drop_m1919_12.rgd",
+    "abilities/hedgefire_drop_cal50_7.rgd",
+    "abilities/hedgefire_drop_cal50_12.rgd",
+    "abilities/hedgefire_drop_mg42_7.rgd",
+    "abilities/hedgefire_drop_mg42_12.rgd",
+    "abilities/hedgefire_drop_bren_7.rgd",
+    "abilities/hedgefire_drop_bren_12.rgd",
+    "abilities/hedgefire_drop_remove_allies_50cal_hmg_squad_item.rgd",
+    "abilities/hedgefire_drop_remove_allies_m18_recoilless_rifle.rgd",
+    "abilities/hedgefire_drop_remove_allies_m1918_bar.rgd",
+    "abilities/hedgefire_drop_remove_allies_m1919_lmg_item.rgd",
+    "abilities/hedgefire_drop_remove_allies_m9bazooka.rgd",
+    "abilities/hedgefire_drop_remove_axis_mg42.rgd",
+    "abilities/hedgefire_drop_remove_axis_mg42_hmg_item.rgd",
+    "abilities/hedgefire_drop_remove_axis_panzerschreck.rgd",
+    "abilities/hedgefire_drop_remove_axis_panzerschreck_knights_cross.rgd",
+    "abilities/hedgefire_drop_remove_commonwealth_boys_at_rifle.rgd",
+    "abilities/hedgefire_drop_remove_commonwealth_bren_mark_2.rgd",
+    "abilities/hedgefire_drop_remove_commonwealth_piat.rgd",
+    "abilities/hedgefire_drop_remove_la_fiere_allies_m18_recoilless_rifle.rgd",
+    "abilities/hedgefire_drop_remove_panzer_elite_panzerschreck.rgd",
+    "abilities/hedgefire_drop_remove_panzer_elite_panzerschreck_dropped.rgd",
+    "abilities/hedgefire_drop_remove_panzer_elite_panzerschreck_no_slot.rgd",
+    "abilities/hedgefire_drop_remove_trun_axis_panzerschreck.rgd",
+    "abilities/hedgefire_drop_remove_villers_bocage_piat.rgd"
+  ],
+  "scar": {
+    "module": "Data/scar/hedgefire_squad_weapons.scar",
+    "import": "import(\"hedgefire_squad_weapons.scar\")",
+    "interval": 0.25
+  },
+  "files": [
+    {
+      "file": "slot_item/allies_m18_recoilless_rifle.rgd",
+      "sha256": "a7280cd85c192ac5cca9e80ac0a0adc36fb596a20c3ff741d00ca6a6ff7f48a1"
+    },
+    {
+      "file": "slot_item/allies_m2_flamethrower_item.rgd",
+      "sha256": "878b73465573c169e3e69ab7e1737e8c3efa94b263f254d890de97893253c16c"
+    },
+    {
+      "file": "slot_item/axis_flammenwerfer_42_item.rgd",
+      "sha256": "5c31b6eb096a30f5312bf1fa993286ef7d91fd214f0b1464684a91eea1f93706"
+    },
+    {
+      "file": "slot_item/axis_mg42.rgd",
+      "sha256": "bebbc3a32af9ced446346bcc661a6107674ea9d8e0cfaa61bee4c074be91a7f2"
+    },
+    {
+      "file": "slot_item/axis_panzerschreck.rgd",
+      "sha256": "8567d81cc9ebd09d0a925aa2423d607fb96ed3ca532735495c9d854183e9d3ca"
+    },
+    {
+      "file": "slot_item/commonwealth_boys_at_rifle.rgd",
+      "sha256": "fc6b350eac0a101fa145e23f3a8c8d33f1591d58235813dc6a203f4280bbab4a"
+    },
+    {
+      "file": "slot_item/commonwealth_demo_charges.rgd",
+      "sha256": "ae727f5c8686eda143df3b3ee72b575ea381ca56ab2a2f503f780b5bc7db174b"
+    },
+    {
+      "file": "slot_item/commonwealth_expert_wrench.rgd",
+      "sha256": "f53deb953e96e56446cfbae9cfa43960fe427ee77b72720c3054a94e405ed1f7"
+    },
+    {
+      "file": "slot_item/commonwealth_piat.rgd",
+      "sha256": "5a38730ff42fe7f43a5b9f5de2bd1b18166bd6b22582722f789f77752c542adf"
+    },
+    {
+      "file": "slot_item/commonwealth_sharpshooter_rifle.rgd",
+      "sha256": "1e9e043b1fafc27d60cba280598cae18a6bf7ddc0e8d39240c70760ac40e5c84"
+    },
+    {
+      "file": "slot_item/la_fiere_allies_m18_recoilless_rifle.rgd",
+      "sha256": "2389fe06cb2d9a287dddd9ba17d7fe029296aa28199d8fee8a225cd3816bc426"
+    },
+    {
+      "file": "slot_item/minesweeper.rgd",
+      "sha256": "12289244d52a73f2fe96b47063222570b3f028b2ce7ff42451c36336626e5bbd"
+    },
+    {
+      "file": "slot_item/panzer_elite_g43.rgd",
+      "sha256": "79c80e5b33ab397b77a1368c4544dcb5e9ff4ca841b5f6cf8bdea6448822969d"
+    },
+    {
+      "file": "slot_item/panzer_elite_panzerschreck.rgd",
+      "sha256": "7aea8d6ab53d908c6b1cb6b296be558492cb428c8e6d67d2d490519a8867d8cc"
+    },
+    {
+      "file": "slot_item/panzer_elite_panzerschreck_dropped.rgd",
+      "sha256": "7aea8d6ab53d908c6b1cb6b296be558492cb428c8e6d67d2d490519a8867d8cc"
+    },
+    {
+      "file": "slot_item/villers_bocage_piat.rgd",
+      "sha256": "a0e46a39dcf6e6cf11954fd1d51a6da72c85d308154df73dcb1929189878842a"
+    },
+    {
+      "file": "upgrade/allies/items/allies_m2_flamethrower.rgd",
+      "sha256": "15d8778ac7b5d18294521a1638d5be1a986eec29e582a5533cf112a7c0c55338"
+    },
+    {
+      "file": "upgrade/allies/items/allies_paratrooper_anti_tank_package.rgd",
+      "sha256": "f34947b5ab482fe6676b9c09f008953d819c711de2fa0c0704a4cd28a74c2567"
+    },
+    {
+      "file": "upgrade/allies/items/allies_rifle_squad_anti_infantry_package.rgd",
+      "sha256": "6061b0e481b14e8f95f3ae9d3473e08ef9753c52341638334f000a847b763c89"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_bren_package.rgd",
+      "sha256": "84811b33b8dd0156ac7148107a3067034097737bd8666f1318b938c52c0f3566"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_demolitions.rgd",
+      "sha256": "1e3e290fea3fe0765f95c1c74355319253ff38762ad2bb6c9eabc7eacd87241b"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_expert_engineer.rgd",
+      "sha256": "b6f2bc4d733c048e10b7499da1039de431a3fab328d6109a68f27b260a2f7387"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_piat_package.rgd",
+      "sha256": "6054369398dd7212ffd2a2edeb87caa84948ef7be549e6e5468ac5c1c135eba4"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_recon_team.rgd",
+      "sha256": "2ece2e13549ab8803e68e4c2a9f26c4a02eb7efb35233407c0be27e02c983ab0"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_rifle_grenade.rgd",
+      "sha256": "f982875f9f72b804f7dfed8b46c593d84d9c4462dd905aa339c2abf56b9a987e"
+    },
+    {
+      "file": "upgrade/axis/items/axis_flammenwerfer42_flamethrower.rgd",
+      "sha256": "bec508a528af532fb409a1271c4ab1566a1da2108abf8baf6f62ab40c9f440f7"
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_mg42.rgd",
+      "sha256": "4d75f3b5daa6404c60d13f2252286c513bc21d82c7132c5a5da2960f4d2b0300"
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_minesweeper.rgd",
+      "sha256": "bf409b9f035ffcffbda0eb678a3d262c7c9afe4463e6eb0094aea2bdae080408"
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_mp44.rgd",
+      "sha256": "8432a286eac9ae4dee4aafc1b475126e56a9a1480b1db9c541ceea5313570391"
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_panzerschreck.rgd",
+      "sha256": "b6e3761e759ae1ac42ef7159eeed877768dd3f681aaaa00b25c9ed2fc97df938"
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_volksgrenadier_smg.rgd",
+      "sha256": "d6f69f807495dd8f12be066653b3c0eb1b8152298413bca57840329a36f7e3df"
+    },
+    {
+      "file": "upgrade/axis/items/axis_squad_item_volksgrenadier_smg_trun_v0.rgd",
+      "sha256": "dace68689bf9f7adaf6385df6340a56ae558ecf99230cb170242c7a92c43a457"
+    },
+    {
+      "file": "upgrade/axis_pe/items/panzer_elite_falschirmjager_fg42_package.rgd",
+      "sha256": "b2465f0f1dc9dc4676e7c09240de8749f8e411d729c7f482fe05abb3f889fbf5"
+    },
+    {
+      "file": "upgrade/axis_pe/items/panzer_elite_squad_anti_tank_package.rgd",
+      "sha256": "f492fc9023cc70534330e7b7cda3e4f5a2128455c520fbd4959bedfb81c45034"
+    },
+    {
+      "file": "upgrade/axis_pe/items/panzer_elite_squad_g43_package.rgd",
+      "sha256": "3e360d2e0535bea1469299860c7934b127e971ae66792a2554aa49d6767325f0"
+    },
+    {
+      "file": "upgrade/axis_pe/items/panzer_elite_squad_mp44_package.rgd",
+      "sha256": "9dd38844e68910fc59c1dcb0fbf281cc2967962b0f0185ed16a5095b3dfc0bae"
+    },
+    {
+      "file": "upgrade/allies/items/hedgefire_allies_m2_flamethrower_more.rgd",
+      "sha256": "114df153f3f2b3150ee5420808cd2cc3e201754cc4c6ea2c27a8da3e87f565f2"
+    },
+    {
+      "file": "upgrade/allies_cw/items/hedgefire_commonwealth_sgt_piat_package_more.rgd",
+      "sha256": "5a0b7fdc214068a91c214db756e8614a42eed741fdee4ee23bc06ef9c790e502"
+    },
+    {
+      "file": "upgrade/allies_cw/items/hedgefire_commonwealth_sgt_recon_team_more.rgd",
+      "sha256": "1a8298002370bf5fa55741a3c5b081ddc35173613966cf7397a35a07a369e8eb"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_bazooka.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_recoilless_rifle.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_panzerschreck.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_piat.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_boys_rifle.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_bar.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_m1919.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_cal50.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_mg42.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_bren.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bazooka_7.rgd",
+      "sha256": "a401de8bddfd8630eb0b56d02b6d163323aacc61c131ad8dd060fcbb57b15f4c"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bazooka_9.rgd",
+      "sha256": "75893049f76983eddd4e04cb0b0f3a71f9defb283ebd8d6d116456047f29c6c9"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bazooka_11.rgd",
+      "sha256": "ab785030773c982c4434d1dc4a7cce811acdacb053ca94bb7077b1f9f113b107"
+    },
+    {
+      "file": "abilities/hedgefire_drop_recoilless_rifle_7.rgd",
+      "sha256": "a1eccd908c178bbfd8a02077fec0c6eed408e0d94a5fd1d715198fee5b73f030"
+    },
+    {
+      "file": "abilities/hedgefire_drop_recoilless_rifle_9.rgd",
+      "sha256": "19fe3d92325435d06e90e0dae74b2dd049d8a6fef246aea3976d42a9ad07cd87"
+    },
+    {
+      "file": "abilities/hedgefire_drop_recoilless_rifle_11.rgd",
+      "sha256": "06fe61a3b4ea91d68c8d8fdb7d67c7d8cac43c3281e2deee7927963afd32390a"
+    },
+    {
+      "file": "abilities/hedgefire_drop_panzerschreck_7.rgd",
+      "sha256": "e596aad056256bb6f3c661475be66e2f7c570fc968d6e6802127c63cb4dd6cb6"
+    },
+    {
+      "file": "abilities/hedgefire_drop_panzerschreck_9.rgd",
+      "sha256": "cd118d02106ec8d4ce3f8593ea7873c43ce31187bdd16fbbc1346776814bed6b"
+    },
+    {
+      "file": "abilities/hedgefire_drop_panzerschreck_11.rgd",
+      "sha256": "b4ac8cc1079fafcea67b81034af5b0179dab9bcb2245e787802b6745db583187"
+    },
+    {
+      "file": "abilities/hedgefire_drop_piat_7.rgd",
+      "sha256": "1a19ba1bce4f41ab4ec5b19e14ffcba69d7bc0e5ce2437fd96243d59822b5a7f"
+    },
+    {
+      "file": "abilities/hedgefire_drop_piat_9.rgd",
+      "sha256": "6657e11f8532018fe3fd081832ae360ed22ac6912368f617441cf3c5b65bea25"
+    },
+    {
+      "file": "abilities/hedgefire_drop_piat_11.rgd",
+      "sha256": "093ecb9fd340b20729d5f8ef545f4299d66a6bd0032badc19efe2af16fafac1f"
+    },
+    {
+      "file": "abilities/hedgefire_drop_boys_rifle_7.rgd",
+      "sha256": "de80eb035c1e32316547e90e0527b25280b8fdca7a423463fea5a30d8249af7b"
+    },
+    {
+      "file": "abilities/hedgefire_drop_boys_rifle_9.rgd",
+      "sha256": "12104cea42995bc78380999c2a11bc6a1274d3e162d7598438024aeed6ea16fa"
+    },
+    {
+      "file": "abilities/hedgefire_drop_boys_rifle_11.rgd",
+      "sha256": "1b5f14699f2c0fab0bc8d4408bfd4575cf0bfd7cc341c19061022d647beb820f"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bar_7.rgd",
+      "sha256": "bd80ec5480dfb3dfc2e5ac90cf523775ad5f28dc3519c9b9512bbace489a01df"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bar_12.rgd",
+      "sha256": "be6f7187ff71586a9ba57635fdf67f2849fdc2c9a781460a9ab118c193aaa83f"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919_7.rgd",
+      "sha256": "39fe091db8a6d2da6aa8e40c6b9f6ccbac49d68eadd49ceeccfb9184980d4a24"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919_12.rgd",
+      "sha256": "475031b00533c3dba9df878fc09becf236cc83c92de6de70fdc74310ece29896"
+    },
+    {
+      "file": "abilities/hedgefire_drop_cal50_7.rgd",
+      "sha256": "f4f470c36591cc146bdf2c0f043ffba280867f4da70c262aa2a55f725f2b2a34"
+    },
+    {
+      "file": "abilities/hedgefire_drop_cal50_12.rgd",
+      "sha256": "1a17da2173378d0db295df1a052f1ad225520add59aeaa5781cf65d488cc857c"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg42_7.rgd",
+      "sha256": "256835b35da43348b10674b8e0d5c3b4c4a9ddbee90e6d109e8b9234ab8dd0c0"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg42_12.rgd",
+      "sha256": "8129fde788eddbdbae83ab6700b639831b94c8d2861b18fae4d65b67f664ce0e"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bren_7.rgd",
+      "sha256": "57455481976a583cbbc5c35f45c9be9df0e416b46c3e15dda263d63107df4fdf"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bren_12.rgd",
+      "sha256": "78f5112a3d2a631495160dcd62fbca985eb6c4774e0453d7c12d9a370883fdf4"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_allies_50cal_hmg_squad_item.rgd",
+      "sha256": "b020a69c827be8155f37e2e1df13c743f834e119bff214ed02f88acbe190b796"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_allies_m18_recoilless_rifle.rgd",
+      "sha256": "103ae65fc0bd1103ee1e5675fb41214ade8510475a38781d4f3d7f6445e6444b"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_allies_m1918_bar.rgd",
+      "sha256": "180b633fe55f74924f8d2bcd66c9f61c7579dc60c72e8910eb694ce63120bcff"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_allies_m1919_lmg_item.rgd",
+      "sha256": "f0b4214f242f736f4183c369d27c82bb42f6579cc6cedaaf6f754969808a20a2"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_allies_m9bazooka.rgd",
+      "sha256": "b7e86ab1ca485fefd738e48ae8b3d3790a926cb38d8ac8cf605f84341f3fa024"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_axis_mg42.rgd",
+      "sha256": "9bf50ec00e77113376fced55b17819edff4406735a1e934e8e21326885f558dd"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_axis_mg42_hmg_item.rgd",
+      "sha256": "1596a3576c369549d86c3db476eaeb962168bf24d6f8aa242b5904cf55e14f4b"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_axis_panzerschreck.rgd",
+      "sha256": "00b0d8b4820af3cfff202bab7248fe076e7536265a53e26d16c6cf78fe1c40ab"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_axis_panzerschreck_knights_cross.rgd",
+      "sha256": "3367e43e50b9891387ebbc008d8dd9595f5334e8069ac9d6695523af06863eec"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_commonwealth_boys_at_rifle.rgd",
+      "sha256": "1c7c79fdad9d1e7831a8c9a6fa4557f7bfa7ebc328430b7a1240036d5906cfbf"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_commonwealth_bren_mark_2.rgd",
+      "sha256": "31ab47a4fd42ad0ebe6da9f7fc900f3561837367de67a5570051ea976e6239eb"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_commonwealth_piat.rgd",
+      "sha256": "26f4ad14e42e2ca03877f87671d5bb5d5482f2509f3c4eb0b55bfae557d11865"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_la_fiere_allies_m18_recoilless_rifle.rgd",
+      "sha256": "3d894e5e97f9680248e1b887d84b9614ac54358dbdcbc4ecf1cfbca8a780331b"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_panzer_elite_panzerschreck.rgd",
+      "sha256": "d4bd9a823b82f0b541e8f795f17a080c108ba40eba7d122b004480a4e69f536c"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_panzer_elite_panzerschreck_dropped.rgd",
+      "sha256": "6bba40b8143497c192604044bba6d12da741859e14832b218653e0ae9220c637"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_panzer_elite_panzerschreck_no_slot.rgd",
+      "sha256": "c5293bc98e7b70535fdbb5e40092785b2219ec62673606b6394bb83f6c14d4eb"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_trun_axis_panzerschreck.rgd",
+      "sha256": "5306668afd0690bcf2244d98f896cd2d3db3d0208e4cbd1c3580089937da76ff"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_villers_bocage_piat.rgd",
+      "sha256": "71a1ef0c68aec1ae7e7c3a99fc5831a5d5289a1ee87f06a2d99463144e3053a7"
+    }
+  ],
+  "data_files": [
+    {
+      "file": "Data/scar/hedgefire_squad_weapons.scar",
+      "sha256": "0d2c29c27e3811ca9d65c77d7bff4192af8d6f37e4e1483f2d1eab4a20db0912"
+    },
+    {
+      "file": "Data/scar/scarutil.scar",
+      "sha256": "a25071efcdda4cdf306741288975fee32747d6d0c3dc68a4a3fb7e4c36b018c5"
+    }
+  ],
+  "strings": [
+    [
+      19020400,
+      "Drop Bazookas"
+    ],
+    [
+      19020401,
+      "Puts every bazooka the squad holds on the ground beside it."
+    ],
+    [
+      19020402,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020403,
+      "Drop Recoilless Rifles"
+    ],
+    [
+      19020404,
+      "Puts every recoilless rifle the squad holds on the ground beside it."
+    ],
+    [
+      19020405,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020406,
+      "Drop Panzerschrecks"
+    ],
+    [
+      19020407,
+      "Puts every Panzerschreck the squad holds on the ground beside it."
+    ],
+    [
+      19020408,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020409,
+      "Drop PIATs"
+    ],
+    [
+      19020410,
+      "Puts every PIAT the squad holds on the ground beside it."
+    ],
+    [
+      19020411,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020412,
+      "Drop Boys Rifles"
+    ],
+    [
+      19020413,
+      "Puts every Boys anti-tank rifle the squad holds on the ground beside it."
+    ],
+    [
+      19020414,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020415,
+      "Drop BARs"
+    ],
+    [
+      19020416,
+      "Puts every BAR the squad holds on the ground beside it."
+    ],
+    [
+      19020417,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020418,
+      "Drop M1919 Machine Guns"
+    ],
+    [
+      19020419,
+      "Puts every M1919 machine gun the squad holds on the ground beside it."
+    ],
+    [
+      19020420,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020421,
+      "Drop .50 cal Machine Guns"
+    ],
+    [
+      19020422,
+      "Puts every .50 cal machine gun the squad holds on the ground beside it."
+    ],
+    [
+      19020423,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020424,
+      "Drop MG42s"
+    ],
+    [
+      19020425,
+      "Puts every MG42 the squad holds on the ground beside it."
+    ],
+    [
+      19020426,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020427,
+      "Drop Bren Guns"
+    ],
+    [
+      19020428,
+      "Puts every Bren gun the squad holds on the ground beside it."
+    ],
+    [
+      19020429,
+      "Any squad, own or enemy, can pick it up."
+    ]
+  ],
+  "runtime_tests": [
+    "python scripts/run-runtime-test.py squad_weapons_drop --race <race>",
+    "python scripts/run-runtime-test.py squad_weapons_capacity --race <race> --timeout 900"
+  ]
+}

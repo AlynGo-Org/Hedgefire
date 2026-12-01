@@ -45,6 +45,7 @@ const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
 const veterancy = require('./lib/veterancy');
+const squadWeapons = require('./lib/squad-weapons');
 const scarutilLib = require('./lib/scarutil');
 const baseReinforcement = require('./lib/base-reinforcement');
 
@@ -519,6 +520,9 @@ const squadFiles = squadList.map(([relative, unlock]) => {
   // These squads are in five-star veterancy too, which this build applies to the files it writes
   // (scripts/lib/veterancy.js; build-veterancy.js --check verifies it).
   veterancy.apply(relative, squad);
+  // These squads carry the squad weapons layer too (scripts/lib/squad-weapons.js;
+  // build-squad-weapons.js --check verifies it).
+  squadWeapons.apply(relative, squad);
   return {relative, unlock, candidate: lib.rebuild(original, squad), added, kitSlot};
 });
 const structurePlan = selectStructures();
@@ -882,7 +886,14 @@ const conversionChecks = houseSpec.conversions.map(relative => {
   return {conversion: relative, adds: houseSpec.file};
 });
 assert.equal(swapsIn(lib.field(upgradeBag(kitSpec.file), 'actions').value).length, 0, 'The kit changes no ability');
-assert(!fs.existsSync(path.join(lib.source, config.expert_engineer.file)), 'Expert Engineer stays vanilla');
+// The Expert Engineer's actions stay vanilla: its repair swap is what this feature relies on. Squad
+// weapons gives the upgrade requirements only (the British one package of three,
+// build-squad-weapons.js).
+if (fs.existsSync(path.join(lib.source, config.expert_engineer.file))) {
+  const actionsOf = data => lib.canonical(lib.field(lib.field(data, 'upgrade_bag').value, 'actions').value);
+  assert.deepEqual(actionsOf(lib.parse(lib.readSource(config.expert_engineer.file)).gameData),
+    actionsOf(lib.parse(lib.readVanilla(config.expert_engineer.file)).gameData), 'Expert Engineer actions stay vanilla');
+}
 // The repair improvements stay vanilla: the gated crews follow them without a swap.
 for (const relative of config.improvements.upgrades) assert(!fs.existsSync(path.join(lib.source, relative)), `${relative}: the improvement must stay vanilla`);
 const reachedSquads = squadFiles.filter(({relative, unlock}) => unlock === 'kit' && reachedByImprovement(toRef(relative))).map(s => s.relative);
@@ -942,7 +953,7 @@ const simulation = [];
 for (const {relative, unlock} of squadFiles) {
   const squadRef = toRef(relative);
   const unlockRef = UNLOCK[unlock];
-  const built = squadAbilities(lib.parse(lib.readSource(relative)).gameData);
+  const built = squadAbilities(squadWeapons.strip(lib.parse(lib.readSource(relative)).gameData));
   const vanillaOwned = squadAbilities(lib.parse(lib.readVanilla(relative)).gameData);
   assert.deepEqual(built.filter(ref => !vanillaOwned.includes(ref)).sort(), squadPlan(relative, unlock).sort(), `${relative}: added abilities`);
   assert(vanillaOwned.every(ref => built.includes(ref)), `${relative}: a vanilla ability was removed`);

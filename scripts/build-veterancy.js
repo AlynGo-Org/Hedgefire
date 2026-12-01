@@ -21,13 +21,15 @@
 //   scripts/lib/path-marks.js);
 // - the English strings of the `veterancy` range, and reports/veterancy-build.json.
 // Squads that another build writes (garrison repair's engineers, the Elite Mortar Section) take the
-// layer in that build; --check verifies that every squad file in the mod source carries it.
+// layer in that build; --check verifies that every squad file in the mod source carries it. Every
+// squad it writes also takes the squad weapons layer (scripts/lib/squad-weapons.js).
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
 const veterancy = require('./lib/veterancy');
+const squadWeapons = require('./lib/squad-weapons');
 const pathMarks = require('./lib/path-marks');
 
 const args = process.argv.slice(2);
@@ -109,6 +111,8 @@ for (const relative of [...vanillaSquads, ...modSquads].filter(veterancy.inScope
     const data = structuredClone(lib.parse(original).gameData);
     const entry = veterancy.apply(relative, data);
     if (!entry) continue;
+    // The squad weapons layer (scripts/lib/squad-weapons.js; build-squad-weapons.js --check verifies it).
+    squadWeapons.apply(relative, data);
     squads.push({...entry, written_by: 'build-veterancy.js'});
     files.push({relative, candidate: lib.rebuild(original, data)});
   } else {
