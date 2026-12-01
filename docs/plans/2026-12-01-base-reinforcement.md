@@ -1317,7 +1317,7 @@ git commit -m "feat: Replacement Depot, an HQ upgrade that reinforces short squa
 **Files:**
 - Create: `tests/runtime/cases/base_reinforcement_hold.scar`
 
-- [ ] **Step 1: Write the case.** Per army (table by `Player_GetRaceName`), every check names the army
+- [x] **Step 1: Write the case.** Per army (table by `Player_GetRaceName`), every check names the army
   and the hold; members' distances from the hold and `Squad_IsInHoldEntity`/`Squad_IsInHoldSquad` say
   inside:
   1. **US:** converted house (`plaster_2x1_01`, `upgrade/convert_ambient_building.lua`) at
@@ -1342,10 +1342,16 @@ git commit -m "feat: Replacement Depot, an HQ upgrade that reinforces short squa
   (`EGroup_DestroyAllEntities` on the house) while an order is queued: the squad ends outside, the
   game keeps running, the order completes or is refunded (log which). Then the combat comparison
   (US and Wehrmacht): `probe_reinforce_held_combat`'s two phases, both must hurt the enemy.
-- [ ] **Step 2: Run per army.** `python scripts/run-runtime-test.py base_reinforcement_hold --race allies --timeout 600`,
+- [x] **Step 2: Run per army.** `python scripts/run-runtime-test.py base_reinforcement_hold --race allies --timeout 600`,
   then `axis`, `axis_panzer_elite`, `allies_commonwealth`. Expected: every check passes. A failing
   hold kind is debugged with `superpowers:systematic-debugging` before anything changes.
-- [ ] **Step 3: Commit**
+- Results and rulings while running: the first run (`20261201T070913Z`) found two engine defects,
+  fixed in the engine build (spec, "What the patch changes"); a machine gun team seated in a
+  house's inside places beside another squad ignores `Cmd_UngarrisonSquad` even unreinforced
+  (`probe_reinforce_held_team_weapon`), so the case seats the teams alone. US 35 of 35
+  (`20261201T081043Z`), Wehrmacht 39 of 39 (`20261201T081511Z`), Panzer Elite 16 of 16
+  (`20261201T081924Z`), British 23 of 23 (`20261201T082114Z`).
+- [x] **Step 3: Commit**
 
 ```powershell
 git add tests/runtime/cases/base_reinforcement_hold.scar

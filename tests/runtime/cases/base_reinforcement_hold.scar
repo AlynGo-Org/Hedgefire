@@ -1,0 +1,294 @@
+-- Base reinforcement: reinforcement from inside, for the army of the run (--race)
+-- (docs/base-reinforcement.md, "Verification", engine). Hedgefire's engine module lets a held
+-- squad reinforce where it could outside and seats the new soldiers inside.
+-- For every kind of hold the army has, a squad short of soldiers is ordered the missing soldiers
+-- with the game's own command (Cmd_ReinforceUnit, the Reinforce button's order). Checks, per hold:
+--   the order is queued and charged;
+--   the squad is full within 15 s a soldier (about 6 s for riflemen; a team weapon's crew takes
+--   longer);
+--   it stays held throughout (sampled every 0.25 s), with every member at the hold;
+--   another squad in the same hold, where there is one, stays inside at full strength;
+--   it unloads normally afterwards (within 15 s: a team weapon packs its gun first).
+-- US only, the edges: a full halftrack (12 of 12 places) refuses the order, charges nothing and
+-- breaks nothing; a house destroyed while an order is queued leaves its squad outside, or dead,
+-- and the game running (the order's fate is logged). probe_reinforce_held_timing covers being
+-- ordered out while a soldier is in training and a hold that fills before the soldier is ready. US and Wehrmacht: a squad reinforced inside fights from the house as a
+-- squad that entered normally does (probe_reinforce_held_combat's comparison).
+-- Run: python scripts/run-runtime-test.py base_reinforcement_hold --race <race> --timeout 700
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local enemy = nil
+local HOUSES = "ebps/environment/art_ambient/buildings/holland/buildings/"
+local HOUSE = HOUSES .. "plaster_2x1_01/plaster_2x1_01.lua"
+local BIG_HOUSE = HOUSES .. "alms_brick_2x3_01/alms_brick_2x3_01.lua"
+local GRENADIERS = "sbps/races/axis/soldiers/grenadier_squad.lua"
+local RIFLEMEN = "sbps/races/allies/soldiers/rifleman_squad.lua"
+
+-- Holds per army. kind: house (an ambient building, converted when `convert` is given), structure
+-- (a player building) or vehicle (a transport squad). `lose` soldiers are killed in `squad`;
+-- `other` is a second, full squad in the same hold (not beside a machine gun team: a team seated in
+-- a house's inside places, another squad at the windows, ignores Cmd_UngarrisonSquad, reinforced
+-- or not; probe_reinforce_held_team_weapon, run 20261201T080651Z). A hold stands where a squad outside it could
+-- reinforce: a converted house, a halftrack and, after the Defensive doctrine's first unlock
+-- (`before`), a Wehrmacht bunker are reinforcement points themselves; the British holds stand in
+-- the HQ truck's radius.
+local ARMIES = {
+	allies = {
+		{name = "US converted house", kind = "house", blueprint = HOUSE, convert = "upgrade/convert_ambient_building.lua", at = {70, -30},
+			squad = RIFLEMEN, lose = 3},
+		{name = "US M3 halftrack", kind = "vehicle", blueprint = "sbps/races/allies/vehicles/m3_halftrack_squad.lua", at = {40, 75},
+			squad = RIFLEMEN, lose = 3, other = RIFLEMEN},
+		{name = "US big house, HMG team", kind = "house", blueprint = BIG_HOUSE, convert = "upgrade/convert_ambient_building.lua", at = {70, 20},
+			squad = "sbps/races/allies/soldiers/heavy_machine_gun_section.lua", lose = 1},
+	},
+	axis = {
+		{name = "Wehrmacht converted house", kind = "house", blueprint = HOUSE, convert = "upgrade/convert_ambient_building.lua", at = {70, -30},
+			squad = GRENADIERS, lose = 2},
+		{name = "Wehrmacht bunker", kind = "structure", blueprint = "ebps/races/axis/buildings/axis_bunker.lua", at = {25, 100},
+			before = "upgrade/axis_defense_01.lua", squad = GRENADIERS, lose = 2},
+		{name = "Wehrmacht 251 halftrack", kind = "vehicle", blueprint = "sbps/races/axis/vehicles/halftrack_squad.lua", at = {40, 75},
+			squad = GRENADIERS, lose = 2, other = GRENADIERS},
+		{name = "Wehrmacht big house, HMG team", kind = "house", blueprint = BIG_HOUSE, convert = "upgrade/convert_ambient_building.lua", at = {70, 20},
+			squad = "sbps/races/axis/soldiers/heavy_machine_gun_section.lua", lose = 1},
+	},
+	axis_panzer_elite = {
+		{name = "Panzer Elite converted house", kind = "house", blueprint = HOUSE, convert = "upgrade/convert_ambient_building_panzer_elite.lua",
+			at = {70, -30}, squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", lose = 2},
+		{name = "Panzer Elite 250 halftrack", kind = "vehicle", blueprint = "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.lua",
+			at = {40, 75}, squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", lose = 2},
+	},
+	allies_commonwealth = {
+		{name = "British Kangaroo carrier", kind = "vehicle", blueprint = "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad.lua",
+			at = {14, -8}, squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", lose = 2,
+			other = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua"},
+		{name = "British Bren carrier", kind = "vehicle", blueprint = "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad.lua",
+			at = {14, 8}, squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", lose = 2},
+		{name = "British house by the HQ", kind = "house", blueprint = HOUSE, at = {18, 0},
+			squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", lose = 2},
+	},
+}
+local holds = ARMIES[race]
+local steps = {}
+local count = 0
+local function newGroup(label) count = count + 1 return SGroup_Create("tz_brh_" .. label .. "_" .. count) end
+local function newEGroup(label) count = count + 1 return EGroup_Create("tz_brh_" .. label .. "_" .. count) end
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function held(sg) local squad = squadOf(sg) return squad ~= nil and (Squad_IsInHoldEntity(squad) or Squad_IsInHoldSquad(squad)) end
+local function full(sg) local squad = squadOf(sg) return squad ~= nil and Squad_Count(squad) == Squad_GetMax(squad) end
+local function kill(sg, n) for i = 1, n do Entity_Kill(Squad_EntityAt(squadOf(sg), 0)) end end
+local function manpower() return Player_GetResource(me, RT_Manpower) end
+local function at(spot) return TZ_NearStart(spot[1], spot[2]) end
+local function where(sg, position)
+	local squad = squadOf(sg)
+	if squad == nil then return "no squad" end
+	local parts = {}
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		table.insert(parts, Entity_IsSpawned(entity) and string.format("%.1f", World_DistancePointToPoint(Entity_GetPosition(entity), position)) or "despawned")
+	end
+	return Squad_Count(squad) .. " of " .. Squad_GetMax(squad) .. ", held " .. tostring(held(sg)) .. ", at " .. table.concat(parts, " ") .. " m"
+end
+
+-- The steps of one hold: build it, seat the squads, reinforce, check, unload, clear.
+local function holdSteps(h)
+	local eg, vehicle = newEGroup("hold"), newGroup("vehicle")
+	local sg, other = newGroup("squad"), newGroup("other")
+	local t = {}
+	local function name(text) return h.name .. ": " .. text end
+	local function holdPos()
+		if h.kind == "vehicle" then return Squad_GetPosition(squadOf(vehicle)) end
+		return Entity_GetPosition(EGroup_GetSpawnedEntityAt(eg, 1))
+	end
+	local function target() if h.kind == "vehicle" then return vehicle end return eg end
+	local list = {}
+	if h.before ~= nil then
+		table.insert(list, {name = name("unlock"), run = function() Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(h.before)) end})
+		table.insert(list, {name = name("unlocked"), poll = function() return Player_HasUpgrade(me, BP_GetUpgradeBlueprint(h.before)) end, timeout = 10, required = true})
+	end
+	table.insert(list, {name = name("hold"), run = function()
+		if h.kind == "vehicle" then Util_CreateSquads(me, vehicle, BP_GetSquadBlueprint(h.blueprint), at(h.at))
+		else Util_CreateEntities(me, eg, BP_GetEntityBlueprint(h.blueprint), at(h.at), 1) end
+	end})
+	if h.convert ~= nil then
+		table.insert(list, {name = name("convert"), wait = 1, run = function() Cmd_InstantUpgrade(eg, BP_GetUpgradeBlueprint(h.convert)) end})
+		table.insert(list, {name = name("converted"), poll = function()
+			return Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(eg, 1), BP_GetUpgradeBlueprint(h.convert))
+		end, timeout = 10, required = true})
+	end
+	table.insert(list, {name = name("squads"), wait = 1, run = function()
+		Util_CreateSquads(me, sg, BP_GetSquadBlueprint(h.squad), at({h.at[1] - 10, h.at[2] + 3}))
+		if h.other ~= nil then Util_CreateSquads(me, other, BP_GetSquadBlueprint(h.other), at({h.at[1] - 10, h.at[2] - 3})) end
+	end})
+	table.insert(list, {name = name("board"), wait = 1, run = function()
+		Cmd_Garrison(sg, target(), false, false, true)
+		if h.other ~= nil then Cmd_Garrison(other, target(), false, false, true) end
+	end})
+	table.insert(list, {name = name("inside"), poll = function() return held(sg) and (h.other == nil or held(other)) end, timeout = 20, required = true})
+	table.insert(list, {name = name("losses"), wait = 1, run = function()
+		kill(sg, h.lose)
+		TZ_Log("info", h.name .. " before: " .. where(sg, holdPos()) .. (h.other ~= nil and ("; other " .. where(other, holdPos())) or ""))
+	end})
+	table.insert(list, {name = name("order"), wait = 1, run = function()
+		t.manpower, t.unheld = manpower(), 0
+		Cmd_ReinforceUnit(sg, h.lose)
+	end})
+	table.insert(list, {name = name("queued"), wait = 0.5, run = function()
+		local squad = squadOf(sg)
+		TZ_Check(name("queued and charged"), (Squad_IsReinforcing(squad) or Squad_GetProductionQueueSize(squad) > 0) and manpower() < t.manpower,
+			"queue " .. Squad_GetProductionQueueSize(squad) .. ", manpower " .. string.format("%.0f -> %.0f", t.manpower, manpower()))
+		t.ordered = World_GetGameTime()
+	end})
+	table.insert(list, {name = name("arrives"), poll = function()
+		if not held(sg) then t.unheld = t.unheld + 1 end
+		return full(sg)
+	end, timeout = 15 * h.lose + 3})
+	table.insert(list, {name = name("full"), run = function()
+		local here = where(sg, holdPos())
+		TZ_Log("info", h.name .. string.format(" full after %.1f s: ", World_GetGameTime() - t.ordered) .. here)
+		TZ_Check(name("full"), full(sg), here)
+		TZ_Check(name("held throughout"), t.unheld == 0 and held(sg), t.unheld .. " samples unheld")
+		if h.other ~= nil then
+			TZ_Check(name("the other squad still inside at full strength"), held(other) and full(other), where(other, holdPos()))
+		end
+	end})
+	table.insert(list, {name = name("unload"), wait = 1, run = function() Cmd_UngarrisonSquad(sg) end})
+	-- A team weapon packs its gun first: a US machine gun team took 3.5 to 4 s to leave the big
+	-- house, reinforced or not (probe_reinforce_held_team_weapon, run 20261201T075919Z).
+	table.insert(list, {name = name("out"), poll = function() return not held(sg) end, timeout = 15})
+	table.insert(list, {name = name("unloaded"), run = function()
+		TZ_Check(name("unloads normally"), not held(sg) and full(sg), where(sg, holdPos()))
+	end})
+	table.insert(list, {name = name("clear"), wait = 2, run = function()
+		SGroup_DestroyAllSquads(sg)
+		SGroup_DestroyAllSquads(other)
+		if h.kind == "vehicle" then SGroup_DestroyAllSquads(vehicle) else EGroup_DestroyAllEntities(eg) end
+	end})
+	return list
+end
+
+-- US only: a full halftrack refuses the order; a house destroyed while an order is queued.
+local function edgeSteps()
+	local track, a1, a2, a3 = newGroup("track"), newGroup("a1"), newGroup("a2"), newGroup("a3")
+	local house, inside = newEGroup("doomed"), newGroup("doomed_squad")
+	local t = {}
+	local function trackPos() return Squad_GetPosition(squadOf(track)) end
+	return {
+		{name = "full halftrack", run = function()
+			Util_CreateSquads(me, track, BP_GetSquadBlueprint("sbps/races/allies/vehicles/m3_halftrack_squad.lua"), TZ_NearStart(40, 75))
+			Util_CreateSquads(me, a1, BP_GetSquadBlueprint(RIFLEMEN), TZ_NearStart(34, 75))
+			Util_CreateSquads(me, a2, BP_GetSquadBlueprint(RIFLEMEN), TZ_NearStart(34, 81))
+			Util_CreateSquads(me, a3, BP_GetSquadBlueprint(RIFLEMEN), TZ_NearStart(34, 69))
+		end},
+		-- 4 + 6 + 2 soldiers: the halftrack's 12 places.
+		{name = "full halftrack: board", wait = 1, run = function()
+			kill(a1, 2)
+			kill(a3, 4)
+			Cmd_Garrison(a1, track, false, false, true)
+			Cmd_Garrison(a2, track, false, false, true)
+			Cmd_Garrison(a3, track, false, false, true)
+		end},
+		{name = "full halftrack: aboard", poll = function() return held(a1) and held(a2) and held(a3) end, timeout = 15, required = true},
+		{name = "full halftrack: order", wait = 1, run = function()
+			t.manpower = manpower()
+			local ok, problem = pcall(Cmd_ReinforceUnit, a1, 1)
+			TZ_Log("info", "full halftrack: Cmd_ReinforceUnit " .. (ok and "sent" or ("raised " .. tostring(problem))))
+		end},
+		{name = "full halftrack: refused", wait = 8, run = function()
+			TZ_Check("a full halftrack refuses the order", Squad_GetProductionQueueSize(squadOf(a1)) == 0 and Squad_Count(squadOf(a1)) == 4
+				and held(a1) and held(a2) and held(a3) and manpower() >= t.manpower - 1,
+				"a1 " .. where(a1, trackPos()) .. "; a2 " .. where(a2, trackPos()) .. "; a3 " .. where(a3, trackPos())
+				.. string.format("; manpower %.0f -> %.0f", t.manpower, manpower()))
+			SGroup_DestroyAllSquads(a1)
+			SGroup_DestroyAllSquads(a2)
+			SGroup_DestroyAllSquads(a3)
+			SGroup_DestroyAllSquads(track)
+		end},
+		{name = "doomed house", wait = 1, run = function() Util_CreateEntities(me, house, BP_GetEntityBlueprint(HOUSE), TZ_NearStart(70, -30), 1) end},
+		{name = "doomed house: convert", wait = 1, run = function() Cmd_InstantUpgrade(house, BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")) end},
+		{name = "doomed house: squad", wait = 1, run = function() Util_CreateSquads(me, inside, BP_GetSquadBlueprint(RIFLEMEN), TZ_NearStart(58, -30)) end},
+		{name = "doomed house: enter", wait = 1, run = function() Cmd_Garrison(inside, house, false, false, true) end},
+		{name = "doomed house: inside", poll = function() return held(inside) end, timeout = 20, required = true},
+		{name = "doomed house: order", wait = 1, run = function()
+			kill(inside, 3)
+			t.manpower = manpower()
+			Cmd_ReinforceUnit(inside, 3)
+		end},
+		{name = "doomed house: destroyed", wait = 2, run = function()
+			t.charged = t.manpower - manpower()
+			TZ_Log("info", string.format("doomed house: charged %.0f, queue %d; destroying the house", t.charged, Squad_GetProductionQueueSize(squadOf(inside))))
+			EGroup_DestroyAllEntities(house)
+		end},
+		{name = "doomed house: after", wait = 20, run = function()
+			local squad = squadOf(inside)
+			local alive = squad ~= nil and Squad_Count(squad) > 0
+			TZ_Log("info", "doomed house 20 s later: " .. (alive and where(inside, Squad_GetPosition(squad)) or "the squad is gone")
+				.. string.format(", queue %s, manpower %.0f -> %.0f", alive and tostring(Squad_GetProductionQueueSize(squad)) or "-", t.manpower, manpower()))
+			TZ_Check("a destroyed house leaves its squad outside and the game running", not alive or not held(inside), alive and where(inside, Squad_GetPosition(squad)) or "the squad died with the house")
+			if alive then SGroup_DestroyAllSquads(inside) end
+		end},
+	}
+end
+
+-- US and Wehrmacht: a squad reinforced inside fights from the house as one that entered normally.
+local function combatSteps(infantry, enemyInfantry)
+	local house = newEGroup("fight_house")
+	local control, reinforced = newGroup("control"), newGroup("reinforced")
+	local function housePos() return Entity_GetPosition(EGroup_GetSpawnedEntityAt(house, 1)) end
+	local function enemyHealth(sg) local squad = squadOf(sg) if squad == nil then return 0 end return Squad_GetHealth(squad) end
+	local function fight(label, sg)
+		local attackers = newGroup(label .. "_attackers")
+		local t = {}
+		return {
+			{name = label .. ": enemy", wait = 2, run = function() Util_CreateSquads(enemy, attackers, BP_GetSquadBlueprint(enemyInfantry), TZ_NearStart(85, -30)) end},
+			{name = label .. ": start", wait = 1, run = function() t.health = enemyHealth(attackers) end},
+			{name = label .. ": 20 s", wait = 20, run = function()
+				local lost = t.health - enemyHealth(attackers)
+				TZ_Check(label .. ": the house squad hurt the enemy", lost > 0, string.format("lost %.0f of %.0f; ", lost, t.health) .. where(sg, housePos()))
+				SGroup_Kill(attackers)
+			end},
+		}
+	end
+	local list = {
+		{name = "fight house", wait = 2, run = function() Util_CreateEntities(me, house, BP_GetEntityBlueprint(HOUSE), TZ_NearStart(70, -30), 1) end},
+		{name = "fight house: convert", wait = 1, run = function() Cmd_InstantUpgrade(house, BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")) end},
+		{name = "control squad", wait = 1, run = function() Util_CreateSquads(me, control, BP_GetSquadBlueprint(infantry), TZ_NearStart(58, -30)) end},
+		{name = "control enters", wait = 1, run = function() Cmd_Garrison(control, house, false, false, true) end},
+		{name = "control inside", poll = function() return held(control) end, timeout = 20, required = true},
+	}
+	TZ_Append(list, fight("control", control))
+	TZ_Append(list, {
+		{name = "control leaves", wait = 2, run = function() Cmd_UngarrisonSquad(control) end},
+		{name = "control out", poll = function() return not held(control) end, timeout = 15},
+		{name = "control away", wait = 1, run = function() SGroup_DestroyAllSquads(control) end},
+		{name = "reinforced squad", wait = 2, run = function() Util_CreateSquads(me, reinforced, BP_GetSquadBlueprint(infantry), TZ_NearStart(58, -30)) end},
+		{name = "reinforced: losses", wait = 1, run = function() kill(reinforced, 3) end},
+		{name = "reinforced: enters", wait = 1, run = function() Cmd_Garrison(reinforced, house, false, false, true) end},
+		{name = "reinforced: inside", poll = function() return held(reinforced) end, timeout = 20, required = true},
+		{name = "reinforced: order", wait = 1, run = function() Cmd_ReinforceUnit(reinforced, 3) end},
+		{name = "reinforced: full", poll = function() return full(reinforced) end, timeout = 30, required = true},
+	})
+	TZ_Append(list, fight("reinforced", reinforced))
+	table.insert(list, {name = "fight: clear", run = function() SGroup_DestroyAllSquads(reinforced) EGroup_DestroyAllEntities(house) end})
+	return list
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) enemy = player end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 5000)
+		TZ_Log("info", "army " .. tostring(race))
+	end},
+	{name = "army known", poll = function() return holds ~= nil end, timeout = 1, required = true},
+})
+for i = 1, table.getn(holds or {}) do TZ_Append(steps, holdSteps(holds[i])) end
+if race == "allies" then TZ_Append(steps, edgeSteps()) end
+if race == "allies" then TZ_Append(steps, combatSteps(RIFLEMEN, GRENADIERS)) end
+if race == "axis" then TZ_Append(steps, combatSteps(GRENADIERS, RIFLEMEN)) end
+TZ_Run(steps)
