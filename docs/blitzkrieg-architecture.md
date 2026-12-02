@@ -161,7 +161,7 @@ could not cast a targeted Repair with those flags on its own structure (revision
 
 A precedent shows that the engine accepts a combination; how it behaves is measured with the
 [runtime harness](runtime-testing.md). Probes and cases are in `tests/runtime/cases/`; all
-measured from 2026-11-09 to 2026-11-30, with US units unless a row names another army.
+measured from 2026-11-09 to 2026-12-02, with US units unless a row names another army.
 
 | Behaviour | Measured by |
 | --- | --- |
@@ -207,6 +207,7 @@ measured from 2026-11-09 to 2026-11-30, with US units unless a row names another
 | Weapons belong to the squad: pick-up and purchase are limited by the item slots only (`num_slots` against each item's `slot_size`); spare weapons beyond the men alive stay with the squad, through deaths too, and the men who join take them; `Squad_GiveSlotItem` alone gives only to a soldier without an item; a tool (minesweeper) takes no man. A package whose item does not fit is refused and its button leaves the panel; one that partly fits is sold and gives what fits | the probes in [`squad-weapons.md`](squad-weapons.md#how-the-stock-game-holds-weapons-measured) |
 | `upgrade_action/slot_item_remove` in a squad ability's own start actions, run with `Cmd_Ability` (the ability need not be owned), removes one item of its kind at once; with `fire_and_forget` false the item returns when the ability ends, with `true` it is gone for good; inside a `requirement_action` it runs one tick later. `ability_action/upgrade_add` of a marker upgrade shows to `Squad_HasUpgrade`, `Squad_RemoveUpgrade` takes it away | `probe_squad_weapons_remove` (runs `20261201T123613Z`, `20261201T123903Z`) |
 | `GE_AbilityExecuted` registered on a squad (`Rule_AddSquadEvent`) fires for a targeted ability run with `Cmd_Ability` (grenade), not for a timed one without a target (medical kit, the stock drop ability); `Squad_IsDoingAbility` reports the running timed ability | `probe_squad_weapons_engine`, `probe_squad_weapons_queue` (runs `20261201T121330Z`, `20261201T121917Z`) |
+| Game time runs faster through the console: `Scar_DebugConsoleExecute("setsimrate(n)")` gives n / 8 game seconds per real second (16, 32, 64: 2, 4 and 7.8 in an idle scene; `getsimrate` reads 8 by default), while `Scar_SetSimRate` is accepted and changes nothing | `probe_sim_rate` (runs `20261202T125942Z`, `20261202T130726Z`) |
 
 ## This project against these patterns (audit, 2026-11-07)
 

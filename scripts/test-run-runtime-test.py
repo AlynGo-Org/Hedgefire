@@ -178,6 +178,47 @@ class ArgumentTests(unittest.TestCase):
             self.assertEqual(raised.exception.code, 2)
 
 
+class SpeedTests(unittest.TestCase):
+    """A case runs faster than real time by default; --speed 1 is real time; a scene for a person never speeds up."""
+
+    def test_the_case_command_carries_the_speed(self):
+        command = runner.case_command('T120000', 8)
+        self.assertEqual(command[command.index('-hedgefire_speed') + 1], '8')
+        self.assertEqual(command[command.index('-hedgefire_test') + 1], 'T120000')
+        self.assertEqual(runner.case_command('T120000', 1)[-2:], ['-hedgefire_speed', '1'])
+
+    def test_the_default_speed_is_the_measured_one_and_bad_values_are_refused(self):
+        with patch('sys.argv', ['run-runtime-test.py', 'smoke']), patch.object(runner, 'run', return_value={'passed': True}) as run, \
+                patch('builtins.print'):
+            runner.main()
+        self.assertEqual(run.call_args.kwargs['speed'], runner.DEFAULT_SPEED)
+        for value in ('0', '-2', 'fast', '1.5', '17'):
+            with patch('sys.argv', ['run-runtime-test.py', 'smoke', '--speed', value]), patch('sys.stderr'), self.assertRaises(SystemExit):
+                runner.main()
+
+
+class TimelineTests(unittest.TestCase):
+    """The runner notes when it first saw each of this run's lines in the live scarlog (seconds after the start)."""
+
+    def test_each_line_of_this_run_is_timed_when_first_seen(self):
+        with tempfile.TemporaryDirectory(prefix='runtime-runner-test-') as folder:
+            profile = Path(folder) / 'My Games' / 'Company of Heroes'
+            (profile / 'LogFiles').mkdir(parents=True)
+            log = profile / 'LogFiles' / 'scarlog.2026-12-02.10-00-00.txt'
+            log.write_text('Hedgefire-TEST|T120000|info|harness loaded\nHedgefire-TEST|T110000|info|other run\n', encoding='utf-8')
+            clock = [100.0]
+            with patch.object(runner, 'profile', return_value=profile), \
+                    patch.object(runner.time, 'monotonic', side_effect=lambda: clock[0]):
+                watcher = runner.CaptureWatcher('T120000', Path(folder) / 'run')
+                watcher.start(runner.datetime(2000, 1, 1, tzinfo=runner.timezone.utc))
+                watcher.poll(4242)
+                clock[0] = 112.5
+                with log.open('a', encoding='utf-8') as stream:
+                    stream.write('Hedgefire-TEST|T120000|pass|delivered|after 0 s\nHedgefire-TEST|T120000|info|still being wri')
+                watcher.poll(4242)
+        self.assertEqual(watcher.timeline, [[0.0, 'info|harness loaded'], [12.5, 'pass|delivered|after 0 s']])
+
+
 class ParseTests(unittest.TestCase):
     """Only this run's result lines count."""
 

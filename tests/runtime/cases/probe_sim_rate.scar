@@ -1,0 +1,66 @@
+-- Probe: how a case can make game time run faster than real time (docs/runtime-testing.md, "Speed").
+-- Run 20261202T125942Z: Scar_SetSimRate(8, 16, 32, 64) is accepted and changes nothing. Run
+-- 20261202T130726Z: the console command setsimrate (through Scar_DebugConsoleExecute) set at game
+-- second 20 and later gives n / 8 game seconds per real second (16, 32, 64: 2, 4, 7.8), and getsimrate
+-- reads it back. Run 20261202T131158Z (ai_weapon_production at speed 8, both sides played by the AI):
+-- exactly real time, although the harness had set the rate when the case loaded. This run tells the
+-- two explanations apart: a rate set as the mission starts is reset by the game, or a game with
+-- AI-controlled sides runs at real time. Phases: the harness's own setting (speed 8, set in TZ_Run),
+-- read at 0.5 s and at 20 s; the rate set again at 20 s; both sides handed to the AI; the rate set
+-- again. Each phase lets game time pass; the runner's timeline gives the speed.
+-- Run: python scripts/run-runtime-test.py probe_sim_rate --speed 8 --timeout 420
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local SPAN = 40
+local function mark(label)
+	TZ_Log("info", "phase|" .. label .. "|game " .. string.format("%.3f", World_GetGameTime()))
+end
+local function console(command)
+	local ok, problem = pcall(Scar_DebugConsoleExecute, command)
+	if not ok then TZ_Log("info", "console|" .. command .. "|refused|" .. tostring(problem)) end
+end
+-- The console evaluates getsimrate() and passes the text to SCAR, which logs it.
+local function read(label)
+	console("Scar_DoString('TZ_Log(\"info\", \"getsimrate " .. label .. " ' .. tostring(getsimrate()) .. '\")')")
+end
+
+TZ_Run({
+	{name = "read at once", wait = 0.5, run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		read("at 0.5 s")
+		mark("harness setting start")
+	end},
+	{name = "harness setting end", wait = 20, run = function()
+		mark("harness setting end")
+		read("at 20 s")
+		console("setsimrate(64)")
+		read("after setting again")
+		mark("set again start")
+	end},
+	{name = "set again end", wait = SPAN, run = function()
+		mark("set again end")
+		for i = 1, World_GetPlayerCount() do
+			local ok, problem = pcall(AI_Enable, World_GetPlayerAt(i), true)
+			if not ok then TZ_Log("info", "AI_Enable refused: " .. tostring(problem)) end
+		end
+		read("after the AI took both sides")
+		mark("AI sides start")
+	end},
+	{name = "AI sides end", wait = SPAN, run = function()
+		mark("AI sides end")
+		read("at the end of the AI phase")
+		console("setsimrate(64)")
+		read("after setting with the AI")
+		mark("AI set again start")
+	end},
+	{name = "AI set again end", wait = SPAN, run = function()
+		mark("AI set again end")
+		TZ_Check("probe ran", true, "read the phase lines with the timeline")
+	end},
+})

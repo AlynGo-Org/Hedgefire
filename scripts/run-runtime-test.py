@@ -59,6 +59,11 @@ CSIDL_PERSONAL = 5
 STARTUP_CRASH_CODE = 0xFFFFFFFD
 STARTUP_SECONDS = 20
 ATTEMPTS = 3
+# Game seconds per real second in a case run. The harness sets the console's setsimrate to 8 times
+# this (8 is real time); probe_sim_rate measured 2, 4 and 7.8 times real time for 16, 32 and 64
+# (docs/runtime-testing.md, "Speed"). Screenshots are taken at real time.
+DEFAULT_SPEED = 8
+MAX_SPEED = 16
 
 
 def documents() -> Path:
@@ -172,18 +177,23 @@ def parse(run_id: str, logs: list[Path]) -> list[tuple[str, str, str]]:
 
 
 class CaptureWatcher:
-    """Takes the screenshots a case asks for: follows the session's scarlog while the game runs
-    and captures the game window for every Hedgefire-TEST|<token>|capture|<name> line."""
+    """Follows the session's scarlog while the game runs: captures the game window for every
+    Hedgefire-TEST|<token>|capture|<name> line, and notes the wall-clock second (after the game's
+    start, at the 0.5 s poll interval) at which each of the run's lines was first seen, which is how
+    game time is compared with real time (the scarlog has no clock)."""
 
     def __init__(self, token: str, run_dir: Path):
-        self.pattern = re.compile(r'Hedgefire-TEST\|' + re.escape(token) + r'\|capture\|([^\r\n|]+)')
+        self.pattern = re.compile(r'Hedgefire-TEST\|' + re.escape(token) + r'\|([^\r\n]+)')
         self.run_dir = run_dir
         self.offset = 0
         self.log: Path | None = None
         self.screens: list[dict] = []
+        self.timeline: list[list] = []
 
     def start(self, started: datetime) -> None:
+        """Called at each start of the game; the timeline describes the latest start."""
         self.started, self.log, self.offset = started, None, 0
+        self.clock, self.timeline = time.monotonic(), []
 
     def poll(self, pid: int) -> None:
         if self.log is None:
@@ -197,7 +207,12 @@ class CaptureWatcher:
             text = stream.read().decode('utf-8', errors='replace')
         complete = text.rfind('\n') + 1  # a line still being written is read next time
         self.offset += len(text[:complete].encode('utf-8', errors='replace'))
-        for name in self.pattern.findall(text[:complete]):
+        seen = round(time.monotonic() - self.clock, 1)
+        for line in self.pattern.findall(text[:complete]):
+            self.timeline.append([seen, line])
+            if not line.startswith('capture|'):
+                continue
+            name = line.split('|')[1]
             file = self.run_dir / 'screens' / f'{len(self.screens) + 1:02d}-{re.sub(r"[^A-Za-z0-9_-]+", "-", name)}.png'
             try:
                 self.screens.append({'name': name, 'file': file.relative_to(self.run_dir).as_posix(), 'method': capture(pid, file)})
@@ -235,7 +250,14 @@ def launch(command: list[str], timeout: int, watcher: CaptureWatcher | None = No
     return 'startup_crash', STARTUP_CRASH_CODE, attempts
 
 
-def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True) -> dict:
+def case_command(token: str, speed: int) -> list[str]:
+    """The command line of a case run: the game, the scripted front end, the run's token and its speed."""
+    return [str(GAME / 'RelicCOH.exe'), *GAME_ARGS, '-init', game_relative(LAUNCHER),
+            '-hedgefire_test', token, '-hedgefire_speed', str(speed)]
+
+
+def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True,
+        speed: int = DEFAULT_SPEED) -> dict:
     case_file = CASES / f'{case}.scar'
     if not case_file.is_file():
         raise RuntimeError(f'No such case: {case_file.relative_to(KIT)}')
@@ -251,7 +273,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     run_dir = RUNS / run_id
     (run_dir / 'logs').mkdir(parents=True)
     fields = {'MAP': map_name.lower(), 'RACE': race, 'ENEMY_RACE': enemy_race, 'RUN_ID': token}
-    command = [str(GAME / 'RelicCOH.exe'), *GAME_ARGS, '-init', game_relative(LAUNCHER), '-hedgefire_test', token]
+    command = case_command(token, speed)
 
     started = datetime.now(timezone.utc)
     watcher = CaptureWatcher(token, run_dir)
@@ -273,12 +295,14 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     passed = status == 'exited' and 'done' in kinds and not failures and not startup_crashes
     result = {
         'run_id': run_id, 'token': token, 'case': case, 'map': map_name, 'race': race, 'enemy_race': enemy_race,
-        'deployment_checked': check_deployment, 'status': status, 'exit_code': exit_code, 'seconds': seconds,
+        'speed': speed, 'deployment_checked': check_deployment, 'status': status, 'exit_code': exit_code, 'seconds': seconds,
         'attempts': attempts, 'startup_crashes': startup_crashes, 'passed': passed, 'screens': watcher.screens,
         'checks': sum(1 for kind in kinds if kind in ('pass', 'fail')), 'failures': failures,
         'command': ['RelicCOH.exe', *command[1:]],
         'logs': [path.name for path in collected],
         'lines': [f'{kind}|{text}' for _, kind, text in lines],
+        # [wall seconds after the game's start, line] as the runner first saw each line while the game ran
+        'timeline': watcher.timeline,
     }
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
@@ -358,6 +382,12 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True) 
     return result
 
 
+def speed_value(text: str) -> int:
+    if not text.isdigit() or not 1 <= int(text) <= MAX_SPEED:
+        raise argparse.ArgumentTypeError(f'give a whole number from 1 (real time) to {MAX_SPEED}')
+    return int(text)
+
+
 def seconds_list(text: str) -> list[float]:
     values = [float(part) for part in text.split(',') if part.strip()]
     if not values or any(value <= 0 for value in values):
@@ -397,6 +427,8 @@ def main() -> int:
     parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')
     parser.add_argument('--enemy-race', choices=RACES, default='axis', help='race of the AI opponent (default: %(default)s)')
     parser.add_argument('--timeout', type=int, default=300, help='wall-clock seconds before the game is closed (default: %(default)s)')
+    parser.add_argument('--speed', type=speed_value, default=DEFAULT_SPEED,
+                        help='with a case: game seconds per real second, 1 for real time; screenshots are taken at real time (default: %(default)s)')
     parser.add_argument('--no-deployment-check', action='store_true',
                         help='only for bisection experiments that change the deployed mod on purpose; never for a verdict')
     args = parser.parse_args()
@@ -414,7 +446,7 @@ def main() -> int:
         elif args.boots is not None:
             result = boot_check(args.boots, args.timeout, not args.no_deployment_check)
         else:
-            result = run(args.case, args.map, args.race, args.enemy_race, args.timeout, not args.no_deployment_check)
+            result = run(args.case, args.map, args.race, args.enemy_race, args.timeout, not args.no_deployment_check, speed=args.speed)
     except (OSError, RuntimeError, ValueError) as error:
         print(f'Runtime test not run: {error}', file=sys.stderr)
         return 2

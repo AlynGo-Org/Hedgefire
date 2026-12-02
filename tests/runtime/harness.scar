@@ -10,7 +10,50 @@
 if TZ_HARNESS_LOADED or not Misc_IsCommandLineOptionSet("hedgefire_test") then return end
 TZ_HARNESS_LOADED = true
 
-TZ = {run = Misc_GetCommandLineString("hedgefire_test"), checks = 0, failures = 0, steps = {}, index = 0, finished = false}
+TZ = {run = Misc_GetCommandLineString("hedgefire_test"), checks = 0, failures = 0, steps = {}, index = 0, finished = false, speed = 1}
+
+-- Speed. The runner's --speed arrives as -hedgefire_speed <game seconds per real second>. The console
+-- command setsimrate sets the simulation rate, 8 being real time; SCAR reaches the console through
+-- Scar_DebugConsoleExecute (probe_sim_rate, run 20261202T130726Z: 16, 32 and 64 ran 2, 4 and 7.8 times
+-- real time; Scar_SetSimRate changed nothing, run 20261202T125942Z). A rate set while the case loads
+-- is lost: the game is at 8 again half a second later (run 20261202T131729Z), so the harness asks the
+-- console for the rate every TZ_RATE_CHECK game seconds and sets it again when it differs; AI sides
+-- keep it. A case that needs real time sets TZ_MAX_SPEED = 1 before TZ_Run.
+TZ_REAL_TIME_RATE = 8
+TZ_CAPTURE_HOLD = 2
+TZ_RATE_CHECK = 1
+if Misc_IsCommandLineOptionSet("hedgefire_speed") then
+	TZ.speed = tonumber(Misc_GetCommandLineString("hedgefire_speed")) or 1
+end
+
+function TZ_SetRate(speed)
+	local ok, problem = pcall(Scar_DebugConsoleExecute, "setsimrate(" .. (TZ_REAL_TIME_RATE * speed) .. ")")
+	if not ok then TZ_Log("info", "setsimrate refused: " .. tostring(problem)) end
+end
+
+-- The console calls this with getsimrate's value (through Scar_DoString, at once).
+function TZ_SimRateIs(rate)
+	TZ.rate_seen = tonumber(rate)
+end
+
+-- Keep the rate the run wants: the run's speed, or real time while a capture holds the steps.
+function TZ_KeepRate(now)
+	if TZ.running_speed == 1 and TZ.hold_until == nil then return end
+	if TZ.next_rate_check ~= nil and now < TZ.next_rate_check then return end
+	TZ.next_rate_check = now + TZ_RATE_CHECK
+	local speed = TZ.running_speed
+	if TZ.hold_until ~= nil then speed = 1 end
+	TZ.rate_seen = nil
+	pcall(Scar_DebugConsoleExecute, "Scar_DoString('TZ_SimRateIs(' .. tostring(getsimrate()) .. ')')")
+	if TZ.rate_seen ~= TZ_REAL_TIME_RATE * speed then
+		TZ.rate_resets = (TZ.rate_resets or 0) + 1
+		if TZ.rate_seen ~= TZ.rate_reported then
+			TZ_Log("info", "simrate " .. tostring(TZ.rate_seen) .. " at game second " .. now .. ", set to " .. (TZ_REAL_TIME_RATE * speed))
+			TZ.rate_reported = TZ.rate_seen
+		end
+		TZ_SetRate(speed)
+	end
+end
 
 function TZ_Log(kind, text)
 	print("Hedgefire-TEST|" .. TZ.run .. "|" .. kind .. "|" .. tostring(text))
@@ -28,16 +71,29 @@ function TZ_Check(name, ok, detail)
 end
 
 -- Ask the runner for a screenshot of the game window (reports/runtime/<run>/screens/). The request
--- travels through the scarlog, so give it a few game seconds (a `wait` on the next step) before the
--- scene changes.
+-- travels through the scarlog, which the runner reads every 0.5 s, and a capture takes about 0.6 s.
+-- In a run faster than real time the game then runs at real time and the steps wait for
+-- TZ_CAPTURE_HOLD game seconds before the run's speed returns; at real time nothing changes. Give the
+-- next step a `wait` of a few seconds when it changes what the capture shows.
 function TZ_Capture(name)
 	TZ_Log("capture", name)
+	if TZ.running_speed == nil or TZ.running_speed == 1 then return end
+	TZ.hold_until = World_GetGameTime() + TZ_CAPTURE_HOLD
+	TZ_SetRate(1)
 end
 
--- Log the summary and quit the application; SCRIPT_After of the launcher ends the session.
+-- Log the summary and quit the application; SCRIPT_After of the launcher ends the session. A
+-- screenshot still pending is taken first.
 function TZ_Finish()
 	if TZ.finished then return end
+	if TZ.hold_until ~= nil then
+		TZ.finish_pending = true
+		return
+	end
 	TZ.finished = true
+	if TZ.running_speed ~= nil and TZ.running_speed ~= 1 then
+		TZ_Log("info", "speed " .. TZ.running_speed .. ": the rate was set " .. (TZ.rate_resets or 0) .. " times")
+	end
 	TZ_Log("done", "checks=" .. TZ.checks .. "|failures=" .. TZ.failures .. "|time=" .. World_GetGameTime())
 	Game_QuitApp()
 end
@@ -52,6 +108,9 @@ function TZ_Run(steps)
 	TZ.steps = steps
 	TZ.index = 0
 	TZ.deadline = World_GetGameTime() + (TZ_WATCHDOG_SECONDS or 600)
+	TZ.running_speed = TZ.speed
+	if TZ_MAX_SPEED ~= nil and TZ.running_speed > TZ_MAX_SPEED then TZ.running_speed = TZ_MAX_SPEED end
+	TZ_Log("info", "speed " .. TZ.running_speed)
 	TZ_Advance()
 	Rule_AddInterval(TZ_Tick, 0.25)
 end
@@ -70,6 +129,16 @@ end
 function TZ_Tick()
 	if TZ.finished then return end
 	local now = World_GetGameTime()
+	TZ_KeepRate(now)
+	if TZ.hold_until ~= nil then
+		if now < TZ.hold_until then return end
+		TZ.hold_until = nil
+		if TZ.running_speed ~= 1 then TZ_SetRate(TZ.running_speed) end
+		if TZ.finish_pending then
+			TZ_Finish()
+			return
+		end
+	end
 	if now > TZ.deadline then
 		TZ_Check("watchdog", false, "the case did not finish in time")
 		TZ_Finish()

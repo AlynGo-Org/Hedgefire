@@ -49,13 +49,16 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--map` | `2p_argentan_crossroads` | Multiplayer scenario name |
 | `--race`, `--enemy-race` | `allies`, `axis` | `allies`, `axis`, `allies_commonwealth`, `axis_panzer_elite` |
 | `--timeout` | 300 | Wall-clock seconds before the game is closed |
+| `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
 | `--no-deployment-check` | off | Bisection only (rule 3) |
 
-A case run takes 45 s (smoke) to about 130 s (garrison repair); a boot about 25 s. The runner
-prints the result and exits with 0 (passed), 1 (failed) or 2 (not run, with the reason). Each run
-leaves `reports/runtime/<UTC stamp>-<case or boots>/` (git-ignored): `result.json` (status, exit
-codes, attempts, start-up crashes, every check line) and, for a case, the launcher it used and the
-session's log files.
+A case run takes about 45 s before the case starts (start-up and map, [Speed](#speed)) plus the
+case's game time divided by the speed; a boot about 25 s. The runner prints the result and exits
+with 0 (passed), 1 (failed) or 2 (not run, with the reason). Each run leaves
+`reports/runtime/<UTC stamp>-<case or boots>/` (git-ignored): `result.json` (status, exit codes,
+attempts, start-up crashes, the speed, every check line, and the `timeline`: each line with the wall
+second after the game's start at which the runner first saw it) and, for a case, the launcher it
+used and the session's log files.
 
 The runner's own checks run without the game: `python -m unittest test-run-runtime-test` from
 `scripts`.
@@ -113,6 +116,11 @@ Found in the game's own files and confirmed in game on 2026-11-09:
   pauses every script of the game, the harness's too: the case stops logging and the run ends by
   timeout. Look for the error in the run's `logs/scarlog.*.txt`. `pcall` catches such errors,
   including those of engine functions called with the wrong number of arguments.
+- `Scar_DebugConsoleExecute(text)` runs a console command from SCAR (dev mode). The console has its
+  own commands, registered in `RelicCOH.exe` beside `Scar_DoString`: `setsimrate`, `getsimrate`,
+  `setsimframecap`, `setsimpause`, `abortgame` and others. `Scar_DoString` brings a value back:
+  `Scar_DebugConsoleExecute("Scar_DoString('TZ_Log(\"info\", \"' .. tostring(getsimrate()) .. '\")')")`
+  logged `getsimrate 8` (`probe_sim_rate`, run `20261202T130726Z`).
 
 ## Writing a case
 
@@ -207,6 +215,45 @@ faster queue up: a frame can show the scene a second or two after its request. I
 the next step had switched the toggle off. Give the step after a capture a `wait` of a few
 seconds when it changes what the capture must show, and compare the PNG file times with the
 step times when a frame looks wrong.
+
+### Speed
+
+A case runs faster than real time: `--speed 8` by default. Measured on 2026-12-02 with
+`probe_sim_rate`, from the runner's `timeline` (the wall second at which each line was seen):
+
+| What was set | Game seconds per real second |
+| --- | --- |
+| Nothing (`getsimrate` reads 8) | 1.0 |
+| `Scar_SetSimRate(16)`, `(32)`, `(64)` (run `20261202T125942Z`) | 1.0: accepted, and nothing changes |
+| Console `setsimrate(16)`, `(32)`, `(64)` (run `20261202T130726Z`) | 2.0, 4.0, 7.8 |
+| Console `setsimrate(64)` with both sides played by the AI (run `20261202T131729Z`) | 8.0 |
+
+- A rate set while the case loads is lost: `getsimrate` read 8 half a second later, and the first 20
+  game seconds ran at real time (run `20261202T131729Z`); an AI game whose rate was set that way ran
+  at exactly real time (run `20261202T131158Z`). Set again at game second 20, the rate held, also
+  after both sides were handed to the AI (8 times real time in both phases). So the harness asks the
+  console for the rate every game second (`TZ_RATE_CHECK`, through `Scar_DoString`) and sets
+  `setsimrate` to 8 times the speed (`-hedgefire_speed`, from the runner) whenever it differs; the
+  first tick sets it, and the run's last info line says how often it was set. A case that needs real
+  time sets `TZ_MAX_SPEED = 1` before `TZ_Run`.
+- `TZ_Capture` returns the game to real time, and the steps wait `TZ_CAPTURE_HOLD` (2) game seconds
+  before the speed comes back, so the runner, which reads the log every 0.5 s and needs about 0.6 s
+  per capture, takes the frame the case asked for. `TZ_Finish` waits for a pending capture. At speed 1
+  nothing changes.
+- The cases measure game time (waits, polls, timeouts, the watchdog), and the simulation advances in
+  the same ticks at any rate, so a check means the same at any speed. A scene with much to simulate
+  may not reach the speed asked for; it then runs as fast as the processor allows.
+- Checked on 2026-12-02 against real-time runs of the same cases: at speed 8 the regression cases
+  passed with the same checks (`veterancy_five_ranks` 65, `base_reinforcement_hq` 27,
+  `squad_weapons_capacity` 10, `squad_weapons_drop` 64; runs `20261202T133237Z` to `133706Z`) in
+  323 s instead of 847 s. A round of fourteen runs took 15.8 minutes instead of 33.2, and a skirmish
+  of twelve game minutes with both sides played by the AI 139 s instead of 786 s (its twelve minutes
+  in 92 s).
+- Where the rest of a run goes (run `20261202T125942Z`, from the times in its warnings log): the
+  process writes its first line after 4 s, the engine and graphics set-up take about 22 s (15 s of it
+  between the DirectX 10 adapter list and the DirectX 9 device), the front end 1 s, the map and
+  mission about 16 s; the case's first line came 43.5 s after the start, and quitting takes under a
+  second. These do not depend on the speed.
 
 ## Crashes
 
