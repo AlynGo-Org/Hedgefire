@@ -91,7 +91,10 @@ requirement, a requirement on how many of the item the squad owns).
   everything with `SCMD_SlotItemRemove` and giving the rest back, which loses the spare weapons
   beyond the men alive (`Squad_GiveSlotItem` gives one per soldier, measured); the button removing
   its type itself, which leaves the rule to guess the count from its previous pass;
-  `ability_action/spawn_entity`, which neither the stock data nor Blitzkrieg uses.
+  `ability_action/spawn_entity`, which takes no offset, so several weapons would lie in one spot
+  (corrected 2026-12-02: this line said that neither the stock data nor Blitzkrieg uses the action;
+  the stock data uses it for mines, booby traps and smoke, Blitzkrieg also for the ground weapons of
+  its supply crates, see [`weapon-production.md`](weapon-production.md#what-exists-stock-data-and-blitzkrieg-read-2026-12-02)).
 - **Buttons.** Chosen: two cells per squad, one for anti-tank weapons and one for machine guns; each
   type's button shows only while the squad holds that type. Rejected: a submenu (Blitzkrieg pattern 3
   in [`blitzkrieg-architecture.md`](blitzkrieg-architecture.md)), which needs a gate on every
