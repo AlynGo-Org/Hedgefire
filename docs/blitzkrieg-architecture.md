@@ -219,6 +219,9 @@ measured from 2026-11-09 to 2026-12-02, with US units unless a row names another
 | Game time runs faster through the console: `Scar_DebugConsoleExecute("setsimrate(n)")` gives n / 8 game seconds per real second (16, 32, 64: 2, 4 and 7.8 in an idle scene; `getsimrate` reads 8 by default), while `Scar_SetSimRate` is accepted and changes nothing | `probe_sim_rate` (runs `20261202T125942Z`, `20261202T130726Z`) |
 | A soldier shows a held weapon only if its animator blueprint (`art/models/<animator>.abp`, `WW2Art.sga`) lists a model that shows meshes on the weapon's `visibility_name`. Models added to a soldier's blueprint by a mod's loose copy of it show in game (Blitzkrieg extends `commonmeshes.abp` and its soldiers' blueprints the same way); the mesh names of all models of one soldier share one namespace, so a copied model needs names of its own | `probe_held_weapons`, run `20261202T174753Z` ([held-weapon-models.md](held-weapon-models.md#how-a-soldier-shows-a-weapon-measured)) |
 | A heavy machine gun held by one soldier follows the team weapon gunner's animations, which move the soldier's `carried_hmg_*` bones to the gun's place, carried and set up; a team weapon's firing effects are actions of its own model on its gun bone's markers, and the carried model's gun bone has the same frame. A behaviour's condition on a variable no model of the soldier declares never holds | `held_heavy_machine_guns` (runs `20261202T182955Z` to `20261202T184203Z`) |
+| A mod's copy of a motion tree at a path of its own, which its copy of `Common/CompleteMotionTree.abp` names instead of the stock tree, animates every soldier (Blitzkrieg's `art/models/weapons/heavy_machineguns_sync`); a second layer of nodes beside the stock layer, with transitions of its own, animates the soldiers whose variables it names while the stock layer rests in its empty node (Blitzkrieg's `weapon_m1919`, Hedgefire's `hf_weapon`), and the stock gunners kept their animations | `held_heavy_machine_guns` (runs `20261202T210414Z` to `211025Z`, the stock teams beside the held guns) ([held-weapon-models.md](held-weapon-models.md#the-gunners-motion-tree)) |
+| A team weapon's set-up node plays nothing, its gunner being attached to the gun's entity; a held gun's gunner keeps the last frame of what led into the node. A node motion played once (mode 2) from 0.999 of an animation, as the stock instant set-up, holds its last frame; repeated (mode 0) from 0.999 it held a frame from the middle | `probe_held_hmg_pose` (runs `20261202T205315Z`, `205744Z`, `210133Z`) |
+| A condition list ends with one flag per condition: 0 must hold, 1 is one of the any-of conditions, of which one must hold (all 157,000 lists of the stock `.rgo` files) | `scripts/relic_chunky.py`, `test-relic-chunky` |
 
 ## This project against these patterns (audit, 2026-11-07)
 
@@ -318,7 +321,9 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
 
 Models: Blitzkrieg's M1919A4 and M2HB heavy machine guns are Relic meshes that their archive
 holds; Hedgefire derives its held models from them at build time
-([held-weapon-models.md](held-weapon-models.md)), with its own mesh, marker and action names, and
-checks every texture, effect and sound they name against the stock archives. Two of their firing
+([held-weapon-models.md](held-weapon-models.md)), with its own mesh, marker and action names and
+their team weapons' tripod meshes moved under the carried guns, and checks every texture, effect and
+sound they name against the stock archives. Its gunners' motion tree follows Blitzkrieg's (a copy at
+a path of its own with a layer of its own) but is built from the stock tree, not copied from theirs. Two of their firing
 sounds play Blitzkrieg-only samples (stored under stock Flakvierling paths, which they would also
 replace), so the stock sound of the same gun takes their place.

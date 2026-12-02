@@ -38,11 +38,26 @@ for (const gun of config.guns) {
   const weapon = structuredClone(lib.parse(original).gameData);
   const bag = lib.field(weapon, 'weapon_bag').value;
   const anim = lib.field(bag, 'anim_table').value;
-  const before = {visibility_name: get(anim, 'visibility_name'), state_name: get(anim, 'state_name'), fx_tracer_name: get(bag, 'fx_tracer_name')};
+  // A weapon_bag field by its dotted path ("setup.duration"): the table holding it and its name.
+  const at = route => {
+    const names = route.split('.');
+    const table = names.slice(0, -1).reduce((t, name) => lib.field(t, name).value, bag);
+    return [table, names.at(-1)];
+  };
+  const fields = () => Object.fromEntries(Object.keys(gun.weapon_fields).map(route => [route, get(...at(route))]));
+  const before = {visibility_name: get(anim, 'visibility_name'), state_name: get(anim, 'state_name'), fx_tracer_name: get(bag, 'fx_tracer_name'), ...fields()};
   assert.equal(before.fx_tracer_name, gun.tracer, `${gun.stock_weapon}: its tracer is not ${gun.tracer}`);
   lib.setField(anim, 'visibility_name', gun.variable);
   for (const [name, value] of Object.entries(gun.anim_table)) lib.setField(anim, name, value);
   lib.setField(bag, 'fx_tracer_name', `hf_${gun.id}_${gun.tracer}`);
+  // The MG42's handling for the other guns (config weapon_fields): set up in the 3 s the gunner's set-up
+  // animation lasts, as a support weapon whose firing direction is set when it is set up
+  // (docs/held-weapon-models.md).
+  for (const [route, value] of Object.entries(gun.weapon_fields)) {
+    const [table, name] = at(route);
+    assert.equal(typeof get(table, name), typeof value, `${gun.id}: weapon_bag.${route} holds a ${typeof get(table, name)}`);
+    lib.setField(table, name, typeof value === 'number' ? Math.fround(value) : value);  // an RGD float is 32-bit
+  }
   files.push({relative: gun.weapon, candidate: lib.rebuild(original, weapon)});
   // The items: the stock files giving the copy, with the gun's icon.
   for (const item of gun.items) {
@@ -55,7 +70,8 @@ for (const gun of config.guns) {
     files.push({relative: item, candidate: lib.rebuild(stock, data)});
   }
   guns.push({id: gun.id, items: gun.items, weapon: gun.weapon, from: gun.stock_weapon, before,
-    after: {visibility_name: gun.variable, ...gun.anim_table, fx_tracer_name: `hf_${gun.id}_${gun.tracer}`}, icon: gun.icon});
+    after: {visibility_name: gun.variable, ...gun.anim_table, fx_tracer_name: `hf_${gun.id}_${gun.tracer}`,
+      ...fields()}, icon: gun.icon});
 }
 
 if (write) {

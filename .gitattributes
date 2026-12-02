@@ -7,5 +7,6 @@ patches/*.patch -text
 # The soldier blueprints and held models a build writes and checks byte for byte (docs/held-weapon-models.md):
 # the stock blueprints mix CRLF and LF, so keep each as written.
 workspace/Hedgefire/Data/art/models/**/*.abp -text
+workspace/Hedgefire/Data/art/models/**/*.sua -text
 workspace/Hedgefire/Data/art/models/**/*.rgm binary
 workspace/Hedgefire/Data/art/models/**/*.rgo binary

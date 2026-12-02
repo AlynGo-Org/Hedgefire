@@ -216,6 +216,30 @@
    ]
   }
  ],
+ "motion_tree": {
+  "model": "Common\\Weapons\\Hedgefire_Heavy_Machine_Guns_Sync",
+  "blueprint": "art/models/races/common/completemotiontree.abp",
+  "layer": "hf_weapon",
+  "transitions": [
+   "weapon|heavymachinegun|hf_weapon|-|mobile -> weapon|heavymachinegun|hf_weapon|-|mobile: -",
+   "weapon|heavymachinegun|hf_weapon|invisible -> weapon|heavymachinegun|hf_weapon|-|setup|mg42: HMG\\SYNC\\Target\\Set_Up_MG42_tri",
+   "weapon|heavymachinegun|hf_weapon|-|mobile|owner|slow -> weapon|heavymachinegun|hf_weapon|-|mobile|owner|stop: matrix\\HMG\\Trans\\walk2crouch",
+   "weapon|heavymachinegun|hf_weapon|-|mobile|owner|fast -> weapon|heavymachinegun|hf_weapon|-|mobile|owner|stop: matrix\\HMG\\Trans\\run2crouch",
+   "weapon|heavymachinegun|hf_weapon|-|mobile|owner -> weapon|heavymachinegun|hf_weapon|-|setup|mg42: HMG\\SYNC\\Target\\Set_Up_MG42_tri",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42 -> weapon|heavymachinegun|hf_weapon|-|mobile|owner: HMG\\SYNC\\Target\\Tear_Down_MG42_Tri",
+   "weapon|heavymachinegun|hf_weapon|-|mobile|user -> weapon|heavymachinegun|hf_weapon|-|setup|mg42: HMG\\SYNC\\Target\\Set_Up_MG42_tri",
+   "weapon|heavymachinegun|hf_weapon|-|mobile|owner|medium -> weapon|heavymachinegun|hf_weapon|-|mobile|owner|stop: matrix\\HMG\\Trans\\jog2crouch",
+   "weapon|heavymachinegun|hf_weapon|-|mobile|owner|vfast -> weapon|heavymachinegun|hf_weapon|-|mobile|owner|stop: matrix\\HMG\\Trans\\sprint2crouch",
+   "weapon|heavymachinegun|hf_weapon|noweaspon -> weapon|heavymachinegun|hf_weapon|-|setup|mg42: HMG\\SYNC\\Target\\Set_Up_MG42_tri",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42: holds the last frame of HMG\\SYNC\\Target\\Set_Up_MG42_tri"
+  ],
+  "variables": [
+   "hf_mg42_hmg_visible",
+   "hf_m1919_visible",
+   "hf_cal50_visible"
+  ],
+  "animations": 82
+ },
  "soldiers": [
   {
    "animator": "races\\allies\\soldiers\\engineer",
@@ -1370,19 +1394,19 @@
   },
   {
    "file": "art/models/races/allies/soldiers/weapons/hedgefire_cal50_held.rgm",
-   "sha256": "1ca0a09a14639d3e416a0de0e01e3d143ad868d635fbdd69bc7510380a678fe6"
+   "sha256": "7048a4436c03b7486d7b2c52b4dbda60e6b99000b28dc6b142574168197ee16f"
   },
   {
    "file": "art/models/races/allies/soldiers/weapons/hedgefire_cal50_held.rgo",
-   "sha256": "1e73a0feea53a25c9176af90196591caf1a69651e6c0fecaa48979bb220d73d5"
+   "sha256": "ee6605b3b2dbef6686c82db706dafa9feac260ba63a67e33945080fedb9bdf8c"
   },
   {
    "file": "art/models/races/allies/soldiers/weapons/hedgefire_m1919_held.rgm",
-   "sha256": "07f2874776ee5fae06e775593957691ccfa37a1403ec54cf0cf36c1ef189faa9"
+   "sha256": "e990b7ae32d45ceb0016fb1011230184125db313eea626c0f1351c826f68bd95"
   },
   {
    "file": "art/models/races/allies/soldiers/weapons/hedgefire_m1919_held.rgo",
-   "sha256": "8f93f4a40a1053a5b1a8fea4c9ea870546034a9d6d7d64841ec34e0f89ceb20f"
+   "sha256": "40fb7cc9db86fa805dd531c506a3ed87c7313c66880050f62f8bd5ba7264e589"
   },
   {
    "file": "art/models/races/axis/soldiers/engineer.abp",
@@ -1410,11 +1434,27 @@
   },
   {
    "file": "art/models/races/axis/soldiers/weapons/hedgefire_mg42_hmg_held.rgo",
-   "sha256": "1a7277c790bb6485273f564cee5f8aa34726275cb221184fd81bd30cb91e0a10"
+   "sha256": "9cfb470d0afb4604dd74a31ccc92790ee2e8bed6bc65e8cf17177d5f46d0957d"
   },
   {
    "file": "art/models/races/axis/soldiers/wehrmacht.abp",
    "sha256": "e2fabf85db6269189108b5b70bb98aeb8202874eb89531f1c3df9c1a0a19c2dc"
+  },
+  {
+   "file": "art/models/races/common/completemotiontree.abp",
+   "sha256": "b108569727b480186efdef8199710a25451eb61f08fedf518391f85090248c34"
+  },
+  {
+   "file": "art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.rgm",
+   "sha256": "f09796e7c5ecc7a4697e326f896f6c0a1a90c68cb942de6b786258840884ddd8"
+  },
+  {
+   "file": "art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.rgo",
+   "sha256": "78666d83ef6e926030b0bdaa67a24b13544c49d8b06aa3966f191e6fc44486db"
+  },
+  {
+   "file": "art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.sua",
+   "sha256": "f89c406612f8defa0ef03bd91936e797d83b3d1220ce8bb6ccfe836baf0b04f6"
   },
   {
    "file": "art/models/races/commonwealth/soldiers/captain.abp",

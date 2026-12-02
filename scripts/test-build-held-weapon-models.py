@@ -226,6 +226,19 @@ class StockHeldModelTests(unittest.TestCase):
         self.assertEqual(defaults['_carried_hmg_show_mesh'], 'on')
         self.assertNotIn('mg42_tripod_visible', defaults)
 
+    def test_every_condition_list_has_one_flag_per_condition(self):
+        assert_condition_flags(self, self.model['rgo'])
+
+
+def assert_condition_flags(test, rgo: bytes):
+    """Every condition list reads with exactly one flag per condition and writes back unchanged (the
+    first held models kept a selector's stock flags: 3 or 5 of them for 2 or 3 conditions)."""
+    import relic_chunky as rc
+    for c, parent in rc.walk(rc.read(rgo).chunks):
+        if c.cid == b'CNBP':
+            with test.subTest(owner=f'{parent.id} {parent.label}'):
+                test.assertEqual(rc.write_conditions(rc.read_conditions(c.data)), c.data)
+
 
 BK_ART = build.GAME / 'Blitzkrieg' / 'Archives' / 'BKArt.sga'
 
@@ -257,7 +270,7 @@ class BlitzkriegHeldModelTests(unittest.TestCase):
         import relic_chunky as rc
         for gun, model in self.models.items():
             tripod = next(s for s in rc.selectors(rc.read(model['rgo'])) if 'tripod' in ''.join(s.meshes).lower())
-            self.assertIn('_carried_hmg_show_mesh != on', [str(c) for c in tripod.conditions], gun)
+            self.assertIn('heavymachinegun_state != unarmed', [str(c) for c in tripod.conditions], gun)
 
     def test_the_muzzle_flash_condition_can_hold(self):
         import relic_chunky as rc
@@ -265,6 +278,201 @@ class BlitzkriegHeldModelTests(unittest.TestCase):
             rgo = rc.read(model['rgo'])
             _, variables, _ = rc.read_variables(next(c for c, _ in rc.walk(rgo.chunks) if c.cid == b'DTBP').data)
             self.assertEqual({v.name: v.default for v in variables}.get('piercing_state'), 'off', gun)
+
+    def test_every_condition_list_has_one_flag_per_condition(self):
+        for gun, model in self.models.items():
+            with self.subTest(gun=gun):
+                assert_condition_flags(self, model['rgo'])
+
+    def test_the_team_weapons_tripod_stands_under_the_held_gun(self):
+        """Mapped back through the held gun bone, each tripod vertex is where the team weapon has it
+        under its own gun bone; the set-up tripod, which lay at the model's origin, is gone."""
+        import json
+        import struct
+        import relic_chunky as rc
+        config = {g['id']: g for g in json.loads(build.CONFIG.read_text(encoding='utf-8'))['heavy_machine_guns']['guns']}
+        for gun, model in self.models.items():
+            spec = config[gun]
+            tag = build.mesh_tag(spec)
+            held = rc.read(model['rgm'])
+            full = rc.read(build.Archive(spec['firing']['archive']).read(spec['firing']['model'] + '.rgm'))
+            to_team = rc.bone_frames(held)['carried_hmg_gun_bone'].inverse().then(rc.bone_frames(full)['hmg_gun_bone'])
+            nodes = {rc.read_node(c.data).mesh.lower(): rc.read_node(c.data) for c, _ in rc.walk(held.chunks) if c.cid == b'NODE'}
+            for name in spec['tripod']['meshes']:
+                new = tag + name[len(tag):]
+                with self.subTest(gun=gun, mesh=new):
+                    self.assertEqual(nodes[new.lower()].bone, 'carried_hmg_gun_bone')
+                    ours = [p for t in rc.mesh_triangles(held, {new.lower()}) for p in t]
+                    theirs = [p for t in rc.mesh_triangles(full, {name.lower()}) for p in t]
+                    self.assertEqual(len(ours), len(theirs))
+                    worst = max(abs(a - b) for p, q in zip(ours, theirs) for a, b in zip(to_team.apply(p), q))
+                    self.assertLess(worst, 1e-4)
+            replaced = (tag + spec['tripod']['replaces'][len(tag):]).lower()
+            self.assertNotIn(replaced, nodes)
+            self.assertNotIn(replaced, {c.label.lower() for c, _ in rc.walk(held.chunks) if c.cid == b'MESH'})
+            shown = {m.lower() for s in rc.selectors(rc.read(model['rgo'])) for m in s.meshes}
+            self.assertNotIn(replaced, shown)
+            self.assertTrue({(tag + n[len(tag):]).lower() for n in spec['tripod']['meshes']} <= shown)
+
+
+@unittest.skipUnless(ART_HIGH.exists(), 'stock WW2ArtHigh.sga not installed')
+class MotionTreeTests(unittest.TestCase):
+    """The gunners' motion tree with the held guns' layer: a soldier holding a gun is animated as the
+    MG42 team weapon's gunner, every way into the set-up node plays the gunner's set-up, and the stock
+    gunners exactly as before (owner's report of 2026-12-02: held heavy machine guns were not held
+    naturally; runs 20261202T203433Z and 203637Z: a gunner who took a gun up already set up stood at it)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import itertools
+        import json
+        import relic_chunky as rc
+        cls.config = json.loads(build.CONFIG.read_text(encoding='utf-8'))['heavy_machine_guns']
+        cls.tree = cls.config['motion_tree']
+        cls.built = build.motion_tree(cls.config)
+        high = build.Archive(cls.tree['archive'])
+        cls.stock = rc.read(high.read(cls.tree['stock'] + '.rgo'))
+        cls.copy = rc.read(cls.built['files'][build.model_path(cls.tree['model']) + '.rgo'])
+        root = lambda chunky: next(c for c in next(c for c, _ in rc.walk(chunky.chunks) if c.cid == b'MTRE').children if c.cid == b'NODE')
+        cls.stock_nodes, cls.copy_nodes = build.node_paths(root(cls.stock)), build.node_paths(root(cls.copy))
+        _, variables, _ = rc.read_variables(next(c for c, _ in rc.walk(cls.stock.chunks) if c.cid == b'DTBP').data)
+        cls.domains = {v.name.lower(): v.values for v in variables}
+        cls.held = [g['variable'].lower() for g in cls.config['guns']]
+        cls.team = [v.lower() for v in cls.tree['team_variables']]
+        cls.stock_layer = cls.tree['layer']
+        cls.held_layer = cls.stock_layer.rsplit('|', 1)[0] + '|' + cls.tree['held_layer']
+        cls.product = itertools.product
+
+    def transitions(self, chunky):
+        import relic_chunky as rc
+        out = []
+        for c, _ in rc.walk(chunky.chunks):
+            if c.cid == b'TRNS':
+                parts = {k.cid: k.data for k in c.children}
+                motion = rc._string(parts[b'MOTN'], 0)[0] if len(parts[b'MOTN']) > 4 else ''
+                out.append((rc.read_transition(parts[b'DATA']), motion, parts[b'MOTN'], parts[b'CNBP']))
+        return out
+
+    def assignments(self, names):
+        domains = [self.domains.get(n, ['off', 'on']) + ['<other>'] for n in names]
+        for values in self.product(*domains):
+            yield dict(zip(names, values))
+
+    def conditions(self, node):
+        import relic_chunky as rc
+        return rc.read_conditions(next(c for c in node.children if c.cid == b'CNBP').data)
+
+    def test_the_stock_layer_and_its_transitions_are_unchanged(self):
+        import relic_chunky as rc
+        self.assertEqual(rc._write(self.copy_nodes[self.stock_layer]), rc._write(self.stock_nodes[self.stock_layer]))
+        own = lambda node: [c.data for c in node.children if c.kind == b'DATA']
+        for path, node in self.stock_nodes.items():
+            self.assertEqual(own(self.copy_nodes[path]), own(node), path)
+        key = lambda t, m: (t.kind, t.source, t.target, t.rest, m)
+        stock = [key(t, motn) + (c,) for t, _, motn, c in self.transitions(self.stock)]
+        copy = [key(t, motn) + (c,) for t, _, motn, c in self.transitions(self.copy)]
+        self.assertEqual(copy[:len(stock)], stock)
+
+    def test_a_held_gun_is_animated_as_the_mg42s_gunner(self):
+        """Each node of the held layer holds with one held gun shown when its stock twin holds with the
+        MG42 shown; the nodes only a team weapon uses are not in it."""
+        import relic_chunky as rc
+        prefix = len(self.held_layer)
+        held_paths = {p[prefix:] for p in self.copy_nodes if p.startswith(self.held_layer)}
+        stock_paths = {p[len(self.stock_layer):] for p in self.stock_nodes if p.startswith(self.stock_layer)}
+        dropped = {p for p in stock_paths if set(p.split('|')) & set(self.tree['drop'])}
+        self.assertEqual(held_paths, stock_paths - dropped)
+        self.assertEqual({p.rsplit('|', 1)[-1] for p in dropped}, set(self.tree['drop']))
+        for rest in held_paths:
+            stock = self.conditions(self.stock_nodes[self.stock_layer + rest])
+            copy = self.conditions(self.copy_nodes[self.held_layer + rest])
+            names = sorted({x.variable.lower() for x in stock + copy} - set(self.held) - set(self.team))
+            for variable in self.held:
+                for values in self.assignments(names):
+                    held = {**values, **{n: 'off' for n in self.team + self.held}, variable: 'on'}
+                    crew = {**values, **{n: 'off' for n in self.team + self.held}, 'mg42_tripod_visible': 'on'}
+                    self.assertEqual(rc.holds(copy, held), rc.holds(stock, crew), (rest, variable, values))
+            for values in self.assignments(names):  # no held gun: the layer rests in noweaspon
+                none = {**values, **{n: 'off' for n in self.team + self.held}}
+                if rest in ('|invisible', '|-'):
+                    self.assertFalse(rc.holds(copy, none), rest)
+            if rest == '|noweaspon':
+                self.assertTrue(rc.holds(copy, {n: 'off' for n in self.team + self.held}))
+
+    def test_every_way_into_set_up_plays_the_gunners_set_up(self):
+        stock = [(t, m, motn, c) for t, m, motn, c in self.transitions(self.stock) if t.source.startswith(self.stock_layer + '|')]
+        copy = [(t, m, motn, c) for t, m, motn, c in self.transitions(self.copy) if t.source.startswith(self.held_layer + '|')]
+        set_up_motn = next(motn for t, m, motn, c in stock if m == self.tree['set_up_motion'])
+        twins = {}
+        for t, m, motn, c in stock:
+            if set((t.source + '|' + t.target).split('|')) & set(self.tree['drop']):
+                continue
+            key = (self.held_layer + t.source[len(self.stock_layer):], self.held_layer + t.target[len(self.stock_layer):])
+            twins[key] = (t.kind, t.rest, set_up_motn if m in self.tree['replace_motions'] else motn, c)
+        entry = (f"{self.held_layer}|{self.tree['entry']['from']}", f"{self.held_layer}|{self.tree['entry']['to']}")
+        found = {(t.source, t.target): (t.kind, t.rest, motn, c) for t, m, motn, c in copy}
+        self.assertEqual(set(found), set(twins) | {entry})
+        for key, value in twins.items():
+            self.assertEqual(found[key], value, key)
+        self.assertEqual(found[entry][2], set_up_motn)
+        into = [m for t, m, motn, c in self.transitions(self.copy) if t.target == entry[1]]
+        self.assertEqual(set(into), {self.tree['set_up_motion']})  # invisible, user, owner, noweaspon
+        self.assertEqual(len(into), 4)
+
+    def test_the_set_up_node_holds_the_set_ups_last_frame(self):
+        import struct
+        import relic_chunky as rc
+        leaf = self.copy_nodes[f"{self.held_layer}|{self.tree['entry']['to']}"]
+        motn = next(c.data for c in leaf.children if c.cid == b'MOTN')
+        name, pos = rc._string(motn, 0)
+        self.assertEqual(name, self.tree['set_up_motion'])
+        instant = next(m for t, n, m, c in self.transitions(self.stock) if n == self.tree['hold_like'])
+        self.assertEqual(motn[pos:], instant[len(rc._string(instant, 0)[0]) + 4:])  # once, from 0.999, as the instant set-up
+        self.assertEqual(struct.unpack_from('<I', motn, pos)[0], 2)
+        self.assertAlmostEqual(struct.unpack_from('<f', motn, pos + 4)[0], 0.999, places=3)
+        stock_leaf = self.stock_nodes[f"{self.stock_layer}|{self.tree['entry']['to']}"]
+        self.assertEqual(next(c.data for c in stock_leaf.children if c.cid == b'MOTN'), bytes(4))  # the team weapon's plays nothing
+
+    def test_every_transition_names_nodes_of_the_tree(self):
+        for t, m, motn, c in self.transitions(self.copy):
+            self.assertIn(t.source, self.copy_nodes)
+            self.assertIn(t.target, self.copy_nodes)
+
+    def test_the_held_variables_are_declared_off(self):
+        import relic_chunky as rc
+        _, variables, _ = rc.read_variables(next(c for c, _ in rc.walk(self.copy.chunks) if c.cid == b'DTBP').data)
+        declared = {v.name: (v.values, v.default) for v in variables}
+        for variable in self.held:
+            self.assertEqual(declared[variable], (['off', 'on'], 'off'))
+
+    def test_one_copy_serves_both_detail_levels(self):
+        files = self.built['files']
+        base = build.model_path(self.tree['model'])
+        self.assertEqual(self.built['failures'], [])
+        self.assertEqual(self.built['animations'], 82)  # every one in the high and the low animation file
+        low = build.Archive(self.tree['low_archive']).read(self.tree['stock'] + '.rgm')
+        self.assertEqual(build.burnt(files[base + '.rgm']), build.burnt(low))
+        self.assertIn(base + '.sua', files)
+
+    def test_held_conditions_refuse_what_one_list_cannot_say(self):
+        import relic_chunky as rc
+        on = lambda name, any_of=False: rc.Condition(2, False, name, 'on', any_of)
+        team, held = {'mg42_tripod_visible'}, ['hf_a', 'hf_b']
+        with self.assertRaises(ValueError):  # (mg42 shown) and (a or b): two any-of groups
+            build.held_conditions([on('mg42_tripod_visible'), on('a', True), on('b', True)], team, held, 'test')
+        with self.assertRaises(ValueError):  # not shown, as an alternative
+            build.held_conditions([rc.Condition(2, False, 'mg42_tripod_visible', 'off', True), on('b', True)], team, held, 'test')
+        result = build.held_conditions([on('state'), on('mg42_tripod_visible')], team, held, 'test')
+        self.assertEqual([(str(c), c.any_of) for c in result], [('state == on', False), ('hf_a == on', True), ('hf_b == on', True)])
+
+    def test_the_motion_blueprint_names_the_copy(self):
+        blueprint = self.tree['blueprint']
+        stock = build.Archive(self.config['motion_tree']['blueprint_archive']).read(blueprint).decode('latin-1')
+        text = self.built['files'][blueprint].decode('latin-1')
+        before = [build.resolve(blueprint, e) for e in build.entries(stock)]
+        after = [build.resolve(blueprint, e) for e in build.entries(text)]
+        self.assertEqual(after, [build.model_path(self.tree['model']) if e == self.tree['stock'] else e for e in before])
+        self.assertEqual(text.count('\r\n'), stock.count('\r\n') + 1)  # one comment line added
 
 
 if __name__ == '__main__':

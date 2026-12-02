@@ -1,9 +1,11 @@
 -- Held heavy machine guns (docs/held-weapon-models.md, Design): a soldier holding the
--- M1919, the .50 cal or the MG42 heavy machine gun shows the gun while he carries it, once he has set
--- it up, and while he fires (muzzle flash, tracers), and carries it again when he moves. For the army
--- of the run, three line soldiers each get one gun; an enemy squad stands in front of each, both
--- sides unhurt, so the guns keep firing. The checks: each holds one item and each gun fires (its own
--- enemy, ordered as its target, is under attack); the captures are read by eye.
+-- M1919, the .50 cal or the MG42 heavy machine gun carries it as a team weapon's gunner does, kneels
+-- at it once he has set it up, fires it (muzzle flash, tracers) and carries it again when he moves.
+-- For the army of the run, three line soldiers each get one gun; beside them the army's stock heavy
+-- machine gun team ("team"), whose gunner shares the gunners' motion tree that Hedgefire replaces. An
+-- enemy squad stands in front of each, both sides unhurt, so the guns keep firing. The checks: each
+-- soldier holds one item and each gun fires (its own enemy, ordered as its target, is under attack);
+-- the captures, which show each gunner's front and right side, are read by eye.
 -- Run: python scripts/run-runtime-test.py held_heavy_machine_guns --race <race> --enemy-race <race> --timeout 600
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -17,9 +19,14 @@ local LINE = {
 	axis = "sbps/races/axis/soldiers/grenadier_squad.lua",
 	axis_panzer_elite = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
 }
-local GUNS = {"m1919", "cal50", "mg42_hmg"}
+local TEAM = "sbps/races/%s/soldiers/heavy_machine_gun_section.lua"
+local GUNS = {"m1919", "cal50", "mg42_hmg", "team"}
 local SPACING, RANGE = 8, 32
+-- The gunners face +x and -z: the camera (orbit 0) looks along +z, so it sees their front and right
+-- side; each one's enemy stands RANGE m that way.
+local DX, DZ = 0.7071, -0.7071
 local gunners = {}
+local function toward(p, distance) return World_Pos(p.x + DX * distance, p.y, p.z + DZ * distance) end
 local function find(id)
 	local lists = {"allies", "axis", "axis_panzer_elite"}
 	for a = 1, table.getn(lists) do
@@ -62,32 +69,43 @@ local steps = {
 			if player ~= me then AI_Enable(player, false) end
 		end
 		FOW_RevealAll()
-		local c = TZ_NearStart(40, 25)
+		-- Both rows inside the map: when -z points out of it, the gunners stand RANGE m further in.
+		local inward = Player_GetStartingPosition(me).z > 0 and -1 or 1
+		local c = TZ_NearStart(40, 25 + (inward > 0 and RANGE or 0))
 		local race = Player_GetRaceName(me)
 		for i = 1, table.getn(GUNS) do
 			local pos = World_Pos(c.x + (i - 2) * SPACING, c.y, c.z)
 			local group = SGroup_Create("tz_hhmg_" .. i)
-			Util_CreateSquads(me, group, BP_GetSquadBlueprint(LINE[race]), pos, nil, 1, nil, nil, nil, nil, World_Pos(pos.x, pos.y, pos.z + 10))
-			table.insert(gunners, {id = GUNS[i], group = group, pos = pos})
+			local blueprint = GUNS[i] == "team" and string.format(TEAM, race) or LINE[race]
+			Util_CreateSquads(me, group, BP_GetSquadBlueprint(blueprint), pos, nil, 1, nil, nil, nil, nil, toward(pos, 10))
+			table.insert(gunners, {id = GUNS[i], group = group, pos = pos, team = GUNS[i] == "team"})
 		end
 	end},
 	{name = "one soldier each", wait = 1, run = function()
 		for i = 1, table.getn(gunners) do
 			local squad = squadOf(gunners[i].group)
-			for e = Squad_Count(squad) - 1, 1, -1 do Entity_Destroy(Squad_EntityAt(squad, e)) end
+			if not gunners[i].team then
+				for e = Squad_Count(squad) - 1, 1, -1 do Entity_Destroy(Squad_EntityAt(squad, e)) end
+			end
 			pcall(SGroup_SetInvulnerable, gunners[i].group, true)
 		end
 	end},
 	{name = "give", wait = 1, run = function()
 		for i = 1, table.getn(gunners) do
-			local ok, problem = pcall(Squad_GiveSlotItem, squadOf(gunners[i].group), find(gunners[i].id).item)
-			if not ok then TZ_Log("info", gunners[i].id .. ": " .. tostring(problem)) end
+			if not gunners[i].team then
+				local ok, problem = pcall(Squad_GiveSlotItem, squadOf(gunners[i].group), find(gunners[i].id).item)
+				if not ok then TZ_Log("info", gunners[i].id .. ": " .. tostring(problem)) end
+			end
 		end
 	end},
 	{name = "holds", wait = 0.5, run = function()
 		for i = 1, table.getn(gunners) do
 			local squad = squadOf(gunners[i].group)
-			TZ_Check(gunners[i].id .. " held", Squad_GetSlotItemCount(squad) == 1, Squad_GetSlotItemCount(squad) .. " item(s)")
+			if gunners[i].team then
+				TZ_Check("team spawned", squad ~= nil and Squad_Count(squad) > 0, tostring(squad ~= nil and Squad_Count(squad)) .. " member(s)")
+			else
+				TZ_Check(gunners[i].id .. " held", Squad_GetSlotItemCount(squad) == 1, Squad_GetSlotItemCount(squad) .. " item(s)")
+			end
 		end
 	end},
 }
@@ -101,7 +119,7 @@ TZ_Append(steps, {
 		for i = 1, table.getn(gunners) do
 			local p = gunners[i].pos
 			local enemy = SGroup_Create("tz_hhmg_enemy_" .. i)
-			Util_CreateSquads(foe, enemy, BP_GetSquadBlueprint(LINE[race]), World_Pos(p.x, p.y, p.z + RANGE), nil, 1, nil, nil, nil, nil, p)
+			Util_CreateSquads(foe, enemy, BP_GetSquadBlueprint(LINE[race]), toward(p, RANGE), nil, 1, nil, nil, nil, nil, p)
 			pcall(SGroup_SetInvulnerable, enemy, true)
 			gunners[i].enemy = enemy
 			Cmd_Attack(gunners[i].group, enemy)
@@ -133,7 +151,9 @@ TZ_Append(steps, {
 	end},
 	{name = "moving", wait = 2, run = function() end},
 })
-TZ_Append(steps, captureEach("moving", 7))
+TZ_Append(steps, captureEach("moving", 12))
+TZ_Append(steps, {{name = "walking", wait = 3, run = function() end}})
+TZ_Append(steps, captureEach("walking", 12))
 TZ_Append(steps, {{name = "settle", wait = 10, run = function()
 	for i = 1, table.getn(gunners) do Cmd_Attack(gunners[i].group, gunners[i].enemy) end
 end}, {name = "set up again", wait = 8, run = function() end}})

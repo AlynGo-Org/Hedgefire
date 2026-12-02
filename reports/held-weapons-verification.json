@@ -31,11 +31,19 @@
       "before": {
         "visibility_name": "MG42_Tripod_Visible",
         "state_name": "HeavyMachineGun_State",
-        "fx_tracer_name": "30cal_tracer"
+        "fx_tracer_name": "30cal_tracer",
+        "setup.duration": 1,
+        "behaviour.support_weapon": false,
+        "behaviour.non_moving_setup": false,
+        "use_set_facing": false
       },
       "after": {
         "visibility_name": "hf_m1919_visible",
-        "fx_tracer_name": "hf_m1919_30cal_tracer"
+        "fx_tracer_name": "hf_m1919_30cal_tracer",
+        "setup.duration": 3,
+        "behaviour.support_weapon": true,
+        "behaviour.non_moving_setup": true,
+        "use_set_facing": true
       },
       "icon": "weapons\\hedgefire_weapon_m1919"
     },
@@ -49,7 +57,12 @@
       "before": {
         "visibility_name": "",
         "state_name": "cal30_tripod_State",
-        "fx_tracer_name": "50cal_tracer"
+        "fx_tracer_name": "50cal_tracer",
+        "setup.duration": 0,
+        "teardown.duration": 0,
+        "behaviour.non_moving_setup": false,
+        "use_set_facing": false,
+        "moving.disable_moving_firing": false
       },
       "after": {
         "visibility_name": "hf_cal50_visible",
@@ -57,7 +70,12 @@
         "track_horizontal": "HeavyMachineGun_Angle",
         "track_vertical": "HeavyMachineGun_Tilt",
         "cooldown_time_name": "HeavyMachineGun_CoolDownTime",
-        "fx_tracer_name": "hf_cal50_50cal_tracer"
+        "fx_tracer_name": "hf_cal50_50cal_tracer",
+        "setup.duration": 3,
+        "teardown.duration": 2.0999999046325684,
+        "behaviour.non_moving_setup": true,
+        "use_set_facing": true,
+        "moving.disable_moving_firing": true
       },
       "icon": "weapons\\hedgefire_weapon_50cal"
     }
@@ -73,7 +91,7 @@
     },
     {
       "file": "weapon/allies/small_arms/machine_gun/light_machine_gun/hedgefire_held_m1919a4_lmg.rgd",
-      "sha256": "996dbd4625bd24c4c6fb5a9983ec05708bfcd1cefe2fa1991d091de399d6469f"
+      "sha256": "21f66bc82e7298341ebd3b2d0f53d690b69a5b2d25d104116fe35834948bd786"
     },
     {
       "file": "slot_item/allies_m1919_lmg_item.rgd",
@@ -81,7 +99,7 @@
     },
     {
       "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/hedgefire_held_m2hb_hmg.rgd",
-      "sha256": "4215708b05482ecd89ed41d04019932bcea3f8ee5a2103bd95cef2a3b97e9d3d"
+      "sha256": "63211f150ef133d3039b9b5c259b251e0482215cc62d680421ebd617837822f9"
     },
     {
       "file": "slot_item/allies_50cal_hmg_squad_item.rgd",
