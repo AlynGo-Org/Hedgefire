@@ -264,6 +264,14 @@ A case runs faster than real time: `--speed 8` by default. Measured on 2026-12-0
   between the DirectX 10 adapter list and the DirectX 9 device), the front end 1 s, the map and
   mission about 16 s; the case's first line came 43.5 s after the start, and quitting takes under a
   second. These do not depend on the speed.
+- Several cases in one game process would skip the process and engine start (about 27 s a run), not
+  the map. It was probed on 2026-12-02 (scratch launcher, bootstrap and case, not kept) and is not
+  possible without input: a mission ended by script never reaches the launcher's `SCRIPT_After`.
+  `Misc_AbortToFE` and the console's `abortgame` end it as a player leaving ("network abort"), and
+  the skirmish's own ending (`World_SetPlayerWin`, then `World_SetGameOver`, as `scar/wcutil.scar`
+  does) as a normal game over; each opens the game-over dialog, which waits for a click (runs
+  `20261202T143617Z`, `144047Z`, `144416Z`). Going on would need the runner to press that dialog
+  with posted input, and whether `SCRIPT_After` returning true then starts another game is unknown.
 
 ### Interactive cases: buttons pressed by posted clicks
 
