@@ -365,6 +365,8 @@ happens). Checked as a temporary case for each army (the scene sets up, the line
 weapon per man and drops them, every buyer's first purchase is accepted): runs `20261201T193725Z`,
 `20261201T194613Z`, `20261201T195249Z`, `20261201T195955Z`, after the capacity correction, no
 failure. The owner played it with the US on 2026-12-01; the capacity correction came from that game.
+After the correction the owner played it with the US again on 2026-12-02 (6.6 minutes, closed
+normally) and confirmed the capacity is right.
 
 ## Calls made here (the owner may change them)
 
