@@ -1,9 +1,10 @@
 -- Probe (docs/weapon-production.md, "Measured before the build relies on it"), for the army of the
--- run (--race): the shop's main mode and both pages (captures), the call that orders a squad at a
--- building, where a stand-in appears against the building's facing, the population, whether
--- Squad_Destroy removes a squad without GE_SquadKilled, five weapons from one queue, and every
--- weapon's ground version (captures) picked up. Info lines carry the measurements; a check fails only
--- when a fact cannot be measured.
+-- run (--race): the shop's main mode and both pages (captures); a stand-in placed by the building
+-- (a case cannot make a building produce: probe_build_squad_call) against the population and on
+-- screen; whether Squad_Destroy removes a squad without GE_SquadKilled; where the rule puts the
+-- weapon of a stand-in placed at the building's centre; five stand-ins at once; and every weapon's
+-- ground version (captures) picked up. Info lines carry the measurements; a check fails only when a
+-- fact cannot be measured.
 -- Run: python scripts/run-runtime-test.py probe_weapon_production --race <race> --timeout 900
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -14,9 +15,6 @@ local race = Player_GetRaceName(me)
 local data = Hedgefire_WeaponProduction
 local army = nil
 if data ~= nil then army = data.armies[race] end
--- Read when the steps are built, before "rule loaded" can stop a case without the rule.
-local firstSeconds = 30
-if army ~= nil then firstSeconds = army.weapons[1].seconds end
 local LINE = {allies = "sbps/races/allies/soldiers/rifleman_squad.lua", axis = "sbps/races/axis/soldiers/grenadier_squad.lua",
 	axis_panzer_elite = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
 	allies_commonwealth = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua"}
@@ -24,11 +22,9 @@ local shopGroup = EGroup_Create("tz_pwp_shop")
 local shop = nil
 local five = nil
 local killed = 0
-local orderCall = nil
-local queueBefore = 0
 local population = nil
 local standin = nil
-local spot = nil
+local front = nil
 local madeBefore = 0
 local count = 0
 local pickers = {}
@@ -62,7 +58,7 @@ end
 local function populationNow()
 	local ok, value = pcall(Player_GetCurrentPopulation, me, CT_Personnel)
 	if ok then return value end
-	return nil
+	return "unread"
 end
 function TZ_PWP_Killed() killed = killed + 1 end
 local function show(name)
@@ -70,13 +66,12 @@ local function show(name)
 	Misc_SelectEntity(shop)
 	TZ_Capture(race .. "-" .. name)
 end
-
--- Candidate calls for "the building makes this squad", tried in turn until one queues or makes it.
-local ORDERS = {
-	{name = "Command_EntityExt(player, egroup, CMD_BuildSquad, blueprint, false)", run = function(bp) Command_EntityExt(me, shopGroup, CMD_BuildSquad, bp, false) end},
-	{name = "Command_EntityExt(player, egroup, CMD_BuildSquad, blueprint)", run = function(bp) Command_EntityExt(me, shopGroup, CMD_BuildSquad, bp) end},
-	{name = "Command_EntityExt(player, egroup, CMD_InstantBuildSquad, blueprint, false)", run = function(bp) Command_EntityExt(me, shopGroup, CMD_InstantBuildSquad, bp, false) end},
-}
+-- A point `extra` metres past the building's radius along its facing.
+local function ahead(extra)
+	local position, heading = Entity_GetPosition(shop), Entity_GetHeading(shop)
+	local reach = Entity_GetRadius(shop) + extra
+	return World_Pos(position.x + heading.x * reach, position.y, position.z + heading.z * reach)
+end
 
 local steps = {
 	{name = "rule loaded", poll = function() return army ~= nil and Rule_Exists(Hedgefire_WeaponProduction_Tick) end, timeout = 1, required = true},
@@ -101,8 +96,6 @@ local steps = {
 		TZ_Log("info", "shop at " .. f(position.x) .. "," .. f(position.z) .. " heading " .. f(heading.x) .. "," .. f(heading.z) .. " radius " .. f(Entity_GetRadius(shop)))
 		-- The raw stand-in is measured first, so the rule waits until the measurements are taken.
 		Rule_Remove(Hedgefire_WeaponProduction_Tick)
-		local ok, problem = pcall(Rule_AddPlayerEvent, TZ_PWP_Killed, me, GE_SquadKilled)
-		TZ_Log("info", "Rule_AddPlayerEvent(GE_SquadKilled) " .. (ok and "registered" or ("raised " .. tostring(problem))))
 	end},
 	{name = "main mode", wait = 2, run = function() show("1-main") end},
 	{name = "anti-tank page", wait = 2, run = function() Cmd_Ability(shopGroup, army.toggles.anti_tank) end},
@@ -124,59 +117,56 @@ local steps = {
 		show("4-main-again")
 		population = populationNow()
 	end},
-}
-for i = 1, table.getn(ORDERS) do
-	TZ_Append(steps, {
-		{name = "order call " .. i, wait = 1, run = function()
-			if orderCall ~= nil then return end
-			queueBefore = Entity_GetProductionQueueSize(shop)
-			local ok, problem = pcall(ORDERS[i].run, army.weapons[1].squad)
-			TZ_Log("info", ORDERS[i].name .. (ok and " accepted" or (" raised " .. tostring(problem))))
-		end},
-		{name = "order call " .. i .. " result", wait = 2, run = function()
-			if orderCall ~= nil then return end
-			local queued = Entity_GetProductionQueueSize(shop)
-			local made = table.getn(standins(army.weapons[1]))
-			TZ_Log("info", ORDERS[i].name .. ": queue " .. queueBefore .. " -> " .. queued .. ", stand-ins " .. made)
-			if queued > queueBefore or made > 0 then orderCall = i end
-		end},
-	})
-end
-TZ_Append(steps, {
-	{name = "an order call works", run = function()
-		TZ_Check("an order call works", orderCall ~= nil, orderCall and ORDERS[orderCall].name or "none of the candidates")
+	{name = "a stand-in placed", wait = 1, run = function()
+		front = ahead(2)
+		Util_CreateSquads(me, newGroup("standin"), army.weapons[1].squad, front)
 	end},
-	{name = "stand-in appears", poll = function() return table.getn(standins(army.weapons[1])) > 0 end, timeout = firstSeconds + 20, required = true},
-	{name = "stand-in measured", run = function()
+	{name = "stand-in measured", wait = 1, run = function()
 		standin = standins(army.weapons[1])[1]
-		spot = Squad_GetPosition(standin)
-		local position, heading = Entity_GetPosition(shop), Entity_GetHeading(shop)
-		local dx, dz = spot.x - position.x, spot.z - position.z
-		local distance = World_DistancePointToPoint(spot, position)
-		local facing = 0
-		if distance > 0 then facing = (dx * heading.x + dz * heading.z) / distance end
-		TZ_Log("info", "stand-in " .. f(distance) .. " m from the shop's centre, cosine to its facing " .. f(facing) .. ", men " .. Squad_Count(standin))
-		TZ_Log("info", "population " .. tostring(population) .. " -> " .. tostring(populationNow()))
-		show("5-standin")
+		TZ_Check("stand-in placed", standin ~= nil, "")
+		TZ_Log("info", "stand-in men " .. Squad_Count(standin) .. ", population " .. tostring(population) .. " -> " .. tostring(populationNow()))
+		local ok, problem = pcall(Rule_AddSquadEvent, TZ_PWP_Killed, standin, GE_SquadKilled)
+		TZ_Log("info", "Rule_AddSquadEvent(GE_SquadKilled) " .. (ok and "registered" or ("raised " .. tostring(problem))))
+		Camera_FocusOnPosition(front, false)
+		TZ_Capture(race .. "-5-standin")
 	end},
-	{name = "remove the stand-in", wait = 2, run = function()
+	-- Run 20261202T110024Z: Squad_Destroy alone fired GE_SquadKilled once. Measured here: despawn first.
+	{name = "despawn the stand-in", wait = 2, run = function() Squad_DeSpawn(standin) end},
+	{name = "destroy the despawned stand-in", wait = 1, run = function()
+		TZ_Log("info", "GE_SquadKilled after Squad_DeSpawn: " .. killed)
 		Squad_Destroy(standin)
 	end},
 	{name = "removed without a death", wait = 2, run = function()
 		TZ_Check("stand-in gone", table.getn(standins(army.weapons[1])) == 0, "")
-		TZ_Log("info", "GE_SquadKilled after Squad_Destroy: " .. killed)
+		TZ_Log("info", "GE_SquadKilled after Squad_DeSpawn and Squad_Destroy: " .. killed)
 		Rule_AddInterval(Hedgefire_WeaponProduction_Tick, data.interval)
+		madeBefore = data.made
+		-- At the building's centre: the engine puts the squad where it fits, and the rule pushes the
+		-- ring out of the building if the squad still stands inside its radius plus the margin.
+		Util_CreateSquads(me, newGroup("centre"), army.weapons[1].squad, Entity_GetPosition(shop))
+	end},
+	{name = "centre stand-in delivered", poll = function() return data.made > madeBefore end, timeout = 10},
+	{name = "weapon outside the building", wait = 1, run = function()
+		local list = grounds(Entity_GetPosition(shop), Entity_GetRadius(shop) + 12, army.weapons[1].ground)
+		local nearest = nil
+		for i = 1, table.getn(list) do
+			local d = World_DistancePointToPoint(Entity_GetPosition(list[i]), Entity_GetPosition(shop))
+			if nearest == nil or d < nearest then nearest = d end
+		end
+		TZ_Check("weapon outside the building", nearest ~= nil and nearest > Entity_GetRadius(shop), "nearest " .. tostring(nearest and f(nearest)) .. " m from the centre, radius " .. f(Entity_GetRadius(shop)))
+		show("6-delivered")
 		madeBefore = data.made
 		for i = 1, table.getn(army.weapons) do
 			if five == nil and army.weapons[i].page == "infantry" then five = army.weapons[i] end
 		end
-		for n = 1, 5 do ORDERS[orderCall].run(five.squad) end
+		for n = 1, 5 do Util_CreateSquads(me, newGroup("five"), five.squad, ahead(8)) end
 	end},
-	{name = "five made", poll = function() return data.made >= madeBefore + 5 end, timeout = 5 * 45 + 30},
-	{name = "five on the ground", wait = 2, run = function()
-		local list = grounds(spot, 10, five.ground)
+	{name = "five delivered", poll = function() return data.made >= madeBefore + 5 end, timeout = 10},
+	{name = "five on the ground", wait = 1, run = function()
+		local list = grounds(ahead(8), 8, five.ground)
 		TZ_Check("five separate weapons", table.getn(list) == 5 and closest(list) > 1, table.getn(list) .. " lying, closest pair " .. f(closest(list)) .. " m")
-		show("6-five")
+		Camera_FocusOnPosition(ahead(8), false)
+		TZ_Capture(race .. "-7-five")
 	end},
 	{name = "every ground version", wait = 2, run = function()
 		local row = EGroup_Create("tz_pwp_row")
@@ -185,7 +175,25 @@ TZ_Append(steps, {
 		end
 		Camera_FocusOnPosition(TZ_NearStart(20 + 1.5 * table.getn(army.weapons), 40), false)
 	end},
-	{name = "ground capture", wait = 2, run = function() TZ_Capture(race .. "-7-grounds") end},
+	{name = "ground capture", wait = 2, run = function() TZ_Capture(race .. "-8-grounds") end},
+}
+-- One capture per ground version, alone: each is placed on the same empty spot, captured with the
+-- camera on it, and removed before the next, so the frame shows no other weapon (in a row of them
+-- the frame could not tell which lay where: run 20261202T111413Z).
+local alone = EGroup_Create("tz_pwp_alone")
+for i = 1, table.getn(army and army.weapons or {}) do
+	local weapon = army.weapons[i]
+	TZ_Append(steps, {
+		{name = "place " .. weapon.id .. " alone", wait = 1, run = function()
+			EGroup_Clear(alone)
+			Util_CreateEntities(nil, alone, weapon.ground, TZ_NearStart(30, 62), 1)
+			Camera_FocusOnPosition(TZ_NearStart(30, 62), false)
+		end},
+		{name = "capture " .. weapon.id, wait = 1, run = function() TZ_Capture(race .. "-9-ground-" .. weapon.id) end},
+		{name = "remove " .. weapon.id, wait = 3, run = function() EGroup_DestroyAllEntities(alone) end},
+	})
+end
+TZ_Append(steps, {
 	{name = "pick up each", wait = 3, run = function()
 		for i = 1, table.getn(army.weapons) do
 			local weapon = army.weapons[i]

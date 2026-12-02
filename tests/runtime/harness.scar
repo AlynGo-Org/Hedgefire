@@ -187,23 +187,24 @@ function TZ_NearStart(dx, dz)
 	return World_Pos(start.x + sx * dx, start.y, start.z + sz * dz)
 end
 
--- Order one squad of `blueprint` at the building in `egroup`, as its production button does. The call
--- was measured by probe_weapon_production (docs/weapon-production.md).
-function TZ_BuildSquad(egroup, blueprint)
-	Command_EntityExt(Game_GetLocalPlayer(), egroup, CMD_BuildSquad, blueprint, false)
-end
-
 -- The first entity of the local player within `radius` m of `position` whose blueprint is in
--- `blueprints`, or nil.
+-- `blueprints`, or nil: a building, or the entity of a vehicle squad such as the British HQ truck,
+-- which an entity search does not find.
 function TZ_FindOwnEntity(position, radius, blueprints)
+	local me = Game_GetLocalPlayer()
+	local result = nil
+	local function consider(entity)
+		for i = 1, table.getn(blueprints) do
+			if result == nil and Entity_GetBlueprint(entity) == blueprints[i]
+				and World_DistancePointToPoint(Entity_GetPosition(entity), position) <= radius then result = entity end
+		end
+	end
 	local found = EGroup_CreateIfNotFound("tz_find_own_entity")
 	EGroup_Clear(found)
-	World_GetEntitiesNearPoint(Game_GetLocalPlayer(), found, position, radius, OT_Player)
-	local result = nil
-	EGroup_ForEach(found, function(gid, idx, entity)
-		for i = 1, table.getn(blueprints) do
-			if result == nil and Entity_GetBlueprint(entity) == blueprints[i] then result = entity end
-		end
+	World_GetEntitiesNearPoint(me, found, position, radius, OT_Player)
+	EGroup_ForEach(found, function(gid, idx, entity) consider(entity) end)
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+		if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0)) end
 	end)
 	return result
 end

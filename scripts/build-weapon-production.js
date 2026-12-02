@@ -1,0 +1,387 @@
+'use strict';
+// Weapon production (docs/weapon-production.md): four shop buildings make hand-held infantry weapons
+// like units, on two submenu pages; a SCAR rule turns each finished stand-in into its weapon on the
+// ground in front of the building. Settings: config/weapon-production.json; the layer:
+// scripts/lib/weapon-production.js. In-game tests: tests/runtime/cases/weapon_production_*.scar.
+//
+//   node scripts/build-weapon-production.js --write   build marks, toggles, stand-ins, grounds, shops, own buttons, strings, SCAR
+//   node scripts/build-weapon-production.js --check   verify the mod source matches the plan
+//
+// Writes:
+// - the two page marks (copies of upgrade/ability_lock_out) and the page toggles, one per side,
+//   page and cell (garrison repair's structure toggle fields on abilities/repair_ability);
+// - per shop army and weapon, a stand-in squad and entity: invisible, silent, no population, the
+//   weapon's price and time, shown on its page in its cell;
+// - the new ground versions (a stock ground weapon with another model, pick-up item and name);
+// - every shop building and own button that no other build writes, each the stock file with the
+//   layer (the others carry it from their own builds; --check verifies all);
+// - the `weapon-production` strings, Data/scar/hedgefire_weapon_production.scar from
+//   scripts/templates/weapon-production.scar, the mod's scarutil.scar, and
+//   reports/weapon-production-verification.json (with --write).
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const lib = require('./lib/rgd-edit');
+const localization = require('./lib/localization');
+const scarutil = require('./lib/scarutil');
+const squadWeapons = require('./lib/squad-weapons');
+const veterancy = require('./lib/veterancy');
+const layer = require('./lib/weapon-production');
+
+const args = process.argv.slice(2);
+assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
+const write = args[0] === '--write';
+const {config, PAGES, toRef, toRelative} = layer;
+const get = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
+const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entries);
+const strings = table => (table?.entries ?? []).filter(e => e.name !== '$REF' && typeof e.value === 'string');
+const vanillaData = relative => lib.parse(lib.readVanilla(relative)).gameData;
+const sourceOrVanilla = relative => fs.existsSync(path.join(lib.source, relative)) ? lib.parse(lib.readSource(relative)).gameData : vanillaData(relative);
+const luaPath = relative => relative.replace(/\.rgd$/, '.lua');
+const round5 = value => Math.round(value / 5) * 5;
+const NO_ABILITY_ACTION = 'action\\ability_action\\no_action.lua';
+const UPGRADE_ADD = 'action\\ability_action\\upgrade_add.lua';
+const UPGRADE_REMOVE = 'action\\ability_action\\upgrade_remove.lua';
+const REQUIRED_NONE = 'requirements\\required_none.lua';
+const SLOT_ITEM_ADD = 'action\\upgrade_action\\slot_item_add.lua';
+const SLOT_ITEM_REPLACE = 'action\\upgrade_action\\slot_item_replace.lua';
+const firstId = localization.firstId('weapon-production');
+
+// --- Strings: name and help per weapon, then name and help per page -----------------------------
+const texts = [
+  ...config.weapons.flatMap(w => [w.name, `Makes one ${w.name}. It is placed on the ground in front of the building, where any infantry squad with room can pick it up.`]),
+  ...PAGES.flatMap(page => [config.pages[page].name, config.pages[page].help]),
+];
+const weaponString = (weapon, field) => firstId + config.weapons.findIndex(w => w.id === weapon.id) * 2 + field;
+const pageString = (page, field) => firstId + config.weapons.length * 2 + PAGES.indexOf(page) * 2 + field;
+
+// --- The price and time rules ---------------------------------------------------------------------
+for (const weapon of config.weapons) {
+  const perWeapon = weapon.packages.map(pkg => {
+    const bag = lib.field(vanillaData(pkg), 'upgrade_bag').value;
+    const gives = tables(lib.field(bag, 'actions').value).map(e => e.value).filter(node =>
+      (node.reference === SLOT_ITEM_ADD && weapon.items.includes(toRelative(get(node, 'slot_item') ?? ''))) ||
+      (node.reference === SLOT_ITEM_REPLACE && weapon.items.includes(toRelative(get(node, 'new_slot_item') ?? '')))).length;
+    assert(gives > 0, `${pkg}: gives no ${weapon.id}`);
+    const cost = lib.fieldAt(bag, ['time_cost', 'cost']).value;
+    return {manpower: get(cost, 'manpower') / gives, munition: get(cost, 'munition') / gives};
+  });
+  assert.equal(weapon.manpower ?? 0, round5(Math.max(...perWeapon.map(p => p.manpower))), `${weapon.id}: manpower breaks the price rule`);
+  assert.equal(weapon.munition, round5(Math.max(...perWeapon.map(p => p.munition))), `${weapon.id}: munitions break the price rule`);
+  assert.equal(weapon.seconds, Math.min(45, round5(10 + weapon.munition / 5)), `${weapon.id}: time breaks the time rule`);
+}
+
+// --- Icons: the package's own icon, or the exported one ---------------------------------------------
+const iconOf = weapon => weapon.icon ?? get(get(lib.field(vanillaData(weapon.packages[0]), 'upgrade_bag').value, 'ui_info'), 'icon_name');
+for (const weapon of config.weapons) assert(iconOf(weapon), `${weapon.id}: no icon`);
+// A closed page's button shows its exported "enter" icon (ui_alternate_icon, shown while the toggle is
+// off); an open page's button the stock back icon (icon_name, shown while on). Config icons.enter_note.
+const enterIcon = (list, page) => `abilities\\hedgefire_weapons_page_${list}_${page}`;
+
+// --- Marks and toggles ---------------------------------------------------------------------------
+const markFiles = PAGES.map(page => ({relative: layer.markRelative(page), candidate: lib.readVanilla(config.mark_template)}));
+function clearActions(bag) {
+  const list = lib.field(bag, 'action_list').value;
+  for (const group of tables(list)) for (const action of tables(group.value)) lib.replaceNode(group.value, action.name, lib.instance(NO_ABILITY_ACTION));
+  return list;
+}
+function onlyRequirements(requirements, nodes, relative) {
+  for (const slot of tables(requirements)) lib.replaceNode(requirements, slot.name, lib.instance(REQUIRED_NONE));
+  for (const node of nodes) layer.putRequirement(requirements, node, relative);
+}
+const toggleFiles = [];
+for (const shop of config.shops) {
+  for (const page of PAGES) {
+    const relative = layer.toggleRelative(shop.list, page, shop.cells[page]);
+    if (toggleFiles.some(file => file.relative === relative)) continue;
+    const original = lib.readVanilla(config.toggle_template);
+    const data = structuredClone(lib.parse(original).gameData);
+    const bag = lib.field(data, 'ability_bag').value;
+    for (const [name, value] of Object.entries({
+      activation: 'toggle', enable_in_hold: true, casters_can_evacuate: false, garrison_target: false,
+      squad_caster: 'one_entity', target: 'tp_any', range: 0, range_ignore: true, chase_target: false,
+      is_default_action: false, disable_combat: false, duration_time: -1, ui_usage_txt: 0,
+      validate_actions: false, has_speech_code: false, recharge_time: 0,
+      toggled_recharge_time_on: 1, toggled_recharge_time_off: 1, ui_group: 'command_panel',
+      ui_group_position: shop.cells[page], ui_alternate_icon: enterIcon(shop.list, page),
+    })) lib.setField(bag, name, value);
+    const cost = lib.field(bag, 'cost').value;
+    for (const entry of cost.entries.filter(e => e.name !== '$REF')) lib.setField(cost, entry.name, 0);
+    // While the other page is open this button hides. An ability's display-only gate did not hide it
+    // (probe run 20261202T104827Z: both page buttons showed on each page), so it is usage_and_display,
+    // as the abilities this project hides by a mark are (docs/blitzkrieg-architecture.md, pattern 2).
+    const other = PAGES.find(p => p !== page);
+    onlyRequirements(lib.field(bag, 'requirements').value, [layer.entityUpgrade(layer.markRelative(other), false, layer.gateReason(relative))], relative);
+    const list = clearActions(bag);
+    lib.setField(lib.replaceNode(lib.field(list, 'start_self_actions').value, 'action_01', lib.instance(UPGRADE_ADD)), 'upgrade', toRef(layer.markRelative(page)));
+    lib.setField(lib.replaceNode(lib.field(list, 'end_self_actions').value, 'action_01', lib.instance(UPGRADE_REMOVE)), 'upgrade', toRef(layer.markRelative(page)));
+    const ui = lib.field(bag, 'ui_info').value;
+    lib.setField(ui, 'icon_name', config.icons.back_icon);
+    lib.setField(ui, 'hotkey_name', '');
+    lib.setField(ui, 'screen_name', pageString(page, 0));
+    lib.setField(ui, 'help_text', pageString(page, 1));
+    lib.setField(ui, 'extra_text', 0);
+    toggleFiles.push({relative, candidate: lib.rebuild(original, data)});
+  }
+}
+for (const shop of config.shops) {
+  const cells = layer.weaponsOf(shop).map(weapon => weapon.cell);
+  for (const page of PAGES) assert(!cells.includes(shop.cells[page]) && shop.cells[page] !== 12, `${shop.army}: the ${page} button's cell ${shop.cells[page]} is taken`);
+}
+
+// --- Grounds ---------------------------------------------------------------------------------------
+const pickupOf = data => {
+  const action = lib.fieldAt(data, ['slotitem_ext', 'on_pickup_actions', 'action_01']).value;
+  assert.equal(action.reference, SLOT_ITEM_ADD, 'A ground weapon gives its item with its first pick-up action');
+  return toRelative(get(action, 'slot_item'));
+};
+const groundFiles = [];
+for (const weapon of config.weapons.filter(w => w.new_ground)) {
+  const template = weapon.new_ground.template ?? config.ground_template;
+  const original = lib.readVanilla(template);
+  const data = structuredClone(lib.parse(original).gameData);
+  lib.setField(lib.field(data, 'entity_blueprint_ext').value, 'animator', weapon.new_ground.animator);
+  lib.setField(lib.fieldAt(data, ['slotitem_ext', 'on_pickup_actions', 'action_01']).value, 'slot_item', toRef(weapon.items[0]));
+  lib.setField(lib.field(data, 'ui_ext').value, 'screen_name', weaponString(weapon, 0));
+  groundFiles.push({relative: layer.groundRelative(weapon), weapon: weapon.id, candidate: lib.rebuild(original, data), data});
+}
+// Stock ground versions whose model no archive holds get a model that exists (config ground_fixes).
+for (const fix of config.ground_fixes) {
+  const original = lib.readVanilla(fix.ground);
+  const data = structuredClone(lib.parse(original).gameData);
+  lib.setField(lib.field(data, 'entity_blueprint_ext').value, 'animator', fix.animator);
+  groundFiles.push({relative: fix.ground, weapon: null, candidate: lib.rebuild(original, data), data});
+}
+const groundData = weapon => groundFiles.find(file => file.weapon === weapon.id || (file.weapon === null && file.relative === weapon.ground))?.data ?? vanillaData(layer.groundRelative(weapon));
+for (const weapon of config.weapons) {
+  const item = pickupOf(groundData(weapon));
+  assert(weapon.items.includes(item), `${weapon.id}: its ground gives ${item}`);
+  // Every weapon a shop sells takes one item slot (docs/squad-weapons.md, "Capacity").
+  const size = get(lib.field(sourceOrVanilla(item), 'slot_item_bag').value, 'slot_size');
+  assert.equal(size, squadWeapons.config.capacity.weapon_slot_size, `${item}: slot size ${size}; build-squad-weapons.js must give it one slot`);
+}
+
+// --- Stand-ins -------------------------------------------------------------------------------------
+const standinFiles = [];
+// The weapons an entity's hardpoints name (combat_ext.hardpoints.<n>.weapon_table.<n>.weapon).
+function weaponsOfEntity(entity) {
+  return tables(get(get(entity, 'combat_ext'), 'hardpoints'))
+    .flatMap(hardpoint => tables(get(hardpoint.value, 'weapon_table')).map(slot => get(slot.value, 'weapon')))
+    .filter(Boolean);
+}
+for (const shop of config.shops) {
+  const template = config.standin.templates[shop.army];
+  for (const weapon of layer.weaponsOf(shop)) {
+    const entityRelative = layer.standinEntity(shop.army, weapon.id);
+    const entityOriginal = lib.readVanilla(template.entity);
+    const entity = structuredClone(lib.parse(entityOriginal).gameData);
+    lib.setField(lib.field(entity, 'entity_blueprint_ext').value, 'is_visible_in_game', false);
+    const ui = lib.field(entity, 'ui_ext').value;
+    for (const [name, value] of Object.entries({speech_directory: '', minimap_enable: false, sloppy_selectable: false,
+      obb_selectable: false, screen_name: weaponString(weapon, 0)})) lib.setField(ui, name, value);
+    lib.setField(lib.field(entity, 'population_ext').value, 'personnel_pop', 0);
+    const timeCost = lib.fieldAt(entity, ['cost_ext', 'time_cost']).value;
+    lib.setField(timeCost, 'time_seconds', weapon.seconds);
+    const cost = lib.field(timeCost, 'cost').value;
+    for (const entry of cost.entries.filter(e => e.name !== '$REF')) lib.setField(cost, entry.name, 0);
+    lib.setField(cost, 'manpower', weapon.manpower ?? 0);
+    lib.setField(cost, 'munition', weapon.munition);
+    lib.setField(lib.fieldAt(entity, ['sight_ext', 'sight_package']).value, 'outer_radius', 0);
+    for (const entry of strings(lib.fieldAt(entity, ['ability_ext', 'abilities']).value)) entry.value = '';
+    // No weapon, so the AI derives no anti-class rating from it (config standin.ai_note).
+    assert.equal(config.standin.ai.weapons, false, 'the stand-ins carry no weapon');
+    for (const hardpoint of tables(lib.fieldAt(entity, ['combat_ext', 'hardpoints']).value)) {
+      for (const slot of tables(get(hardpoint.value, 'weapon_table'))) lib.setField(slot.value, 'weapon', '');
+    }
+    assert.deepEqual(weaponsOfEntity(entity), [], `${entityRelative}: a weapon is left`);
+    standinFiles.push({relative: entityRelative, candidate: lib.rebuild(entityOriginal, entity)});
+
+    const squadRelative = layer.standinSquad(shop.army, weapon.id);
+    const squadOriginal = lib.readVanilla(template.squad);
+    const squad = structuredClone(lib.parse(squadOriginal).gameData);
+    for (const row of tables(lib.fieldAt(squad, ['squad_loadout_ext', 'unit_list']).value)) {
+      const type = lib.field(row.value, 'type').value;
+      if (row.name !== 'unit_01') { assert.equal(get(type, 'type'), '', `${template.squad}: ${row.name} must be empty`); continue; }
+      lib.setField(type, 'type', toRef(entityRelative));
+      lib.setField(row.value, 'num', 1);
+      lib.setField(row.value, 'max', 1);
+    }
+    const squadUi = lib.field(squad, 'squad_ui_ext').value;
+    for (const [name, value] of Object.entries({icon_name: iconOf(weapon), screen_name: weaponString(weapon, 0), help_text: weaponString(weapon, 1),
+      extra_text: 0, hotkey_name: '', ui_group_position: weapon.cell, has_speech_code: false})) lib.setField(squadUi, name, value);
+    const nodes = [layer.entityUpgrade(layer.markRelative(weapon.page), true, 'display')];
+    if (shop.weapon_requirement) nodes.push(layer.entityUpgrade(shop.weapon_requirement, true, 'usage'));
+    onlyRequirements(lib.fieldAt(squad, ['squad_requirement_ext', 'requirement_table']).value, nodes, squadRelative);
+    for (const route of [['squad_ability_ext', 'abilities'], ['squad_upgrade_ext', 'upgrades']]) {
+      for (const entry of strings(get(get(squad, route[0]), route[1]))) entry.value = '';
+    }
+    const slots = lib.field(squad, 'squad_item_slot_ext').value;
+    lib.setField(slots, 'can_pick_up', false);
+    lib.setField(slots, 'num_slots', 0);
+    const ai = lib.field(squad, 'squad_ai_ext').value;
+    lib.setField(ai, 'class_rating', config.standin.ai.class_rating);
+    lib.setField(ai, 'special_unit_type', config.standin.ai.special_unit_type);
+    assert(!squadWeapons.inScope(squad) && !veterancy.inScopePath(squadRelative), `${squadRelative}: a squad layer would take it`);
+    standinFiles.push({relative: squadRelative, candidate: lib.rebuild(squadOriginal, squad)});
+  }
+}
+
+// --- Shop buildings and own buttons ------------------------------------------------------------------
+// The buttons a shop offers itself, from its file without this layer: its squads, its command-panel
+// upgrades and its abilities with a cell. The settings list them; this keeps the list true.
+function ownButtons(building) {
+  const data = layer.strip(sourceOrVanilla(building));
+  const refs = table => strings(table).filter(e => e.value.endsWith('.lua')).map(e => toRelative(e.value));
+  const squads = refs(get(get(data, 'spawner_ext'), 'squad_table'));
+  const upgrades = refs(get(get(data, 'upgrade_ext'), 'standard_upgrades')).filter(u => get(get(sourceOrVanilla(u), 'upgrade_bag'), 'ui_group') === 'command_panel');
+  const abilities = refs(get(get(data, 'ability_ext'), 'abilities')).filter(a => {
+    const bag = get(sourceOrVanilla(a), 'ability_bag');
+    return get(bag, 'ui_group_position') > 0 && get(bag, 'activation') !== 'always_on';
+  });
+  return [...squads, ...upgrades, ...abilities].sort();
+}
+for (const shop of config.shops) for (const building of shop.buildings) {
+  assert.deepEqual(ownButtons(building), [...shop.own].sort(), `${building}: its own buttons differ from the settings`);
+}
+const reportPath = path.join(lib.kit, 'reports/weapon-production-verification.json');
+const previousReport = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : null;
+const previousFiles = new Map((previousReport?.files ?? []).map(item => [item.file, item.sha256]));
+// A layer file is this build's when the mod source holds no file for it, the stock bytes, or this
+// build's earlier output; any other file belongs to the build that wrote it, which applies the layer.
+function writtenHere(relative) {
+  if (!fs.existsSync(path.join(lib.vanilla, relative))) return false;
+  const filename = path.join(lib.source, relative);
+  if (!fs.existsSync(filename)) return true;
+  const current = fs.readFileSync(filename);
+  return current.equals(lib.readVanilla(relative)) || previousFiles.get(relative) === lib.sha(current);
+}
+const layerFiles = layer.layerFiles();
+const shopFiles = layerFiles.filter(writtenHere).map(relative => {
+  const original = lib.readVanilla(relative);
+  const data = structuredClone(lib.parse(original).gameData);
+  if (relative.startsWith('sbps/')) assert(!squadWeapons.inScope(data) && !veterancy.plan(relative, data), `${relative}: a squad layer applies, so its build must write it`);
+  layer.apply(relative, data);
+  return {relative, candidate: lib.rebuild(original, data)};
+});
+
+// --- SCAR ------------------------------------------------------------------------------------------
+const offsets = config.scar.rings.flatMap(({radius, slots}) => Array.from({length: slots}, (_, step) =>
+  [Math.cos(2 * Math.PI * step / slots), Math.sin(2 * Math.PI * step / slots)].map(value => Number((value * radius).toFixed(4)))));
+// No slot of the ring may lie inside the building: the push-out margin exceeds the widest ring.
+assert(config.scar.front_margin > Math.max(...config.scar.rings.map(ring => ring.radius)), 'front_margin must exceed the widest ring');
+const pickupRelative = weapon => pickupOf(groundData(weapon));
+const scarData = [
+  `\tinterval = ${config.scar.interval},`,
+  `\tfront_margin = ${config.scar.front_margin},`,
+  `\toffsets = {${offsets.map(([x, z]) => `{${x}, ${z}}`).join(', ')}},`,
+  '\tmarks = {',
+  ...PAGES.map(page => `\t\t${page} = BP_GetUpgradeBlueprint("${luaPath(layer.markRelative(page))}"),`),
+  '\t},',
+  '\t-- Per army (Player_GetRaceName): its shop buildings, page toggles and weapons.',
+  '\tarmies = {',
+  ...config.shops.map(shop => [
+    `\t\t${shop.army} = {`,
+    `\t\t\tshops = {${shop.buildings.map(b => `BP_GetEntityBlueprint("${luaPath(b)}")`).join(', ')}},`,
+    `\t\t\ttoggles = {${PAGES.map(page => `${page} = BP_GetAbilityBlueprint("${luaPath(layer.toggleRelative(shop.list, page, shop.cells[page]))}")`).join(', ')}},`,
+    '\t\t\tweapons = {',
+    ...layer.weaponsOf(shop).map(w => `\t\t\t\t{id = "${w.id}", page = "${w.page}", cell = ${w.cell}, manpower = ${w.manpower ?? 0}, munition = ${w.munition}, seconds = ${w.seconds}, ` +
+      `squad = BP_GetSquadBlueprint("${luaPath(layer.standinSquad(shop.army, w.id))}"), ground = BP_GetEntityBlueprint("${luaPath(layer.groundRelative(w))}"), ` +
+      `item = BP_GetSlotItemBlueprint("${luaPath(pickupRelative(w))}")},`),
+    '\t\t\t},',
+    '\t\t},',
+  ].join('\n')),
+  '\t},',
+].join('\n') + '\n';
+const DATA_MARK = '--@DATA@--\n';
+const scarTemplate = fs.readFileSync(path.join(lib.kit, config.scar.template), 'latin1');
+assert.equal(scarTemplate.split(DATA_MARK).length, 2, `${config.scar.template}: one ${DATA_MARK.trim()} line`);
+assert(!scarTemplate.includes('\r'), `${config.scar.template}: LF line endings`);
+const importLine = `import("${path.basename(config.scar.module)}")`;
+assert(scarutil.imports(importLine), `config/scarutil.json lacks ${importLine}`);
+const dataFiles = [{relative: config.scar.module, text: scarTemplate.replace(DATA_MARK, scarData)}, {relative: scarutil.path, text: scarutil.build()}];
+const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+
+// --- Write or verify ---------------------------------------------------------------------------------
+const files = [...markFiles, ...toggleFiles, ...groundFiles, ...standinFiles, ...shopFiles];
+const otherReports = ['garrison-repair-verification.json', 'base-reinforcement-verification.json', 'squad-weapons-verification.json']
+  .map(file => path.join(lib.kit, 'reports', file)).filter(file => fs.existsSync(file)).map(file => JSON.parse(fs.readFileSync(file, 'utf8')));
+const knownData = new Set([...otherReports.flatMap(r => r.data_files ?? []), ...(previousReport?.data_files ?? [])].map(item => `${item.file}|${item.sha256}`));
+if (write) {
+  for (const file of files) {
+    const filename = path.join(lib.source, file.relative);
+    const earlier = fs.existsSync(filename) && lib.sha(fs.readFileSync(filename)) === previousFiles.get(file.relative) ? [fs.readFileSync(filename)] : [];
+    lib.writeSource(file.relative, file.candidate, earlier);
+  }
+  const planned = new Set(files.map(file => file.relative));
+  for (const [relative, sha] of previousFiles) {
+    const filename = path.join(lib.source, relative);
+    if (planned.has(relative) || !fs.existsSync(filename) || lib.sha(fs.readFileSync(filename)) !== sha) continue;
+    fs.unlinkSync(filename);
+  }
+  localization.writeFeatureStrings('weapon-production', texts, previousReport?.strings ? [previousReport.strings] : []);
+  for (const {relative, text} of dataFiles) {
+    const filename = dataPath(relative);
+    if (fs.existsSync(filename)) {
+      const current = fs.readFileSync(filename);
+      assert(current.toString('latin1') === text || knownData.has(`${relative}|${lib.sha(current)}`), `Review independently modified ${relative}`);
+    }
+    fs.mkdirSync(path.dirname(filename), {recursive: true});
+    fs.writeFileSync(filename, text, 'latin1');
+  }
+}
+
+const failures = [];
+const verify = (ok, message) => { if (!ok) failures.push(message); };
+for (const file of files) {
+  const filename = path.join(lib.source, file.relative);
+  verify(fs.existsSync(filename) && fs.readFileSync(filename).equals(file.candidate), `Source differs from the plan: ${file.relative}`);
+}
+// Every layer file in the mod source carries the layer, whoever wrote it.
+for (const relative of layerFiles) {
+  const filename = path.join(lib.source, relative);
+  if (!fs.existsSync(filename)) { failures.push(`${relative}: not in the mod source`); continue; }
+  const current = lib.parse(fs.readFileSync(filename)).gameData;
+  const again = layer.strip(current);
+  layer.apply(relative, again);
+  verify(JSON.stringify(lib.canonical(again)) === JSON.stringify(lib.canonical(current)), `${relative} lacks the weapon production layer: rebuild the feature that writes it`);
+}
+try { localization.checkFeatureStrings('weapon-production', texts); } catch (error) { failures.push(error.message); }
+for (const {relative, text} of dataFiles) {
+  verify(fs.existsSync(dataPath(relative)) && fs.readFileSync(dataPath(relative), 'latin1') === text, `${relative} differs from the plan`);
+}
+const iconFile = (root, icon) => path.join(lib.kit, root, `${icon.replaceAll('\\', '/')}.rgt`);
+for (const shop of config.shops) for (const page of PAGES) {
+  const icon = enterIcon(shop.list, page);
+  verify(fs.existsSync(iconFile('workspace/Hedgefire/Data/art/ui/ingame', icon)), `${icon}: run scripts/export-weapon-icons.py`);
+}
+// The stock back icon (icons.back_icon) is checked against WW2Art.sga by scripts/export-weapon-icons.py.
+for (const weapon of config.weapons.filter(w => w.master)) {
+  verify(fs.existsSync(path.join(lib.kit, 'workspace/Hedgefire/Data/art/ui/ingame', `${weapon.icon.replaceAll('\\', '/')}.rgt`)), `${weapon.icon}: run scripts/export-weapon-icons.py`);
+}
+
+if (write && !failures.length) {
+  const report = {
+    ok: true, design: 'docs/weapon-production.md', base: 'Original Tales of Valor 2.602',
+    shops: config.shops.map(shop => ({army: shop.army, buildings: shop.buildings, cells: shop.cells,
+      weapons: layer.weaponsOf(shop).map(w => `${w.page} ${w.cell}: ${w.id}`),
+      written_here: shop.buildings.filter(b => shopFiles.some(file => file.relative === b))})),
+    weapons: config.weapons.map(w => ({id: w.id, manpower: w.manpower ?? 0, munition: w.munition, seconds: w.seconds,
+      ground: layer.groundRelative(w), gives: pickupRelative(w), icon: iconOf(w)})),
+    own_buttons: layerFiles.filter(relative => layer.ownerOf(relative)).map(relative => ({file: relative,
+      written_by: shopFiles.some(file => file.relative === relative) ? 'build-weapon-production.js' : 'another build (it applies scripts/lib/weapon-production.js)'})),
+    scar: {module: config.scar.module, import: importLine, interval: config.scar.interval, front_margin: config.scar.front_margin},
+    files: files.map(({relative, candidate}) => ({file: relative, sha256: lib.sha(candidate)})),
+    data_files: dataFiles.map(({relative, text}) => ({file: relative, sha256: lib.sha(Buffer.from(text, 'latin1'))})),
+    strings: localization.featureEntries('weapon-production'),
+    runtime_tests: ['python scripts/run-runtime-test.py weapon_production_pages --race <race>',
+      'python scripts/run-runtime-test.py weapon_production_make --race <race> --timeout 1500'],
+  };
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');
+}
+if (failures.length) {
+  console.error(failures.map(failure => `FAIL ${failure}`).join('\n'));
+  process.exit(1);
+}
+console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source verified', marks: markFiles.length,
+  toggles: toggleFiles.length, grounds: groundFiles.length, standins: standinFiles.length / 2,
+  layer_files: {total: layerFiles.length, written_here: shopFiles.map(file => file.relative)}, data_files: dataFiles.length}, null, 2));

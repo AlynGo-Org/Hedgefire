@@ -29,6 +29,7 @@ const localization = require('./lib/localization');
 const scarutil = require('./lib/scarutil');
 const veterancy = require('./lib/veterancy');
 const layer = require('./lib/squad-weapons');
+const weaponProduction = require('./lib/weapon-production');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -185,6 +186,9 @@ const squadEntries = squads.map(({relative}) => {
     const data = structuredClone(lib.parse(original).gameData);
     veterancy.apply(relative, data);
     const entry = layer.apply(relative, data);
+    // The weapon production layer (scripts/lib/weapon-production.js; build-weapon-production.js
+    // --check verifies it): it hides a shop's own squads while a page is open.
+    weaponProduction.apply(relative, data);
     const candidate = lib.rebuild(original, data);
     const filename = path.join(lib.source, relative);
     const current = fs.existsSync(filename) ? fs.readFileSync(filename) : null;

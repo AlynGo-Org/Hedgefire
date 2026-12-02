@@ -26,6 +26,28 @@ weapon icons.
 SCAR (Lua 5.0), the runtime harness (`docs/runtime-testing.md`), Python 3.14 with Pillow in
 `tools/art-venv` (`scripts/rgt_icons.py`).
 
+**Execution record (2026-12-02).** Run end to end. What the measurements changed against the text
+below, each recorded as a ruling in the spec's "Calls made here" (9 to 16):
+
+- No script call makes a building produce (`probe_build_squad_call`), so `TZ_BuildSquad` was
+  removed, the making case became `weapon_production_delivery` (stand-ins placed with
+  `Util_CreateSquads`), and the production itself is checked by hand.
+- The rule's anchor became one rule (the stand-in's spot, pushed out of the building), not "exit" or
+  "front" (`scar.front_margin` 5).
+- Page gates: `usage_and_display` for abilities (a display-only gate did not hide one).
+- The US Supply Yard got the stock ability extension; the British truck's infantry page skips cell 5;
+  the rule and `TZ_FindOwnEntity` search the player's squads for the British truck.
+- No soldier's weapon model shows on the ground, so every new ground version takes a stock prop (the
+  MP44 for sub-machine guns, the BAR for rifles and flamethrowers), and the stock Boys ground
+  version, whose model is missing, takes the BAR prop (`ground_fixes`).
+- The AI case found both AIs making stand-ins (17 weapons, run `20261202T123916Z`): the build had
+  never zeroed the AI ratings the spec named. The stand-ins now have class rating 0 and no weapon
+  (`config standin.ai`).
+- Owner's request mid-run: the page buttons show a right arrow while closed and the stock back
+  button while open (`config icons.enter_badge`, `icons.back_icon`), replacing the lit copies.
+- Owner's request mid-run: faster tests. The harness runs cases at 8 times real time through the
+  console's `setsimrate` (`docs/runtime-testing.md`, "Speed").
+
 ## Execution protocol
 
 Run every task and every step to the end without stopping. Do not report between tasks and do not ask
@@ -981,9 +1003,18 @@ function putString(table, prefix, value, relative) {
   return name;
 }
 
+// The building's ability table. A building without one (the US Supply Yard) first gets the stock
+// ability extension, as Blitzkrieg gave the US Motor Pool one for its submenu toggle.
+function abilityTable(data) {
+  if (!data.entries.some(entry => entry.name === 'ability_ext')) {
+    data.entries.push({name: 'ability_ext', hash: hash('ability_ext'), type: 100, value: lib.instance('ebpextensions\\ability_ext.lua')});
+  }
+  return lib.fieldAt(data, ['ability_ext', 'abilities']).value;
+}
+
 function applyShop(relative, data) {
   const shop = shopOf(relative);
-  const abilities = lib.fieldAt(data, ['ability_ext', 'abilities']).value;
+  const abilities = abilityTable(data);
   const toggles = PAGES.map(page => putString(abilities, 'ability_', toRef(toggleRelative(shop.list, page, shop.cells[page])), relative));
   const squads = lib.fieldAt(data, ['spawner_ext', 'squad_table']).value;
   const standins = weaponsOf(shop).map(weapon => putString(squads, 'squad_', toRef(standinSquad(shop.army, weapon.id)), relative));

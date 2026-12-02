@@ -60,6 +60,7 @@ function defaultResolve(relative) {
 // --- Which squads, and how they earn ranks ----------------------------------------------------
 const squadPath = relative => relative.replace(/^sbps\/races\//, '');
 function inScopePath(relative) {
+  if (config.scope.except && relative.includes(config.scope.except)) return false;
   if (config.scope.also.includes(relative)) return true;
   return relative.startsWith('sbps/races/') && config.scope.races.includes(squadPath(relative).split('/')[0]);
 }

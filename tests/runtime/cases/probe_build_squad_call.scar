@@ -1,0 +1,71 @@
+-- Probe (docs/weapon-production.md, "Measured before the build relies on it", the order call): does
+-- Command_EntityExt with CMD_BuildSquad make a stock squad at a stock building? A US Barracks is
+-- placed by the start and ordered Riflemen in several forms; the queue and the squads are logged.
+-- Result (runs 20261202T105158Z, 20261202T105454Z): every form is accepted and none queues anything,
+-- with BP_GetID (1884537438 for the Riflemen) or the blueprint's index among the squad blueprints
+-- (61), queued or not, CMD_BuildSquad or CMD_InstantBuildSquad. A blueprint itself is refused
+-- ("type expected=unsigned long, received=table"). No stock script orders production either; they
+-- only read queues (m03_carentan, the tutorial). So a case cannot make a building produce a squad.
+-- Run: python scripts/run-runtime-test.py probe_build_squad_call --race allies
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local barracksGroup = EGroup_Create("tz_pbsc_barracks")
+local barracks = nil
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local before = 0
+local function riflemen()
+	local count = 0
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+		if Squad_GetBlueprint(squad) == RIFLEMEN then count = count + 1 end
+	end)
+	return count
+end
+-- Run 20261202T105158Z: BP_GetID gives 1884537438 for the Riflemen, and every form below with it
+-- was accepted and made nothing. The blueprint's index among the squad blueprints is tried next.
+local index = nil
+local function squadIndex()
+	if index ~= nil then return index end
+	for i = 0, BP_GetPropertyBagGroupCount(PBGTYPE_Squad) - 1 do
+		local name = string.lower(BP_GetPropertyBagGroupPathName(PBGTYPE_Squad, i))
+		if name == "sbps\\races\\allies\\soldiers\\rifleman_squad" then
+			index = i
+			TZ_Log("info", "squad blueprint " .. i .. ": " .. name)
+		end
+	end
+	return index
+end
+local FORMS = {
+	{name = "Command_EntityExt(player, egroup, CMD_BuildSquad, BP_GetID(bp), false)", run = function() Command_EntityExt(me, barracksGroup, CMD_BuildSquad, BP_GetID(RIFLEMEN), false) end},
+	{name = "Command_EntityExt(player, egroup, CMD_BuildSquad, index, false)", run = function() Command_EntityExt(me, barracksGroup, CMD_BuildSquad, squadIndex(), false) end},
+	{name = "Command_EntityExt(player, egroup, CMD_BuildSquad, index, true)", run = function() Command_EntityExt(me, barracksGroup, CMD_BuildSquad, squadIndex(), true) end},
+	{name = "Command_EntityExt(player, egroup, CMD_InstantBuildSquad, index, false)", run = function() Command_EntityExt(me, barracksGroup, CMD_InstantBuildSquad, squadIndex(), false) end},
+}
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		Player_SetResource(me, RT_Manpower, 3000)
+		Util_CreateEntities(me, barracksGroup, BP_GetEntityBlueprint("ebps/races/allies/buildings/barracks.lua"), TZ_NearStart(45, 15), 1)
+		barracks = EGroup_GetSpawnedEntityAt(barracksGroup, 1)
+		local ok, id = pcall(BP_GetID, RIFLEMEN)
+		TZ_Log("info", "BP_GetID(riflemen) " .. tostring(id) .. " (" .. type(id) .. "), has production queue " .. tostring(Entity_HasProductionQueue(barracks)))
+	end},
+}
+for i = 1, table.getn(FORMS) do
+	TZ_Append(steps, {
+		{name = "form " .. i, wait = 2, run = function()
+			before = riflemen()
+			local ok, problem = pcall(FORMS[i].run)
+			TZ_Log("info", FORMS[i].name .. (ok and " accepted" or (" raised " .. tostring(problem))))
+		end},
+		{name = "form " .. i .. " result", wait = 3, run = function()
+			TZ_Log("info", FORMS[i].name .. ": queue " .. Entity_GetProductionQueueSize(barracks) .. ", riflemen " .. before .. " -> " .. riflemen())
+		end},
+	})
+end
+TZ_Append(steps, {{name = "end", wait = 1, run = function() TZ_Check("measured", true, "see the info lines") end}})
+TZ_Run(steps)

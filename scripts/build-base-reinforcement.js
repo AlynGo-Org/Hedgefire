@@ -25,6 +25,7 @@ const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
 const scarutil = require('./lib/scarutil');
 const layer = require('./lib/base-reinforcement');
+const weaponProduction = require('./lib/weapon-production');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -65,6 +66,9 @@ const upgradeFiles = Object.entries(config.armies).map(([army, spec]) => {
   lib.setField(ui, 'screen_name', firstId);
   lib.setField(ui, 'help_text', firstId + 1);
   lib.setField(ui, 'extra_text', firstId + 2);
+  // The British HQ truck is a weapon shop: its Replacement Depot hides while a page is open
+  // (scripts/lib/weapon-production.js; the other armies' depots are not on a shop).
+  weaponProduction.apply(spec.upgrade, data);
   return {relative: spec.upgrade, army, candidate: lib.rebuild(original, data)};
 });
 
@@ -104,6 +108,9 @@ const hqFiles = hqs.filter(relative => !writtenByGarrison.has(relative)).map(rel
   const original = lib.readVanilla(relative);
   const data = structuredClone(lib.parse(original).gameData);
   const slot = layer.applyHq(relative, data);
+  // The British HQ trucks are weapon shops: page toggles and stand-ins
+  // (scripts/lib/weapon-production.js; build-weapon-production.js --check verifies it).
+  weaponProduction.apply(relative, data);
   return {relative, slot, candidate: lib.rebuild(original, data)};
 });
 

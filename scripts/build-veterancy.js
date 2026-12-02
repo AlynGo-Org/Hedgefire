@@ -30,6 +30,7 @@ const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
 const veterancy = require('./lib/veterancy');
 const squadWeapons = require('./lib/squad-weapons');
+const weaponProduction = require('./lib/weapon-production');
 const pathMarks = require('./lib/path-marks');
 
 const args = process.argv.slice(2);
@@ -113,6 +114,9 @@ for (const relative of [...vanillaSquads, ...modSquads].filter(veterancy.inScope
     if (!entry) continue;
     // The squad weapons layer (scripts/lib/squad-weapons.js; build-squad-weapons.js --check verifies it).
     squadWeapons.apply(relative, data);
+    // The weapon production layer (scripts/lib/weapon-production.js; build-weapon-production.js
+    // --check verifies it): it hides a shop's own squads while a page is open.
+    weaponProduction.apply(relative, data);
     squads.push({...entry, written_by: 'build-veterancy.js'});
     files.push({relative, candidate: lib.rebuild(original, data)});
   } else {
@@ -156,6 +160,8 @@ for (const group of GROUPS) {
     lib.setField(ui, 'extra_text', purchaseString(group, level, 'extra'));
     lib.setField(ui, 'icon_name', `${config.purchases.groups[group].icon}_${level}`);
     const relative = `upgrade/axis/hedgefire_veteran_${group}_${level}.rgd`;
+    // The Kampfkraft Centre is a weapon shop: its purchases hide while a page is open.
+    weaponProduction.apply(relative, data);
     purchaseFiles.push({relative, group, level, candidate: lib.rebuild(original, data),
       squads: tables(lib.field(bag, 'actions').value).map(e => optional(e.value, 'squad_type')).filter(Boolean).map(short)});
   }
@@ -172,6 +178,8 @@ const building = (() => {
     assert.equal(lib.field(list, slot).value, '', `${relative}: ${slot} must be free`);
     lib.setField(list, slot, refs[i]);
   });
+  // Its weapon pages: the page toggles and the stand-ins (scripts/lib/weapon-production.js).
+  weaponProduction.apply(relative, data);
   return {relative, candidate: lib.rebuild(original, data)};
 })();
 

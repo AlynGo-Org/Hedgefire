@@ -1,0 +1,143 @@
+'use strict';
+// Weapon production: the shop layer. Design: docs/weapon-production.md; settings:
+// config/weapon-production.json.
+//
+// `apply(relative, data)` changes one file in place and returns what it did, or null for a file the
+// feature does not touch:
+// - a shop building (`shops[].buildings`): its two page toggles go into free `ability_ext.abilities`
+//   slots and its stand-ins into `spawner_ext.squad_table`, in new `squad_NN` entries past the stock
+//   ten where needed (Blitzkrieg's Krieg Barracks lists nineteen);
+// - a button the shop offers itself (`shops[].own`): two requirements, each page mark absent, reason
+//   display, hide it while a page is open (Blitzkrieg pattern 2, as its building submenu gates squads).
+// Every build that writes one of these files applies it before encoding: build-veterancy.js,
+// build-squad-weapons.js, build-base-reinforcement.js, build-garrison-repair.js and
+// build-elite-mortar.js to theirs, build-weapon-production.js to the rest; its `--check` verifies
+// every one in the mod source.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const lib = require('./rgd-edit');
+const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
+
+const config = lib.readConfig('weapon-production.json');
+const PAGES = ['anti_tank', 'infantry'];
+const ENTITY_UPGRADE = 'requirements\\required_entity_upgrade.lua';
+const REQUIRED_NONE = 'requirements\\required_none.lua';
+const toRef = relative => relative.replace(/\.rgd$/, '.lua').replaceAll('/', '\\');
+const toRelative = ref => ref.replaceAll('\\', '/').replace(/\.lua$/, '.rgd');
+const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entries);
+const slotNumber = name => Number(/_(\d+)$/.exec(name ?? '')?.[1]);
+
+const markRelative = page => `upgrade/hedgefire_weapons_page_${page}.rgd`;
+const toggleRelative = (list, page, cell) => `abilities/hedgefire_weapons_page_${page}_${list}_${cell}.rgd`;
+const standinSquad = (army, id) => `sbps/races/${army}/${config.standin.folder}/hedgefire_weapon_${id}.rgd`;
+const standinEntity = (army, id) => `ebps/races/${army}/${config.standin.folder}/hedgefire_weapon_${id}.rgd`;
+const groundRelative = weapon => weapon.ground ?? `ebps/gameplay/props/hedgefire_${weapon.id}_item.rgd`;
+const MARK_REFS = new Set(PAGES.map(page => toRef(markRelative(page))));
+const TOGGLE = /^abilities\\hedgefire_weapons_page_[a-z_]+_\d+\.lua$/;
+const STANDIN = new RegExp(`\\\\${config.standin.folder}\\\\hedgefire_weapon_[a-z0-9_]+\\.lua$`);
+
+const shopOf = relative => config.shops.find(shop => shop.buildings.includes(relative)) ?? null;
+const ownerOf = relative => config.shops.find(shop => shop.own.includes(relative)) ?? null;
+// Every file the layer touches: shop buildings and own buttons.
+const layerFiles = () => [...new Set(config.shops.flatMap(shop => [...shop.buildings, ...shop.own]))].sort();
+
+// The weapons a shop sells, page by page in the settings' order, each with the cell it asks for: the
+// free cells in order, past the page buttons, the rally point (12) and a control the building
+// always shows (`skip_cells`, such as the British truck's build menu at 5).
+function weaponsOf(shop) {
+  const sold = config.weapons.filter(w => w.list === shop.list && (!w.armies || w.armies.includes(shop.army)));
+  const taken = new Set([...(shop.skip_cells ?? []), ...Object.values(shop.cells), 12]);
+  const free = Array.from({length: 12}, (_, i) => i + 1).filter(cell => !taken.has(cell));
+  return PAGES.flatMap(page => sold.filter(w => w.page === page).map((weapon, i) => {
+    assert(i < free.length, `${shop.army}: the ${page} page has more weapons than free cells`);
+    return {...weapon, cell: free[i]};
+  }));
+}
+
+function entityUpgrade(relative, present, reason) {
+  const node = lib.instance(ENTITY_UPGRADE);
+  lib.setField(node, 'upgrade_name', toRef(relative));
+  lib.setField(node, 'is_present', present);
+  lib.setField(node, 'reason', reason);
+  return node;
+}
+
+// Put `node` in the first required_none slot of a requirement table.
+function putRequirement(requirements, node, relative) {
+  const free = tables(requirements).filter(e => e.value.reference === REQUIRED_NONE).sort((a, b) => slotNumber(a.name) - slotNumber(b.name))[0];
+  assert(free, `${relative}: no free requirement slot`);
+  lib.replaceNode(requirements, free.name, node);
+}
+
+function requirementsOf(relative, data) {
+  if (relative.startsWith('sbps/')) return lib.fieldAt(data, ['squad_requirement_ext', 'requirement_table']).value;
+  if (relative.startsWith('upgrade/')) return lib.fieldAt(data, ['upgrade_bag', 'requirements']).value;
+  if (relative.startsWith('abilities/')) return lib.fieldAt(data, ['ability_bag', 'requirements']).value;
+  throw new Error(`${relative}: no requirement table known for this kind of file`);
+}
+
+// Put a string in the first empty `<prefix>NN` entry, or in a new one after the last.
+function putString(table, prefix, value, relative) {
+  const named = table.entries.filter(entry => entry.name?.startsWith(prefix) && slotNumber(entry.name));
+  const free = named.filter(entry => entry.value === '').sort((a, b) => slotNumber(a.name) - slotNumber(b.name))[0];
+  if (free) { free.value = value; return free.name; }
+  assert(named.length, `${relative}: no ${prefix} entry to follow`);
+  const name = `${prefix}${String(Math.max(...named.map(entry => slotNumber(entry.name))) + 1).padStart(2, '0')}`;
+  table.entries.push({name, hash: hash(name), type: named[0].type, value});
+  return name;
+}
+
+// The building's ability table. A building without one (the US Supply Yard) first gets the stock
+// ability extension, as Blitzkrieg gave the US Motor Pool one for its submenu toggle.
+function abilityTable(data) {
+  if (!data.entries.some(entry => entry.name === 'ability_ext')) {
+    data.entries.push({name: 'ability_ext', hash: hash('ability_ext'), type: 100, value: lib.instance('ebpextensions\\ability_ext.lua')});
+  }
+  return lib.fieldAt(data, ['ability_ext', 'abilities']).value;
+}
+
+function applyShop(relative, data) {
+  const shop = shopOf(relative);
+  const abilities = abilityTable(data);
+  const toggles = PAGES.map(page => putString(abilities, 'ability_', toRef(toggleRelative(shop.list, page, shop.cells[page])), relative));
+  const squads = lib.fieldAt(data, ['spawner_ext', 'squad_table']).value;
+  const standins = weaponsOf(shop).map(weapon => putString(squads, 'squad_', toRef(standinSquad(shop.army, weapon.id)), relative));
+  return {relative, kind: 'shop', toggles, standins};
+}
+
+// The reason of a page gate: display for squads and upgrades, as Blitzkrieg gates its submenu's
+// squads (both hid in game, probe run 20261202T104827Z); usage_and_display for abilities, whose
+// display-only gate did not hide them in the same run.
+const gateReason = relative => relative.startsWith('abilities/') ? 'usage_and_display' : 'display';
+
+function applyGate(relative, data) {
+  const requirements = requirementsOf(relative, data);
+  for (const page of PAGES) putRequirement(requirements, entityUpgrade(markRelative(page), false, gateReason(relative)), relative);
+  return {relative, kind: 'own button'};
+}
+
+function apply(relative, data) {
+  if (shopOf(relative)) return applyShop(relative, data);
+  if (ownerOf(relative)) return applyGate(relative, data);
+  return null;
+}
+
+// The data without this layer: its strings emptied, its requirements back to required_none.
+function strip(data) {
+  const copy = structuredClone(data);
+  const walk = table => {
+    for (const entry of table.entries ?? []) {
+      if (typeof entry.value === 'string' && (TOGGLE.test(entry.value) || STANDIN.test(entry.value))) entry.value = '';
+      if (entry.value?.entries) {
+        if (entry.value.reference === ENTITY_UPGRADE && MARK_REFS.has(entry.value.entries.find(e => e.name === 'upgrade_name')?.value)) {
+          entry.value = lib.instance(REQUIRED_NONE);
+        } else walk(entry.value);
+      }
+    }
+  };
+  walk(copy);
+  return copy;
+}
+
+module.exports = {config, PAGES, toRef, toRelative, markRelative, toggleRelative, standinSquad, standinEntity, groundRelative,
+  shopOf, ownerOf, layerFiles, weaponsOf, entityUpgrade, putRequirement, requirementsOf, gateReason, apply, strip};

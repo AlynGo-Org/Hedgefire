@@ -183,7 +183,7 @@ each type with every slot item that is the same weapon:
 | Panzerschreck | anti-tank | `axis_panzerschreck`, `axis_panzerschreck_knights_cross`, `trun_axis_panzerschreck` | `axis_panzerschreck_item` |
 | | | `panzer_elite_panzerschreck`, `panzer_elite_panzerschreck_dropped`, `panzer_elite_panzerschreck_no_slot` | `axis_pe_panzerschreck_item_dropped` |
 | PIAT | anti-tank | `commonwealth_piat`, `villers_bocage_piat` | `commonwealth_piat_item` |
-| Boys anti-tank rifle | anti-tank | `commonwealth_boys_at_rifle` | `allied_boys_at_rifle_item` |
+| Boys anti-tank rifle | anti-tank | `commonwealth_boys_at_rifle` | `allied_boys_at_rifle_item` (its stock model is missing, so it showed a "Missing RGM" cube until weapon production gave it the stock BAR prop on 2026-12-02: [`weapon-production.md`](weapon-production.md#measured-2026-12-02)) |
 | BAR | machine gun | `allies_m1918_bar` | `allied_m1918_bar_item` |
 | M1919 | machine gun | `allies_m1919_lmg_item` | `allied_m1919_lmg_item` |
 | .50 cal | machine gun | `allies_50cal_hmg_squad_item` | `allied_50cal_hmg_squad_item` |

@@ -15,7 +15,12 @@ infantry weapons. On a page, the building's own buttons give way to the weapons.
 like a unit: it waits in the building's queue with a progress bar, several of one weapon can be
 queued, and a cancelled one is refunded.
 
-Status: **design approved by the owner on 2026-12-02.** Nothing is built yet.
+Status: **design approved by the owner on 2026-12-02, built and verified in Skirmish the same day**
+by [`plans/2026-12-02-weapon-production.md`](plans/2026-12-02-weapon-production.md) (results:
+[Verified](#verified-2026-12-02)). Production through a building's buttons (the queue, its time and
+price, cancelling, the rally point) is checked by hand, because no script call makes a building
+produce ([Measured](#measured-2026-12-02)). Not released ([`changes.md`](changes.md)); LAN and the
+campaign are checked by hand.
 
 ## Decisions (owner, 2026-12-02)
 
@@ -112,8 +117,8 @@ buys or picks up.
   `upgrade/ability_lock_out`: no action, no requirement, no button). Switched off, it removes the mark.
 - **Main mode** (no mark): the building's own buttons and the two page buttons.
 - **A page** (its mark): its weapons in the order of section 2, in cells 1, 2, 3 and so on (each
-  stand-in asks for its cell in `squad_ui_ext.ui_group_position`); and its own button, lit, which
-  returns to the main mode. The other page's button and every button of the building's own are
+  stand-in asks for its cell in `squad_ui_ext.ui_group_position`); and its own button, now a back
+  arrow, which returns to the main mode. The other page's button and every button of the building's own are
   hidden. Each carries `required_entity_upgrade` with `is_present` false on both marks and reason
   `display`, as Blitzkrieg gates its own squads. Rally point stays.
 - **Cells.** The page buttons take 10 and 11 where those are free (the Supply Yard, the Kampfkraft
@@ -191,48 +196,58 @@ The stock sources are the upgrades in `upgrade/*/items/` (and `allies_50cal_hmg_
   `sbps/races/<army>/hedgefire_weapon_<weapon>`, twelve per Allied army and eight per Axis army. Each
   has one entity, `ebps/races/<army>/hedgefire_weapon_<weapon>`, whose `cost_ext` holds the price and
   the time. The entity is not visible, cannot be selected, has no sight, minimap mark or speech, and
-  costs no population. Its AI ratings are zero, so the AI does not make it. The building lists the
+  costs no population. Its AI class rating is 0 and it carries no weapon, so the skirmish AI's
+  demand for it is 0, and the AI buys only squads with a demand above 0 (`ai/strategy_unit_purchase.ai`
+  in `WW2Data.sga`; the demand is the class rating times the AI's class demand plus the anti-class
+  ratings the engine derives from the squad's weapons; the stock medic squads are the precedent). The
+  first build kept its template's rating (2 to 6) and weapon, and both AIs made stand-ins: 17
+  weapons in twelve game minutes (run `20261202T123916Z`). The building lists the
   stand-ins in its squad table after its own squads.
 - **The rule.** `Data/scar/hedgefire_weapon_production.scar`, imported by the mod's `scarutil.scar`
   beside the existing rules, runs every 0.25 s with its body under `pcall`. For each stand-in squad of
   each player:
-  1. It takes the stand-in's position as the spot.
-  2. It places the weapon's ground entity there, on the next free slot of a ring: eight slots at 2 m,
-     then twelve at 4 m. The offsets are fixed, with no random numbers, so every machine of a LAN game
-     places alike. The slot count is kept per building, the nearest shop of the owner.
-  3. It removes the stand-in without a death. The SCAR call is chosen by measurement (Measured, 3).
+  1. It finds the owner's shop nearest the stand-in within 40 m. A shop is a building, or the entity
+     of a vehicle squad (the British HQ truck), which an entity search does not return, so the
+     player's squads are searched too.
+  2. The ring's centre is the stand-in's spot, where the building puts out what it makes. A spot
+     closer to the shop's centre than its radius plus 5 m is pushed out to that distance (along the
+     shop's facing when the spot is at the centre), so no slot of the ring lies inside the building.
+  3. It places the weapon's ground entity on the next slot of the ring: eight slots at 2 m, then
+     twelve at 4 m. The offsets are fixed, with no random numbers, so every machine of a LAN game
+     places alike. The slot count is kept per shop.
+  4. It removes the stand-in with `Squad_Destroy`, at once and with nothing to see (the stand-in is
+     invisible). The script event `GE_SquadKilled` fires once for it; despawning first changes
+     nothing, and no stock skirmish or multiplayer script listens to that event.
 - The ground entity belongs to the world (`Util_CreateEntities(nil, ...)`), so any squad, own, allied
   or enemy, can pick it up, up to its one-weapon-per-man capacity
   ([`squad-weapons.md`](squad-weapons.md)). How long it lies there is the stock game's rule for
   ground weapons; this feature does not change it.
-- **In front of the building.** The spot is where the building puts out its units. If the probe finds
-  that a building puts its units anywhere but in front, the spot becomes the building's position plus
-  its facing times its half depth and 3 m (Measured, 2).
 
 ## 4. New ground versions
 
 Two stock ground versions that nothing uses serve as they are or nearly: the MP44
 (`axis_mp44_item`, used as it is, for both Axis shops; the same weapon in both armies) and the
-Thompson (`allied_m1_thompson_item`, copied with the Thompson's own model, because the stock one is
-drawn as a BAR). Every other new one is a copy of a stock ground weapon with its own model, the slot
-item it gives when picked up, and its name. The slot items do not change: soldiers who die with these
-weapons still drop nothing, as in the stock game.
+Thompson (`allied_m1_thompson_item`, copied with another model). Every other new one is a copy of a
+stock ground weapon with another model, the slot item it gives when picked up, and its name. The slot
+items do not change: soldiers who die with these weapons still drop nothing, as in the stock game.
 
-| Weapon | Gives | Model |
+| Weapon | Gives | Model, as it lies in game |
 | --- | --- | --- |
-| MP44 | `axis_mp44` | the stock `axis_mp44_item`, unchanged (prop `art/models/gameplay/props/axis_mp44`) |
-| FG42 | `panzer_elite_falschirmjager_fg42` | stock prop `art/models/gameplay/props/axis_mp44`, as Blitzkrieg did |
-| MP40 | `axis_mp40_smg` | stock weapon model `art/models/races/axis/soldiers/weapons/mp40` |
-| Thompson | `allies_thompson_smg` | stock weapon model `art/models/races/allies/soldiers/weapons/m1a1_thompson`; if it lies badly, the stock `allied_m1_thompson_item` as it is |
-| G43 | `panzer_elite_g43` | stock weapon model `art/models/races/axis/soldiers/weapons/g43 sniper rifle` |
-| M2 flamethrower | `allies_m2_flamethrower_item` | stock weapon model `art/models/races/allies/soldiers/weapons/flamethrower` |
-| Flammenwerfer 42 | `axis_flammenwerfer_42_item` | stock weapon model `art/models/races/axis/soldiers/weapons/flamethrower` |
-| Sharpshooter rifle | `commonwealth_sharpshooter_rifle` | a stock British rifle model, chosen by the build |
-| Rifle grenade | `commonwealth_rifle_grenade` | a stock British rifle model, chosen by the build |
+| MP44 | `axis_mp44` | the stock `axis_mp44_item`, unchanged (prop `gameplay/props/axis_mp44`) |
+| FG42, MP40, Thompson | `panzer_elite_falschirmjager_fg42`, `axis_mp40_smg`, `allies_thompson_smg` | stock prop `gameplay/props/axis_mp44` (for the FG42 as Blitzkrieg did) |
+| G43, sharpshooter rifle, rifle grenade | `panzer_elite_g43`, `commonwealth_sharpshooter_rifle`, `commonwealth_rifle_grenade` | stock prop `gameplay/props/allied_bar` |
+| M2 flamethrower, Flammenwerfer 42 | `allies_m2_flamethrower_item`, `axis_flammenwerfer_42_item` | stock prop `gameplay/props/allied_bar` |
 
-A model that lies badly on the ground (upright, floating or sunk) is replaced by the nearest stock
-prop: the MP44 prop for sub-machine guns and rifles, the BAR prop for the flamethrowers. Every weapon
-the shops sell takes one item slot (the squad weapons rule); the build asserts it.
+A soldier's own weapon model does not show as a ground weapon: the Thompson, MP40, G43, Boys,
+flamethrower (US and Axis) and Lee-Enfield models, and the `Races\Common\Weapons` ones, showed
+nothing but the pick-up ring (Measured). Only the stock props do, so each weapon takes the stock prop
+of its shape: the MP44 for sub-machine guns, the BAR (a rifle) for rifles and flamethrowers. Hovering
+over one still names its own weapon. Every weapon the shops sell takes one item slot (the squad
+weapons rule); the build asserts it.
+
+**The Boys rifle's stock ground version** names `Gameplay\Props\Boys_AT_Rifle`, which no archive
+holds, so it showed a "Missing RGM" cube wherever it lay: from a dead soldier, the Drop button, or
+the shops. The build gives it the BAR prop (`config.ground_fixes`), for every user.
 
 ## 5. Buttons and strings
 
@@ -242,15 +257,17 @@ the shops sell takes one item slot (the squad weapons rule); the build asserts i
   masters of [`squad-weapons.md`](squad-weapons.md#4-icons-and-strings) without the badge. Name: the
   weapon. Help: "Makes one <weapon>. It is placed on the ground in front of the building, where any
   infantry squad with room can pick it up."
-- **Page buttons.** While a page is closed, its button shows the side's stock package icon:
-  `icon_package_anti_tank` and `icon_package_anti_infantry` for the Allies, `package_panzerschrek`
-  and `package_mp44_smg` for the Axis. The stock game has lit (`_hover`) versions of only 29
-  textures, all commands and none of a weapon. So the open page's button shows a lit copy made by
-  `scripts/export-weapon-icons.py`, with the gain measured between the stock build-menu buttons and
-  their lit versions (red and green x1.2, blue x1.08). As every toggle must
-  ([rules](blitzkrieg-architecture.md#rules-for-future-features)), `icon_name` is the lit one and
-  `ui_alternate_icon` the plain one. Names: "Anti-tank Weapons" and "Infantry Weapons". Help: "Shows
-  the anti-tank (infantry) weapons this building makes. Press again to return."
+- **Page buttons** say where they lead (owner's request, 2026-12-02: the first version's lit and
+  plain weapon icons did not read as "into a submenu" and "back"). While a page is closed
+  (`ui_alternate_icon`), its button shows the side's stock package icon (`icon_package_anti_tank` and
+  `icon_package_anti_infantry` for the Allies, `package_panzerschrek` and `package_mp44_smg` for the
+  Axis) with a right arrow over its upgrade badge: the stock back button's plaque
+  (`commands/icon_command_back`) mirrored, 28 pixels, with a soft shadow, made by
+  `scripts/export-weapon-icons.py` (`config icons.enter_badge`). The badge is covered, not erased:
+  it lies on the weapon, and erasing it left holes. While a page is open (`icon_name`), its button
+  is the stock back button itself, the left arrow the build menus use to go back. The weapon
+  buttons around it show which page is open. Names: "Anti-tank Weapons" and "Infantry Weapons".
+  Help: "Shows the anti-tank (infantry) weapons this building makes. Press again to return."
 - Strings go in a new Hedgefire range in `scripts/lib/localization.js`.
 
 ## 6. Files
@@ -273,35 +290,100 @@ the shops sell takes one item slot (the squad weapons rule); the build asserts i
 - The stand-ins stay out of the other squad layers. The veterancy scope leaves out their
   `hedgefire_weapons` folder, and they pick nothing up, so the squad weapons layer skips them.
 
-## Measured before the build relies on it
+## Measured (2026-12-02)
 
-The feature's first cases of the [runtime harness](runtime-testing.md) measure these:
+`probe_weapon_production` and `probe_build_squad_call` of the [runtime harness](runtime-testing.md),
+before the build was relied on; the screenshots were read.
 
-1. **Layout.** For each shop building: the free cells of its main mode; that a hidden button leaves
-   its cell to a weapon that asks for it; that every weapon shows in its own cell.
-2. **Making.** For each shop building, including the two that have never made units: that it makes a
-   stand-in; where the stand-in appears; that it is unseen and silent and costs no population; that a
-   queue of five works.
-3. **The rule.** Which SCAR call removes a squad without a death; that a queue of five puts five
-   separate weapons on the ground.
-4. **New ground versions.** How each lies on the ground (screenshot), and that a squad that picks it
-   up holds the weapon's slot item (the slot items are stock and unchanged).
-5. **British trucks.** That weapons can be made only while the truck is set up, and that a page can be
-   closed while it is packed.
+| Fact | Run |
+| --- | --- |
+| **No script call makes a building produce.** `Command_EntityExt` with `CMD_BuildSquad` or `CMD_InstantBuildSquad` is accepted with `BP_GetID` or the blueprint's index, queued or not, and queues nothing, also for Riflemen at a stock Barracks; a blueprint itself is refused. The stock scripts only read production queues. So the cases place stand-ins with `Util_CreateSquads`, and the production itself (the queue, its time and price, cancelling, the rally point) is checked by hand | `20261202T104307Z`, `20261202T104600Z`, `20261202T104827Z`, `20261202T105158Z`, `20261202T105454Z` |
+| **Pages.** Each page shows its weapons in cells 1 to N and hides the building's own buttons; the open page's button lights up. A display-only gate hid squads and upgrades but not the other page's button (an ability); with `usage_and_display` it hides | `20261202T104827Z`, `20261202T110024Z` |
+| **The US Supply Yard has no ability extension.** The layer gives it the stock one, as Blitzkrieg gave its US Motor Pool one for its submenu toggle; its two page buttons show at 10 and 11 | `20261202T110024Z` |
+| **The British truck always shows its build menu at 5.** A weapon asking for 5 did not show, so the truck's infantry page uses 1 to 4 and 6 to 9 (`skip_cells`) | `20261202T111947Z` |
+| **The British truck is a vehicle squad's entity**, which `World_GetEntitiesNearPoint` does not return; the rule and the cases search the player's squads too | `20261202T111616Z` |
+| **Stand-ins.** Invisible (captures), one man, the population unchanged (US 3 to 3, Wehrmacht 2 to 2, British 11 to 11) | all four armies |
+| **Removal.** `Squad_Destroy` fires `GE_SquadKilled` once (a squad event; as a player event it is refused); `Squad_DeSpawn` fires none, and `Squad_Destroy` after it still fires one. No stock skirmish or multiplayer script listens to the event, so `Squad_Destroy` stays | `20261202T110024Z`, `20261202T110436Z` |
+| **The ring.** A stand-in placed at the building's centre gave a weapon 7.3 m from it (US Supply Yard, radius 4.3); five at once lay apart, the closest pair 1.6 m (British 2.0 m) | all four armies |
+| **Ground versions.** Every weapon of all four lists was picked up and held as its slot item. No soldier's weapon model shows on the ground (Thompson, MP40, G43, Boys, the flamethrowers, the Lee-Enfield, the common weapon models): only the pick-up ring appeared, one weapon at a time in the frame; the stock props do show. The stock Boys ground version showed a "Missing RGM" cube | `20261202T110436Z` to `20261202T111413Z`, `20261202T113739Z` |
 
 ## Verification
 
-- `weapon_production_pages`, all four armies: the page buttons; each page shows its weapons and hides
-  the building's own buttons; returning restores them. Screenshots of every page are read.
-- `weapon_production_make`, all four armies, every weapon: the price is taken; the weapon is on the
-  ground in front of the building within its time plus a second, as its ground entity; five queued
-  weapons of one kind are five separate weapons; a cancelled weapon is refunded; a squad picks weapons
-  up to its capacity; an enemy squad picks one up.
-- One AI-against-AI skirmish: no AI makes a stand-in.
+- `weapon_production_pages`, all four armies: each page button sets its own mark and clears it, one
+  mark at a time; captures of the main mode and both pages are read (the own buttons hidden, the
+  weapons in their cells, the closed pages' buttons with the right arrow, the open page's button the
+  back arrow and the other gone). British: a page opens and closes while the truck is packed.
+- `weapon_production_delivery`, all four armies, every weapon: a stand-in placed where the building
+  puts out what it makes is gone at once and its ground version lies by the building; five at once
+  lie apart; a line squad picks weapons up to one per man; an enemy squad picks one up.
+- The build asserts each weapon's price and time against the rules and writes them into its
+  stand-in; the queue, the time and price as charged, cancelling and the rally point are checked by
+  hand in the manual scene.
+- Two AI-against-AI skirmishes of twelve game minutes, US against Wehrmacht and British against
+  Panzer Elite, every player with its shop and munitions (`ai_weapon_production`): no AI makes a
+  stand-in.
 - The start-up check (`--boots 20`, since building files change). The regression cases of veterancy,
   base reinforcement and squad weapons.
 - A manual scene for the owner, `tests/runtime/play/weapon_production.scar`.
 - Campaign and LAN: by hand.
+
+## Verified (2026-12-02)
+
+Skirmish on `2p_argentan_crossroads`, the opponent's AI off unless stated, at speed 8
+([runtime-testing.md](runtime-testing.md#speed)); run ids are folders under `reports/runtime/`. All
+runs below are of the final build: stand-ins with AI rating 0 and no weapon, the arrow page buttons.
+
+- **Pages** (`weapon_production_pages`, no failure): US `20261202T131957Z` (6 checks), British
+  `20261202T132152Z` (8, the packed truck's page opening and closing too), Wehrmacht
+  `20261202T132253Z` (6), Panzer Elite `20261202T132353Z` (6). The captures were read: in the main
+  mode both page buttons show the page's weapon with the right arrow; on a page its weapons stand in
+  their cells (the British infantry page skipping 5), the building's own buttons are hidden, its own
+  button is the back arrow in the same cell, and the other page's button is gone.
+- **Delivery** (`weapon_production_delivery`, no failure): US `20261202T132458Z` (29 checks), British
+  `20261202T132602Z` (29), Wehrmacht `20261202T132705Z` (21), Panzer Elite `20261202T132809Z` (21).
+  Every weapon's stand-in went and its ground version lay by the building; five at once lay 1.4 to
+  1.7 m apart; the line squad held one per man; an enemy squad, not under the tester's fire, picked
+  a weapon up at once ("Bren Light Machine Gun Obtained" in the US capture). The first version of
+  that last check failed in all four armies (runs `20261202T122858Z` to `123650Z`, 0 items): it took
+  the first neutral entity near the building as the target, and 20 to 42 lie there, trees and fences
+  among them. The case now targets a weapon.
+- **Probes** (`probe_weapon_production`, no failure): US `20261202T132911Z` (22 checks), Wehrmacht
+  `20261202T133056Z` (18). Their captures of each ground version alone were read: all twenty show
+  their model (section 4), none blank and no "Missing RGM" cube.
+- **AI** (`ai_weapon_production`, twelve game minutes with both sides played by the AI, every player
+  with its shop and 1500 munitions, no failure): US against Wehrmacht `20261202T133834Z`, British
+  against Panzer Elite `20261202T134102Z`. No weapon was made; at the shops the AIs bought veterancy
+  upgrades (Wehrmacht), armoured cars and upgrades (Panzer Elite). On the first build: 17 weapons
+  (`20261202T123916Z`).
+- **Regressions** (no failure, the same checks as at real time): `veterancy_five_ranks` Wehrmacht, 65
+  (`20261202T133237Z`); `base_reinforcement_hq` British, 27 (`20261202T133425Z`);
+  `squad_weapons_capacity` US, 10 (`20261202T133540Z`); `squad_weapons_drop` Wehrmacht, 64
+  (`20261202T133706Z`).
+- **Start-up check** (`--boots 20`, since building files changed): 20 clean starts, no crash
+  (`20261202T134349Z-boots`).
+- **Data**: every build's `--check`, `scripts/verify-toolchain.js`, `scripts/export-weapon-icons.py
+  --check` and `manage.py check`: ok.
+- **Not covered by a script**: making a weapon through the buttons (the queue, the time and price as
+  charged, cancelling, the rally point), checked by hand in the manual scene below; LAN and
+  campaign, by hand.
+
+## Manual test scene
+
+A prepared skirmish for testing by hand, the production through the buttons included
+(`tests/runtime/play/weapon_production.scar`):
+
+```powershell
+python scripts/run-runtime-test.py --play weapon_production --race allies --enemy-race axis
+python scripts/run-runtime-test.py --play weapon_production --race allies_commonwealth --enemy-race axis
+python scripts/run-runtime-test.py --play weapon_production --race axis --enemy-race allies
+python scripts/run-runtime-test.py --play weapon_production --race axis_panzer_elite --enemy-race allies
+```
+
+Plenty of resources, the map revealed, the opponent's AI off, the army's shop beside the HQ (the
+British use their HQ truck) with the camera on it, and two line squads in front of it. To try: open
+each page, queue weapons (several of one, then cancel one), watch the price leave and the weapon
+appear in front of the building when its time is up, set a rally point far away (the weapons still
+lie at the building), and pick the weapons up.
 
 ## Non-goals
 
@@ -324,3 +406,32 @@ The feature's first cases of the [runtime harness](runtime-testing.md) measure t
 8. **The Tommies' rifle grenade is in the Allied list.** It is a hand-held weapon that a squad buys,
    and the owner asked for all of them. It was missing from the first draft; the builder check found
    it.
+
+Rulings made while building (2026-12-02), each with what it costs if wrong:
+
+9. **The cases place stand-ins; production by the button is checked by hand.** No script call makes
+   a building produce (Measured). If wrong: nothing is lost; a posted click in the test game's
+   window could check the queue automatically, with the owner's permission.
+10. **The ring's centre is pushed out of the building** (radius plus 5 m) instead of being measured
+    at the exit, which needs real production. If wrong: weapons lie a few metres further out than the
+    exit.
+11. **Page gates: `display` for squads and upgrades, `usage_and_display` for abilities**, as measured.
+    If wrong: a hidden button shows, or a hidden one can be used by its hotkey.
+12. **The US Supply Yard gets the stock ability extension** for its page buttons (Blitzkrieg's US
+    Motor Pool precedent).
+13. **`Squad_Destroy` removes a stand-in** although it fires `GE_SquadKilled`, which nothing in the
+    stock skirmish and multiplayer scripts listens to; keeping it despawned would leave it among the
+    player's squads. If wrong: the end-of-game statistics may count one lost squad per weapon (not
+    checked).
+14. **Stock props for the new ground versions**: the MP44 prop for sub-machine guns, the BAR prop
+    for rifles and flamethrowers, since no soldier's weapon model shows on the ground. If wrong: a
+    better-looking prop is an art task (a new model).
+15. **The Boys ground fix** reaches every user of that ground version, the Drop button and dead
+    soldiers included, because the stock one shows a missing model.
+16. **The British truck's infantry page skips cell 5**, its build menu.
+17. **The stand-ins get AI class rating 0 and no weapon**, as section 3 meant from the start; the
+    first build kept its templates' ratings and weapons, and both AIs made stand-ins. If wrong: an AI
+    spends munitions on weapons it leaves at its base.
+18. **The page buttons' arrow covers the upgrade badge instead of erasing it**, because the badge lies
+    on the weapon and erasing it left holes; the open page's button is the stock back button as it
+    is. If wrong: new page art without a badge (an art task).

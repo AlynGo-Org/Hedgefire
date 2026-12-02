@@ -1,8 +1,9 @@
 -- Weapon production: the pages (docs/weapon-production.md, "Verification"), for the army of the run
 -- (--race). Checks: each page button sets its own mark and clears it again, and only one mark is set
 -- at a time; captures of the main mode and both pages for reading (the own buttons hidden, the
--- weapons in their cells, the page's button lit). British only: packed up, the truck makes no
--- weapon, and a page still opens and closes.
+-- weapons in their cells, the page's button lit, the other page's button gone). British only:
+-- packed up, a page still opens and closes. (Whether a packed truck makes a weapon cannot be checked
+-- by a case: no script call makes a building produce, probe_build_squad_call.)
 -- Run: python scripts/run-runtime-test.py weapon_production_pages --race <race>
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -23,7 +24,6 @@ local function show(name)
 	Misc_SelectEntity(shop)
 	TZ_Capture(race .. "-" .. name)
 end
-local queued = 0
 local steps = {
 	{name = "rule loaded", poll = function() return army ~= nil end, timeout = 1, required = true},
 	{name = "setup", run = function()
@@ -58,14 +58,7 @@ if race == "allies_commonwealth" then
 		{name = "pack up", run = function()
 			Cmd_InstantUpgrade(shopGroup, BP_GetUpgradeBlueprint("upgrade/allies_cw/commonwealth_building_enable_mobile.lua"))
 		end},
-		{name = "order while packed", wait = 3, run = function()
-			queued = Entity_GetProductionQueueSize(shop)
-			TZ_BuildSquad(shopGroup, army.weapons[1].squad)
-		end},
-		{name = "nothing queued while packed", wait = 2, run = function()
-			TZ_Check("packed: no weapon queued", Entity_GetProductionQueueSize(shop) == queued, queued .. " -> " .. Entity_GetProductionQueueSize(shop))
-			Cmd_Ability(shopGroup, army.toggles.anti_tank)
-		end},
+		{name = "open a page while packed", wait = 3, run = function() Cmd_Ability(shopGroup, army.toggles.anti_tank) end},
 		{name = "page opens while packed", wait = 2, run = function()
 			TZ_Check("packed: page opens", marks() == "anti-tank/-", marks())
 			show("5-packed-page")

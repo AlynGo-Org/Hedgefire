@@ -1,44 +1,105 @@
 -- Case: the skirmish AI and the weapon shops (docs/weapon-production.md, "Verification": no AI makes a
--- stand-in). The tester's side is handed to the AI and both AIs play for twelve game minutes; every
--- minute each player's shop buildings and queued items, and the rule's count of weapons made, are
--- logged. Checked at the end: no weapon was made.
+-- stand-in). The tester's side is handed to the AI, every player gets its army's shop beside its start
+-- (the British have theirs, the HQ truck) and munitions to spend, and both AIs play for twelve game
+-- minutes. Checked: every player has a shop once the scene is set (a shop may fall later in the game:
+-- the US Supply Yard was destroyed in minute 11 of run 20261202T123916Z), and no weapon was made.
+-- Every minute each player's shops, what they have queued (by blueprint name) and the rule's count of
+-- weapons made are logged. A first version placed no shops and neither AI built one in twelve minutes
+-- (run 20261202T115236Z); the second found both AIs making stand-ins (17 weapons, run
+-- 20261202T123916Z), which kept the AI ratings and weapons of their templates.
 -- Run: python scripts/run-runtime-test.py ai_weapon_production --timeout 1200
+--      (and --race allies_commonwealth --enemy-race axis_panzer_elite for the other two armies)
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 900
 
 local me = Game_GetLocalPlayer()
 local data = Hedgefire_WeaponProduction
+-- The player's shops near its start: buildings, or a vehicle squad's entity (the British HQ truck).
+local function shopsOf(player, army)
+	local list = {}
+	local function consider(entity)
+		for s = 1, table.getn(army.shops) do
+			if Entity_GetBlueprint(entity) == army.shops[s] then table.insert(list, entity) end
+		end
+	end
+	local found = EGroup_CreateIfNotFound("tz_awp_found")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(player, found, Player_GetStartingPosition(player), 200, OT_Player)
+	EGroup_ForEach(found, function(gid, idx, entity) consider(entity) end)
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+		if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0)) end
+	end)
+	return list
+end
+-- The names of what a shop has queued (the engine's index base is not documented, so 0 to size are read).
+local function queued(shop)
+	local names = {}
+	local size = Entity_GetProductionQueueSize(shop)
+	for i = 0, size do
+		local ok, item = pcall(Entity_GetProductionQueueItem, shop, i)
+		if ok and item ~= nil then
+			local named, name = pcall(BP_GetName, item)
+			table.insert(names, named and tostring(name) or "?")
+		end
+	end
+	return size, table.concat(names, ",")
+end
+-- A point `d` metres from the player's start towards the map centre.
+local function nearStart(player, d)
+	local start = Player_GetStartingPosition(player)
+	local sx, sz = 1, 1
+	if start.x > 0 then sx = -1 end
+	if start.z > 0 then sz = -1 end
+	return World_Pos(start.x + sx * d, start.y, start.z + sz * d * 0.3)
+end
+local function everyPlayerHasAShop()
+	for p = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(p)
+		local army = data.armies[Player_GetRaceName(player)]
+		if army == nil or table.getn(shopsOf(player, army)) == 0 then return false end
+	end
+	return true
+end
 local steps = {
 	{name = "rule loaded", poll = function() return data ~= nil end, timeout = 1, required = true},
 	{name = "setup", run = function()
 		local ok, problem = pcall(AI_Enable, me, true)
 		TZ_Log("info", "AI_Enable(tester) " .. (ok and "called" or ("raised " .. tostring(problem))))
+		for p = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(p)
+			local race = Player_GetRaceName(player)
+			local army = data.armies[race]
+			if army ~= nil and race ~= "allies_commonwealth" then
+				Util_CreateEntities(player, EGroup_Create("tz_awp_shop_" .. p), army.shops[1], nearStart(player, 45), 1)
+			end
+			Player_SetResource(player, RT_Munition, 1500)
+		end
 	end},
+	{name = "every player has a shop", poll = everyPlayerHasAShop, timeout = 5},
 }
 local function record(minute)
 	for p = 1, World_GetPlayerCount() do
 		local player = World_GetPlayerAt(p)
 		local army = data.armies[Player_GetRaceName(player)]
-		local shops, queued = 0, 0
+		local shops, size, names = 0, 0, {}
 		if army ~= nil then
-			local found = EGroup_CreateIfNotFound("tz_awp_found")
-			EGroup_Clear(found)
-			World_GetEntitiesNearPoint(player, found, Player_GetStartingPosition(player), 200, OT_Player)
-			EGroup_ForEach(found, function(gid, idx, entity)
-				for s = 1, table.getn(army.shops) do
-					if Entity_GetBlueprint(entity) == army.shops[s] then
-						shops = shops + 1
-						queued = queued + Entity_GetProductionQueueSize(entity)
-					end
-				end
-			end)
+			local list = shopsOf(player, army)
+			shops = table.getn(list)
+			for i = 1, shops do
+				local n, text = queued(list[i])
+				size = size + n
+				if text ~= "" then table.insert(names, text) end
+			end
 		end
-		TZ_Log("info", "minute " .. minute .. ", player " .. p .. " (" .. Player_GetRaceName(player) .. "): shops " .. shops .. ", queued " .. queued .. ", made so far " .. data.made)
+		TZ_Log("info", "minute " .. minute .. ", player " .. p .. " (" .. Player_GetRaceName(player) .. "): shops " .. shops ..
+			", queued " .. size .. " [" .. table.concat(names, ";") .. "], made so far " .. data.made)
 	end
 end
 for minute = 1, 12 do
 	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function() record(minute) end})
 end
-TZ_Append(steps, {{name = "end", wait = 1, run = function() TZ_Check("no AI made a weapon", data.made == 0, data.made .. " made") end}})
+TZ_Append(steps, {{name = "end", wait = 1, run = function()
+	TZ_Check("no AI made a weapon", data.made == 0, data.made .. " made")
+end}})
 TZ_Run(steps)

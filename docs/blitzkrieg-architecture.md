@@ -207,6 +207,14 @@ measured from 2026-11-09 to 2026-12-02, with US units unless a row names another
 | Weapons belong to the squad: pick-up and purchase are limited by the item slots only (`num_slots` against each item's `slot_size`); spare weapons beyond the men alive stay with the squad, through deaths too, and the men who join take them; `Squad_GiveSlotItem` alone gives only to a soldier without an item; a tool (minesweeper) takes no man. A package whose item does not fit is refused and its button leaves the panel; one that partly fits is sold and gives what fits | the probes in [`squad-weapons.md`](squad-weapons.md#how-the-stock-game-holds-weapons-measured) |
 | `upgrade_action/slot_item_remove` in a squad ability's own start actions, run with `Cmd_Ability` (the ability need not be owned), removes one item of its kind at once; with `fire_and_forget` false the item returns when the ability ends, with `true` it is gone for good; inside a `requirement_action` it runs one tick later. `ability_action/upgrade_add` of a marker upgrade shows to `Squad_HasUpgrade`, `Squad_RemoveUpgrade` takes it away | `probe_squad_weapons_remove` (runs `20261201T123613Z`, `20261201T123903Z`) |
 | `GE_AbilityExecuted` registered on a squad (`Rule_AddSquadEvent`) fires for a targeted ability run with `Cmd_Ability` (grenade), not for a timed one without a target (medical kit, the stock drop ability); `Squad_IsDoingAbility` reports the running timed ability | `probe_squad_weapons_engine`, `probe_squad_weapons_queue` (runs `20261201T121330Z`, `20261201T121917Z`) |
+| No script call makes a building produce a squad. `Command_EntityExt` with `CMD_BuildSquad` or `CMD_InstantBuildSquad` is accepted with `BP_GetID` (1884537438 for the Riflemen) or the blueprint's index among the squad blueprints (61), queued or not, and queues nothing, also for Riflemen at a stock Barracks; a blueprint itself is refused ("type expected=unsigned long"). The stock scripts only read production queues | `probe_build_squad_call` (runs `20261202T105158Z`, `20261202T105454Z`) |
+| On a building, a `required_entity_upgrade` with reason `display` hides squads and upgrades but not abilities; with `usage_and_display` an ability hides too. A hidden button leaves its cell to one that asks for it | `probe_weapon_production` (runs `20261202T104827Z`, `20261202T110024Z`, captures) |
+| A building's squad table may hold more than ten squads (new `squad_NN` entries, as Blitzkrieg's Krieg Barracks lists nineteen), and a building without an ability extension may be given the stock one (as Blitzkrieg's US Motor Pool): the US Supply Yard showed two page toggles and twelve weapons, the British truck nineteen squads | `probe_weapon_production` (US, British) |
+| The British HQ truck always shows its build menu at cell 5 (`build_menu_repeat`): a button asking for 5 does not show | `probe_weapon_production` (run `20261202T111947Z`) |
+| `World_GetEntitiesNearPoint(player, ..., OT_Player)` does not find the entity of a vehicle squad (the British HQ truck); the player's squads do (`Squad_EntityAt(squad, 0)`), as base reinforcement finds its HQs | `probe_weapon_production` (run `20261202T111616Z`) |
+| `Squad_Destroy` fires the script event `GE_SquadKilled` once (registered with `Rule_AddSquadEvent`; `Rule_AddPlayerEvent` refuses that event type); `Squad_DeSpawn` fires none, and `Squad_Destroy` after it still fires one. No stock skirmish or multiplayer script listens to the event | `probe_weapon_production` (runs `20261202T104307Z`, `20261202T110024Z`, `20261202T110436Z`) |
+| A ground weapon shows only with a prop model: an animator naming a soldier's weapon model (Thompson, MP40, G43, Boys, the US and Axis flamethrowers, the Lee-Enfield, `Races\Common\Weapons`) shows nothing but the pick-up ring. The stock Boys ground version names `Gameplay\Props\Boys_AT_Rifle`, which no archive holds, and showed a "Missing RGM" cube | `probe_weapon_production` captures, one weapon at a time (runs `20261202T110024Z` to `20261202T111413Z`, `20261202T113739Z`) |
+| The skirmish AI buys a squad only when its demand is above 0: the squad's `squad_ai_ext.class_rating` times the AI's demand for its class, plus anti-class ratings the engine derives from the squad's weapons (`ai/strategy_unit_purchase.ai` and `ai/util/demand.ai` in `WW2Data.sga`; the per-army offsets name stock blueprints only). Squads copied from a sniper, an officer or Panzer Grenadiers with their rating and weapon were bought by both AIs: 17 in twelve game minutes | `ai_weapon_production` (run `20261202T123916Z`) |
 | Game time runs faster through the console: `Scar_DebugConsoleExecute("setsimrate(n)")` gives n / 8 game seconds per real second (16, 32, 64: 2, 4 and 7.8 in an idle scene; `getsimrate` reads 8 by default), while `Scar_SetSimRate` is accepted and changes nothing | `probe_sim_rate` (runs `20261202T125942Z`, `20261202T130726Z`) |
 
 ## This project against these patterns (audit, 2026-11-07)
@@ -227,6 +235,7 @@ measured from 2026-11-09 to 2026-12-02, with US units unless a row names another
 | Garrison repair, revision 4 (retired) | Entry and exit swaps through hidden marker upgrades and `replace_ability_action` | 3 uses display gates, not swaps | Departed; already retired |
 | Base reinforcement (`docs/base-reinforcement.md`) | Reinforcement from inside: Hedgefire's own copy of the engine module, without the three hold tests of the reinforcement code and with a routine that seats the new soldier. Replacement Depot: one player upgrade per army at its HQs, and one SCAR rule in `scarutil.scar` beside garrison repair's | 1 for the upgrades; none for the engine part, which no data or SCAR can express ([measured](#measured-in-game)) | Aligned where a pattern applies; passed in game with all four armies |
 | Squad weapons (`docs/squad-weapons.md`) | Item slots and sizes, packages without their caps, one-of-three requirements, companion upgrades (data); Drop buttons that add a marker upgrade, hidden removal abilities, and one SCAR rule in `scarutil.scar` that places the ground weapons as the stock Villers-Bocage drop does | 1, 2 and 3 | Aligned; passed in game with all four armies |
+| Weapon production (`docs/weapon-production.md`) | Stand-in squads made by the shop's own spawner, on two page toggles (Blitzkrieg's building submenu) that hide the shop's own buttons by a mark; one SCAR rule in `scarutil.scar` turns each stand-in into its ground weapon, as the Drop rule and the stock Villers-Bocage drop place ground weapons | 1, 2 and 3 | Aligned; passed in game with all four armies; production through the button is checked by hand, since no script call makes a building produce |
 | Deployment | Loose files, `-dev` | Same model | Aligned |
 
 No rollback is needed.
@@ -243,7 +252,8 @@ that gate, not the squad-upgrade gate, explains the visible button.
   only when the change must reach every user of it.
 - A button that depends on a state: a marker squad upgrade added and removed by an
   ability, and `required_squad_upgrade` with `usage_and_display` on the button. Never use
-  `required_in_state` as a display gate.
+  `required_in_state` as a display gate. On a building, a mark hides squads and upgrades with
+  reason `display`, but an ability only with `usage_and_display` ([measured](#measured-in-game)).
 - A permanent unlock: `replace_ability_action` with `requires_removal = true`. Not for an
   always_on ability that squads on the field may already own: give the squads every variant and
   gate each on the player upgrade (pattern 2).
@@ -255,9 +265,11 @@ that gate, not the squad-upgrade gate, explains the visible button.
   (pattern 8), not a targeted ability. A search that must reach buildings sets
   `entity_targets = true`; one that reaches squads keeps it false.
 - Every toggle with a button sets `ui_info.icon_name` (shown while on) and `ui_alternate_icon`
-  (shown while off) to textures that exist in the stock archives; a button that lights up while
-  on takes the `_hover` texture as its `icon_name`, as Blitzkrieg's do. The feature's build checks
-  both.
+  (shown while off) to textures that exist, in the stock archives or exported by the feature; a
+  button that lights up while on takes the `_hover` texture as its `icon_name`, as Blitzkrieg's do.
+  A toggle that opens a submenu shows where it leads instead: a right arrow while off and the stock
+  back button (`commands/icon_command_back`) while on (weapon production's page buttons, owner's
+  request of 2026-12-02). The feature's build checks both.
 - A button on a structure: an ability in the structure's `ability_ext`, shown by
   `required_entity_upgrade` on a marker that units add to it (the forward HQ pattern). Its
   position must also be free among the in-hold abilities of every squad that can be inside.

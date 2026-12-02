@@ -7,7 +7,8 @@
       "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
       "sbps/races/allies_commonwealth/soldiers/captain.rgd"
     ],
-    "rule": "every squad of these races with three stock ranks and a rank-3 threshold above 0, campaign variants included, and the listed officers"
+    "except": "/hedgefire_weapons/",
+    "rule": "every squad of these races with three stock ranks and a rank-3 threshold above 0, campaign variants included, and the listed officers, except weapon production's stand-ins (their hedgefire_weapons folder)"
   },
   "thresholds": {
     "combat": {"rank_4_steps": 2, "rank_5_steps": 6, "rule": "rank 4 = r3 + 2 (r3 - r2), rank 5 = r3 + 6 (r3 - r2)"},

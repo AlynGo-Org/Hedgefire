@@ -44,10 +44,15 @@ See `docs/base-reinforcement.md`.
 Infantry squads hold one special weapon per man of the full squad, picked up or bought; weapon
 packages can be bought again until the squad is full, and a Drop button per weapon type puts those
 weapons on the ground for any squad to pick up. See `docs/squad-weapons.md`.
+Four buildings make infantry weapons like units: the US Supply Yard, the British HQ truck, the
+Kampfkraft Centre and the Logistik Kompanie each have two submenu pages, anti-tank and infantry
+weapons, and a finished weapon lies on the ground in front of the building for any squad to pick up.
+See `docs/weapon-production.md`.
 Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
 veterancy squad layer and the squad weapons layer, which every build that writes a squad file
-applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, and the
-mod's `scarutil.scar` imports); SCAR templates that a build fills in are in `scripts/templates/`.
+applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the
+weapon production layer, which every build that writes a shop building or one of its own buttons
+applies, and the mod's `scarutil.scar` imports); SCAR templates that a build fills in are in `scripts/templates/`.
 Campaign, Skirmish, and LAN are intended targets; each needs its own runtime test.
 Gameplay changes are tested in game by an automated harness that opens a skirmish, checks the
 behaviour through SCAR, takes screenshots on request and quits; every gameplay change must pass

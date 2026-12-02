@@ -179,7 +179,13 @@ TZ_Run({
   `Squad_GetSlotItemAt(squad, i)` returns numbers that are not equal to `BP_GetSlotItemBlueprint`
   values, so count a kind with `Squad_GetNumSlotItem(squad, item)`; `Squad_RemoveUpgrade(squad,
   upgrade)` removes a squad upgrade; `SCMD_SlotItemRemove` empties a squad within the
-  `Command_Squad` call. A soldier who dies may drop the item he holds (`drop_rate`), so a case that
+  `Command_Squad` call. Measured on 2026-12-02 (`probe_build_squad_call`, `probe_weapon_production`):
+  no script call makes a building produce a squad (`Command_EntityExt` with `CMD_BuildSquad` is
+  accepted and queues nothing), so a case that needs a produced squad places it with
+  `Util_CreateSquads`; `TZ_FindOwnEntity(position, radius, blueprints)` finds the tester's building or
+  vehicle (the British HQ truck is a vehicle squad's entity, which `World_GetEntitiesNearPoint` does
+  not return); `GE_SquadKilled` is a squad event (`Rule_AddSquadEvent`), not a player event;
+  `Entity_GetHeading(entity)` returns a vector with `x` and `z`; `BP_GetID(blueprint)` returns a number. A soldier who dies may drop the item he holds (`drop_rate`), so a case that
   needs a squad with more weapons than men takes the men first and lets the squad pick the weapons
   up.
 

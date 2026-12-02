@@ -48,6 +48,7 @@ const veterancy = require('./lib/veterancy');
 const squadWeapons = require('./lib/squad-weapons');
 const scarutilLib = require('./lib/scarutil');
 const baseReinforcement = require('./lib/base-reinforcement');
+const weaponProduction = require('./lib/weapon-production');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -523,6 +524,9 @@ const squadFiles = squadList.map(([relative, unlock]) => {
   // These squads carry the squad weapons layer too (scripts/lib/squad-weapons.js;
   // build-squad-weapons.js --check verifies it).
   squadWeapons.apply(relative, squad);
+  // The weapon production layer (scripts/lib/weapon-production.js): no squad written here is a
+  // shop's own button today, so it changes nothing; it stays so a future one is covered.
+  weaponProduction.apply(relative, squad);
   return {relative, unlock, candidate: lib.rebuild(original, squad), added, kitSlot};
 });
 const structurePlan = selectStructures();
@@ -537,6 +541,8 @@ const structureFiles = structurePlan.selected.map(({relative, kind}) => {
   // The HQs offer the Replacement Depot too (scripts/lib/base-reinforcement.js;
   // build-base-reinforcement.js --check verifies it).
   baseReinforcement.applyHq(relative, data);
+  // The weapon production layer: no structure written here is a shop today; it changes nothing.
+  weaponProduction.apply(relative, data);
   return {relative, kind, slot, candidate: lib.rebuild(original, data)};
 });
 // The SCAR rule takes a converted house to own the house toggle: every convertible, garrisonable

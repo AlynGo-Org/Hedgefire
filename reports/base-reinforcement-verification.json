@@ -252,15 +252,15 @@
     },
     {
       "file": "upgrade/allies_cw/hedgefire_replacement_depot.rgd",
-      "sha256": "33765cc0865bceeb4f9dfc13187f18f5ff935a4890abe2a753dc6dd4539cc3c9"
+      "sha256": "a67c366aa640547f51aff1586309cfd2c70e4e6387e42be13ee4ce98da569dee"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
-      "sha256": "c9974e229c6910d01a876ed20d6681dc829108e29766d0b99e6cb0f1f82094e0"
+      "sha256": "f2e59abc4990a39face56c7acfd926304d4afdaeca552abe7229f284430733b2"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd",
-      "sha256": "28aeb21da1891813baeaa1c236571f9abe5d13b44c0815d544cddbe1d48157d7"
+      "sha256": "1842e69d9d06d463786c5c5d9ca5a1c0daa7b7e5a9d55f432b23435bc87c2e42"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/hq_sp_hells_highway.rgd",
@@ -274,7 +274,7 @@
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "a25071efcdda4cdf306741288975fee32747d6d0c3dc68a4a3fb7e4c36b018c5"
+      "sha256": "e8da64ab9c90f98f37e71e255214fc2ad8c963cee5b1f7d83a22e316a7a108d4"
     }
   ],
   "strings": [

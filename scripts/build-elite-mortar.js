@@ -15,6 +15,7 @@ const localization = require('./lib/localization');
 const lib = require('./lib/rgd-edit');
 const veterancy = require('./lib/veterancy');
 const squadWeapons = require('./lib/squad-weapons');
+const weaponProduction = require('./lib/weapon-production');
 const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.TXT')]);
 const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
 const destination = path.join(kit, 'workspace/Hedgefire/DataAttrib/attrib');
@@ -248,6 +249,9 @@ veterancy.apply(files.squad, squad.data, relative => ownData.get(relative) ?? ve
 // The squad weapons layer (scripts/lib/squad-weapons.js): a mortar team holds no items, so it
 // returns null and changes nothing.
 squadWeapons.apply(files.squad, squad.data);
+// The weapon production layer (scripts/lib/weapon-production.js): the section is no shop's own
+// button, so it returns null and changes nothing.
+weaponProduction.apply(files.squad, squad.data);
 const plan = assets.map(asset => ({asset, bytes: asset.encode()}));
 // The UCS file is shared with other features; this build owns only its ID range.
 assert.equal(config.localization_first_id, localization.firstId('elite-mortar'), 'Elite mortar strings must start at its reserved range');
