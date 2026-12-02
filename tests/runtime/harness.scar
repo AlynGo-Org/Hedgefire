@@ -209,4 +209,26 @@ function TZ_FindOwnEntity(position, radius, blueprints)
 	return result
 end
 
+-- The production queue of a building, or of the vehicle squad whose entity is given (the British HQ
+-- truck queues on its squad: Entity_GetProductionQueueSize read 0 while it made weapons, run
+-- 20261202T141008Z), as the queued blueprints in order. The engine's index base is not documented,
+-- so indices 0 to the size are read and the valid ones kept.
+function TZ_ProductionQueue(entity)
+	local size, item
+	local found, squad = pcall(Entity_GetSquad, entity)
+	local queued, has = false, false
+	if found and squad ~= nil then queued, has = pcall(Squad_HasProductionQueue, squad) end
+	if queued and has then
+		size, item = Squad_GetProductionQueueSize(squad), function(i) return Squad_GetProductionQueueItem(squad, i) end
+	else
+		size, item = Entity_GetProductionQueueSize(entity), function(i) return Entity_GetProductionQueueItem(entity, i) end
+	end
+	local list = {}
+	for i = 0, size do
+		local ok, blueprint = pcall(item, i)
+		if ok and blueprint ~= nil then table.insert(list, blueprint) end
+	end
+	return list
+end
+
 TZ_Log("info", "harness loaded")

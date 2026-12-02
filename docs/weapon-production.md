@@ -18,8 +18,8 @@ queued, and a cancelled one is refunded.
 Status: **design approved by the owner on 2026-12-02, built and verified in Skirmish the same day**
 by [`plans/2026-12-02-weapon-production.md`](plans/2026-12-02-weapon-production.md) (results:
 [Verified](#verified-2026-12-02)). Production through a building's buttons (the queue, its time and
-price, cancelling, the rally point) is checked by hand, because no script call makes a building
-produce ([Measured](#measured-2026-12-02)). Not released ([`changes.md`](changes.md)); LAN and the
+price, cancelling, the rally point) is checked with posted clicks in the test game's window, because
+no script call makes a building produce ([Measured](#measured-2026-12-02)). Not released ([`changes.md`](changes.md)); LAN and the
 campaign are checked by hand.
 
 ## Decisions (owner, 2026-12-02)
@@ -37,6 +37,11 @@ campaign are checked by hand.
 - Production: "like making units". The alternative, one of each weapon at a time like research, was
   declined.
 - Prices and times: left to the designer, by each weapon's power (section 2).
+- Page buttons (asked mid-build): entering a page must read as going into a submenu, for example a
+  right arrow, and returning must read as "back". Of three designs shown side by side, the owner
+  chose the stone arrow plaque over the page's weapon, with the stock back button to return.
+- Testing: posted clicks in the test game's window may press the buttons, to check making a weapon
+  through them (`weapon_production_ui`).
 
 ## What exists (stock data and Blitzkrieg, read 2026-12-02)
 
@@ -317,8 +322,10 @@ before the build was relied on; the screenshots were read.
   puts out what it makes is gone at once and its ground version lies by the building; five at once
   lie apart; a line squad picks weapons up to one per man; an enemy squad picks one up.
 - The build asserts each weapon's price and time against the rules and writes them into its
-  stand-in; the queue, the time and price as charged, cancelling and the rally point are checked by
-  hand in the manual scene.
+  stand-in. `weapon_production_ui`, all four armies, at real time with the buttons pressed by posted
+  clicks: each weapon queued takes its price at once, a cancel gives it back, each weapon is made
+  after its time at the head of the queue, and every weapon lies by the building with a rally point
+  set far away.
 - Two AI-against-AI skirmishes of twelve game minutes, US against Wehrmacht and British against
   Panzer Elite, every player with its shop and munitions (`ai_weapon_production`): no AI makes a
   stand-in.
@@ -352,9 +359,19 @@ runs below are of the final build: stand-ins with AI rating 0 and no weapon, the
   their model (section 4), none blank and no "Missing RGM" cube.
 - **AI** (`ai_weapon_production`, twelve game minutes with both sides played by the AI, every player
   with its shop and 1500 munitions, no failure): US against Wehrmacht `20261202T133834Z`, British
-  against Panzer Elite `20261202T134102Z`. No weapon was made; at the shops the AIs bought veterancy
+  against Panzer Elite `20261202T134102Z` (again `20261202T143156Z`, with the British truck's queue
+  read through its squad). No weapon was made; at the shops the AIs bought veterancy
   upgrades (Wehrmacht), armoured cars and upgrades (Panzer Elite). On the first build: 17 weapons
   (`20261202T123916Z`).
+- **Through the buttons** (`weapon_production_ui`, at real time, the buttons pressed by posted clicks
+  in the test game's window, 7 checks each, no failure): US `20261202T140613Z`, British
+  `20261202T142245Z`, Wehrmacht `20261202T142542Z`, Panzer Elite `20261202T142826Z`. In each: the
+  anti-tank page opened; two of its first weapon were queued, each taking its price at once; the
+  second was cancelled in the queue and its price came back; a rally point was set far away on the
+  field; the first weapon was made after exactly its time (bazooka 20 s, Panzerschreck 25 s); back,
+  then the infantry page, whose first weapon (BAR 20 s, MG42 25 s) was made on time too; and both
+  weapons lay by the building. The British truck stays set up when its rally point is set, and the
+  game announces each weapon as it does a unit ("M9 Bazooka Completed").
 - **Regressions** (no failure, the same checks as at real time): `veterancy_five_ranks` Wehrmacht, 65
   (`20261202T133237Z`); `base_reinforcement_hq` British, 27 (`20261202T133425Z`);
   `squad_weapons_capacity` US, 10 (`20261202T133540Z`); `squad_weapons_drop` Wehrmacht, 64
@@ -363,9 +380,7 @@ runs below are of the final build: stand-ins with AI rating 0 and no weapon, the
   (`20261202T134349Z-boots`).
 - **Data**: every build's `--check`, `scripts/verify-toolchain.js`, `scripts/export-weapon-icons.py
   --check` and `manage.py check`: ok.
-- **Not covered by a script**: making a weapon through the buttons (the queue, the time and price as
-  charged, cancelling, the rally point), checked by hand in the manual scene below; LAN and
-  campaign, by hand.
+- **Not covered by a script**: LAN and campaign, by hand.
 
 ## Manual test scene
 
@@ -409,9 +424,9 @@ lie at the building), and pick the weapons up.
 
 Rulings made while building (2026-12-02), each with what it costs if wrong:
 
-9. **The cases place stand-ins; production by the button is checked by hand.** No script call makes
-   a building produce (Measured). If wrong: nothing is lost; a posted click in the test game's
-   window could check the queue automatically, with the owner's permission.
+9. **The cases place stand-ins; production by the button is checked with posted clicks** in the
+   test game's window (`weapon_production_ui`, with the owner's permission of 2026-12-02), because no
+   script call makes a building produce (Measured). If wrong: nothing is lost.
 10. **The ring's centre is pushed out of the building** (radius plus 5 m) instead of being measured
     at the exit, which needs real production. If wrong: weapons lie a few metres further out than the
     exit.

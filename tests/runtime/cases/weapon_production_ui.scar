@@ -1,0 +1,186 @@
+-- Case (interactive): making weapons through the shop's own buttons (docs/weapon-production.md,
+-- "Verification"). No script call makes a building produce (probe_build_squad_call), so the buttons
+-- are pressed by posted clicks in the test game's window (owner's permission, 2026-12-02) or by a
+-- person, while this case watches at real time. Set-up: the army's shop by the start (the British
+-- use their HQ truck), selected, the camera on it, plenty of resources, the map revealed, the
+-- opponent's AI off. Every 0.25 s the case reads the page marks, the shop's queue, the resources,
+-- the rule's count of weapons made and the weapons lying by the building, and logs each change.
+-- Checked from what happened:
+-- - each weapon queued took its price at once (manpower within 6, munitions within 2: income);
+-- - each one that left the queue unmade gave its price back (a cancel);
+-- - each one made was made after its time at the head of the queue (within 1 s);
+-- - every weapon made lies by the building (within 25 m), whatever rally point was set.
+-- The session ends once two weapons were made and one cancelled, no page is open and the queue is
+-- empty, or after SESSION game seconds.
+-- Run: python scripts/run-runtime-test.py weapon_production_ui --race <race> --speed 1 --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+local SESSION = 600
+TZ_WATCHDOG_SECONDS = SESSION + 120
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local data = Hedgefire_WeaponProduction
+local army = nil
+if data ~= nil then army = data.armies[race] end
+local shopGroup = EGroup_Create("tz_wpu_shop")
+local shop = nil
+local REACH = 25
+local MP_TOLERANCE, MU_TOLERANCE = 6, 2
+
+local function weaponOf(blueprint)
+	for i = 1, table.getn(army.weapons) do
+		if army.weapons[i].squad == blueprint then return army.weapons[i] end
+	end
+	return nil
+end
+local function weaponById(id)
+	for i = 1, table.getn(army.weapons) do
+		if army.weapons[i].id == id then return army.weapons[i] end
+	end
+	return nil
+end
+-- The shop's queue as weapon ids in order ("other" for anything else).
+local function queue()
+	local list = {}
+	local items = TZ_ProductionQueue(shop)
+	for i = 1, table.getn(items) do
+		local weapon = weaponOf(items[i])
+		table.insert(list, weapon and weapon.id or "other")
+	end
+	return list
+end
+local function lying()
+	local found = EGroup_CreateIfNotFound("tz_wpu_found")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(me, found, Entity_GetPosition(shop), REACH, OT_Neutral)
+	local n = 0
+	EGroup_ForEach(found, function(gid, idx, entity)
+		for w = 1, table.getn(army.weapons) do
+			if Entity_GetBlueprint(entity) == army.weapons[w].ground then n = n + 1 end
+		end
+	end)
+	return n
+end
+local function marks()
+	local a, i = Entity_HasUpgrade(shop, data.marks.anti_tank), Entity_HasUpgrade(shop, data.marks.infantry)
+	return (a and "anti-tank" or "-") .. "/" .. (i and "infantry" or "-")
+end
+local function resources()
+	return Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition)
+end
+local function near(value, expected, tolerance) return math.abs(value - expected) <= tolerance end
+local function f(value) return string.format("%.1f", value) end
+
+local last = nil
+local lyingAtStart, madeAtStart = 0, 0
+local headSince = nil
+local tally = {queued = 0, priceOk = 0, priceBad = 0, cancelled = 0, refundOk = 0, refundBad = 0, made = 0, timeOk = 0, timeBad = 0}
+local lastEvent = 0
+
+local function observe()
+	local now = World_GetGameTime()
+	local mp, mu = resources()
+	local current = {marks = marks(), queue = queue(), mp = mp, mu = mu, made = data.made, lying = lying()}
+	if last == nil then last = current return end
+	local before, after = last.queue, current.queue
+	local dmp, dmu = last.mp - mp, last.mu - mu
+	if table.getn(after) > table.getn(before) then
+		local mpPrice, muPrice, names = 0, 0, {}
+		for i = table.getn(before) + 1, table.getn(after) do
+			local weapon = weaponById(after[i])
+			if weapon ~= nil then
+				mpPrice, muPrice = mpPrice + (weapon.manpower or 0), muPrice + weapon.munition
+			end
+			table.insert(names, after[i])
+		end
+		tally.queued = tally.queued + table.getn(after) - table.getn(before)
+		local ok = near(dmp, mpPrice, MP_TOLERANCE) and near(dmu, muPrice, MU_TOLERANCE)
+		if ok then tally.priceOk = tally.priceOk + 1 else tally.priceBad = tally.priceBad + 1 end
+		TZ_Log("info", "queued " .. table.concat(names, ",") .. " at " .. f(now) .. ": took " .. f(dmp) .. " MP, " .. f(dmu) .. " MU; price " ..
+			mpPrice .. " MP, " .. muPrice .. " MU" .. (ok and "" or " (WRONG)"))
+		if table.getn(before) == 0 then headSince = now end
+		lastEvent = now
+	elseif table.getn(after) < table.getn(before) then
+		-- Which item left: the first place where the lists differ, else the last one.
+		local gone = table.getn(before)
+		for i = 1, table.getn(after) do
+			if after[i] ~= before[i] then gone = i break end
+		end
+		local weapon = weaponById(before[gone])
+		local muPrice = weapon and weapon.munition or 0
+		if dmu <= -(muPrice - MU_TOLERANCE) and muPrice > 0 then
+			tally.cancelled = tally.cancelled + 1
+			local ok = near(-dmu, muPrice, MU_TOLERANCE) and near(-dmp, weapon.manpower or 0, MP_TOLERANCE)
+			if ok then tally.refundOk = tally.refundOk + 1 else tally.refundBad = tally.refundBad + 1 end
+			TZ_Log("info", "cancelled " .. before[gone] .. " (place " .. gone .. ") at " .. f(now) .. ": gave back " .. f(-dmp) .. " MP, " .. f(-dmu) .. " MU" .. (ok and "" or " (WRONG)"))
+			if gone == 1 then headSince = (table.getn(after) > 0) and now or nil end
+		else
+			local took = headSince and (now - headSince) or -1
+			local ok = weapon ~= nil and gone == 1 and near(took, weapon.seconds, 1)
+			if ok then tally.timeOk = tally.timeOk + 1 else tally.timeBad = tally.timeBad + 1 end
+			TZ_Log("info", "finished " .. before[gone] .. " at " .. f(now) .. " after " .. f(took) .. " s at the head; its time " .. (weapon and weapon.seconds or "?") .. " s" .. (ok and "" or " (WRONG)"))
+			headSince = (table.getn(after) > 0) and now or nil
+		end
+		lastEvent = now
+	end
+	if current.made ~= last.made then
+		tally.made = tally.made + (current.made - last.made)
+		TZ_Log("info", "made " .. (current.made - madeAtStart) .. " in this session at " .. f(now) .. "; lying by the building " .. (current.lying - lyingAtStart))
+		lastEvent = now
+	end
+	if current.marks ~= last.marks then
+		TZ_Log("info", "page " .. current.marks .. " at " .. f(now))
+		lastEvent = now
+	end
+	last = current
+end
+
+local function finished()
+	local now = World_GetGameTime()
+	return tally.made >= 2 and tally.cancelled >= 1 and last.marks == "-/-" and table.getn(last.queue) == 0
+		and last.lying - lyingAtStart >= tally.made and now - lastEvent >= 3
+end
+
+local started = 0
+TZ_Run({
+	{name = "rule loaded", poll = function() return army ~= nil end, timeout = 1, required = true},
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 3000)
+		Player_SetResource(me, RT_Munition, 3000)
+		if race == "allies_commonwealth" then
+			shop = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, army.shops)
+		else
+			Util_CreateEntities(me, shopGroup, army.shops[1], TZ_NearStart(45, 15), 1)
+			shop = EGroup_GetSpawnedEntityAt(shopGroup, 1)
+		end
+		EGroup_Clear(shopGroup)
+		EGroup_Add(shopGroup, shop)
+	end},
+	{name = "select", wait = 2, run = function()
+		Camera_FocusOnPosition(Entity_GetPosition(shop), false)
+		Misc_SelectEntity(shop)
+		lyingAtStart, madeAtStart = lying(), data.made
+		local p = Entity_GetPosition(shop)
+		TZ_Log("info", "ready: shop at " .. f(p.x) .. "," .. f(p.z) .. "; weapons: " .. table.getn(army.weapons) .. "; press the buttons now")
+		started = World_GetGameTime()
+	end},
+	{name = "session", poll = function()
+		observe()
+		return finished() or World_GetGameTime() - started > SESSION
+	end, timeout = SESSION + 30},
+	{name = "end", run = function()
+		TZ_Log("info", "tally: queued " .. tally.queued .. ", cancelled " .. tally.cancelled .. ", made " .. tally.made)
+		TZ_Check("weapons made through the buttons", tally.made >= 2, tally.made .. " made")
+		TZ_Check("each queued weapon took its price", tally.priceOk >= 2 and tally.priceBad == 0, tally.priceOk .. " right, " .. tally.priceBad .. " wrong")
+		TZ_Check("a cancel gave the price back", tally.refundOk >= 1 and tally.refundBad == 0, tally.refundOk .. " right, " .. tally.refundBad .. " wrong")
+		TZ_Check("each weapon took its time", tally.timeOk >= 2 and tally.timeBad == 0, tally.timeOk .. " right, " .. tally.timeBad .. " wrong")
+		TZ_Check("every weapon lies by the building", last.lying - lyingAtStart == tally.made, (last.lying - lyingAtStart) .. " lying, " .. tally.made .. " made")
+	end},
+})

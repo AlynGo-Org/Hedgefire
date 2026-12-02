@@ -32,18 +32,16 @@ local function shopsOf(player, army)
 	end)
 	return list
 end
--- The names of what a shop has queued (the engine's index base is not documented, so 0 to size are read).
+-- The names of what a shop has queued (TZ_ProductionQueue also reads the British HQ truck, which
+-- queues on its squad).
 local function queued(shop)
 	local names = {}
-	local size = Entity_GetProductionQueueSize(shop)
-	for i = 0, size do
-		local ok, item = pcall(Entity_GetProductionQueueItem, shop, i)
-		if ok and item ~= nil then
-			local named, name = pcall(BP_GetName, item)
-			table.insert(names, named and tostring(name) or "?")
-		end
+	local items = TZ_ProductionQueue(shop)
+	for i = 1, table.getn(items) do
+		local named, name = pcall(BP_GetName, items[i])
+		table.insert(names, named and tostring(name) or "?")
 	end
-	return size, table.concat(names, ",")
+	return table.getn(items), table.concat(names, ",")
 end
 -- A point `d` metres from the player's start towards the map centre.
 local function nearStart(player, d)

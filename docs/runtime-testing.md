@@ -185,7 +185,11 @@ TZ_Run({
   `Util_CreateSquads`; `TZ_FindOwnEntity(position, radius, blueprints)` finds the tester's building or
   vehicle (the British HQ truck is a vehicle squad's entity, which `World_GetEntitiesNearPoint` does
   not return); `GE_SquadKilled` is a squad event (`Rule_AddSquadEvent`), not a player event;
-  `Entity_GetHeading(entity)` returns a vector with `x` and `z`; `BP_GetID(blueprint)` returns a number. A soldier who dies may drop the item he holds (`drop_rate`), so a case that
+  `Entity_GetHeading(entity)` returns a vector with `x` and `z`; `BP_GetID(blueprint)` returns a number.
+  The British HQ truck queues what it makes on its squad: `Entity_GetProductionQueueSize` on its
+  entity reads 0 while `Squad_GetProductionQueueSize` reads the queue; `TZ_ProductionQueue(entity)`
+  returns the queued blueprints of a building or of a vehicle squad's entity (`weapon_production_ui`,
+  runs `20261202T141008Z` and `142245Z`). A soldier who dies may drop the item he holds (`drop_rate`), so a case that
   needs a squad with more weapons than men takes the men first and lets the squad pick the weapons
   up.
 
@@ -260,6 +264,25 @@ A case runs faster than real time: `--speed 8` by default. Measured on 2026-12-0
   between the DirectX 10 adapter list and the DirectX 9 device), the front end 1 s, the map and
   mission about 16 s; the case's first line came 43.5 s after the start, and quitting takes under a
   second. These do not depend on the speed.
+
+### Interactive cases: buttons pressed by posted clicks
+
+What only a button can do (making a unit or a weapon: no script call makes a building produce) is
+checked by an interactive case that runs at real time (`TZ_MAX_SPEED = 1`), sets the scene, and
+watches every 0.25 s while the agent presses the buttons with posted clicks in the test game's window
+(the `windows-ui` tools: `capture_window`, then `click_window` with the capture's window coordinates;
+no physical input, no focus taken). The case judges what happened itself and ends when the scenario
+is done (`weapon_production_ui`). Posted clicks need the owner's permission for the feature (given for
+base reinforcement on 2026-11-30 and weapon production on 2026-12-02) and go only to the test game's
+window.
+
+- Command panel cells in window coordinates on this machine (2560 by 1421 client): columns x = 2026,
+  2128, 2230, 2332; rows y = 1197, 1298, 1395 (cells 1 to 12 row by row; 12 is the rally point). The
+  production queue's first place is at (1290, 1385), the next ones from (1392, 1400) every 76 pixels;
+  a click on a queued item cancels it. A right-click on the ground with a building selected sets its
+  rally point.
+- Give the panel a moment after a page or menu button before the next click: a click right after it
+  pressed the button the main mode still showed (run `20261202T142110Z` queued a British squad).
 
 ## Crashes
 
