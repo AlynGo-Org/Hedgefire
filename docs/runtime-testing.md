@@ -272,6 +272,7 @@ A case runs faster than real time: `--speed 8` by default. Measured on 2026-12-0
   does) as a normal game over; each opens the game-over dialog, which waits for a click (runs
   `20261202T143617Z`, `144047Z`, `144416Z`). Going on would need the runner to press that dialog
   with posted input, and whether `SCRIPT_After` returning true then starts another game is unknown.
+  The owner chose to stop there and keep one case per game at speed 8 (2026-12-02).
 
 ### Interactive cases: buttons pressed by posted clicks
 
