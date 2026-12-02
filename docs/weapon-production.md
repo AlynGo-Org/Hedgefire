@@ -37,16 +37,17 @@ Status: **design approved by the owner on 2026-12-02.** Nothing is built yet.
 
 **The buildings' command cards.** Twelve cells, numbered by row (1 to 4, 5 to 8, 9 to 12). A building
 that makes units shows its rally point at 12, which no attribute file names
-([measured](blitzkrieg-architecture.md#measured-in-game)). Upgrades and abilities ask for a cell
-(`ui_group_position`); squads carry no cell and take the free ones in their list's order (stock
-`game/taskbar.lua`, `production_repeat` with a `context_list` binder).
+([measured](blitzkrieg-architecture.md#measured-in-game)). Every squad, upgrade and ability it offers
+asks for a cell (`ui_group_position`; for a squad, in `squad_ui_ext`). Two buttons that ask for one
+cell take turns only when requirements show one at a time: the British truck's squads share 1 and
+2, and Blitzkrieg's Krieg Barracks gives its submenu's squads the cells of the squads they replace.
 
 | Building | Blueprint | Its own buttons today |
 | --- | --- | --- |
 | Supply Yard | `ebps/races/allies/buildings/quarter_master` | two resource upgrades at 1 and 2; makes no units, but has a `spawner_ext` |
 | Kampfkraft Centre | `ebps/races/axis/buildings/quarter_master` (Hedgefire's, from `build-veterancy.js`) | the next level of each of four veterancy groups at 1 to 4 (twenty upgrades, four shown); makes no units, but has a `spawner_ext` |
-| Logistik Kompanie | `ebps/races/axis_panzer_elite/buildings/logistik_kompanie` | three vehicles, an off-map bombardment at 6, upgrades at 9 and 10 |
-| Headquarters Command Truck | `ebps/races/allies_commonwealth/vehicles/hq` and `hq_reinforcement` (Hedgefire's, from the HQ layer) | seven squads, Replacement Depot at 4, the set-up and mobility controls at 9; economy and speed upgrades in the unit upgrade panel |
+| Logistik Kompanie | `ebps/races/axis_panzer_elite/buildings/logistik_kompanie` | three vehicles at 1 to 3, an off-map bombardment at 6, upgrades at 9 and 10 |
+| Headquarters Command Truck | `ebps/races/allies_commonwealth/vehicles/hq` and `hq_reinforcement` (Hedgefire's, from the HQ layer) | seven squads at 1, 2, 3 and 6, Replacement Depot at 4, the set-up and mobility controls at 9; economy and speed upgrades in the unit upgrade panel |
 
 **Weapons.** The hand-held infantry weapons of each side. A ground version is the entity a squad
 picks up (a slot item's `drop_item_entity`).
@@ -110,8 +111,9 @@ buys or picks up.
   building (`upgrade/hedgefire_weapons_page_<page>`, a copy of the stock marker
   `upgrade/ability_lock_out`: no action, no requirement, no button). Switched off, it removes the mark.
 - **Main mode** (no mark): the building's own buttons and the two page buttons.
-- **A page** (its mark): its weapons in the order of section 2, from cell 1; and its own button, lit,
-  which returns to the main mode. The other page's button and every button of the building's own are
+- **A page** (its mark): its weapons in the order of section 2, in cells 1, 2, 3 and so on (each
+  stand-in asks for its cell in `squad_ui_ext.ui_group_position`); and its own button, lit, which
+  returns to the main mode. The other page's button and every button of the building's own are
   hidden. Each carries `required_entity_upgrade` with `is_present` false on both marks and reason
   `display`, as Blitzkrieg gates its own squads. Rally point stays.
 - **Cells.** The page buttons take 10 and 11 where those are free (the Supply Yard, the Kampfkraft
@@ -127,8 +129,9 @@ buys or picks up.
 
   The trucks' economy and speed upgrades sit in the unit upgrade panel and stay, unless the probe
   finds them in the command cells.
-- **The British trucks** can make units only while set up. Their page buttons and weapons follow the
-  same rule as their own squads.
+- **The British trucks** can make units only while set up. Their weapons carry the same requirement as
+  their own squads (`commonwealth_building_enable_spawning`). The page buttons always show, so a page
+  that is open when the truck packs up can still be closed.
 
 The US Supply Yard, as a sketch:
 
@@ -234,13 +237,20 @@ the shops sell takes one item slot (the squad weapons rule); the build asserts i
 ## 5. Buttons and strings
 
 - **Weapon buttons** use the weapon's stock package icon (for example `upgrades/package_panzerschrek`).
-  Name: the weapon. Help: "Makes one <weapon>. It is placed on the ground in front of the building,
-  where any infantry squad with room can pick it up."
-- **Page buttons** use stock textures, one pair per side. As every toggle must
-  ([rules](blitzkrieg-architecture.md#rules-for-future-features)), `icon_name` is a lit `_hover`
-  texture, shown while the page is open, and `ui_alternate_icon` is the plain one; the build checks
-  that both exist. Names: "Anti-tank Weapons" and "Infantry Weapons". Help: "Shows the anti-tank
-  (infantry) weapons this building makes. Press again to return."
+  Four weapons have no fitting one: the M1919, .50 cal and MG42 HMG packages name textures the
+  game lacks, and the Boys rifle's package shows the recon icon. Their buttons use the Drop icon
+  masters of [`squad-weapons.md`](squad-weapons.md#4-icons-and-strings) without the badge. Name: the
+  weapon. Help: "Makes one <weapon>. It is placed on the ground in front of the building, where any
+  infantry squad with room can pick it up."
+- **Page buttons.** While a page is closed, its button shows the side's stock package icon:
+  `icon_package_anti_tank` and `icon_package_anti_infantry` for the Allies, `package_panzerschrek`
+  and `package_mp44_smg` for the Axis. The stock game has lit (`_hover`) versions of only 29
+  textures, all commands and none of a weapon. So the open page's button shows a lit copy made by
+  `scripts/export-weapon-icons.py`, with the gain measured between the stock build-menu buttons and
+  their lit versions (red and green x1.2, blue x1.08). As every toggle must
+  ([rules](blitzkrieg-architecture.md#rules-for-future-features)), `icon_name` is the lit one and
+  `ui_alternate_icon` the plain one. Names: "Anti-tank Weapons" and "Infantry Weapons". Help: "Shows
+  the anti-tank (infantry) weapons this building makes. Press again to return."
 - Strings go in a new Hedgefire range in `scripts/lib/localization.js`.
 
 ## 6. Files
@@ -258,23 +268,26 @@ the shops sell takes one item slot (the squad weapons rule); the build asserts i
 - `scripts/build-weapon-production.js`: the stand-ins, the new ground versions, the toggles and marks,
   the Supply Yard and the Logistik Kompanie, the strings and the SCAR module (template
   `scripts/templates/weapon-production.scar`).
-- The stand-ins must not match the veterancy or squad weapons layers: they have no soldiers and no
-  item slots.
+- `scripts/export-weapon-icons.py`: the four lit page buttons and the four weapon icons from the
+  Drop masters.
+- The stand-ins stay out of the other squad layers. The veterancy scope leaves out their
+  `hedgefire_weapons` folder, and they pick nothing up, so the squad weapons layer skips them.
 
 ## Measured before the build relies on it
 
 The feature's first cases of the [runtime harness](runtime-testing.md) measure these:
 
-1. **Layout.** For each shop building: the free cells of its main mode; that display-gated squads take
-   no cell; that the weapons fill a page in list order.
+1. **Layout.** For each shop building: the free cells of its main mode; that a hidden button leaves
+   its cell to a weapon that asks for it; that every weapon shows in its own cell.
 2. **Making.** For each shop building, including the two that have never made units: that it makes a
    stand-in; where the stand-in appears; that it is unseen and silent and costs no population; that a
    queue of five works.
 3. **The rule.** Which SCAR call removes a squad without a death; that a queue of five puts five
    separate weapons on the ground.
-4. **New ground versions.** How each lies on the ground (screenshot), and that a squad picks it up and
-   fires it.
-5. **British trucks.** That pages and weapons are available only while the truck is set up.
+4. **New ground versions.** How each lies on the ground (screenshot), and that a squad that picks it
+   up holds the weapon's slot item (the slot items are stock and unchanged).
+5. **British trucks.** That weapons can be made only while the truck is set up, and that a page can be
+   closed while it is packed.
 
 ## Verification
 
