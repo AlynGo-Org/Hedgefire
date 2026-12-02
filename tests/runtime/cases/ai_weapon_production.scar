@@ -1,0 +1,44 @@
+-- Case: the skirmish AI and the weapon shops (docs/weapon-production.md, "Verification": no AI makes a
+-- stand-in). The tester's side is handed to the AI and both AIs play for twelve game minutes; every
+-- minute each player's shop buildings and queued items, and the rule's count of weapons made, are
+-- logged. Checked at the end: no weapon was made.
+-- Run: python scripts/run-runtime-test.py ai_weapon_production --timeout 1200
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local data = Hedgefire_WeaponProduction
+local steps = {
+	{name = "rule loaded", poll = function() return data ~= nil end, timeout = 1, required = true},
+	{name = "setup", run = function()
+		local ok, problem = pcall(AI_Enable, me, true)
+		TZ_Log("info", "AI_Enable(tester) " .. (ok and "called" or ("raised " .. tostring(problem))))
+	end},
+}
+local function record(minute)
+	for p = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(p)
+		local army = data.armies[Player_GetRaceName(player)]
+		local shops, queued = 0, 0
+		if army ~= nil then
+			local found = EGroup_CreateIfNotFound("tz_awp_found")
+			EGroup_Clear(found)
+			World_GetEntitiesNearPoint(player, found, Player_GetStartingPosition(player), 200, OT_Player)
+			EGroup_ForEach(found, function(gid, idx, entity)
+				for s = 1, table.getn(army.shops) do
+					if Entity_GetBlueprint(entity) == army.shops[s] then
+						shops = shops + 1
+						queued = queued + Entity_GetProductionQueueSize(entity)
+					end
+				end
+			end)
+		end
+		TZ_Log("info", "minute " .. minute .. ", player " .. p .. " (" .. Player_GetRaceName(player) .. "): shops " .. shops .. ", queued " .. queued .. ", made so far " .. data.made)
+	end
+end
+for minute = 1, 12 do
+	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function() record(minute) end})
+end
+TZ_Append(steps, {{name = "end", wait = 1, run = function() TZ_Check("no AI made a weapon", data.made == 0, data.made .. " made") end}})
+TZ_Run(steps)

@@ -483,8 +483,7 @@ local function closest(list)
 	end
 	return best or 0
 end
--- The newest weapon of `blueprint` near the shop: the one farthest along the ring is not knowable, so
--- the case counts them instead.
+-- How many weapons of `blueprint` lie within 25 m of the shop.
 local function lying(blueprint) return table.getn(grounds(Entity_GetPosition(shop), 25, blueprint)) end
 
 local steps = {

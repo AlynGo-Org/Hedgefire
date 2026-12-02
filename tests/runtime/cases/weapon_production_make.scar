@@ -1,0 +1,169 @@
+-- Weapon production: making (docs/weapon-production.md, "Verification"), for the army of the run
+-- (--race). For every weapon of the army: its price is taken when it is ordered, and its ground
+-- version lies near the building within its time plus three seconds. Then: five of one weapon from
+-- one queue lie apart; a cancelled weapon is refunded and never made; with the rally point set far
+-- away the weapon still lies at the building; a line squad picks weapons up to one per man; an enemy
+-- squad picks one up. Resources keep coming in while the case runs, so a charge is the drop over
+-- one second within ten of the price, and a refund the rise over two seconds of at least the price.
+-- Run: python scripts/run-runtime-test.py weapon_production_make --race <race> --timeout 1500
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1200
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local data = Hedgefire_WeaponProduction
+local army = nil
+if data ~= nil then army = data.armies[race] end
+-- Read when the steps are built, before "rule loaded" can stop a case without the rule.
+local firstSeconds = 30
+if army ~= nil then firstSeconds = army.weapons[1].seconds end
+local line = nil
+local enemyLine = nil
+local mid = nil
+local LINE = {allies = "sbps/races/allies/soldiers/rifleman_squad.lua", axis = "sbps/races/axis/soldiers/grenadier_squad.lua",
+	axis_panzer_elite = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
+	allies_commonwealth = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua"}
+local shopGroup = EGroup_Create("tz_wpm_shop")
+local shop = nil
+local enemy = nil
+local spot = nil
+local before = {}
+local started = 0
+local made = 0
+local function f(value) return string.format("%.1f", value) end
+local function resources() return {manpower = Player_GetResource(me, RT_Manpower), munition = Player_GetResource(me, RT_Munition)} end
+local function grounds(position, radius, blueprint)
+	local found = EGroup_CreateIfNotFound("tz_wpm_found")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(me, found, position, radius, OT_Neutral)
+	local list = {}
+	EGroup_ForEach(found, function(gid, idx, entity)
+		if blueprint == nil or Entity_GetBlueprint(entity) == blueprint then table.insert(list, entity) end
+	end)
+	return list
+end
+local function closest(list)
+	local best = nil
+	for i = 1, table.getn(list) do
+		for j = i + 1, table.getn(list) do
+			local d = World_DistancePointToPoint(Entity_GetPosition(list[i]), Entity_GetPosition(list[j]))
+			if best == nil or d < best then best = d end
+		end
+	end
+	return best or 0
+end
+-- How many weapons of `blueprint` lie within 25 m of the shop.
+local function lying(blueprint) return table.getn(grounds(Entity_GetPosition(shop), 25, blueprint)) end
+
+local steps = {
+	{name = "rule loaded", poll = function() return army ~= nil end, timeout = 1, required = true},
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) enemy = player end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 5000)
+		Player_SetResource(me, RT_Munition, 9000)
+		if race == "allies_commonwealth" then
+			shop = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, army.shops)
+		else
+			Util_CreateEntities(me, shopGroup, army.shops[1], TZ_NearStart(45, 15), 1)
+			shop = EGroup_GetSpawnedEntityAt(shopGroup, 1)
+		end
+		EGroup_Clear(shopGroup)
+		EGroup_Add(shopGroup, shop)
+	end},
+}
+for i = 1, table.getn(army and army.weapons or {}) do
+	local weapon = army.weapons[i]
+	local count = 0
+	TZ_Append(steps, {
+		{name = "order " .. weapon.id, wait = 1, run = function()
+			before = resources()
+			count = lying(weapon.ground)
+			made = data.made
+			started = World_GetGameTime()
+			TZ_BuildSquad(shopGroup, weapon.squad)
+		end},
+		{name = "charged " .. weapon.id, wait = 1, run = function()
+			local now = resources()
+			local munition, manpower = before.munition - now.munition, before.manpower - now.manpower
+			local charged = munition >= weapon.munition - 10 and munition <= weapon.munition + 0.5
+			if weapon.manpower > 0 then charged = charged and manpower >= weapon.manpower - 10 and manpower <= weapon.manpower + 0.5 end
+			TZ_Check("price of " .. weapon.id, charged, "munitions " .. f(munition) .. " of " .. weapon.munition .. ", manpower " .. f(manpower) .. " of " .. weapon.manpower)
+		end},
+		{name = "made " .. weapon.id, poll = function() return data.made > made end, timeout = weapon.seconds + 20},
+		{name = "lying " .. weapon.id, wait = 1, run = function()
+			local took = World_GetGameTime() - 1 - started
+			TZ_Check("time of " .. weapon.id, took >= weapon.seconds - 1 and took <= weapon.seconds + 3, f(took) .. " s of " .. weapon.seconds)
+			TZ_Check("ground " .. weapon.id, lying(weapon.ground) == count + 1, count .. " -> " .. lying(weapon.ground))
+			if spot == nil then spot = Entity_GetPosition(grounds(Entity_GetPosition(shop), 25, weapon.ground)[1]) end
+		end},
+	})
+end
+TZ_Append(steps, {
+	{name = "five ordered", wait = 1, run = function()
+		made = data.made
+		for n = 1, 5 do TZ_BuildSquad(shopGroup, army.weapons[1].squad) end
+	end},
+	{name = "five made", poll = function() return data.made >= made + 5 end, timeout = 5 * firstSeconds + 30},
+	{name = "five apart", wait = 2, run = function()
+		-- One of the first weapon was made in the loop above, so six lie by the building.
+		local list = grounds(Entity_GetPosition(shop), 25, army.weapons[1].ground)
+		TZ_Check("five apart", table.getn(list) >= 6 and closest(list) > 1, table.getn(list) .. " lying, closest pair " .. f(closest(list)) .. " m")
+	end},
+	{name = "cancel ordered", wait = 1, run = function()
+		made = data.made
+		TZ_BuildSquad(shopGroup, army.weapons[1].squad)
+	end},
+	{name = "cancel", wait = 2, run = function()
+		mid = resources()
+		Command_Entity(me, shopGroup, CMD_CancelProduction)
+	end},
+	{name = "refunded", wait = 2, run = function()
+		local now = resources()
+		TZ_Check("cancel refunds", now.munition - mid.munition >= army.weapons[1].munition - 0.5, f(mid.munition) .. " -> " .. f(now.munition))
+	end},
+	{name = "never made", wait = firstSeconds + 5, run = function()
+		TZ_Check("cancel makes nothing", data.made == made and Entity_GetProductionQueueSize(shop) == 0, "made " .. data.made - made)
+	end},
+	{name = "rally point far away", run = function()
+		Command_EntityPos(me, shopGroup, CMD_RallyPoint, TZ_NearStart(90, 70))
+		made = data.made
+		TZ_BuildSquad(shopGroup, army.weapons[1].squad)
+	end},
+	{name = "made with a rally point", poll = function() return data.made > made end, timeout = firstSeconds + 20},
+	{name = "at the building, not at the rally point", wait = 1, run = function()
+		local far = grounds(TZ_NearStart(90, 70), 10, nil)
+		TZ_Check("rally point: weapon at the building", table.getn(far) == 0, table.getn(far) .. " weapons at the rally point")
+	end},
+	{name = "line squad picks up", run = function()
+		line = SGroup_Create("tz_wpm_line")
+		Util_CreateSquads(me, line, BP_GetSquadBlueprint(LINE[race]), spot)
+		local list = grounds(Entity_GetPosition(shop), 25, nil)
+		for i = 1, table.getn(list) do
+			local single = EGroup_Create("tz_wpm_single_" .. i)
+			EGroup_Add(single, list[i])
+			Command_SquadEntity(me, line, SCMD_PickUpSlotItem, single, true)
+		end
+	end},
+	{name = "line squad holds one per man", wait = 45, run = function()
+		local squad = SGroup_GetSpawnedSquadAt(line, 1)
+		TZ_Check("one per man", Squad_GetSlotItemCount(squad) == Squad_Count(squad), Squad_GetSlotItemCount(squad) .. " items, " .. Squad_Count(squad) .. " men")
+	end},
+	{name = "enemy picks up", run = function()
+		local list = grounds(Entity_GetPosition(shop), 25, nil)
+		enemyLine = SGroup_Create("tz_wpm_enemy")
+		Util_CreateSquads(enemy, enemyLine, BP_GetSquadBlueprint(LINE[Player_GetRaceName(enemy)]), Entity_GetPosition(list[1]))
+		local single = EGroup_Create("tz_wpm_enemy_single")
+		EGroup_Add(single, list[1])
+		Command_SquadEntity(enemy, enemyLine, SCMD_PickUpSlotItem, single, true)
+	end},
+	{name = "enemy holds it", wait = 15, run = function()
+		local held = Squad_GetSlotItemCount(SGroup_GetSpawnedSquadAt(enemyLine, 1))
+		TZ_Check("enemy picks up", held >= 1, held .. " items")
+	end},
+})
+TZ_Run(steps)
