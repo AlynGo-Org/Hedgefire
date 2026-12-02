@@ -367,6 +367,10 @@ if (write && !failures.length) {
       written_here: shop.buildings.filter(b => shopFiles.some(file => file.relative === b))})),
     weapons: config.weapons.map(w => ({id: w.id, manpower: w.manpower ?? 0, munition: w.munition, seconds: w.seconds,
       ground: layer.groundRelative(w), gives: pickupRelative(w), icon: iconOf(w)})),
+    // The squad-panel icon of every item a sold weapon gives; scripts/export-weapon-icons.py checks
+    // that each exists in what the game mounts for skirmish (config mounted_archives) or in the mod.
+    item_icons: [...new Set(config.weapons.flatMap(w => w.items))].map(item => ({item,
+      icon: get(get(lib.field(sourceOrVanilla(item), 'slot_item_bag').value, 'ui_info'), 'icon_name')})),
     own_buttons: layerFiles.filter(relative => layer.ownerOf(relative)).map(relative => ({file: relative,
       written_by: shopFiles.some(file => file.relative === relative) ? 'build-weapon-production.js' : 'another build (it applies scripts/lib/weapon-production.js)'})),
     scar: {module: config.scar.module, import: importLine, interval: config.scar.interval, front_margin: config.scar.front_margin},
@@ -374,7 +378,10 @@ if (write && !failures.length) {
     data_files: dataFiles.map(({relative, text}) => ({file: relative, sha256: lib.sha(Buffer.from(text, 'latin1'))})),
     strings: localization.featureEntries('weapon-production'),
     runtime_tests: ['python scripts/run-runtime-test.py weapon_production_pages --race <race>',
-      'python scripts/run-runtime-test.py weapon_production_make --race <race> --timeout 1500'],
+      'python scripts/run-runtime-test.py weapon_production_delivery --race <race>',
+      'python scripts/run-runtime-test.py weapon_production_ui --race <race> --speed 1 --timeout 900 (buttons pressed by posted clicks)',
+      'python scripts/run-runtime-test.py ai_weapon_production --race <race> --enemy-race <race> --timeout 900',
+      'python scripts/run-runtime-test.py probe_held_weapons --race <race> --timeout 600 (captures read by eye)'],
   };
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');
 }

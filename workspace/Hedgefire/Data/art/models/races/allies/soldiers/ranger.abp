@@ -1,0 +1,18 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+	"CommonItems.abp",
+
+	"Weapons\\Mk2 Pineapple Grenade",
+
+	"Ranger\\Ranger",
+	-- Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)
+	"..\\..\\PanzerElite\\Soldiers\\Weapons\\FG42",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Flamethrower",
+	"..\\..\\Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+}

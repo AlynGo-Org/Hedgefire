@@ -41,6 +41,12 @@
     {"ground": "ebps/gameplay/props/allied_boys_at_rifle_item.rgd", "animator": "Gameplay\\Props\\Allied_BAR",
      "note": "The stock ground version names Gameplay\\Props\\Boys_AT_Rifle, which no archive holds, so it showed a 'Missing RGM' cube (probe run 20261202T110024Z). The soldier's own Boys model does not show on the ground either (run 20261202T111413Z), so the BAR prop, a rifle, replaces it for every user of the ground version: a dead soldier's drop, the Drop button and the shops."}
   ],
+  "dlc_textures": [
+    {"icon": "weapons\\weapon_boysAT", "archive": "DLC1/Archives/DLC1Data.sga",
+     "note": "The Boys rifle's item (commonwealth_boys_at_rifle) names this squad-panel icon, which only the Tales of Valor campaign archive holds. The Hedgefire module that skirmish uses does not mount it, so a squad holding a bought Boys rifle showed the engine's BAD UI texture (art/ui/missingui in Engine.sga; owner's report, 2026-12-02). The export copies it into the mod as it is."}
+  ],
+  "mounted_archives": ["WW2/Archives/WW2Data.sga", "WW2/Archives/WW2Art.sga", "WW2/Archives/WW2ArtHigh.sga", "WW2/Archives/WW2ArtLow.sga", "WW2/Archives/WW2ArtAmbient.sga", "WW2/Archives/OFSPData.sga", "Engine/Archives/Engine.sga"],
+  "mounted_note": "The archives the Hedgefire module mounts for data and art (Hedgefire.module, [data:*] without maps, sound and locale); with the mod's Data folder, what the game can show in skirmish. The export checks every sold item's squad-panel icon against them.",
   "shops": [
     {"army": "allies", "list": "allied", "buildings": ["ebps/races/allies/buildings/quarter_master.rgd"],
      "cells": {"anti_tank": 10, "infantry": 11},

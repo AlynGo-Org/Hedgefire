@@ -47,7 +47,8 @@ weapons on the ground for any squad to pick up. See `docs/squad-weapons.md`.
 Four buildings make infantry weapons like units: the US Supply Yard, the British HQ truck, the
 Kampfkraft Centre and the Logistik Kompanie each have two submenu pages, anti-tank and infantry
 weapons, and a finished weapon lies on the ground in front of the building for any squad to pick up.
-See `docs/weapon-production.md`.
+See `docs/weapon-production.md`. Every weapon they sell shows in the hands of every soldier who holds
+it, the heavy machine guns carried, set up and firing: `docs/held-weapon-models.md`.
 Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
 veterancy squad layer and the squad weapons layer, which every build that writes a squad file
 applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the

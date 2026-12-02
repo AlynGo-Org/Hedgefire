@@ -1,7 +1,7 @@
 {
  "ok": true,
  "design": "docs/weapon-production.md",
- "settings": "config/weapon-production.json (page_icons, icons, weapons[].master)",
+ "settings": "config/weapon-production.json (page_icons, icons, weapons[].master, dlc_textures, mounted_archives)",
  "icons": [
   {
    "name": "page allied anti_tank",
@@ -58,6 +58,27 @@
    "source_sha256": "1ddb26412c5ac5999db34ebbfc90496419dc0cb26bacb1372df094f5b3328684",
    "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_mg42_hmg.rgt",
    "texture_sha256": "7f552da5ac9681111696fe6e6c75c16d96d1ad2696dcee9b52f6faa0b351eb13"
+  },
+  {
+   "name": "held m1919",
+   "source": "Blitzkrieg/Archives/BKArt.sga",
+   "source_sha256": "e7d599d219a717215a2b6cfdddbefc97656788e5d8542f923b13aba1be2f364a",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/weapons/hedgefire_weapon_m1919.rgt",
+   "texture_sha256": "e7d599d219a717215a2b6cfdddbefc97656788e5d8542f923b13aba1be2f364a"
+  },
+  {
+   "name": "held cal50",
+   "source": "Blitzkrieg/Archives/BKArt.sga",
+   "source_sha256": "8f2db3203e8d40f58433936a2be150529d3d4acadd76c8a69a704419e5178ab9",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/weapons/hedgefire_weapon_50cal.rgt",
+   "texture_sha256": "8f2db3203e8d40f58433936a2be150529d3d4acadd76c8a69a704419e5178ab9"
+  },
+  {
+   "name": "dlc weapons\\weapon_boysAT",
+   "source": "DLC1/Archives/DLC1Data.sga",
+   "source_sha256": "0cdfdaff6cb4a952ae552f83f3b5185426fec030b86571e806da846f3a1f9a9c",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/weapons/weapon_boysAT.rgt",
+   "texture_sha256": "0cdfdaff6cb4a952ae552f83f3b5185426fec030b86571e806da846f3a1f9a9c"
   }
  ],
  "failures": []

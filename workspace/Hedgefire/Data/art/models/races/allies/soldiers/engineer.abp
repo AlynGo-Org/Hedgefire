@@ -1,0 +1,23 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	"Weapons\\M3_GreaseGun",
+
+	"Engineer\\Engineer",
+	"Weapons\\Flamethrower",
+	-- Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)
+	"..\\..\\PanzerElite\\Soldiers\\Weapons\\FG42",
+	"..\\..\\Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+}
+
+simvis_attributes =
+{
+	model_scale = 1.0,
+	SingleBoneSkinningDistance = 0, -- engineer's backpack stretches in single bone mode
+}

@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261202T131654297049Z",
+  "deployed_at_utc": "20261202T184154806909Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -438,8 +438,16 @@
       "sha256": "95184cc1922aa901b7b66ea9d9918b79684a004d24dd5789c21bc1e7c0e4fd87"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/allies_50cal_hmg_squad_item.rgd",
+      "sha256": "0fe71e153a0700c537e1266902366d281bfd736e170e86cd9244f6ce423c6c8b"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/slot_item/allies_m18_recoilless_rifle.rgd",
       "sha256": "a7280cd85c192ac5cca9e80ac0a0adc36fb596a20c3ff741d00ca6a6ff7f48a1"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/allies_m1919_lmg_item.rgd",
+      "sha256": "de26f15f7781fa477e27c04ed4eb6a6f3faee5dd1cc6e45df9db9d021e2dce9e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/slot_item/allies_m2_flamethrower_item.rgd",
@@ -452,6 +460,10 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/slot_item/axis_mg42.rgd",
       "sha256": "bebbc3a32af9ced446346bcc661a6107674ea9d8e0cfaa61bee4c074be91a7f2"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/slot_item/axis_mg42_hmg_item.rgd",
+      "sha256": "0e4f3bf749f8d535dfbc8f5ed06e46934f49aa45ee1064b9e438f58571432ef8"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/slot_item/axis_panzerschreck.rgd",
@@ -572,6 +584,18 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/hedgefire_weapons_page_infantry.rgd",
       "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/hedgefire_held_mg42_hmg.rgd",
+      "sha256": "b5c9ea87ed8f30cd15a9845b798a063aebf2957797350a51f24824f2be453a2f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/hedgefire_held_m2hb_hmg.rgd",
+      "sha256": "4215708b05482ecd89ed41d04019932bcea3f8ee5a2103bd95cef2a3b97e9d3d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/light_machine_gun/hedgefire_held_m1919a4_lmg.rgd",
+      "sha256": "996dbd4625bd24c4c6fb5a9983ec05708bfcd1cefe2fa1991d091de399d6469f"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar.rgd",
@@ -3740,13 +3764,128 @@
     {
       "path": "Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_pnze_replacement_depot.rgt",
       "sha256": "6f3ef37c8b2b77457bddc94baf5dd3573380c0ac2849319a17c2c82a0e2089c2"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/weapons/hedgefire_weapon_50cal.rgt",
+      "sha256": "8f2db3203e8d40f58433936a2be150529d3d4acadd76c8a69a704419e5178ab9"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/weapons/hedgefire_weapon_m1919.rgt",
+      "sha256": "e7d599d219a717215a2b6cfdddbefc97656788e5d8542f923b13aba1be2f364a"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/weapons/weapon_boysAT.rgt",
+      "sha256": "0cdfdaff6cb4a952ae552f83f3b5185426fec030b86571e806da846f3a1f9a9c"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/panzerelite/soldiers/fallshirmjager.abp",
+      "sha256": "634fc08ccc09b281aaecd52daf2e82cd23432ecd2222850aa6e150a4938cca62"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/panzerelite/soldiers/luftwaffe.abp",
+      "sha256": "f8d55a1f1851785e3d867bc8ebbdf25c89d1def47a7130eb724b6d0def1d2893"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/panzerelite/soldiers/pgrenadier.abp",
+      "sha256": "5ca5ece2b4e510d1c281d5255c94589631568f0798cd3e7427dd623637529319"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/panzerelite/soldiers/tankbuster.abp",
+      "sha256": "35a9d71233e1562c826656ee1fce9c6b150e6c2f245e66c2a151a5e45c9802c6"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/commonwealth/soldiers/captain.abp",
+      "sha256": "bb0dc385161d8539627b62fc1ef1c86a76530b2bc94f351f2879882ff6114e41"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/commonwealth/soldiers/commando.abp",
+      "sha256": "5e454bb9581a530710ee66db50fd37e8d468ae2795245fe9b2d466846f16abd9"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/commonwealth/soldiers/lieutenant.abp",
+      "sha256": "ebef383ec95517d8fce02c1c468a3f841e8ce86fba47d0fb9bb84cca80124ed4"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/commonwealth/soldiers/piper.abp",
+      "sha256": "fe77fd80ff15fc9386a6bc69685d04f074fb2f8d783e764e7eb3df3a8e260476"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/commonwealth/soldiers/sapper.abp",
+      "sha256": "73985bbb6d41f0af42965ff66dfb4e2ce7a0324cbd78dbc4083621eb30aaa400"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/commonwealth/soldiers/tommy.abp",
+      "sha256": "8d9226c7a0610c5f75ff60e0e2d3efdfe855863640abd4dbf758e0544f0e2df4"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/soldiers/engineer.abp",
+      "sha256": "53ec294ad87b1c25a8b7db11c88c3529ffb00d4cf6b12629adfc52fa289d0639"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/soldiers/knight.abp",
+      "sha256": "5e452a7b955327cdff45e41dbf3d35a976aaa0098f29b350c59bd6bf2d630045"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/soldiers/panzergrenadier.abp",
+      "sha256": "fd23575fa58ca5366e5f8820636fa757dee2e2d88c78b9592e37957c18a414ca"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/soldiers/tiger_crew.abp",
+      "sha256": "fec4e7ea690169bdb7e7ec4f133e2ccbf7704d705ee854b7b4bc1b2132955be8"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/soldiers/volksgrenadier.abp",
+      "sha256": "87765097d10c59549634764f3342578bd6523bcfff589a3833a6c58508b00436"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/soldiers/wehrmacht.abp",
+      "sha256": "e2fabf85db6269189108b5b70bb98aeb8202874eb89531f1c3df9c1a0a19c2dc"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/soldiers/weapons/hedgefire_mg42_hmg_held.rgm",
+      "sha256": "72a7c8f302f3d268920234d3a8ef1c9c9eed0ec6aaf0f27cf1901a8f77cd4a99"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/soldiers/weapons/hedgefire_mg42_hmg_held.rgo",
+      "sha256": "1a7277c790bb6485273f564cee5f8aa34726275cb221184fd81bd30cb91e0a10"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/engineer.abp",
+      "sha256": "5ef62f797cf2cafe361931428252ae39f99f0bca39cd46c467548098ce7ddda4"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/medic.abp",
+      "sha256": "d318ae1765ec18d48812ab34521d95235587d6782c6d1b97d4640d2c1625758a"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/paratrooper.abp",
+      "sha256": "e05ba463e83df1d8117d306b01fdbc0aa4b5e38ee3ced8f4ac6d99b724d192c5"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/ranger.abp",
+      "sha256": "537f5ce481e9608cab86212945ac7240d3227c61a3f4ac7ad523c873fac403c7"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/rifleman.abp",
+      "sha256": "356c6ddae272f987c6b0a6d7699b93c16420af10e8fe4895596023dab014a7b0"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/hedgefire_cal50_held.rgm",
+      "sha256": "1ca0a09a14639d3e416a0de0e01e3d143ad868d635fbdd69bc7510380a678fe6"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/hedgefire_cal50_held.rgo",
+      "sha256": "1e73a0feea53a25c9176af90196591caf1a69651e6c0fecaa48979bb220d73d5"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/hedgefire_m1919_held.rgm",
+      "sha256": "07f2874776ee5fae06e775593957691ccfa37a1403ec54cf0cf36c1ef189faa9"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/hedgefire_m1919_held.rgo",
+      "sha256": "8f93f4a40a1053a5b1a8fea4c9ea870546034a9d6d7d64841ec34e0f89ceb20f"
     }
   ],
-  "retired": [
-    "Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_anti_tank_on.rgt",
-    "Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_infantry_on.rgt",
-    "Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_anti_tank_on.rgt",
-    "Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_infantry_on.rgt"
-  ],
+  "retired": [],
   "note": "A file deployed earlier and removed from source is moved to the backup on the next deployment."
 }

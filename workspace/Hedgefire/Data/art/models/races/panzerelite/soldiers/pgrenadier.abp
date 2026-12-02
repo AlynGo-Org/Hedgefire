@@ -1,0 +1,19 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	"..\\..\\Axis\\Soldiers\\Weapons\\Stielgranate",
+
+	"..\\..\\PanzerElite\\Soldiers\\PGrenadier\\PGrenadier",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Kar98",
+	"..\\..\\Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+	-- Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)
+	"..\\..\\PanzerElite\\Soldiers\\Weapons\\FG42",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Flamethrower",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+}
+

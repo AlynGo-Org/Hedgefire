@@ -1,0 +1,146 @@
+-- Probe: does every soldier show every weapon the shops sell in his hands (owner's report,
+-- 2026-12-02: an Engineer holding a bought weapon took the holding pose and showed no weapon). A held
+-- weapon is a model the soldier's animator blueprint lists, shown on the weapon's anim_table
+-- visibility variable (docs/held-weapon-models.md); the build checks the lists, this case looks.
+-- For the army of the run (--race), one soldier of each soldier animator of its squads that can pick
+-- items up stands in a row; for every weapon the shops sell (both lists, 21), each soldier is given
+-- the weapon's slot item, the row is captured, then each soldier close up, turned to face the camera's
+-- right first (an idle soldier turns, and one facing away hid his weapon: runs 20261202T160400Z and
+-- 20261202T180342Z, which turned to +x and showed some backs), and the items are taken back. An
+-- info line per weapon says which soldiers hold it, so an empty hand in a capture can be told from a
+-- weapon that was not given. The captures are read by eye.
+-- Run: python scripts/run-runtime-test.py probe_held_weapons --race <race> --timeout 1200
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1200
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local data = Hedgefire_WeaponProduction
+-- One squad per soldier animator of the army's squads that can pick items up
+-- (reports/held-weapon-models.json, soldiers), the campaign's medic and Tiger crew included.
+local MODELS = {
+	allies = {"airborne_infantry", "engineer_infantry", "ranger_team", "rifleman_squad", "rifleman_squad_sp_medic"},
+	allies_commonwealth = {"captain", "commando_squad", "lieutenant", "infantry_piper_squad", "sapper_squad", "tommy_squad"},
+	axis = {"pioneer_squad", "knights_cross_holder", "stormtrooper_squad", "volksgrenadier_squad", "grenadier_squad", "villers_bocage_crew_squad"},
+	axis_panzer_elite = {"panzer_falschirmjager", "luftwaffe_squad", "panzer_grenadier_squad", "tankbuster_anti_tank_squad"},
+}
+-- Close and low enough to judge small arms (run 20261202T153950Z, zoom 14 from almost straight above:
+-- tubes and machine guns clear, sub-machine guns and rifles not). The declination is in radians (30
+-- read back as 1.396, its upper limit). The soldiers stand along x and face +x, so a camera looking
+-- along z sees each from the side.
+local SPACING = 4
+local ZOOM, DECLINATION, ORBIT = 9, 0.75, 0
+local soldiers = {}
+local weapons = {}
+local function center() return TZ_NearStart(40, 25) end
+local function each(fn)
+	for i = 1, table.getn(soldiers) do
+		local squad = SGroup_GetSpawnedSquadAt(soldiers[i].group, 1)
+		if squad ~= nil then fn(soldiers[i], squad) end
+	end
+end
+local function frame()
+	Camera_FocusOnPosition(center(), false)
+	pcall(Camera_SetOrbit, ORBIT)
+	pcall(Camera_SetZoomDist, ZOOM)
+	pcall(Camera_SetDeclination, DECLINATION)
+end
+
+local steps = {
+	{name = "rule loaded", poll = function() return data ~= nil end, timeout = 1, required = true},
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		-- Every weapon the shops sell, once (both lists and the Panzer Elite's own Panzerschreck).
+		local seen = {}
+		local lists = {"allies", "axis", "axis_panzer_elite"}
+		for a = 1, table.getn(lists) do
+			local army = data.armies[lists[a]]
+			for w = 1, table.getn(army.weapons) do
+				local weapon = army.weapons[w]
+				if not seen[weapon.id] then seen[weapon.id] = true table.insert(weapons, weapon) end
+			end
+		end
+		local list = MODELS[race]
+		local c = center()
+		for i = 1, table.getn(list) do
+			local offset = (i - (table.getn(list) + 1) / 2) * SPACING
+			local pos = World_Pos(c.x + offset, c.y, c.z)
+			local group = SGroup_Create("tz_phw_" .. i)
+			Util_CreateSquads(me, group, BP_GetSquadBlueprint("sbps/races/" .. race .. "/soldiers/" .. list[i] .. ".lua"), pos,
+				nil, 1, nil, nil, nil, nil, World_Pos(pos.x + 10, pos.y, pos.z))
+			table.insert(soldiers, {name = list[i], group = group})
+		end
+		TZ_Log("info", "weapons " .. table.getn(weapons) .. ", soldiers " .. table.getn(soldiers))
+	end},
+	{name = "one soldier each", wait = 1, run = function()
+		each(function(soldier, squad)
+			for e = Squad_Count(squad) - 1, 1, -1 do Entity_Destroy(Squad_EntityAt(squad, e)) end
+		end)
+		frame()
+		local ok, zoom = pcall(Camera_GetZoomDist)
+		local ok2, declination = pcall(Camera_GetDeclination)
+		local ok3, orbit = pcall(Camera_GetOrbit)
+		TZ_Log("info", "camera zoom " .. tostring(zoom) .. ", declination " .. tostring(declination) .. ", orbit " .. tostring(orbit))
+	end},
+	{name = "baseline", wait = 2, run = function()
+		local names = {}
+		each(function(soldier, squad) table.insert(names, soldier.name .. " (" .. Squad_Count(squad) .. ")") end)
+		TZ_Log("info", "row, left to right: " .. table.concat(names, ", "))
+		TZ_Capture(race .. "-00-none")
+	end},
+}
+-- One capture per soldier per weapon, the camera on that soldier (run 20261202T154436Z: one capture of
+-- the whole row left rifles and sub-machine guns of the lower soldiers in doubt).
+local function closeUp(i)
+	local squad = SGroup_GetSpawnedSquadAt(soldiers[i].group, 1)
+	if squad == nil then return end
+	local p = Squad_GetPosition(squad)
+	pcall(SGroup_SnapFacePosition, soldiers[i].group, World_Pos(p.x + 10, p.y, p.z - 10))
+	Camera_FocusOnPosition(p, false)
+	pcall(Camera_SetOrbit, ORBIT)
+	pcall(Camera_SetZoomDist, 6)
+	pcall(Camera_SetDeclination, 0.6)
+end
+for w = 1, 21 do
+	TZ_Append(steps, {
+		{name = "give " .. w, wait = 1, run = function()
+			local weapon = weapons[w]
+			if weapon == nil then return end
+			each(function(soldier, squad)
+				local ok, problem = pcall(Squad_GiveSlotItem, squad, weapon.item)
+				if not ok then TZ_Log("info", weapon.id .. ": " .. soldier.name .. " refused: " .. tostring(problem)) end
+			end)
+		end},
+		{name = "row " .. w, wait = 2, run = function()
+			local weapon = weapons[w]
+			if weapon == nil then return end
+			local held = {}
+			each(function(soldier, squad) table.insert(held, soldier.name .. " " .. Squad_GetSlotItemCount(squad)) end)
+			TZ_Log("info", "weapon " .. string.format("%02d", w) .. " " .. weapon.id .. ": held " .. table.concat(held, ", "))
+			-- The first soldier is selected, so the row capture also shows the item icon over each squad and
+			-- the squad panel (a missing texture shows as BAD UI there).
+			local first = SGroup_GetSpawnedSquadAt(soldiers[1].group, 1)
+			if first ~= nil then pcall(Misc_SelectSquad, first, true) end
+			frame()
+			TZ_Capture(race .. "-" .. string.format("%02d", w) .. "-" .. weapon.id .. "-row")
+		end},
+	})
+	for i = 1, table.getn(MODELS[race] or {}) do
+		table.insert(steps, {name = "close " .. w .. "." .. i, run = function()
+			local weapon = weapons[w]
+			if weapon == nil then return end
+			closeUp(i)
+			TZ_Capture(race .. "-" .. string.format("%02d", w) .. "-" .. weapon.id .. "-" .. i .. "-" .. soldiers[i].name)
+		end})
+	end
+	table.insert(steps, {name = "take back " .. w, run = function()
+		each(function(soldier, squad) Command_Squad(me, soldier.group, SCMD_SlotItemRemove, false) end)
+	end})
+end
+TZ_Append(steps, {{name = "end", wait = 1, run = function() TZ_Check("probe ran", true, table.getn(weapons) .. " weapons") end}})
+TZ_Run(steps)

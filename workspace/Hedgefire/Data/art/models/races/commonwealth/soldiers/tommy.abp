@@ -1,0 +1,23 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	-- Main Mesh
+	"..\\..\\Commonwealth\\Soldiers\\Tommy",
+
+	-- Allied Weapons
+	"..\\..\\Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+	"..\\..\\Allies\\Soldiers\\Weapons\\m1903 springfield",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Flamethrower",
+
+	-- Commonwealth weapons
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\light_mg",
+	-- Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)
+	"..\\..\\PanzerElite\\Soldiers\\Weapons\\FG42",
+	"..\\..\\Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+}

@@ -1,0 +1,96 @@
+{
+  "design": "docs/held-weapon-models.md",
+  "archives": {
+    "blueprints": "WW2/Archives/WW2Art.sga",
+    "models": "WW2/Archives/WW2ArtHigh.sga",
+    "note": "The animator blueprints (.abp) are in WW2Art.sga, the objects (.rgo) in WW2ArtHigh.sga (WW2ArtLow.sga holds the same paths at low detail)."
+  },
+  "mounted": ["WW2/Archives/WW2Data.sga", "WW2/Archives/WW2Art.sga", "WW2/Archives/WW2Sound.sga", "WW2/Archives/WW2ArtHigh.sga", "WW2/Archives/OFSPData.sga", "Engine/Archives/Engine.sga"],
+  "mounted_note": "Archives the Hedgefire module mounts that hold models, textures, effects and sounds; with the mod's Data folder, what a held model may name (the build checks every texture, effect and sound).",
+  "models": {
+    "note": "The model added for each visibility variable where a soldier has none, as a path under art/models/races without extension, as the stock blueprints spell it. By side where the armies' models differ: the side is the race folder of the soldier's blueprint. Each is the model the stock slot-weapon list (Common/CommonMeshes.abp) or the stock soldiers use for that variable; the build checks that the model shows meshes on it.",
+    "bar_visible": "Allies\\Soldiers\\Weapons\\BAR",
+    "m9_bazooka_visible": "Allies\\Soldiers\\Weapons\\M9_Bazooka",
+    "recoilless_visible": "Allies\\Soldiers\\Weapons\\M18_57mm_Recoiless_Rifle",
+    "m1a1_thompson_visible": "Allies\\Soldiers\\Weapons\\M1A1_Thompson",
+    "mp40_visible": "Axis\\Soldiers\\Weapons\\MP40",
+    "mp44_visible": "Axis\\Soldiers\\Weapons\\MP44",
+    "panzerschreck_visible": "Axis\\Soldiers\\Weapons\\Panzerschreck",
+    "lightmg42_visible": "Axis\\Soldiers\\Weapons\\MG42_light",
+    "g43_visible": "Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+    "fg42_visible": "PanzerElite\\Soldiers\\Weapons\\FG42",
+    "piat_at_launcher_visible": "Commonwealth\\Soldiers\\Weapons\\Piat_AT_Launcher",
+    "bren_visible": "Commonwealth\\Soldiers\\Weapons\\light_MG",
+    "boys_at_rifle_visible": "Commonwealth\\Soldiers\\Weapons\\Boys_AT_Rifle",
+    "leeenfield_visible": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+    "flamethrower_visible": {
+      "allies": "Allies\\Soldiers\\Weapons\\Flamethrower",
+      "commonwealth": "Allies\\Soldiers\\Weapons\\Flamethrower",
+      "axis": "Axis\\Soldiers\\Weapons\\Flamethrower",
+      "panzerelite": "Axis\\Soldiers\\Weapons\\Flamethrower"
+    }
+  },
+  "flamethrower_note": "Both flamethrowers show on flamethrower_visible, so a soldier carries one of them: the Allied model for US and British soldiers (as the stock British blueprints do), the Axis one for Wehrmacht and Panzer Elite soldiers. A soldier showing a picked-up enemy flamethrower shows his own side's model.",
+  "heavy_machine_guns": {
+    "note": "A soldier holding a heavy machine gun carries it and sets it up like a team weapon's gunner. The stock models on its variable are a team weapon's carried meshes (sync models): they hide once he has set it up, carry no muzzle flash, tracer or sound, and the M1919's weapon named the MG42's variable while the .50 cal's named none. Each gun gets a held model, built by scripts/build-held-weapon-models.py from a sync model (its meshes follow the gunner's carried_hmg bones: carrying and set up) with the firing behaviours, actions and markers of the gun's team-weapon model moved onto its gun bone, shown on a variable of its own; a Hedgefire copy of the weapon (scripts/build-held-weapons.js) names that variable and the held model's tracer, and the gun's items give it. Names the held model adds start with hf_<id>_ so no other model of a soldier shares them.",
+    "guns": [
+      {
+        "id": "mg42_hmg",
+        "items": ["slot_item/axis_mg42_hmg_item.rgd"],
+        "icon": "weapons\\weapon_mg42",
+        "stock_weapon": "weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg.rgd",
+        "weapon": "weapon/axis/small_arms/machine_gun/heavy_machine_gun/hedgefire_held_mg42_hmg.rgd",
+        "anim_table": {},
+        "variable": "hf_mg42_hmg_visible",
+        "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+        "carried": {"archive": "WW2/Archives/WW2ArtHigh.sga", "model": "art/models/races/axis/soldiers/weapons/mg42_heavy_tripod_sync", "visibility": "mg42_tripod_visible"},
+        "firing": {"archive": "WW2/Archives/WW2ArtHigh.sga", "model": "art/models/races/axis/soldiers/weapons/mg42_heavy_tripod", "visibility": "mg42_tripod_visible"},
+        "tracer": "mg42_tracer",
+        "sounds": {}
+      },
+      {
+        "id": "m1919",
+        "items": ["slot_item/allies_m1919_lmg_item.rgd"],
+        "icon": "weapons\\hedgefire_weapon_m1919",
+        "icon_render": {"archive": "Blitzkrieg/Archives/BKArt.sga", "model": "art/models/weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg.rgm", "meshes": ["AL_30cal_gun", "AL_30cal_gun_goblins"]},
+        "stock_weapon": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_lmg.rgd",
+        "weapon": "weapon/allies/small_arms/machine_gun/light_machine_gun/hedgefire_held_m1919a4_lmg.rgd",
+        "anim_table": {},
+        "variable": "hf_m1919_visible",
+        "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+        "carried": {"archive": "Blitzkrieg/Archives/BKArt.sga", "model": "art/models/weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg_sync", "visibility": "m1919a4_hmg_visible"},
+        "firing": {"archive": "Blitzkrieg/Archives/BKArt.sga", "model": "art/models/weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg", "visibility": "m1919a4_hmg_visible"},
+        "tracer": "30cal_tracer",
+        "sounds": {"weapons\\m1919a4\\m1919a4_fire": "weapons\\m1917\\m1917_01"}
+      },
+      {
+        "id": "cal50",
+        "items": ["slot_item/allies_50cal_hmg_squad_item.rgd"],
+        "icon": "weapons\\hedgefire_weapon_50cal",
+        "icon_render": {"archive": "Blitzkrieg/Archives/BKArt.sga", "model": "art/models/weapons/american/small_arms/m2hb_hmg/m2hb_hmg.rgm", "meshes": ["AL_50cal_gun", "AL_50cal_gun_goblins"]},
+        "stock_weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_hmg.rgd",
+        "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/hedgefire_held_m2hb_hmg.rgd",
+        "anim_table": {"state_name": "HeavyMachineGun_State", "track_horizontal": "HeavyMachineGun_Angle", "track_vertical": "HeavyMachineGun_Tilt", "cooldown_time_name": "HeavyMachineGun_CoolDownTime"},
+        "variable": "hf_cal50_visible",
+        "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+        "carried": {"archive": "Blitzkrieg/Archives/BKArt.sga", "model": "art/models/weapons/american/small_arms/m2hb_hmg/m2hb_hmg_sync", "visibility": "m2hb_hmg_visible"},
+        "firing": {"archive": "Blitzkrieg/Archives/BKArt.sga", "model": "art/models/weapons/american/small_arms/m2hb_hmg/m2hb_hmg", "visibility": "m2hb_hmg_visible"},
+        "tracer": "50cal_tracer",
+        "sounds": {"weapons\\50cal\\50calfir2": "weapons\\greyhound\\greyhound_50cal"}
+      }
+    ],
+    "declarations": {"archive": "WW2/Archives/WW2ArtHigh.sga", "model": "art/models/races/common/weapons/heavy_machine_guns",
+      "note": "The team weapon's own motion tree, which declares variables a team-weapon model's behaviours name but no model on a soldier declares (piercing_state: off, unless armour-piercing rounds are fired); a held model declares each it needs as this file does."},
+    "icon_note": "The squad panel shows an item's icon_name: a light silhouette with a soft dark edge in the bottom band of a 60 x 60 texture (the stock weapon_*.rgt). The three stock items named none. The MG42 shows the stock MG42 silhouette (weapon_mg42); the M1919 and the .50 cal get one drawn by scripts/export-weapon-icons.py from the side of the gun meshes of the team-weapon models their held models come from (icon_render), in the stock silhouette's colours and place (icon_style).",
+    "icon_style": {"template": "weapons\\weapon_mg42", "box": [10, 47, 53, 59], "fill": [231, 231, 231], "edge": 1},
+    "sounds_note": "Two of Blitzkrieg's firing sounds (50calfir2, m1919a4_fire) play Blitzkrieg's own samples, which also replace stock Flakvierling samples of the same path, so the held models play the stock sound of the same gun instead: the vehicle .50 cal's and the US .30 cal team weapon's.",
+    "anim_note": "The .50 cal's stock weapon follows cal30_tripod_State and names no visibility variable: no soldier's motion tree answers that state (in WW2ArtHigh.sga only a 2005 prototype tripod object and three structures name it). Its copy follows HeavyMachineGun_State like the other two, so the gunner carries and sets it up."
+  },
+  "not_soldiers": {
+    "races\\allies\\vehicles\\m1_57mm_antitank_gun\\m1_57mm_antitank_gun": "a team weapon in the loadout of a campaign commando squad (commando_squad_57mm_sp)",
+    "races\\axis\\soldiers\\weapons\\mg42_heavy_tripod": "a team weapon in the loadout of a campaign commando squad (commando_squad_mg42_sp)"
+  },
+  "not_mounted": {
+    "races\\panzerelite\\soldiers\\maximillian_voss_tank": "only in DLC1Data.sga (Tiger Ace), which Hedgefire's skirmish, multiplayer and campaign modules do not mount"
+  }
+}

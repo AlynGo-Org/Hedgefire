@@ -274,6 +274,16 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
   buttons around it show which page is open. Names: "Anti-tank Weapons" and "Infantry Weapons".
   Help: "Shows the anti-tank (infantry) weapons this building makes. Press again to return."
 - Strings go in a new Hedgefire range in `scripts/lib/localization.js`.
+- **Squad-panel icons.** A squad holding an item shows the item's `ui_info.icon_name` above its
+  decorator and in its panel; a texture the game cannot find shows the engine's BAD UI square
+  (`art/ui/missingui` in `Engine.sga`). The Boys rifle's item names `weapons/weapon_boysAT`, which only
+  the Tales of Valor campaign archive (`DLC1Data.sga`) holds and the skirmish module does not mount
+  (owner's report, 2026-12-02): `scripts/export-weapon-icons.py` copies it into the mod as it is
+  (`config dlc_textures`). It also checks every sold item's icon against what the module mounts
+  (`config mounted_archives`) and the mod. The heavy machine guns' icons:
+  [held-weapon-models.md](held-weapon-models.md#design).
+- **Held weapons.** Every sold weapon shows in the hands of every soldier who holds it:
+  [held-weapon-models.md](held-weapon-models.md).
 
 ## 6. Files
 
@@ -290,8 +300,9 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 - `scripts/build-weapon-production.js`: the stand-ins, the new ground versions, the toggles and marks,
   the Supply Yard and the Logistik Kompanie, the strings and the SCAR module (template
   `scripts/templates/weapon-production.scar`).
-- `scripts/export-weapon-icons.py`: the four lit page buttons and the four weapon icons from the
-  Drop masters.
+- `scripts/export-weapon-icons.py`: the page buttons, the four weapon icons from the Drop masters,
+  the Boys rifle's squad-panel icon copied from the campaign archive, the heavy machine guns' drawn
+  squad-panel icons, and the check that every sold item's icon can be shown.
 - The stand-ins stay out of the other squad layers. The veterancy scope leaves out their
   `hedgefire_weapons` folder, and they pick nothing up, so the squad weapons layer skips them.
 

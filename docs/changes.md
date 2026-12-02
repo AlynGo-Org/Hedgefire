@@ -26,6 +26,8 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Since | Release | Details |
 | --- | --- | --- | --- |
+| Every weapon the shops sell shows in the hands of every soldier who holds it: the Lee-Enfield sniper rifle and rifle grenade, the G43, the FG42 and the flamethrowers on every infantry soldier, campaign ones included, and the M1919, .50 cal and MG42 heavy machine guns carried and set up on their tripods, firing with muzzle flash, tracers and sound (stock: these showed only on a few soldiers, and the heavy machine guns vanished once set up and fired unseen) | 2026-12-02 | next | [held-weapon-models.md](held-weapon-models.md) |
+| A squad holding a Boys anti-tank rifle, an M1919, a .50 cal or an MG42 heavy machine gun shows the weapon's icon in its panel (stock: the Boys rifle showed the BAD UI square in skirmish, the three machine guns none) | 2026-12-02 | next | [weapon-production.md](weapon-production.md#5-buttons-and-strings) |
 | A 15-second cinematic start-up intro of the hedgerow fighting: the AlynGame mark in embers, P-47s over the bocage, a squad under machine-gun fire, a Sherman breaking through a hedgerow, a Panzer IV firing, and the title over the advancing squad, with an orchestral score (it replaces the unreleased map-to-field intro of 2026-11-22) | 2026-11-27 | next | [intro.md](intro.md) |
 | A redesigned Hedgefire title and AlynGame identity, the full Company of Heroes title and a new game icon | 2026-11-22 | next | [branding-runtime-fix.md](branding-runtime-fix.md) |
 | The campaign-map artwork is back in the front end | 2026-11-21 | next | [branding-runtime-fix.md](branding-runtime-fix.md) |

@@ -217,6 +217,8 @@ measured from 2026-11-09 to 2026-12-02, with US units unless a row names another
 | The skirmish AI buys a squad only when its demand is above 0: the squad's `squad_ai_ext.class_rating` times the AI's demand for its class, plus anti-class ratings the engine derives from the squad's weapons (`ai/strategy_unit_purchase.ai` and `ai/util/demand.ai` in `WW2Data.sga`; the per-army offsets name stock blueprints only). Squads copied from a sniper, an officer or Panzer Grenadiers with their rating and weapon were bought by both AIs: 17 in twelve game minutes | `ai_weapon_production` (run `20261202T123916Z`) |
 | A squad made through a building's button takes its price when it is queued, gives it back when it is cancelled in the queue, and is made after its `cost_ext.time_cost.time_seconds` at the head of the queue; the game announces it as a unit ("M9 Bazooka Completed"). A vehicle squad that makes squads (the British HQ truck) keeps the queue on the squad: `Entity_GetProductionQueueSize` on its entity reads 0 | `weapon_production_ui` (runs `20261202T140613Z` to `142826Z`, and `141008Z`) |
 | Game time runs faster through the console: `Scar_DebugConsoleExecute("setsimrate(n)")` gives n / 8 game seconds per real second (16, 32, 64: 2, 4 and 7.8 in an idle scene; `getsimrate` reads 8 by default), while `Scar_SetSimRate` is accepted and changes nothing | `probe_sim_rate` (runs `20261202T125942Z`, `20261202T130726Z`) |
+| A soldier shows a held weapon only if its animator blueprint (`art/models/<animator>.abp`, `WW2Art.sga`) lists a model that shows meshes on the weapon's `visibility_name`. Models added to a soldier's blueprint by a mod's loose copy of it show in game (Blitzkrieg extends `commonmeshes.abp` and its soldiers' blueprints the same way); the mesh names of all models of one soldier share one namespace, so a copied model needs names of its own | `probe_held_weapons`, run `20261202T174753Z` ([held-weapon-models.md](held-weapon-models.md#how-a-soldier-shows-a-weapon-measured)) |
+| A heavy machine gun held by one soldier follows the team weapon gunner's animations, which move the soldier's `carried_hmg_*` bones to the gun's place, carried and set up; a team weapon's firing effects are actions of its own model on its gun bone's markers, and the carried model's gun bone has the same frame. A behaviour's condition on a variable no model of the soldier declares never holds | `held_heavy_machine_guns` (runs `20261202T182955Z` to `20261202T184203Z`) |
 
 ## This project against these patterns (audit, 2026-11-07)
 
@@ -313,3 +315,10 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
    never show.
 6. Verify headlessly that no reference in the mod resolves only to Blitzkrieg data
    before deploying, then test in game.
+
+Models: Blitzkrieg's M1919A4 and M2HB heavy machine guns are Relic meshes that their archive
+holds; Hedgefire derives its held models from them at build time
+([held-weapon-models.md](held-weapon-models.md)), with its own mesh, marker and action names, and
+checks every texture, effect and sound they name against the stock archives. Two of their firing
+sounds play Blitzkrieg-only samples (stored under stock Flakvierling paths, which they would also
+replace), so the stock sound of the same gun takes their place.

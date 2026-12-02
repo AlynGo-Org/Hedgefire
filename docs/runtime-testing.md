@@ -219,6 +219,13 @@ Crop and enlarge the area that matters before judging small details (the art env
 mean colour of the button's centre with that of each texture rather than judging by eye
 (`probe_toggle_icon`).
 
+A soldier's weapon is in front of him, and an idle soldier turns: a close-up of one facing away
+showed no weapon although he held one (`probe_held_weapons`, runs `20261202T160400Z`,
+`20261202T180342Z`). Turn him first: `SGroup_SnapFacePosition(group, position)` turns a squad at
+once, and a point 10 m along +x and 10 m along -z of him (`Camera_SetOrbit(0)`) shows his front and
+right side. A muzzle flash lasts a fraction of a second: capture a burst of a few frames a few tenths
+of a game second apart (`held_heavy_machine_guns`).
+
 A capture takes about 0.6 s, and the runner takes them one after another, so requests that come
 faster queue up: a frame can show the scene a second or two after its request. In
 `probe_toggle_icon`, the last two of 16 captures requested half a second apart were taken after

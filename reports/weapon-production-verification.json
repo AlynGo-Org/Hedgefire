@@ -292,6 +292,100 @@
       "icon": "upgrades\\package_axis_flamethrower"
     }
   ],
+  "item_icons": [
+    {
+      "item": "slot_item/allies_m9bazooka.rgd",
+      "icon": "weapons\\weapon_bazooka"
+    },
+    {
+      "item": "slot_item/allies_m18_recoilless_rifle.rgd",
+      "icon": "weapons\\weapon_recoilless"
+    },
+    {
+      "item": "slot_item/commonwealth_piat.rgd",
+      "icon": "weapons\\weapon_piat"
+    },
+    {
+      "item": "slot_item/commonwealth_boys_at_rifle.rgd",
+      "icon": "weapons\\weapon_boysAT"
+    },
+    {
+      "item": "slot_item/allies_m1918_bar.rgd",
+      "icon": "weapons\\weapon_bar"
+    },
+    {
+      "item": "slot_item/allies_m1919_lmg_item.rgd",
+      "icon": "weapons\\hedgefire_weapon_m1919"
+    },
+    {
+      "item": "slot_item/allies_50cal_hmg_squad_item.rgd",
+      "icon": "weapons\\hedgefire_weapon_50cal"
+    },
+    {
+      "item": "slot_item/commonwealth_bren_mark_2.rgd",
+      "icon": "weapons\\weapon_bren"
+    },
+    {
+      "item": "slot_item/allies_thompson_smg.rgd",
+      "icon": "weapons\\weapon_thompson"
+    },
+    {
+      "item": "slot_item/allies_m2_flamethrower_item.rgd",
+      "icon": "weapons\\weapon_flamethrower"
+    },
+    {
+      "item": "slot_item/commonwealth_sharpshooter_rifle.rgd",
+      "icon": "weapons\\weapon_sharpshooter"
+    },
+    {
+      "item": "slot_item/commonwealth_rifle_grenade.rgd",
+      "icon": "weapons\\weapon_rifle_grenadier"
+    },
+    {
+      "item": "slot_item/axis_panzerschreck.rgd",
+      "icon": "weapons\\weapon_panzerschreck"
+    },
+    {
+      "item": "slot_item/panzer_elite_panzerschreck.rgd",
+      "icon": "weapons\\weapon_panzerschreck"
+    },
+    {
+      "item": "slot_item/panzer_elite_panzerschreck_dropped.rgd",
+      "icon": "weapons\\weapon_panzerschreck"
+    },
+    {
+      "item": "slot_item/axis_mg42.rgd",
+      "icon": "weapons\\weapon_mg42"
+    },
+    {
+      "item": "slot_item/axis_mg42_hmg_item.rgd",
+      "icon": "weapons\\weapon_mg42"
+    },
+    {
+      "item": "slot_item/axis_mp40_smg.rgd",
+      "icon": "weapons\\weapon_mp40"
+    },
+    {
+      "item": "slot_item/axis_mp44.rgd",
+      "icon": "weapons\\weapon_mp44"
+    },
+    {
+      "item": "slot_item/panzer_elite_mp44.rgd",
+      "icon": "weapons/weapon_mp44"
+    },
+    {
+      "item": "slot_item/panzer_elite_g43.rgd",
+      "icon": "weapons/weapon_gewehr43"
+    },
+    {
+      "item": "slot_item/panzer_elite_falschirmjager_fg42.rgd",
+      "icon": "weapons/weapon_fg42"
+    },
+    {
+      "item": "slot_item/axis_flammenwerfer_42_item.rgd",
+      "icon": "weapons\\weapon_flamethrower"
+    }
+  ],
   "own_buttons": [
     {
       "file": "abilities/axis_off_map_defensive_bombardment.rgd",
@@ -1144,6 +1238,9 @@
   ],
   "runtime_tests": [
     "python scripts/run-runtime-test.py weapon_production_pages --race <race>",
-    "python scripts/run-runtime-test.py weapon_production_make --race <race> --timeout 1500"
+    "python scripts/run-runtime-test.py weapon_production_delivery --race <race>",
+    "python scripts/run-runtime-test.py weapon_production_ui --race <race> --speed 1 --timeout 900 (buttons pressed by posted clicks)",
+    "python scripts/run-runtime-test.py ai_weapon_production --race <race> --enemy-race <race> --timeout 900",
+    "python scripts/run-runtime-test.py probe_held_weapons --race <race> --timeout 600 (captures read by eye)"
   ]
 }
