@@ -167,5 +167,18 @@
     "front_margin": 5,
     "front_margin_note": "The ring's centre is the stand-in's spot, pushed out to the building's radius plus this margin when it lies closer; the margin exceeds the widest ring (4 m) by 1 m, so no slot lies inside the building. A case cannot make a building produce (probe_build_squad_call), so where the engine puts a produced stand-in is not measured; the push-out keeps the weapons reachable either way.",
     "rings": [{"radius": 2, "slots": 8}, {"radius": 4, "slots": 12}]
+  },
+  "ai": {
+    "note": "The skirmish AI and the shops (docs/weapon-production.md, section 8). receivers: the squads a weapon made for an AI player is handed to by the SCAR rule, first choice before second, the nearest to the shop first; the AI module asks for a weapon only while one of them has a soldier without an item.",
+    "receivers": {
+      "allies": {"first": ["sbps/races/allies/soldiers/rifleman_squad.rgd", "sbps/races/allies/soldiers/airborne_infantry.rgd", "sbps/races/allies/soldiers/ranger_team.rgd"],
+                 "second": ["sbps/races/allies/soldiers/engineer_infantry.rgd"]},
+      "allies_commonwealth": {"first": ["sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd", "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd", "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd", "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd"],
+                              "second": ["sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd"]},
+      "axis": {"first": ["sbps/races/axis/soldiers/volksgrenadier_squad.rgd", "sbps/races/axis/soldiers/grenadier_squad.rgd", "sbps/races/axis/soldiers/stormtrooper_squad.rgd", "sbps/races/axis/soldiers/knights_cross_holder.rgd"],
+               "second": ["sbps/races/axis/soldiers/pioneer_squad.rgd"]},
+      "axis_panzer_elite": {"first": ["sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd", "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd", "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd", "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd", "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd", "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd"],
+                            "second": []}
+    }
   }
 }

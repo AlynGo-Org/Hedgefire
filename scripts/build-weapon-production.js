@@ -289,8 +289,14 @@ const shopFiles = layerFiles.filter(writtenHere).map(relative => {
   return {relative, candidate: lib.rebuild(original, data)};
 });
 
+// --- Receivers (section 8): the squads a weapon made for an AI player is handed to ------------------
+for (const shop of config.shops) for (const tier of ['first', 'second']) {
+  for (const squad of config.ai.receivers[shop.army][tier]) assert(fs.existsSync(path.join(lib.vanilla, squad)), `${squad}: no such squad`);
+}
+const receiverTiers = shop => ['first', 'second'].map(tier => `{${config.ai.receivers[shop.army][tier].map(squad => `BP_GetSquadBlueprint("${luaPath(squad)}")`).join(', ')}}`).join(', ');
+
 // --- SCAR ------------------------------------------------------------------------------------------
-const offsets = config.scar.rings.flatMap(({radius, slots}) => Array.from({length: slots}, (_, step) =>
+const offsets =config.scar.rings.flatMap(({radius, slots}) => Array.from({length: slots}, (_, step) =>
   [Math.cos(2 * Math.PI * step / slots), Math.sin(2 * Math.PI * step / slots)].map(value => Number((value * radius).toFixed(4)))));
 // No slot of the ring may lie inside the building: the push-out margin exceeds the widest ring.
 assert(config.scar.front_margin > Math.max(...config.scar.rings.map(ring => ring.radius)), 'front_margin must exceed the widest ring');
@@ -308,6 +314,7 @@ const scarData = [
     `\t\t${shop.army} = {`,
     `\t\t\tshops = {${shop.buildings.map(b => `BP_GetEntityBlueprint("${luaPath(b)}")`).join(', ')}},`,
     `\t\t\ttoggles = {${PAGES.map(page => `${page} = BP_GetAbilityBlueprint("${luaPath(layer.toggleRelative(shop.list, page, shop.cells[page]))}")`).join(', ')}},`,
+    `\t\t\treceivers = {${receiverTiers(shop)}},`,
     '\t\t\tweapons = {',
     ...layer.weaponsOf(shop).map(w => `\t\t\t\t{id = "${w.id}", page = "${w.page}", cell = ${w.cell}, manpower = ${w.manpower ?? 0}, munition = ${w.munition}, seconds = ${w.seconds}, ` +
       `squad = BP_GetSquadBlueprint("${luaPath(layer.standinSquad(shop.army, w.id))}"), ground = BP_GetEntityBlueprint("${luaPath(layer.groundRelative(w))}"), ` +

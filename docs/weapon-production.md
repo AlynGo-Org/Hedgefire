@@ -612,6 +612,16 @@ posted clicks in the test game's window; run ids are folders under `reports/runt
   checks, no failure): two bazookas queued at their price, the second cancelled in the queue and its
   price back, a rally point set far away; the bazooka and then a BAR made after exactly 20 s each, both
   lying by the building.
+- **Hand-over** (`weapon_production_ai_delivery`, at speed 8, the opponent's AI playing with every
+  squad but its shop removed and its resources held at zero, stand-ins placed by the case; no
+  failure): against the Wehrmacht `20261203T192333Z` (5 checks), British `20261203T192420Z` (5),
+  Panzer Elite `20261203T192509Z` (4), US `20261203T192555Z` (5). In each: the weapon went to the
+  line squad though the engineers stood nearer; with the line squad full, to the engineers (the Panzer
+  Elite have no second choice); with every squad full it lay on the ground; the tester's weapon lay on
+  the ground. The rule's counters: 3 made, 2 handed, 1 laid (Panzer Elite 2, 1, 1). Before the change
+  (`20261203T192141Z`) the first check failed with the weapon on the ground, and the AI's Pioneers
+  then picked up the weapons lying by them by themselves. A person's weapons are unchanged:
+  `weapon_production_delivery`, US `20261203T192651Z`, 29 checks, no failure.
 
 ## Manual test scene
 

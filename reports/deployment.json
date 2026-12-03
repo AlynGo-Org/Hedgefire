@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261203T173817184058Z",
+  "deployed_at_utc": "20261203T192309287774Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -3475,7 +3475,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_weapon_production.scar",
-      "sha256": "5ae081a9c41e5c9f28307317fae7ef49fa25ff7b7587094d3e398935fd89d8e9"
+      "sha256": "fb0c6e5568018c094649221bb6b26f7e79c135a7aef78a31638088411283e563"
     },
     {
       "path": "Hedgefire/Data/scar/scarutil.scar",

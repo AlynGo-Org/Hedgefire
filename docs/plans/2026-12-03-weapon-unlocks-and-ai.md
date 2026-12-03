@@ -351,7 +351,7 @@ TZ_Run({
   through a stand-in it asks for" (with the run id), and one row for each other fact measured (the
   display gate does not stop the AI's request; `AI_SetDifficulty` reaching `s_diffLevel` or not;
   `AI_IsEnabled` of a side handed to the AI).
-- [ ] **Step 5: Commit.**
+- [x] **Step 5: Commit.**
 
 ```powershell
 python scripts/check-identity.py --tracked --git
@@ -681,7 +681,7 @@ Select-String -Path $log.FullName -Pattern '\|info\|ACTION' | Select-Object -Las
   run `python scripts/run-runtime-test.py weapon_production_locks --race allies --speed 1 --timeout 1500`
   and do ACTION 1. Expected: exit 1, `fail|infantry page locked: nothing queued|1 queued`: the shop
   has no lock yet. Record the hover's result (the stock tooltip of a weapon without a lock).
-- [ ] **Step 5: Commit.**
+- [x] **Step 5: Commit.**
 
 ```powershell
 python scripts/check-identity.py --tracked --git
@@ -927,7 +927,7 @@ local PREPARE = {
 | The weapon shops' weapons unlock in two steps per army: the infantry weapons with the first (US Level 1 Production, British Field Support Truck, Wehrmacht Krieg Barracks, Panzer Elite Panzer-Jäger or Panzer Support Kommand) and the anti-tank weapons with the second as well (Level 2 Production, Armor Command Truck, Sturm Armory, Kampfgruppe Kompanie Upgrade). A locked weapon shows greyed out; a building or truck that falls locks its weapons again | 2026-12-03 | next | [weapon-production.md](weapon-production.md#7-locks) |
 ```
 
-- [ ] **Step 12: Commit.**
+- [x] **Step 12: Commit.**
 
 ```powershell
 python scripts/check-identity.py --tracked --git
@@ -1085,11 +1085,11 @@ TZ_Append(steps, {
 TZ_Run(steps)
 ```
 
-- [ ] **Step 2: Watch it fail.** `python scripts/manage.py check`, then
+- [x] **Step 2: Watch it fail.** `python scripts/manage.py check`, then
   `python scripts/run-runtime-test.py weapon_production_ai_delivery --race allies --enemy-race axis`.
   Expected: exit 1, `fail|1: first choice before a nearer second choice|first 0 -> 0, ..., ground 0 -> 1`:
   today every weapon lies on the ground.
-- [ ] **Step 3: The receivers.** Add to `config/weapon-production.json`, after `"scar"`:
+- [x] **Step 3: The receivers.** Add to `config/weapon-production.json`, after `"scar"`:
 
 ```json
   "ai": {
@@ -1123,7 +1123,7 @@ const receiverTiers = shop => ['first', 'second'].map(tier => `{${config.ai.rece
     `\t\t\treceivers = {${receiverTiers(shop)}},`,
 ```
 
-- [ ] **Step 4: The hand-over in the rule.** In `scripts/templates/weapon-production.scar`: replace the
+- [x] **Step 4: The hand-over in the rule.** In `scripts/templates/weapon-production.scar`: replace the
   header's paragraph from "A shop building makes each weapon" to "`made` counts the weapons placed (read
   by the tests)." with:
 
@@ -1213,16 +1213,16 @@ function Hedgefire_WeaponProduction_Deliver(player, army, squad, weapon)
 end
 ```
 
-- [ ] **Step 5: Build, check, deploy.** `node scripts/build-weapon-production.js --write`, `--check`
+- [x] **Step 5: Build, check, deploy.** `node scripts/build-weapon-production.js --write`, `--check`
   (ok), `python scripts/manage.py deploy`, `python scripts/manage.py check` (ok).
-- [ ] **Step 6: The case passes, four armies.** Run `weapon_production_ai_delivery` with
+- [x] **Step 6: The case passes, four armies.** Run `weapon_production_ai_delivery` with
   `--race allies --enemy-race axis`, `--race allies --enemy-race allies_commonwealth`,
   `--race allies --enemy-race axis_panzer_elite` and `--race axis --enemy-race allies`. Expected:
   exit 0 each, no failure (5 checks, the first poll included; Panzer Elite 4), the counters line
   showing handed and laid.
-- [ ] **Step 7: A person's weapons are unchanged.** `python scripts/run-runtime-test.py weapon_production_delivery --race allies`.
+- [x] **Step 7: A person's weapons are unchanged.** `python scripts/run-runtime-test.py weapon_production_delivery --race allies`.
   Expected: exit 0, 29 checks.
-- [ ] **Step 8: Docs and commit.** In `docs/weapon-production.md`, "Verified (2026-12-03)" gets a
+- [x] **Step 8: Docs and commit.** In `docs/weapon-production.md`, "Verified (2026-12-03)" gets a
   **Hand-over** item (the five runs). Then:
 
 ```powershell
@@ -1968,3 +1968,6 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
    cancel rule is the owner's decision (Step 8), asked in the final report; the British run is not
    repeated for stage 7 (the same engine rule, measured on the other two) — the plan says so — a
    British difference would show in the owner's manual check.
+10. Ruling: Task 5's commit adds its own `docs/changes.md` line for the hand-over (the project rule
+    puts a change's line in the commit that makes it), and Task 6 merges it into the AI line the plan
+    gives there — the project rule wins over the plan's grouping — none.
