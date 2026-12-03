@@ -635,6 +635,12 @@ posted clicks in the test game's window; run ids are folders under `reports/runt
   and a recoilless rifle; 7). In every run: no weapon before its lock, never two at once, requests 90 s
   apart (Hard's interval), anti-tank weapons once the tank stood, and every weapon handed to a squad
   (none laid). Before the module (`20261203T192904Z`, Wehrmacht) the AI made none.
+- **Steering** (`ai_kampfkraft_centre`, twenty game minutes at speed 8, the Wehrmacht AI opponent set
+  to Standard and its once-a-game roll set to 100, the worst, in its state with `AI_DoString`; the
+  tester passive): with the stock rule (`20261203T194418Z`) no Kampfkraft Centre in 20 minutes (Krieg
+  Barracks at minute 10, Sturm Armory 15, Panzer Command 20); with Hedgefire's
+  `ai/rules_tech_purchase.ai` (`20261203T194818Z`) the Kampfkraft Centre stood at minute 9, with the
+  Krieg Barracks.
 
 ## Manual test scene
 

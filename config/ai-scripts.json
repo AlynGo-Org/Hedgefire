@@ -13,6 +13,19 @@
          "after": "\tai_budget:add( \"BUDGET_SquadAbility\", ability_money_cache, 5, true, 1 )",
          "lines": ["\thedgefire_weapon_purchase.register()"]}
       ]
+    },
+    {
+      "path": "Data/ai/rules_tech_purchase.ai",
+      "stock_path": "Data\\ai\\rules_tech_purchase.ai",
+      "edits": [
+        {"why": "The Wehrmacht AI builds its Kampfkraft Centre, its weapon shop, without the once-a-game dice roll (owner, 2026-12-03; docs/weapon-production.md, section 8, Steering). These rules skip Easy entirely, so Easy is unchanged; the conditions after the roll stay.",
+         "replace": ["\t\t\tif (s_RANDOM_RULES_PURCHASE1 > s_personality.axis_quarter_master_chance) then",
+                     "\t\t\t\tstrategy_tech_purchase.trace(\"     IGNORING: axis veteran building - by random dice roll\")",
+                     "\t\t\t\treturn DEMAND_NeverBuild",
+                     "\t\t\tend"],
+         "with": ["\t\t\t-- Hedgefire: no dice roll here; the Kampfkraft Centre is the Wehrmacht's weapon shop",
+                  "\t\t\t-- (docs/weapon-production.md, section 8). The stock conditions below still apply."]}
+      ]
     }
   ]
 }

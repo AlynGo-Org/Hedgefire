@@ -1,0 +1,707 @@
+
+------------------------------------------------------------------------
+-- Rules For The Tech(structure/upgrade/occupied-building) Purchasing
+--
+--
+
+s_RANDOM_RULES_PURCHASE1 = AI_RandMax(100)
+print("s_RANDOM_RULES_PURCHASE1:"..s_RANDOM_RULES_PURCHASE1)
+
+-------------------------------------------------------
+-- Table of Panzer Elite base buildings used by some function to be named
+EliteBaseTable = { EBP.ELITE.LOGISTIK , EBP.ELITE.KAMPFGRUPPE , EBP.ELITE.PANZERJAGER , EBP.ELITE.PANZER_ARTILLERIE }
+EliteBaseBuiltTable = {}
+
+
+-----------------------------------------------
+-- RACE SPECIFIC RULES FOR TECH PURCHASING
+
+------------------------------------------------------------------------------------------------
+-------------------------------------------- ALLIES --------------------------------------------
+------------------------------------------------------------------------------------------------
+
+function Allied_SpecialTechBuildingRules( tech_pbg )
+
+	if tech_pbg == nil then
+		return 0
+	end
+	
+	-- no rules for easy
+	if (s_diffLevel==AD_Easy) then
+		return 0
+	end
+	
+	-- if we have a good fuel economy - don't build this building 
+	local strongFuel = false
+	local strongerFuel = false
+	local curResources = AIResource_GetCurrentResources( s_selfplayer )
+	local resRate = AIResource_GetCurrentResourceRate( s_selfplayer )
+	if (resRate.fuel*60 > 25 or curResources.fuel > 120) then
+		strongFuel = true
+	end
+	if (resRate.fuel*60 > 37 or curResources.fuel > 250) then
+		strongerFuel = true
+	end
+	
+	if (tech_pbg == EBP.ALLIES.QUARTER_MASTER ) then
+	
+		if (cache.spawner_count>0) then
+			if (strongFuel) then
+				return 10
+			end
+			-- random 
+			return 3 + s_RANDOM_RULES_PURCHASE1*6/100
+		end
+	
+	elseif (tech_pbg == EBP.ALLIES.BARRACKS) then
+		
+		-- if we have any spawners, alive+produced
+		if (cache.spawner_count>0) then
+			if (UtilPBG_CountAliveOrProduced(EBP.ALLIES.QUARTER_MASTER) > 0) then
+				
+				-- if we have a good fuel economy - don't build this building
+				if (strongFuel) then
+					strategy_tech_purchase.trace("     Dont build barrack again since we have strong enough fuel")
+					return DEMAND_NeverBuild
+				end
+				
+				if (cache.military_value < 10) then
+					-- have quarter master but not much fuel 
+					return -20
+				end
+			end
+			strategy_tech_purchase.trace("     Too many spawners rejecting barracks")
+			return DEMAND_NeverBuild -- for now
+		end
+	elseif (tech_pbg == EBP.ALLIES.ARMORY) then
+		
+		-- if we have any spawners, alive+produced
+		if (cache.spawner_count>0) then
+			
+			if (UtilPBG_CountAliveOrProduced( EBP.ALLIES.QUARTER_MASTER) > 0) then
+				
+				-- if we have a good fuel economy - don't build this building 
+				if (strongFuel) then
+					strategy_tech_purchase.trace("     Dont build armoury again since we have strong enough fuel")
+					return DEMAND_NeverBuild
+				end
+				
+				return -20
+			end
+			
+		end
+		
+	elseif (tech_pbg == EBP.ALLIES.MOTORPOOL) then
+		-- if we are here, we have a quartermaster, but when should we build this vs wait for tank depot?
+		
+		-- if we have a good military, its comparable to the enemies if not better, and our fuel rate is decent
+		-- then skip the motorpool
+		
+		-- if we have a tank depot we should avoid this building, or at least lower or demand
+		
+		if (cache.spawner_tier2_count > 0) then
+			return -15
+		end
+		
+		if (strongFuel) then
+			strategy_tech_purchase.trace("     We have strong fuel. Increase demand for motorpool")
+			return 10
+		end
+		
+		strategy_tech_purchase.trace("     Not enough fuel. Do not build motorpool")
+		return DEMAND_NeverBuild
+
+	elseif (tech_pbg == EBP.ALLIES.TANK_DEPOT) then
+		-- if we are here, we have a quartermaster
+		
+		-- if we have a good fuel economy - don't build this building 
+		if (strongerFuel==false) then
+			strategy_tech_purchase.trace("     We have bad fuel rate. Do not build the tank depot")
+			return DEMAND_NeverBuild
+		end
+		
+		-- are there any rules to be added here to 
+		if (cache.spawner_tier2_count > 0) then
+		
+			-- should add a timer here so we don't just jump and do this immediately
+			if (s_tankpool_timer==nil) then
+				-- initialize timer - to when we will consider this phase
+				s_tankpool_timer = World_GetGameTime() + 120 + AI_RandMax( s_personality.tankdepot_random_wait_time )
+			end
+			if (s_tankpool_timer and World_GetGameTime() < s_tankpool_timer ) then
+				strategy_tech_purchase.trace("     TankDepot demand timer is stalling this tankdepot, waiting:"..s_tankpool_timer - World_GetGameTime() )
+				return DEMAND_NeverBuild
+			end
+		
+			-- if we have the other motorpool, we should make sure we have 
+			-- a bunch of good units available
+			return 4
+		end
+		
+		-- return a good amount since we have the fuel and no other tier2 buildings
+		return 10
+	
+	end
+	
+	-- no demand increase
+	return 0
+end
+
+------------------------------------------------------------------------------------------------
+-------------------------------------------- ALLIES CW -----------------------------------------
+------------------------------------------------------------------------------------------------
+
+function AlliedCW_SpecialTechBuildingRules( tech_pbg )
+
+	if tech_pbg == nil then
+		return 0
+	end
+
+	-- no rules for easy
+	if (s_diffLevel==AD_Easy) then
+		return 0
+	end
+	
+	-- errr... the CW dont have these
+	return 0
+end
+
+------------------------------------------------------------------------------------------------
+-------------------------------------------- AXIS --------------------------------------------
+------------------------------------------------------------------------------------------------
+
+
+function Axis_SpecialTechBuildingRules( tech_pbg )
+
+	if tech_pbg == nil then
+		return 0
+	end
+	
+	-- no rules for easy
+	if (s_diffLevel==AD_Easy) then
+		return 0
+	end
+	
+	-- if we have a good fuel economy - don't build this building 
+	local strongFuel = false
+	local strongerFuel = false
+	local curResources = AIResource_GetCurrentResources( s_selfplayer )
+	local resRate = AIResource_GetCurrentResourceRate( s_selfplayer )
+	if (resRate.fuel*60 > 25 or curResources.fuel > 120) then
+		strongFuel = true
+	end
+	if (resRate.fuel*60 > 40 or curResources.fuel > 180) then
+		strongerFuel = true
+	end
+	
+	if (tech_pbg == EBP.AXIS.KAMPFKRAFT) then
+		
+		-- must have at least one spawner building
+		if (cache.spawner_count>0) then
+
+			if (s_personality.axis_quarter_master_chance<=0) then
+				strategy_tech_purchase.trace("     IGNORING: axis veteran building")
+				return DEMAND_NeverBuild
+			end
+			
+			-- Hedgefire: no dice roll here; the Kampfkraft Centre is the Wehrmacht's weapon shop
+			-- (docs/weapon-production.md, section 8). The stock conditions below still apply.
+			
+			-- need more than 2 spawner building before considering building it
+			if (cache.spawner_count<2) then
+				strategy_tech_purchase.trace("     IGNORING: axis veteran building - less than 2 production buildings currently")
+				return DEMAND_NeverBuild
+			end
+			
+			if (resRate.fuel*60 < 19) then
+				strategy_tech_purchase.trace("     -Don't have suitable economy to support veterancy building")
+				return DEMAND_NeverBuild
+			end
+		
+			return 0
+		end
+		
+		return DEMAND_NeverBuild
+	
+	elseif (tech_pbg == EBP.AXIS.QUARTERS) then
+		
+		-- if we have any spawners, alive+produced
+		if (cache.spawner_count>0) then
+			
+			-- if we have a good fuel economy - don't build this building 
+			if (strongFuel) then
+				strategy_tech_purchase.trace("     -have a decent fuel, rating skip this building")
+				return DEMAND_NeverBuild
+			end
+			
+			strategy_tech_purchase.trace("     -too many spawners downgrading basic support demand")
+			return -150 -- for now
+		end
+		
+		-- if we have or are in the process of getting this... then lets delay this building
+		-- unless we are under major attack - ?
+		if (UtilPBG_CountAliveOrProduced( UPG.AXIS.PHASE2 ) > 0) then
+			return DEMAND_NeverBuild
+		end
+
+	elseif (tech_pbg == EBP.AXIS.BARRACKS) then
+		
+		-- if we have any spawners, requested+alive
+		if (cache.spawner_count>0) then
+			
+			if (cache.spawner_tier2_count > 0 and cache.spawner_tier1_count > 0) then
+				strategy_tech_purchase.trace("     -have a tier2 building, no need for platoon for now")
+				return DEMAND_NeverBuild
+			end
+			
+			-- if we have a good fuel economy - don't build this building
+			if (strongFuel) then
+				strategy_tech_purchase.trace("     -have a decent fuel, rating skip this building")
+				return DEMAND_NeverBuild
+			end
+			
+			strategy_tech_purchase.trace("     -too many spawners downgrading platoon support demand")
+			return -100 -- for now
+		end
+	
+	elseif (tech_pbg == EBP.AXIS.ARMORY) then
+	
+		-- if we have a tier2 building already it has to be the battalion building otherwise we wouldn't be asking
+		if (cache.spawner_tier2_count > 0) then
+			-- we should only build this building if we have 
+			return DEMAND_NeverBuild
+		end
+		if (strongFuel == false) then
+			return DEMAND_NeverBuild
+		end
+		
+		return 5
+		
+	elseif (tech_pbg == EBP.AXIS.COMMAND) then
+		
+		if (strongerFuel == false) then
+			strategy_tech_purchase.trace("     -Don't have suitable economy to support Panzer Command industry, skipping Panzer Command building")
+			return DEMAND_NeverBuild
+		end
+		
+		-- rules on this? what if we have little money?
+		if (cache.spawner_tier2_count > 0) then
+			if (cache.spawner_tier2_count > 1) then
+				strategy_tech_purchase.trace("-Have both Tier 2 spawners, rejecting Panzer Command")
+				return DEMAND_NeverBuild
+			end
+
+			strategy_tech_purchase.trace("     -Have at least 1 Tier 2 spawner, but Fuel is good enough to support Panzer Command building, increasing demand")
+			return 10  -- the Heavy Motor Pool return value is higher (20) because it is more crucial. This building is less crucial for the Axis because their Sturm Armory is quite good.
+		end
+		
+	end
+	
+	-- no demand increase
+	return 0
+end
+
+------------------------------------------------------------------------------------------------
+-------------------------------------------- AXIS PE -------------------------------------------
+------------------------------------------------------------------------------------------------
+
+function AxisPE_SpecialTechBuildingRules( tech_pbg )
+
+	if tech_pbg == nil then
+		return 0
+	end
+	
+	-- no rules for easy
+	if (s_diffLevel==AD_Easy) then
+		return 0
+	end
+	
+	-- TODO: add rules for Panzer Elite tech building purchases
+	local isInTableIdx = -1
+	local PEQueuedForConstruction = false
+	for b=1, table.getn(EliteBaseTable) do
+	
+		if EliteBaseTable[b] == tech_pbg then
+			isInTableIdx = b
+			break
+		end
+	end
+	
+	-- If this is a building that has already had an increase demand due to the timer we don't 
+	-- want to set the demand to neverbuild, we want to leave the demand alone until the AI builds it
+	if table.getn(EliteBaseBuiltTable) > 0 then
+		for b=1, table.getn(EliteBaseBuiltTable) do
+		
+			if EliteBaseBuiltTable[b] == tech_pbg then
+				PEQueuedForConstruction = true
+				break
+				
+			end
+			
+		end
+	end
+	
+	if isInTableIdx > -1 and PEQueuedForConstruction == false then
+		
+		if s_pebase_timer == nil then
+			if UtilPBG_CountAliveOrProduced( tech_pbg ) < 1 then
+				s_pebase_timer = World_GetGameTime() + s_personality.pe_basebuild_wait_time
+				return DEMAND_NeverBuild
+			end
+
+		elseif s_pebase_timer > World_GetGameTime() then
+			return DEMAND_NeverBuild
+			
+		elseif s_pebase_timer <= World_GetGameTime() and s_pebase_timer ~= nil then
+			s_pebase_timer = nil
+			table.insert(EliteBaseBuiltTable, tech_pbg)
+			return 20
+			
+		end
+			
+	end
+	
+	-- no demand increase
+	return 0
+end
+
+
+-----------------------------------------------
+-- RACE SPECIFIC RULES FOR UPGRADE PURCHASING
+
+------------------------------------------------------------------------------------------------
+-------------------------------------------- ALLIES --------------------------------------------
+------------------------------------------------------------------------------------------------
+
+function Allied_SpecialUpgradeRules( upgrade_pbg )
+
+	if upgrade_pbg == nil then
+		return 0
+	end
+	
+	strategy_tech_purchase.trace("  Special Rule: "..BP_GetName( upgrade_pbg ) )
+	
+	if (upgrade_pbg == UPG.ALLIES.GRENADE) then
+		-- only build if we have users AND the enemy has more infantry than other classes
+		
+		-- only build if we have users AND the enemy has lots of structures
+		local infantry_count = UtilPBG_CountAliveOrProduced( SBP.ALLIES.RIFLEMEN )
+		strategy_tech_purchase.trace("  Number of Riflemen: "..infantry_count )
+
+		if (infantry_count > 1) then
+			-- the more infantry we have the more we want this upgrade
+			return infantry_count*4
+		end
+		
+		return DEMAND_NeverBuild
+		
+	elseif (upgrade_pbg == UPG.ALLIES.STICKY_BOMB) then
+		-- only build if we have users AND the enemy has more vehicles than other classes
+		
+		-- only build if we have users AND the enemy has lots of structures
+		local infantry_count = UtilPBG_CountAliveOrProduced( SBP.ALLIES.RIFLEMEN )
+		if (infantry_count > 1) then
+			-- the more infantry we have the more we want this upgrade
+			return 1+infantry_count*3
+		end
+
+		-- should really see if the enemy has many vehicles?
+		
+		return DEMAND_NeverBuild
+
+	elseif (upgrade_pbg == UPG.ALLIES.BAR) then
+		
+		local infantry_count = UtilPBG_CountAliveOrProduced( SBP.ALLIES.RIFLEMEN )
+		if (infantry_count > 1 and s_RANDOM_RULES_PURCHASE1 > 50) then
+			-- the more infantry we have the more we want this upgrade
+			return (infantry_count-1)*2
+		end
+		
+		return DEMAND_NeverBuild
+		
+	elseif (upgrade_pbg == UPG.ALLIES.WIRE_CUTTERS) then
+		
+		return DEMAND_NeverBuild
+		
+	elseif (upgrade_pbg == UPG.ALLIES.DEMOLITION) then
+		
+		return DEMAND_NeverBuild
+	
+	elseif (upgrade_pbg == UPG.ALLIES.RESOURCE_UPGRADE1) then
+	
+		local curResources = AIResource_GetCurrentResources( s_selfplayer )
+		local resRate = AIResource_GetCurrentResourceRate( s_selfplayer )
+		if (resRate.fuel*60 > 30 or curResources.fuel > 150) then
+			return 5 + s_RANDOM_RULES_PURCHASE1/15
+		end
+		
+		return DEMAND_NeverBuild
+		
+	elseif (upgrade_pbg == UPG.ALLIES.RESOURCE_UPGRADE2) then
+	
+		local curResources = AIResource_GetCurrentResources( s_selfplayer )
+		local resRate = AIResource_GetCurrentResourceRate( s_selfplayer )
+		if (resRate.fuel*60 > 36 or curResources.fuel > 220) then
+			return 5 + s_RANDOM_RULES_PURCHASE1/20
+		end
+		
+		return DEMAND_NeverBuild
+	
+	elseif (upgrade_pbg == UPG.ALLIES.SMOKE_SCREEN ) then
+	
+		local tank_count = UtilPBG_CountAliveOrProduced( SBP.ALLIES.SHERMAN )
+		if (tank_count > 1) then
+			-- the more infantry we have the more we want this upgrade
+			return tank_count*2
+		end
+		
+		return DEMAND_NeverBuild
+		
+	elseif (upgrade_pbg == UPG.ALLIES.GUN_76MM ) then
+			
+		local tank_count = UtilPBG_CountAliveOrProduced( SBP.ALLIES.SHERMAN )
+		if (tank_count > 1) then
+			-- the more infantry we have the more we want this upgrade
+			return tank_count*2
+		end
+		
+		return DEMAND_NeverBuild
+	end
+	
+	-- no demand increase
+	return 0
+end
+
+------------------------------------------------------------------------------------------------
+-------------------------------------------- ALLIES CW -----------------------------------------
+------------------------------------------------------------------------------------------------
+
+
+function AlliedCW_SpecialUpgradeRules( upgrade_pbg )
+
+	if upgrade_pbg == nil then
+		return 0
+	end
+	
+	--aitrace( "*---* " .. BP_GetID( upgrade_pbg ) .. ": AlliedCW_SpecialUpgradeRules: " .. BP_GetName( upgrade_pbg ) )
+	--aitrace( "*---* " .. BP_GetID( UPG.CW.ENABLE_MOBILE_HQ ) .. ": UPG.CW.ENABLE_MOBILE_HQ: " .. BP_GetName( UPG.CW.ENABLE_MOBILE_HQ ) )
+	
+	-- TODO: these squad upgrades might be handled elsewhere...
+	if (upgrade_pbg == UPG.CW.RIFLE_GRENADE) or (upgrade_pbg == UPG.CW.BREN) then
+
+		local infantry_count = UtilPBG_CountAliveOrProduced( SBP.CW.TOMMIES )
+		if (infantry_count > 1) then
+			-- the more infantry we have the more we want this upgrade
+			return infantry_count*2
+		end
+		
+		return DEMAND_NeverBuild
+		
+	elseif (upgrade_pbg == UPG.CW.BREN_CARRIER_MMG) then
+
+		local brencarrier_count = UtilPBG_CountAliveOrProduced( SBP.CW.BREN_CARRIER )
+		if (brencarrier_count > 1) then
+			-- the more of these we have the more we want this upgrade
+			return 1+brencarrier_count*2
+		end
+
+		return DEMAND_NeverBuild
+
+	elseif (upgrade_pbg == UPG.CW.PIAT ) then
+		
+		local infantry_count = UtilPBG_CountAliveOrProduced( SBP.CW.SAPPER )
+		if (infantry_count ) then
+			-- the more sapper infantry we have the more we want this upgrade
+			return (infantry_count-1)*2
+		end
+		
+		return DEMAND_NeverBuild
+		
+	elseif (upgrade_pbg == UPG.CW.HULL_DOWN) then
+		
+		return DEMAND_NeverBuild
+		
+	elseif (upgrade_pbg == UPG.CW.MOBILEHQ) or (upgrade_pbg == UPG.CW.ENABLE_MOBILE_HQ) then
+	
+		-- managed by mobile truck task
+		return DEMAND_NeverBuild
+		
+	end
+	
+	-- no demand increase
+	return 0
+end
+
+------------------------------------------------------------------------------------------------
+-------------------------------------------- AXIS ----------------------------------------------
+------------------------------------------------------------------------------------------------
+
+function Axis_SpecialUpgradeRules( upgrade_pbg )
+	
+	if upgrade_pbg == nil then
+		return 0
+	end
+	
+	local curResources = AIResource_GetCurrentResources( s_selfplayer )
+	local resRate = AIResource_GetCurrentResourceRate( s_selfplayer )
+	
+	-- BUNKER UPGRADES
+	
+	
+	if (upgrade_pbg == UPG.AXIS.BUNKER_REPAIR) then
+		-- ignore this for now (only use the MG42 upgrade)
+		return DEMAND_NeverBuild
+	
+	elseif (upgrade_pbg == UPG.AXIS.MG42) then
+	
+		local num_bunkers = UtilPBG_CountAlive( EBP.AXIS.BUNKER )
+		--local num_upgrades = UtilPBG_CountAliveOrProduced( UPG.AXIS.MG42 ) + UtilPBG_CountAliveOrProduced( UPG.AXIS.BUNKER_REPAIR )
+		
+		return AI_RandRange(0,4*num_bunkers)
+	
+	elseif (upgrade_pbg == UPG.AXIS.AIDE_STATION) then
+	
+		return -2
+
+	elseif (upgrade_pbg == UPG.AXIS.PHASE2) then
+	
+		if curResources.fuel < 25 then
+			strategy_tech_purchase.trace("     Still not enough fuel to make Axis Phase 2 upgrade, skipping Phase 2 upgrade")
+			return DEMAND_NeverBuild
+		else
+			strategy_tech_purchase.trace("     More than 25 Fuel float, increase demand for Axis Phase 2 upgrade astronomically")
+			return 25
+		end
+		
+		strategy_tech_purchase.trace("     Axis Phase 2 has not been researched yet, increase demand for it")
+		return 5
+		
+	elseif (upgrade_pbg == UPG.AXIS.PHASE3) then
+	
+		return 5
+	
+	elseif (upgrade_pbg == UPG.AXIS.PHASE4) then
+	
+		-- should add a timer here so we don't just jump and do this immediately
+		if (s_phase4_timer==nil and UtilPBG_CountAliveOrProduced( EBP.AXIS.ARMORY )) then
+			-- initialize timer - to when we will consider this phase
+			s_phase4_timer = World_GetGameTime() + 120 + AI_RandMax( s_personality.phase4_random_wait_time )
+		end
+		if (s_phase4_timer and World_GetGameTime() < s_phase4_timer ) then
+			strategy_tech_purchase.trace("     Phase demand timer is stalling this phase4 upgrade, waiting:"..s_phase4_timer - World_GetGameTime()  )
+			return DEMAND_NeverBuild
+		end
+	
+		-- 200 average cost of Phase4 upgrade+Panzer COmmand structure+PanzerIV, 35 is minimum allowable rate for Phase 4 industry
+		if (resRate.fuel*60 < 35 and curResources.fuel < 220) then
+			strategy_tech_purchase.trace("     Fuel Economy is not good enough to consider upgrading to Phase 4 industry, skipping Phase 4 upgrade")
+			return DEMAND_NeverBuild
+		else
+			strategy_tech_purchase.trace("     More than 35 Fuel rate or 220 Fuel float, increasing demand for Phase 4 upgrade alot")
+			return 25
+		end
+			
+		aitrace("Axis Phase 4 has not been researched yet, increase demand for it")
+		return 5
+	elseif (upgrade_pbg == UPG.AXIS.VETERANCY.INFANTRY1 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.INFANTRY2 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.INFANTRY3 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.SUPPORT_INF1 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.SUPPORT_INF2 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.SUPPORT_INF3 ) then
+			
+		if (resRate.fuel*60 < 24) then
+			strategy_tech_purchase.trace("     Fuel Economy is not good enough to do infantry and support inf veterancy upgrades")
+			return DEMAND_NeverBuild
+		end
+			
+		if (upgrade_pbg == UPG.AXIS.VETERANCY.INFANTRY3 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.SUPPORT_INF3 ) then
+			if (resRate.fuel*60 < 34) then
+				strategy_tech_purchase.trace("     Fuel Economy is not good enough to do advanced infantry and support inf veterancy upgrades")
+				return DEMAND_NeverBuild
+			end
+		end
+		
+		if ( cache.infantry_count < 6 ) then
+			strategy_tech_purchase.trace("     Not enough infantry to consider infantry veterancy upgrades")
+			return DEMAND_NeverBuild	
+		end
+		
+		strategy_tech_purchase.trace("     infantry_veterancy_demand:"..s_personality.axis_quarter_master_infantry_veterancy_demand)
+		
+		-- need at least 7 infantry to increase likeliness to build the upgrade
+		local demand = ( 7 - cache.infantry_count ) * 2 + s_personality.axis_quarter_master_infantry_veterancy_demand
+		
+	elseif (upgrade_pbg == UPG.AXIS.VETERANCY.VEHICLE1 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.VEHICLE2 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.VEHICLE3 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.TANK1 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.TANK2 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.TANK3 ) then
+			
+		if (resRate.fuel*60 < 25) then
+			strategy_tech_purchase.trace("     Fuel Economy is not good enough to do tank and vehicle veterancy upgrades")
+			return DEMAND_NeverBuild
+		end
+		
+		if (upgrade_pbg == UPG.AXIS.VETERANCY.VEHICLE3 or
+			upgrade_pbg == UPG.AXIS.VETERANCY.TANK3 ) then
+			if (resRate.fuel*60 < 34) then
+				strategy_tech_purchase.trace("     Fuel Economy is not good enough to do advanced infantry and support inf veterancy upgrades")
+				return DEMAND_NeverBuild
+			end
+		end
+		
+		if ( cache.vehicle_count < 3 ) then
+			strategy_tech_purchase.trace("     Not enough vehicles to consider tank and vehicles veterancy upgrades")
+			return DEMAND_NeverBuild	
+		end
+		
+		strategy_tech_purchase.trace("     vehicle_veterancy_demand:"..s_personality.axis_quarter_master_vehicle_veterancy_demand )
+
+		-- need at least 5 infantry to increase likeliness to build the upgrade
+		local demand = ( 3 - cache.vehicle_count ) * 2 + s_personality.axis_quarter_master_vehicle_veterancy_demand
+	end
+			
+	-- no demand increase
+	return 0
+end
+
+------------------------------------------------------------------------------------------------
+-------------------------------------------- AXIS PE -------------------------------------------
+------------------------------------------------------------------------------------------------
+
+function AxisPE_SpecialUpgradeRules( upgrade_pbg )
+	
+	if upgrade_pbg == nil then
+		return 0
+	end
+	
+	local curResources = AIResource_GetCurrentResources( s_selfplayer )
+	local resRate = AIResource_GetCurrentResourceRate( s_selfplayer )
+	
+	-- TODO: add rules for these
+	
+	
+	if (upgrade_pbg == UPG.ELITE.PANZER_ARTILLERIE) then -- gebaude_heavy_arms_upgrade
+
+		return 5
+	
+	elseif (upgrade_pbg == UPG.ELITE.PANZERJAGER) then -- gebaude_light_arms_upgrade
+	
+		return 5
+	
+	elseif (upgrade_pbg == UPG.ELITE.LOGISTIK) then -- struktur_capital_upgrade
+	
+		return 5
+
+	elseif (upgrade_pbg == UPG.ELITE.KAMPFGRUPPE) then -- struktur_armaments_upgrade
+	
+		return 5
+	
+	end
+			
+	-- no demand increase
+	return 0
+end

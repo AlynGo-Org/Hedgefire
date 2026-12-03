@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261203T193218508122Z",
+  "deployed_at_utc": "20261203T194758451774Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -3468,6 +3468,10 @@
     {
       "path": "Hedgefire/Data/ai/hedgefire_weapon_purchase.ai",
       "sha256": "824911dbed9ba14c098762a41c5643e0d2bb6e51c56773135c116b4f0514f5b9"
+    },
+    {
+      "path": "Hedgefire/Data/ai/rules_tech_purchase.ai",
+      "sha256": "ee49469a315a67f86e6b4881a32b95e2e649655cac66d44d7248544a9bd44943"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_base_reinforcement.scar",

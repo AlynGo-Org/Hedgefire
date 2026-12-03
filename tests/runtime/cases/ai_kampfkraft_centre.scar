@@ -1,0 +1,54 @@
+-- Case: at Standard difficulty the Wehrmacht AI builds its Kampfkraft Centre by itself
+-- (docs/weapon-production.md, "8. The AI", Steering; the stock rule rolled dice once a game). The
+-- Wehrmacht is the launcher's AI opponent (--enemy-race axis), set to Standard with AI_SetDifficulty,
+-- which reaches the AI's own s_diffLevel within 3 s (probe_ai_state, 2026-12-03); the tester's US side
+-- stays passive (a person's side cannot be handed to the AI). The stock roll is made once a game
+-- (s_RANDOM_RULES_PURCHASE1 = AI_RandMax(100) in ai/rules_tech_purchase.ai) against a 60 % chance (40 %
+-- in one build order), so the case sets the roll to 100, the worst, in the AI's state with AI_DoString:
+-- the stock rule then never builds, and only a rule without the roll does. Nothing is placed or given.
+-- Twenty game minutes; every minute the Wehrmacht's buildings and resources are logged. Checked: a
+-- Kampfkraft Centre of the Wehrmacht stood (built or being built) by the end.
+-- Run: python scripts/run-runtime-test.py ai_kampfkraft_centre --race allies --enemy-race axis --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1400
+local MINUTES = 20
+
+local wehrmacht = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= Game_GetLocalPlayer() then wehrmacht = World_GetPlayerAt(i) end
+end
+local BUILDINGS = {
+	{name = "Wehrmacht Quarters", path = "ebps/races/axis/buildings/basic_support.lua"},
+	{name = "Krieg Barracks", path = "ebps/races/axis/buildings/platoon_support_building.lua"},
+	{name = "Sturm Armory", path = "ebps/races/axis/buildings/company_support_building.lua"},
+	{name = "Panzer Command", path = "ebps/races/axis/buildings/battalion_support_building.lua"},
+	{name = "Kampfkraft Centre", path = "ebps/races/axis/buildings/quarter_master.lua", shop = true},
+}
+local builtAt = nil
+local steps = {
+	{name = "the opponent is the Wehrmacht", poll = function() return wehrmacht ~= nil and Player_GetRaceName(wehrmacht) == "axis" end, timeout = 1, required = true},
+	{name = "the Wehrmacht AI at Standard", wait = 3, run = function()
+		local okSet = pcall(AI_SetDifficulty, wehrmacht, AD_Standard)
+		local known, level = pcall(AI_GetDifficulty, wehrmacht)
+		TZ_Log("info", "AI_SetDifficulty " .. tostring(okSet) .. ", AI_GetDifficulty " .. tostring(level) .. " (AD_Standard " .. tostring(AD_Standard) .. ")")
+		local okRoll, problem = pcall(AI_DoString, wehrmacht, "s_RANDOM_RULES_PURCHASE1 = 100")
+		TZ_Log("info", "the stock roll set to 100 in the AI's state: " .. (okRoll and "done" or ("refused: " .. tostring(problem))))
+	end},
+}
+for minute = 1, MINUTES do
+	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function()
+		local parts = {}
+		for i = 1, table.getn(BUILDINGS) do
+			local owned = TZ_OwnsAny(wehrmacht, {BUILDINGS[i].path})
+			table.insert(parts, BUILDINGS[i].name .. " " .. (owned and "yes" or "no"))
+			if owned and BUILDINGS[i].shop and builtAt == nil then builtAt = minute end
+		end
+		TZ_Log("info", "minute " .. minute .. ": " .. table.concat(parts, ", ") .. "; fuel " .. string.format("%.0f", Player_GetResource(wehrmacht, RT_Fuel)) ..
+			", munitions " .. string.format("%.0f", Player_GetResource(wehrmacht, RT_Munition)))
+	end})
+end
+TZ_Append(steps, {{name = "end", wait = 1, run = function()
+	TZ_Check("the Wehrmacht AI built its Kampfkraft Centre", builtAt ~= nil, builtAt and ("minute " .. builtAt) or ("not in " .. MINUTES .. " minutes"))
+end}})
+TZ_Run(steps)

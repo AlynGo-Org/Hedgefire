@@ -1813,7 +1813,7 @@ end}})
 TZ_Run(steps)
 ```
 
-- [ ] **Step 2: The variant Task 2 chose.** Variant A (the `thompson` question yes): as written.
+- [x] **Step 2: The variant Task 2 chose.** Variant A (the `thompson` question yes): as written.
   Variant B (`thompson` no, `mp44` yes): the Wehrmacht is the opponent; replace
   `local wehrmacht = Game_GetLocalPlayer()` by the loop that takes the other player
   (`for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= Game_GetLocalPlayer() then wehrmacht = World_GetPlayerAt(i) end end`),
@@ -1824,7 +1824,7 @@ TZ_Run(steps)
   `tests/runtime/launcher.lua` (a `%AI_DIFFICULTY%` field, empty for none, and a unit test in
   `scripts/test-run-runtime-test.py` that the rendered launcher carries the call), and use variant B with
   `--ai-difficulty standard` and no `AI_SetDifficulty`. Record the variant as a ruling.
-- [ ] **Step 3: The edit.** Append to `config/ai-scripts.json`'s `"files"`:
+- [x] **Step 3: The edit.** Append to `config/ai-scripts.json`'s `"files"`:
 
 ```json
     {
@@ -1842,14 +1842,14 @@ TZ_Run(steps)
     }
 ```
 
-- [ ] **Step 4: Build and check.** `node scripts/build-weapon-production.js --write`, `--check` (ok,
+- [x] **Step 4: Build and check.** `node scripts/build-weapon-production.js --write`, `--check` (ok,
   `data_files` 5). `Select-String -Path workspace\Hedgefire\Data\ai\rules_tech_purchase.ai -Pattern "random dice roll|s_RANDOM_RULES_PURCHASE1 > s_personality.axis_quarter_master_chance"`
   prints nothing; `-Pattern "Hedgefire: no dice roll"` prints one line.
-- [ ] **Step 5: Deploy and run.** `python scripts/manage.py deploy`, `check`; run the case in its
+- [x] **Step 5: Deploy and run.** `python scripts/manage.py deploy`, `check`; run the case in its
   variant. Expected: exit 0, the Kampfkraft Centre built at some minute. If it was not, read the minute
   lines: fewer than two production buildings or a weak fuel income are the stock conditions that remain
   (spec); run it once more before concluding, and report both runs.
-- [ ] **Step 6: Docs and commit.** `docs/weapon-production.md`: "Verified (2026-12-03)" gets a
+- [x] **Step 6: Docs and commit.** `docs/weapon-production.md`: "Verified (2026-12-03)" gets a
   **Steering** item. `docs/changes.md`: extend the AI line of Task 6 with "; at Standard difficulty and
   above the Wehrmacht AI builds its Kampfkraft Centre without the stock dice roll".
 
@@ -1977,3 +1977,9 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
     none.
 12. Ruling: Task 6 Step 9 ran as ruling 2 set it (four runs, the opponent's AI per army, 6 checks
     each), not the two "AI against AI" games the step names — measured — none.
+13. Ruling: `ai_kampfkraft_centre` sets the stock once-a-game roll to 100, its worst, in the AI's state
+    (`AI_DoString(wehrmacht, "s_RANDOM_RULES_PURCHASE1 = 100")`, 3 s into the game), so the stock rule
+    never builds the Kampfkraft Centre and only a rule without the roll does: the stock chance is 60 %
+    (40 % in one build order), so a case relying on the roll would pass on the stock rule more often
+    than not — the fail-first run (`20261203T194418Z`) failed and the run with the steering
+    (`20261203T194818Z`) passed — none.

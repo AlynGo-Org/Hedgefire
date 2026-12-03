@@ -595,7 +595,8 @@
   "ai": {
     "module": "Data/ai/hedgefire_weapon_purchase.ai",
     "copies": [
-      "Data/ai/default.ai"
+      "Data/ai/default.ai",
+      "Data/ai/rules_tech_purchase.ai"
     ],
     "levels": {
       "easy": {
@@ -1171,6 +1172,10 @@
     {
       "file": "Data/ai/default.ai",
       "sha256": "47b1fe70d5d4bfaea9a661444a9d2379c7984dd39ef7ee70d99683bc8d7ab2ab"
+    },
+    {
+      "file": "Data/ai/rules_tech_purchase.ai",
+      "sha256": "ee49469a315a67f86e6b4881a32b95e2e649655cac66d44d7248544a9bd44943"
     }
   ],
   "strings": [
