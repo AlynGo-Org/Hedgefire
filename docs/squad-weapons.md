@@ -318,7 +318,8 @@ off unless stated; run ids are folders under `reports/runtime/`.
   (`20261201T174559Z-boots`). This feature changes no building file.
 - **AI game** (`ai_squad_weapons`, run `20261201T150630Z`): the Wehrmacht tester's side handed to
   the AI (`AI_Enable` raised nothing, but that side held no weapon all game, so it most likely did
-  not play) against the stock US AI. Eleven game minutes were recorded before the run's wall-clock
+  not play; confirmed on 2026-12-03: `AI_Enable` gives a person's side no AI, `probe_ai_state` in
+  [weapon-production.md](weapon-production.md#measured-2026-12-03)) against the stock US AI. Eleven game minutes were recorded before the run's wall-clock
   limit: the US AI armed one Engineer squad (one item from minute 9, two at minute 11) and bought no
   other weapon package. No repeated purchases in that time; a longer game, or one against a person,
   may differ.

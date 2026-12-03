@@ -1,7 +1,8 @@
 -- Case: the skirmish AI with lifted weapon limits (docs/squad-weapons.md, decision "unchanged, one
--- game watched"). The tester's side is handed to the AI (AI_Enable, logged whether it takes it) and
--- both AIs play for twelve game minutes; every minute each player's squads that hold items are
--- logged (blueprint, men, items). Nothing is checked but that the game ran; the log is the record.
+-- game watched"). The tester's side is meant to be handed to the AI (AI_Enable, logged whether it
+-- takes it; it never does: a person's side gets no AI, probe_ai_state 2026-12-03), so the opponent's
+-- AI plays for twelve game minutes; every minute each player's squads that hold items are logged
+-- (blueprint, men, items). Nothing is checked but that the game ran; the log is the record.
 -- Run: python scripts/run-runtime-test.py ai_squad_weapons --timeout 1200
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true

@@ -1,0 +1,144 @@
+-- Probe: what the skirmish AI's script state can do, measured through what it makes
+-- (docs/weapon-production.md, "Measured (2026-12-03)"). The AI writes no log that a run collects, so
+-- each question is a condition run in an AI player's script state with AI_DoString: when it holds,
+-- the AI asks its shop for one weapon stand-in, a different weapon per question, and the case records
+-- which weapons the shop makes. Questions to the opponent (the Wehrmacht, its Kampfkraft Centre placed
+-- by its start), then to the tester's own side, for which AI_Enable is tried at the start (the US, its
+-- Supply Yard placed). Run before the unlocks exist: the stand-ins carry only their page's display
+-- gate, and every page is closed. Info lines; the probe fails only when a control went wrong (the true
+-- question made nothing, or the false one made something). It can be run again with other questions
+-- to look into the AI. The first run (20261203T172050Z) asked the opponent at the launcher's own level
+-- (Hard) and tried AI_Enable on the tester late in the game; this version asks after a change of level
+-- and tries AI_Enable at the start.
+-- Run: python scripts/run-runtime-test.py probe_ai_state --race allies --enemy-race axis --timeout 600
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 700
+
+local me = Game_GetLocalPlayer()
+local data = Hedgefire_WeaponProduction
+local target = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then target = World_GetPlayerAt(i) end
+end
+local AXIS = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_"
+local US = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_"
+-- AI code: ask the AI's shop for the stand-in `path`, in task group 13, which the stock AI does not use.
+local function ask(path)
+	return 'Request_Production(s_selfplayer, 13, 90, PITEM_Spawn, BP_GetSquadBlueprint("' .. path .. '.lua"), 0)'
+end
+local TARGET_QUESTIONS = {
+	{weapon = "g43", condition = "true",
+	 fact = "control: AI_DoString runs code in the AI's state, and a stand-in it asks for while its page is closed is made"},
+	{weapon = "mp40", condition = 'type(Squad_GetSlotItemCount) == "function" and type(Squad_Count) == "function" and type(Squad_GetBlueprint) == "function" and type(Player_GetSquads) == "function" and type(SGroup_ForEach) == "function" and type(BP_GetID) == "function"',
+	 fact = "the AI's state has the squad, slot item and group functions"},
+	{weapon = "fg42", condition = 'AIProduction_CanProduce(s_selfplayer, PITEM_Spawn, BP_GetSquadBlueprint("' .. AXIS .. 'fg42.lua"), 0) == true',
+	 fact = "AIProduction_CanProduce, asked with id 0, is true for a stand-in whose page is closed"},
+	{weapon = "mp44", condition = "s_diffLevel == AD_Standard",
+	 fact = "AI_SetDifficulty (from the launcher's level to Standard, 3 s earlier) reaches the opponent's script state (s_diffLevel)"},
+	{weapon = "mg42", condition = 'type(ArmyEval_TotalEnemyRatings) == "function" and type(UtilPBG_CountTotal) == "function" and type(SquadStats_GetCost) == "function" and type(ResourceAmount_Has) == "function" and type(AIProduction_GetProductionItemIDAt) == "function" and k_tank_classID ~= nil and k_light_vehicle_classID ~= nil and DEFAULT_HERO_ID ~= nil and COMPONENT_BuildUnits ~= nil',
+	 fact = "the stock AI libraries the purchase uses are global"},
+	{weapon = "flammenwerfer", condition = "false", fact = "control: a false condition makes nothing"},
+}
+local TESTER_QUESTIONS = {
+	{weapon = "bar", condition = "true", fact = "AI_Enable(tester, true) at the start gives the tester's side an AI that AI_DoString reaches"},
+	{weapon = "thompson", condition = "s_diffLevel ~= nil",
+	 fact = "the tester's side has an AI script state at all"},
+}
+local function nearStart(player, d)
+	local start = Player_GetStartingPosition(player)
+	local sx, sz = 1, 1
+	if start.x > 0 then sx = -1 end
+	if start.z > 0 then sz = -1 end
+	return World_Pos(start.x + sx * d, start.y, start.z + sz * d * 0.3)
+end
+local function show(label, ok, result)
+	TZ_Log("info", label .. ": " .. (ok and tostring(result) or ("raised " .. tostring(result))))
+end
+local function aiDo(player, code)
+	local ok, problem = pcall(AI_DoString, player, code)
+	if ok then return "ran (player)" end
+	local okId, problemId = pcall(AI_DoString, Player_GetID(player), code)
+	if okId then return "ran (player id)" end
+	return "refused: " .. tostring(problem) .. " / " .. tostring(problemId)
+end
+local seen = {}
+local function record(shop, weapons)
+	local found = EGroup_CreateIfNotFound("tz_pas_found")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(me, found, Entity_GetPosition(shop), 25, OT_Neutral)
+	EGroup_ForEach(found, function(gid, idx, entity)
+		for w = 1, table.getn(weapons) do
+			local id = weapons[w].id
+			if Entity_GetBlueprint(entity) == weapons[w].ground and seen[id] == nil then
+				seen[id] = World_GetGameTime()
+				TZ_Log("info", "made: " .. id .. " at game second " .. string.format("%.1f", seen[id]))
+			end
+		end
+	end)
+end
+local targetShop, myShop, asked = nil, nil, 0
+TZ_Run({
+	{name = "rule loaded", poll = function() return data ~= nil and target ~= nil end, timeout = 1, required = true},
+	{name = "setup", run = function()
+		FOW_RevealAll()
+		local group = EGroup_Create("tz_pas_target_shop")
+		Util_CreateEntities(target, group, data.armies.axis.shops[1], nearStart(target, 45), 1)
+		targetShop = EGroup_GetSpawnedEntityAt(group, 1)
+		local mine = EGroup_Create("tz_pas_my_shop")
+		Util_CreateEntities(me, mine, data.armies.allies.shops[1], TZ_NearStart(45, 15), 1)
+		myShop = EGroup_GetSpawnedEntityAt(mine, 1)
+		Player_SetResource(target, RT_Munition, 500)
+		TZ_Log("info", "AD_Easy " .. tostring(AD_Easy) .. ", AD_Standard " .. tostring(AD_Standard) .. ", AD_Hard " .. tostring(AD_Hard) .. ", AD_Hardest " .. tostring(AD_Hardest))
+		show("AI_GetDifficulty(opponent), as the launcher set it", pcall(AI_GetDifficulty, target))
+		show("AI_IsAIPlayer(tester)", pcall(AI_IsAIPlayer, me))
+		show("AI_IsEnabled(tester)", pcall(AI_IsEnabled, me))
+		show("AI_IsAIPlayer(opponent)", pcall(AI_IsAIPlayer, target))
+		show("AI_IsEnabled(opponent)", pcall(AI_IsEnabled, target))
+		show("AI_Enable(tester, true) at the start", pcall(AI_Enable, me, true))
+		show("AI_IsEnabled(tester) after", pcall(AI_IsEnabled, me))
+		show("AI_GetDifficulty(tester) after", pcall(AI_GetDifficulty, me))
+	end},
+	{name = "difficulty", wait = 2, run = function()
+		show("AI_SetDifficulty(opponent, AD_Standard)", pcall(AI_SetDifficulty, target, AD_Standard))
+		show("AI_GetDifficulty(opponent) after", pcall(AI_GetDifficulty, target))
+	end},
+	{name = "ask the opponent", wait = 3, run = function()
+		for i = 1, table.getn(TARGET_QUESTIONS) do
+			local q = TARGET_QUESTIONS[i]
+			TZ_Log("info", "question " .. q.weapon .. ": " .. aiDo(target, "if " .. q.condition .. " then " .. ask(AXIS .. q.weapon) .. " end"))
+		end
+		TZ_Log("info", "question Scar_DoString: " .. aiDo(target, 'if type(Scar_DoString) == "function" then Scar_DoString("TZ_Log(\'info\', \'the AI state reached SCAR through Scar_DoString\')") end'))
+		asked = World_GetGameTime()
+	end},
+	{name = "the opponent's shop makes", poll = function()
+		record(targetShop, data.armies.axis.weapons)
+		return World_GetGameTime() - asked >= 240
+	end, timeout = 260},
+	{name = "the tester's side again", run = function()
+		show("AI_IsEnabled(tester)", pcall(AI_IsEnabled, me))
+		show("AI_IsAIPlayer(tester)", pcall(AI_IsAIPlayer, me))
+		Player_SetResource(me, RT_Munition, 300)
+	end},
+	{name = "ask the tester's side", wait = 3, run = function()
+		for i = 1, table.getn(TESTER_QUESTIONS) do
+			local q = TESTER_QUESTIONS[i]
+			TZ_Log("info", "question " .. q.weapon .. ": " .. aiDo(me, "if " .. q.condition .. " then " .. ask(US .. q.weapon) .. " end"))
+		end
+		asked = World_GetGameTime()
+	end},
+	{name = "the tester's shop makes", poll = function()
+		record(myShop, data.armies.allies.weapons)
+		return World_GetGameTime() - asked >= 150
+	end, timeout = 170},
+	{name = "facts", run = function()
+		local all = {}
+		for i = 1, table.getn(TARGET_QUESTIONS) do table.insert(all, TARGET_QUESTIONS[i]) end
+		for i = 1, table.getn(TESTER_QUESTIONS) do table.insert(all, TESTER_QUESTIONS[i]) end
+		for i = 1, table.getn(all) do
+			TZ_Log("info", "FACT " .. (seen[all[i].weapon] and "yes" or "no") .. ": " .. all[i].fact .. " (" .. all[i].weapon .. ")")
+		end
+		TZ_Check("control: the true question made its weapon", seen.g43 ~= nil, tostring(seen.g43))
+		TZ_Check("control: the false question made nothing", seen.flammenwerfer == nil, tostring(seen.flammenwerfer))
+	end},
+})

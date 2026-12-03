@@ -184,7 +184,7 @@ git commit -m "Plan weapon unlocks and AI weapon purchases; correct the design w
 Run before anything is built: the stand-ins then carry only their page's display gate, and every page
 is closed.
 
-- [ ] **Step 1: Write the probe.**
+- [x] **Step 1: Write the probe.**
 
 ```lua
 -- Probe: what the skirmish AI's script state can do, measured through what it makes
@@ -330,10 +330,10 @@ TZ_Run({
 })
 ```
 
-- [ ] **Step 2: Run it.** `Get-Process RelicCOH -ErrorAction SilentlyContinue` (nothing), then
+- [x] **Step 2: Run it.** `Get-Process RelicCOH -ErrorAction SilentlyContinue` (nothing), then
   `python scripts/run-runtime-test.py probe_ai_state --race allies --enemy-race axis --timeout 600`.
   Expected: exit 0, and `FACT yes|no` lines for all eight questions in `result.json`.
-- [ ] **Step 3: Rule on the results.** Each is a ruling recorded in the final report:
+- [x] **Step 3: Rule on the results.** Each is a ruling recorded in the final report:
   - control true not made: `AI_DoString` does not reach the AI. The AI facts stay unmeasured; the
     module is written defensively already (Task 6), and the AI cases judge it by its effects.
   - `mp40` no: the AI lacks the slot functions; the module's room check then treats every receiving
@@ -342,7 +342,7 @@ TZ_Run({
     the module from its stock source.
   - `thompson` yes: Task 7's case runs as written (the Wehrmacht is the tester's side, handed to the AI
     at Standard). `thompson` no and `mp44` yes: Task 7 Step 2's variant B. Both no: variant C.
-- [ ] **Step 4: Record the facts.** In `docs/weapon-production.md`, insert before "## Verification" a
+- [x] **Step 4: Record the facts.** In `docs/weapon-production.md`, insert before "## Verification" a
   section "## Measured (2026-12-03)" with a table `| Fact | Run |`: one row per question (yes or no),
   the `AD_*` values, the opponent's default difficulty, the four `AI_Is*` values before and after
   `AI_Enable`, and whether the `Scar_DoString` line came. In `docs/blitzkrieg-architecture.md`, add rows
@@ -365,7 +365,7 @@ git commit -m "Measure what the skirmish AI's script state can do, through what 
 - Modify: `tests/runtime/harness.scar` (helpers before the last line, `TZ_Log("info", "harness loaded")`)
 - Create: `tests/runtime/cases/weapon_production_locks.scar`
 
-- [ ] **Step 1: Harness helpers.** Insert before `TZ_Log("info", "harness loaded")`:
+- [x] **Step 1: Harness helpers.** Insert before `TZ_Log("info", "harness loaded")`:
 
 ```lua
 -- Weapon production's unlock steps (config/weapon-production.json, shops[].unlocks), as the cases give
@@ -454,7 +454,7 @@ function TZ_CellXY(n)
 end
 ```
 
-- [ ] **Step 2: Write the case.**
+- [x] **Step 2: Write the case.**
 
 ```lua
 -- Case (interactive): the weapons unlock in two steps per army (docs/weapon-production.md, "7. Locks"),
@@ -698,7 +698,7 @@ git commit -m "Add the weapon unlocks' in-game case and harness helpers; it fail
 - Written by the build: the 40 stand-in squads under `workspace/Hedgefire/DataAttrib/attrib/sbps/races/*/hedgefire_weapons/`,
   `reports/weapon-production-verification.json`
 
-- [ ] **Step 1: The steps in the configuration.** Add to every shop object of `config/weapon-production.json`,
+- [x] **Step 1: The steps in the configuration.** Add to every shop object of `config/weapon-production.json`,
   after its `"cells"`:
 
 ```json
@@ -733,7 +733,7 @@ git commit -m "Add the weapon unlocks' in-game case and harness helpers; it fail
   "unlocks_note": "Each shop's infantry page unlocks with its first step and its anti-tank page with both steps (owner, 2026-12-03; docs/weapon-production.md, section 7). A step is a requirement with reason usage on its pages' stand-ins, so their buttons show greyed out and cannot be queued: player_upgrade (required_player_upgrade), structure (required_structure), entity (required_entity; two entities: either one, required_binary_expr or, as the stock Panzer Elite Kommands need either company).",
 ```
 
-- [ ] **Step 2: Write the read-back check first.** In `scripts/build-weapon-production.js`, after the
+- [x] **Step 2: Write the read-back check first.** In `scripts/build-weapon-production.js`, after the
   "--- The price and time rules ---" loop, add:
 
 ```js
@@ -779,9 +779,9 @@ for (const shop of config.shops) for (const weapon of layer.weaponsOf(shop)) {
 }
 ```
 
-- [ ] **Step 3: Watch it fail.** Run: `node scripts/build-weapon-production.js --check`.
+- [x] **Step 3: Watch it fail.** Run: `node scripts/build-weapon-production.js --check`.
   Expected: exit 1 with 40 lines `FAIL sbps/races/<army>/hedgefire_weapons/hedgefire_weapon_<id>.rgd lacks its unlock: has [], wants [...]`.
-- [ ] **Step 4: The requirement nodes.** In `scripts/lib/weapon-production.js`, after `entityUpgrade`, add:
+- [x] **Step 4: The requirement nodes.** In `scripts/lib/weapon-production.js`, after `entityUpgrade`, add:
 
 ```js
 const PLAYER_UPGRADE = 'requirements\\required_player_upgrade.lua';
@@ -871,7 +871,7 @@ function unlockNodes(shop, page) {
   and add to its header after "the opponent's AI off.": " Both unlock steps are given." Run it once for
   the US: `python scripts/run-runtime-test.py weapon_production_ui --race allies --speed 1 --timeout 900`,
   pressing the buttons as its header says (Task 3 Step 3 for the tools). Expected: exit 0, 7 checks.
-- [ ] **Step 10: The manual scene prepares the steps.** In `tests/runtime/play/weapon_production.scar`,
+- [x] **Step 10: The manual scene prepares the steps.** In `tests/runtime/play/weapon_production.scar`,
   replace the header lines from "A few seconds after the mission starts" to "to pick the weapons up."
   with:
 
@@ -945,7 +945,7 @@ git commit -m "Unlock the shop weapons in two steps per army"
   `docs/weapon-production.md`
 - Written by the build: `workspace/Hedgefire/Data/scar/hedgefire_weapon_production.scar`
 
-- [ ] **Step 1: Write the case.**
+- [x] **Step 1: Write the case.**
 
 ```lua
 -- Case: a weapon made for a side the AI plays goes to one of its squads (docs/weapon-production.md,
@@ -1240,7 +1240,7 @@ git commit -m "Hand a weapon made for an AI player to one of its squads"
 - Create: `config/ai-scripts.json`, `scripts/lib/ai-scripts.js`, `scripts/templates/weapon-purchase.ai`
 - Written by the build: `workspace/Hedgefire/Data/ai/hedgefire_weapon_purchase.ai`, `workspace/Hedgefire/Data/ai/default.ai`
 
-- [ ] **Step 1: Rewrite the AI case.**
+- [x] **Step 1: Rewrite the AI case.**
 
 ```lua
 -- Case: the skirmish AI makes weapons at its shops (docs/weapon-production.md, "8. The AI" and
@@ -1404,7 +1404,7 @@ TZ_Run(steps)
 
 - [ ] **Step 2: Watch it fail.** `python scripts/run-runtime-test.py ai_weapon_production --timeout 1200`.
   Expected: exit 1, both players `fail|... made a weapon|0 made` (no AI buys weapons yet).
-- [ ] **Step 3: The AI copies' library.** Create `scripts/lib/ai-scripts.js`:
+- [x] **Step 3: The AI copies' library.** Create `scripts/lib/ai-scripts.js`:
 
 ```js
 'use strict';
@@ -1482,7 +1482,7 @@ module.exports = {config, stock, applyEdit, build, imports};
 }
 ```
 
-- [ ] **Step 4: The AI module.** Create `scripts/templates/weapon-purchase.ai` (LF line endings):
+- [x] **Step 4: The AI module.** Create `scripts/templates/weapon-purchase.ai` (LF line endings):
 
 ```lua
 ----------------------------------------------------------------------------------------------------
@@ -1761,7 +1761,7 @@ git commit -m "Let the skirmish AI buy shop weapons through the shop's own queue
 - Modify: `config/ai-scripts.json`, `docs/weapon-production.md`, `docs/changes.md`
 - Written by the build: `workspace/Hedgefire/Data/ai/rules_tech_purchase.ai`
 
-- [ ] **Step 1: Write the case** (variant A; Task 2 decides it).
+- [x] **Step 1: Write the case** (variant A; Task 2 decides it).
 
 ```lua
 -- Case: at Standard difficulty the Wehrmacht AI builds its Kampfkraft Centre by itself
@@ -1918,3 +1918,26 @@ git commit -m "Document the weapon unlocks and the AI's weapon purchases, with t
 - [ ] **Step 7: Report once, in Persian.** What was built (one line per task); every run with its
   checks and id; every ruling; what is left (LAN and campaign by hand; the manual scene, ready for the
   owner: `python scripts/run-runtime-test.py --play weapon_production --race <race> --enemy-race <race>`).
+
+## Run record (2026-12-03)
+
+Rulings made while running, in order (`Ruling: <what> — <why> — <what it costs if wrong>`):
+
+1. Ruling: the probe ran twice; the second run asks its difficulty question after a change to
+   Standard and tries `AI_Enable` on the tester at the start — the launcher's AI already plays at Hard
+   (2), so the first run's "is it Hard" question proved nothing (runs `20261203T172050Z`, `172352Z`) —
+   none: both runs are recorded.
+2. Ruling: a person's side cannot be handed to the AI (`AI_Enable(tester, true)` changes nothing, at
+   the start or later; `AI_GetDifficulty(tester)` raises "CpuPlayer 1000 not enabled"), so
+   `ai_weapon_production` tests the opponent's AI only, one army per run, four runs (Wehrmacht, US,
+   British, Panzer Elite) instead of two "AI against AI" games, against a passive tester who places a
+   tank at minute 5 so that the AI's anti-tank choice is exercised (an added check) — the measurement
+   leaves no other way with this launcher — an AI facing a passive enemy may play otherwise than in
+   a real game; its purchases, which the case checks, follow the same rules.
+3. Ruling: Task 7 runs variant B: the Wehrmacht is the launcher's AI opponent, set to Standard by
+   `AI_SetDifficulty`, which reached its `s_diffLevel` in the probe — measured — none.
+4. Ruling: the earlier documents and comments that called those runs "AI against AI" or "both sides
+   played by the AI" were corrected (`docs/weapon-production.md`, `docs/runtime-testing.md`,
+   `docs/blitzkrieg-architecture.md`, `docs/squad-weapons.md`, `config/weapon-production.json`'s
+   `standin.ai_note`, the comments of `ai_squad_weapons.scar` and `probe_sim_rate.scar`); their
+   measurements stand — none.

@@ -2,12 +2,13 @@
 -- Run 20261202T125942Z: Scar_SetSimRate(8, 16, 32, 64) is accepted and changes nothing. Run
 -- 20261202T130726Z: the console command setsimrate (through Scar_DebugConsoleExecute) set at game
 -- second 20 and later gives n / 8 game seconds per real second (16, 32, 64: 2, 4, 7.8), and getsimrate
--- reads it back. Run 20261202T131158Z (ai_weapon_production at speed 8, both sides played by the AI):
--- exactly real time, although the harness had set the rate when the case loaded. This run tells the
--- two explanations apart: a rate set as the mission starts is reset by the game, or a game with
+-- reads it back. Run 20261202T131158Z (ai_weapon_production at speed 8, against the AI): exactly real
+-- time, although the harness had set the rate when the case loaded. This run tells the two
+-- explanations apart: a rate set as the mission starts is reset by the game, or a game with
 -- AI-controlled sides runs at real time. Phases: the harness's own setting (speed 8, set in TZ_Run),
--- read at 0.5 s and at 20 s; the rate set again at 20 s; both sides handed to the AI; the rate set
--- again. Each phase lets game time pass; the runner's timeline gives the speed.
+-- read at 0.5 s and at 20 s; the rate set again at 20 s; AI_Enable called for the tester (which, as
+-- probe_ai_state measured on 2026-12-03, gives a person's side no AI); the rate set again. Each phase
+-- lets game time pass; the runner's timeline gives the speed.
 -- Run: python scripts/run-runtime-test.py probe_sim_rate --speed 8 --timeout 420
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true

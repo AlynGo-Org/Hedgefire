@@ -197,6 +197,26 @@ TZ_Run({
 only when the fact cannot be measured. Facts measured so far, with their probe, are in
 [`blitzkrieg-architecture.md`](blitzkrieg-architecture.md#measured-in-game).
 
+### Testing the skirmish AI
+
+Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; the facts in
+[weapon-production.md](weapon-production.md#measured-2026-12-03)):
+
+- **Only the opponent is an AI.** The launcher's opponent is an AI player (`AI_IsAIPlayer` and
+  `AI_IsEnabled` true, difficulty 2, Hard). The tester's side cannot be handed to the AI:
+  `AI_Enable(tester, true)` raises nothing and changes nothing, and `AI_GetDifficulty(tester)` raises
+  "CpuPlayer 1000 not enabled". A case about the AI tests the opponent, one army per run
+  (`--enemy-race`), against a passive tester.
+- **The AI writes no log a run collects.** Its `print` and `aitrace` lines appear in no log file, and
+  its state has no `Scar_DoString` that reaches SCAR. A case judges the AI by what it does: its queues,
+  resources, squads and buildings.
+- **Asking the AI a question.** `AI_DoString(player, code)` runs Lua in an AI player's script state.
+  The code can answer through something SCAR sees: `probe_ai_state` makes the AI ask its shop for a
+  different weapon stand-in per question when the question's condition holds, and records which
+  weapons the shop makes. Copy that pattern to look into the AI's state when a case fails.
+- **Difficulty.** `AI_SetDifficulty(player, AD_Standard)` reaches the AI's own `s_diffLevel` within
+  3 s (`AD_Easy` 0 to `AD_Hardest` 3).
+
 ### Screenshots
 
 `TZ_Capture(name)` asks the runner for a screenshot of the game window; give the next step a
@@ -243,12 +263,13 @@ A case runs faster than real time: `--speed 8` by default. Measured on 2026-12-0
 | Nothing (`getsimrate` reads 8) | 1.0 |
 | `Scar_SetSimRate(16)`, `(32)`, `(64)` (run `20261202T125942Z`) | 1.0: accepted, and nothing changes |
 | Console `setsimrate(16)`, `(32)`, `(64)` (run `20261202T130726Z`) | 2.0, 4.0, 7.8 |
-| Console `setsimrate(64)` with both sides played by the AI (run `20261202T131729Z`) | 8.0 |
+| Console `setsimrate(64)` with the opponent's AI playing (run `20261202T131729Z`) | 8.0 |
 
 - A rate set while the case loads is lost: `getsimrate` read 8 half a second later, and the first 20
   game seconds ran at real time (run `20261202T131729Z`); an AI game whose rate was set that way ran
   at exactly real time (run `20261202T131158Z`). Set again at game second 20, the rate held, also
-  after both sides were handed to the AI (8 times real time in both phases). So the harness asks the
+  after `AI_Enable` was called for the tester (8 times real time in both phases; that call gives a
+  person's side no AI, [Testing the skirmish AI](#testing-the-skirmish-ai)). So the harness asks the
   console for the rate every game second (`TZ_RATE_CHECK`, through `Scar_DoString`) and sets
   `setsimrate` to 8 times the speed (`-hedgefire_speed`, from the runner) whenever it differs; the
   first tick sets it, and the run's last info line says how often it was set. A case that needs real
@@ -264,8 +285,7 @@ A case runs faster than real time: `--speed 8` by default. Measured on 2026-12-0
   passed with the same checks (`veterancy_five_ranks` 65, `base_reinforcement_hq` 27,
   `squad_weapons_capacity` 10, `squad_weapons_drop` 64; runs `20261202T133237Z` to `133706Z`) in
   323 s instead of 847 s. A round of fourteen runs took 15.8 minutes instead of 33.2, and a skirmish
-  of twelve game minutes with both sides played by the AI 139 s instead of 786 s (its twelve minutes
-  in 92 s).
+  of twelve game minutes against the AI 139 s instead of 786 s (its twelve minutes in 92 s).
 - Where the rest of a run goes (run `20261202T125942Z`, from the times in its warnings log): the
   process writes its first line after 4 s, the engine and graphics set-up take about 22 s (15 s of it
   between the DirectX 10 adapter list and the DirectX 9 device), the front end 1 s, the map and

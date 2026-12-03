@@ -207,8 +207,9 @@ The stock sources are the upgrades in `upgrade/*/items/` (and `allies_50cal_hmg_
   demand for it is 0, and the AI buys only squads with a demand above 0 (`ai/strategy_unit_purchase.ai`
   in `WW2Data.sga`; the demand is the class rating times the AI's class demand plus the anti-class
   ratings the engine derives from the squad's weapons; the stock medic squads are the precedent). The
-  first build kept its template's rating (2 to 6) and weapon, and both AIs made stand-ins: 17
-  weapons in twelve game minutes (run `20261202T123916Z`). The building lists the
+  first build kept its template's rating (2 to 6) and weapon, and the Wehrmacht AI made stand-ins:
+  17 weapons in twelve game minutes (run `20261202T123916Z`; the tester's US side, meant to be handed
+  to the AI too, played no part: [Measured (2026-12-03)](#measured-2026-12-03)). The building lists the
   stand-ins in its squad table after its own squads.
 - **The rule.** `Data/scar/hedgefire_weapon_production.scar`, imported by the mod's `scarutil.scar`
   beside the existing rules, runs every 0.25 s with its body under `pcall`. For each stand-in squad of
@@ -430,10 +431,12 @@ choice is made from game state alone, the same on every machine of a LAN game.
   weapon cannot be queued (no price taken) and shows greyed; after it (the case completes the upgrade
   or puts down the building or truck) it is queued and made; a structure's unlock goes when the
   building is destroyed. Captures of a locked and an open page are read.
-- `ai_weapon_production`, now the other way round: AI against AI, US against Wehrmacht and British
-  against Panzer Elite, every AI with resources: each makes weapons at its shop only after its unlock,
-  one at a time, and its squads hold them; each still buys its own upgrades. A longer game at
-  Standard without help: the Wehrmacht AI builds its Kampfkraft Centre itself.
+- `ai_weapon_production`, now the other way round: each army's AI against a passive tester (a
+  person's side cannot be handed to the AI: [Measured (2026-12-03)](#measured-2026-12-03)), four runs,
+  the AI with resources and a tester's tank in sight from minute 5: it makes weapons at its shop only
+  after its unlock, one at a time, anti-tank ones once it has seen the tank, and its squads hold them;
+  it still buys its own upgrades. A longer game at Standard without help: the Wehrmacht AI builds its
+  Kampfkraft Centre itself.
 - The existing weapon production cases and the manual scene grant the unlocks they need.
 - Regressions of veterancy, base reinforcement and squad weapons; the start-up check (`--boots 20`).
 
@@ -486,6 +489,24 @@ before the build was relied on; the screenshots were read.
 | **The ring.** A stand-in placed at the building's centre gave a weapon 7.3 m from it (US Supply Yard, radius 4.3); five at once lay apart, the closest pair 1.6 m (British 2.0 m) | all four armies |
 | **Ground versions.** Every weapon of all four lists was picked up and held as its slot item. No soldier's weapon model shows on the ground (Thompson, MP40, G43, Boys, the flamethrowers, the Lee-Enfield, the common weapon models): only the pick-up ring appeared, one weapon at a time in the frame; the stock props do show. The stock Boys ground version showed a "Missing RGM" cube | `20261202T110436Z` to `20261202T111413Z`, `20261202T113739Z` |
 
+## Measured (2026-12-03)
+
+`probe_ai_state` of the [runtime harness](runtime-testing.md), before the unlocks were built: each
+question is a condition run in an AI player's script state with `AI_DoString`; when it holds, the AI
+asks its shop for a stand-in, one weapon per question, and the case records which weapons the shop
+makes (the AI writes nothing to any log a run collects). Runs `20261203T172050Z` and `172352Z`, the
+Wehrmacht AI opponent with its Kampfkraft Centre, every page closed.
+
+| Fact | Run |
+| --- | --- |
+| `AI_DoString(player, code)` runs Lua in an AI player's script state; a stand-in the AI asks for with `Request_Production(..., PITEM_Spawn, ...)` while its page is closed is made: a page's `display` gate does not stop the AI (as the 17 stand-ins of run `20261202T123916Z` showed) | both |
+| The AI's state has `Squad_GetSlotItemCount`, `Squad_Count`, `Squad_GetBlueprint`, `Player_GetSquads`, `SGroup_ForEach` and `BP_GetID`, and the stock libraries the purchase uses are global (`ArmyEval_TotalEnemyRatings`, `UtilPBG_CountTotal`, `SquadStats_GetCost`, `ResourceAmount_Has`, `AIProduction_GetProductionItemIDAt`, the `k_*_classID` values, `DEFAULT_HERO_ID`, `COMPONENT_BuildUnits`) | both |
+| `AIProduction_CanProduce` asked with id 0 is true for a stand-in whose page is closed | both |
+| A false condition makes nothing; the AI's state has no `Scar_DoString` that reaches SCAR (no line came back), so the AI has no log channel | both |
+| `AD_Easy` 0, `AD_Standard` 1, `AD_Hard` 2, `AD_Hardest` 3; the runtime launcher's AI plays at 2 (Hard) | both |
+| `AI_SetDifficulty(opponent, AD_Standard)` changes `AI_GetDifficulty` to 1, and 3 s later the AI's own `s_diffLevel` is `AD_Standard` | `20261203T172352Z` |
+| **A person's side cannot be handed to the AI.** `AI_IsAIPlayer` and `AI_IsEnabled` are true for the AI opponent and false for the tester; `AI_Enable(tester, true)` raises nothing but changes nothing, at the start or late in the game, and `AI_GetDifficulty(tester)` raises "CpuPlayer 1000 not enabled": the tester's side has no AI state (questions to it made nothing). So the earlier "AI against AI" runs had only the opponent's AI playing | both |
+
 ## Verification
 
 - `weapon_production_pages`, all four armies: each page button sets its own mark and clears it, one
@@ -500,9 +521,9 @@ before the build was relied on; the screenshots were read.
   clicks: each weapon queued takes its price at once, a cancel gives it back, each weapon is made
   after its time at the head of the queue, and every weapon lies by the building with a rally point
   set far away.
-- Two AI-against-AI skirmishes of twelve game minutes, US against Wehrmacht and British against
-  Panzer Elite, every player with its shop and munitions (`ai_weapon_production`): no AI makes a
-  stand-in.
+- Two skirmishes of twelve game minutes against the Wehrmacht and the Panzer Elite AI, every player
+  with its shop and munitions (`ai_weapon_production`): no AI makes a stand-in. (The tester's side,
+  meant to be handed to the AI too, stayed idle: [Measured (2026-12-03)](#measured-2026-12-03).)
 - The start-up check (`--boots 20`, since building files change). The regression cases of veterancy,
   base reinforcement and squad weapons.
 - A manual scene for the owner, `tests/runtime/play/weapon_production.scar`.
@@ -531,8 +552,9 @@ runs below are of the final build: stand-ins with AI rating 0 and no weapon, the
 - **Probes** (`probe_weapon_production`, no failure): US `20261202T132911Z` (22 checks), Wehrmacht
   `20261202T133056Z` (18). Their captures of each ground version alone were read: all twenty show
   their model (section 4), none blank and no "Missing RGM" cube.
-- **AI** (`ai_weapon_production`, twelve game minutes with both sides played by the AI, every player
-  with its shop and 1500 munitions, no failure): US against Wehrmacht `20261202T133834Z`, British
+- **AI** (`ai_weapon_production`, twelve game minutes, the opponent's AI playing; the tester's side,
+  meant to be handed to the AI too, stayed idle, as measured on 2026-12-03; every player with its shop
+  and 1500 munitions, no failure): US against Wehrmacht `20261202T133834Z`, British
   against Panzer Elite `20261202T134102Z` (again `20261202T143156Z`, with the British truck's queue
   read through its squad). No weapon was made; at the shops the AIs bought veterancy
   upgrades (Wehrmacht), armoured cars and upgrades (Panzer Elite). On the first build: 17 weapons
@@ -621,8 +643,8 @@ Rulings made while building (2026-12-02), each with what it costs if wrong:
     soldiers included, because the stock one shows a missing model.
 16. **The British truck's infantry page skips cell 5**, its build menu.
 17. **The stand-ins get AI class rating 0 and no weapon**, as section 3 meant from the start; the
-    first build kept its templates' ratings and weapons, and both AIs made stand-ins. If wrong: an AI
-    spends munitions on weapons it leaves at its base.
+    first build kept its templates' ratings and weapons, and the Wehrmacht AI made stand-ins. If
+    wrong: an AI spends munitions on weapons it leaves at its base.
 18. **The page buttons' arrow covers the upgrade badge instead of erasing it**, because the badge lies
     on the weapon and erasing it left holes; the open page's button is the stock back button as it
     is. If wrong: new page art without a badge (an art task).
