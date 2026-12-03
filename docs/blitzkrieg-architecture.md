@@ -30,6 +30,7 @@ Read-only. Nothing in the installed `Blitzkrieg/` folder was changed.
 | Attributes | Loose `Blitzkrieg\DataAttrib` (30 hot-fix files, no houses) over archive layers `BKAttribMOD1`, `BKAttribPatch`, `BKAttribDLC2`, `BKAttribDLC1`, `BKAttrib` (with its 261 house overrides), then the stock archive. Missing layer names are tolerated and reserved for later patches | Loose `Hedgefire\DataAttrib` over the stock archives, including 234 house overrides (garrison repair) |
 | Data and art | Loose `Blitzkrieg\Data` over `BKDataPatch`, `BKData`, `BKArt*` and the stock archives; one archive per map | Loose `Hedgefire\Data` |
 | Launch | .NET launcher: `RelicCOH.exe -mod Blitzkrieg -dev -nomovies` (or through Steam) | `Start-Mod.cmd`: `RelicCOH.exe -mod Hedgefire -dev` |
+| AI scripts | Changed `ai/*.ai` in `BKData.sga` | Two stock files with listed edits (`config/ai-scripts.json`) and one module of its own, loose in `Hedgefire\Data\ai` |
 
 Loose override folders and `-dev` are the same deployment model. Archive layers suit a
 large mod that ships patches; this mod is small enough for loose files. Loose house overrides
@@ -161,7 +162,7 @@ could not cast a targeted Repair with those flags on its own structure (revision
 
 A precedent shows that the engine accepts a combination; how it behaves is measured with the
 [runtime harness](runtime-testing.md). Probes and cases are in `tests/runtime/cases/`; all
-measured from 2026-11-09 to 2026-12-02, with US units unless a row names another army.
+measured from 2026-11-09 to 2026-12-03, with US units unless a row names another army.
 
 | Behaviour | Measured by |
 | --- | --- |
@@ -228,6 +229,9 @@ measured from 2026-11-09 to 2026-12-02, with US units unless a row names another
 | The skirmish AI writes nothing to any log a run collects, and its state has no `Scar_DoString` that reaches SCAR. `AI_DoString(player, code)` runs Lua in an AI player's script state, so a question to the AI is answered through what it then does: asked for a stand-in by `Request_Production(..., PITEM_Spawn, ...)`, the shop makes it, its page closed (a `display` gate does not stop the AI) | `probe_ai_state` (runs `20261203T172050Z`, `172352Z`) |
 | The AI's script state has the squad, slot item and group functions SCAR has (`Squad_GetSlotItemCount`, `Squad_Count`, `Player_GetSquads`, `SGroup_ForEach`, `BP_GetID`), and the stock AI libraries are global to a module it imports | `probe_ai_state` |
 | Only the launcher's opponent is an AI player: `AI_Enable(tester, true)` gives a person's side no AI (`AI_IsEnabled` stays false, `AI_GetDifficulty` raises "CpuPlayer 1000 not enabled"). `AI_SetDifficulty(opponent, AD_Standard)` reaches the AI's own `s_diffLevel` within 3 s; the launcher's AI plays at 2 (Hard) | `probe_ai_state` |
+| A squad requirement with reason `usage` (`required_player_upgrade`, `required_structure`, `required_entity`, `required_binary_expr` `or`) greys the squad's button and refuses a click; its help shows the engine's "Requires: <name>" in red for every one of these kinds, with no text of its own (`ui_name` 0) | `weapon_production_locks` |
+| A squad queued when its requirement goes stays in the queue, neither made nor refunded (its help reads "Producing..."), and is made at once when the requirement holds again | `weapon_production_locks` (stages 5 and 7) |
+| A stock AI rule's once-a-game roll can be pinned in the AI's state with `AI_DoString` (`s_RANDOM_RULES_PURCHASE1` of `ai/rules_tech_purchase.ai`) | `ai_kampfkraft_centre` |
 
 ## This project against these patterns (audit, 2026-11-07)
 

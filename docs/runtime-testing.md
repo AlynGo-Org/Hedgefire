@@ -216,6 +216,11 @@ Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; th
   weapons the shop makes. Copy that pattern to look into the AI's state when a case fails.
 - **Difficulty.** `AI_SetDifficulty(player, AD_Standard)` reaches the AI's own `s_diffLevel` within
   3 s (`AD_Easy` 0 to `AD_Hardest` 3).
+- **Steering a chance.** A stock AI rule that rolls dice once a game can be pinned through
+  `AI_DoString` so that a case cannot pass by luck: `ai_kampfkraft_centre` sets the roll to its worst
+  value, so only a rule without the roll passes.
+- **What the AI does with its own munitions.** A case that gives the AI resources shows what it can
+  do; `probe_ai_weapon_economy` gives none and shows what it does in a game.
 
 ### Screenshots
 
@@ -319,6 +324,10 @@ window.
   rally point.
 - Give the panel a moment after a page or menu button before the next click: a click right after it
   pressed the button the main mode still showed (run `20261202T142110Z` queued a British squad).
+- A case that needs a press at a given moment logs it as an info line starting with `ACTION`, with
+  the cells' window coordinates (`weapon_production_locks`); the agent watches the newest SCAR log for
+  those lines and presses them in order. A posted mouse move (`move_mouse_in_window`) shows a
+  button's tooltip after about 2 s, so a requirement's text is read from a capture of the hover.
 
 ## Crashes
 

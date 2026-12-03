@@ -1868,20 +1868,20 @@ git commit -m "Let the Wehrmacht AI build its Kampfkraft Centre without the dice
 - Modify: `README.md`, `docs/runtime-testing.md`, `docs/blitzkrieg-architecture.md`,
   `docs/weapon-production.md`, the memory file `coh-project-state.md`
 
-- [ ] **Step 1: Data checks.** Each must print ok: `node scripts/build-veterancy.js --check`,
+- [x] **Step 1: Data checks.** Each must print ok: `node scripts/build-veterancy.js --check`,
   `node scripts/build-garrison-repair.js --check`, `node scripts/build-elite-mortar.js --check`,
   `node scripts/build-base-reinforcement.js --check`, `node scripts/build-squad-weapons.js --check`,
   `node scripts/build-weapon-production.js --check`, `node scripts/verify-toolchain.js`,
   `python scripts/manage.py check`.
-- [ ] **Step 2: Regression cases** (speed 8, each exit 0 with the checks named):
+- [x] **Step 2: Regression cases** (speed 8, each exit 0 with the checks named):
   `weapon_production_pages` for `allies` (6), `allies_commonwealth` (8), `axis` (6),
   `axis_panzer_elite` (6); `weapon_production_delivery` for the same four (29, 29, 21, 21);
   `veterancy_five_ranks --race axis` (65); `base_reinforcement_hq --race allies_commonwealth` (27);
   `squad_weapons_capacity --race allies` (10); `squad_weapons_drop --race axis` (64). Read the pages
   captures: the weapons now show greyed (no step given), the pages and the own buttons as before.
-- [ ] **Step 3: Start-up check.** `python scripts/run-runtime-test.py --boots 20`. Expected: 20 clean
+- [x] **Step 3: Start-up check.** `python scripts/run-runtime-test.py --boots 20`. Expected: 20 clean
   starts, no crash.
-- [ ] **Step 4: Documentation.**
+- [x] **Step 4: Documentation.**
   - `docs/weapon-production.md`: the status line says the extension was built and verified on
     2026-12-03 with this plan; "Verified (2026-12-03)" gets the regression and start-up runs; the
     extension's "Verification" list is ticked against what ran; calls 19 to 27 confirmed or changed by
@@ -1903,11 +1903,11 @@ git commit -m "Let the Wehrmacht AI build its Kampfkraft Centre without the dice
     `| AI scripts | Changed `ai/*.ai` in `BKData.sga` | Two stock files with listed edits (`config/ai-scripts.json`) and one module of its own, loose in `Hedgefire\Data\ai` |`;
     "Measured in game": rows for the requirement facts measured in Task 4 (a `usage` requirement greys a
     stand-in's button and refuses the click; what a queued squad does when its requirement falls).
-- [ ] **Step 5: Memory.** Update `coh-project-state.md` in the auto-memory folder: weapon production
+- [x] **Step 5: Memory.** Update `coh-project-state.md` in the auto-memory folder: weapon production
   now unlocks in two steps per army and the AI buys weapons (hand-over to its squads, steering), with
   the date and this plan's path; what is still unconfirmed in game (LAN, campaign, tooltips if not
   measured). Keep its line in `MEMORY.md` current.
-- [ ] **Step 6: Commit.**
+- [x] **Step 6: Commit.**
 
 ```powershell
 python scripts/check-identity.py --tracked --git
@@ -1983,3 +1983,11 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
     (40 % in one build order), so a case relying on the roll would pass on the stock rule more often
     than not — the fail-first run (`20261203T194418Z`) failed and the run with the steering
     (`20261203T194818Z`) passed — none.
+14. Ruling: a probe the plan did not name, `probe_ai_weapon_economy`, measured what the AI buys with
+    only its own munitions (the AI cases give it 800): at Hard the US AI made 7 weapons in 20 minutes,
+    the Wehrmacht AI 1 and 2 in two games. The levels (call 24) stay as approved; the numbers go to
+    the owner as call 29 — a case that hands the AI resources cannot show how a real game goes —
+    if the owner wants more purchases, lower reserves are a config change.
+15. Ruling: the plan's calls list gets calls 28 (the waiting queued weapon, open) and 29 (the AI's
+    purchase rate); the rulings about test method stay in this record — calls are what the owner may
+    change in the product — none.

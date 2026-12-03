@@ -20,9 +20,11 @@ by [`plans/2026-12-02-weapon-production.md`](plans/2026-12-02-weapon-production.
 [Verified](#verified-2026-12-02)). Production through a building's buttons (the queue, its time and
 price, cancelling, the rally point) is checked with posted clicks in the test game's window, because
 no script call makes a building produce ([Measured](#measured-2026-12-02)). Not released ([`changes.md`](changes.md)); LAN and the
-campaign are checked by hand. **Extension designed 2026-12-03, for the owner's approval**: the
-weapons unlock in two steps per army, and the AI buys them too
-([Unlocks and the AI](#unlocks-and-the-ai-designed-2026-12-03)).
+campaign are checked by hand. **Extension approved by the owner on 2026-12-03, built and verified in
+Skirmish the same day** by [`plans/2026-12-03-weapon-unlocks-and-ai.md`](plans/2026-12-03-weapon-unlocks-and-ai.md):
+the weapons unlock in two steps per army, and the AI buys them too
+([Unlocks and the AI](#unlocks-and-the-ai-designed-2026-12-03); results and one open defect:
+[Verified (2026-12-03)](#verified-2026-12-03)).
 
 ## Decisions (owner, 2026-12-02)
 
@@ -435,18 +437,24 @@ choice is made from game state alone, the same on every machine of a LAN game.
 
 ### Verification of the extension
 
-- The build: every stand-in carries exactly its page's unlock (`--check`).
+What ran is in [Verified (2026-12-03)](#verified-2026-12-03):
+
+- The build: every stand-in carries exactly its page's unlock (`--check`). Done; a mutation that
+  dropped the second step was caught on exactly the ten anti-tank stand-ins.
 - `weapon_production_locks` (new), all four armies, through posted clicks: before the unlock a page's
   weapon cannot be queued (no price taken) and shows greyed; after it (the case completes the upgrade
   or puts down the building or truck) it is queued and made; a structure's unlock goes when the
-  building is destroyed. Captures of a locked and an open page are read.
+  building is destroyed. Captures of a locked and an open page are read. Done; it also measured what
+  becomes of a queued weapon when the first step falls (the open defect).
 - `ai_weapon_production`, now the other way round: each army's AI against a passive tester (a
   person's side cannot be handed to the AI: [Measured (2026-12-03)](#measured-2026-12-03)), four runs,
   the AI with resources and a tester's tank in sight from minute 5: it makes weapons at its shop only
-  after its unlock, one at a time, anti-tank ones once it has seen the tank, and its squads hold them;
-  it still buys its own upgrades. A longer game at Standard without help: the Wehrmacht AI builds its
-  Kampfkraft Centre itself.
-- The existing weapon production cases and the manual scene grant the unlocks they need.
+  after its unlock, one at a time, anti-tank ones once it has seen the tank, and its squads hold them.
+  Done. How often an AI buys with only its own munitions: `probe_ai_weapon_economy`. A longer game at
+  Standard without help: the Wehrmacht AI builds its Kampfkraft Centre itself (`ai_kampfkraft_centre`,
+  with the stock roll set to its worst). Done.
+- The existing weapon production cases and the manual scene grant the unlocks they need. Done
+  (`weapon_production_ui` run; the scene is for the owner).
 - Regressions of veterancy, base reinforcement and squad weapons; the start-up check (`--boots 20`).
 
 ### Calls made here (the owner may change them)
@@ -480,6 +488,18 @@ Settled while planning (2026-12-03, [`plans/2026-12-03-weapon-unlocks-and-ai.md`
 27. **Requirement text.** The unlock requirements carry no text of their own (`ui_name` 0), as nearly
     all stock requirements of these kinds; the engine names the building or upgrade. If the hover in
     `weapon_production_locks` shows no readable text, Hedgefire strings are added.
+
+Measured against these calls (2026-12-03): 19, 20, 21 and 27 hold as written ([Verified
+(2026-12-03)](#verified-2026-12-03)); 25 and 26 were not exercised (no campaign run, no error met).
+Added while building:
+
+28. **A queued weapon waits when its first step falls** (measured; the engine's rule for a queued
+    item whose requirement goes): it stays in the queue, neither made nor refunded, and is made the
+    moment the step stands again. Open for the owner: a rule that cancels and refunds such a weapon.
+29. **How often the AI buys** (calls 22 and 24, measured with only its own munitions at Hard,
+    `probe_ai_weapon_economy`): the US AI made 7 weapons in 20 minutes, the Wehrmacht AI 1 and, in a
+    second game, 2, its munitions going to its own purchases first. If the AI should buy more: lower reserves or a higher
+    budget weight (`config ai.levels`).
 
 ## Measured (2026-12-02)
 
@@ -641,6 +661,23 @@ posted clicks in the test game's window; run ids are folders under `reports/runt
   Barracks at minute 10, Sturm Armory 15, Panzer Command 20); with Hedgefire's
   `ai/rules_tech_purchase.ai` (`20261203T194818Z`) the Kampfkraft Centre stood at minute 9, with the
   Krieg Barracks.
+- **With its own munitions** (`probe_ai_weapon_economy`, twenty game minutes at Hard, nothing given
+  but the shop and the steps of `ai_weapon_production`): the Wehrmacht AI made 1 weapon
+  (`20261203T195306Z`) and 2 (`20261203T201443Z`, an MP40 at game second 836 and an MG42 at 926), its
+  munitions going to its own purchases first; the US AI made 7 (`20261203T195630Z`, the first at
+  minute 7). See call 29.
+- **Regressions** (speed 8, no failure): `weapon_production_pages` US `20261203T200044Z` (6 checks),
+  British `20261203T200152Z` (8), Wehrmacht `20261203T200258Z` (6), Panzer Elite `20261203T200358Z`
+  (6), the captures read: the page buttons as before, the weapons on the pages greyed (no step
+  given); `weapon_production_delivery` US `20261203T200501Z` (29), British `20261203T200609Z` (29),
+  Wehrmacht `20261203T200715Z` (21), Panzer Elite `20261203T200815Z` (21); `veterancy_five_ranks`
+  Wehrmacht 65 (`20261203T200917Z`); `base_reinforcement_hq` British 27 (`20261203T201052Z`);
+  `squad_weapons_capacity` US 10 (`20261203T201201Z`); `squad_weapons_drop` Wehrmacht 64
+  (`20261203T201322Z`).
+- **Start-up check** (`--boots 20`, since squad files changed): 20 clean starts, no crash
+  (`20261203T201828Z-boots`).
+- **Data**: every build's `--check`, `scripts/verify-toolchain.js` and `manage.py check`: ok.
+- **Not covered by a script**: LAN and campaign, by hand; the manual scene is ready for the owner.
 
 ## Manual test scene
 
