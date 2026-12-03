@@ -1402,7 +1402,7 @@ end}})
 TZ_Run(steps)
 ```
 
-- [ ] **Step 2: Watch it fail.** `python scripts/run-runtime-test.py ai_weapon_production --timeout 1200`.
+- [x] **Step 2: Watch it fail.** `python scripts/run-runtime-test.py ai_weapon_production --timeout 1200`.
   Expected: exit 1, both players `fail|... made a weapon|0 made` (no AI buys weapons yet).
 - [x] **Step 3: The AI copies' library.** Create `scripts/lib/ai-scripts.js`:
 
@@ -1654,7 +1654,7 @@ function hedgefire_weapon_purchase.register()
 end
 ```
 
-- [ ] **Step 5: The rest of `ai` in the configuration.** In `config/weapon-production.json`'s `"ai"`,
+- [x] **Step 5: The rest of `ai` in the configuration.** In `config/weapon-production.json`'s `"ai"`,
   before `"receivers"`, add:
 
 ```json
@@ -1672,7 +1672,7 @@ end
                    "mg42": 60, "mg42_hmg": 40, "mp40": 45, "mp44": 55, "g43": 40, "fg42": 50, "flammenwerfer": 35},
 ```
 
-- [ ] **Step 6: The build writes the module and the copies.** In `scripts/build-weapon-production.js`:
+- [x] **Step 6: The build writes the module and the copies.** In `scripts/build-weapon-production.js`:
   add `const aiScripts = require('./lib/ai-scripts');` after `const layer = require('./lib/weapon-production');`.
   After the line `assert(scarutil.imports(importLine), ...)` add:
 
@@ -1722,13 +1722,13 @@ const dataFiles = [{relative: config.scar.module, text: scarTemplate.replace(DAT
   `'python scripts/run-runtime-test.py ai_weapon_production --race <race> --enemy-race <race> --timeout 1200'`
   and add `'python scripts/run-runtime-test.py weapon_production_locks --race <race> --speed 1 --timeout 1500 (posted clicks)'`,
   `'python scripts/run-runtime-test.py weapon_production_ai_delivery --race allies --enemy-race <race>'`.
-- [ ] **Step 7: Build and check.** `node scripts/build-weapon-production.js --write`, then `--check`.
+- [x] **Step 7: Build and check.** `node scripts/build-weapon-production.js --write`, then `--check`.
   Expected: ok, `data_files` 4 (the SCAR module, `scarutil.scar`, the AI module, `default.ai`). Then `Select-String -Path workspace\Hedgefire\Data\ai\default.ai -Pattern "hedgefire_weapon_purchase"`
   prints exactly two lines (the import and the register call).
-- [ ] **Step 8: Put a defect back once.** In `config/ai-scripts.json` change `"after": "import( 'ai-view.ai' )"`
+- [x] **Step 8: Put a defect back once.** In `config/ai-scripts.json` change `"after": "import( 'ai-view.ai' )"`
   to `"after": "import( 'ai-viewX.ai' )"`; `--check` must fail with `the line "import( 'ai-viewX.ai' )" must occur exactly once`.
   Restore it; `--check` ok.
-- [ ] **Step 9: Deploy and run the AI games.** `python scripts/manage.py deploy`, `check`; then
+- [x] **Step 9: Deploy and run the AI games.** `python scripts/manage.py deploy`, `check`; then
   `python scripts/run-runtime-test.py ai_weapon_production --timeout 1200` and
   `python scripts/run-runtime-test.py ai_weapon_production --race allies_commonwealth --enemy-race axis_panzer_elite --timeout 1200`.
   Expected: exit 0 each, 9 checks (the first poll and four per side). Read every minute line: weapons made after the steps, handed over,
@@ -1737,7 +1737,7 @@ const dataFiles = [{relative: config.scar.module, text: scarTemplate.replace(DAT
   `hedgefire_weapon_purchase.army ~= nil`, `not hedgefire_weapon_purchase.busy()`, `hedgefire_weapon_purchase.room()`,
   `next(hedgefire_weapon_purchase.producible()) ~= nil`, `s_buildorder_phase == false`), each asking for
   another stand-in, find the failing link, fix it, and run the game again.
-- [ ] **Step 10: Docs and commit.** `docs/weapon-production.md`: "Verified (2026-12-03)" gets an
+- [x] **Step 10: Docs and commit.** `docs/weapon-production.md`: "Verified (2026-12-03)" gets an
   **AI** item (both runs: weapons made per side, handed over, laid, the first weapon's minute); the
   Non-goals line "The AI does not use the shops. (Until the extension of 2026-12-03, section 8.)"
   becomes "None of the AI's own tactics change: it only buys weapons (section 8)." `docs/changes.md`:
@@ -1971,3 +1971,9 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 10. Ruling: Task 5's commit adds its own `docs/changes.md` line for the hand-over (the project rule
     puts a change's line in the commit that makes it), and Task 6 merges it into the AI line the plan
     gives there — the project rule wins over the plan's grouping — none.
+11. Ruling: the AI files get `-text` in `.gitattributes`, as the SCAR files do: the build checks them
+    byte for byte, the copy of `ai/default.ai` keeps the stock CRLF and the module LF, and the
+    repository converts line endings on checkout otherwise — not in the plan, found when staging —
+    none.
+12. Ruling: Task 6 Step 9 ran as ruling 2 set it (four runs, the opponent's AI per army, 6 checks
+    each), not the two "AI against AI" games the step names — measured — none.

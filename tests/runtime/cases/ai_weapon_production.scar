@@ -1,103 +1,155 @@
--- Case: the skirmish AI and the weapon shops (docs/weapon-production.md, "Verification": no AI makes a
--- stand-in). The tester's side is handed to the AI, every player gets its army's shop beside its start
--- (the British have theirs, the HQ truck) and munitions to spend, and both AIs play for twelve game
--- minutes. Checked: every player has a shop once the scene is set (a shop may fall later in the game:
--- the US Supply Yard was destroyed in minute 11 of run 20261202T123916Z), and no weapon was made.
--- Every minute each player's shops, what they have queued (by blueprint name) and the rule's count of
--- weapons made are logged. A first version placed no shops and neither AI built one in twelve minutes
--- (run 20261202T115236Z); the second found both AIs making stand-ins (17 weapons, run
--- 20261202T123916Z), which kept the AI ratings and weapons of their templates.
--- Run: python scripts/run-runtime-test.py ai_weapon_production --timeout 1200
---      (and --race allies_commonwealth --enemy-race axis_panzer_elite for the other two armies)
+-- Case: the skirmish AI makes weapons at its shop (docs/weapon-production.md, "8. The AI" and
+-- "Verification of the extension"), for the opponent's army (--enemy-race). Only the launcher's
+-- opponent is an AI player (a person's side cannot be handed to the AI: probe_ai_state, 2026-12-03),
+-- so the tester stays passive. The opponent gets its army's shop beside its start (the British have
+-- theirs, the HQ truck) and 800 munitions. At minute 3 it is given its first step if it lacks it, at
+-- minute 7 its second (TZ_GrantWeaponUnlock; it may take a step itself); at minute 5 the tester gets
+-- a tank beside its start, so the AI has an enemy vehicle to answer. Fourteen game minutes. Every
+-- 0.5 s the case reads the opponent's shop queues, and records each weapon that enters one with the
+-- steps held at that moment. Checked:
+-- - every weapon entered a queue behind its lock: infantry after the first step, anti-tank after both;
+-- - never two weapons queued or being made at once;
+-- - it made a weapon, and an anti-tank one once the tank stood and both steps were held;
+-- - every weapon made went to one of its squads or, when none could take it, lay by the shop (the
+--   rule's counters: handed plus laid equals made), and at least one was handed over.
+-- Logged every minute: shops, queue, made, handed, laid, munitions, difficulty, steps.
+-- Earlier versions: the first build's Wehrmacht AI made 17 stand-ins (run 20261202T123916Z); with AI
+-- rating 0 it made none (runs 20261202T133834Z, 134102Z), the behaviour this case now reverses.
+-- Run: python scripts/run-runtime-test.py ai_weapon_production --race allies --enemy-race <race> --timeout 1200
+--      (a US opponent: --race axis --enemy-race allies)
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
-TZ_WATCHDOG_SECONDS = 900
+TZ_WATCHDOG_SECONDS = 1000
+local MINUTES, FIRST_STEP, TANK_MINUTE, SECOND_STEP = 14, 3, 5, 7
+-- The tester's tank, by the tester's army (the runs use the US or the Wehrmacht as the tester).
+local TANK = {allies = "sbps/races/allies/vehicles/m4_sherman_squad.lua", axis = "sbps/races/axis/vehicles/panzer_iv_squad.lua"}
 
 local me = Game_GetLocalPlayer()
 local data = Hedgefire_WeaponProduction
--- The player's shops near its start: buildings, or a vehicle squad's entity (the British HQ truck).
-local function shopsOf(player, army)
-	local list = {}
-	local function consider(entity)
-		for s = 1, table.getn(army.shops) do
-			if Entity_GetBlueprint(entity) == army.shops[s] then table.insert(list, entity) end
-		end
-	end
-	local found = EGroup_CreateIfNotFound("tz_awp_found")
-	EGroup_Clear(found)
-	World_GetEntitiesNearPoint(player, found, Player_GetStartingPosition(player), 200, OT_Player)
-	EGroup_ForEach(found, function(gid, idx, entity) consider(entity) end)
-	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
-		if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0)) end
-	end)
-	return list
-end
--- The names of what a shop has queued (TZ_ProductionQueue also reads the British HQ truck, which
--- queues on its squad).
-local function queued(shop)
-	local names = {}
-	local items = TZ_ProductionQueue(shop)
-	for i = 1, table.getn(items) do
-		local named, name = pcall(BP_GetName, items[i])
-		table.insert(names, named and tostring(name) or "?")
-	end
-	return table.getn(items), table.concat(names, ",")
-end
--- A point `d` metres from the player's start towards the map centre.
-local function nearStart(player, d)
+local side = nil
+local tankAt = nil
+
+local function nearStart(player, d, across)
 	local start = Player_GetStartingPosition(player)
 	local sx, sz = 1, 1
 	if start.x > 0 then sx = -1 end
 	if start.z > 0 then sz = -1 end
-	return World_Pos(start.x + sx * d, start.y, start.z + sz * d * 0.3)
+	return World_Pos(start.x + sx * d, start.y, start.z + sz * across)
 end
-local function everyPlayerHasAShop()
-	for p = 1, World_GetPlayerCount() do
-		local player = World_GetPlayerAt(p)
-		local army = data.armies[Player_GetRaceName(player)]
-		if army == nil or table.getn(shopsOf(player, army)) == 0 then return false end
+local function f(value) return string.format("%.0f", value) end
+-- The opponent's shops anywhere on the map: buildings, or a vehicle squad's entity (the British HQ truck).
+local function shops()
+	local list = {}
+	local function consider(entity)
+		for s = 1, table.getn(side.army.shops) do
+			if Entity_GetBlueprint(entity) == side.army.shops[s] then table.insert(list, entity) end
+		end
 	end
-	return true
+	local found = EGroup_CreateIfNotFound("tz_awp_found")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(side.player, found, World_Pos(0, 0, 0), 600, OT_Player)
+	EGroup_ForEach(found, function(gid, idx, entity) consider(entity) end)
+	SGroup_ForEach(Player_GetSquads(side.player), function(gid, idx, squad)
+		if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0)) end
+	end)
+	return list
 end
+-- The weapons queued at the opponent's shops, per weapon id, their total, and the number of shops.
+local function queued()
+	local counts, total = {}, 0
+	local list = shops()
+	for s = 1, table.getn(list) do
+		local items = TZ_ProductionQueue(list[s])
+		for i = 1, table.getn(items) do
+			for w = 1, table.getn(side.army.weapons) do
+				local weapon = side.army.weapons[w]
+				if weapon.squad == items[i] then
+					counts[weapon.id] = (counts[weapon.id] or 0) + 1
+					total = total + 1
+				end
+			end
+		end
+	end
+	return counts, total, table.getn(list)
+end
+local function sample()
+	local counts, total = queued()
+	if total > side.busiest then side.busiest = total end
+	for w = 1, table.getn(side.army.weapons) do
+		local weapon = side.army.weapons[w]
+		for n = 1, (counts[weapon.id] or 0) - (side.counts[weapon.id] or 0) do
+			local unlocked = TZ_PageUnlocked(side.player, weapon.page)
+			side.entered = side.entered + 1
+			if not unlocked then side.violations = side.violations + 1 end
+			if weapon.page == "anti_tank" and tankAt ~= nil then side.anti_tank = side.anti_tank + 1 end
+			TZ_Log("info", "queued " .. weapon.id .. " (" .. weapon.page .. ") at game second " .. f(World_GetGameTime()) ..
+				(unlocked and "" or " BEFORE ITS LOCK") .. "; munitions " .. f(Player_GetResource(side.player, RT_Munition)))
+		end
+	end
+	side.counts = counts
+end
+local function sampleRule()
+	local ok, problem = pcall(sample)
+	if not ok then TZ_Log("info", "sampler: " .. tostring(problem)) end
+end
+local function grant(page)
+	if TZ_HasWeaponUnlock(side.player, page) then
+		TZ_Log("info", "the " .. page .. " step was taken by the AI")
+	else
+		local d = 25
+		if page == "anti_tank" then d = 65 end
+		TZ_GrantWeaponUnlock(side.player, page, nearStart(side.player, d, 30))
+		TZ_Log("info", "the " .. page .. " step given")
+	end
+end
+local function tally()
+	return data.by_player[Player_GetID(side.player)] or {made = 0, handed = 0, laid = 0}
+end
+local function record(minute)
+	local counts, total, count = queued()
+	local t = tally()
+	local known, level = pcall(AI_GetDifficulty, side.player)
+	TZ_Log("info", "minute " .. minute .. ", " .. side.name .. ": shops " .. count .. ", queued " .. total .. ", made " .. t.made ..
+		", handed " .. t.handed .. ", laid " .. t.laid .. ", munitions " .. f(Player_GetResource(side.player, RT_Munition)) ..
+		", difficulty " .. tostring(level) .. ", steps " .. tostring(TZ_HasWeaponUnlock(side.player, "infantry")) .. "/" .. tostring(TZ_HasWeaponUnlock(side.player, "anti_tank")))
+end
+
 local steps = {
-	{name = "rule loaded", poll = function() return data ~= nil end, timeout = 1, required = true},
+	{name = "rule loaded", poll = function() return data ~= nil and data.by_player ~= nil and TANK[Player_GetRaceName(me)] ~= nil end, timeout = 1, required = true},
 	{name = "setup", run = function()
-		local ok, problem = pcall(AI_Enable, me, true)
-		TZ_Log("info", "AI_Enable(tester) " .. (ok and "called" or ("raised " .. tostring(problem))))
 		for p = 1, World_GetPlayerCount() do
 			local player = World_GetPlayerAt(p)
-			local race = Player_GetRaceName(player)
-			local army = data.armies[race]
-			if army ~= nil and race ~= "allies_commonwealth" then
-				Util_CreateEntities(player, EGroup_Create("tz_awp_shop_" .. p), army.shops[1], nearStart(player, 45), 1)
+			if player ~= me then
+				local race = Player_GetRaceName(player)
+				side = {player = player, army = data.armies[race], name = "the " .. race .. " AI", counts = {}, busiest = 0, entered = 0, violations = 0, anti_tank = 0}
+				if race ~= "allies_commonwealth" then
+					Util_CreateEntities(player, EGroup_Create("tz_awp_shop"), side.army.shops[1], nearStart(player, 45, 13), 1)
+				end
+				Player_SetResource(player, RT_Munition, 800)
 			end
-			Player_SetResource(player, RT_Munition, 1500)
 		end
+		Rule_AddInterval(sampleRule, 0.5)
 	end},
-	{name = "every player has a shop", poll = everyPlayerHasAShop, timeout = 5},
 }
-local function record(minute)
-	for p = 1, World_GetPlayerCount() do
-		local player = World_GetPlayerAt(p)
-		local army = data.armies[Player_GetRaceName(player)]
-		local shops, size, names = 0, 0, {}
-		if army ~= nil then
-			local list = shopsOf(player, army)
-			shops = table.getn(list)
-			for i = 1, shops do
-				local n, text = queued(list[i])
-				size = size + n
-				if text ~= "" then table.insert(names, text) end
-			end
+for minute = 1, MINUTES do
+	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function()
+		record(minute)
+		if minute == FIRST_STEP then grant("infantry") end
+		if minute == SECOND_STEP then grant("anti_tank") end
+		if minute == TANK_MINUTE then
+			Util_CreateSquads(me, SGroup_Create("tz_awp_tank"), BP_GetSquadBlueprint(TANK[Player_GetRaceName(me)]), TZ_NearStart(20, 10))
+			tankAt = World_GetGameTime()
+			TZ_Log("info", "the tester's tank stands")
 		end
-		TZ_Log("info", "minute " .. minute .. ", player " .. p .. " (" .. Player_GetRaceName(player) .. "): shops " .. shops ..
-			", queued " .. size .. " [" .. table.concat(names, ";") .. "], made so far " .. data.made)
-	end
-end
-for minute = 1, 12 do
-	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function() record(minute) end})
+	end})
 end
 TZ_Append(steps, {{name = "end", wait = 1, run = function()
-	TZ_Check("no AI made a weapon", data.made == 0, data.made .. " made")
+	local t = tally()
+	TZ_Check(side.name .. ": every weapon behind its lock", side.violations == 0, side.violations .. " of " .. side.entered .. " before their lock")
+	TZ_Check(side.name .. ": one weapon at a time", side.busiest <= 1, "at most " .. side.busiest .. " queued at once")
+	TZ_Check(side.name .. ": made a weapon", t.made >= 1, t.made .. " made")
+	TZ_Check(side.name .. ": an anti-tank weapon once the tank stood", side.anti_tank >= 1, side.anti_tank .. " queued")
+	TZ_Check(side.name .. ": each weapon handed over or laid", t.handed + t.laid == t.made and t.handed >= 1,
+		t.made .. " made, " .. t.handed .. " handed, " .. t.laid .. " laid")
 end}})
 TZ_Run(steps)

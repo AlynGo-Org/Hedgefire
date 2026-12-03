@@ -391,8 +391,9 @@ budget (`ai_budget:add`, and the munitions budget type's list). Each purchase ro
    stand-ins and that the engine lets it make (`AIProduction_CanProduce` with the production list's
    id, the check the stock unit purchase makes and the one that made the first build's stand-ins:
    the shop stands, the page is unlocked).
-2. **Wait** while a weapon of this AI is queued or being made (`Task_CountPBG`), and while none of
-   its infantry squads has room for one more weapon (one per man, [squad-weapons.md](squad-weapons.md)).
+2. **Wait** while a weapon of this AI is requested, queued or being made (`UtilPBG_CountTotal`), until
+   its level's interval has passed since its last request, and while none of its receiving squads has
+   a soldier without an item (one per man, [squad-weapons.md](squad-weapons.md)).
 3. **Choose**: an anti-tank weapon once the AI has seen enemy vehicles (its own army analysis), else
    an infantry weapon, by a preference per weapon (config); never one that none of its squads can
    take.
@@ -400,8 +401,10 @@ budget (`ai_budget:add`, and the munitions budget type's list). Each purchase ro
    own upgrades; then `Request_Production` with `PITEM_Spawn`, which queues the stand-in at the shop
    as a click does.
 
-The budget's weight and the reserve follow the AI's difficulty (easy rarely, hardest most), in
-`config/weapon-production.json` (`ai`). The stand-ins keep AI class rating 0, so the stock unit
+The budget's weight, the reserve and the interval follow the AI's difficulty (easy rarely, hardest
+most), in `config/weapon-production.json` (`ai`); the module is
+`scripts/templates/weapon-purchase.ai`, written with Hedgefire's copy of `ai/default.ai` (stock text
+plus the edits of `config/ai-scripts.json`) by `scripts/build-weapon-production.js`. The stand-ins keep AI class rating 0, so the stock unit
 purchase still never makes them.
 
 **Steering** (owner, 2026-12-03): Hedgefire's copy of `ai/rules_tech_purchase.ai` lets the Wehrmacht
@@ -622,6 +625,16 @@ posted clicks in the test game's window; run ids are folders under `reports/runt
   (`20261203T192141Z`) the first check failed with the weapon on the ground, and the AI's Pioneers
   then picked up the weapons lying by them by themselves. A person's weapons are unchanged:
   `weapon_production_delivery`, US `20261203T192651Z`, 29 checks, no failure.
+- **AI** (`ai_weapon_production`, fourteen game minutes at speed 8, the opponent's AI at Hard with
+  its army's shop placed by its start and 800 munitions, the first step given at minute 3 and the
+  second at minute 7 unless the AI took it, a tank of the tester's from minute 5; 6 checks each, no
+  failure): Wehrmacht `20261203T193237Z` (MG42 at game second 183, FG42, then a Panzerschreck; 3
+  made, the Sturm Armory built by the AI itself), British `20261203T193510Z` (BAR at 187, Bren, BAR,
+  two Thompsons, then a bazooka; 6), Panzer Elite `20261203T193742Z` (MG42 at 182, then three
+  Panzerschrecks; 4), US `20261203T194012Z` (BAR at 185, Bren, BAR, then a bazooka, a PIAT, a bazooka
+  and a recoilless rifle; 7). In every run: no weapon before its lock, never two at once, requests 90 s
+  apart (Hard's interval), anti-tank weapons once the tank stood, and every weapon handed to a squad
+  (none laid). Before the module (`20261203T192904Z`, Wehrmacht) the AI made none.
 
 ## Manual test scene
 
@@ -647,7 +660,7 @@ first step's building or truck and see both pages lock again; then the productio
 
 ## Non-goals
 
-- The AI does not use the shops. (Until the extension of 2026-12-03, [section 8](#8-the-ai).)
+- None of the AI's own tactics change: it only buys weapons ([section 8](#8-the-ai)).
 - No Drop button and no drop on death for the weapons that get a new ground version.
 - The stock weapon packages do not change.
 

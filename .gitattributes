@@ -2,6 +2,10 @@
 # line endings exactly as committed (no CRLF conversion on checkout), or the build's check fails.
 workspace/Hedgefire/Data/scar/*.scar -text
 scripts/templates/*.scar -text
+# The AI scripts too (docs/weapon-production.md, section 8): the copies of stock AI scripts keep the
+# stock CRLF, the module and its template LF.
+workspace/Hedgefire/Data/ai/*.ai -text
+scripts/templates/*.ai -text
 # Patches to the bundled tools must keep the tools' own (LF) line endings to apply.
 patches/*.patch -text
 # The soldier blueprints and held models a build writes and checks byte for byte (docs/held-weapon-models.md):

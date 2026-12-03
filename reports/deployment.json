@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261203T192309287774Z",
+  "deployed_at_utc": "20261203T193218508122Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -3460,6 +3460,14 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/holland/buildings/wood_3x2_green_w_red_01/wood_3x2_green_w_red_01.rgd",
       "sha256": "3aa4f91292d7b4ede7bcfc9fc589e677083a093be4766cd2be68bd48a2312362"
+    },
+    {
+      "path": "Hedgefire/Data/ai/default.ai",
+      "sha256": "47b1fe70d5d4bfaea9a661444a9d2379c7984dd39ef7ee70d99683bc8d7ab2ab"
+    },
+    {
+      "path": "Hedgefire/Data/ai/hedgefire_weapon_purchase.ai",
+      "sha256": "824911dbed9ba14c098762a41c5643e0d2bb6e51c56773135c116b4f0514f5b9"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_base_reinforcement.scar",

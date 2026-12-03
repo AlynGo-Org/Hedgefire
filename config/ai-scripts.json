@@ -1,0 +1,18 @@
+{
+  "note": "Hedgefire's copies of stock AI scripts (ai/*.ai in WW2Data.sga): each is the stock file with these edits, written by scripts/lib/ai-scripts.js for every build that owns an AI module (scripts/build-weapon-production.js). Blitzkrieg ships its own changed AI scripts the same way (BKData.sga). Each edit's line or lines must occur exactly once in the stock text.",
+  "stock_archive": "WW2/Archives/WW2Data.sga",
+  "files": [
+    {
+      "path": "Data/ai/default.ai",
+      "stock_path": "Data\\ai\\default.ai",
+      "edits": [
+        {"why": "Weapon production's AI purchases (docs/weapon-production.md, section 8): their module, after the stock imports.",
+         "after": "import( 'ai-view.ai' )",
+         "lines": ["import( 'hedgefire_weapon_purchase.ai' )"]},
+        {"why": "Their munitions budget beside the stock budgets, wherever InitializeStrategies runs (at the start and in Reset).",
+         "after": "\tai_budget:add( \"BUDGET_SquadAbility\", ability_money_cache, 5, true, 1 )",
+         "lines": ["\thedgefire_weapon_purchase.register()"]}
+      ]
+    }
+  ]
+}

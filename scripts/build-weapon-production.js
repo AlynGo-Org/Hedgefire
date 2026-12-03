@@ -27,6 +27,7 @@ const scarutil = require('./lib/scarutil');
 const squadWeapons = require('./lib/squad-weapons');
 const veterancy = require('./lib/veterancy');
 const layer = require('./lib/weapon-production');
+const aiScripts = require('./lib/ai-scripts');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -330,7 +331,40 @@ assert.equal(scarTemplate.split(DATA_MARK).length, 2, `${config.scar.template}: 
 assert(!scarTemplate.includes('\r'), `${config.scar.template}: LF line endings`);
 const importLine = `import("${path.basename(config.scar.module)}")`;
 assert(scarutil.imports(importLine), `config/scarutil.json lacks ${importLine}`);
-const dataFiles = [{relative: config.scar.module, text: scarTemplate.replace(DATA_MARK, scarData)}, {relative: scarutil.path, text: scarutil.build()}];
+
+// --- The AI's weapon purchases (section 8): the module and Hedgefire's copies of the stock AI scripts --
+const LEVELS = ['easy', 'standard', 'hard', 'hardest'];
+for (const level of LEVELS) for (const key of ['weight', 'reserve', 'interval']) {
+  assert(Number.isFinite(config.ai.levels[level]?.[key]) && config.ai.levels[level][key] > 0, `config ai.levels.${level}.${key}`);
+}
+for (const weapon of config.weapons) assert(Number.isFinite(config.ai.preference[weapon.id]), `config ai.preference lacks ${weapon.id}`);
+const aiData = [
+  `\tbudget = "${config.ai.budget}",`,
+  `\tgroup = ${config.ai.group},`,
+  `\tpriority = ${config.ai.priority},`,
+  '\t-- Per difficulty: budget weight, munitions kept after a price, seconds between two requests.',
+  '\tlevels = {',
+  ...LEVELS.map(level => `\t\t${level} = {weight = ${config.ai.levels[level].weight}, reserve = ${config.ai.levels[level].reserve}, interval = ${config.ai.levels[level].interval}},`),
+  '\t},',
+  '\t-- Per army: the stand-ins its shops make, and the squads its weapons are handed to.',
+  '\tarmies = {',
+  ...config.shops.map(shop => [
+    `\t\t${shop.army} = {`,
+    '\t\t\tweapons = {',
+    ...layer.weaponsOf(shop).map(w => `\t\t\t\t{id = "${w.id}", page = "${w.page}", preference = ${config.ai.preference[w.id]}, path = "${luaPath(layer.standinSquad(shop.army, w.id))}"},`),
+    '\t\t\t},',
+    `\t\t\treceivers = {${[...config.ai.receivers[shop.army].first, ...config.ai.receivers[shop.army].second].map(squad => `"${luaPath(squad)}"`).join(', ')}},`,
+    '\t\t},',
+  ].join('\n')),
+  '\t},',
+].join('\n') + '\n';
+const aiTemplate = fs.readFileSync(path.join(lib.kit, config.ai.template), 'latin1');
+assert.equal(aiTemplate.split(DATA_MARK).length, 2, `${config.ai.template}: one ${DATA_MARK.trim()} line`);
+assert(!aiTemplate.includes('\r'), `${config.ai.template}: LF line endings`);
+const aiImport = `import( '${path.basename(config.ai.module)}' )`;
+assert(aiScripts.imports(aiImport), `config/ai-scripts.json lacks ${aiImport}`);
+const dataFiles = [{relative: config.scar.module, text: scarTemplate.replace(DATA_MARK, scarData)}, {relative: scarutil.path, text: scarutil.build()},
+  {relative: config.ai.module, text: aiTemplate.replace(DATA_MARK, aiData)}, ...aiScripts.build()];
 const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
 
 // --- Write or verify ---------------------------------------------------------------------------------
@@ -418,13 +452,16 @@ if (write && !failures.length) {
     own_buttons: layerFiles.filter(relative => layer.ownerOf(relative)).map(relative => ({file: relative,
       written_by: shopFiles.some(file => file.relative === relative) ? 'build-weapon-production.js' : 'another build (it applies scripts/lib/weapon-production.js)'})),
     scar: {module: config.scar.module, import: importLine, interval: config.scar.interval, front_margin: config.scar.front_margin},
+    ai: {module: config.ai.module, copies: aiScripts.config.files.map(file => file.path), levels: config.ai.levels, receivers: config.ai.receivers},
     files: files.map(({relative, candidate}) => ({file: relative, sha256: lib.sha(candidate)})),
     data_files: dataFiles.map(({relative, text}) => ({file: relative, sha256: lib.sha(Buffer.from(text, 'latin1'))})),
     strings: localization.featureEntries('weapon-production'),
     runtime_tests: ['python scripts/run-runtime-test.py weapon_production_pages --race <race>',
       'python scripts/run-runtime-test.py weapon_production_delivery --race <race>',
       'python scripts/run-runtime-test.py weapon_production_ui --race <race> --speed 1 --timeout 900 (buttons pressed by posted clicks)',
-      'python scripts/run-runtime-test.py ai_weapon_production --race <race> --enemy-race <race> --timeout 900',
+      'python scripts/run-runtime-test.py ai_weapon_production --race <race> --enemy-race <race> --timeout 1200',
+      'python scripts/run-runtime-test.py weapon_production_locks --race <race> --speed 1 --timeout 1500 (posted clicks)',
+      'python scripts/run-runtime-test.py weapon_production_ai_delivery --race allies --enemy-race <race>',
       'python scripts/run-runtime-test.py probe_held_weapons --race <race> --timeout 600 (captures read by eye)'],
   };
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');

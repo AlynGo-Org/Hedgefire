@@ -592,6 +592,79 @@
     "interval": 0.25,
     "front_margin": 5
   },
+  "ai": {
+    "module": "Data/ai/hedgefire_weapon_purchase.ai",
+    "copies": [
+      "Data/ai/default.ai"
+    ],
+    "levels": {
+      "easy": {
+        "weight": 2,
+        "reserve": 150,
+        "interval": 240
+      },
+      "standard": {
+        "weight": 4,
+        "reserve": 100,
+        "interval": 150
+      },
+      "hard": {
+        "weight": 5,
+        "reserve": 75,
+        "interval": 90
+      },
+      "hardest": {
+        "weight": 6,
+        "reserve": 50,
+        "interval": 60
+      }
+    },
+    "receivers": {
+      "allies": {
+        "first": [
+          "sbps/races/allies/soldiers/rifleman_squad.rgd",
+          "sbps/races/allies/soldiers/airborne_infantry.rgd",
+          "sbps/races/allies/soldiers/ranger_team.rgd"
+        ],
+        "second": [
+          "sbps/races/allies/soldiers/engineer_infantry.rgd"
+        ]
+      },
+      "allies_commonwealth": {
+        "first": [
+          "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+          "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
+          "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+          "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd"
+        ],
+        "second": [
+          "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd"
+        ]
+      },
+      "axis": {
+        "first": [
+          "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
+          "sbps/races/axis/soldiers/grenadier_squad.rgd",
+          "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
+          "sbps/races/axis/soldiers/knights_cross_holder.rgd"
+        ],
+        "second": [
+          "sbps/races/axis/soldiers/pioneer_squad.rgd"
+        ]
+      },
+      "axis_panzer_elite": {
+        "first": [
+          "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
+          "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
+          "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
+          "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
+          "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd",
+          "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd"
+        ],
+        "second": []
+      }
+    }
+  },
   "files": [
     {
       "file": "upgrade/hedgefire_weapons_page_anti_tank.rgd",
@@ -1090,6 +1163,14 @@
     {
       "file": "Data/scar/scarutil.scar",
       "sha256": "e8da64ab9c90f98f37e71e255214fc2ad8c963cee5b1f7d83a22e316a7a108d4"
+    },
+    {
+      "file": "Data/ai/hedgefire_weapon_purchase.ai",
+      "sha256": "824911dbed9ba14c098762a41c5643e0d2bb6e51c56773135c116b4f0514f5b9"
+    },
+    {
+      "file": "Data/ai/default.ai",
+      "sha256": "47b1fe70d5d4bfaea9a661444a9d2379c7984dd39ef7ee70d99683bc8d7ab2ab"
     }
   ],
   "strings": [
@@ -1282,7 +1363,9 @@
     "python scripts/run-runtime-test.py weapon_production_pages --race <race>",
     "python scripts/run-runtime-test.py weapon_production_delivery --race <race>",
     "python scripts/run-runtime-test.py weapon_production_ui --race <race> --speed 1 --timeout 900 (buttons pressed by posted clicks)",
-    "python scripts/run-runtime-test.py ai_weapon_production --race <race> --enemy-race <race> --timeout 900",
+    "python scripts/run-runtime-test.py ai_weapon_production --race <race> --enemy-race <race> --timeout 1200",
+    "python scripts/run-runtime-test.py weapon_production_locks --race <race> --speed 1 --timeout 1500 (posted clicks)",
+    "python scripts/run-runtime-test.py weapon_production_ai_delivery --race allies --enemy-race <race>",
     "python scripts/run-runtime-test.py probe_held_weapons --race <race> --timeout 600 (captures read by eye)"
   ]
 }
