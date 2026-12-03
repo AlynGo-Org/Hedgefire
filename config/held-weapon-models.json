@@ -46,6 +46,7 @@
         "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
         "carried": {"archive": "WW2/Archives/WW2ArtHigh.sga", "model": "art/models/races/axis/soldiers/weapons/mg42_heavy_tripod_sync", "visibility": "mg42_tripod_visible"},
         "firing": {"archive": "WW2/Archives/WW2ArtHigh.sga", "model": "art/models/races/axis/soldiers/weapons/mg42_heavy_tripod", "visibility": "mg42_tripod_visible"},
+        "set_up_selectors": ["mg42_tripod_gun", "mg42_tripod_frontleg", "mg42_sandbags"],
         "tracer": "mg42_tracer",
         "sounds": {}
       },
@@ -63,6 +64,7 @@
         "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
         "carried": {"archive": "Blitzkrieg/Archives/BKArt.sga", "model": "art/models/weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg_sync", "visibility": "m1919a4_hmg_visible"},
         "firing": {"archive": "Blitzkrieg/Archives/BKArt.sga", "model": "art/models/weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg", "visibility": "m1919a4_hmg_visible"},
+        "set_up_selectors": ["planted_m1919", "planted_m1917_browning_frontleg", "setup_mesh_extras", "ammobelt_mesh", "ammobelt_mesh_reload"],
         "tracer": "30cal_tracer",
         "sounds": {"weapons\\m1919a4\\m1919a4_fire": "weapons\\m1917\\m1917_01"}
       },
@@ -80,6 +82,7 @@
         "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
         "carried": {"archive": "Blitzkrieg/Archives/BKArt.sga", "model": "art/models/weapons/american/small_arms/m2hb_hmg/m2hb_hmg_sync", "visibility": "m2hb_hmg_visible"},
         "firing": {"archive": "Blitzkrieg/Archives/BKArt.sga", "model": "art/models/weapons/american/small_arms/m2hb_hmg/m2hb_hmg", "visibility": "m2hb_hmg_visible"},
+        "set_up_selectors": ["planted_50_cal", "planted_50_cal_frontleg", "setup_mesh_extras_50cal", "50_cal_ammobelt_mesh", "50_cal_ammobelt_mesh_reload"],
         "tracer": "50cal_tracer",
         "sounds": {"weapons\\50cal\\50calfir2": "weapons\\greyhound\\greyhound_50cal"}
       }
@@ -92,8 +95,29 @@
       "layer": "weapon|heavymachinegun|weapon", "held_layer": "hf_weapon", "drop": ["browning", "abandoned"],
       "team_variables": ["mg42_tripod_visible", "m1917_browning_visible", "vickers_visible"],
       "set_up_motion": "HMG\\SYNC\\Target\\Set_Up_MG42_tri", "replace_motions": ["Instant_Setup", "HMG\\SYNC\\Attach_MG42_Sync"],
-      "entry": {"from": "noweaspon", "to": "-|setup|mg42", "like": "-|mobile|owner"}, "hold_like": "Instant_Setup",
-      "note": "Every soldier is animated by the models of Common/CompleteMotionTree.abp; carrying a heavy machine gun and kneeling at it are the nodes of the weapon layer of its HEAVY_MACHINE_GUNS_Sync, which take a gunner only while a team weapon's variable is on, else its noweaspon node: a soldier holding a held gun stood with it at his hip (owner's report, 2026-12-02). Hedgefire's copy adds a layer of the same nodes on the held guns' variables (hf_weapon), as Blitzkrieg's copy adds weapon_m1919 for its own guns, and the motion blueprint names the copy instead of the stock tree. A team weapon's gunner is attached to the gun's own entity once set up, so the stock set-up node plays nothing; a held gun has no such entity and its gunner keeps the last frame of what led into the node. So every way into it plays the MG42 gunner's set-up (3 s, ending kneeling at the gun on its tripod): the stock set-up does, the instant set-up and the attach of a crew member are replaced by it, and the step from no held gun straight to set up (a gun taken up set up) gets it too; and the node itself plays the set-up once from where the instant set-up starts it (hold_like: 0.999 of the animation), so it holds the kneeling frame however the gunner came in (repeated, mode 0, it held a frame from the middle: run 20261202T205744Z). The nodes only a team weapon uses go. One copy serves both model detail levels: it is the high detail tree, and every animation it names is in the high and the low heavy_machine_guns.rga."},
+      "entry": {"from": "noweaspon", "to": "-|setup|mg42", "like": "-|mobile|owner"},
+      "gunner": {"prefix": "HF\\",
+        "set_up_node": [
+          {"node": "fire", "when": ["heavymachinegun_state == fire"], "play": "SETUP\\KNEEL\\STOP\\FIRE_MG42_TRI\\M_Centre", "mode": 2},
+          {"node": "reload", "when": ["heavymachinegun_state == reload"], "children": [
+            {"node": "mg42", "when": ["hf_mg42_hmg_visible == on"], "play": "SETUP\\KNEEL\\STOP\\RELOAD\\Reload_MG42_tri", "mode": 1},
+            {"node": "browning", "when": ["hf_mg42_hmg_visible != on"], "play": "SETUP\\KNEEL\\STOP\\RELOAD\\Reload_Browning30cal_Tri", "mode": 1}]},
+          {"node": "ready", "when": ["heavymachinegun_state == ready"], "children": [
+            {"node": "tense", "when": ["mood == tense | suppression == suppressed | suppression == pinned"], "mode": 0,
+              "random": ["SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\01", "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\02", "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\03",
+                         "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\04", "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\05", "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\06"]},
+            {"node": "calm", "when": ["mood == calm", "suppression == normal"], "mode": 0,
+              "random": ["SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\01", "SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\02", "SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\03",
+                         "SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\04", "SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\05"]}]},
+          {"node": "aim", "when": ["heavymachinegun_state != fire", "heavymachinegun_state != reload", "heavymachinegun_state != ready"],
+            "play": "SETUP\\KNEEL\\STOP\\AIM_MG42_TRI\\M_Centre", "mode": 2}],
+        "note": "The held set-up node plays the stock gun entity's gunner as its own tree does (heavy_machine_guns.rgo, setup branch): firing, reloading (the MG42's or the Browning's, as the .30 cal team reloads the gun its M1919 and .50 cal resemble), the calm or tense kneeling idles at random, else aiming (aiming and cooling down), with the stock nodes' modes (2 plays once and holds the last frame: the aim and fire poses; 1 plays once: the reload; 0 repeats: the idles). The aim and fire poses are the matrices' centre ones: the gunner turns as a whole to his target. The calm idle 06 the stock plays only at an MG42 and the hub-to-hub idles are left out. Each animation is the stock one converted for the soldier's skeleton (gunner_animation) into the tree's own animation file under its stock name; the tree names it with prefix."},
+      "note": "Every soldier is animated by the models of Common/CompleteMotionTree.abp; carrying a heavy machine gun and kneeling at it are the nodes of the weapon layer of its HEAVY_MACHINE_GUNS_Sync, which take a gunner only while a team weapon's variable is on, else its noweaspon node: a soldier holding a held gun stood with it at his hip (owner's report, 2026-12-02). Hedgefire's copy adds a layer of the same nodes on the held guns' variables (hf_weapon), as Blitzkrieg's copy adds weapon_m1919 for its own guns, and the motion blueprint names the copy instead of the stock tree. A team weapon's gunner is attached to the gun's own entity at 2.95 s of the set-up and the gun entity's tree animates him from then on, so the stock set-up node plays nothing; a held gun has no such entity. So every way into the set-up node plays the MG42 gunner's set-up (3 s, ending kneeling behind the gun on its tripod, in the very pose of the gun entity's centre aim): the stock set-up does, the instant set-up and the attach of a crew member are replaced by it, and the step from no held gun straight to set up (a gun taken up set up) gets it too; and the node plays the gun entity's gunner (gunner). Holding the set-up's last frame instead let the gunner kneel beside his gun at a right angle to it (owner's report, 2026-12-03). The nodes only a team weapon uses go. One copy serves both model detail levels: it is the high detail tree, and every animation it names is in the high and the low heavy_machine_guns.rga or in its own."},
+    "set_up": {"gun_model": {"archive": "WW2/Archives/WW2ArtHigh.sga", "model": "art/models/races/common/weapons/heavy_machine_guns"},
+      "root": "hmg_root_bone", "rename_bones": {"hmg_bone01": "hfg_bone01", "hmg_bone02": "hfg_bone02"},
+      "skip_bones": ["hmg_base_marker", "brown_leg_01", "brown_leg_02"], "tag": "hs",
+      "drop_conditions": ["_hmg_show_mesh", "heavymachinegun_manned", "garrisoned_state", "tripod_hmg_setup"],
+      "note": "The gun set up in front of a held gunner, as a team weapon's own entity shows it: each held model also carries the team weapon's planted gun (the meshes its set_up_selectors show, tagged with tag), on the team weapon's own gun bones and bind, shown once the gunner's set-up hides the carried copy (_carried_hmg_show_mesh off at 2.95 s; on again at the tear-down's start), and the firing markers hang on it. The gunners' tree's skeleton gets the gun entity's gun bones (gun_model: the stock gun entity's motion model), which the gunner animations move, the gunner's pelvis turned out of root's frame. The soldier's carried tripods already have bones named hmg_bone01, hmg_bone02, brown_leg_01 and brown_leg_02, so the first two are renamed (same length: merged meshes hold them) and the others, which no copied mesh needs, are left out with the root marker. The team weapon's crew, garrison and Blitzkrieg's own set-up conditions go from the copied selectors (drop_conditions)."},
     "declarations": {"archive": "WW2/Archives/WW2ArtHigh.sga", "model": "art/models/races/common/weapons/heavy_machine_guns",
       "note": "The team weapon's own motion tree, which declares variables a team-weapon model's behaviours name but no model on a soldier declares (piercing_state: off, unless armour-piercing rounds are fired); a held model declares each it needs as this file does."},
     "icon_note": "The squad panel shows an item's icon_name: a light silhouette with a soft dark edge in the bottom band of a 60 x 60 texture (the stock weapon_*.rgt). The three stock items named none. The MG42 shows the stock MG42 silhouette (weapon_mg42); the M1919 and the .50 cal get one drawn by scripts/export-weapon-icons.py from the side of the gun meshes of the team-weapon models their held models come from (icon_render), in the stock silhouette's colours and place (icon_style).",

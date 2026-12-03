@@ -116,6 +116,117 @@ class StockModelTests(unittest.TestCase):
                          ['_carried_hmg_show_mesh == on', 'heavymachinegun_state != invisible', 'mg42_tripod_visible == on'])
 
 
+HMG = 'art/models/races/common/weapons/heavy_machine_guns'
+
+
+@unittest.skipUnless(ARCHIVE.exists(), 'stock WW2ArtHigh.sga not installed')
+class AnimationTests(unittest.TestCase):
+    """The stock heavy machine gun animations, bones and counts, as the held gunner's build reads and
+    writes them (docs/held-weapon-models.md, The gun set up in front of a held gunner)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.files = stock_files(lambda path: path.startswith(HMG) and path.endswith(('.rga', '.rgm', '.rgo')))
+        cls.rga = rc.read(cls.files[HMG + '.rga'])
+        cls.anims = {c.label: c for c, _ in rc.walk(cls.rga.chunks) if c.kind == b'FOLD' and c.cid == b'ANIM'}
+
+    def chrc(self, name):
+        return next(c for c, _ in rc.walk(self.anims[name].children) if c.cid == b'CHRC')
+
+    def test_every_animation_counts_and_writes_back_byte_for_byte(self):
+        modl = next(c for c in self.rga.chunks if c.cid == b'MODL')
+        self.assertEqual(rc.animation_count(modl), 250)
+        kinds = set()
+        for name in self.anims:
+            body = self.chrc(name).data
+            channels, data = rc.read_channels(body)
+            self.assertEqual(rc.write_channels(channels, data), body, name)
+            for channel in channels:
+                kinds.add(channel.kind)
+                if channel.kind in (3, 4):
+                    keys = rc.channel_keys(data, channel)
+                    self.assertEqual([k[0] for k in keys], sorted(k[0] for k in keys), name)
+                    self.assertTrue(all(abs(sum(x * x for x in k[1]) - 1) < 1e-3 for k in keys), (name, channel.bone))
+        self.assertEqual(kinds, {3, 4, 5})
+
+    def test_rotations_match_the_binds(self):
+        for bone in rc.read_bones(rc.read(self.files[HMG + '.rgm'])):
+            back = rc.rotation(rc.quaternion(bone.frame.rotation))
+            self.assertLess(max(abs(a - b) for x, y in zip(back, bone.frame.rotation) for a, b in zip(x, y)), 1e-4, bone.name)
+
+    def test_the_gunners_pelvis_rebased_is_the_soldiers(self):
+        """The gun entity's gunner pelvis hangs on hmg_root_bone, which turns z-up into y-up; its bind moved
+        out of that frame is the bind of the soldier's own pelvis, a root bone."""
+        gun = {b.name: b for b in rc.read_bones(rc.read(self.files[HMG + '.rgm']))}
+        soldier = {b.name: b for b in rc.read_bones(rc.read(self.files[HMG + '_sync.rgm']))}
+        root, pelvis = gun['hmg_root_bone'], gun['gunner_metarig_pelvis']
+        self.assertEqual(pelvis.parent, 'hmg_root_bone')
+        self.assertIsNone(soldier['metarig_pelvis'].parent)
+        import struct
+        channel = rc.Channel('gunner_metarig_pelvis', 4, 1, 0, 28, 1.0)
+        data = struct.pack('<4f3f', *rc.quaternion(pelvis.frame.rotation), *pelvis.frame.position) + struct.pack('<f', 0.0)
+        (_, q, p), = rc.channel_keys(rc.rebased_keys(data, channel, root.frame), channel)
+        expected = soldier['metarig_pelvis'].frame
+        self.assertLess(max(abs(a - b) for a, b in zip(p, expected.position)), 1e-4)
+        self.assertLess(max(abs(a - b) for x, y in zip(rc.rotation(q), expected.rotation) for a, b in zip(x, y)), 1e-3)
+        with self.assertRaises(ValueError):
+            rc.rebased_keys(data, rc.Channel('x', 3, 1, 0, 16, 1.0), root.frame)
+
+    def test_posing_with_no_channels_is_the_bind(self):
+        model = rc.read(self.files[HMG + '.rgm'])
+        world, bind = rc.posed(rc.read_bones(model), [], b'', 0.5), rc.bone_frames(model)
+        self.assertEqual(world.keys(), bind.keys())
+        self.assertLess(max(abs(a - b) for k in world for a, b in zip(world[k].position, bind[k].position)), 1e-6)
+
+    def test_the_set_up_ends_where_the_gun_entitys_aim_begins(self):
+        """The soldier's set-up ends, and his tear-down starts, in the gun entity's centre aim pose: the
+        gunner's pelvis, head and hands, and the carried gun where the gun entity's gun bone binds."""
+        soldier_bones = rc.read_bones(rc.read(self.files[HMG + '_sync.rgm']))
+        gun_bones = rc.read_bones(rc.read(self.files[HMG + '.rgm']))
+        aim = rc.posed(gun_bones, *rc.read_channels(self.chrc('SETUP\\KNEEL\\STOP\\AIM_MG42_TRI\\M_Centre').data), 0.0)
+        gun_bind = rc.bone_frames(rc.read(self.files[HMG + '.rgm']))['hmg_gun_bone']
+        for name, t in (('SYNC\\Target\\Set_Up_MG42_tri', 1.0), ('SYNC\\Target\\Tear_Down_MG42_Tri', 0.0)):
+            pose = rc.posed(soldier_bones, *rc.read_channels(self.chrc(name).data), t)
+            for bone in ('pelvis', 'head', 'larm0palm', 'rarm1palm'):
+                self.assertLess(max(abs(a - b) for a, b in zip(pose['metarig_' + bone].position, aim['gunner_metarig_' + bone].position)), 1e-3, (name, bone))
+            self.assertLess(max(abs(a - b) for a, b in zip(pose['carried_hmg_gun_bone'].position, gun_bind.position)), 1e-3, name)
+
+    def test_appended_bones_are_counted_and_a_clash_refused(self):
+        import struct
+        model = rc.read(self.files[HMG + '_sync.rgm'])
+        before = rc.read_bones(model)
+        identity = rc.Frame(((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0))
+        rc.append_bones(model, [rc.Bone('hf_test_root', None, identity), rc.Bone('hf_test_child', 'hf_test_root', identity)])
+        after = rc.read_bones(model)
+        self.assertEqual(after[:len(before)], before)
+        self.assertEqual([(b.name, b.parent) for b in after[len(before):]], [('hf_test_root', None), ('hf_test_child', 'hf_test_root')])
+        skeleton = next(c for c, _ in rc.walk(model.chunks) if c.cid == b'SKEL')
+        self.assertEqual(struct.unpack('<I', next(c for c in skeleton.children if c.cid == b'INFO').data), (len(after),))
+        self.assertEqual(rc.read_bones(rc.read(rc.write(model))), after)
+        for bad in (rc.Bone('METARIG_PELVIS', None, identity), rc.Bone('hf_orphan', 'hf_missing', identity)):
+            with self.assertRaises(ValueError):
+                rc.append_bones(model, [bad])
+
+    def test_appended_selectors_and_animations_are_counted(self):
+        import copy
+        import struct
+        rgo = rc.read(self.files[HMG + '_sync.rgo'])
+        modl = next(c for c in rgo.chunks if c.cid == b'MODL')
+        count = rc.animation_count(modl)
+        anim = copy.deepcopy(next(c for c in modl.children if c.cid == b'ANIM'))
+        rc.add_animations(modl, [anim])
+        self.assertEqual(rc.animation_count(modl), count + 1)
+        team = rc.read(stock_files(lambda path: path == WEAPONS.format('axis', 'mg42_heavy_tripod.rgo'))[WEAPONS.format('axis', 'mg42_heavy_tripod.rgo')])
+        msbp = next(c for c, _ in rc.walk(team.chunks) if c.cid == b'MSBP')
+        self.assertEqual(struct.unpack('<I', msbp.children[0].data), (3,))
+        rc.add_selectors(msbp, [(copy.deepcopy(msbp.children[1]), copy.deepcopy(msbp.children[2]))])
+        self.assertEqual(struct.unpack('<I', msbp.children[0].data), (4,))
+        self.assertEqual(len(rc.selectors(team)), 4)
+        msbp.children[0].data = struct.pack('<I', 3)  # a count that is not what it holds
+        with self.assertRaises(ValueError):
+            rc.add_selectors(msbp, [])
+
+
 BK_ART = KIT.parent / 'Blitzkrieg' / 'Archives' / 'BKArt.sga'
 BK_GUN = 'art/models/weapons/american/small_arms/{0}_hmg/{0}_hmg{1}.rgm'
 

@@ -1,0 +1,106 @@
+-- Probe (docs/held-weapon-models.md, The gunners' motion tree): how a held heavy machine gun's gunner
+-- sets his gun up, kneels at it and tears it down, against the stock team's gunner (owner's report of
+-- 2026-12-03: the held gunner sat beside his gun, at a right angle to it, while firing). A Wehrmacht
+-- grenadier holding the MG42 and the stock MG42 team, side by side and facing +x, against unarmed trucks
+-- 30 m along +x. Captures from the side (low, the camera looks along +z, so +x is to the right) through
+-- the set-up from carrying, then from above and from the side while firing and once ordered to stop
+-- (set up, not firing), then through the tear-down when ordered back.
+-- Run: python scripts/run-runtime-test.py probe_held_hmg_facing --race axis --enemy-race allies --timeout 600 --speed 1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+
+local me = Game_GetLocalPlayer()
+local TRUCK = "sbps/races/axis/vehicles/opel_blitz_squad.lua"  -- the Wehrmacht's truck carries no weapon
+local held, team = SGroup_Create("tz_facing_held"), SGroup_Create("tz_facing_team")
+local trucks = {SGroup_Create("tz_facing_truck_1"), SGroup_Create("tz_facing_truck_2")}
+local centre = nil
+local function other()
+	for i = 1, World_GetPlayerCount() do
+		if World_GetPlayerAt(i) ~= me then return World_GetPlayerAt(i) end
+	end
+end
+local function at(dx, dz) return World_Pos(centre.x + dx, centre.y, centre.z + dz) end
+local function look(group, zoom, declination)
+	local squad = SGroup_GetSpawnedSquadAt(group, 1)
+	if squad == nil then return end
+	Camera_FocusOnPosition(Squad_GetPosition(squad), false)
+	pcall(Camera_SetOrbit, 0)
+	pcall(Camera_SetZoomDist, zoom)
+	pcall(Camera_SetDeclination, declination)
+end
+-- Close-ups of both gunners, from above and from the side (a capture queues, so the next one waits).
+local function shot(tag)
+	local out = {}
+	for _, view in ipairs({{"top", 7, 1.2}, {"side", 6, 0.25}}) do
+		table.insert(out, {name = tag .. " held " .. view[1], wait = 0.5, run = function() look(held, view[2], view[3]) TZ_Capture(tag .. "-" .. view[1] .. "-held") end})
+		table.insert(out, {name = tag .. " team " .. view[1], wait = 0.5, run = function() look(team, view[2], view[3]) TZ_Capture(tag .. "-" .. view[1] .. "-team") end})
+	end
+	return out
+end
+-- The held gunner from the side, `count` frames `every` seconds apart.
+local function frames(tag, count, every)
+	local out = {}
+	for k = 1, count do
+		table.insert(out, {name = tag .. " " .. k, wait = every, run = function() look(held, 6, 0.25) TZ_Capture(string.format("%s-%02d-held", tag, k)) end})
+	end
+	return out
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		local inward = Player_GetStartingPosition(me).z > 0 and -1 or 1
+		centre = TZ_NearStart(40, 25 + (inward > 0 and 32 or 0))
+		Util_CreateSquads(me, held, BP_GetSquadBlueprint("sbps/races/axis/soldiers/grenadier_squad.lua"), at(0, 0), nil, 1, nil, nil, nil, nil, at(10, 0))
+		Util_CreateSquads(me, team, BP_GetSquadBlueprint("sbps/races/axis/soldiers/heavy_machine_gun_section.lua"), at(0, -7), nil, 1, nil, nil, nil, nil, at(10, -7))
+	end},
+	{name = "one soldier", wait = 1, run = function()
+		local squad = SGroup_GetSpawnedSquadAt(held, 1)
+		for e = Squad_Count(squad) - 1, 1, -1 do Entity_Destroy(Squad_EntityAt(squad, e)) end
+		pcall(SGroup_SetInvulnerable, held, true)
+		pcall(SGroup_SetInvulnerable, team, true)
+		pcall(Squad_GiveSlotItem, squad, BP_GetSlotItemBlueprint("slot_item/axis_mg42_hmg_item.lua"))
+	end},
+	{name = "settle", wait = 4, run = function()
+		TZ_Check("held", Squad_GetSlotItemCount(SGroup_GetSpawnedSquadAt(held, 1)) == 1, "")
+		Cmd_Move(held, at(-6, 0))  -- carrying, so that the set-up below starts from carrying
+	end},
+	{name = "targets", wait = 8, run = function()
+		Util_CreateSquads(other(), trucks[1], BP_GetSquadBlueprint(TRUCK), at(30, 0), nil, 1, nil, nil, nil, nil, at(0, 0))
+		Util_CreateSquads(other(), trucks[2], BP_GetSquadBlueprint(TRUCK), at(30, -7), nil, 1, nil, nil, nil, nil, at(0, -7))
+		pcall(SGroup_SetInvulnerable, trucks[1], true)
+		pcall(SGroup_SetInvulnerable, trucks[2], true)
+	end},
+	{name = "attack", wait = 1, run = function()
+		Cmd_Attack(held, trucks[1])
+		Cmd_Attack(team, trucks[2])
+	end},
+}
+TZ_Append(steps, frames("1-setting", 12, 0.35))
+TZ_Append(steps, {{name = "firing", wait = 5, run = function() end}})
+TZ_Append(steps, shot("2-firing"))
+TZ_Append(steps, {
+	{name = "fired", wait = 1, run = function()
+		local ok, attacked = pcall(SGroup_IsUnderAttack, trucks[1], false, 10)
+		TZ_Check("held fires", ok and attacked, tostring(attacked))
+		ok, attacked = pcall(SGroup_IsUnderAttack, trucks[2], false, 10)
+		TZ_Check("team fires", ok and attacked, tostring(attacked))
+	end},
+	{name = "stop", run = function()
+		Cmd_Stop(held)
+		Cmd_Stop(team)
+		SGroup_DestroyAllSquads(trucks[1])
+		SGroup_DestroyAllSquads(trucks[2])
+	end},
+	{name = "ready", wait = 6, run = function() end},
+})
+TZ_Append(steps, shot("3-ready"))
+TZ_Append(steps, {{name = "back", wait = 0.5, run = function() Cmd_Move(held, at(-12, 0)) end}})
+TZ_Append(steps, frames("4-tearing", 10, 0.35))
+TZ_Append(steps, {{name = "end", wait = 1, run = function() TZ_Check("probe ran", true, "") end}})
+TZ_Run(steps)

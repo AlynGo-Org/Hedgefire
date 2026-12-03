@@ -1,5 +1,5 @@
-"""Read and write Relic Chunky files (Company of Heroes .rgm meshes and .rgo objects), and the parts of an
-.rgo that held weapon models change (docs/held-weapon-models.md).
+"""Read and write Relic Chunky files (Company of Heroes .rgm meshes, .rgo objects and .rga animations), and
+the parts of them that held weapon models change (docs/held-weapon-models.md).
 
 The format, as measured on the stock files (2026-12-02; every stock weapon model reads and writes back
 byte for byte, scripts/test-relic-chunky.py):
@@ -28,6 +28,7 @@ byte for byte, scripts/test-relic-chunky.py):
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 import struct
 
 SIGNATURE = b'Relic Chunky\r\n\x1a\x00'
@@ -176,6 +177,22 @@ def read_selector(body: bytes) -> tuple[str, list[str], bytes]:
 
 def write_selector(name: str, meshes: list[str], rest: bytes) -> bytes:
     return _pack(name) + struct.pack('<I', len(meshes)) + b''.join(_pack(mesh) for mesh in meshes) + rest
+
+
+def add_selectors(msbp: Chunk, pairs: list[tuple[Chunk, Chunk]]) -> None:
+    """Append mesh selectors (each a DATAMSD version 2 and the DATACNBP of its conditions) to an .rgo's
+    FOLDMSBP, whose first chunk, a DATAMSD version 1, counts them (32-bit; every stock object has exactly
+    that, 2026-12-03): a selector past the count is not read, and its meshes are drawn whatever the
+    conditions (run 20261203T092748Z)."""
+    count = msbp.children[0] if msbp.children else None
+    held = sum(1 for c in msbp.children if c.cid == b'MSD ' and c.version == 2)
+    if count is None or count.cid != b'MSD ' or count.version != 1 or struct.unpack('<I', count.data) != (held,):
+        raise ValueError(f'the selectors are not counted as the stock objects count theirs ({held} held)')
+    for selector, conditions in pairs:
+        if selector.cid != b'MSD ' or selector.version != 2 or conditions.cid != b'CNBP':
+            raise ValueError(f'{selector.label}: not a selector and its conditions')
+        msbp.children += [selector, conditions]
+    count.data = struct.pack('<I', held + len(pairs))
 
 
 # --- .rgo conditions (DATACNBP) ----------------------------------------------------------------------
@@ -410,6 +427,215 @@ def bone_frames(chunky: Chunky) -> dict[str, Frame]:
             raise ValueError(f'{bone.label}: its parent {parent} comes later')
         world.append(own if parent < 0 else own.then(world[parent]))
     return {bone.label.lower(): frame for bone, frame in zip(bones, world)}
+
+
+@dataclass
+class Bone:
+    name: str
+    parent: str | None  # None for a bone at the model's root
+    frame: Frame  # its own transform, relative to its parent's
+
+
+def read_bones(chunky: Chunky) -> list[Bone]:
+    """The skeleton of an .rgm in its order. A FOLDSKEL holds a DATAINFO with the bone count (32-bit), then
+    a DATABONE version 7 per bone: the parent's index (-1 for none), -1, the bone's own transform and 8
+    zero bytes; every stock HMG model has exactly that (2026-12-03)."""
+    chunks = [c for c, _ in walk(chunky.chunks) if c.cid == b'BONE']
+    out: list[Bone] = []
+    for chunk in chunks:
+        if chunk.version != 7 or len(chunk.data) != 64:
+            raise ValueError(f'{chunk.label}: DATABONE version {chunk.version}, {len(chunk.data)} bytes')
+        parent, again = struct.unpack_from('<ii', chunk.data, 0)
+        if again != -1 or chunk.data[56:] != bytes(8) or parent >= len(out):
+            raise ValueError(f'{chunk.label}: an unknown bone record')
+        out.append(Bone(chunk.label, out[parent].name if parent >= 0 else None, _frame(struct.unpack_from('<12f', chunk.data, 8))))
+    return out
+
+
+def append_bones(chunky: Chunky, bones: list[Bone]) -> None:
+    """Add `bones` at the end of an .rgm's skeleton, each after its parent, and count them in its DATAINFO.
+    A name the skeleton already has (without regard to case) is refused: an animation moves every bone of
+    a soldier's models that bears its channel's name."""
+    skeleton = next(c for c, _ in walk(chunky.chunks) if c.cid == b'SKEL')
+    info = next(c for c in skeleton.children if c.cid == b'INFO')
+    template = next(c for c in skeleton.children if c.cid == b'BONE')
+    index = {b.name.lower(): i for i, b in enumerate(read_bones(chunky))}
+    if struct.unpack('<I', info.data) != (len(index),):
+        raise ValueError(f'the skeleton counts {struct.unpack("<I", info.data)[0]} of its {len(index)} bones')
+    for bone in bones:
+        if bone.name.lower() in index:
+            raise ValueError(f'{bone.name}: the skeleton has it already')
+        if bone.parent is not None and bone.parent.lower() not in index:
+            raise ValueError(f'{bone.name}: its parent {bone.parent} comes later or not at all')
+        parent = index[bone.parent.lower()] if bone.parent is not None else -1
+        chunk = Chunk(template.kind, template.cid, template.version, template.extra, bone.name.encode('latin-1') + b'\x00',
+                      struct.pack('<ii', parent, -1) + _floats(bone.frame) + bytes(8))
+        skeleton.children.append(chunk)
+        index[bone.name.lower()] = len(index)
+    info.data = struct.pack('<I', len(index))
+
+
+# --- Animations (.rga DATACHRC) ------------------------------------------------------------------------
+#
+# Measured on the stock heavy_machine_guns.rga (2026-12-03, scripts/test-relic-chunky.py): an animation file
+# is a FOLDMODL whose DATAINFO counts its animations (32 bits at byte 20: the engine reads that many and
+# logs "Missing Chunk Type! (ANIM)" when the file holds fewer); each FOLDANIM holds a FOLDCMPS with a
+# DATAINFO (the duration, then two boxes) and a DATACHRC. A DATACHRC holds the channel count and the size of
+# the channels' data, then per channel "bone:<name>", its kind, its key count, where its key values and its
+# key times start in the data (times are fractions of the duration) and 1.0; then the data. Kind 3 keys are
+# rotations (x, y, z, w), kind 4 keys a rotation and a position, in the bone's parent's frame, as its bind
+# is; kind 5 is packed (not read here). Every key of a kind 3 or 4 channel of the stock file reads as such.
+
+def animation_count(modl: Chunk) -> int:
+    """The animations a FOLDMODL counts in its DATAINFO (32 bits at byte 20), as an .rga counts those it
+    holds and an .rgo the FOLDANIMs that name its motions; refuses a count that is not what it holds."""
+    info = next(c for c in modl.children if c.cid == b'INFO')
+    (count,) = struct.unpack_from('<I', info.data, 20)
+    held = sum(1 for c in modl.children if c.cid == b'ANIM')
+    if count != held:
+        raise ValueError(f'{modl.label}: counts {count} animations and holds {held}')
+    return count
+
+
+def add_animations(modl: Chunk, animations: list[Chunk]) -> None:
+    """Insert FOLDANIMs after a FOLDMODL's last one and count them: past the count the engine reads none
+    (an .rgo's motions are then "Invalid animation" in the art log, run 20261203T092748Z)."""
+    count = animation_count(modl)
+    last = max((i for i, c in enumerate(modl.children) if c.cid == b'ANIM'), default=next(i for i, c in enumerate(modl.children) if c.cid == b'INFO'))
+    modl.children[last + 1:last + 1] = animations
+    info = next(c for c in modl.children if c.cid == b'INFO')
+    info.data = info.data[:20] + struct.pack('<I', count + len(animations)) + info.data[24:]
+
+
+@dataclass
+class Channel:
+    bone: str
+    kind: int
+    keys: int
+    values: int  # where its key values start in the data
+    times: int  # where its key times start
+    scale: float
+
+
+def read_channels(body: bytes) -> tuple[list[Channel], bytes]:
+    """A DATACHRC's channels and their data."""
+    count, size = struct.unpack_from('<II', body, 0)
+    pos, channels = 8, []
+    for _ in range(count):
+        name, pos = _string(body, pos)
+        if not name.startswith('bone:'):
+            raise ValueError(f'{name}: not a bone channel')
+        kind, keys, values, times, scale = struct.unpack_from('<IIIIf', body, pos)
+        channels.append(Channel(name[len('bone:'):], kind, keys, values, times, scale))
+        pos += 20
+    if len(body) - pos != size:
+        raise ValueError(f'{len(body) - pos} bytes of channel data, {size} counted')
+    return channels, body[pos:]
+
+
+def write_channels(channels: list[Channel], data: bytes) -> bytes:
+    return struct.pack('<II', len(channels), len(data)) + b''.join(
+        _pack('bone:' + c.bone) + struct.pack('<IIIIf', c.kind, c.keys, c.values, c.times, c.scale) for c in channels) + data
+
+
+def quaternion(rotation: tuple) -> tuple:
+    """The rotation (x, y, z, w) of a row-vector rotation matrix (p' = p R), as the animation keys of the
+    stock skeletons store their binds' rotations."""
+    r = [[rotation[j][i] for j in range(3)] for i in range(3)]  # the column-vector matrix
+    trace = r[0][0] + r[1][1] + r[2][2]
+    if trace > 0:
+        s = (trace + 1.0) ** 0.5 * 2
+        return ((r[2][1] - r[1][2]) / s, (r[0][2] - r[2][0]) / s, (r[1][0] - r[0][1]) / s, s / 4)
+    i = max(range(3), key=lambda k: r[k][k])
+    j, k = (i + 1) % 3, (i + 2) % 3
+    s = (1.0 + r[i][i] - r[j][j] - r[k][k]) ** 0.5 * 2
+    q = [0.0, 0.0, 0.0, 0.0]
+    q[i], q[j], q[k], q[3] = s / 4, (r[j][i] + r[i][j]) / s, (r[k][i] + r[i][k]) / s, (r[k][j] - r[j][k]) / s
+    return tuple(q)
+
+
+def rotation(q: tuple) -> tuple:
+    """The row-vector rotation matrix of a rotation (x, y, z, w): the inverse of quaternion()."""
+    x, y, z, w = q
+    r = ((1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)),
+         (2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)),
+         (2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)))
+    return tuple(tuple(r[j][i] for j in range(3)) for i in range(3))
+
+
+def quaternion_product(a: tuple, b: tuple) -> tuple:
+    """The rotation `b` followed by `a`, both (x, y, z, w)."""
+    ax, ay, az, aw = a
+    bx, by, bz, bw = b
+    return (aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx,
+            aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz)
+
+
+def rebased_keys(data: bytes, channel: Channel, frame: Frame) -> bytes:
+    """`data` with the keys of a kind 4 `channel` moved out of the frame they were made in into its
+    parent's: each key's own transform followed by `frame` (the gun entity's root bone's, for a gunner's
+    pelvis moved onto a soldier whose pelvis is a root bone)."""
+    if channel.kind != 4:
+        raise ValueError(f'{channel.bone}: a kind {channel.kind} channel')
+    out = bytearray(data)
+    turn = quaternion(frame.rotation)
+    for i in range(channel.keys):
+        at = channel.values + 28 * i
+        q = struct.unpack_from('<4f', data, at)
+        p = struct.unpack_from('<3f', data, at + 16)
+        struct.pack_into('<4f3f', out, at, *quaternion_product(turn, q), *frame.apply(p))
+    return bytes(out)
+
+
+def _slerp(a: tuple, b: tuple, u: float) -> tuple:
+    dot = sum(x * y for x, y in zip(a, b))
+    if dot < 0:
+        b, dot = tuple(-x for x in b), -dot
+    if dot > 0.9995:
+        q = tuple(x + u * (y - x) for x, y in zip(a, b))
+    else:
+        angle = math.acos(dot)
+        wa, wb = math.sin((1 - u) * angle) / math.sin(angle), math.sin(u * angle) / math.sin(angle)
+        q = tuple(wa * x + wb * y for x, y in zip(a, b))
+    norm = sum(x * x for x in q) ** 0.5
+    return tuple(x / norm for x in q)
+
+
+def posed(bones: list[Bone], channels: list[Channel], data: bytes, t: float) -> dict[str, Frame]:
+    """The world transform of every bone (lower-case name) of a skeleton posed by an animation's kind 3
+    and 4 channels at `t`, a fraction of its duration: rotations interpolated spherically and positions
+    linearly between keys; a bone without such a channel (or with a packed one) keeps its bind."""
+    by_bone = {c.bone.lower(): c for c in channels if c.kind in (3, 4)}
+    world: dict[str, Frame] = {}
+    for bone in bones:
+        own = bone.frame
+        channel = by_bone.get(bone.name.lower())
+        if channel is not None:
+            keys = channel_keys(data, channel)
+            after = next((i for i, k in enumerate(keys) if k[0] >= t), len(keys) - 1)
+            before = max(after - 1, 0)
+            span = keys[after][0] - keys[before][0]
+            u = 0.0 if span <= 0 or t <= keys[before][0] else min(1.0, (t - keys[before][0]) / span)
+            q = _slerp(keys[before][1], keys[after][1], u)
+            p = bone.frame.position if keys[before][2] is None else tuple(
+                x + u * (y - x) for x, y in zip(keys[before][2], keys[after][2]))
+            own = Frame(rotation(q), p)
+        world[bone.name.lower()] = own if bone.parent is None else own.then(world[bone.parent.lower()])
+    return world
+
+
+def channel_keys(data: bytes, channel: Channel) -> list[tuple[float, tuple, tuple | None]]:
+    """The keys of a kind 3 or 4 channel: (time, rotation, position or None)."""
+    if channel.kind not in (3, 4):
+        raise ValueError(f'{channel.bone}: a kind {channel.kind} channel')
+    stride = 16 if channel.kind == 3 else 28
+    out = []
+    for i in range(channel.keys):
+        (time,) = struct.unpack_from('<f', data, channel.times + 4 * i)
+        q = struct.unpack_from('<4f', data, channel.values + stride * i)
+        p = struct.unpack_from('<3f', data, channel.values + stride * i + 16) if channel.kind == 4 else None
+        out.append((time, q, p))
+    return out
 
 
 @dataclass

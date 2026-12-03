@@ -10,6 +10,9 @@ decision: fix the display without removing or restricting any weapon ("never era
 statement to solve a problem"). The owner's second report, the same day: the heavy machine guns were
 not held naturally; make them natural, or else take them out of the shops. A soldier holding one is now
 animated as a heavy machine gun team's gunner ([the gunners' motion tree](#the-gunners-motion-tree)).
+The owner's third report (2026-12-03): while firing, the gunner sat beside his gun, at a right angle to
+it, instead of behind it. He now kneels behind it with the stock gunner's own animations, at the team
+weapon's own planted gun ([the gun set up in front of him](#the-gun-set-up-in-front-of-a-held-gunner)).
 
 ## How a soldier shows a weapon (measured)
 
@@ -34,8 +37,14 @@ machine gun and kneeling at it are nodes of its `Weapons\HEAVY_MACHINE_GUNS_Sync
 | --- | --- |
 | The tree's `weapon` layer takes a gunner only while one of the three team weapons' variables (`mg42_tripod_visible`, `m1917_browning_visible`, `vickers_visible`) is on; else its `noweaspon` node, which plays nothing: a soldier holding a gun on a variable of its own stood with it at his hip | the stock `.rgo`; captures of run `20261202T191413Z` |
 | Moving between nodes plays the tree's transitions (`FOLDTRNS`: a kind, the two node paths, 13 bytes of blending, an animation and conditions). Carrying to set up plays the gunner's set-up (`HMG\SYNC\Target\Set_Up_MG42_tri`, 3.03 s, `heavy_machine_guns.rga`), back the tear-down (2.53 s); becoming visible already set up plays the instant set-up, a crew member taking a gun over the attach | the stock `.rgo` and `.rga` |
-| The set-up node plays nothing: a team weapon's gunner is attached to the gun's own entity once set up (`skeleton_attach` at 2.95 s of the set-up). A held gun has no such entity, so its gunner keeps the last frame of what led into the node: kneeling at the gun after the set-up, standing with the gun upright or at his hip after anything else (a gun taken up already set up, the instant set-up) | runs `20261202T203433Z`, `203637Z`, `205315Z` (targets that did not fire back) |
+| The set-up node plays nothing: a team weapon's gunner is attached to the gun's own entity once set up (`skeleton_attach` at 2.95 s of the set-up, as the carried gun hides: `carried_hmg_hide_mesh_2.95`), and the gun entity's own tree animates him from then on. A held gun has no such entity, so its gunner keeps the last frame of what led into the node: kneeling at the gun after the set-up, standing with the gun upright or at his hip after anything else (a gun taken up already set up, the instant set-up) | runs `20261202T203433Z`, `203637Z`, `205315Z` (targets that did not fire back) |
 | A motion played once (mode 2) from the instant set-up's start (0.999 of the animation) holds its last frame, in a node as in a transition; repeated (mode 0, the stock idles' mode) from the same start it held a frame from the middle of the set-up, the gun upright | runs `20261202T205744Z` (mode 0), `210133Z` (mode 2) |
+| The soldier's set-up ends, and his tear-down starts, in the gun entity's centre aim pose: his pelvis, head and hands where the gun entity's gunner has them, and the carried gun where the gun entity's gun bone binds (within 1 mm) | `AnimationTests` in `test-relic-chunky` |
+| The gun entity's tree (`heavy_machine_guns.rgo`) plays its gunner's animations from its own `heavy_machine_guns.rga` by name, a reference to no other model: aiming and firing (the centre poses of two matrices on `heavymachinegun_angle` and `_tilt`), reloading (the MG42's or the Browning's), and calm or tense kneeling idles at random. They move `gunner_metarig_*` and the gun's own bones; the gunner's pelvis hangs on `hmg_root_bone`, which turns the modeller's z-up into y-up | the stock `.rgo` and `.rga` |
+| The engine turns a soldier until his weapon's muzzle marker faces his target, whatever his own pose. With a held gun's markers on the carried gun, the gun faced the target and its gunner knelt at a right angle to it: the owner's third report; with them on the planted gun's bone, which points along the soldier, he kneels behind it facing the target | runs `20261203T082810Z`, `083609Z` (as reported), `090222Z`; `093654Z` |
+| A model plays the animations of its own `.rga` (beside its `.rgm` and `.rgo`) by name, as the gun entity's tree plays its own; a reference (`DATAXREF`) from a model to its own file is not loaded ("Unable to load XRef's anim") | runs `20261203T093353Z`, `093654Z` |
+| Three counts must say what a file holds, or what lies past them is not read: an `.rga`'s and an `.rgo`'s animations (`FOLDMODL` `DATAINFO`, 32 bits at byte 20: "Missing Chunk Type! (ANIM)", "Invalid animation"), a skeleton's bones (`FOLDSKEL` `DATAINFO`) and an object's mesh selectors (the first chunk of its `FOLDMSBP`, a `DATAMSD` version 1: a selector past it is ignored and its meshes are drawn whatever the gunner does) | runs `20261203T085937Z`, `093353Z`, `092748Z`; every stock file (`test-relic-chunky`) |
+| A bone a mesh model has that the motion model lacks follows its parent by the mesh model's own hierarchy: Blitzkrieg's M1919A4 and M2HB hang their guns on `m1919_hinge_pivot01` under `hmg_gun_bone`, which their gun entity's motion model lacks | `BKArt.sga`; runs `20261203T093859Z`, `094103Z` |
 | Blitzkrieg's copy of the tree (`art/models/weapons/heavy_machineguns_sync`, which its `completemotiontree.abp` names instead of the stock one) adds a layer of the same nodes for its own guns (`weapon_m1919`) with its own transitions | `reference/blitzkrieg`, `BKArt.sga` |
 | One copy serves both model detail levels: the high and the low tree have the same nodes and conditions, the low one names fewer idle variations, and every animation the high one names (82) is in the low `heavy_machine_guns.rga` too; the two `.rgm` differ only in their build time | `scripts/build-held-weapon-models.py`, `test-build-held-weapon-models` |
 | Blitzkrieg's carried M1919A4 and M2HB carry no tripod; their set-up tripod lies at the model's origin, where their own set-up animation puts it down, not under the gun where the stock set-up leaves it. A mesh kept as its own `FOLDMESH` has its vertices in model space and its `DATANODE` holds its bone's world transform; moved by the team weapon's gun bone and the carried gun bone, Blitzkrieg's team weapon gun gives its carried gun (one offset of 4 mm or 2.4 cm for every vertex, normals within 1/127) | `FrameTests` in `test-relic-chunky` |
@@ -78,11 +87,12 @@ twice (the stock DLC1 list dropped the MP40 that Pioneers list themselves).
 2. **Held heavy machine guns** (config `heavy_machine_guns`). Each gun gets a held model, its own
    variable (`hf_<id>_visible`) and a Hedgefire copy of its weapon:
    - The model (`build-held-weapon-models.py`): a carried (sync) model's meshes, shown on the gun's
-     variable whenever the gunner holds it, carrying and set up; the firing behaviours, actions and
-     markers of the gun's team-weapon model, the markers moved onto `carried_hmg_gun_bone` (through
-     any unrotated node between them); and the variables those name. Every name it adds starts with
-     `hf_<id>_`, every mesh and selector name with the gun's eight-character tag, so nothing clashes
-     with the stock carried models every soldier lists. The MG42 comes from the stock models; the
+     variable while the gunner carries it and until 2.95 s of his set-up; the gun set up (below),
+     shown from then on; the firing behaviours, actions and markers of the gun's team-weapon model,
+     the markers on the set-up gun's bones as on the team weapon; and the variables those name. Every
+     name it adds starts with `hf_<id>_`, every mesh and selector name with one of the gun's
+     eight-character tags (`hf…` carried, `hs…` set up), so nothing clashes with the stock carried
+     models every soldier lists. The MG42 comes from the stock models; the
      M1919 and the .50 cal from Blitzkrieg's M1919A4 and M2HB models (Relic's meshes, rigged on the
      stock .30 cal's carried bones), with their team weapons' tripods (below). Two Blitzkrieg firing sounds
      play Blitzkrieg-only samples, so the stock sound of the same gun replaces them; every texture,
@@ -98,7 +108,7 @@ twice (the stock DLC1 list dropped the MP40 that Pioneers list themselves).
    - The tripod (`mount_tripod`): Blitzkrieg's carried guns carry none, so the M1919's and the .50
      cal's held models take their team weapons' tripod meshes, moved from the team weapon's gun bone
      onto the carried gun bone, so they stand under the gun as on the team weapon; they show while
-     the gun is set up (its state anything but unarmed).
+     the gun is being set up (its state anything but unarmed, until the set-up gun shows).
    - The icons (`scripts/export-weapon-icons.py`): the MG42 shows the stock MG42 silhouette; the
      M1919 and the .50 cal get one drawn from the side of their team-weapon models' gun meshes in the
      stock silhouette's colours and place.
@@ -110,11 +120,43 @@ twice (the stock DLC1 list dropped the MP40 that Pioneers list themselves).
    variables without the nodes only a team weapon uses (`browning`, `abandoned`). Every way into its
    set-up node plays the MG42 gunner's set-up (the stock set-up does; the instant set-up and a crew
    member's attach are replaced by it; and the step from no held gun straight to set up gets it), and
-   the node itself holds the set-up's last frame (the set-up's animation played once from 0.999, as
-   the instant set-up), so the gunner kneels at the gun however he came there. All three guns take
-   the MG42's set-up: the .30 cal's leaves the carried gun in the gunner's hand, where the gun's own
-   entity takes over in the stock game (run `20261202T195936Z`: kneeling, the M1919 and the .50 cal
-   at his side).
+   the node plays the gun entity's gunner (below), so the gunner kneels behind the gun however he came
+   there. All three guns take the MG42's set-up: the .30 cal's leaves the carried gun in the gunner's
+   hand, where the gun's own entity takes over in the stock game (run `20261202T195936Z`: kneeling,
+   the M1919 and the .50 cal at his side).
+
+### The gun set up in front of a held gunner
+
+The stock game hands a team weapon's gunner over to the gun's own entity at 2.95 s of his set-up:
+the carried gun hides, the planted one shows in its place, and the gun entity's tree animates the
+gunner and the gun together. A held gun has no entity, and holding the set-up's last frame left
+the gunner beside his gun, at a right angle to it, while he fired (the owner's third report; the
+engine turns him until the muzzle marker, then on the carried gun, faces the target). Now the held
+gun does what the gun entity does (config `heavy_machine_guns.set_up`, `motion_tree.gunner`):
+
+- **The planted gun** (`set_up_copy`): each held model also carries its team weapon's planted gun:
+  the meshes the team weapon's own selectors show set up (config `set_up_selectors`: the MG42's
+  merged gun and tripod with its sandbag selector, which never holds; Blitzkrieg's gun, hinge,
+  tripod, ammunition box and belts), on the team weapon's own gun bones and bind, with the materials
+  and textures the held model lacked (the belts'). Its selectors hold while the gunner holds the gun
+  set up and `_carried_hmg_show_mesh` is off, which the stock set-up turns off at 2.95 s and the
+  stock tear-down on at its start; the carried copy shows while the state is unarmed or that flag is
+  on. The two hand over without a jump: the set-up ends with the carried gun where the planted one
+  stands, and the tear-down starts there. The firing markers hang on the planted gun, so the engine
+  turns the gunner to face the target along it.
+- **The gunner's animations** (`gunner_animation`, `gunner_animations`): the gun entity's own, on
+  the soldier's skeleton: `gunner_metarig_*` channels renamed to the soldier's bones, the pelvis's
+  keys moved out of `hmg_root_bone`'s frame into model space, the gun's channels kept, so the
+  converted animations pose the soldier and the planted gun exactly as the stock ones pose the gun
+  entity's gunner and gun (to 2e-7). They are the gunners' tree's own animation file
+  (`hedgefire_heavy_machine_guns_sync.rga`, prefix `HF\`), and its mesh's skeleton gets the gun
+  entity's gun bones, which they move (`hmg_bone01` and `hmg_bone02`, names the soldier's carried
+  tripod already has, renamed `hfg_bone01`, `hfg_bone02`; the root marker and the Browning's legs,
+  which no planted gun needs, left out).
+- **The set-up node** (`gunner_node`): firing, reloading (the MG42's reload at an MG42, the
+  Browning's at the M1919 and the .50 cal), the calm or tense kneeling idles at random, else
+  aiming, with the stock gun entity's modes; the aim and fire poses are its matrices' centre ones.
+  For every state, mood and suppression exactly one branch of each level holds.
 
 The models and blueprints live in `Hedgefire\Data\art\models\races\...`, which the module mounts
 before the stock archives (as Blitzkrieg ships its models in its common archive, not its
@@ -128,20 +170,22 @@ was not tried.
 - `scripts/list-held-weapon-facts.js`: the sold items' weapons and variables, and the animators of
   the squads that can pick items up (read-only).
 - `scripts/build-held-weapon-models.py`: the soldier blueprints, the held models, the gunners'
-  motion tree (`Data\art\models\races\common\weapons\hedgefire_heavy_machine_guns_sync.*`) and the
-  motion blueprint naming it (`Data\art\models\races\common\completemotiontree.abp`);
-  `reports/held-weapon-models.json`.
+  motion tree (`Data\art\models\races\common\weapons\hedgefire_heavy_machine_guns_sync.*`: the tree,
+  its mesh with the gun bones, its own animation file and its simbox) and the motion blueprint naming
+  it (`Data\art\models\races\common\completemotiontree.abp`); `reports/held-weapon-models.json`.
 - `scripts/build-held-weapons.js`: the weapon copies and the heavy machine gun items;
   `reports/held-weapons-verification.json`.
-- `scripts/relic_chunky.py`: reads and writes `.rgm`/`.rgo` files (every stock weapon model writes
-  back byte for byte) and their variables, selectors, conditions, transitions, markers, bones and
-  mesh nodes, and moves a mesh between frames.
+- `scripts/relic_chunky.py`: reads and writes `.rgm`/`.rgo`/`.rga` files (every stock weapon model
+  and every stock HMG animation writes back byte for byte) and their variables, selectors,
+  conditions, transitions, markers, bones, mesh nodes, animation channels and counts; moves a mesh
+  between frames and an animation's keys out of a frame; poses a skeleton.
 - Tests: `scripts/test-relic-chunky.py`, `scripts/test-build-held-weapon-models.py`; in game
-  `probe_held_weapons` (every sold weapon on every soldier animator of an army, captures) and
+  `probe_held_weapons` (every sold weapon on every soldier animator of an army, captures),
   `held_heavy_machine_guns` (the three guns carried, set up, firing at their own targets, carried and
   set up again, each gunner's front and right side in view, the army's stock heavy machine gun team
-  beside them) and `probe_held_hmg_pose` (the same guns firing at unarmed trucks, which do not fire
-  back).
+  beside them), `probe_held_hmg_pose` (the same guns firing at unarmed trucks, which do not fire
+  back) and `probe_held_hmg_facing` (one MG42 gunner beside the stock team, from the side through his
+  set-up, from above and from the side firing and set up, and through his tear-down).
 
 Build order after a change:
 
@@ -161,8 +205,11 @@ python scripts/manage.py deploy
   icon can be shown), the unit tests, and `manage.py check`.
 - In game, every army: `probe_held_weapons` (21 weapons on every soldier animator, captures read by
   eye) and `held_heavy_machine_guns` (each gun carried, set up, firing at its own target, moved and
-  set up again). Regressions of the features that give and drop these items, and the start-up check
-  (`--boots 20`), since soldier blueprints, models and items change.
+  set up again); after a change to the gunners' tree or the planted guns, `probe_held_hmg_facing` at
+  speed 1 (the set-up and tear-down frame by frame beside the stock team) and the art log of every run
+  (no "Invalid animation" or "Unable to load XRef's anim" line the stock runs lack). Regressions of
+  the features that give and drop these items, and the start-up check (`--boots 20`), since soldier
+  blueprints, models and items change.
 
 ## Verified (2026-12-02)
 
@@ -250,6 +297,49 @@ Skirmish on `2p_argentan_crossroads` at speed 8; run ids are folders under `repo
 - **Start-up check** (`--boots 20`, since the motion blueprint every soldier uses, models and weapons
   changed): 20 clean starts (`20261202T213004Z-boots`).
 
+### Kneeling behind the gun (the owner's third report, 2026-12-03)
+
+- **As reported** (`probe_held_hmg_facing`, MG42, from above): the gunner knelt with his gun across
+  in front of him, toward the target, at a right angle to his body (`20261203T082810Z`, `083102Z`,
+  `083609Z`, the last through his set-up frame by frame).
+- **Unit tests**: `test-relic-chunky` 24 (every stock HMG animation's channels write back byte for
+  byte and its counts hold; the binds' rotations; the gunner's pelvis moved out of the root bone's
+  frame is the soldier's; the set-up ends and the tear-down starts in the centre aim pose; bones,
+  selectors and animations appended and counted), `test-build-held-weapon-models` 42 (every converted
+  animation poses the soldier and the planted gun as the stock one poses the gun entity's gunner and
+  gun, at four times each; one branch of the set-up node per state, mood and suppression; the carried
+  and planted copies hand over and never show together; the planted guns are the team weapons' with
+  their bones, belts and markers; the tree plays its own animation file and names it nowhere else).
+  Put back once each, every one failed its tests: the selectors or the animations left uncounted, the
+  pelvis not moved, the markers on the carried gun, the hand-over flag left out, the set-up node
+  holding the set-up's last frame.
+- **In game**, in the order the build was fixed (Wehrmacht, `probe_held_hmg_facing`): the gunner's
+  animations in a file the tree did not count showed the engine's "Missing RGM" cubes
+  (`20261203T085937Z`); counted, the tree's references to them were not (`090222Z`, "Invalid
+  animation"): the gunner kept the set-up's last pose, and with the markers still on the carried gun
+  he faced away from his gun at a right angle. With the planted gun and its markers he knelt behind
+  it, facing the target, but its selectors past the object's count were ignored, so it was drawn
+  always, beside the carried gun too while he set it up, tore it down and walked on (`092448Z`,
+  `092748Z`); counted, the tree's own
+  references to its own file were not loaded (`093353Z`, "Unable to load XRef's anim"); named in the
+  nodes only, every animation loaded and played (`093654Z`, at speed 1): he sets the gun up, kneels
+  behind it with both hands on it, aims, fires with the muzzle flash at the barrel's end, idles
+  calmly with a hand on his knee when the target is gone, and lifts the gun with its tripod when
+  ordered on, nothing left behind; the art log has no line the stock runs lack.
+- **Final build, every army** (`held_heavy_machine_guns`, 10 checks each, no failure): US
+  `20261203T093859Z`, Wehrmacht `094103Z`, British `094411Z`, Panzer Elite `094620Z`. Each gunner
+  kneels behind his M1919, .50 cal or MG42 on its tripod as the stock team's gunner kneels behind
+  his, both hands on the gun, and carries it on.
+- **Other soldier types** (`probe_held_hmg_pose`, 8 checks each): US Engineers `20261203T094833Z`,
+  Wehrmacht Volksgrenadiers `095039Z`; they knelt behind all three guns and fired them.
+- **Regressions** (no failure): `probe_held_weapons` US (`20261203T095248Z`) and Wehrmacht
+  (`095800Z`); `weapon_production_delivery` US 29 (`100407Z`) and Wehrmacht 21 (`100524Z`);
+  `squad_weapons_drop` US 64 (`100633Z`) and Wehrmacht 64 (`100755Z`).
+- **Start-up check** (`--boots 20`, since the motion tree every soldier uses and the held models
+  changed): 20 clean starts (`20261203T100921Z-boots`).
+- **Data**: `build-held-weapon-models.py --check`, `scripts/verify-toolchain.js` and `manage.py
+  check`: ok.
+
 ## Manual test scene
 
 A prepared skirmish for testing by hand, one scene for all four armies
@@ -289,12 +379,21 @@ of fire (runs `20261203T075013Z`, `075119Z`); the scene now uses the automated c
    the gun fire while it is still being put down.
 3. **All three guns take the MG42 gunner's set-up and tear-down**, the .30 cal's leaving the gun in the
    gunner's hand; the M1919 and the .50 cal stand on their own team weapons' tripods. Their gunners
-   carry them as the stock gunners carry theirs.
+   carry them as the stock gunners carry theirs, and kneel, aim, fire and idle at them as the MG42's
+   gunner does (the three team weapons' gun bones bind at one place); the M1919's and the .50 cal's
+   gunners reload as the .30 cal team's gunner, whose gun theirs resemble, the MG42's as its own.
+   The gunner aims and fires in the matrices' centre poses only and turns as a whole to his target;
+   the calm idle the stock plays only at an MG42 and the idles that pass between hubs are left out.
 4. **The M1919 and the .50 cal look like Blitzkrieg's M1919A4 and M2HB**, the stock having no such
    models, and play the stock .30 cal team weapon's and the vehicle .50 cal's firing sounds.
 5. **The heavy machine gun items give Hedgefire copies of their weapons**, identical but for the
    animation names and the handling above, so that no stock unit changes.
 6. **The drawn icons** of the M1919 and the .50 cal (owner's review welcome).
 7. **One gunners' tree for both detail levels**, the high detail one: at low detail the gunners now
-   have the high detail tree's idle variations, every one of them in the low detail animation file.
-   Not looked at in game at low detail.
+   have the high detail tree's idle variations, every one of them in the low detail animation file,
+   and the held gunner's own animations are the high detail file's. Not looked at in game at low
+   detail.
+8. **A set-up gun is its team weapon's planted gun**, belts included (the M1919's and the .50 cal's
+   belt material and textures copied into their held models), rather than the carried copy moved:
+   the carried MG42's tripod is folded, and the team weapon's is what a player knows as that gun set
+   up.

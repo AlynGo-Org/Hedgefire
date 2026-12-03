@@ -128,7 +128,39 @@
     "art\\models\\races\\axis\\shared_textures\\tex_ax_mg42_gls",
     "art\\models\\races\\axis\\shared_textures\\tex_ax_mg42_nrm",
     "art\\models\\races\\axis\\shared_textures\\tex_ax_mg42_spc"
-   ]
+   ],
+   "set_up": {
+    "bones": [
+     "hmg_root_bone",
+     "hmg_gun_bone",
+     "hmg_tripod_bone",
+     "hmg_gunlid_bone",
+     "ax_mg42",
+     "hmg_ammoclips1_bone",
+     "hmg_ammobelt1_bone",
+     "hmg_ammobox_bone",
+     "hmg_ammoclips2_bone",
+     "hmg_ammobelt2_bone",
+     "hmg_tripod_mountlift_bone",
+     "hmg_ammoclips3_bone",
+     "hmg_ammobelt3_bone",
+     "hmg_tripod_mount_bone",
+     "hmg_tripod_rearlegs_bone",
+     "hmg_tripod_frontleg_bone",
+     "hfg_bone01",
+     "hfg_bone02"
+    ],
+    "meshes": [
+     "merged material-[mg42_hmg_setup,Shd_AX_MG42]",
+     "merged material-[mg42_hmg_setup,Ammo]"
+    ],
+    "selectors": [
+     "hsmg42h_pod_gun",
+     "hsmg42h_dbags",
+     "hsmg42h_pod_frontleg"
+    ],
+    "textures": []
+   }
   },
   {
    "id": "m1919",
@@ -169,11 +201,58 @@
     "weapons\\mg42\\mg42_shellcasing"
    ],
    "textures": [
+    "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_ammo_dif",
+    "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_ammo_gls",
+    "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_ammo_nrm",
+    "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_ammo_spc",
     "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_gun_dif",
     "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_gun_gls",
     "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_gun_nrm",
     "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_gun_spc"
-   ]
+   ],
+   "set_up": {
+    "bones": [
+     "hmg_root_bone",
+     "hmg_tripod_bone",
+     "al_tripod_base_bone",
+     "hmg_ammobox_bone_m1919",
+     "hmg_gun_bone",
+     "hmg_ammoclips1_bone",
+     "hmg_ammobelt1_bone",
+     "m1919_hinge_pivot",
+     "hmg_ammobox_bone",
+     "hmg_ammobelt2_bone",
+     "hmg_ammoclips2_bone",
+     "m1919_hinge_pivot01",
+     "hmg_ammobelt3_bone",
+     "m1919_lid_reload",
+     "hmg_ammoclips3_bone"
+    ],
+    "meshes": [
+     "hsm1919__Ammobelt",
+     "hsm1919__Gun",
+     "hsm1919__Gun_Goblins",
+     "hsm1919__Gun_reload_lid",
+     "hsm1919__Hinge",
+     "hsm1919__Tripod",
+     "hsm1919__Tripod_Goblins",
+     "hsm1919__AmmoBox",
+     "hsm1919__Ammobelt_reload"
+    ],
+    "selectors": [
+     "hsm1919_m1919",
+     "hsm1919_m1917_browning_frontleg",
+     "hsm1919_sh_extras",
+     "hsm1919__mesh_reload",
+     "hsm1919__mesh"
+    ],
+    "textures": [
+     "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_ammo_spc",
+     "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_ammo_gls",
+     "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_ammo_nrm",
+     "art\\models\\races\\allies\\shared_textures\\tex_al_30cal_ammo_dif"
+    ]
+   }
   },
   {
    "id": "cal50",
@@ -209,11 +288,57 @@
     "weapons\\mg42\\mg42_shellcasing"
    ],
    "textures": [
+    "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_ammo_dif",
+    "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_ammo_gls",
+    "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_ammo_nrm",
+    "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_ammo_spc",
     "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_dif",
     "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_gls",
     "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_nrm",
     "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_spc"
-   ]
+   ],
+   "set_up": {
+    "bones": [
+     "hmg_root_bone",
+     "hmg_tripod_bone",
+     "al_tripod_base_bone",
+     "hmg_ammobox_bone_m1919",
+     "hmg_gun_bone",
+     "hmg_ammoclips1_bone",
+     "hmg_ammobelt1_bone",
+     "m1919_hinge_pivot",
+     "hmg_ammobox_bone",
+     "hmg_ammobelt2_bone",
+     "hmg_ammoclips2_bone",
+     "m1919_hinge_pivot01",
+     "hmg_ammobelt3_bone",
+     "m1919_lid_reload",
+     "hmg_ammoclips3_bone"
+    ],
+    "meshes": [
+     "hscal50__gun",
+     "hscal50__gun_goblins",
+     "hscal50__gun_holder",
+     "hscal50__tripod",
+     "hscal50__Tripod_Goblins",
+     "hscal50__ammo_box",
+     "hscal50__Ammobelt",
+     "hscal50__Ammobelt_reload"
+    ],
+    "selectors": [
+     "hscal50_50_cal",
+     "hscal50_50_cal_frontleg",
+     "hscal50_sh_extras_50cal",
+     "hscal50_mmobelt_mesh_reload",
+     "hscal50_mmobelt_mesh"
+    ],
+    "textures": [
+     "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_ammo_spc",
+     "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_ammo_dif",
+     "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_ammo_gls",
+     "art\\models\\races\\allies\\soldiers\\shared_textures\\tex_al_50cal_ammo_nrm"
+    ]
+   }
   }
  ],
  "motion_tree": {
@@ -231,14 +356,68 @@
    "weapon|heavymachinegun|hf_weapon|-|mobile|owner|medium -> weapon|heavymachinegun|hf_weapon|-|mobile|owner|stop: matrix\\HMG\\Trans\\jog2crouch",
    "weapon|heavymachinegun|hf_weapon|-|mobile|owner|vfast -> weapon|heavymachinegun|hf_weapon|-|mobile|owner|stop: matrix\\HMG\\Trans\\sprint2crouch",
    "weapon|heavymachinegun|hf_weapon|noweaspon -> weapon|heavymachinegun|hf_weapon|-|setup|mg42: HMG\\SYNC\\Target\\Set_Up_MG42_tri",
-   "weapon|heavymachinegun|hf_weapon|-|setup|mg42: holds the last frame of HMG\\SYNC\\Target\\Set_Up_MG42_tri"
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|fire: HF\\SETUP\\KNEEL\\STOP\\FIRE_MG42_TRI\\M_Centre",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|reload|mg42: HF\\SETUP\\KNEEL\\STOP\\RELOAD\\Reload_MG42_tri",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|reload|browning: HF\\SETUP\\KNEEL\\STOP\\RELOAD\\Reload_Browning30cal_Tri",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|tense|01: HF\\SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\01",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|tense|02: HF\\SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\02",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|tense|03: HF\\SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\03",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|tense|04: HF\\SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\04",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|tense|05: HF\\SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\05",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|tense|06: HF\\SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\06",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|calm|01: HF\\SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\01",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|calm|02: HF\\SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\02",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|calm|03: HF\\SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\03",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|calm|04: HF\\SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\04",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|ready|calm|05: HF\\SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\05",
+   "weapon|heavymachinegun|hf_weapon|-|setup|mg42|aim: HF\\SETUP\\KNEEL\\STOP\\AIM_MG42_TRI\\M_Centre"
   ],
   "variables": [
    "hf_mg42_hmg_visible",
    "hf_m1919_visible",
    "hf_cal50_visible"
   ],
-  "animations": 82
+  "animations": 82,
+  "gunner_animations": [
+   "SETUP\\KNEEL\\STOP\\FIRE_MG42_TRI\\M_Centre",
+   "SETUP\\KNEEL\\STOP\\RELOAD\\Reload_MG42_tri",
+   "SETUP\\KNEEL\\STOP\\RELOAD\\Reload_Browning30cal_Tri",
+   "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\01",
+   "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\02",
+   "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\03",
+   "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\04",
+   "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\05",
+   "SETUP\\KNEEL\\STOP\\TENSE_IDLES\\HUB_A\\06",
+   "SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\01",
+   "SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\02",
+   "SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\03",
+   "SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\04",
+   "SETUP\\KNEEL\\STOP\\CALM_IDLES\\HUB_A\\05",
+   "SETUP\\KNEEL\\STOP\\AIM_MG42_TRI\\M_Centre"
+  ],
+  "bones": [
+   "hmg_root_bone",
+   "hmg_tripod_bone",
+   "hmg_gun_bone",
+   "hmg_tripod_mountlift_bone",
+   "al_tripod_base_bone",
+   "al_tripod_legsbase_bone",
+   "al_tripod_backleg_bone",
+   "al_tripod_frontleg_bone",
+   "hmg_ammobox_bone",
+   "hmg_tripod_rearlegs_bone",
+   "hmg_ammobelt1_bone",
+   "hmg_tripod_mount_bone",
+   "hmg_gunlid_bone",
+   "hmg_ammoclips1_bone",
+   "hmg_ammobelt2_bone",
+   "hfg_bone02",
+   "hfg_bone01",
+   "hmg_tripod_frontleg_bone",
+   "hmg_ammoclips2_bone",
+   "hmg_ammoclips3_bone",
+   "hmg_ammobelt3_bone"
+  ]
  },
  "soldiers": [
   {
@@ -1394,19 +1573,19 @@
   },
   {
    "file": "art/models/races/allies/soldiers/weapons/hedgefire_cal50_held.rgm",
-   "sha256": "7048a4436c03b7486d7b2c52b4dbda60e6b99000b28dc6b142574168197ee16f"
+   "sha256": "78e3b26b304d53a46ab9287eebe35fe3b29c423b603a7b396038611b94ec9a32"
   },
   {
    "file": "art/models/races/allies/soldiers/weapons/hedgefire_cal50_held.rgo",
-   "sha256": "ee6605b3b2dbef6686c82db706dafa9feac260ba63a67e33945080fedb9bdf8c"
+   "sha256": "5b9de737c478e199b5a6d76aa66dd05ac43aa7a90a2c261f584f2b9534ed17f7"
   },
   {
    "file": "art/models/races/allies/soldiers/weapons/hedgefire_m1919_held.rgm",
-   "sha256": "e990b7ae32d45ceb0016fb1011230184125db313eea626c0f1351c826f68bd95"
+   "sha256": "55fa8cb0516ef8d2f218c51fb1bc0f045adb02c6cff3cf35c5ff55eec6d247ac"
   },
   {
    "file": "art/models/races/allies/soldiers/weapons/hedgefire_m1919_held.rgo",
-   "sha256": "40fb7cc9db86fa805dd531c506a3ed87c7313c66880050f62f8bd5ba7264e589"
+   "sha256": "4b21adcd89bc4ddafe4a6531ffdb0655be4e4eaa5f260945436502579cf337d1"
   },
   {
    "file": "art/models/races/axis/soldiers/engineer.abp",
@@ -1430,11 +1609,11 @@
   },
   {
    "file": "art/models/races/axis/soldiers/weapons/hedgefire_mg42_hmg_held.rgm",
-   "sha256": "72a7c8f302f3d268920234d3a8ef1c9c9eed0ec6aaf0f27cf1901a8f77cd4a99"
+   "sha256": "36853eccfe215ea9a9151a196ac5dbc9446c571285cc41efe35c217472af295a"
   },
   {
    "file": "art/models/races/axis/soldiers/weapons/hedgefire_mg42_hmg_held.rgo",
-   "sha256": "9cfb470d0afb4604dd74a31ccc92790ee2e8bed6bc65e8cf17177d5f46d0957d"
+   "sha256": "d66637355d9676c9e9ba2effb97905e75d8c7cd4aaf528419024f96b9fb95b91"
   },
   {
    "file": "art/models/races/axis/soldiers/wehrmacht.abp",
@@ -1445,12 +1624,16 @@
    "sha256": "b108569727b480186efdef8199710a25451eb61f08fedf518391f85090248c34"
   },
   {
+   "file": "art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.rga",
+   "sha256": "28e6238052cb16a8332febf50c9ddf00ec81d7501206f7236e0022db2877a793"
+  },
+  {
    "file": "art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.rgm",
-   "sha256": "f09796e7c5ecc7a4697e326f896f6c0a1a90c68cb942de6b786258840884ddd8"
+   "sha256": "1866bb6347745ec5fb3e5367b7f0e231c37ad2e0ca1221f2166464701bceaab0"
   },
   {
    "file": "art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.rgo",
-   "sha256": "78666d83ef6e926030b0bdaa67a24b13544c49d8b06aa3966f191e6fc44486db"
+   "sha256": "ae0b6b55be4378b28414e8ae202e0515578e9ff7daa1eb54f57aafe8ccf3867a"
   },
   {
    "file": "art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.sua",

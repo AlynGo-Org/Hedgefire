@@ -178,7 +178,6 @@ class Models:
 # --- Held heavy machine guns ---------------------------------------------------------------------------
 
 GUN_BONE, HELD_GUN_BONE = 'hmg_gun_bone', 'carried_hmg_gun_bone'
-IDENTITY = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0)
 
 
 def model_path(model: str) -> str:
@@ -186,10 +185,16 @@ def model_path(model: str) -> str:
     return f"{RACES}/{model.replace(chr(92), '/')}".lower()
 
 
-def mesh_tag(gun: dict) -> str:
+def mesh_tag(gun: dict, start: str = 'hf') -> str:
     """Eight characters that replace the start of each mesh and selector name of a gun's held model,
-    keeping every name's length (the .rgm keeps its mesh names inside the merged mesh data)."""
-    return ('hf' + re.sub('[^a-z0-9]', '', gun['id']))[:7].ljust(7, 'x') + '_'
+    keeping every name's length (the .rgm keeps its mesh names inside the merged mesh data); the set-up
+    copy of the gun takes another start (config set_up.tag)."""
+    return (start + re.sub('[^a-z0-9]', '', gun['id']))[:7].ljust(7, 'x') + '_'
+
+
+def tagger(tag: str):
+    """A name with its start replaced by `tag`, as much of it as the name is long: the length stays."""
+    return lambda name: tag[:len(name)] + name[len(tag):]
 
 
 def chunk(chunks: list, cid: bytes):
@@ -210,21 +215,6 @@ def rename_ci(body: bytes, names: set[str], rename, keep: frozenset = frozenset(
         pattern = re.compile(re.escape(struct.pack('<I', len(name))) + re.escape(name.encode('latin-1')), re.IGNORECASE)
         body = pattern.sub(swap, body)
     return body
-
-
-def to_gun_bone(markers: dict, name: str) -> tuple:
-    """A firing model's marker as a transform relative to its gun bone: the marker's rotation, and its
-    position plus that of each node between it and the gun bone, which must not rotate."""
-    marker = markers[name]
-    position = list(marker.transform[9:])
-    parent = marker.parent
-    while parent != GUN_BONE:
-        node = markers.get(parent)
-        if node is None or any(abs(a - b) > 1e-4 for a, b in zip(node.transform[:9], IDENTITY)):
-            raise ValueError(f'{name}: its parent {parent} is not the gun bone and not an unrotated node under it')
-        position = [p + q for p, q in zip(position, node.transform[9:])]
-        parent = node.parent
-    return tuple(marker.transform[:9]) + tuple(position)
 
 
 def mount_tripod(gun: dict, rgm: relic_chunky.Chunky, firing_rgm: relic_chunky.Chunky, tagged) -> list[str]:
@@ -269,12 +259,176 @@ def mount_tripod(gun: dict, rgm: relic_chunky.Chunky, firing_rgm: relic_chunky.C
     return names
 
 
-def held_model(gun: dict, archives: dict, declarations: relic_chunky.Chunky) -> dict:
+# --- The gun set up in front of a held gunner -----------------------------------------------------------
+#
+# A team weapon's gunner kneels at a gun of its own entity: from 2.95 s of his set-up he is attached to the
+# gun entity's gunner bones, and the gun entity's tree animates him and the gun together (gunner_metarig_*
+# and the gun's own bones, in heavy_machine_guns.rga). A held gun has no entity. So its held model carries
+# the team weapon's own gun as a second copy on the gun's own bones, shown once set up, and the gunners'
+# tree plays the gun entity's gunner animations on the soldier's own bones (gunner_animation).
+
+def set_up_bones(source: relic_chunky.Chunky, set_up: dict) -> list[relic_chunky.Bone]:
+    """The bones of a model's gun, in its order, hierarchy and bind: every bone but its gunner's and those
+    set_up.skip_bones names, set_up.rename_bones renamed (the soldier's carried tripod has bones of those
+    names). From a team weapon for its held model, as the stock gun entity skins its team weapon's meshes on
+    the team weapon's own bind; from the gun entity's model for the gunners' tree, whose skeleton the
+    animations move (a bone a held model has and that tree lacks, Blitzkrieg's m1919_hinge_pivot01, follows
+    its parent by the held model's own hierarchy, as on Blitzkrieg's gun entities)."""
+    rename = {k.lower(): v for k, v in set_up['rename_bones'].items()}
+    skip = {b.lower() for b in set_up['skip_bones']}
+    out = []
+    for bone in relic_chunky.read_bones(source):
+        name = bone.name.lower()
+        if name.startswith('gunner_') or name in skip:
+            continue
+        parent = bone.parent.lower() if bone.parent is not None else None
+        if parent is not None and (parent.startswith('gunner_') or parent in skip):
+            raise ValueError(f'{bone.name}: its parent {bone.parent} is left out')
+        out.append(relic_chunky.Bone(rename.get(name, bone.name), None if parent is None else rename.get(parent, bone.parent), bone.frame))
+    return out
+
+
+def model_info(rgm: relic_chunky.Chunky) -> relic_chunky.Chunk:
+    """An .rgm's FOLDMODL DATAINFO: 16-bit counts of its textures (at byte 2) and materials (byte 6)."""
+    modl = next(c for c in rgm.chunks if c.cid == b'MODL')
+    info = next(c for c in modl.children if c.cid == b'INFO')
+    textures, materials = struct.unpack_from('<H', info.data, 2)[0], struct.unpack_from('<H', info.data, 6)[0]
+    if (textures, materials) != tuple(sum(1 for c in modl.children if c.cid == cid) for cid in (b'TSET', b'MTRL')):
+        raise ValueError(f'the model counts {textures} textures and {materials} materials, not what it holds')
+    return info
+
+
+def add_material(rgm: relic_chunky.Chunky, source: relic_chunky.Chunky, name: str) -> list[str]:
+    """Copy a material, and the textures it names that `rgm` lacks, from `source`; returns the textures."""
+    info = model_info(rgm)
+    modl, theirs = next(c for c in rgm.chunks if c.cid == b'MODL'), next(c for c in source.chunks if c.cid == b'MODL')
+    material = next(c for c in theirs.children if c.cid == b'MTRL' and c.label == name)
+    text = b''.join(c.data for c, _ in relic_chunky.walk(material.children) if c.kind == b'DATA').lower()
+    have = {c.label.lower() for c in modl.children if c.cid == b'TSET'}
+    textures = [c for c in theirs.children if c.cid == b'TSET' and c.label.lower().encode('latin-1') in text and c.label.lower() not in have]
+    if not any(c.label.lower().encode('latin-1') in text for c in theirs.children if c.cid == b'TSET'):
+        raise ValueError(f'{name}: names none of its model\'s textures')
+    last = lambda cid: max(i for i, c in enumerate(modl.children) if c.cid in cid)
+    at = last((b'TSET', b'INFO')) + 1
+    modl.children[at:at] = [copy.deepcopy(c) for c in textures]
+    at = last((b'MTRL', b'TSET', b'INFO')) + 1
+    modl.children.insert(at, copy.deepcopy(material))
+    data = bytearray(info.data)
+    struct.pack_into('<H', data, 2, struct.unpack_from('<H', data, 2)[0] + len(textures))
+    struct.pack_into('<H', data, 6, struct.unpack_from('<H', data, 6)[0] + 1)
+    info.data = bytes(data)
+    model_info(rgm)
+    return [c.label for c in textures]
+
+
+def holds_name(chunk: relic_chunky.Chunk, names: set[str]) -> set[str]:
+    """The `names` (lower case) a mesh chunk bears or holds as length-prefixed strings in its data, without
+    regard to case: a merged mesh holds several meshes."""
+    found = {chunk.label.lower()} & names
+    for c, _ in relic_chunky.walk(chunk.children):
+        if c.kind == b'DATA':
+            for name in names - found:
+                if re.search(re.escape(struct.pack('<I', len(name))) + re.escape(name.encode('latin-1')), c.data, re.IGNORECASE):
+                    found.add(name)
+    return found
+
+
+def set_up_copy(gun: dict, rgm: relic_chunky.Chunky, rgo: relic_chunky.Chunky, team_rgm: relic_chunky.Chunky,
+                team_rgo: relic_chunky.Chunky, set_up: dict) -> dict:
+    """The team weapon's set-up gun in a held model (config set_up_selectors: the team weapon's selectors
+    that show its gun planted): its gun bones (set_up_bones), the meshes those selectors show, tagged with
+    the set-up tag (a merged mesh with all it holds), their materials and textures if the held model lacks
+    them, and those selectors, shown while the gunner holds the gun set up and the carried copy is hidden
+    (_carried_hmg_show_mesh off, at 2.95 s of his set-up), on their own state conditions (the reloading
+    belt), without the team weapon's (its crew, garrison and Blitzkrieg's own set-up flag; set_up
+    drop_conditions). Returns what was added, for the report."""
+    tagged = tagger(mesh_tag(gun, set_up['tag']))
+    rename = {k.lower(): v for k, v in set_up['rename_bones'].items()}
+    if any(len(k) != len(v) for k, v in rename.items()):
+        raise ValueError('set_up.rename_bones must keep each name\'s length (merged meshes hold them)')
+    team_bones = frozenset(b.name for b in relic_chunky.read_bones(team_rgm))
+    team_selectors = {s.name.lower(): s for s in relic_chunky.selectors(team_rgo)}
+    missing = [n for n in gun['set_up_selectors'] if n.lower() not in team_selectors]
+    if missing:
+        raise ValueError(f"{gun['id']}: the team weapon has no selectors {missing}")
+    every = {m.lower() for s in team_selectors.values() for m in s.meshes}
+    shown = {m.lower() for n in gun['set_up_selectors'] for m in team_selectors[n.lower()].meshes}
+    relic_chunky.append_bones(rgm, set_up_bones(team_rgm, set_up))
+
+    group, source = chunk(rgm.chunks, b'MGRP'), chunk(team_rgm.chunks, b'MGRP')
+    nodes = {relic_chunky.read_node(c.data).mesh.lower(): relic_chunky.read_node(c.data) for c in source.children if c.cid == b'NODE'}
+    have = {c.label.lower() for c in group.children if c.cid == b'MESH'}
+    materials = {c.label for c in next(c for c in team_rgm.chunks if c.cid == b'MODL').children if c.cid == b'MTRL'}
+    added, held_materials, textures = [], {c.label for c, _ in relic_chunky.walk(rgm.chunks) if c.cid == b'MTRL'}, []
+    held_inside = set()  # the meshes the copied meshes hold, merged ones included
+    for mesh in (c for c in source.children if c.cid == b'MESH'):
+        if not holds_name(mesh, shown):
+            continue
+        held_inside |= holds_name(mesh, every)
+        copied = copy.deepcopy(mesh)
+        merged = mesh.label.lower() not in every
+        new = re.sub(r'\[[^,\]]*,', f"[{gun['id']}_setup,", mesh.label) if merged else tagged(mesh.label)
+        for c, _ in relic_chunky.walk([copied]):
+            if c.kind == b'DATA':
+                c.data = rename_ci(c.data, every, tagged, team_bones)
+                c.data = rename_ci(c.data, set(rename), lambda s: rename[s.lower()])
+            if c.kind == b'FOLD' and c.label.lower() == mesh.label.lower():
+                c.name = new.encode('latin-1') + b'\x00'
+        if new.lower() in have:
+            raise ValueError(f"{gun['id']}: the held model has a mesh {new} already")
+        node = nodes[mesh.label.lower()]
+        group.children.insert(sum(1 for c in group.children if c.cid == b'MESH'), copied)
+        group.children.append(next(copy.deepcopy(c) for c in group.children if c.cid == b'NODE'))
+        group.children[-1].data = relic_chunky.write_node(relic_chunky.MeshNode(new, rename.get(node.bone.lower(), node.bone), node.frame))
+        have.add(new.lower())
+        added.append(new)
+        for material in sorted(materials - held_materials):
+            if holds_name(mesh, {material.lower()}):
+                textures += add_material(rgm, team_rgm, material)
+                held_materials.add(material)
+    msbp, team_msbp = chunk(rgo.chunks, b'MSBP'), chunk(team_rgo.chunks, b'MSBP')
+    variable, team_variable = gun['variable'], gun['firing']['visibility'].lower()
+    drop = {v.lower() for v in set_up['drop_conditions']}
+    names, pairs = [], []
+    for index, c in enumerate(team_msbp.children):
+        if c.cid != b'MSD ' or c.version != 2:
+            continue
+        name, meshes, rest = relic_chunky.read_selector(c.data)
+        if name.lower() not in {n.lower() for n in gun['set_up_selectors']}:
+            continue
+        conditions = [relic_chunky.Condition(2, False, variable, 'on'),
+                      relic_chunky.Condition(2, True, 'heavymachinegun_state', 'invisible'),
+                      relic_chunky.Condition(2, True, 'heavymachinegun_state', 'unarmed'),
+                      relic_chunky.Condition(2, False, '_carried_hmg_show_mesh', 'off')]
+        for condition in relic_chunky.read_conditions(team_msbp.children[index + 1].data):
+            if condition.variable.lower() in drop or condition.variable.lower() == team_variable:
+                continue
+            if condition.any_of or condition.kind != 2:
+                raise ValueError(f"{gun['id']}: {name} keeps {condition}, which this copy cannot say")
+            if all(str(condition) != str(k) for k in conditions):
+                conditions.append(condition)
+        selector, follows = copy.deepcopy(c), copy.deepcopy(team_msbp.children[index + 1])
+        selector.data = relic_chunky.write_selector(tagged(name), [tagged(m) for m in meshes], rest)
+        follows.data = relic_chunky.write_conditions(conditions)
+        pairs.append((selector, follows))
+        names.append(tagged(name))
+    relic_chunky.add_selectors(msbp, pairs)
+    # A merged mesh holds several meshes, and a mesh no selector names is drawn whatever the gunner does
+    # (run 20261203T092448Z: the MG42's sandbags under the carried gun's set-up): every one must be named
+    # by a copied selector.
+    unnamed = sorted(held_inside - shown)
+    if unnamed:
+        raise ValueError(f"{gun['id']}: the copied meshes hold {unnamed}, which no set_up_selectors show")
+    return {'bones': [b.name for b in set_up_bones(team_rgm, set_up)], 'meshes': added, 'selectors': names, 'textures': textures}
+
+
+def held_model(gun: dict, archives: dict, declarations: relic_chunky.Chunky, set_up: dict) -> dict:
     """The held model of a heavy machine gun (config heavy_machine_guns): its .rgm and .rgo, and what
-    they depend on. From the sync model: its meshes (on the soldier's carried_hmg bones) shown on the
-    gun's own variable whenever the gunner holds it; from the team-weapon model: its firing behaviours,
-    actions and the markers they name, the markers moved onto carried_hmg_gun_bone. Every name the held
-    model adds or keeps for its meshes starts with hf_<id>_ or the gun's mesh tag."""
+    they depend on. From the sync model: its meshes (on the soldier's carried_hmg bones), the carried copy,
+    shown on the gun's own variable while the gunner carries the gun and until 2.95 s of his set-up; from
+    the team-weapon model: its gun set up (set_up_copy), shown from then on, and its firing behaviours,
+    actions and the markers they name, on the set-up gun's bones as on the team weapon. Every name the held
+    model adds or keeps for its meshes starts with hf_<id>_ or one of the gun's mesh tags."""
     read = lambda source, ext: archives[source['archive']].read(source['model'] + ext)
     rgm, rgo = relic_chunky.read(read(gun['carried'], '.rgm')), relic_chunky.read(read(gun['carried'], '.rgo'))
     firing_rgm, firing_rgo = relic_chunky.read(read(gun['firing'], '.rgm')), relic_chunky.read(read(gun['firing'], '.rgo'))
@@ -293,9 +447,10 @@ def held_model(gun: dict, archives: dict, declarations: relic_chunky.Chunky) -> 
         if c.cid == b'MSD ' and c.version == 2:
             name, mesh_list, rest = relic_chunky.read_selector(c.data)
             c.data = relic_chunky.write_selector(tagged(name), [tagged(m) for m in mesh_list], rest)
-    # Every selector shows while the gunner holds the gun; Blitzkrieg's tripods, which their own motion
-    # tree shows once set up (tripod_hmg_setup), show while the gun is set up (its state anything but
-    # unarmed, as the gunners' set-up node asks), whichever animation led there.
+    # The carried copy shows while the gunner holds the gun and carries it (unarmed), and while he sets
+    # it up or tears it down until the stock events hide it (_carried_hmg_show_mesh off at 2.95 s of the
+    # set-up, on at the tear-down's start): from then the set-up copy shows. Blitzkrieg's tripods, which
+    # their own motion tree shows once set up (tripod_hmg_setup), show while the gun is being set up.
     msbp = chunk(rgo.chunks, b'MSBP')
     for index, c in enumerate(msbp.children):
         if c.cid == b'CNBP' and index and msbp.children[index - 1].cid == b'MSD ':
@@ -303,7 +458,11 @@ def held_model(gun: dict, archives: dict, declarations: relic_chunky.Chunky) -> 
             conditions = [relic_chunky.Condition(2, False, variable, 'on'),
                           relic_chunky.Condition(2, True, 'heavymachinegun_state', 'invisible')]
             if any(s.variable == 'tripod_hmg_setup' and s.kind == 2 and not s.negate and s.value == 'true' for s in stock):
-                conditions.append(relic_chunky.Condition(2, True, 'heavymachinegun_state', 'unarmed'))
+                conditions += [relic_chunky.Condition(2, True, 'heavymachinegun_state', 'unarmed'),
+                               relic_chunky.Condition(2, False, '_carried_hmg_show_mesh', 'on')]
+            else:
+                conditions += [relic_chunky.Condition(2, False, 'heavymachinegun_state', 'unarmed', any_of=True),
+                               relic_chunky.Condition(2, False, '_carried_hmg_show_mesh', 'on', any_of=True)]
             c.data = relic_chunky.write_conditions(conditions)
     for c, _ in relic_chunky.walk(rgo.chunks):  # mesh names in the level-of-detail lists too
         if c.kind == b'DATA' and c.cid in (b'LSD ',):
@@ -362,7 +521,7 @@ def held_model(gun: dict, archives: dict, declarations: relic_chunky.Chunky) -> 
         raise ValueError(f"{gun['id']}: conditions name undeclared variables {sorted(named - known)}")
     dtbp.data = relic_chunky.write_variables(events, variables, rest)
 
-    # The mesh: the sync model's meshes renamed, the firing markers on the carried gun bone.
+    # The mesh: the sync model's meshes renamed, the team weapon's set-up gun, the firing markers on it.
     bones = {c.label for c, _ in relic_chunky.walk(rgm.chunks) if c.cid == b'BONE'}
     if HELD_GUN_BONE not in bones:
         raise ValueError(f"{gun['carried']['model']}: no {HELD_GUN_BONE}")
@@ -386,10 +545,20 @@ def held_model(gun: dict, archives: dict, declarations: relic_chunky.Chunky) -> 
                     changed += 1
         if changed != 1:
             raise ValueError(f"{gun['id']}: {changed} selectors show {gun['tripod']['replaces']}")
+    planted = set_up_copy(gun, rgm, rgo, firing_rgm, firing_rgo, set_up)
+    # The firing markers on the set-up gun's bones, as on the team weapon: the gun fires only set up, and
+    # the engine turns the gunner until his weapon's muzzle faces the target (run 20261203T090222Z: with
+    # the markers on the carried gun, which lay across him, he knelt at a right angle to it).
+    rename = {k.lower(): v for k, v in set_up['rename_bones'].items()}
+    held_bones = {b.name.lower() for b in relic_chunky.read_bones(rgm)}
     mrks = chunk(rgm.chunks, b'MRKS')
     held_markers = relic_chunky.read_markers(mrks.data)
     for name in used_markers:
-        held_markers.append(relic_chunky.Marker(prefix + name, HELD_GUN_BONE, to_gun_bone(markers, name), markers[name].tail))
+        marker = markers[name]
+        parent = rename.get(marker.parent.lower(), marker.parent)
+        if parent.lower() not in held_bones:
+            raise ValueError(f"{gun['id']}: marker {name} hangs on {parent}, which the held model lacks")
+        held_markers.append(relic_chunky.Marker(prefix + name, parent, marker.transform, marker.tail))
     mrks.data = relic_chunky.write_markers(held_markers)
     rgm_bytes = relic_chunky.write(rgm).replace(base.encode('latin-1'), held_base.encode('latin-1'))
     rgo_bytes = relic_chunky.write(rgo).replace(base.encode('latin-1'), held_base.encode('latin-1'))
@@ -403,6 +572,7 @@ def held_model(gun: dict, archives: dict, declarations: relic_chunky.Chunky) -> 
         'fx': sorted(s for s in action_text if re.match(r'(?i)fx_\w+\\', s)),
         'sounds': sorted(s for s in action_text if re.match(r'(?i)weapons\\', s)),
         'textures': sorted(c.label for c, _ in relic_chunky.walk(rgm.chunks) if c.cid == b'TSET'),
+        'set_up': planted,
     }
 
 
@@ -495,9 +665,8 @@ def held_layer(rgo: relic_chunky.Chunky, tree: dict, held: list[str]) -> list[st
     weapon uses (drop); and a copy of each of the stock layer's transitions between the nodes it keeps, the
     team weapon's instant set-up and attach (replace_motions) playing the gunner's set-up instead
     (set_up_motion), plus that set-up from no held gun to set up (entry). A held gun has no entity to
-    attach the gunner to, so he keeps the last frame of whatever led into the set-up node: the set-up's,
-    kneeling at the gun on its tripod, or, if he took the gun up already set up, any other. Returns what
-    was added, for the report."""
+    attach the gunner to, so the set-up node plays the gun entity's gunner animations on him (gunner_node).
+    Returns what was added, for the report."""
     root = next(c for c in chunk(rgo.chunks, b'MTRE').children if c.cid == b'NODE')
     paths = node_paths(root)
     stock_path = tree['layer']
@@ -544,14 +713,158 @@ def held_layer(rgo: relic_chunky.Chunky, tree: dict, held: list[str]) -> list[st
     added.append(f'{source} -> {target}: {tree["set_up_motion"]}')
     at = mtre.children.index(transitions[-1]) + 1
     mtre.children[at:at] = copies
-    # The set-up node holds the set-up's last frame: the set-up's animation played as the instant set-up
-    # plays its own (hold_like: once, from 0.999 of the animation), so the gunner kneels at the gun however
-    # he came into the node.
-    instant = next(motion(t).data for t in transitions if playing(t) == tree['hold_like'])
-    hold = relic_chunky.pack(tree['set_up_motion']) + instant[len(relic_chunky._string(instant, 0)[0]) + 4:]
-    chunk(node_paths(layer, held_path + '|')[target].children, b'MOTN').data = hold
-    added.append(f'{target}: holds the last frame of {tree["set_up_motion"]}')
+    # The set-up node plays the gun entity's gunner (gunner_node): a branch per weapon state.
+    node = node_paths(layer, held_path + '|')[target]
+    template = copy.deepcopy(node)
+    chunk(node.children, b'MOTN').data = bytes(4)
+    for spec in tree['gunner']['set_up_node']:
+        node.children.append(gunner_node(template, spec, tree['gunner']['prefix']))
+    added += [f'{target}|{p}: {m}' for p, m in node_motions(node)]
     return added
+
+
+# --- The gunner's own animations (a gun entity's gunner, on the soldier) -------------------------------
+
+MOTION_PARAMETERS = (0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0)  # every stock gunner node's, after the mode
+
+
+def parse_conditions(lines: list[str]) -> list[relic_chunky.Condition]:
+    """A condition list written as config text: each line "variable == value" or "variable != value" must
+    hold; a line of several joined by "|" lists the any-of conditions (one such line per list, as one
+    condition list holds one any-of group)."""
+    out = []
+    if sum('|' in line for line in lines) > 1:
+        raise ValueError(f'{lines}: one any-of line per list')
+    for line in lines:
+        parts = [p.strip() for p in line.split('|')]
+        for part in parts:
+            match = re.fullmatch(r'(\S+)\s*(==|!=)\s*(\S+)', part)
+            if match is None:
+                raise ValueError(f'{part}: not "variable == value" or "variable != value"')
+            out.append(relic_chunky.Condition(2, match.group(2) == '!=', match.group(1), match.group(3), any_of=len(parts) > 1))
+    return out
+
+
+def tree_node(template: relic_chunky.Chunk, name: str, kind: int, conditions: list, motion: str | None = None,
+              mode: int = 0, children: list | None = None) -> relic_chunky.Chunk:
+    """A motion tree node built on `template`'s chunks: DATAINFO (its kind, as the stock gunner nodes use
+    them: 0 plays its motion, 1 takes the child whose conditions hold (the branches built here exclude one
+    another), 2 picks among its children, as the stock idle hubs; then 0 and the weight 1.0), DATACNBP,
+    DATAMOTN (the animation, the mode as the stock gunner nodes have it: 0 for the idles, 1 for the
+    reloads, 2 for the aim and fire poses, which plays once and holds the last frame; then the stock
+    parameters) and its child nodes."""
+    node = copy.copy(template)
+    node.name = name.encode('latin-1') + b'\x00'
+    info, cnbp, motn = (copy.deepcopy(chunk(template.children, cid)) for cid in (b'INFO', b'CNBP', b'MOTN'))
+    info.data = struct.pack('<IBf', kind, 0, 1.0)
+    cnbp.data = relic_chunky.write_conditions(conditions)
+    motn.data = relic_chunky.pack(motion) + struct.pack('<I9f', mode, *MOTION_PARAMETERS) if motion else bytes(4)
+    node.children = [info, cnbp, motn] + list(children or [])
+    return node
+
+
+def gunner_node(template: relic_chunky.Chunk, spec: dict, prefix: str) -> relic_chunky.Chunk:
+    """A node of the held set-up node (config gunner.set_up_node): "play" an animation, "random" one of
+    several (child nodes 01, 02, ...), or the first of "children" whose conditions ("when") hold. Each
+    animation is a gun entity's gunner animation, by its stock name, played from the gunners' tree's own
+    animation file (prefix)."""
+    conditions = parse_conditions(spec.get('when', []))
+    if 'play' in spec:
+        return tree_node(template, spec['node'], 0, conditions, prefix + spec['play'], spec['mode'])
+    if 'random' in spec:
+        children = [tree_node(template, f'{i:02d}', 0, [], prefix + name, spec['mode']) for i, name in enumerate(spec['random'], 1)]
+        return tree_node(template, spec['node'], 2, conditions, children=children)
+    return tree_node(template, spec['node'], 1, conditions, children=[gunner_node(template, s, prefix) for s in spec['children']])
+
+
+def node_motions(node: relic_chunky.Chunk) -> list[tuple[str, str]]:
+    """Every node path under `node` with the animation it plays."""
+    out = []
+    for path, child in node_paths(node).items():
+        motn = chunk(child.children, b'MOTN').data
+        if len(motn) > 4:
+            out.append((path, relic_chunky._string(motn, 0)[0]))
+    return out
+
+
+def gunner_names(tree: dict) -> list[str]:
+    """The stock names of the gunner animations the held set-up node plays, in its order."""
+    names = []
+    def collect(spec):
+        for name in [spec['play']] if 'play' in spec else spec.get('random', []):
+            if name not in names:
+                names.append(name)
+        for child in spec.get('children', []):
+            collect(child)
+    for spec in tree['gunner']['set_up_node']:
+        collect(spec)
+    return names
+
+
+def gunner_animation(anim: relic_chunky.Chunk, root: relic_chunky.Bone, set_up: dict) -> relic_chunky.Chunk:
+    """A gun entity's gunner animation (a FOLDANIM of the stock heavy_machine_guns.rga) for the soldier's
+    own skeleton: each gunner_metarig_ channel names the soldier's bone; the pelvis's keys move from the
+    gun entity's root bone's frame into model space (the gunner's pelvis hangs on hmg_root_bone, which turns
+    the modeller's z-up into y-up; the soldier's pelvis is a root bone); the gun's own channels keep moving
+    the set-up gun's bones (set_up.rename_bones renamed, set_up.skip_bones dropped). Refuses an animation
+    that moves the root bone, whose frame the pelvis takes as fixed, or packs the pelvis's keys."""
+    out = copy.deepcopy(anim)
+    chrc = next(c for c, _ in relic_chunky.walk(out.children) if c.cid == b'CHRC')
+    channels, data = relic_chunky.read_channels(chrc.data)
+    rename = {k.lower(): v for k, v in set_up['rename_bones'].items()}
+    skip = {b.lower() for b in set_up['skip_bones']}
+    kept = []
+    for channel in channels:
+        name = channel.bone.lower()
+        if name == root.name.lower():
+            raise ValueError(f'{anim.label}: it moves {root.name}')
+        if name.startswith('gunner_metarig_'):
+            channel.bone = channel.bone[len('gunner_'):]
+            if name == 'gunner_metarig_pelvis':
+                data = relic_chunky.rebased_keys(data, channel, root.frame)
+        elif name.startswith('gunner_'):
+            raise ValueError(f'{anim.label}: {channel.bone} is not a bone of the soldier')
+        elif name in skip:
+            continue
+        else:
+            channel.bone = rename.get(name, channel.bone)
+        kept.append(channel)
+    if not any(c.bone.lower() == 'metarig_pelvis' for c in kept):
+        raise ValueError(f'{anim.label}: no pelvis channel')
+    chrc.data = relic_chunky.write_channels(kept, data)
+    return out
+
+
+def gunner_animations(tree: dict, high: 'Archive', set_up: dict, root: relic_chunky.Bone) -> bytes:
+    """The gunners' tree's own animation file (<model>.rga, beside its .rgm and .rgo): the gun entity's
+    gunner animations its held set-up node plays (gunner_names), converted (gunner_animation) and named
+    with the gunner prefix, in a FOLDMODL that counts them in its DATAINFO as the stock file counts its
+    own. A model's nodes play the animations of its own file by name, as the stock gun entity's tree plays
+    heavy_machine_guns.rga's (it names no other); a reference (DATAXREF) to the model's own file is not
+    loaded ("Unable to load XRef's anim", run 20261203T093353Z)."""
+    stock = relic_chunky.read(high.read(tree['animations']))
+    model = next(c for c in stock.chunks if c.cid == b'MODL')
+    relic_chunky.animation_count(model)
+    anims = {c.label.lower(): c for c in model.children if c.cid == b'ANIM'}
+    names = gunner_names(tree)
+    missing = [n for n in names if n.lower() not in anims]
+    if missing:
+        raise ValueError(f"{tree['animations']}: no animations {missing}")
+    converted = []
+    for name in names:
+        anim = gunner_animation(anims[name.lower()], root, set_up)
+        own = (tree['gunner']['prefix'] + name).encode('latin-1') + b'\x00'
+        for c, _ in relic_chunky.walk([anim]):
+            if c.kind == b'FOLD' and c.label.lower() == name.lower():
+                c.name = own
+        converted.append(anim)
+    out = copy.copy(model)
+    info = copy.deepcopy(next(c for c in model.children if c.cid == b'INFO'))
+    info.data = info.data[:20] + struct.pack('<I', 0) + info.data[24:]
+    out.name = re.sub(r'[^\\]*$', posixpath.basename(model_path(tree['model'])), model.label).encode('latin-1') + b'\x00'
+    out.children = [info]
+    relic_chunky.add_animations(out, converted)
+    return relic_chunky.write(relic_chunky.Chunky(stock.header, [c for c in stock.chunks if c.cid == b'FBIF'] + [out]))
 
 
 def relative_entry(blueprint: str, model: str) -> str:
@@ -592,16 +905,21 @@ def burnt(data: bytes) -> bytes:
 def motion_tree(config: dict) -> dict:
     """The gunners' motion tree with the held guns' layer (config heavy_machine_guns.motion_tree,
     held_layer()): the stock high detail tree, its stock layer unchanged, the held guns' variables declared
-    as the team weapons' are; its mesh and simbox files; and the motion blueprint naming it instead of the
-    stock tree. Returns the files by path under Data, what was added, and failures: an animation the tree
-    names that the high or the low animation file lacks, a transition between nodes the tree lacks, or a
-    mesh file that differs between the detail levels, since one copy serves both."""
-    tree = config['motion_tree']
+    as the team weapons' are; its animation file (gunner_animations), each named in the tree; its mesh file,
+    the gun entity's gun bones added to its skeleton (set_up_bones: the gunner animations move them), and
+    its simbox file; and the motion blueprint naming it instead of the stock tree. Returns the files by path
+    under Data, what was added, and failures: an animation the tree names that the high or the low animation
+    file lacks, a transition between nodes the tree lacks, or a mesh file that differs between the detail
+    levels, since one copy serves both."""
+    tree, set_up = config['motion_tree'], config['set_up']
     high, low = Archive(tree['archive']), Archive(tree['low_archive'])
     stock, base = tree['stock'], model_path(tree['model'])
     rgo = relic_chunky.read(high.read(stock + '.rgo'))
     held = [gun['variable'] for gun in config['guns']]
     added = held_layer(rgo, tree, held)
+    gun_model = relic_chunky.read(Archive(set_up['gun_model']['archive']).read(set_up['gun_model']['model'] + '.rgm'))
+    gun_bones = set_up_bones(gun_model, set_up)
+    root_bone = next(b for b in gun_bones if b.parent is None and b.name.lower() == set_up['root'].lower())
     dtbp = chunk(rgo.chunks, b'DTBP')
     events, variables, rest = relic_chunky.read_variables(dtbp.data)
     declared = {v.name.lower(): v for v in variables}
@@ -625,16 +943,28 @@ def motion_tree(config: dict) -> dict:
             failures.append(f'{stock}: animation {name} comes from {model}, not {source}')
         failures += [f'{stock}: animation {name} is not in the {level} detail {tree["animations"]}'
                      for level, names in animations.items() if name.lower() not in names]
-    rgm = high.read(stock + '.rgm')
-    if burnt(rgm) != burnt(low.read(stock + '.rgm')):
+    # Every motion a node or transition plays is one the tree names (a reference or a matrix) or one of
+    # its own animation file.
+    rga = gunner_animations(tree, high, set_up, root_bone)
+    own = {c.label.lower() for c, _ in relic_chunky.walk(relic_chunky.read(rga).chunks) if c.kind == b'FOLD' and c.cid == b'ANIM'}
+    played = {m.lower() for c, _ in relic_chunky.walk(rgo.chunks) if c.cid == b'MOTN' and len(c.data) > 4
+              for m in [relic_chunky._string(c.data, 0)[0]]}
+    named = {c.label.lower() for c, _ in relic_chunky.walk(rgo.chunks) if c.kind == b'FOLD' and c.cid == b'ANIM'}
+    failures += [f'{stock}: a node plays {m}, which neither the tree nor {base}.rga holds' for m in sorted(played - named - own)]
+    failures += [f'{base}.rga: {m} is named by the tree too' for m in sorted(own & named)]
+    stock_rgm = high.read(stock + '.rgm')
+    if burnt(stock_rgm) != burnt(low.read(stock + '.rgm')):
         failures.append(f'{stock}.rgm: differs between the detail levels, so one copy cannot serve both')
+    rgm = relic_chunky.read(stock_rgm)
+    relic_chunky.append_bones(rgm, gun_bones)
     blueprint = tree['blueprint']
     text = Archive(tree['blueprint_archive']).read(blueprint).decode('latin-1')
-    files = {base + '.rgo': relic_chunky.write(rgo), base + '.rgm': rgm,
+    files = {base + '.rgo': relic_chunky.write(rgo), base + '.rgm': relic_chunky.write(rgm), base + '.rga': rga,
              base + '.sua': Archive(tree['simbox_archive']).read(stock + '.sua'),
              blueprint: motion_blueprint(text, blueprint, stock, tree['model']).encode('latin-1')}
     return {'model': tree['model'], 'blueprint': blueprint, 'layer': tree['held_layer'], 'transitions': added,
-            'variables': held, 'animations': len(xrefs), 'files': files, 'failures': failures}
+            'variables': held, 'animations': len(xrefs), 'gunner_animations': gunner_names(tree),
+            'bones': [b.name for b in gun_bones], 'files': files, 'failures': failures}
 
 
 # --- The plan --------------------------------------------------------------------------------------------
@@ -714,7 +1044,7 @@ def main(argv: list[str] | None = None) -> int:
     if guns:
         source = guns['declarations']
         declarations = relic_chunky.read(Archive(source['archive']).read(source['model'] + '.rgo'))
-        held = [held_model(gun, archives, declarations) if installed(gun) else kept_model(gun, previous, earlier) for gun in guns['guns']]
+        held = [held_model(gun, archives, declarations, guns['set_up']) if installed(gun) else kept_model(gun, previous, earlier) for gun in guns['guns']]
     for model in held:
         models.generated[model_path(model['model'])] = model['rgo']
     motion = motion_tree(guns) if guns.get('motion_tree') else None

@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261202T210405908248Z",
+  "deployed_at_utc": "20261203T093644323977Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -3822,12 +3822,16 @@
       "sha256": "8d9226c7a0610c5f75ff60e0e2d3efdfe855863640abd4dbf758e0544f0e2df4"
     },
     {
+      "path": "Hedgefire/Data/art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.rga",
+      "sha256": "28e6238052cb16a8332febf50c9ddf00ec81d7501206f7236e0022db2877a793"
+    },
+    {
       "path": "Hedgefire/Data/art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.rgm",
-      "sha256": "f09796e7c5ecc7a4697e326f896f6c0a1a90c68cb942de6b786258840884ddd8"
+      "sha256": "1866bb6347745ec5fb3e5367b7f0e231c37ad2e0ca1221f2166464701bceaab0"
     },
     {
       "path": "Hedgefire/Data/art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.rgo",
-      "sha256": "78666d83ef6e926030b0bdaa67a24b13544c49d8b06aa3966f191e6fc44486db"
+      "sha256": "ae0b6b55be4378b28414e8ae202e0515578e9ff7daa1eb54f57aafe8ccf3867a"
     },
     {
       "path": "Hedgefire/Data/art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.sua",
@@ -3859,11 +3863,11 @@
     },
     {
       "path": "Hedgefire/Data/art/models/races/axis/soldiers/weapons/hedgefire_mg42_hmg_held.rgm",
-      "sha256": "72a7c8f302f3d268920234d3a8ef1c9c9eed0ec6aaf0f27cf1901a8f77cd4a99"
+      "sha256": "36853eccfe215ea9a9151a196ac5dbc9446c571285cc41efe35c217472af295a"
     },
     {
       "path": "Hedgefire/Data/art/models/races/axis/soldiers/weapons/hedgefire_mg42_hmg_held.rgo",
-      "sha256": "9cfb470d0afb4604dd74a31ccc92790ee2e8bed6bc65e8cf17177d5f46d0957d"
+      "sha256": "d66637355d9676c9e9ba2effb97905e75d8c7cd4aaf528419024f96b9fb95b91"
     },
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/engineer.abp",
@@ -3887,19 +3891,19 @@
     },
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/hedgefire_cal50_held.rgm",
-      "sha256": "7048a4436c03b7486d7b2c52b4dbda60e6b99000b28dc6b142574168197ee16f"
+      "sha256": "78e3b26b304d53a46ab9287eebe35fe3b29c423b603a7b396038611b94ec9a32"
     },
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/hedgefire_cal50_held.rgo",
-      "sha256": "ee6605b3b2dbef6686c82db706dafa9feac260ba63a67e33945080fedb9bdf8c"
+      "sha256": "5b9de737c478e199b5a6d76aa66dd05ac43aa7a90a2c261f584f2b9534ed17f7"
     },
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/hedgefire_m1919_held.rgm",
-      "sha256": "e990b7ae32d45ceb0016fb1011230184125db313eea626c0f1351c826f68bd95"
+      "sha256": "55fa8cb0516ef8d2f218c51fb1bc0f045adb02c6cff3cf35c5ff55eec6d247ac"
     },
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/hedgefire_m1919_held.rgo",
-      "sha256": "40fb7cc9db86fa805dd531c506a3ed87c7313c66880050f62f8bd5ba7264e589"
+      "sha256": "4b21adcd89bc4ddafe4a6531ffdb0655be4e4eaa5f260945436502579cf337d1"
     }
   ],
   "retired": [],
