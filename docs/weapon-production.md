@@ -339,8 +339,9 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
   - **Mild steering of the AI.** The stock Wehrmacht AI builds its Kampfkraft Centre only on a dice
     roll made once a game (60 %, 40 % in one build order), so in about half its games it would never
     buy a weapon. At Standard difficulty and above it builds the shop without the roll, on the stock
-    conditions that remain; Easy keeps the roll. The other armies reach their shops and steps in
-    ordinary play, and their tech is left as it is.
+    conditions that remain. Easy is unchanged: the stock Axis building rules skip Easy entirely
+    (`rules_tech_purchase.ai`, "no rules for easy"), so it has no roll (found while planning). The
+    other armies reach their shops and steps in ordinary play, and their tech is left as it is.
 
 ### Approaches considered
 
@@ -383,8 +384,9 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 budget (`ai_budget:add`, and the munitions budget type's list). Each purchase round:
 
 1. **Candidates**: the squads of the AI's production list (`PITEM_Spawn`) that are its army's
-   stand-ins and that the engine lets it make now (`AIProduction_CanProduceNow`: the shop stands,
-   the page is unlocked, the shop is in supply where it must be).
+   stand-ins and that the engine lets it make (`AIProduction_CanProduce` with the production list's
+   id, the check the stock unit purchase makes and the one that made the first build's stand-ins:
+   the shop stands, the page is unlocked).
 2. **Wait** while a weapon of this AI is queued or being made (`Task_CountPBG`), and while none of
    its infantry squads has room for one more weapon (one per man, [squad-weapons.md](squad-weapons.md)).
 3. **Choose**: an anti-tank weapon once the AI has seen enemy vehicles (its own army analysis), else
@@ -401,7 +403,8 @@ purchase still never makes them.
 **Steering** (owner, 2026-12-03): Hedgefire's copy of `ai/rules_tech_purchase.ai` lets the Wehrmacht
 AI build its Kampfkraft Centre without the once-a-game dice roll (`axis_quarter_master_chance`) at
 Standard difficulty and above; the rule's other stock conditions stay (two production buildings, 19
-fuel a minute), and Easy keeps the roll. Nothing else in the AIs' tech changes.
+fuel a minute), and Easy, whose stock rules skip the Kampfkraft rule altogether, is unchanged. Nothing
+else in the AIs' tech changes.
 
 **Delivery.** The SCAR rule (`hedgefire_weapon_production.scar`) gives a weapon made for an AI
 player to one of its squads instead of the ground: the infantry squad of that player with room that
@@ -444,6 +447,27 @@ choice is made from game state alone, the same on every machine of a LAN game.
 21. **The AI's weapons go straight to a squad.** If wrong: they lie by its shop, for its own pick-up
     tactic to find.
 22. **The AI's reserve, budget weights and weapon preferences** (config `ai`).
+
+Settled while planning (2026-12-03, [`plans/2026-12-03-weapon-unlocks-and-ai.md`](plans/2026-12-03-weapon-unlocks-and-ai.md)):
+
+23. **Receivers.** An AI's weapon goes to line infantry first (US Riflemen, Airborne, Rangers;
+    Volksgrenadiers, Grenadiers, Stormtroopers, Knight's Cross Holders; Infantry Sections, Canadian
+    Infantry, Commandos, PIAT Commandos; Panzer Grenadiers, Fallschirmjäger, both Heavy Infantry
+    squads, the Panzer Elite's Volksgrenadiers and Luftwaffe Squad), then to engineers (US Engineers,
+    Pioneers, Sappers), the nearest to the shop first; never to officers, snipers or team weapons
+    (`config ai.receivers`). If wrong: the lists.
+24. **Levels.** Per difficulty, the budget weight, the munitions kept for the AI's own upgrades and
+    the seconds between two requests: Easy 2, 150, 240; Standard 4, 100, 150; Hard 5, 75, 90; Hardest
+    6, 50, 60 (`config ai.levels`). Preferences per weapon in `config ai.preference`, less 10 for each
+    of the kind already bought, so an AI varies its weapons.
+25. **Mission designers keep control.** The weapon budget stops when a mission switches off the AI's
+    unit building (`COMPONENT_BuildUnits`), as the stock unit purchase does. A campaign AI that owns a
+    shop and its unlock may buy weapons. If wrong: a campaign switch.
+26. **The stock AI is protected.** An error in the weapon module stops its budget only; the stock AI
+    plays on. The module writes no log (the AI has none a run collects).
+27. **Requirement text.** The unlock requirements carry no text of their own (`ui_name` 0), as nearly
+    all stock requirements of these kinds; the engine names the building or upgrade. If the hover in
+    `weapon_production_locks` shows no readable text, Hedgefire strings are added.
 
 ## Measured (2026-12-02)
 
