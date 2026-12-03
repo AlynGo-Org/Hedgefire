@@ -250,6 +250,33 @@ Skirmish on `2p_argentan_crossroads` at speed 8; run ids are folders under `repo
 - **Start-up check** (`--boots 20`, since the motion blueprint every soldier uses, models and weapons
   changed): 20 clean starts (`20261202T213004Z-boots`).
 
+## Manual test scene
+
+A prepared skirmish for testing by hand, one scene for all four armies
+(`tests/runtime/play/held_heavy_machine_guns.scar`, the owner's request of 2026-12-03):
+
+```powershell
+python scripts/run-runtime-test.py --play held_heavy_machine_guns --race allies --enemy-race axis
+python scripts/run-runtime-test.py --play held_heavy_machine_guns --race axis --enemy-race allies
+python scripts/run-runtime-test.py --play held_heavy_machine_guns --race axis_panzer_elite --enemy-race allies
+python scripts/run-runtime-test.py --play held_heavy_machine_guns --race allies_commonwealth --enemy-race axis
+```
+
+Plenty of resources, the map revealed, the opponent's AI off, and beside the HQ: three of the army's
+line squads, one soldier of each holding a heavy machine gun (the M1919, the .50 cal, the MG42); the
+army's stock heavy machine gun team beside them; behind them an empty line squad with the three guns
+lying in front of it; and 32 m in front of the gunners three of the opponent's trucks, unarmed and
+unharmed by fire, as targets that never fire back.
+
+To try: order a gunner to attack his truck (he sets the gun up on its tripod, kneels and fires);
+move him (he lifts the gun, carries it and sets it up again where he stops); pick the lying guns up
+with the empty squad; compare with the stock team. Checked as a temporary case for each army (the
+scene sets up: every gunner holds his gun, the team, the empty squad, the three lying guns and the
+trucks are there; ordered to attack, each gun fires at its truck, which stands): runs
+`20261203T075334Z` (US), `075431Z` (Wehrmacht), `075530Z` (British), `075629Z` (Panzer Elite), 17
+checks each, no failure. A first layout put the trucks behind a hedge, which blocked the MG42's line
+of fire (runs `20261203T075013Z`, `075119Z`); the scene now uses the automated case's ground.
+
 ## Calls made here (the owner may change them)
 
 1. **One flamethrower model per side.** A soldier shows his own side's flamethrower whichever he
