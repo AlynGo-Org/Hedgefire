@@ -62,6 +62,51 @@ function entityUpgrade(relative, present, reason) {
   return node;
 }
 
+const PLAYER_UPGRADE = 'requirements\\required_player_upgrade.lua';
+const STRUCTURE = 'requirements\\required_structure.lua';
+const ENTITY = 'requirements\\required_entity.lua';
+const EITHER = 'requirements\\required_binary_expr.lua';
+
+// One unlock step (config shops[].unlocks.<page>) as a requirement with reason usage: the stand-in's
+// button shows greyed out with the engine's text for the requirement and cannot be queued, as a stock
+// unit's button behind its building or research.
+function unlockNode(step) {
+  const node = kind => {
+    const made = lib.instance(kind);
+    lib.setField(made, 'reason', 'usage');
+    return made;
+  };
+  if (step.requirement === 'player_upgrade') {
+    const made = node(PLAYER_UPGRADE);
+    lib.setField(made, 'upgrade_name', toRef(step.upgrade));
+    return made;
+  }
+  if (step.requirement === 'structure') {
+    const made = node(STRUCTURE);
+    lib.setField(made, 'structure_name', toRef(step.structure));
+    return made;
+  }
+  assert.equal(step.requirement, 'entity', `unknown unlock requirement ${step.requirement}`);
+  const entity = relative => {
+    const made = node(ENTITY);
+    lib.setField(made, 'entity_blueprint_name', toRef(relative));
+    return made;
+  };
+  if (step.entities.length === 1) return entity(step.entities[0]);
+  // Either of two, as the stock Panzer Elite Kommands need either company.
+  assert.equal(step.entities.length, 2, 'an entity unlock names one entity, or two for either');
+  const either = node(EITHER);
+  lib.setField(either, 'operation', 'or');
+  step.entities.forEach((relative, i) => lib.replaceNode(lib.field(either, `requirement_table_${i + 1}`).value, 'required_1', entity(relative)));
+  return either;
+}
+
+// The unlock nodes of a stand-in on `page`: the first step, and on the anti-tank page the second too
+// (owner, 2026-12-03).
+function unlockNodes(shop, page) {
+  return (page === 'anti_tank' ? [shop.unlocks.infantry, shop.unlocks.anti_tank] : [shop.unlocks.infantry]).map(unlockNode);
+}
+
 // Put `node` in the first required_none slot of a requirement table.
 function putRequirement(requirements, node, relative) {
   const free = tables(requirements).filter(e => e.value.reference === REQUIRED_NONE).sort((a, b) => slotNumber(a.name) - slotNumber(b.name))[0];
@@ -140,4 +185,4 @@ function strip(data) {
 }
 
 module.exports = {config, PAGES, toRef, toRelative, markRelative, toggleRelative, standinSquad, standinEntity, groundRelative,
-  shopOf, ownerOf, layerFiles, weaponsOf, entityUpgrade, putRequirement, requirementsOf, gateReason, apply, strip};
+  shopOf, ownerOf, layerFiles, weaponsOf, entityUpgrade, unlockNode, unlockNodes, putRequirement, requirementsOf, gateReason, apply, strip};

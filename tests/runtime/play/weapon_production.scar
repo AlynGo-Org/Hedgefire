@@ -6,7 +6,11 @@
 --   python scripts/run-runtime-test.py --play weapon_production --race allies_commonwealth --enemy-race axis
 -- A few seconds after the mission starts: plenty of resources, the map revealed, the opponent's AI
 -- off, the army's shop beside the HQ (the British use their HQ truck) with the camera on it, and two
--- line squads in front of it to pick the weapons up.
+-- line squads in front of it to pick the weapons up. The weapons are locked (docs/weapon-production.md,
+-- "7. Locks"): take the army's two steps as in a game. The scene gives what the steps themselves need:
+-- the Wehrmacht's Skirmish and Assault Phases and a Pioneer squad to build, and the British officers'
+-- upgrades for the trucks; the US research Level 1 and 2 Production at the Supply Yard, and the Panzer
+-- Elite build their Kommand and Kampfgruppe Kompanie with their Panzer Grenadiers.
 -- Nothing quits: the player closes the game, and the runner then removes its temporary files.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -16,6 +20,11 @@ local race = Player_GetRaceName(me)
 local LINE = {allies = "sbps/races/allies/soldiers/rifleman_squad.lua", axis = "sbps/races/axis/soldiers/grenadier_squad.lua",
 	axis_panzer_elite = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
 	allies_commonwealth = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua"}
+-- What each army's unlock steps need besides resources (the upgrades the steps require, a builder).
+local PREPARE = {
+	axis = {upgrades = {"upgrade/axis/research/phase_2.lua", "upgrade/axis/research/phase_3.lua"}, builder = "sbps/races/axis/soldiers/pioneer_squad.lua"},
+	allies_commonwealth = {upgrades = {"upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.lua", "upgrade/allies_cw/commonwealth_building_captain_upgrade.lua"}},
+}
 local stage = 0
 ready = false
 function TZ_PlayWeaponProduction()
@@ -43,6 +52,13 @@ function TZ_PlayWeaponProduction()
 		end
 		for n = 1, 2 do
 			Util_CreateSquads(me, SGroup_Create("tz_play_wp_line_" .. n), BP_GetSquadBlueprint(LINE[race]), TZ_NearStart(35 + 6 * n, 30))
+		end
+		local prepare = PREPARE[race]
+		if prepare ~= nil then
+			for i = 1, table.getn(prepare.upgrades) do Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(prepare.upgrades[i])) end
+			if prepare.builder ~= nil then
+				Util_CreateSquads(me, SGroup_Create("tz_play_wp_builder"), BP_GetSquadBlueprint(prepare.builder), TZ_NearStart(30, 40))
+			end
 		end
 		Camera_FocusOnPosition(Entity_GetPosition(shop), false)
 		Misc_SelectEntity(shop)

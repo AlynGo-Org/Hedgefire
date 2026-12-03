@@ -25,6 +25,7 @@
   "mark_template": "upgrade/ability_lock_out.rgd",
   "toggle_template": "abilities/repair_ability.rgd",
   "toggle_note": "The fields of garrison repair's structure toggle (build-garrison-repair.js, buildToggle), which shows on structures in game.",
+  "unlocks_note": "Each shop's infantry page unlocks with its first step and its anti-tank page with both steps (owner, 2026-12-03; docs/weapon-production.md, section 7). A step is a requirement with reason usage on its pages' stand-ins, so their buttons show greyed out and cannot be queued: player_upgrade (required_player_upgrade), structure (required_structure), entity (required_entity; two entities: either one, required_binary_expr or, as the stock Panzer Elite Kommands need either company).",
   "standin": {
     "folder": "hedgefire_weapons",
     "templates": {
@@ -34,7 +35,7 @@
       "axis_panzer_elite": {"squad": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd", "entity": "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier.rgd"}
     },
     "ai": {"class_rating": 0, "special_unit_type": "", "weapons": false},
-    "ai_note": "The skirmish AI makes a squad only when its demand is above zero (ai/strategy_unit_purchase.ai in WW2Data.sga): the squad's class rating times the AI's class demand, plus anti-class ratings the engine derives from the squad's weapons; the per-army offsets name stock blueprints only. With the template's rating and weapon kept, both AIs made stand-ins (17 weapons in twelve minutes, run 20261202T123916Z). Rating 0 and no weapon give no demand, as the stock medic squads have."
+    "ai_note": "The skirmish AI makes a squad only when its demand is above zero (ai/strategy_unit_purchase.ai in WW2Data.sga): the squad's class rating times the AI's class demand, plus anti-class ratings the engine derives from the squad's weapons; the per-army offsets name stock blueprints only. With the template's rating and weapon kept, the Wehrmacht AI made stand-ins (17 weapons in twelve minutes, run 20261202T123916Z). Rating 0 and no weapon give no demand, as the stock medic squads have."
   },
   "ground_template": "ebps/gameplay/props/allied_m1918_bar_item.rgd",
   "ground_fixes": [
@@ -50,10 +51,14 @@
   "shops": [
     {"army": "allies", "list": "allied", "buildings": ["ebps/races/allies/buildings/quarter_master.rgd"],
      "cells": {"anti_tank": 10, "infantry": 11},
+     "unlocks": {"infantry": {"requirement": "player_upgrade", "upgrade": "upgrade/allies/allies_resource_upgrade.rgd"},
+                 "anti_tank": {"requirement": "player_upgrade", "upgrade": "upgrade/allies/allies_resource_upgrade_advanced.rgd"}},
      "own": ["upgrade/allies/allies_resource_upgrade.rgd", "upgrade/allies/allies_resource_upgrade_advanced.rgd"]},
     {"army": "allies_commonwealth", "list": "allied",
      "buildings": ["ebps/races/allies_commonwealth/vehicles/hq.rgd", "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd"],
      "cells": {"anti_tank": 10, "infantry": 11},
+     "unlocks": {"infantry": {"requirement": "entity", "entities": ["ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd"]},
+                 "anti_tank": {"requirement": "entity", "entities": ["ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd"]}},
      "skip_cells": [5],
      "skip_note": "The truck always shows its build menu at 5 (stock game/taskbar.lua, build_menu_repeat); a weapon asking for 5 did not show (probe run 20261202T111947Z).",
      "weapon_requirement": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
@@ -63,12 +68,16 @@
        "upgrade/allies_cw/commonwealth_building_enable_mobile.rgd", "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd", "upgrade/allies_cw/hedgefire_replacement_depot.rgd"]},
     {"army": "axis", "list": "axis", "buildings": ["ebps/races/axis/buildings/quarter_master.rgd"],
      "cells": {"anti_tank": 10, "infantry": 11},
+     "unlocks": {"infantry": {"requirement": "structure", "structure": "ebps/races/axis/buildings/platoon_support_building.rgd"},
+                 "anti_tank": {"requirement": "structure", "structure": "ebps/races/axis/buildings/company_support_building.rgd"}},
      "own": ["upgrade/axis/hedgefire_veteran_infantry_4.rgd", "upgrade/axis/hedgefire_veteran_infantry_5.rgd", "upgrade/axis/hedgefire_veteran_support_4.rgd", "upgrade/axis/hedgefire_veteran_support_5.rgd",
        "upgrade/axis/hedgefire_veteran_tank_4.rgd", "upgrade/axis/hedgefire_veteran_tank_5.rgd", "upgrade/axis/hedgefire_veteran_vehicle_4.rgd", "upgrade/axis/hedgefire_veteran_vehicle_5.rgd",
        "upgrade/axis/veteran_infantry_1.rgd", "upgrade/axis/veteran_infantry_2.rgd", "upgrade/axis/veteran_infantry_3.rgd", "upgrade/axis/veteran_support_1.rgd", "upgrade/axis/veteran_support_2.rgd", "upgrade/axis/veteran_support_3.rgd",
        "upgrade/axis/veteran_tank_1.rgd", "upgrade/axis/veteran_tank_2.rgd", "upgrade/axis/veteran_tank_3.rgd", "upgrade/axis/veteran_vehicle_1.rgd", "upgrade/axis/veteran_vehicle_2.rgd", "upgrade/axis/veteran_vehicle_3.rgd"]},
     {"army": "axis_panzer_elite", "list": "axis", "buildings": ["ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd"],
      "cells": {"anti_tank": 8, "infantry": 11},
+     "unlocks": {"infantry": {"requirement": "entity", "entities": ["ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd", "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd"]},
+                 "anti_tank": {"requirement": "player_upgrade", "upgrade": "upgrade/axis_pe/struktur_armaments_upgrade.rgd"}},
      "own": ["abilities/axis_off_map_defensive_bombardment.rgd",
        "sbps/races/axis_panzer_elite/vehicles/221_armoured_car_squad.rgd", "sbps/races/axis_panzer_elite/vehicles/250_vampire_halftrack_squad.rgd", "sbps/races/axis_panzer_elite/vehicles/251_heavy_halftrack_squad.rgd",
        "upgrade/axis_pe/upgrade_at_grenade.rgd", "upgrade/axis_pe/upgrade_squad_size.rgd"]}

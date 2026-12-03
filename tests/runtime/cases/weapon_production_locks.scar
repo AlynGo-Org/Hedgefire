@@ -14,6 +14,9 @@
 --    weapon may still be queued. What becomes of it is logged (made, or gone with or without its
 --    price); it must leave the queue within 60 s. Then each page's first weapon is pressed again, and
 --    nothing may be queued.
+-- 7. The same armies: the first step is given again, and what becomes of a weapon still waiting in
+--    the queue is logged; it must leave the queue within 90 s. (The British run 20261203T190103Z
+--    measured that a weapon whose first step fell stays in the queue, neither made nor refunded.)
 -- Captures of every stage are read: a locked weapon greyed, an unlocked one bright.
 -- Run: python scripts/run-runtime-test.py weapon_production_locks --race <race> --speed 1 --timeout 1500
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
@@ -197,6 +200,16 @@ if race ~= "allies" then
 		{name = "5: the infantry weapon is locked again", wait = 1, run = function()
 			local n = table.getn(entered("infantry"))
 			TZ_Check("first step gone: the infantry weapon is not queued", n == 0, n .. " queued")
+		end},
+		{name = "7: the first step again", wait = 1, run = function()
+			holder = TZ_GrantWeaponUnlock(me, "infantry", TZ_NearStart(20, 75))
+			fate.back = {queued = queued("anti_tank"), made = data.made, mu = Player_GetResource(me, RT_Munition), time = World_GetGameTime()}
+			TZ_Log("info", "first step given again; anti-tank weapons in the queue: " .. fate.back.queued)
+		end},
+		{name = "7: the waiting weapon leaves the queue", poll = function() return queued("anti_tank") == 0 end, timeout = 90},
+		{name = "7: what became of it", run = function()
+			TZ_Log("info", "MEASURED after the first step returned: queued " .. fate.back.queued .. ", made since " .. (data.made - fate.back.made) ..
+				", munitions " .. f(Player_GetResource(me, RT_Munition) - fate.back.mu) .. " in " .. f(World_GetGameTime() - fate.back.time) .. " s, still queued " .. queued("anti_tank"))
 		end},
 	})
 end

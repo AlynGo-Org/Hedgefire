@@ -370,10 +370,13 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
   the page greyed out, with the requirement in its help, as a stock unit's button does, and cannot be
   queued. The pages themselves always open, so a player sees what each step will bring.
 - A structure or truck unlock holds while one stands, as stock requirements do; an upgrade, once
-  done, for good. With the first step's building gone, both pages lock until it stands again.
-- The help shows the engine's own text for each kind of requirement where it gives one; where it
-  gives none, the requirement names a Hedgefire string ("Requires Level 1 Production"), in the
-  Hedgefire range of `scripts/lib/localization.js`.
+  done, for good. With the first step's building gone, both pages lock until it stands again. A
+  weapon already queued then waits in the queue, neither made nor refunded, and is made the moment
+  the step stands again (measured, [Verified (2026-12-03)](#verified-2026-12-03); an open defect).
+- The help shows the engine's own text for each step, in red under the price: "Requires: Level 1
+  Production", "Requires: Field Support Truck", "Requires: Krieg Barracks", "Requires: Panzer-Jager
+  Kommand OR Panzer-Support Kommand", and the second steps alike (measured), so the requirements carry
+  no text of their own (call 27).
 - Values in `config/weapon-production.json` (`unlocks`, per shop and page); the build writes them and
   asserts each stand-in's requirement against them.
 
@@ -419,10 +422,13 @@ choice is made from game state alone, the same on every machine of a LAN game.
 
 - Whether a page's display gate (the page marks of section 1) stops the AI's request for a stand-in
   while the page is closed; the AI does not open pages. If it does, the AI opens the page through its
-  toggle before asking, as a player would.
-- The help text the engine gives each kind of requirement.
+  toggle before asking, as a player would. Answered: it does not
+  ([Measured (2026-12-03)](#measured-2026-12-03)), so the AI asks without opening a page.
+- The help text the engine gives each kind of requirement. Answered: it names every step
+  ([section 7](#7-locks)).
 - What becomes of a stand-in in a queue when its lock returns (a stock unit queued behind a
-  structure that falls is the comparison).
+  structure that falls is the comparison). Answered: it waits in the queue until the step stands
+  again, then it is made ([Verified (2026-12-03)](#verified-2026-12-03)).
 
 ### Verification of the extension
 
@@ -578,6 +584,35 @@ runs below are of the final build: stand-ins with AI rating 0 and no weapon, the
   --check` and `manage.py check`: ok.
 - **Not covered by a script**: LAN and campaign, by hand.
 
+## Verified (2026-12-03)
+
+Skirmish on `2p_argentan_crossroads`, the opponent's AI off, at real time with the buttons pressed by
+posted clicks in the test game's window; run ids are folders under `reports/runtime/`.
+
+- **Locks** (`weapon_production_locks`): US `20261203T185731Z` (9 checks, no failure), British
+  `20261203T190103Z` (14 checks), Wehrmacht `20261203T190656Z` (15), Panzer Elite `20261203T191142Z`
+  (15); the last three with one failure each, the open defect below. In every army: with no step, a
+  pressed infantry weapon queued nothing and took nothing; after the first step it was queued at its
+  price; with the first step only, a pressed anti-tank weapon queued nothing; after the second it was
+  queued at its price; once the first step's building or truck was destroyed, the first weapon of each
+  page queued nothing again. The captures were read: each page's weapons greyed while locked, bright
+  once unlocked, greyed again when the first step fell. Hovering a locked weapon shows the engine's
+  text in red under its price: "Requires: Level 1 Production" ("Level 2 Production" on the anti-tank
+  page), "Requires: Field Support Truck" ("Armor Command Truck"), "Requires: Krieg Barracks" ("Sturm
+  Armory"), "Requires: Panzer-Jager Kommand OR Panzer-Support Kommand" ("Kampfgruppe Kompanie
+  Upgrade").
+- **Open defect: a queued weapon waits when its first step falls.** With an anti-tank weapon queued,
+  destroying the first step left it in the queue for the 60 s measured, neither made nor refunded
+  (British, Wehrmacht, Panzer Elite: "queued 1, made since 0, munitions 0.0 in 60.8 s"); its help reads
+  "Producing...". Given the step again, it was made at once (Wehrmacht and Panzer Elite, within 0.5 s;
+  the British run predates that stage of the case). For the British the shop is the HQ truck, whose
+  queue also makes its infantry; whether a waiting weapon holds back the units queued behind it is
+  not measured. A rule that cancels and refunds such a weapon waits for the owner's decision.
+- **Through the buttons** with both steps given (`weapon_production_ui`, US `20261203T191659Z`, 7
+  checks, no failure): two bazookas queued at their price, the second cancelled in the queue and its
+  price back, a rally point set far away; the bazooka and then a BAR made after exactly 20 s each, both
+  lying by the building.
+
 ## Manual test scene
 
 A prepared skirmish for testing by hand, the production through the buttons included
@@ -591,10 +626,14 @@ python scripts/run-runtime-test.py --play weapon_production --race axis_panzer_e
 ```
 
 Plenty of resources, the map revealed, the opponent's AI off, the army's shop beside the HQ (the
-British use their HQ truck) with the camera on it, and two line squads in front of it. To try: open
-each page, queue weapons (several of one, then cancel one), watch the price leave and the weapon
-appear in front of the building when its time is up, set a rally point far away (the weapons still
-lie at the building), and pick the weapons up.
+British use their HQ truck) with the camera on it, and two line squads in front of it. The weapons
+start locked: take the army's two steps as in a game. The scene gives what the steps themselves need:
+the Wehrmacht's Skirmish and Assault Phases and a Pioneer squad to build, and the British officers'
+upgrades for the trucks; the US research Level 1 and 2 Production at the Supply Yard, and the Panzer
+Elite build with their Panzer Grenadiers. To try: hover a locked weapon and read its requirement,
+take the first step and buy an infantry weapon, take the second and buy an anti-tank one, destroy the
+first step's building or truck and see both pages lock again; then the production itself as before
+(several of one weapon, a cancel, a rally point far away; the weapons still lie at the building).
 
 ## Non-goals
 

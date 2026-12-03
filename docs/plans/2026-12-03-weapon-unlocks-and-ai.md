@@ -833,15 +833,15 @@ function unlockNodes(shop, page) {
   after `if (shop.weapon_requirement) nodes.push(layer.entityUpgrade(shop.weapon_requirement, true, 'usage'));`
   add `nodes.push(...layer.unlockNodes(shop, weapon.page));` (at most four nodes in the seven slots).
   In the report object add `unlocks: config.shops.map(shop => ({army: shop.army, infantry: wantedUnlocks(shop, 'infantry'), anti_tank: wantedUnlocks(shop, 'anti_tank')})),`.
-- [ ] **Step 5: Build and check.** `python scripts/manage.py snapshot`, then
+- [x] **Step 5: Build and check.** `python scripts/manage.py snapshot`, then
   `node scripts/build-weapon-production.js --write` and `node scripts/build-weapon-production.js --check`.
   Expected: both print `"ok": true`.
-- [ ] **Step 6: Put the defect back once.** Change `unlockNodes` to return `[shop.unlocks.infantry].map(unlockNode)`
+- [x] **Step 6: Put the defect back once.** Change `unlockNodes` to return `[shop.unlocks.infantry].map(unlockNode)`
   for both pages, run `--write` then `--check`. Expected: exit 1 with 10 `lacks its unlock` lines, the
   anti-tank stand-ins (four per Allied army, one per Axis army). Restore the function, `--write`,
   `--check`: ok.
-- [ ] **Step 7: Deploy.** `python scripts/manage.py deploy`, then `python scripts/manage.py check` (ok).
-- [ ] **Step 8: The locks in game, all four armies.** For each of
+- [x] **Step 7: Deploy.** `python scripts/manage.py deploy`, then `python scripts/manage.py check` (ok).
+- [x] **Step 8: The locks in game, all four armies.** For each of
   `--race allies --enemy-race axis`, `--race allies_commonwealth --enemy-race axis`,
   `--race axis --enemy-race allies`, `--race axis_panzer_elite --enemy-race allies`: run
   `python scripts/run-runtime-test.py weapon_production_locks <races> --speed 1 --timeout 1500` and
@@ -859,7 +859,7 @@ function unlockNodes(shop, page) {
   - Stage 5: if "the queued weapon leaves the queue" timed out (a weapon stuck in the queue), record it
     as a defect in the report with the measured line, and add a check-and-cancel only after the owner
     decides; a weapon made or refunded is the engine's rule and stays.
-- [ ] **Step 9: The other cases give the steps.** In `tests/runtime/cases/weapon_production_ui.scar`,
+- [x] **Step 9: The other cases give the steps.** In `tests/runtime/cases/weapon_production_ui.scar`,
   setup, after `EGroup_Add(shopGroup, shop)`, add:
 
 ```lua
@@ -908,7 +908,7 @@ local PREPARE = {
 ```
 
   The scene is for the owner; it is not started here (`--play` needs the owner's go-ahead).
-- [ ] **Step 11: Docs.** In `docs/weapon-production.md`, "Manual test scene": replace the paragraph
+- [x] **Step 11: Docs.** In `docs/weapon-production.md`, "Manual test scene": replace the paragraph
   that begins "Plenty of resources, the map revealed" with "Plenty of resources, the map revealed, the
   opponent's AI off, the army's shop beside the HQ (the British use their HQ truck) with the camera on
   it, and two line squads in front of it. The weapons start locked: take the army's two steps as in a
@@ -1944,3 +1944,27 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 5. Ruling: posted mouse moves show the game's tooltips (Task 3's run `20261203T173019Z`: hovering
    the first infantry weapon showed its name, price, help and "Left-click to begin Deployment"), so the
    requirement text is read from hover captures in `weapon_production_locks` — measured — none.
+6. Ruling: after the mutation of Task 4 Step 6 the rebuild refused the ten anti-tank stand-ins the
+   mutated build had written ("Existing custom attributes require review": the guard sees its own
+   failed output as an independent edit); they were deleted (tracked in Git, and in the snapshot
+   `backups/workspace-20261203T173515207943Z`) and rebuilt, `--check` ok — the guard did its job — none.
+   The mutation caught exactly the ten anti-tank stand-ins (four per Allied army, one per Axis army).
+7. Ruling: the first US run of the locks (`20261203T173905Z`) passed stage 1 and showed the hover text
+   "Requires: Level 1 Production" in red on the greyed BAR (so call 27 holds: the engine names the
+   step, `ui_name` stays 0), and stage 2's capture showed the infantry weapons bright once Level 1 was
+   given; then the game quit at 19:42:34 with exit 0 and no SCAR error, and two copies of the game
+   started with `-dev` alone at 19:42:38 and 19:43:39: the owner launched the game, which closed the
+   test's. The run is repeated once the owner's game is closed — not a defect of the case — none.
+8. Ruling: the hover shows the engine's text for every step ("Requires: Level 1 Production", "Level 2
+   Production", "Field Support Truck", "Armor Command Truck", "Krieg Barracks", "Sturm Armory",
+   "Panzer-Jager Kommand OR Panzer-Support Kommand", "Kampfgruppe Kompanie Upgrade"), so `ui_name`
+   stays 0 and no Hedgefire strings are added (call 27 holds) — measured in the four locks runs —
+   none.
+9. Ruling: stage 5 timed out in the British run (`20261203T190103Z`): the queued anti-tank weapon
+   stayed in the queue, neither made nor refunded. To tell "waits" from "lost" for the owner, the case
+   got a stage 7 (the first step given again; the waiting weapon must leave the queue within 90 s)
+   before the Wehrmacht and Panzer Elite runs, where the weapon was made within 0.5 s of the step's
+   return. Recorded as an open defect in `docs/weapon-production.md` ("Verified (2026-12-03)"); the
+   cancel rule is the owner's decision (Step 8), asked in the final report; the British run is not
+   repeated for stage 7 (the same engine rule, measured on the other two) — the plan says so — a
+   British difference would show in the owner's manual check.

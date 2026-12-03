@@ -71,6 +71,30 @@ for (const weapon of config.weapons) {
   assert.equal(weapon.seconds, Math.min(45, round5(10 + weapon.munition / 5)), `${weapon.id}: time breaks the time rule`);
 }
 
+// --- Unlocks (section 7): each shop's two steps ----------------------------------------------------
+for (const shop of config.shops) for (const page of PAGES) {
+  const step = shop.unlocks?.[page];
+  assert(step, `${shop.army}: no ${page} unlock`);
+  const named = [step.upgrade, step.structure, ...(step.entities ?? [])].filter(Boolean);
+  assert(named.length > 0, `${shop.army}: the ${page} unlock names nothing`);
+  for (const relative of named) assert(fs.existsSync(path.join(lib.vanilla, relative)), `${shop.army}: ${relative} does not exist`);
+}
+const describeStep = step => step.requirement === 'player_upgrade' ? `player upgrade ${toRef(step.upgrade)}`
+  : step.requirement === 'structure' ? `structure ${toRef(step.structure)}` : `entity ${step.entities.map(toRef).join(' or ')}`;
+// The infantry page needs the first step; the anti-tank page both (owner, 2026-12-03).
+const wantedUnlocks = (shop, page) => (page === 'anti_tank' ? [shop.unlocks.infantry, shop.unlocks.anti_tank] : [shop.unlocks.infantry]).map(describeStep).sort();
+// What a requirement node unlocks by, in describeStep's words; null for any other node.
+function describeNode(node) {
+  const value = name => get(node, name);
+  if (node.reference === 'requirements\\required_player_upgrade.lua') return `player upgrade ${value('upgrade_name')}`;
+  if (node.reference === 'requirements\\required_structure.lua') return `structure ${value('structure_name')}`;
+  if (node.reference === 'requirements\\required_entity.lua') return `entity ${value('entity_blueprint_name')}`;
+  if (node.reference === 'requirements\\required_binary_expr.lua' && value('operation') === 'or') {
+    return `entity ${[1, 2].map(i => get(get(value(`requirement_table_${i}`), 'required_1'), 'entity_blueprint_name')).join(' or ')}`;
+  }
+  return null;
+}
+
 // --- Icons: the package's own icon, or the exported one ---------------------------------------------
 const iconOf = weapon => weapon.icon ?? get(get(lib.field(vanillaData(weapon.packages[0]), 'upgrade_bag').value, 'ui_info'), 'icon_name');
 for (const weapon of config.weapons) assert(iconOf(weapon), `${weapon.id}: no icon`);
@@ -211,6 +235,7 @@ for (const shop of config.shops) {
       extra_text: 0, hotkey_name: '', ui_group_position: weapon.cell, has_speech_code: false})) lib.setField(squadUi, name, value);
     const nodes = [layer.entityUpgrade(layer.markRelative(weapon.page), true, 'display')];
     if (shop.weapon_requirement) nodes.push(layer.entityUpgrade(shop.weapon_requirement, true, 'usage'));
+    nodes.push(...layer.unlockNodes(shop, weapon.page));
     onlyRequirements(lib.fieldAt(squad, ['squad_requirement_ext', 'requirement_table']).value, nodes, squadRelative);
     for (const route of [['squad_ability_ext', 'abilities'], ['squad_upgrade_ext', 'upgrades']]) {
       for (const entry of strings(get(get(squad, route[0]), route[1]))) entry.value = '';
@@ -345,6 +370,17 @@ for (const relative of layerFiles) {
   layer.apply(relative, again);
   verify(JSON.stringify(lib.canonical(again)) === JSON.stringify(lib.canonical(current)), `${relative} lacks the weapon production layer: rebuild the feature that writes it`);
 }
+// Every stand-in carries exactly its page's unlock, reason usage, read back from the mod source.
+for (const shop of config.shops) for (const weapon of layer.weaponsOf(shop)) {
+  const relative = layer.standinSquad(shop.army, weapon.id);
+  const filename = path.join(lib.source, relative);
+  if (!fs.existsSync(filename)) continue;
+  const table = lib.fieldAt(lib.parse(fs.readFileSync(filename)).gameData, ['squad_requirement_ext', 'requirement_table']).value;
+  const found = tables(table).map(entry => entry.value).filter(node => describeNode(node) !== null);
+  const has = found.map(describeNode).sort();
+  verify(JSON.stringify(has) === JSON.stringify(wantedUnlocks(shop, weapon.page)) && found.every(node => get(node, 'reason') === 'usage'),
+    `${relative} lacks its unlock: has [${has.join('; ')}], wants [${wantedUnlocks(shop, weapon.page).join('; ')}]`);
+}
 try { localization.checkFeatureStrings('weapon-production', texts); } catch (error) { failures.push(error.message); }
 for (const {relative, text} of dataFiles) {
   verify(fs.existsSync(dataPath(relative)) && fs.readFileSync(dataPath(relative), 'latin1') === text, `${relative} differs from the plan`);
@@ -365,6 +401,7 @@ if (write && !failures.length) {
     shops: config.shops.map(shop => ({army: shop.army, buildings: shop.buildings, cells: shop.cells,
       weapons: layer.weaponsOf(shop).map(w => `${w.page} ${w.cell}: ${w.id}`),
       written_here: shop.buildings.filter(b => shopFiles.some(file => file.relative === b))})),
+    unlocks: config.shops.map(shop => ({army: shop.army, infantry: wantedUnlocks(shop, 'infantry'), anti_tank: wantedUnlocks(shop, 'anti_tank')})),
     weapons: config.weapons.map(w => ({id: w.id, manpower: w.manpower ?? 0, munition: w.munition, seconds: w.seconds,
       ground: layer.groundRelative(w), gives: pickupRelative(w), icon: iconOf(w)})),
     // The squad-panel icon of every item a sold weapon gives; scripts/export-weapon-icons.py checks
