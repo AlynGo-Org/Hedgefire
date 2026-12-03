@@ -231,4 +231,89 @@ function TZ_ProductionQueue(entity)
 	return list
 end
 
+-- Weapon production's unlock steps (config/weapon-production.json, shops[].unlocks), as the cases give
+-- them: `upgrade` is completed for the player, or the `squad` (a truck) or `entity` (a building) is
+-- placed. `holders` are the entities whose presence is the step. The anti-tank page needs both steps.
+TZ_WEAPON_UNLOCKS = {
+	allies = {
+		infantry = {upgrade = "upgrade/allies/allies_resource_upgrade.lua"},
+		anti_tank = {upgrade = "upgrade/allies/allies_resource_upgrade_advanced.lua"},
+	},
+	allies_commonwealth = {
+		infantry = {squad = "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.lua", holders = {"ebps/races/allies_commonwealth/vehicles/soldiers_hq.lua"}},
+		anti_tank = {squad = "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.lua", holders = {"ebps/races/allies_commonwealth/vehicles/armoured_hq.lua"}},
+	},
+	axis = {
+		infantry = {entity = "ebps/races/axis/buildings/platoon_support_building.lua", holders = {"ebps/races/axis/buildings/platoon_support_building.lua"}},
+		anti_tank = {entity = "ebps/races/axis/buildings/company_support_building.lua", holders = {"ebps/races/axis/buildings/company_support_building.lua"}},
+	},
+	axis_panzer_elite = {
+		infantry = {entity = "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.lua",
+			holders = {"ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.lua", "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.lua"}},
+		anti_tank = {upgrade = "upgrade/axis_pe/struktur_armaments_upgrade.lua"},
+	},
+}
+TZ_UNLOCKS_PLACED = 0
+
+-- Give `player` the step of `page` (infantry: the first, anti_tank: the second), placed at
+-- `position`. Returns the placed squad or entity, nil for an upgrade.
+function TZ_GrantWeaponUnlock(player, page, position)
+	local step = TZ_WEAPON_UNLOCKS[Player_GetRaceName(player)][page]
+	if step.upgrade ~= nil then
+		Cmd_InstantUpgrade(player, BP_GetUpgradeBlueprint(step.upgrade))
+		return nil
+	end
+	TZ_UNLOCKS_PLACED = TZ_UNLOCKS_PLACED + 1
+	local name = "tz_unlock_" .. TZ_UNLOCKS_PLACED
+	if step.squad ~= nil then
+		local group = SGroup_CreateIfNotFound(name)
+		Util_CreateSquads(player, group, BP_GetSquadBlueprint(step.squad), position)
+		return SGroup_GetSpawnedSquadAt(group, 1)
+	end
+	local group = EGroup_CreateIfNotFound(name)
+	Util_CreateEntities(player, group, BP_GetEntityBlueprint(step.entity), position, 1)
+	return EGroup_GetSpawnedEntityAt(group, 1)
+end
+
+-- True when `player` owns an entity of one of `blueprints` (paths) anywhere on the map: a building,
+-- or a vehicle squad's entity, which an entity search does not return.
+function TZ_OwnsAny(player, blueprints)
+	local wanted = {}
+	for i = 1, table.getn(blueprints) do wanted[i] = BP_GetEntityBlueprint(blueprints[i]) end
+	local found = false
+	local function consider(entity)
+		for i = 1, table.getn(wanted) do
+			if Entity_GetBlueprint(entity) == wanted[i] then found = true end
+		end
+	end
+	local group = EGroup_CreateIfNotFound("tz_owns_any")
+	EGroup_Clear(group)
+	World_GetEntitiesNearPoint(player, group, World_Pos(0, 0, 0), 600, OT_Player)
+	EGroup_ForEach(group, function(gid, idx, entity) consider(entity) end)
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+		if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0)) end
+	end)
+	return found
+end
+
+-- True when `player` holds the step of `page` (one step; the anti-tank page's lock is TZ_PageUnlocked).
+function TZ_HasWeaponUnlock(player, page)
+	local step = TZ_WEAPON_UNLOCKS[Player_GetRaceName(player)][page]
+	if step.upgrade ~= nil then return Player_HasUpgrade(player, BP_GetUpgradeBlueprint(step.upgrade)) end
+	return TZ_OwnsAny(player, step.holders)
+end
+
+-- True when `player` may make the weapons of `page`: infantry after the first step, anti-tank after both.
+function TZ_PageUnlocked(player, page)
+	if not TZ_HasWeaponUnlock(player, "infantry") then return false end
+	return page == "infantry" or TZ_HasWeaponUnlock(player, "anti_tank")
+end
+
+-- Window coordinates of command panel cell `n` (1 to 12, row by row) in this machine's 2560 by 1421
+-- client area (docs/runtime-testing.md, "Interactive cases").
+function TZ_CellXY(n)
+	local xs, ys = {2026, 2128, 2230, 2332}, {1197, 1298, 1395}
+	return xs[math.mod(n - 1, 4) + 1], ys[math.floor((n - 1) / 4) + 1]
+end
+
 TZ_Log("info", "harness loaded")

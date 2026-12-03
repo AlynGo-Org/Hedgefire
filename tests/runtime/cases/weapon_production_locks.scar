@@ -1,0 +1,203 @@
+-- Case (interactive): the weapons unlock in two steps per army (docs/weapon-production.md, "7. Locks"),
+-- for the army of the run. The buttons are pressed by posted clicks in the test game's window (owner's
+-- permission for weapon production, 2026-12-02), as in weapon_production_ui: the case runs at real
+-- time, sets each stage, logs what to press as "ACTION" info lines with window coordinates, and judges
+-- from the shop's queue, the resources and the page marks.
+-- 1. The infantry page open, nothing unlocked: its first weapon is pressed and the page closed; nothing
+--    may be queued (the case ends there when something was).
+-- 2. The first step given (TZ_GrantWeaponUnlock): the first infantry weapon is pressed; it is queued
+--    at its price.
+-- 3. The anti-tank page open, the first step only: its first weapon is pressed and the page closed;
+--    nothing may be queued.
+-- 4. The second step given: the first anti-tank weapon is pressed; it is queued at its price.
+-- 5. Wehrmacht, British and Panzer Elite: the first step's building or truck is destroyed while that
+--    weapon may still be queued. What becomes of it is logged (made, or gone with or without its
+--    price); it must leave the queue within 60 s. Then each page's first weapon is pressed again, and
+--    nothing may be queued.
+-- Captures of every stage are read: a locked weapon greyed, an unlocked one bright.
+-- Run: python scripts/run-runtime-test.py weapon_production_locks --race <race> --speed 1 --timeout 1500
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 1400
+local ACT = 180
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local data = Hedgefire_WeaponProduction
+local army = nil
+if data ~= nil then army = data.armies[race] end
+-- The page buttons' cells (config/weapon-production.json, shops[].cells).
+local PAGE_CELL = {allies = {anti_tank = 10, infantry = 11}, allies_commonwealth = {anti_tank = 10, infantry = 11},
+	axis = {anti_tank = 10, infantry = 11}, axis_panzer_elite = {anti_tank = 8, infantry = 11}}
+local shopGroup = EGroup_Create("tz_wpl_shop")
+local shop, holder, fate = nil, nil, nil
+local entries, last, stageStart = {}, nil, 0
+
+local function f(value) return string.format("%.1f", value) end
+local function near(value, expected, tolerance) return math.abs(value - expected) <= tolerance end
+local function marks()
+	local a, i = Entity_HasUpgrade(shop, data.marks.anti_tank), Entity_HasUpgrade(shop, data.marks.infantry)
+	return (a and "anti-tank" or "-") .. "/" .. (i and "infantry" or "-")
+end
+-- The shop's queue as counts per weapon id.
+local function counts()
+	local result = {}
+	local items = TZ_ProductionQueue(shop)
+	for i = 1, table.getn(items) do
+		for w = 1, table.getn(army.weapons) do
+			if army.weapons[w].squad == items[i] then result[army.weapons[w].id] = (result[army.weapons[w].id] or 0) + 1 end
+		end
+	end
+	return result
+end
+-- How many weapons of `page` the shop has queued.
+local function queued(page)
+	local all, n = counts(), 0
+	for w = 1, table.getn(army.weapons) do
+		if army.weapons[w].page == page then n = n + (all[army.weapons[w].id] or 0) end
+	end
+	return n
+end
+-- Every 0.25 s: each weapon that entered the queue, with what the resources did at that moment.
+local function observe()
+	local now = World_GetGameTime()
+	local current = {counts = counts(), mp = Player_GetResource(me, RT_Manpower), mu = Player_GetResource(me, RT_Munition)}
+	if last ~= nil then
+		for w = 1, table.getn(army.weapons) do
+			local weapon = army.weapons[w]
+			for n = 1, (current.counts[weapon.id] or 0) - (last.counts[weapon.id] or 0) do
+				table.insert(entries, {time = now, weapon = weapon, dmp = last.mp - current.mp, dmu = last.mu - current.mu})
+				TZ_Log("info", "queued " .. weapon.id .. " (" .. weapon.page .. ") at " .. f(now) .. ": took " .. f(last.mp - current.mp) .. " MP, " .. f(last.mu - current.mu) .. " MU")
+			end
+		end
+	end
+	last = current
+end
+local function observeRule()
+	local ok, problem = pcall(observe)
+	if not ok then TZ_Log("info", "observer: " .. tostring(problem)) end
+end
+-- The weapons of `page` that entered the queue since the stage began.
+local function entered(page)
+	local list = {}
+	for i = 1, table.getn(entries) do
+		if entries[i].time >= stageStart and entries[i].weapon.page == page then table.insert(list, entries[i]) end
+	end
+	return list
+end
+local function priced(page)
+	local e = entered(page)[1]
+	if e == nil then return false, "nothing queued" end
+	return near(e.dmu, e.weapon.munition, 2) and near(e.dmp, e.weapon.manpower or 0, 6),
+		e.weapon.id .. ": took " .. f(e.dmp) .. " MP, " .. f(e.dmu) .. " MU; price " .. (e.weapon.manpower or 0) .. " MP, " .. e.weapon.munition .. " MU"
+end
+local function open(page) Cmd_Ability(shopGroup, army.toggles[page]) end
+local function stage() stageStart = World_GetGameTime() end
+local function cell(n)
+	local x, y = TZ_CellXY(n)
+	return "cell " .. n .. " (" .. x .. "," .. y .. ")"
+end
+local function action(text) TZ_Log("info", "ACTION " .. text) end
+local function show(name)
+	Camera_FocusOnPosition(Entity_GetPosition(shop), false)
+	Misc_SelectEntity(shop)
+	TZ_Capture(race .. "-" .. name)
+end
+
+local steps = {
+	{name = "rule loaded", poll = function() return army ~= nil end, timeout = 1, required = true},
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 3000)
+		Player_SetResource(me, RT_Munition, 3000)
+		Player_SetResource(me, RT_Fuel, 1000)
+		if race == "allies_commonwealth" then
+			shop = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, army.shops)
+		else
+			Util_CreateEntities(me, shopGroup, army.shops[1], TZ_NearStart(45, 15), 1)
+			shop = EGroup_GetSpawnedEntityAt(shopGroup, 1)
+		end
+		EGroup_Clear(shopGroup)
+		EGroup_Add(shopGroup, shop)
+		Rule_AddInterval(observeRule, 0.25)
+		TZ_Log("info", "steps held at the start: " .. tostring(TZ_HasWeaponUnlock(me, "infantry")) .. "/" .. tostring(TZ_HasWeaponUnlock(me, "anti_tank")))
+	end},
+	{name = "1: open the infantry page", wait = 2, run = function() open("infantry") stage() end},
+	{name = "1: show", wait = 2, run = function()
+		show("1-infantry-locked")
+		action("1: hover " .. cell(1) .. " for 2 s and capture the window, then click " .. cell(1) .. ", then click " .. cell(PAGE_CELL[race].infantry))
+	end},
+	{name = "1: the infantry page closed", poll = function() return marks() == "-/-" end, timeout = ACT, required = true},
+	{name = "1: a locked infantry weapon is not queued", wait = 1, run = function()
+		local n = table.getn(entered("infantry"))
+		if not TZ_Check("infantry page locked: nothing queued", n == 0, n .. " queued") then TZ_Finish() end
+	end},
+	{name = "2: the first step", run = function()
+		holder = TZ_GrantWeaponUnlock(me, "infantry", TZ_NearStart(20, 45))
+		TZ_Log("info", "first step given")
+	end},
+	{name = "2: open the infantry page", wait = 3, run = function() open("infantry") stage() end},
+	{name = "2: show", wait = 2, run = function() show("2-infantry-open") action("2: click " .. cell(1)) end},
+	{name = "2: an infantry weapon is queued", poll = function() return table.getn(entered("infantry")) > 0 end, timeout = ACT, required = true},
+	{name = "2: at its price", run = function() TZ_Check("infantry page unlocked: queued at its price", priced("infantry")) end},
+	{name = "3: close the infantry page", wait = 1, run = function() open("infantry") end},
+	{name = "3: open the anti-tank page", wait = 2, run = function() open("anti_tank") stage() end},
+	{name = "3: show", wait = 2, run = function()
+		show("3-anti-tank-locked")
+		action("3: click " .. cell(1) .. ", then click " .. cell(PAGE_CELL[race].anti_tank))
+	end},
+	{name = "3: the anti-tank page closed", poll = function() return marks() == "-/-" end, timeout = ACT, required = true},
+	{name = "3: a locked anti-tank weapon is not queued", wait = 1, run = function()
+		local n = table.getn(entered("anti_tank"))
+		TZ_Check("anti-tank page locked with the first step only: nothing queued", n == 0, n .. " queued")
+	end},
+	{name = "4: the second step", run = function()
+		TZ_GrantWeaponUnlock(me, "anti_tank", TZ_NearStart(60, 45))
+		TZ_Log("info", "second step given")
+	end},
+	{name = "4: open the anti-tank page", wait = 3, run = function() open("anti_tank") stage() end},
+	{name = "4: show", wait = 2, run = function() show("4-anti-tank-open") action("4: click " .. cell(1)) end},
+	{name = "4: an anti-tank weapon is queued", poll = function() return table.getn(entered("anti_tank")) > 0 end, timeout = ACT, required = true},
+	{name = "4: at its price", run = function() TZ_Check("anti-tank page unlocked: queued at its price", priced("anti_tank")) end},
+}
+if race ~= "allies" then
+	TZ_Append(steps, {
+		{name = "5: the first step destroyed", run = function()
+			fate = {queued = queued("anti_tank"), made = data.made, mu = Player_GetResource(me, RT_Munition), time = World_GetGameTime()}
+			if race == "allies_commonwealth" then Entity_Kill(Squad_EntityAt(holder, 0)) else Entity_Kill(holder) end
+			TZ_Log("info", "first step destroyed; anti-tank weapons in the queue: " .. fate.queued)
+		end},
+		{name = "5: the queued weapon leaves the queue", poll = function() return queued("anti_tank") == 0 end, timeout = 60},
+		{name = "5: what became of it", run = function()
+			TZ_Log("info", "MEASURED after the first step fell: queued " .. fate.queued .. ", made since " .. (data.made - fate.made) ..
+				", munitions " .. f(Player_GetResource(me, RT_Munition) - fate.mu) .. " in " .. f(World_GetGameTime() - fate.time) .. " s, still queued " .. queued("anti_tank"))
+		end},
+		{name = "5: show the anti-tank page", wait = 1, run = function()
+			stage()
+			show("5-anti-tank-relocked")
+			action("5: click " .. cell(1) .. ", then click " .. cell(PAGE_CELL[race].anti_tank))
+		end},
+		{name = "5: the anti-tank page closed", poll = function() return marks() == "-/-" end, timeout = ACT, required = true},
+		{name = "5: the anti-tank weapon is locked again", wait = 1, run = function()
+			local n = table.getn(entered("anti_tank"))
+			TZ_Check("first step gone: the anti-tank weapon is not queued", n == 0, n .. " queued")
+			open("infantry")
+			stage()
+		end},
+		{name = "5: show the infantry page", wait = 2, run = function()
+			show("6-infantry-relocked")
+			action("6: click " .. cell(1) .. ", then click " .. cell(PAGE_CELL[race].infantry))
+		end},
+		{name = "5: the infantry page closed", poll = function() return marks() == "-/-" end, timeout = ACT, required = true},
+		{name = "5: the infantry weapon is locked again", wait = 1, run = function()
+			local n = table.getn(entered("infantry"))
+			TZ_Check("first step gone: the infantry weapon is not queued", n == 0, n .. " queued")
+		end},
+	})
+end
+TZ_Run(steps)

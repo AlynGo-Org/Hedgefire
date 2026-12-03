@@ -662,7 +662,7 @@ end
 TZ_Run(steps)
 ```
 
-- [ ] **Step 3: How to drive an interactive run** (used here and in Task 4). Load the window tools
+- [x] **Step 3: How to drive an interactive run** (used here and in Task 4). Load the window tools
   once: ToolSearch `select:mcp__windows-ui__list_windows,mcp__windows-ui__capture_window,mcp__windows-ui__click_window,mcp__windows-ui__move_mouse_in_window`.
   Start the run in the background (Bash `run_in_background`). Watch the newest scarlog for the last
   ACTION line:
@@ -677,7 +677,7 @@ Select-String -Path $log.FullName -Pattern '\|info\|ACTION' | Select-Object -Las
   the cell, wait 2 s, `capture_window`, and read the tooltip in the capture (what it says, or that none
   showed). Wait for the next ACTION line. After the run, read `result.json` and the PNGs in
   `reports/runtime/<run>/screens/`.
-- [ ] **Step 4: Watch it fail.** `Get-Process RelicCOH -ErrorAction SilentlyContinue` (nothing), then
+- [x] **Step 4: Watch it fail.** `Get-Process RelicCOH -ErrorAction SilentlyContinue` (nothing), then
   run `python scripts/run-runtime-test.py weapon_production_locks --race allies --speed 1 --timeout 1500`
   and do ACTION 1. Expected: exit 1, `fail|infantry page locked: nothing queued|1 queued`: the shop
   has no lock yet. Record the hover's result (the stock tooltip of a weapon without a lock).
@@ -1941,3 +1941,6 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
    `docs/blitzkrieg-architecture.md`, `docs/squad-weapons.md`, `config/weapon-production.json`'s
    `standin.ai_note`, the comments of `ai_squad_weapons.scar` and `probe_sim_rate.scar`); their
    measurements stand — none.
+5. Ruling: posted mouse moves show the game's tooltips (Task 3's run `20261203T173019Z`: hovering
+   the first infantry weapon showed its name, price, help and "Left-click to begin Deployment"), so the
+   requirement text is read from hover captures in `weapon_production_locks` — measured — none.
