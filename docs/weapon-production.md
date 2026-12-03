@@ -20,7 +20,9 @@ by [`plans/2026-12-02-weapon-production.md`](plans/2026-12-02-weapon-production.
 [Verified](#verified-2026-12-02)). Production through a building's buttons (the queue, its time and
 price, cancelling, the rally point) is checked with posted clicks in the test game's window, because
 no script call makes a building produce ([Measured](#measured-2026-12-02)). Not released ([`changes.md`](changes.md)); LAN and the
-campaign are checked by hand.
+campaign are checked by hand. **Extension designed 2026-12-03, for the owner's approval**: the
+weapons unlock in two steps per army, and the AI buys them too
+([Unlocks and the AI](#unlocks-and-the-ai-designed-2026-12-03)).
 
 ## Decisions (owner, 2026-12-02)
 
@@ -306,6 +308,143 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 - The stand-ins stay out of the other squad layers. The veterancy scope leaves out their
   `hedgefire_weapons` folder, and they pick nothing up, so the squad weapons layer skips them.
 
+## Unlocks and the AI (designed 2026-12-03)
+
+### Wanted (owner, 2026-12-03)
+
+- "Make sure the game's AI can use these new capabilities too, not only the players."
+- "The weapons must not be active for purchase from the start. For each army, the buttons become
+  active through an achievement, the upgrade of something, so that they are not easily reached." The
+  owner's examples: the US unlock the light weapons with Level 1 Production in the same building and
+  the next ones with Level 2; the Wehrmacht the light weapons with the second building and the
+  anti-tank weapons with the third; the British and the Panzer Elite at the designer's judgment.
+- Settled with the owner the same day, each the designer's recommendation, chosen from the options
+  shown:
+  - The Wehrmacht's second and third buildings are the **Krieg Barracks** and the **Sturm Armory**.
+    The Wehrmacht Quarters, the first building after the Reich Headquarters, would open the light
+    weapons with the shop itself, which needs it.
+  - The **light weapons are the whole infantry page**; the second step opens the **anti-tank page**.
+  - **British**: the Field Support Truck and the Armor Command Truck. **Panzer Elite**: either of its
+    Kommands, and the Kampfgruppe Kompanie Upgrade.
+  - **The AI buys like an ordinary player**: behind the same locks, at the same price and time;
+    it keeps munitions for its own upgrades, prefers anti-tank weapons once it has seen enemy
+    vehicles, and the weapon reaches one of its squads with room; harder AIs buy more.
+  - **The AI buys through the shop's own queue**, by an extension of the AI scripts as Blitzkrieg
+    ships its own, rather than through a SCAR rule that would pay and make weapons for it.
+- Settled after the builder check (2026-12-03), again the designer's recommendations:
+  - **The anti-tank page needs both steps.** In three armies the second step can come without the
+    first: the Panzer Elite's Kampfgruppe Kompanie Upgrade (160 MP, 35 fuel, 40 s, no prerequisite)
+    is cheaper and sooner than any Kommand, a British Captain does not need a Lieutenant, and the
+    Sturm Armory needs the Assault Phase, not the Krieg Barracks. So light weapons always come first.
+  - **Mild steering of the AI.** The stock Wehrmacht AI builds its Kampfkraft Centre only on a dice
+    roll made once a game (60 %, 40 % in one build order), so in about half its games it would never
+    buy a weapon. At Standard difficulty and above it builds the shop without the roll, on the stock
+    conditions that remain; Easy keeps the roll. The other armies reach their shops and steps in
+    ordinary play, and their tech is left as it is.
+
+### Approaches considered
+
+- **Locks.** One way: each weapon carries its page's unlock as a requirement, as the stock unit
+  buttons carry theirs (the Motor Pool needs the Supply Yard; Level 2 Production needs Level 1; the
+  Panzer Elite Kommands need either company). No script.
+- **The AI.** Chosen by the owner: the AI scripts ask the shop for a weapon as a player's click does,
+  so the engine applies the queue, the price, the time and the locks, and the AI's own budget pays.
+  Declined: a SCAR rule that charges the AI, waits and makes the weapon. The shop's queue would stay
+  empty, the locks and prices would live in two places, and the AI's budget would not know the money
+  was spent.
+
+### 7. Locks
+
+| Army (shop) | The infantry page unlocks with | The anti-tank page unlocks with |
+| --- | --- | --- |
+| US (Supply Yard) | Level 1 Production, the shop's own upgrade (150 MP, 50 fuel, 60 s): `required_player_upgrade` `allies_resource_upgrade` | Level 2 Production (200 MP, 140 fuel, 90 s): `required_player_upgrade` `allies_resource_upgrade_advanced` |
+| British (HQ trucks) | a Field Support Truck, which needs a Lieutenant: `required_entity` `ebps/races/allies_commonwealth/vehicles/soldiers_hq` | an Armor Command Truck, which needs a Captain: `required_entity` `…/vehicles/armoured_hq` |
+| Wehrmacht (Kampfkraft Centre) | the Krieg Barracks, after Escalate to Skirmish Phase: `required_structure` `ebps/races/axis/buildings/platoon_support_building` | the Sturm Armory, after Escalate to Assault Phase: `required_structure` `…/company_support_building` |
+| Panzer Elite (Logistik Kompanie) | the Panzer-Jäger Kommand or the Panzer-Support Kommand: `required_binary_expr` `or` over `required_entity` on each | the Kampfgruppe Kompanie Upgrade, a player upgrade that in the stock game unlocks the Panzergrenadiers' Panzerschreck: `required_player_upgrade` `struktur_armaments_upgrade` |
+
+- **The anti-tank page needs both steps**, the infantry page's and its own (owner, 2026-12-03), so the
+  light weapons always come first. The US's Level 2 needs Level 1 already.
+- Each stand-in's squad requirements get its page's unlock with reason `usage`: its button shows on
+  the page greyed out, with the requirement in its help, as a stock unit's button does, and cannot be
+  queued. The pages themselves always open, so a player sees what each step will bring.
+- A structure or truck unlock holds while one stands, as stock requirements do; an upgrade, once
+  done, for good. With the first step's building gone, both pages lock until it stands again.
+- The help shows the engine's own text for each kind of requirement where it gives one; where it
+  gives none, the requirement names a Hedgefire string ("Requires Level 1 Production"), in the
+  Hedgefire range of `scripts/lib/localization.js`.
+- Values in `config/weapon-production.json` (`unlocks`, per shop and page); the build writes them and
+  asserts each stand-in's requirement against them.
+
+### 8. The AI
+
+**Buying.** Hedgefire ships copies of the stock AI scripts it changes, as Blitzkrieg ships its own
+(`ai/*.ai` in `BKData.sga`): its copy of `ai/default.ai` imports a weapon purchase strategy of its own
+(`ai/hedgefire_weapon_purchase.ai`) and registers it as a munitions budget beside the stock add-on
+budget (`ai_budget:add`, and the munitions budget type's list). Each purchase round:
+
+1. **Candidates**: the squads of the AI's production list (`PITEM_Spawn`) that are its army's
+   stand-ins and that the engine lets it make now (`AIProduction_CanProduceNow`: the shop stands,
+   the page is unlocked, the shop is in supply where it must be).
+2. **Wait** while a weapon of this AI is queued or being made (`Task_CountPBG`), and while none of
+   its infantry squads has room for one more weapon (one per man, [squad-weapons.md](squad-weapons.md)).
+3. **Choose**: an anti-tank weapon once the AI has seen enemy vehicles (its own army analysis), else
+   an infantry weapon, by a preference per weapon (config); never one that none of its squads can
+   take.
+4. **Pay**: the price within the strategy's budget and above a munitions reserve kept for the AI's
+   own upgrades; then `Request_Production` with `PITEM_Spawn`, which queues the stand-in at the shop
+   as a click does.
+
+The budget's weight and the reserve follow the AI's difficulty (easy rarely, hardest most), in
+`config/weapon-production.json` (`ai`). The stand-ins keep AI class rating 0, so the stock unit
+purchase still never makes them.
+
+**Steering** (owner, 2026-12-03): Hedgefire's copy of `ai/rules_tech_purchase.ai` lets the Wehrmacht
+AI build its Kampfkraft Centre without the once-a-game dice roll (`axis_quarter_master_chance`) at
+Standard difficulty and above; the rule's other stock conditions stay (two production buildings, 19
+fuel a minute), and Easy keeps the roll. Nothing else in the AIs' tech changes.
+
+**Delivery.** The SCAR rule (`hedgefire_weapon_production.scar`) gives a weapon made for an AI
+player to one of its squads instead of the ground: the infantry squad of that player with room that
+suits the weapon best (line infantry before engineers and other specialists, then the one nearest
+the shop), with `Squad_GiveSlotItem`; its ground version is never laid. With no such squad it lies by
+the shop as a human player's weapon does. Why hand it over: the AI moves its squads by its own
+tactics and they seldom come back to base; a scripted walk to the shop would fight its orders. Every
+choice is made from game state alone, the same on every machine of a LAN game.
+
+**Measured first** (the plan's first task), since the design leans on them:
+
+- Whether a page's display gate (the page marks of section 1) stops the AI's request for a stand-in
+  while the page is closed; the AI does not open pages. If it does, the AI opens the page through its
+  toggle before asking, as a player would.
+- The help text the engine gives each kind of requirement.
+- What becomes of a stand-in in a queue when its lock returns (a stock unit queued behind a
+  structure that falls is the comparison).
+
+### Verification of the extension
+
+- The build: every stand-in carries exactly its page's unlock (`--check`).
+- `weapon_production_locks` (new), all four armies, through posted clicks: before the unlock a page's
+  weapon cannot be queued (no price taken) and shows greyed; after it (the case completes the upgrade
+  or puts down the building or truck) it is queued and made; a structure's unlock goes when the
+  building is destroyed. Captures of a locked and an open page are read.
+- `ai_weapon_production`, now the other way round: AI against AI, US against Wehrmacht and British
+  against Panzer Elite, every AI with resources: each makes weapons at its shop only after its unlock,
+  one at a time, and its squads hold them; each still buys its own upgrades. A longer game at
+  Standard without help: the Wehrmacht AI builds its Kampfkraft Centre itself.
+- The existing weapon production cases and the manual scene grant the unlocks they need.
+- Regressions of veterancy, base reinforcement and squad weapons; the start-up check (`--boots 20`).
+
+### Calls made here (the owner may change them)
+
+19. **Locked weapons show greyed out with their requirement**, rather than hidden, and the pages
+    always open. If wrong: reason `usage_and_display` hides them.
+20. **A building's or truck's unlock lasts while one stands**, as stock requirements do; the
+    anti-tank page, needing both steps, locks with the first step's building too. If wrong: a marker
+    upgrade set once the building first stands.
+21. **The AI's weapons go straight to a squad.** If wrong: they lie by its shop, for its own pick-up
+    tactic to find.
+22. **The AI's reserve, budget weights and weapon preferences** (config `ai`).
+
 ## Measured (2026-12-02)
 
 `probe_weapon_production` and `probe_build_squad_call` of the [runtime harness](runtime-testing.md),
@@ -413,7 +552,7 @@ lie at the building), and pick the weapons up.
 
 ## Non-goals
 
-- The AI does not use the shops.
+- The AI does not use the shops. (Until the extension of 2026-12-03, [section 8](#8-the-ai).)
 - No Drop button and no drop on death for the weapons that get a new ground version.
 - The stock weapon packages do not change.
 
@@ -423,9 +562,11 @@ lie at the building), and pick the weapons up.
    wrong: a third level ("Weapons", then the page).
 2. **Prices** are the stock per-weapon prices, and times follow the price (section 2). If wrong: the
    table in the configuration.
-3. **No doctrine or research** is needed for any weapon. If wrong: requirements per weapon.
+3. **No doctrine or research** is needed for any weapon. If wrong: requirements per weapon. (The
+   owner's unlocks of 2026-12-03 add two steps per army: [section 7](#7-locks).)
 4. **The British shop is open from the start**, because the HQ truck is the British first building.
-   If wrong: a requirement, for example the Field Support Truck.
+   If wrong: a requirement, for example the Field Support Truck. (Its weapons now unlock with the
+   Field Support Truck and the Armor Command Truck: [section 7](#7-locks).)
 5. **One Panzerschreck per Axis shop**, each army's own version.
 6. **One MP44** for both Axis shops, at the dearer stock price of 40.
 7. **The ring.** Weapons lie on a ring at the building's exit: 2 m, then 4 m.
