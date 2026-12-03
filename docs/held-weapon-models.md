@@ -258,8 +258,8 @@ Skirmish on `2p_argentan_crossroads` at speed 8; run ids are folders under `repo
    they set up in 3 s, the length of the gunner's set-up (stock items: 1 s and 0 s), so they fire
    once the gun stands on its tripod; they are set up only while standing still and keep their firing
    direction once set up; the .50 cal tears down in 2.1 s (stock item: 0) and no longer fires on the
-   move. If they must engage sooner, only the set-up time needs to come down: the gun then fires while
-   it is still being put down.
+   move. The owner kept the 3 s against the stock times (2026-12-03), knowing a shorter time makes
+   the gun fire while it is still being put down.
 3. **All three guns take the MG42 gunner's set-up and tear-down**, the .30 cal's leaving the gun in the
    gunner's hand; the M1919 and the .50 cal stand on their own team weapons' tripods. Their gunners
    carry them as the stock gunners carry theirs.
