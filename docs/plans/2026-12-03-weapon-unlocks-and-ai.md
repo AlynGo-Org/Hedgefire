@@ -2021,3 +2021,8 @@ After the report (owner's answers, 2026-12-04):
     it chose from the anti-tank page) and it had bought a Panzerschreck by minute 12. The module is
     left as it is; how often the Wehrmacht AI buys goes to the owner as a choice (call 29) — a
     purchase rate is the owner's to set — the owner may want an infantry weapon after a wait.
+22. Owner: an AI that cannot pay an anti-tank weapon takes an infantry weapon after 3 minutes of
+    waiting (`config ai.anti_tank_wait`). `ai_weapon_anti_tank_wait` (new) failed before the change
+    (`20261204T090127Z`: nothing bought in 20 minutes) and passed after it (`20261204T090609Z`); the
+    four `ai_weapon_production` runs passed again, and the Wehrmacht AI with its own munitions made 5
+    and 4 weapons in 20 minutes.

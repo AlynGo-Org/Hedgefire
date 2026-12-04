@@ -178,6 +178,8 @@
     "group_note": "The weapon requests' task group: the stock AI uses 0, 2 to 12 and 100 (ai/default.ai).",
     "levels": {"easy": {"weight": 2, "reserve": 75, "interval": 240}, "standard": {"weight": 4, "reserve": 50, "interval": 150},
                "hard": {"weight": 5, "reserve": 35, "interval": 90}, "hardest": {"weight": 6, "reserve": 25, "interval": 60}},
+    "anti_tank_wait": 180,
+    "anti_tank_wait_note": "Seconds an AI that wants an anti-tank weapon (an enemy has vehicles, its anti-tank page is open) waits for one it can pay before it takes an infantry weapon instead; the wait starts again after any purchase (owner, 2026-12-04).",
     "levels_note": "Per AI difficulty: the budget's weight beside the stock munitions budgets (add-ons 6, player and squad abilities 5 each), the munitions kept for the AI's own upgrades after a weapon's price, and the seconds between two requests (owner: harder AIs buy more). Reserves halved on 2026-12-03 (owner), after the AI bought few weapons with its own munitions (docs/weapon-production.md, call 29).",
     "preference": {"bazooka": 60, "recoilless_rifle": 50, "piat": 55, "boys_rifle": 40, "bar": 60, "m1919": 45, "cal50": 40, "bren": 60,
                    "thompson": 50, "m2_flamethrower": 35, "sharpshooter_rifle": 30, "rifle_grenade": 45, "panzerschreck": 60, "panzerschreck_pe": 60,

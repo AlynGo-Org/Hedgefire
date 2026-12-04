@@ -398,9 +398,11 @@ budget (`ai_budget:add`, and the munitions budget type's list). Each purchase ro
    its level's interval has passed since its last request, and while none of its receiving squads has
    a soldier without an item (one per man, [squad-weapons.md](squad-weapons.md)).
 3. **Choose**: an anti-tank weapon once an enemy has vehicles (its own army analysis, which counts
-   every enemy squad, seen or not) and its anti-tank page is open, and then only an anti-tank weapon:
-   it waits until it can pay one rather than buy an infantry weapon; else an infantry weapon. Within
-   the page, by a preference per weapon (config); never one that none of its squads can take.
+   every enemy squad, seen or not) and its anti-tank page is open, and then an anti-tank weapon
+   first: it waits until it can pay one, and after 3 minutes of waiting takes one infantry weapon
+   instead, the wait starting again after any purchase (owner, 2026-12-04; `config ai.anti_tank_wait`);
+   else an infantry weapon. Within the page, by a preference per weapon (config); never one that
+   none of its squads can take.
 4. **Pay**: the price within the strategy's budget and above a munitions reserve kept for the AI's
    own upgrades; then `Request_Production` with `PITEM_Spawn`, which queues the stand-in at the shop
    as a click does.
@@ -509,8 +511,12 @@ Added while building:
     enemy has vehicles, the British AI made 6, the Panzer Elite 5, the US 4 and the Wehrmacht 0 in one
     game (holding 186 to 271 munitions from minute 10) and a Panzerschreck by minute 12 in another
     (`probe_ai_purchase_state`, which found every link of the purchase working). The Wehrmacht's
-    only anti-tank weapon costs 75 munitions; the Allies have cheaper ones. If the AI should buy
-    more: a lower reserve, a higher budget weight, or an infantry weapon after a wait.
+    only anti-tank weapon costs 75 munitions; the Allies have cheaper ones. The owner chose an
+    infantry weapon after a wait (call 30).
+30. **An infantry weapon after 3 minutes** (owner, 2026-12-04): an AI that wants an anti-tank weapon
+    and cannot pay one for 180 s takes one infantry weapon, then waits again
+    (`config ai.anti_tank_wait`). Measured: the Wehrmacht AI with its own munitions then made 4 and 5
+    weapons in 20 minutes, Panzerschrecks among them.
 
 ## Measured (2026-12-02)
 
@@ -700,6 +706,14 @@ posted clicks in the test game's window; run ids are folders under `reports/runt
   `20261204T073740Z`: every link of the Wehrmacht AI's purchase held, and it had bought a
   Panzerschreck by minute 12. `weapon_production_queue_wait` British `20261204T070405Z` (5 checks,
   no failure): a waiting weapon holds back nothing queued behind it.
+- **An infantry weapon after 3 minutes** (call 30): `ai_weapon_anti_tank_wait` (new; the Wehrmacht
+  AI with both steps, the tester's tank, its munitions held at 100 so that no Panzerschreck fits)
+  bought nothing in 20 minutes before the change (`20261204T090127Z`) and three infantry weapons
+  336 and 540 s apart after it (`20261204T090609Z`, 4 checks, no failure). `ai_weapon_production`
+  again, no failure: Wehrmacht `20261204T091003Z` (2 Panzerschrecks, then an MP40), British
+  `20261204T091256Z`, Panzer Elite `20261204T091548Z`, US `20261204T091841Z`. With its own
+  munitions the Wehrmacht AI now made 5 weapons (`20261204T092136Z`, 3 Panzerschrecks) and 4
+  (`20261204T092525Z`, 2) in 20 minutes.
 - **Data**: every build's `--check`, `scripts/verify-toolchain.js` and `manage.py check`: ok.
 - **Not covered by a script**: LAN and campaign, by hand; the manual scene is ready for the owner.
 

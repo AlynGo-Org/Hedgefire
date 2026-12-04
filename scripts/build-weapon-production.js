@@ -338,10 +338,12 @@ for (const level of LEVELS) for (const key of ['weight', 'reserve', 'interval'])
   assert(Number.isFinite(config.ai.levels[level]?.[key]) && config.ai.levels[level][key] > 0, `config ai.levels.${level}.${key}`);
 }
 for (const weapon of config.weapons) assert(Number.isFinite(config.ai.preference[weapon.id]), `config ai.preference lacks ${weapon.id}`);
+assert(Number.isFinite(config.ai.anti_tank_wait) && config.ai.anti_tank_wait > 0, 'config ai.anti_tank_wait');
 const aiData = [
   `\tbudget = "${config.ai.budget}",`,
   `\tgroup = ${config.ai.group},`,
   `\tpriority = ${config.ai.priority},`,
+  `\tanti_tank_wait = ${config.ai.anti_tank_wait},`,
   '\t-- Per difficulty: budget weight, munitions kept after a price, seconds between two requests.',
   '\tlevels = {',
   ...LEVELS.map(level => `\t\t${level} = {weight = ${config.ai.levels[level].weight}, reserve = ${config.ai.levels[level].reserve}, interval = ${config.ai.levels[level].interval}},`),

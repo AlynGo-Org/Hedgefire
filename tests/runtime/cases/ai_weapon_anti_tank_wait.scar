@@ -1,0 +1,101 @@
+-- Case: an AI that cannot pay an anti-tank weapon buys an infantry weapon after waiting 3 minutes
+-- (docs/weapon-production.md, "8. The AI", Choose; owner, 2026-12-04). The opponent (--enemy-race
+-- axis) gets its shop and both unlock steps at once, the tester an invulnerable tank in its base, so
+-- the AI wants anti-tank weapons from the start; its munitions are held at 100 every 0.25 s, so the
+-- Panzerschreck (75 and Hard's reserve of 35) never fits and the cheaper infantry weapons do. Twenty
+-- game minutes; each weapon that enters the shop's queue is logged with the seconds since the one
+-- before. Checked:
+-- - it bought weapons (a rule waiting for an anti-tank weapon it can never pay buys none);
+-- - only infantry weapons;
+-- - at least 180 s between two purchases (falling back at once, it would buy every 90 s at Hard).
+-- Run: python scripts/run-runtime-test.py ai_weapon_anti_tank_wait --race allies --enemy-race axis --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1400
+local MINUTES, MUNITIONS, GAP = 20, 100, 180
+
+local me = Game_GetLocalPlayer()
+local data = Hedgefire_WeaponProduction
+local ai, army = nil, nil
+local seen, bought = {}, {}
+
+local function f(value) return string.format("%.0f", value) end
+local function nearStart(player, d, across)
+	local start = Player_GetStartingPosition(player)
+	local sx, sz = 1, 1
+	if start.x > 0 then sx = -1 end
+	if start.z > 0 then sz = -1 end
+	return World_Pos(start.x + sx * d, start.y, start.z + sz * across)
+end
+local function watch()
+	Player_SetResource(ai, RT_Munition, MUNITIONS)
+	local counts = {}
+	local found = EGroup_CreateIfNotFound("tz_awaw_found")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(ai, found, World_Pos(0, 0, 0), 600, OT_Player)
+	EGroup_ForEach(found, function(gid, idx, entity)
+		for s = 1, table.getn(army.shops) do
+			if Entity_GetBlueprint(entity) == army.shops[s] then
+				local items = TZ_ProductionQueue(entity)
+				for i = 1, table.getn(items) do
+					for w = 1, table.getn(army.weapons) do
+						if army.weapons[w].squad == items[i] then counts[army.weapons[w].id] = (counts[army.weapons[w].id] or 0) + 1 end
+					end
+				end
+			end
+		end
+	end)
+	for w = 1, table.getn(army.weapons) do
+		local weapon = army.weapons[w]
+		for n = 1, (counts[weapon.id] or 0) - (seen[weapon.id] or 0) do
+			local now = World_GetGameTime()
+			local before = bought[table.getn(bought)]
+			table.insert(bought, {time = now, weapon = weapon})
+			TZ_Log("info", "queued " .. weapon.id .. " (" .. weapon.page .. ") at game second " .. f(now) ..
+				(before and (", " .. f(now - before.time) .. " s after the one before") or ", the first"))
+		end
+		seen[weapon.id] = counts[weapon.id] or 0
+	end
+end
+local function watchRule()
+	local ok, problem = pcall(watch)
+	if not ok then TZ_Log("info", "watcher: " .. tostring(problem)) end
+end
+
+local steps = {
+	{name = "rule loaded", poll = function() return data ~= nil and data.by_player ~= nil end, timeout = 1, required = true},
+	{name = "setup", wait = 3, run = function()
+		for p = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(p) ~= me then ai = World_GetPlayerAt(p) end
+		end
+		army = data.armies[Player_GetRaceName(ai)]
+		Util_CreateEntities(ai, EGroup_Create("tz_awaw_shop"), army.shops[1], nearStart(ai, 45, 13), 1)
+		TZ_GrantWeaponUnlock(ai, "infantry", nearStart(ai, 25, 30))
+		TZ_GrantWeaponUnlock(ai, "anti_tank", nearStart(ai, 65, 30))
+		local tank = SGroup_Create("tz_awaw_tank")
+		Util_CreateSquads(me, tank, BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua"), TZ_NearStart(20, 10))
+		pcall(SGroup_SetInvulnerable, tank, true)
+		Rule_AddInterval(watchRule, 0.25)
+		TZ_Log("info", "the " .. Player_GetRaceName(ai) .. " AI: shop, both steps and the tester's tank in place; munitions held at " .. MUNITIONS)
+	end},
+}
+for minute = 1, MINUTES do
+	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function()
+		local t = data.by_player[Player_GetID(ai)] or {made = 0, handed = 0, laid = 0}
+		TZ_Log("info", "minute " .. minute .. ": queued so far " .. table.getn(bought) .. ", made " .. t.made .. ", handed " .. t.handed .. ", laid " .. t.laid)
+	end})
+end
+TZ_Append(steps, {{name = "end", wait = 1, run = function()
+	local antiTank, shortest = 0, nil
+	for i = 1, table.getn(bought) do
+		if bought[i].weapon.page == "anti_tank" then antiTank = antiTank + 1 end
+		if i > 1 then
+			local gap = bought[i].time - bought[i - 1].time
+			if shortest == nil or gap < shortest then shortest = gap end
+		end
+	end
+	TZ_Check("it bought weapons it could pay", table.getn(bought) >= 2, table.getn(bought) .. " queued")
+	TZ_Check("only infantry weapons", antiTank == 0, antiTank .. " anti-tank")
+	TZ_Check("at least " .. GAP .. " s between two purchases", shortest == nil or shortest >= GAP, "shortest " .. (shortest and f(shortest) or "none"))
+end}})
+TZ_Run(steps)

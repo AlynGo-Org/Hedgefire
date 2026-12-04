@@ -13,7 +13,8 @@
 -- 7 (20261203T195630Z, the first at minute 7). With the reserves halved and the module waiting for an
 -- anti-tank weapon while the enemy has vehicles (2026-12-04): British 6 (20261204T072352Z), Panzer
 -- Elite 5 (072755Z), US 4 (073132Z), Wehrmacht 0 (071936Z, holding 186 to 271 munitions from minute
--- 10; probe_ai_purchase_state looks into why).
+-- 10; probe_ai_purchase_state looks into why). With an infantry weapon after 3 minutes of waiting
+-- for an anti-tank one (owner, 2026-12-04): Wehrmacht 5 (20261204T092136Z) and 4 (092525Z).
 -- Run: python scripts/run-runtime-test.py probe_ai_weapon_economy --race allies --enemy-race <race> --timeout 900
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
