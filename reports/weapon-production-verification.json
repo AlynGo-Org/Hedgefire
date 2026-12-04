@@ -601,22 +601,22 @@
     "levels": {
       "easy": {
         "weight": 2,
-        "reserve": 150,
+        "reserve": 75,
         "interval": 240
       },
       "standard": {
         "weight": 4,
-        "reserve": 100,
+        "reserve": 50,
         "interval": 150
       },
       "hard": {
         "weight": 5,
-        "reserve": 75,
+        "reserve": 35,
         "interval": 90
       },
       "hardest": {
         "weight": 6,
-        "reserve": 50,
+        "reserve": 25,
         "interval": 60
       }
     },
@@ -1167,7 +1167,7 @@
     },
     {
       "file": "Data/ai/hedgefire_weapon_purchase.ai",
-      "sha256": "824911dbed9ba14c098762a41c5643e0d2bb6e51c56773135c116b4f0514f5b9"
+      "sha256": "2bebe543287927d95f48a87390042b0c09d53a9839d1f53863bf56e166236012"
     },
     {
       "file": "Data/ai/default.ai",

@@ -2,14 +2,18 @@
 -- (docs/weapon-production.md, "8. The AI")? ai_weapon_production gives the AI 800 munitions so that
 -- its checks always have purchases to judge; this probe gives none. The opponent (--enemy-race) gets
 -- its army's shop by its start (the British have theirs, the HQ truck), its first unlock step at
--- minute 3 and its second at minute 7 if it has not taken them, and the tester a tank at minute 5,
--- as in ai_weapon_production; the AI keeps the launcher's difficulty unless the case sets one.
+-- minute 3 and its second at minute 7 if it has not taken them, and the tester an invulnerable tank
+-- at minute 5, as in ai_weapon_production; the AI keeps the launcher's difficulty unless the case sets
+-- one.
 -- Twenty game minutes; every minute the AI's munitions, munitions income and the rule's counters are
 -- logged, and each weapon that enters its shop's queue. Info lines only; the probe passes when it ran.
 -- Runs of 2026-12-03 at Hard: the Wehrmacht AI made 1 weapon in 20 minutes (20261203T195306Z: its
 -- munitions stayed under 100 until minute 10 and were spent on its own purchases after), then 2
 -- (20261203T201443Z: an MP40 at game second 836, an MG42 at 926, a third queued at 1196); the US AI
--- 7 (20261203T195630Z, the first at minute 7).
+-- 7 (20261203T195630Z, the first at minute 7). With the reserves halved and the module waiting for an
+-- anti-tank weapon while the enemy has vehicles (2026-12-04): British 6 (20261204T072352Z), Panzer
+-- Elite 5 (072755Z), US 4 (073132Z), Wehrmacht 0 (071936Z, holding 186 to 271 munitions from minute
+-- 10; probe_ai_purchase_state looks into why).
 -- Run: python scripts/run-runtime-test.py probe_ai_weapon_economy --race allies --enemy-race <race> --timeout 900
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -22,7 +26,7 @@ local TANK = {allies = "sbps/races/allies/vehicles/m4_sherman_squad.lua", axis =
 local me = Game_GetLocalPlayer()
 local data = Hedgefire_WeaponProduction
 local ai, army = nil, nil
-local seen, lastMunitions = {}, nil
+local seen, tankGroup = {}, nil
 
 local function f(value) return string.format("%.0f", value) end
 local function nearStart(player, d, across)
@@ -101,11 +105,14 @@ for minute = 1, MINUTES do
 		local t = data.by_player[Player_GetID(ai)] or {made = 0, handed = 0, laid = 0}
 		local munitions = Player_GetResource(ai, RT_Munition)
 		TZ_Log("info", "minute " .. minute .. ": munitions " .. f(munitions) .. ", made " .. t.made .. ", handed " .. t.handed .. ", laid " .. t.laid ..
-			", steps " .. tostring(TZ_HasWeaponUnlock(ai, "infantry")) .. "/" .. tostring(TZ_HasWeaponUnlock(ai, "anti_tank")))
+			", steps " .. tostring(TZ_HasWeaponUnlock(ai, "infantry")) .. "/" .. tostring(TZ_HasWeaponUnlock(ai, "anti_tank")) ..
+			", tank " .. (tankGroup == nil and "not yet" or (SGroup_Count(tankGroup) > 0 and "standing" or "gone")))
 		if minute == FIRST_STEP then grant("infantry") end
 		if minute == SECOND_STEP then grant("anti_tank") end
 		if minute == TANK_MINUTE then
-			Util_CreateSquads(me, SGroup_Create("tz_paw_tank"), BP_GetSquadBlueprint(TANK[Player_GetRaceName(me)]), TZ_NearStart(20, 10))
+			tankGroup = SGroup_Create("tz_paw_tank")
+			Util_CreateSquads(me, tankGroup, BP_GetSquadBlueprint(TANK[Player_GetRaceName(me)]), TZ_NearStart(20, 10))
+			pcall(SGroup_SetInvulnerable, tankGroup, true)
 			TZ_Log("info", "the tester's tank stands")
 		end
 	end})

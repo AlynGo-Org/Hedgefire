@@ -23,7 +23,7 @@ no script call makes a building produce ([Measured](#measured-2026-12-02)). Not 
 campaign are checked by hand. **Extension approved by the owner on 2026-12-03, built and verified in
 Skirmish the same day** by [`plans/2026-12-03-weapon-unlocks-and-ai.md`](plans/2026-12-03-weapon-unlocks-and-ai.md):
 the weapons unlock in two steps per army, and the AI buys them too
-([Unlocks and the AI](#unlocks-and-the-ai-designed-2026-12-03); results and one open defect:
+([Unlocks and the AI](#unlocks-and-the-ai-designed-2026-12-03); results:
 [Verified (2026-12-03)](#verified-2026-12-03)).
 
 ## Decisions (owner, 2026-12-02)
@@ -374,7 +374,8 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 - A structure or truck unlock holds while one stands, as stock requirements do; an upgrade, once
   done, for good. With the first step's building gone, both pages lock until it stands again. A
   weapon already queued then waits in the queue, neither made nor refunded, and is made the moment
-  the step stands again (measured, [Verified (2026-12-03)](#verified-2026-12-03); an open defect).
+  the step stands again; what is queued behind it is still made (measured, [Verified
+  (2026-12-03)](#verified-2026-12-03); call 28).
 - The help shows the engine's own text for each step, in red under the price: "Requires: Level 1
   Production", "Requires: Field Support Truck", "Requires: Krieg Barracks", "Requires: Panzer-Jager
   Kommand OR Panzer-Support Kommand", and the second steps alike (measured), so the requirements carry
@@ -396,9 +397,10 @@ budget (`ai_budget:add`, and the munitions budget type's list). Each purchase ro
 2. **Wait** while a weapon of this AI is requested, queued or being made (`UtilPBG_CountTotal`), until
    its level's interval has passed since its last request, and while none of its receiving squads has
    a soldier without an item (one per man, [squad-weapons.md](squad-weapons.md)).
-3. **Choose**: an anti-tank weapon once the AI has seen enemy vehicles (its own army analysis), else
-   an infantry weapon, by a preference per weapon (config); never one that none of its squads can
-   take.
+3. **Choose**: an anti-tank weapon once an enemy has vehicles (its own army analysis, which counts
+   every enemy squad, seen or not) and its anti-tank page is open, and then only an anti-tank weapon:
+   it waits until it can pay one rather than buy an infantry weapon; else an infantry weapon. Within
+   the page, by a preference per weapon (config); never one that none of its squads can take.
 4. **Pay**: the price within the strategy's budget and above a munitions reserve kept for the AI's
    own upgrades; then `Request_Production` with `PITEM_Spawn`, which queues the stand-in at the shop
    as a click does.
@@ -477,9 +479,10 @@ Settled while planning (2026-12-03, [`plans/2026-12-03-weapon-unlocks-and-ai.md`
     Pioneers, Sappers), the nearest to the shop first; never to officers, snipers or team weapons
     (`config ai.receivers`). If wrong: the lists.
 24. **Levels.** Per difficulty, the budget weight, the munitions kept for the AI's own upgrades and
-    the seconds between two requests: Easy 2, 150, 240; Standard 4, 100, 150; Hard 5, 75, 90; Hardest
-    6, 50, 60 (`config ai.levels`). Preferences per weapon in `config ai.preference`, less 10 for each
-    of the kind already bought, so an AI varies its weapons.
+    the seconds between two requests: Easy 2, 75, 240; Standard 4, 50, 150; Hard 5, 35, 90; Hardest
+    6, 25, 60 (`config ai.levels`; the reserves halved by the owner on 2026-12-04, see call 29).
+    Preferences per weapon in `config ai.preference`, less 10 for each of the kind already bought, so
+    an AI varies its weapons.
 25. **Mission designers keep control.** The weapon budget stops when a mission switches off the AI's
     unit building (`COMPONENT_BuildUnits`), as the stock unit purchase does. A campaign AI that owns a
     shop and its unlock may buy weapons. If wrong: a campaign switch.
@@ -495,11 +498,19 @@ Added while building:
 
 28. **A queued weapon waits when its first step falls** (measured; the engine's rule for a queued
     item whose requirement goes): it stays in the queue, neither made nor refunded, and is made the
-    moment the step stands again. Open for the owner: a rule that cancels and refunds such a weapon.
+    moment the step stands again; what is queued behind it is still made, so the British truck's own
+    units are not held back (`weapon_production_queue_wait`). The owner's decision (2026-12-04): a
+    cancel rule only if the queue were held back; it is not, so the engine's rule stays. A player
+    may cancel the waiting weapon as any queued item.
 29. **How often the AI buys** (calls 22 and 24, measured with only its own munitions at Hard,
-    `probe_ai_weapon_economy`): the US AI made 7 weapons in 20 minutes, the Wehrmacht AI 1 and, in a
-    second game, 2, its munitions going to its own purchases first. If the AI should buy more: lower reserves or a higher
-    budget weight (`config ai.levels`).
+    `probe_ai_weapon_economy`, twenty minutes): with the first reserves the US AI made 7 weapons, the
+    Wehrmacht AI 1 and 2 in two games, its munitions going to its own purchases first. The owner
+    halved the reserves (2026-12-04); with them, and the AI waiting for an anti-tank weapon while the
+    enemy has vehicles, the British AI made 6, the Panzer Elite 5, the US 4 and the Wehrmacht 0 in one
+    game (holding 186 to 271 munitions from minute 10) and a Panzerschreck by minute 12 in another
+    (`probe_ai_purchase_state`, which found every link of the purchase working). The Wehrmacht's
+    only anti-tank weapon costs 75 munitions; the Allies have cheaper ones. If the AI should buy
+    more: a lower reserve, a higher budget weight, or an infantry weapon after a wait.
 
 ## Measured (2026-12-02)
 
@@ -624,13 +635,14 @@ posted clicks in the test game's window; run ids are folders under `reports/runt
   page), "Requires: Field Support Truck" ("Armor Command Truck"), "Requires: Krieg Barracks" ("Sturm
   Armory"), "Requires: Panzer-Jager Kommand OR Panzer-Support Kommand" ("Kampfgruppe Kompanie
   Upgrade").
-- **Open defect: a queued weapon waits when its first step falls.** With an anti-tank weapon queued,
+- **A queued weapon waits when its first step falls** (call 28). With an anti-tank weapon queued,
   destroying the first step left it in the queue for the 60 s measured, neither made nor refunded
   (British, Wehrmacht, Panzer Elite: "queued 1, made since 0, munitions 0.0 in 60.8 s"); its help reads
   "Producing...". Given the step again, it was made at once (Wehrmacht and Panzer Elite, within 0.5 s;
-  the British run predates that stage of the case). For the British the shop is the HQ truck, whose
-  queue also makes its infantry; whether a waiting weapon holds back the units queued behind it is
-  not measured. A rule that cancels and refunds such a weapon waits for the owner's decision.
+  the British run predates that stage of the case). It holds nothing back
+  (`weapon_production_queue_wait`, British `20261204T070405Z`, 5 checks, no failure): an Infantry
+  Section queued behind a bazooka waiting past its time was made 37 s later, the bazooka still
+  waiting, and with the step back the queue emptied at once. No cancel rule (owner, 2026-12-04).
 - **Through the buttons** with both steps given (`weapon_production_ui`, US `20261203T191659Z`, 7
   checks, no failure): two bazookas queued at their price, the second cancelled in the queue and its
   price back, a rally point set far away; the bazooka and then a BAR made after exactly 20 s each, both
@@ -676,6 +688,18 @@ posted clicks in the test game's window; run ids are folders under `reports/runt
   (`20261203T201322Z`).
 - **Start-up check** (`--boots 20`, since squad files changed): 20 clean starts, no crash
   (`20261203T201828Z-boots`).
+- **After the owner's answers (2026-12-04)**, the reserves halved and the AI waiting for an
+  anti-tank weapon while the enemy has vehicles (calls 24, 28, 29; section 8, Choose):
+  `ai_weapon_production` with the tester's tank invulnerable and logged, no failure: Wehrmacht
+  `20261204T070729Z` (4 made: MG42, MP44, two Panzerschrecks), British `20261204T071033Z` (6, one
+  laid when no squad had room), Panzer Elite `20261204T071329Z` (7, four Panzerschrecks), US
+  `20261204T071630Z` (6, four of them anti-tank), the tank standing to the end in each. Before the
+  module waited, `20261204T064718Z` had failed the anti-tank check (two MP40s instead).
+  `probe_ai_weapon_economy`: British `20261204T072352Z` 6, Panzer Elite `20261204T072755Z` 5, US
+  `20261204T073132Z` 4, Wehrmacht `20261204T071936Z` 0; `probe_ai_purchase_state`
+  `20261204T073740Z`: every link of the Wehrmacht AI's purchase held, and it had bought a
+  Panzerschreck by minute 12. `weapon_production_queue_wait` British `20261204T070405Z` (5 checks,
+  no failure): a waiting weapon holds back nothing queued behind it.
 - **Data**: every build's `--check`, `scripts/verify-toolchain.js` and `manage.py check`: ok.
 - **Not covered by a script**: LAN and campaign, by hand; the manual scene is ready for the owner.
 

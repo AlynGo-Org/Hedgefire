@@ -230,7 +230,7 @@ measured from 2026-11-09 to 2026-12-03, with US units unless a row names another
 | The AI's script state has the squad, slot item and group functions SCAR has (`Squad_GetSlotItemCount`, `Squad_Count`, `Player_GetSquads`, `SGroup_ForEach`, `BP_GetID`), and the stock AI libraries are global to a module it imports | `probe_ai_state` |
 | Only the launcher's opponent is an AI player: `AI_Enable(tester, true)` gives a person's side no AI (`AI_IsEnabled` stays false, `AI_GetDifficulty` raises "CpuPlayer 1000 not enabled"). `AI_SetDifficulty(opponent, AD_Standard)` reaches the AI's own `s_diffLevel` within 3 s; the launcher's AI plays at 2 (Hard) | `probe_ai_state` |
 | A squad requirement with reason `usage` (`required_player_upgrade`, `required_structure`, `required_entity`, `required_binary_expr` `or`) greys the squad's button and refuses a click; its help shows the engine's "Requires: <name>" in red for every one of these kinds, with no text of its own (`ui_name` 0) | `weapon_production_locks` |
-| A squad queued when its requirement goes stays in the queue, neither made nor refunded (its help reads "Producing..."), and is made at once when the requirement holds again | `weapon_production_locks` (stages 5 and 7) |
+| A squad queued when its requirement goes stays in the queue, neither made nor refunded (its help reads "Producing..."), and is made at once when the requirement holds again; what is queued behind it is still made | `weapon_production_locks` (stages 5 and 7), `weapon_production_queue_wait` |
 | A stock AI rule's once-a-game roll can be pinned in the AI's state with `AI_DoString` (`s_RANDOM_RULES_PURCHASE1` of `ai/rules_tech_purchase.ai`) | `ai_kampfkraft_centre` |
 
 ## This project against these patterns (audit, 2026-11-07)

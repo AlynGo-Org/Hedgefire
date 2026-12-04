@@ -4,7 +4,8 @@
 -- so the tester stays passive. The opponent gets its army's shop beside its start (the British have
 -- theirs, the HQ truck) and 800 munitions. At minute 3 it is given its first step if it lacks it, at
 -- minute 7 its second (TZ_GrantWeaponUnlock; it may take a step itself); at minute 5 the tester gets
--- a tank beside its start, so the AI has an enemy vehicle to answer. Fourteen game minutes. Every
+-- a tank beside its start, invulnerable so that it stands to the end, and the AI has an enemy vehicle
+-- to answer (the AI's army analysis counts every enemy squad, seen or not). Fourteen game minutes. Every
 -- 0.5 s the case reads the opponent's shop queues, and records each weapon that enters one with the
 -- steps held at that moment. Checked:
 -- - every weapon entered a queue behind its lock: infantry after the first step, anti-tank after both;
@@ -14,7 +15,9 @@
 --   rule's counters: handed plus laid equals made), and at least one was handed over.
 -- Logged every minute: shops, queue, made, handed, laid, munitions, difficulty, steps.
 -- Earlier versions: the first build's Wehrmacht AI made 17 stand-ins (run 20261202T123916Z); with AI
--- rating 0 it made none (runs 20261202T133834Z, 134102Z), the behaviour this case now reverses.
+-- rating 0 it made none (runs 20261202T133834Z, 134102Z), the behaviour this case now reverses. Run
+-- 20261204T064718Z (halved reserves) failed the anti-tank check: the module bought 10-munition MP40s
+-- with the small share its budget got instead of waiting for a Panzerschreck; the module now waits.
 -- Run: python scripts/run-runtime-test.py ai_weapon_production --race allies --enemy-race <race> --timeout 1200
 --      (a US opponent: --race axis --enemy-race allies)
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
@@ -28,6 +31,7 @@ local me = Game_GetLocalPlayer()
 local data = Hedgefire_WeaponProduction
 local side = nil
 local tankAt = nil
+local tankGroup = nil
 
 local function nearStart(player, d, across)
 	local start = Player_GetStartingPosition(player)
@@ -111,7 +115,8 @@ local function record(minute)
 	local known, level = pcall(AI_GetDifficulty, side.player)
 	TZ_Log("info", "minute " .. minute .. ", " .. side.name .. ": shops " .. count .. ", queued " .. total .. ", made " .. t.made ..
 		", handed " .. t.handed .. ", laid " .. t.laid .. ", munitions " .. f(Player_GetResource(side.player, RT_Munition)) ..
-		", difficulty " .. tostring(level) .. ", steps " .. tostring(TZ_HasWeaponUnlock(side.player, "infantry")) .. "/" .. tostring(TZ_HasWeaponUnlock(side.player, "anti_tank")))
+		", difficulty " .. tostring(level) .. ", steps " .. tostring(TZ_HasWeaponUnlock(side.player, "infantry")) .. "/" .. tostring(TZ_HasWeaponUnlock(side.player, "anti_tank")) ..
+		", tank " .. (tankGroup == nil and "not yet" or (SGroup_Count(tankGroup) > 0 and "standing" or "gone")))
 end
 
 local steps = {
@@ -137,7 +142,9 @@ for minute = 1, MINUTES do
 		if minute == FIRST_STEP then grant("infantry") end
 		if minute == SECOND_STEP then grant("anti_tank") end
 		if minute == TANK_MINUTE then
-			Util_CreateSquads(me, SGroup_Create("tz_awp_tank"), BP_GetSquadBlueprint(TANK[Player_GetRaceName(me)]), TZ_NearStart(20, 10))
+			tankGroup = SGroup_Create("tz_awp_tank")
+			Util_CreateSquads(me, tankGroup, BP_GetSquadBlueprint(TANK[Player_GetRaceName(me)]), TZ_NearStart(20, 10))
+			pcall(SGroup_SetInvulnerable, tankGroup, true)
 			tankAt = World_GetGameTime()
 			TZ_Log("info", "the tester's tank stands")
 		end

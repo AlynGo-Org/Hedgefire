@@ -19,8 +19,10 @@
 -- - the engine lets it make the weapon (AIProduction_CanProduce on its production list, the stock
 --   unit purchase's check: the shop stands, the page is unlocked), and its munitions after the price
 --   stay at or above its level's reserve, kept for its own upgrades.
--- Anti-tank weapons come first once an enemy has vehicles, by the AI's own army analysis; otherwise
--- only infantry weapons. Among those, the highest preference less 10 per weapon of the kind already
+-- While an enemy has vehicles (by the AI's own army analysis) and its anti-tank page is open, only
+-- anti-tank weapons, and the AI waits for one it can pay rather than spend its munitions on infantry
+-- weapons (run 20261204T064718Z: with a small share it bought 10-munition MP40s instead); otherwise
+-- infantry weapons. Among those, the highest preference less 10 per weapon of the kind already
 -- bought; the list order breaks ties. No random numbers. A round without a purchase locks nothing, so
 -- the other budgets keep their munitions. Any error stops this budget only (`stopped`); the stock AI
 -- plays on.
@@ -32,10 +34,10 @@ hedgefire_weapon_purchase = {
 	priority = 90,
 	-- Per difficulty: budget weight, munitions kept after a price, seconds between two requests.
 	levels = {
-		easy = {weight = 2, reserve = 150, interval = 240},
-		standard = {weight = 4, reserve = 100, interval = 150},
-		hard = {weight = 5, reserve = 75, interval = 90},
-		hardest = {weight = 6, reserve = 50, interval = 60},
+		easy = {weight = 2, reserve = 75, interval = 240},
+		standard = {weight = 4, reserve = 50, interval = 150},
+		hard = {weight = 5, reserve = 35, interval = 90},
+		hardest = {weight = 6, reserve = 25, interval = 60},
 	},
 	-- Per army: the stand-ins its shops make, and the squads its weapons are handed to.
 	armies = {
@@ -174,27 +176,37 @@ function hedgefire_weapon_purchase.enemy_vehicles()
 	return (classes[k_light_vehicle_classID] or 0) + (classes[k_medium_classID] or 0) + (classes[k_tank_classID] or 0) > 0
 end
 
--- The weapon to ask for and its price, or nil.
+-- The page to buy from: anti-tank while an enemy has vehicles and an anti-tank weapon can be made,
+-- infantry otherwise.
+function hedgefire_weapon_purchase.page(producible)
+	local data = hedgefire_weapon_purchase
+	if data.enemy_vehicles() then
+		for i = 1, table.getn(data.army.weapons) do
+			local weapon = data.army.weapons[i]
+			if weapon.page == "anti_tank" and producible[weapon.id] then return "anti_tank" end
+		end
+	end
+	return "infantry"
+end
+
+-- The weapon to ask for and its price, or nil: of the page's weapons the engine lets it make, the one
+-- it can pay with the reserve left that has the highest preference.
 function hedgefire_weapon_purchase.choose(available, reserve)
 	local data = hedgefire_weapon_purchase
 	local producible = data.producible()
-	local pages = {"infantry"}
-	if data.enemy_vehicles() then pages = {"anti_tank", "infantry"} end
-	for p = 1, table.getn(pages) do
-		local best, bestScore, bestCost = nil, nil, nil
-		for i = 1, table.getn(data.army.weapons) do
-			local weapon = data.army.weapons[i]
-			if weapon.page == pages[p] and producible[weapon.id] then
-				local cost = SquadStats_GetCost(s_self_modplayer, weapon.squad, DEFAULT_HERO_ID)
-				if ResourceAmount_Has(available, cost) and available.munition - cost.munition >= reserve then
-					local score = weapon.preference - 10 * (data.bought[weapon.id] or 0)
-					if bestScore == nil or score > bestScore then best, bestScore, bestCost = weapon, score, cost end
-				end
+	local page = data.page(producible)
+	local best, bestScore, bestCost = nil, nil, nil
+	for i = 1, table.getn(data.army.weapons) do
+		local weapon = data.army.weapons[i]
+		if weapon.page == page and producible[weapon.id] then
+			local cost = SquadStats_GetCost(s_self_modplayer, weapon.squad, DEFAULT_HERO_ID)
+			if ResourceAmount_Has(available, cost) and available.munition - cost.munition >= reserve then
+				local score = weapon.preference - 10 * (data.bought[weapon.id] or 0)
+				if bestScore == nil or score > bestScore then best, bestScore, bestCost = weapon, score, cost end
 			end
 		end
-		if best ~= nil then return best, bestCost end
 	end
-	return nil, nil
+	return best, bestCost
 end
 
 -- One purchase round: true and the price after a request, false otherwise.

@@ -1,0 +1,134 @@
+-- Probe: why an AI with munitions to spare buys no shop weapon (docs/weapon-production.md, "8. The AI").
+-- probe_ai_weapon_economy (run 20261204T071936Z) saw the Wehrmacht AI hold 186 to 271 munitions from
+-- minute 10 on and ask for nothing, with both unlock steps and the tester's tank standing. This probe
+-- plays the same game for the opponent (--enemy-race axis) and looks into the AI's script state with
+-- AI_DoString (docs/runtime-testing.md, "Testing the skirmish AI"):
+-- - at minute 8 the weapon budget's purchase function is wrapped in the AI's state to count its
+--   calls and keep the most munitions it was ever offered (the stock budget system calls it with the
+--   resources left after the budgets before it);
+-- - at minute 12 each question below runs in the AI's state; when its condition holds, the AI asks
+--   its shop for that question's stand-in in task group 14 (which no budget refunds), and the
+--   AI gets 400 munitions so that every answer can be made. The case records which stand-ins enter
+--   the shop's queue in the next 4 minutes: that weapon's question was answered yes.
+-- Info lines (FACT yes|no); the probe passes when it ran. Run 20261204T073740Z: every link held (the
+-- module runs, the budget calls it, it was offered 110 munitions or more, a squad has room, it
+-- chooses from the anti-tank page) and the AI had queued a Panzerschreck at game second 713 of its
+-- own; so a game without purchases comes from that game's economy, not from a broken link.
+-- Run: python scripts/run-runtime-test.py probe_ai_purchase_state --race allies --enemy-race axis --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1300
+local TANK = {allies = "sbps/races/allies/vehicles/m4_sherman_squad.lua", axis = "sbps/races/axis/vehicles/panzer_iv_squad.lua"}
+local AXIS = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_"
+
+local me = Game_GetLocalPlayer()
+local data = Hedgefire_WeaponProduction
+local ai, army, tankGroup = nil, nil, nil
+local seen, asked = {}, nil
+
+-- The weapon budget's purchase function, wrapped to count its calls and the most munitions offered.
+local WRAP = 'local b = ai_budget.budget_list[hedgefire_weapon_purchase.budget] ' ..
+	'if b ~= nil and hedgefire_weapon_purchase.wrapped == nil then ' ..
+	'local f = b.purchase_func hedgefire_weapon_purchase.wrapped = true hedgefire_weapon_purchase.calls = 0 hedgefire_weapon_purchase.most = 0 ' ..
+	'b.purchase_func = function(a, c) hedgefire_weapon_purchase.calls = hedgefire_weapon_purchase.calls + 1 ' ..
+	'if a.munition > hedgefire_weapon_purchase.most then hedgefire_weapon_purchase.most = a.munition end return f(a, c) end end'
+local QUESTIONS = {
+	{weapon = "mp40", condition = 'hedgefire_weapon_purchase.stopped == nil and s_buildorder_phase == false',
+	 fact = "the module runs (not stopped) and the AI has left its build order, so its budgets run"},
+	{weapon = "fg42", condition = '(hedgefire_weapon_purchase.calls or 0) > 0', fact = "the budget system called the weapon purchase since minute 8"},
+	{weapon = "g43", condition = '(hedgefire_weapon_purchase.most or 0) >= 110', fact = "it was once offered at least 110 munitions (a Panzerschreck and Hard's reserve)"},
+	{weapon = "mp44", condition = 'not hedgefire_weapon_purchase.busy()', fact = "no weapon of its own is pending"},
+	{weapon = "flammenwerfer", condition = 'hedgefire_weapon_purchase.room()', fact = "a receiving squad has a soldier without an item"},
+	{weapon = "mg42", condition = 'hedgefire_weapon_purchase.page(hedgefire_weapon_purchase.producible()) == "anti_tank"',
+	 fact = "it chooses from the anti-tank page (an enemy vehicle seen, the Panzerschreck producible)"},
+}
+
+local function f(value) return string.format("%.0f", value) end
+local function nearStart(player, d, across)
+	local start = Player_GetStartingPosition(player)
+	local sx, sz = 1, 1
+	if start.x > 0 then sx = -1 end
+	if start.z > 0 then sz = -1 end
+	return World_Pos(start.x + sx * d, start.y, start.z + sz * across)
+end
+local function aiDo(code)
+	local ok, problem = pcall(AI_DoString, ai, code)
+	return ok and "ran" or ("refused: " .. tostring(problem))
+end
+local function watch()
+	local found = EGroup_CreateIfNotFound("tz_pps_found")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(ai, found, World_Pos(0, 0, 0), 600, OT_Player)
+	EGroup_ForEach(found, function(gid, idx, entity)
+		for s = 1, table.getn(army.shops) do
+			if Entity_GetBlueprint(entity) == army.shops[s] then
+				local items = TZ_ProductionQueue(entity)
+				for i = 1, table.getn(items) do
+					for w = 1, table.getn(army.weapons) do
+						local weapon = army.weapons[w]
+						if weapon.squad == items[i] and seen[weapon.id] == nil then
+							seen[weapon.id] = World_GetGameTime()
+							TZ_Log("info", "queued " .. weapon.id .. " at game second " .. f(seen[weapon.id]))
+						end
+					end
+				end
+			end
+		end
+	end)
+end
+local function watchRule()
+	local ok, problem = pcall(watch)
+	if not ok then TZ_Log("info", "watcher: " .. tostring(problem)) end
+end
+local function grant(page)
+	if not TZ_HasWeaponUnlock(ai, page) then
+		local d = 25
+		if page == "anti_tank" then d = 65 end
+		TZ_GrantWeaponUnlock(ai, page, nearStart(ai, d, 30))
+		TZ_Log("info", "the " .. page .. " step given")
+	end
+end
+
+local steps = {
+	{name = "rule loaded", poll = function() return data ~= nil and data.by_player ~= nil end, timeout = 1, required = true},
+	{name = "setup", wait = 3, run = function()
+		for p = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(p) ~= me then ai = World_GetPlayerAt(p) end
+		end
+		army = data.armies[Player_GetRaceName(ai)]
+		Util_CreateEntities(ai, EGroup_Create("tz_pps_shop"), army.shops[1], nearStart(ai, 45, 13), 1)
+		Rule_AddInterval(watchRule, 0.5)
+		TZ_Log("info", "the " .. Player_GetRaceName(ai) .. " AI, no munitions given")
+	end},
+	{name = "minute 3", wait = 177, run = function() grant("infantry") end},
+	{name = "minute 5", wait = 120, run = function()
+		tankGroup = SGroup_Create("tz_pps_tank")
+		Util_CreateSquads(me, tankGroup, BP_GetSquadBlueprint(TANK[Player_GetRaceName(me)]), TZ_NearStart(20, 10))
+		pcall(SGroup_SetInvulnerable, tankGroup, true)
+	end},
+	{name = "minute 7", wait = 120, run = function() grant("anti_tank") end},
+	{name = "minute 8: wrap the purchase function", wait = 60, run = function()
+		TZ_Log("info", "wrap: " .. aiDo(WRAP) .. "; munitions " .. f(Player_GetResource(ai, RT_Munition)))
+	end},
+	{name = "minute 12: ask", wait = 240, run = function()
+		seen = {}
+		for i = 1, table.getn(QUESTIONS) do
+			local q = QUESTIONS[i]
+			local code = 'if ' .. q.condition .. ' then Request_Production(s_selfplayer, 14, 90, PITEM_Spawn, BP_GetSquadBlueprint("' .. AXIS .. q.weapon .. '.lua"), 0) end'
+			TZ_Log("info", "question " .. q.weapon .. ": " .. aiDo(code))
+		end
+		asked = World_GetGameTime()
+		TZ_Log("info", "asked with munitions " .. f(Player_GetResource(ai, RT_Munition)) .. "; 400 added for the answers")
+		Player_SetResource(ai, RT_Munition, Player_GetResource(ai, RT_Munition) + 400)
+	end},
+	{name = "the answers are made", wait = 240, run = function()
+		for i = 1, table.getn(QUESTIONS) do
+			local q = QUESTIONS[i]
+			local yes = seen[q.weapon] ~= nil and seen[q.weapon] >= asked
+			TZ_Log("info", "FACT " .. (yes and "yes" or "no") .. ": " .. q.fact .. " (" .. q.weapon .. ")")
+		end
+		local t = data.by_player[Player_GetID(ai)] or {made = 0}
+		TZ_Check("probe ran", true, t.made .. " made")
+	end},
+}
+TZ_Run(steps)

@@ -1991,3 +1991,33 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 15. Ruling: the plan's calls list gets calls 28 (the waiting queued weapon, open) and 29 (the AI's
     purchase rate); the rulings about test method stay in this record — calls are what the owner may
     change in the product — none.
+
+After the report (owner's answers, 2026-12-04):
+
+16. Owner: halve the AI's munitions reserves and measure again (Easy 75, Standard 50, Hard 35,
+    Hardest 25, `config ai.levels`). Done; the measurements are in `docs/weapon-production.md`.
+17. Ruling: the module chooses as the spec says — while an enemy has vehicles and the anti-tank page
+    is open, only anti-tank weapons, waiting until it can pay one; else infantry weapons. It used to
+    fall back to an infantry weapon whenever no anti-tank one fitted the budget's share, and with the
+    halved reserves run `20261204T064718Z` failed the anti-tank check: the Wehrmacht AI bought two
+    10-munition MP40s (chosen over the MP44 and FG42, so its share was 45 to 55 munitions while it
+    held about 210) — the spec decides — fewer infantry weapons while the enemy has vehicles.
+18. Ruling: the tank of `ai_weapon_production` and of `probe_ai_weapon_economy` is invulnerable
+    (`SGroup_SetInvulnerable`, as `held_heavy_machine_guns` uses it) and its state is logged each
+    minute, so the anti-tank check measures the AI's choice, not whether the tank lived; the AI's army
+    analysis counts every enemy squad, seen or not (`PlayerStats_GetTotalSquadClassRating` in
+    `ai/util/army_eval.ai`) — measured: all four runs passed with the tank standing — none.
+19. Owner: measure whether a waiting weapon holds back the queue, and cancel it only if it does.
+    `weapon_production_queue_wait` (new; British `20261204T070405Z`): an Infantry Section queued
+    behind a waiting bazooka was made 37 s later. Not held back: no cancel rule.
+20. Ruling: two probe runs were not counted. `20261203T214857Z` timed out after 31,497 s of wall
+    clock with no check (the machine slept); `20261204T064329Z` (US AI) showed munitions rising from 0
+    to 1,112 untouched: the AI never left its build order, and the stock `default.ai` runs every
+    purchase budget only after it — the cause in that game is not known (the probe's shop placed by
+    the AI's start is suspected) — a stall that recurs would show in later probe runs.
+21. Ruling: `probe_ai_purchase_state` (new) looked into the Wehrmacht AI after the economy probe saw
+    it buy nothing with munitions to spare (`20261204T071936Z`): in run `20261204T073740Z` every link
+    held (the module runs, the budget calls it, it was offered 110 munitions or more, a squad had room,
+    it chose from the anti-tank page) and it had bought a Panzerschreck by minute 12. The module is
+    left as it is; how often the Wehrmacht AI buys goes to the owner as a choice (call 29) — a
+    purchase rate is the owner's to set — the owner may want an infantry weapon after a wait.

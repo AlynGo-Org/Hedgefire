@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261203T194758451774Z",
+  "deployed_at_utc": "20261204T070339326045Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -3467,7 +3467,7 @@
     },
     {
       "path": "Hedgefire/Data/ai/hedgefire_weapon_purchase.ai",
-      "sha256": "824911dbed9ba14c098762a41c5643e0d2bb6e51c56773135c116b4f0514f5b9"
+      "sha256": "2bebe543287927d95f48a87390042b0c09d53a9839d1f53863bf56e166236012"
     },
     {
       "path": "Hedgefire/Data/ai/rules_tech_purchase.ai",
