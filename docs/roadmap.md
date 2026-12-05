@@ -57,6 +57,15 @@ Asked and answered in five rounds the same day; "my call" marks what the agent s
    have no exception.
 7. **No commanders.** A lobby option (decision 2) for every player and the AI; units that need a
    doctrine (such as the elite mortar) are not available then.
+8. **The game's executable may change** (owner, 2026-12-05, after the finding that the lobby shows
+   only three option slots, `cmp ebp, 3` in both of `RelicCOH.exe`'s option panels, while the engine
+   module's option table has seven entries): "There is no obstacle to changing the executable; we
+   changed it before in this project. Apply the changes carefully and with quality, test obsessively
+   so that no negative side effect appears, check visually and behaviourally that everything works,
+   and give the change a version that matches it." The agent's call: a patched copy of the executable
+   for Hedgefire, as `Hedgefire\HedgefireMod.dll` is a patched copy of `WW2Mod.dll`, so that
+   `RelicCOH.exe` keeps only the disconnect patch; patching `RelicCOH.exe` itself, with the untouched
+   file kept beside it, only if the game cannot run from a copy.
 
 Before the design is written, each engine behaviour these rest on and nothing in the data proves is
 measured in game: the lobby taking a new option from Hedgefire's engine module, where a retreat goes
