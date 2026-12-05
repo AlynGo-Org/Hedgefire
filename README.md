@@ -4,7 +4,8 @@
 (© 2026 AlynGo Ltd. · alyngo.com), shared with friends through its own launcher. Players install it
 from https://github.com/AlynGo-Org/Hedgefire-Releases (public; 1.0.0 published 2026-11-14); this
 kit is the private repository `AlynGo-Org/Hedgefire`. Every change the mod makes, with its date and
-release: `docs/changes.md`. Identity, launcher and releases: `docs/hedgefire-design.md`; making a
+release: `docs/changes.md`; what the owner has asked for and is not built yet: `docs/roadmap.md`.
+Identity, launcher and releases: `docs/hedgefire-design.md`; making a
 release: `docs/release.md`; the build plan: `docs/plans/`.
 
 The project targets the installed **Company of Heroes: Tales of Valor 2.602**.
