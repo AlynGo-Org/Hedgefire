@@ -8,9 +8,12 @@
 --
 -- Every interval, for each player who owns their army's Replacement Depot: each of their squads
 -- that is short of soldiers, not reinforcing, accepted by the engine's own reinforcement check and
--- within the reinforce radius of one of their HQs gets the game's own order for one soldier. The
--- engine charges and trains it, and refuses what the Reinforce button would refuse (retreating,
--- too little manpower, population). Held squads are seated by Hedgefire's engine module.
+-- within the reinforce radius of one of their active reinforcement points (the smart retreat's list:
+-- HQs, production buildings, British trucks while set up, converted houses; owner, 2026-12-05) gets
+-- the game's own order for one soldier. The engine charges and trains it, and refuses what the
+-- Reinforce button would refuse (retreating, too little manpower, population). Held squads are
+-- seated by Hedgefire's engine module. Squads short by design are left alone: crew flight's fleeing
+-- man, and a US sniper squad, whose spotter only its own button brings.
 -- An error stops this rule only and is reported in the SCAR log (Hedgefire_BaseReinforcement_Tick).
 ----------------------------------------------------------------------------------------------------
 
@@ -23,74 +26,28 @@ Hedgefire_BaseReinforcement = {
 		axis_panzer_elite = BP_GetUpgradeBlueprint("upgrade/axis_pe/hedgefire_replacement_depot.lua"),
 		allies_commonwealth = BP_GetUpgradeBlueprint("upgrade/allies_cw/hedgefire_replacement_depot.lua"),
 	},
-	-- Every HQ blueprint with its reinforce radius (33).
-	hqs = {
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies/buildings/hq.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies/buildings/hq_2.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies/buildings/hq_3.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies/buildings/hq_4.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies/buildings/hq_5.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies/buildings/hq_6.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies/buildings/hq_7.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies/buildings/hq_8.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies/buildings/hq_sp_m06.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies/buildings/hq_test_for_ronel.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies_commonwealth/vehicles/hq.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/allies_commonwealth/vehicles/hq_reinforcement.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_2.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_3.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_4.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_5.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_6.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_7.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_8.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_sp_m05.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_sp_m08.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_sp_m10.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq_sp_noterritory.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_2.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_3.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_4.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_5.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_6.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_7.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_8.lua"), radius = 25},
-		{blueprint = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_sp_hells_highway.lua"), radius = 25},
-	},
 }
 
--- The player's HQs, each as {entity, position, radius}. The British HQ is a truck, an entity of a
--- squad, so squads are searched as well as the player's entities; each entity counts once.
-function Hedgefire_BaseReinforcement_Hqs(player)
-	local data = Hedgefire_BaseReinforcement
-	local found = {}
-	local seen = {}
-	local function consider(entity)
-		local id = Entity_GetGameID(entity)
-		if seen[id] then return end
-		seen[id] = true
-		local blueprint = Entity_GetBlueprint(entity)
-		for i = 1, table.getn(data.hqs) do
-			if blueprint == data.hqs[i].blueprint then
-				table.insert(found, {entity = entity, position = Entity_GetPosition(entity), radius = data.hqs[i].radius})
-				return
-			end
-		end
-	end
-	EGroup_ForEach(Player_GetEntities(player), function(gid, idx, entity) consider(entity) end)
-	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
-		if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0)) end
-	end)
-	return found
+-- The player's active reinforcement points, each as {entity, position, radius}: the smart retreat's
+-- list (hedgefire_smart_retreat.scar), so that a squad refills where its retreat ends.
+function Hedgefire_BaseReinforcement_Points(player)
+	assert(Hedgefire_SmartRetreat ~= nil and Hedgefire_SmartRetreat.ready, "the reinforcement points are not loaded")
+	return Hedgefire_SmartRetreat_Points({player})
 end
 
-function Hedgefire_BaseReinforcement_NearHq(hqs, position)
-	for i = 1, table.getn(hqs) do
-		if World_DistancePointToPoint(hqs[i].position, position) <= hqs[i].radius then return true end
+function Hedgefire_BaseReinforcement_Near(points, position)
+	for i = 1, table.getn(points) do
+		if World_DistancePointToPoint(points[i].position, position) <= points[i].radius then return true end
 	end
 	return false
+end
+
+-- Squads short by design, filled only another way: crew flight's fleeing man (docs/crew-flight.md),
+-- and a US sniper squad, whose spotter only its own button brings (docs/sniper-spotter.md).
+function Hedgefire_BaseReinforcement_LeftAlone(squad)
+	if Hedgefire_CrewFlight_IsFleeing ~= nil and Hedgefire_CrewFlight_IsFleeing(squad) then return true end
+	local spotter = Hedgefire_SniperSpotter
+	return spotter ~= nil and spotter.sniper_bps ~= nil and spotter.sniper_bps[BP_GetID(Squad_GetBlueprint(squad))] == true
 end
 
 function Hedgefire_BaseReinforcement_Step()
@@ -100,13 +57,14 @@ function Hedgefire_BaseReinforcement_Step()
 		local player = World_GetPlayerAt(p)
 		local upgrade = data.upgrades[Player_GetRaceName(player)]
 		if upgrade ~= nil and Player_HasUpgrade(player, upgrade) then
-			local hqs = Hedgefire_BaseReinforcement_Hqs(player)
-			if table.getn(hqs) > 0 then
+			local points = Hedgefire_BaseReinforcement_Points(player)
+			if table.getn(points) > 0 then
 				SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
 					local size = Squad_Count(squad)
 					if size > 0 and size < Squad_GetMax(squad) and not Squad_IsReinforcing(squad)
 						and Squad_CanInstantReinforceNow(squad)
-						and Hedgefire_BaseReinforcement_NearHq(hqs, Squad_GetPosition(squad)) then
+						and Hedgefire_BaseReinforcement_Near(points, Squad_GetPosition(squad))
+						and not Hedgefire_BaseReinforcement_LeftAlone(squad) then
 						SGroup_Clear(order)
 						SGroup_Add(order, squad)
 						Cmd_ReinforceUnit(order, 1)

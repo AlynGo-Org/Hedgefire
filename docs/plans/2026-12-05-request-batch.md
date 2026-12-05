@@ -418,7 +418,7 @@ git commit -m "Send a team weapon's last man off the map instead of killing him"
 - Modify: `tests/runtime/cases/base_reinforcement_hq.scar`
 - Modify: `docs/smart-retreat.md`, `docs/base-reinforcement.md`, `docs/changes.md`, `README.md`
 
-- [ ] **Step 1: Probe the two states the candidates need.** A probe case `probe_retreat_states.scar`
+- [x] **Step 1: Probe the two states the candidates need.** A probe case `probe_retreat_states.scar`
   logs, for a British HQ truck packed and set up, and for a house before and after the US conversion
   (`upgrade/sp/convert_ambient_building*` as garrison repair names them in
   `config/garrison-repair.json`): `Entity_HasUpgrade` for every upgrade the truck's setup and the
@@ -426,7 +426,7 @@ git commit -m "Send a team weapon's last man off the map instead of killing him"
   Record which state the rule reads; detect a skirmish against a mission the way the stock scripts do
   (read `scar/winconditions/*.scar` and `scar/setup.scar` for the flag a mission sets; record it).
 
-- [ ] **Step 2: Write the failing case** `smart_retreat.scar` (`--ally-race`, US tester, US ally, all
+- [x] **Step 2: Write the failing case** `smart_retreat.scar` (`--ally-race`, US tester, US ally, all
   opponents' AI off):
   1. A Barracks for the tester 70 m forward; Riflemen 15 m beyond it, three men killed, retreat
      ordered: checks the retreat state, the destination within the Barracks' 20 m radius, arrival
@@ -445,9 +445,9 @@ git commit -m "Send a team weapon's last man off the map instead of killing him"
      spotter row (after Task 5) not refilled — this stage is added in Task 5 Step 9.
   Run: `python scripts/run-runtime-test.py smart_retreat --race allies --enemy-race axis --ally-race allies --timeout 900`.
 
-- [ ] **Step 3: Run it and see it fail.** Expected: stage 1 fails (the squad goes to the HQ).
+- [x] **Step 3: Run it and see it fail.** Expected: stage 1 fails (the squad goes to the HQ).
 
-- [ ] **Step 4: Write the build** `scripts/build-smart-retreat.js`: list every `ebps` of the stock
+- [x] **Step 4: Write the build** `scripts/build-smart-retreat.js`: list every `ebps` of the stock
   data (and Hedgefire's copies) with `spawner_ext.reinforce_radius > 0`, minus the half-tracks
   (`m3_halftrack`, `sdkfz_251_halftrack`, `sdkfz_251_halftrack_rebuilt`, `250_light_halftrack`,
   `250_light_halftrack_rebuilt`) and campaign-only blueprints (`_sp_`, mission names); record the
@@ -456,7 +456,7 @@ git commit -m "Send a team weapon's last man off the map instead of killing him"
   `sbps/races/allies_commonwealth/soldiers/engineer_infantry`, `engineer_infantry_reinforcement`,
   `sapper_squad`); write `config/smart-retreat.json` and the module; `--check` as the other builds.
 
-- [ ] **Step 5: Write the SCAR template** `scripts/templates/smart-retreat.scar`:
+- [x] **Step 5: Write the SCAR template** `scripts/templates/smart-retreat.scar`:
 
 ```lua
 Hedgefire_SmartRetreat = {
@@ -526,7 +526,7 @@ end
   tester-side search uses `World_GetEntitiesNearPoint(player, group, position, radius, OT_Player)`
   over the map as `TZ_FindOwnEntity` does.
 
-- [ ] **Step 6 (only if Task 1 measured a refusal): patch the teammate test.** Read the point test
+- [x] **Step 6 (only if Task 1 measured a refusal): patch the teammate test.** Not needed: Task 1 measured acceptance (Run record 1). A different engine change was needed instead (Run record 27). Read the point test
   at 0x1023D3B0 (`WW2Mod.dll` 2.602) with the scratch research environment
   (`scratchpad/research/disasm_at.py`); find the comparison that rejects a teammate; add a site and
   a routine to `config/engine-patch.json` and `seat-held-squad.asm` (or a new template
@@ -534,7 +534,7 @@ end
   team; `tools\engine-venv\Scripts\python scripts\build-engine-dll.py --write`; rerun Task 1's probe:
   accepted and charged.
 
-- [ ] **Step 7: The Replacement Depot.** In `scripts/templates/base-reinforcement.scar`, replace the
+- [x] **Step 7: The Replacement Depot.** In `scripts/templates/base-reinforcement.scar`, replace the
   HQ search (`Hedgefire_BaseReinforcement_Hqs`) by every reinforcement point of the player from
   `config/smart-retreat.json` (the build of base reinforcement reads it; each point with its own
   `spawner_ext.reinforce_radius`), and skip a squad for which `Hedgefire_CrewFlight_IsFleeing` is true
@@ -549,7 +549,7 @@ end
   --ally-race axis`, `--race axis_panzer_elite --enemy-race allies --ally-race axis_panzer_elite`) and
   `base_reinforcement_hq`. Expected: no failure.
 
-- [ ] **Step 9: Manual scene** `tests/runtime/play/smart_retreat.scar` (with a teammate): forward
+- [x] **Step 9: Manual scene** `tests/runtime/play/smart_retreat.scar` (with a teammate): forward
   Barracks and an ally's building, a few damaged squads, an enemy that shoots at them.
 
 - [ ] **Step 10: Document and commit.**
@@ -1229,3 +1229,16 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 15. Task 3, measured: a capture crew that abandons its gun turns back into a squad of its men's own type (`200517Z`), so its last man stays with his player as a one-man squad instead of fleeing; the capture squads stay listed for any that would not.
 16. Ruling, Task 3: the engine ignores the selectable flags on the Pak 38's crew (`202054Z`), so "cannot be commanded" is kept by the rule instead: a walking crewman is ordered again whenever he has not come closer since the last tick, and the case checks that an order from his player does not hold (for every army) — if wrong, a player could select that one crewman, though not steer him.
 17. Ruling, Task 3: the British 6-pounder (`cw_6_pounder`) names no capture squad, so the British case uses the towed gun `cw_towed_at_squad`, which can be crewed again — none: both are in the rule's lists.
+18. Task 4, measured (`probe_retreat_states`, runs `20261205T205541Z`, `210104Z`): a British truck is a point while it has `commonwealth_building_enable_spawning` and not `_enable_mobile`; a house once it has a conversion upgrade, which it keeps; an unconverted house of the player's refuses. `Player_GetEntities` exists, so the plan's fallback search is not needed.
+19. Ruling, Task 4: the rule runs where a win condition is loaded (`g_CheckAnnihilate`, which both stock win conditions set as they load; a mission loads none, and the stock scripts hold no other flag), and the harness gets `--win-condition NAME` (the front end's `AddWinCondition`, which it never called, so harness games had no win condition) — if wrong: a win condition that does not set the flag leaves the rule off; Task 9's options must keep it.
+20. Ruling, Task 4: the campaign's own blueprints stay in the point list (Step 4 said to leave them out) — the retreat does not run in missions, and the Depot, which does, would otherwise lose the campaign HQs it refills at today — none in a skirmish.
+21. Ruling, Task 4: the half-tracks left out are every blueprint named `*halftrack*` (8: Step 4's five and three campaign ones) — same reason as 20.
+22. Ruling, Task 4: the engineers are the 11 squads named engineer, pioneer or sapper, test squads excepted (`sapper_squad` is the Royal Engineers; Step 4's `allies_commonwealth/soldiers/engineer_infantry` does not exist) — if wrong, a variant squad retreats to the nearest point instead of its HQ.
+23. Ruling, Task 4: Retreat pressed again during a retreat sends the squad to the HQ without ending the retreat state, so the rule follows each squad's distance to its point and sends it to the nearest point again once it is 5 m farther than it came (the case presses twice, stage 1b) — the design's "handled once per retreat" let a second press undo the rule — a path that bends 5 m away from its point gets the same order again.
+24. Ruling, Task 4: in `smart_retreat` the squads start 35 m beyond their point (Step 2: 15 m), so that they start outside its 20 m radius and the speed is measured on a real run; the case runs with fixed starts (`SLOC=1`) and the annihilation win condition; crewmen are placed on the far side of the point from the edge they flee to, so that their way runs through it — a stage that starts inside the radius would pass on the stock game.
+25. Ruling, Task 4: the Depot asks the retreat's module for its points (`Hedgefire_SmartRetreat_Points`) instead of keeping a copy of the list — one list and one state test — the Depot now needs that module loaded; it asserts so, and an error stops its rule with a message.
+26. Task 4, measured: `Squad_GetActiveCommand` on a squad without an active command is a fatal SCAR error, also inside `pcall` (run `20261205T211923Z`, scripts paused at the first tick that met such a squad); the rule now uses the stock `Squad_IsRetreating`, which asks `Squad_HasActiveCommand` first, and crew flight's rule, which made the same call on its fleeing men, was fixed the same way.
+27. Ruling, Task 4 (a discovery against the design's premise): a squad that is already retreating swallows every order, the rule's `Cmd_Retreat(group, position)` included, so the SCAR rule alone turned no retreat (`smart_retreat` run `20261205T213548Z`; `probe_retreat_states` runs `214534Z`, `214745Z`); the engine's retreat state's command filter (`SquadStateRetreat` vtable slot `+0x10`) is the cause (test module, run `215253Z`). Hedgefire's engine module now points that slot at `retreat_command`, which lets `SCMD_Retreat` through and swallows every other order as before (built module, run `215646Z`) — the design's approved behaviour is kept; the method gains one engine change, in the module the owner allowed for base reinforcement, instead of a stop: the design listed an engine patch as the alternative — if wrong (the owner would rather not touch the engine for this), the change is one pointer site and one template to remove, and the retreat stays stock.
+28. Task 4, measured: a Field Support truck arrives packed, and the engine applies its `enable_mobile` on a later tick, so a setup given right after it is spawned is undone (run `20261205T220955Z`); `Squad_RemoveUpgrade` leaves the upgrade on the truck's entity, so the cases set a truck up 2 s after spawning it with `enable_spawning` added and `enable_mobile` removed from the squad and the entity (`Entity_RemoveUpgrade`), as its setup ability does (run `20261205T221914Z`). The setup ability itself, given by `Cmd_Ability`, did nothing.
+29. Ruling, Task 4: the speed check takes the best 2 s from 1 s after the order (a turned retreat regroups for about 2 s, then runs at the stock retreat's speed: 7.05 against 6.95 m/s, run `20261205T220012Z`), from 55 m out; one 2 s window at a fixed time read 5.4 to 7.1 m/s from run to run — a squad that only reaches retreat speed for 2 s would pass.
+30. Ruling, Task 4: the Depot keeps its exception for crew flight's fleeing man although the case cannot isolate it: with the exception removed, the walking crewman who stood inside a point's radius was not refilled either (run `20261205T220436Z`), most likely because he leaves the radius before an order lands — the exception costs one table lookup and covers a crewman held in place inside a radius; the case checks the outcome (never more than one man).

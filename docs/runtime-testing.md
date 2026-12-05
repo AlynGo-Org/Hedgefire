@@ -50,6 +50,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--race`, `--enemy-race` | `allies`, `axis` | `allies`, `axis`, `allies_commonwealth`, `axis_panzer_elite` |
 | `--ally-race` | none | An AI teammate of this race on the tester's team, the other players AI opponents (`--enemy-race`) on the other team; the map needs four starts. The launcher logs `teams|<index>:<team>,...` |
 | `--game-option ID=VALUE` | none | A lobby option, repeatable: the launcher calls `SetGameOption` with the engine module's four-letter id and the value, and logs `option|ID|VALUE|set`. `SLOC=1` fixes the starting locations: the tester then always takes the western start of `2p_argentan_crossroads` |
+| `--win-condition NAME` | none | A win condition, loaded as a lobby loads the one chosen: the launcher calls `AddWinCondition(NAME)` in `SCRIPT_Before` (`zannihilate`, `vptickerwin-annihilate`) and logs `wincondition|NAME|added`. Without it the game loads none, so `g_CheckAnnihilate` is nil and a rule that runs only in a lobby's game (smart retreat) stays off |
 | `--timeout` | 300 | Wall-clock seconds before the game is closed |
 | `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
 | `--no-deployment-check` | off | Bisection only (rule 3) |
@@ -121,7 +122,14 @@ Found in the game's own files and confirmed in game on 2026-11-09:
   function given a wrong argument type ("Invalid parameter 1 (type expected=int, received=nil)"),
   which pauses everything even inside `pcall` (`crew_flight`, run `20261205T194822Z`): check
   arguments before such a call. Engine constants such as `MAT_Entity` and `MUT_Addition` are not
-  defined yet while the mod's SCAR modules load; read them when they are used.
+  defined yet while the mod's SCAR modules load; read them when they are used. A rule that walks
+  every squad of a game meets squads without an active command (all their men despawned):
+  `Squad_GetActiveCommand` on one is fatal as well ("No Squad state Active", `smart_retreat`, run
+  `20261205T211923Z`), so ask `Squad_HasActiveCommand` first, as the stock `Squad_IsRetreating` does.
+- The scripted front end loads no win condition unless it calls `AddWinCondition(name)` in
+  `SCRIPT_Before` (`RelicCOH.exe` 2.602 at 0x823550, a name as `SetGameSkirmishMP` takes one):
+  without it `g_CheckAnnihilate`, which both stock win conditions set as they load, stayed nil; with
+  `zannihilate` it was true (`probe_retreat_states`, runs `20261205T205541Z`, `210004Z`).
 - `Scar_DebugConsoleExecute(text)` runs a console command from SCAR (dev mode). The console has its
   own commands, registered in `RelicCOH.exe` beside `Scar_DoString`: `setsimrate`, `getsimrate`,
   `setsimframecap`, `setsimpause`, `abortgame` and others. `Scar_DoString` brings a value back:
@@ -441,8 +449,9 @@ git-ignored Python environment in the script's header).
   the Wehrmacht's Pioneers, the Panzer Elite's Panzer Grenadiers and the British Royal Engineers
   (`--race axis`, `axis_panzer_elite`, `allies_commonwealth`). Other variants (veteran and campaign
   squads) are covered by data checks and the simulation in the build, not in game.
-- **One opponent.** The launcher sets up one human tester against one AI, so team games (an
-  ally's structures and squads) are not covered.
+- **AI players only beside the tester.** The launcher sets up one human tester against one AI, or
+  with `--ally-race` an AI teammate and two AI opponents on a four-start map; a second person's side
+  (LAN) is not covered.
 - Rates are measured in game seconds over a few seconds, so checks use tolerances (15 % for the
   repair rate).
 

@@ -1,0 +1,313 @@
+-- Probe (2026-12-05, Task 4 Step 1 of docs/plans/2026-12-05-request-batch.md): the states the smart
+-- retreat reads (docs/smart-retreat.md, "Candidates"). Info lines; a check fails only when the scene
+-- cannot be set up.
+-- 1. How a rule tells a skirmish from a campaign mission: both stock win conditions set
+--    g_CheckAnnihilate at load (scar/winconditions/zannihilate.scar, vptickerwin-annihilate.scar),
+--    which no mission loads; also logged: g_VPConditionsLoaded and Misc_GetScarFullFilename().
+-- 2. US (--race allies): a convertible house of the tester before and after the stock conversion
+--    (Cmd_InstantUpgrade of upgrade/convert_ambient_building), and a Barracks: Entity_HasUpgrade of
+--    the conversion upgrades, and whether a short Riflemen squad beside each reinforces (the
+--    Reinforce button's order, the manpower it charges, the men after 12 s).
+-- 3. British (--race allies_commonwealth): an HQ truck as spawned (set up), packed (instant
+--    enable_mobile) and set up again (the setup ability, then instant enable_spawning if the ability
+--    is refused), and a Field Support truck as spawned (packed) and set up: Entity_HasUpgrade and
+--    Squad_HasUpgrade of the four setup upgrades, and a short Tommies squad's reinforcement beside it
+--    in each state.
+-- 4. What the stock Squad_IsRetreating reads while a squad retreats (SQUADSTATEID_Retreat 11).
+-- 5. Whether a squad that is already retreating takes a new order (see the section's comment): with
+--    Hedgefire's engine module only a new retreat order turns it.
+-- 6. US: the smart retreat rule's choice for a squad 35 m beyond a forward Barracks, and where it ends.
+-- Run: python scripts/run-runtime-test.py probe_retreat_states --race allies --win-condition zannihilate
+--      python scripts/run-runtime-test.py probe_retreat_states --race allies_commonwealth --win-condition zannihilate
+--      (section 6 with a teammate: add --ally-race allies --game-option SLOC=1)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local british = race == "allies_commonwealth"
+local SETUP = {
+	spawning = "upgrade/allies_cw/commonwealth_building_enable_spawning.lua",
+	mobile = "upgrade/allies_cw/commonwealth_building_enable_mobile.lua",
+	dummy = "upgrade/allies_cw/commonwealth_building_enable_mobile_dummy.lua",
+	inprogress = "upgrade/allies_cw/commonwealth_building_enable_mobile_inprogress.lua",
+}
+local CONVERSIONS = {
+	us = "upgrade/convert_ambient_building.lua",
+	pe = "upgrade/convert_ambient_building_panzer_elite.lua",
+	church = "upgrade/convert_ambient_building_sp_church.lua",
+}
+local HOUSE = "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua"
+local BARRACKS = "ebps/races/allies/buildings/barracks.lua"
+local RIFLEMEN = "sbps/races/allies/soldiers/rifleman_squad.lua"
+local TOMMIES = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua"
+local HQ_TRUCK = "sbps/races/allies_commonwealth/vehicles/hq_squad.lua"
+local FIELD_TRUCK = "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.lua"
+local SETUP_ABILITY = "abilities/commonwealth_truck_setup_instant.lua"
+
+local state = {short = {}, before = {}}
+
+local function f(value) return string.format("%.1f", value) end
+local function flag(ok, value) if ok then return tostring(value) end return "error" end
+
+-- Every setup upgrade on a truck's entity and squad, as one line.
+local function truckUpgrades(group)
+	local squad = SGroup_GetSpawnedSquadAt(group, 1)
+	local entity = Squad_EntityAt(squad, 0)
+	local text = ""
+	for _, name in ipairs({"spawning", "mobile", "dummy", "inprogress"}) do
+		local blueprint = BP_GetUpgradeBlueprint(SETUP[name])
+		local okE, onEntity = pcall(Entity_HasUpgrade, entity, blueprint)
+		local okS, onSquad = pcall(Squad_HasUpgrade, squad, blueprint)
+		text = text .. name .. " entity " .. flag(okE, onEntity) .. " squad " .. flag(okS, onSquad) .. "; "
+	end
+	return text
+end
+
+-- A short infantry squad 8 m beside a point, with two men killed.
+local function placeShort(name, position)
+	local group = SGroup_CreateIfNotFound("tz_prs_" .. name)
+	SGroup_Clear(group)
+	local blueprint = RIFLEMEN
+	if british then blueprint = TOMMIES end
+	Util_CreateSquads(me, group, BP_GetSquadBlueprint(blueprint), World_Pos(position.x + 8, position.y, position.z))
+	local squad = SGroup_GetSpawnedSquadAt(group, 1)
+	Entity_Kill(Squad_EntityAt(squad, 0))
+	Entity_Kill(Squad_EntityAt(squad, 1))
+	state.short[name] = group
+end
+
+-- The Reinforce button's order to the short squad, and the manpower it charged.
+local function order(name)
+	Player_SetResource(me, RT_Manpower, 1000)
+	local group = state.short[name]
+	local before = Player_GetResource(me, RT_Manpower)
+	local ok, problem = pcall(Cmd_ReinforceUnit, group, 1)
+	state.before[name] = Squad_Count(SGroup_GetSpawnedSquadAt(group, 1))
+	TZ_Log("info", name .. ": order " .. tostring(ok) .. (ok and "" or (" " .. tostring(problem))) ..
+		", charged " .. f(before - Player_GetResource(me, RT_Manpower)) .. ", men " .. state.before[name])
+end
+
+local function men(name)
+	local now = Squad_Count(SGroup_GetSpawnedSquadAt(state.short[name], 1))
+	TZ_Log("info", name .. ": men after 12 s " .. now .. " (" .. state.before[name] .. " at the order)")
+end
+
+local steps = {
+	{name = "setup", wait = 2, run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		TZ_Log("info", "race " .. race)
+		TZ_Log("info", "g_CheckAnnihilate " .. tostring(g_CheckAnnihilate) .. ", g_VPConditionsLoaded " .. tostring(g_VPConditionsLoaded))
+		local okName, scenario = pcall(Misc_GetScarFullFilename)
+		TZ_Log("info", "Misc_GetScarFullFilename " .. flag(okName, scenario))
+		TZ_Log("info", "Player_GetEntities is " .. type(Player_GetEntities))
+		-- 4. What the stock retreat tests read while a squad retreats.
+		TZ_Log("info", "SQUADSTATEID_Retreat " .. tostring(SQUADSTATEID_Retreat))
+		local blueprint = RIFLEMEN
+		if british then blueprint = TOMMIES end
+		state.runner = SGroup_CreateIfNotFound("tz_prs_runner")
+		Util_CreateSquads(me, state.runner, BP_GetSquadBlueprint(blueprint), TZ_NearStart(60, 30))
+	end},
+	{name = "retreat", wait = 1, run = function() Cmd_Retreat(state.runner) end},
+	{name = "retreating", wait = 1, run = function()
+		local squad = SGroup_GetSpawnedSquadAt(state.runner, 1)
+		local okH, has = pcall(Squad_HasActiveCommand, squad)
+		local okA, active = pcall(Squad_GetActiveCommand, squad)
+		local okR, retreating = pcall(Squad_IsRetreating, squad)
+		TZ_Log("info", "while retreating: Squad_HasActiveCommand " .. flag(okH, has) .. ", Squad_GetActiveCommand " .. flag(okA, active) ..
+			", Squad_IsRetreating " .. flag(okR, retreating))
+		SGroup_DestroyAllSquads(state.runner)
+	end},
+	-- 5. A squad that is already retreating swallows every order in the stock engine (runs
+	--    20261205T214534Z, 214745Z); Hedgefire's module lets a new retreat order through (215646Z). Here,
+	--    with the smart retreat rule off, how fast a turned retreat runs: four squads 105 m out in
+	--    parallel lanes; R1 retreats (the stock order, to the HQ); R2 retreats and 0.5 s later is ordered
+	--    to retreat to a point 60 m ahead in its own lane; R3 the same, then gets the stock retreat's
+	--    modifiers from SCAR (crew flight's); R4 was not retreating and is ordered to that point. Each
+	--    one's metres from 2 to 4 s after its first order.
+	{name = "four lanes", run = function()
+		if Rule_Exists(Hedgefire_SmartRetreat_Tick) then Rule_Remove(Hedgefire_SmartRetreat_Tick) end
+		local blueprint = RIFLEMEN
+		if british then blueprint = TOMMIES end
+		state.lanes, state.ahead = {}, {}
+		for i, name in ipairs({"r1", "r2", "r3", "r4"}) do
+			local group = SGroup_CreateIfNotFound("tz_prs_lane_" .. name)
+			Util_CreateSquads(me, group, BP_GetSquadBlueprint(blueprint), TZ_NearStart(105, -50 + 20 * i))
+			state.lanes[name] = group
+			state.ahead[name] = TZ_NearStart(45, -50 + 20 * i)
+		end
+	end},
+	{name = "orders", wait = 1, run = function()
+		Cmd_Retreat(state.lanes.r1)
+		Cmd_Retreat(state.lanes.r2)
+		Cmd_Retreat(state.lanes.r3)
+		Cmd_Retreat(state.lanes.r4, state.ahead.r4)
+	end},
+	{name = "turn at 0.5 s", wait = 0.5, run = function()
+		Cmd_Retreat(state.lanes.r2, state.ahead.r2)
+		Cmd_Retreat(state.lanes.r3, state.ahead.r3)
+		Hedgefire_CrewFlight_Protect(SGroup_GetSpawnedSquadAt(state.lanes.r3, 1))
+	end},
+	{name = "at 2 s", wait = 1.5, run = function()
+		state.at2 = {}
+		for _, name in ipairs({"r1", "r2", "r3", "r4"}) do state.at2[name] = Squad_GetPosition(SGroup_GetSpawnedSquadAt(state.lanes[name], 1)) end
+	end},
+	{name = "at 4 s", wait = 2, run = function()
+		for _, name in ipairs({"r1", "r2", "r3", "r4"}) do
+			local squad = SGroup_GetSpawnedSquadAt(state.lanes[name], 1)
+			TZ_Log("info", "lane " .. name .. ": " .. f(World_DistancePointToPoint(state.at2[name], Squad_GetPosition(squad))) ..
+				" m from 2 to 4 s, retreating " .. tostring(Squad_IsRetreating(squad)))
+		end
+	end},
+	{name = "lanes done", wait = 6, run = function()
+		for _, name in ipairs({"r1", "r2", "r3", "r4"}) do SGroup_DestroyAllSquads(state.lanes[name]) end
+		Rule_AddInterval(Hedgefire_SmartRetreat_Tick, Hedgefire_SmartRetreat.interval)
+	end},
+}
+
+-- 6. US: a forward Barracks 70 m out and a squad 35 m beyond it that retreats: which point the
+--    smart retreat rule takes for it (with a teammate too: --ally-race allies), and where it ends.
+if not british then
+	TZ_Append(steps, {
+		{name = "forward barracks and runner", run = function()
+			state.forward = EGroup_CreateIfNotFound("tz_prs_forward")
+			Util_CreateEntities(me, state.forward, BP_GetEntityBlueprint(BARRACKS), TZ_NearStart(70, 40), 1)
+			state.d = SGroup_CreateIfNotFound("tz_prs_runner_d")
+			Util_CreateSquads(me, state.d, BP_GetSquadBlueprint(RIFLEMEN), TZ_NearStart(105, 40))
+		end},
+		{name = "D retreats", wait = 2, run = function()
+			local points = Hedgefire_SmartRetreat_Points(Hedgefire_SmartRetreat_Team(me))
+			local barracks = Entity_GetPosition(EGroup_GetSpawnedEntityAt(state.forward, 1))
+			local text = ""
+			for i = 1, table.getn(points) do
+				text = text .. f(World_DistancePointToPoint(points[i].position, barracks)) .. "/" .. points[i].radius .. " "
+			end
+			TZ_Log("info", "the team's points (m from the barracks / radius): " .. text)
+			Cmd_Retreat(state.d)
+		end},
+		{name = "the rule's run for D", wait = 0.75, run = function()
+			local squad = SGroup_GetSpawnedSquadAt(state.d, 1)
+			local run = Hedgefire_SmartRetreat.handled[Squad_GetGameID(squad)]
+			local barracks = Entity_GetPosition(EGroup_GetSpawnedEntityAt(state.forward, 1))
+			local text = "nil"
+			if run ~= nil and run.target ~= nil then
+				text = "target " .. f(World_DistancePointToPoint(run.target, barracks)) .. " m from the barracks, " ..
+					f(World_DistancePointToPoint(run.target, TZ_NearStart(0, 0))) .. " m from the start, best " .. f(run.best)
+			elseif run ~= nil then
+				text = "no target"
+			end
+			TZ_Log("info", "the rule's run for D: " .. text .. "; D retreating " .. tostring(Squad_IsRetreating(squad)))
+		end},
+		{name = "where D ran", wait = 8, run = function()
+			local at = Squad_GetPosition(SGroup_GetSpawnedSquadAt(state.d, 1))
+			local barracks = Entity_GetPosition(EGroup_GetSpawnedEntityAt(state.forward, 1))
+			TZ_Log("info", "D after 8 s: " .. f(World_DistancePointToPoint(at, barracks)) .. " m from the barracks, " ..
+				f(World_DistancePointToPoint(at, TZ_NearStart(0, 0))) .. " m from the start")
+			SGroup_DestroyAllSquads(state.d)
+			EGroup_DestroyAllEntities(state.forward)
+		end},
+	})
+end
+
+if not british then
+	TZ_Append(steps, {
+		{name = "house and barracks", run = function()
+			state.house = EGroup_CreateIfNotFound("tz_prs_house")
+			Util_CreateEntities(me, state.house, BP_GetEntityBlueprint(HOUSE), TZ_NearStart(80, 0), 1)
+			state.barracks = EGroup_CreateIfNotFound("tz_prs_barracks")
+			Util_CreateEntities(me, state.barracks, BP_GetEntityBlueprint(BARRACKS), TZ_NearStart(80, 60), 1)
+			TZ_Check("house and barracks placed", EGroup_Count(state.house) == 1 and EGroup_Count(state.barracks) == 1, "")
+		end},
+		{name = "house before", wait = 2, run = function()
+			local house = EGroup_GetSpawnedEntityAt(state.house, 1)
+			for key, path in pairs(CONVERSIONS) do
+				local ok, has = pcall(Entity_HasUpgrade, house, BP_GetUpgradeBlueprint(path))
+				TZ_Log("info", "house before conversion: " .. key .. " " .. flag(ok, has))
+			end
+			local okOwner, owner = pcall(Entity_GetPlayerOwner, house)
+			TZ_Log("info", "house owned by the tester: " .. tostring(okOwner and owner == me))
+			placeShort("house_plain", Entity_GetPosition(house))
+			placeShort("barracks", Entity_GetPosition(EGroup_GetSpawnedEntityAt(state.barracks, 1)))
+		end},
+		{name = "orders before conversion", wait = 2, run = function() order("house_plain"); order("barracks") end},
+		{name = "after 12 s", wait = 12, run = function() men("house_plain"); men("barracks") end},
+		{name = "convert", run = function() Cmd_InstantUpgrade(state.house, BP_GetUpgradeBlueprint(CONVERSIONS.us)) end},
+		{name = "converted", poll = function()
+			return Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(state.house, 1), BP_GetUpgradeBlueprint(CONVERSIONS.us))
+		end, timeout = 10, required = true},
+		{name = "house after", wait = 2, run = function()
+			local house = EGroup_GetSpawnedEntityAt(state.house, 1)
+			for key, path in pairs(CONVERSIONS) do
+				local ok, has = pcall(Entity_HasUpgrade, house, BP_GetUpgradeBlueprint(path))
+				TZ_Log("info", "house after conversion: " .. key .. " " .. flag(ok, has))
+			end
+			placeShort("house_converted", Entity_GetPosition(house))
+		end},
+		{name = "order after conversion", wait = 2, run = function() order("house_converted") end},
+		{name = "after 12 s, converted", wait = 12, run = function()
+			men("house_converted")
+			TZ_Check("scene measured", true, "see the info lines")
+		end},
+	})
+else
+	TZ_Append(steps, {
+		{name = "trucks", run = function()
+			state.hq = SGroup_CreateIfNotFound("tz_prs_hq")
+			Util_CreateSquads(me, state.hq, BP_GetSquadBlueprint(HQ_TRUCK), TZ_NearStart(80, 0))
+			state.field = SGroup_CreateIfNotFound("tz_prs_field")
+			Util_CreateSquads(me, state.field, BP_GetSquadBlueprint(FIELD_TRUCK), TZ_NearStart(80, 60))
+			TZ_Check("trucks placed", SGroup_Count(state.hq) == 1 and SGroup_Count(state.field) == 1, "")
+		end},
+		{name = "as spawned", wait = 3, run = function()
+			TZ_Log("info", "HQ truck as spawned: " .. truckUpgrades(state.hq))
+			TZ_Log("info", "Field Support truck as spawned: " .. truckUpgrades(state.field))
+			placeShort("hq_spawned", Squad_GetPosition(SGroup_GetSpawnedSquadAt(state.hq, 1)))
+			placeShort("field_spawned", Squad_GetPosition(SGroup_GetSpawnedSquadAt(state.field, 1)))
+		end},
+		{name = "orders as spawned", wait = 2, run = function() order("hq_spawned"); order("field_spawned") end},
+		{name = "after 12 s as spawned", wait = 12, run = function() men("hq_spawned"); men("field_spawned") end},
+		{name = "pack the HQ truck, set up the Field Support truck", run = function()
+			local okPack, problem = pcall(Cmd_InstantUpgrade, state.hq, BP_GetUpgradeBlueprint(SETUP.mobile))
+			TZ_Log("info", "pack-up of the HQ truck: " .. (okPack and "called" or tostring(problem)))
+			local truck = SGroup_GetSpawnedSquadAt(state.field, 1)
+			local okSet, problemSet = pcall(Cmd_Ability, state.field, BP_GetAbilityBlueprint(SETUP_ABILITY), Squad_GetPosition(truck), nil, true)
+			TZ_Log("info", "setup ability of the Field Support truck: " .. (okSet and "called" or tostring(problemSet)))
+		end},
+		{name = "states after 15 s", wait = 15, run = function()
+			TZ_Log("info", "HQ truck packed: " .. truckUpgrades(state.hq))
+			TZ_Log("info", "Field Support truck after its setup ability: " .. truckUpgrades(state.field))
+			local field = SGroup_GetSpawnedSquadAt(state.field, 1)
+			if not Entity_HasUpgrade(Squad_EntityAt(field, 0), BP_GetUpgradeBlueprint(SETUP.spawning)) then
+				local ok, problem = pcall(Cmd_InstantUpgrade, state.field, BP_GetUpgradeBlueprint(SETUP.spawning))
+				TZ_Log("info", "the ability did not set it up; instant enable_spawning: " .. (ok and "called" or tostring(problem)))
+			end
+		end},
+		{name = "short squads by the changed trucks", wait = 3, run = function()
+			TZ_Log("info", "Field Support truck now: " .. truckUpgrades(state.field))
+			placeShort("hq_packed", Squad_GetPosition(SGroup_GetSpawnedSquadAt(state.hq, 1)))
+			placeShort("field_set_up", Squad_GetPosition(SGroup_GetSpawnedSquadAt(state.field, 1)))
+		end},
+		{name = "orders", wait = 2, run = function() order("hq_packed"); order("field_set_up") end},
+		{name = "after 12 s", wait = 12, run = function() men("hq_packed"); men("field_set_up") end},
+		{name = "set up the HQ truck again", run = function()
+			local truck = SGroup_GetSpawnedSquadAt(state.hq, 1)
+			local ok, problem = pcall(Cmd_Ability, state.hq, BP_GetAbilityBlueprint(SETUP_ABILITY), Squad_GetPosition(truck), nil, true)
+			TZ_Log("info", "setup ability of the HQ truck: " .. (ok and "called" or tostring(problem)))
+		end},
+		{name = "HQ truck after its setup", wait = 15, run = function()
+			TZ_Log("info", "HQ truck set up again: " .. truckUpgrades(state.hq))
+			placeShort("hq_again", Squad_GetPosition(SGroup_GetSpawnedSquadAt(state.hq, 1)))
+		end},
+		{name = "order by the set-up HQ truck", wait = 2, run = function() order("hq_again") end},
+		{name = "after 12 s, set up again", wait = 12, run = function()
+			men("hq_again")
+			TZ_Check("scene measured", true, "see the info lines")
+		end},
+	})
+end
+
+TZ_Run(steps)

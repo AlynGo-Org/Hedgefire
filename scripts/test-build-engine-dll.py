@@ -130,6 +130,27 @@ class EngineBuildTests(unittest.TestCase):
         self.assertEqual(code[-5], 0xE9)
         self.assertEqual(jump_at + 5 + struct.unpack('<i', code[-4:])[0], back)
 
+    def test_pointer_sites_point_at_their_routine_and_keep_their_relocation(self):
+        relocated = {BASE + entry.rva for block in self.pe.DIRECTORY_ENTRY_BASERELOC for entry in block.entries if entry.type}
+        for site in CONFIG['pointer_sites']:
+            va = int(site['va'], 16)
+            self.assertIn(va, relocated, f"{site['va']}: the loader must rebase the pointer with the image")
+            at = self.offset(va)
+            self.assertEqual(struct.unpack('<I', self.output[at:at + 4])[0], int(self.routines[site['to']]['va'], 16), site['va'])
+
+    def test_refuses_an_unexpected_pointer(self):
+        config = json.loads(json.dumps(CONFIG))
+        config['pointer_sites'][0]['stock'] = '0x102B19D1'
+        with self.assertRaisesRegex(ValueError, '0x104ADD84'):
+            build_engine_dll.build(self.stock, config)
+
+    def test_retreat_state_lets_only_a_retreat_through(self):
+        # mov eax, [esp + 4]; cmp dword ptr [eax], 63 (SCMD_Retreat): the command id is the first
+        # field, as the move state's own filter reads it (0x102B9018).
+        code = self.routine_bytes('retreat_command')
+        self.assertEqual(code[:7], bytes.fromhex('8B442404' '83383F'))
+        self.assertEqual(code.count(bytes.fromhex('C20800')), 2, 'both ways return as the stock filter does (ret 8)')
+
     def test_deterministic(self):
         again, _ = build_engine_dll.build(self.stock, CONFIG)
         self.assertEqual(again, self.output)

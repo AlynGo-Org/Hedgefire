@@ -15,6 +15,10 @@ local ally_race = "%ALLY_RACE%"
 -- four-letter option id and a whole number (RelicCOH.exe 2.602, 0x822e40), for example SLOC 1 for
 -- fixed starting locations.
 local game_options = {%GAME_OPTIONS%}
+-- Empty unless the run loads a win condition (--win-condition): AddWinCondition takes its name and
+-- may be called only in SCRIPT_Before (RelicCOH.exe 2.602, 0x823550). Without it the game loads no
+-- win condition, which a lobby always does.
+local win_condition = "%WIN_CONDITION%"
 local run_id = "%RUN_ID%"
 
 local function log(text)
@@ -41,6 +45,10 @@ SCRIPT_Before = function()
 	end
 	log("map|" .. tostring(chosen))
 	SetGameSkirmishMP(chosen)
+	if win_condition ~= "" then
+		local ok, problem = pcall(AddWinCondition, win_condition)
+		log("wincondition|" .. win_condition .. "|" .. (ok and "added" or tostring(problem)))
+	end
 	return true
 end
 

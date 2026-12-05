@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "design": "docs/smart-retreat.md",
+  "settings": "config/smart-retreat.json",
+  "points": {
+    "total": 318,
+    "always": 53,
+    "trucks": 4,
+    "houses": 261
+  },
+  "halftracks_left_out": 8,
+  "engineers": 11,
+  "scar": {
+    "module": "Data/scar/hedgefire_smart_retreat.scar",
+    "import": "import(\"hedgefire_smart_retreat.scar\")",
+    "interval": 0.25,
+    "turn_away": 5
+  },
+  "data_files": [
+    {
+      "file": "Data/scar/hedgefire_smart_retreat.scar",
+      "sha256": "e2dc2bf66597090c9fd5f05480e25f03831965aa5a2d3ef529f5498dd44644d4"
+    },
+    {
+      "file": "Data/scar/scarutil.scar",
+      "sha256": "c7d8ac97f44e2ad5a2cab73b91878892306147d81c338bee469aac10074c4e3a"
+    }
+  ],
+  "runtime_test": "python scripts/run-runtime-test.py smart_retreat --race <race> --enemy-race <race> --ally-race <race> --game-option SLOC=1 --win-condition zannihilate (tests/runtime/cases/smart_retreat.scar)"
+}

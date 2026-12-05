@@ -285,11 +285,11 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_crew_flight.scar",
-      "sha256": "c6e1a68df7e046305da9c8809c1ea690108c2aae97884b5f95bd705398c389dd"
+      "sha256": "29e6ae7fdfdbd3eed7b71051b98bb33b13dfacf0dbe2adea10b9173f4c42522c"
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "2f2e28a147d8da24418f88eb3c46f3dc81b9fa91a1b2113250d5a8f73bb16f01"
+      "sha256": "c7d8ac97f44e2ad5a2cab73b91878892306147d81c338bee469aac10074c4e3a"
     }
   ],
   "runtime_test": "python scripts/run-runtime-test.py crew_flight --race <race> (tests/runtime/cases/crew_flight.scar)"

@@ -20,8 +20,6 @@ Hedgefire_CrewFlight.weapon_bps = {}  -- [BP_GetID] = true for every listed weap
 Hedgefire_CrewFlight.fleeing = {}     -- [Squad_GetGameID] = {group, target, since, best, best_time, walks, last}
 Hedgefire_CrewFlight.armed = {}       -- [Squad_GetGameID] = true once the squad held its weapon
 
--- Squad_GetActiveCommand while a squad retreats (11, probe_batch_feasibility, run 20261205T152626Z).
-Hedgefire_CrewFlight.RETREAT_STATE = SQUADSTATEID_Retreat or 11
 -- The stock retreat's own modifiers (squad_retreat_ext.modifiers of every stock infantry squad), for a
 -- squad without a retreat extension (a towed gun's crew), which Cmd_Retreat leaves standing. Built
 -- when used: the MAT_ and MUT_ constants are not defined yet while the mod's modules load.
@@ -142,7 +140,10 @@ function Hedgefire_CrewFlight_Step()
 					-- tick, so an order from his player does not hold: the engine ignores the selectable
 					-- flags on some crews (the Pak 38's, run 20261205T202054Z).
 					local astray = run.walks and not (Squad_IsMoving(squad) and away < (run.last or away + 1))
-					if astray or (not run.walks and Squad_GetActiveCommand(squad) ~= data.RETREAT_STATE) then
+					-- The stock Squad_IsRetreating asks Squad_HasActiveCommand first: Squad_GetActiveCommand
+					-- on a squad without one is a fatal SCAR error, also inside pcall (smart_retreat, run
+					-- 20261205T211923Z).
+					if astray or (not run.walks and not Squad_IsRetreating(squad)) then
 						Hedgefire_CrewFlight_Order(run)
 					end
 					run.last = away

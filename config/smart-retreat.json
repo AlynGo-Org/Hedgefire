@@ -1,0 +1,1631 @@
+{
+  "note": "Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted), the half-tracks left out, the engineer squads that keep the engine's retreat to their HQ, and the upgrades that tell a truck's and a house's state. The Replacement Depot refills at the same points.",
+  "settings": {
+    "interval_seconds": 0.25,
+    "turn_away_metres": 5
+  },
+  "truck_upgrades": {
+    "set_up": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+    "packed": "upgrade/allies_cw/commonwealth_building_enable_mobile.rgd"
+  },
+  "conversions": [
+    "upgrade/convert_ambient_building.rgd",
+    "upgrade/convert_ambient_building_panzer_elite.rgd",
+    "upgrade/convert_ambient_building_sp_church.rgd"
+  ],
+  "points": [
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x2_01/alms_brick_2x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_02/alms_brick_2x3_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/alms_plaster_2x2_01/alms_plaster_2x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/alms_plaster_2x3_01/alms_plaster_2x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_garage_slate_01/brick_2x1_garage_slate_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_shed_slate_01/brick_2x1_shed_slate_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_support_slate_01/brick_2x1_support_slate_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x1_garage_01/brick_3x1_garage_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x2_slateroof_01/brick_3x2_slateroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x2_steppedroof_01/brick_3x2_steppedroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x5_church_dark_w_slate_01/brick_3x5_church_dark_w_slate_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_5x2_train_station/brick_5x2_train_station.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_6x3_dark_institution_01/brick_6x3_dark_institution_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_cross_church_01/brick_cross_church_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_factory_6x3_01/brick_factory_6x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/brick_trolley_station_01/brick_trolley_station_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/holland_hq_01/holland_hq_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/holland_hq_02/holland_hq_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/multisub_wdg90_x3_01/multisub_wdg90_x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_1x1_shed_01/plaster_1x1_shed_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_02/plaster_2x1_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_garage_redroof_01/plaster_2x1_garage_redroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_shed_oldwood_01/plaster_2x1_shed_oldwood_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_shed_redroof_01/plaster_2x1_shed_redroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_support_redroof_01/plaster_2x1_support_redroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x2_01/plaster_2x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x1_garage_01/plaster_3x1_garage_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x1_rural_01/plaster_3x1_rural_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_01/plaster_3x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_02/plaster_3x2_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_03/plaster_3x2_03.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_04/plaster_3x2_04.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_barn_01/plaster_3x2_barn_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_redroof_01/plaster_3x2_redroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_steppedroof_01/plaster_3x2_steppedroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_tfit_01/plaster_3x2_tfit_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_wdg60_01/plaster_3x2_wdg60_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_wdg_01/plaster_3x2_wdg_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_4x2_01/plaster_4x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_4x2_02/plaster_4x2_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_5x3_manor_01/plaster_5x3_manor_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_6x3_01/plaster_6x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/roughstone_3x1_01/roughstone_3x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/roughstone_3x2_barn_01/roughstone_3x2_barn_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/wood01_1x1_shed_01/wood01_1x1_shed_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/wood_1x1_shed_01/wood_1x1_shed_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_garage_green_w_red_01/wood_2x1_garage_green_w_red_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_shed_green_red_01/wood_2x1_shed_green_red_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_support_green_w_red_01/wood_2x1_support_green_w_red_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/wood_3x1_garage_01/wood_3x1_garage_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/wood_3x2_green_02/wood_3x2_green_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/holland/buildings/wood_3x2_green_w_red_01/wood_3x2_green_w_red_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_1x1_01/brick01_1x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x1_01/brick01_2x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x2_notchroof_01/brick01_2x2_notchroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x2_slant_01/brick01_2x2_slant_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x4_notchroof_01/brick01_2x4_notchroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x1_01/brick01_3x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x1_02/brick01_3x1_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x1_hangar_01/brick01_3x1_hangar_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_loadock_01/brick01_3x2_loadock_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_train_01/brick01_3x2_train_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_tripleroof_01/brick01_3x2_tripleroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x3_module_01/brick01_3x3_module_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x4_01/brick01_4x4_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x4_stepped_01/brick01_4x4_stepped_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x5_01/brick01_4x5_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_5x4_roundroof_01/brick01_5x4_roundroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_6x3_01/brick01_6x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick_01_2x3_control_tower/brick_01_2x3_control_tower.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x1_01/bricktile01_2x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x2_01/bricktile01_2x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x2_tower_01/bricktile01_2x2_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x3_01/bricktile01_2x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x3_roundroof_01/bricktile01_2x3_roundroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x1_01/bricktile01_3x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_01/bricktile01_3x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_02/bricktile01_3x3_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_mine_01/bricktile01_3x3_mine_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_4x1_roundroof_01/bricktile01_4x1_roundroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_4x3_train_01/bricktile01_4x3_train_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_01/concrete_1x2_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_01/concrete_1x2_tower_01_sp_m07.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_02/concrete_1x2_tower_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_02/concrete_1x2_tower_02_sp_m07.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_2x1_tower_01/concrete_2x1_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_2x2_tower_01/concrete_2x2_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/hq_01_industrial/hq_01_industrial.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/hq_02_industrial/hq_02_industrial.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/metals_2x1_shelter_01/metals_2x1_shelter_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/metals_2x2_silo_01/metals_2x2_silo_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_2x2_house_01/plasterstone_2x2_house_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x1_peaks_01/plasterstone_3x1_peaks_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x1_roundroof_01/plasterstone_3x1_roundroof_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x2_corner_01/plasterstone_3x2_corner_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/wood_3x1_barracks_01/wood_3x1_barracks_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/wood_3x2_barracks_01/wood_3x2_barracks_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/hq_rural_01/hq_rural_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/hq_rural_02/hq_rural_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_1x2_tower_01/roughstone2_1x2_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_2x2_beams_01/roughstone2_2x2_beams_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_2x2_house_01/roughstone2_2x2_house_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x1_house_01/roughstone2_3x1_house_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_01/roughstone2_3x2_house_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_02/roughstone2_3x2_house_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_03/roughstone2_3x3_house_03.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_timbers_01/roughstone2_3x2_timbers_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_1x1_shed_01/roughstone_1x1_shed_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_1x2_tower_01/roughstone_1x2_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x1_chapel_01/roughstone_2x1_chapel_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x1_chapel_02/roughstone_2x1_chapel_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x2_house_01/roughstone_2x2_house_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x3_tower_01/roughstone_2x3_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x4_artillery_01/roughstone_2x4_artillery_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x1_house_01/roughstone_3x1_house_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x1_house_02/roughstone_3x1_house_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x1_monastery_01/roughstone_3x1_monastery_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_01/roughstone_3x2_barn_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_02/roughstone_3x2_barn_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_03/roughstone_3x2_barn_03.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_house_01/roughstone_3x2_house_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_church_01/roughstone_3x3_church_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_church_02/roughstone_3x3_church_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_monastery_01/roughstone_3x3_monastery_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01_sp_m03.rgd",
+      "radius": 30,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01_trun.rgd",
+      "radius": 30,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_churchold_02/roughstone_3x5_churchold_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_churchold_02/roughstone_3x5_churchold_02_sp_hells_highway.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x1_garage_01/roughstone_4x1_garage_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_01/roughstone_4x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_monastery_01/roughstone_4x2_monastery_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_monastery_01/roughstone_4x2_monastery_01_trun.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x3_church_01/roughstone_4x3_church_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_6x5_church_01/roughstone_6x5_church_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x1_01/roughtimb_2x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x2_beams_01/roughtimb_2x2_beams_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x2_beams_02/roughtimb_2x2_beams_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_3x1_01/roughtimb_3x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_3x2_01/roughtimb_3x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/shingles_1x1_hayloftawning_01/shingles_1x1_hayloftawning_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/shingles_1x1_tinyawning_01/shingles_1x1_tinyawning_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/shingles_2x1_awningbig_01/shingles_2x1_awningbig_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood01_1x1_shed_01/wood01_1x1_shed_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood01_2x1_hayloft_01/wood01_2x1_hayloft_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_1x2_tower_01/wood_1x2_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x1_garage_01/wood_2x1_garage_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x1_monastery_01/wood_2x1_monastery_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x1_monastery_02/wood_2x1_monastery_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x1_shed_01/wood_2x1_shed_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x1_shelter_01/wood_2x1_shelter_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x2_tower_01/wood_2x2_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x2_tower_02/wood_2x2_tower_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x2_barn_01/wood_3x2_barn_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x3_barn_01/wood_3x3_barn_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x4_01/wood_3x4_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/caen_tower_01/caen_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/gazebo_01/gazebo_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/hq_urban_01/hq_urban_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/hq_urban_02/hq_urban_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x2_01/multisub_3x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_01/multisub_3x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_combo_01/multisub_3x3_combo_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_combo_02/multisub_3x3_combo_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_4x2_combo_01/multisub_4x2_combo_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_4x2_combo_02/multisub_4x2_combo_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x2_01/multisub_wdg90_x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x3_01/multisub_wdg90_x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x4_01/multisub_wdg90_x4_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x2_wdg_01/plaster01_1x2_wdg_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x3_01/plaster01_1x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x3_wdg_01/plaster01_1x3_wdg_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x1_booth_01/plaster01_2x1_booth_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x1_m06_01/plaster01_2x1_m06_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_01/plaster01_2x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_02/plaster01_2x2_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_3sided_06/plaster01_2x2_3sided_06.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_3sided_07/plaster01_2x2_3sided_07.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_corner_01/plaster01_2x2_corner_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_wdg_01/plaster01_2x2_wdg_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_01/plaster01_2x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_arch_01/plaster01_2x3_arch_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_cafenorm_01/plaster01_2x3_cafenorm_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_combo_01/plaster01_2x3_combo_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_corner_01/plaster01_2x3_corner_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_wdg_01/plaster01_2x3_wdg_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x1_01/plaster01_3x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x1_m06_01/plaster01_3x1_m06_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_01/plaster01_3x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_nis_02/plaster01_3x2_nis_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_shops_01/plaster01_3x2_shops_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_wdg60_01/plaster01_3x2_wdg60_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_wdg_01/plaster01_3x2_wdg_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_01/plaster01_3x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_combo_01/plaster01_3x3_combo_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_wdg_01/plaster01_3x3_wdg_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_01/plaster01_4x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_01/plaster01_4x2_joint_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_02/plaster01_4x2_joint_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_03/plaster01_4x2_joint_03.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_5x2_joint_01/plaster01_5x2_joint_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_5x2_joint_02/plaster01_5x2_joint_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_6x3_01/plaster01_6x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x3_01/plaster02_1x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x3_wdg_01/plaster02_1x3_wdg_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x5_m06tower_01/plaster02_1x5_m06tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x2_01/plaster02_2x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x2_3sided_01/plaster02_2x2_3sided_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_arch_01/plaster02_2x3_arch_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicleft_01/plaster02_2x3_civicleft_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicmid_01/plaster02_2x3_civicmid_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicright_01/plaster02_2x3_civicright_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_3x3_01/plaster02_3x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_4x2_civic/plaster02_4x2_civic.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x2_01/plaster02_5x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x2_m06_01/plaster02_5x2_m06_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x3_manor_01/plaster02_5x3_manor_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x3_manor_02/plaster02_5x3_manor_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_01/plaster02_6x3_civic_01.rgd",
+      "radius": 30,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02_hq.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_7x3_m06_01/plaster02_7x3_m06_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_1x1_shed_01/plaster03_1x1_shed_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_1x3_01/plaster03_1x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_1x3_tower_01/plaster03_1x3_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x1_01/plaster03_2x1_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x1_02/plaster03_2x1_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_01/plaster03_2x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_arch_03/plaster03_2x2_arch_03.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_ruin_01/plaster03_2x2_ruin_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_garage_01/plaster03_3x1_garage_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_hangar_01/plaster03_3x1_hangar_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_rural_01/plaster03_3x1_rural_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_01/plaster03_3x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_02/plaster03_3x2_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_barn_01/plaster03_3x2_barn_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_01/plaster03_3x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_m10church_01/plaster03_3x3_m10church_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_4x2_01/plaster03_4x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_4x3_indu_01/plaster03_4x3_indu_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_1x2_tower_01/plaster04_1x2_tower_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_1x3_01/plaster04_1x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x1_garage_01/plaster04_2x1_garage_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x1_trainshed_01/plaster04_2x1_trainshed_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_01/plaster04_2x2_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_02/plaster04_2x2_02.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_3sided_01/plaster04_2x2_3sided_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x3_arch_01/plaster04_2x3_arch_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x3_fire_01/plaster04_2x3_fire_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x4_arch_01/plaster04_2x4_arch_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x2_tfit_01/plaster04_3x2_tfit_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_01/plaster04_3x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_balcony_01/plaster04_3x3_balcony_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_vari_01/plaster04_3x3_vari_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_4x3_tjoint_01/plaster04_4x3_tjoint_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_6x3_train_01/plaster04_6x3_train_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/windmill_prototype_01/windmill_prototype_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/gameplay/sp_reinforcement_point.rgd",
+      "radius": 90,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/2nd_motorpool_sp_m06.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/barracks.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hq.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hq_2.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hq_3.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hq_4.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hq_5.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hq_6.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hq_7.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hq_8.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hq_sp_m06.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hq_test_for_ronel.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/motorpool.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/quarter_master.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/support_weapons.rgd",
+      "radius": 30,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies_commonwealth/buildings/glider_grounded.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies_commonwealth/buildings/glider_hq.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "radius": 30,
+      "kind": "truck"
+    },
+    {
+      "blueprint": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "radius": 25,
+      "kind": "truck"
+    },
+    {
+      "blueprint": "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd",
+      "radius": 25,
+      "kind": "truck"
+    },
+    {
+      "blueprint": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "radius": 20,
+      "kind": "truck"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/basic_support.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/basic_support_sp_noreqs.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/battalion_support_building.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/battalion_support_building_sp_noreqs.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/company_support_building.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/company_support_building_sp_noreqs.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_2.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_3.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_4.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_5.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_6.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_7.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_8.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_sp_m05.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_sp_m08.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_sp_m10.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/hq_sp_noterritory.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/platoon_support_building.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/platoon_support_building_sp_noreqs.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/quarter_master.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/hq.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/hq_2.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/hq_3.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/hq_4.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/hq_5.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/hq_6.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/hq_7.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/hq_8.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/hq_sp_hells_highway.rgd",
+      "radius": 25,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd",
+      "radius": 20,
+      "kind": "always"
+    }
+  ],
+  "halftracks_left_out": [
+    "ebps/races/allies/vehicles/m3_halftrack.rgd",
+    "ebps/races/allies/vehicles/villers_bocage_m3_halftrack.rgd",
+    "ebps/races/axis/vehicles/sdkfz_251_halftrack.rgd",
+    "ebps/races/axis/vehicles/sdkfz_251_halftrack_rebuilt.rgd",
+    "ebps/races/axis/vehicles/sdkfz_251_halftrack_sp_m02.rgd",
+    "ebps/races/axis/vehicles/sp_m02_halftrack_convoy.rgd",
+    "ebps/races/axis_panzer_elite/vehicles/250_light_halftrack.rgd",
+    "ebps/races/axis_panzer_elite/vehicles/250_light_halftrack_rebuilt.rgd"
+  ],
+  "engineers": [
+    "sbps/races/allies/soldiers/engineer_infantry.rgd",
+    "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
+    "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
+    "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
+    "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
+    "sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd",
+    "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
+    "sbps/races/axis/soldiers/pioneer_squad.rgd",
+    "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
+    "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
+    "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd"
+  ]
+}

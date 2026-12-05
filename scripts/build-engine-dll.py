@@ -1,11 +1,14 @@
 """Hedgefire's engine module: the stock WW2Mod.dll 2.602 whose reinforcement code lets a held squad
 reinforce wherever it could outside, while its hold has room for one soldier more, and seats the
-new soldier inside (docs/base-reinforcement.md; config/engine-patch.json;
-scripts/templates/seat-held-squad.asm).
+new soldier inside (docs/base-reinforcement.md; scripts/templates/seat-held-squad.asm), and whose
+retreating squads take a new retreat order (docs/smart-retreat.md;
+scripts/templates/retreat-command.asm). Sites and templates: config/engine-patch.json.
 
-The template's routines are assembled into a new code section (.hfcave), each at its own offset,
-and each patch site branches to its routine. The module has a dynamic base, so no patched byte
-may carry a relocation and the routines read import slots relative to their own address.
+The templates' routines are assembled into a new code section (.hfcave), each at its own offset;
+each code site branches to its routine, and each pointer site (a vtable slot) points at its
+routine. The module has a dynamic base, so no patched code byte may carry a relocation, a pointer
+site must carry one (the loader rebases the new pointer), and the routines read import slots
+relative to their own address.
 
     tools\\engine-venv\\Scripts\\python scripts\\build-engine-dll.py --write   build, write the module and its report
     tools\\engine-venv\\Scripts\\python scripts\\build-engine-dll.py --check   rebuild and compare with the mod source
@@ -119,7 +122,7 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     virtual_size = int(section['virtual_size'], 16)
     cave_rva = pe.OPTIONAL_HEADER.SizeOfImage
     cave = base + cave_rva
-    template = (KIT / config['template']).read_text(encoding='ascii')
+    template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])
     code, placed = assemble(routines(template), cave, virtual_size, config['imports'])
     addresses = {routine['name']: int(routine['va'], 16) for routine in placed}
     file_align = pe.OPTIONAL_HEADER.FileAlignment
@@ -148,12 +151,24 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
             raise ValueError(f'0x{va:08X}: the branch is longer than the replaced bytes')
         put(va, old, branch + NOP * (len(old) - len(branch)))
 
+    # Each pointer site (a vtable slot) points at its routine. Unlike the code sites it must carry a
+    # relocation, so that the loader rebases the new pointer with the image as it did the stock one.
+    for site in config.get('pointer_sites', []):
+        va, old, target = int(site['va'], 16), int(site['stock'], 16), addresses[site['to']]
+        at = pe.get_offset_from_rva(va - base)
+        if struct.unpack_from('<I', data, at)[0] != old:
+            raise ValueError(f"0x{va:08X}: found {struct.unpack_from('<I', data, at)[0]:#010x}, expected {old:#010x}")
+        if va not in relocated:
+            raise ValueError(f'0x{va:08X}: the pointer carries no relocation')
+        struct.pack_into('<I', data, at, target)
+
     struct.pack_into('<I', data, optional + 64, pefile.PE(data=bytes(data), fast_load=True).generate_checksum())
     output = bytes(data)
     report = {
         'stock_sha256': config['stock']['sha256'], 'output': config['output'], 'output_sha256': sha256(output),
         'output_bytes': len(output), 'section_va': f'0x{cave:08X}', 'routines': placed,
         'sites': [{'va': s['va'], 'branch': s['branch'], 'to': s['to'], 'purpose': s['purpose']} for s in config['sites']],
+        'pointer_sites': [{'va': s['va'], 'to': s['to'], 'purpose': s['purpose']} for s in config.get('pointer_sites', [])],
     }
     return output, report
 

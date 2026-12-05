@@ -90,8 +90,10 @@ SCAR rules are:
    speed +2 and half the received accuracy on each man, no received suppression and no reactions on
    the squad, `Modifier_Create`, as stock `scar/modifiers.scar` applies modifiers) and a move to the
    target (`Cmd_Move`); the build lists these squads from the data (ruling, 2026-12-05).
-3. **Kept on the way.** While he is not retreating (`Squad_GetActiveCommand` is not the retreat
-   state), or for a moving crewman whenever he stands still or has not come closer since the last
+3. **Kept on the way.** While he is not retreating (the stock `Squad_IsRetreating`, which asks
+   `Squad_HasActiveCommand` before `Squad_GetActiveCommand`: the second alone is fatal on a squad
+   without a command, [runtime-testing.md](runtime-testing.md)), or for a moving crewman whenever he
+   stands still or has not come closer since the last
    tick (`Squad_IsMoving`, his distance to the target), the order is given again, so neither his
    owner's AI nor any order stops him; this also covers the Pak 38's crewman, whom the engine leaves
    selectable.

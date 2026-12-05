@@ -16,5 +16,9 @@
     "group_end": "0x104047AC"
   },
   "imports_note": "SimEngine.dll's SquadController::QI (thiscall), GetPropertyBagGroup(const Entity *) (stdcall), EntityGroupTemp::begin and end (thiscall).",
-  "template": "scripts/templates/seat-held-squad.asm"
+  "templates": ["scripts/templates/seat-held-squad.asm", "scripts/templates/retreat-command.asm"],
+  "templates_note": "The routines of every template, in this order, at increasing offsets of the section.",
+  "pointer_sites": [
+    {"va": "0x104ADD84", "stock": "0x102B19D0", "to": "retreat_command", "purpose": "SquadStateRetreat's command filter, vtable 0x104ADD74 slot +0x10: the stock one (mov al, 1; ret 8) swallows every command while a squad retreats; retreat_command lets a new retreat order through (docs/smart-retreat.md). The slot carries a relocation, so the new pointer is rebased with the image"}
+  ]
 }

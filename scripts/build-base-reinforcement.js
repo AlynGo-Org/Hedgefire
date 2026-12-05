@@ -1,7 +1,8 @@
 'use strict';
 // Base reinforcement: the Replacement Depot (docs/base-reinforcement.md). A player upgrade at each
 // army's HQ (150 manpower, 25 fuel, 45 s); while a player owns it, a SCAR rule gives each of their
-// squads that is short of soldiers within an HQ's reinforce radius the game's own reinforcement
+// squads that is short of soldiers within the reinforce radius of one of their active reinforcement
+// points (the smart retreat's list, scripts/build-smart-retreat.js) the game's own reinforcement
 // order, one soldier at a time. Reinforcement from inside a hold is the engine module's part
 // (scripts/build-engine-dll.py). Settings: config/base-reinforcement.json. In-game test:
 // tests/runtime/cases/base_reinforcement_hq.scar.
@@ -121,10 +122,6 @@ const scarData = [
   '\tupgrades = {',
   ...Object.entries(config.armies).map(([army, spec]) => `\t\t${army} = BP_GetUpgradeBlueprint("${luaPath(spec.upgrade)}"),`),
   '\t},',
-  `\t-- Every HQ blueprint with its reinforce radius (${hqChecks.length}).`,
-  '\thqs = {',
-  ...hqChecks.map(hq => `\t\t{blueprint = BP_GetEntityBlueprint("${luaPath(hq.relative)}"), radius = ${luaNumber(hq.radius)}},`),
-  '\t},',
 ].join('\n') + '\n';
 const DATA_MARK = '--@DATA@--\n';
 const scarTemplate = fs.readFileSync(path.join(lib.kit, config.scar.template), 'latin1');
@@ -181,11 +178,17 @@ for (const {relative, text} of dataFiles) {
 }
 if (fs.existsSync(dataPath(config.scar.module))) {
   const module = fs.readFileSync(dataPath(config.scar.module), 'latin1');
-  const listed = [...module.matchAll(/BP_GetEntityBlueprint\("([^"]+)"\)/g)].map(m => m[1].replace(/\.lua$/, '.rgd'));
-  verify(JSON.stringify(listed.sort()) === JSON.stringify(hqs), `${config.scar.module}: lists other HQs than the ${hqs.length} blueprints`);
-  for (const needed of ['Scar_AddInit(Hedgefire_BaseReinforcement_Init)', 'pcall(Hedgefire_BaseReinforcement_Step)', 'Squad_CanInstantReinforceNow(squad)', 'Cmd_ReinforceUnit(order, 1)']) {
+  for (const needed of ['Scar_AddInit(Hedgefire_BaseReinforcement_Init)', 'pcall(Hedgefire_BaseReinforcement_Step)', 'Squad_CanInstantReinforceNow(squad)',
+    'Cmd_ReinforceUnit(order, 1)', 'Hedgefire_SmartRetreat_Points({player})', 'not Hedgefire_BaseReinforcement_LeftAlone(squad)']) {
     verify(module.includes(needed), `${config.scar.module}: missing ${needed}`);
   }
+}
+// The rule refills at the smart retreat's points, every HQ among them.
+const smartRetreat = path.join(lib.kit, 'config/smart-retreat.json');
+if (!fs.existsSync(smartRetreat)) failures.push('config/smart-retreat.json is missing: run scripts/build-smart-retreat.js --write');
+else {
+  const listed = new Set(JSON.parse(fs.readFileSync(smartRetreat, 'utf8')).points.map(point => point.blueprint));
+  for (const relative of hqs) verify(listed.has(relative), `${relative}: not a reinforcement point of config/smart-retreat.json`);
 }
 if (fs.existsSync(dataPath(scarutil.path))) {
   const lines = fs.readFileSync(dataPath(scarutil.path), 'latin1').split(/\r?\n/);

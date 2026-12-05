@@ -8,6 +8,10 @@
 --   with no manpower nothing is queued, and the squad is refilled once there is manpower;
 --   a squad aboard a transport in the radius is refilled aboard;
 --   British only: the HQ truck packed up refills nothing;
+--   at the army's forward reinforcement point 60 m from the HQ (US Barracks, Wehrmacht Quarters,
+--   Panzer Elite Kampfgruppe Kompanie, British Field Support truck set up), a short squad is refilled
+--   one soldier per order, each order charged (the Depot refills at every reinforcement point,
+--   docs/smart-retreat.md);
 --   the rule is still running.
 -- Run: python scripts/run-runtime-test.py base_reinforcement_hq --race <race> --timeout 500
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
@@ -18,17 +22,22 @@ local race = Player_GetRaceName(me)
 local ARMIES = {
 	allies = {infantry = "sbps/races/allies/soldiers/rifleman_squad.lua",
 		transport = "sbps/races/allies/vehicles/m3_halftrack_squad.lua",
-		upgrade = "upgrade/allies/hedgefire_replacement_depot.lua"},
+		upgrade = "upgrade/allies/hedgefire_replacement_depot.lua",
+		point = {building = "ebps/races/allies/buildings/barracks.lua", radius = 20}},
 	axis = {infantry = "sbps/races/axis/soldiers/grenadier_squad.lua",
 		transport = "sbps/races/axis/vehicles/halftrack_squad.lua",
-		upgrade = "upgrade/axis/hedgefire_replacement_depot.lua"},
+		upgrade = "upgrade/axis/hedgefire_replacement_depot.lua",
+		point = {building = "ebps/races/axis/buildings/basic_support.lua", radius = 20}},
 	axis_panzer_elite = {infantry = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
 		transport = "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.lua",
-		upgrade = "upgrade/axis_pe/hedgefire_replacement_depot.lua"},
+		upgrade = "upgrade/axis_pe/hedgefire_replacement_depot.lua",
+		point = {building = "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.lua", radius = 20}},
 	allies_commonwealth = {infantry = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua",
 		transport = "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad.lua",
 		upgrade = "upgrade/allies_cw/hedgefire_replacement_depot.lua",
-		mobile = "upgrade/allies_cw/commonwealth_building_enable_mobile.lua"},
+		mobile = "upgrade/allies_cw/commonwealth_building_enable_mobile.lua",
+		spawning = "upgrade/allies_cw/commonwealth_building_enable_spawning.lua",
+		point = {truck = "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.lua", radius = 20}},
 }
 local army = ARMIES[race]
 local upgrade = nil
@@ -83,16 +92,20 @@ local steps = {
 	end},
 	{name = "army known", poll = function() return army ~= nil end, timeout = 1, required = true},
 	{name = "the Replacement Depot rule is loaded", poll = function()
-		return Hedgefire_BaseReinforcement ~= nil and Hedgefire_BaseReinforcement_Hqs ~= nil
+		return Hedgefire_BaseReinforcement ~= nil and Hedgefire_BaseReinforcement_Points ~= nil
 	end, timeout = 2, required = true},
 	{name = "the upgrade exists", poll = function()
 		local ok, found = pcall(BP_GetUpgradeBlueprint, army.upgrade)
 		if ok and found ~= nil then upgrade = found end
 		return upgrade ~= nil
 	end, timeout = 1, required = true},
+	-- At the start the player's only reinforcement point is the HQ; the nearest to the start is taken.
 	{name = "the HQ is found", poll = function()
-		local hqs = Hedgefire_BaseReinforcement_Hqs(me)
-		if table.getn(hqs) > 0 then hq = hqs[1] end
+		local points, start, best = Hedgefire_BaseReinforcement_Points(me), TZ_NearStart(0, 0), nil
+		for i = 1, table.getn(points) do
+			local d = World_DistancePointToPoint(points[i].position, start)
+			if best == nil or d < best then hq, best = points[i], d end
+		end
 		return hq ~= nil
 	end, timeout = 5, required = true},
 	{name = "squad A by the HQ", run = function()
@@ -193,6 +206,67 @@ if army ~= nil and army.mobile ~= nil then
 		end},
 	})
 end
+-- The army's forward point, and a short squad beside it.
+local point = nil
+local f = newGroup("f")
+local wf = watcher(f)
+local function fromPoint(sg) return World_DistancePointToPoint(Squad_GetPosition(squadOf(sg)), point.position) end
+TZ_Append(steps, {
+	-- The squads of the earlier stages go first, so that the population leaves room for F's soldiers
+	-- (with them alive, one soldier came and the next was not ordered, run 20261205T221401Z).
+	{name = "a forward point", run = function()
+		for _, group in ipairs({a, c, d, e, transport}) do
+			if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+		end
+		Player_SetResource(me, RT_Manpower, 3000)
+		local at = TZ_NearStart(60, -40)
+		if army.point.building ~= nil then
+			local eg = EGroup_Create("tz_brhq_point")
+			Util_CreateEntities(me, eg, BP_GetEntityBlueprint(army.point.building), at, 1)
+			point = {entity = EGroup_GetSpawnedEntityAt(eg, 1)}
+		else
+			local sg = newGroup("truck")
+			Util_CreateSquads(me, sg, BP_GetSquadBlueprint(army.point.truck), at)
+			point = {entity = Squad_EntityAt(squadOf(sg), 0), truck = sg}
+		end
+		point.position = Entity_GetPosition(point.entity)
+	end},
+	-- The Field Support truck arrives packed: the engine applies its enable_mobile on a later tick
+	-- (upgrade_apply_ext), which would undo a setup given at once (smart_retreat, run
+	-- 20261205T220955Z). It is set up here as its setup ability does: enable_spawning added,
+	-- enable_mobile removed.
+	{name = "the truck set up", wait = 2, run = function()
+		if point.truck == nil then return end
+		Cmd_InstantUpgrade(point.truck, BP_GetUpgradeBlueprint(army.spawning))
+		Squad_RemoveUpgrade(squadOf(point.truck), BP_GetUpgradeBlueprint(army.mobile))
+		Entity_RemoveUpgrade(point.entity, BP_GetUpgradeBlueprint(army.mobile))
+	end},
+	{name = "F by the forward point", wait = 2, run = function()
+		TZ_Log("info", "the forward point " .. string.format("%.1f", World_DistancePointToPoint(point.position, hq.position)) .. " m from the HQ")
+		Util_CreateSquads(me, f, BP_GetSquadBlueprint(army.infantry), World_Pos(point.position.x + 8, point.position.y, point.position.z))
+		for i = 1, 2 do Entity_Kill(Squad_EntityAt(squadOf(f), 0)) end
+		-- The watcher's first sample in the same tick: the rule cannot order before the baseline.
+		wf.sample()
+		local okNow, now = pcall(Player_GetCurrentPopulation, me, CT_Personnel)
+		local okMax, most = pcall(Player_GetMaxPopulation, me, CT_Personnel)
+		TZ_Log("info", "population " .. tostring(okNow and now) .. " of " .. tostring(okMax and most))
+		if point.truck ~= nil then
+			TZ_Log("info", "the truck: enable_spawning " .. tostring(Entity_HasUpgrade(point.entity, BP_GetUpgradeBlueprint(army.spawning))) ..
+				", enable_mobile " .. tostring(Entity_HasUpgrade(point.entity, BP_GetUpgradeBlueprint(army.mobile))))
+		end
+	end},
+	{name = "F placed", wait = 1, run = function()
+		TZ_Check("F is inside the forward point's radius and outside the HQ's", fromPoint(f) < army.point.radius - 3 and fromHq(f) > hq.radius + 5,
+			string.format("%.1f m from the point, ", fromPoint(f)) .. describe(f))
+		wf.sample()
+	end},
+	{name = "F refills", poll = wf.sample, timeout = 30},
+	{name = "F refilled", run = function()
+		TZ_Check("refilled at the forward point", short(f) == 0, describe(f))
+		TZ_Check("one soldier at a time at the forward point", wf.jumps == 0, wf.jumps .. " jumps")
+		TZ_Check("each soldier charged at the forward point", wf.charges == 2, wf.charges .. " charges")
+	end},
+})
 TZ_Append(steps, {
 	{name = "the rule is still running", run = function()
 		TZ_Check("the rule is still running", Rule_Exists(Hedgefire_BaseReinforcement_Tick), "")

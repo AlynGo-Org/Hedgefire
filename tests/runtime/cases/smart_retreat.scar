@@ -1,0 +1,572 @@
+-- Case: smart retreat (docs/smart-retreat.md), for the tester's army, with an AI teammate of the same
+-- army and two AI opponents, every AI off, on 4p_bedum with fixed starts and the stock annihilation
+-- win condition (the rule runs where a win condition is loaded, as in every lobby's game). Each
+-- retreating squad is the army's line infantry with two men killed, placed 35 m beyond the point it
+-- should choose; before each retreat the case checks that this point is the nearest of the team's.
+-- 1. The tester's forward point 70 m from the start (US Barracks, Wehrmacht Quarters, Panzer Elite
+--    Kampfgruppe Kompanie, British Field Support truck set up), the squad 55 m beyond it: it retreats
+--    to the point, in the retreat state and at least 1.4 times its walking speed on the way, stops
+--    inside its reinforce radius, and the Reinforce button's order is charged and adds a man there.
+--    The stock retreat runs to the HQ.
+-- 1b. The same with retreat pressed twice, 1.5 s apart (players press it again): it still stops there.
+-- 2. The teammate's forward point, nearer than every point of the tester's: the tester's squad
+--    retreats to it, and the Reinforce button's order is charged and adds a man there.
+-- 2b. A squad of the teammate (an AI player) retreats to that point too.
+-- 3. A half-track of the tester's (US M3, Wehrmacht 251, Panzer Elite 250) 10 m from the squad and
+--    the forward point 35 m: the half-track is passed over (the British have none).
+-- 4. The army's engineers (US Engineers, Pioneers, Royal Engineers; the Panzer Elite have none) 35 m
+--    beyond the forward point retreat to their HQ, as in the stock game.
+-- 5. British only: a Field Support truck as it arrives (packed) 70 m from the start is passed over;
+--    the squad retreats to the HQ truck.
+-- 6. A house 25 m from the squad, no forward point: not converted, it is passed over (the squad
+--    retreats to the HQ); converted with the army's stock conversion, the squad retreats to it.
+-- 7. With the Replacement Depot bought and the forward point back, the army's mortar team 12 m from
+--    it, inside its radius, cut to one man: crew flight takes him; the smart retreat rule gives him no
+--    target, the Depot does not refill him, and he goes on out of the radius (or is gone).
+-- 8. The same with the army's anti-tank gun (his squad cannot retreat; crew flight walks him); then a
+--    short squad standing at the forward point is refilled by the Depot.
+-- Run: python scripts/run-runtime-test.py smart_retreat --race allies --enemy-race axis --ally-race allies --game-option SLOC=1 --win-condition zannihilate --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local ally = nil
+local RETREAT_STATE = 11
+-- The forward point's distance from the start, and a retreating squad's from the point: BEYOND, or
+-- FAR for the speed check, measured 2 to 4 s after the order, well before the squad arrives (a turned
+-- retreat regroups in its first second, probe_retreat_states run 20261205T220012Z).
+local AHEAD, BEYOND, FAR = 70, 35, 55
+local HQ_REACH = 30
+local SPAWNING = "upgrade/allies_cw/commonwealth_building_enable_spawning.lua"
+local MOBILE = "upgrade/allies_cw/commonwealth_building_enable_mobile.lua"
+local HOUSE = "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua"
+local HOUSE_RADIUS = 25
+
+-- The HQ blueprints hq, hq_2 to hq_8 of a building folder.
+local function hqs(folder)
+	local list = {}
+	for i = 1, 8 do
+		local name = "hq"
+		if i > 1 then name = "hq_" .. i end
+		table.insert(list, folder .. name .. ".lua")
+	end
+	return list
+end
+local ARMY = {
+	allies = {rifle = "sbps/races/allies/soldiers/rifleman_squad.lua",
+		engineers = "sbps/races/allies/soldiers/engineer_infantry.lua",
+		halftrack = "sbps/races/allies/vehicles/m3_halftrack_squad.lua",
+		point = {building = "ebps/races/allies/buildings/barracks.lua", radius = 20},
+		hqs = hqs("ebps/races/allies/buildings/"),
+		conversion = "upgrade/convert_ambient_building.lua",
+		depot = "upgrade/allies/hedgefire_replacement_depot.lua",
+		mortar = "sbps/races/allies/soldiers/mortar_section.lua", mortar_gun = "ebps/props/m2_60mm_mortar.lua",
+		at = "sbps/races/allies/vehicles/m1_57mm_at_squad.lua", at_gun = "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.lua"},
+	axis = {rifle = "sbps/races/axis/soldiers/grenadier_squad.lua",
+		engineers = "sbps/races/axis/soldiers/pioneer_squad.lua",
+		halftrack = "sbps/races/axis/vehicles/halftrack_squad.lua",
+		point = {building = "ebps/races/axis/buildings/basic_support.lua", radius = 20},
+		hqs = hqs("ebps/races/axis/buildings/"),
+		conversion = "upgrade/convert_ambient_building.lua",
+		depot = "upgrade/axis/hedgefire_replacement_depot.lua",
+		mortar = "sbps/races/axis/soldiers/mortar_section.lua", mortar_gun = "ebps/props/granatewerfer_34_81mm_mortar.lua",
+		at = "sbps/races/axis/vehicles/50mm_pak38.lua", at_gun = "ebps/races/axis/vehicles/50mm_pak38.lua"},
+	axis_panzer_elite = {rifle = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
+		halftrack = "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.lua",
+		point = {building = "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.lua", radius = 20},
+		hqs = hqs("ebps/races/axis_panzer_elite/buildings/"),
+		conversion = "upgrade/convert_ambient_building_panzer_elite.lua",
+		depot = "upgrade/axis_pe/hedgefire_replacement_depot.lua",
+		mortar = "sbps/races/axis_panzer_elite/soldiers/mortar_section.lua", mortar_gun = "ebps/gameplay/props/granatewerfer_34_81mm_pe_mortar.lua",
+		at = "sbps/races/axis_panzer_elite/vehicles/50mm_pak38.lua", at_gun = "ebps/races/axis/vehicles/50mm_pak38.lua"},
+	allies_commonwealth = {rifle = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua",
+		engineers = "sbps/races/allies_commonwealth/soldiers/sapper_squad.lua",
+		point = {truck = "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.lua", radius = 20},
+		hqs = {"ebps/races/allies_commonwealth/vehicles/hq.lua", "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.lua"},
+		conversion = "upgrade/convert_ambient_building.lua",
+		depot = "upgrade/allies_cw/hedgefire_replacement_depot.lua",
+		mortar = "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.lua", mortar_gun = "ebps/gameplay/props/cw_3inch_mortar.lua",
+		at = "sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.lua", at_gun = "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun.lua"},
+}
+local army = ARMY[race]
+
+local groups, places, run = {}, {}, {}
+local walk = nil
+local start = nil
+
+local function f(value) return string.format("%.1f", value) end
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function alive(group) return group ~= nil and SGroup_CountSpawned(group) > 0 end
+local function distance(a, b) return World_DistancePointToPoint(a, b) end
+-- A point d metres from `from` toward the map's centre (the origin).
+local function toward(from, d)
+	local length = math.sqrt(from.x * from.x + from.z * from.z)
+	return World_Pos(from.x - from.x / length * d, from.y, from.z - from.z / length * d)
+end
+local function spawn(name, owner, blueprint, position)
+	local group = SGroup_CreateIfNotFound("tz_sr_" .. name)
+	if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+	SGroup_Clear(group)
+	Util_CreateSquads(owner, group, BP_GetSquadBlueprint(blueprint), position)
+	groups[name] = group
+	return group
+end
+local function clear(name)
+	if alive(groups[name]) then SGroup_DestroyAllSquads(groups[name]) end
+	groups[name] = nil
+end
+-- The army's line infantry at `position` with two men killed.
+local function short(name, position)
+	local group = spawn(name, me, army.rifle, position)
+	Entity_Kill(Squad_EntityAt(first(group), 0))
+	Entity_Kill(Squad_EntityAt(first(group), 0))
+	return group
+end
+-- A team weapon squad's entities split into its weapon (blueprint `gun`) and its men.
+local function parts(squad, gun)
+	local weapon, men = nil, {}
+	local blueprint = BP_GetEntityBlueprint(gun)
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		if Entity_GetBlueprint(entity) == blueprint then weapon = entity else table.insert(men, entity) end
+	end
+	return weapon, men
+end
+
+-- The HQ of `player`: the entity of one of the army's HQ blueprints nearest its start (a building, or
+-- the British HQ truck, a vehicle squad's entity).
+local function findHq(player)
+	local from = Player_GetStartingPosition(player)
+	local list = {}
+	for i = 1, table.getn(army.hqs) do table.insert(list, BP_GetEntityBlueprint(army.hqs[i])) end
+	local found, best = nil, nil
+	local function consider(entity)
+		for i = 1, table.getn(list) do
+			if Entity_GetBlueprint(entity) == list[i] then
+				local d = distance(Entity_GetPosition(entity), from)
+				if best == nil or d < best then found, best = entity, d end
+			end
+		end
+	end
+	EGroup_ForEach(Player_GetEntities(player), function(gid, idx, entity) consider(entity) end)
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+		if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0)) end
+	end)
+	return found
+end
+
+-- The army's forward point of `owner` at `position`, registered in `places` under `name`: a
+-- building, or for the British a Field Support truck, which arrives packed; unless `packed`, the next
+-- `setUpSteps` step sets it up.
+local pendingSetUp = {}
+local function placePoint(name, owner, position, packed)
+	local spec = army.point
+	local place = {radius = spec.radius}
+	if spec.building ~= nil then
+		local group = EGroup_CreateIfNotFound("tz_sr_point_" .. name)
+		EGroup_Clear(group)
+		Util_CreateEntities(owner, group, BP_GetEntityBlueprint(spec.building), position, 1)
+		place.egroup = group
+		place.entity = EGroup_GetSpawnedEntityAt(group, 1)
+	else
+		local group = SGroup_CreateIfNotFound("tz_sr_point_" .. name)
+		if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+		SGroup_Clear(group)
+		Util_CreateSquads(owner, group, BP_GetSquadBlueprint(spec.truck), position)
+		if not packed then table.insert(pendingSetUp, group) end
+		place.sgroup = group
+		place.entity = Squad_EntityAt(first(group), 0)
+	end
+	place.position = Entity_GetPosition(place.entity)
+	places[name] = place
+	return place
+end
+-- Steps: set up the trucks just placed, as their setup ability does (enable_spawning added,
+-- enable_mobile removed). The engine applies a new truck's enable_mobile on a later tick
+-- (upgrade_apply_ext), which undid a setup given at once (run 20261205T220955Z).
+local function setUpSteps(stage)
+	return {
+		{name = stage .. ": trucks set up", wait = 2, run = function()
+			for i = 1, table.getn(pendingSetUp) do
+				Cmd_InstantUpgrade(pendingSetUp[i], BP_GetUpgradeBlueprint(SPAWNING))
+				Squad_RemoveUpgrade(first(pendingSetUp[i]), BP_GetUpgradeBlueprint(MOBILE))
+				Entity_RemoveUpgrade(Squad_EntityAt(first(pendingSetUp[i]), 0), BP_GetUpgradeBlueprint(MOBILE))
+			end
+			pendingSetUp = {}
+		end},
+	}
+end
+local function removePoint(name)
+	local place = places[name]
+	if place == nil then return end
+	if place.egroup ~= nil and EGroup_CountSpawned(place.egroup) > 0 then EGroup_DestroyAllEntities(place.egroup) end
+	if place.sgroup ~= nil and SGroup_CountSpawned(place.sgroup) > 0 then SGroup_DestroyAllSquads(place.sgroup) end
+	places[name] = nil
+end
+local function truckState(name)
+	local entity = places[name].entity
+	return "enable_spawning " .. tostring(Entity_HasUpgrade(entity, BP_GetUpgradeBlueprint(SPAWNING))) ..
+		", enable_mobile " .. tostring(Entity_HasUpgrade(entity, BP_GetUpgradeBlueprint(MOBILE)))
+end
+
+-- Check that `expected` is the nearest of the named team points to the squad in groups[name].
+local function nearest(stage, name, expected, candidates)
+	local from = Squad_GetPosition(first(groups[name]))
+	local text, best, bestName = "", nil, nil
+	for i = 1, table.getn(candidates) do
+		local d = distance(from, places[candidates[i]].position)
+		text = text .. candidates[i] .. " " .. f(d) .. " m; "
+		if best == nil or d < best then best, bestName = d, candidates[i] end
+	end
+	TZ_Check(stage .. ": " .. expected .. " is the team's nearest point", bestName == expected, text)
+end
+
+-- Steps: retreat the squad in groups[name] (pressed twice, 1.5 s apart, with `twice`); with `speed`,
+-- check the retreat state and speed on the way; then check that it stops within `reach` of the place
+-- `target`.
+local function retreatSteps(stage, name, target, reach, options)
+	options = options or {}
+	local data = {}
+	local steps = {
+		{name = stage .. ": retreat", run = function()
+			Cmd_Retreat(groups[name])
+		end},
+	}
+	if options.twice then
+		table.insert(steps, {name = stage .. ": retreat pressed again", wait = 1.5, run = function()
+			Cmd_Retreat(groups[name])
+		end})
+	end
+	if options.speed then
+		-- Every 0.25 s for 5 s: the squad's place and state. The speed is the best 2 s from 1 s on (the
+		-- turn comes at the rule's first tick, and a turned retreat regroups before it runs).
+		TZ_Append(steps, {
+			{name = stage .. ": on the way", poll = function()
+				local squad = first(groups[name])
+				data.since = data.since or World_GetGameTime()
+				data.samples = data.samples or {}
+				local t = World_GetGameTime() - data.since
+				table.insert(data.samples, {t = t, at = Squad_GetPosition(squad), state = Squad_GetActiveCommand(squad)})
+				return t >= 5
+			end, timeout = 8},
+			{name = stage .. ": speed", run = function()
+				local samples, best, retreating, profile = data.samples, 0, true, ""
+				for i = 1, table.getn(samples) do
+					local a = samples[i]
+					if a.t >= 0.5 and a.state ~= RETREAT_STATE then retreating = false end
+					if math.mod(i - 1, 2) == 0 then profile = profile .. f(distance(a.at, places[target].position)) .. " " end
+					for j = i + 1, table.getn(samples) do
+						local b = samples[j]
+						if a.t >= 1 and b.t - a.t >= 2 and b.t - a.t < 2.2 then
+							local speed = distance(a.at, b.at) / (b.t - a.t)
+							if speed > best then best = speed end
+						end
+					end
+				end
+				TZ_Log("info", stage .. ": metres to " .. target .. " every 0.5 s: " .. profile)
+				TZ_Check(stage .. ": retreating on the way", retreating, "")
+				TZ_Check(stage .. ": at retreat speed", walk ~= nil and best >= 1.4 * walk,
+					f(best) .. " m/s at best over 2 s; the squad walks " .. f(walk or 0) .. " m/s")
+			end},
+		})
+	else
+		TZ_Append(steps, {
+			{name = stage .. ": on the way", wait = options.twice and 0.5 or 1, run = function()
+				local squad = first(groups[name])
+				data.state = Squad_GetActiveCommand(squad)
+				data.at = Squad_GetPosition(squad)
+			end},
+			{name = stage .. ": still on the way", wait = 2, run = function()
+				local squad = first(groups[name])
+				local speed = distance(data.at, Squad_GetPosition(squad)) / 2
+				TZ_Log("info", stage .. ": states " .. tostring(data.state) .. ", " .. tostring(Squad_GetActiveCommand(squad)) .. ", " .. f(speed) .. " m/s")
+			end},
+		})
+	end
+	TZ_Append(steps, {
+		{name = stage .. ": the retreat ends", poll = function()
+			return Squad_GetActiveCommand(first(groups[name])) ~= RETREAT_STATE
+		end, timeout = 60},
+		{name = stage .. ": where it stopped", wait = 1, run = function()
+			local d = distance(Squad_GetPosition(first(groups[name])), places[target].position)
+			TZ_Check(stage .. ": stopped at " .. target, d <= reach, f(d) .. " m from it (" .. reach .. " m allowed)")
+		end},
+	})
+	return steps
+end
+
+-- Steps: the Reinforce button's order for the squad in groups[name]: charged, and a man added.
+local function reinforceSteps(stage, name)
+	local data = {}
+	return {
+		{name = stage .. ": reinforce", run = function()
+			Player_SetResource(me, RT_Manpower, 1000)
+			data.men = Squad_Count(first(groups[name]))
+			data.ok = pcall(Cmd_ReinforceUnit, groups[name], 1)
+			data.charged = 1000 - Player_GetResource(me, RT_Manpower)
+		end},
+		{name = stage .. ": reinforced", wait = 12, run = function()
+			local now = Squad_Count(first(groups[name]))
+			TZ_Check(stage .. ": the Reinforce button's order is charged and adds a man there",
+				data.ok and data.charged > 0 and now > data.men, "charged " .. f(data.charged) .. ", men " .. data.men .. " -> " .. now)
+		end},
+	}
+end
+
+-- Steps: follow the lone crewman in groups[name], who stood inside the forward point's radius when
+-- his crew fell, for `seconds` while crew flight takes him away: the smart retreat rule never gives
+-- him a target (its run for him has none), he is never more than one man (the Depot does not refill
+-- him), and by the end he is gone or out of the point's radius.
+local function passSteps(stage, name, seconds)
+	local data = {}
+	return {
+		{name = stage .. ": taken by crew flight", poll = function()
+			return alive(groups[name]) and Hedgefire_CrewFlight_IsFleeing ~= nil and Hedgefire_CrewFlight_IsFleeing(first(groups[name]))
+		end, timeout = 6, required = true},
+		{name = stage .. ": he leaves", poll = function()
+			if data.since == nil then
+				data.since = World_GetGameTime()
+				data.from = distance(Squad_GetPosition(first(groups[name])), places.P.position)
+				data.most, data.turned = 1, false
+			end
+			if alive(groups[name]) then
+				local squad = first(groups[name])
+				if Squad_Count(squad) > data.most then data.most = Squad_Count(squad) end
+				local run = Hedgefire_SmartRetreat.handled[Squad_GetGameID(squad)]
+				if run ~= nil and run.target ~= nil then data.turned = true end
+			end
+			return World_GetGameTime() - data.since >= seconds
+		end, timeout = seconds + 5},
+		{name = stage .. ": left alone", run = function()
+			TZ_Check(stage .. ": the smart retreat rule gives him no target", not data.turned, "")
+			TZ_Check(stage .. ": not refilled at the point", data.most == 1, "at most " .. data.most .. " men")
+			if not alive(groups[name]) then
+				TZ_Check(stage .. ": he went on", true, "gone")
+				return
+			end
+			local d = distance(Squad_GetPosition(first(groups[name])), places.P.position)
+			TZ_Check(stage .. ": he went on", d > places.P.radius, f(data.from) .. " m from the point when taken, " .. f(d) .. " m now")
+		end},
+	}
+end
+
+local steps = {
+	{name = "setup", wait = 2, run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then
+				AI_Enable(player, false)
+				if ally == nil and Player_GetTeam(player) == Player_GetTeam(me) then ally = player end
+			end
+		end
+		FOW_RevealAll()
+		start = Player_GetStartingPosition(me)
+		TZ_Log("info", "army " .. tostring(race) .. ", win condition loaded: " .. tostring(g_CheckAnnihilate))
+	end},
+	{name = "army and teammate known", poll = function() return army ~= nil and ally ~= nil end, timeout = 1, required = true},
+	{name = "the HQs", run = function()
+		local own, theirs = findHq(me), findHq(ally)
+		TZ_Check("both HQs found", own ~= nil and theirs ~= nil, "")
+		places.hq = {position = Entity_GetPosition(own), radius = 25}
+		places.ally_hq = {position = Entity_GetPosition(theirs), radius = 25}
+		TZ_Log("info", "start " .. f(start.x) .. ", " .. f(start.z) .. "; the HQs " .. f(distance(places.hq.position, places.ally_hq.position)) .. " m apart")
+	end},
+	-- W. The line infantry's walking speed, for the speed checks.
+	{name = "W: walk", run = function()
+		local group = spawn("walker", me, army.rifle, toward(start, 120))
+		Cmd_Move(group, toward(start, 160))
+	end},
+	{name = "W: walking", wait = 2, run = function() run.walk = Squad_GetPosition(first(groups.walker)) end},
+	{name = "W: walked", wait = 2, run = function()
+		walk = distance(run.walk, Squad_GetPosition(first(groups.walker))) / 2
+		TZ_Log("info", "the line infantry walks " .. f(walk) .. " m/s")
+		clear("walker")
+	end},
+	-- 1. The tester's forward point.
+	{name = "1: forward point and squad", run = function()
+		placePoint("P", me, toward(start, AHEAD))
+		short("s1", toward(start, AHEAD + FAR))
+	end},
+}
+TZ_Append(steps, setUpSteps("1"))
+TZ_Append(steps, {
+	{name = "1: placed", wait = 2, run = function()
+		if army.point.truck ~= nil then TZ_Log("info", "1: the Field Support truck: " .. truckState("P")) end
+		nearest("1", "s1", "P", {"hq", "ally_hq", "P"})
+	end},
+})
+TZ_Append(steps, retreatSteps("1", "s1", "P", army.point.radius, {speed = true}))
+TZ_Append(steps, reinforceSteps("1", "s1"))
+TZ_Append(steps, {
+	{name = "1b: squad", run = function()
+		clear("s1")
+		short("s1b", toward(start, AHEAD + BEYOND))
+	end},
+})
+TZ_Append(steps, retreatSteps("1b", "s1b", "P", army.point.radius, {twice = true}))
+-- 2. The teammate's forward point.
+TZ_Append(steps, {
+	{name = "2: the teammate's point and the squad", run = function()
+		clear("s1b")
+		removePoint("P")
+		local from = Player_GetStartingPosition(ally)
+		placePoint("A", ally, toward(from, AHEAD))
+		short("s2", toward(from, AHEAD + BEYOND))
+	end},
+})
+TZ_Append(steps, setUpSteps("2"))
+TZ_Append(steps, {
+	{name = "2: placed", wait = 2, run = function() nearest("2", "s2", "A", {"hq", "ally_hq", "A"}) end},
+})
+TZ_Append(steps, retreatSteps("2", "s2", "A", army.point.radius))
+TZ_Append(steps, reinforceSteps("2", "s2"))
+-- 2b. A squad of the teammate, an AI player, retreats to the same point (the rule walks every
+--     player's squads).
+TZ_Append(steps, {
+	{name = "2b: the teammate's squad", run = function()
+		clear("s2")
+		local group = spawn("s2b", ally, army.rifle, toward(Player_GetStartingPosition(ally), AHEAD + BEYOND))
+		Entity_Kill(Squad_EntityAt(first(group), 0))
+		Entity_Kill(Squad_EntityAt(first(group), 0))
+	end},
+	{name = "2b: placed", wait = 2, run = function() nearest("2b", "s2b", "A", {"hq", "ally_hq", "A"}) end},
+})
+TZ_Append(steps, retreatSteps("2b", "s2b", "A", army.point.radius))
+TZ_Append(steps, {
+	{name = "2: done", run = function()
+		clear("s2b")
+		removePoint("A")
+	end},
+})
+-- 3. A half-track nearer than the forward point.
+if army.halftrack ~= nil then
+	TZ_Append(steps, {
+		{name = "3: half-track, forward point and squad", run = function()
+			placePoint("P", me, toward(start, AHEAD))
+			spawn("halftrack", me, army.halftrack, toward(start, AHEAD + BEYOND - 10))
+			short("s3", toward(start, AHEAD + BEYOND))
+		end},
+	})
+	TZ_Append(steps, setUpSteps("3"))
+	TZ_Append(steps, {
+		{name = "3: placed", wait = 2, run = function()
+			local d = distance(Squad_GetPosition(first(groups.halftrack)), Squad_GetPosition(first(groups.s3)))
+			TZ_Log("info", "3: the half-track " .. f(d) .. " m from the squad")
+			nearest("3", "s3", "P", {"hq", "ally_hq", "P"})
+		end},
+	})
+	TZ_Append(steps, retreatSteps("3", "s3", "P", army.point.radius))
+	TZ_Append(steps, {{name = "3: done", run = function() clear("s3"); clear("halftrack"); removePoint("P") end}})
+end
+-- 4. Engineers go to their HQ.
+if army.engineers ~= nil then
+	TZ_Append(steps, {
+		{name = "4: forward point and engineers", run = function()
+			placePoint("P", me, toward(start, AHEAD))
+			spawn("s4", me, army.engineers, toward(start, AHEAD + BEYOND))
+		end},
+	})
+	TZ_Append(steps, setUpSteps("4"))
+	TZ_Append(steps, {
+		{name = "4: placed", wait = 2, run = function() nearest("4", "s4", "P", {"hq", "ally_hq", "P"}) end},
+	})
+	TZ_Append(steps, retreatSteps("4", "s4", "hq", HQ_REACH))
+	TZ_Append(steps, {{name = "4: done", run = function() clear("s4"); removePoint("P") end}})
+end
+-- 5. British: a packed Field Support truck is passed over.
+if army.point.truck ~= nil then
+	TZ_Append(steps, {
+		{name = "5: packed truck and squad", run = function()
+			placePoint("T", me, toward(start, AHEAD), true)
+			short("s5", toward(start, AHEAD + BEYOND))
+		end},
+		{name = "5: placed", wait = 2, run = function()
+			TZ_Log("info", "5: the Field Support truck as it arrives: " .. truckState("T"))
+			nearest("5", "s5", "T", {"hq", "ally_hq", "T"})
+		end},
+	})
+	TZ_Append(steps, retreatSteps("5", "s5", "hq", HQ_REACH))
+	TZ_Append(steps, {{name = "5: done", run = function() clear("s5"); removePoint("T") end}})
+end
+-- 6. A house: passed over until converted.
+TZ_Append(steps, {
+	{name = "6: house and squad", run = function()
+		local group = EGroup_CreateIfNotFound("tz_sr_house")
+		EGroup_Clear(group)
+		Util_CreateEntities(me, group, BP_GetEntityBlueprint(HOUSE), toward(start, AHEAD + 10), 1)
+		places.house = {egroup = group, entity = EGroup_GetSpawnedEntityAt(group, 1), radius = HOUSE_RADIUS}
+		places.house.position = Entity_GetPosition(places.house.entity)
+		short("s6", toward(start, AHEAD + BEYOND))
+	end},
+	{name = "6: placed", wait = 2, run = function() nearest("6", "s6", "house", {"hq", "ally_hq", "house"}) end},
+})
+TZ_Append(steps, retreatSteps("6 (not converted)", "s6", "hq", HQ_REACH))
+TZ_Append(steps, {
+	{name = "6: convert", run = function()
+		clear("s6")
+		Cmd_InstantUpgrade(places.house.egroup, BP_GetUpgradeBlueprint(army.conversion))
+		short("s6b", toward(start, AHEAD + BEYOND))
+	end},
+	{name = "6: converted", poll = function()
+		return Entity_HasUpgrade(places.house.entity, BP_GetUpgradeBlueprint(army.conversion))
+	end, timeout = 10, required = true},
+})
+TZ_Append(steps, retreatSteps("6 (converted)", "s6b", "house", HOUSE_RADIUS))
+TZ_Append(steps, {{name = "6: done", run = function()
+	clear("s6b")
+	EGroup_DestroyAllEntities(places.house.egroup)
+	places.house = nil
+end}})
+-- 7. With the Depot: a fleeing mortar man past the forward point.
+TZ_Append(steps, {
+	{name = "7: the Depot and the forward point", run = function()
+		Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(army.depot))
+		placePoint("P", me, toward(start, AHEAD))
+		spawn("mortar", me, army.mortar, toward(start, AHEAD + 12))
+	end},
+})
+TZ_Append(steps, setUpSteps("7"))
+TZ_Append(steps, {
+	{name = "7: the Depot is owned", wait = 2, run = function()
+		TZ_Check("7: the Replacement Depot is owned", Player_HasUpgrade(me, BP_GetUpgradeBlueprint(army.depot)), "")
+		local weapon, men = parts(first(groups.mortar), army.mortar_gun)
+		for i = 2, table.getn(men) do Entity_Kill(men[i]) end
+		Player_SetResource(me, RT_Manpower, 1000)
+	end},
+})
+TZ_Append(steps, passSteps("7", "mortar", 12))
+-- 8. A walking crewman past the forward point, then a short squad at it.
+TZ_Append(steps, {
+	{name = "8: anti-tank gun", run = function()
+		clear("mortar")
+		spawn("at", me, army.at, toward(start, AHEAD + 12))
+	end},
+	{name = "8: cut", wait = 2, run = function()
+		local weapon, men = parts(first(groups.at), army.at_gun)
+		for i = 2, table.getn(men) do Entity_Kill(men[i]) end
+	end},
+})
+TZ_Append(steps, passSteps("8", "at", 15))
+TZ_Append(steps, {
+	{name = "8: a short squad at the forward point", run = function()
+		clear("at")
+		Player_SetResource(me, RT_Manpower, 1000)
+		short("s8", toward(start, AHEAD + 8))
+		run.men8 = nil
+	end},
+	{name = "8: placed", wait = 1, run = function()
+		run.men8 = Squad_Count(first(groups.s8))
+		local d = distance(Squad_GetPosition(first(groups.s8)), places.P.position)
+		TZ_Log("info", "8: the squad " .. f(d) .. " m from the forward point, " .. run.men8 .. " men")
+	end},
+	{name = "8: refilled by the Depot", poll = function()
+		return Squad_Count(first(groups.s8)) > run.men8
+	end, timeout = 20},
+	{name = "8: done", run = function()
+		TZ_Check("8: the Depot refills at the forward point", Squad_Count(first(groups.s8)) > run.men8,
+			"men " .. run.men8 .. " -> " .. Squad_Count(first(groups.s8)))
+	end},
+})
+TZ_Run(steps)

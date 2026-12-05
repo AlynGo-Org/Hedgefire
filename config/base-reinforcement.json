@@ -1,5 +1,5 @@
 {
-  "note": "Replacement Depot (docs/base-reinforcement.md): a player upgrade at each army's HQ; while a player owns it, the SCAR rule gives each of their squads that is short of soldiers within an HQ's reinforce radius the game's own reinforcement order, one soldier at a time. Numbers: user decision 2026-11-30.",
+  "note": "Replacement Depot (docs/base-reinforcement.md): a player upgrade at each army's HQ; while a player owns it, the SCAR rule gives each of their squads that is short of soldiers within the reinforce radius of one of their active reinforcement points (config/smart-retreat.json; HQs only until 2026-12-05, owner's decision) the game's own reinforcement order, one soldier at a time. Numbers: user decision 2026-11-30.",
   "template": "upgrade/allies/armory_satchel_charge.rgd",
   "template_note": "A stock player upgrade bought at the US HQ with no requirement and no action: owning it is the whole effect, as for this upgrade.",
   "manpower": 150,
@@ -9,8 +9,8 @@
   "position_note": "A building's command card holds fixed controls (config/garrison-repair.json, toggle.reserved_positions: 2, 3, 5, 6 and the rally point at 12), shares its grid with the in-hold abilities of the squads inside (8, 9, 11 in reports/garrison-repair-verification.json) and the garrison repair toggle (7); the HQs' own squads, abilities and upgrades use 1, 2, 3, 6, 9, 10 and 11 between them. 4 is free on every HQ. Position 12, chosen first, is the rally point: the button did not show (ui_base_reinforcement, run 20261201T082415Z).",
   "strings": [
     "Replacement Depot",
-    "Squads short of soldiers near your headquarters are reinforced automatically, one soldier at a time, at the normal reinforcement cost and time.",
-    "Within the headquarters' reinforcement radius. Each soldier is paid when ordered."
+    "Squads short of soldiers are reinforced automatically at every one of your reinforcement points (headquarters, production buildings, set-up trucks and converted houses), one soldier at a time, at the normal reinforcement cost and time.",
+    "Within a reinforcement point's radius. Each soldier is paid when ordered."
   ],
   "strings_note": "The upgrade's name, help text and extra text, in that order (IDs 19020300 to 19020302).",
   "armies": {

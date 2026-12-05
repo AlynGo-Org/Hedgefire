@@ -4,7 +4,10 @@ A retreating squad goes to the nearest place where it can be reinforced, its own
 instead of always to the HQ; engineers still go to the HQ. Request 6 of the owner's batch of
 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Not built yet; the plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's);
+**built on 2026-12-05 and tested in game for all four armies** ([Verification](#verification)) by
+[plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md), Task 4. Not released
+([changes.md](changes.md)); LAN and the manual scene are checked by hand.
 
 ## Decisions (owner, 2026-12-05)
 
@@ -43,6 +46,29 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
   a man, as beside their own HQ; 146 m from every point the order was taken but charged nothing and
   added no one. `Squad_CanInstantReinforceNow` answered true in all three places, so it does not test
   the place.
+- **A British truck is a point only while set up** (`probe_retreat_states`, run `20261205T210104Z`):
+  it reinforces while it has `commonwealth_building_enable_spawning` and not `_enable_mobile`. The HQ
+  truck spawns set up; the Field Support and Armor Command trucks arrive packed (`_enable_mobile`);
+  the setup ability removes `_enable_mobile` and adds `_enable_spawning` 10 s later, and packing up
+  does the reverse. A truck given `_enable_spawning` while it kept `_enable_mobile` reinforced nobody.
+- **A house is a point only once converted** (run `20261205T205541Z`): a house of the tester's
+  that was not converted charged nothing and added no one; converted with the stock
+  `convert_ambient_building`, it keeps that upgrade and reinforced as a Barracks did (27 manpower, a
+  man in 12 s).
+- **A retreating squad takes no new order** (`probe_retreat_states`, runs `20261205T214534Z`,
+  `214745Z`): once a retreat has begun, neither `Cmd_Retreat` to another point, `Cmd_Stop` (with the
+  new retreat in the same tick, 0.25 s or 1 s later), `Cmd_Move`, `Squad_SetPosition` on the spot nor
+  `Squad_DeSpawn` and `Squad_Spawn` turned it from the HQ; a squad that was not retreating went to the
+  point. The cause is in the engine: the retreat state's command filter (`SquadStateRetreat`, vtable
+  `0x104ADD74` in `WW2Mod.dll` 2.602, slot `+0x10`, the function `0x102B19D0`: `mov al, 1; ret 8`)
+  swallows every command, while the move state's filter reads the command's id (`SCMD_Move` 45,
+  `SCMD_Retreat` 63). With that slot returning false, a retreating squad took a retreat to a point and
+  kept the retreat state, but also a move and a stop (run `20261205T215253Z`, a test module).
+- **A campaign mission loads no win condition.** Both stock win conditions set `g_CheckAnnihilate`
+  as they load (`scar/winconditions/zannihilate.scar`, `vptickerwin-annihilate.scar`); the stock
+  scripts have no other flag that tells a mission from a lobby's game (`scar/setup.scar` only offers
+  the missions' own presets). The runtime harness loads a win condition only with `--win-condition`
+  (runs `20261205T205541Z`, `210004Z`; [runtime-testing.md](runtime-testing.md)).
 
 ## Design
 
@@ -51,64 +77,107 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
 One rule, `hedgefire_smart_retreat`, in Hedgefire's copy of `scarutil.scar` (template
 `scripts/templates/smart-retreat.scar`), every 0.25 s under `pcall`:
 
-1. **A new retreat.** A squad whose active command has become the retreat state and that the rule has
-   not yet handled in this retreat. A squad of the crew flight rule ([crew-flight.md](crew-flight.md))
+1. **A new retreat.** A squad that is retreating (the stock `Squad_IsRetreating`) and that the rule
+   has not yet handled in this retreat. A squad of the crew flight rule ([crew-flight.md](crew-flight.md))
    is never one: its retreat leads off the map.
 2. **Candidates.** The owner's and teammates' (`Player_GetTeam`) entities of the reinforcement-point
    blueprints in `config/smart-retreat.json`, written by `scripts/build-smart-retreat.js` from every
-   blueprint with a reinforce radius, less the half-tracks. A British truck counts only while set up
-   and a house only once converted; how each state is read is settled by a probe in the build
-   (an upgrade the setup or conversion adds, or the spawner's state).
-3. **Engineers.** Squads of the engineer blueprints listed there are not turned: the engine's own
-   retreat already takes them to their HQ (its retreat types are the HQ's), its wreck included.
+   entity blueprint with a reinforce radius, less the half-tracks (every blueprint named
+   `*halftrack*`): 318 points, of them 4 British trucks and 261 houses. A British truck counts only
+   while it has `commonwealth_building_enable_spawning` and not `_enable_mobile`, a house only while
+   it has one of the three stock conversion upgrades (measured above).
+3. **Engineers.** Squads of the 11 engineer blueprints listed there (US Engineers, Pioneers, Royal
+   Engineers and their variants) are not turned: the engine's own retreat already takes them to
+   their HQ (its retreat types are the HQ's), its wreck included.
 4. **Nearest.** By straight-line distance from the squad. The squad is ordered
-   `Cmd_Retreat(group, position)` to the target building's position; the path ends at the building's
-   edge, inside its reinforce radius, as the engine's own retreat ends at the HQ. If no candidate
-   exists, the engine's own retreat stands.
-5. **Done.** When the retreat state ends, the squad is forgotten until its next retreat.
+   `Cmd_Retreat(group, position)` to the target's position; the path ends at the building's edge,
+   inside its reinforce radius, as the engine's own retreat ends at the HQ. If no candidate exists,
+   the engine's own retreat stands.
+5. **Retreat pressed again.** Players press Retreat again while a squad runs, and the engine then
+   sends it to the HQ, without the retreat state ending. So while a squad retreats, the rule follows
+   its distance to its point: once it is 5 m farther than the nearest it came, the rule sends it to
+   the nearest point again (the agent's call, found in the review of the design: without it the
+   second press would undo the rule).
+6. **Done.** When the retreat ends, or the squad is gone, it is forgotten until its next retreat.
 
-The rule runs in Skirmish and LAN games only (the agent's call): campaign missions are written around
-their own retreat points (`sp_retreat_point`, the `retreat_target` unit type) and keep the stock
-retreat. How the rule tells a mission from a skirmish is settled in the build from the stock scripts.
+The rule runs only in a game with a win condition, that is Skirmish and LAN (the agent's call):
+campaign missions are written around their own retreat points (`sp_retreat_point`, the
+`retreat_target` unit type), load no win condition, and keep the stock retreat. It reads the flag
+both stock win conditions set, `g_CheckAnnihilate`, at every tick.
+
+### The engine change
+
+Hedgefire's engine module ([base-reinforcement.md](base-reinforcement.md#the-engine-patch)) points the
+retreat state's command filter at a routine of its own (`retreat_command`,
+`scripts/templates/retreat-command.asm`; the vtable slot in `config/engine-patch.json`,
+`pointer_sites`): a new retreat order (`SCMD_Retreat`) is let through, so the rule's
+`Cmd_Retreat(group, position)` turns a squad already retreating, and it keeps the retreat state;
+every other command is swallowed as in the stock game, so a player still cannot stop or turn a
+retreating squad by hand. A player who presses Retreat again sends the squad to the HQ (the engine's
+own target), and the rule sends it to the nearest point again (step 5 above). Measured with the built
+module (run `20261205T215646Z`): the retreat to a point turned the squad; a move and a stop order left
+it running to the HQ; the rule sent a squad 35 m beyond a forward Barracks there (5.7 m from it 8 s
+later).
 
 ### A teammate's points
 
-The stock game already reinforces a squad at a teammate's point (measured, above), so the engine
-does not change; the rule only has to send the squad there.
+The stock game already reinforces a squad at a teammate's point (measured, above), so the
+reinforcement code does not change; the rule only has to send the squad there.
 
 ### The Replacement Depot
 
 Its SCAR rule ([base-reinforcement.md](base-reinforcement.md#the-hq-upgrade)) tests a short squad
-against the reinforce radius of every reinforcement point of its player, from the same blueprint list
-as the retreat (a British truck while set up, a house once converted), instead of the HQs alone.
-Cost and time per soldier stay the Reinforce button's. It passes over two kinds of short squad that
-are short by design: a fleeing crewman ([crew-flight.md](crew-flight.md)) and a US sniper squad whose
-spotter row is empty ([sniper-spotter.md](sniper-spotter.md), whose spotter comes only through its
-button). The upgrade's help text, the README and `changes.md` say "at every reinforcement point"
-instead of "near the HQ".
+against the reinforce radius of every active reinforcement point of its player, instead of the HQs
+alone: it asks the retreat's module for them (`Hedgefire_SmartRetreat_Points`), so both use one list
+and one state test. Unlike the retreat it also runs in campaign missions, which is why the campaign's
+own HQs and points stay in the list. Cost and time per soldier stay the Reinforce button's. It passes
+over two kinds of short squad that are short by design: a fleeing crewman ([crew-flight.md](crew-flight.md))
+and a US sniper squad, whose spotter comes only through its button ([sniper-spotter.md](sniper-spotter.md);
+the test reads `Hedgefire_SniperSpotter.sniper_bps` once that feature exists). The upgrade's help
+text, the README and `changes.md` say "at every reinforcement point" instead of "near the HQ".
 
 ### Harness
 
 The runtime launcher gets teams: `--ally-race` adds an AI teammate on the tester's team on a map with
-four starts (one start left empty or a second enemy), so cases about teammates can run.
+four starts, so cases about teammates can run; and `--win-condition` loads a win condition as a lobby
+does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)).
 
 ## Approaches considered
 
 | Approach | Verdict |
 | --- | --- |
-| A SCAR rule that turns a new retreat toward the nearest point (chosen) | A retreat to a point is measured to keep the retreat; works for teammates' buildings without changing the engine's target choice |
+| A SCAR rule that turns a new retreat toward the nearest point (chosen) | A retreat to a point is measured to keep the retreat; works for teammates' buildings without changing the engine's target choice. Built, it needed one engine change after all: a retreating squad swallowed the rule's order (measured), so the retreat state now lets a new retreat order through (ruling, 2026-12-05) |
 | A unit type on every reinforcement building in the squads' retreat lists | The engine does not pick the nearest (measured), so squads would run to an arbitrary one |
-| Patch the engine's target choice | Possible, but the SCAR route is measured and needs no patch |
+| Patch the engine's target choice | Possible, but it moves the list of points, their states and the teammates into assembly; the filter change above is one comparison |
 
 ## Verification
 
-- `smart_retreat` (new case, four armies, with a teammate): a squad nearer its own Barracks than its
-  HQ retreats to the Barracks and can reinforce there; nearer a teammate's building, it goes there and
-  reinforces there (`Cmd_ReinforceUnit` accepted and charged); a half-track nearer than every building
-  is passed over; engineers go to their HQ; a packed British truck is passed over and a set-up one
-  taken; a converted house is taken; the retreat state and speed hold all the way. The AI's squads
-  retreat the same way. With the Replacement Depot bought, a squad that stops at a forward Barracks
-  is refilled there at the Reinforce button's cost and time.
-- Regressions: base reinforcement (`base_reinforcement_hq` extended to a forward point), garrison
-  repair.
-- By hand: the manual scene `smart_retreat`, LAN and campaign.
+- `smart_retreat` (`tests/runtime/cases/`; each army with a teammate of its own army on `4p_bedum`,
+  fixed starts, the annihilation win condition): a squad 55 m beyond its own forward point (US
+  Barracks, Wehrmacht Quarters, Panzer Elite Kampfgruppe Kompanie, British Field Support truck set
+  up) retreats there, in the retreat state and at retreat speed (7.0 to 7.5 m/s at best over 2 s,
+  walking 4.7 to 4.9), stops inside its radius and reinforces there; Retreat pressed twice: the same;
+  beside a teammate's point, the tester's squad and a squad of the teammate's go there, and the
+  tester's reinforces there (charged); a half-track 10 m away is passed over; engineers run to their
+  HQ; a packed Field Support truck is passed over (the British); a house is passed over until
+  converted, then taken; with the Replacement Depot, a crewman fleeing from inside a point's radius
+  gets no target from the rule and is not refilled, and a short squad at the point is refilled.
+  Before each retreat the case checks that its point is the team's nearest. Final runs, all passing:
+  `20261205T222042Z` (US, 43 checks), `222206Z` (British, 43), `222333Z` (Wehrmacht, 43),
+  `222453Z` (Panzer Elite, 40: no engineers). On the module as built before the engine change every
+  stage that needs a turn failed, the squads running to the HQ (`20261205T213548Z`); with the
+  crewman and engineer exceptions removed, stages 4 and 7 failed (`20261205T220436Z`). With the Depot's
+  own exception removed the walking crewman was not refilled either, so the case shows the outcome,
+  not that exception's own effect.
+- `base_reinforcement_hq`, extended with a forward point 68 to 74 m from the HQ (each army's, the
+  British truck set up): a short squad there is refilled one soldier per order, each charged. Runs
+  `20261205T222608Z` (US, 31), `222714Z` (Wehrmacht, 31), `222820Z` (Panzer Elite, 31),
+  `221914Z` (British, 32).
+- `probe_retreat_states` (the states, the win condition flag, the engine's command filter): runs in
+  [The stock behaviour](#the-stock-behaviour) and [The engine change](#the-engine-change).
+- The manual scene `tests/runtime/play/smart_retreat.scar` was loaded and its squads and points
+  checked in place for the US and the British (`20261205T222929Z`, `223021Z`).
+- Regressions with the engine module changed: `crew_flight` US 27 (`20261205T223115Z`),
+  `base_reinforcement_hold` US 35 (`223221Z`), `garrison_repair` 46 (`223336Z`); 20 of 20 starts
+  without a crash (`20261205T223438Z-boots`).
+- By hand: the manual scene, LAN and campaign.

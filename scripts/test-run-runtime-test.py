@@ -12,6 +12,7 @@ runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 
 FIELDS = {'MAP': '2p_argentan_crossroads', 'RACE': 'allies', 'ENEMY_RACE': 'axis', 'ALLY_RACE': '', 'GAME_OPTIONS': '',
+          'WIN_CONDITION': '',
           'RUN_ID': 'T120000'}
 
 
@@ -282,6 +283,25 @@ class GameOptionTests(unittest.TestCase):
         fields = runner.launcher_fields('2p_x', 'allies', 'axis', 'T1', game_options=[('SLOC', 1), ('GSPD', 2)])
         self.assertEqual(fields['GAME_OPTIONS'], '{"SLOC", 1}, {"GSPD", 2}')
         self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['GAME_OPTIONS'], '')
+
+
+class WinConditionTests(unittest.TestCase):
+    """--win-condition NAME loads a win condition as the lobby's victory condition list does, through
+    the front end's AddWinCondition, which takes a name; without it the game loads none."""
+
+    def test_the_name_is_parsed_and_none_is_the_default(self):
+        self.assertEqual(runner.parse_args(['smoke', '--win-condition', 'zannihilate']).win_condition, 'zannihilate')
+        self.assertIsNone(runner.parse_args(['smoke']).win_condition)
+
+    def test_a_name_is_one_plain_word(self):
+        for bad in ('a"b', 'two words', '', 'x\\y'):
+            with self.assertRaises(SystemExit, msg=bad), contextlib.redirect_stderr(io.StringIO()):
+                runner.parse_args(['smoke', '--win-condition', bad])
+
+    def test_fields_carry_the_win_condition(self):
+        fields = runner.launcher_fields('2p_x', 'allies', 'axis', 'T1', win_condition='vptickerwin-annihilate')
+        self.assertEqual(fields['WIN_CONDITION'], 'vptickerwin-annihilate')
+        self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['WIN_CONDITION'], '')
 
 
 if __name__ == '__main__':

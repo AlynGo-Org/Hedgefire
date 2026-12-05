@@ -40,8 +40,8 @@ See `docs/veterancy.md`.
 Squads inside a structure or vehicle reinforce with the game's own button wherever they could
 outside, up to the hold's capacity, and the new soldiers take their places inside: Hedgefire runs on its own copy of the
 engine module, `Hedgefire\HedgefireMod.dll`, which `scripts/build-engine-dll.py` builds from the stock
-`WW2Mod.dll`. A new HQ upgrade, Replacement Depot, reinforces short squads near the HQ on its own.
-See `docs/base-reinforcement.md`.
+`WW2Mod.dll`. A new HQ upgrade, Replacement Depot, reinforces short squads on its own at every one
+of the player's reinforcement points. See `docs/base-reinforcement.md`.
 Infantry squads hold one special weapon per man of the full squad, picked up or bought; weapon
 packages can be bought again until the squad is full, and a Drop button per weapon type puts those
 weapons on the ground for any squad to pick up. See `docs/squad-weapons.md`.
@@ -59,7 +59,10 @@ set up on its tripod to fire) through Hedgefire's copy of the gunners' motion tr
 Infantry in a fight advance only to where most of their men fire and take cover there, and an idle
 squad under fire stays in cover, through Hedgefire's copies of the stock squad AI plans:
 `docs/infantry-behaviour.md`. A team weapon's last man, who cannot work it alone, runs off the map
-on his own side instead of dying: `docs/crew-flight.md`.
+on his own side instead of dying: `docs/crew-flight.md`. A retreating squad runs to the nearest
+place where it can be reinforced, its own or a teammate's, and engineers to their HQ, through a SCAR
+rule and one more change in Hedgefire's engine module (a retreating squad takes a new retreat order):
+`docs/smart-retreat.md`.
 Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
 veterancy squad layer, the squad weapons layer and the infantry behaviour layer, which every build
 that writes a squad file applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the

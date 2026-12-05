@@ -270,11 +270,11 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_base_reinforcement.scar",
-      "sha256": "cc26f5ee89d249c2e2f67a44ec3720ad76248e58db1caf87a541ecdbfca55b99"
+      "sha256": "ca4d7faba219cc5d1da6198017520650427782f9bb2e8e39c34946868fc24fd0"
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "e8da64ab9c90f98f37e71e255214fc2ad8c963cee5b1f7d83a22e316a7a108d4"
+      "sha256": "c7d8ac97f44e2ad5a2cab73b91878892306147d81c338bee469aac10074c4e3a"
     }
   ],
   "strings": [
@@ -284,11 +284,11 @@
     ],
     [
       19020301,
-      "Squads short of soldiers near your headquarters are reinforced automatically, one soldier at a time, at the normal reinforcement cost and time."
+      "Squads short of soldiers are reinforced automatically at every one of your reinforcement points (headquarters, production buildings, set-up trucks and converted houses), one soldier at a time, at the normal reinforcement cost and time."
     ],
     [
       19020302,
-      "Within the headquarters' reinforcement radius. Each soldier is paid when ordered."
+      "Within a reinforcement point's radius. Each soldier is paid when ordered."
     ]
   ],
   "runtime_test": "python scripts/run-runtime-test.py base_reinforcement_hq --race <race> (tests/runtime/cases/base_reinforcement_hq.scar)"

@@ -27,8 +27,9 @@ checked by hand.
 - Automatic reinforcement: only around the HQ, in the HQ's own reinforce radius (25 m; the British
   HQ is their HQ truck). **Changed by the owner on 2026-12-05**, with smart retreat: around every
   reinforcement point of the player, since retreating squads stop at the nearest one
-  ([smart-retreat.md](smart-retreat.md#the-replacement-depot)); not built yet, so the rule still
-  works at the HQs.
+  ([smart-retreat.md](smart-retreat.md#the-replacement-depot)). Built on 2026-12-05: the rule takes
+  the points from the smart retreat's module, each with its own radius, and passes over a team
+  weapon's fleeing last man and a US sniper squad.
 - Each automatic soldier costs and takes what the Reinforce button costs and takes; with too little
   manpower it waits.
 - Upgrade price: 150 manpower and 25 fuel, 45 s research, the same for all four armies.
@@ -59,15 +60,18 @@ after a retreat, at a price that makes it a choice.
   British HQ truck, as the fourth button of the command card's top row, in the army's own icon
   style. 150 manpower, 25 fuel, 45 s. Bought once per player.
 - Afterwards, whenever one of the player's squads is short of soldiers and inside the reinforce
-  radius of one of the player's HQs (25 m), it reinforces on its own: one soldier is ordered, paid
-  and trained as if the player had pressed Reinforce; when that soldier has arrived and the squad is
-  still short, the next is ordered.
+  radius of one of the player's reinforcement points (an HQ, 25 m; a production building; a British
+  truck while set up; a converted house: [smart-retreat.md](smart-retreat.md#the-scar-rule)), it
+  reinforces on its own: one soldier is ordered, paid and trained as if the player had pressed
+  Reinforce; when that soldier has arrived and the squad is still short, the next is ordered. A team
+  weapon's fleeing last man ([crew-flight.md](crew-flight.md)) and a US sniper squad, whose spotter
+  only its own button brings, are passed over.
 - With too little manpower nothing is ordered and nothing is held back; the order goes in as soon as
   the manpower is there.
 - Squads that cannot reinforce (retreating, loading into a hold, vehicles, units without
   reinforcement) are left alone, exactly as the game's own rules decide. A squad that leaves the
   radius while a soldier is in training is handled as the game handles the Reinforce button.
-- A squad inside a structure or vehicle within the HQ radius is reinforced too, seated inside (this
+- A squad inside a structure or vehicle within such a radius is reinforced too, seated inside (this
   uses the engine change below).
 
 **Reinforcement from inside (no upgrade).**
@@ -122,7 +126,10 @@ Addresses are virtual addresses at the module's preferred base 0x10000000.
 
 Each of the three hold tests, and the instructions right after the spawn call, branch to a routine
 in a new code section, `.hfcave` (source: `scripts/templates/seat-held-squad.asm`, every routine
-commented there; sites and offsets: `config/engine-patch.json`). Nothing else in the engine changes.
+commented there; sites and offsets: `config/engine-patch.json`). The same module carries one more
+change, for smart retreat: the retreat state's command filter lets a new retreat order through
+([smart-retreat.md](smart-retreat.md#the-engine-change); a vtable slot pointed at
+`scripts/templates/retreat-command.asm`). Nothing else in the engine changes.
 
 | Site | Stock | Now | Routine |
 | --- | --- | --- | --- |
@@ -207,9 +214,10 @@ Rules the build must keep, learned while building the experiment and the module:
   the SCAR log and stops this rule only. Every second, for each player who owns their army's
   upgrade: each of their squads that is short of soldiers (`Squad_Count` < `Squad_GetMax`), not
   reinforcing (`Squad_IsReinforcing`), accepted by the engine's own check
-  (`Squad_CanInstantReinforceNow`) and within an HQ's radius of one of their HQ entities (the
-  blueprint list and radii come from the build's config), gets `Cmd_ReinforceUnit(squad, 1)`: the
-  game's own order, so the engine charges,
+  (`Squad_CanInstantReinforceNow`), within the radius of one of their active reinforcement points
+  (`Hedgefire_SmartRetreat_Points`, the smart retreat's list and state test, each point with its own
+  radius; until 2026-12-05 the HQ blueprints alone) and not left alone (crew flight's fleeing man, a
+  US sniper squad) gets `Cmd_ReinforceUnit(squad, 1)`: the game's own order, so the engine charges,
   trains, honours doctrine time changes and population, and refuses what the button would refuse.
 - The rule runs wherever `scarutil.scar` is imported: skirmish, multiplayer (in step on every peer)
   and the campaign.
@@ -310,6 +318,12 @@ that share the HQ files and the engine module: `garrison_repair` 46 (`20261201T0
 28, British 9 (`20261201T090503Z` to `20261201T091241Z`); 20 starts without a crash
 (`20261201T091356Z-boots`; also after the HQ files changed, `20261201T065510Z-boots`, and with the
 first module, `20261201T061921Z-boots`).
+
+On 2026-12-05, with the refill at every reinforcement point and the engine module's smart retreat
+change ([smart-retreat.md](smart-retreat.md#verification)): `base_reinforcement_hq`, extended with a
+forward point, US 31, Wehrmacht 31, Panzer Elite 31, British 32 (runs `20261205T222608Z`,
+`222714Z`, `222820Z`, `221914Z`); `base_reinforcement_hold` US 35 (`20261205T223221Z`);
+`garrison_repair` 46 (`20261205T223336Z`).
 
 ## Calls made here (the owner may change them)
 

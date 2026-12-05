@@ -1,7 +1,7 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "1bd66b7bd065130d6cffcf2a294f5b3bc65074aff9e683219d2f3270670a2390",
+  "output_sha256": "72f866830d97f801cd50c5e82e3852f5fcab82cffa9163ae64952893fd723402",
   "output_bytes": 6648320,
   "section_va": "0x10665000",
   "routines": [
@@ -34,6 +34,12 @@
       "va": "0x10665240",
       "bytes": 77,
       "anchor": null
+    },
+    {
+      "name": "retreat_command",
+      "va": "0x106652A0",
+      "bytes": 19,
+      "anchor": null
     }
   ],
   "sites": [
@@ -60,6 +66,13 @@
       "branch": "jmp",
       "to": "seat",
       "purpose": "after the spawn call at 0x101D0F5E in slot +0x54: seat a held squad again with its new soldier; these three instructions carry no relocation (0x101D0F67 does)"
+    }
+  ],
+  "pointer_sites": [
+    {
+      "va": "0x104ADD84",
+      "to": "retreat_command",
+      "purpose": "SquadStateRetreat's command filter, vtable 0x104ADD74 slot +0x10: the stock one (mov al, 1; ret 8) swallows every command while a squad retreats; retreat_command lets a new retreat order through (docs/smart-retreat.md). The slot carries a relocation, so the new pointer is rebased with the image"
     }
   ]
 }
