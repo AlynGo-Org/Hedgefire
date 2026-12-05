@@ -48,19 +48,24 @@ One rule, `hedgefire_smart_retreat`, in Hedgefire's copy of `scarutil.scar` (tem
 `scripts/templates/smart-retreat.scar`), every 0.25 s under `pcall`:
 
 1. **A new retreat.** A squad whose active command has become the retreat state and that the rule has
-   not yet handled in this retreat.
+   not yet handled in this retreat. A squad of the crew flight rule ([crew-flight.md](crew-flight.md))
+   is never one: its retreat leads off the map.
 2. **Candidates.** The owner's and teammates' (`Player_GetTeam`) entities of the reinforcement-point
    blueprints in `config/smart-retreat.json`, written by `scripts/build-smart-retreat.js` from every
    blueprint with a reinforce radius, less the half-tracks. A British truck counts only while set up
    and a house only once converted; how each state is read is settled by a probe in the build
    (an upgrade the setup or conversion adds, or the spawner's state).
-3. **Engineers.** Squads of the engineer blueprints listed there take only their owner's HQ
-   blueprints as candidates.
+3. **Engineers.** Squads of the engineer blueprints listed there are not turned: the engine's own
+   retreat already takes them to their HQ (its retreat types are the HQ's), its wreck included.
 4. **Nearest.** By straight-line distance from the squad. The squad is ordered
-   `Cmd_Retreat(group, point)`, the point lying inside the target's reinforce radius on the side that
-   faces the squad (radius less 6 m from the building's centre). If no candidate exists, the
-   engine's own retreat stands.
+   `Cmd_Retreat(group, position)` to the target building's position; the path ends at the building's
+   edge, inside its reinforce radius, as the engine's own retreat ends at the HQ. If no candidate
+   exists, the engine's own retreat stands.
 5. **Done.** When the retreat state ends, the squad is forgotten until its next retreat.
+
+The rule runs in Skirmish and LAN games only (the agent's call): campaign missions are written around
+their own retreat points (`sp_retreat_point`, the `retreat_target` unit type) and keep the stock
+retreat. How the rule tells a mission from a skirmish is settled in the build from the stock scripts.
 
 ### A teammate's points
 
@@ -74,7 +79,11 @@ changes in the engine.
 Its SCAR rule ([base-reinforcement.md](base-reinforcement.md#the-hq-upgrade)) tests a short squad
 against the reinforce radius of every reinforcement point of its player, from the same blueprint list
 as the retreat (a British truck while set up, a house once converted), instead of the HQs alone.
-Cost and time per soldier stay the Reinforce button's.
+Cost and time per soldier stay the Reinforce button's. It passes over two kinds of short squad that
+are short by design: a fleeing crewman ([crew-flight.md](crew-flight.md)) and a US sniper squad whose
+spotter row is empty ([sniper-spotter.md](sniper-spotter.md), whose spotter comes only through its
+button). The upgrade's help text, the README and `changes.md` say "at every reinforcement point"
+instead of "near the HQ".
 
 ### Harness
 

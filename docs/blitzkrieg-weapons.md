@@ -82,17 +82,28 @@ preference. Squads hold it within their item slots
 ### Team weapons
 
 Each shop's two page toggles become four (anti-tank, rifles and submachine guns, machine guns, heavy
-weapons), with the same submenu pattern and icons in the same family; the four toggles fit the main
-view's free cells of every shop, the British truck included. The heavy weapons page lists the army's
-Blitzkrieg team weapons; each makes the crewed team at the building's spawner with the price, time
-and population of its Blitzkrieg squad; the page needs the second unlock step. Each team follows crew flight
+weapons), with the same submenu pattern and icons in the same family. The four fit the main view's
+free cells of every shop (stock cells read in the data): the US Supply Yard uses 1 and 2, so 8 to 11
+are free; the Kampfkraft Centre uses 1 to 4; the Logistik Kompanie uses 1 to 3, 6, 9 and 10, so 4, 5,
+8 and 11; the British HQ truck uses 1 to 4, 6 and 9 and shows its build menu at 5, so 7, 8, 10 and 11.
+The layout probe confirms the cells, as it did for two pages. On a page, the truck has nine cells for
+weapons; the build fails if any page holds more weapons than its shop's cells. The heavy weapons page
+lists the army's Blitzkrieg team weapons; each makes the crewed team at the building's spawner with
+the price, time and population of its Blitzkrieg squad; the page needs the second unlock step.
+
+The stock infantry page's weapons move to the rifles and machine gun pages, so the weapon production
+cases (`weapon_production_ui`, `weapon_production_locks`, `weapon_production_delivery`, the AI cases)
+and the manual scene follow the four pages; the AI module chooses its page as before, anti-tank
+while the enemy has vehicles, and otherwise a rifle or a machine gun by its preference list. Each team follows crew flight
 ([crew-flight.md](crew-flight.md)) when its weapon needs two men. The AI module that buys weapons
 ([weapon-production.md](weapon-production.md#8-the-ai)) gains a heavy weapons budget: one team at a
 time, preferring anti-tank guns while the enemy has vehicles.
 
-### Size
+### Size and credit
 
-The art adds to the release; its size is measured and reported with the build.
+The art adds to the release; its size is measured and reported with the build. The release notes and
+the README name the Blitzkrieg Mod team as the source of the copied weapons, as they are of the held
+machine guns' models.
 
 ## Approaches considered
 

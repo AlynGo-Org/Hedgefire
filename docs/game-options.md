@@ -67,16 +67,19 @@ Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
 | --- | --- | --- |
 | Population cap | Standard, 150, 200, 250, 350, Unlimited | `Player_SetPopCapOverride` (Unlimited: 999), as Blitzkrieg |
 | Income | Normal, Low, Double | `Modify_PlayerResourceRate` x0.5 or x2 for manpower, munitions and fuel |
-| Infantry only | Off, On | Every vehicle, emplacement and vehicle call-in of each army locked, as Blitzkrieg's lists, built from the stock and Hedgefire data |
+| Infantry only | Off, On | Every vehicle, emplacement, towed gun (anti-tank guns and howitzers, those of the shops' heavy weapons page included) and vehicle call-in of each army locked, as Blitzkrieg's lists, built from the stock and Hedgefire data; mortars and machine-gun teams stay, as in Blitzkrieg |
 | Reserves | Off, 100, 200, 300 | Below |
-| Company Commanders | On, Off | The stock campaign's three calls, for every player |
+| Company Commanders | On, Off | Off: the stock campaign's three calls for every player, and every commander tree choice locked (`Player_SetUpgradeAvailability`, the `UPG.COMMANDER_TREE` upgrades of `luaconsts.scar`), so no player, the AI included, can take a doctrine whose choice gives something by itself |
 | Victory Point Ticker (stock) | 250, 500, 750, 1000, 1250, 2500 points | The stock ticker; three values added |
 
 Fun Mode is Population cap 350 with Income Double. Defaults are the stock game: Standard, Normal, Off,
 Off, On, 500.
 
-**Reserves.** The rule counts every infantry soldier its player gains, produced or reinforced (crews
-of team weapons included; vehicles not), from the start of the game. While soldiers are left, it
+**Reserves.** The rule counts every infantry soldier its player gains from the start of the game,
+whatever brought him: production, the Reinforce button, the Replacement Depot's refill, a spotter,
+the crew of a team weapon (vehicles not). It counts men, so the weapon shops' stand-in squads, which
+exist for a moment before they become ground weapons ([weapon-production.md](weapon-production.md)),
+do not count, and neither do fleeing crewmen ([crew-flight.md](crew-flight.md)). While soldiers are left, it
 shows the count in the objectives panel as a counter, as stock missions show theirs; when none are
 left, it locks the player's infantry squads (`Player_SetSquadProductionAvailability`) and refuses
 reinforcement (`Player_SetCommandAvailability` for reinforcement). Squads already queued when the
@@ -111,10 +114,14 @@ as `HedgefireMod.dll` is built from `WW2Mod.dll`. It carries:
 - both option panels with eight option rows instead of three: their widget holders moved out of the
   panel objects into storage of the patch, every access and loop bound following.
 
-`RelicCOH.exe` keeps only the disconnect patch. `Start-Mod.cmd` and the launcher start
-`HedgefireCOH.exe -mod Hedgefire -dev`; `manage.py check` verifies the copy against its build; the
-release ships it ready-made beside `HedgefireMod.dll`. If the game cannot run from a copy, the
-options fall back to the victory condition list (below); the original executable is not patched.
+`RelicCOH.exe` keeps only the disconnect patch. Everything that starts the game moves to the copy:
+`Start-Mod.cmd`, the Hedgefire launcher (developer build and release), and the runtime runner, whose
+scripted front end must reach the new options. `manage.py deploy` installs the copy in the game root
+beside the `Hedgefire*.module` files and `manage.py check` verifies it against its build; the
+release ships it ready-made beside `HedgefireMod.dll` (`docs/release.md`); the game root's
+`AGENTS.md` names it as it names the engine module. The `_DisconnectTimeout` tool keeps patching
+`RelicCOH.exe` only. If the game cannot run from a copy, the options fall back to the victory
+condition list (below); the original executable is not patched.
 
 ### The lobby layouts
 
@@ -160,9 +167,12 @@ entries. The plan stops there once to tell the owner.
   lock at zero, command points staying 0 with the commander button disabled, the ticker's new values;
   the AI under each.
 - Side effects, obsessively: every stock option still sets, shows, saves and loads; a saved game
-  with new options loads with them; the copy starts as often as the original (`--boots 30` against
-  `--boots 30`); the main menu, the skirmish lobby and the LAN lobby open, and every row's dropdown
-  opens and closes.
+  with new options loads with them; a replay plays back with them; the copy starts as often as the
+  original (`--boots 30` against `--boots 30`); the main menu, the skirmish lobby and the LAN lobby
+  open, and every row's dropdown opens and closes; the campaign menu still opens missions.
+- Cost: with the population cap Unlimited and about 300 squads on the map, the game at speed 8 runs
+  as fast with the batch's rules as without them, within 5 % (the runner's timeline gives the wall
+  seconds per game minute).
 - Look: captures of both lobbies with every option shown and changed, through posted clicks in the
   test game's window (permitted by the owner on 2026-12-05); the menu shows version 2.604.
 - LAN: by hand, two machines, at the end.

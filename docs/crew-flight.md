@@ -43,10 +43,14 @@ Read in `reference/vanilla` and measured in game (`probe_batch_feasibility`):
 
 `scripts/build-crew-flight.js` reads every stock team weapon entity and writes, for each one whose
 `on_abandon_action` holds `make_dead` while two or more roles are required, an override with
-`no_action` in its place. It records the weapons and the squads that carry them (every squad
-blueprint with one of them in a `sync_weapon` loadout row) in `config/crew-flight.json`, which the
-SCAR rule reads through its generated constants. `--check` verifies that every listed weapon is
-overridden, that nothing else in the file changed, and that no other team weapon kills on abandon.
+`no_action` in its place; Blitzkrieg's team weapons that Hedgefire copies
+([blitzkrieg-weapons.md](blitzkrieg-weapons.md)) get the same. It records the weapons and the squads
+that carry them in `config/crew-flight.json`, which the SCAR rule reads through its generated
+constants: every squad blueprint with one of them in a `sync_weapon` loadout row, and every capture
+squad that the weapons name (`team_weapon_ext.capture_squad_blueprint_*`, whose `sync_weapon` row
+names no weapon), so a weapon crewed again by another squad behaves the same. `--check` verifies that
+every listed weapon is overridden, that nothing else in the file changed, and that no other team
+weapon kills on abandon.
 
 ### The SCAR rule
 
@@ -63,8 +67,14 @@ SCAR rules are:
    `Cmd_Retreat(group, target)`.
 3. **Kept on the way.** While he is not retreating (`Squad_GetActiveCommand` is not the retreat
    state), the order is given again, so neither his owner's AI nor any order stops him.
-4. **Gone.** Within 6 m of the target, or after 90 s on the way (a path the edge does not allow),
-   `Squad_Destroy`. If he dies on the way, nothing more happens.
+4. **Gone.** Within 6 m of the target, when he has not come 1 m closer in 10 s (the edge's last
+   reachable point is short of the target), or after 90 s on the way, `Squad_Destroy`. If he dies on
+   the way, nothing more happens.
+5. **Left alone by the other rules.** A fleeing squad carries the rule's mark, and the smart retreat
+   ([smart-retreat.md](smart-retreat.md)), the Replacement Depot's refill
+   ([base-reinforcement.md](base-reinforcement.md)) and the reserves count
+   ([game-options.md](game-options.md)) pass it over, so nobody turns him toward a building or gives
+   him new crewmen on his way out.
 
 ### What the player sees
 

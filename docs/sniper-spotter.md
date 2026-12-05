@@ -41,14 +41,25 @@ Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
 `m1_carbine` weapon, the sniper's sight package and health, and the ability **Spot**: targeted, range
 110 m, reveals a 10 m circle for 10 s, recharge 30 s, the binocular animation and no fire while it
 runs (Blitzkrieg's `spotting` pattern, built as a `hedgefire_` ability). No cost or population of his
-own; the button pays for him.
+own (the agent's call: the button pays for him, and a full population cap cannot then leave a paid
+button without its man).
+
+**The sniper's ranks are the sniper's.** The five-star layer gives the US sniper squad range and
+sight x2, accuracy x1.2, fire rate x1.25, health x1.15 and damage taken x0.85
+([`config/veterancy.json`](../config/veterancy.json)), applied to the squad's entities and to the
+weapon on `hardpoint_01`; the spotter, a member of the squad, would get them too, and his carbine
+would reach twice its range. The spotter keeps a stock carbine and a soldier's health: either his
+carbine sits on a hardpoint the rank modifiers do not name, or his entity carries modifiers that
+offset them; the build measures which works and records it. His sight may take the rank's
+doubling, which suits a spotter.
 
 ### The sniper's squad
 
 Every US sniper squad that has the five-star ranks (`sniper_squad` and its campaign variants in the
 veterancy layer) gets a second loadout row: the spotter, 0 at the start, at most 1. Its
-`squad_reinforce_ext` goes, so the empty row can never be filled by the Reinforce button; the spotter
-comes only through the button below.
+`squad_reinforce_ext` goes, so the empty row can never be filled by the Reinforce button; the
+Replacement Depot's automatic refill passes these squads over (it fills squads short of their
+maximum, and this one is short by design); the spotter comes only through the button below.
 
 ### The button
 
@@ -64,7 +75,10 @@ sniper's panel. It adds a request marker; the SCAR rule below answers it.
 
 - **Request:** a sniper squad with the request marker gets `Cmd_InstantReinforceUnit(group, 1)`,
   which fills the spotter row (the only one with room); the request marker goes and the spotter
-  marker comes.
+  marker comes. A sniper inside a structure or vehicle gets his spotter seated inside, through
+  Hedgefire's engine patch for reinforcing held squads ([base-reinforcement.md](base-reinforcement.md)).
+  If no spotter joins within 2 s, the 120 manpower goes back to the player and the request marker
+  goes, so a press never costs without a man.
 - **Spotter lost:** the squad no longer holds a spotter while it has the spotter marker: the marker
   goes, so the bonuses end and the button returns.
 - **Sniper lost:** the squad holds only the spotter: it is handed to the crew flight rule, which sends

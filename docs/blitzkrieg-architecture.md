@@ -309,6 +309,12 @@ that gate, not the squad-upgrade gate, explains the visible button.
 - A SCAR rule must never raise an error: a Lua error in a rule pauses every script of the game.
   Run the rule's body under `pcall`, print the error to the SCAR log, and remove the rule.
   Confirm each engine function's argument count in game before relying on it.
+- A SCAR rule runs in every player's game and must do the same on every machine, or a network game
+  falls out of step: walk players by index and squads through `Player_GetSquads` and
+  `SGroup_ForEach` (the engine's order), key tables by game ID numbers (`Squad_GetGameID`,
+  `Entity_GetGameID`), never by squads, entities or players, use no `math.random`, and let
+  `Game_GetLocalPlayer` steer only what is drawn (a counter, a button binding), never an order, a
+  resource or a modifier.
 
 ## Copying from Blitzkrieg
 
