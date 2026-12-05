@@ -1,0 +1,115 @@
+# Blitzkrieg weapons
+
+Blitzkrieg's infantry and crew-served weapons join Hedgefire's weapon shops: its hand-held weapons on
+the shops' pages beside the stock ones, and its team weapons on a page of their own, heavy weapons,
+which makes the crewed team. Every shop then has four pages by kind. Request 3 of the owner's batch of 2026-12-05
+([roadmap](roadmap.md#batch-of-2026-12-05)). The shops and their pages:
+[weapon-production.md](weapon-production.md).
+
+Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
+
+## Decisions (owner, 2026-12-05)
+
+- Every distinct Blitzkrieg hand-held and team weapon, each for the army that has it in Blitzkrieg;
+  variants of one weapon count once; not the guns of Blitzkrieg's own vehicles.
+- Hand-held weapons join the infantry and anti-tank pages of the weapon shops, with the same unlock
+  steps; squads pick them up and drop them as today; the AI buys them.
+- Team weapons get a page of their own, heavy weapons, in each army's shop, which makes the crewed
+  team; it opens with the second unlock step; the AI builds them.
+- The agent's call: grenades, rifle grenades, mines, barrages and other thrown or fired abilities are
+  abilities, not weapons, and stay out.
+
+Answers to the design review (owner, 2026-12-05):
+
+- A page holds at most ten weapons (the British HQ truck nine), and the allied infantry page alone
+  would reach about fifteen, so every shop gets **four pages by kind**: anti-tank, rifles and
+  submachine guns, machine guns, and heavy weapons. The rifles and machine gun pages open with the
+  first unlock step, the anti-tank and heavy weapons pages with the second. The stock infantry page
+  is split into the rifles and machine gun pages.
+- Hand-held weapons stay **shared** between the two armies of a side, as today (the US shop also
+  sells British weapons); **heavy weapons** are sold only by the shop of the army that has them in
+  Blitzkrieg.
+- **Statistics on the stock scale:** each weapon takes the range of the stock weapon of its class
+  (a Blitzkrieg MG34 the MG42's 40 m, not 60 m), and keeps Blitzkrieg's differences in damage and
+  accuracy relative to that weapon. The owner withdrew Hedgefire's own range increases on 2026-11-26
+  ([changes.md](changes.md)).
+
+## What Blitzkrieg has
+
+Read in `reference/blitzkrieg` (5.3.6, base and patch layers) against the stock data: 464 weapon
+files, 210 slot items and 69 team weapon entities that the stock game lacks. The preliminary list
+below is narrowed by `scripts/inventory-blitzkrieg-weapons.js` (a slot item that carries a weapon, a
+team weapon entity with its squad; variants such as `_single`, `_starting`, `_stellung`, `_fhq`,
+`_nest` and `copy of` folded into one) and recorded here once the build has run it.
+
+| Army | Hand-held (preliminary) | Team weapons (preliminary) |
+| --- | --- | --- |
+| US | M1919A6 and M1941 Johnson light machine guns, M3 grease gun, M12 shotgun, M9 bazooka with M6A3C rockets | M1919A4 and M2HB machine guns, M1 81 mm and M2 107 mm mortars, M3 37 mm and M5 76 mm anti-tank guns, M1A1 75 mm pack howitzer, M55 Maxson |
+| Wehrmacht | MG34, StG44 with ZF4 scope, Kar98 and G43 with scopes, Panzerbuechse 39, Granatbuechse 39, Panzerfaust 100 | MG34 machine gun, Granatwerfer 36 (50 mm) and 42 (120 mm), Pak 36, Pak 40, Pak 43, LeIG 18, Flak 38 |
+| Panzer Elite | G43 with scope, FG42 and Flammenwerfer variants (folded into the stock ones if they are the same weapon) | Pak 40, Flak 43 (37 mm), 300 mm Nebelwerfer |
+| British | Sten, SAS Lee-Enfield, Lee-Enfield sniper rifle, Boys commando variants (folded) | 2-inch and 4.2-inch mortars, 75 mm Mle 1897 gun and howitzer, M1A1 75 mm pack howitzer |
+
+## Design
+
+### Copies
+
+Every weapon is copied by `scripts/build-blitzkrieg-weapons.js` from `reference/blitzkrieg` (patch
+layer first) following the checklist in
+[blitzkrieg-architecture.md](blitzkrieg-architecture.md#copying-from-blitzkrieg): its slot item,
+weapon, upgrade or squad and entity blueprints, criticals, models, animations, textures, icons, sounds
+and strings, recursively, under `hedgefire_bk_` names where a stock file of the same path exists,
+with every reference moved to the copies and every gate on Blitzkrieg-only state removed. Art comes
+from Blitzkrieg's archives at build time (`BKArt.sga`, `BKSound.sga`), never at run time; a headless
+check fails the build if any reference resolves only to Blitzkrieg.
+
+**Scaling.** For every copied weapon the build names the stock weapon of its class (a light machine
+gun the MG42 or the BAR, a submachine gun the MP40 or the Thompson, a scoped rifle the sharpshooter
+rifle, an anti-tank gun the Pak 38 or the 57 mm, and so on; the table is recorded here with the
+inventory), sets the copy's ranges to that weapon's, and scales its damage, accuracy and rate of fire
+by Blitzkrieg's ratio to Blitzkrieg's own version of that stock weapon, so a weapon that is stronger
+in Blitzkrieg stays stronger by the same proportion.
+
+### Hand-held weapons
+
+Each joins `config/weapon-production.json` like the stock weapons: its side's list, page (anti-tank
+for rockets and anti-tank rifles, machine guns, or rifles and submachine guns), price and time
+(Blitzkrieg's upgrade cost
+where it sells the weapon, else the stock weapon of its class), a ground version, a held model for
+every soldier who can hold it ([held-weapon-models.md](held-weapon-models.md)), its icon, and an AI
+preference. Squads hold it within their item slots
+([squad-weapons.md](squad-weapons.md)), and its Drop button joins the others.
+
+### Team weapons
+
+Each shop's two page toggles become four (anti-tank, rifles and submachine guns, machine guns, heavy
+weapons), with the same submenu pattern and icons in the same family; the four toggles fit the main
+view's free cells of every shop, the British truck included. The heavy weapons page lists the army's
+Blitzkrieg team weapons; each makes the crewed team at the building's spawner with the price, time
+and population of its Blitzkrieg squad; the page needs the second unlock step. Each team follows crew flight
+([crew-flight.md](crew-flight.md)) when its weapon needs two men. The AI module that buys weapons
+([weapon-production.md](weapon-production.md#8-the-ai)) gains a heavy weapons budget: one team at a
+time, preferring anti-tank guns while the enemy has vehicles.
+
+### Size
+
+The art adds to the release; its size is measured and reported with the build.
+
+## Approaches considered
+
+| Approach | Verdict |
+| --- | --- |
+| Hand-held weapons in the shops' pages, team weapons on a third page (chosen) | Uses the shops, unlocks, pick-up and AI that exist |
+| As Blitzkrieg: squad upgrades on its squads | Most of those squads do not exist in Hedgefire |
+| Team weapons from each army's support building | Spreads the new weapons over buildings the shops already gather |
+
+## Verification
+
+- Data: the inventory script's list (recorded here); every copy self-contained (headless check);
+  every build's `--check`; `verify-toolchain.js`; the start-up check (`--boots 20`) after the copies.
+- `blitzkrieg_weapons` (new case, each army, in batches): every hand-held weapon is bought on its page
+  (posted clicks), lies at the shop, is picked up, shows in the soldier's hands (screenshots), fires
+  and deals damage; every team weapon is made on the heavy page, sets up, fires, and its last man
+  flees. The page stays locked without its step. The art log names no missing model, texture or
+  animation.
+- AI: the opponent buys hand-held weapons and builds a heavy weapon in a twenty-minute game.
+- By hand: the manual scene `blitzkrieg_weapons`.

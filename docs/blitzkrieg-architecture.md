@@ -162,7 +162,7 @@ could not cast a targeted Repair with those flags on its own structure (revision
 
 A precedent shows that the engine accepts a combination; how it behaves is measured with the
 [runtime harness](runtime-testing.md). Probes and cases are in `tests/runtime/cases/`; all
-measured from 2026-11-09 to 2026-12-03, with US units unless a row names another army.
+measured from 2026-11-09 to 2026-12-05, with US units unless a row names another army.
 
 | Behaviour | Measured by |
 | --- | --- |
@@ -232,6 +232,9 @@ measured from 2026-11-09 to 2026-12-03, with US units unless a row names another
 | A squad requirement with reason `usage` (`required_player_upgrade`, `required_structure`, `required_entity`, `required_binary_expr` `or`) greys the squad's button and refuses a click; its help shows the engine's "Requires: <name>" in red for every one of these kinds, with no text of its own (`ui_name` 0) | `weapon_production_locks` |
 | A squad queued when its requirement goes stays in the queue, neither made nor refunded (its help reads "Producing..."), and is made at once when the requirement holds again; what is queued behind it is still made | `weapon_production_locks` (stages 5 and 7), `weapon_production_queue_wait` |
 | A stock AI rule's once-a-game roll can be pinned in the AI's state with `AI_DoString` (`s_RANDOM_RULES_PURCHASE1` of `ai/rules_tech_purchase.ai`) | `ai_kampfkraft_centre` |
+| A retreating squad does not go to the nearest of its retreat buildings: with a second HQ 110 m forward, Riflemen 50 m from the stock HQ (71 m from the second) retreated to the second. A retreat ordered to a point (`Cmd_Retreat(group, position)`) keeps the retreat state (`Squad_GetActiveCommand` 11) and speed (19.4 m in 4 s against 11.6 m walking) | `probe_batch_feasibility` (runs `20261205T152452Z`, `20261205T152626Z`), [smart-retreat.md](smart-retreat.md#the-stock-behaviour) |
+| A team weapon whose `on_abandon_action` is `no_action` keeps its last crewman as a one-man squad without the gun, and he obeys orders; with the stock `make_dead` the squad is gone at once | `probe_batch_feasibility` (run `20261205T152300Z`), [crew-flight.md](crew-flight.md#the-stock-behaviour) |
+| One instant reinforcement (`Cmd_InstantReinforceUnit`) fills the first loadout row with room, and adds men far from every reinforcement point | `probe_batch_feasibility` (runs `20261205T152300Z`, `20261205T152626Z`) |
 
 ## This project against these patterns (audit, 2026-11-07)
 

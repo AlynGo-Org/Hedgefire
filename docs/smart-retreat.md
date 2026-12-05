@@ -1,0 +1,103 @@
+# Smart retreat
+
+A retreating squad goes to the nearest place where it can be reinforced, its own or a teammate's,
+instead of always to the HQ; engineers still go to the HQ. Request 6 of the owner's batch of
+2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
+
+Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
+
+## Decisions (owner, 2026-12-05)
+
+- Targets: HQs, production buildings, British trucks while set up, houses converted to forward HQs.
+  Not half-tracks, which move and are often at the front.
+- A teammate's points count too, and squads may reinforce there (added if the stock game does not
+  allow it).
+- Engineers always retreat to the HQ: US Engineers, Wehrmacht Pioneers, British Royal Engineers. The
+  Panzer Elite, who have no engineers, have no exception.
+- Every army and the AI.
+- Answering the design review: the Replacement Depot, which refilled short squads only around the HQ,
+  refills them at every reinforcement point of its player, since retreating squads now stop at the
+  nearest one ([base-reinforcement.md](base-reinforcement.md#decisions-user-2026-11-30) records the
+  change).
+
+## The stock behaviour
+
+- A squad retreats to buildings whose unit types are in its `squad_retreat_ext.retreat_building_types`
+  (stock: `hq`, `hq_wreck`, `retreat_target`); in Skirmish only HQs carry those types.
+- **The engine does not pick the nearest target.** With a second HQ (`hq_2`) placed 110 m forward,
+  Riflemen 50 m from the stock HQ and 71 m from the second both retreated to the second, as did
+  Riflemen beside it (`probe_batch_feasibility`, run `20261205T152452Z`).
+- A retreat ordered to a point (`Cmd_Retreat(group, position)`) keeps the retreat state and speed
+  (run `20261205T152626Z`; see [crew-flight.md](crew-flight.md#the-stock-behaviour)).
+- A squad reinforces only inside the radius of a reinforcement point (`spawner_ext.reinforce_radius`;
+  [base-reinforcement.md](base-reinforcement.md#measured)). Skirmish points: every HQ (25 m); the US
+  Barracks, Weapons Support Center, Motor Pool, Tank Depot and Supply Yard; the Wehrmacht Quarters,
+  Krieg Barracks, Sturm Armory, Panzer Command and Kampfkraft Centre; the Panzer Elite Kampfgruppe
+  Kompanie, Logistik Kompanie, Panzer Artillerie Kommand and Panzerjaeger Kommand; the British HQ,
+  Field Support and Armor Command trucks and the glider HQ; convertible houses (25 m); the M3, 251
+  and 250 half-tracks (20 m).
+- The engine's point test (`WW2Mod.dll` 2.602 at 0x1023D3B0, called by the reinforcement check at
+  0x101D0725) walks every player whose team matches the squad owner's and tests their entities, so a
+  teammate's point most likely counts already. Read in the disassembly, not yet measured.
+
+## Design
+
+### The SCAR rule
+
+One rule, `hedgefire_smart_retreat`, in Hedgefire's copy of `scarutil.scar` (template
+`scripts/templates/smart-retreat.scar`), every 0.25 s under `pcall`:
+
+1. **A new retreat.** A squad whose active command has become the retreat state and that the rule has
+   not yet handled in this retreat.
+2. **Candidates.** The owner's and teammates' (`Player_GetTeam`) entities of the reinforcement-point
+   blueprints in `config/smart-retreat.json`, written by `scripts/build-smart-retreat.js` from every
+   blueprint with a reinforce radius, less the half-tracks. A British truck counts only while set up
+   and a house only once converted; how each state is read is settled by a probe in the build
+   (an upgrade the setup or conversion adds, or the spawner's state).
+3. **Engineers.** Squads of the engineer blueprints listed there take only their owner's HQ
+   blueprints as candidates.
+4. **Nearest.** By straight-line distance from the squad. The squad is ordered
+   `Cmd_Retreat(group, point)`, the point lying inside the target's reinforce radius on the side that
+   faces the squad (radius less 6 m from the building's centre). If no candidate exists, the
+   engine's own retreat stands.
+5. **Done.** When the retreat state ends, the squad is forgotten until its next retreat.
+
+### A teammate's points
+
+If the three-player probe shows that the stock game refuses to reinforce at a teammate's point, the
+engine module's point test is patched to accept it (the patch section of
+[base-reinforcement.md](base-reinforcement.md#the-engine-patch) gets one more site); otherwise nothing
+changes in the engine.
+
+### The Replacement Depot
+
+Its SCAR rule ([base-reinforcement.md](base-reinforcement.md#the-hq-upgrade)) tests a short squad
+against the reinforce radius of every reinforcement point of its player, from the same blueprint list
+as the retreat (a British truck while set up, a house once converted), instead of the HQs alone.
+Cost and time per soldier stay the Reinforce button's.
+
+### Harness
+
+The runtime launcher gets teams: `--ally-race` adds an AI teammate on the tester's team on a map with
+four starts (one start left empty or a second enemy), so cases about teammates can run.
+
+## Approaches considered
+
+| Approach | Verdict |
+| --- | --- |
+| A SCAR rule that turns a new retreat toward the nearest point (chosen) | A retreat to a point is measured to keep the retreat; works for teammates' buildings without changing the engine's target choice |
+| A unit type on every reinforcement building in the squads' retreat lists | The engine does not pick the nearest (measured), so squads would run to an arbitrary one |
+| Patch the engine's target choice | Possible, but the SCAR route is measured and needs no patch |
+
+## Verification
+
+- `smart_retreat` (new case, four armies, with a teammate): a squad nearer its own Barracks than its
+  HQ retreats to the Barracks and can reinforce there; nearer a teammate's building, it goes there and
+  reinforces there (`Cmd_ReinforceUnit` accepted and charged); a half-track nearer than every building
+  is passed over; engineers go to their HQ; a packed British truck is passed over and a set-up one
+  taken; a converted house is taken; the retreat state and speed hold all the way. The AI's squads
+  retreat the same way. With the Replacement Depot bought, a squad that stops at a forward Barracks
+  is refilled there at the Reinforce button's cost and time.
+- Regressions: base reinforcement (`base_reinforcement_hq` extended to a forward point), garrison
+  repair.
+- By hand: the manual scene `smart_retreat`, LAN and campaign.

@@ -25,7 +25,10 @@ checked by hand.
   building the soldiers are added up to the squad's capacity. This is natural and should have been
   there from the start." For every army, checked in every mode.
 - Automatic reinforcement: only around the HQ, in the HQ's own reinforce radius (25 m; the British
-  HQ is their HQ truck).
+  HQ is their HQ truck). **Changed by the owner on 2026-12-05**, with smart retreat: around every
+  reinforcement point of the player, since retreating squads stop at the nearest one
+  ([smart-retreat.md](smart-retreat.md#the-replacement-depot)); not built yet, so the rule still
+  works at the HQs.
 - Each automatic soldier costs and takes what the Reinforce button costs and takes; with too little
   manpower it waits.
 - Upgrade price: 150 manpower and 25 fuel, 45 s research, the same for all four armies.
