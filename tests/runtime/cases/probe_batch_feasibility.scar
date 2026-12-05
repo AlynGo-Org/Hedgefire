@@ -1,0 +1,210 @@
+-- Probe (2026-12-05): engine behaviours that the owner's requests of 2026-12-05 rest on
+-- (docs/roadmap.md). Info lines only; it fails only when a stage cannot be set up.
+-- A. Retreat targets: the tester gets a second HQ (hq_2, unit type hq) 110 m toward the map centre,
+--    and Riflemen 15 m beyond it are ordered to retreat. Logged: the retreat's destination and where
+--    the squad stands 20 s later, as distances to both HQs.
+-- B. Last man: a stock US mortar (its weapon's on_abandon_action is make_dead) and a campaign 88
+--    (88_flak_squad_sp_m01, on_abandon_action no_action) lose all but one crewman. Logged: whether the
+--    last man lives, his squad's size and active command, and whether he obeys a move order.
+-- C. Reinforcement rows: Riflemen (rows: 5 riflemen, 1 sergeant) lose their sergeant, then a rifleman
+--    and the sergeant; one instant reinforcement each time. Logged: which kind came back.
+-- Run: python scripts/run-runtime-test.py probe_batch_feasibility --race allies --enemy-race axis --timeout 600
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local hq1, hq2, retreat = nil, nil, nil
+local mortar, flak, rifles = nil, nil, nil
+local runnerStart = nil
+local SERGEANT = BP_GetEntityBlueprint("ebps/races/allies/soldiers/infantry_rifleman_sergeant.lua")
+
+local function f(value) return string.format("%.1f", value) end
+local function sg(name) return SGroup_CreateIfNotFound("tz_pbf_" .. name) end
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function alive(group) return SGroup_CountSpawned(group) > 0 end
+local function sizeOf(group)
+	if not alive(group) then return 0 end
+	return Squad_Count(first(group))
+end
+local function killAllBut(group, keep, isCrew)
+	local squad = first(group)
+	local crew = {}
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		if isCrew(entity) then table.insert(crew, entity) end
+	end
+	for i = keep + 1, table.getn(crew) do Entity_Kill(crew[i]) end
+	return table.getn(crew)
+end
+local function describe(label, group)
+	if not alive(group) then
+		TZ_Log("info", label .. ": squad gone")
+		return
+	end
+	local squad = first(group)
+	local kinds = {}
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		table.insert(kinds, tostring(BP_GetID(Entity_GetBlueprint(entity))) .. (Entity_IsAlive(entity) and "" or "(dead)"))
+	end
+	local okCommand, command = pcall(Squad_GetActiveCommand, squad)
+	TZ_Log("info", label .. ": " .. Squad_Count(squad) .. " entities [" .. table.concat(kinds, ", ") .. "], active command " .. tostring(okCommand and command or "?"))
+end
+
+local steps = {
+	{name = "setup", wait = 2, run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 5000)
+		hq1 = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, {BP_GetEntityBlueprint("ebps/races/allies/buildings/hq.lua")})
+		TZ_Check("stock HQ found", hq1 ~= nil, "")
+	end},
+	-- A. Retreat targets
+	{name = "second HQ", run = function()
+		local group = EGroup_CreateIfNotFound("tz_pbf_hq2")
+		Util_CreateEntities(me, group, BP_GetEntityBlueprint("ebps/races/allies/buildings/hq_2.lua"), TZ_NearStart(110, 0), 1)
+		hq2 = EGroup_GetSpawnedEntityAt(group, 1)
+		TZ_Check("second HQ placed", hq2 ~= nil, "")
+		-- far: 60 m beyond the second HQ; near: closer to the stock HQ (the control)
+		retreat = {far = sg("retreat_far"), near = sg("retreat_near")}
+		Util_CreateSquads(me, retreat.far, BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), TZ_NearStart(170, 6))
+		Util_CreateSquads(me, retreat.near, BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), TZ_NearStart(45, -25))
+		for name, group in pairs(retreat) do
+			local at = Squad_GetPosition(first(group))
+			TZ_Log("info", "A: Riflemen (" .. name .. ") " .. f(World_DistancePointToPoint(at, Entity_GetPosition(hq1))) .. " m from the stock HQ, " .. f(World_DistancePointToPoint(at, Entity_GetPosition(hq2))) .. " m from the second HQ")
+		end
+	end},
+	{name = "retreat ordered", wait = 3, run = function()
+		Cmd_Retreat(retreat.far)
+		Cmd_Retreat(retreat.near)
+	end},
+	{name = "retreat destination", wait = 2, run = function()
+		for name, group in pairs(retreat) do
+			local squad = first(group)
+			local okCommand, command = pcall(Squad_GetActiveCommand, squad)
+			local has = Squad_HasDestination(squad)
+			local line = "A: (" .. name .. ") active command " .. tostring(okCommand and command or "?") .. ", has destination " .. tostring(has)
+			if has then
+				local target = Squad_GetDestination(squad)
+				line = line .. ", destination " .. f(World_DistancePointToPoint(target, Entity_GetPosition(hq1))) .. " m from the stock HQ and " .. f(World_DistancePointToPoint(target, Entity_GetPosition(hq2))) .. " m from the second HQ"
+			end
+			TZ_Log("info", line)
+		end
+	end},
+	{name = "retreat after 15 s", wait = 15, run = function()
+		for name, group in pairs(retreat) do
+			local at = Squad_GetPosition(first(group))
+			TZ_Log("info", "A: (" .. name .. ") after 15 s: " .. f(World_DistancePointToPoint(at, Entity_GetPosition(hq1))) .. " m from the stock HQ, " .. f(World_DistancePointToPoint(at, Entity_GetPosition(hq2))) .. " m from the second HQ")
+		end
+	end},
+	-- A2. A retreat to a given point (the stock Cmd_Retreat's location argument), against a plain move
+	{name = "retreat to a point", run = function()
+		retreat.point = sg("retreat_point")
+		retreat.walk = sg("retreat_walk")
+		Util_CreateSquads(me, retreat.point, BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), TZ_NearStart(80, 40))
+		Util_CreateSquads(me, retreat.walk, BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), TZ_NearStart(80, 50))
+		retreat.from = {point = Squad_GetPosition(first(retreat.point)), walk = Squad_GetPosition(first(retreat.walk))}
+		Cmd_Retreat(retreat.point, TZ_NearStart(80, -40))
+		Cmd_Move(retreat.walk, TZ_NearStart(80, -30))
+	end},
+	{name = "retreat to a point after 4 s", wait = 4, run = function()
+		local okCommand, command = pcall(Squad_GetActiveCommand, first(retreat.point))
+		local okWalk, walkCommand = pcall(Squad_GetActiveCommand, first(retreat.walk))
+		TZ_Log("info", "A2: retreat to a point: active command " .. tostring(okCommand and command or "?") .. ", moved " .. f(World_DistancePointToPoint(retreat.from.point, Squad_GetPosition(first(retreat.point)))) .. " m in 4 s; plain move: active command " .. tostring(okWalk and walkCommand or "?") .. ", moved " .. f(World_DistancePointToPoint(retreat.from.walk, Squad_GetPosition(first(retreat.walk)))) .. " m")
+	end},
+	-- D. Instant reinforcement far from every reinforcement point
+	{name = "far squad reduced", run = function()
+		retreat.far2 = sg("far_reinforce")
+		Util_CreateSquads(me, retreat.far2, BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), TZ_NearStart(60, 70))
+		local squad = first(retreat.far2)
+		local at = Squad_GetPosition(squad)
+		TZ_Log("info", "D: squad " .. f(World_DistancePointToPoint(at, Entity_GetPosition(hq1))) .. " m from the stock HQ, " .. f(World_DistancePointToPoint(at, Entity_GetPosition(hq2))) .. " m from the second HQ")
+		Entity_Kill(Squad_EntityAt(squad, 0))
+		Entity_Kill(Squad_EntityAt(squad, 1))
+	end},
+	{name = "far squad reinforced", wait = 2, run = function()
+		local before = Squad_Count(first(retreat.far2))
+		local ok, problem = pcall(Cmd_InstantReinforceUnit, retreat.far2, 2)
+		retreat.farBefore = before
+		TZ_Log("info", "D: instant reinforcement far away accepted " .. tostring(ok) .. (ok and "" or (" " .. tostring(problem))) .. "; men before " .. before)
+	end},
+	{name = "far squad after", wait = 3, run = function()
+		TZ_Log("info", "D: men after " .. Squad_Count(first(retreat.far2)))
+	end},
+	-- B. Last man
+	{name = "crews placed", run = function()
+		mortar = sg("mortar")
+		Util_CreateSquads(me, mortar, BP_GetSquadBlueprint("sbps/races/allies/soldiers/mortar_section.lua"), TZ_NearStart(40, -30))
+		flak = sg("flak")
+		Util_CreateSquads(me, flak, BP_GetSquadBlueprint("sbps/races/axis/vehicles/88_flak_squad_sp_m01.lua"), TZ_NearStart(40, 30))
+		describe("B: mortar before", mortar)
+		describe("B: 88 before", flak)
+	end},
+	{name = "crews reduced to one", wait = 5, run = function()
+		local gunner = BP_GetEntityBlueprint("ebps/races/allies/soldiers/mortar_gunner.lua")
+		local flakCrew = BP_GetEntityBlueprint("ebps/races/axis/soldiers/weapon_crew_88.lua")
+		local n1 = killAllBut(mortar, 1, function(e) return Entity_GetBlueprint(e) == gunner end)
+		local n2 = killAllBut(flak, 1, function(e) return Entity_GetBlueprint(e) == flakCrew end)
+		TZ_Log("info", "B: killed all but one of " .. n1 .. " mortar crewmen and " .. n2 .. " 88 crewmen")
+	end},
+	{name = "last men after 3 s", wait = 3, run = function()
+		describe("B: mortar after", mortar)
+		describe("B: 88 after", flak)
+		if alive(flak) then
+			runnerStart = Squad_GetPosition(first(flak))
+			local okMove, problem = pcall(Cmd_Move, flak, TZ_NearStart(10, 0))
+			TZ_Log("info", "B: move order to the 88's last man accepted " .. tostring(okMove) .. (okMove and "" or (" " .. tostring(problem))))
+		end
+	end},
+	{name = "last man after a move order", wait = 8, run = function()
+		describe("B: 88 later", flak)
+		if alive(flak) and runnerStart ~= nil then
+			TZ_Log("info", "B: the 88's survivor moved " .. f(World_DistancePointToPoint(runnerStart, Squad_GetPosition(first(flak)))) .. " m in 8 s")
+		end
+	end},
+	-- C. Reinforcement rows
+	{name = "Riflemen placed", run = function()
+		rifles = sg("rifles")
+		Util_CreateSquads(me, rifles, BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), TZ_NearStart(20, 0))
+		describe("C: Riflemen", rifles)
+	end},
+	{name = "sergeant killed", wait = 2, run = function()
+		killAllBut(rifles, 0, function(e) return Entity_GetBlueprint(e) == SERGEANT end)
+	end},
+	{name = "reinforce once", wait = 2, run = function()
+		local ok, problem = pcall(Cmd_InstantReinforceUnit, rifles, 1)
+		TZ_Log("info", "C: instant reinforcement without the sergeant accepted " .. tostring(ok) .. (ok and "" or (" " .. tostring(problem))))
+	end},
+	{name = "who came back", wait = 3, run = function()
+		local squad = first(rifles)
+		local sergeants = 0
+		for i = 0, Squad_Count(squad) - 1 do
+			if Entity_GetBlueprint(Squad_EntityAt(squad, i)) == SERGEANT then sergeants = sergeants + 1 end
+		end
+		TZ_Log("info", "C: after one reinforcement: " .. Squad_Count(squad) .. " men, sergeants " .. sergeants)
+		local killed = 0
+		for i = Squad_Count(squad) - 1, 0, -1 do
+			local entity = Squad_EntityAt(squad, i)
+			local isSergeant = Entity_GetBlueprint(entity) == SERGEANT
+			if isSergeant or killed == 0 then
+				Entity_Kill(entity)
+				if not isSergeant then killed = 1 end
+			end
+		end
+	end},
+	{name = "reinforce once more", wait = 2, run = function()
+		pcall(Cmd_InstantReinforceUnit, rifles, 1)
+	end},
+	{name = "who came first", wait = 3, run = function()
+		local squad = first(rifles)
+		local sergeants = 0
+		for i = 0, Squad_Count(squad) - 1 do
+			if Entity_GetBlueprint(Squad_EntityAt(squad, i)) == SERGEANT then sergeants = sergeants + 1 end
+		end
+		TZ_Log("info", "C: a rifleman and the sergeant lost, one reinforcement: " .. Squad_Count(squad) .. " men, sergeants " .. sergeants)
+	end},
+}
+TZ_Run(steps)
