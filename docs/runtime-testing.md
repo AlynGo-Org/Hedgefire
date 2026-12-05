@@ -46,8 +46,9 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--play SCENE` | | Instead of a case, a prepared skirmish for a person to test by hand (`tests/runtime/play/SCENE.scar`, for example `garrison_repair_us`): the player's own display and sound settings, nothing quits on its own, and the temporary files go when the game closes |
 | `--frontend-screens SECONDS` | | Instead of a case, the front-end check: start the game's own front end (no scripted launcher), capture its window at these seconds after the start (for example `22,30`), then close the game the check started. The window is not capturable for roughly the first 20 s; the start-up loading screen shows until about 35 s; after that the installed game opens its disc prompt and the Relic Online login over the main menu, which only input can dismiss, so the menu itself is checked by a person |
 | `--movies` | off | With `--frontend-screens`: let the intro movies play (no `-nomovies`), for intro checks |
-| `--map` | `2p_argentan_crossroads` | Multiplayer scenario name |
+| `--map` | `2p_argentan_crossroads`, or `4p_bedum` with `--ally-race` | Multiplayer scenario name |
 | `--race`, `--enemy-race` | `allies`, `axis` | `allies`, `axis`, `allies_commonwealth`, `axis_panzer_elite` |
+| `--ally-race` | none | An AI teammate of this race on the tester's team, the other players AI opponents (`--enemy-race`) on the other team; the map needs four starts. The launcher logs `teams|<index>:<team>,...` |
 | `--timeout` | 300 | Wall-clock seconds before the game is closed |
 | `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
 | `--no-deployment-check` | off | Bisection only (rule 3) |
@@ -202,8 +203,10 @@ only when the fact cannot be measured. Facts measured so far, with their probe, 
 Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; the facts in
 [weapon-production.md](weapon-production.md#measured-2026-12-03)):
 
-- **Only the opponent is an AI.** The launcher's opponent is an AI player (`AI_IsAIPlayer` and
-  `AI_IsEnabled` true, difficulty 2, Hard). The tester's side cannot be handed to the AI:
+- **Only the opponents and a teammate are AIs.** The launcher's opponent is an AI player
+  (`AI_IsAIPlayer` and `AI_IsEnabled` true, difficulty 2, Hard); with `--ally-race`, a teammate and two
+  opponents are (`probe_ally_reinforcement`, run `20261205T172619Z`). The tester's side cannot be
+  handed to the AI:
   `AI_Enable(tester, true)` raises nothing and changes nothing, and `AI_GetDifficulty(tester)` raises
   "CpuPlayer 1000 not enabled". A case about the AI tests the opponent, one army per run
   (`--enemy-race`), against a passive tester.

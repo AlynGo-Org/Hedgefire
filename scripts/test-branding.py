@@ -167,6 +167,26 @@ class BrandingTests(unittest.TestCase):
                 self.assertFalse(marker.exists())
 
 
+class GameRunningTests(unittest.TestCase):
+    """Hedgefire's own executable counts as the game, as RelicCOH.exe does (docs/game-options.md)."""
+
+    @staticmethod
+    def tasklist(rows):
+        return subprocess.CompletedProcess(args=[], returncode=0, stdout=rows, stderr='')
+
+    def test_the_stock_executable_is_the_game(self):
+        with patch.object(branding.subprocess, 'run', return_value=self.tasklist('"RelicCOH.exe","4242","Console","1","900,000 K"\n')):
+            self.assertTrue(branding.game_running())
+
+    def test_hedgefire_executable_is_the_game(self):
+        with patch.object(branding.subprocess, 'run', return_value=self.tasklist('"HedgefireCOH.exe","4243","Console","1","900,000 K"\n')):
+            self.assertTrue(branding.game_running())
+
+    def test_nothing_running(self):
+        with patch.object(branding.subprocess, 'run', return_value=self.tasklist('INFO: No tasks are running which match the specified criteria.\n')):
+            self.assertFalse(branding.game_running())
+
+
 if __name__ == '__main__':
     result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(BrandingTests))
     report = {'tests': result.testsRun, 'failures': len(result.failures), 'errors': len(result.errors),

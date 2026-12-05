@@ -1,0 +1,98 @@
+-- Probe (2026-12-05): can a squad reinforce beside a teammate's reinforcement point in the stock
+-- game? (docs/smart-retreat.md, "A teammate's points"; the engine's point test reads as if it walks
+-- every player of the owner's team.) Info lines only; it fails only when the scene cannot be set up.
+-- The tester and an AI teammate (--ally-race allies) against two AI opponents, every AI off.
+-- Three Riflemen squads of the tester, each with two men killed, each given the Reinforce button's
+-- order (Cmd_ReinforceUnit) with 1000 manpower: one beside the tester's own HQ (control: accepted),
+-- one 10 m from the teammate's HQ, one far from every point (control: refused). Logged per squad:
+-- the order accepted, manpower charged, men after 15 s.
+-- Run: python scripts/run-runtime-test.py probe_ally_reinforcement --race allies --enemy-race axis --ally-race allies --timeout 600
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local ally = nil
+local squads = {}
+local manpowerBefore = 0
+local HQS = {}
+for i = 1, 8 do
+	local name = "hq"
+	if i > 1 then name = "hq_" .. i end
+	table.insert(HQS, BP_GetEntityBlueprint("ebps/races/allies/buildings/" .. name .. ".lua"))
+end
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+
+local function f(value) return string.format("%.1f", value) end
+local function towardCentre(position, d)
+	local length = math.sqrt(position.x * position.x + position.z * position.z)
+	if length < 1 then return position end
+	return World_Pos(position.x - position.x / length * d, position.y, position.z - position.z / length * d)
+end
+local function findHq(player)
+	local start = Player_GetStartingPosition(player)
+	local found = EGroup_CreateIfNotFound("tz_par_hq")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(player, found, start, 60, OT_Player)
+	local hq = nil
+	EGroup_ForEach(found, function(gid, idx, entity)
+		for i = 1, table.getn(HQS) do
+			if hq == nil and Entity_GetBlueprint(entity) == HQS[i] then hq = entity end
+		end
+	end)
+	return hq
+end
+local function place(name, position)
+	local group = SGroup_CreateIfNotFound("tz_par_" .. name)
+	Util_CreateSquads(me, group, RIFLEMEN, position)
+	local squad = SGroup_GetSpawnedSquadAt(group, 1)
+	Entity_Kill(Squad_EntityAt(squad, 0))
+	Entity_Kill(Squad_EntityAt(squad, 1))
+	squads[name] = group
+end
+
+TZ_Run({
+	{name = "players", wait = 2, run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			local okTeam, team = pcall(Player_GetTeam, player)
+			TZ_Log("info", "player " .. i .. ": " .. Player_GetRaceName(player) .. ", team " .. tostring(okTeam and team or "?") ..
+				(player == me and " (tester)" or ""))
+			if player ~= me then
+				AI_Enable(player, false)
+				if okTeam and ally == nil and team == Player_GetTeam(me) then ally = player end
+			end
+		end
+		FOW_RevealAll()
+		TZ_Check("a teammate exists", ally ~= nil, "")
+	end},
+	{name = "squads placed", run = function()
+		local ownHq, allyHq = findHq(me), findHq(ally)
+		TZ_Check("both HQs found", ownHq ~= nil and allyHq ~= nil, tostring(ownHq) .. " " .. tostring(allyHq))
+		place("own", towardCentre(Entity_GetPosition(ownHq), 12))
+		place("ally", towardCentre(Entity_GetPosition(allyHq), 12))
+		place("far", World_Pos(0, 0, 0))
+		for name, group in pairs({own = squads.own, ally = squads.ally, far = squads.far}) do
+			local at = Squad_GetPosition(SGroup_GetSpawnedSquadAt(group, 1))
+			TZ_Log("info", name .. ": " .. f(World_DistancePointToPoint(at, Entity_GetPosition(ownHq))) .. " m from the tester's HQ, " ..
+				f(World_DistancePointToPoint(at, Entity_GetPosition(allyHq))) .. " m from the teammate's HQ")
+		end
+	end},
+	{name = "orders", wait = 2, run = function()
+		Player_SetResource(me, RT_Manpower, 1000)
+		manpowerBefore = Player_GetResource(me, RT_Manpower)
+		for _, name in ipairs({"own", "ally", "far"}) do
+			local before = Player_GetResource(me, RT_Manpower)
+			local ok, problem = pcall(Cmd_ReinforceUnit, squads[name], 1)
+			local okNow, canNow = pcall(Squad_CanInstantReinforceNow, SGroup_GetSpawnedSquadAt(squads[name], 1))
+			TZ_Log("info", name .. ": order " .. tostring(ok) .. (ok and "" or (" " .. tostring(problem))) ..
+				", Squad_CanInstantReinforceNow " .. tostring(okNow and canNow) ..
+				", manpower charged " .. f(before - Player_GetResource(me, RT_Manpower)))
+		end
+	end},
+	{name = "men after 15 s", wait = 15, run = function()
+		for _, name in ipairs({"own", "ally", "far"}) do
+			TZ_Log("info", name .. ": men now " .. Squad_Count(SGroup_GetSpawnedSquadAt(squads[name], 1)) .. " (4 at the order)")
+		end
+		TZ_Log("info", "manpower spent in all " .. f(manpowerBefore - Player_GetResource(me, RT_Manpower)))
+	end},
+})

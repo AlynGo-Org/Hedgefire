@@ -51,6 +51,12 @@ GAME_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-nomovies', '-forceactive'
 # unless the check is about the intro movies.
 FRONTEND_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-forceactive', '-nosound']
 RACES = ['allies', 'axis', 'allies_commonwealth', 'axis_panzer_elite']
+# The executable every run starts (docs/game-options.md: Hedgefire's own copy once it is built).
+EXECUTABLE = GAME / 'RelicCOH.exe'
+DEFAULT_MAP = '2p_argentan_crossroads'
+# A case with an AI teammate (--ally-race) needs a map with four starts: the tester and the teammate
+# on one team, two AI opponents on the other.
+TEAM_MAP = '4p_bedum'
 CSIDL_PERSONAL = 5
 # A crash in the first seconds (exit code 0xFFFFFFFD) is a defect of the deployed data: the one
 # seen so far came from can_repair on panel-health houses (docs/runtime-testing.md). The start is
@@ -252,12 +258,18 @@ def launch(command: list[str], timeout: int, watcher: CaptureWatcher | None = No
 
 def case_command(token: str, speed: int) -> list[str]:
     """The command line of a case run: the game, the scripted front end, the run's token and its speed."""
-    return [str(GAME / 'RelicCOH.exe'), *GAME_ARGS, '-init', game_relative(LAUNCHER),
+    return [str(EXECUTABLE), *GAME_ARGS, '-init', game_relative(LAUNCHER),
             '-hedgefire_test', token, '-hedgefire_speed', str(speed)]
 
 
+def launcher_fields(map_name: str, race: str, enemy_race: str, token: str, ally_race: str | None = None) -> dict:
+    """The %...% fields of the scripted front end; ALLY_RACE is empty without a teammate."""
+    return {'MAP': map_name.lower(), 'RACE': race, 'ENEMY_RACE': enemy_race, 'ALLY_RACE': ally_race or '',
+            'RUN_ID': token}
+
+
 def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True,
-        speed: int = DEFAULT_SPEED) -> dict:
+        speed: int = DEFAULT_SPEED, ally_race: str | None = None) -> dict:
     case_file = CASES / f'{case}.scar'
     if not case_file.is_file():
         raise RuntimeError(f'No such case: {case_file.relative_to(KIT)}')
@@ -272,7 +284,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     token = 'T' + now.strftime('%H%M%S')
     run_dir = RUNS / run_id
     (run_dir / 'logs').mkdir(parents=True)
-    fields = {'MAP': map_name.lower(), 'RACE': race, 'ENEMY_RACE': enemy_race, 'RUN_ID': token}
+    fields = launcher_fields(map_name, race, enemy_race, token, ally_race)
     command = case_command(token, speed)
 
     started = datetime.now(timezone.utc)
@@ -295,10 +307,11 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     passed = status == 'exited' and 'done' in kinds and not failures and not startup_crashes
     result = {
         'run_id': run_id, 'token': token, 'case': case, 'map': map_name, 'race': race, 'enemy_race': enemy_race,
+        'ally_race': ally_race,
         'speed': speed, 'deployment_checked': check_deployment, 'status': status, 'exit_code': exit_code, 'seconds': seconds,
         'attempts': attempts, 'startup_crashes': startup_crashes, 'passed': passed, 'screens': watcher.screens,
         'checks': sum(1 for kind in kinds if kind in ('pass', 'fail')), 'failures': failures,
-        'command': ['RelicCOH.exe', *command[1:]],
+        'command': [EXECUTABLE.name, *command[1:]],
         'logs': [path.name for path in collected],
         'lines': [f'{kind}|{text}' for _, kind, text in lines],
         # [wall seconds after the game's start, line] as the runner first saw each line while the game ran
@@ -318,7 +331,7 @@ def boot_check(count: int, timeout: int, check_deployment: bool = True) -> dict:
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-boots'
     run_dir = RUNS / run_id
     run_dir.mkdir(parents=True)
-    command = [str(GAME / 'RelicCOH.exe'), *GAME_ARGS, '-init', game_relative(LAUNCHER)]
+    command = [str(EXECUTABLE), *GAME_ARGS, '-init', game_relative(LAUNCHER)]
     starts = []
     with BootFiles():
         for _ in range(count):
@@ -340,7 +353,7 @@ def boot_check(count: int, timeout: int, check_deployment: bool = True) -> dict:
     clean = sum(1 for start in starts if start['exit_code'] == BOOT_EXIT_CODE)
     result = {'run_id': run_id, 'boots': count, 'clean': clean, 'startup_crashes': crashes,
               'other': count - clean - crashes, 'deployment_checked': check_deployment,
-              'passed': clean == count, 'command': ['RelicCOH.exe', *command[1:]], 'starts': starts}
+              'passed': clean == count, 'command': [EXECUTABLE.name, *command[1:]], 'starts': starts}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
 
@@ -355,7 +368,7 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True) 
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-frontend'
     run_dir = RUNS / run_id
     (run_dir / 'screens').mkdir(parents=True)
-    command = [str(GAME / 'RelicCOH.exe'), *FRONTEND_ARGS, *([] if movies else ['-nomovies'])]
+    command = [str(EXECUTABLE), *FRONTEND_ARGS, *([] if movies else ['-nomovies'])]
     started = time.monotonic()
     process = subprocess.Popen(command, cwd=GAME)
     screens = []
@@ -377,7 +390,7 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True) 
             process.wait(timeout=60)
     passed = exit_code is None and len(screens) == len(seconds) and all('file' in screen for screen in screens)
     result = {'run_id': run_id, 'movies': movies, 'deployment_checked': check_deployment, 'passed': passed,
-              'exit_code_before_close': exit_code, 'screens': screens, 'command': ['RelicCOH.exe', *command[1:]]}
+              'exit_code_before_close': exit_code, 'screens': screens, 'command': [EXECUTABLE.name, *command[1:]]}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
 
@@ -395,7 +408,8 @@ def seconds_list(text: str) -> list[float]:
     return values
 
 
-def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment: bool = True) -> dict:
+def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment: bool = True,
+         ally_race: str | None = None) -> dict:
     """Open a prepared skirmish for a person to play, and clean up after they close the game."""
     scene_file = SCENES / f'{scene}.scar'
     if not scene_file.is_file():
@@ -405,8 +419,8 @@ def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment
     if check_deployment:
         deployment_ok()
     token = 'P' + datetime.now(timezone.utc).strftime('%H%M%S')
-    fields = {'MAP': map_name.lower(), 'RACE': race, 'ENEMY_RACE': enemy_race, 'RUN_ID': token}
-    command = [str(GAME / 'RelicCOH.exe'), *PLAY_ARGS, '-init', game_relative(LAUNCHER), '-hedgefire_test', token]
+    fields = launcher_fields(map_name, race, enemy_race, token, ally_race)
+    command = [str(EXECUTABLE), *PLAY_ARGS, '-init', game_relative(LAUNCHER), '-hedgefire_test', token]
     started = datetime.now(timezone.utc)
     with TestFiles(scene_file, fields):
         exit_code = subprocess.Popen(command, cwd=GAME).wait()
@@ -415,7 +429,7 @@ def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment
             'passed': True, 'note': 'played by hand; the temporary files are removed'}
 
 
-def main() -> int:
+def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('case', nargs='?', help='file name in tests/runtime/cases without .scar')
     parser.add_argument('--boots', type=int, metavar='N', help='start-up check instead of a case: start the game N times and count crashes')
@@ -423,30 +437,47 @@ def main() -> int:
     parser.add_argument('--frontend-screens', type=seconds_list, metavar='SECONDS',
                         help='instead of a case: start the real front end and capture it at these seconds (comma-separated)')
     parser.add_argument('--movies', action='store_true', help='with --frontend-screens: let the intro movies play')
-    parser.add_argument('--map', default='2p_argentan_crossroads', help='multiplayer scenario name (default: %(default)s)')
+    parser.add_argument('--map', default=None,
+                        help=f'multiplayer scenario name (default: {DEFAULT_MAP}, or {TEAM_MAP} with --ally-race)')
     parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')
-    parser.add_argument('--enemy-race', choices=RACES, default='axis', help='race of the AI opponent (default: %(default)s)')
+    parser.add_argument('--enemy-race', choices=RACES, default='axis', help='race of the AI opponents (default: %(default)s)')
+    parser.add_argument('--ally-race', choices=RACES, default=None,
+                        help='race of an AI teammate on the tester\'s team; the map then needs four starts')
     parser.add_argument('--timeout', type=int, default=300, help='wall-clock seconds before the game is closed (default: %(default)s)')
     parser.add_argument('--speed', type=speed_value, default=DEFAULT_SPEED,
                         help='with a case: game seconds per real second, 1 for real time; screenshots are taken at real time (default: %(default)s)')
     parser.add_argument('--no-deployment-check', action='store_true',
                         help='only for bisection experiments that change the deployed mod on purpose; never for a verdict')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens)) != 1:
         parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS')
     if args.boots is not None and args.boots < 1:
         parser.error('--boots needs at least one start')
     if args.movies and args.frontend_screens is None:
         parser.error('--movies only goes with --frontend-screens')
+    return args
+
+
+def map_for(args: argparse.Namespace) -> str:
+    """The map asked for, else the four-start map when there is a teammate, else the default."""
+    if args.map:
+        return args.map
+    return TEAM_MAP if args.ally_race else DEFAULT_MAP
+
+
+def main() -> int:
+    args = parse_args(sys.argv[1:])
+    map_name = map_for(args)
     try:
         if args.frontend_screens is not None:
             result = frontend(args.frontend_screens, args.movies, not args.no_deployment_check)
         elif args.play is not None:
-            result = play(args.play, args.map, args.race, args.enemy_race, not args.no_deployment_check)
+            result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race)
         elif args.boots is not None:
             result = boot_check(args.boots, args.timeout, not args.no_deployment_check)
         else:
-            result = run(args.case, args.map, args.race, args.enemy_race, args.timeout, not args.no_deployment_check, speed=args.speed)
+            result = run(args.case, map_name, args.race, args.enemy_race, args.timeout, not args.no_deployment_check,
+                         speed=args.speed, ally_race=args.ally_race)
     except (OSError, RuntimeError, ValueError) as error:
         print(f'Runtime test not run: {error}', file=sys.stderr)
         return 2

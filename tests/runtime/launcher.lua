@@ -8,6 +8,9 @@ local wanted_map = "%MAP%"
 -- an index is read as the name "0" and the front end refuses the setup.
 local local_race = "%RACE%"
 local enemy_race = "%ENEMY_RACE%"
+-- Empty unless the run has an AI teammate (--ally-race): then the first other player is that
+-- teammate on the tester's team, and every other player an AI opponent on the other team.
+local ally_race = "%ALLY_RACE%"
 local run_id = "%RUN_ID%"
 
 local function log(text)
@@ -39,19 +42,32 @@ end
 
 SCRIPT_Connect = function()
 	local me = GetPlayerLocalIndex()
+	local teams = {}
+	local allyGiven = false
 	for i = 0, GetPlayerCount() - 1 do
+		local team = i
 		if i == me then
 			SetPlayerName(i, "Tester")
 			SetPlayerRace(i, local_race)
+			if ally_race ~= "" then team = 0 end
+		elseif ally_race ~= "" and not allyGiven then
+			allyGiven = true
+			SetPlayerToAI(i)
+			SetPlayerName(i, "Ally")
+			SetPlayerRace(i, ally_race)
+			team = 0
 		else
 			SetPlayerToAI(i)
 			SetPlayerName(i, "Target")
 			SetPlayerRace(i, enemy_race)
+			if ally_race ~= "" then team = 1 end
 		end
-		SetPlayerTeam(i, i)
+		SetPlayerTeam(i, team)
 		SetPlayerReady(i)
+		table.insert(teams, tostring(i) .. ":" .. tostring(team))
 	end
 	log("players|" .. tostring(GetPlayerCount()) .. "|local|" .. tostring(me))
+	log("teams|" .. table.concat(teams, ","))
 end
 
 SCRIPT_After = function()

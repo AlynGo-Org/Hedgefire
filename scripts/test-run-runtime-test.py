@@ -9,7 +9,7 @@ spec = importlib.util.spec_from_file_location('run_runtime_test', Path(__file__)
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 
-FIELDS = {'MAP': '2p_argentan_crossroads', 'RACE': 'allies', 'ENEMY_RACE': 'axis', 'RUN_ID': 'T120000'}
+FIELDS = {'MAP': '2p_argentan_crossroads', 'RACE': 'allies', 'ENEMY_RACE': 'axis', 'ALLY_RACE': '', 'RUN_ID': 'T120000'}
 
 
 class TestFilesTests(unittest.TestCase):
@@ -235,6 +235,30 @@ class ParseTests(unittest.TestCase):
             lines = runner.parse('T120000', [log])
         self.assertEqual([kind for _, kind, _ in lines], ['pass', 'fail', 'done'])
         self.assertEqual(lines[1][2], 'bunker: repair stops|gained 3')
+
+
+class TeamsTests(unittest.TestCase):
+    """An AI teammate on the tester's team needs a map with four starts (docs/runtime-testing.md)."""
+
+    def test_ally_race_is_parsed_and_needs_four_starts(self):
+        args = runner.parse_args(['smart_retreat', '--race', 'allies', '--enemy-race', 'axis', '--ally-race', 'allies_commonwealth'])
+        self.assertEqual(args.ally_race, 'allies_commonwealth')
+        self.assertEqual(runner.map_for(args), runner.TEAM_MAP)
+
+    def test_no_ally_keeps_the_two_player_map(self):
+        args = runner.parse_args(['smoke'])
+        self.assertIsNone(args.ally_race)
+        self.assertEqual(runner.map_for(args), '2p_argentan_crossroads')
+
+    def test_an_explicit_map_wins(self):
+        args = runner.parse_args(['smoke', '--map', '4p_linden', '--ally-race', 'axis'])
+        self.assertEqual(runner.map_for(args), '4p_linden')
+
+    def test_fields_carry_the_ally(self):
+        fields = runner.launcher_fields('2p_x', 'allies', 'axis', 'T1', ally_race='axis_panzer_elite')
+        self.assertEqual(fields['ALLY_RACE'], 'axis_panzer_elite')
+        self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['ALLY_RACE'], '')
+        self.assertEqual(runner.launcher_fields('2P_X', 'allies', 'axis', 'T1')['MAP'], '2p_x')
 
 
 if __name__ == '__main__':

@@ -36,9 +36,13 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
   Kompanie, Logistik Kompanie, Panzer Artillerie Kommand and Panzerjaeger Kommand; the British HQ,
   Field Support and Armor Command trucks and the glider HQ; convertible houses (25 m); the M3, 251
   and 250 half-tracks (20 m).
-- The engine's point test (`WW2Mod.dll` 2.602 at 0x1023D3B0, called by the reinforcement check at
-  0x101D0725) walks every player whose team matches the squad owner's and tests their entities, so a
-  teammate's point most likely counts already. Read in the disassembly, not yet measured.
+- **A teammate's point counts in the stock game.** The engine's point test (`WW2Mod.dll` 2.602 at
+  0x1023D3B0, called by the reinforcement check at 0x101D0725) walks every player whose team matches
+  the squad owner's; measured (`probe_ally_reinforcement`, run `20261205T172619Z`, on `4p_bedum`):
+  Riflemen 13 m from the teammate's HQ took the Reinforce button's order, paid 27 manpower and gained
+  a man, as beside their own HQ; 146 m from every point the order was taken but charged nothing and
+  added no one. `Squad_CanInstantReinforceNow` answered true in all three places, so it does not test
+  the place.
 
 ## Design
 
@@ -69,10 +73,8 @@ retreat. How the rule tells a mission from a skirmish is settled in the build fr
 
 ### A teammate's points
 
-If the three-player probe shows that the stock game refuses to reinforce at a teammate's point, the
-engine module's point test is patched to accept it (the patch section of
-[base-reinforcement.md](base-reinforcement.md#the-engine-patch) gets one more site); otherwise nothing
-changes in the engine.
+The stock game already reinforces a squad at a teammate's point (measured, above), so the engine
+does not change; the rule only has to send the squad there.
 
 ### The Replacement Depot
 

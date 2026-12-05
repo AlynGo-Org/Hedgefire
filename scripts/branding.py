@@ -125,10 +125,15 @@ def verify_active(mod_root=MOD, state_file=STATE):
     return problems
 
 
+# Both executables run the game: the stock one and Hedgefire's copy (docs/game-options.md).
+GAME_EXECUTABLES = ('RelicCOH.exe', 'HedgefireCOH.exe')
+
+
 def game_running():
-    result = subprocess.run(['tasklist.exe', '/FI', 'IMAGENAME eq RelicCOH.exe', '/FO', 'CSV', '/NH'],
+    result = subprocess.run(['tasklist.exe', '/FO', 'CSV', '/NH'],
                             capture_output=True, text=True, check=True, creationflags=subprocess.CREATE_NO_WINDOW)
-    return '"reliccoh.exe"' in result.stdout.lower()
+    listed = result.stdout.lower()
+    return any(f'"{name.lower()}"' in listed for name in GAME_EXECUTABLES)
 
 
 @contextmanager

@@ -92,7 +92,7 @@ record, keep going.
 - Create: `tests/runtime/cases/probe_ally_reinforcement.scar`
 - Modify: `docs/runtime-testing.md` (options table, teams)
 
-- [ ] **Step 1: Write the failing unit tests** in `scripts/test-run-runtime-test.py`:
+- [x] **Step 1: Write the failing unit tests** in `scripts/test-run-runtime-test.py`:
 
 ```python
     def test_ally_race_is_parsed_and_needs_four_starts(self):
@@ -114,11 +114,11 @@ record, keep going.
 `branding.game_running` gets a test in `scripts/test-branding.py` that patches `subprocess.run` to
 return a `HedgefireCOH.exe` row and expects `True`.
 
-- [ ] **Step 2: Run them and see them fail.** `python -m unittest test-run-runtime-test test-branding`
+- [x] **Step 2: Run them and see them fail.** `python -m unittest test-run-runtime-test test-branding`
   from `scripts`. Expected: `AttributeError: ... parse_args` / `map_for` / `launcher_fields`, and the
   branding test failing.
 
-- [ ] **Step 3: Implement.**
+- [x] **Step 3: Implement.**
   - `branding.game_running()` asks `tasklist` for both image names (`RelicCOH.exe`,
     `HedgefireCOH.exe`) and returns `True` when either row is there.
   - In the runner: factor argument parsing into `parse_args(argv)`; add `--ally-race` (choices
@@ -133,9 +133,9 @@ return a `HedgefireCOH.exe` row and expects `True`.
     "Ally"; every other index is an AI on team 1 with `enemy_race`; without an ally, as today
     (`SetPlayerTeam(i, i)`). Log `teams|<index>:<team>...`.
 
-- [ ] **Step 4: Run the unit tests and see them pass.** Same command. Expected: `OK`.
+- [x] **Step 4: Run the unit tests and see them pass.** Same command. Expected: `OK`.
 
-- [ ] **Step 5: Probe teammates in game.** `tests/runtime/cases/probe_ally_reinforcement.scar`:
+- [x] **Step 5: Probe teammates in game.** `tests/runtime/cases/probe_ally_reinforcement.scar`:
   stage 1 logs every player's index, race and `Player_GetTeam`; stage 2 places a tester's Riflemen
   squad of four men 10 m from the ally's HQ (found with `TZ_FindOwnEntity` adapted to the ally's
   start, `Player_GetStartingPosition(ally)`), 150 m from every tester's point, gives the tester 500
@@ -146,10 +146,10 @@ return a `HedgefireCOH.exe` row and expects `True`.
   Record the result in `docs/smart-retreat.md` ("The stock behaviour") and the measured table of
   `docs/blitzkrieg-architecture.md`. If the stock game refuses, Task 4 Step 6 patches the engine.
 
-- [ ] **Step 6: Document** the new option and the teams in `docs/runtime-testing.md` (options table,
+- [x] **Step 6: Document** the new option and the teams in `docs/runtime-testing.md` (options table,
   "Only the opponent is an AI" becomes "the opponents and an optional teammate are AIs").
 
-- [ ] **Step 7: Commit.**
+- [x] **Step 7: Commit.**
 
 ```powershell
 python scripts/check-identity.py --tracked --git
@@ -1212,4 +1212,4 @@ git commit -m "Record the batch of 2026-12-05 as built and verified"
 
 Rulings made while running, in order (`Ruling: <what> — <why> — <what it costs if wrong>`):
 
-(none yet)
+1. Task 1: the four-start map `4p_bedum` is in the scenario list (launcher line `map|4p_bedum`), and the stock game reinforces at a teammate's point (run `20261205T172619Z`), so Task 4 Step 6 (the engine patch for teammates) does not apply — measured, not a ruling.
