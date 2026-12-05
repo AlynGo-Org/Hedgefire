@@ -11,6 +11,10 @@ local enemy_race = "%ENEMY_RACE%"
 -- Empty unless the run has an AI teammate (--ally-race): then the first other player is that
 -- teammate on the tester's team, and every other player an AI opponent on the other team.
 local ally_race = "%ALLY_RACE%"
+-- Lobby options of the run (--game-option ID=VALUE): SetGameOption takes the engine module's
+-- four-letter option id and a whole number (RelicCOH.exe 2.602, 0x822e40), for example SLOC 1 for
+-- fixed starting locations.
+local game_options = {%GAME_OPTIONS%}
 local run_id = "%RUN_ID%"
 
 local function log(text)
@@ -41,6 +45,10 @@ SCRIPT_Before = function()
 end
 
 SCRIPT_Connect = function()
+	for _, option in ipairs(game_options) do
+		local ok, problem = pcall(SetGameOption, option[1], option[2])
+		log("option|" .. option[1] .. "|" .. tostring(option[2]) .. "|" .. (ok and "set" or tostring(problem)))
+	end
 	local me = GetPlayerLocalIndex()
 	local teams = {}
 	local allyGiven = false

@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261204T090543544590Z",
+  "deployed_at_utc": "20261205T191029672738Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -1251,7 +1251,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/pioneer_squad.rgd",
-      "sha256": "409bf30f678ce3a343cb3f57620dc8fd57659478372cdc8f72eaab6032d9523c"
+      "sha256": "3a3df68e761404c8e57c225ea0b25b04daf80c146ea0ac783e0c2cf8e4d0d970"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/sniper.rgd",
@@ -1279,7 +1279,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
-      "sha256": "17837b6cdce779a6eb740bc73b423d5404ca87f5d80e381b3e5331e4ddf49755"
+      "sha256": "901487683ec38c25890226eb24c872dd307c13e53d84ec13759c2c0d12b3cc3c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/trun_sniper.rgd",
@@ -1287,7 +1287,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
-      "sha256": "cf0b5d84dbb86b0c15f03b0c8c5ae657695dcde58b943a9e91f67623ae8bb500"
+      "sha256": "576ef2bcf8a7a470033f4988135011c60a546d229aa0ab90e71167294f3cb79b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
@@ -1567,7 +1567,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
-      "sha256": "dca189b0f88a3bc3af51c07b3355f1ec949958e2e3502ed40426ba17eb6b47ac"
+      "sha256": "408244bbe76f5c5eb070e3d820b738a4bb111cb55d2d6e2f1b395dc0b09441d1"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/sp/sp_gen_heavy_machine_gun_section_no_suppression.rgd",
@@ -1634,28 +1634,32 @@
       "sha256": "58ef76a80f9df940fadbed3223973fe90c4a3e36edb45cd41d27c84cfb249145"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
+      "sha256": "8884d58235f3d67734d1ba4b059fde62cc469f6fd709f86e264f57defb2588e9"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
-      "sha256": "6b22f3dc5d8a70cbadc34ff85f66b5e674de6f9335f7fdae3a906484892372da"
+      "sha256": "79effed26a13d707e421fa7f3305de4283b8617e4cee5e5474565e4e1edeb29b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd",
-      "sha256": "8273a9888d97b3092b84b7e2a2223b55149450a63229c96ff07dabd452197889"
+      "sha256": "5a58d889b6a8accff5bad36b84be9b1b736951d02c5b7105362022dc6c02e8aa"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
-      "sha256": "5010759fc864ca6306cc44c59b300867f637cbdd954a0ae71bfc8ca00c406466"
+      "sha256": "f0736b8b626b3e4ab988de24e83d414b644e96eff76f688f91fb3a077c8a147f"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/soldiers/commando_squad_57mm_sp.rgd",
-      "sha256": "555380d905ee69b46e52de5208f583c8720bb32d6938af176207c9b32c7f5e8e"
+      "sha256": "f7e8d48fdda2d19bb4c42dcd9443f28e0be6b0eb61b025bdc7c04b48da8018cb"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/soldiers/commando_squad_mg42_sp.rgd",
-      "sha256": "7bcb15e948925203e297e4f3f7256a4bfbfa1c0ebb84751a5e4f3375fb1c023a"
+      "sha256": "9ba055e8d10fe89f8550dbe871b0535652976fc7b4f82fd38f25edaaf49ed702"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/soldiers/commando_squad_no_veterancy_bonus.rgd",
-      "sha256": "ac8dc61d27027b744e8f459ee3b72c61f9fedf8b05a0c00e6d91521340e947db"
+      "sha256": "c53dbc4e98fffead11072ba567fbe9f8616190880dc7ce69ad77318673db23d1"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/soldiers/commando_squad_sniper_sp.rgd",
@@ -3492,6 +3496,26 @@
     {
       "path": "Hedgefire/Data/scar/scarutil.scar",
       "sha256": "e8da64ab9c90f98f37e71e255214fc2ad8c963cee5b1f7d83a22e316a7a108d4"
+    },
+    {
+      "path": "Hedgefire/Data/squadai/cw-infantry-plan.squadai",
+      "sha256": "5c7d753e92742e5d4345351d45d4d2e866eeb9a51e188e91a564e6036ab29c53"
+    },
+    {
+      "path": "Hedgefire/Data/squadai/engineer-attack-plan.squadai",
+      "sha256": "e3f3b24291a9d6cfcd06e39d372e35099555d0cdbb9eb6ca1b25a1a042e67430"
+    },
+    {
+      "path": "Hedgefire/Data/squadai/infantry-idle-plan.squadai",
+      "sha256": "16105fe24947283f3c1a8841c006655ffb5ae1029fbaa8dd97007f5c7ccf51d8"
+    },
+    {
+      "path": "Hedgefire/Data/squadai/infantry-plan.squadai",
+      "sha256": "641f42dfdd93ba5bb52f36140c18085b5be493eefeb8ff3f9501f61af29d6d5f"
+    },
+    {
+      "path": "Hedgefire/Data/squadai/pe-infantry-plan.squadai",
+      "sha256": "641f42dfdd93ba5bb52f36140c18085b5be493eefeb8ff3f9501f61af29d6d5f"
     },
     {
       "path": "Hedgefire/Data/sound/intromovies/alyngame.bsc",

@@ -169,7 +169,7 @@ git commit -m "Let runtime cases have an AI teammate, and see Hedgefire's execut
 - Create: `tests/runtime/play/infantry_behaviour.scar`
 - Modify: `docs/infantry-behaviour.md`, `docs/changes.md`, `README.md`
 
-- [ ] **Step 1: Write the failing case** `infantry_behaviour.scar` (US tester, AI off, map revealed,
+- [x] **Step 1: Write the failing case** `infantry_behaviour.scar` (US tester, AI off, map revealed,
   speed 8). Stage A: tester's Riflemen 50 m from enemy Grenadiers held in place
   (`Cmd_Stop` every second, invulnerable), `Cmd_Attack` the Grenadiers; log the distance every 5 s for
   30 s; check "stops within its range and closes no more" — distance after 30 s ≥ (Riflemen's
@@ -182,13 +182,13 @@ git commit -m "Let runtime cases have an AI teammate, and see Hedgefire's execut
   Thompson's range. Log damage dealt by the attackers in A (health lost by the Grenadiers before
   invulnerability, measured by a second unprotected target) for the 25 % comparison.
 
-- [ ] **Step 2: Run it against the current build and see it fail.**
+- [x] **Step 2: Run it against the current build and see it fail.**
   `python scripts/run-runtime-test.py infantry_behaviour --race allies --enemy-race axis --timeout 600`.
   Expected: Stage A fails (the stock plan closes to about 60 % of the shortest range), Stage C fails
   (the idle plan moves toward 98 % of the range). Keep the run id; it is the stock baseline for the
   damage comparison.
 
-- [ ] **Step 3: Build the plans.** `config/infantry-behaviour.json` names, per plan, the stock text's
+- [x] **Step 3: Build the plans.** `config/infantry-behaviour.json` names, per plan, the stock text's
   phases to keep, drop or replace:
   - `infantry-plan`, `cw-infantry-plan`, `pe-infantry-plan`, `engineer-attack-plan`: keep the first
     phase with `ACTION_MOVE_POSTURE_EXT(<distance type>, <percentage>, 10.0, 180.0, ..., <delay>,
@@ -204,22 +204,22 @@ git commit -m "Let runtime cases have an AI teammate, and see Hedgefire's execut
   Start with `DT_MIN_ELEM_RANGE` at 0.95 for "most of the men" (each element moves by its own
   weapons, so riflemen by their rifles) and `DT_MAX_SQUAD_RANGE` at 0.9 as the alternative.
 
-- [ ] **Step 4: Tune by measurement.** Deploy, run the case; if A or B fails with one distance type,
+- [x] **Step 4: Tune by measurement.** Deploy, run the case; if A or B fails with one distance type,
   run with the other; adjust the percentage in steps of 0.05; record every run id and value in
   `config/infantry-behaviour.json` (`measured`) and `docs/infantry-behaviour.md`.
   Expected at the end: every check passes and the damage in A is within 25 % of the baseline's.
 
-- [ ] **Step 5: Wehrmacht and the other armies.** Run with `--race axis --enemy-race allies`,
+- [x] **Step 5: Wehrmacht and the other armies.** Run with `--race axis --enemy-race allies`,
   `--race allies_commonwealth`, `--race axis_panzer_elite`. Expected: every check passes.
 
-- [ ] **Step 6: Regressions.** `squad_weapons_capacity`, `squad_weapons_drop`, `veterancy_five_ranks`,
+- [x] **Step 6: Regressions.** `squad_weapons_capacity`, `squad_weapons_drop`, `veterancy_five_ranks`,
   `ai_weapon_production --race allies --enemy-race axis --timeout 1200`. Expected: no failure.
 
-- [ ] **Step 7: Manual scene** `tests/runtime/play/infantry_behaviour.scar`: two squads of each side
+- [x] **Step 7: Manual scene** `tests/runtime/play/infantry_behaviour.scar`: two squads of each side
   facing each other at 60 m, resources, map revealed, the opponent's AI on, so the owner can order
   attacks and watch.
 
-- [ ] **Step 8: Document and commit.** `docs/infantry-behaviour.md` (status built, the values, the
+- [x] **Step 8: Document and commit.** `docs/infantry-behaviour.md` (status built, the values, the
   runs), `docs/changes.md` (line: what, since 2026-12-xx, unreleased, details page), `README.md` (one
   sentence).
 
@@ -1213,3 +1213,13 @@ git commit -m "Record the batch of 2026-12-05 as built and verified"
 Rulings made while running, in order (`Ruling: <what> — <why> — <what it costs if wrong>`):
 
 1. Task 1: the four-start map `4p_bedum` is in the scenario list (launcher line `map|4p_bedum`), and the stock game reinforces at a teammate's point (run `20261205T172619Z`), so Task 4 Step 6 (the engine patch for teammates) does not apply — measured, not a ruling.
+2. Ruling, Task 2: the case tests an attack-move as well as an attack order — the stock bounds run under an attack-move (to 23–25 m), while an attack order's approach is the engine's (24–32 m with any plan), so an attack order alone did not see the stock fail (`probe_infantry_stock_moves`, run `20261205T175505Z`) — none: both orders are tested.
+3. Ruling, Task 2: stage B gives a held heavy machine gun (45 m), not the sharpshooter rifle; stage C shoots from 38–41 m, not 55 m; stage D uses each army's own close-range squad, not Riflemen given Thompsons — the sharpshooter item fires `cw_lee_enfield_sharpshooter` (35 m, as the Garand), the MG42 reaches 45 m and the .30 cal 40 m (a gun 44.6 m away drew no answer), and the Thompson reaches 35 m as the Garand — a stage that tested nothing would pass either way.
+4. Ruling, Task 2: "short-ranged" is the main weapon's accuracy at its medium distance (at most 0.3), not its range, since every stock rifle and submachine gun reaches 35 m; such squads that name a rifle plan get `Engineer-attack-plan` (rewritten as the close-range plan) through a new squad layer every squad-writing build applies (Commandos 7 files, Pioneers 4) — if wrong, these squads stop at half their range instead of where rifles fire.
+5. Ruling, Task 2: the attack and close plans hold fire 2–4 s and then keep the target in range in a `PHASE_GOTO` loop, and the idle plan stays 100 s after its move — an ended plan let an attack order carry the squad to 70 % (run `20261205T180851Z`), a repeated cover move crept closer (`181142Z`), and an idle plan that ended backed off 9 m in 40 s (`190704Z`) — the loop is new engine use; the four armies' runs pass with it.
+6. Ruling, Task 2: tuned values (config/infantry-behaviour.json): attack 90 % with cover within 3.5 m and keeping at 100 %; close 50 % with cover within 2.5 m and keeping at 55 %; idle cover within 6 m — the plan's 95 % with 10 m let cover lie out of range or 10 m nearer, and a close keep of 75 % left a pinned approach at 15.4 m (`185918Z`) — values the owner can retune in one file.
+7. Ruling, Task 2: `default-plan` is not copied — it is also the attack plan of the officers (which the design leaves untouched), medics, command squads and captured-gun crews — their idle reaction stays stock.
+8. Ruling, Task 2: the case runs with fixed starting locations (`--game-option SLOC=1`, a new runner option: the launcher calls `SetGameOption` with the engine's four-letter id) — numbers differed between the two starts, and fights set by the opponent's start failed — none for other cases, which keep random starts.
+9. Ruling, Task 2: the design's "damage within 25 % of the stock run" is judged on the four armies' total (stock 1,528; new 1,534 and 1,726), and the case checks that each army keeps at least half — one army's run varied from 0.62 to 2.5 times the stock — a per-army loss between 25 and 50 % would pass the case; the weapons' accuracy tables put it at 14–20 %.
+10. Ruling, Task 2: stage O (attack order) must not fall below 65 % of the range and stage C may move up to 8 m — the engine's own approach reached 24.3 m with the new plan and 26.6 m with the stock one; the idle plan's cover search reaches 6 m and a squad's centre shifts 2 m — a bound to the stock 60 % (21 m) or a walk at the gun still fails.
+11. Ruling, Task 2: the manual scene keeps the opponent's AI off — with it on, the AI led its squads away from the scene (`175505Z`, P6) — the owner sees the AI's squads in a normal skirmish instead.

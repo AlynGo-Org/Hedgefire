@@ -1,0 +1,67 @@
+
+-- command macros
+import("squadai-util")
+
+-- squadai plan file
+
+------------------------------------------------------------------------------
+-- sound options
+
+sound = 
+{
+	soundDirectory	= "Battle_Chatter",
+	soundPercentage	= 30.0,
+}
+
+------------------------------------------------------------------------------
+-- plan
+
+plan = 
+{
+	------------------------------------------------------------------------------
+	-- Hedgefire (docs/infantry-behaviour.md): One move to the range most of the squad's men fire from
+	-- (each element by its own shortest weapon), into the best cover within 3.5 m on any side, so that
+	-- cover behind still lies within range, and only when the target is not in range already; no
+	-- further bounds and no line-of-sight moves. It then keeps the target within its whole range.
+	{
+		type = DATA_PHASE,
+		name = "HEDGEFIRE: to where most men fire, into cover",
+		{
+			apply_to = ET_All,
+			actions = 
+			{
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_ELEM_RANGE, 0.9, 3.5, 180.0, "squad_formations/squad_ai.lua", PACE_VERYFAST, PACE_VERYFAST, POSTURE_CROUCH, POSTURE_PRONE, 0.5, true, false, false ),
+			}
+		},
+	},
+	------------------------------------------------------------------------------
+	-- After its move an attack plan holds and fires for 2 to 4 s (the stock return-fire wait), then
+	-- keeps the target in range, for as long as the attack lasts: a plan that ends lets an attack
+	-- order carry the squad on to about 70 % of its range (run 20261205T180851Z). The keeping move
+	-- goes to the move's keep_percentage of the range, without a cover search and without stepping
+	-- back, so it moves only when the target has gone beyond that; repeating the move with its cover
+	-- search crept 3 to 6 m closer each time (run 20261205T181142Z).
+	{
+		type = DATA_PHASE,
+		name = "HEDGEFIRE: hold and fire",
+		{
+			apply_to = ET_All,
+			actions = 
+			{
+				ACTION_WAIT_RANDOM( 2.0, 4.0 ),
+			}
+		},
+	},
+	{
+		type = DATA_PHASE,
+		name = "HEDGEFIRE: keep the target in range",
+		{
+			apply_to = ET_All,
+			actions = 
+			{
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_ELEM_RANGE, 1.0, 0.0, 0.0, "squad_formations/squad_ai.lua", PACE_VERYFAST, PACE_VERYFAST, POSTURE_CROUCH, POSTURE_PRONE, 0.5, false, false, false ),
+			}
+		},
+	},
+	PHASE_GOTO( "HEDGEFIRE: hold again", "HEDGEFIRE: hold and fire" ),
+}

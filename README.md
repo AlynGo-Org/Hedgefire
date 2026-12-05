@@ -56,9 +56,12 @@ See `docs/weapon-production.md`. Every weapon they sell shows in the hands of ev
 it, and a soldier holding a heavy machine gun is animated as a team's gunner (carried on the march,
 set up on its tripod to fire) through Hedgefire's copy of the gunners' motion tree:
 `docs/held-weapon-models.md`.
+Infantry in a fight advance only to where most of their men fire and take cover there, and an idle
+squad under fire stays in cover, through Hedgefire's copies of the stock squad AI plans:
+`docs/infantry-behaviour.md`.
 Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
-veterancy squad layer and the squad weapons layer, which every build that writes a squad file
-applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the
+veterancy squad layer, the squad weapons layer and the infantry behaviour layer, which every build
+that writes a squad file applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the
 weapon production layer, which every build that writes a shop building or one of its own buttons
 applies, and the mod's `scarutil.scar` imports, and its copies of stock AI scripts (`ai-scripts.js`));
 SCAR and AI templates that a build fills in are in `scripts/templates/`.

@@ -49,6 +49,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--map` | `2p_argentan_crossroads`, or `4p_bedum` with `--ally-race` | Multiplayer scenario name |
 | `--race`, `--enemy-race` | `allies`, `axis` | `allies`, `axis`, `allies_commonwealth`, `axis_panzer_elite` |
 | `--ally-race` | none | An AI teammate of this race on the tester's team, the other players AI opponents (`--enemy-race`) on the other team; the map needs four starts. The launcher logs `teams|<index>:<team>,...` |
+| `--game-option ID=VALUE` | none | A lobby option, repeatable: the launcher calls `SetGameOption` with the engine module's four-letter id and the value, and logs `option|ID|VALUE|set`. `SLOC=1` fixes the starting locations: the tester then always takes the western start of `2p_argentan_crossroads` |
 | `--timeout` | 300 | Wall-clock seconds before the game is closed |
 | `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
 | `--no-deployment-check` | off | Bisection only (rule 3) |
@@ -145,7 +146,16 @@ TZ_Run({
 - `TZ_NearStart(dx, dz)` gives a point `dx`, `dz` metres from the tester's start, towards the map
   centre. Starts are assigned at random; offsets that pointed off the map made area searches miss
   objects on one start only. On `2p_argentan_crossroads` (288 by 288 m) the starts are near
-  x = ±140.
+  x = ±140. A case whose numbers differ between the starts (the damage of a fight: about 100 from
+  the east, 60 from the west) runs with `--game-option SLOC=1` and compares numbers from the same
+  start (`infantry_behaviour`).
+- Set a fight in the tester's own half: squads spawned 70 m from the opponent's start neither
+  closed on nor fired at targets in range (`infantry_behaviour`, runs `20261205T182349Z`, `182648Z`).
+- No cover query works: the stock `Entity_IsInCover` calls `Entity_GetCoverType`, which this game
+  lacks, and `Squad_GetCoverType(squad, index)` raised an error for every man.
+- A fight's damage varies widely: a rifle squad's 30 s against a target varied from 58 to 90 at the
+  same spot, and a killed target caps it. Heal the target every second and count its losses
+  (`SGroup_SetAvgHealth(group, 1.0)`), and sum several trials (`infantry_behaviour`, stage E).
 - Disable the AI opponents (`AI_Enable(player, false)`) unless the case needs them, and reveal
   the map (`FOW_RevealAll()`) when objects must be visible.
 - Blueprints: `BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")` and the

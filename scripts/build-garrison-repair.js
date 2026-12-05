@@ -49,6 +49,7 @@ const squadWeapons = require('./lib/squad-weapons');
 const scarutilLib = require('./lib/scarutil');
 const baseReinforcement = require('./lib/base-reinforcement');
 const weaponProduction = require('./lib/weapon-production');
+const infantryBehaviour = require('./lib/infantry-behaviour');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -527,6 +528,9 @@ const squadFiles = squadList.map(([relative, unlock]) => {
   // The weapon production layer (scripts/lib/weapon-production.js): no squad written here is a
   // shop's own button today, so it changes nothing; it stays so a future one is covered.
   weaponProduction.apply(relative, squad);
+  // The infantry behaviour layer (scripts/lib/infantry-behaviour.js; build-infantry-behaviour.js
+  // --check verifies it): the Pioneers, close-range squads, get the close-range attack plan.
+  infantryBehaviour.apply(relative, squad);
   return {relative, unlock, candidate: lib.rebuild(original, squad), added, kitSlot};
 });
 const structurePlan = selectStructures();

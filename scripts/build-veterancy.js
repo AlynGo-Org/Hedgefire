@@ -31,6 +31,7 @@ const localization = require('./lib/localization');
 const veterancy = require('./lib/veterancy');
 const squadWeapons = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
+const infantryBehaviour = require('./lib/infantry-behaviour');
 const pathMarks = require('./lib/path-marks');
 
 const args = process.argv.slice(2);
@@ -117,6 +118,9 @@ for (const relative of [...vanillaSquads, ...modSquads].filter(veterancy.inScope
     // The weapon production layer (scripts/lib/weapon-production.js; build-weapon-production.js
     // --check verifies it): it hides a shop's own squads while a page is open.
     weaponProduction.apply(relative, data);
+    // The infantry behaviour layer (scripts/lib/infantry-behaviour.js; build-infantry-behaviour.js
+    // --check verifies it): a close-range squad gets the close-range attack plan.
+    infantryBehaviour.apply(relative, data);
     squads.push({...entry, written_by: 'build-veterancy.js'});
     files.push({relative, candidate: lib.rebuild(original, data)});
   } else {

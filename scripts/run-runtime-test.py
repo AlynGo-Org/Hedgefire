@@ -262,14 +262,17 @@ def case_command(token: str, speed: int) -> list[str]:
             '-hedgefire_test', token, '-hedgefire_speed', str(speed)]
 
 
-def launcher_fields(map_name: str, race: str, enemy_race: str, token: str, ally_race: str | None = None) -> dict:
-    """The %...% fields of the scripted front end; ALLY_RACE is empty without a teammate."""
+def launcher_fields(map_name: str, race: str, enemy_race: str, token: str, ally_race: str | None = None,
+                    game_options: list[tuple[str, int]] | None = None) -> dict:
+    """The %...% fields of the scripted front end; ALLY_RACE is empty without a teammate, and
+    GAME_OPTIONS holds one Lua entry {"ID", value} per lobby option (both checked by game_option)."""
     return {'MAP': map_name.lower(), 'RACE': race, 'ENEMY_RACE': enemy_race, 'ALLY_RACE': ally_race or '',
+            'GAME_OPTIONS': ', '.join(f'{{"{key}", {value}}}' for key, value in game_options or []),
             'RUN_ID': token}
 
 
 def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True,
-        speed: int = DEFAULT_SPEED, ally_race: str | None = None) -> dict:
+        speed: int = DEFAULT_SPEED, ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None) -> dict:
     case_file = CASES / f'{case}.scar'
     if not case_file.is_file():
         raise RuntimeError(f'No such case: {case_file.relative_to(KIT)}')
@@ -284,7 +287,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     token = 'T' + now.strftime('%H%M%S')
     run_dir = RUNS / run_id
     (run_dir / 'logs').mkdir(parents=True)
-    fields = launcher_fields(map_name, race, enemy_race, token, ally_race)
+    fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options)
     command = case_command(token, speed)
 
     started = datetime.now(timezone.utc)
@@ -307,7 +310,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     passed = status == 'exited' and 'done' in kinds and not failures and not startup_crashes
     result = {
         'run_id': run_id, 'token': token, 'case': case, 'map': map_name, 'race': race, 'enemy_race': enemy_race,
-        'ally_race': ally_race,
+        'ally_race': ally_race, 'game_options': dict(game_options or []),
         'speed': speed, 'deployment_checked': check_deployment, 'status': status, 'exit_code': exit_code, 'seconds': seconds,
         'attempts': attempts, 'startup_crashes': startup_crashes, 'passed': passed, 'screens': watcher.screens,
         'checks': sum(1 for kind in kinds if kind in ('pass', 'fail')), 'failures': failures,
@@ -408,8 +411,16 @@ def seconds_list(text: str) -> list[float]:
     return values
 
 
+def game_option(text: str) -> tuple[str, int]:
+    """ID=VALUE: the engine module's four-letter option id and a whole-number value."""
+    match = re.fullmatch(r'([A-Za-z0-9]{4})=(\d+)', text)
+    if not match:
+        raise argparse.ArgumentTypeError('give ID=VALUE, a four-letter option id and a whole number, for example SLOC=1')
+    return match[1], int(match[2])
+
+
 def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment: bool = True,
-         ally_race: str | None = None) -> dict:
+         ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None) -> dict:
     """Open a prepared skirmish for a person to play, and clean up after they close the game."""
     scene_file = SCENES / f'{scene}.scar'
     if not scene_file.is_file():
@@ -419,7 +430,7 @@ def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment
     if check_deployment:
         deployment_ok()
     token = 'P' + datetime.now(timezone.utc).strftime('%H%M%S')
-    fields = launcher_fields(map_name, race, enemy_race, token, ally_race)
+    fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options)
     command = [str(EXECUTABLE), *PLAY_ARGS, '-init', game_relative(LAUNCHER), '-hedgefire_test', token]
     started = datetime.now(timezone.utc)
     with TestFiles(scene_file, fields):
@@ -443,6 +454,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument('--enemy-race', choices=RACES, default='axis', help='race of the AI opponents (default: %(default)s)')
     parser.add_argument('--ally-race', choices=RACES, default=None,
                         help='race of an AI teammate on the tester\'s team; the map then needs four starts')
+    parser.add_argument('--game-option', type=game_option, action='append', default=[], metavar='ID=VALUE',
+                        help='set a lobby option by its four-letter id, repeatable (SLOC=1: fixed starting locations)')
     parser.add_argument('--timeout', type=int, default=300, help='wall-clock seconds before the game is closed (default: %(default)s)')
     parser.add_argument('--speed', type=speed_value, default=DEFAULT_SPEED,
                         help='with a case: game seconds per real second, 1 for real time; screenshots are taken at real time (default: %(default)s)')
@@ -472,12 +485,13 @@ def main() -> int:
         if args.frontend_screens is not None:
             result = frontend(args.frontend_screens, args.movies, not args.no_deployment_check)
         elif args.play is not None:
-            result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race)
+            result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race,
+                          args.game_option)
         elif args.boots is not None:
             result = boot_check(args.boots, args.timeout, not args.no_deployment_check)
         else:
             result = run(args.case, map_name, args.race, args.enemy_race, args.timeout, not args.no_deployment_check,
-                         speed=args.speed, ally_race=args.ally_race)
+                         speed=args.speed, ally_race=args.ally_race, game_options=args.game_option)
     except (OSError, RuntimeError, ValueError) as error:
         print(f'Runtime test not run: {error}', file=sys.stderr)
         return 2

@@ -1,5 +1,7 @@
 """Headless checks for run-runtime-test.py: the per-run files and the log parsing. The game is never started."""
+import contextlib
 import importlib.util
+import io
 from pathlib import Path
 import tempfile
 import unittest
@@ -9,7 +11,8 @@ spec = importlib.util.spec_from_file_location('run_runtime_test', Path(__file__)
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 
-FIELDS = {'MAP': '2p_argentan_crossroads', 'RACE': 'allies', 'ENEMY_RACE': 'axis', 'ALLY_RACE': '', 'RUN_ID': 'T120000'}
+FIELDS = {'MAP': '2p_argentan_crossroads', 'RACE': 'allies', 'ENEMY_RACE': 'axis', 'ALLY_RACE': '', 'GAME_OPTIONS': '',
+          'RUN_ID': 'T120000'}
 
 
 class TestFilesTests(unittest.TestCase):
@@ -259,6 +262,26 @@ class TeamsTests(unittest.TestCase):
         self.assertEqual(fields['ALLY_RACE'], 'axis_panzer_elite')
         self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['ALLY_RACE'], '')
         self.assertEqual(runner.launcher_fields('2P_X', 'allies', 'axis', 'T1')['MAP'], '2p_x')
+
+
+class GameOptionTests(unittest.TestCase):
+    """--game-option ID=VALUE sets a lobby option through the front end's SetGameOption, whose id is
+    the engine module's four-letter code (SLOC: starting location, 0 random, 1 fixed)."""
+
+    def test_options_are_parsed_in_order(self):
+        args = runner.parse_args(['smoke', '--game-option', 'SLOC=1', '--game-option', 'GSPD=2'])
+        self.assertEqual(args.game_option, [('SLOC', 1), ('GSPD', 2)])
+        self.assertEqual(runner.parse_args(['smoke']).game_option, [])
+
+    def test_an_id_must_be_four_letters_and_a_value_a_whole_number(self):
+        for bad in ('START=1', 'SLO=1', 'SL"C=1', 'SLOC=-1', 'SLOC=x', 'SLOC'):
+            with self.assertRaises(SystemExit, msg=bad), contextlib.redirect_stderr(io.StringIO()):
+                runner.parse_args(['smoke', '--game-option', bad])
+
+    def test_fields_carry_the_options_as_lua_entries(self):
+        fields = runner.launcher_fields('2p_x', 'allies', 'axis', 'T1', game_options=[('SLOC', 1), ('GSPD', 2)])
+        self.assertEqual(fields['GAME_OPTIONS'], '{"SLOC", 1}, {"GSPD", 2}')
+        self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['GAME_OPTIONS'], '')
 
 
 if __name__ == '__main__':

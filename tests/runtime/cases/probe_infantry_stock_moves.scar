@@ -1,0 +1,153 @@
+-- Probe: where stock infantry move toward the enemy in a fight (docs/infantry-behaviour.md). The case
+-- infantry_behaviour found that Riflemen ordered to attack held, invulnerable Grenadiers 50 m away in
+-- the open stop at 31 m and stay (run 20261205T175121Z), not at the 60 % the stock plan's last bound
+-- names. This probe logs the gaps, every 5 s, in the situations of a real fight:
+--   P1  an ordered attack on a mortal target that is not held (it reacts, takes losses);
+--   P2  two idle squads 30 m apart, mortal, no orders;
+--   P3  an attack-move through the enemy's position (target held, invulnerable);
+--   P4  an ordered attack across lane 40, which hedges block from both starts (target held);
+--   P5  an idle squad shot at by a machine gun 42 m away, beyond its sight and range;
+--   P6  the opponent's AI on, with two Grenadier squads 60 m from two idle Riflemen squads.
+-- Each scenario names the tester's Riflemen "R" and the opponent's squads "G".
+-- Run: python scripts/run-runtime-test.py probe_infantry_stock_moves --race allies --enemy-race axis --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+local RIFLEMEN = "sbps/races/allies/soldiers/rifleman_squad.lua"
+local GRENADIERS = "sbps/races/axis/soldiers/grenadier_squad.lua"
+local MG42 = "sbps/races/axis/soldiers/heavy_machine_gun_section.lua"
+local groups, holdAt, from = {}, {}, {}
+
+local function f(value) return string.format("%.1f", value) end
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function alive(group) return group ~= nil and SGroup_CountSpawned(group) > 0 end
+local function at(group) return Squad_GetPosition(first(group)) end
+local function gap(a, b)
+	if not alive(a) or not alive(b) then return "gone" end
+	return f(World_DistancePointToPoint(at(a), at(b)))
+end
+local function spawn(name, owner, blueprint, dx, dz)
+	local group = SGroup_CreateIfNotFound("tz_probe_" .. name)
+	if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+	SGroup_Clear(group)
+	Util_CreateSquads(owner, group, BP_GetSquadBlueprint(blueprint), TZ_NearStart(dx, dz))
+	groups[name] = group
+	from[name] = at(group)
+	return group
+end
+local function moved(name)
+	if not alive(groups[name]) then return "gone" end
+	return f(World_DistancePointToPoint(from[name], at(groups[name])))
+end
+local function clear()
+	for name, group in pairs(groups) do
+		if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+	end
+	groups, holdAt, from = {}, {}, {}
+end
+local function holdTargets()
+	for name, position in pairs(holdAt) do
+		local group = groups[name]
+		if alive(group) and World_DistancePointToPoint(at(group), position) > 1 then SGroup_WarpToPos(group, position) end
+	end
+end
+Rule_AddInterval(function() pcall(holdTargets) end, 1)
+
+-- Samples every 5 s for `seconds`: `line()` returns the text logged.
+local function watch(label, seconds, line)
+	local list = {}
+	for t = 5, seconds, 5 do
+		table.insert(list, {name = label .. " " .. t .. " s", wait = 5, run = function() TZ_Log("info", label .. " " .. t .. " s: " .. line()) end})
+	end
+	return list
+end
+
+local steps = {{name = "setup", wait = 2, run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then enemy = player; AI_Enable(player, false) end
+	end
+	FOW_RevealAll()
+	local start = Player_GetStartingPosition(me)
+	TZ_Log("info", "start " .. f(start.x) .. ", " .. f(start.z))
+end}}
+
+-- P1: an ordered attack, nothing held or protected.
+TZ_Append(steps, {{name = "P1 placed", run = function()
+	clear()
+	spawn("R", me, RIFLEMEN, 30, 70)
+	spawn("G", enemy, GRENADIERS, 80, 70)
+	TZ_Log("info", "P1 start gap " .. gap(groups.R, groups.G))
+end}, {name = "P1 attack", wait = 2, run = function() Cmd_Attack(groups.R, groups.G) end}})
+TZ_Append(steps, watch("P1", 40, function()
+	local left = alive(groups.G) and Squad_Count(first(groups.G)) or 0
+	return "gap " .. gap(groups.R, groups.G) .. ", R moved " .. moved("R") .. ", G moved " .. moved("G") .. ", G men " .. left
+end))
+
+-- P2: idle squads in each other's range.
+TZ_Append(steps, {{name = "P2 placed", run = function()
+	clear()
+	spawn("R", me, RIFLEMEN, 30, 70)
+	spawn("G", enemy, GRENADIERS, 60, 70)
+	TZ_Log("info", "P2 start gap " .. gap(groups.R, groups.G))
+end}})
+TZ_Append(steps, watch("P2", 30, function()
+	return "gap " .. gap(groups.R, groups.G) .. ", R moved " .. moved("R") .. ", G moved " .. moved("G")
+end))
+
+-- P3: an attack-move through the enemy.
+TZ_Append(steps, {{name = "P3 placed", run = function()
+	clear()
+	spawn("R", me, RIFLEMEN, 30, 70)
+	spawn("G", enemy, GRENADIERS, 80, 70)
+	holdAt.G = at(groups.G)
+	SGroup_SetInvulnerable(groups.R, true)
+	SGroup_SetInvulnerable(groups.G, true)
+end}, {name = "P3 attack-move", wait = 2, run = function() Cmd_AttackMove(groups.R, TZ_NearStart(120, 70)) end}})
+TZ_Append(steps, watch("P3", 40, function() return "gap " .. gap(groups.R, groups.G) .. ", R moved " .. moved("R") end))
+
+-- P4: an ordered attack across a blocked lane.
+TZ_Append(steps, {{name = "P4 placed", run = function()
+	clear()
+	spawn("R", me, RIFLEMEN, 30, 40)
+	spawn("G", enemy, GRENADIERS, 80, 40)
+	holdAt.G = at(groups.G)
+	SGroup_SetInvulnerable(groups.R, true)
+	SGroup_SetInvulnerable(groups.G, true)
+	TZ_Log("info", "P4 start gap " .. gap(groups.R, groups.G))
+end}, {name = "P4 attack", wait = 2, run = function() Cmd_Attack(groups.R, groups.G) end}})
+TZ_Append(steps, watch("P4", 40, function() return "gap " .. gap(groups.R, groups.G) .. ", R moved " .. moved("R") end))
+
+-- P5: an idle squad under machine-gun fire from beyond its sight.
+TZ_Append(steps, {{name = "P5 placed", run = function()
+	clear()
+	spawn("R", me, RIFLEMEN, 30, 70)
+	spawn("G", enemy, MG42, 72, 70)
+	holdAt.G = at(groups.G)
+	SGroup_SetInvulnerable(groups.R, true)
+	SGroup_SetInvulnerable(groups.G, true)
+	TZ_Log("info", "P5 start gap " .. gap(groups.R, groups.G))
+end}, {name = "P5 fire", wait = 3, run = function() Cmd_Attack(groups.G, groups.R) end}})
+TZ_Append(steps, watch("P5", 25, function()
+	return "gap " .. gap(groups.R, groups.G) .. ", R moved " .. moved("R") .. ", G firing " .. tostring(Squad_IsAttacking(first(groups.G), 5))
+end))
+
+-- P6: the opponent's AI plays two Grenadier squads against two idle Riflemen squads.
+TZ_Append(steps, {{name = "P6 placed", run = function()
+	clear()
+	spawn("R", me, RIFLEMEN, 30, 66)
+	spawn("R2", me, RIFLEMEN, 30, 76)
+	spawn("G", enemy, GRENADIERS, 90, 66)
+	spawn("G2", enemy, GRENADIERS, 90, 76)
+	AI_Enable(enemy, true)
+	TZ_Log("info", "P6 start gaps " .. gap(groups.R, groups.G) .. ", " .. gap(groups.R2, groups.G2))
+end}})
+TZ_Append(steps, watch("P6", 60, function()
+	return "gaps " .. gap(groups.R, groups.G) .. ", " .. gap(groups.R2, groups.G2) .. "; G moved " .. moved("G") .. ", G2 moved " .. moved("G2")
+		.. ", R moved " .. moved("R") .. ", R2 moved " .. moved("R2")
+end))
+TZ_Append(steps, {{name = "clean up", run = function() AI_Enable(enemy, false); clear() end}})
+TZ_Run(steps)

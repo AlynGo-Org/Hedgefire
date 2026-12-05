@@ -1,0 +1,296 @@
+-- Case: infantry keep their distance in combat (docs/infantry-behaviour.md), for the tester's army.
+-- Every AI off, map revealed. Run it with fixed starting locations (--game-option SLOC=1): results
+-- differ between the two starts (stage E's damage about 100 in the east, 60 in the west), and a fight
+-- set in the other player's half fails (squads spawned 70 m from the opponent's start neither closed
+-- nor fired, runs 20261205T182349Z, 182648Z). Every stage is played in lane 70 of the tester's start
+-- on 2p_argentan_crossroads, clear of hedges from both starts (docs/runtime-testing.md "Long shots").
+-- Each stage spawns its squads, acts, samples and removes them; a target that must not move is put
+-- back on its spot every second, so only the attacker's moves change the gap. Rifles (Garand,
+-- Kar98k, Lee-Enfield): 35 m.
+-- Where the stock plans move forward (probe_infantry_stock_moves, run 20261205T175505Z): an
+-- attack-move bounds on toward the enemy (to 23 m from Grenadiers held 50 m away), and an idle squad
+-- shot at from beyond its sight creeps toward the shooter (7 m in 25 s toward an MG42 43 m away).
+-- A. The army's rifle squad attack-moves through the opponent's rifle squad 50 m away (both
+--    invulnerable): it stops where most of its men fire (gap at least 80 % of 35 m, at most 36 m, more
+--    than half its men attacking) and closes no more (last three samples within 3 m).
+-- B. The same with one man holding a held heavy machine gun (45 m): the squad still stops where its
+--    riflemen fire, not at the gun's range.
+-- O. The rifle squad ordered to attack (not attack-move). The engine itself brings it into range:
+--    to 24.3 to 32.3 m with the stock and the new plans alike (runs 20261205T183246Z to 190326Z),
+--    the new plan's cover search moving it up to 3.5 m. It must not bound on to the stock plan's 60 %
+--    (at least 65 % of 35 m), more than half the men firing, closing no more.
+-- C. The rifle squad idle, shot at by the opponent's machine gun from beyond its sight and range: it
+--    moves less than 8 m in 40 s (its plan looks for cover within 6 m, and a squad's centre shifts
+--    about 2 m as its men settle: 1.7 m with the stock and the new plans alike, run 20261205T181351Z)
+--    and ends no more than 2 m nearer the gun.
+-- D. The army's close-range squad (submachine guns accurate only near: US Engineers, Pioneers,
+--    Commandos; the Panzer Elite has none) attack-moves: it closes to at most 60 % of its weapon's
+--    range (the weapons' medium distance is half of it), more than half its men firing.
+-- E. Damage: three times, the rifle squad attack-moves through a target 50 m away for 30 s. The
+--    target is healed every second and its loss counted, so no man dies and the count is not capped
+--    by its health (a killed target capped the stock runs). The total is checked against the stock
+--    plans' run of the same army from the same start (DAMAGE_BASELINE): at least half of it, which
+--    catches an attack that stops landing. One army's run is too noisy for the design's 25 %: the
+--    new and the stock totals differed from 0.62 to 1.89 times by army, and the four armies' totals
+--    came to 1,534 against 1,528 (runs 20261205T184645Z to 185653Z); the weapons' accuracy tables
+--    put the loss at the new distance at 14 to 20 %. That 25 % is judged on the four armies'
+--    total, in docs/infantry-behaviour.md.
+-- Run: python scripts/run-runtime-test.py infantry_behaviour --race allies --enemy-race axis --game-option SLOC=1 --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+local LANE = 70
+local RIFLE_RANGE = 35
+
+-- Per army: its rifle squad; its close-range squad and that squad's weapon range (nil: none); the held
+-- gun one rifleman is given (45 m); its machine-gun team and the gap it shoots from, beyond the rifles'
+-- 35 m and within the gun's range (nil: the British guns are emplacements; the Wehrmacht's stands in).
+-- An idle squad answers a gun 43 m away and not one 44.6 m away (runs 20261205T175505Z, 175829Z).
+local ARMY = {
+	allies = {rifle = "sbps/races/allies/soldiers/rifleman_squad.lua",
+		close = "sbps/races/allies/soldiers/engineer_infantry.lua", close_range = 20,
+		gun = "slot_item/allies_50cal_hmg_squad_item.lua",
+		mg = "sbps/races/allies/soldiers/heavy_machine_gun_section.lua", mg_gap = 38},
+	axis = {rifle = "sbps/races/axis/soldiers/grenadier_squad.lua",
+		close = "sbps/races/axis/soldiers/pioneer_squad.lua", close_range = 20,
+		gun = "slot_item/axis_mg42_hmg_item.lua",
+		mg = "sbps/races/axis/soldiers/heavy_machine_gun_section.lua", mg_gap = 41},
+	allies_commonwealth = {rifle = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua",
+		close = "sbps/races/allies_commonwealth/soldiers/commando_squad.lua", close_range = 35,
+		gun = "slot_item/allies_50cal_hmg_squad_item.lua", mg = nil},
+	axis_panzer_elite = {rifle = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
+		close = nil, gun = "slot_item/axis_mg42_hmg_item.lua",
+		mg = "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_section.lua", mg_gap = 41},
+}
+-- Health the stock plans' rifle squad took off the target in stage E's three trials, per army, and the
+-- start it was measured from: runs 20261205T184645Z (US), 184812Z (Wehrmacht), 184934Z (British),
+-- 185058Z (Panzer Elite), all with --game-option SLOC=1.
+local DAMAGE_BASELINE = {allies = 342.0, axis = 720.0, allies_commonwealth = 190.0, axis_panzer_elite = 276.0}
+local BASELINE_START = "west"
+
+local mine, theirs = nil, nil
+local groups, stage, samples, holdAt = {}, {}, {}, {}
+
+local function f(value) return string.format("%.1f", value) end
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function at(group) return Squad_GetPosition(first(group)) end
+local function distance(a, b) return World_DistancePointToPoint(at(a), at(b)) end
+-- A spot `dx` m along the lane from the tester's start, toward the map centre.
+local function lane(dx) return TZ_NearStart(dx, LANE) end
+-- The tester's start: "west" or "east".
+local function side() if Player_GetStartingPosition(me).x < 0 then return "west" end return "east" end
+local function spawn(name, owner, blueprint, dx)
+	local group = SGroup_CreateIfNotFound("tz_ib_" .. name)
+	if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+	SGroup_Clear(group)
+	Util_CreateSquads(owner, group, BP_GetSquadBlueprint(blueprint), lane(dx))
+	groups[name] = group
+	return group
+end
+local function clear()
+	for name, group in pairs(groups) do
+		if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+	end
+	groups, stage, samples, holdAt = {}, {}, {}, {}
+end
+-- Every second: the held squads go back to their spot, and a metered target (stage E) is healed, its
+-- loss since the last second added to stage.taken.
+local function everySecond()
+	for name, position in pairs(holdAt) do
+		local group = groups[name]
+		if group ~= nil and SGroup_CountSpawned(group) > 0
+			and World_DistancePointToPoint(at(group), position) > 1 then SGroup_WarpToPos(group, position) end
+	end
+	if stage.metered and SGroup_CountSpawned(groups.target) > 0 then
+		local squad = first(groups.target)
+		stage.taken = stage.taken + math.max(0, stage.full - Squad_GetHealth(squad))
+		SGroup_SetAvgHealth(groups.target, 1.0)
+		stage.full = Squad_GetHealth(squad)
+	end
+end
+Rule_AddInterval(function() pcall(everySecond) end, 1)
+
+-- The men of `group`: how many there are, how many stand within `range` of `target`, how many fired
+-- in the last 5 s, and each man's cover type (Squad_GetCoverType; the stock Entity_IsInCover calls an
+-- engine function this game does not have).
+local function men(group, target, range)
+	local squad, there = first(group), at(target)
+	local count = Squad_Count(squad)
+	local near, firing, cover = 0, 0, {}
+	for i = 0, count - 1 do
+		local man = Squad_EntityAt(squad, i)
+		if World_DistancePointToPoint(Entity_GetPosition(man), there) <= range then near = near + 1 end
+		if Entity_IsAttacking(man, 5) then firing = firing + 1 end
+		local ok, kind = pcall(Squad_GetCoverType, squad, i)
+		table.insert(cover, ok and tostring(kind) or "?")
+	end
+	return {count = count, near = near, firing = firing, cover = table.concat(cover, ",")}
+end
+
+-- A gap sample, while the target lives (stage E's target can die).
+local function sample()
+	if SGroup_CountSpawned(groups.target) > 0 then table.insert(samples, distance(groups.attacker, groups.target)) end
+end
+-- The last sample and the spread of the last `n` (of fewer when fewer were taken).
+local function last(n)
+	local count = table.getn(samples)
+	if count == 0 then return 0, 0 end
+	local low, high = nil, nil
+	for i = math.max(1, count - n + 1), count do
+		if low == nil or samples[i] < low then low = samples[i] end
+		if high == nil or samples[i] > high then high = samples[i] end
+	end
+	return samples[count], high - low
+end
+-- The order: "move" attack-moves to 40 m beyond the target, "attack" orders an attack on it.
+local function order(kind, group, target)
+	if kind == "move" then Cmd_AttackMove(group, lane(120)) else Cmd_Attack(group, target) end
+end
+
+-- An attack stage: the squad `pick()` names (nil: the stage is skipped) placed 50 m from the
+-- opponent's rifle squad, both invulnerable unless `metered` (the target then healed and its losses
+-- counted), the target held; given the order `kind`; its gap sampled every 5 s for 30 s;
+-- `check(final, spread, crew)` judges it, the crew counted within `rangeOf()` m of the target.
+local function attackStage(label, kind, pick, prepare, rangeOf, check, metered)
+	local function live(action) return function() if not stage.skip then action() end end end
+	return {
+		{name = label .. ": placed", run = function()
+			clear()
+			local blueprint = pick()
+			if blueprint == nil then
+				stage.skip = true
+				TZ_Log("info", label .. ": the " .. Player_GetRaceName(me) .. " have no such squad; skipped")
+				return
+			end
+			spawn("attacker", me, blueprint, 30)
+			spawn("target", enemy, theirs.rifle, 80)
+			holdAt.target = at(groups.target)
+			SGroup_SetInvulnerable(groups.attacker, true)
+			if metered then
+				stage.metered, stage.taken, stage.full = true, 0, Squad_GetHealth(first(groups.target))
+			else
+				SGroup_SetInvulnerable(groups.target, true)
+			end
+			if prepare ~= nil then prepare(groups.attacker) end
+			TZ_Log("info", label .. ": " .. blueprint .. " (" .. kind .. "), start gap " .. f(distance(groups.attacker, groups.target)) .. " m")
+		end},
+		{name = label .. ": order", wait = 2, run = live(function() order(kind, groups.attacker, groups.target) end)},
+		{name = label .. ": 5 s", wait = 5, run = live(sample)},
+		{name = label .. ": 10 s", wait = 5, run = live(sample)},
+		{name = label .. ": 15 s", wait = 5, run = live(sample)},
+		{name = label .. ": 20 s", wait = 5, run = live(sample)},
+		{name = label .. ": 25 s", wait = 5, run = live(sample)},
+		{name = label .. ": 30 s", wait = 5, run = live(function()
+			local alive = SGroup_CountSpawned(groups.target) > 0
+			local text = {}
+			sample()
+			for i = 1, table.getn(samples) do table.insert(text, f(samples[i])) end
+			local range = rangeOf()
+			local crew = alive and men(groups.attacker, groups.target, range) or {count = 0, near = 0, firing = 0, cover = ""}
+			TZ_Log("info", label .. ": gaps every 5 s " .. table.concat(text, ", ") .. "; men " .. crew.count .. ", within "
+				.. range .. " m " .. crew.near .. ", firing " .. crew.firing .. ", cover types " .. crew.cover)
+			local final, spread = last(3)
+			check(final, spread, crew)
+		end)},
+	}
+end
+
+local function rifles() return mine.rifle end
+local function rifleRange() return RIFLE_RANGE end
+-- `nearest`: the share of the range the squad may close to (0.8 when the plan moves it, its move and
+-- cover search reaching 90 % less 3.5 m; 0.65 when the engine brings it into range, stage O).
+local function riflesCheck(label, nearest)
+	return function(final, spread, crew)
+		TZ_Check(label .. ": stops where most men fire", final >= RIFLE_RANGE * nearest and final <= RIFLE_RANGE + 1, "final gap " .. f(final) .. " m")
+		TZ_Check(label .. ": more than half the men fire", crew.firing * 2 > crew.count, crew.firing .. " of " .. crew.count)
+		TZ_Check(label .. ": closes no more", spread <= 3, "last three within " .. f(spread) .. " m")
+	end
+end
+local function giveGun(group)
+	local squad, item = first(group), BP_GetSlotItemBlueprint(mine.gun)
+	Squad_GiveSlotItem(squad, item)
+	TZ_Log("info", "B: " .. mine.gun .. " held: " .. Squad_GetNumSlotItem(squad, item))
+end
+local damage = {}
+local function damageTrial(label)
+	return function()
+		local taken = stage.taken + math.max(0, stage.full - Squad_GetHealth(first(groups.target)))
+		stage.metered = false
+		table.insert(damage, taken)
+		TZ_Log("info", label .. ": the target lost " .. f(taken) .. " health in 30 s")
+	end
+end
+
+local steps = {
+	{name = "setup", wait = 2, run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then enemy = player; AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		mine, theirs = ARMY[Player_GetRaceName(me)], ARMY[Player_GetRaceName(enemy)]
+		local start = Player_GetStartingPosition(me)
+		TZ_Log("info", "tester " .. Player_GetRaceName(me) .. " at the " .. side() .. " start (" .. f(start.x) .. ", " .. f(start.z) .. "); opponent " .. Player_GetRaceName(enemy))
+	end},
+}
+TZ_Append(steps, attackStage("A", "move", rifles, nil, rifleRange, riflesCheck("A", 0.8)))
+TZ_Append(steps, attackStage("B", "move", rifles, giveGun, rifleRange, riflesCheck("B", 0.8)))
+TZ_Append(steps, attackStage("O", "attack", rifles, nil, rifleRange, riflesCheck("O", 0.65)))
+TZ_Append(steps, {
+	{name = "C: placed", run = function()
+		clear()
+		local gun = theirs.mg and theirs or ARMY.axis
+		spawn("idle", me, mine.rifle, 30)
+		spawn("gun", enemy, gun.mg, 30 + gun.mg_gap)
+		holdAt.gun = at(groups.gun)
+		SGroup_SetInvulnerable(groups.idle, true)
+		SGroup_SetInvulnerable(groups.gun, true)
+		TZ_Log("info", "C: " .. mine.rifle .. " idle, shot at by " .. gun.mg)
+	end},
+	{name = "C: fire", wait = 3, run = function()
+		stage.from = at(groups.idle)
+		stage.gap = distance(groups.idle, groups.gun)
+		Cmd_Attack(groups.gun, groups.idle)
+		TZ_Log("info", "C: gap to the gun " .. f(stage.gap) .. " m")
+	end},
+	{name = "C: 10 s", wait = 10, run = function()
+		TZ_Log("info", "C: after 10 s moved " .. f(World_DistancePointToPoint(stage.from, at(groups.idle))) .. " m, gap " .. f(distance(groups.idle, groups.gun)) .. " m")
+	end},
+	{name = "C: 25 s", wait = 15, run = function()
+		TZ_Log("info", "C: after 25 s moved " .. f(World_DistancePointToPoint(stage.from, at(groups.idle))) .. " m, gap " .. f(distance(groups.idle, groups.gun)) .. " m")
+	end},
+	{name = "C: 40 s", wait = 15, run = function()
+		local moved = World_DistancePointToPoint(stage.from, at(groups.idle))
+		local gap = distance(groups.idle, groups.gun)
+		local crew = men(groups.idle, groups.gun, RIFLE_RANGE)
+		TZ_Log("info", "C: after 40 s moved " .. f(moved) .. " m, gap " .. f(gap) .. " m, cover types " .. crew.cover
+			.. "; the gun fired: " .. tostring(Squad_IsAttacking(first(groups.gun), 20)))
+		TZ_Check("C: an idle squad shot at from beyond its range stays", moved < 8, "moved " .. f(moved) .. " m")
+		TZ_Check("C: and never walks at the shooter", gap >= stage.gap - 2, "gap " .. f(stage.gap) .. " -> " .. f(gap) .. " m")
+	end},
+})
+TZ_Append(steps, attackStage("D", "move", function() return mine.close end, nil, function() return mine.close_range end,
+	function(final, spread, crew)
+		TZ_Check("D: a close-range squad closes to its weapons' range", final <= mine.close_range * 0.6,
+			"final gap " .. f(final) .. " m, range " .. mine.close_range .. " m")
+		TZ_Check("D: more than half the men fire", crew.firing * 2 > crew.count, crew.firing .. " of " .. crew.count)
+	end))
+for trial = 1, 3 do
+	TZ_Append(steps, attackStage("E" .. trial, "move", rifles, nil, rifleRange, damageTrial("E" .. trial), true))
+end
+TZ_Append(steps, {{name = "E: damage in all", run = function()
+	local taken = 0
+	for i = 1, table.getn(damage) do taken = taken + damage[i] end
+	local baseline = DAMAGE_BASELINE[Player_GetRaceName(me)]
+	TZ_Log("info", "E: the targets lost " .. f(taken) .. " health in three 30 s trials, from the " .. side() .. " start")
+	if baseline ~= nil then
+		if TZ_Check("E: the start is the baseline's (run with --game-option SLOC=1)", side() == BASELINE_START, side()) then
+			TZ_Check("E: the attack still lands", taken >= baseline * 0.5, f(taken) .. " against the stock " .. f(baseline))
+		end
+	end
+	clear()
+end}})
+TZ_Run(steps)

@@ -1,0 +1,49 @@
+{
+  "note": "Infantry behaviour in combat (docs/infantry-behaviour.md). Hedgefire's copies of stock squad AI plans (Data/squadai/*.squadai; WW2Data.sga is the only stock archive that has them): each copy keeps the stock file's header (its import and battle chatter) and replaces its plan table with the one move of `moves`, written by scripts/build-infantry-behaviour.js. The squad layer (scripts/lib/infantry-behaviour.js) points the squads that name a rifle plan and are armed mostly with close-range weapons at the close plan; every build that writes a squad file applies it.",
+  "stock_archive": "WW2/Archives/WW2Data.sga",
+  "plan_line": "plan = ",
+  "plans": [
+    {"path": "Data/squadai/infantry-plan.squadai", "stock_path": "Data\\squadai\\infantry-plan.squadai", "move": "attack", "formation": "squad_formations/squad_ai.lua"},
+    {"path": "Data/squadai/cw-infantry-plan.squadai", "stock_path": "Data\\squadai\\cw-infantry-plan.squadai", "move": "attack", "formation": "squad_formations/commonwealth_default.lua"},
+    {"path": "Data/squadai/pe-infantry-plan.squadai", "stock_path": "Data\\squadai\\pe-infantry-plan.squadai", "move": "attack", "formation": "squad_formations/squad_ai.lua"},
+    {"path": "Data/squadai/engineer-attack-plan.squadai", "stock_path": "Data\\squadai\\engineer-attack-plan.squadai", "move": "close", "formation": "squad_formations/squad_ai.lua"},
+    {"path": "Data/squadai/infantry-idle-plan.squadai", "stock_path": "Data\\squadai\\infantry-idle-plan.squadai", "move": "idle", "formation": "squad_formations/squad_ai.lua"}
+  ],
+  "hold": {
+    "why": "After its move an attack plan holds and fires for 2 to 4 s (the stock return-fire wait), then keeps the target in range, for as long as the attack lasts: a plan that ends lets an attack order carry the squad on to about 70 % of its range (run 20261205T180851Z). The keeping move goes to the move's keep_percentage of the range, without a cover search and without stepping back, so it moves only when the target has gone beyond that; repeating the move with its cover search crept 3 to 6 m closer each time (run 20261205T181142Z).",
+    "phase": "HEDGEFIRE: hold and fire",
+    "keep": "HEDGEFIRE: keep the target in range",
+    "again": "HEDGEFIRE: hold again",
+    "min_seconds": 2.0, "max_seconds": 4.0
+  },
+  "moves": {
+    "attack": {
+      "why": "One move to the range most of the squad's men fire from (each element by its own shortest weapon), into the best cover within 3.5 m on any side, so that cover behind still lies within range, and only when the target is not in range already; no further bounds and no line-of-sight moves. It then keeps the target within its whole range.",
+      "phase": "HEDGEFIRE: to where most men fire, into cover", "hold": true, "keep_percentage": 1.0,
+      "distance": "DT_MIN_ELEM_RANGE", "percentage": 0.9, "cover_radius": 3.5, "cover_angle": 180.0,
+      "pace": "PACE_VERYFAST", "min_pace": "PACE_VERYFAST", "posture": "POSTURE_CROUCH", "min_posture": "POSTURE_PRONE",
+      "delay": 0.5, "allow_backwards": true, "allow_leave_los": false, "always_move": false
+    },
+    "close": {
+      "why": "Squads whose weapons hit only near (submachine guns) close to the middle of their range, their weapons' medium distance (Sten 17 of 35 m, the Engineers' and Pioneers' 10 of 20 m), into cover within 2.5 m. They then keep the target within 55 % of their range, which also finishes an approach a pin cut short (Engineers held at the keeping distance, 15.4 m, when it was 75 %: run 20261205T185918Z).",
+      "phase": "HEDGEFIRE: close to where the submachine guns hit, into cover", "hold": true, "keep_percentage": 0.55,
+      "distance": "DT_MIN_ELEM_RANGE", "percentage": 0.5, "cover_radius": 2.5, "cover_angle": 180.0,
+      "pace": "PACE_VERYFAST", "min_pace": "PACE_FAST", "posture": "POSTURE_CROUCH", "min_posture": "POSTURE_PRONE",
+      "delay": 0.5, "allow_backwards": true, "allow_leave_los": false, "always_move": false
+    },
+    "idle": {
+      "why": "An idle squad that is shot at does not walk toward the shooter: it takes the best cover within 6 m that does not bring it closer, as the stock reaction plan does, and stays there for 100 s, as the stock dive-for-cover plan does. Without the stay, every new burst restarted the plan and the squad backed away a few metres each time (9.1 m in 40 s, run 20261205T190704Z).",
+      "phase": "HEDGEFIRE: stay, take cover nearby", "hold": false,
+      "stay": {"phase": "HEDGEFIRE: stay in cover", "seconds": 100.0},
+      "distance": "DT_AWAY_FROM_TARGET", "percentage": 1.0, "cover_radius": 6.0, "cover_angle": 180.0,
+      "pace": "PACE_FAST", "min_pace": "PACE_FAST", "posture": "POSTURE_CROUCH", "min_posture": "POSTURE_PRONE",
+      "delay": 1.0, "allow_backwards": true, "allow_leave_los": false, "always_move": false
+    }
+  },
+  "close_range": {
+    "why": "Every stock rifle and submachine gun reaches 35 m (the Garand and the Commandos' Sten alike), so no distance type of a plan tells them apart: a squad is close-range by its weapon's accuracy. Its men's most common weapon hits at most this well at its medium distance (Sten 0.2, the Engineers' and Pioneers' submachine guns 0.2; rifles 0.55 or more).",
+    "plan": "Engineer-attack-plan",
+    "rifle_plans": ["infantry-plan", "cw-infantry-plan", "pe-infantry-plan"],
+    "max_medium_accuracy": 0.3
+  }
+}
