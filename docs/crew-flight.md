@@ -6,7 +6,7 @@ protection, to the edge of the map on his own side and disappears there, and his
 field for any squad to crew. Request 1 of the owner's batch of 2026-12-05
 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Not built yet; the plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 

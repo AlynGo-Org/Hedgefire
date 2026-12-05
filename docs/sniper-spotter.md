@@ -4,7 +4,7 @@ A US sniper who reaches his fifth star can call a spotter: a second man with a c
 who joins his squad and, while he lives, lets the sniper see and hit farther and more surely.
 Request 4 of the owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Not built yet; the plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 

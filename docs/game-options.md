@@ -5,7 +5,7 @@ Points: a population cap, low or double income, infantry only, a limited reserve
 game without Company Commanders; the victory point option gains more values. Requests 2 and 7 of the
 owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Not built yet; the plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 
@@ -26,6 +26,9 @@ Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
   copy for Hedgefire, which ships ready-made in the release as `HedgefireMod.dll` does, and the
   original executable is never patched for this (the launcher must not write it on players' PCs,
   [hedgefire-design.md](hedgefire-design.md) section 3).
+- Hedgefire's executable carries the disconnect-timeout patch, so every Hedgefire player has the 180 s
+  grace without the separate `_DisconnectTimeout` tool, which stays for `RelicCOH.exe` (owner,
+  2026-12-05, approving the designs).
 - Answering the design review: Hedgefire's executable reports **version 2.604** in the menu and to
   the other players on the network, so only players with it share a Hedgefire game (the disconnect
   patch's file reports 2.603, the stock file 2.602). Automated tests may send clicks and mouse moves

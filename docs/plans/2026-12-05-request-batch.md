@@ -1,0 +1,1215 @@
+# Request Batch of 2026-12-05 Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `running-a-plan` to implement this plan. Run every
+> task to the end in one go; the Execution protocol below is the complete list of stops. Steps use
+> checkbox (`- [ ]`) syntax for tracking. Do NOT use superpowers:executing-plans or
+> superpowers:subagent-driven-development — both are banned (global rules §9, §10).
+
+**Goal:** Build the owner's seven requests of 2026-12-05 as six approved designs: crew flight, smart
+retreat, infantry behaviour, the sniper's spotter, game options in the lobby (with Hedgefire's own
+executable) and Blitzkrieg's weapons, each tested in game, then hand the owner a manual scene for each.
+
+**Architecture:** Attribute data for mechanics, SCAR rules in Hedgefire's copy of `scarutil.scar` where
+data cannot express a behaviour, Hedgefire copies of stock squad AI plans, and binary patches in
+Hedgefire's own copies of the engine module (`HedgefireMod.dll`) and of the executable
+(`HedgefireCOH.exe`). Every behaviour is proved by a runtime harness case, written and seen failing
+before the change.
+
+**Tech Stack:** Node.js build scripts over RGD Suite (`scripts/lib/*`), SCAR/Lua 5.0, squad AI Lua,
+Python (runner, `manage.py`, `build-engine-dll.py` with pefile and keystone), capstone in the scratch
+research environment for reading disassembly, C# for the launcher, the runtime harness
+(`scripts/run-runtime-test.py`, `tests/runtime/`).
+
+**Specs:** [`docs/crew-flight.md`](../crew-flight.md), [`docs/smart-retreat.md`](../smart-retreat.md),
+[`docs/infantry-behaviour.md`](../infantry-behaviour.md), [`docs/sniper-spotter.md`](../sniper-spotter.md),
+[`docs/game-options.md`](../game-options.md), [`docs/blitzkrieg-weapons.md`](../blitzkrieg-weapons.md);
+how they meet: [`docs/roadmap.md`](../roadmap.md#how-the-designs-meet).
+
+## Execution protocol
+
+Run every task and every step to the end without stopping. Do not report between tasks and do not ask
+whether to continue. These are the only checkpoints:
+
+1. **The lobby fallback (Task 7 or 8), only if it happens.** If the game cannot run from a copy of its
+   executable, or the lobby's option panels cannot be made safe with eight rows, stop once and tell
+   the owner what was measured before the options fall back to the victory condition list
+   ([game-options.md](../game-options.md#if-the-executable-cannot-take-more-rows)). If neither
+   happens, there is no stop here.
+2. **The end (Task 16).** The manual scene of each feature is started for the owner, one at a time,
+   as the owner asked ("prepare the game for my testing for each thing you implemented and run it").
+
+No push, no release (releases are on hold); commits go on `main` (project convention).
+Everything else is a ruling: decide it with the spec as the authority, record it in this plan's Run
+record, keep going.
+
+## Global constraints
+
+- Before acting after a compaction, read again: the game root's `AGENTS.md`, `README.md`,
+  `docs/runtime-testing.md`, `docs/blitzkrieg-architecture.md`, and the spec of the task at hand.
+- Every gameplay change passes an in-game case before it is reported (rule 1 of
+  `docs/runtime-testing.md`); the case is written and run against the old build first and seen to
+  fail.
+- Never start the game while the owner's runs (`branding.game_running()`, which after Task 1 sees
+  `RelicCOH.exe` and `HedgefireCOH.exe`); never close the owner's game; posted clicks and mouse moves
+  only into the test game's window (permitted for the lobby, the Spotter button and the shops' pages).
+- New behaviour in new `hedgefire_*` blueprints; stock blueprints edited only where the change must
+  reach every user (crew flight's weapons, the squad AI plans, the US sniper squads, the shops).
+- Every new SCAR rule: body under `pcall`, an error printed once and the rule removed; the
+  multiplayer rule of `docs/blitzkrieg-architecture.md` (players by index, squads through
+  `Player_GetSquads`/`SGroup_ForEach`, tables keyed by game ID numbers, no `math.random`,
+  `Game_GetLocalPlayer` only for what is drawn).
+- Strings: new ID ranges in `scripts/lib/localization.js`: `sniper-spotter` 19020600 to 19020699,
+  `game-options` 19020700 to 19020799, `blitzkrieg-weapons` 19020800 to 19021199.
+- Every feature adds or updates its line in `docs/changes.md` in the commit that builds it; every
+  commit passes `python scripts/check-identity.py --tracked --git` (prints `clean`); files are staged
+  by name, never `git add -A`; Codex's `xvidff.*` files are never touched.
+- `python scripts/manage.py deploy` then `check` before every run; `RelicCOH.exe` keeps the disconnect
+  patch with `RelicCOH.exe.original` beside it; the stock `WW2Mod.dll` stays untouched.
+- Commit messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+
+## Review focus
+
+1. A crewman who flees passes near a reinforcement point: the Replacement Depot must not refill him,
+   the smart retreat must not turn him, the reserves must not count him (Tasks 3, 4, 9).
+2. A US sniper squad with an empty spotter row is "short": nothing but its button may fill it (Tasks 4,
+   5).
+3. A network game: every new rule must act the same on every peer (all SCAR tasks; a determinism
+   review step in Task 15).
+4. Population cap Unlimited with about 300 squads: the rules must not slow the game (Task 15).
+5. The stock options in the lobby keep working, saving, loading and replaying after the executable and
+   engine module change (Tasks 6 to 10).
+
+---
+
+### Task 1: Harness: teammates, and both executables seen as the game
+
+**Files:**
+- Modify: `scripts/branding.py` (`game_running`)
+- Modify: `scripts/run-runtime-test.py` (argument `--ally-race`, field `ALLY_RACE`, map default for
+  four players, an `EXECUTABLE` constant used by `run`, `boot_check`, `frontend`, `play`)
+- Modify: `tests/runtime/launcher.lua` (`SCRIPT_Connect`: teams)
+- Modify: `scripts/test-run-runtime-test.py`
+- Create: `tests/runtime/cases/probe_ally_reinforcement.scar`
+- Modify: `docs/runtime-testing.md` (options table, teams)
+
+- [ ] **Step 1: Write the failing unit tests** in `scripts/test-run-runtime-test.py`:
+
+```python
+    def test_ally_race_is_parsed_and_needs_four_starts(self):
+        args = runner.parse_args(['smart_retreat', '--race', 'allies', '--enemy-race', 'axis', '--ally-race', 'allies_commonwealth'])
+        self.assertEqual(args.ally_race, 'allies_commonwealth')
+        self.assertEqual(runner.map_for(args), runner.TEAM_MAP)
+
+    def test_no_ally_keeps_the_two_player_map(self):
+        args = runner.parse_args(['smoke'])
+        self.assertIsNone(args.ally_race)
+        self.assertEqual(runner.map_for(args), '2p_argentan_crossroads')
+
+    def test_fields_carry_the_ally(self):
+        fields = runner.launcher_fields('2p_x', 'allies', 'axis', 'T1', ally_race='axis_panzer_elite')
+        self.assertEqual(fields['ALLY_RACE'], 'axis_panzer_elite')
+        self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['ALLY_RACE'], '')
+```
+
+`branding.game_running` gets a test in `scripts/test-branding.py` that patches `subprocess.run` to
+return a `HedgefireCOH.exe` row and expects `True`.
+
+- [ ] **Step 2: Run them and see them fail.** `python -m unittest test-run-runtime-test test-branding`
+  from `scripts`. Expected: `AttributeError: ... parse_args` / `map_for` / `launcher_fields`, and the
+  branding test failing.
+
+- [ ] **Step 3: Implement.**
+  - `branding.game_running()` asks `tasklist` for both image names (`RelicCOH.exe`,
+    `HedgefireCOH.exe`) and returns `True` when either row is there.
+  - In the runner: factor argument parsing into `parse_args(argv)`; add `--ally-race` (choices
+    `RACES`, default `None`); `TEAM_MAP = '4p_bedum'` (check on the first run that the launcher's
+    `map|` line names it; if `map-not-found`, take the first `4p_` scenario that line lists and record
+    it here as a ruling); `map_for(args)` returns `args.map` when given explicitly, else `TEAM_MAP`
+    with an ally, else `2p_argentan_crossroads`; `launcher_fields(map, race, enemy_race, token,
+    ally_race=None)` builds the field dict (`ALLY_RACE` empty without an ally); `EXECUTABLE = GAME /
+    'RelicCOH.exe'` replaces the four literal paths (Task 10 points it at the copy).
+  - In `launcher.lua`: `local ally_race = "%ALLY_RACE%"`; in `SCRIPT_Connect`, the local player is team
+    0; when `ally_race ~= ""`, the first non-local index is an AI on team 0 with `ally_race`, named
+    "Ally"; every other index is an AI on team 1 with `enemy_race`; without an ally, as today
+    (`SetPlayerTeam(i, i)`). Log `teams|<index>:<team>...`.
+
+- [ ] **Step 4: Run the unit tests and see them pass.** Same command. Expected: `OK`.
+
+- [ ] **Step 5: Probe teammates in game.** `tests/runtime/cases/probe_ally_reinforcement.scar`:
+  stage 1 logs every player's index, race and `Player_GetTeam`; stage 2 places a tester's Riflemen
+  squad of four men 10 m from the ally's HQ (found with `TZ_FindOwnEntity` adapted to the ally's
+  start, `Player_GetStartingPosition(ally)`), 150 m from every tester's point, gives the tester 500
+  manpower, orders `Cmd_ReinforceUnit(group, 1)` and logs after 3 s whether the order was accepted,
+  manpower charged and a man added (`Squad_Count`); stage 3 repeats beside the ally's HQ with the
+  ally's Barracks-type building placed for it. Run:
+  `python scripts/run-runtime-test.py probe_ally_reinforcement --race allies --enemy-race axis --ally-race allies --timeout 600`.
+  Record the result in `docs/smart-retreat.md` ("The stock behaviour") and the measured table of
+  `docs/blitzkrieg-architecture.md`. If the stock game refuses, Task 4 Step 6 patches the engine.
+
+- [ ] **Step 6: Document** the new option and the teams in `docs/runtime-testing.md` (options table,
+  "Only the opponent is an AI" becomes "the opponents and an optional teammate are AIs").
+
+- [ ] **Step 7: Commit.**
+
+```powershell
+python scripts/check-identity.py --tracked --git
+git add -- scripts/branding.py scripts/test-branding.py scripts/run-runtime-test.py scripts/test-run-runtime-test.py tests/runtime/launcher.lua tests/runtime/cases/probe_ally_reinforcement.scar docs/runtime-testing.md docs/smart-retreat.md docs/blitzkrieg-architecture.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Let runtime cases have an AI teammate, and see Hedgefire's executable as the game"
+```
+
+---
+
+### Task 2: Infantry behaviour
+
+**Files:**
+- Create: `config/infantry-behaviour.json` (the plans, their edits, the measured values)
+- Create: `scripts/build-infantry-behaviour.js` (`--write`/`--check`; writes
+  `workspace/Hedgefire/Data/squadai/<plan>.squadai`)
+- Create: `tests/runtime/cases/infantry_behaviour.scar`
+- Create: `tests/runtime/play/infantry_behaviour.scar`
+- Modify: `docs/infantry-behaviour.md`, `docs/changes.md`, `README.md`
+
+- [ ] **Step 1: Write the failing case** `infantry_behaviour.scar` (US tester, AI off, map revealed,
+  speed 8). Stage A: tester's Riflemen 50 m from enemy Grenadiers held in place
+  (`Cmd_Stop` every second, invulnerable), `Cmd_Attack` the Grenadiers; log the distance every 5 s for
+  30 s; check "stops within its range and closes no more" — distance after 30 s ≥ (Riflemen's
+  rifle range from `weapon/allies/small_arms/single_fire/rifle/m1_garand` = 35 m) × 0.85 and the last
+  three samples within 3 m of each other. Stage B: Riflemen holding one sharpshooter rifle
+  (`Squad_GiveSlotItem`) attack the same way; check they stop at ≤ 35 m (where most men fire), not at
+  the scoped rifle's range. Stage C: idle Riflemen shot at by an enemy machine gun from 55 m (out of
+  their range); check they move less than 6 m in 20 s and never closer to the gun. Stage D: a
+  Thompson-armed squad (Riflemen with every man given a Thompson) attacks; check it closes to ≤ the
+  Thompson's range. Log damage dealt by the attackers in A (health lost by the Grenadiers before
+  invulnerability, measured by a second unprotected target) for the 25 % comparison.
+
+- [ ] **Step 2: Run it against the current build and see it fail.**
+  `python scripts/run-runtime-test.py infantry_behaviour --race allies --enemy-race axis --timeout 600`.
+  Expected: Stage A fails (the stock plan closes to about 60 % of the shortest range), Stage C fails
+  (the idle plan moves toward 98 % of the range). Keep the run id; it is the stock baseline for the
+  damage comparison.
+
+- [ ] **Step 3: Build the plans.** `config/infantry-behaviour.json` names, per plan, the stock text's
+  phases to keep, drop or replace:
+  - `infantry-plan`, `cw-infantry-plan`, `pe-infantry-plan`, `engineer-attack-plan`: keep the first
+    phase with `ACTION_MOVE_POSTURE_EXT(<distance type>, <percentage>, 10.0, 180.0, ..., <delay>,
+    true, false, false)`; keep the waits and returns of fire; drop every later `ACTION_MOVE_POSTURE`
+    bound and every `ACTION_MOVE_LOS`.
+  - `infantry-idle-plan`, `default-plan`: one phase
+    `ACTION_MOVE_POSTURE_EXT(DT_AWAY_FROM_TARGET, 1.0, 6.0, 180.0, "squad_formations/squad_ai.lua",
+    PACE_FAST, PACE_FAST, POSTURE_CROUCH, POSTURE_PRONE, 1.0, true, false, false)`.
+  - `cw-infantry-idle-plan` is not created.
+  The build reads the stock text from `WW2Data.sga` (`Data\squadai\<plan>.squadai`, as
+  `scripts/lib/scarutil.js` reads `scarutil.scar`), applies the listed edits by exact match (each
+  edit's `find` must occur exactly once), and writes the files; `--check` rebuilds and compares.
+  Start with `DT_MIN_ELEM_RANGE` at 0.95 for "most of the men" (each element moves by its own
+  weapons, so riflemen by their rifles) and `DT_MAX_SQUAD_RANGE` at 0.9 as the alternative.
+
+- [ ] **Step 4: Tune by measurement.** Deploy, run the case; if A or B fails with one distance type,
+  run with the other; adjust the percentage in steps of 0.05; record every run id and value in
+  `config/infantry-behaviour.json` (`measured`) and `docs/infantry-behaviour.md`.
+  Expected at the end: every check passes and the damage in A is within 25 % of the baseline's.
+
+- [ ] **Step 5: Wehrmacht and the other armies.** Run with `--race axis --enemy-race allies`,
+  `--race allies_commonwealth`, `--race axis_panzer_elite`. Expected: every check passes.
+
+- [ ] **Step 6: Regressions.** `squad_weapons_capacity`, `squad_weapons_drop`, `veterancy_five_ranks`,
+  `ai_weapon_production --race allies --enemy-race axis --timeout 1200`. Expected: no failure.
+
+- [ ] **Step 7: Manual scene** `tests/runtime/play/infantry_behaviour.scar`: two squads of each side
+  facing each other at 60 m, resources, map revealed, the opponent's AI on, so the owner can order
+  attacks and watch.
+
+- [ ] **Step 8: Document and commit.** `docs/infantry-behaviour.md` (status built, the values, the
+  runs), `docs/changes.md` (line: what, since 2026-12-xx, unreleased, details page), `README.md` (one
+  sentence).
+
+```powershell
+node scripts/build-infantry-behaviour.js --check; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- config/infantry-behaviour.json scripts/build-infantry-behaviour.js workspace/Hedgefire/Data/squadai tests/runtime/cases/infantry_behaviour.scar tests/runtime/play/infantry_behaviour.scar docs/infantry-behaviour.md docs/changes.md README.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Keep infantry at the range most of their men can fire from, in cover"
+```
+
+---
+
+### Task 3: Crew flight
+
+**Files:**
+- Create: `config/crew-flight.json` (written by the build: weapons, squads, capture squads)
+- Create: `scripts/build-crew-flight.js` (`--write`/`--check`)
+- Create: `scripts/templates/crew-flight.scar` → `Data/scar/hedgefire_crew_flight.scar`
+- Modify: `config/scarutil.json` (import `hedgefire_crew_flight.scar`)
+- Create: `tests/runtime/cases/crew_flight.scar`, `tests/runtime/play/crew_flight.scar`
+- Modify: `docs/crew-flight.md`, `docs/changes.md`, `README.md`
+
+- [ ] **Step 1: Write the failing case** `crew_flight.scar` (speed 8, AI of the opponent off unless a
+  stage needs it):
+  1. The tester's mortar team (`sbps/races/allies/soldiers/mortar_section.lua`) placed 60 m from his
+     start toward the centre; two of three crewmen killed (`Entity_Kill`). Checks after 2 s: the squad
+     exists with one man (`Squad_Count` 1), holds no mortar entity, is not selectable
+     (`Misc_IsSquadSelected` after `Misc_SelectSquad(squad, true)` stays false), active command is
+     the retreat state (11).
+  2. Every second: distance to the tester's edge target falls; speed over 4 s ≥ 1.4× a walking
+     Rifleman's (measured the same way in the case).
+  3. Within 60 s: the squad is gone (`SGroup_CountSpawned` 0) and the tester's population fell by
+     the man's population (`Player_GetCurrentPopulation`); the mortar entity stands where it was,
+     owned by nobody (`World_GetNeutralEntitiesNearPoint` finds it).
+  4. A second tester squad of Riflemen walks to the abandoned mortar and crews it
+     (`Cmd_Capture`... the stock capture order, or `Squad_CanCaptureTeamWeapon` then the capture
+     command used by stock scripts); the capture squad loses all but one man; checks as 1 and 2.
+  5. An anti-tank gun (`sbps/races/allies/vehicles/m1_57mm_at_gun_squad.lua`) reduced to one man:
+     checks as 1.
+  6. A US .30 cal team reduced to one man: still one man, still with its gun, fires at a target (a
+     machine-gun team is unaffected).
+  7. The opponent's AI enabled; its mortar team reduced to one man; checks as 1 and 3 for the
+     opponent (edge on the opponent's side).
+  Run: `python scripts/run-runtime-test.py crew_flight --race allies --enemy-race axis --timeout 900`.
+
+- [ ] **Step 2: Run it and see it fail.** Expected: stage 1 fails ("squad gone": the stock
+  `make_dead` kills the last man).
+
+- [ ] **Step 3: Write the build.** `scripts/build-crew-flight.js`:
+  - read every `ebps` file of `reference/vanilla` with a `team_weapon_ext`; select those whose
+    `on_abandon_action.critical_actions` hold `make_dead` and whose `role_list` has two or more
+    `required` roles;
+  - write each as an override in `workspace/Hedgefire/DataAttrib/attrib/ebps/...` with that action
+    replaced by `action\critical_action\no_action.lua` (structural rebuild through
+    `scripts/lib/rgd-edit.js`, as other builds replace actions), every other field unchanged;
+  - collect squads: every `sbps` whose loadout has a `sync_weapon` row naming a selected weapon, and
+    every `capture_squad_blueprint_*` the weapons name;
+  - write `config/crew-flight.json` (`weapons`, `squads`, `capture_squads`, `built`) and the SCAR
+    module from the template with the lists as Lua tables of blueprint paths;
+  - `--check`: every selected weapon overridden with only that change; no other team weapon in the
+    stock data kills on abandon; the module matches; `config/scarutil.json` imports it once;
+  - Blitzkrieg copies (Task 14) are added to the selection by reading
+    `config/blitzkrieg-weapons.json` when it exists.
+
+- [ ] **Step 4: Write the SCAR template** `scripts/templates/crew-flight.scar`:
+
+```lua
+----------------------------------------------------------------------------------------------------
+-- Crew flight (docs/crew-flight.md): a team weapon's last man, left alone when the weapon needs two,
+-- runs under the retreat's protection to the map edge nearest his own start and disappears there.
+-- Generated by scripts/build-crew-flight.js from scripts/templates/crew-flight.scar and
+-- config/crew-flight.json. Imported by the mod's scarutil.scar, so it runs in every game, in step
+-- on every peer (players by index, squads in the engine's order, tables keyed by game IDs).
+----------------------------------------------------------------------------------------------------
+
+Hedgefire_CrewFlight = {
+--@DATA@--
+}
+-- squads, weapons: tables of blueprint paths; filled from the data above at init.
+Hedgefire_CrewFlight.fleeing = {}   -- [Squad_GetGameID] = {group, target, since, best, best_time}
+Hedgefire_CrewFlight.armed = {}     -- [Squad_GetGameID] = true once the squad held its weapon
+
+local RETREAT_STATE = 11            -- Squad_GetActiveCommand while retreating (probe_batch_feasibility)
+local INSET, ARRIVE, STALL, STALL_SECONDS, LIMIT = 3, 6, 1, 10, 90
+
+function Hedgefire_CrewFlight_IsFleeing(squad)
+	return Hedgefire_CrewFlight.fleeing[Squad_GetGameID(squad)] ~= nil
+end
+
+local function edgeTarget(player)
+	local start = Player_GetStartingPosition(player)
+	local hw, hl = World_GetWidth() / 2 - INSET, World_GetLength() / 2 - INSET
+	local toX, toZ = hw - math.abs(start.x), hl - math.abs(start.z)
+	if toX <= toZ then
+		local x = hw
+		if start.x < 0 then x = -hw end
+		return World_Pos(x, start.y, start.z)
+	end
+	local z = hl
+	if start.z < 0 then z = -hl end
+	return World_Pos(start.x, start.y, z)
+end
+
+local function holdsWeapon(squad, data)
+	for i = 0, Squad_Count(squad) - 1 do
+		if data.weapon_bps[BP_GetID(Entity_GetBlueprint(Squad_EntityAt(squad, i)))] then return true end
+	end
+	return false
+end
+
+function Hedgefire_CrewFlight_Send(squad, player)
+	local data = Hedgefire_CrewFlight
+	local id = Squad_GetGameID(squad)
+	local group = SGroup_CreateIfNotFound("hf_crew_flight_" .. id)
+	SGroup_Clear(group)
+	SGroup_Add(group, squad)
+	SGroup_SetSelectable(group, false)
+	local target = edgeTarget(player)
+	data.fleeing[id] = {group = group, target = target, since = World_GetGameTime(),
+		best = World_DistancePointToPoint(Squad_GetPosition(squad), target), best_time = World_GetGameTime()}
+	Cmd_Retreat(group, target)
+end
+
+function Hedgefire_CrewFlight_Step()
+	local data = Hedgefire_CrewFlight
+	local now = World_GetGameTime()
+	for p = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(p)
+		SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+			local id = Squad_GetGameID(squad)
+			local run = data.fleeing[id]
+			if run == nil then
+				if data.squad_bps[BP_GetID(Squad_GetBlueprint(squad))] and Squad_Count(squad) > 0
+					and not holdsWeapon(squad, data) and data.armed[id] then
+					Hedgefire_CrewFlight_Send(squad, player)
+				elseif data.squad_bps[BP_GetID(Squad_GetBlueprint(squad))] and holdsWeapon(squad, data) then
+					data.armed[id] = true
+				end
+			else
+				local d = World_DistancePointToPoint(Squad_GetPosition(squad), run.target)
+				if d < run.best - STALL then run.best, run.best_time = d, now end
+				if d <= ARRIVE or now - run.best_time >= STALL_SECONDS or now - run.since >= LIMIT then
+					data.fleeing[id] = nil
+					Squad_Destroy(squad)
+				elseif Squad_GetActiveCommand(squad) ~= RETREAT_STATE then
+					Cmd_Retreat(run.group, run.target)
+				end
+			end
+		end)
+	end
+end
+```
+
+  `data.armed` records squads that held their weapon at least once, so a squad that never had one is
+  not sent; `Hedgefire_CrewFlight_Init` turns the generated path lists into `squad_bps` and
+  `weapon_bps` sets keyed by `BP_GetID`; `Hedgefire_CrewFlight_Tick` runs `Step` under `pcall` (on an
+  error: print to the SCAR log, `Rule_Remove`), every 0.5 s (`Rule_AddInterval`); `Scar_AddInit`.
+  Squads that died are dropped from `fleeing` and `armed` when no longer found (a sweep every 10 s
+  over the IDs seen in the last walk).
+
+- [ ] **Step 5: Build, deploy, run the case and see it pass.** `node scripts/build-crew-flight.js
+  --write`; `python scripts/manage.py deploy`; `check`; run Step 1's command. Expected: no failure.
+  Then `--race axis --enemy-race allies` (a Granatwerfer and a Pak 38), `--race allies_commonwealth`
+  (3-inch mortar, 6-pounder), `--race axis_panzer_elite` (PE mortar). Expected: no failure.
+
+- [ ] **Step 6: The start-up check.** `python scripts/run-runtime-test.py --boots 20`. Expected: 20
+  clean (34 entity files changed).
+
+- [ ] **Step 7: Manual scene** `tests/runtime/play/crew_flight.scar`: one mortar, one anti-tank gun and
+  one machine-gun team of the tester's army in front of an invulnerable enemy machine-gun nest that
+  pins them, plus a squad to crew an abandoned weapon.
+
+- [ ] **Step 8: Document and commit** (`docs/crew-flight.md` built and verified with run ids,
+  `docs/changes.md`, `README.md`).
+
+```powershell
+node scripts/build-crew-flight.js --check; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- config/crew-flight.json config/scarutil.json scripts/build-crew-flight.js scripts/templates/crew-flight.scar workspace/Hedgefire/DataAttrib/attrib/ebps workspace/Hedgefire/Data/scar tests/runtime/cases/crew_flight.scar tests/runtime/play/crew_flight.scar docs/crew-flight.md docs/changes.md README.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Send a team weapon's last man off the map instead of killing him"
+```
+
+---
+
+### Task 4: Smart retreat and the Replacement Depot at every point
+
+**Files:**
+- Create: `config/smart-retreat.json` (written by the build)
+- Create: `scripts/build-smart-retreat.js`
+- Create: `scripts/templates/smart-retreat.scar` → `Data/scar/hedgefire_smart_retreat.scar`
+- Modify: `config/scarutil.json`, `scripts/templates/base-reinforcement.scar`,
+  `scripts/build-base-reinforcement.js`, `config/base-reinforcement.json` (help text)
+- Modify (only if Task 1 Step 5 measured a refusal): `config/engine-patch.json`,
+  `scripts/templates/seat-held-squad.asm` (one more routine)
+- Create: `tests/runtime/cases/smart_retreat.scar`, `tests/runtime/play/smart_retreat.scar`
+- Modify: `tests/runtime/cases/base_reinforcement_hq.scar`
+- Modify: `docs/smart-retreat.md`, `docs/base-reinforcement.md`, `docs/changes.md`, `README.md`
+
+- [ ] **Step 1: Probe the two states the candidates need.** A probe case `probe_retreat_states.scar`
+  logs, for a British HQ truck packed and set up, and for a house before and after the US conversion
+  (`upgrade/sp/convert_ambient_building*` as garrison repair names them in
+  `config/garrison-repair.json`): `Entity_HasUpgrade` for every upgrade the truck's setup and the
+  conversion grant (from the data), and whether a short squad beside it can `Cmd_ReinforceUnit`.
+  Record which state the rule reads; detect a skirmish against a mission the way the stock scripts do
+  (read `scar/winconditions/*.scar` and `scar/setup.scar` for the flag a mission sets; record it).
+
+- [ ] **Step 2: Write the failing case** `smart_retreat.scar` (`--ally-race`, US tester, US ally, all
+  opponents' AI off):
+  1. A Barracks for the tester 70 m forward; Riflemen 15 m beyond it, three men killed, retreat
+     ordered: checks the retreat state, the destination within the Barracks' 20 m radius, arrival
+     there, the state and speed held on the way (≥ 1.4× walking), and `Cmd_ReinforceUnit` accepted
+     there.
+  2. The ally's Barracks nearer than every tester point: retreat goes there; reinforcement there
+     accepted and charged (Task 1's measurement says whether the stock engine allows it).
+  3. A tester M3 half-track nearer than every building: passed over.
+  4. US Engineers beside the Barracks: retreat to the HQ.
+  5. British run (`--race allies_commonwealth`): a packed Field Support truck passed over, a set-up
+     one taken.
+  6. A converted house nearer than every building: taken.
+  7. A fleeing crewman (Task 3) passing beside the Barracks: not turned.
+  8. With the Replacement Depot bought: the Riflemen of stage 1 refilled at the Barracks at the
+     button's cost and time; a fleeing crewman beside it not refilled; a US sniper squad with an empty
+     spotter row (after Task 5) not refilled — this stage is added in Task 5 Step 9.
+  Run: `python scripts/run-runtime-test.py smart_retreat --race allies --enemy-race axis --ally-race allies --timeout 900`.
+
+- [ ] **Step 3: Run it and see it fail.** Expected: stage 1 fails (the squad goes to the HQ).
+
+- [ ] **Step 4: Write the build** `scripts/build-smart-retreat.js`: list every `ebps` of the stock
+  data (and Hedgefire's copies) with `spawner_ext.reinforce_radius > 0`, minus the half-tracks
+  (`m3_halftrack`, `sdkfz_251_halftrack`, `sdkfz_251_halftrack_rebuilt`, `250_light_halftrack`,
+  `250_light_halftrack_rebuilt`) and campaign-only blueprints (`_sp_`, mission names); record the
+  state rules of Step 1; list the engineer squads (`sbps/races/allies/soldiers/engineer_infantry`,
+  `engineer_infantry_reinforcement`, `sbps/races/axis/soldiers/pioneer_squad`,
+  `sbps/races/allies_commonwealth/soldiers/engineer_infantry`, `engineer_infantry_reinforcement`,
+  `sapper_squad`); write `config/smart-retreat.json` and the module; `--check` as the other builds.
+
+- [ ] **Step 5: Write the SCAR template** `scripts/templates/smart-retreat.scar`:
+
+```lua
+Hedgefire_SmartRetreat = {
+--@DATA@--
+}
+Hedgefire_SmartRetreat.handled = {}   -- [Squad_GetGameID] = true while its retreat lasts
+
+local RETREAT_STATE = 11
+
+local function teammates(player)
+	local list = {}
+	for p = 1, World_GetPlayerCount() do
+		local other = World_GetPlayerAt(p)
+		if Player_GetTeam(other) == Player_GetTeam(player) then table.insert(list, other) end
+	end
+	return list
+end
+
+local function nearestPoint(player, from)
+	local data, best, bestDistance = Hedgefire_SmartRetreat, nil, nil
+	local function consider(entity)
+		if data.point_bps[BP_GetID(Entity_GetBlueprint(entity))] and Hedgefire_SmartRetreat_Active(entity) then
+			local d = World_DistancePointToPoint(from, Entity_GetPosition(entity))
+			if bestDistance == nil or d < bestDistance then best, bestDistance = Entity_GetPosition(entity), d end
+		end
+	end
+	local players = teammates(player)
+	for i = 1, table.getn(players) do
+		EGroup_ForEach(Player_GetEntities(players[i]), function(gid, idx, entity) consider(entity) end)
+		SGroup_ForEach(Player_GetSquads(players[i]), function(gid, idx, squad)
+			if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0)) end
+		end)
+	end
+	return best
+end
+
+function Hedgefire_SmartRetreat_Step()
+	local data = Hedgefire_SmartRetreat
+	if not data.skirmish then return end
+	for p = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(p)
+		SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+			local id = Squad_GetGameID(squad)
+			local retreating = Squad_GetActiveCommand(squad) == RETREAT_STATE
+			if not retreating then data.handled[id] = nil
+			elseif not data.handled[id] then
+				data.handled[id] = true
+				if not data.engineer_bps[BP_GetID(Squad_GetBlueprint(squad))]
+					and not (Hedgefire_CrewFlight_IsFleeing and Hedgefire_CrewFlight_IsFleeing(squad)) then
+					local point = nearestPoint(player, Squad_GetPosition(squad))
+					if point ~= nil then
+						local group = SGroup_CreateIfNotFound("hf_smart_retreat")
+						SGroup_Clear(group)
+						SGroup_Add(group, squad)
+						Cmd_Retreat(group, point)
+					end
+				end
+			end
+		end)
+	end
+end
+```
+
+  `Hedgefire_SmartRetreat_Active(entity)` applies Step 1's rules (truck set up, house converted,
+  others always); `data.skirmish` is set at init by Step 1's test; the tick runs every 0.25 s under
+  `pcall`. If `Player_GetEntities` is not a function of this engine (check in Step 1's probe), the
+  tester-side search uses `World_GetEntitiesNearPoint(player, group, position, radius, OT_Player)`
+  over the map as `TZ_FindOwnEntity` does.
+
+- [ ] **Step 6 (only if Task 1 measured a refusal): patch the teammate test.** Read the point test
+  at 0x1023D3B0 (`WW2Mod.dll` 2.602) with the scratch research environment
+  (`scratchpad/research/disasm_at.py`); find the comparison that rejects a teammate; add a site and
+  a routine to `config/engine-patch.json` and `seat-held-squad.asm` (or a new template
+  `scripts/templates/team-reinforcement.asm` listed in the config) that accepts players of the same
+  team; `tools\engine-venv\Scripts\python scripts\build-engine-dll.py --write`; rerun Task 1's probe:
+  accepted and charged.
+
+- [ ] **Step 7: The Replacement Depot.** In `scripts/templates/base-reinforcement.scar`, replace the
+  HQ search (`Hedgefire_BaseReinforcement_Hqs`) by every reinforcement point of the player from
+  `config/smart-retreat.json` (the build of base reinforcement reads it; each point with its own
+  `spawner_ext.reinforce_radius`), and skip a squad for which `Hedgefire_CrewFlight_IsFleeing` is true
+  or which is a US sniper squad (its blueprint in `Hedgefire_SniperSpotter.sniper_bps` once Task 5
+  exists; a nil check until then). The upgrade's help text says "at every reinforcement point";
+  `README.md`, `docs/changes.md` and `docs/base-reinforcement.md` follow. Extend
+  `base_reinforcement_hq.scar` with a forward Barracks stage (refill there).
+
+- [ ] **Step 8: Build, deploy, run and see them pass.** `node scripts/build-smart-retreat.js --write`;
+  `node scripts/build-base-reinforcement.js --write`; deploy; check; run `smart_retreat` (US, then
+  `--race allies_commonwealth --ally-race allies_commonwealth`, `--race axis --enemy-race allies
+  --ally-race axis`, `--race axis_panzer_elite --enemy-race allies --ally-race axis_panzer_elite`) and
+  `base_reinforcement_hq`. Expected: no failure.
+
+- [ ] **Step 9: Manual scene** `tests/runtime/play/smart_retreat.scar` (with a teammate): forward
+  Barracks and an ally's building, a few damaged squads, an enemy that shoots at them.
+
+- [ ] **Step 10: Document and commit.**
+
+```powershell
+node scripts/build-smart-retreat.js --check; node scripts/build-base-reinforcement.js --check; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- config/smart-retreat.json config/scarutil.json config/base-reinforcement.json scripts/build-smart-retreat.js scripts/templates/smart-retreat.scar scripts/templates/base-reinforcement.scar scripts/build-base-reinforcement.js workspace/Hedgefire tests/runtime/cases/smart_retreat.scar tests/runtime/cases/probe_retreat_states.scar tests/runtime/cases/base_reinforcement_hq.scar tests/runtime/play/smart_retreat.scar docs/smart-retreat.md docs/base-reinforcement.md docs/changes.md README.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Retreat to the nearest reinforcement point, and refill at every one with the Depot"
+```
+
+  (`workspace/Hedgefire` is staged after `git status --short workspace/Hedgefire` shows only this
+  task's files; if the engine patch was needed, add `config/engine-patch.json`, the template and
+  `workspace/Hedgefire/HedgefireMod.dll`.)
+
+---
+
+### Task 5: The sniper's spotter
+
+**Files:**
+- Create: `config/sniper-spotter.json`
+- Create: `scripts/build-sniper-spotter.js`
+- Create: `scripts/templates/sniper-spotter.scar` → `Data/scar/hedgefire_sniper_spotter.scar`
+- Modify: `scripts/lib/veterancy.js` or `config/veterancy.json` (the rank-5 marker for US sniper
+  squads), `scripts/lib/localization.js` (range), `config/scarutil.json`
+- Create: `ebps/races/allies/soldiers/hedgefire_spotter`, `abilities/hedgefire_call_spotter`,
+  `abilities/hedgefire_spotter_bonus`, `abilities/hedgefire_spotter_spot`,
+  `upgrade/allies/hedgefire_spotter_rank5`, `hedgefire_spotter_present`, `hedgefire_spotter_requested`
+  (all under `workspace/Hedgefire/DataAttrib/attrib/`)
+- Modify: the US sniper squad files the veterancy layer writes (`sbps/races/allies/soldiers/sniper_squad`
+  and its listed variants): spotter row, no `squad_reinforce_ext`, the two abilities
+- Create: the button icon (`scripts/export-spotter-icon.py` or the existing icon pipeline), strings
+- Create: `tests/runtime/cases/sniper_spotter.scar`, `tests/runtime/play/sniper_spotter.scar`
+- Modify: `docs/sniper-spotter.md`, `docs/changes.md`, `README.md`
+
+- [ ] **Step 1: Probe the mechanism** (`probe_sniper_spotter.scar`, against a probe build deployed with
+  `--no-deployment-check` and removed afterwards): a US sniper squad whose loadout has the spotter
+  row and no Reinforce extension: `Cmd_InstantReinforceUnit(group, 1)` adds the spotter (accepted,
+  2 men, the second of the spotter blueprint)? Rank 5 by `Squad_IncreaseVeterancyRank`: is the
+  spotter's carbine range doubled (`Entity_GetWeaponRange`-style reading, or a target placed at
+  1.5× the carbine's range that he fires at)? Try the carbine on `hardpoint_02` with `hardpoint_01`
+  empty: does he fire? Try offsetting modifiers on the spotter entity. Record the chosen way in
+  `docs/sniper-spotter.md`. If instant reinforcement is refused without the extension, take the
+  replacement path of the design (a `hedgefire_` sniper-with-spotter squad, rank and health
+  restored) and record it.
+
+- [ ] **Step 2: Write the failing case** `sniper_spotter.scar` (US tester, speed 1 for the button
+  presses through posted clicks, opponent AI off; a second run with the opponent's AI for the AI
+  stage):
+  1. Sniper at rank 4: no Spotter button in his panel (capture and cell check), no Reinforce button.
+  2. Rank 5: the button shows (`ACTION` line with its cell for the posted click); pressed: manpower
+     −120, `Squad_Count` 2, the second man of `hedgefire_spotter`.
+  3. Sight 110 m (`Entity_GetSightOuterRadius` of the sniper); an unarmed truck at 115 m is engaged
+     (hit within 30 s) where a five-star sniper without a spotter leaves it alone (control squad).
+  4. Spot: `Cmd_Ability` on a point 100 m away in fog (map not revealed): an enemy squad there
+     becomes visible (`Player_CanSeeSquad(me, squad, false)`) for about 10 s.
+  5. The spotter killed: within 2 s the bonus ends (sight back to 70 m), the button returns; pressed
+     again: a new spotter.
+  6. The sniper killed with the spotter alive: the spotter flees (crew flight's checks).
+  7. Opponent's AI with a rank-5 US sniper and 300 manpower: within 30 s it has a spotter and 180
+     manpower.
+  8. The Depot bought, the sniper (no spotter) beside the HQ for 60 s: still one man.
+  Run: `python scripts/run-runtime-test.py sniper_spotter --race allies --enemy-race axis --speed 1 --timeout 900`.
+
+- [ ] **Step 3: Run it and see it fail.** Expected: stage 2 fails (no button).
+
+- [ ] **Step 4: Build the data.** `scripts/build-sniper-spotter.js` from `config/sniper-spotter.json`:
+  the spotter entity (a copy of `ebps/races/allies/soldiers/officer_lieutenant` with the
+  `m1_carbine` weapon on the hardpoint Step 1 chose, the sniper's sight package and health, no cost,
+  population 0, the Spot ability); the three marker upgrades (copies of the stock marker
+  `upgrade/ability_lock_out`); `hedgefire_call_spotter` (squad ability, cost 120 manpower, shown by
+  `required_squad_upgrade` rank-5 marker present AND spotter marker absent with `usage_and_display`,
+  action `upgrade_add` requested marker, a free cell of the sniper's panel found from his stock
+  abilities); `hedgefire_spotter_bonus` (always on, gated on the present marker with reason `usage`,
+  `apply_modifiers_action` on the sniper only: sight +40 m addition, range ×1.2 on the sniper
+  rifle's hardpoint, accuracy ×1.25); `hedgefire_spotter_spot` (Blitzkrieg's `spotting` pattern:
+  targeted, range 110, delay then `reveal_area` radius 10 for 10 s, recharge 30 s, binocular
+  `animator_set_state`, weapon off while it runs); the US sniper squads: second loadout row (spotter,
+  num 0, max 1), `squad_reinforce_ext` removed, the two abilities added; the rank-5 marker added by
+  the veterancy layer for these squads; strings in the `sniper-spotter` range; the icon in the family
+  of the mod's other icons (house image server, then the project's icon export).
+
+- [ ] **Step 5: Write the SCAR template** `scripts/templates/sniper-spotter.scar`:
+
+```lua
+Hedgefire_SniperSpotter = {
+--@DATA@--
+}
+Hedgefire_SniperSpotter.requested_at = {}   -- [Squad_GetGameID] = game time of the request
+
+local function hasSpotter(squad, data)
+	for i = 0, Squad_Count(squad) - 1 do
+		if Entity_GetBlueprint(Squad_EntityAt(squad, i)) == data.spotter_ebp then return true end
+	end
+	return false
+end
+
+local function hasSniper(squad, data)
+	for i = 0, Squad_Count(squad) - 1 do
+		if Entity_GetBlueprint(Squad_EntityAt(squad, i)) ~= data.spotter_ebp then return true end
+	end
+	return false
+end
+
+function Hedgefire_SniperSpotter_Step()
+	local data, now = Hedgefire_SniperSpotter, World_GetGameTime()
+	for p = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(p)
+		SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+			if not data.sniper_bps[BP_GetID(Squad_GetBlueprint(squad))] then return end
+			local id = Squad_GetGameID(squad)
+			local group = SGroup_CreateIfNotFound("hf_spotter_" .. id)
+			SGroup_Clear(group)
+			SGroup_Add(group, squad)
+			local spotter = hasSpotter(squad, data)
+			if spotter and not hasSniper(squad, data) then
+				if not Hedgefire_CrewFlight_IsFleeing(squad) then Hedgefire_CrewFlight_Send(squad, player) end
+				return
+			end
+			if Squad_HasUpgrade(squad, data.requested) then
+				if data.requested_at[id] == nil then
+					data.requested_at[id] = now
+					Cmd_InstantReinforceUnit(group, 1)
+				elseif spotter then
+					data.requested_at[id] = nil
+					Squad_RemoveUpgrade(squad, data.requested)
+				elseif now - data.requested_at[id] >= 2 then
+					data.requested_at[id] = nil
+					Squad_RemoveUpgrade(squad, data.requested)
+					Player_AddResource(player, RT_Manpower, data.cost)
+				end
+			end
+			if spotter and not Squad_HasUpgrade(squad, data.present) then
+				Cmd_InstantUpgrade(group, data.present)
+			elseif not spotter and Squad_HasUpgrade(squad, data.present) then
+				Squad_RemoveUpgrade(squad, data.present)
+			end
+			if AI_IsAIPlayer(player) and not spotter and Squad_HasUpgrade(squad, data.rank5)
+				and not Squad_HasUpgrade(squad, data.requested)
+				and Player_GetResource(player, RT_Manpower) >= data.cost then
+				Player_AddResource(player, RT_Manpower, -data.cost)
+				Cmd_InstantUpgrade(group, data.requested)
+			end
+		end)
+	end
+end
+```
+
+  `Cmd_InstantUpgrade(sgroup, upgrade)` buys a squad upgrade at once (`docs/runtime-testing.md`);
+  confirm `Player_AddResource` with Step 1's probe (else `Player_SetResource` with the read value).
+  If Step 1 chose the replacement path, the request branch replaces the squad instead (spawn the
+  two-man blueprint at the squad's position, `Squad_IncreaseVeterancyRank` to 5, the old squad
+  destroyed after the new one exists, the selection kept with `Misc_SelectSquad` when the old one
+  was selected by the local player — UI only). Every 0.5 s under `pcall`.
+
+- [ ] **Step 6: Build, deploy, run and see it pass.** `node scripts/build-sniper-spotter.js --write`;
+  `node scripts/build-veterancy.js --write` (the marker); deploy; check; Step 2's command; then the
+  AI stage. Expected: no failure.
+
+- [ ] **Step 7: Screenshots.** The button at rank 5 (lit icon, tooltip with the cost), the two-man
+  badge, the spotter with binoculars during Spot (turned toward the camera as
+  `docs/runtime-testing.md` "Screenshots" says). Look at each.
+
+- [ ] **Step 8: Regressions.** `veterancy_five_ranks`, `squad_weapons_capacity`, `crew_flight`.
+
+- [ ] **Step 9: Smart retreat's Depot stage 8** (Task 4 Step 2) now runs with a real spotter row: add
+  it to `smart_retreat.scar`, run, expected: not refilled.
+
+- [ ] **Step 10: Manual scene** `tests/runtime/play/sniper_spotter.scar`: a rank-5 US sniper, 600
+  manpower, an enemy group in fog beyond 100 m.
+
+- [ ] **Step 11: Document and commit** (with `docs/changes.md`, `README.md`, the icon export).
+
+```powershell
+node scripts/build-sniper-spotter.js --check; node scripts/build-veterancy.js --check; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- config/sniper-spotter.json config/veterancy.json config/scarutil.json scripts/build-sniper-spotter.js scripts/templates/sniper-spotter.scar scripts/lib/localization.js scripts/lib/veterancy.js workspace/Hedgefire tests/runtime/cases/sniper_spotter.scar tests/runtime/cases/probe_sniper_spotter.scar tests/runtime/cases/smart_retreat.scar tests/runtime/play/sniper_spotter.scar docs/sniper-spotter.md docs/changes.md README.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Give a five-star US sniper a spotter who extends his sight, range and accuracy"
+```
+
+---
+
+### Task 6: Game options in the engine module
+
+**Files:**
+- Modify: `config/engine-patch.json` (a version, the option sites and data), `scripts/build-engine-dll.py`
+  (a writable data section beside `.hfcave`), `scripts/test-build-engine-dll.py`
+- Create: `scripts/templates/game-options.asm`
+- Modify: `scripts/lib/localization.js` (range), the build that writes the option strings
+  (`scripts/build-game-options.js`, Task 9)
+- Create: `tests/runtime/cases/probe_engine_options.scar`
+- Modify: `docs/game-options.md`, `docs/base-reinforcement.md` (patch section shared)
+
+- [ ] **Step 1: Map every reference to the option table.** With the scratch research environment
+  (`scratchpad/research/xref.py`, `disasm_at.py`; rebuild them if the scratchpad was cleared: a venv
+  with `capstone==5.0.9`, `pefile==2024.8.26`), list every instruction in `WW2Mod.dll` that reads
+  0x104997E0 or compares with 0xC4 (the table's end) or 7 (its count), the setter (0x10356470), the
+  getter the lobby calls (the vtable slots +0xC0 count, +0xD0 value count, and those that return a
+  label or a value index: find them from the vtable of the class whose method is 0x10356470), the
+  writer (0x10354CC8 area) and its reader (find the string `Option_resStart` read back:
+  the second reference pattern, or the property bag reader for `PlayerSetupArray`), and the SCAR
+  registration of `Setup_GetVictoryPointTickerOption` (0x10063E40). Record the list in
+  `docs/game-options.md` ("The engine module's options", every address with its role).
+
+- [ ] **Step 2: Write the failing probe** `probe_engine_options.scar`: calls
+  `Setup_GetHedgefireOption("Option_hfPopCap")` under `pcall` and logs the result; the launcher sets
+  `SetGameOption("Option_hfPopCap", 3)` (the runner passes `--game-option Option_hfPopCap=3`, added
+  here, written into the launcher's `SCRIPT_Connect`). Run it: expected failure "attempt to call a nil
+  value" and the front end refusing the unknown option ("Invalid game option" in the warnings log).
+
+- [ ] **Step 3: Extend the build script for data.** `build-engine-dll.py` gains a second new section,
+  `.hfdata` (characteristics 0xC0000040, read/write initialized data), for the moved option table,
+  the five value-label lists and the five stored values; routines address it through the module's
+  own base (no relocation in patched bytes, as today). `test-build-engine-dll.py` gains a test that
+  the output has both sections with those characteristics and that `--check` is stable. Run:
+  `python -m unittest test-build-engine-dll` from `scripts` (the engine venv's Python): fail, then
+  implement, then pass.
+
+- [ ] **Step 4: Write the routines** in `scripts/templates/game-options.asm`, one per Step 1 site:
+  table address and bounds (12 entries: the seven stock, five new), the setter's new cases storing
+  into `.hfdata`, the getter's, the writer's and reader's keys `Option_hfPopCap`, `Option_hfIncome`,
+  `Option_hfInfantryOnly`, `Option_hfReserves`, `Option_hfCommanders`, the victory point ticker's six
+  values (250, 500, 750, 1000, 1250, 2500) where its count and its SCAR mapping are, and
+  `Setup_GetHedgefireOption(name)` registered beside `Setup_GetVictoryPointTickerOption` (same
+  registration call, a routine that compares the name with the five keys and returns the stored
+  index, or -1). Table entries: ids `HFPC`, `HFIN`, `HFIO`, `HFRS`, `HFCM`; labels and value labels in
+  the `game-options` range (19020700 up); defaults Standard, Normal, Off, Off, On.
+
+- [ ] **Step 5: Build and run the probe; see it pass.** `tools\engine-venv\Scripts\python
+  scripts\build-engine-dll.py --write`; deploy; check; the probe: `Setup_GetHedgefireOption` returns 3
+  for the option set by the front end and the default for the others; the stock ticker reads its
+  value. If the front end still refuses the name (the executable validates names itself), the
+  probe's front-end part moves to Task 7 (the copy) and this step passes on the SCAR part with the
+  stored default.
+
+- [ ] **Step 6: Regressions of the engine module.** `base_reinforcement_hq`, `base_reinforcement_held`
+  (the existing held-squad cases), `--boots 20`. Expected: no failure.
+
+- [ ] **Step 7: Commit.**
+
+```powershell
+tools\engine-venv\Scripts\python scripts\build-engine-dll.py --check; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- config/engine-patch.json scripts/build-engine-dll.py scripts/test-build-engine-dll.py scripts/templates/game-options.asm scripts/run-runtime-test.py tests/runtime/launcher.lua tests/runtime/cases/probe_engine_options.scar workspace/Hedgefire/HedgefireMod.dll docs/game-options.md docs/base-reinforcement.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Add Hedgefire's lobby options to the engine module, with a SCAR getter"
+```
+
+---
+
+### Task 7: Hedgefire's executable
+
+**Files:**
+- Create: `config/executable-patch.json`, `scripts/build-executable.py`,
+  `scripts/test-build-executable.py`, `scripts/templates/lobby-rows.asm`
+- Modify: `scripts/manage.py` (deploy and check the copy), `scripts/test-manage.py`
+- Modify: `docs/game-options.md`
+
+- [ ] **Step 1: Can the game run from a copy?** Copy `RelicCOH.exe.original` to the game root as
+  `HedgefireCOH.exe` by hand (a scratch step, removed after), point the runner's `EXECUTABLE` at it
+  for one run, run `smoke` and `--boots 5`. Expected: both pass. If the game refuses to start from a
+  copy (a crash, a refusal, a different data folder): **checkpoint 1** — stop and tell the owner with
+  the measured result; the fallback is the victory condition list.
+
+- [ ] **Step 2: Read the disconnect patch's sites and the version.** From `../_DisconnectTimeout`'s
+  README and `Set-DisconnectTimeout.ps1` (read only): the byte sites of the 180 s timeout and of the
+  version 2.603 (resource and the network version). Record them in `config/executable-patch.json`
+  with their stock and patched bytes; the copy gets 2.604 in the same places.
+
+- [ ] **Step 3: Map the lobby panels.** With the research environment: both functions that bind
+  `cboOption%u` (0x835B10, the one at 0x9260C8), their loop bounds (`cmp ebp, 3` at 0x835D2E,
+  0x926208), every method of both panel classes that touches the per-row holders (offsets 0x18,
+  0x288 and 0x9D8 from the panel, with their strides 0xD0, 0x270, 0xD0; confirm by reading the
+  constructor, the destructor, the change handler of a dropdown and the update that fills rows from
+  the engine module), and how the panel learns the number of options. Record every site in
+  `docs/game-options.md` ("The executable's lobby"). If the holders cannot be moved safely (an
+  access that cannot be found or redirected, a size the allocator fixes elsewhere): **checkpoint 1**.
+
+- [ ] **Step 4: Write the failing unit tests** in `scripts/test-build-executable.py`: the output's
+  hash differs from the original only at listed sites; the version resource reads 2.604.0.199; every
+  site's stock bytes match before patching; `--check` rebuilds byte for byte. Run them: fail.
+
+- [ ] **Step 5: Write the build and the routines.** `scripts/build-executable.py` (modelled on
+  `build-engine-dll.py`: a `.hfcave` code section and a `.hfdata` section for the eight rows'
+  holders, each site branching to its routine, version resource rewritten with pefile), the
+  disconnect sites, the version, the loop bounds 3 → 8 and the holder accesses redirected into
+  `.hfdata`. Output `workspace/HedgefireCOH.exe` (beside the module descriptors in the source tree);
+  report `reports/executable.json`. Run the unit tests: pass.
+
+- [ ] **Step 6: Deploy and check.** `manage.py deploy` installs `HedgefireCOH.exe` in the game root;
+  `check` verifies it against `--check`'s build; `test-manage.py` gains tests for both. Run the
+  manage tests: pass. Then the runner's `EXECUTABLE` points at the copy for one `smoke` run and
+  `--boots 30`: as many clean starts as the original's `--boots 30` (run both).
+
+- [ ] **Step 7: Commit.**
+
+```powershell
+python scripts/build-executable.py --check; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- config/executable-patch.json scripts/build-executable.py scripts/test-build-executable.py scripts/templates/lobby-rows.asm scripts/manage.py scripts/test-manage.py workspace/HedgefireCOH.exe docs/game-options.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Build Hedgefire's executable: disconnect grace, version 2.604, eight lobby option rows"
+```
+
+---
+
+### Task 8: The lobby layouts
+
+**Files:**
+- Create: `scripts/build-lobby-screens.js` (from `reference/ui-originals` copies of the stock files;
+  extract them first as `patch-frontend.js`'s original was)
+- Create: `workspace/Hedgefire/Data/art/ui/screens/skirmishmissionsetup.screen`,
+  `onlinegamesetup.screen`
+- Modify: `docs/game-options.md`
+
+- [ ] **Step 1: Extract the originals** (`Engine.sga: Data\art\ui\screens\skirmishmissionsetup.screen`,
+  `RelicOnline.sga: Data\art\ui\screens\onlinegamesetup.screen`) into `reference/ui-originals/` (git
+  ignored, as the main menu's).
+
+- [ ] **Step 2: Write the build** with a `--check`: parse each screen with `luaparse` (as
+  `patch-frontend.js`), add rows `cboOption3`..`cboOption7` (skirmish: `6`, `7` added, `3`..`5` already
+  drawn; online: `3`..`7`) with their label, text, button and scroll-bar widgets copied from row 2 and
+  moved down by row 2's offset from row 1, the panel and its background grown by the same amount,
+  every widget below the rows moved down; assert no two rows overlap and every row stays inside the
+  screen. Write both files.
+
+- [ ] **Step 3: See it in game** (posted clicks in the test game's window, permitted): start the copy
+  with `--frontend-screens` extended to drive the menu (dismiss the disc prompt and the Relic Online
+  login in that window, open Skirmish, capture; open LAN, host, capture). Look at both captures:
+  eight rows in the stock look, labels and values readable, nothing overlapping, every dropdown
+  opening and closing (one capture each).
+
+- [ ] **Step 4: Commit.**
+
+```powershell
+node scripts/build-lobby-screens.js --check; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- scripts/build-lobby-screens.js workspace/Hedgefire/Data/art/ui/screens/skirmishmissionsetup.screen workspace/Hedgefire/Data/art/ui/screens/onlinegamesetup.screen scripts/run-runtime-test.py docs/game-options.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Lay out eight option rows in the skirmish and LAN lobbies"
+```
+
+---
+
+### Task 9: The game options' effects
+
+**Files:**
+- Create: `config/game-options.json`, `scripts/build-game-options.js`
+- Create: `scripts/templates/game-options.scar` → `Data/scar/hedgefire_game_options.scar`
+- Modify: `config/scarutil.json`
+- Create: `tests/runtime/cases/game_options.scar`, `tests/runtime/play/game_options.scar`
+- Modify: `docs/game-options.md`, `docs/changes.md`, `README.md`
+
+- [ ] **Step 1: Write the failing case** `game_options.scar`, one run per option value through
+  `--game-option` (Task 6), each with the opponent's AI on:
+  - population cap 150: `Player_GetMaxPopulation` 150 for every player; Unlimited: 999;
+  - income Low: manpower gained over 60 s is half (±10 %) of a Normal run's; Double: twice;
+  - infantry only: every vehicle squad of the tester's army refused (`Player_GetSquadProductionAvailability`
+    or a build attempt refused), towed guns refused, mortars and machine-gun teams allowed, the
+    weapon shops' stand-ins allowed;
+  - reserves 100: making squads and reinforcing lowers the counter by each man (a Riflemen squad
+    −6, a reinforced man −1, a stand-in 0, a fleeing crewman 0); at 0, infantry production and
+    reinforcement are refused; the counter is shown (objective with a counter, capture);
+  - commanders Off: command points stay 0 for 10 minutes of combat
+    (`Player_GetResource(player, RT_Action)`), every commander tree choice refused, the button
+    disabled (capture); the AI chooses no doctrine;
+  - victory points 750: `WinCondition_GetVPTickets` starts at 750.
+  Run each: `python scripts/run-runtime-test.py game_options --race allies --enemy-race axis --game-option Option_hfPopCap=1 --timeout 900` and so on (the case reads the option and checks the matching block).
+
+- [ ] **Step 2: Run them and see them fail.** Expected: every block fails (nothing applies the
+  options).
+
+- [ ] **Step 3: Write the build and the module.** `scripts/build-game-options.js` writes the strings
+  (labels and values), the per-army lists for infantry only (every `sbps` a building or ability of
+  that army can make: vehicles by `squad_ai_ext`'s class or `type_ext` unit types, towed guns by
+  `team_weapon_type` `tp_mobile`; emplacements `ebps` with emplacement types; vehicle call-in
+  abilities by their `reinforcements_action` squads), the stand-in list (from
+  `config/weapon-production.json`), the infantry squad list for reserves, and the module. The
+  template:
+  - at init (`Scar_AddInit`), skirmish and LAN only (Task 4 Step 1's test): read each option with
+    `Setup_GetHedgefireOption`; apply population caps (`Player_SetPopCapOverride`), income
+    (`Modify_PlayerResourceRate(player, RT_Manpower|RT_Munition|RT_Fuel, factor)`), infantry only
+    (`Player_SetSquadProductionAvailability`, `Player_SetEntityProductionAvailability`,
+    `Player_SetAbilityAvailability` with `ITEM_LOCKED`), commanders Off (for every player:
+    `Modify_PlayerResourceRate(player, RT_Action, 0)`, `Player_SetResource(player, RT_Action, 0)`,
+    every `UPG.COMMANDER_TREE` upgrade `ITEM_LOCKED`; for the local player only:
+    `UI_EnableResourceTypeKicker(RT_Action, false)`, `UI_BindingSetEnabled("company_commander", false)`);
+  - reserves: per player, a snapshot of every squad's men at init; every 0.5 s under `pcall`, each
+    squad's growth since the last walk (new squads count whole; stand-ins and fleeing squads skipped)
+    lowers the reserve; at 0 or below, the army's infantry squads `ITEM_LOCKED` and
+    `Player_SetCommandAvailability(player, SCMD_ReinforceUnit, ITEM_LOCKED)`; the local player's
+    counter through an objective with a counter (the stock functions the campaign uses for counted
+    objectives; find them in `scar/` and record).
+
+- [ ] **Step 4: Build, deploy, run each and see them pass.** Expected: every block passes, the AI
+  plays on under each option (no SCAR error in the log, the AI still builds what it may).
+
+- [ ] **Step 5: Manual scene** `tests/runtime/play/game_options.scar` is the lobby itself: the owner
+  starts a skirmish from the launcher; the scene file only documents what to try (the manual-scene
+  list in Task 16 points at the lobby).
+
+- [ ] **Step 6: Document and commit.**
+
+```powershell
+node scripts/build-game-options.js --check; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- config/game-options.json config/scarutil.json scripts/build-game-options.js scripts/templates/game-options.scar scripts/lib/localization.js workspace/Hedgefire tests/runtime/cases/game_options.scar tests/runtime/play/game_options.scar docs/game-options.md docs/changes.md README.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Apply the lobby's population cap, income, infantry only, reserves and commanders options"
+```
+
+---
+
+### Task 10: Every launcher on the copy, and the side-effect round
+
+**Files:**
+- Modify: `scripts/run-runtime-test.py` (`EXECUTABLE`), `scripts/launch-mod.py`,
+  `launcher/src/Hedgefire.Launcher.Core/Game/GameProcess.cs`, `GameValidator.cs` (and their tests in
+  `launcher/tests`), `docs/release.md`, the game root's `AGENTS.md`, `README.md`
+- Modify: `docs/game-options.md`
+
+- [ ] **Step 1: Write the failing launcher tests** (`launcher/tests`, the existing test project): the
+  developer path still starts `Start-Mod.cmd`; the release path starts `HedgefireCOH.exe` with
+  `-mod Hedgefire`; the running-game check sees `HedgefireCOH`; the validator accepts a game folder
+  with the copy and reports its version 2.604. Run `dotnet test` in `launcher`: fail.
+
+- [ ] **Step 2: Implement** the launcher changes, `launch-mod.py` (start the copy), the runner's
+  `EXECUTABLE` (the copy, falling back to `RelicCOH.exe` only with `--stock-executable` for
+  comparisons), `docs/release.md` (the copy ships beside `HedgefireMod.dll`), `AGENTS.md` (the copy,
+  its version and its build, as the engine module's paragraph), `README.md`. Run `dotnet test`:
+  pass; run `python -m unittest test-run-runtime-test test-manage` from `scripts`: pass.
+
+- [ ] **Step 3: The side-effect round, on the copy.** Every one recorded with its run id in
+  `docs/game-options.md` ("Verified"):
+  - `--boots 30` on the copy and `--boots 30 --stock-executable`: equal crash counts (0 expected);
+  - every stock option still works: a run per starting resources value (High gives the stock high
+    amounts), lock teams, start location Fixed/Random, the stock ticker values;
+  - a save made in a game with every new option set, loaded: the options still apply (a case that
+    saves through the console `Game_SaveToFile`-style call if one exists — find it in the exports — else
+    the owner checks it by hand and the plan records that);
+  - a replay of such a game plays back without a desync message (by hand if the harness cannot drive
+    replays; recorded as such);
+  - the front end: main menu, campaign list, skirmish and LAN lobbies open, every row's dropdown
+    opens (captures, posted clicks);
+  - the regression set of Task 15 on the copy.
+
+- [ ] **Step 4: Commit.**
+
+```powershell
+python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- scripts/run-runtime-test.py scripts/launch-mod.py launcher/src launcher/tests docs/release.md ../AGENTS.md README.md docs/game-options.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Start Hedgefire from its own executable everywhere, and test the copy against the original"
+```
+
+  (`../AGENTS.md` lies outside the kit's repository; if it is not tracked there, edit it in place and
+  say so in the report instead of staging it.)
+
+---
+
+### Task 11: Blitzkrieg's weapons: the inventory and the scale
+
+**Files:**
+- Create: `scripts/inventory-blitzkrieg-weapons.js`, `config/blitzkrieg-weapons.json`
+- Modify: `docs/blitzkrieg-weapons.md`
+
+- [ ] **Step 1: Write the inventory script** over `reference/blitzkrieg/{patch,base}/Data/attrib` and
+  `reference/vanilla`: hand-held = every Blitzkrieg-only `slot_item` that carries a weapon (its
+  `weapon` field or the upgrade that grants it), team weapons = every Blitzkrieg-only `ebps` with
+  `team_weapon_ext` and the squad that carries it; fold variants (`_single`, `_starting`,
+  `_stellung`, `_fhq`, `_nest`, `_bunker`, `_emplacement`, `_mobile`, `copy of`, `_securement`, a
+  weapon file whose stats equal another's); drop abilities (grenades, mines, barrages, rifle grenades),
+  vehicle items, markers; assign each to Blitzkrieg's army (by path) and to a page (anti-tank:
+  rockets and anti-tank rifles; machine guns; rifles and submachine guns; heavy: team weapons); name
+  the stock weapon of its class for scaling (the table of the design) and read Blitzkrieg's own
+  version of that stock weapon. Output `config/blitzkrieg-weapons.json`.
+
+- [ ] **Step 2: Run it and read the list.** Expected: about 15 to 25 hand-held and 20 to 30 team
+  weapons. Check every page fits its shop's cells (US 10 per page, British truck 9): the script
+  fails if not. Record the list and the scaling table in `docs/blitzkrieg-weapons.md` ("What
+  Blitzkrieg has", now final).
+
+- [ ] **Step 3: Commit.**
+
+```powershell
+python scripts/check-identity.py --tracked --git
+git add -- scripts/inventory-blitzkrieg-weapons.js config/blitzkrieg-weapons.json docs/blitzkrieg-weapons.md docs/plans/2026-12-05-request-batch.md
+git commit -m "List Blitzkrieg's weapons for Hedgefire, with their pages and stock-scale references"
+```
+
+---
+
+### Task 12: Four shop pages
+
+**Files:**
+- Modify: `config/weapon-production.json` (pages `anti_tank`, `rifles`, `machine_guns`, `heavy`; cells
+  per shop: US 8, 9, 10, 11; Kampfkraft 8, 9, 10, 11; Logistik 4, 5, 8, 11; British truck 7, 8, 10, 11;
+  unlock step per page: rifles and machine guns the first, anti-tank and heavy the second; every
+  stock weapon's page), `scripts/lib/weapon-production.js`, `scripts/build-weapon-production.js`,
+  `scripts/templates/weapon-purchase.ai` (pages), `scripts/export-weapon-icons.py` (two more page
+  icons in the family)
+- Modify: the weapon production cases and manual scene
+- Modify: `docs/weapon-production.md`, `docs/changes.md`
+
+- [ ] **Step 1: Update the cases first** (`weapon_production_ui`, `weapon_production_locks`,
+  `weapon_production_delivery`, `ai_weapon_production`, the manual scene) to the four pages: page
+  names, cells, which step opens which page. Run `weapon_production_locks` against the current build:
+  fail (two pages).
+
+- [ ] **Step 2: Implement** the config, the layer (page marks `hedgefire_weapons_page_<page>` for
+  four pages; each page hides the others and the building's own buttons; each page's stand-ins in its
+  cells; the layout probe's cells), the AI module (anti-tank while the enemy has vehicles, else rifles
+  or machine guns by preference, heavy from its own budget once Task 14 lands), the icons. Build,
+  deploy, check.
+
+- [ ] **Step 3: Run the cases and see them pass**, four armies each, with the captures read (page
+  buttons in their cells, lit and arrow icons, locked pages greyed). Expected: no failure.
+
+- [ ] **Step 4: Commit.**
+
+```powershell
+node scripts/build-weapon-production.js --check; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- config/weapon-production.json scripts/lib/weapon-production.js scripts/build-weapon-production.js scripts/templates/weapon-purchase.ai scripts/export-weapon-icons.py workspace/Hedgefire tests/runtime docs/weapon-production.md docs/changes.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Split the weapon shops into four pages: anti-tank, rifles, machine guns, heavy weapons"
+```
+
+---
+
+### Task 13: Blitzkrieg's hand-held weapons
+
+**Files:**
+- Create: `scripts/build-blitzkrieg-weapons.js` (copies, references, scaling, strings, the art from
+  `BKArt.sga`/`BKSound.sga` at build time), `scripts/check-blitzkrieg-references.js` (headless: no
+  reference resolves only to Blitzkrieg)
+- Modify: `config/weapon-production.json` (the weapons), `config/held-weapon-models.json` and
+  `scripts/build-held-weapon-models.py` (held models for every soldier who can hold each),
+  `scripts/export-weapon-icons.py` (icons), `scripts/lib/localization.js`
+- Create: `tests/runtime/cases/blitzkrieg_weapons.scar`, `tests/runtime/play/blitzkrieg_weapons.scar`
+- Modify: `docs/blitzkrieg-weapons.md`, `docs/changes.md`, `README.md` (credit)
+
+- [ ] **Step 1: Write the failing case** `blitzkrieg_weapons.scar` (batches by army, speed 1 for the
+  shop's buttons through posted clicks): for every hand-held weapon of the inventory: bought on its
+  page at its price, lies at the shop, a squad picks it up (`Squad_GetNumSlotItem`), it shows in the
+  soldier's hands (a capture per weapon, looked at), it fires at a target and deals damage, its
+  range equals its stock-class reference's (`Squad_IsAttacking` at the reference range and not
+  beyond, as `veterancy_five_ranks` measures ranges), its Drop button drops it. Run for the US: fail
+  (no such weapons).
+
+- [ ] **Step 2: Implement the copy pipeline** following the design and the copy checklist; build the
+  held models; export the icons; deploy; run `check-blitzkrieg-references.js` (no Blitzkrieg-only
+  reference) and every build's `--check`; `node scripts/verify-toolchain.js`.
+
+- [ ] **Step 3: Run the case per army and see it pass;** read every capture. Expected: no failure; the
+  art log (`artmessages.*.txt` of the run) names no missing model, texture or animation for the new
+  files.
+
+- [ ] **Step 4: The start-up check** `--boots 20`: 20 clean.
+
+- [ ] **Step 5: Commit** (data, art, configs, scripts, cases, docs; `git status --short` read first so
+  nothing unrelated is staged).
+
+```powershell
+node scripts/build-blitzkrieg-weapons.js --check; node scripts/check-blitzkrieg-references.js; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- scripts/build-blitzkrieg-weapons.js scripts/check-blitzkrieg-references.js config/weapon-production.json config/held-weapon-models.json config/blitzkrieg-weapons.json scripts/build-held-weapon-models.py scripts/export-weapon-icons.py scripts/lib/localization.js workspace/Hedgefire tests/runtime/cases/blitzkrieg_weapons.scar tests/runtime/play/blitzkrieg_weapons.scar docs/blitzkrieg-weapons.md docs/changes.md README.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Sell Blitzkrieg's hand-held weapons in the shops, on the stock scale"
+```
+
+---
+
+### Task 14: Blitzkrieg's team weapons on the heavy page
+
+**Files:**
+- Modify: `scripts/build-blitzkrieg-weapons.js` (team weapon squads, entities, weapons, crews, art),
+  `config/weapon-production.json` (the heavy page per army), `config/crew-flight.json` (through
+  `build-crew-flight.js`, which reads the copies), `scripts/templates/weapon-purchase.ai` (heavy budget),
+  `config/game-options.json` (towed guns for infantry only)
+- Modify: `tests/runtime/cases/blitzkrieg_weapons.scar` (heavy stage), `ai_weapon_production.scar`
+- Modify: `docs/blitzkrieg-weapons.md`, `docs/crew-flight.md`, `docs/changes.md`
+
+- [ ] **Step 1: Extend the case first:** every team weapon of the army is made on the heavy page at
+  its price (posted clicks), arrives crewed, sets up and fires; the page is greyed without the second
+  step; reduced to one man, its last man flees (crew flight's checks); in infantry only, the towed
+  guns on the page are refused and the mortars and machine guns made. The AI stage: in
+  `ai_weapon_production`, the opponent builds one heavy weapon in twenty minutes and only one at a
+  time. Run: fail.
+
+- [ ] **Step 2: Implement**: copies, the heavy page entries, `build-crew-flight.js --write` (the copies
+  with two required roles join), the AI heavy budget (one team at a time; anti-tank guns preferred
+  while the enemy has vehicles), the infantry-only lists. Build, deploy, check, references check.
+
+- [ ] **Step 3: Run the cases per army and see them pass;** read the captures; `--boots 20`.
+
+- [ ] **Step 4: Commit.**
+
+```powershell
+node scripts/build-blitzkrieg-weapons.js --check; node scripts/build-crew-flight.js --check; node scripts/build-game-options.js --check; python scripts/manage.py check
+python scripts/check-identity.py --tracked --git
+git add -- scripts/build-blitzkrieg-weapons.js config/weapon-production.json config/crew-flight.json config/game-options.json scripts/templates/weapon-purchase.ai workspace/Hedgefire tests/runtime docs/blitzkrieg-weapons.md docs/crew-flight.md docs/changes.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Make Blitzkrieg's team weapons on each shop's heavy weapons page"
+```
+
+---
+
+### Task 15: The whole set together
+
+**Files:**
+- Create: `tests/runtime/cases/batch_load.scar`
+- Modify: `docs/roadmap.md`, `docs/runtime-testing.md` (any new fact), the feature docs' Verified
+
+- [ ] **Step 1: Determinism review.** Read every new and changed SCAR template against the
+  multiplayer rule (players by index, engine-order walks, tables keyed by game IDs, no
+  `math.random`, local player only for drawing); fix what departs; record "read" in each feature
+  doc.
+
+- [ ] **Step 2: Load.** `batch_load.scar`: population cap Unlimited (`--game-option Option_hfPopCap=5`),
+  about 300 squads spawned for the tester and the opponent, both AIs off, the batch's rules running
+  (a team weapon losing men every few seconds, retreats ordered every few seconds); wall seconds per
+  game minute from the runner's timeline against a run with the rules disabled by a case flag
+  (`Hedgefire_*` rules removed with `Rule_Remove` at the case's start). Expected: within 5 %.
+
+- [ ] **Step 3: The full regression set**, on the copy, at speed 8 unless a case needs 1: every case in
+  `tests/runtime/cases/` that is not a probe, each army where the case takes one, and `--boots 20`.
+  Expected: no failure. Record the run ids in the feature docs' Verified sections.
+
+- [ ] **Step 4: An AI game.** `ai_weapon_production` and `probe_ai_weapon_economy` for each army:
+  the AI fights, buys, retreats and reinforces with the new behaviours, no SCAR error.
+
+- [ ] **Step 5: Commit** the case and the records.
+
+```powershell
+python scripts/check-identity.py --tracked --git
+git add -- tests/runtime/cases/batch_load.scar docs docs/plans/2026-12-05-request-batch.md
+git commit -m "Verify the batch of 2026-12-05 together: determinism, load and the full regression set"
+```
+
+---
+
+### Task 16: Hand-over
+
+- [ ] **Step 1: Docs.** `docs/roadmap.md`: every row "Built and verified", linked; each feature doc's
+  status and Verified; `docs/changes.md` lines complete; `README.md` sentences; memory
+  (`request-batch-2026-12-05.md`, `coh-project-state.md`).
+
+- [ ] **Step 2: Commit.**
+
+```powershell
+python scripts/check-identity.py --tracked --git
+git add -- docs README.md docs/plans/2026-12-05-request-batch.md
+git commit -m "Record the batch of 2026-12-05 as built and verified"
+```
+
+- [ ] **Step 3: Report once, in Persian:** what was built (one line per task), every case with its
+  checks and run ids, every ruling, what is left (LAN with two machines, campaign by hand).
+
+- [ ] **Step 4: Checkpoint 2 — the manual scenes, one at a time, started for the owner** with
+  `python scripts/run-runtime-test.py --play <scene> --race <race> --enemy-race <race>` (in the
+  background, waiting for the owner to close each game): `crew_flight`, `smart_retreat` (with
+  `--ally-race`), `infantry_behaviour`, `sniper_spotter`, `blitzkrieg_weapons`; and for the lobby,
+  the owner starts Hedgefire from the desktop shortcut. Never while the owner's own game runs.
+
+## Run record
+
+Rulings made while running, in order (`Ruling: <what> — <why> — <what it costs if wrong>`):
+
+(none yet)

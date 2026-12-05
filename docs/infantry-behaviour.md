@@ -5,7 +5,7 @@ of its men can fire at its target and takes the best cover around there, and a s
 while idle stays and takes cover. Request 5 of the owner's batch of 2026-12-05
 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Not built yet; the plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 

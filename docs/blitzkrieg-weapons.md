@@ -6,7 +6,7 @@ which makes the crewed team. Every shop then has four pages by kind. Request 3 o
 ([roadmap](roadmap.md#batch-of-2026-12-05)). The shops and their pages:
 [weapon-production.md](weapon-production.md).
 
-Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Not built yet; the plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 

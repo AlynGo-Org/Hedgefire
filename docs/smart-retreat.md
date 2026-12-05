@@ -4,7 +4,7 @@ A retreating squad goes to the nearest place where it can be reinforced, its own
 instead of always to the HQ; engineers still go to the HQ. Request 6 of the owner's batch of
 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed 2026-12-05, awaiting the owner's approval.** Not built.
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Not built yet; the plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 
