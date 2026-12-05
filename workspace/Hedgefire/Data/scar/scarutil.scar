@@ -38,6 +38,7 @@ import("hedgefire_garrison_repair.scar")
 import("hedgefire_base_reinforcement.scar")
 import("hedgefire_squad_weapons.scar")
 import("hedgefire_weapon_production.scar")
+import("hedgefire_crew_flight.scar")
 -- this must be loaded after the MissionPresets.scar file
 if Misc_IsCommandLineOptionSet("dev") then
 	import("SP_Cheatscript.scar")

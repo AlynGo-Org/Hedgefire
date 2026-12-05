@@ -188,6 +188,12 @@ check('Both HE paths use the same native 25-pounder donor for damage and impact 
   const nativeTeamWeapon = read('ebps/props/m2_60mm_mortar.rgd', vanilla).team_weapon_ext;
   const customTeamWeapon = structuredClone(gun.team_weapon_ext);
   customTeamWeapon.max_capture_crew_size = nativeTeamWeapon.max_capture_crew_size;
+  // Crew flight (scripts/lib/crew-flight.js): the heavy mortar keeps its last man where the stock
+  // prop kills him; the rest of its team weapon is the native prop's.
+  const kills = actions => Object.values(actions).filter(action => action?.$REF === 'action\\critical_action\\make_dead.lua').length;
+  assert(kills(nativeTeamWeapon.on_abandon_action.critical_actions) > 0);
+  assert.equal(kills(customTeamWeapon.on_abandon_action.critical_actions), 0);
+  customTeamWeapon.on_abandon_action = nativeTeamWeapon.on_abandon_action;
   assert.deepEqual(customTeamWeapon, nativeTeamWeapon);
 });
 const references = {checked: 0, inherited_missing: [], new_missing: []};

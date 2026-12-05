@@ -117,7 +117,11 @@ Found in the game's own files and confirmed in game on 2026-11-09:
 - A Lua error in a SCAR rule (`FATAL SCAR ERROR ... Execution has been paused` in the scarlog)
   pauses every script of the game, the harness's too: the case stops logging and the run ends by
   timeout. Look for the error in the run's `logs/scarlog.*.txt`. `pcall` catches such errors,
-  including those of engine functions called with the wrong number of arguments.
+  including those of engine functions called with the wrong number of arguments, but not an engine
+  function given a wrong argument type ("Invalid parameter 1 (type expected=int, received=nil)"),
+  which pauses everything even inside `pcall` (`crew_flight`, run `20261205T194822Z`): check
+  arguments before such a call. Engine constants such as `MAT_Entity` and `MUT_Addition` are not
+  defined yet while the mod's SCAR modules load; read them when they are used.
 - `Scar_DebugConsoleExecute(text)` runs a console command from SCAR (dev mode). The console has its
   own commands, registered in `RelicCOH.exe` beside `Scar_DoString`: `setsimrate`, `getsimrate`,
   `setsimframecap`, `setsimpause`, `abortgame` and others. `Scar_DoString` brings a value back:

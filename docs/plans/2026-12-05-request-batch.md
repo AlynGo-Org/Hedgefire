@@ -242,7 +242,7 @@ git commit -m "Keep infantry at the range most of their men can fire from, in co
 - Create: `tests/runtime/cases/crew_flight.scar`, `tests/runtime/play/crew_flight.scar`
 - Modify: `docs/crew-flight.md`, `docs/changes.md`, `README.md`
 
-- [ ] **Step 1: Write the failing case** `crew_flight.scar` (speed 8, AI of the opponent off unless a
+- [x] **Step 1: Write the failing case** `crew_flight.scar` (speed 8, AI of the opponent off unless a
   stage needs it):
   1. The tester's mortar team (`sbps/races/allies/soldiers/mortar_section.lua`) placed 60 m from his
      start toward the centre; two of three crewmen killed (`Entity_Kill`). Checks after 2 s: the squad
@@ -265,10 +265,10 @@ git commit -m "Keep infantry at the range most of their men can fire from, in co
      opponent (edge on the opponent's side).
   Run: `python scripts/run-runtime-test.py crew_flight --race allies --enemy-race axis --timeout 900`.
 
-- [ ] **Step 2: Run it and see it fail.** Expected: stage 1 fails ("squad gone": the stock
+- [x] **Step 2: Run it and see it fail.** Expected: stage 1 fails ("squad gone": the stock
   `make_dead` kills the last man).
 
-- [ ] **Step 3: Write the build.** `scripts/build-crew-flight.js`:
+- [x] **Step 3: Write the build.** `scripts/build-crew-flight.js`:
   - read every `ebps` file of `reference/vanilla` with a `team_weapon_ext`; select those whose
     `on_abandon_action.critical_actions` hold `make_dead` and whose `role_list` has two or more
     `required` roles;
@@ -284,7 +284,7 @@ git commit -m "Keep infantry at the range most of their men can fire from, in co
   - Blitzkrieg copies (Task 14) are added to the selection by reading
     `config/blitzkrieg-weapons.json` when it exists.
 
-- [ ] **Step 4: Write the SCAR template** `scripts/templates/crew-flight.scar`:
+- [x] **Step 4: Write the SCAR template** `scripts/templates/crew-flight.scar`:
 
 ```lua
 ----------------------------------------------------------------------------------------------------
@@ -380,19 +380,19 @@ end
   Squads that died are dropped from `fleeing` and `armed` when no longer found (a sweep every 10 s
   over the IDs seen in the last walk).
 
-- [ ] **Step 5: Build, deploy, run the case and see it pass.** `node scripts/build-crew-flight.js
+- [x] **Step 5: Build, deploy, run the case and see it pass.** `node scripts/build-crew-flight.js
   --write`; `python scripts/manage.py deploy`; `check`; run Step 1's command. Expected: no failure.
   Then `--race axis --enemy-race allies` (a Granatwerfer and a Pak 38), `--race allies_commonwealth`
   (3-inch mortar, 6-pounder), `--race axis_panzer_elite` (PE mortar). Expected: no failure.
 
-- [ ] **Step 6: The start-up check.** `python scripts/run-runtime-test.py --boots 20`. Expected: 20
+- [x] **Step 6: The start-up check.** `python scripts/run-runtime-test.py --boots 20`. Expected: 20
   clean (34 entity files changed).
 
-- [ ] **Step 7: Manual scene** `tests/runtime/play/crew_flight.scar`: one mortar, one anti-tank gun and
+- [x] **Step 7: Manual scene** `tests/runtime/play/crew_flight.scar`: one mortar, one anti-tank gun and
   one machine-gun team of the tester's army in front of an invulnerable enemy machine-gun nest that
   pins them, plus a squad to crew an abandoned weapon.
 
-- [ ] **Step 8: Document and commit** (`docs/crew-flight.md` built and verified with run ids,
+- [x] **Step 8: Document and commit** (`docs/crew-flight.md` built and verified with run ids,
   `docs/changes.md`, `README.md`).
 
 ```powershell
@@ -1223,3 +1223,9 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 9. Ruling, Task 2: the design's "damage within 25 % of the stock run" is judged on the four armies' total (stock 1,528; new 1,534 and 1,726), and the case checks that each army keeps at least half — one army's run varied from 0.62 to 2.5 times the stock — a per-army loss between 25 and 50 % would pass the case; the weapons' accuracy tables put it at 14–20 %.
 10. Ruling, Task 2: stage O (attack order) must not fall below 65 % of the range and stage C may move up to 8 m — the engine's own approach reached 24.3 m with the new plan and 26.6 m with the stock one; the idle plan's cover search reaches 6 m and a squad's centre shifts 2 m — a bound to the stock 60 % (21 m) or a walk at the gun still fails.
 11. Ruling, Task 2: the manual scene keeps the opponent's AI off — with it on, the AI led its squads away from the scene (`175505Z`, P6) — the owner sees the AI's squads in a normal skirmish instead.
+12. Task 3, measured: 22 stock team weapons kill their last man (the design's 34 counted the heavy machine guns, which have one required role and fire on with one man); Hedgefire's heavy mortar is the 23rd, so build-elite-mortar.js applies the crew flight layer (scripts/lib/crew-flight.js) to it, and verify-elite-mortar.js expects it.
+13. Ruling, Task 3: the crews of towed guns and their capture squads (53 of the 73 squads), which have no `squad_retreat_ext` and stand still under `Cmd_Retreat` (`crew_flight`, run `20261205T194405Z`), move to the edge with the stock retreat's own modifiers applied from SCAR (posture speed +2, half the received accuracy, no suppression, no reactions) — the alternative, giving these squads a retreat extension, would let players retreat their guns — if wrong, a gun's last man is a little slower or less protected than a retreating one; the case measures his speed.
+14. Task 3, measured: an abandoned carried mortar is removed, in the stock game too (`193851Z`), so the design's "the weapon stays on the field" holds for towed guns only, and the case crews an abandoned anti-tank gun instead of a mortar.
+15. Task 3, measured: a capture crew that abandons its gun turns back into a squad of its men's own type (`200517Z`), so its last man stays with his player as a one-man squad instead of fleeing; the capture squads stay listed for any that would not.
+16. Ruling, Task 3: the engine ignores the selectable flags on the Pak 38's crew (`202054Z`), so "cannot be commanded" is kept by the rule instead: a walking crewman is ordered again whenever he has not come closer since the last tick, and the case checks that an order from his player does not hold (for every army) — if wrong, a player could select that one crewman, though not steer him.
+17. Ruling, Task 3: the British 6-pounder (`cw_6_pounder`) names no capture squad, so the British case uses the towed gun `cw_towed_at_squad`, which can be crewed again — none: both are in the rule's lists.

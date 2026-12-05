@@ -58,7 +58,8 @@ set up on its tripod to fire) through Hedgefire's copy of the gunners' motion tr
 `docs/held-weapon-models.md`.
 Infantry in a fight advance only to where most of their men fire and take cover there, and an idle
 squad under fire stays in cover, through Hedgefire's copies of the stock squad AI plans:
-`docs/infantry-behaviour.md`.
+`docs/infantry-behaviour.md`. A team weapon's last man, who cannot work it alone, runs off the map
+on his own side instead of dying: `docs/crew-flight.md`.
 Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
 veterancy squad layer, the squad weapons layer and the infantry behaviour layer, which every build
 that writes a squad file applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the

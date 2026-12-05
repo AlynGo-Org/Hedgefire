@@ -17,6 +17,7 @@ const veterancy = require('./lib/veterancy');
 const squadWeapons = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
 const infantryBehaviour = require('./lib/infantry-behaviour');
+const crewFlight = require('./lib/crew-flight');
 const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.TXT')]);
 const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
 const destination = path.join(kit, 'workspace/Hedgefire/DataAttrib/attrib');
@@ -202,6 +203,9 @@ gun.set('ability_ext.abilities.ability_02', ref(files.smoke));
 // to this same custom smoke action so every firing path has matching range.
 gun.set('ability_ext.abilities.ability_03', ref(files.smoke));
 gun.set('ui_ext.screen_name', id(3)).set('ui_ext.help_text', id(4));
+// Crew flight (scripts/lib/crew-flight.js; build-crew-flight.js --check verifies it): the stock prop
+// kills its last man when it is abandoned; the heavy mortar keeps him, and the rule sends him away.
+assert(crewFlight.apply(files.gun, gun.data), `${files.gun}: the crew flight layer must apply to the heavy mortar`);
 const weapons = [
   ['automatic', 'weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd'],
   ['barrageWeapon', 'weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar_barrage.rgd'],

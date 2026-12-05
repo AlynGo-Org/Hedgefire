@@ -1,0 +1,339 @@
+-- Case: crew flight (docs/crew-flight.md), for the tester's army. The opponent's AI is off until
+-- stage 7. Every squad is placed in the tester's half of the map.
+-- 1. The army's mortar team loses all but one man (Entity_Kill). The rule takes him within 6 s; he
+--    lives, alone, without the mortar, cannot be selected (Misc_SelectSquad cannot select him),
+--    retreats (Squad_GetActiveCommand 11), and an order from his player to go elsewhere does not hold.
+--    The stock make_dead kills him.
+-- 2. He runs for the map edge nearest his start, at least 1.4 times as fast as the army's rifle squad
+--    walks (both measured here).
+-- 3. Within 70 s he is gone and the tester's population is lower than while he ran.
+-- W. Measured, not checked: a mortar whose whole crew dies. A carried mortar is removed when it is
+--    abandoned, in the stock game as here (run 20261205T193851Z found none left by the stock crew).
+-- 5. The army's anti-tank gun loses all but one man: as in 1 to 3, except that his squad cannot
+--    retreat (no squad_retreat_ext), so he moves, and that whether he can be selected is only logged
+--    (the engine ignores the flag on the Pak 38's crew); the gun stands where it was, nobody's.
+-- C. The army's rifle squad crews that abandoned gun (Cmd_CaptureTeamWeapon); the crew that holds it
+--    loses all but one man: the engine turns him back into a one-man squad of his own type, which
+--    his player commands (the stock make_dead would have killed him).
+-- 6. The army's machine-gun team loses all but one man: it keeps its gun and fires at a target (a gun
+--    that one man works is not changed).
+-- 7. The opponent's AI on, its mortar team loses all but one man: he retreats and is gone within 70 s.
+-- Run: python scripts/run-runtime-test.py crew_flight --race allies --enemy-race axis --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+local RETREAT_STATE = 11
+-- Per army: its rifle squad; its mortar, anti-tank gun and machine-gun teams with their weapons (the
+-- British machine guns are emplacements: no machine-gun stage).
+local ARMY = {
+	allies = {rifle = "sbps/races/allies/soldiers/rifleman_squad.lua",
+		mortar = "sbps/races/allies/soldiers/mortar_section.lua", mortar_gun = "ebps/props/m2_60mm_mortar.lua",
+		at = "sbps/races/allies/vehicles/m1_57mm_at_squad.lua", at_gun = "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.lua",
+		mg = "sbps/races/allies/soldiers/heavy_machine_gun_section.lua", mg_gun = "ebps/gameplay/props/m1917_30cal_hmg.lua"},
+	axis = {rifle = "sbps/races/axis/soldiers/grenadier_squad.lua",
+		mortar = "sbps/races/axis/soldiers/mortar_section.lua", mortar_gun = "ebps/props/granatewerfer_34_81mm_mortar.lua",
+		at = "sbps/races/axis/vehicles/50mm_pak38.lua", at_gun = "ebps/races/axis/vehicles/50mm_pak38.lua",
+		mg = "sbps/races/axis/soldiers/heavy_machine_gun_section.lua", mg_gun = "ebps/props/mg42_hmg.lua"},
+	allies_commonwealth = {rifle = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua",
+		mortar = "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.lua", mortar_gun = "ebps/gameplay/props/cw_3inch_mortar.lua",
+		at = "sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.lua", at_gun = "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun.lua"},
+	axis_panzer_elite = {rifle = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
+		mortar = "sbps/races/axis_panzer_elite/soldiers/mortar_section.lua", mortar_gun = "ebps/gameplay/props/granatewerfer_34_81mm_pe_mortar.lua",
+		at = "sbps/races/axis_panzer_elite/vehicles/50mm_pak38.lua", at_gun = "ebps/races/axis/vehicles/50mm_pak38.lua",
+		mg = "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_section.lua", mg_gun = "ebps/props/mg42_hmg.lua"},
+}
+
+local mine, theirs = nil, nil
+local groups, run = {}, {}
+
+local function f(value) return string.format("%.1f", value) end
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function alive(group) return group ~= nil and SGroup_CountSpawned(group) > 0 end
+local function spawn(name, owner, blueprint, position)
+	local group = SGroup_CreateIfNotFound("tz_cf_" .. name)
+	if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+	SGroup_Clear(group)
+	Util_CreateSquads(owner, group, BP_GetSquadBlueprint(blueprint), position)
+	groups[name] = group
+	return group
+end
+-- The squad's entities split into its weapon (blueprint `gun`) and its men.
+local function parts(squad, gun)
+	local weapon, men = nil, {}
+	local blueprint = BP_GetEntityBlueprint(gun)
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		if Entity_GetBlueprint(entity) == blueprint then weapon = entity else table.insert(men, entity) end
+	end
+	return weapon, men
+end
+-- Kill all but `keep` of the squad's men; returns where its weapon stood and an entity group holding
+-- the weapon, so that it can be found again whoever owns it then.
+local function cut(squad, gun, name, keep)
+	local weapon, men = parts(squad, gun)
+	local where = weapon and Entity_GetPosition(weapon) or Squad_GetPosition(squad)
+	local held = EGroup_CreateIfNotFound("tz_cf_weapon_" .. name)
+	EGroup_Clear(held)
+	if weapon ~= nil then EGroup_Add(held, weapon) end
+	for i = keep + 1, table.getn(men) do Entity_Kill(men[i]) end
+	return where, held
+end
+-- What became of a weapon left behind (`held` from cut): whether it still exists, how far it moved
+-- from `where`, and its owner (nil: nobody's).
+local function leftBehind(held, where)
+	if EGroup_CountSpawned(held) == 0 then return false, nil, nil end
+	local weapon = EGroup_GetSpawnedEntityAt(held, 1)
+	local moved = World_DistancePointToPoint(where, Entity_GetPosition(weapon))
+	local ok, owner = pcall(Entity_GetPlayerOwner, weapon)
+	return true, moved, (ok and owner ~= nil) and owner or nil
+end
+-- The edge point the rule aims at (docs/crew-flight.md): the map edge nearest the player's start,
+-- 3 m inside, the map's centre at the origin.
+local function edge(player)
+	local start = Player_GetStartingPosition(player)
+	local halfWidth, halfLength = World_GetWidth() / 2 - 3, World_GetLength() / 2 - 3
+	if halfWidth - math.abs(start.x) <= halfLength - math.abs(start.z) then
+		local x = halfWidth
+		if start.x < 0 then x = -halfWidth end
+		return World_Pos(x, start.y, start.z)
+	end
+	local z = halfLength
+	if start.z < 0 then z = -halfLength end
+	return World_Pos(start.x, start.y, z)
+end
+local function population(player) return Player_GetCurrentPopulation(player, CT_Personnel) end
+local function selectable(squad)
+	pcall(Misc_SelectSquad, squad, true)
+	local ok, selected = pcall(Misc_IsSquadSelected, squad)
+	pcall(Misc_ClearSelection)
+	return ok and selected == true
+end
+
+-- A stage's checks once the rule has taken the squad of group `name`, left with one man of weapon
+-- `gun`: he lives, without the weapon; the weapon (`held`, nil: not checked) stands where it was,
+-- nobody's; he cannot be selected (`own` only); he is on his way: retreating, or for a squad that
+-- cannot retreat (`walks`: a towed gun's crew) moving.
+local function leftAlone(label, name, gun, held, where, own, walks)
+	local group = groups[name]
+	if not TZ_Check(label .. ": the last man lives", alive(group), "squads " .. SGroup_CountSpawned(group)) then return false end
+	local squad = first(group)
+	local weapon, men = parts(squad, gun)
+	TZ_Check(label .. ": one man, without the weapon", weapon == nil and table.getn(men) == 1, "men " .. table.getn(men) .. ", weapon " .. tostring(weapon ~= nil))
+	if held ~= nil then
+		local exists, moved, owner = leftBehind(held, where)
+		TZ_Check(label .. ": the weapon stands where it was, nobody's", exists and moved <= 3 and owner == nil,
+			"exists " .. tostring(exists) .. (exists and (", moved " .. f(moved) .. " m, owner " .. tostring(owner)) or ""))
+	end
+	-- The engine ignores the selectable flags on some gun crews (the Pak 38's: Misc_SetSquadSelectable
+	-- and Misc_SetEntitySelectable both taken, the man still selectable, run 20261205T202054Z), so a
+	-- crew's is logged; that its player cannot steer him is checked for everyone (steer).
+	if own and not walks then TZ_Check(label .. ": he cannot be selected", not selectable(squad), "") end
+	if own and walks then TZ_Log("info", label .. ": selectable " .. tostring(selectable(squad))) end
+	if walks then
+		TZ_Check(label .. ": he moves away", Squad_IsMoving(squad), "")
+	else
+		TZ_Check(label .. ": he retreats", Squad_GetActiveCommand(squad) == RETREAT_STATE, "command " .. tostring(Squad_GetActiveCommand(squad)))
+	end
+	return true
+end
+-- A poll step: the rule has taken the squad of group `name` within 6 s (it runs every 0.5 s, and a crew
+-- takes a moment to leave its gun). On the stock game, which has no rule, it times out.
+local function onTheWay(label, name)
+	return {name = label .. ": the rule sends him away", poll = function()
+		if not alive(groups[name]) then return false end
+		local ok, fleeing = pcall(Hedgefire_CrewFlight_IsFleeing, first(groups[name]))
+		return ok and fleeing == true
+	end, timeout = 6}
+end
+-- Two steps: his distance to `player`'s edge 2 s on (once he runs: a window from the moment he set off
+-- measured 21.7 m in 4 s, a later one 29.4 m, runs 20261205T202752Z and 200347Z) and 4 s after that,
+-- checked against the rifle squad's walk.
+local function speed(label, name, player)
+	return {
+		{name = label .. ": from", wait = 2, run = function()
+			if not alive(groups[name]) then return end
+			run[label] = World_DistancePointToPoint(Squad_GetPosition(first(groups[name])), edge(player))
+		end},
+		{name = label .. ": 4 s on", wait = 4, run = function()
+			if run[label] == nil or not alive(groups[name]) then return end
+			local away = World_DistancePointToPoint(Squad_GetPosition(first(groups[name])), edge(player))
+			local ran = run[label] - away
+			TZ_Log("info", label .. ": " .. f(run[label]) .. " -> " .. f(away) .. " m from his edge")
+			TZ_Check(label .. ": he runs for his edge, faster than the rifle squad walks", ran >= run.walk / 6 * 4 * 1.4,
+				f(ran) .. " m in 4 s against " .. f(run.walk / 6 * 4) .. " m walking")
+		end},
+	}
+end
+-- Two steps: his player orders him toward the map's centre; 2 s later he is nearer his edge than
+-- before the order (the rule gives his own order again).
+local function steer(label, name, player)
+	return {
+		{name = label .. ": his player orders him elsewhere", run = function()
+			if not alive(groups[name]) then return end
+			run[label .. "steer"] = World_DistancePointToPoint(Squad_GetPosition(first(groups[name])), edge(player))
+			Cmd_Move(groups[name], TZ_NearStart(100, 70))
+		end},
+		{name = label .. ": the order does not hold", wait = 2, run = function()
+			if run[label .. "steer"] == nil or not alive(groups[name]) then return end
+			local away = World_DistancePointToPoint(Squad_GetPosition(first(groups[name])), edge(player))
+			TZ_Check(label .. ": an order from his player does not hold", away < run[label .. "steer"],
+				f(run[label .. "steer"]) .. " -> " .. f(away) .. " m from his edge")
+		end},
+	}
+end
+local function gone(label, name)
+	return {name = label .. ": he is gone", poll = function() return not alive(groups[name]) end, timeout = 70}
+end
+
+local steps = {
+	{name = "setup", wait = 2, run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then enemy = player; AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		mine, theirs = ARMY[Player_GetRaceName(me)], ARMY[Player_GetRaceName(enemy)]
+		local start = Player_GetStartingPosition(me)
+		TZ_Log("info", "tester " .. Player_GetRaceName(me) .. " at " .. f(start.x) .. ", " .. f(start.z) .. "; opponent " .. Player_GetRaceName(enemy))
+	end},
+	-- The rifle squad's walking speed, for the speed checks: 6 s, from 2 s after its move order (the
+	-- squad's start-up excluded).
+	{name = "walk: placed", run = function() spawn("walker", me, mine.rifle, TZ_NearStart(40, 50)) end},
+	{name = "walk: go", wait = 2, run = function() Cmd_Move(groups.walker, TZ_NearStart(40, 110)) end},
+	{name = "walk: under way", wait = 2, run = function() run.walkFrom = Squad_GetPosition(first(groups.walker)) end},
+	{name = "walk: 6 s", wait = 6, run = function()
+		run.walk = World_DistancePointToPoint(run.walkFrom, Squad_GetPosition(first(groups.walker)))
+		TZ_Log("info", "the rifle squad walked " .. f(run.walk) .. " m in 6 s")
+		SGroup_DestroyAllSquads(groups.walker)
+	end},
+	-- 1. The mortar.
+	{name = "1: placed", run = function() spawn("mortar", me, mine.mortar, TZ_NearStart(80, 20)) end},
+	{name = "1: one man left", wait = 3, run = function() cut(first(groups.mortar), mine.mortar_gun, "mortar", 1) end},
+	onTheWay("1", "mortar"),
+	{name = "1: checks", wait = 1, run = function()
+		run.fleeing = leftAlone("1", "mortar", mine.mortar_gun, nil, nil, true)
+		if run.fleeing then run.popRunning = population(me) end
+	end},
+}
+-- 2. His speed, toward the edge; then an order from his player.
+TZ_Append(steps, speed("2", "mortar", me))
+TZ_Append(steps, steer("1", "mortar", me))
+TZ_Append(steps, {
+	-- 3. Gone at the edge.
+	gone("3", "mortar"),
+	{name = "3: population", wait = 1, run = function()
+		if not run.fleeing then return end
+		TZ_Check("3: the population fell", population(me) < run.popRunning, run.popRunning .. " -> " .. population(me))
+	end},
+	-- W. Measured: a mortar whose whole crew dies.
+	{name = "W: placed", run = function() spawn("wiped", me, mine.mortar, TZ_NearStart(55, 20)) end},
+	{name = "W: all killed", wait = 3, run = function()
+		run.wipeWhere, run.wipeHeld = cut(first(groups.wiped), mine.mortar_gun, "wiped", 0)
+	end},
+	{name = "W: the mortar", wait = 3, run = function()
+		local exists, moved, owner = leftBehind(run.wipeHeld, run.wipeWhere)
+		-- Whatever lies near that is not scenery: a weapon left as an item would show here.
+		local found, text = EGroup_CreateIfNotFound("tz_cf_wipe_near"), {}
+		EGroup_Clear(found)
+		World_GetNeutralEntitiesNearPoint(found, run.wipeWhere, 15)
+		EGroup_ForEach(found, function(gid, idx, entity)
+			local ok, name = pcall(BP_GetName, Entity_GetBlueprint(entity))
+			name = ok and tostring(name) or "?"
+			if not string.find(name, "environment", 1, true) then table.insert(text, name) end
+		end)
+		TZ_Log("info", "W: a mortar whose whole crew died: exists " .. tostring(exists)
+			.. (exists and (", moved " .. f(moved) .. " m, owner " .. tostring(owner)) or "")
+			.. "; neutral near it, besides scenery: " .. table.concat(text, ", "))
+	end},
+	-- 5. The anti-tank gun: its crew cannot retreat, so the last man moves under the retreat's modifiers.
+	{name = "5: placed", run = function() spawn("at", me, mine.at, TZ_NearStart(80, 40)) end},
+	{name = "5: one man left", wait = 3, run = function() run.atWhere, run.atHeld = cut(first(groups.at), mine.at_gun, "at", 1) end},
+	onTheWay("5", "at"),
+	{name = "5: checks", wait = 1, run = function() leftAlone("5", "at", mine.at_gun, run.atHeld, run.atWhere, true, true) end},
+})
+TZ_Append(steps, speed("5", "at", me))
+TZ_Append(steps, steer("5", "at", me))
+TZ_Append(steps, {
+	gone("5", "at"),
+	-- C. A rifle squad crews the abandoned gun; the crew that holds it is cut to one man.
+	{name = "C: placed", run = function()
+		run.captured = nil
+		if EGroup_CountSpawned(run.atHeld) == 0 then TZ_Log("info", "C: no abandoned gun to crew"); return end
+		spawn("capture", me, mine.rifle, TZ_NearStart(70, 45))
+		Cmd_CaptureTeamWeapon(groups.capture, run.atHeld)
+	end},
+	{name = "C: crewed", poll = function()
+		local blueprint = BP_GetEntityBlueprint(mine.at_gun)
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+			for i = 0, Squad_Count(squad) - 1 do
+				if Entity_GetBlueprint(Squad_EntityAt(squad, i)) == blueprint then run.captured = squad end
+			end
+		end)
+		return run.captured ~= nil
+	end, timeout = 30},
+	{name = "C: one man left", wait = 3, run = function()
+		if run.captured == nil then return end
+		local group = SGroup_CreateIfNotFound("tz_cf_crew")
+		SGroup_Clear(group)
+		SGroup_Add(group, run.captured)
+		groups.crew = group
+		local ok, name = pcall(BP_GetName, Squad_GetBlueprint(run.captured))
+		TZ_Log("info", "C: crewed by " .. (ok and tostring(name) or "a squad") .. " with " .. Squad_Count(run.captured) .. " entities")
+		cut(run.captured, mine.at_gun, "crew", 1)
+	end},
+	-- The engine dissolves a capture crew that abandons its gun: its men return as a squad of their own
+	-- type (run 20261205T200517Z: a one-man rifle squad). So the last man is a rifleman again, his
+	-- player's to command, and nobody sends him away.
+	{name = "C: the last man is a rifleman again", wait = 2, run = function()
+		if run.captured == nil then return end
+		local where = EGroup_CountSpawned(run.atHeld) > 0 and Entity_GetPosition(EGroup_GetSpawnedEntityAt(run.atHeld, 1)) or run.atWhere
+		local rifle, found, text = BP_GetSquadBlueprint(mine.rifle), nil, {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+			if World_DistancePointToPoint(Squad_GetPosition(squad), where) <= 40 then
+				local ok, name = pcall(BP_GetName, Squad_GetBlueprint(squad))
+				table.insert(text, (ok and tostring(name) or "?") .. " x" .. Squad_Count(squad) .. ", command " .. tostring(Squad_GetActiveCommand(squad)))
+				if Squad_GetBlueprint(squad) == rifle and Squad_Count(squad) == 1 then found = squad end
+			end
+		end)
+		TZ_Log("info", "C: within 40 m of the gun: " .. table.concat(text, "; "))
+		if TZ_Check("C: the capture crew's last man returns as a one-man squad of his own type", found ~= nil, "") then
+			TZ_Check("C: his player commands him", selectable(found) and Squad_GetActiveCommand(found) ~= RETREAT_STATE,
+				"command " .. tostring(Squad_GetActiveCommand(found)))
+		end
+	end},
+	-- 6. The machine gun keeps firing with one man.
+	{name = "6: placed", run = function()
+		if mine.mg == nil then TZ_Log("info", "6: the " .. Player_GetRaceName(me) .. " machine guns are emplacements; skipped"); return end
+		spawn("mg", me, mine.mg, TZ_NearStart(40, 80))
+		spawn("mg_target", enemy, theirs.rifle, TZ_NearStart(70, 80))
+		SGroup_SetInvulnerable(groups.mg_target, true)
+	end},
+	{name = "6: one man left", wait = 3, run = function()
+		if mine.mg == nil then return end
+		cut(first(groups.mg), mine.mg_gun, "mg", 1)
+		Cmd_Attack(groups.mg, groups.mg_target)
+	end},
+	{name = "6: checks", wait = 10, run = function()
+		if mine.mg == nil then return end
+		local squad = first(groups.mg)
+		local weapon, men = parts(squad, mine.mg_gun)
+		TZ_Check("6: a machine-gun team keeps its gun with one man", weapon ~= nil and table.getn(men) == 1, "men " .. table.getn(men) .. ", gun " .. tostring(weapon ~= nil))
+		TZ_Check("6: and fires", Squad_IsAttacking(squad, 8), "")
+		SGroup_DestroyAllSquads(groups.mg)
+		SGroup_DestroyAllSquads(groups.mg_target)
+	end},
+	-- 7. The opponent's AI and its mortar (the AI builds meanwhile, so its population is not checked).
+	{name = "7: placed", run = function()
+		AI_Enable(enemy, true)
+		spawn("ai_mortar", enemy, theirs.mortar, TZ_NearStart(60, 30))
+	end},
+	{name = "7: one man left", wait = 3, run = function() cut(first(groups.ai_mortar), theirs.mortar_gun, "ai_mortar", 1) end},
+	onTheWay("7", "ai_mortar"),
+	{name = "7: checks", wait = 1, run = function() leftAlone("7", "ai_mortar", theirs.mortar_gun, nil, nil, false) end},
+	gone("7", "ai_mortar"),
+	{name = "7: AI off", run = function() AI_Enable(enemy, false) end},
+})
+TZ_Run(steps)

@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261205T191029672738Z",
+  "deployed_at_utc": "20261205T202259604756Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -2114,8 +2114,16 @@
       "sha256": "79d6477783d40100b49a3d8f624158e0ae97c6afc000376fd2101aa502449161"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/props/granatewerfer_34_81mm_mortar.rgd",
+      "sha256": "129a476d3c1ddb35ae2aeaafb498e7d4ad014c12e824e9f6a900535c299a70c4"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/ebps/props/hedgefire_heavy_mortar.rgd",
-      "sha256": "a39d5bb0eff8f6edc04d0c81c9cc70a0e0065042fbd3cf049d48cea00b71714d"
+      "sha256": "8b91ecc9a5d2a79fbbc84d83ce9a60feaed4a11b8bb849fbcba2c4cc58365dc6"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/props/m2_60mm_mortar.rgd",
+      "sha256": "610e83515fbf392e66b437363bf855eab6daaca228a978cf264ad094a398e5a5"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/axis_bunker.rgd",
@@ -2196,6 +2204,10 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_panzerschreck_pe.rgd",
       "sha256": "1b0d8b9d4c1f25441fbee2afb638728afe679142b76fbdc6c8ea4d3bb5ef665b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
+      "sha256": "c110a33628680188a04b4b5e699e39ec49f40e017433d64399f8830d5733cf22"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/axis_bunker.rgd",
@@ -2306,6 +2318,34 @@
       "sha256": "33936c6818df8c60288f5031597635d41559cf9be0a0874c25b46baa08119f25"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/vehicles/150mm_nebelwerfer.rgd",
+      "sha256": "5dc88b7eaaa82744f587906f1b148c68f9e59ab9eb04cf1451da31fb99b3255b"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "sha256": "1873e4012791fa3b867674726ee655e51f4af9c9baf5d063b343a17ea210278e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/vehicles/50mm_pak38_sp_nocamo.rgd",
+      "sha256": "5903f63f8542a2aa58eb30d9810c350c7ece23a5751976d5f3a241c4806c1b61"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+      "sha256": "31e165b9cd6c6ee0d9ffcb195bbe14f1658e913e052dc9c1e38fe8f0c3fe2a5e"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/vehicles/88mm_flak_36_at_sp_caen.rgd",
+      "sha256": "fc3cbc8b18366f0d54afec7f9197da797072162e28b14bf55d2c76122affe41f"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/vehicles/88mm_flak_36_at_trun_v0.rgd",
+      "sha256": "5d53229f7378fd434b99d379067c2c4946f6402a4b20650c371a5a859800e94a"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/vehicles/howitzer.rgd",
+      "sha256": "d5b1936b546f414c4939b397b7fb0e7972d474110cac283c5f9a9dddbcaefbfd"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bar.rgd",
       "sha256": "682625935492409d9d79f702bd5f73ded4abfed237b0554b26bd3cc05d9daeca"
     },
@@ -2352,6 +2392,22 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_thompson.rgd",
       "sha256": "21980750048c960f036d9f5f9a2e1eabeae9dfc820f22ecda2ab260082437ca4"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies_commonwealth/vehicles/25_pounder_artillery.rgd",
+      "sha256": "d1978d4c91deeac44c6b9bd2710e60da9d24ae59cd5fd09549469a1989f5e7bd"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies_commonwealth/vehicles/bofors_aa_gun.rgd",
+      "sha256": "78aad6d87d581d60da00ea75630be096315536b027e6768c49ba3b2222273d89"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies_commonwealth/vehicles/cw_6pounder_at_gun.rgd",
+      "sha256": "569c7e327c8ae692d742579b062024ca7ad6cf06814b22f2437cccc0d3571f50"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun.rgd",
+      "sha256": "37a6e1a77df2849b0c09b6a070c3faea3e7a3169fc5ebe0b1d7857cca1f981d9"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies_commonwealth/vehicles/hq.rgd",
@@ -2494,8 +2550,32 @@
       "sha256": "f8158283091bcef4785aae31cda67ac1d153d6896271b450cffd9e84860f5efa"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/vehicles/la_fiere_m1_57mm_towed_at_gun.rgd",
+      "sha256": "d2a9695d873f982a179f1176ede312734a71a3382c0db476b94173e7aa5066ea"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "sha256": "531208a0e45bfd4ff9061f9f8ab83e05b61b30fe306f5fa142837479fbfb12e9"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
+      "sha256": "324d4388a4942ee178b35fbbd2edcf8943aa1db938be4f9c2c3c856d15413d9c"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/allied_boys_at_rifle_item.rgd",
       "sha256": "7638166d52470ee6b160f60929d68b49a972229f4f097658d23ae13cf775fe0d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/cw_3inch_mortar.rgd",
+      "sha256": "624dca9568a0cab6f7eb40b3dea9068e9ee3a2be678f36fb0c26fe0a07725f67"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd",
+      "sha256": "95ae0e79c44b326395e3ec2c12f2b373888a629067887fe86cab3a32ac21f11c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/granatewerfer_34_81mm_pe_mortar.rgd",
+      "sha256": "5c4d0c6984427742de053833cea5f5bbccb102275716f36488bfb6ffaa942bef"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_fg42_item.rgd",
@@ -2528,6 +2608,14 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_thompson_item.rgd",
       "sha256": "17ff7f68555bf5211e7067f2da33e9033ebabfc47aa00065d94c9c606d0e865d"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/sp_granatewerfer_34_81mm_mortar.rgd",
+      "sha256": "dd1e723660b5279c42eae924e7884951938cfdcca1812cdaa36d4c3c5d343369"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/villers_bocage_cw_3inch_mortar.rgd",
+      "sha256": "d7b7ede182b147ea47896923bc2a131005977e2521dc0527ba63ac831c980b93"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/caen_tower_01/caen_tower_01.rgd",
@@ -3482,6 +3570,10 @@
       "sha256": "cc26f5ee89d249c2e2f67a44ec3720ad76248e58db1caf87a541ecdbfca55b99"
     },
     {
+      "path": "Hedgefire/Data/scar/hedgefire_crew_flight.scar",
+      "sha256": "c6e1a68df7e046305da9c8809c1ea690108c2aae97884b5f95bd705398c389dd"
+    },
+    {
       "path": "Hedgefire/Data/scar/hedgefire_garrison_repair.scar",
       "sha256": "ebffe22b5abe3132c1d342a9443ffc1f12637ca74706e0abe01a2b6ca3be1dae"
     },
@@ -3495,7 +3587,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/scarutil.scar",
-      "sha256": "e8da64ab9c90f98f37e71e255214fc2ad8c963cee5b1f7d83a22e316a7a108d4"
+      "sha256": "2f2e28a147d8da24418f88eb3c46f3dc81b9fa91a1b2113250d5a8f73bb16f01"
     },
     {
       "path": "Hedgefire/Data/squadai/cw-infantry-plan.squadai",

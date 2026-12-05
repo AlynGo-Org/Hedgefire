@@ -4,5 +4,5 @@
   "stock_archive": "WW2/Archives/WW2Data.sga",
   "stock_path": "Data\\scar\\scarutil.scar",
   "import_after": "import(\"GarrisonBuilding.scar\")",
-  "imports": ["import(\"hedgefire_garrison_repair.scar\")", "import(\"hedgefire_base_reinforcement.scar\")", "import(\"hedgefire_squad_weapons.scar\")", "import(\"hedgefire_weapon_production.scar\")"]
+  "imports": ["import(\"hedgefire_garrison_repair.scar\")", "import(\"hedgefire_base_reinforcement.scar\")", "import(\"hedgefire_squad_weapons.scar\")", "import(\"hedgefire_weapon_production.scar\")", "import(\"hedgefire_crew_flight.scar\")"]
 }

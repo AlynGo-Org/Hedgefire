@@ -99,8 +99,8 @@
       "file": "ebps/props/hedgefire_heavy_mortar.rgd",
       "template": "ebps/props/m2_60mm_mortar.rgd",
       "template_sha256": "85f6b91b6a70104927772997a6874890839362472489ba8579b836c30f6ff028",
-      "sha256": "a39d5bb0eff8f6edc04d0c81c9cc70a0e0065042fbd3cf049d48cea00b71714d",
-      "bytes": 32853
+      "sha256": "8b91ecc9a5d2a79fbbc84d83ce9a60feaed4a11b8bb849fbcba2c4cc58365dc6",
+      "bytes": 32265
     },
     {
       "file": "weapon/allies/ballistic_weapon/mortar/hedgefire_heavy_mortar.rgd",
