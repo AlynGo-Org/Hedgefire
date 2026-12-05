@@ -11,13 +11,57 @@ run, in an order the agent chooses; at the end a manual test scene is prepared a
 
 | # | Request (the owner's words, translated) | Status |
 | --- | --- | --- |
-| 1 | Some squads die when one man is left: a three-man mortar team's third man is killed automatically when the other two die. This is unnatural. Find every squad in the game whose last man is killed automatically and change it: when that man is left alone, he flees out of the game, running at his full natural speed to the side of the map, leaving it, and disappearing. | Clarifying |
-| 2 | Blitzkrieg has several game modes that can be chosen when the game is set up and the map selected. Research them, report, and decide together which ones Hedgefire gets. | Clarifying |
-| 3 | Blitzkrieg designs many weapons and gives them to the armies in different forms. Add those weapons to Hedgefire, with a proposal of how they enter the game and its gameplay. | Clarifying |
-| 4 | When a US sniper reaches his fifth star, he can add a partner. The second man of the two-man team is a spotter: a simple weapon, but binoculars as his main tool, to extend the sniper's sight, as real snipers have an assistant for sight and guidance. The spotter's presence gives the sniper abilities such as more accuracy, sight and range. | Clarifying |
-| 5 | In combat, infantry keep moving toward the enemy and expose themselves. Remove the pointless forward moves; keep the troops' natural behaviour, but keep the distance to the enemy and pick the best positions. | Clarifying |
-| 6 | Retreat should be smart: not always to the base, but to the nearest place where the squad can be reinforced, which may be the nearest building that reinforces, even a teammate's. Exception: engineers always return to the base or main HQ. | Clarifying |
-| 7 | An option in which no army can use the Company Commander (the support doctrines). | Clarifying |
+| 1 | Some squads die when one man is left: a three-man mortar team's third man is killed automatically when the other two die. This is unnatural. Find every squad in the game whose last man is killed automatically and change it: when that man is left alone, he flees out of the game, running at his full natural speed to the side of the map, leaving it, and disappearing. | Decided; feasibility checks |
+| 2 | Blitzkrieg has several game modes that can be chosen when the game is set up and the map selected. Research them, report, and decide together which ones Hedgefire gets. | Decided; feasibility checks |
+| 3 | Blitzkrieg designs many weapons and gives them to the armies in different forms. Add those weapons to Hedgefire, with a proposal of how they enter the game and its gameplay. | Decided; feasibility checks |
+| 4 | When a US sniper reaches his fifth star, he can add a partner. The second man of the two-man team is a spotter: a simple weapon, but binoculars as his main tool, to extend the sniper's sight, as real snipers have an assistant for sight and guidance. The spotter's presence gives the sniper abilities such as more accuracy, sight and range. | Decided; feasibility checks |
+| 5 | In combat, infantry keep moving toward the enemy and expose themselves. Remove the pointless forward moves; keep the troops' natural behaviour, but keep the distance to the enemy and pick the best positions. | Decided; feasibility checks |
+| 6 | Retreat should be smart: not always to the base, but to the nearest place where the squad can be reinforced, which may be the nearest building that reinforces, even a teammate's. Exception: engineers always return to the base or main HQ. | Decided; feasibility checks |
+| 7 | An option in which no army can use the Company Commander (the support doctrines). | Decided; feasibility checks |
+
+### Decisions (owner, 2026-12-05)
+
+Asked and answered in five rounds the same day; "my call" marks what the agent settled.
+
+1. **Last man.** He flees to the point of the map edge nearest his own base, not controllable by his
+   owner, with the stock retreat's protection (double speed, half the chance to be hit); enemies may
+   still shoot him; he disappears at the edge, and the weapon stays on the field for anyone to crew.
+   Every army and the AI. A spotter whose sniper died does the same (request 4).
+2. **Game modes.** Chosen from Blitzkrieg: population caps (150, 200, 250, none), Fun Mode (cap 350,
+   double income), infantry only, fixed victory points (750, 1000, 1250, 2500 beside the stock
+   values: my call). Added at the agent's suggestion: limited reserves (infantry soldiers only, every
+   soldier made or reinforced counts, crews of team weapons included; size chosen in the lobby: 100,
+   200 or 300; when it runs out, infantry production and reinforcement lock; a counter shows what is
+   left) and low resources (half income). All of them, and "no commanders" (request 7), are separate
+   lobby options that combine freely beside Annihilation and Victory Points, so the lobby is redesigned;
+   its look and behaviour are tested, LAN included. Owner: "if you decide to change the lobby, test your
+   design visually and behaviourally."
+3. **Weapons.** Every distinct Blitzkrieg hand-held and team weapon (variants merged; not the guns of
+   Blitzkrieg's vehicles), each for the army that has it in Blitzkrieg. Hand-held weapons join the
+   infantry and anti-tank pages of the weapon shops (same unlock steps; the AI buys them); team weapons
+   get a third page, heavy weapons, in each shop, which makes the crewed team (second unlock step; the
+   AI builds them).
+4. **Spotter.** At five stars a Spotter button (about 120 manpower) adds a spotter (a simple weapon and
+   binoculars) to the US sniper's squad; he can be bought again after he dies; the AI buys him on its
+   own. While he lives, the sniper has sight 110 m, range 120 m and 25 % more accuracy (the five-star
+   sniper has 70 m, 100 m and +20 %); the spotter has a binocular ability that reveals a far point for
+   a few seconds, as Blitzkrieg's `spotting`. If the sniper dies, the spotter flees as in request 1.
+5. **Infantry.** On an attack order a squad advances only until its target is within its longest
+   weapon's range and takes cover around there, backwards too; no repeated bounds forward. An idle
+   squad that is shot at stays and takes cover. A squad whose weapons are all short-ranged closes to
+   its own range.
+6. **Retreat.** To the nearest reinforcement point: HQs, production buildings, British trucks while set
+   up, houses converted to forward HQs; not half-tracks. A teammate's points count too, and squads may
+   reinforce at a teammate's points (added if the stock game does not allow it). Engineers (US
+   Engineers, Wehrmacht Pioneers, British Royal Engineers) always retreat to the HQ; the Panzer Elite
+   have no exception.
+7. **No commanders.** A lobby option (decision 2) for every player and the AI; units that need a
+   doctrine (such as the elite mortar) are not available then.
+
+Before the design is written, each engine behaviour these rest on and nothing in the data proves is
+measured in game: the lobby taking a new option from Hedgefire's engine module, where a retreat goes
+when several targets exist, reinforcing at a teammate's building, what an abandoned crew's survivor
+does when no action kills him, and `Squad_Merge` keeping a sniper's veterancy.
 
 ### What the research found (2026-12-05)
 
