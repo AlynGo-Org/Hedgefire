@@ -458,7 +458,7 @@ What ran is in [Verified (2026-12-03)](#verified-2026-12-03):
   Standard without help: the Wehrmacht AI builds its Kampfkraft Centre itself (`ai_kampfkraft_centre`,
   with the stock roll set to its worst). Done.
 - The existing weapon production cases and the manual scene grant the unlocks they need. Done
-  (`weapon_production_ui` run; the scene is for the owner).
+  (`weapon_production_ui` run; the owner played the Wehrmacht scene on 2026-12-04).
 - Regressions of veterancy, base reinforcement and squad weapons; the start-up check (`--boots 20`).
 
 ### Calls made here (the owner may change them)
@@ -715,7 +715,15 @@ posted clicks in the test game's window; run ids are folders under `reports/runt
   munitions the Wehrmacht AI now made 5 weapons (`20261204T092136Z`, 3 Panzerschrecks) and 4
   (`20261204T092525Z`, 2) in 20 minutes.
 - **Data**: every build's `--check`, `scripts/verify-toolchain.js` and `manage.py check`: ok.
-- **Not covered by a script**: LAN and campaign, by hand; the manual scene is ready for the owner.
+- **By hand** (the owner, 2026-12-04): the Wehrmacht manual scene
+  (`--play weapon_production --race axis --enemy-race allies`), about 50 minutes of play; the owner
+  found the locks and the weapon purchases working. The session's logs hold no SCAR error, and their
+  warnings are the stock game's own: no `_hover` texture for a command button's icon (the page and
+  Drop buttons, as the stock `ability_axis_throw_grenade` and `building_axis_bunker`), no hit material
+  on a ground version (`hedgefire_fg42_item`, `hedgefire_g43_item`, as the stock
+  `axis_panzerschreck_item`), duplicate UI textures (`package_mg42`, `weapon_mp44`, logged in 2017 too).
+- **Not covered by a script**: LAN and campaign, by hand; the manual scene of the US, the British and
+  the Panzer Elite is ready for the owner.
 
 ## Manual test scene
 

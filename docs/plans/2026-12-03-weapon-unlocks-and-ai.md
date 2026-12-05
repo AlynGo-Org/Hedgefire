@@ -1915,7 +1915,7 @@ git add -- README.md docs/runtime-testing.md docs/blitzkrieg-architecture.md doc
 git commit -m "Document the weapon unlocks and the AI's weapon purchases, with their verification"
 ```
 
-- [ ] **Step 7: Report once, in Persian.** What was built (one line per task); every run with its
+- [x] **Step 7: Report once, in Persian.** What was built (one line per task); every run with its
   checks and id; every ruling; what is left (LAN and campaign by hand; the manual scene, ready for the
   owner: `python scripts/run-runtime-test.py --play weapon_production --race <race> --enemy-race <race>`).
 
