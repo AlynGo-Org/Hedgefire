@@ -1,0 +1,51 @@
+{
+  "design": "docs/game-options.md",
+  "note": "Hedgefire's lobby options (owner, 2026-12-05). The engine module's option table (scripts/build-engine-dll.py) takes each option's id, strings, default and values from here; the strings are written into the mod's English UCS by scripts/build-game-options.js. A string is named by its index in `strings`: its id is first_string_id + index.",
+  "first_string_id": 19020700,
+  "strings": [
+    "Population cap",
+    "Choose the population limit of every player.",
+    "Standard",
+    "150",
+    "200",
+    "250",
+    "350",
+    "Unlimited",
+    "Income",
+    "Choose the resource income of every player.",
+    "Normal",
+    "Low",
+    "Double",
+    "Infantry only",
+    "Allow or disallow vehicles, emplacements and towed guns for every player.",
+    "No",
+    "Yes",
+    "Reserves",
+    "Choose how many infantry soldiers each player may field in the whole game.",
+    "Unlimited",
+    "100 soldiers",
+    "200 soldiers",
+    "300 soldiers",
+    "Company Commanders",
+    "Allow or disallow Company Commanders for every player.",
+    "Yes",
+    "No",
+    "750 points",
+    "1250 points",
+    "2500 points"
+  ],
+  "options": [
+    {"id": "HFPC", "getter": "Setup_GetHedgefirePopCap", "label": 0, "help": 1, "values": [2, 3, 4, 5, 6, 7], "default": 0},
+    {"id": "HFIN", "getter": "Setup_GetHedgefireIncome", "label": 8, "help": 9, "values": [10, 11, 12], "default": 0},
+    {"id": "HFIO", "getter": "Setup_GetHedgefireInfantryOnly", "label": 13, "help": 14, "values": [15, 16], "default": 0},
+    {"id": "HFRS", "getter": "Setup_GetHedgefireReserves", "label": 17, "help": 18, "values": [19, 20, 21, 22], "default": 0},
+    {"id": "HFCM", "getter": "Setup_GetHedgefireCommanders", "label": 23, "help": 24, "values": [25, 26], "default": 0}
+  ],
+  "options_note": "In lobby order, after the seven stock options. Every default is the first value, which the setup's constructor's zero matches: Standard, Normal, No, Unlimited, Yes. A getter returns the value's index (0 = the first value).",
+  "ticker": {
+    "points": [250, 500, 750, 1000, 1250, 2500],
+    "labels": [{"stock": 40640}, {"stock": 40641}, {"string": 27}, {"stock": 40642}, {"string": 28}, {"string": 29}],
+    "default": 1
+  },
+  "ticker_note": "The stock Victory Point Ticker (VPTK) with three values added, in order; its default stays 500. The stock reads the points from the tuning bag victory_point, which holds three; Setup_GetVictoryPointTickerOption now reads them from the engine module's own list."
+}

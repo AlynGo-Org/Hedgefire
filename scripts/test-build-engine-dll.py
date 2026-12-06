@@ -30,6 +30,18 @@ class TemplateTests(unittest.TestCase):
     def test_comments_are_removed_before_assembling(self):
         self.assertEqual(build_engine_dll.routine_source('; note\n    nop ; why\n\n    ret\n'), 'nop\nret\n')
 
+    def test_an_anchor_names_its_register_or_the_stack(self):
+        parts = build_engine_dll.routines(';@routine a 0x000 anchor=5:eax\n    nop\n;@routine b 0x020 anchor=5:stack\n'
+                                          '    nop\n;@routine c 0x040 anchor=7\n    nop\n;@routine d 0x060\n    nop\n')
+        self.assertEqual([p['register'] for p in parts], ['eax', 'stack', 'ebp', None])
+        with self.assertRaisesRegex(ValueError, 'unknown anchor register'):
+            build_engine_dll.routines(';@routine a 0x000 anchor=5:xyz\n    nop\n')
+
+    def test_offsets_from_an_anchor_carry_their_sign(self):
+        self.assertEqual(build_engine_dll.offset_text(0x1010, 0x1000), '+ 0x10')
+        self.assertEqual(build_engine_dll.offset_text(0x1000, 0x1010), '- 0x10')
+        self.assertEqual(build_engine_dll.relative(0x1000, 0x1010, 'eax'), 'eax - 0x10')
+
 
 @unittest.skipUnless(STOCK.exists(), 'the installed WW2Mod.dll is needed')
 class EngineBuildTests(unittest.TestCase):
@@ -41,6 +53,11 @@ class EngineBuildTests(unittest.TestCase):
         cls.stock_pe = pefile.PE(data=cls.stock, fast_load=True)
         cls.cave = BASE + cls.stock_pe.OPTIONAL_HEADER.SizeOfImage
         cls.routines = {r['name']: r for r in cls.report['routines']}
+        cls.sections = {s.Name.rstrip(b'\0').decode(): s for s in cls.pe.sections}
+        cls.symbols = {name: int(va, 16) for name, va in cls.report['symbols'].items()}
+        cls.relocated = {BASE + e.rva for b in cls.pe.DIRECTORY_ENTRY_BASERELOC for e in b.entries if e.type}
+        cls.stock_pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_BASERELOC']])
+        cls.options = json.loads((KIT / CONFIG['options']['settings']).read_text(encoding='utf-8'))
 
     def offset(self, va):
         return self.pe.get_offset_from_rva(va - BASE)
@@ -67,8 +84,9 @@ class EngineBuildTests(unittest.TestCase):
             va, size = int(site['va'], 16), len(bytes.fromhex(site['stock']))
             at = self.offset(va)
             target = int(self.routines[site['to']]['va'], 16)
-            if site['branch'] == 'jne':
-                self.assertEqual(self.output[at:at + 2], b'\x0F\x85', site['va'])
+            if site['branch'] in ('jne', 'ja'):
+                opcode = b'\x0F\x85' if site['branch'] == 'jne' else b'\x0F\x87'
+                self.assertEqual(self.output[at:at + 2], opcode, site['va'])
                 self.assertEqual(va + 6 + struct.unpack('<i', self.output[at + 2:at + 6])[0], target, site['va'])
                 length = 6
             else:
@@ -90,15 +108,21 @@ class EngineBuildTests(unittest.TestCase):
             code = self.routine_bytes(name)
             anchor = routine['anchor']
             self.assertEqual(code[anchor - 5:anchor], b'\xE8\x00\x00\x00\x00', name)
-            self.assertEqual(code[anchor], 0x5D, f'{name}: pop ebp at the anchor')
+            if routine['register'] != 'stack':
+                pop = 0x58 + build_engine_dll.REGISTERS[routine['register']]
+                self.assertEqual(code[anchor], pop, f"{name}: pop {routine['register']} at the anchor")
 
-    def test_new_section(self):
-        section = self.pe.sections[-1]
-        self.assertEqual(len(self.pe.sections), len(self.stock_pe.sections) + 1)
-        self.assertEqual(section.Name.rstrip(b'\0'), b'.hfcave')
-        self.assertEqual(section.VirtualAddress, self.stock_pe.OPTIONAL_HEADER.SizeOfImage)
-        self.assertEqual(section.Characteristics, 0x60000020)
-        self.assertEqual(self.pe.OPTIONAL_HEADER.SizeOfImage, self.stock_pe.OPTIONAL_HEADER.SizeOfImage + 0x1000)
+    def test_new_sections(self):
+        names = [s.Name.rstrip(b'\0') for s in self.pe.sections]
+        self.assertEqual(names[len(self.stock_pe.sections):], [b'.hfcave', b'.hfdata', b'.hfreloc'])
+        cave, data, reloc = (self.sections[n] for n in ('.hfcave', '.hfdata', '.hfreloc'))
+        self.assertEqual(cave.VirtualAddress, self.stock_pe.OPTIONAL_HEADER.SizeOfImage)
+        self.assertEqual(cave.Characteristics, 0x60000020)
+        self.assertEqual(data.VirtualAddress, cave.VirtualAddress + 0x1000)
+        self.assertEqual(data.Characteristics, 0xC0000040, 'read/write initialized data')
+        self.assertEqual(reloc.VirtualAddress, data.VirtualAddress + 0x1000)
+        self.assertEqual(reloc.Characteristics, 0x42000040)
+        self.assertEqual(self.pe.OPTIONAL_HEADER.SizeOfImage, reloc.VirtualAddress + (reloc.Misc_VirtualSize + 0xFFF) // 0x1000 * 0x1000)
 
     def test_signature_removed_and_checksum_valid(self):
         security = self.pe.OPTIONAL_HEADER.DATA_DIRECTORY[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_SECURITY']]
@@ -106,7 +130,7 @@ class EngineBuildTests(unittest.TestCase):
         self.assertTrue(self.pe.verify_checksum())
 
     def test_no_relocation_in_changed_bytes(self):
-        changed = [(int(s['va'], 16), len(bytes.fromhex(s['stock']))) for s in CONFIG['sites']]
+        changed = [(int(s['va'], 16), len(bytes.fromhex(s['stock']))) for s in CONFIG['sites'] + CONFIG['imm_sites']]
         for block in self.pe.DIRECTORY_ENTRY_BASERELOC:
             for entry in block.entries:
                 if not entry.type:
@@ -115,11 +139,13 @@ class EngineBuildTests(unittest.TestCase):
                 for start, size in changed:
                     self.assertFalse(start - 3 <= va < start + size, f'relocation at {va:08X} overlaps {start:08X}')
 
-    def test_routines_hold_no_absolute_import_address(self):
-        section = self.pe.sections[-1]
+    def test_routines_hold_no_absolute_import_or_data_address(self):
+        section = self.sections['.hfcave']
         code = self.output[section.PointerToRawData:section.PointerToRawData + section.SizeOfRawData]
         for slot in CONFIG['imports'].values():
             self.assertNotIn(struct.pack('<I', int(slot, 16)), code)
+        for name, va in self.symbols.items():
+            self.assertNotIn(struct.pack('<I', va), code, name)
 
     def test_seat_routine_ends_with_the_replaced_instructions(self):
         hook = next(site for site in CONFIG['sites'] if site['to'] == 'seat')
@@ -150,6 +176,81 @@ class EngineBuildTests(unittest.TestCase):
         code = self.routine_bytes('retreat_command')
         self.assertEqual(code[:7], bytes.fromhex('8B442404' '83383F'))
         self.assertEqual(code.count(bytes.fromhex('C20800')), 2, 'both ways return as the stock filter does (ret 8)')
+
+    def test_option_table_in_the_data_section(self):
+        size, count = CONFIG['options']['entry_size'], CONFIG['options']['stock_count']
+        stock_table = int(CONFIG['options']['stock_table'], 16)
+        table = self.symbols['options']
+        self.assertEqual(table, BASE + self.sections['.hfdata'].VirtualAddress)
+        image, stock_image = self.pe.get_memory_mapped_image(), self.stock_pe.get_memory_mapped_image()
+        ids = []
+        for index in range(count + len(self.options['options'])):
+            fields = struct.unpack_from('<7I', image, table - BASE + index * size)
+            ids.append(fields[0].to_bytes(4, 'big').decode('ascii'))
+            values = list(struct.unpack_from(f'<{fields[4]}I', image, fields[6] - BASE))
+            self.assertIn(table + index * size + 24, self.relocated, f'{ids[-1]}: its value list is rebased')
+            if index < count:
+                stock = struct.unpack_from('<7I', stock_image, stock_table - BASE + index * size)
+                self.assertEqual(fields[:4], stock[:4], ids[-1])
+                if ids[-1] != CONFIG['options']['ticker']:
+                    self.assertEqual(values, list(struct.unpack_from(f'<{stock[4]}I', stock_image, stock[6] - BASE)), ids[-1])
+            else:
+                option = self.options['options'][index - count]
+                first = self.options['first_string_id']
+                self.assertEqual(fields[1:6], (first + option['label'], first + option['help'], option['default'], len(option['values']), 0))
+                self.assertEqual(values, [first + v for v in option['values']], ids[-1])
+        self.assertEqual(ids, ['AIDF', 'RSST', 'LKTM', 'CHEA', 'SLOC', 'GSPD', 'VPTK', 'HFPC', 'HFIN', 'HFIO', 'HFRS', 'HFCM'])
+
+    def test_the_ticker_has_six_points_with_its_stock_default(self):
+        ticker = next(o for o in self.report['options'] if o['id'] == 'VPTK')
+        self.assertEqual((ticker['values'], ticker['default']), (6, 1))
+        image = self.pe.get_memory_mapped_image()
+        self.assertEqual(list(struct.unpack_from('<6f', image, self.symbols['tickers'] - BASE)), [250, 500, 750, 1000, 1250, 2500])
+
+    def test_relocation_table_keeps_every_stock_entry_and_adds_the_lists(self):
+        directory = self.pe.OPTIONAL_HEADER.DATA_DIRECTORY[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_BASERELOC']]
+        self.assertEqual(directory.VirtualAddress, self.sections['.hfreloc'].VirtualAddress)
+        stock = {BASE + e.rva for b in self.stock_pe.DIRECTORY_ENTRY_BASERELOC for e in b.entries if e.type}
+        self.assertTrue(stock <= self.relocated)
+        lists = {self.symbols['options'] + i * CONFIG['options']['entry_size'] + 24 for i in range(len(self.report['options']))}
+        self.assertEqual(self.relocated - stock, lists)
+
+    def test_displacement_sites_read_the_moved_table(self):
+        for site in CONFIG['disp_sites']:
+            va = int(site['va'], 16)
+            at = self.offset(va)
+            stock = bytes.fromhex(site['stock'])
+            self.assertEqual(self.output[at:at + site['at']], stock[:site['at']], site['va'])
+            self.assertEqual(struct.unpack_from('<I', self.output, at + site['at'])[0], self.symbols['options'] + site['field'], site['va'])
+            self.assertIn(va + site['at'], self.relocated, f"{site['va']}: the address is rebased")
+
+    def test_no_code_reads_the_stock_table(self):
+        # Every relocated address in the code that pointed into the stock table now points into the
+        # moved one; a reference left behind would read seven options.
+        stock_table = int(CONFIG['options']['stock_table'], 16)
+        end = stock_table + CONFIG['options']['stock_count'] * CONFIG['options']['entry_size']
+        text = self.sections['.text']
+        image = self.pe.get_memory_mapped_image()
+        left = [f'{va:08X}' for va in sorted(self.relocated)
+                if text.VirtualAddress <= va - BASE < text.VirtualAddress + text.Misc_VirtualSize
+                and stock_table <= struct.unpack_from('<I', image, va - BASE)[0] < end]
+        self.assertEqual(left, [])
+
+    def test_immediate_sites_count_twelve_options(self):
+        numbers = {'option_count': 12, 'table_bytes': 12 * CONFIG['options']['entry_size']}
+        for site in CONFIG['imm_sites']:
+            at = self.offset(int(site['va'], 16))
+            self.assertEqual(struct.unpack_from('<I', self.output, at + site['at'])[0], numbers[site['value']], site['va'])
+
+    def test_getters_are_registered_with_their_names(self):
+        image = self.pe.get_memory_mapped_image()
+        for option in self.options['options']:
+            va = self.symbols[f"name_{option['id'].lower()}"]
+            self.assertEqual(image[va - BASE:va - BASE + len(option['getter']) + 1], option['getter'].encode('ascii') + b'\0')
+        code = self.routine_bytes('register_getters')
+        start = int(self.routines['register_getters']['va'], 16)
+        calls = [i for i in range(len(code) - 4) if code[i] == 0xE8 and start + i + 5 + struct.unpack_from('<i', code, i + 1)[0] == 0x100203A0]
+        self.assertEqual(len(calls), 5, 'one binding per getter')
 
     def test_deterministic(self):
         again, _ = build_engine_dll.build(self.stock, CONFIG)

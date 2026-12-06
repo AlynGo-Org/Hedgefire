@@ -55,6 +55,37 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
   at 0x10356470 checks the id and the value and stores it in the game setup at +0x708 to +0x720; the
   setup is written by name (`Option_resStart`, ... at 0x10354CC8); SCAR reads the ticker through
   `Setup_GetVictoryPointTickerOption`. The stock strings hold an unused "Unit cap" label (40504).
+- **The option API in full** (read on 2026-12-06 in `WW2Mod.dll` 2.602; every absolute reference
+  found through the base relocations): the options belong to class `ModDllSetup` (vtable
+  0x1049A7AC; the global instance pointer at 0x105D4478), whose methods the executable calls:
+
+  | Slot | Method | Reads |
+  | --- | --- | --- |
+  | +0xC0 | 0x10354920 `mov eax, 7` | the option count |
+  | +0xC4 | 0x10354900 | the id of option i (`[table + i * 28]`, no bound check) |
+  | +0xC8 | 0x10356890 | an option's label (+0x04) |
+  | +0xCC | 0x103567D0 | its help (+0x08) |
+  | +0xD0 | 0x10356780 | its value count (+0x10) |
+  | +0xD4 | 0x10356730 | its default value (+0x0C: cheats 1, game speed 2, ticker 1, the rest 0) |
+  | +0xD8 | 0x103566D0 | whether a value is valid for an option |
+  | +0xDC | 0x103565A0 | a value's label (+0x18 the list of string ids; +0x14 nonzero would print numbers) |
+  | +0xE4 | 0x10356470 | the setter: finds the option, checks it, then `cmp edi, 6; ja` (0x103564C7) and a jump table of seven cases (0x1035657C) storing into the setup at +0x708 to +0x720 (the ticker clamped to 2); any other index logs "MOD -- Unhandled MOD option" |
+
+  Each of the eight id lookups (at 0x10356350 and inside the slots above) walks the table with
+  `cmp eax, 0xC4` as its end (0x10356362, 0x1035648E, 0x103565E0, 0x103566EE, 0x1035674E,
+  0x1035679E, 0x1035680F, 0x103568CF). The table's 16 code references: 0x1035490D (+0x00 by index),
+  0x10356354, 0x10356480, 0x103565D2, 0x103566E0, 0x10356740, 0x10356790, 0x10356801, 0x103568C1
+  (+0x00, the lookups), 0x10356639 (+0x14), 0x10356642 and 0x1035667B (+0x18), 0x10356772 (+0x0C),
+  0x103567C2 (+0x10), 0x10356843 (+0x08), 0x10356903 (+0x04); the seven value lists sit just before
+  the table (0x10499794 to 0x104997DC), each pointer relocated. `ModWorld`'s slot +0x78
+  (0x10227AC0) writes the seven values by name into a stream after "ModAlliance" and "WorldFOW"
+  (0x10354A70, keys built once from the names at 0x105DA120 to 0x105DA14C); nothing in the module
+  reads those keys back. `Setup_GetVictoryPointTickerOption` is registered at 0x10063E3A: the C
+  function (0x102A7510), its name, a binder for its signature (0x100203A0 for this one), then the
+  registration import ([0x10403244]).
+- **The game runs from a copy of its executable:** `RelicCOH.exe.original` copied to
+  `HedgefireCOH.exe` in the game root started the mod, passed `smoke` (run `20261206T001757Z`)
+  and started 5 times of 5 (`--boots 5`, run `20261206T001849Z`); the copy was removed afterwards.
 - **The executable's lobby** (`RelicCOH.exe` 2.602): both option panels bind exactly three option
   rows by name (`cboOption%u`, `txtOption%u`, `lblOption%u`; `cmp ebp, 3` at 0x835D2E and 0x926208),
   their widgets held inside the panel object. The layouts are data: `Engine.sga:
@@ -104,6 +135,39 @@ describes the patch section):
   point getter maps the new values.
 
 Labels and value names are Hedgefire strings in `Locale/English`.
+
+**As built (2026-12-06, engine module version 3).** `scripts/build-engine-dll.py` adds two sections
+after `.hfcave`: `.hfdata` (read/write data) with the option table, its twelve value lists, the five
+new values, the ticker's six points and the getters' names, all from
+[`config/game-options.json`](../config/game-options.json); and `.hfreloc`, the module's base
+relocation table rewritten with an entry for each value list pointer, which the data directory now
+names. Sites and routines: [`config/engine-patch.json`](../config/engine-patch.json),
+[`scripts/templates/game-options.asm`](../scripts/templates/game-options.asm).
+
+- The 16 references to the table point at the moved one (each keeps its relocation); the count
+  method returns 12 and the eight lookups end at 0x150.
+- The setter's switch sends an index above 6 to `set_option`, which stores options 7 to 11 in the
+  data section; the ticker's case stores its value (0 to 5) unclamped.
+  `Setup_GetVictoryPointTickerOption` reads its points from the module's list (250, 500, 750,
+  1000, 1250, 2500), the tuning bag holding three; its default stays 500.
+- The game setup's constructor, which zeroes the stock options, zeroes the five new values too, 0
+  being each one's default, so no game inherits another's.
+- **Five getters instead of one by name** (a ruling): `Setup_GetHedgefirePopCap`,
+  `Setup_GetHedgefireIncome`, `Setup_GetHedgefireInfantryOnly`, `Setup_GetHedgefireReserves` and
+  `Setup_GetHedgefireCommanders`, each returning its option's value index as a number. They are
+  registered at the end of the `Setup_` registration exactly as the ticker's getter, a no-argument
+  number getter, with its binder; a function taking a name would need a binder for that signature,
+  which the module was not searched for.
+- The new options' ids are `HFPC`, `HFIN`, `HFIO`, `HFRS` and `HFCM`; the front end's
+  `SetGameOption` takes them as it takes the stock ones.
+- Measured (`probe_engine_options`): with the six options set through the front end, every getter
+  returned its value and the ticker 2500 (run `20261206T003837Z`); with none set, every getter
+  returned 0 and the ticker 500 (run `20261206T003935Z`). On the stock module the same options
+  stopped the front end ("GAMEINFO -- option out of range", the game not started; run
+  `20261206T002628Z`).
+- The values are not written into `ModWorld`'s stream (0x10354A70), which nothing in the module
+  reads back; a saved game keeps their effects in its SCAR state. Whether a replay plays back with
+  them is checked with the lobby (Task 10).
 
 ### The executable
 

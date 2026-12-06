@@ -1,24 +1,74 @@
 {
-  "note": "Hedgefire's engine module: the stock WW2Mod.dll 2.602 whose reinforcement code lets a held squad reinforce wherever it could outside, while its hold has room for one soldier more, and seats the new soldier inside. Design: docs/base-reinforcement.md. Addresses are virtual addresses at the preferred base 0x10000000.",
+  "note": "Hedgefire's engine module: the stock WW2Mod.dll 2.602 whose reinforcement code lets a held squad reinforce wherever it could outside, while its hold has room for one soldier more, and seats the new soldier inside (docs/base-reinforcement.md); whose retreating squads take a new retreat order (docs/smart-retreat.md); and whose lobby options include Hedgefire's (docs/game-options.md). Addresses are virtual addresses at the preferred base 0x10000000.",
+  "version": 3,
+  "version_note": "Raised with every change to the sites: 1, held squads reinforce (2026-11-30); 2, a retreating squad takes a new retreat order (2026-12-05); 3, Hedgefire's lobby options (2026-12-06).",
   "stock": {"file": "WW2Mod.dll", "sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436"},
   "output": "Hedgefire/HedgefireMod.dll",
   "sites": [
     {"va": "0x101D06A8", "stock": "0F85D7000000", "branch": "jne", "to": "check", "purpose": "SquadReinforceProductionItem check (vtable slot +0x50; the Reinforce button and Squad_CanInstantReinforceNow): a held squad is refused only when its hold is full"},
     {"va": "0x101D082B", "stock": "0F85FB000000", "branch": "jne", "to": "produce", "purpose": "SquadReinforceProductionItem can-produce (slot +0x40): an order for a held squad enters the queue only while its hold has room"},
     {"va": "0x101D09E9", "stock": "740733C0E9DC040000", "branch": "jmp", "to": "spawn", "purpose": "reinforcement spawn (0x101D09A0): the finished soldier joins a held squad while its hold has room; otherwise the order is cancelled and refunded, as the stock test did for every held squad"},
-    {"va": "0x101D0F6D", "stock": "8B474C518D5C2410", "branch": "jmp", "to": "seat", "purpose": "after the spawn call at 0x101D0F5E in slot +0x54: seat a held squad again with its new soldier; these three instructions carry no relocation (0x101D0F67 does)"}
+    {"va": "0x101D0F6D", "stock": "8B474C518D5C2410", "branch": "jmp", "to": "seat", "purpose": "after the spawn call at 0x101D0F5E in slot +0x54: seat a held squad again with its new soldier; these three instructions carry no relocation (0x101D0F67 does)"},
+    {"va": "0x103564CA", "stock": "0F8796000000", "branch": "ja", "to": "set_option", "purpose": "ModDllSetup's option setter (slot +0xE4, 0x10356470), after cmp edi, 6: an option index above the stock seven stores its value in the data section instead of reaching 'Unhandled MOD option'"},
+    {"va": "0x10356537", "stock": "83F902C744241402000000", "branch": "jmp", "to": "set_ticker", "purpose": "the setter's Victory Point Ticker case (jump table entry 6): stores the value as it is, one of six, where the stock clamped it to the tuning bag's three"},
+    {"va": "0x102A7535", "stock": "D944B0045EC3", "branch": "jmp", "to": "ticker_value", "purpose": "Setup_GetVictoryPointTickerOption (0x102A7510), first return: the points from the module's six instead of the tuning bag's three"},
+    {"va": "0x102A7540", "stock": "D944B0045EC3", "branch": "jmp", "to": "ticker_value", "purpose": "Setup_GetVictoryPointTickerOption, second return: the same"},
+    {"va": "0x10063EAC", "stock": "8B4C24745F5EB001", "branch": "jmp", "to": "register_getters", "purpose": "the end of the Setup_ functions' registration (0x10063D80), after Setup_SetPlayerTeam: registers the five Setup_GetHedgefire getters"},
+    {"va": "0x10086B66", "stock": "899E24070000", "branch": "jmp", "to": "reset_options", "purpose": "the game setup's constructor (0x10086A90), which zeroes the stock options: zeroes the five new values too"}
   ],
   "section": {"name": ".hfcave", "characteristics": "0x60000020", "virtual_size": "0x1000"},
+  "data_section": {"name": ".hfdata", "characteristics": "0xC0000040", "virtual_size": "0x1000"},
+  "reloc_section": {"name": ".hfreloc", "characteristics": "0x42000040"},
+  "reloc_note": "The base relocation table, rewritten whole into .hfreloc with the data section's pointers added (each option's value list); the data directory points at it. The stock .reloc stays in the file, unread.",
   "imports": {
     "qi_slot": "0x104045A4",
     "cast_slot": "0x10404730",
     "group_begin": "0x1040477C",
-    "group_end": "0x104047AC"
+    "group_end": "0x104047AC",
+    "scar_register": "0x10403244",
+    "binding_release": "0x104032D0"
   },
-  "imports_note": "SimEngine.dll's SquadController::QI (thiscall), GetPropertyBagGroup(const Entity *) (stdcall), EntityGroupTemp::begin and end (thiscall).",
-  "templates": ["scripts/templates/seat-held-squad.asm", "scripts/templates/retreat-command.asm"],
+  "imports_note": "SimEngine.dll's SquadController::QI (thiscall), GetPropertyBagGroup(const Entity *) (stdcall), EntityGroupTemp::begin and end (thiscall); the SCAR registration of a function binding (thiscall, as 0x10063E5D calls it) and the release of the temporary binding (0x10063E6D).",
+  "templates": ["scripts/templates/seat-held-squad.asm", "scripts/templates/retreat-command.asm", "scripts/templates/game-options.asm"],
   "templates_note": "The routines of every template, in this order, at increasing offsets of the section.",
   "pointer_sites": [
     {"va": "0x104ADD84", "stock": "0x102B19D0", "to": "retreat_command", "purpose": "SquadStateRetreat's command filter, vtable 0x104ADD74 slot +0x10: the stock one (mov al, 1; ret 8) swallows every command while a squad retreats; retreat_command lets a new retreat order through (docs/smart-retreat.md). The slot carries a relocation, so the new pointer is rebased with the image"}
+  ],
+  "options": {
+    "settings": "config/game-options.json",
+    "stock_table": "0x104997E0",
+    "stock_count": 7,
+    "entry_size": 28,
+    "ticker": "VPTK",
+    "note": "ModDllSetup's option table: per option its id, label, help, default value, value count, a flag for numeric values (0: string ids) and its value list. Moved into .hfdata with Hedgefire's five options after the stock seven, and the ticker's list extended (docs/game-options.md, 'What exists')."
+  },
+  "disp_sites": [
+    {"va": "0x1035490D", "stock": "8B048DE0974910", "at": 3, "field": 0, "purpose": "slot +0xC4: an option's id by index"},
+    {"va": "0x10356354", "stock": "3990E0974910", "at": 2, "field": 0, "purpose": "the id lookup at 0x10356350"},
+    {"va": "0x10356480", "stock": "3998E0974910", "at": 2, "field": 0, "purpose": "the setter's lookup (slot +0xE4)"},
+    {"va": "0x103565D2", "stock": "3998E0974910", "at": 2, "field": 0, "purpose": "the value label's lookup (slot +0xDC)"},
+    {"va": "0x103566E0", "stock": "3998E0974910", "at": 2, "field": 0, "purpose": "the value check's lookup (slot +0xD8)"},
+    {"va": "0x10356740", "stock": "3990E0974910", "at": 2, "field": 0, "purpose": "the default's lookup (slot +0xD4)"},
+    {"va": "0x10356790", "stock": "3990E0974910", "at": 2, "field": 0, "purpose": "the value count's lookup (slot +0xD0)"},
+    {"va": "0x10356801", "stock": "3988E0974910", "at": 2, "field": 0, "purpose": "the help's lookup (slot +0xCC)"},
+    {"va": "0x103568C1", "stock": "3988E0974910", "at": 2, "field": 0, "purpose": "the label's lookup (slot +0xC8)"},
+    {"va": "0x10356639", "stock": "83B8F497491000", "at": 2, "field": 20, "purpose": "the value label: numeric values flag"},
+    {"va": "0x10356642", "stock": "8B80F8974910", "at": 2, "field": 24, "purpose": "the value label: the value list (numeric)"},
+    {"va": "0x1035667B", "stock": "8B90F8974910", "at": 2, "field": 24, "purpose": "the value label: the value list (string ids)"},
+    {"va": "0x10356772", "stock": "8B0485EC974910", "at": 3, "field": 12, "purpose": "slot +0xD4: the default value"},
+    {"va": "0x103567C2", "stock": "8B0485F0974910", "at": 3, "field": 16, "purpose": "slot +0xD0: the value count"},
+    {"va": "0x10356843", "stock": "8B0C85E8974910", "at": 3, "field": 8, "purpose": "slot +0xCC: the help"},
+    {"va": "0x10356903", "stock": "8B0C85E4974910", "at": 3, "field": 4, "purpose": "slot +0xC8: the label"}
+  ],
+  "imm_sites": [
+    {"va": "0x10354920", "stock": "B807000000", "at": 1, "value": "option_count", "purpose": "slot +0xC0: the option count"},
+    {"va": "0x10356362", "stock": "3DC4000000", "at": 1, "value": "table_bytes", "purpose": "the end of the lookup at 0x10356350"},
+    {"va": "0x1035648E", "stock": "3DC4000000", "at": 1, "value": "table_bytes", "purpose": "the end of the setter's lookup"},
+    {"va": "0x103565E0", "stock": "3DC4000000", "at": 1, "value": "table_bytes", "purpose": "the end of the value label's lookup"},
+    {"va": "0x103566EE", "stock": "3DC4000000", "at": 1, "value": "table_bytes", "purpose": "the end of the value check's lookup"},
+    {"va": "0x1035674E", "stock": "3DC4000000", "at": 1, "value": "table_bytes", "purpose": "the end of the default's lookup"},
+    {"va": "0x1035679E", "stock": "3DC4000000", "at": 1, "value": "table_bytes", "purpose": "the end of the value count's lookup"},
+    {"va": "0x1035680F", "stock": "3DC4000000", "at": 1, "value": "table_bytes", "purpose": "the end of the help's lookup"},
+    {"va": "0x103568CF", "stock": "3DC4000000", "at": 1, "value": "table_bytes", "purpose": "the end of the label's lookup"}
   ]
 }

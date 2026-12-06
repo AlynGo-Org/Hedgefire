@@ -126,10 +126,14 @@ Addresses are virtual addresses at the module's preferred base 0x10000000.
 
 Each of the three hold tests, and the instructions right after the spawn call, branch to a routine
 in a new code section, `.hfcave` (source: `scripts/templates/seat-held-squad.asm`, every routine
-commented there; sites and offsets: `config/engine-patch.json`). The same module carries one more
-change, for smart retreat: the retreat state's command filter lets a new retreat order through
+commented there; sites and offsets: `config/engine-patch.json`). The same module carries two more
+changes: for smart retreat, the retreat state's command filter lets a new retreat order through
 ([smart-retreat.md](smart-retreat.md#the-engine-change); a vtable slot pointed at
-`scripts/templates/retreat-command.asm`). Nothing else in the engine changes.
+`scripts/templates/retreat-command.asm`); and Hedgefire's lobby options, with the option table moved
+into a data section and the base relocation table rewritten into a section of its own
+([game-options.md](game-options.md#the-engine-module); `scripts/templates/game-options.asm`).
+Nothing else in the engine changes; `config/engine-patch.json` carries a version raised with every
+change to its sites.
 
 | Site | Stock | Now | Routine |
 | --- | --- | --- | --- |

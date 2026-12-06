@@ -1,0 +1,28 @@
+-- Probe: Hedgefire's lobby options in its engine module (docs/game-options.md, "The engine module").
+-- The front end sets every new option and the victory point ticker's last value; SCAR reads them
+-- back through the module's getters. Run with exactly these options:
+--   python scripts/run-runtime-test.py probe_engine_options --game-option HFPC=3 --game-option HFIN=2 --game-option HFIO=1 --game-option HFRS=2 --game-option HFCM=1 --game-option VPTK=5
+-- Checked: each getter returns the value set, and the ticker reads 2500 (its sixth value).
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local GETTERS = {
+	{name = "Setup_GetHedgefirePopCap", get = function() return Setup_GetHedgefirePopCap() end, expected = 3},
+	{name = "Setup_GetHedgefireIncome", get = function() return Setup_GetHedgefireIncome() end, expected = 2},
+	{name = "Setup_GetHedgefireInfantryOnly", get = function() return Setup_GetHedgefireInfantryOnly() end, expected = 1},
+	{name = "Setup_GetHedgefireReserves", get = function() return Setup_GetHedgefireReserves() end, expected = 2},
+	{name = "Setup_GetHedgefireCommanders", get = function() return Setup_GetHedgefireCommanders() end, expected = 1},
+}
+
+TZ_Run({
+	{name = "read", wait = 1, run = function()
+		for i = 1, table.getn(GETTERS) do
+			local getter = GETTERS[i]
+			local ok, value = pcall(getter.get)
+			TZ_Check(getter.name .. " returns the value set", ok and value == getter.expected,
+				(ok and tostring(value) or "error: " .. tostring(value)) .. ", expected " .. getter.expected)
+		end
+		local ok, ticker = pcall(Setup_GetVictoryPointTickerOption)
+		TZ_Check("the ticker's sixth value reads 2500", ok and ticker == 2500, ok and tostring(ticker) or "error: " .. tostring(ticker))
+	end},
+})

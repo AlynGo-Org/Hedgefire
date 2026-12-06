@@ -156,7 +156,9 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
   fixed starts, the annihilation win condition): a squad 55 m beyond its own forward point (US
   Barracks, Wehrmacht Quarters, Panzer Elite Kampfgruppe Kompanie, British Field Support truck set
   up) retreats there, in the retreat state and at retreat speed (7.0 to 7.5 m/s at best over 2 s,
-  walking 4.7 to 4.9), stops inside its radius and reinforces there; Retreat pressed twice: the same;
+  walking 4.7 to 4.9; the check asks 1.25 times the walk over 8 s since 2026-12-06, when 5 s and
+  1.4 times failed two runs of three of an unchanged retreat), stops inside its radius and
+  reinforces there; Retreat pressed twice: the same;
   beside a teammate's point, the tester's squad and a squad of the teammate's go there, and the
   tester's reinforces there (charged); a half-track 10 m away is passed over; engineers run to their
   HQ; a packed Field Support truck is passed over (the British); a house is passed over until

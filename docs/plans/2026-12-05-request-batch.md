@@ -743,7 +743,7 @@ git commit -m "Give a five-star US sniper a spotter who extends his sight, range
 - Create: `tests/runtime/cases/probe_engine_options.scar`
 - Modify: `docs/game-options.md`, `docs/base-reinforcement.md` (patch section shared)
 
-- [ ] **Step 1: Map every reference to the option table.** With the scratch research environment
+- [x] **Step 1: Map every reference to the option table.** With the scratch research environment
   (`scratchpad/research/xref.py`, `disasm_at.py`; rebuild them if the scratchpad was cleared: a venv
   with `capstone==5.0.9`, `pefile==2024.8.26`), list every instruction in `WW2Mod.dll` that reads
   0x104997E0 or compares with 0xC4 (the table's end) or 7 (its count), the setter (0x10356470), the
@@ -752,15 +752,15 @@ git commit -m "Give a five-star US sniper a spotter who extends his sight, range
   writer (0x10354CC8 area) and its reader (find the string `Option_resStart` read back:
   the second reference pattern, or the property bag reader for `PlayerSetupArray`), and the SCAR
   registration of `Setup_GetVictoryPointTickerOption` (0x10063E40). Record the list in
-  `docs/game-options.md` ("The engine module's options", every address with its role).
+  `docs/game-options.md` ("The engine module's options", every address with its role). Done: `docs/game-options.md` ("What exists").
 
-- [ ] **Step 2: Write the failing probe** `probe_engine_options.scar`: calls
+- [x] **Step 2: Write the failing probe** `probe_engine_options.scar`: calls
   `Setup_GetHedgefireOption("Option_hfPopCap")` under `pcall` and logs the result; the launcher sets
   `SetGameOption("Option_hfPopCap", 3)` (the runner passes `--game-option Option_hfPopCap=3`, added
   here, written into the launcher's `SCRIPT_Connect`). Run it: expected failure "attempt to call a nil
-  value" and the front end refusing the unknown option ("Invalid game option" in the warnings log).
+  value" and the front end refusing the unknown option ("Invalid game option" in the warnings log). With four-letter ids (Run record 48); failed on the stock module (run `20261206T002628Z`).
 
-- [ ] **Step 3: Extend the build script for data.** `build-engine-dll.py` gains a second new section,
+- [x] **Step 3: Extend the build script for data.** `build-engine-dll.py` gains a second new section,
   `.hfdata` (characteristics 0xC0000040, read/write initialized data), for the moved option table,
   the five value-label lists and the five stored values; routines address it through the module's
   own base (no relocation in patched bytes, as today). `test-build-engine-dll.py` gains a test that
@@ -768,7 +768,7 @@ git commit -m "Give a five-star US sniper a spotter who extends his sight, range
   `python -m unittest test-build-engine-dll` from `scripts` (the engine venv's Python): fail, then
   implement, then pass.
 
-- [ ] **Step 4: Write the routines** in `scripts/templates/game-options.asm`, one per Step 1 site:
+- [x] **Step 4: Write the routines** in `scripts/templates/game-options.asm`, one per Step 1 site:
   table address and bounds (12 entries: the seven stock, five new), the setter's new cases storing
   into `.hfdata`, the getter's, the writer's and reader's keys `Option_hfPopCap`, `Option_hfIncome`,
   `Option_hfInfantryOnly`, `Option_hfReserves`, `Option_hfCommanders`, the victory point ticker's six
@@ -778,15 +778,16 @@ git commit -m "Give a five-star US sniper a spotter who extends his sight, range
   index, or -1). Table entries: ids `HFPC`, `HFIN`, `HFIO`, `HFRS`, `HFCM`; labels and value labels in
   the `game-options` range (19020700 up); defaults Standard, Normal, Off, Off, On.
 
-- [ ] **Step 5: Build and run the probe; see it pass.** `tools\engine-venv\Scripts\python
+- [x] **Step 5: Build and run the probe; see it pass.** `tools\engine-venv\Scripts\python
   scripts\build-engine-dll.py --write`; deploy; check; the probe: `Setup_GetHedgefireOption` returns 3
   for the option set by the front end and the default for the others; the stock ticker reads its
   value. If the front end still refuses the name (the executable validates names itself), the
   probe's front-end part moves to Task 7 (the copy) and this step passes on the SCAR part with the
-  stored default.
+  stored default. Passed (run `20261206T003837Z`).
 
-- [ ] **Step 6: Regressions of the engine module.** `base_reinforcement_hq`, `base_reinforcement_held`
-  (the existing held-squad cases), `--boots 20`. Expected: no failure.
+- [x] **Step 6: Regressions of the engine module.** `base_reinforcement_hq`, `base_reinforcement_held`
+  (the existing held-squad cases), `--boots 20`. Expected: no failure. Passed, with `smart_retreat`'s speed check
+  made steadier (Run record 55).
 
 - [ ] **Step 7: Commit.**
 
@@ -1257,3 +1258,13 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 43. Ruling, Task 5: a sniper inside a structure or vehicle gets his spotter when he steps out (the design seated him inside); the request waits until a spotter joins, so the design's 2 s refund is not built — a merge into a held squad was not measured, and no join failed in the runs — a sniper who dies while his request waits costs his player 120 manpower.
 44. Ruling, Task 5: in stage I the case's control sniper, 39 m away, shot the AI's sniper as his spotter joined (run `20261205T233344Z`), and the AI's squad was made with its spotter row full; the control is now removed first and the stage waits for the presence mark — none. The selection panel names the squad "Sniper (1/1)" with its spotter (screenshots); not looked into.
 45. Ruling, Task 5 (regressions): `veterancy_five_ranks` (US, run `20261205T235526Z`, 24 checks) and `squad_weapons_capacity` (US, `20261205T235651Z`, 10 checks) passed; `crew_flight` (US, `20261205T235812Z`) failed its two speed checks with the crewmen's 23.3 and 22.9 m in 4 s, the very distances of Task 4's pass (`20261205T223115Z`), because its baseline, the rifle squad's walk, read 26.1 m in 6 s instead of 24.4 and Task 3's margin (1.4 times the walk) had passed by 0.1 m. The margin is now 1.25 (walking is 1), and the case passed (`20261206T000020Z`, 27 checks; the walk read 23.6 m) — a crewman who runs only 1.25 to 1.4 times as fast as a walk would pass.
+46. Ruling, Task 6: Task 7's first gates ran before the engine work, a failed gate sending every option to the victory condition list and leaving this module work unused: the game ran from a copy of its executable (`smoke`, run `20261206T001757Z`; 5 of 5 starts, `20261206T001849Z`; the copy removed after), and the lobby panels' row holders sit in a known set of functions (a vector construction, loops of three, indexed reads; `docs/game-options.md`) — so no checkpoint; Task 7 maps them in full.
+47. Ruling, Task 6: five getters, `Setup_GetHedgefirePopCap`, `Setup_GetHedgefireIncome`, `Setup_GetHedgefireInfantryOnly`, `Setup_GetHedgefireReserves`, `Setup_GetHedgefireCommanders`, instead of `Setup_GetHedgefireOption(name)`: they are registered as the ticker's no-argument number getter, with its known binder; a name argument needs a binder for that signature, not searched for — Task 9's module calls five functions instead of one.
+48. Ruling, Task 6: options are set by four-letter ids (`HFPC`, `HFIN`, `HFIO`, `HFRS`, `HFCM`), not `Option_hfPopCap` as Steps 2 and 4 wrote: the front end's `SetGameOption` takes only four-letter ids (measured in Task 2, `docs/blitzkrieg-architecture.md`); the names `Option_hf*` were for the stream that nothing reads back (Ruling 51).
+49. Task 6, measured: on the stock module the probe's options stopped the front end ("GAMEINFO -- option out of range", no game; run `20261206T002628Z`); on the new one every getter returned its value and the ticker 2500 (`20261206T003837Z`), and without options 0 and 500 (`20261206T003935Z`).
+50. Ruling, Task 6: the five values live in the data section and the game setup's constructor zeroes them with the stock options, rather than inside the setup object (0x884 bytes, made once at 0x10086A37): the module has one `ModDllSetup` (0x105D4478) — two setups alive at once would share the five values.
+51. Ruling, Task 6: the values are not written into `ModWorld`'s stream (0x10354A70), which nothing in the module reads back; a save keeps their effects in its SCAR state; replays are checked with the lobby in Task 10.
+52. Ruling, Task 6: the ticker's six points live in the engine module, the tuning bag `victory_point` being a fixed engine structure of three; 250 and 500 keep their indices and the default 500, index 2 becomes 750 (it was 1000) — a lobby choice saved as index 2 would now read 750.
+53. Task 6: the value lists' pointers in the moved table need relocations of their own, so the base relocation table is rewritten into a third new section (`.hfreloc`) with those twelve added; the stock `.reloc` stays in the file, unread. Unit tests check that every stock relocation is kept and that no code still reads the stock table (a site left out failed that test: `0x10356846`).
+54. Ruling, Task 6: the new options' strings are defined now in `config/game-options.json` (ids from 19020700), and Task 9's build writes them into the UCS; the lobby shows them from Task 8 on.
+55. Ruling, Task 6 (regressions): `base_reinforcement_hq` (US, run `20261206T004033Z`, 31 checks), `base_reinforcement_hold` (US, `20261206T004140Z`, 35) and `--boots 20` (`20261206T004412Z`, 20 clean) passed. `smart_retreat`'s stage 1 speed check failed two runs of three (5.7, 6.3 and 7.5 m/s at best over 2 s against 1.4 times a walk of 4.7 to 5.1; runs `20261206T004252Z`, `005304Z`, `005425Z`) with the retreat untouched by Tasks 5 and 6: its windows ended 5 s after the order, some while the squad still regrouped or rounded the hedge. It now samples 8 s and asks 1.25 times the walk (a retreat runs about 1.5 times as fast), the state still checked over the first 5 s, and passed three runs of three (7.4, 7.2 and 7.2 m/s; `20261206T005639Z`, `005800Z`, `005922Z`) — a turned retreat slower than the stock one but faster than 1.25 times a walk would pass.

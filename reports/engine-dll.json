@@ -1,45 +1,202 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "72f866830d97f801cd50c5e82e3852f5fcab82cffa9163ae64952893fd723402",
-  "output_bytes": 6648320,
+  "output_sha256": "207bb1dd9c0636f90330bdf45d1f8ff7b6715b6d2d60aed010548ae356628b50",
+  "output_bytes": 7117312,
+  "version": 3,
   "section_va": "0x10665000",
+  "data_section_va": "0x10666000",
+  "relocations": 227076,
+  "symbols": {
+    "name_hfcm": "0x1066628C",
+    "name_hfin": "0x10666234",
+    "name_hfio": "0x10666250",
+    "name_hfpc": "0x10666218",
+    "name_hfrs": "0x10666270",
+    "options": "0x10666000",
+    "tickers": "0x10666200",
+    "value_hfcm": "0x106661FC",
+    "value_hfin": "0x106661F0",
+    "value_hfio": "0x106661F4",
+    "value_hfpc": "0x106661EC",
+    "value_hfrs": "0x106661F8",
+    "values": "0x106661EC",
+    "values_by_index": "0x106661D0"
+  },
+  "options": [
+    {
+      "id": "AIDF",
+      "values": 4,
+      "default": 0
+    },
+    {
+      "id": "RSST",
+      "values": 2,
+      "default": 0
+    },
+    {
+      "id": "LKTM",
+      "values": 2,
+      "default": 0
+    },
+    {
+      "id": "CHEA",
+      "values": 2,
+      "default": 1
+    },
+    {
+      "id": "SLOC",
+      "values": 2,
+      "default": 0
+    },
+    {
+      "id": "GSPD",
+      "values": 4,
+      "default": 2
+    },
+    {
+      "id": "VPTK",
+      "values": 6,
+      "default": 1
+    },
+    {
+      "id": "HFPC",
+      "values": 6,
+      "default": 0
+    },
+    {
+      "id": "HFIN",
+      "values": 3,
+      "default": 0
+    },
+    {
+      "id": "HFIO",
+      "values": 2,
+      "default": 0
+    },
+    {
+      "id": "HFRS",
+      "values": 4,
+      "default": 0
+    },
+    {
+      "id": "HFCM",
+      "values": 2,
+      "default": 0
+    }
+  ],
   "routines": [
     {
       "name": "seat",
       "va": "0x10665000",
       "bytes": 283,
-      "anchor": 7
+      "anchor": 7,
+      "register": "ebp"
     },
     {
       "name": "room",
       "va": "0x10665140",
       "bytes": 175,
-      "anchor": 6
+      "anchor": 6,
+      "register": "ebp"
     },
     {
       "name": "check",
       "va": "0x10665200",
       "bytes": 20,
-      "anchor": null
+      "anchor": null,
+      "register": null
     },
     {
       "name": "produce",
       "va": "0x10665220",
       "bytes": 20,
-      "anchor": null
+      "anchor": null,
+      "register": null
     },
     {
       "name": "spawn",
       "va": "0x10665240",
       "bytes": 77,
-      "anchor": null
+      "anchor": null,
+      "register": null
     },
     {
       "name": "retreat_command",
       "va": "0x106652A0",
       "bytes": 19,
-      "anchor": null
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "set_option",
+      "va": "0x10665300",
+      "bytes": 30,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "set_ticker",
+      "va": "0x10665340",
+      "bytes": 16,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "ticker_value",
+      "va": "0x10665360",
+      "bytes": 15,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "reset_options",
+      "va": "0x10665380",
+      "bytes": 49,
+      "anchor": 6,
+      "register": "eax"
+    },
+    {
+      "name": "get_hfpc",
+      "va": "0x106653C0",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_hfin",
+      "va": "0x106653E0",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_hfio",
+      "va": "0x10665400",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_hfrs",
+      "va": "0x10665420",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_hfcm",
+      "va": "0x10665440",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "register_getters",
+      "va": "0x10665480",
+      "bytes": 385,
+      "anchor": 5,
+      "register": "stack"
     }
   ],
   "sites": [
@@ -66,6 +223,42 @@
       "branch": "jmp",
       "to": "seat",
       "purpose": "after the spawn call at 0x101D0F5E in slot +0x54: seat a held squad again with its new soldier; these three instructions carry no relocation (0x101D0F67 does)"
+    },
+    {
+      "va": "0x103564CA",
+      "branch": "ja",
+      "to": "set_option",
+      "purpose": "ModDllSetup's option setter (slot +0xE4, 0x10356470), after cmp edi, 6: an option index above the stock seven stores its value in the data section instead of reaching 'Unhandled MOD option'"
+    },
+    {
+      "va": "0x10356537",
+      "branch": "jmp",
+      "to": "set_ticker",
+      "purpose": "the setter's Victory Point Ticker case (jump table entry 6): stores the value as it is, one of six, where the stock clamped it to the tuning bag's three"
+    },
+    {
+      "va": "0x102A7535",
+      "branch": "jmp",
+      "to": "ticker_value",
+      "purpose": "Setup_GetVictoryPointTickerOption (0x102A7510), first return: the points from the module's six instead of the tuning bag's three"
+    },
+    {
+      "va": "0x102A7540",
+      "branch": "jmp",
+      "to": "ticker_value",
+      "purpose": "Setup_GetVictoryPointTickerOption, second return: the same"
+    },
+    {
+      "va": "0x10063EAC",
+      "branch": "jmp",
+      "to": "register_getters",
+      "purpose": "the end of the Setup_ functions' registration (0x10063D80), after Setup_SetPlayerTeam: registers the five Setup_GetHedgefire getters"
+    },
+    {
+      "va": "0x10086B66",
+      "branch": "jmp",
+      "to": "reset_options",
+      "purpose": "the game setup's constructor (0x10086A90), which zeroes the stock options: zeroes the five new values too"
     }
   ],
   "pointer_sites": [
@@ -73,6 +266,110 @@
       "va": "0x104ADD84",
       "to": "retreat_command",
       "purpose": "SquadStateRetreat's command filter, vtable 0x104ADD74 slot +0x10: the stock one (mov al, 1; ret 8) swallows every command while a squad retreats; retreat_command lets a new retreat order through (docs/smart-retreat.md). The slot carries a relocation, so the new pointer is rebased with the image"
+    }
+  ],
+  "disp_sites": [
+    {
+      "va": "0x1035490D",
+      "field": 0
+    },
+    {
+      "va": "0x10356354",
+      "field": 0
+    },
+    {
+      "va": "0x10356480",
+      "field": 0
+    },
+    {
+      "va": "0x103565D2",
+      "field": 0
+    },
+    {
+      "va": "0x103566E0",
+      "field": 0
+    },
+    {
+      "va": "0x10356740",
+      "field": 0
+    },
+    {
+      "va": "0x10356790",
+      "field": 0
+    },
+    {
+      "va": "0x10356801",
+      "field": 0
+    },
+    {
+      "va": "0x103568C1",
+      "field": 0
+    },
+    {
+      "va": "0x10356639",
+      "field": 20
+    },
+    {
+      "va": "0x10356642",
+      "field": 24
+    },
+    {
+      "va": "0x1035667B",
+      "field": 24
+    },
+    {
+      "va": "0x10356772",
+      "field": 12
+    },
+    {
+      "va": "0x103567C2",
+      "field": 16
+    },
+    {
+      "va": "0x10356843",
+      "field": 8
+    },
+    {
+      "va": "0x10356903",
+      "field": 4
+    }
+  ],
+  "imm_sites": [
+    {
+      "va": "0x10354920",
+      "value": "option_count"
+    },
+    {
+      "va": "0x10356362",
+      "value": "table_bytes"
+    },
+    {
+      "va": "0x1035648E",
+      "value": "table_bytes"
+    },
+    {
+      "va": "0x103565E0",
+      "value": "table_bytes"
+    },
+    {
+      "va": "0x103566EE",
+      "value": "table_bytes"
+    },
+    {
+      "va": "0x1035674E",
+      "value": "table_bytes"
+    },
+    {
+      "va": "0x1035679E",
+      "value": "table_bytes"
+    },
+    {
+      "va": "0x1035680F",
+      "value": "table_bytes"
+    },
+    {
+      "va": "0x103568CF",
+      "value": "table_bytes"
     }
   ]
 }
