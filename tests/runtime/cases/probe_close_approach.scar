@@ -1,0 +1,114 @@
+-- Probe: where the US Engineers' attack-move stops (docs/infantry-behaviour.md, the close plan), with
+-- their retaliation plan (Squad_SetRetaliationPlan) as shipped or replaced. infantry_behaviour's stage D
+-- stalled at 15.7, 15.2 and 15.6 m and ended at 12.8 m (runs 20261206T115811Z, 120544Z, 121106Z,
+-- 121233Z) after the idle plan stopped moving squads, where it had closed to 10.3 and 10.5 m (runs
+-- 20261205T191039Z, 190541Z); it also stalled at 15 to 17 m in earlier runs of the design
+-- (20261205T175121Z, 182226Z, 183246Z, 185918Z).
+-- Stage D's scene, repeated: the Engineers 30 m along lane 70 from the start, the opponent's Grenadiers
+-- 80 m along it, both invulnerable, the Grenadiers held where they stand; the Engineers attack-move to
+-- 120 m. Every 2.5 s for 30 s: the gap, whether the squad moves, is under attack, suppressed, pinned,
+-- and how many of its men fired in those 2.5 s.
+-- Runs (final gaps; none of the squads was suppressed or pinned):
+-- 20261206T120825Z: four trials per retaliation plan set by name: "infantry-idle-plan" (the shipped
+--   one, no move) 12.7, 12.9, 9.8 and 9.8 m; the stock "reaction-plan" 9.5 to 10.1 m; the stock
+--   "empty-plan" 9.4 to 10.1 m.
+-- With the squad's own plans (PLANS: "" leaves them as the blueprint names them), eight trials each:
+-- 124101Z: a keeping move that also moved within the weapons' range (always_move true): four of eight
+--   stood 15.5 to 18.1 m away and never moved again, so that change was dropped;
+-- 125114Z: the idle plan of 2026-12-05 (a cover move within 6 m and a 100 s stay): 10.0 to 13.7 m;
+-- 125333Z: the idle plan with no move: 9.6 to 13.2 m.
+-- So the idle plan is not what stalls stage D at 15 to 16 m in infantry_behaviour's own runs.
+-- Run: python scripts/run-runtime-test.py probe_close_approach --race allies --enemy-race axis --speed 8 --game-option SLOC=1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1500
+
+local LANE = 70
+local TRIALS = 8
+local EVERY = 2.5
+local SECONDS = 30
+local PLANS = {""}
+local ENGINEERS = "sbps/races/allies/soldiers/engineer_infantry.lua"
+local GRENADIERS = "sbps/races/axis/soldiers/grenadier_squad.lua"
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+local attacker = SGroup_CreateIfNotFound("tz_pca_attacker")
+local target = SGroup_CreateIfNotFound("tz_pca_target")
+local trial = {}
+
+local function f(value) return string.format("%.1f", value) end
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function alive(group) return SGroup_CountSpawned(group) > 0 end
+local function yes(call, squad, extra)
+	local ok, value
+	if extra ~= nil then ok, value = pcall(call, squad, extra) else ok, value = pcall(call, squad) end
+	if not ok then return "err" end
+	if value then return "Y" end
+	return "n"
+end
+local function clear()
+	if alive(attacker) then SGroup_DestroyAllSquads(attacker) end
+	if alive(target) then SGroup_DestroyAllSquads(target) end
+	SGroup_Clear(attacker)
+	SGroup_Clear(target)
+	trial = {}
+end
+-- The Grenadiers go back to their spot every second.
+Rule_AddInterval(function()
+	pcall(function()
+		if trial.hold ~= nil and alive(target) and World_DistancePointToPoint(Squad_GetPosition(first(target)), trial.hold) > 1 then
+			SGroup_WarpToPos(target, trial.hold)
+		end
+	end)
+end, 1)
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then enemy = player; AI_Enable(player, false) end
+	end
+	FOW_RevealAll()
+	local list = {}
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(list, squad) end)
+	for i = 1, table.getn(list) do Squad_Destroy(list[i]) end
+end}}
+
+for p = 1, table.getn(PLANS) do
+	local plan = PLANS[p]
+	for n = 1, TRIALS do
+		local label = (plan == "" and "own plans" or plan) .. " #" .. n
+		TZ_Append(steps, {
+			{name = label .. ": placed", wait = 3, run = function()
+				clear()
+				Util_CreateSquads(me, attacker, BP_GetSquadBlueprint(ENGINEERS), TZ_NearStart(30, LANE))
+				Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(GRENADIERS), TZ_NearStart(80, LANE))
+				SGroup_SetInvulnerable(attacker, true)
+				SGroup_SetInvulnerable(target, true)
+				if plan ~= "" then Squad_SetRetaliationPlan(first(attacker), plan) end
+				trial = {hold = Squad_GetPosition(first(target)), gaps = {}}
+			end},
+			{name = label .. ": order", wait = 2, run = function() Cmd_AttackMove(attacker, TZ_NearStart(120, LANE)) end},
+		})
+		for t = EVERY, SECONDS, EVERY do
+			TZ_Append(steps, {{name = label .. " " .. t .. " s", wait = EVERY, run = function()
+				if not alive(attacker) or not alive(target) then return end
+				local squad = first(attacker)
+				local gap = World_DistancePointToPoint(Squad_GetPosition(squad), Squad_GetPosition(first(target)))
+				local fired = 0
+				for i = 0, Squad_Count(squad) - 1 do
+					if Entity_IsAttacking(Squad_EntityAt(squad, i), EVERY) then fired = fired + 1 end
+				end
+				table.insert(trial.gaps, f(gap))
+				TZ_Log("info", label .. " t=" .. t .. ": gap " .. f(gap) .. ", moving " .. yes(Squad_IsMoving, squad)
+					.. ", under attack " .. yes(Squad_IsUnderAttack, squad, EVERY) .. ", suppressed " .. yes(Squad_IsSuppressed, squad)
+					.. ", pinned " .. yes(Squad_IsPinned, squad) .. ", fired " .. fired .. " of " .. Squad_Count(squad))
+			end}})
+		end
+		TZ_Append(steps, {{name = label .. ": summary", run = function()
+			TZ_Log("info", label .. " summary: gaps " .. table.concat(trial.gaps, ", "))
+		end}})
+	end
+end
+TZ_Append(steps, {{name = "clean up", run = clear}})
+TZ_Run(steps)

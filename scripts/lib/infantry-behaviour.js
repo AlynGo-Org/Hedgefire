@@ -61,7 +61,8 @@ const dataPhase = (name, action) => [
 ];
 // The plan table: the move; for a move that holds (config.hold), then a wait, the keeping move (to the
 // move's keep_percentage, without a cover search and without stepping back) and a return to the wait;
-// for a move with a stay, then one long wait.
+// for a move with a stay, then one long wait. An entry with `"none": true` makes no move: its table
+// holds only its reason, as the stock empty-plan's holds nothing.
 function planTable(plan) {
   const m = config.moves[plan.move];
   assert(m, `No move "${plan.move}" in config/infantry-behaviour.json`);
@@ -71,8 +72,13 @@ function planTable(plan) {
     '{',
     '\t------------------------------------------------------------------------------',
     ...commentLines('\t-- ', `Hedgefire (docs/infantry-behaviour.md): ${m.why}`),
-    ...dataPhase(m.phase, moveAction(m, plan.formation)),
   ];
+  if (m.none) {
+    assert(!m.hold && !m.stay && m.distance === undefined, `The move "${plan.move}" makes none, so it has no move, hold or stay`);
+    lines.push('}');
+    return lines;
+  }
+  lines.push(...dataPhase(m.phase, moveAction(m, plan.formation)));
   if (m.hold) {
     assert(typeof m.keep_percentage === 'number', `The move "${plan.move}" holds, so it needs a keep_percentage`);
     const keep = {...m, percentage: m.keep_percentage, cover_radius: 0, cover_angle: 0, allow_backwards: false};

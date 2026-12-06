@@ -1,0 +1,121 @@
+-- Probe: whether two idle infantry squads that meet near the edge of their range fight each other
+-- (docs/infantry-behaviour.md, the idle plan). blitzkrieg_weapons found two one-man squads, both idle,
+-- stepping about 2 m apart each when they met, out of each other's range, so that neither fired for
+-- 50 s (run 20261206T114030Z: a gap of 34 m became 36.2, 39 m became 41).
+-- Here whole squads and no orders: the tester's Riflemen and the opponent's Grenadiers, their centres
+-- 31, 33 and 35 m apart in lane 100 from the western start, both held above half health. Every 4 s for
+-- 40 s: the gap, each side's walk from where it was put, whether each attacked in those 4 s, and the
+-- health each lost in them (every man is healed after each reading). Then the same with both sides'
+-- retaliation and reaction plans set to the stock "empty-plan" (they stand where they are), to compare.
+-- Run 20261206T115142Z (the idle plan's cover move within 6 m and 100 s stay): at each gap one volley
+-- in the first 4 s, then each side 0.6 to 4.2 m back, 40.5 to 43 m apart, and no fire in the other 36 s;
+-- with empty plans, fire in every reading. Run 20261206T115646Z (the idle plan with no move): fire in
+-- every reading at every gap, the squads within 0.3 m of where they were put.
+-- Run: python scripts/run-runtime-test.py probe_idle_contact --race allies --enemy-race axis --speed 8 --game-option SLOC=1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local LANE = 100
+local GAPS = {31, 33, 35}
+local SECONDS = 40
+local EVERY = 4
+local RIFLEMEN = "sbps/races/allies/soldiers/rifleman_squad.lua"
+local GRENADIERS = "sbps/races/axis/soldiers/grenadier_squad.lua"
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+local ours = SGroup_CreateIfNotFound("tz_pic_ours")
+local theirs = SGroup_CreateIfNotFound("tz_pic_theirs")
+local scene = {}
+
+local function f(value) return string.format("%.1f", value) end
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function alive(group) return SGroup_CountSpawned(group) > 0 end
+-- The health `group`'s men lost since the last call (as shares of one man's), each healed after.
+local function lost(group)
+	if not alive(group) then return 0 end
+	local squad, sum = first(group), 0
+	for i = 0, Squad_Count(squad) - 1 do
+		local man = Squad_EntityAt(squad, i)
+		sum = sum + 1 - Entity_GetHealthPercentage(man)
+		Entity_SetHealth(man, 1.0)
+	end
+	return sum
+end
+local function attacked(group)
+	if not alive(group) then return "gone" end
+	local ok, value = pcall(Squad_IsAttacking, first(group), EVERY)
+	if not ok then return "err" end
+	if value then return "Y" end
+	return "n"
+end
+local function walked(group, from)
+	if not alive(group) then return "gone" end
+	return f(World_DistancePointToPoint(Squad_GetPosition(first(group)), from))
+end
+local function clear()
+	if alive(ours) then SGroup_DestroyAllSquads(ours) end
+	if alive(theirs) then SGroup_DestroyAllSquads(theirs) end
+	SGroup_Clear(ours)
+	SGroup_Clear(theirs)
+end
+
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then enemy = player; AI_Enable(player, false) end
+	end
+	FOW_RevealAll()
+	-- The tester's starting squads would join the fight.
+	local list = {}
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(list, squad) end)
+	for i = 1, table.getn(list) do Squad_Destroy(list[i]) end
+end}}
+
+for _, empty in ipairs({false, true}) do
+	for g = 1, table.getn(GAPS) do
+		local gap = GAPS[g]
+		local label = gap .. " m" .. (empty and " (empty plans)" or "")
+		TZ_Append(steps, {{name = label .. ": placed", wait = 3, run = function()
+			clear()
+			local here, there = TZ_NearStart(15, LANE), TZ_NearStart(15 + gap, LANE)
+			Util_CreateSquads(me, ours, BP_GetSquadBlueprint(RIFLEMEN), here)
+			Util_CreateSquads(enemy, theirs, BP_GetSquadBlueprint(GRENADIERS), there)
+			Squad_SetPosition(first(ours), here, there)
+			Squad_SetPosition(first(theirs), there, here)
+			pcall(Squad_SetInvulnerableMinCap, first(ours), 0.5, -1)
+			pcall(Squad_SetInvulnerableMinCap, first(theirs), 0.5, -1)
+			if empty then
+				for _, group in ipairs({ours, theirs}) do
+					pcall(Squad_SetRetaliationPlan, first(group), "empty-plan")
+					pcall(Squad_SetReactionPlan, first(group), "empty-plan")
+				end
+			end
+			scene = {here = Squad_GetPosition(first(ours)), there = Squad_GetPosition(first(theirs)), ours = 0, theirs = 0, firing = 0, readings = 0}
+			lost(ours)
+			lost(theirs)
+			TZ_Log("info", label .. ": placed, centres " .. f(World_DistancePointToPoint(scene.here, scene.there)) .. " m apart, "
+				.. Squad_Count(first(ours)) .. " Riflemen, " .. Squad_Count(first(theirs)) .. " Grenadiers")
+		end}})
+		for t = EVERY, SECONDS, EVERY do
+			TZ_Append(steps, {{name = label .. " " .. t .. " s", wait = EVERY, run = function()
+				local a, b = lost(ours), lost(theirs)
+				local fa, fb = attacked(ours), attacked(theirs)
+				scene.ours, scene.theirs, scene.readings = scene.ours + a, scene.theirs + b, scene.readings + 1
+				if fa == "Y" or fb == "Y" then scene.firing = scene.firing + 1 end
+				local apart = "gone"
+				if alive(ours) and alive(theirs) then apart = f(World_DistancePointToPoint(Squad_GetPosition(first(ours)), Squad_GetPosition(first(theirs)))) end
+				TZ_Log("info", label .. " t=" .. t .. ": gap " .. apart .. ", Riflemen walked " .. walked(ours, scene.here) .. " attacked " .. fa
+					.. " lost " .. string.format("%.2f", a) .. "; Grenadiers walked " .. walked(theirs, scene.there) .. " attacked " .. fb
+					.. " lost " .. string.format("%.2f", b))
+			end}})
+		end
+		TZ_Append(steps, {{name = label .. ": summary", run = function()
+			TZ_Log("info", label .. " summary: readings with fire " .. scene.firing .. " of " .. scene.readings .. ", Riflemen lost "
+				.. string.format("%.2f", scene.ours) .. ", Grenadiers lost " .. string.format("%.2f", scene.theirs))
+		end}})
+	end
+end
+TZ_Append(steps, {{name = "clean up", run = clear}})
+TZ_Run(steps)

@@ -26,7 +26,7 @@
     {
       "file": "Data/squadai/infantry-idle-plan.squadai",
       "move": "idle",
-      "sha256": "16105fe24947283f3c1a8841c006655ffb5ae1029fbaa8dd97007f5c7ccf51d8"
+      "sha256": "95b8ac4b6bb85ab9d9e4f0b53fed71d27670dde9e47ec52974ba0b37b6f23b3a"
     }
   ],
   "squads": [
@@ -144,7 +144,7 @@
     },
     {
       "file": "Data/squadai/infantry-idle-plan.squadai",
-      "sha256": "16105fe24947283f3c1a8841c006655ffb5ae1029fbaa8dd97007f5c7ccf51d8"
+      "sha256": "95b8ac4b6bb85ab9d9e4f0b53fed71d27670dde9e47ec52974ba0b37b6f23b3a"
     }
   ]
 }

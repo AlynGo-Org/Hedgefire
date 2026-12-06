@@ -32,12 +32,8 @@
       "delay": 0.5, "allow_backwards": true, "allow_leave_los": false, "always_move": false
     },
     "idle": {
-      "why": "An idle squad that is shot at does not walk toward the shooter: it takes the best cover within 6 m that does not bring it closer, as the stock reaction plan does, and stays there for 100 s, as the stock dive-for-cover plan does. Without the stay, every new burst restarted the plan and the squad backed away a few metres each time (9.1 m in 40 s, run 20261205T190704Z).",
-      "phase": "HEDGEFIRE: stay, take cover nearby", "hold": false,
-      "stay": {"phase": "HEDGEFIRE: stay in cover", "seconds": 100.0},
-      "distance": "DT_AWAY_FROM_TARGET", "percentage": 1.0, "cover_radius": 6.0, "cover_angle": 180.0,
-      "pace": "PACE_FAST", "min_pace": "PACE_FAST", "posture": "POSTURE_CROUCH", "min_posture": "POSTURE_PRONE",
-      "delay": 1.0, "allow_backwards": true, "allow_leave_los": false, "always_move": false
+      "why": "An idle squad that is shot at stays where it stands and fires back from there: this plan makes no move, as the British squads, whose idle plan no archive holds, make none (a Tommy squad under machine-gun fire from beyond its range came no closer, run 20261205T184125Z). A squad that is suppressed still dives for cover by its stock reaction plan. The stock plan walked toward the shooter; a cover move away from it carried two idle squads that met near the edge of their range out of each other's range, and neither fired again (probe_idle_contact, run 20261206T115142Z).",
+      "none": true
     }
   },
   "close_range": {
