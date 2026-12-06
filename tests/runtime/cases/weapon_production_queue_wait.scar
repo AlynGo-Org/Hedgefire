@@ -84,8 +84,8 @@ TZ_Run({
 		shop = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, army.shops)
 		EGroup_Clear(shopGroup)
 		EGroup_Add(shopGroup, shop)
-		holder = TZ_GrantWeaponUnlock(me, "infantry", TZ_NearStart(20, 45))
-		TZ_GrantWeaponUnlock(me, "anti_tank", TZ_NearStart(60, 45))
+		holder = TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 45))
+		TZ_GrantWeaponUnlock(me, "second", TZ_NearStart(60, 45))
 		TZ_Log("info", "both steps given")
 	end},
 	{name = "1: open the anti-tank page", wait = 3, run = function() toggle("anti_tank") end},
@@ -117,7 +117,7 @@ TZ_Run({
 		show("3-queue")
 	end},
 	{name = "4: the first step again", run = function()
-		holder = TZ_GrantWeaponUnlock(me, "infantry", TZ_NearStart(20, 75))
+		holder = TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 75))
 		TZ_Log("info", "first step given again")
 	end},
 	{name = "4: the queue empties", poll = function() return table.getn(queue()) == 0 end, timeout = 90},

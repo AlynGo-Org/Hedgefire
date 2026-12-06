@@ -74,14 +74,14 @@ local function watchRule()
 	local ok, problem = pcall(watch)
 	if not ok then TZ_Log("info", "watcher: " .. tostring(problem)) end
 end
-local function grant(page)
-	if TZ_HasWeaponUnlock(ai, page) then
-		TZ_Log("info", "the " .. page .. " step was taken by the AI")
+local function grant(step)
+	if TZ_HasWeaponUnlock(ai, step) then
+		TZ_Log("info", "the " .. step .. " step was taken by the AI")
 	else
 		local d = 25
-		if page == "anti_tank" then d = 65 end
-		TZ_GrantWeaponUnlock(ai, page, nearStart(ai, d, 30))
-		TZ_Log("info", "the " .. page .. " step given")
+		if step == "second" then d = 65 end
+		TZ_GrantWeaponUnlock(ai, step, nearStart(ai, d, 30))
+		TZ_Log("info", "the " .. step .. " step given")
 	end
 end
 
@@ -106,10 +106,10 @@ for minute = 1, MINUTES do
 		local t = data.by_player[Player_GetID(ai)] or {made = 0, handed = 0, laid = 0}
 		local munitions = Player_GetResource(ai, RT_Munition)
 		TZ_Log("info", "minute " .. minute .. ": munitions " .. f(munitions) .. ", made " .. t.made .. ", handed " .. t.handed .. ", laid " .. t.laid ..
-			", steps " .. tostring(TZ_HasWeaponUnlock(ai, "infantry")) .. "/" .. tostring(TZ_HasWeaponUnlock(ai, "anti_tank")) ..
+			", steps " .. tostring(TZ_HasWeaponUnlock(ai, "first")) .. "/" .. tostring(TZ_HasWeaponUnlock(ai, "second")) ..
 			", tank " .. (tankGroup == nil and "not yet" or (SGroup_Count(tankGroup) > 0 and "standing" or "gone")))
-		if minute == FIRST_STEP then grant("infantry") end
-		if minute == SECOND_STEP then grant("anti_tank") end
+		if minute == FIRST_STEP then grant("first") end
+		if minute == SECOND_STEP then grant("second") end
 		if minute == TANK_MINUTE then
 			tankGroup = SGroup_Create("tz_paw_tank")
 			Util_CreateSquads(me, tankGroup, BP_GetSquadBlueprint(TANK[Player_GetRaceName(me)]), TZ_NearStart(20, 10))

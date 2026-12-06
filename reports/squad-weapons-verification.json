@@ -2041,11 +2041,11 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
-      "sha256": "a6f2b3a2689a3242b1cd744b5f4f8c9be553aef48aa2ef3842adc21c699afa50"
+      "sha256": "13b467450fcecd8b4e4863359081cb69692839e1f5a0e8c81a9a82153c9268b8"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
-      "sha256": "2f4a54df68d221e908cc89e355018f12ef6382a5a62031c0f3b2edb02e259168"
+      "sha256": "5742e7459cccc9be6f5ff6e1e33a5c8f2923011991358782f92eb2c47b75640a"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_starting.rgd",
@@ -2063,7 +2063,7 @@
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "e8da64ab9c90f98f37e71e255214fc2ad8c963cee5b1f7d83a22e316a7a108d4"
+      "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
     }
   ],
   "strings": [

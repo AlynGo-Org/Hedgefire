@@ -11,11 +11,25 @@
    "texture_sha256": "3681e4388bc742b385b670f1adba26b90dceefcf866f20a74f4f9c797577ed85"
   },
   {
-   "name": "page allied infantry",
+   "name": "page allied rifles",
    "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_package_anti_infantry.rgt",
    "source_sha256": "8932b5d4bbacce92e723a18700d02ee384fbfb7a6f91f57cf3c7aa57622faa1c",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_infantry.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_rifles.rgt",
    "texture_sha256": "49d7be4a853a841852012fb8bf8eb35665c133b6f42df04a14f65b112327ccfe"
+  },
+  {
+   "name": "page allied machine_guns",
+   "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_cmnw_bren.rgt",
+   "source_sha256": "b9186724db65ccef55e1e42e114501f3d380c98cff07f6fe81d6f3d2d153c00f",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_machine_guns.rgt",
+   "texture_sha256": "c05ea5e56e80d37eb539881246c3c9077b712718428870218d56c44ee7347b3d"
+  },
+  {
+   "name": "page allied heavy",
+   "source": "reference/ui-originals/WW2Art/art/ui/ingame/vehicles/vehicle_allied_57mm_towed_gun.rgt",
+   "source_sha256": "99fb603bc892fd61e1c3421169be33682bf9fd5bfde448829aa799df25133677",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_heavy.rgt",
+   "texture_sha256": "532a6773a9a437c1ac3ce380f148196d8d60681ca278f3b64c717c313f599ca9"
   },
   {
    "name": "page axis anti_tank",
@@ -25,11 +39,25 @@
    "texture_sha256": "d78e2724f73dd056350e3c37d55178cfe78fdb6ed92e5f9cffb9d00cee0262cd"
   },
   {
-   "name": "page axis infantry",
+   "name": "page axis rifles",
    "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/package_mp44_smg.rgt",
    "source_sha256": "2fc331f0a56453531a8239d7edfe40b4046dd3330a8bcc5fcc6b539865850d18",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_infantry.rgt",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_rifles.rgt",
    "texture_sha256": "4218e738ebf417a7f939b665740b66456c9b51e29fc1122db6be1d7d2d97a16b"
+  },
+  {
+   "name": "page axis machine_guns",
+   "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/package_mg42.rgt",
+   "source_sha256": "60eab0ee3fa43324f8509c5e347d6f81b6ecb1d66975f943f87e9bfbf6ba08d2",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_machine_guns.rgt",
+   "texture_sha256": "c10fc535c863b28c68b8399b67637d213358be4f7e5d8c9f1d707ee47ad1d53e"
+  },
+  {
+   "name": "page axis heavy",
+   "source": "reference/ui-originals/WW2Art/art/ui/ingame/vehicles/vehicle_axis_pak38.rgt",
+   "source_sha256": "df05345516eb04345bcd4f2beaa16069bc234a44a02acba8b6196ca754e38541",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_heavy.rgt",
+   "texture_sha256": "d0b21a65ce6666ec90e19a58659291ce9621a5e9dcd8eb0182342d2dccda2bbe"
   },
   {
    "name": "weapon boys_rifle",

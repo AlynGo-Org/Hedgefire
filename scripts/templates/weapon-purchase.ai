@@ -19,13 +19,15 @@
 -- - the engine lets it make the weapon (AIProduction_CanProduce on its production list, the stock
 --   unit purchase's check: the shop stands, the page is unlocked), and its munitions after the price
 --   stay at or above its level's reserve, kept for its own upgrades.
--- While an enemy has vehicles (by the AI's own army analysis) and its anti-tank page is open, only
--- anti-tank weapons, and the AI waits for one it can pay rather than spend its munitions on infantry
--- weapons (run 20261204T064718Z: with a small share it bought 10-munition MP40s instead); after
--- `anti_tank_wait` seconds of waiting it takes one infantry weapon (owner, 2026-12-04: the Wehrmacht's
--- only anti-tank weapon costs 75 and it bought almost nothing), and the wait starts again; otherwise
--- infantry weapons. Among those, the highest preference less 10 per weapon of the kind already
--- bought; the list order breaks ties. No random numbers. A round without a purchase locks nothing, so
+-- Each weapon has a kind, from its page (config/weapon-production.json, pages[].ai_kind): anti_tank
+-- (the anti-tank page), infantry (the rifles and machine gun pages) or heavy (the heavy weapons page,
+-- not bought here). While an enemy has vehicles (by the AI's own army analysis) and its anti-tank page
+-- is open, only anti-tank weapons, and the AI waits for one it can pay rather than spend its munitions
+-- on infantry weapons (run 20261204T064718Z: with a small share it bought 10-munition MP40s instead);
+-- after `anti_tank_wait` seconds of waiting it takes one infantry weapon (owner, 2026-12-04: the
+-- Wehrmacht's only anti-tank weapon costs 75 and it bought almost nothing), and the wait starts again;
+-- otherwise infantry weapons. Among those, the highest preference less 10 per weapon of the same id
+-- already bought; the list order breaks ties. No random numbers. A round without a purchase locks nothing, so
 -- the other budgets keep their munitions. Any error stops this budget only (`stopped`); the stock AI
 -- plays on.
 ----------------------------------------------------------------------------------------------------
@@ -107,27 +109,27 @@ function hedgefire_weapon_purchase.enemy_vehicles()
 	return (classes[k_light_vehicle_classID] or 0) + (classes[k_medium_classID] or 0) + (classes[k_tank_classID] or 0) > 0
 end
 
--- The page to buy from: anti-tank while an enemy has vehicles and an anti-tank weapon can be made,
+-- The kind to buy: anti-tank while an enemy has vehicles and an anti-tank weapon can be made,
 -- infantry otherwise.
-function hedgefire_weapon_purchase.page(producible)
+function hedgefire_weapon_purchase.kind(producible)
 	local data = hedgefire_weapon_purchase
 	if data.enemy_vehicles() then
 		for i = 1, table.getn(data.army.weapons) do
 			local weapon = data.army.weapons[i]
-			if weapon.page == "anti_tank" and producible[weapon.id] then return "anti_tank" end
+			if weapon.kind == "anti_tank" and producible[weapon.id] then return "anti_tank" end
 		end
 	end
 	return "infantry"
 end
 
--- Of `page`'s weapons the engine lets it make, the one it can pay with the reserve left that has the
--- highest preference, and its price; nil when none.
-function hedgefire_weapon_purchase.best(page, producible, available, reserve)
+-- Of the weapons of `kind` the engine lets it make, the one it can pay with the reserve left that has
+-- the highest preference, and its price; nil when none.
+function hedgefire_weapon_purchase.best(kind, producible, available, reserve)
 	local data = hedgefire_weapon_purchase
 	local best, bestScore, bestCost = nil, nil, nil
 	for i = 1, table.getn(data.army.weapons) do
 		local weapon = data.army.weapons[i]
-		if weapon.page == page and producible[weapon.id] then
+		if weapon.kind == kind and producible[weapon.id] then
 			local cost = SquadStats_GetCost(s_self_modplayer, weapon.squad, DEFAULT_HERO_ID)
 			if ResourceAmount_Has(available, cost) and available.munition - cost.munition >= reserve then
 				local score = weapon.preference - 10 * (data.bought[weapon.id] or 0)
@@ -138,16 +140,16 @@ function hedgefire_weapon_purchase.best(page, producible, available, reserve)
 	return best, bestCost
 end
 
--- The weapon to ask for and its price, or nil. On the anti-tank page the AI waits for a weapon it can
--- pay, and after `anti_tank_wait` seconds of waiting takes an infantry weapon instead; the wait starts
--- when it first finds none it can pay and ends with any purchase or when it no longer wants one.
+-- The weapon to ask for and its price, or nil. Wanting an anti-tank weapon, the AI waits for one it
+-- can pay, and after `anti_tank_wait` seconds of waiting takes an infantry weapon instead; the wait
+-- starts when it first finds none it can pay and ends with any purchase or when it no longer wants one.
 function hedgefire_weapon_purchase.choose(available, reserve)
 	local data = hedgefire_weapon_purchase
 	local producible = data.producible()
-	local page = data.page(producible)
-	local weapon, cost = data.best(page, producible, available, reserve)
-	if page ~= "anti_tank" then data.waiting_since = nil end
-	if weapon ~= nil or page ~= "anti_tank" then return weapon, cost end
+	local kind = data.kind(producible)
+	local weapon, cost = data.best(kind, producible, available, reserve)
+	if kind ~= "anti_tank" then data.waiting_since = nil end
+	if weapon ~= nil or kind ~= "anti_tank" then return weapon, cost end
 	local now = World_GetGameTime()
 	if data.waiting_since == nil then data.waiting_since = now end
 	if now - data.waiting_since < data.anti_tank_wait then return nil, nil end

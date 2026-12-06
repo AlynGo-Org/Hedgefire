@@ -70,8 +70,8 @@ local steps = {
 		end
 		army = data.armies[Player_GetRaceName(ai)]
 		Util_CreateEntities(ai, EGroup_Create("tz_awaw_shop"), army.shops[1], nearStart(ai, 45, 13), 1)
-		TZ_GrantWeaponUnlock(ai, "infantry", nearStart(ai, 25, 30))
-		TZ_GrantWeaponUnlock(ai, "anti_tank", nearStart(ai, 65, 30))
+		TZ_GrantWeaponUnlock(ai, "first", nearStart(ai, 25, 30))
+		TZ_GrantWeaponUnlock(ai, "second", nearStart(ai, 65, 30))
 		local tank = SGroup_Create("tz_awaw_tank")
 		Util_CreateSquads(me, tank, BP_GetSquadBlueprint("sbps/races/allies/vehicles/m4_sherman_squad.lua"), TZ_NearStart(20, 10))
 		pcall(SGroup_SetInvulnerable, tank, true)

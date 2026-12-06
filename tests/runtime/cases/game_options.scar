@@ -229,8 +229,8 @@ if O.infantry == 1 or CONTROL then
 			-- squad at buildings placed mid-map made nothing (runs 20261206T044311Z, 044624Z).
 			local start = Player_GetStartingPosition(enemy)
 			local toward = start.x > 0 and -1 or 1
-			TZ_GrantWeaponUnlock(enemy, "infantry", World_Pos(start.x + toward * 25, start.y, start.z + 20))
-			TZ_GrantWeaponUnlock(enemy, "anti_tank", World_Pos(start.x + toward * 25, start.y, start.z - 20))
+			TZ_GrantWeaponUnlock(enemy, "first", World_Pos(start.x + toward * 25, start.y, start.z + 20))
+			TZ_GrantWeaponUnlock(enemy, "second", World_Pos(start.x + toward * 25, start.y, start.z - 20))
 		end},
 		{name = "the AI asked for a locked squad", wait = 5, run = function()
 			local ask = AI_ASK[Player_GetRaceName(enemy)]

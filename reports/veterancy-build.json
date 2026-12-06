@@ -353,7 +353,7 @@
   },
   {
    "file": "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
-   "sha256": "b3e08b92a1d105b96735edd6b1a156d568ddc8529635bcd5cfb5ab764a75580b"
+   "sha256": "b3772f3118090871bf1bd7ef3927c386ca2128c9a1d1b90b290f86d9fc6bf0ef"
   },
   {
    "file": "sbps/races/axis/soldiers/battle_sim_grenadier_mg42.rgd",
@@ -881,7 +881,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/221_armoured_car_squad.rgd",
-   "sha256": "b6392eac542217252a1eb42ee643dc54d1a692d0f0276a1cd06de1e151dacdf3"
+   "sha256": "62b8d042e8ebda978435d4f61d5bad0b3495dec5bc98c3f4a4a5ad048a36d5ac"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/222_armored_car_squad.rgd",
@@ -905,11 +905,11 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/250_vampire_halftrack_squad.rgd",
-   "sha256": "e374f1e216d732a23a1e0c75199e970a6a37b8675711e71eaeae5842b96eac67"
+   "sha256": "433116a31d192a65d3291b6fb1caca321fe485e89bfc0f237ea08b8a6be3e6c7"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/251_heavy_halftrack_squad.rgd",
-   "sha256": "fb0ed3afe9ee4dca75073bf6c8a71f344d068677eb91a87d5a9e36785df26778"
+   "sha256": "6c739d3de23cb93dec52c2ed5c0cb8e24b2a79b4ae9ba94ce659ae926fde162e"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
@@ -997,39 +997,39 @@
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_infantry_4.rgd",
-   "sha256": "0ab1d41819b49c1cebf9bc0199a2051f90aae20a1cb8263a72c1116c67843ae4"
+   "sha256": "08667a6dcd682947599d8ec5d25765ba20a0bc0e7d5d99ddab00e8cb30f81d2a"
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_infantry_5.rgd",
-   "sha256": "0690a0349579d62a3d9a483b54ceaec6e2d084d92f8cf2a50690b0cdcedbf399"
+   "sha256": "34500d97eff69364779ff21b4624be908325e02ca70600916bbefca2d28ab62b"
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_support_4.rgd",
-   "sha256": "d0fb5ddf23332fb70fcfa9f8e9a6bd1df819703af428baf640b7b448224ae222"
+   "sha256": "9b69b12648a34f4f89d0ae605d5eb1282d49642f8744854fccb6a2cbc8bcb70a"
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_support_5.rgd",
-   "sha256": "1fb9258860d9d14e38d7ad08b6c02da3a9ede1621190ec1d6d51993cc15582af"
+   "sha256": "badac74467816ccd486640eb8f70e819d148c19dbfcc7f951cfca726a7185ddf"
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_vehicle_4.rgd",
-   "sha256": "0088452c1ab3baa2910d0bedebef09017750f86534164be7b17c3e0794ad39d5"
+   "sha256": "11542611d251f3c857782928456bc93cd2f4cc34d2c94424c9f6f1c0c26ff1c8"
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_vehicle_5.rgd",
-   "sha256": "2da30c0ce232e67a2516605afb35c3312355112ea20e392160f03d1fb6f39cc7"
+   "sha256": "75a2917af0815c8222659bd327df6c96c5aa5cb75f5c55f619447480bd5da106"
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_tank_4.rgd",
-   "sha256": "0b08db564d6da71d4d55f7853e4b58beba7238898dfef0efcbbb5196e3fdeefd"
+   "sha256": "f6fe62d9374c5fd212fb7c430c27ead1c1eb77e5af7642ae2fe2a0abb62b6fd6"
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_tank_5.rgd",
-   "sha256": "dbaaab8322f320ca96e7a5d2583c7f91a3b90378d1754ec8faa50c5a8eccebd7"
+   "sha256": "abe8763ab3efbd8f9e607151121092c947bd2594fab9820a0d0cf80f96602323"
   },
   {
    "file": "ebps/races/axis/buildings/quarter_master.rgd",
-   "sha256": "7cc5d72f4e9f1f9a9fbbff712b670f8decaebfbb677bdbb2aa082a2580c87fdc"
+   "sha256": "3a958a87985415a91a1dade4b6ad5bb6a87e14eeda17b503d26ee9cea3cb8b3c"
   },
   {
    "file": "upgrade/axis_pe/hedgefire_vet_infantry_offensive_4.rgd",

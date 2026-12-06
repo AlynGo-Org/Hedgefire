@@ -1,5 +1,5 @@
 -- Probe (docs/weapon-production.md, "Measured before the build relies on it"), for the army of the
--- run (--race): the shop's main mode and both pages (captures); a stand-in placed by the building
+-- run (--race): the shop's main mode and two of its pages (captures); a stand-in placed by the building
 -- (a case cannot make a building produce: probe_build_squad_call) against the population and on
 -- screen; whether Squad_Destroy removes a squad without GE_SquadKilled; where the rule puts the
 -- weapon of a stand-in placed at the building's centre; five stand-ins at once; and every weapon's
@@ -100,20 +100,20 @@ local steps = {
 	{name = "main mode", wait = 2, run = function() show("1-main") end},
 	{name = "anti-tank page", wait = 2, run = function() Cmd_Ability(shopGroup, army.toggles.anti_tank) end},
 	{name = "anti-tank page shown", wait = 2, run = function()
-		TZ_Check("anti-tank mark", Entity_HasUpgrade(shop, data.marks.anti_tank) and not Entity_HasUpgrade(shop, data.marks.infantry), "")
+		TZ_Check("anti-tank mark", TZ_ShopMarks(shop) == "anti_tank+open", TZ_ShopMarks(shop))
 		show("2-anti-tank")
 	end},
-	{name = "infantry page", wait = 2, run = function()
+	{name = "rifles page", wait = 2, run = function()
 		Cmd_Ability(shopGroup, army.toggles.anti_tank)
-		Cmd_Ability(shopGroup, army.toggles.infantry)
+		Cmd_Ability(shopGroup, army.toggles.rifles)
 	end},
-	{name = "infantry page shown", wait = 2, run = function()
-		TZ_Check("infantry mark", Entity_HasUpgrade(shop, data.marks.infantry) and not Entity_HasUpgrade(shop, data.marks.anti_tank), "")
-		show("3-infantry")
+	{name = "rifles page shown", wait = 2, run = function()
+		TZ_Check("rifles mark", TZ_ShopMarks(shop) == "rifles+open", TZ_ShopMarks(shop))
+		show("3-rifles")
 	end},
-	{name = "main again", wait = 2, run = function() Cmd_Ability(shopGroup, army.toggles.infantry) end},
+	{name = "main again", wait = 2, run = function() Cmd_Ability(shopGroup, army.toggles.rifles) end},
 	{name = "main again shown", wait = 2, run = function()
-		TZ_Check("no mark", not Entity_HasUpgrade(shop, data.marks.anti_tank) and not Entity_HasUpgrade(shop, data.marks.infantry), "")
+		TZ_Check("no mark", TZ_ShopMarks(shop) == "-", TZ_ShopMarks(shop))
 		show("4-main-again")
 		population = populationNow()
 	end},
@@ -157,7 +157,7 @@ local steps = {
 		show("6-delivered")
 		madeBefore = data.made
 		for i = 1, table.getn(army.weapons) do
-			if five == nil and army.weapons[i].page == "infantry" then five = army.weapons[i] end
+			if five == nil and army.weapons[i].page == "rifles" then five = army.weapons[i] end
 		end
 		for n = 1, 5 do Util_CreateSquads(me, newGroup("five"), five.squad, ahead(8)) end
 	end},

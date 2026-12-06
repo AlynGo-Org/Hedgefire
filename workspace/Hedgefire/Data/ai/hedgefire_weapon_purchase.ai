@@ -19,13 +19,15 @@
 -- - the engine lets it make the weapon (AIProduction_CanProduce on its production list, the stock
 --   unit purchase's check: the shop stands, the page is unlocked), and its munitions after the price
 --   stay at or above its level's reserve, kept for its own upgrades.
--- While an enemy has vehicles (by the AI's own army analysis) and its anti-tank page is open, only
--- anti-tank weapons, and the AI waits for one it can pay rather than spend its munitions on infantry
--- weapons (run 20261204T064718Z: with a small share it bought 10-munition MP40s instead); after
--- `anti_tank_wait` seconds of waiting it takes one infantry weapon (owner, 2026-12-04: the Wehrmacht's
--- only anti-tank weapon costs 75 and it bought almost nothing), and the wait starts again; otherwise
--- infantry weapons. Among those, the highest preference less 10 per weapon of the kind already
--- bought; the list order breaks ties. No random numbers. A round without a purchase locks nothing, so
+-- Each weapon has a kind, from its page (config/weapon-production.json, pages[].ai_kind): anti_tank
+-- (the anti-tank page), infantry (the rifles and machine gun pages) or heavy (the heavy weapons page,
+-- not bought here). While an enemy has vehicles (by the AI's own army analysis) and its anti-tank page
+-- is open, only anti-tank weapons, and the AI waits for one it can pay rather than spend its munitions
+-- on infantry weapons (run 20261204T064718Z: with a small share it bought 10-munition MP40s instead);
+-- after `anti_tank_wait` seconds of waiting it takes one infantry weapon (owner, 2026-12-04: the
+-- Wehrmacht's only anti-tank weapon costs 75 and it bought almost nothing), and the wait starts again;
+-- otherwise infantry weapons. Among those, the highest preference less 10 per weapon of the same id
+-- already bought; the list order breaks ties. No random numbers. A round without a purchase locks nothing, so
 -- the other budgets keep their munitions. Any error stops this budget only (`stopped`); the stock AI
 -- plays on.
 ----------------------------------------------------------------------------------------------------
@@ -46,61 +48,61 @@ hedgefire_weapon_purchase = {
 	armies = {
 		allies = {
 			weapons = {
-				{id = "bazooka", page = "anti_tank", preference = 60, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bazooka.lua"},
-				{id = "recoilless_rifle", page = "anti_tank", preference = 50, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_recoilless_rifle.lua"},
-				{id = "piat", page = "anti_tank", preference = 55, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_piat.lua"},
-				{id = "boys_rifle", page = "anti_tank", preference = 40, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_boys_rifle.lua"},
-				{id = "bar", page = "infantry", preference = 60, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bar.lua"},
-				{id = "m1919", page = "infantry", preference = 45, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_m1919.lua"},
-				{id = "cal50", page = "infantry", preference = 40, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_cal50.lua"},
-				{id = "bren", page = "infantry", preference = 60, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bren.lua"},
-				{id = "thompson", page = "infantry", preference = 50, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_thompson.lua"},
-				{id = "m2_flamethrower", page = "infantry", preference = 35, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_m2_flamethrower.lua"},
-				{id = "sharpshooter_rifle", page = "infantry", preference = 30, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_sharpshooter_rifle.lua"},
-				{id = "rifle_grenade", page = "infantry", preference = 45, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_rifle_grenade.lua"},
+				{id = "bazooka", kind = "anti_tank", preference = 60, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bazooka.lua"},
+				{id = "recoilless_rifle", kind = "anti_tank", preference = 50, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_recoilless_rifle.lua"},
+				{id = "piat", kind = "anti_tank", preference = 55, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_piat.lua"},
+				{id = "boys_rifle", kind = "anti_tank", preference = 40, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_boys_rifle.lua"},
+				{id = "thompson", kind = "infantry", preference = 50, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_thompson.lua"},
+				{id = "m2_flamethrower", kind = "infantry", preference = 35, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_m2_flamethrower.lua"},
+				{id = "sharpshooter_rifle", kind = "infantry", preference = 30, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_sharpshooter_rifle.lua"},
+				{id = "rifle_grenade", kind = "infantry", preference = 45, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_rifle_grenade.lua"},
+				{id = "bar", kind = "infantry", preference = 60, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bar.lua"},
+				{id = "m1919", kind = "infantry", preference = 45, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_m1919.lua"},
+				{id = "cal50", kind = "infantry", preference = 40, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_cal50.lua"},
+				{id = "bren", kind = "infantry", preference = 60, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bren.lua"},
 			},
 			receivers = {"sbps/races/allies/soldiers/rifleman_squad.lua", "sbps/races/allies/soldiers/airborne_infantry.lua", "sbps/races/allies/soldiers/ranger_team.lua", "sbps/races/allies/soldiers/engineer_infantry.lua"},
 		},
 		allies_commonwealth = {
 			weapons = {
-				{id = "bazooka", page = "anti_tank", preference = 60, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bazooka.lua"},
-				{id = "recoilless_rifle", page = "anti_tank", preference = 50, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_recoilless_rifle.lua"},
-				{id = "piat", page = "anti_tank", preference = 55, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_piat.lua"},
-				{id = "boys_rifle", page = "anti_tank", preference = 40, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_boys_rifle.lua"},
-				{id = "bar", page = "infantry", preference = 60, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bar.lua"},
-				{id = "m1919", page = "infantry", preference = 45, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_m1919.lua"},
-				{id = "cal50", page = "infantry", preference = 40, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_cal50.lua"},
-				{id = "bren", page = "infantry", preference = 60, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bren.lua"},
-				{id = "thompson", page = "infantry", preference = 50, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_thompson.lua"},
-				{id = "m2_flamethrower", page = "infantry", preference = 35, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_m2_flamethrower.lua"},
-				{id = "sharpshooter_rifle", page = "infantry", preference = 30, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_sharpshooter_rifle.lua"},
-				{id = "rifle_grenade", page = "infantry", preference = 45, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_rifle_grenade.lua"},
+				{id = "bazooka", kind = "anti_tank", preference = 60, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bazooka.lua"},
+				{id = "recoilless_rifle", kind = "anti_tank", preference = 50, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_recoilless_rifle.lua"},
+				{id = "piat", kind = "anti_tank", preference = 55, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_piat.lua"},
+				{id = "boys_rifle", kind = "anti_tank", preference = 40, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_boys_rifle.lua"},
+				{id = "thompson", kind = "infantry", preference = 50, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_thompson.lua"},
+				{id = "m2_flamethrower", kind = "infantry", preference = 35, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_m2_flamethrower.lua"},
+				{id = "sharpshooter_rifle", kind = "infantry", preference = 30, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_sharpshooter_rifle.lua"},
+				{id = "rifle_grenade", kind = "infantry", preference = 45, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_rifle_grenade.lua"},
+				{id = "bar", kind = "infantry", preference = 60, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bar.lua"},
+				{id = "m1919", kind = "infantry", preference = 45, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_m1919.lua"},
+				{id = "cal50", kind = "infantry", preference = 40, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_cal50.lua"},
+				{id = "bren", kind = "infantry", preference = 60, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bren.lua"},
 			},
 			receivers = {"sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.lua", "sbps/races/allies_commonwealth/soldiers/commando_squad.lua", "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.lua", "sbps/races/allies_commonwealth/soldiers/sapper_squad.lua"},
 		},
 		axis = {
 			weapons = {
-				{id = "panzerschreck", page = "anti_tank", preference = 60, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_panzerschreck.lua"},
-				{id = "mg42", page = "infantry", preference = 60, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mg42.lua"},
-				{id = "mg42_hmg", page = "infantry", preference = 40, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mg42_hmg.lua"},
-				{id = "mp40", page = "infantry", preference = 45, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mp40.lua"},
-				{id = "mp44", page = "infantry", preference = 55, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mp44.lua"},
-				{id = "g43", page = "infantry", preference = 40, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_g43.lua"},
-				{id = "fg42", page = "infantry", preference = 50, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_fg42.lua"},
-				{id = "flammenwerfer", page = "infantry", preference = 35, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_flammenwerfer.lua"},
+				{id = "panzerschreck", kind = "anti_tank", preference = 60, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_panzerschreck.lua"},
+				{id = "mp40", kind = "infantry", preference = 45, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mp40.lua"},
+				{id = "mp44", kind = "infantry", preference = 55, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mp44.lua"},
+				{id = "g43", kind = "infantry", preference = 40, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_g43.lua"},
+				{id = "fg42", kind = "infantry", preference = 50, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_fg42.lua"},
+				{id = "flammenwerfer", kind = "infantry", preference = 35, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_flammenwerfer.lua"},
+				{id = "mg42", kind = "infantry", preference = 60, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mg42.lua"},
+				{id = "mg42_hmg", kind = "infantry", preference = 40, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mg42_hmg.lua"},
 			},
 			receivers = {"sbps/races/axis/soldiers/volksgrenadier_squad.lua", "sbps/races/axis/soldiers/grenadier_squad.lua", "sbps/races/axis/soldiers/stormtrooper_squad.lua", "sbps/races/axis/soldiers/knights_cross_holder.lua", "sbps/races/axis/soldiers/pioneer_squad.lua"},
 		},
 		axis_panzer_elite = {
 			weapons = {
-				{id = "panzerschreck_pe", page = "anti_tank", preference = 60, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_panzerschreck_pe.lua"},
-				{id = "mg42", page = "infantry", preference = 60, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mg42.lua"},
-				{id = "mg42_hmg", page = "infantry", preference = 40, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mg42_hmg.lua"},
-				{id = "mp40", page = "infantry", preference = 45, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mp40.lua"},
-				{id = "mp44", page = "infantry", preference = 55, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mp44.lua"},
-				{id = "g43", page = "infantry", preference = 40, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_g43.lua"},
-				{id = "fg42", page = "infantry", preference = 50, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_fg42.lua"},
-				{id = "flammenwerfer", page = "infantry", preference = 35, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_flammenwerfer.lua"},
+				{id = "panzerschreck_pe", kind = "anti_tank", preference = 60, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_panzerschreck_pe.lua"},
+				{id = "mp40", kind = "infantry", preference = 45, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mp40.lua"},
+				{id = "mp44", kind = "infantry", preference = 55, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mp44.lua"},
+				{id = "g43", kind = "infantry", preference = 40, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_g43.lua"},
+				{id = "fg42", kind = "infantry", preference = 50, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_fg42.lua"},
+				{id = "flammenwerfer", kind = "infantry", preference = 35, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_flammenwerfer.lua"},
+				{id = "mg42", kind = "infantry", preference = 60, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mg42.lua"},
+				{id = "mg42_hmg", kind = "infantry", preference = 40, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mg42_hmg.lua"},
 			},
 			receivers = {"sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.lua", "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.lua", "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.lua", "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.lua", "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.lua"},
 		},
@@ -180,27 +182,27 @@ function hedgefire_weapon_purchase.enemy_vehicles()
 	return (classes[k_light_vehicle_classID] or 0) + (classes[k_medium_classID] or 0) + (classes[k_tank_classID] or 0) > 0
 end
 
--- The page to buy from: anti-tank while an enemy has vehicles and an anti-tank weapon can be made,
+-- The kind to buy: anti-tank while an enemy has vehicles and an anti-tank weapon can be made,
 -- infantry otherwise.
-function hedgefire_weapon_purchase.page(producible)
+function hedgefire_weapon_purchase.kind(producible)
 	local data = hedgefire_weapon_purchase
 	if data.enemy_vehicles() then
 		for i = 1, table.getn(data.army.weapons) do
 			local weapon = data.army.weapons[i]
-			if weapon.page == "anti_tank" and producible[weapon.id] then return "anti_tank" end
+			if weapon.kind == "anti_tank" and producible[weapon.id] then return "anti_tank" end
 		end
 	end
 	return "infantry"
 end
 
--- Of `page`'s weapons the engine lets it make, the one it can pay with the reserve left that has the
--- highest preference, and its price; nil when none.
-function hedgefire_weapon_purchase.best(page, producible, available, reserve)
+-- Of the weapons of `kind` the engine lets it make, the one it can pay with the reserve left that has
+-- the highest preference, and its price; nil when none.
+function hedgefire_weapon_purchase.best(kind, producible, available, reserve)
 	local data = hedgefire_weapon_purchase
 	local best, bestScore, bestCost = nil, nil, nil
 	for i = 1, table.getn(data.army.weapons) do
 		local weapon = data.army.weapons[i]
-		if weapon.page == page and producible[weapon.id] then
+		if weapon.kind == kind and producible[weapon.id] then
 			local cost = SquadStats_GetCost(s_self_modplayer, weapon.squad, DEFAULT_HERO_ID)
 			if ResourceAmount_Has(available, cost) and available.munition - cost.munition >= reserve then
 				local score = weapon.preference - 10 * (data.bought[weapon.id] or 0)
@@ -211,16 +213,16 @@ function hedgefire_weapon_purchase.best(page, producible, available, reserve)
 	return best, bestCost
 end
 
--- The weapon to ask for and its price, or nil. On the anti-tank page the AI waits for a weapon it can
--- pay, and after `anti_tank_wait` seconds of waiting takes an infantry weapon instead; the wait starts
--- when it first finds none it can pay and ends with any purchase or when it no longer wants one.
+-- The weapon to ask for and its price, or nil. Wanting an anti-tank weapon, the AI waits for one it
+-- can pay, and after `anti_tank_wait` seconds of waiting takes an infantry weapon instead; the wait
+-- starts when it first finds none it can pay and ends with any purchase or when it no longer wants one.
 function hedgefire_weapon_purchase.choose(available, reserve)
 	local data = hedgefire_weapon_purchase
 	local producible = data.producible()
-	local page = data.page(producible)
-	local weapon, cost = data.best(page, producible, available, reserve)
-	if page ~= "anti_tank" then data.waiting_since = nil end
-	if weapon ~= nil or page ~= "anti_tank" then return weapon, cost end
+	local kind = data.kind(producible)
+	local weapon, cost = data.best(kind, producible, available, reserve)
+	if kind ~= "anti_tank" then data.waiting_since = nil end
+	if weapon ~= nil or kind ~= "anti_tank" then return weapon, cost end
 	local now = World_GetGameTime()
 	if data.waiting_since == nil then data.waiting_since = now end
 	if now - data.waiting_since < data.anti_tank_wait then return nil, nil end

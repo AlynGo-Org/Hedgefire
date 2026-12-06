@@ -6,7 +6,7 @@ which makes the crewed team. Every shop then has four pages by kind. Request 3 o
 ([roadmap](roadmap.md#batch-of-2026-12-05)). The shops and their pages:
 [weapon-production.md](weapon-production.md).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). The inventory is final (2026-12-06, below); the copies are being built. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). The inventory is final (2026-12-06, below), and the shops' four pages are built and verified (2026-12-06, [weapon-production.md](weapon-production.md#1-pages)); the copies are being built. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 
@@ -137,10 +137,11 @@ preference. Squads hold it within their item slots
 Each shop's two page toggles become four (anti-tank, rifles and submachine guns, machine guns, heavy
 weapons), with the same submenu pattern and icons in the same family. The four fit the main view's
 free cells of every shop (stock cells read in the data): the US Supply Yard uses 1 and 2, so 8 to 11
-are free; the Kampfkraft Centre uses 1 to 4; the Logistik Kompanie uses 1 to 3, 6, 9 and 10, so 4, 5,
+are free; the Kampfkraft Centre uses 1 to 4; the Logistik Kompanie uses 1 to 3, 6, 9 and 10, so 5, 7,
 8 and 11; the British HQ truck uses 1 to 4, 6 and 9 and shows its build menu at 5, so 7, 8, 10 and 11.
-The layout probe confirms the cells, as it did for two pages. On a page, the truck has nine cells for
-weapons; the build fails if any page holds more weapons than its shop's cells. The heavy weapons page
+The layout probe confirmed the cells (built 2026-12-06; the Logistik's first choice, 4, has no
+ability button: [weapon-production.md](weapon-production.md#1-pages)). On a page, the truck has nine
+cells for weapons; the build fails if any page holds more weapons than its shop's cells. The heavy weapons page
 lists the army's Blitzkrieg team weapons; each makes the crewed team at the building's spawner with
 the price, time and population of its Blitzkrieg squad; the page needs the second unlock step.
 

@@ -1,15 +1,17 @@
 'use strict';
 // Weapon production (docs/weapon-production.md): four shop buildings make hand-held infantry weapons
-// like units, on two submenu pages; a SCAR rule turns each finished stand-in into its weapon on the
-// ground in front of the building. Settings: config/weapon-production.json; the layer:
-// scripts/lib/weapon-production.js. In-game tests: tests/runtime/cases/weapon_production_*.scar.
+// like units, on four submenu pages by kind (docs/blitzkrieg-weapons.md); a SCAR rule turns each
+// finished stand-in into its weapon on the ground in front of the building. Settings:
+// config/weapon-production.json; the layer: scripts/lib/weapon-production.js. In-game tests:
+// tests/runtime/cases/weapon_production_*.scar.
 //
 //   node scripts/build-weapon-production.js --write   build marks, toggles, stand-ins, grounds, shops, own buttons, strings, SCAR
 //   node scripts/build-weapon-production.js --check   verify the mod source matches the plan
 //
 // Writes:
-// - the two page marks (copies of upgrade/ability_lock_out) and the page toggles, one per side,
-//   page and cell (garrison repair's structure toggle fields on abilities/repair_ability);
+// - a mark per page and the open mark (copies of upgrade/ability_lock_out), and the page toggles, one
+//   per side, page and cell (garrison repair's structure toggle fields on abilities/repair_ability),
+//   each adding its page's mark and the open mark while it is on;
 // - per shop army and weapon, a stand-in squad and entity: invisible, silent, no population, the
 //   weapon's price and time, shown on its page in its cell;
 // - the new ground versions (a stock ground weapon with another model, pick-up item and name);
@@ -32,7 +34,7 @@ const aiScripts = require('./lib/ai-scripts');
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
 const write = args[0] === '--write';
-const {config, PAGES, toRef, toRelative} = layer;
+const {config, PAGES, STEPS, toRef, toRelative} = layer;
 const get = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
 const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entries);
 const strings = table => (table?.entries ?? []).filter(e => e.name !== '$REF' && typeof e.value === 'string');
@@ -72,18 +74,25 @@ for (const weapon of config.weapons) {
   assert.equal(weapon.seconds, Math.min(45, round5(10 + weapon.munition / 5)), `${weapon.id}: time breaks the time rule`);
 }
 
-// --- Unlocks (section 7): each shop's two steps ----------------------------------------------------
-for (const shop of config.shops) for (const page of PAGES) {
-  const step = shop.unlocks?.[page];
-  assert(step, `${shop.army}: no ${page} unlock`);
+// --- Unlocks (section 7): each shop's two steps, and the steps each page needs ------------------------
+for (const shop of config.shops) for (const name of STEPS) {
+  const step = shop.unlocks?.[name];
+  assert(step, `${shop.army}: no ${name} unlock step`);
   const named = [step.upgrade, step.structure, ...(step.entities ?? [])].filter(Boolean);
-  assert(named.length > 0, `${shop.army}: the ${page} unlock names nothing`);
+  assert(named.length > 0, `${shop.army}: the ${name} unlock step names nothing`);
   for (const relative of named) assert(fs.existsSync(path.join(lib.vanilla, relative)), `${shop.army}: ${relative} does not exist`);
+}
+// Every page needs the first step, so the light weapons always come first (owner, 2026-12-03); the
+// rifles and machine gun pages need it alone, the anti-tank and heavy weapons pages both (owner,
+// 2026-12-05).
+for (const page of PAGES) {
+  const steps = config.pages[page].steps;
+  assert(Array.isArray(steps) && steps[0] === 'first' && steps.every(step => STEPS.includes(step)) && new Set(steps).size === steps.length,
+    `config pages.${page}.steps: the first step, then the second or nothing`);
 }
 const describeStep = step => step.requirement === 'player_upgrade' ? `player upgrade ${toRef(step.upgrade)}`
   : step.requirement === 'structure' ? `structure ${toRef(step.structure)}` : `entity ${step.entities.map(toRef).join(' or ')}`;
-// The infantry page needs the first step; the anti-tank page both (owner, 2026-12-03).
-const wantedUnlocks = (shop, page) => (page === 'anti_tank' ? [shop.unlocks.infantry, shop.unlocks.anti_tank] : [shop.unlocks.infantry]).map(describeStep).sort();
+const wantedUnlocks = (shop, page) => config.pages[page].steps.map(step => describeStep(shop.unlocks[step])).sort();
 // What a requirement node unlocks by, in describeStep's words; null for any other node.
 function describeNode(node) {
   const value = name => get(node, name);
@@ -104,7 +113,7 @@ for (const weapon of config.weapons) assert(iconOf(weapon), `${weapon.id}: no ic
 const enterIcon = (list, page) => `abilities\\hedgefire_weapons_page_${list}_${page}`;
 
 // --- Marks and toggles ---------------------------------------------------------------------------
-const markFiles = PAGES.map(page => ({relative: layer.markRelative(page), candidate: lib.readVanilla(config.mark_template)}));
+const markFiles = [...PAGES.map(layer.markRelative), layer.OPEN_MARK].map(relative => ({relative, candidate: lib.readVanilla(config.mark_template)}));
 function clearActions(bag) {
   const list = lib.field(bag, 'action_list').value;
   for (const group of tables(list)) for (const action of tables(group.value)) lib.replaceNode(group.value, action.name, lib.instance(NO_ABILITY_ACTION));
@@ -132,14 +141,18 @@ for (const shop of config.shops) {
     })) lib.setField(bag, name, value);
     const cost = lib.field(bag, 'cost').value;
     for (const entry of cost.entries.filter(e => e.name !== '$REF')) lib.setField(cost, entry.name, 0);
-    // While the other page is open this button hides. An ability's display-only gate did not hide it
+    // While another page is open this button hides. An ability's display-only gate did not hide it
     // (probe run 20261202T104827Z: both page buttons showed on each page), so it is usage_and_display,
     // as the abilities this project hides by a mark are (docs/blitzkrieg-architecture.md, pattern 2).
-    const other = PAGES.find(p => p !== page);
-    onlyRequirements(lib.field(bag, 'requirements').value, [layer.entityUpgrade(layer.markRelative(other), false, layer.gateReason(relative))], relative);
+    const others = PAGES.filter(p => p !== page).map(other => layer.entityUpgrade(layer.markRelative(other), false, layer.gateReason(relative)));
+    onlyRequirements(lib.field(bag, 'requirements').value, others, relative);
+    // On, it adds its page's mark, which shows the page's weapons, and the open mark, which hides the
+    // shop's own buttons; off, it removes both.
     const list = clearActions(bag);
-    lib.setField(lib.replaceNode(lib.field(list, 'start_self_actions').value, 'action_01', lib.instance(UPGRADE_ADD)), 'upgrade', toRef(layer.markRelative(page)));
-    lib.setField(lib.replaceNode(lib.field(list, 'end_self_actions').value, 'action_01', lib.instance(UPGRADE_REMOVE)), 'upgrade', toRef(layer.markRelative(page)));
+    for (const [slot, mark] of [['action_01', layer.markRelative(page)], ['action_02', layer.OPEN_MARK]]) {
+      lib.setField(lib.replaceNode(lib.field(list, 'start_self_actions').value, slot, lib.instance(UPGRADE_ADD)), 'upgrade', toRef(mark));
+      lib.setField(lib.replaceNode(lib.field(list, 'end_self_actions').value, slot, lib.instance(UPGRADE_REMOVE)), 'upgrade', toRef(mark));
+    }
     const ui = lib.field(bag, 'ui_info').value;
     lib.setField(ui, 'icon_name', config.icons.back_icon);
     lib.setField(ui, 'hotkey_name', '');
@@ -149,9 +162,31 @@ for (const shop of config.shops) {
     toggleFiles.push({relative, candidate: lib.rebuild(original, data)});
   }
 }
+// The page buttons share the main mode with the shop's own buttons, so each takes a cell of its own
+// that no own button, fixed control (skip_cells) or the rally point (12) uses (docs/blitzkrieg-weapons.md,
+// "Team weapons": the cells read in the data). A page button is an ability, and the command panel has
+// ability buttons for cells 5 to 12 only (the stock art/ui/screens/taskbar*.screen define
+// command_ability_button_05 to _12): the Panzer Elite's anti-tank page button at 4 never showed (run
+// 20261206T063331Z), so a page button takes a cell from 5 to 11.
+const ABILITY_CELLS = [5, 6, 7, 8, 9, 10, 11];
+const ownCell = relative => {
+  const data = sourceOrVanilla(relative);
+  if (relative.startsWith('sbps/')) return get(get(data, 'squad_ui_ext'), 'ui_group_position');
+  if (relative.startsWith('upgrade/')) return get(get(data, 'upgrade_bag'), 'ui_group_position');
+  return get(get(data, 'ability_bag'), 'ui_group_position');
+};
 for (const shop of config.shops) {
-  const cells = layer.weaponsOf(shop).map(weapon => weapon.cell);
-  for (const page of PAGES) assert(!cells.includes(shop.cells[page]) && shop.cells[page] !== 12, `${shop.army}: the ${page} button's cell ${shop.cells[page]} is taken`);
+  assert.deepEqual(Object.keys(shop.cells).sort(), [...PAGES].sort(), `${shop.army}: a cell for each page`);
+  const buttons = PAGES.map(page => shop.cells[page]);
+  const owned = new Set(shop.own.map(ownCell));
+  assert.equal(new Set(buttons).size, buttons.length, `${shop.army}: two page buttons share a cell`);
+  for (const page of PAGES) {
+    const cell = shop.cells[page];
+    assert(ABILITY_CELLS.includes(cell), `${shop.army}: the ${page} button's cell ${cell} has no ability button (cells 5 to 11)`);
+    assert(!(shop.skip_cells ?? []).includes(cell) && !owned.has(cell), `${shop.army}: the ${page} button's cell ${cell} is taken in the main mode`);
+    const onPage = layer.weaponsOf(shop).filter(weapon => weapon.page === page).map(weapon => weapon.cell);
+    assert(!onPage.includes(cell) && !onPage.includes(12), `${shop.army}: a ${page} weapon takes the page's button or the rally point`);
+  }
 }
 
 // --- Grounds ---------------------------------------------------------------------------------------
@@ -306,15 +341,21 @@ const scarData = [
   `\tinterval = ${config.scar.interval},`,
   `\tfront_margin = ${config.scar.front_margin},`,
   `\toffsets = {${offsets.map(([x, z]) => `{${x}, ${z}}`).join(', ')}},`,
+  '\t-- The pages in their order, the unlock steps each needs, their marks and the open mark (read by the',
+  '\t-- tests and the harness).',
+  `\tpages = {${PAGES.map(page => `"${page}"`).join(', ')}},`,
+  `\tsteps = {${PAGES.map(page => `${page} = {${config.pages[page].steps.map(step => `"${step}"`).join(', ')}}`).join(', ')}},`,
   '\tmarks = {',
   ...PAGES.map(page => `\t\t${page} = BP_GetUpgradeBlueprint("${luaPath(layer.markRelative(page))}"),`),
   '\t},',
-  '\t-- Per army (Player_GetRaceName): its shop buildings, page toggles and weapons.',
+  `\topen_mark = BP_GetUpgradeBlueprint("${luaPath(layer.OPEN_MARK)}"),`,
+  '\t-- Per army (Player_GetRaceName): its shop buildings, page toggles and their cells, and weapons.',
   '\tarmies = {',
   ...config.shops.map(shop => [
     `\t\t${shop.army} = {`,
     `\t\t\tshops = {${shop.buildings.map(b => `BP_GetEntityBlueprint("${luaPath(b)}")`).join(', ')}},`,
     `\t\t\ttoggles = {${PAGES.map(page => `${page} = BP_GetAbilityBlueprint("${luaPath(layer.toggleRelative(shop.list, page, shop.cells[page]))}")`).join(', ')}},`,
+    `\t\t\tpage_cells = {${PAGES.map(page => `${page} = ${shop.cells[page]}`).join(', ')}},`,
     `\t\t\treceivers = {${receiverTiers(shop)}},`,
     '\t\t\tweapons = {',
     ...layer.weaponsOf(shop).map(w => `\t\t\t\t{id = "${w.id}", page = "${w.page}", cell = ${w.cell}, manpower = ${w.manpower ?? 0}, munition = ${w.munition}, seconds = ${w.seconds}, ` +
@@ -339,6 +380,10 @@ for (const level of LEVELS) for (const key of ['weight', 'reserve', 'interval'])
 }
 for (const weapon of config.weapons) assert(Number.isFinite(config.ai.preference[weapon.id]), `config ai.preference lacks ${weapon.id}`);
 assert(Number.isFinite(config.ai.anti_tank_wait) && config.ai.anti_tank_wait > 0, 'config ai.anti_tank_wait');
+// How the AI module groups the pages (config pages[].ai_kind): anti-tank weapons, infantry weapons (the
+// rifles and machine gun pages), heavy weapons.
+const AI_KINDS = ['anti_tank', 'infantry', 'heavy'];
+for (const page of PAGES) assert(AI_KINDS.includes(config.pages[page].ai_kind), `config pages.${page}.ai_kind: one of ${AI_KINDS.join(', ')}`);
 const aiData = [
   `\tbudget = "${config.ai.budget}",`,
   `\tgroup = ${config.ai.group},`,
@@ -353,7 +398,7 @@ const aiData = [
   ...config.shops.map(shop => [
     `\t\t${shop.army} = {`,
     '\t\t\tweapons = {',
-    ...layer.weaponsOf(shop).map(w => `\t\t\t\t{id = "${w.id}", page = "${w.page}", preference = ${config.ai.preference[w.id]}, path = "${luaPath(layer.standinSquad(shop.army, w.id))}"},`),
+    ...layer.weaponsOf(shop).map(w => `\t\t\t\t{id = "${w.id}", kind = "${config.pages[w.page].ai_kind}", preference = ${config.ai.preference[w.id]}, path = "${luaPath(layer.standinSquad(shop.army, w.id))}"},`),
     '\t\t\t},',
     `\t\t\treceivers = {${[...config.ai.receivers[shop.army].first, ...config.ai.receivers[shop.army].second].map(squad => `"${luaPath(squad)}"`).join(', ')}},`,
     '\t\t},',
@@ -444,7 +489,7 @@ if (write && !failures.length) {
     shops: config.shops.map(shop => ({army: shop.army, buildings: shop.buildings, cells: shop.cells,
       weapons: layer.weaponsOf(shop).map(w => `${w.page} ${w.cell}: ${w.id}`),
       written_here: shop.buildings.filter(b => shopFiles.some(file => file.relative === b))})),
-    unlocks: config.shops.map(shop => ({army: shop.army, infantry: wantedUnlocks(shop, 'infantry'), anti_tank: wantedUnlocks(shop, 'anti_tank')})),
+    unlocks: config.shops.map(shop => ({army: shop.army, ...Object.fromEntries(PAGES.map(page => [page, wantedUnlocks(shop, page)]))})),
     weapons: config.weapons.map(w => ({id: w.id, manpower: w.manpower ?? 0, munition: w.munition, seconds: w.seconds,
       ground: layer.groundRelative(w), gives: pickupRelative(w), icon: iconOf(w)})),
     // The squad-panel icon of every item a sold weapon gives; scripts/export-weapon-icons.py checks

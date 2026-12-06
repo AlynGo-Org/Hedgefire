@@ -10,10 +10,12 @@ any squad can pick them up:
 | Wehrmacht | Kampfkraft Centre | the Axis list (Wehrmacht and Panzer Elite weapons) |
 | Panzer Elite | Logistik Kompanie | the Axis list |
 
-Two buttons on each of these buildings open a submenu: a page of anti-tank weapons or a page of
-infantry weapons. On a page, the building's own buttons give way to the weapons. A weapon is made
-like a unit: it waits in the building's queue with a progress bar, several of one weapon can be
-queued, and a cancelled one is refunded.
+Four buttons on each of these buildings open a submenu page by kind: anti-tank weapons, rifles and
+submachine guns, machine guns, and heavy weapons (four pages since 2026-12-06 for Blitzkrieg's
+weapons, [blitzkrieg-weapons.md](blitzkrieg-weapons.md); before, two: anti-tank and infantry
+weapons). On a page, the building's own buttons give way to the weapons. A weapon is made like a
+unit: it waits in the building's queue with a progress bar, several of one weapon can be queued, and
+a cancelled one is refunded.
 
 Status: **design approved by the owner on 2026-12-02, built and verified in Skirmish the same day**
 by [`plans/2026-12-02-weapon-production.md`](plans/2026-12-02-weapon-production.md) (results:
@@ -24,7 +26,11 @@ campaign are checked by hand. **Extension approved by the owner on 2026-12-03, b
 Skirmish the same day** by [`plans/2026-12-03-weapon-unlocks-and-ai.md`](plans/2026-12-03-weapon-unlocks-and-ai.md):
 the weapons unlock in two steps per army, and the AI buys them too
 ([Unlocks and the AI](#unlocks-and-the-ai-designed-2026-12-03); results:
-[Verified (2026-12-03)](#verified-2026-12-03)).
+[Verified (2026-12-03)](#verified-2026-12-03)). **Four pages** (owner, 2026-12-05, for Blitzkrieg's
+weapons): built and verified in Skirmish on 2026-12-06 by Task 12 of
+[`plans/2026-12-05-request-batch.md`](plans/2026-12-05-request-batch.md) (results:
+[Verified (2026-12-06)](#verified-2026-12-06)); the heavy weapons page is empty until Blitzkrieg's
+team weapons join it (Task 14).
 
 ## Decisions (owner, 2026-12-02)
 
@@ -119,20 +125,44 @@ buys or picks up.
 
 ## 1. Pages
 
-- Each shop building owns two toggles: `hedgefire_weapons_page_anti_tank` and
-  `hedgefire_weapons_page_infantry`. They are copies of Blitzkrieg's `building_submenue`: no cost, one
-  second's recharge, usable while a squad is inside. Switched on, a toggle adds its page mark to the
-  building (`upgrade/hedgefire_weapons_page_<page>`, a copy of the stock marker
-  `upgrade/ability_lock_out`: no action, no requirement, no button). Switched off, it removes the mark.
-- **Main mode** (no mark): the building's own buttons and the two page buttons.
-- **A page** (its mark): its weapons in the order of section 2, in cells 1, 2, 3 and so on (each
+Four pages since 2026-12-06 (owner, 2026-12-05:
+[blitzkrieg-weapons.md](blitzkrieg-weapons.md#decisions-owner-2026-12-05)), in this order:
+anti-tank weapons, rifles and submachine guns (with the flamethrowers and the grenade launchers),
+machine guns, and heavy weapons (the army's Blitzkrieg team weapons). Two before: anti-tank and
+infantry weapons.
+
+- Each shop building owns one toggle per page, `hedgefire_weapons_page_<page>`, a copy of
+  Blitzkrieg's `building_submenue`: no cost, one second's recharge, usable while a squad is inside.
+  Switched on, a toggle adds two marks to the building: its page's
+  (`upgrade/hedgefire_weapons_page_<page>`) and the open mark (`upgrade/hedgefire_weapons_open`),
+  each a copy of the stock marker `upgrade/ability_lock_out` (no action, no requirement, no button).
+  Switched off, it removes both.
+- **Main mode** (no mark): the building's own buttons and the four page buttons.
+- **A page** (its mark): its weapons in the order of section 2, each in the next free cell (each
   stand-in asks for its cell in `squad_ui_ext.ui_group_position`); and its own button, now a back
-  arrow, which returns to the main mode. The other page's button and every button of the building's own are
-  hidden. Each carries `required_entity_upgrade` with `is_present` false on both marks and reason
-  `display`, as Blitzkrieg gates its own squads. Rally point stays.
-- **Cells.** The page buttons take 10 and 11 where those are free (the Supply Yard, the Kampfkraft
-  Centre and the British trucks). The Logistik Kompanie has an upgrade at 10, so it uses 8 and 11. The
-  final cells come from the layout probe (Measured, 1).
+  arrow, which returns to the main mode. The other pages' buttons are hidden: each carries
+  `required_entity_upgrade` with `is_present` false on every other page's mark, reason
+  `usage_and_display`. The building's own buttons are hidden on the open mark: one requirement each,
+  `is_present` false, reason `display` (`usage_and_display` for an ability), as Blitzkrieg gates its
+  submenu's squads on its one submenu mark. One mark keeps each own button at one requirement slot:
+  two of the British truck's squads have only three free. Rally point stays.
+- **Cells.** A page holds every cell but its own button, the rally point (12) and a control the
+  building always shows: ten weapons, nine on the British truck, whose build menu stays at 5. The other
+  pages' buttons and the own buttons leave their cells to the page's weapons, and a weapon of a closed
+  page holds nothing against a page button ([Measured (2026-12-06)](#measured-2026-12-06)). The page
+  buttons are abilities, which the command panel shows only in cells 5 to 11 (the same), so each takes
+  a cell from 5 to 11 that no own button uses:
+
+  | Shop | Own buttons | Anti-tank | Rifles | Machine guns | Heavy |
+  | --- | --- | --- | --- | --- | --- |
+  | US Supply Yard | 1, 2 | 8 | 9 | 10 | 11 |
+  | British HQ truck | 1 to 4, 6, 9 (build menu 5) | 7 | 8 | 10 | 11 |
+  | Kampfkraft Centre | 1 to 4 | 8 | 9 | 10 | 11 |
+  | Logistik Kompanie | 1 to 3, 6, 9, 10 | 5 | 7 | 8 | 11 |
+
+  The design's Logistik cells were 4, 5, 8 and 11; at 4 the anti-tank page button never showed. The
+  build refuses a page button below cell 5 or in an own button's cell, and a page with more weapons
+  than its cells.
 - **What hides on a page**: every squad, upgrade and ability with a button that the building offers,
   stock and Hedgefire. That is:
   - Supply Yard: 2 upgrades.
@@ -147,13 +177,14 @@ buys or picks up.
   their own squads (`commonwealth_building_enable_spawning`). The page buttons always show, so a page
   that is open when the truck packs up can still be closed.
 
-The US Supply Yard, as a sketch:
+The US Supply Yard, as a sketch (`*` the open page's back arrow; the heavy weapons page is empty until
+Task 14 of the plan):
 
 ```text
-Main mode                  Anti-tank page              Infantry page
-[Res 1][Res 2][     ][   ] [Bazooka][M18][PIAT][Boys]  [BAR ][M1919][.50 ][Bren]
-[     ][     ][     ][   ] [       ][   ][    ][    ]  [Thom][M2   ][Sharp][RGr ]
-[     ][ AT  ][ Inf ][Ral] [       ][AT*][    ][Ral ]  [    ][     ][Inf* ][Ral ]
+Main mode                  Anti-tank page              Rifles page                Machine gun page
+[Res 1][Res 2][    ][   ]  [Bazooka][M18][PIAT][Boys]  [Thom][M2  ][Sharp][RGr ]  [BAR ][M1919][.50][Bren]
+[     ][     ][    ][AT ]  [       ][   ][    ][AT* ]  [    ][    ][     ][    ]  [    ][     ][   ][    ]
+[Rifl ][ MG  ][Hvy ][Ral]  [       ][   ][    ][Ral ]  [Rif*][    ][     ][Ral ]  [    ][ MG* ][   ][Ral ]
 ```
 
 ## 2. Weapons, prices and times
@@ -269,15 +300,21 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
   infantry squad with room can pick it up."
 - **Page buttons** say where they lead (owner's request, 2026-12-02: the first version's lit and
   plain weapon icons did not read as "into a submenu" and "back"). While a page is closed
-  (`ui_alternate_icon`), its button shows the side's stock package icon (`icon_package_anti_tank` and
-  `icon_package_anti_infantry` for the Allies, `package_panzerschrek` and `package_mp44_smg` for the
-  Axis) with a right arrow over its upgrade badge: the stock back button's plaque
+  (`ui_alternate_icon`), its button shows a stock icon of the page's kind (config `page_icons`): the
+  anti-tank packages (`icon_package_anti_tank` for the Allies, `package_panzerschrek` for the Axis),
+  the submachine gun packages for the rifles page (`icon_package_anti_infantry`, `package_mp44_smg`),
+  the Bren and MG42 packages for the machine guns (`icon_upgrade_cmnw_bren`, `package_mg42`; the US
+  BAR package, three long guns stacked, could not be told from the Thompsons beside it), and for the
+  heavy weapons the squad icons of the 57 mm and the Pak 38 anti-tank guns; each with a right arrow
+  over its upgrade badge (on the guns, over their corner): the stock back button's plaque
   (`commands/icon_command_back`) mirrored, 28 pixels, with a soft shadow, made by
   `scripts/export-weapon-icons.py` (`config icons.enter_badge`). The badge is covered, not erased:
   it lies on the weapon, and erasing it left holes. While a page is open (`icon_name`), its button
   is the stock back button itself, the left arrow the build menus use to go back. The weapon
-  buttons around it show which page is open. Names: "Anti-tank Weapons" and "Infantry Weapons".
-  Help: "Shows the anti-tank (infantry) weapons this building makes. Press again to return."
+  buttons around it show which page is open. Names: "Anti-tank Weapons", "Rifles and Submachine
+  Guns", "Machine Guns" and "Heavy Weapons". Help: "Shows the anti-tank weapons (the rifles,
+  submachine guns, flamethrowers and grenade launchers; the machine guns; the crewed heavy weapons:
+  machine guns, mortars and guns) this building makes. Press again to return."
 - Strings go in a new Hedgefire range in `scripts/lib/localization.js`.
 - **Squad-panel icons.** A squad holding an item shows the item's `ui_info.icon_name` above its
   decorator and in its panel; a texture the game cannot find shows the engine's BAD UI square
@@ -359,7 +396,11 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 
 ### 7. Locks
 
-| Army (shop) | The infantry page unlocks with | The anti-tank page unlocks with |
+Each army has two steps (config `shops[].unlocks`: `first` and `second`). The first opens the
+infantry weapons, since 2026-12-06 the rifles and machine gun pages; the second opens the anti-tank
+weapons and, since 2026-12-06, the heavy weapons page, each with the first (config `pages[].steps`).
+
+| Army (shop) | The first step | The second step |
 | --- | --- | --- |
 | US (Supply Yard) | Level 1 Production, the shop's own upgrade (150 MP, 50 fuel, 60 s): `required_player_upgrade` `allies_resource_upgrade` | Level 2 Production (200 MP, 140 fuel, 90 s): `required_player_upgrade` `allies_resource_upgrade_advanced` |
 | British (HQ trucks) | a Field Support Truck, which needs a Lieutenant: `required_entity` `ebps/races/allies_commonwealth/vehicles/soldiers_hq` | an Armor Command Truck, which needs a Captain: `required_entity` `…/vehicles/armoured_hq` |
@@ -367,7 +408,8 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 | Panzer Elite (Logistik Kompanie) | the Panzer-Jäger Kommand or the Panzer-Support Kommand: `required_binary_expr` `or` over `required_entity` on each | the Kampfgruppe Kompanie Upgrade, a player upgrade that in the stock game unlocks the Panzergrenadiers' Panzerschreck: `required_player_upgrade` `struktur_armaments_upgrade` |
 
 - **The anti-tank page needs both steps**, the infantry page's and its own (owner, 2026-12-03), so the
-  light weapons always come first. The US's Level 2 needs Level 1 already.
+  light weapons always come first, and so does the heavy weapons page (owner, 2026-12-05). The US's
+  Level 2 needs Level 1 already.
 - Each stand-in's squad requirements get its page's unlock with reason `usage`: its button shows on
   the page greyed out, with the requirement in its help, as a stock unit's button does, and cannot be
   queued. The pages themselves always open, so a player sees what each step will bring.
@@ -380,8 +422,8 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
   Production", "Requires: Field Support Truck", "Requires: Krieg Barracks", "Requires: Panzer-Jager
   Kommand OR Panzer-Support Kommand", and the second steps alike (measured), so the requirements carry
   no text of their own (call 27).
-- Values in `config/weapon-production.json` (`unlocks`, per shop and page); the build writes them and
-  asserts each stand-in's requirement against them.
+- Values in `config/weapon-production.json` (`unlocks`, per shop and step; `steps`, per page); the
+  build writes them and asserts each stand-in's requirement against them.
 
 ### 8. The AI
 
@@ -401,8 +443,10 @@ budget (`ai_budget:add`, and the munitions budget type's list). Each purchase ro
    every enemy squad, seen or not) and its anti-tank page is open, and then an anti-tank weapon
    first: it waits until it can pay one, and after 3 minutes of waiting takes one infantry weapon
    instead, the wait starting again after any purchase (owner, 2026-12-04; `config ai.anti_tank_wait`);
-   else an infantry weapon. Within the page, by a preference per weapon (config); never one that
-   none of its squads can take.
+   else an infantry weapon. Since the four pages (2026-12-06) each weapon has a kind from its page
+   (config `pages[].ai_kind`): anti-tank, infantry (the rifles and machine gun pages, chosen together
+   as the infantry page was) or heavy, which this budget does not buy. Within the kind, by a
+   preference per weapon (config); never one that none of its squads can take.
 4. **Pay**: the price within the strategy's budget and above a munitions reserve kept for the AI's
    own upgrades; then `Request_Production` with `PITEM_Spawn`, which queues the stand-in at the shop
    as a click does.
@@ -553,12 +597,24 @@ Wehrmacht AI opponent with its Kampfkraft Centre, every page closed.
 | `AI_SetDifficulty(opponent, AD_Standard)` changes `AI_GetDifficulty` to 1, and 3 s later the AI's own `s_diffLevel` is `AD_Standard` | `20261203T172352Z` |
 | **A person's side cannot be handed to the AI.** `AI_IsAIPlayer` and `AI_IsEnabled` are true for the AI opponent and false for the tester; `AI_Enable(tester, true)` raises nothing but changes nothing, at the start or late in the game, and `AI_GetDifficulty(tester)` raises "CpuPlayer 1000 not enabled": the tester's side has no AI state (questions to it made nothing). So the earlier "AI against AI" runs had only the opponent's AI playing | both |
 
+## Measured (2026-12-06)
+
+For the four pages, with `weapon_production_pages` and the stock interface files; the captures were
+read.
+
+| Fact | Run |
+| --- | --- |
+| **A building's ability shows only in command cells 5 to 11.** The stock taskbar screens (`art/ui/screens/taskbar.screen` and `taskbar_widescreen.screen` in `WW2Art.sga`) define the entity ability buttons `command_ability_button_05` to `_12` only, while squads and upgrades take `command_button_01` to `_12` (`game/taskbar.lua`). The Panzer Elite's anti-tank page button at cell 4 never showed, neither in the main mode nor as its page's back arrow, with no other button asking for 4; at 5 it shows. No stock building has an ability below cell 5 | `20261206T062808Z`, `20261206T063331Z`, `20261206T063719Z` |
+| **A weapon of a closed page holds nothing against a page button, and a hidden page button leaves its cell to a weapon.** The Panzer Elite's Flammenwerfer stand-in at cell 5, the anti-tank page button's cell: in the main mode the button showed there; on the rifles page the Flammenwerfer showed there | `20261206T063719Z` |
+| A posted mouse move over a weapon button showed no tooltip in three tries over about 15 s (US, the rifles page); the requirement texts were read on 2026-12-03, and the steps' requirements are unchanged | `20261206T064024Z` |
+
 ## Verification
 
-- `weapon_production_pages`, all four armies: each page button sets its own mark and clears it, one
-  mark at a time; captures of the main mode and both pages are read (the own buttons hidden, the
-  weapons in their cells, the closed pages' buttons with the right arrow, the open page's button the
-  back arrow and the other gone). British: a page opens and closes while the truck is packed.
+- `weapon_production_pages`, all four armies: each page button sets its own mark and the open mark
+  and clears both, one page at a time; captures of the main mode and every page are read (the own
+  buttons hidden, the weapons in their cells, the closed pages' buttons with the right arrow, the
+  open page's button the back arrow and the others gone). British: a page opens and closes while the
+  truck is packed.
 - `weapon_production_delivery`, all four armies, every weapon: a stand-in placed where the building
   puts out what it makes is gone at once and its ground version lies by the building; five at once
   lie apart; a line squad picks weapons up to one per man; an enemy squad picks one up.
@@ -725,6 +781,56 @@ posted clicks in the test game's window; run ids are folders under `reports/runt
 - **Not covered by a script**: LAN and campaign, by hand; the manual scene of the US, the British and
   the Panzer Elite is ready for the owner.
 
+## Verified (2026-12-06)
+
+The four pages, on `2p_argentan_crossroads`; run ids are folders under `reports/runtime/`. The
+interactive cases ran at real time with their ACTION lines pressed by posted clicks in the test game's
+window (plan Run record 105).
+
+- **Before the change**: `weapon_production_locks` on the two-page build failed its first check, the
+  four pages with their steps ("pages none", `20261206T061536Z`).
+- **Pages** (`weapon_production_pages`, no failure): US `20261206T062429Z` (12 checks), British
+  `063843Z` (14, the packed truck's heavy weapons page opening and closing), Wehrmacht `062705Z` (12),
+  Panzer Elite `063719Z` (12). The captures were read: in the main mode the four page buttons with
+  their right arrows in the cells of section 1 beside the own buttons; on each page its weapons in
+  their cells, greyed (no step given), its own button the back arrow in its cell, the other page
+  buttons and the own buttons gone (the British build menu stays at 5); the heavy weapons page empty.
+- **Locks** (`weapon_production_locks`, no failure): US `20261206T064024Z` (17 checks), British
+  `064759Z` (26), Wehrmacht `065116Z` (26), Panzer Elite `065429Z` (26). In every army: with no step a
+  pressed rifle and machine gun queued nothing; after the first step each was queued at its price
+  (Thompson or MP40 25 or 10, BAR or MG42 45 or 75 munitions); with the first step only a pressed
+  anti-tank weapon queued nothing, after the second it was queued at its price; each page was closed
+  by its own button. British, Wehrmacht and Panzer Elite: with the first step's building or truck
+  destroyed, the two weapons still queued waited 60 s, neither made nor refunded (call 28), every
+  page's weapon queued nothing again, and with the step back both were made at once. The captures were
+  read: each page greyed while locked, bright once open, greyed again. The first British run
+  (`064335Z`) failed only the case's old stage 5 (plan Run record 104).
+- **Through the buttons** (`weapon_production_ui`, 7 checks each, no failure): US `20261206T072239Z`
+  (the anti-tank page opened by its button at 8, two bazookas queued, the second cancelled and refunded,
+  the page closed by its button, a BAR queued on the machine gun page at 10, each made after its 20 s,
+  both lying by the building), Panzer Elite `072428Z` (the same with the buttons at 5 and 8,
+  Panzerschrecks and an MG42 after 25 s).
+- **Queue** (`weapon_production_queue_wait`, British `20261206T072625Z`, 5 checks, no failure): a
+  waiting bazooka still holds nothing back.
+- **Delivery** (`weapon_production_delivery`, no failure): US `20261206T065809Z` (29 checks), British
+  `065911Z` (29), Wehrmacht `070016Z` (21), Panzer Elite `070118Z` (21).
+- **AI** (`ai_weapon_production`, fourteen game minutes at speed 8, 7 checks each with the new one: a
+  rifle or machine gun bought): Wehrmacht `20261206T070221Z` (MG42 at game second 185, MP44, two
+  Panzerschrecks, all handed over), British `070734Z` (a Bren, then bazooka, PIAT, two Boys rifles; one
+  laid), US `071012Z` (BAR at 184, Bren, Thompson, then four anti-tank weapons), Panzer Elite
+  `071947Z` (a Panzerschreck, an FG42); no failure. An earlier Panzer Elite run (`070458Z`) failed the
+  hand-over check: its four weapons (an MP44, three Panzerschrecks) all lay by the shop, no receiving
+  squad having room or taking them when each was made; the run did not log the squads, and the next one
+  handed both its weapons over. Not reproduced; the case now logs the AI's receiving squads whenever a
+  weapon is laid. `ai_weapon_anti_tank_wait` (`071251Z`, 4 checks, no failure): with munitions too few
+  for a Panzerschreck, the Wehrmacht AI took an FG42 and an MP44, 540 s apart.
+  `weapon_production_ai_delivery` (no failure): Wehrmacht `071612Z` (5), British `071705Z` (5), Panzer
+  Elite `071758Z` (4), US `071849Z` (5).
+- **Start-up check** (`--boots 20`, since building files changed): 20 clean starts, no crash
+  (`20261206T072836Z-boots`).
+- **Data**: every build's `--check`, `scripts/export-weapon-icons.py --check` and `manage.py check`:
+  ok.
+
 ## Manual test scene
 
 A prepared skirmish for testing by hand, the production through the buttons included
@@ -742,10 +848,11 @@ British use their HQ truck) with the camera on it, and two line squads in front 
 start locked: take the army's two steps as in a game. The scene gives what the steps themselves need:
 the Wehrmacht's Skirmish and Assault Phases and a Pioneer squad to build, and the British officers'
 upgrades for the trucks; the US research Level 1 and 2 Production at the Supply Yard, and the Panzer
-Elite build with their Panzer Grenadiers. To try: hover a locked weapon and read its requirement,
-take the first step and buy an infantry weapon, take the second and buy an anti-tank one, destroy the
-first step's building or truck and see both pages lock again; then the production itself as before
-(several of one weapon, a cancel, a rally point far away; the weapons still lie at the building).
+Elite build with their Panzer Grenadiers. To try: open the four pages, hover a locked weapon and read
+its requirement, take the first step and buy a rifle or a machine gun, take the second and buy an
+anti-tank weapon, destroy the first step's building or truck and see every page lock again; then the
+production itself as before (several of one weapon, a cancel, a rally point far away; the weapons
+still lie at the building).
 
 ## Non-goals
 
@@ -756,7 +863,8 @@ first step's building or truck and see both pages lock again; then the productio
 ## Calls made here (the owner may change them)
 
 1. **Two pages by role** instead of one submenu, because twelve weapons do not fit one page. If
-   wrong: a third level ("Weapons", then the page).
+   wrong: a third level ("Weapons", then the page). (Four pages by kind since 2026-12-06, the owner's
+   answer of 2026-12-05: [blitzkrieg-weapons.md](blitzkrieg-weapons.md); calls 31 to 34.)
 2. **Prices** are the stock per-weapon prices, and times follow the price (section 2). If wrong: the
    table in the configuration.
 3. **No doctrine or research** is needed for any weapon. If wrong: requirements per weapon. (The
@@ -799,3 +907,18 @@ Rulings made while building (2026-12-02), each with what it costs if wrong:
 18. **The page buttons' arrow covers the upgrade badge instead of erasing it**, because the badge lies
     on the weapon and erasing it left holes; the open page's button is the stock back button as it
     is. If wrong: new page art without a badge (an art task).
+
+Rulings made while building the four pages (2026-12-06; the plan's Run record holds them too):
+
+31. **The two unlock steps are named `first` and `second`**, and each page names the steps it needs
+    (config `pages[].steps`), instead of the step names `infantry` and `anti_tank`, which would name a
+    page that no longer exists. If wrong: names only.
+32. **One open mark hides the shop's own buttons**, added by every page button beside its page's
+    mark, instead of one gate per page on each own button: four gates did not fit two of the British
+    truck's squads. If wrong: nothing a player sees.
+33. **Page icons**: the rifles page keeps the infantry page's icons, the machine gun page takes the
+    Bren and MG42 packages, the heavy weapons page the 57 mm and Pak 38 squad icons. If wrong: other
+    stock icons in `config page_icons`, or new art.
+34. **The Logistik Kompanie's page buttons stand at 5, 7, 8 and 11** instead of the design's 4, 5, 8
+    and 11, because a building's ability shows only in cells 5 to 11 (Measured (2026-12-06)). If
+    wrong: no other four cells are free there.

@@ -46,12 +46,13 @@ Infantry squads hold one special weapon per man of the full squad, picked up or 
 packages can be bought again until the squad is full, and a Drop button per weapon type puts those
 weapons on the ground for any squad to pick up. See `docs/squad-weapons.md`.
 Four buildings make infantry weapons like units: the US Supply Yard, the British HQ truck, the
-Kampfkraft Centre and the Logistik Kompanie each have two submenu pages, anti-tank and infantry
-weapons, and a finished weapon lies on the ground in front of the building for any squad to pick up.
-Each army unlocks the infantry weapons with one step and the anti-tank weapons with a second (Level 1
-and 2 Production, the Field Support and Armor Command Trucks, the Krieg Barracks and Sturm Armory, a
-Kommand and the Kampfgruppe Kompanie Upgrade), and the skirmish AI buys them too, through Hedgefire's
-copies of two stock AI scripts (`config/ai-scripts.json`).
+Kampfkraft Centre and the Logistik Kompanie each have four submenu pages, anti-tank weapons, rifles and
+submachine guns, machine guns, and heavy weapons, and a finished weapon lies on the ground in front of
+the building for any squad to pick up. Each army unlocks the rifles and machine guns with one step and
+the anti-tank and heavy weapons with a second (Level 1 and 2 Production, the Field Support and Armor
+Command Trucks, the Krieg Barracks and Sturm Armory, a Kommand and the Kampfgruppe Kompanie Upgrade),
+and the skirmish AI buys them too, through Hedgefire's copies of two stock AI scripts
+(`config/ai-scripts.json`).
 See `docs/weapon-production.md`. Every weapon they sell shows in the hands of every soldier who holds
 it, and a soldier holding a heavy machine gun is animated as a team's gunner (carried on the march,
 set up on its tripod to fire) through Hedgefire's copy of the gunners' motion tree:

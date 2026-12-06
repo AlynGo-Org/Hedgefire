@@ -64,10 +64,6 @@ local function lying()
 	end)
 	return n
 end
-local function marks()
-	local a, i = Entity_HasUpgrade(shop, data.marks.anti_tank), Entity_HasUpgrade(shop, data.marks.infantry)
-	return (a and "anti-tank" or "-") .. "/" .. (i and "infantry" or "-")
-end
 local function resources()
 	return Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition)
 end
@@ -83,7 +79,7 @@ local lastEvent = 0
 local function observe()
 	local now = World_GetGameTime()
 	local mp, mu = resources()
-	local current = {marks = marks(), queue = queue(), mp = mp, mu = mu, made = data.made, lying = lying()}
+	local current = {marks = TZ_ShopMarks(shop), queue = queue(), mp = mp, mu = mu, made = data.made, lying = lying()}
 	if last == nil then last = current return end
 	local before, after = last.queue, current.queue
 	local dmp, dmu = last.mp - mp, last.mu - mu
@@ -140,7 +136,7 @@ end
 
 local function finished()
 	local now = World_GetGameTime()
-	return tally.made >= 2 and tally.cancelled >= 1 and last.marks == "-/-" and table.getn(last.queue) == 0
+	return tally.made >= 2 and tally.cancelled >= 1 and last.marks == "-" and table.getn(last.queue) == 0
 		and last.lying - lyingAtStart >= tally.made and now - lastEvent >= 3
 end
 
@@ -163,9 +159,9 @@ TZ_Run({
 		end
 		EGroup_Clear(shopGroup)
 		EGroup_Add(shopGroup, shop)
-		-- Both unlock steps (docs/weapon-production.md, "7. Locks"), so every weapon can be queued.
-		TZ_GrantWeaponUnlock(me, "infantry", TZ_NearStart(20, 45))
-		TZ_GrantWeaponUnlock(me, "anti_tank", TZ_NearStart(60, 45))
+		-- Both unlock steps (docs/weapon-production.md, "7. Locks"), so every page's weapons can be queued.
+		TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 45))
+		TZ_GrantWeaponUnlock(me, "second", TZ_NearStart(60, 45))
 	end},
 	{name = "select", wait = 2, run = function()
 		Camera_FocusOnPosition(Entity_GetPosition(shop), false)

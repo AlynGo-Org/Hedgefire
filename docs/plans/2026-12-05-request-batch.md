@@ -1051,18 +1051,18 @@ git commit -m "List Blitzkrieg's weapons for Hedgefire, with their pages and sto
 - Modify: the weapon production cases and manual scene
 - Modify: `docs/weapon-production.md`, `docs/changes.md`
 
-- [ ] **Step 1: Update the cases first** (`weapon_production_ui`, `weapon_production_locks`,
+- [x] **Step 1: Update the cases first** (Run record 97; failed on the two-page build, run `20261206T061536Z`) (`weapon_production_ui`, `weapon_production_locks`,
   `weapon_production_delivery`, `ai_weapon_production`, the manual scene) to the four pages: page
   names, cells, which step opens which page. Run `weapon_production_locks` against the current build:
   fail (two pages).
 
-- [ ] **Step 2: Implement** the config, the layer (page marks `hedgefire_weapons_page_<page>` for
+- [x] **Step 2: Implement** (Run record 98 to 103) the config, the layer (page marks `hedgefire_weapons_page_<page>` for
   four pages; each page hides the others and the building's own buttons; each page's stand-ins in its
   cells; the layout probe's cells), the AI module (anti-tank while the enemy has vehicles, else rifles
   or machine guns by preference, heavy from its own budget once Task 14 lands), the icons. Build,
   deploy, check.
 
-- [ ] **Step 3: Run the cases and see them pass**, four armies each, with the captures read (page
+- [x] **Step 3: Run the cases and see them pass** (Run record 104 and 105; runs in weapon-production.md, "Verified (2026-12-06)"), four armies each, with the captures read (page
   buttons in their cells, lit and arrow icons, locked pages greyed). Expected: no failure.
 
 - [ ] **Step 4: Commit.**
@@ -1309,3 +1309,14 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 94. Task 11: in Blitzkrieg the Panzer Elite's Kampfgruppe Kompanie makes the 50 and 120 mm mortars (the design's preliminary list gave them to the Wehrmacht), and both German armies make the Pak 36, Pak 40 and Flak 38, so each army's heavy page has its own entry — measured in the data.
 95. Ruling, Task 11: the stock infantry page's flamethrowers and rifle grenade join the rifles and submachine guns page, and the BAR and the machine guns the machine gun page (Task 12 sets the stock weapons' pages by the same rule as the copies' weapon files) — every page fits either way.
 96. Task 11: 11 hand-held weapons, fewer than Step 2's estimate of 15 to 25: four of the preliminary list's were abilities, variants or line rifles, and three items no Blitzkrieg upgrade or squad gives — measured; the 24 team weapons fall within its estimate.
+97. Ruling, Task 12: the two unlock steps are named `first` and `second` (config `shops[].unlocks`, the harness's `TZ_GrantWeaponUnlock`), and each page names the steps it needs (`pages[].steps`), instead of keeping the step names `infantry` and `anti_tank` — those would name a page that no longer exists; about 25 references in the cases and probes were renamed — none.
+98. Ruling, Task 12: every page button adds the open mark (`upgrade/hedgefire_weapons_open`) beside its page's mark, and the shop's own buttons hide on that one mark (Step 2: "each page hides the others and the building's own buttons") — one gate per page needed four requirement slots on each own button, and two of the British truck's squads (Field Support and Armor Command trucks) have three free; Blitzkrieg's submenus gate on one mark — none.
+99. Task 12, measured: a building's ability shows only in command cells 5 to 11 — the stock taskbar screens define the entity ability buttons `command_ability_button_05` to `_12` only, and the Panzer Elite's anti-tank page button at the design's cell 4 never showed (runs `20261206T062808Z`, `063331Z`). Ruling: the Logistik Kompanie's page buttons take 5, 7, 8 and 11, its only four free cells from 5 to 11, and the build refuses a page button below 5. (A first reading, that the hidden FG42 stand-in at 4 held the cell, was tested by moving it and did not hold: run `063331Z`.)
+100. Task 12, measured: a weapon of a closed page holds nothing against a page button, and a page button hidden on another page leaves its cell to that page's weapon — the Panzer Elite's Flammenwerfer at cell 5 (run `20261206T063719Z`) — so a page holds ten weapons (the British truck nine) as designed.
+101. Ruling, Task 12: page icons — the rifles page keeps the infantry page's icons, the machine gun page takes the British Bren package (Allies) and the MG42 package (Axis), the heavy weapons page the 57 mm and Pak 38 squad icons — the US BAR package, three long guns stacked, could not be told from the Thompsons of the rifles page beside it (looked at side by side) — other art is one config line each.
+102. Ruling, Task 12: the AI module groups the pages into kinds (`pages[].ai_kind`): anti-tank, infantry (the rifles and machine gun pages, chosen together by preference, as the infantry page was) and heavy (bought by Task 14's budget, not this one); `ai_weapon_production` now also checks that the AI made a rifle or machine gun — none.
+103. Ruling, Task 12: the heavy weapons page is built now, empty, and fills in Task 14 — the four page buttons are laid out once and every case runs over them now — an empty page shows on `main` until Task 14 (nothing is released).
+104. Task 12: `weapon_production_locks` failed its stage 5 on the British run (`20261206T064335Z`) by design of its first version: it waited for a weapon to leave the queue once its first step fell, which the engine does not do and the owner kept (call 28 of weapon-production.md, 2026-12-04). The case now checks the kept behaviour (the weapon waits, neither made nor refunded, and is made once the step stands again); the British run then passed (`064759Z`). The British packed-truck capture of `weapon_production_pages` showed the main mode because the page closed in the same step; it now closes in a step of its own.
+105. Ruling, Task 12: the interactive cases' ACTION lines were pressed by a scratch driver posting the same clicks into the test game's window through `scripts/window_input.py` (the lobby check's helper), instead of by hand through the `windows-ui` tools — the same posted clicks, only faster; a posted mouse move showed no tooltip (three tries, run `20261206T064024Z`), so the requirement texts read on 2026-12-03 stand — none.
+106. Ruling, Task 12: `weapon_production_ui` ran for the US and the Panzer Elite (Step 3: four armies each), the two layouts of page buttons (8 to 11, and 5, 7, 8, 11), each page opened and closed by its own button; its price, time, cancel and delivery checks do not depend on the pages, and `weapon_production_locks` pressed every page's weapon and closing button in all four armies — a British or Wehrmacht page opened by a click on its button is not tested by itself (the same button closed it).
+107. Task 12, not reproduced: one Panzer Elite run of `ai_weapon_production` (`20261206T070458Z`) failed its hand-over check, its four weapons all laid by the shop; the rerun (`071947Z`) and the other three armies handed theirs over. The case now logs the AI's receiving squads (men, items, inside or not) when a weapon is laid, which will show the cause if it happens again (Task 15 runs the AI games again).

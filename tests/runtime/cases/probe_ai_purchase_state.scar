@@ -39,8 +39,8 @@ local QUESTIONS = {
 	{weapon = "g43", condition = '(hedgefire_weapon_purchase.most or 0) >= 110', fact = "it was once offered at least 110 munitions (a Panzerschreck and Hard's reserve)"},
 	{weapon = "mp44", condition = 'not hedgefire_weapon_purchase.busy()', fact = "no weapon of its own is pending"},
 	{weapon = "flammenwerfer", condition = 'hedgefire_weapon_purchase.room()', fact = "a receiving squad has a soldier without an item"},
-	{weapon = "mg42", condition = 'hedgefire_weapon_purchase.page(hedgefire_weapon_purchase.producible()) == "anti_tank"',
-	 fact = "it chooses from the anti-tank page (an enemy vehicle seen, the Panzerschreck producible)"},
+	{weapon = "mg42", condition = 'hedgefire_weapon_purchase.kind(hedgefire_weapon_purchase.producible()) == "anti_tank"',
+	 fact = "it chooses an anti-tank weapon (an enemy vehicle seen, the Panzerschreck producible)"},
 }
 
 local function f(value) return string.format("%.0f", value) end
@@ -80,12 +80,12 @@ local function watchRule()
 	local ok, problem = pcall(watch)
 	if not ok then TZ_Log("info", "watcher: " .. tostring(problem)) end
 end
-local function grant(page)
-	if not TZ_HasWeaponUnlock(ai, page) then
+local function grant(step)
+	if not TZ_HasWeaponUnlock(ai, step) then
 		local d = 25
-		if page == "anti_tank" then d = 65 end
-		TZ_GrantWeaponUnlock(ai, page, nearStart(ai, d, 30))
-		TZ_Log("info", "the " .. page .. " step given")
+		if step == "second" then d = 65 end
+		TZ_GrantWeaponUnlock(ai, step, nearStart(ai, d, 30))
+		TZ_Log("info", "the " .. step .. " step given")
 	end
 end
 
@@ -100,13 +100,13 @@ local steps = {
 		Rule_AddInterval(watchRule, 0.5)
 		TZ_Log("info", "the " .. Player_GetRaceName(ai) .. " AI, no munitions given")
 	end},
-	{name = "minute 3", wait = 177, run = function() grant("infantry") end},
+	{name = "minute 3", wait = 177, run = function() grant("first") end},
 	{name = "minute 5", wait = 120, run = function()
 		tankGroup = SGroup_Create("tz_pps_tank")
 		Util_CreateSquads(me, tankGroup, BP_GetSquadBlueprint(TANK[Player_GetRaceName(me)]), TZ_NearStart(20, 10))
 		pcall(SGroup_SetInvulnerable, tankGroup, true)
 	end},
-	{name = "minute 7", wait = 120, run = function() grant("anti_tank") end},
+	{name = "minute 7", wait = 120, run = function() grant("second") end},
 	{name = "minute 8: wrap the purchase function", wait = 60, run = function()
 		TZ_Log("info", "wrap: " .. aiDo(WRAP) .. "; munitions " .. f(Player_GetResource(ai, RT_Munition)))
 	end},

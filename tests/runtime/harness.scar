@@ -244,34 +244,36 @@ function TZ_ProductionQueue(entity)
 	return list
 end
 
--- Weapon production's unlock steps (config/weapon-production.json, shops[].unlocks), as the cases give
--- them: `upgrade` is completed for the player, or the `squad` (a truck) or `entity` (a building) is
--- placed. `holders` are the entities whose presence is the step. The anti-tank page needs both steps.
+-- Weapon production's two unlock steps (config/weapon-production.json, shops[].unlocks), as the cases
+-- give them: `upgrade` is completed for the player, or the `squad` (a truck) or `entity` (a building)
+-- is placed. `holders` are the entities whose presence is the step. Which pages each step opens is the
+-- module's own data (Hedgefire_WeaponProduction.steps): the rifles and machine gun pages need the
+-- first, the anti-tank and heavy weapons pages both.
 TZ_WEAPON_UNLOCKS = {
 	allies = {
-		infantry = {upgrade = "upgrade/allies/allies_resource_upgrade.lua"},
-		anti_tank = {upgrade = "upgrade/allies/allies_resource_upgrade_advanced.lua"},
+		first = {upgrade = "upgrade/allies/allies_resource_upgrade.lua"},
+		second = {upgrade = "upgrade/allies/allies_resource_upgrade_advanced.lua"},
 	},
 	allies_commonwealth = {
-		infantry = {squad = "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.lua", holders = {"ebps/races/allies_commonwealth/vehicles/soldiers_hq.lua"}},
-		anti_tank = {squad = "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.lua", holders = {"ebps/races/allies_commonwealth/vehicles/armoured_hq.lua"}},
+		first = {squad = "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.lua", holders = {"ebps/races/allies_commonwealth/vehicles/soldiers_hq.lua"}},
+		second = {squad = "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.lua", holders = {"ebps/races/allies_commonwealth/vehicles/armoured_hq.lua"}},
 	},
 	axis = {
-		infantry = {entity = "ebps/races/axis/buildings/platoon_support_building.lua", holders = {"ebps/races/axis/buildings/platoon_support_building.lua"}},
-		anti_tank = {entity = "ebps/races/axis/buildings/company_support_building.lua", holders = {"ebps/races/axis/buildings/company_support_building.lua"}},
+		first = {entity = "ebps/races/axis/buildings/platoon_support_building.lua", holders = {"ebps/races/axis/buildings/platoon_support_building.lua"}},
+		second = {entity = "ebps/races/axis/buildings/company_support_building.lua", holders = {"ebps/races/axis/buildings/company_support_building.lua"}},
 	},
 	axis_panzer_elite = {
-		infantry = {entity = "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.lua",
+		first = {entity = "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.lua",
 			holders = {"ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.lua", "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.lua"}},
-		anti_tank = {upgrade = "upgrade/axis_pe/struktur_armaments_upgrade.lua"},
+		second = {upgrade = "upgrade/axis_pe/struktur_armaments_upgrade.lua"},
 	},
 }
 TZ_UNLOCKS_PLACED = 0
 
--- Give `player` the step of `page` (infantry: the first, anti_tank: the second), placed at
--- `position`. Returns the placed squad or entity, nil for an upgrade.
-function TZ_GrantWeaponUnlock(player, page, position)
-	local step = TZ_WEAPON_UNLOCKS[Player_GetRaceName(player)][page]
+-- Give `player` its army's unlock step `name` ("first" or "second"), placed at `position`. Returns the
+-- placed squad or entity, nil for an upgrade.
+function TZ_GrantWeaponUnlock(player, name, position)
+	local step = TZ_WEAPON_UNLOCKS[Player_GetRaceName(player)][name]
 	if step.upgrade ~= nil then
 		Cmd_InstantUpgrade(player, BP_GetUpgradeBlueprint(step.upgrade))
 		return nil
@@ -309,17 +311,36 @@ function TZ_OwnsAny(player, blueprints)
 	return found
 end
 
--- True when `player` holds the step of `page` (one step; the anti-tank page's lock is TZ_PageUnlocked).
-function TZ_HasWeaponUnlock(player, page)
-	local step = TZ_WEAPON_UNLOCKS[Player_GetRaceName(player)][page]
+-- True when `player` holds its army's unlock step `name` ("first" or "second"; a page's lock is
+-- TZ_PageUnlocked).
+function TZ_HasWeaponUnlock(player, name)
+	local step = TZ_WEAPON_UNLOCKS[Player_GetRaceName(player)][name]
 	if step.upgrade ~= nil then return Player_HasUpgrade(player, BP_GetUpgradeBlueprint(step.upgrade)) end
 	return TZ_OwnsAny(player, step.holders)
 end
 
--- True when `player` may make the weapons of `page`: infantry after the first step, anti-tank after both.
+-- True when `player` may make the weapons of `page`: it holds every step the page needs
+-- (Hedgefire_WeaponProduction.steps).
 function TZ_PageUnlocked(player, page)
-	if not TZ_HasWeaponUnlock(player, "infantry") then return false end
-	return page == "infantry" or TZ_HasWeaponUnlock(player, "anti_tank")
+	local needs = Hedgefire_WeaponProduction.steps[page]
+	for i = 1, table.getn(needs) do
+		if not TZ_HasWeaponUnlock(player, needs[i]) then return false end
+	end
+	return true
+end
+
+-- The weapon shop's page marks (docs/weapon-production.md, "1. Pages") as text: the pages whose mark
+-- `shop` holds, in the module's order, then "open" when it holds the mark every page adds; "-" when it
+-- holds none. A page shows as "rifles+open".
+function TZ_ShopMarks(shop)
+	local data = Hedgefire_WeaponProduction
+	local held = {}
+	for i = 1, table.getn(data.pages) do
+		if Entity_HasUpgrade(shop, data.marks[data.pages[i]]) then table.insert(held, data.pages[i]) end
+	end
+	if Entity_HasUpgrade(shop, data.open_mark) then table.insert(held, "open") end
+	if table.getn(held) == 0 then return "-" end
+	return table.concat(held, "+")
 end
 
 -- Window coordinates of command panel cell `n` (1 to 12, row by row) in this machine's 2560 by 1421
