@@ -1,0 +1,431 @@
+-- Case (interactive): Blitzkrieg's hand-held weapons in the weapon shops (docs/blitzkrieg-weapons.md),
+-- for the army of the run (--race). The buttons are pressed by posted clicks in the test game's window
+-- (owner's permission for the shops' pages, 2026-12-05), as in weapon_production_locks: the case runs
+-- at real time, logs what to press as "ACTION" info lines with window coordinates, and judges the
+-- rest itself. Both unlock steps are given at the start. For every Blitzkrieg weapon the army's shop
+-- sells (BK below; the two armies of a side sell the same ones):
+-- 1. bought on its page at its price;
+-- 2. made after its time, it lies by the shop;
+-- 3. a line squad of the army, cut to one man and invulnerable, picks it up (Squad_GetNumSlotItem);
+-- 4. a capture of the man from his front and right side, to be read: the weapon in his hands;
+-- 5. with a target (an unarmed truck for the anti-tank weapons, an enemy line squad cut to one man and
+--    held above half health for the others), both standing where they are put (their squad AI plans
+--    emptied, see `place`) and the man kept from closing on it: 3 m inside its stock
+--    reference weapon's range he attacks it from where he stands (or hits it), 6 m away he deals
+--    damage, and 6 m beyond the range he stays silent for 12 s (no damage, no attack but a walk toward
+--    it): the stock scale (docs/blitzkrieg-weapons.md, "Scale"). The lanes are searched for a clear
+--    line of fire as veterancy_five_ranks does;
+-- 6. a weapon a soldier drops (its Drop type) goes on the ground by its Drop button.
+-- Run: python scripts/run-runtime-test.py blitzkrieg_weapons --race <race> --speed 1 --timeout 3600 --game-option SLOC=1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 3300
+local ACT = 180
+local SILENT_SECONDS = 12
+-- Metres from the target at which a weapon must deal damage: within the short band of every weapon here
+-- (6 to 10 m) and beyond the Granatbuchse's minimum (3 m); the M12 hits 15 % of its shots at 32 m and
+-- every shot there.
+local CLOSE = 6
+-- Lateral lanes from the western start (SLOC=1) with a clear line of fire (veterancy_five_ranks), lane
+-- 70 left out: a target standing there lost health while the holder neither fired nor moved, 32 and
+-- 41 m away alike (runs 20261206T091117Z, 094430Z, 101829Z); lane 150 left out: by the map's edge the
+-- targets were moved to where they fit, 32 m to 27.9 and 41 m to 34.2, inside the range (run
+-- 20261206T104953Z). The range checks also read the distance measured.
+local LANES = {100, 90, 110, 120, 130}
+
+-- The Blitzkrieg weapons by the shops' ids (config/weapon-production.json): the longest range of the
+-- stock weapon of its class (the reference, config/blitzkrieg-weapons.json), the target it is tested
+-- on, and the role of its Drop button where a soldier drops it.
+local BK = {
+	m6a3c_bazooka = {range = 35, target = "vehicle", drop = "anti_tank"},
+	m1919a6 = {range = 35, target = "infantry", drop = "machine_gun"},
+	m1941 = {range = 35, target = "infantry", drop = "machine_gun"},
+	m12_shotgun = {range = 35, target = "infantry"},
+	m3_grease_gun = {range = 35, target = "infantry"},
+	sten = {range = 35, target = "infantry"},
+	grb39 = {range = 35, target = "vehicle", drop = "anti_tank"},
+	pzb39 = {range = 35, target = "vehicle", drop = "anti_tank"},
+	mg34 = {range = 40, target = "infantry", drop = "machine_gun"},
+	stg44_zf4 = {range = 35, target = "infantry"},
+	g43_scoped = {range = 35, target = "infantry"},
+}
+local SIDE = {allies = "allied", allies_commonwealth = "allied", axis = "axis", axis_panzer_elite = "axis"}
+local SOLD = {
+	allied = {"m6a3c_bazooka", "m1919a6", "m1941", "m12_shotgun", "m3_grease_gun", "sten"},
+	axis = {"grb39", "pzb39", "mg34", "stg44_zf4", "g43_scoped"},
+}
+-- Each army's line squad, the cells of its Drop buttons (reports/squad-weapons-verification.json), and
+-- the enemy line squad that serves as an infantry target.
+local LINE = {
+	allies = {squad = "sbps/races/allies/soldiers/rifleman_squad.lua", anti_tank = 7, machine_gun = 12},
+	allies_commonwealth = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", anti_tank = 7, machine_gun = 12},
+	axis = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", anti_tank = 7, machine_gun = 12},
+	axis_panzer_elite = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", anti_tank = 9, machine_gun = 7},
+}
+local ENEMY_LINE = {allied = "sbps/races/axis/soldiers/grenadier_squad.lua", axis = "sbps/races/allies/soldiers/rifleman_squad.lua"}
+local TRUCK = BP_GetSquadBlueprint("sbps/races/axis/vehicles/opel_blitz_squad.lua")
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local data = Hedgefire_WeaponProduction
+local army = nil
+if data ~= nil then army = data.armies[race] end
+local shopGroup = EGroup_Create("tz_bkw_shop")
+local shop = nil
+local count = 0
+
+local function f(value) return string.format("%.1f", value) end
+local function near(value, expected, tolerance) return math.abs(value - expected) <= tolerance end
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		if World_GetPlayerAt(i) ~= me then return World_GetPlayerAt(i) end
+	end
+end
+local function newGroup(name)
+	count = count + 1
+	return SGroup_Create("tz_bkw_" .. name .. "_" .. count)
+end
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function weaponOf(id)
+	for i = 1, table.getn(army.weapons) do
+		if army.weapons[i].id == id then return army.weapons[i] end
+	end
+	return nil
+end
+local function cell(n)
+	local x, y = TZ_CellXY(n)
+	return "cell " .. n .. " (" .. x .. "," .. y .. ")"
+end
+local function action(text) TZ_Log("info", "ACTION " .. text) end
+local function queuedOf(weapon)
+	local items, n = TZ_ProductionQueue(shop), 0
+	for i = 1, table.getn(items) do
+		if items[i] == weapon.squad then n = n + 1 end
+	end
+	return n
+end
+-- The ground versions of `weapon` within `radius` of `position`, into `into` when given.
+local function grounds(weapon, position, radius, into)
+	local found = EGroup_CreateIfNotFound("tz_bkw_scan")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(me, found, position, radius, OT_Neutral)
+	local n = 0
+	EGroup_ForEach(found, function(gid, idx, entity)
+		if Entity_GetBlueprint(entity) == weapon.ground then
+			n = n + 1
+			if into ~= nil then EGroup_Add(into, entity) end
+		end
+	end)
+	return n
+end
+local function attacking(sg)
+	if SGroup_CountSpawned(sg) == 0 then return false end
+	local ok, value = pcall(Squad_IsAttacking, squadOf(sg), 1)
+	return ok and value == true
+end
+-- The mean health of `sg`'s living men, each as a share of his own maximum: SGroup_GetAvgHealth counts
+-- the squad's dead men too (a line squad cut to one man read 0.17, run 20261206T093255Z).
+local function health(sg)
+	if SGroup_CountSpawned(sg) == 0 then return 0 end
+	local squad = squadOf(sg)
+	local men = Squad_Count(squad)
+	if men == 0 then return 0 end
+	local sum = 0
+	for i = 0, men - 1 do sum = sum + Entity_GetHealthPercentage(Squad_EntityAt(squad, i)) end
+	return sum / men
+end
+-- Every living man of `sg` back to full health.
+local function heal(sg)
+	if SGroup_CountSpawned(sg) == 0 then return end
+	local squad = squadOf(sg)
+	for i = 0, Squad_Count(squad) - 1 do Entity_SetHealth(Squad_EntityAt(squad, i), 1.0) end
+end
+-- "Y" or "n" for a reading of `call` on `squad`, "err" when the engine refuses it.
+local function yes(call, squad, extra)
+	local ok, value
+	if extra ~= nil then ok, value = pcall(call, squad, extra) else ok, value = pcall(call, squad) end
+	if not ok then return "err" end
+	if value then return "Y" end
+	return "n"
+end
+-- What the holder and the target are doing, logged with a lane that gave no attack: the reading that
+-- found the infantry plans' step back out of range (run 20261206T114030Z, see `place`).
+local function diagnosis(holder, target, scene)
+	if SGroup_CountSpawned(holder) == 0 or SGroup_CountSpawned(target) == 0 then return "holder or target gone" end
+	local h, t = squadOf(holder), squadOf(target)
+	local found = SGroup_CreateIfNotFound("tz_bkw_attack_targets")
+	SGroup_Clear(found)
+	local targets = "unread"
+	if pcall(Squad_GetAttackTargets, h, found) then targets = tostring(SGroup_CountSpawned(found)) end
+	return "holder walked " .. f(World_DistancePointToPoint(Squad_GetPosition(h), scene.here)) .. " m, target walked "
+		.. f(World_DistancePointToPoint(Squad_GetPosition(t), scene.there)) .. " m, gap " .. f(World_DistancePointToPoint(Squad_GetPosition(h), Squad_GetPosition(t)))
+		.. " m, attack targets " .. targets .. ", under attack " .. yes(Squad_IsUnderAttack, h, 1) .. ", pinned " .. yes(Squad_IsPinned, h)
+		.. ", suppressed " .. yes(Squad_IsSuppressed, h) .. ", target attacking " .. yes(Squad_IsAttacking, t, 1)
+end
+
+-- The steps for one weapon `id`.
+local function weaponSteps(id)
+	local spec = BK[id]
+	local weapon = nil
+	local holder = newGroup("holder")
+	local target = newGroup("target")
+	local pile = EGroup_Create("tz_bkw_pile_" .. id)
+	local state = {}
+	local lane = {index = 1}
+	-- Put the holder at the lane's start and the target `distance` metres toward the map centre.
+	-- Both stand where they are put: their squad AI plans are the stock "empty-plan" (as stock
+	-- groups.scar makes a squad "act dumb"), since the infantry's own plans step each side about 2 m
+	-- back to cover when they meet (docs/infantry-behaviour.md), which carried a target 1 m inside the
+	-- range to 1 m beyond it, so that neither fired (run 20261206T114030Z: 34 m became 36.2 for the StG44,
+	-- 39 m became 41 for the MG34; the same in runs 20261206T104953Z and 110740Z). This case tests the
+	-- weapons' ranges, not the infantry's moves.
+	local function place(distance)
+		SGroup_DestroyAllSquads(target)
+		Cmd_Stop(holder)
+		local here, there = TZ_NearStart(15, LANES[lane.index]), TZ_NearStart(15 + distance, LANES[lane.index])
+		Squad_SetPosition(squadOf(holder), here, there)
+		if spec.target == "vehicle" then
+			Util_CreateSquads(opponent(), target, TRUCK, there)
+		else
+			Util_CreateSquads(opponent(), target, BP_GetSquadBlueprint(ENEMY_LINE[SIDE[race]]), there)
+			-- One man, so that the distance measured is the target's own: a squad's men stand metres in
+			-- front of its centre (run 20261206T091117Z: the M1941 hit a squad whose centre stood 40.8 m away).
+			-- He is put on the spot asked for: the man left stood 2 m beyond it (run 20261206T114030Z).
+			local squad = squadOf(target)
+			for i = Squad_Count(squad) - 1, 1, -1 do Entity_Kill(Squad_EntityAt(squad, i)) end
+			Squad_SetPosition(squad, there, here)
+		end
+		local both = {squadOf(holder), squadOf(target)}
+		for i = 1, 2 do
+			pcall(Squad_SetRetaliationPlan, both[i], "empty-plan")
+			pcall(Squad_SetReactionPlan, both[i], "empty-plan")
+		end
+		pcall(Squad_SetInvulnerableMinCap, squadOf(target), 0.5, -1)
+		local distance = World_DistancePointToPoint(Squad_GetPosition(squadOf(holder)), Squad_GetPosition(squadOf(target)))
+		state.scene = {start = health(target), placed = World_GetGameTime(), engaged = false, hit = false, last = health(target),
+			here = here, there = there, distance = distance, moved = false}
+		TZ_Log("info", id .. ": lane " .. LANES[lane.index] .. ", target at " .. f(distance) .. " m")
+	end
+	-- The holder's distance to the target now.
+	local function apart()
+		if SGroup_CountSpawned(holder) == 0 or SGroup_CountSpawned(target) == 0 then return 0 end
+		return World_DistancePointToPoint(Squad_GetPosition(squadOf(holder)), Squad_GetPosition(squadOf(target)))
+	end
+	-- The holder is kept from closing on the target: one who comes over 1 m closer (an attack he cannot
+	-- fire from where he stood, run 20261206T100109Z: the Granatbuchse's holder walked 5 m toward the
+	-- truck) is put back, and that walk is noted; a step aside for cover is not one. So an attack
+	-- without such a walk is one fired from where he stands.
+	local function watch()
+		-- The first 2 s after a placement do not count: Squad_IsAttacking looks back 1 s, so it still sees
+		-- the fight before (run 20261206T084812Z: every weapon "engaged" 41 m away right after 32 m).
+		if SGroup_CountSpawned(holder) > 0 and SGroup_CountSpawned(target) > 0 and state.scene.distance - apart() > 1 then
+			state.scene.moved = true
+			Squad_SetPosition(squadOf(holder), state.scene.here, state.scene.there)
+		end
+		local settled = World_GetGameTime() - state.scene.placed >= 2
+		if settled and attacking(holder) then
+			state.scene.engaged = true
+			if state.scene.attacking_since == nil then state.scene.attacking_since = World_GetGameTime() end
+		end
+		if state.scene.moved then state.scene.attacking_since = nil end
+		local now = health(target)
+		if settled and now < state.scene.last - 0.001 then state.scene.hit = true end
+		state.scene.last = now
+		-- Infantry targets are healed every second so that the fight goes on.
+		if spec.target == "infantry" and math.mod(math.floor(World_GetGameTime() * 4), 4) == 0 and now < 0.95 then
+			heal(target)
+			state.scene.last = 1.0
+		end
+	end
+	-- He attacked for 2 s from where he stands (no walk toward the target), or he hit it.
+	local function inRange()
+		return state.scene.hit or (state.scene.attacking_since ~= nil and World_GetGameTime() - state.scene.attacking_since >= 2)
+	end
+	local steps = {
+		{name = id .. ": on sale", run = function()
+			weapon = weaponOf(id)
+			if not TZ_Check(id .. ": the shop sells it", weapon ~= nil, weapon and (weapon.page .. " " .. weapon.cell) or "not sold") then return end
+			Cmd_Ability(shopGroup, army.toggles[weapon.page])
+			state.mp, state.mu = Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition)
+		end},
+		{name = id .. ": press", wait = 2, run = function()
+			if weapon == nil then return end
+			Camera_FocusOnPosition(Entity_GetPosition(shop), false)
+			Misc_SelectEntity(shop)
+			action(id .. ": click " .. cell(weapon.cell))
+		end},
+		{name = id .. ": queued", poll = function() return weapon == nil or queuedOf(weapon) > 0 end, timeout = ACT},
+		{name = id .. ": at its price", run = function()
+			if weapon == nil then return end
+			local dmp, dmu = state.mp - Player_GetResource(me, RT_Manpower), state.mu - Player_GetResource(me, RT_Munition)
+			TZ_Check(id .. ": queued at its price", near(dmu, weapon.munition, 0.5) and near(dmp, weapon.manpower or 0, 0.5),
+				"took " .. f(dmp) .. " MP, " .. f(dmu) .. " MU; price " .. (weapon.manpower or 0) .. " MP, " .. weapon.munition .. " MU")
+			Cmd_Ability(shopGroup, army.toggles[weapon.page])
+			state.made = data.made
+		end},
+		{name = id .. ": made", poll = function() return weapon == nil or (data.made > state.made and grounds(weapon, Entity_GetPosition(shop), 25) > 0) end, timeout = 70},
+		{name = id .. ": lies by the shop", run = function()
+			if weapon == nil then return end
+			TZ_Check(id .. ": made, it lies by the shop", grounds(weapon, Entity_GetPosition(shop), 25, pile) > 0, "made " .. (data.made - state.made))
+			local position = Entity_GetPosition(shop)
+			if EGroup_CountSpawned(pile) > 0 then
+				local at = Entity_GetPosition(EGroup_GetSpawnedEntityAt(pile, 1))
+				state.pile = at
+				TZ_Log("info", id .. ": lies " .. f(World_DistancePointToPoint(at, position)) .. " m from the shop (dx " .. f(at.x - position.x) .. ", dz " .. f(at.z - position.z) .. ")")
+			end
+			Util_CreateSquads(me, holder, BP_GetSquadBlueprint(LINE[race].squad), World_Pos(position.x, position.y, position.z + 14))
+			SGroup_SetInvulnerable(holder, true)
+		end},
+		{name = id .. ": one man", wait = 1, run = function()
+			if weapon == nil then return end
+			local squad = squadOf(holder)
+			for i = Squad_Count(squad) - 1, 1, -1 do Entity_Kill(Squad_EntityAt(squad, i)) end
+		end},
+		{name = id .. ": pick up", wait = 2, run = function()
+			if weapon == nil then return end
+			Command_SquadEntity(me, holder, SCMD_PickUpSlotItem, pile, true)
+		end},
+		{name = id .. ": held", poll = function() return weapon == nil or Squad_GetNumSlotItem(squadOf(holder), weapon.item) == 1 end, timeout = 40},
+		{name = id .. ": held checked", run = function()
+			if weapon == nil then return end
+			local squad = squadOf(holder)
+			local held = Squad_GetNumSlotItem(squad, weapon.item) == 1
+			TZ_Check(id .. ": a one-man squad holds it", held and Squad_Count(squad) == 1,
+				Squad_Count(squad) .. " men, " .. Squad_GetNumSlotItem(squad, weapon.item) .. " held")
+			if not held and state.pile ~= nil then
+				-- Where the weapon lies and where the man stands, to be read (run 20261206T092446Z).
+				TZ_Log("info", id .. ": not taken; the man stands " .. f(World_DistancePointToPoint(Squad_GetPosition(squad), state.pile)) .. " m from it, "
+					.. EGroup_CountSpawned(pile) .. " still on the ground")
+				Camera_FocusOnPosition(state.pile, false)
+				TZ_Capture(race .. "-" .. id .. "-not-taken")
+			end
+		end},
+		{name = id .. ": face him", wait = 3, run = function()
+			if weapon == nil then return end
+			local p = Squad_GetPosition(squadOf(holder))
+			SGroup_SnapFacePosition(holder, World_Pos(p.x + 10, p.y, p.z - 10))
+			Camera_SetOrbit(0)
+			Camera_FocusOnPosition(p, false)
+		end},
+		{name = id .. ": in his hands", wait = 2, run = function()
+			if weapon == nil then return end
+			TZ_Capture(race .. "-" .. id .. "-held")
+		end},
+		{name = id .. ": in range", wait = 4, run = function()
+			if weapon == nil then return end
+			lane.index = 1
+			place(spec.range - 3)
+		end},
+		-- 3 m inside the range: he attacks from where he stands, for 2 s without a walk, or hits (a damage
+		-- check here failed the M12 by chance alone: 15 % a shot every 4.5 s, run 20261206T102605Z).
+		{name = id .. ": lane search", timeout = 20 * table.getn(LANES), poll = function()
+			if weapon == nil then return true end
+			watch()
+			if inRange() then return true end
+			local elapsed = World_GetGameTime() - state.scene.placed
+			if (not state.scene.engaged and elapsed >= 10) or elapsed >= 18 then
+				local ok, reading = pcall(diagnosis, holder, target, state.scene)
+				TZ_Log("info", id .. ": lane " .. LANES[lane.index] .. " gave no attack from where he stood (engaged " .. tostring(state.scene.engaged)
+					.. ", walked " .. tostring(state.scene.moved) .. "; " .. tostring(reading) .. ")")
+				lane.index = lane.index + 1
+				if lane.index > table.getn(LANES) then return true end
+				place(spec.range - 3)
+			end
+			return false
+		end},
+		{name = id .. ": fires in range", run = function()
+			if weapon == nil then return end
+			TZ_Check(id .. ": fires " .. (spec.range - 3) .. " m away from where he stands", inRange() and state.scene.distance <= spec.range,
+				"engaged " .. tostring(state.scene.engaged) .. ", walked " .. tostring(state.scene.moved) .. ", hit " .. tostring(state.scene.hit) .. ", lane " .. tostring(LANES[lane.index])
+				.. ", placed " .. f(state.scene.distance) .. " m away")
+			if lane.index > table.getn(LANES) then lane.index = table.getn(LANES) end
+			place(CLOSE)
+		end},
+		{name = id .. ": close", timeout = 30, poll = function()
+			if weapon == nil then return true end
+			watch()
+			return state.scene.hit
+		end},
+		{name = id .. ": deals damage", run = function()
+			if weapon == nil then return end
+			TZ_Check(id .. ": deals damage " .. CLOSE .. " m away", state.scene.hit, "engaged " .. tostring(state.scene.engaged) .. ", lane " .. tostring(LANES[lane.index]))
+			place(spec.range + 6)
+		end},
+		{name = id .. ": beyond", timeout = SILENT_SECONDS + 5, poll = function()
+			if weapon == nil then return true end
+			watch()
+			return World_GetGameTime() - state.scene.placed >= SILENT_SECONDS
+		end},
+		{name = id .. ": silent beyond", run = function()
+			if weapon == nil then return end
+			-- Silent: no damage, and no attack from where he stands (an attack while he walked toward the
+			-- target, put back each time, is one he could not fire from there).
+			TZ_Check(id .. ": silent " .. (spec.range + 6) .. " m away (its range is the stock " .. spec.range .. " m)",
+				not state.scene.hit and (not state.scene.engaged or state.scene.moved) and state.scene.distance > spec.range + 1,
+				"engaged " .. tostring(state.scene.engaged) .. ", walked toward it " .. tostring(state.scene.moved) .. ", hit " .. tostring(state.scene.hit) .. ", placed " .. f(state.scene.distance) .. " m and " .. f(apart()) .. " m apart at the end, target health "
+				.. string.format("%.2f", state.scene.start) .. " -> " .. string.format("%.2f", health(target)) .. ", " .. tostring(SGroup_CountSpawned(target) > 0 and Squad_Count(squadOf(target)) or 0) .. " men")
+			SGroup_DestroyAllSquads(target)
+			if spec.drop ~= nil then
+				Cmd_Ability(holder, BP_GetAbilityBlueprint("abilities/hedgefire_drop_" .. id .. "_" .. LINE[race][spec.drop] .. ".lua"))
+			end
+		end},
+		{name = id .. ": dropped", wait = 3, run = function()
+			if weapon == nil or spec.drop == nil then return end
+			local squad = squadOf(holder)
+			TZ_Check(id .. ": its Drop button puts it on the ground", Squad_GetNumSlotItem(squad, weapon.item) == 0 and grounds(weapon, Squad_GetPosition(squad), 8) > 0,
+				Squad_GetNumSlotItem(squad, weapon.item) .. " held, " .. grounds(weapon, Squad_GetPosition(squad), 8) .. " on the ground")
+		end},
+		{name = id .. ": clear", wait = 1, run = function() SGroup_DestroyAllSquads(holder) end},
+	}
+	return steps
+end
+
+local steps = {
+	{name = "rule loaded", poll = function() return army ~= nil end, timeout = 1, required = true},
+	{name = "the shop sells its Blitzkrieg weapons", run = function()
+		local missing = {}
+		for i = 1, table.getn(SOLD[SIDE[race]]) do
+			if weaponOf(SOLD[SIDE[race]][i]) == nil then table.insert(missing, SOLD[SIDE[race]][i]) end
+		end
+		if not TZ_Check("the shop sells its Blitzkrieg weapons", table.getn(missing) == 0, table.getn(missing) == 0 and "all" or ("missing " .. table.concat(missing, ", "))) then TZ_Finish() end
+	end},
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 5000)
+		Player_SetResource(me, RT_Munition, 5000)
+		Player_SetResource(me, RT_Fuel, 1000)
+		-- No income, so a price is the whole change between two readings (run 20261206T084812Z: about
+		-- 19 manpower came in between the reading before a click and the one after the queue).
+		Modify_PlayerResourceRate(me, RT_Manpower, 0)
+		Modify_PlayerResourceRate(me, RT_Munition, 0)
+		Modify_PlayerResourceRate(me, RT_Fuel, 0)
+		if race == "allies_commonwealth" then
+			shop = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, army.shops)
+		else
+			Util_CreateEntities(me, shopGroup, army.shops[1], TZ_NearStart(45, 15), 1)
+			shop = EGroup_GetSpawnedEntityAt(shopGroup, 1)
+		end
+		EGroup_Clear(shopGroup)
+		EGroup_Add(shopGroup, shop)
+		-- The tester's starting squads by the HQ would fire at the targets (as in weapon_production_delivery,
+		-- run 20261202T114312Z; here the M3's target lost health 41 m from a holder that never fired, run
+		-- 20261206T094430Z), so all go but the shop, which is the British truck's squad.
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+			if Squad_Count(squad) == 0 or Entity_GetGameID(Squad_EntityAt(squad, 0)) ~= Entity_GetGameID(shop) then table.insert(ours, squad) end
+		end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+		TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 45))
+		TZ_GrantWeaponUnlock(me, "second", TZ_NearStart(60, 45))
+		TZ_Log("info", "both steps given; weapons: " .. table.concat(SOLD[SIDE[race]], ", "))
+	end},
+}
+for i = 1, table.getn(SOLD[SIDE[race]]) do
+	TZ_Append(steps, weaponSteps(SOLD[SIDE[race]][i]))
+end
+TZ_Run(steps)

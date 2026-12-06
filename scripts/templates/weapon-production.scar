@@ -16,7 +16,11 @@
 -- receiving squad can take, is placed as its ground entity on the next slot of a ring at fixed offsets
 -- with no random numbers, so every peer places alike. The ring's centre is the stand-in's spot, where
 -- the building puts out what it makes; a spot closer to the building's centre than its radius plus
--- `front_margin` is pushed out to that distance, so no slot of the ring lies inside the building. The
+-- `front_margin` is pushed out to that distance, so no slot of the ring lies inside the building. A
+-- slot beyond the playable area is moved inside it by `edge_inset` (the map's centre is the origin,
+-- World_GetWidth and World_GetLength its size, as stock scar/moreutils.scar clamps positions): a
+-- British HQ truck by the map's edge put its fourth weapon outside it, where no squad could reach it
+-- (blitzkrieg_weapons, run 20261206T095210Z). The
 -- ground entity belongs to the world, so any squad can pick it up. `made` counts the weapons made;
 -- `by_player`, per player id, the weapons made, handed over and laid (read by the tests).
 -- An error stops this rule only and is reported in the SCAR log (Hedgefire_WeaponProduction_Tick).
@@ -135,9 +139,12 @@ function Hedgefire_WeaponProduction_Deliver(player, army, squad, weapon)
 		local slot = data.next[key] or 1
 		data.next[key] = math.mod(slot, table.getn(data.offsets)) + 1
 		local offset = data.offsets[slot]
+		local halfWidth, halfLength = World_GetWidth() / 2 - data.edge_inset, World_GetLength() / 2 - data.edge_inset
+		local x = math.max(-halfWidth, math.min(halfWidth, anchor.x + offset[1]))
+		local z = math.max(-halfLength, math.min(halfLength, anchor.z + offset[2]))
 		local group = EGroup_CreateIfNotFound("hedgefire_weapon_production_ground")
 		EGroup_Clear(group)
-		Util_CreateEntities(nil, group, weapon.ground, World_Pos(anchor.x + offset[1], anchor.y, anchor.z + offset[2]), 1)
+		Util_CreateEntities(nil, group, weapon.ground, World_Pos(x, anchor.y, z), 1)
 		tally.laid = tally.laid + 1
 	end
 	Squad_Destroy(squad)

@@ -1,0 +1,13 @@
+{
+ "design": "docs/blitzkrieg-weapons.md (Copies); docs/squad-weapons.md (Icons and strings)",
+ "tool": "Codex image generation through the codex-imagegen skill (2026-12-06)",
+ "prompt": "Use case: stylized-concept\nAsset type: master for a 64 x 64 game ability icon (Company of Heroes command card)\nPrimary request: Draw the Sten, the British submachine gun: a slim steel tube body, a magazine sticking out to the left side, a skeleton steel shoulder stock, dark grey steel alone in the painted 3D render finish of the reference images, lying diagonally from the upper left to the lower right.\nInput images: Image 1: the stock icon of the American Thompson submachine guns (match its render style, lighting, colours, outline and size in the square; draw the weapon described, not this one). Image 2: the stock drop icon of the same family (match its render style and how much of the square its rifle fills; leave out its tan badge and dark plate).\nScene/backdrop: fully transparent background.\nComposition: square; the weapon large, filling the lower two thirds diagonally; the top right quarter of the square left completely empty.\nConstraints: no background, no fire, no glow, no badge, no text, no frame, no shadow plate, no hands, no soldier; only the weapon.\n",
+ "references": [
+  "texture or master decoded and enlarged 4x: sten-style.png",
+  "texture or master decoded and enlarged 4x: drop-icon-reference.png"
+ ],
+ "attempt": 1,
+ "cleanup": "alpha 16 and below set to 0",
+ "review": "Sten with skeleton stock and side magazine, diagonal.",
+ "export": "scripts/export-drop-icons.py (Drop buttons) and scripts/export-weapon-icons.py (shop buttons, config weapons[].master)"
+}

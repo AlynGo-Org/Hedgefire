@@ -189,6 +189,18 @@ each type with every slot item that is the same weapon:
 | .50 cal | machine gun | `allies_50cal_hmg_squad_item` | `allied_50cal_hmg_squad_item` |
 | MG42 | machine gun | `axis_mg42`, `axis_mg42_hmg_item` | `axis_mg42_item`, `axis_mg42_hmg_item` |
 | Bren | machine gun | `commonwealth_bren_mark_2` | `commonwealth_bren_item` |
+| M6A3C bazooka | anti-tank | `allies_m9bazooka_m6a3c` | `allied_m9bazooka_m6a3c_item` |
+| Granatbüchse 39 | anti-tank | `axis_grb39` | `hedgefire_grb39_item` |
+| Panzerbüchse 39 | anti-tank | `axis_pzb39` | `hedgefire_pzb39_item` |
+| M1919A6 | machine gun | `allies_m1919a6_lmg_item` | `allied_m1919a6_item` |
+| M1941 Johnson | machine gun | `allies_m1941_lmg_item` | `allied_m1941_item` |
+| MG34 | machine gun | `axis_mg34` | `axis_mg34_item` |
+
+The last six are Blitzkrieg's hand-held weapons that can lie on the ground
+([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-hand-held-weapons-2026-12-06)): their items
+are the copies in the mod source, which this build reads from there; the anti-tank rifles lie as the
+shops' ground versions. The M12 shotgun, the M3, the Sten, the StG44 and the scoped G43 have no ground
+entity and no button, as the stock submachine guns.
 
 No stock squad buys the M1919 or the .50 cal squad gun, and only campaign squads buy the MG42 HMG
 item; a squad that picks one up can still drop it. The Panzerfaust also has a ground entity but is
@@ -388,6 +400,10 @@ normally) and confirmed the capacity is right.
 7. Icons: OpenAI's moderation refused the recoilless rifle and the M1919 twice each and the house
    image server was off, so the recoilless rifle's icon is the stock upgrade render with its blue
    badge removed, and the M1919 shares the .50 cal render (both campaign-only weapons). If wrong: a
-   new master for either, then `scripts/export-drop-icons.py`.
+   new master for either, then `scripts/export-drop-icons.py`. On 2026-12-06 it refused the M6A3C
+   bazooka twice and the Granatbüchse 39 three times (once as an edit of the Panzerbüchse's master),
+   again with the house image server off: the M6A3C shares the bazooka's master (the same launcher),
+   the Granatbüchse the Panzerbüchse's (Blitzkrieg's own package for it shows the Panzerbüchse's icon).
+   Each master's `.json` says so (`shared_with`, `why`).
 8. Five campaign squads whose buttons fill the card (`squads_without_a_drop_cell` in the report)
    have no Drop button for one role or both.

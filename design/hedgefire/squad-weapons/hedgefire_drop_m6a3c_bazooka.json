@@ -1,0 +1,15 @@
+{
+ "design": "docs/blitzkrieg-weapons.md (Copies); docs/squad-weapons.md (Icons and strings)",
+ "tool": "none: the image of hedgefire_drop_bazooka.png (Codex, 2026-12-01)",
+ "prompt": "Use case: stylized-concept\nAsset type: master for a 64 x 64 game ability icon (Company of Heroes command card)\nPrimary request: Redraw the weapon of Image 1 alone: the M9 bazooka loaded for M6A3C rockets, the American shoulder-fired rocket launcher, the same weapon at the same angle and in the same painted 3D render finish and colours, lying diagonally from the upper left to the lower right.\nInput images: Image 1: the Blitzkrieg upgrade icon of this weapon (copy only the weapon itself; leave out its blue round badge and any fire, glow or background behind it). Image 2: the stock drop icon of the same family (match its render style, lighting, outline and how much of the square its rifle fills; leave out its tan badge and dark plate).\nScene/backdrop: fully transparent background.\nComposition: square; the weapon large, filling the lower two thirds diagonally; the top right quarter of the square left completely empty.\nConstraints: no background, no fire, no glow, no badge, no text, no frame, no shadow plate, no hands, no soldier; only the weapon.\n",
+ "references": [
+  "Blitzkrieg texture decoded and enlarged 4x: upgrades/icon_package_anti_tank_m6a3c",
+  "stock texture decoded and enlarged 4x: drop-icon-reference.png"
+ ],
+ "attempt": 2,
+ "cleanup": "none (the bazooka master as it is)",
+ "review": "Not generated; the bazooka master is the same launcher.",
+ "export": "scripts/export-drop-icons.py",
+ "shared_with": "hedgefire_drop_bazooka (the same image)",
+ "why": "Codex refused this prompt twice (OpenAI moderation, output stage, 2026-12-06) and the house image server was off; the M6A3C is the M9 launcher firing another rocket, Hedgefire's copy holds the stock bazooka model, and Blitzkrieg's render cannot be used as it is (fire background and blue badge, as the stock bazooka's)"
+}

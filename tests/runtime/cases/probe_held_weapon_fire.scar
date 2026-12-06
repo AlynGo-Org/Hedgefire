@@ -1,0 +1,194 @@
+-- Probe: whether a one-man rifle squad holding a Blitzkrieg weapon returns fire, and what it does
+-- instead (blitzkrieg_weapons, run 20261206T104953Z: US Riflemen holding the M12 or the M3 never
+-- attacked a one-man Grenadier 32 m away in lanes 100 to 130, 10 s each, nor 6 m away, while British
+-- Tommies with the same weapons did within 4 s, run 20261206T110026Z).
+-- For each variant a Riflemen squad, cut to one man and invulnerable, picks the weapon up from the
+-- ground (no shop, no clicks), is put at lane 100, 15 m from the start, and a Grenadier squad cut to
+-- one man (held above half health, healed every 2 s) stands 32 m toward the centre, then 6 m. Nobody
+-- is moved by the probe after that. Every 0.5 s it logs: the holder's walk from where he was put, the
+-- gap, whether he attacks (Squad_IsAttacking, 1 s), is under attack, has a command, moves, is pinned or
+-- suppressed, how many attack targets he has; whether the Grenadier attacks, and its health.
+-- Variants (VARIANTS below): the weapon; `empty`: the stock "empty-plan" as the holder's retaliation
+-- plan (Squad_SetRetaliationPlan, as stock groups.scar does); `face` and `stop`: the case's own calls.
+-- Run: python scripts/run-runtime-test.py probe_held_weapon_fire --race allies --speed 1 --timeout 900 --game-option SLOC=1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 800
+
+local LANE = 100
+local FAR = 32
+local NEAR = 6
+local FAR_SAMPLES = 40
+local NEAR_SAMPLES = 20
+local RIFLEMEN = "sbps/races/allies/soldiers/rifleman_squad.lua"
+local GRENADIERS = "sbps/races/axis/soldiers/grenadier_squad.lua"
+-- Run 20261206T111637Z (the first six variants): every holder fired 32 and 6 m away within 2 to 5 s.
+-- The case differs in two calls, tried here as variants: `face` turns the man aside first
+-- (SGroup_SnapFacePosition, the case's capture step), and `stop` gives Cmd_Stop before every placement.
+local VARIANTS = {
+	{weapon = "m12_shotgun", stop = true, face = true, capture = true},
+	{weapon = "m3_grease_gun", stop = true, face = true, capture = true},
+	{weapon = "m12_shotgun", stop = true},
+	{weapon = "m12_shotgun", face = true},
+	{weapon = "m12_shotgun"},
+	{weapon = "sten", stop = true, face = true},
+}
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+local data = Hedgefire_WeaponProduction
+local army = nil
+if data ~= nil then army = data.armies[Player_GetRaceName(me)] end
+local holder = SGroup_CreateIfNotFound("tz_phwf_holder")
+local target = SGroup_CreateIfNotFound("tz_phwf_target")
+local targets = SGroup_CreateIfNotFound("tz_phwf_targets")
+local pile = EGroup_CreateIfNotFound("tz_phwf_pile")
+local scene = {}
+
+local function f(value) return string.format("%.1f", value) end
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function alive(group) return SGroup_CountSpawned(group) > 0 end
+local function weaponOf(id)
+	for i = 1, table.getn(army.weapons) do
+		if army.weapons[i].id == id then return army.weapons[i] end
+	end
+	return nil
+end
+-- A yes/no reading of `call` on `squad`, "err" when the engine refuses it.
+local function yes(call, squad, extra)
+	local ok, value
+	if extra ~= nil then ok, value = pcall(call, squad, extra) else ok, value = pcall(call, squad) end
+	if not ok then return "err" end
+	if value then return "Y" end
+	return "n"
+end
+local function onlyOneMan(group)
+	local squad = first(group)
+	for i = Squad_Count(squad) - 1, 1, -1 do Entity_Kill(Squad_EntityAt(squad, i)) end
+end
+local function health(group)
+	if not alive(group) then return 0 end
+	local squad = first(group)
+	if Squad_Count(squad) == 0 then return 0 end
+	return Entity_GetHealthPercentage(Squad_EntityAt(squad, 0))
+end
+-- The Grenadier `distance` m toward the centre from the holder, who is put back where he stood.
+local function place(distance, stop)
+	if alive(target) then SGroup_DestroyAllSquads(target) end
+	SGroup_Clear(target)
+	local here, there = TZ_NearStart(15, LANE), TZ_NearStart(15 + distance, LANE)
+	if stop then Cmd_Stop(holder) end
+	Squad_SetPosition(first(holder), here, there)
+	Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(GRENADIERS), there)
+	onlyOneMan(target)
+	pcall(Squad_SetInvulnerableMinCap, first(target), 0.5, -1)
+	scene.here, scene.placed, scene.first_attack, scene.first_under = here, World_GetGameTime(), nil, nil
+	TZ_Log("info", scene.label .. ": target placed " .. f(World_DistancePointToPoint(here, Squad_GetPosition(first(target)))) .. " m away")
+end
+local function sample(phase)
+	if not alive(holder) or not alive(target) then
+		TZ_Log("info", scene.label .. " " .. phase .. ": holder or target gone")
+		return
+	end
+	local squad, enemySquad = first(holder), first(target)
+	local t = World_GetGameTime() - scene.placed
+	local attacking = yes(Squad_IsAttacking, squad, 1)
+	local under = yes(Squad_IsUnderAttack, squad, 1)
+	if attacking == "Y" and scene.first_attack == nil then scene.first_attack = t end
+	if under == "Y" and scene.first_under == nil then scene.first_under = t end
+	SGroup_Clear(targets)
+	local ok = pcall(Squad_GetAttackTargets, squad, targets)
+	local count = "err"
+	if ok then count = tostring(SGroup_CountSpawned(targets)) end
+	TZ_Log("info", scene.label .. " " .. phase .. " t=" .. f(t)
+		.. " walked " .. f(World_DistancePointToPoint(Squad_GetPosition(squad), scene.here))
+		.. " gap " .. f(World_DistancePointToPoint(Squad_GetPosition(squad), Squad_GetPosition(enemySquad)))
+		.. " atk " .. attacking .. " under " .. under
+		.. " cmd " .. yes(Squad_HasActiveCommand, squad) .. " mov " .. yes(Squad_IsMoving, squad)
+		.. " pin " .. yes(Squad_IsPinned, squad) .. " sup " .. yes(Squad_IsSuppressed, squad)
+		.. " tgts " .. count
+		.. " | G atk " .. yes(Squad_IsAttacking, enemySquad, 1) .. " G hp " .. string.format("%.2f", health(target)))
+	if math.mod(math.floor(t * 2), 4) == 0 and health(target) < 0.95 then Entity_SetHealth(Squad_EntityAt(enemySquad, 0), 1.0) end
+end
+local function summary(phase)
+	TZ_Log("info", scene.label .. " " .. phase .. " summary: first attack " .. tostring(scene.first_attack)
+		.. " s, first under attack " .. tostring(scene.first_under) .. " s")
+end
+
+local steps = {
+	{name = "rule loaded", poll = function() return army ~= nil end, timeout = 1, required = true},
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then enemy = player; AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		-- The tester's starting squads would fire at the targets (blitzkrieg_weapons, run 20261206T094430Z).
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+	end},
+}
+
+for v = 1, table.getn(VARIANTS) do
+	local variant = VARIANTS[v]
+	local label = (variant.weapon or "garand") .. (variant.empty and " (empty retaliation plan)" or "")
+		.. (variant.stop and " +stop" or "") .. (variant.face and " +face" or "")
+	local weapon = nil
+	TZ_Append(steps, {
+		{name = label .. ": spawn", wait = 2, run = function()
+			scene = {label = label}
+			if variant.weapon ~= nil then
+				weapon = weaponOf(variant.weapon)
+				assert(weapon ~= nil, variant.weapon .. " is not sold")
+			end
+			SGroup_Clear(holder)
+			Util_CreateSquads(me, holder, BP_GetSquadBlueprint(RIFLEMEN), TZ_NearStart(15, LANE))
+			SGroup_SetInvulnerable(holder, true)
+		end},
+		{name = label .. ": one man", wait = 1, run = function()
+			onlyOneMan(holder)
+			if weapon == nil then return end
+			EGroup_Clear(pile)
+			Util_CreateEntities(nil, pile, weapon.ground, TZ_NearStart(15, LANE + 3), 1)
+		end},
+		{name = label .. ": pick up", wait = 1, run = function()
+			if weapon ~= nil then Command_SquadEntity(me, holder, SCMD_PickUpSlotItem, pile, true) end
+		end},
+		{name = label .. ": held", timeout = 30, poll = function()
+			return weapon == nil or Squad_GetNumSlotItem(first(holder), weapon.item) == 1
+		end},
+		{name = label .. ": face", wait = 1, run = function()
+			if not variant.face then return end
+			local p = Squad_GetPosition(first(holder))
+			SGroup_SnapFacePosition(holder, World_Pos(p.x + 10, p.y, p.z - 10))
+		end},
+		{name = label .. ": placed far", wait = 3, run = function()
+			if variant.empty then Squad_SetRetaliationPlan(first(holder), "empty-plan") end
+			place(FAR, variant.stop)
+		end},
+	})
+	for n = 1, FAR_SAMPLES do
+		TZ_Append(steps, {{name = label .. ": far " .. n, wait = 0.5, run = function()
+			sample("far")
+			if variant.capture and (n == 8 or n == 24) then TZ_Capture("phwf-" .. variant.weapon .. "-far-" .. n) end
+		end}})
+	end
+	TZ_Append(steps, {{name = label .. ": placed near", run = function()
+		summary("far")
+		place(NEAR, variant.stop)
+	end}})
+	for n = 1, NEAR_SAMPLES do
+		TZ_Append(steps, {{name = label .. ": near " .. n, wait = 0.5, run = function()
+			sample("near")
+			if variant.capture and n == 8 then TZ_Capture("phwf-" .. variant.weapon .. "-near-" .. n) end
+		end}})
+	end
+	TZ_Append(steps, {{name = label .. ": clear", run = function()
+		summary("near")
+		if alive(target) then SGroup_DestroyAllSquads(target) end
+		if alive(holder) then SGroup_DestroyAllSquads(holder) end
+	end}})
+end
+TZ_Run(steps)

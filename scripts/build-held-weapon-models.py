@@ -39,6 +39,8 @@ GAME = KIT.parent
 CONFIG = KIT / 'config/held-weapon-models.json'
 DATA = KIT / 'workspace/Hedgefire/Data'
 REPORT = KIT / 'reports/held-weapon-models.json'
+# The art scripts/copy-blitzkrieg-art.py copies into the same tree: its files, not strays of this build.
+BLITZKRIEG_ART = KIT / 'reports/blitzkrieg-art.json'
 RACES = 'art/models/races'
 OWN = 'Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)'
 OWN_WEAPON = 'Hedgefire: the weapon of his own that this soldier could not show (docs/held-weapon-models.md)'
@@ -173,6 +175,9 @@ class Models:
     @lru_cache(maxsize=None)
     def _stock_shows(self, model: str) -> frozenset[str]:
         data = self.objects.read(model + '.rgo')
+        if data is None and (DATA / (model + '.rgo')).is_file():
+            # A model the mod carries itself: Blitzkrieg's, copied by scripts/copy-blitzkrieg-art.py.
+            data = (DATA / (model + '.rgo')).read_bytes()
         return frozenset() if data is None else frozenset(relic_chunky.shown_by(relic_chunky.read(data)))
 
 
@@ -182,8 +187,9 @@ GUN_BONE, HELD_GUN_BONE = 'hmg_gun_bone', 'carried_hmg_gun_bone'
 
 
 def model_path(model: str) -> str:
-    """A config model (a path under art/models/races, \\-separated) as a lower-case path."""
-    return f"{RACES}/{model.replace(chr(92), '/')}".lower()
+    """A config model (a path under art/models/races, \\-separated; ..\\ for one outside it, as Blitzkrieg's
+    under art/models/weapons) as a lower-case path."""
+    return posixpath.normpath(f"{RACES}/{model.replace(chr(92), '/')}").lower()
 
 
 def mesh_tag(gun: dict, start: str = 'hf') -> str:
@@ -968,6 +974,98 @@ def motion_tree(config: dict) -> dict:
             'bones': [b.name for b in gun_bones], 'files': files, 'failures': failures}
 
 
+# --- Blitzkrieg's light machine guns' motion (config light_machine_guns) ----------------------------------
+
+LIGHT_MOTION = "Hedgefire: Blitzkrieg's light machine guns' motion, for its guns only (docs/held-weapon-models.md)"
+MOTION_EXTENSIONS = ('.rgo', '.rgm', '.rga', '.sua')
+
+
+def taken_off(conditions: list, off: set[str], owner: str) -> list | None:
+    """`conditions` with every variable of `off` (lower case, on/off variables) taken as never on: a condition
+    that holds while one is off goes; an any-of condition that needs one on leaves its group. None when the
+    list cannot hold then: a condition that must hold needs one on, or every any-of condition went."""
+    kept, had_group, group_left = [], False, False
+    for condition in conditions:
+        had_group = had_group or condition.any_of
+        if condition.variable.lower() not in off:
+            kept.append(condition)
+            group_left = group_left or condition.any_of
+            continue
+        if condition.kind != 2 or condition.value.lower() not in ('on', 'off'):
+            raise ValueError(f'{owner}: {condition} is not an on/off condition')
+        if (condition.value.lower() == 'off') != condition.negate:  # holds while it is off
+            if condition.any_of:
+                raise ValueError(f'{owner}: {condition} is an alternative that always holds')
+            continue
+        if not condition.any_of:
+            return None
+    return None if had_group and not group_left else kept
+
+
+def with_motion(text: str, blueprint: str, model: str) -> str:
+    """The motion blueprint `text` with an entry for `model` (a config path under art/models/races) under a
+    comment, unless an entry names it already."""
+    if model_path(model) in {resolve(blueprint, e) for e in entries(text)}:
+        return text
+    return with_models(text, [model], blueprint, LIGHT_MOTION)
+
+
+def light_machine_gun_motion(config: dict, earlier: dict) -> dict:
+    """Blitzkrieg's light machine guns' motion object (config light_machine_guns): its .rgm, .rga and .sua as
+    Blitzkrieg has them, and its .rgo with every gun of taken_off taken as never on (taken_off): the
+    transitions and behaviours that cannot hold then go; a node that cannot hold is refused. Without
+    Blitzkrieg's archives, the files built before (`earlier`: path to sha256) are kept while they match.
+    Returns the files by path under Data, the base path, what was removed and where they came from."""
+    spec = config['light_machine_guns']
+    base = model_path(spec['model'])
+    if not all((GAME / path).is_file() for path in spec['archives']):
+        files = {}
+        for ext in MOTION_EXTENSIONS:
+            target = DATA / (base + ext)
+            if not target.is_file() or sha(target.read_bytes()) != earlier.get(base + ext):
+                raise SystemExit(f"{base + ext}: Blitzkrieg's archives are not installed and no file built before matches the report")
+            files[base + ext] = target.read_bytes()
+        return {'base': base, 'files': files, 'removed': [], 'source': 'the files built before (Blitzkrieg not installed)'}
+    archives = [Archive(path) for path in spec['archives']]
+
+    def read(path: str) -> bytes:
+        data = next((d for d in (a.read(path) for a in archives) if d is not None), None)
+        if data is None:
+            raise SystemExit(f"{path}: in none of {spec['archives']}")
+        return data
+
+    rgo = relic_chunky.read(read(base + '.rgo'))
+    off, kept = {v.lower() for v in spec['taken_off']}, {v.lower() for v in spec['variables']}
+    _, variables, _ = relic_chunky.read_variables(chunk(rgo.chunks, b'DTBP').data)
+    guns = {v.name.lower() for v in variables if v.name.lower().endswith('_visible')}
+    if guns != off | kept:
+        raise ValueError(f'{base}: declares the guns {sorted(guns)}, not the config lists {sorted(off | kept)}')
+    parents = {id(c): p for c, p in relic_chunky.walk(rgo.chunks)}
+    dead, removed = [], []
+    for c, parent in list(relic_chunky.walk(rgo.chunks)):
+        if c.cid != b'CNBP':
+            continue
+        owner = f'{base}: {parent.cid.decode()} {parent.label}'
+        conditions = taken_off(relic_chunky.read_conditions(c.data), off, owner)
+        if conditions is not None:
+            c.data = relic_chunky.write_conditions(conditions)
+        elif parent.cid in (b'TRNS', b'BVBP'):
+            dead.append(parent)
+        else:
+            raise ValueError(f'{owner}: can no longer hold')
+    for gone in dead:
+        container = parents[id(gone)]
+        if gone in container.children:
+            container.children.remove(gone)
+            if gone.cid == b'TRNS':
+                step = relic_chunky.read_transition(chunk(gone.children, b'DATA').data)
+                removed.append(f'transition {step.source} -> {step.target}')
+            else:
+                removed.append(f'behaviour {gone.label}')
+    files = {base + '.rgo': relic_chunky.write(rgo), **{base + ext: read(base + ext) for ext in MOTION_EXTENSIONS[1:]}}
+    return {'base': base, 'files': files, 'removed': removed, 'source': ', '.join(spec['archives'])}
+
+
 # --- The plan --------------------------------------------------------------------------------------------
 
 def facts() -> dict:
@@ -1083,6 +1181,20 @@ def main(argv: list[str] | None = None) -> int:
         if clash:
             failures.append(f'the motion tree and the soldier blueprints both write {sorted(clash)}')
         files.update(motion['files'])
+    light = light_machine_gun_motion(config, earlier) if config.get('light_machine_guns') else None
+    if light:
+        if not motion:
+            raise SystemExit('light_machine_guns: its entry goes into the gunners\' motion blueprint (heavy_machine_guns.motion_tree)')
+        blueprint = guns['motion_tree']['blueprint']
+        files[blueprint] = with_motion(files[blueprint].decode('latin-1'), blueprint, config['light_machine_guns']['model']).encode('latin-1')
+        clash = set(files) & set(light['files'])
+        if clash:
+            failures.append(f'the light machine guns\' motion and the other files both write {sorted(clash)}')
+        files.update(light['files'])
+    copied ={item['file'] for item in json.loads(BLITZKRIEG_ART.read_text(encoding='utf-8'))['files']} if BLITZKRIEG_ART.is_file() else set()
+    clash = sorted(set(files) & copied)
+    if clash:
+        failures.append(f'this build and scripts/copy-blitzkrieg-art.py both write {clash}')
     if args.write and not failures:
         for relative, data in files.items():
             target = DATA / relative
@@ -1101,17 +1213,31 @@ def main(argv: list[str] | None = None) -> int:
             failures.append(f'{relative}: differs from the plan; run --write')
     for stray in sorted((DATA / 'art/models').rglob('*.*')) if (DATA / 'art/models').is_dir() else []:
         relative = stray.relative_to(DATA).as_posix()
-        if relative not in files:
+        if relative not in files and relative not in copied:
             failures.append(f'{relative}: not in the plan')
+    # What this build owns: a planned file as it is on disk when it matches the plan; else the record of the
+    # last run that wrote it, so that a run that failed before writing does not take over files it never
+    # wrote (the next run would call them changed outside the build); and an earlier file this plan drops
+    # that is still on disk unchanged, so that a later write can remove it.
+    owned = {}
+    for relative, data in files.items():
+        if (DATA / relative).is_file() and (DATA / relative).read_bytes() == data:
+            owned[relative] = sha(data)
+        elif relative in earlier:
+            owned[relative] = earlier[relative]
+    for relative, digest in earlier.items():
+        if relative not in files and (DATA / relative).is_file() and sha((DATA / relative).read_bytes()) == digest:
+            owned[relative] = digest
     report = {
         'ok': not failures, 'design': 'docs/held-weapon-models.md', 'settings': 'config/held-weapon-models.json',
         'variables': {variable: items for variable, items in sorted(result['variables'].items())},
         'pending': result['pending'],
         'held_models': [{key: value for key, value in m.items() if key not in ('rgm', 'rgo')} for m in held],
         'motion_tree': {key: value for key, value in motion.items() if key not in ('files', 'failures')} if motion else None,
+        'light_machine_guns': {key: value for key, value in light.items() if key != 'files'} if light else None,
         'soldiers': [{key: value for key, value in s.items() if key != 'text'} for s in result['soldiers']],
         'outside': result['outside'],
-        'files': [{'file': relative, 'sha256': sha(data)} for relative, data in sorted(files.items())],
+        'files': [{'file': relative, 'sha256': digest} for relative, digest in sorted(owned.items())],
         'failures': failures,
     }
     if args.write:

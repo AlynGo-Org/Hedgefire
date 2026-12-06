@@ -10,4 +10,8 @@ model =
 	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
 	"..\\..\\Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
 	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+	"..\\..\\..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+	"..\\..\\..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+	"..\\..\\..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
 }

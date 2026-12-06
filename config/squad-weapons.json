@@ -29,8 +29,15 @@
     {"id": "m1919", "role": "machine_gun", "plural": "M1919 Machine Guns", "noun": "M1919 machine gun", "items": ["slot_item/allies_m1919_lmg_item.rgd"], "render": null},
     {"id": "cal50", "role": "machine_gun", "plural": ".50 cal Machine Guns", "noun": ".50 cal machine gun", "items": ["slot_item/allies_50cal_hmg_squad_item.rgd"], "render": null},
     {"id": "mg42", "role": "machine_gun", "plural": "MG42s", "noun": "MG42", "items": ["slot_item/axis_mg42.rgd", "slot_item/axis_mg42_hmg_item.rgd"], "render": "upgrades/package_mg42"},
-    {"id": "bren", "role": "machine_gun", "plural": "Bren Guns", "noun": "Bren gun", "items": ["slot_item/commonwealth_bren_mark_2.rgd"], "render": "upgrades/icon_upgrade_cmnw_bren"}
+    {"id": "bren", "role": "machine_gun", "plural": "Bren Guns", "noun": "Bren gun", "items": ["slot_item/commonwealth_bren_mark_2.rgd"], "render": "upgrades/icon_upgrade_cmnw_bren"},
+    {"id": "m6a3c_bazooka", "role": "anti_tank", "plural": "M6A3C Bazookas", "noun": "M6A3C bazooka", "items": ["slot_item/allies_m9bazooka_m6a3c.rgd"], "render": "upgrades/icon_package_anti_tank_m6a3c"},
+    {"id": "grb39", "role": "anti_tank", "plural": "Granatbuchse 39s", "noun": "Granatbuchse 39", "items": ["slot_item/axis_grb39.rgd"], "render": "abilities/hedgefire_weapon_grb39"},
+    {"id": "pzb39", "role": "anti_tank", "plural": "Panzerbuchse 39s", "noun": "Panzerbuchse 39", "items": ["slot_item/axis_pzb39.rgd"], "render": "abilities/hedgefire_weapon_pzb39"},
+    {"id": "m1919a6", "role": "machine_gun", "plural": "M1919A6 Machine Guns", "noun": "M1919A6", "items": ["slot_item/allies_m1919a6_lmg_item.rgd"], "render": "upgrades/icon_upgrade_allied_m1919a6"},
+    {"id": "m1941", "role": "machine_gun", "plural": "M1941 Machine Guns", "noun": "M1941", "items": ["slot_item/allies_m1941_lmg_item.rgd"], "render": "upgrades/icon_package_m1941"},
+    {"id": "mg34", "role": "machine_gun", "plural": "MG34s", "noun": "MG34", "items": ["slot_item/axis_mg34.rgd"], "render": "upgrades/package_mg34"}
   ],
+  "types_note": "The last six are Blitzkrieg's weapons with a ground version (docs/blitzkrieg-weapons.md): their items are the copies scripts/build-blitzkrieg-weapons.js writes, read from the mod source; their masters were drawn from Blitzkrieg's upgrade renders, or for the anti-tank rifles from the Boys rifle's master, which Blitzkrieg lacks.",
   "cells": {"fixed": [1, 2, 3, 4, 5, 6], "demolitions": 10, "anti_tank": [9, 7, 11, 12], "machine_gun": [12, 7, 11, 10]},
   "ability_template": "abilities/sp/villers_bocage_drop_weapons.rgd",
   "mark_template": "upgrade/ability_lock_out.rgd",

@@ -162,7 +162,7 @@ could not cast a targeted Repair with those flags on its own structure (revision
 
 A precedent shows that the engine accepts a combination; how it behaves is measured with the
 [runtime harness](runtime-testing.md). Probes and cases are in `tests/runtime/cases/`; all
-measured from 2026-11-09 to 2026-12-05, with US units unless a row names another army.
+measured from 2026-11-09 to 2026-12-06, with US units unless a row names another army.
 
 | Behaviour | Measured by |
 | --- | --- |
@@ -262,6 +262,9 @@ measured from 2026-11-09 to 2026-12-05, with US units unless a row names another
 | The skirmish AI asked for a squad through its own production (`AI_DoString` with `Request_Production(s_selfplayer, 13, 90, PITEM_Spawn, blueprint, 0)`) makes it at a building beside its own start, given room in its caps (a Pak 38, a 222 armoured car and a Bren carrier, each within 300 s); at buildings placed in the middle of the map, or with no room in its vehicle cap, it made none of them | `game_options` (runs `20261206T043227Z`, `20261206T044311Z`, `20261206T045340Z`, `20261206T045526Z`) |
 | `RT_Action` is experience, which turns into command points, `RT_Command`, which the commander tree's choices cost: after a two-minute fight the tester held 10 to 20 experience and 1 command point, and the AI had taken three choices | `game_options` controls (runs `20261206T040201Z`, `20261206T040622Z`) |
 | A targeted ability with `can_target_in_fow` false does nothing on a point in the fog. Its `reveal_area` with `fire_and_forget` false ends with the ability, which ends with the caster's next action (a squad shown for under 2 s; with the casters' fire held, 10.3 s); with `true`, as in every stock targeted reveal (26 abilities), it lasts its `duration` | `sniper_spotter` (runs `20261205T232353Z`, `20261205T235002Z`, `20261205T235225Z`) |
+| A held weapon's model shows on its variable, but the soldier's pose and the weapon's bone come from the motion objects of the shared motion tree, which answer named variables: Blitzkrieg's M1919A6 and M1941 on stock soldiers stood unarmed with the gun at their feet. Blitzkrieg lists motion objects of its own for its guns there (`art/models/weapons/light_machineguns`, `rifles`, `submachineguns`: the stock motions with its variables added) ([held-weapon-models.md](held-weapon-models.md)) | `blitzkrieg_weapons` (run `20261206T084812Z`) |
+| A building's squad table may run past `squad_20` (Blitzkrieg's platoon support building lists `squad_21` to `squad_23`); the RGD suite's dictionary names entries to `squad_20` only, so later ones read back as bare hashes until the kit names them (`scripts/lib/rgd-edit.js`) | `reference/blitzkrieg` (2026-12-06) |
+| A one-man squad holding a Blitzkrieg weapon (M12, M3, Sten, or his Garand) fires at a one-man target 32 m and 6 m away within 2 to 5 s, whether `Cmd_Stop` or `SGroup_SnapFacePosition` came before its placement. Squads move by their own squad AI plans when they meet an enemy, so a range test sets both sides' plans to the stock `empty-plan` (`Squad_SetRetaliationPlan`, `Squad_SetReactionPlan`, as stock `groups.scar` does); `Squad_GetAttackTargets(squad, group)` reads a squad's current targets | `probe_held_weapon_fire`, `blitzkrieg_weapons` |
 
 ## This project against these patterns (audit, 2026-11-07)
 
@@ -367,7 +370,11 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
    marker upgrades or player upgrades that this mod does not grant), or the copy will
    never show.
 6. Verify headlessly that no reference in the mod resolves only to Blitzkrieg data
-   before deploying, then test in game.
+   before deploying (`scripts/check-blitzkrieg-references.js`), then test in game. Read
+   Blitzkrieg's archives in the order its module mounts them, the patch archives first: some files
+   live only there (the Sten's squad-panel icon in `BKDataPatch.sga`).
+7. A held weapon also needs a motion that answers its variable: copy Blitzkrieg's motion object for
+   it, not only the model ([held-weapon-models.md](held-weapon-models.md)).
 
 Models: Blitzkrieg's M1919A4 and M2HB heavy machine guns are Relic meshes that their archive
 holds; Hedgefire derives its held models from them at build time

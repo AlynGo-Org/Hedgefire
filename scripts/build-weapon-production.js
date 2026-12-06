@@ -59,12 +59,22 @@ const weaponString = (weapon, field) => firstId + config.weapons.findIndex(w => 
 const pageString = (page, field) => firstId + config.weapons.length * 2 + PAGES.indexOf(page) * 2 + field;
 
 // --- The price and time rules ---------------------------------------------------------------------
+// A Blitzkrieg weapon's packages are Blitzkrieg's (docs/blitzkrieg-weapons.md, "Hand-held weapons":
+// "Blitzkrieg's upgrade cost where it sells the weapon"), read from its attribute layers.
+const blitzkriegLayers = lib.readConfig('blitzkrieg-copies.json').layers.map(layer => path.join(lib.kit, layer));
+const packageData = (weapon, relative) => {
+  if (!weapon.blitzkrieg) return vanillaData(relative);
+  const file = blitzkriegLayers.map(root => path.join(root, relative)).find(candidate => fs.existsSync(candidate));
+  assert(file, `${weapon.id}: ${relative} is not in Blitzkrieg's attribute layers`);
+  return lib.parse(fs.readFileSync(file)).gameData;
+};
 for (const weapon of config.weapons) {
+  const gave = ref => weapon.items.includes(toRelative(ref ?? '').toLowerCase());
   const perWeapon = weapon.packages.map(pkg => {
-    const bag = lib.field(vanillaData(pkg), 'upgrade_bag').value;
+    const bag = lib.field(packageData(weapon, pkg), 'upgrade_bag').value;
     const gives = tables(lib.field(bag, 'actions').value).map(e => e.value).filter(node =>
-      (node.reference === SLOT_ITEM_ADD && weapon.items.includes(toRelative(get(node, 'slot_item') ?? ''))) ||
-      (node.reference === SLOT_ITEM_REPLACE && weapon.items.includes(toRelative(get(node, 'new_slot_item') ?? '')))).length;
+      (node.reference === SLOT_ITEM_ADD && gave(get(node, 'slot_item'))) ||
+      (node.reference === SLOT_ITEM_REPLACE && gave(get(node, 'new_slot_item')))).length;
     assert(gives > 0, `${pkg}: gives no ${weapon.id}`);
     const cost = lib.fieldAt(bag, ['time_cost', 'cost']).value;
     return {manpower: get(cost, 'manpower') / gives, munition: get(cost, 'munition') / gives};
@@ -212,7 +222,8 @@ for (const fix of config.ground_fixes) {
   lib.setField(lib.field(data, 'entity_blueprint_ext').value, 'animator', fix.animator);
   groundFiles.push({relative: fix.ground, weapon: null, candidate: lib.rebuild(original, data), data});
 }
-const groundData = weapon => groundFiles.find(file => file.weapon === weapon.id || (file.weapon === null && file.relative === weapon.ground))?.data ?? vanillaData(layer.groundRelative(weapon));
+// A ground version this build writes, a copy another build wrote (Blitzkrieg's, scripts/build-blitzkrieg-weapons.js), or stock.
+const groundData = weapon => groundFiles.find(file => file.weapon === weapon.id || (file.weapon === null && file.relative === weapon.ground))?.data ?? sourceOrVanilla(layer.groundRelative(weapon));
 for (const weapon of config.weapons) {
   const item = pickupOf(groundData(weapon));
   assert(weapon.items.includes(item), `${weapon.id}: its ground gives ${item}`);
@@ -336,10 +347,12 @@ const offsets =config.scar.rings.flatMap(({radius, slots}) => Array.from({length
   [Math.cos(2 * Math.PI * step / slots), Math.sin(2 * Math.PI * step / slots)].map(value => Number((value * radius).toFixed(4)))));
 // No slot of the ring may lie inside the building: the push-out margin exceeds the widest ring.
 assert(config.scar.front_margin > Math.max(...config.scar.rings.map(ring => ring.radius)), 'front_margin must exceed the widest ring');
+assert(Number.isFinite(config.scar.edge_inset) && config.scar.edge_inset > 0, 'config scar.edge_inset: metres inside the playable area');
 const pickupRelative = weapon => pickupOf(groundData(weapon));
 const scarData = [
   `\tinterval = ${config.scar.interval},`,
   `\tfront_margin = ${config.scar.front_margin},`,
+  `\tedge_inset = ${config.scar.edge_inset},`,
   `\toffsets = {${offsets.map(([x, z]) => `{${x}, ${z}}`).join(', ')}},`,
   '\t-- The pages in their order, the unlock steps each needs, their marks and the open mark (read by the',
   '\t-- tests and the harness).',
@@ -498,7 +511,7 @@ if (write && !failures.length) {
       icon: get(get(lib.field(sourceOrVanilla(item), 'slot_item_bag').value, 'ui_info'), 'icon_name')})),
     own_buttons: layerFiles.filter(relative => layer.ownerOf(relative)).map(relative => ({file: relative,
       written_by: shopFiles.some(file => file.relative === relative) ? 'build-weapon-production.js' : 'another build (it applies scripts/lib/weapon-production.js)'})),
-    scar: {module: config.scar.module, import: importLine, interval: config.scar.interval, front_margin: config.scar.front_margin},
+    scar: {module: config.scar.module, import: importLine, interval: config.scar.interval, front_margin: config.scar.front_margin, edge_inset: config.scar.edge_inset},
     ai: {module: config.ai.module, copies: aiScripts.config.files.map(file => file.path), levels: config.ai.levels, receivers: config.ai.receivers},
     files: files.map(({relative, candidate}) => ({file: relative, sha256: lib.sha(candidate)})),
     data_files: dataFiles.map(({relative, text}) => ({file: relative, sha256: lib.sha(Buffer.from(text, 'latin1'))})),

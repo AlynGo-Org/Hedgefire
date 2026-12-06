@@ -1,0 +1,13 @@
+{
+ "design": "docs/blitzkrieg-weapons.md (Copies); docs/squad-weapons.md (Icons and strings)",
+ "tool": "Codex image generation through the codex-imagegen skill (2026-12-06)",
+ "prompt": "Use case: stylized-concept\nAsset type: master for a 64 x 64 game ability icon (Company of Heroes command card)\nPrimary request: Draw the Panzerbuchse 39, the German anti-tank rifle: a long thin barrel with a muzzle brake, a folding metal shoulder stock, a pistol grip and a folded bipod under the front of the barrel, dark grey steel with a little wood alone in the painted 3D render finish of the reference images, lying diagonally from the upper left to the lower right.\nInput images: Image 1: the Hedgefire drop icon master of the British Boys anti-tank rifle (match its render style, lighting, colours, outline and size in the square; draw the weapon described, not this one). Image 2: the stock drop icon of the same family (match its render style and how much of the square its rifle fills; leave out its tan badge and dark plate).\nScene/backdrop: fully transparent background.\nComposition: square; the weapon large, filling the lower two thirds diagonally; the top right quarter of the square left completely empty.\nConstraints: no background, no fire, no glow, no badge, no text, no frame, no shadow plate, no hands, no soldier; only the weapon.\n",
+ "references": [
+  "Hedgefire master: hedgefire_drop_boys_rifle.png",
+  "texture or master decoded and enlarged 4x: drop-icon-reference.png"
+ ],
+ "attempt": 1,
+ "cleanup": "alpha 16 and below set to 0",
+ "review": "Panzerbuchse 39: long barrel with muzzle brake, folding stock, pistol grip, folded bipod; diagonal.",
+ "export": "scripts/export-drop-icons.py (Drop buttons) and scripts/export-weapon-icons.py (shop buttons, config weapons[].master)"
+}

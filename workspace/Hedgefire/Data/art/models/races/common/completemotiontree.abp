@@ -82,6 +82,8 @@ model =
 	"..\\Axis\\Vehicles\\88mmFlakCannon\\88mmFlakCannon_Sync",
 	"..\\Axis\\Vehicles\\Flakvierling 38 20mm\\Flakvierling_Sync",
 	"..\\Axis\\Vehicles\\Nebelwerfer\\Nebelwerfer_Sync",
+	-- Hedgefire: Blitzkrieg's light machine guns' motion, for its guns only (docs/held-weapon-models.md)
+	"..\\..\\Weapons\\LIGHT_MACHINEGUNS",
 }	
 
 

@@ -230,6 +230,26 @@ Main mode                  Anti-tank page              Rifles page              
 The stock sources are the upgrades in `upgrade/*/items/` (and `allies_50cal_hmg_squad` for the
 .50 cal), read 2026-12-02. The prices and times live in `config/weapon-production.json`.
 
+**Blitzkrieg's hand-held weapons** (2026-12-06, [blitzkrieg-weapons.md](blitzkrieg-weapons.md)), by
+the same rule from Blitzkrieg's dearest package per weapon, after the stock weapons of their page:
+
+| List | Page | Weapon | Price | Time |
+| --- | --- | --- | --- | --- |
+| allied | anti-tank | M9 bazooka with M6A3C rockets | 60 MU | 20 s |
+| allied | machine guns | M1919A6 | 75 MU | 25 s |
+| allied | machine guns | M1941 Johnson | 45 MU | 20 s |
+| allied | rifles | M12 shotgun | 50 MU | 20 s |
+| allied | rifles | M3 grease gun | 15 MU | 15 s |
+| allied | rifles | Sten | 10 MU | 10 s |
+| axis | anti-tank | Granatbüchse 39 | 25 MU | 15 s |
+| axis | anti-tank | Panzerbüchse 39 | 25 MU | 15 s |
+| axis | machine guns | MG34 | 75 MU | 25 s |
+| axis | rifles | StG44 with ZF4 scope | 30 MU | 15 s |
+| axis | rifles | G43 with scope | 40 MU | 20 s |
+
+The British HQ truck then lists eighteen weapon stand-ins after its seven squads, to `squad_25` of its
+squad table ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-hand-held-weapons-2026-12-06)).
+
 ## 3. Making and delivery
 
 - **Stand-ins.** One squad blueprint per weapon and per army that sells it:
@@ -255,7 +275,11 @@ The stock sources are the upgrades in `upgrade/*/items/` (and `allies_50cal_hmg_
      shop's facing when the spot is at the centre), so no slot of the ring lies inside the building.
   3. It places the weapon's ground entity on the next slot of the ring: eight slots at 2 m, then
      twelve at 4 m. The offsets are fixed, with no random numbers, so every machine of a LAN game
-     places alike. The slot count is kept per shop.
+     places alike. The slot count is kept per shop. A slot beyond the playable area is moved inside it
+     by 5 m (`scar.edge_inset`; the map's centre is the origin, `World_GetWidth` and `World_GetLength`
+     its size): a British HQ truck by the map's edge, at the western start of `2p_argentan_crossroads`,
+     put its fourth to sixth weapons outside the area, where no squad could reach them
+     (`blitzkrieg_weapons`, runs `20261206T092446Z`, `095210Z`; fixed 2026-12-06).
   4. It removes the stand-in with `Squad_Destroy`, at once and with nothing to see (the stand-in is
      invisible). The script event `GE_SquadKilled` fires once for it; despawning first changes
      nothing, and no stock skirmish or multiplayer script listens to that event.

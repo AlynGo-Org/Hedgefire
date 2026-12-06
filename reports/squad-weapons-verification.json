@@ -1534,15 +1534,45 @@
     "abilities/hedgefire_drop_bren_10.rgd",
     "abilities/hedgefire_drop_bren_11.rgd",
     "abilities/hedgefire_drop_bren_12.rgd",
+    "abilities/hedgefire_drop_m6a3c_bazooka_7.rgd",
+    "abilities/hedgefire_drop_m6a3c_bazooka_9.rgd",
+    "abilities/hedgefire_drop_m6a3c_bazooka_11.rgd",
+    "abilities/hedgefire_drop_m6a3c_bazooka_12.rgd",
+    "abilities/hedgefire_drop_grb39_7.rgd",
+    "abilities/hedgefire_drop_grb39_9.rgd",
+    "abilities/hedgefire_drop_grb39_11.rgd",
+    "abilities/hedgefire_drop_grb39_12.rgd",
+    "abilities/hedgefire_drop_pzb39_7.rgd",
+    "abilities/hedgefire_drop_pzb39_9.rgd",
+    "abilities/hedgefire_drop_pzb39_11.rgd",
+    "abilities/hedgefire_drop_pzb39_12.rgd",
+    "abilities/hedgefire_drop_m1919a6_7.rgd",
+    "abilities/hedgefire_drop_m1919a6_10.rgd",
+    "abilities/hedgefire_drop_m1919a6_11.rgd",
+    "abilities/hedgefire_drop_m1919a6_12.rgd",
+    "abilities/hedgefire_drop_m1941_7.rgd",
+    "abilities/hedgefire_drop_m1941_10.rgd",
+    "abilities/hedgefire_drop_m1941_11.rgd",
+    "abilities/hedgefire_drop_m1941_12.rgd",
+    "abilities/hedgefire_drop_mg34_7.rgd",
+    "abilities/hedgefire_drop_mg34_10.rgd",
+    "abilities/hedgefire_drop_mg34_11.rgd",
+    "abilities/hedgefire_drop_mg34_12.rgd",
     "abilities/hedgefire_drop_remove_allies_50cal_hmg_squad_item.rgd",
     "abilities/hedgefire_drop_remove_allies_m18_recoilless_rifle.rgd",
     "abilities/hedgefire_drop_remove_allies_m1918_bar.rgd",
     "abilities/hedgefire_drop_remove_allies_m1919_lmg_item.rgd",
+    "abilities/hedgefire_drop_remove_allies_m1919a6_lmg_item.rgd",
+    "abilities/hedgefire_drop_remove_allies_m1941_lmg_item.rgd",
     "abilities/hedgefire_drop_remove_allies_m9bazooka.rgd",
+    "abilities/hedgefire_drop_remove_allies_m9bazooka_m6a3c.rgd",
+    "abilities/hedgefire_drop_remove_axis_grb39.rgd",
+    "abilities/hedgefire_drop_remove_axis_mg34.rgd",
     "abilities/hedgefire_drop_remove_axis_mg42.rgd",
     "abilities/hedgefire_drop_remove_axis_mg42_hmg_item.rgd",
     "abilities/hedgefire_drop_remove_axis_panzerschreck.rgd",
     "abilities/hedgefire_drop_remove_axis_panzerschreck_knights_cross.rgd",
+    "abilities/hedgefire_drop_remove_axis_pzb39.rgd",
     "abilities/hedgefire_drop_remove_commonwealth_boys_at_rifle.rgd",
     "abilities/hedgefire_drop_remove_commonwealth_bren_mark_2.rgd",
     "abilities/hedgefire_drop_remove_commonwealth_piat.rgd",
@@ -1756,6 +1786,30 @@
       "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
     },
     {
+      "file": "upgrade/hedgefire_drop_order_m6a3c_bazooka.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_grb39.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_pzb39.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_m1919a6.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_m1941.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/hedgefire_drop_order_mg34.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
       "file": "abilities/hedgefire_drop_bazooka_7.rgd",
       "sha256": "a401de8bddfd8630eb0b56d02b6d163323aacc61c131ad8dd060fcbb57b15f4c"
     },
@@ -1916,6 +1970,102 @@
       "sha256": "78f5112a3d2a631495160dcd62fbca985eb6c4774e0453d7c12d9a370883fdf4"
     },
     {
+      "file": "abilities/hedgefire_drop_m6a3c_bazooka_7.rgd",
+      "sha256": "52ba0f8af3e5190617f0d07100d68cd8d1d677e5c12f50eba8a02837a3f27229"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m6a3c_bazooka_9.rgd",
+      "sha256": "0d2112ee749034e77a6f62de01a60db6354e51a393e5884460349f5c43d3bb21"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m6a3c_bazooka_11.rgd",
+      "sha256": "a6a922c26ef5360aabf46d02dcae8cfe62708f6701e9da6ee17df1749e09db5c"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m6a3c_bazooka_12.rgd",
+      "sha256": "3bf45438c46e04dd1aaa2ff4072d6a8918be6ba4ec2c7aad6119f38af9434102"
+    },
+    {
+      "file": "abilities/hedgefire_drop_grb39_7.rgd",
+      "sha256": "aae2f7bb1395686d896616874661045d168897e65d0212775b5b8946532fe7d1"
+    },
+    {
+      "file": "abilities/hedgefire_drop_grb39_9.rgd",
+      "sha256": "2f4678af6bc630d6ed26fd1d1188d8fa4e708bd6778717d19767f9870a570db5"
+    },
+    {
+      "file": "abilities/hedgefire_drop_grb39_11.rgd",
+      "sha256": "4da2a49de35273baf853d417471a691c8ab9368a7bb6d0b9ca84655c309003f0"
+    },
+    {
+      "file": "abilities/hedgefire_drop_grb39_12.rgd",
+      "sha256": "2e41815c2cb34a2ec145db182b432ee0543b78afbb46e50b5890ba6f582fd397"
+    },
+    {
+      "file": "abilities/hedgefire_drop_pzb39_7.rgd",
+      "sha256": "d0fdd1a1b418cfe63f06eb09fdc61d7809823b32b32ae1a774e6fc81fcd7ba32"
+    },
+    {
+      "file": "abilities/hedgefire_drop_pzb39_9.rgd",
+      "sha256": "85a41c376f080bb8109eaec4053a0a4ddbd0e77a26328a05e72be3908f24ffcd"
+    },
+    {
+      "file": "abilities/hedgefire_drop_pzb39_11.rgd",
+      "sha256": "01542de76224893d8e741acf3e2e74e165443589f07aaf9feabd03ff44f98d34"
+    },
+    {
+      "file": "abilities/hedgefire_drop_pzb39_12.rgd",
+      "sha256": "f03317908d6073532e40396059421515f0d4d58a8aeab6e7eabc7a63388f3b3e"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919a6_7.rgd",
+      "sha256": "bbe21bcef4afae0caa477eb5dff3b852d0a08100de3947de12459f8410407754"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919a6_10.rgd",
+      "sha256": "4a770e1e26734ccb475ab98bb5224c33fd07b51067e18fa5a991033337879137"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919a6_11.rgd",
+      "sha256": "668e32a83f6672eb6a6022bb906e0416dbe616b0a15d6d424fd7bfb0d443a8ba"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919a6_12.rgd",
+      "sha256": "588560142c4c52414f628946dfb8e7c38f99da2efd1f8e1558680f74860d7cd8"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1941_7.rgd",
+      "sha256": "c687a86e959e7e3e13bdf897848c2fb0fe639cac133e826de6be3d44f66d247a"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1941_10.rgd",
+      "sha256": "f112c4fef6e70a4ac786469cf2915695240e7f057cb2b1dee16670a6048f65a4"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1941_11.rgd",
+      "sha256": "6960c02c31f0bef6da1e311bba0426ba50fcb01876615022b9e7f881dec4ed13"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1941_12.rgd",
+      "sha256": "a37f2bc6ff13dd181e277c3e1ab305d3da838cfe266ece8215f83e4172e6428e"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg34_7.rgd",
+      "sha256": "bd970f58e963bc4ca3efa3e52f561700120c1481a2d908791100f09d3dc34b69"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg34_10.rgd",
+      "sha256": "9b08d39ae60a4520f0a4f80eb307b495260e06c403a25479831e8067c834a895"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg34_11.rgd",
+      "sha256": "0eb9bc1756319652d036d39e9e7d44b6a66168ec816e52b46c4235edfb6a1a11"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg34_12.rgd",
+      "sha256": "2228189737b91fa5713a1d5847fd61affd392629b177588e8a668826df7d34b1"
+    },
+    {
       "file": "abilities/hedgefire_drop_remove_allies_50cal_hmg_squad_item.rgd",
       "sha256": "b020a69c827be8155f37e2e1df13c743f834e119bff214ed02f88acbe190b796"
     },
@@ -1932,8 +2082,28 @@
       "sha256": "f0b4214f242f736f4183c369d27c82bb42f6579cc6cedaaf6f754969808a20a2"
     },
     {
+      "file": "abilities/hedgefire_drop_remove_allies_m1919a6_lmg_item.rgd",
+      "sha256": "0929a369b6d036ee2e21564319fe46ae502a660837b9b9c4b3107f641f95fba7"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_allies_m1941_lmg_item.rgd",
+      "sha256": "2a2c00ad4593481e4dcb8fefd7fef840ffcbe35978a5eca1442de841f5eea54a"
+    },
+    {
       "file": "abilities/hedgefire_drop_remove_allies_m9bazooka.rgd",
       "sha256": "b7e86ab1ca485fefd738e48ae8b3d3790a926cb38d8ac8cf605f84341f3fa024"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_allies_m9bazooka_m6a3c.rgd",
+      "sha256": "3c8bec3fb2c5e8f6366666ed0572cbb33a3ac7334c3010fde112e2f8a031d44c"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_axis_grb39.rgd",
+      "sha256": "cc7c466395706bbbf889dde2b1f95c88f3a8532a42c5361f19dcb5009e7212ea"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_axis_mg34.rgd",
+      "sha256": "5d33c8582a3de63073db6ad9067ae56bc2dad3c303c226d6e8eb2dc2996f6fc1"
     },
     {
       "file": "abilities/hedgefire_drop_remove_axis_mg42.rgd",
@@ -1950,6 +2120,10 @@
     {
       "file": "abilities/hedgefire_drop_remove_axis_panzerschreck_knights_cross.rgd",
       "sha256": "3367e43e50b9891387ebbc008d8dd9595f5334e8069ac9d6695523af06863eec"
+    },
+    {
+      "file": "abilities/hedgefire_drop_remove_axis_pzb39.rgd",
+      "sha256": "9da31d1261d20132227f20e53d711cea4e8e837b668b32b136bd31e9553da3ed"
     },
     {
       "file": "abilities/hedgefire_drop_remove_commonwealth_boys_at_rifle.rgd",
@@ -1989,77 +2163,77 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
-      "sha256": "79effed26a13d707e421fa7f3305de4283b8617e4cee5e5474565e4e1edeb29b"
+      "sha256": "29e3e4aa428964c5bf0ccc730ec1b8f60eee687dc58a8deda5694f720cd55218"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd",
-      "sha256": "5a58d889b6a8accff5bad36b84be9b1b736951d02c5b7105362022dc6c02e8aa"
+      "sha256": "c01f036c5bb56fc86d6c5d8e492daf7cf0341c31bed8d3593eedaa25ef1f8901"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
-      "sha256": "f0736b8b626b3e4ab988de24e83d414b644e96eff76f688f91fb3a077c8a147f"
+      "sha256": "67230b8a6fc6a2c91c018a604b1a72d879a9e61507a85219868c30b85b0e529a"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_57mm_sp.rgd",
-      "sha256": "f7e8d48fdda2d19bb4c42dcd9443f28e0be6b0eb61b025bdc7c04b48da8018cb"
+      "sha256": "79ff9db924b96e8a0b6033a03a1374cc5f50e1e739de2d77e3605b439e3fd601"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_mg42_sp.rgd",
-      "sha256": "9ba055e8d10fe89f8550dbe871b0535652976fc7b4f82fd38f25edaaf49ed702"
+      "sha256": "929e8b79738adfb3a16267ff320d18b9d6d46da39c9d088f4b0f38f73a47e1ee"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_no_veterancy_bonus.rgd",
-      "sha256": "c53dbc4e98fffead11072ba567fbe9f8616190880dc7ce69ad77318673db23d1"
+      "sha256": "cb85859cb0e10499eab28206ded74a5273695956272106bb9459dd6e87d0f7bd"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_sniper_sp.rgd",
-      "sha256": "2612cd2f458f569ffbfc98a161e3bcd1fa9cda1f02ab23a58e8868e94cf9b1bc"
+      "sha256": "cab467b1a03a53a901d9a27624826f19be0f5e047c0752d89010b56624084d03"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/flamethrower_test.rgd",
-      "sha256": "cd5d516fd86ecefd4bdca563e70caf3066ff7ef0d6efd273d09f50c70383cab1"
+      "sha256": "d5f6eb2e18c7775aa3d9eca21437a8ae9ceb93ff4aabfed19f2cdea77591d68b"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/infantry_piper_squad.rgd",
-      "sha256": "9d7de1bdcd3fcedd016e8bbc16f26747214daf71e9d27f869e1e5b09059a047a"
+      "sha256": "d11957a32aa28214f079883dc74903683addd397913a41668c5d7d124285fde7"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/lieutenant_sp_m08.rgd",
-      "sha256": "ad2767a8ba1ecba2e588cc97f73d551112a0723936e698fa7049ddd380682ba3"
+      "sha256": "cc286550f9de3fddbdb64ab2dfb3d2aae0b16c6b7960830d1db0228d7ccda37a"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/rifleman_squad_reinforcement.rgd",
-      "sha256": "285eeb984bb0cbcdc5cadd538999b1603b47a80ec6338c37c73793ab53241130"
+      "sha256": "5a8f049455db9d1b955caa6279c681ad93a20f093ca08ef8c06475e936d3a653"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/sapper_anim_test_squad.rgd",
-      "sha256": "b94ee382bac2f1da06f010cc5ca68409282f7f027a6eed6bbadefd3f45cf55f1"
+      "sha256": "348f6f889fdbb592cbcba7a77d61cffbe528dbe1142876901e91c9390f2174b7"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad.rgd",
-      "sha256": "4fb0527cd61d131736e2cb4f9b3ef06e6ae51a97486c4d8e40db22d00942713c"
+      "sha256": "b5c5d282b6f1e4925e959ccf43b3c65482912a8dd341161cf64b6fc6b1fc9069"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
-      "sha256": "13b467450fcecd8b4e4863359081cb69692839e1f5a0e8c81a9a82153c9268b8"
+      "sha256": "9a94df08791f412145b8d1e4a06bc69ca8c03c79e2ddec92e2826d0b621fd2a6"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
-      "sha256": "5742e7459cccc9be6f5ff6e1e33a5c8f2923011991358782f92eb2c47b75640a"
+      "sha256": "605393577b4441343ddad8b7e3b97e6f842fd49db03ba41deb543ba356b2fdda"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_starting.rgd",
-      "sha256": "8d05477b790695cbd3fd7e88ee6dbcbe967dea6fcf46348362be57d1efca1694"
+      "sha256": "478ff3b2980b7447e5c69599d65f234699d4c40c3c13c2967e21d55529f8ae79"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/vehicle_crew_squad.rgd",
-      "sha256": "143aa1685779ac653fc89901214a5d3b1444bb77bc29c4ace8a01680f9e05fdb"
+      "sha256": "b5654c959b6ec3dba9a8066310178a4fafd66399d0fe77717cb22c3b8ff9b8b4"
     }
   ],
   "data_files": [
     {
       "file": "Data/scar/hedgefire_squad_weapons.scar",
-      "sha256": "0d2c29c27e3811ca9d65c77d7bff4192af8d6f37e4e1483f2d1eab4a20db0912"
+      "sha256": "48c9d885b38a96bd3529476e7c0c51a36be69c00a76fb04070e94bda678b47ef"
     },
     {
       "file": "Data/scar/scarutil.scar",
@@ -2185,6 +2359,78 @@
     ],
     [
       19020429,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020430,
+      "Drop M6A3C Bazookas"
+    ],
+    [
+      19020431,
+      "Puts every M6A3C bazooka the squad holds on the ground beside it."
+    ],
+    [
+      19020432,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020433,
+      "Drop Granatbuchse 39s"
+    ],
+    [
+      19020434,
+      "Puts every Granatbuchse 39 the squad holds on the ground beside it."
+    ],
+    [
+      19020435,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020436,
+      "Drop Panzerbuchse 39s"
+    ],
+    [
+      19020437,
+      "Puts every Panzerbuchse 39 the squad holds on the ground beside it."
+    ],
+    [
+      19020438,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020439,
+      "Drop M1919A6 Machine Guns"
+    ],
+    [
+      19020440,
+      "Puts every M1919A6 the squad holds on the ground beside it."
+    ],
+    [
+      19020441,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020442,
+      "Drop M1941 Machine Guns"
+    ],
+    [
+      19020443,
+      "Puts every M1941 the squad holds on the ground beside it."
+    ],
+    [
+      19020444,
+      "Any squad, own or enemy, can pick it up."
+    ],
+    [
+      19020445,
+      "Drop MG34s"
+    ],
+    [
+      19020446,
+      "Puts every MG34 the squad holds on the ground beside it."
+    ],
+    [
+      19020447,
       "Any squad, own or enemy, can pick it up."
     ]
   ],

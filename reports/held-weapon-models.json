@@ -7,6 +7,8 @@
    "slot_item/allies_m1918_bar.rgd"
   ],
   "boys_at_rifle_visible": [
+   "slot_item/axis_grb39.rgd",
+   "slot_item/axis_pzb39.rgd",
    "slot_item/commonwealth_boys_at_rifle.rgd"
   ],
   "bren_visible": [
@@ -20,7 +22,8 @@
    "slot_item/axis_flammenwerfer_42_item.rgd"
   ],
   "g43_visible": [
-   "slot_item/panzer_elite_g43.rgd"
+   "slot_item/panzer_elite_g43.rgd",
+   "slot_item/panzer_elite_g43_scoped.rgd"
   ],
   "hf_cal50_visible": [
    "slot_item/allies_50cal_hmg_squad_item.rgd"
@@ -38,17 +41,34 @@
   "lightmg42_visible": [
    "slot_item/axis_mg42.rgd"
   ],
+  "m1919a6_visible": [
+   "slot_item/allies_m1919a6_lmg_item.rgd"
+  ],
+  "m1941_lmg_visible": [
+   "slot_item/allies_m1941_lmg_item.rgd"
+  ],
   "m1a1_thompson_visible": [
    "slot_item/allies_thompson_smg.rgd"
   ],
+  "m1garand_visible": [
+   "slot_item/allies_m12_shotgun.rgd"
+  ],
+  "m3_greasegun_visible": [
+   "slot_item/allies_m3_grease_gun.rgd"
+  ],
   "m9_bazooka_visible": [
-   "slot_item/allies_m9bazooka.rgd"
+   "slot_item/allies_m9bazooka.rgd",
+   "slot_item/allies_m9bazooka_m6a3c.rgd"
+  ],
+  "mg34_visible": [
+   "slot_item/axis_mg34.rgd"
   ],
   "mp40_visible": [
    "slot_item/axis_mp40_smg.rgd"
   ],
   "mp44_visible": [
    "slot_item/axis_mp44.rgd",
+   "slot_item/axis_stg44_zf4.rgd",
    "slot_item/panzer_elite_mp44.rgd"
   ],
   "panzerschreck_visible": [
@@ -61,6 +81,9 @@
   ],
   "recoilless_visible": [
    "slot_item/allies_m18_recoilless_rifle.rgd"
+  ],
+  "sten_submg_visible": [
+   "slot_item/cw_sten_smg.rgd"
   ]
  },
  "pending": [],
@@ -419,6 +442,23 @@
    "hmg_ammobelt3_bone"
   ]
  },
+ "light_machine_guns": {
+  "base": "art/models/weapons/light_machineguns",
+  "removed": [
+   "transition weapon|mg42-light|weapon|-|stop|aim|stand|aim -> weapon|mg42-light|weapon|-|stop|aim|stand|reload_bren",
+   "transition weapon|mg42-light|weapon|-|stop|aim|stand|reload_bren -> weapon|mg42-light|weapon|-|stop|aim|stand|aim",
+   "transition weapon|mg42-light|weapon|-|stop|aim|stand|fire -> weapon|mg42-light|weapon|-|stop|aim|stand|reload_bren",
+   "transition weapon|mg42-light|weapon|-|stop|aim|crouch|aim -> weapon|mg42-light|weapon|-|stop|aim|crouch|reload_bren",
+   "transition weapon|mg42-light|weapon|-|stop|aim|crouch|reload_bren -> weapon|mg42-light|weapon|-|stop|aim|crouch|aim",
+   "transition weapon|mg42-light|weapon|-|stop|aim|crouch|fire -> weapon|mg42-light|weapon|-|stop|aim|crouch|reload_bren",
+   "transition weapon|mg42-light|weapon|-|prone|stop|aim|aim -> weapon|mg42-light|weapon|-|prone|stop|aim|reload_bren",
+   "transition weapon|mg42-light|weapon|-|prone|stop|aim|reload_bren -> weapon|mg42-light|weapon|-|prone|stop|aim|aim",
+   "transition weapon|mg42-light|weapon|-|prone|stop|aim|fire -> weapon|mg42-light|weapon|-|prone|stop|aim|reload_bren",
+   "transition bipod|default -> bipod|bren",
+   "transition bipod|default -> bipod|mg42"
+  ],
+  "source": "Blitzkrieg/Archives/BKDataPatch.sga, Blitzkrieg/Archives/BKData.sga, Blitzkrieg/Archives/BKArt.sga"
+ },
  "soldiers": [
   {
    "animator": "races\\allies\\soldiers\\engineer",
@@ -466,6 +506,36 @@
      "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
      "variables": [
       "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
      ]
     }
    ]
@@ -538,9 +608,39 @@
      ]
     },
     {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
      "model": "Allies\\Soldiers\\Weapons\\M9_Bazooka",
      "variables": [
       "m9_bazooka_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
      ]
     },
     {
@@ -571,6 +671,12 @@
      "model": "Allies\\Soldiers\\Weapons\\M18_57mm_Recoiless_Rifle",
      "variables": [
       "recoilless_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
      ]
     }
    ]
@@ -630,6 +736,30 @@
      "variables": [
       "leeenfield_visible"
      ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
     }
    ]
   },
@@ -682,6 +812,30 @@
      "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
      "variables": [
       "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
      ]
     }
    ]
@@ -739,6 +893,36 @@
      "variables": [
       "leeenfield_visible"
      ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
     }
    ]
   },
@@ -787,6 +971,42 @@
      "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
      "variables": [
       "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
      ]
     }
    ]
@@ -839,6 +1059,42 @@
      "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
      "variables": [
       "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
      ]
     }
    ]
@@ -893,6 +1149,42 @@
      "variables": [
       "leeenfield_visible"
      ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
     }
    ]
   },
@@ -944,6 +1236,42 @@
      "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
      "variables": [
       "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
      ]
     }
    ]
@@ -1003,6 +1331,42 @@
      "variables": [
       "leeenfield_visible"
      ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
     }
    ]
   },
@@ -1059,6 +1423,42 @@
      "variables": [
       "leeenfield_visible"
      ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
     }
    ]
   },
@@ -1111,6 +1511,42 @@
      "variables": [
       "leeenfield_visible"
      ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
     }
    ]
   },
@@ -1155,6 +1591,30 @@
      "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
      "variables": [
       "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
      ]
     }
    ]
@@ -1209,6 +1669,36 @@
      "variables": [
       "leeenfield_visible"
      ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
     }
    ]
   },
@@ -1247,6 +1737,36 @@
      "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
      "variables": [
       "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
      ]
     }
    ]
@@ -1288,6 +1808,30 @@
      "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
      "variables": [
       "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
      ]
     }
    ]
@@ -1331,6 +1875,36 @@
      "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
      "variables": [
       "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
      ]
     }
    ]
@@ -1376,6 +1950,42 @@
      "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
      "variables": [
       "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
      ]
     }
    ]
@@ -1424,6 +2034,42 @@
      "variables": [
       "leeenfield_visible"
      ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
     }
    ]
   },
@@ -1469,6 +2115,42 @@
      "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
      "variables": [
       "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
      ]
     }
    ]
@@ -1523,6 +2205,42 @@
      "variables": [
       "leeenfield_visible"
      ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
     }
    ]
   },
@@ -1567,11 +2285,11 @@
  "files": [
   {
    "file": "art/models/races/allies/soldiers/engineer.abp",
-   "sha256": "5ef62f797cf2cafe361931428252ae39f99f0bca39cd46c467548098ce7ddda4"
+   "sha256": "758152b16c9434f4695b8ca4407d5b795ac73e3877eae9849d1ac91404ece48f"
   },
   {
    "file": "art/models/races/allies/soldiers/medic.abp",
-   "sha256": "d318ae1765ec18d48812ab34521d95235587d6782c6d1b97d4640d2c1625758a"
+   "sha256": "3139d198ac1828df502d15e616eb5996c443d7de6ab026194558ea95b652eeef"
   },
   {
    "file": "art/models/races/allies/soldiers/officer_lieutenant.abp",
@@ -1579,15 +2297,15 @@
   },
   {
    "file": "art/models/races/allies/soldiers/paratrooper.abp",
-   "sha256": "e05ba463e83df1d8117d306b01fdbc0aa4b5e38ee3ced8f4ac6d99b724d192c5"
+   "sha256": "5f24782eb1b6a9f337a5beff7278f57161a0ca1b11958351cd5774e94fc0591d"
   },
   {
    "file": "art/models/races/allies/soldiers/ranger.abp",
-   "sha256": "537f5ce481e9608cab86212945ac7240d3227c61a3f4ac7ad523c873fac403c7"
+   "sha256": "d978b73d601ce0c66cb696505243eeeefbd33781b8f4afa2ae21574c943ef9cf"
   },
   {
    "file": "art/models/races/allies/soldiers/rifleman.abp",
-   "sha256": "356c6ddae272f987c6b0a6d7699b93c16420af10e8fe4895596023dab014a7b0"
+   "sha256": "d5cd75e09d1ff81c630d783a6ba89534d5ee5eda0a296609aef8aec3d17affe5"
   },
   {
    "file": "art/models/races/allies/soldiers/weapons/hedgefire_cal50_held.rgm",
@@ -1607,23 +2325,23 @@
   },
   {
    "file": "art/models/races/axis/soldiers/engineer.abp",
-   "sha256": "53ec294ad87b1c25a8b7db11c88c3529ffb00d4cf6b12629adfc52fa289d0639"
+   "sha256": "04f391fe5f26bcdf82865d2f4fbf3f81b9caa7556eaa2b46176cc8a78e1bbf30"
   },
   {
    "file": "art/models/races/axis/soldiers/knight.abp",
-   "sha256": "5e452a7b955327cdff45e41dbf3d35a976aaa0098f29b350c59bd6bf2d630045"
+   "sha256": "6593d7e023f8b23be21a48be84fbb79d8b291a6e929469c59d56e8db3fb54675"
   },
   {
    "file": "art/models/races/axis/soldiers/panzergrenadier.abp",
-   "sha256": "fd23575fa58ca5366e5f8820636fa757dee2e2d88c78b9592e37957c18a414ca"
+   "sha256": "1d2741515b7b205ff9b960113db2bcd82c3842fcd64ca51d9a6c44b79e22faf2"
   },
   {
    "file": "art/models/races/axis/soldiers/tiger_crew.abp",
-   "sha256": "fec4e7ea690169bdb7e7ec4f133e2ccbf7704d705ee854b7b4bc1b2132955be8"
+   "sha256": "f7c821eb608be588b581f773e0946b34fce20e3c432218dadd33a67c6cf3478b"
   },
   {
    "file": "art/models/races/axis/soldiers/volksgrenadier.abp",
-   "sha256": "87765097d10c59549634764f3342578bd6523bcfff589a3833a6c58508b00436"
+   "sha256": "9639832fc9daf02a656a75d1eb75a234b4e1de68a9ba384ccb4c8ffed192b9e4"
   },
   {
    "file": "art/models/races/axis/soldiers/weapons/hedgefire_mg42_hmg_held.rgm",
@@ -1635,11 +2353,11 @@
   },
   {
    "file": "art/models/races/axis/soldiers/wehrmacht.abp",
-   "sha256": "e2fabf85db6269189108b5b70bb98aeb8202874eb89531f1c3df9c1a0a19c2dc"
+   "sha256": "ba9ff7e4d88de69a99a5bee68565924a73fa08472e300e7ae990c8687bb85e26"
   },
   {
    "file": "art/models/races/common/completemotiontree.abp",
-   "sha256": "b108569727b480186efdef8199710a25451eb61f08fedf518391f85090248c34"
+   "sha256": "e0a331072768e75439ff1f6f1af96466fa122f192e4240911c47282a09e83c63"
   },
   {
    "file": "art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.rga",
@@ -1659,43 +2377,59 @@
   },
   {
    "file": "art/models/races/commonwealth/soldiers/captain.abp",
-   "sha256": "bb0dc385161d8539627b62fc1ef1c86a76530b2bc94f351f2879882ff6114e41"
+   "sha256": "ab07e5812bf9494197b65735b2a711f227f2cabaf820c3edcefb9337bf79d08f"
   },
   {
    "file": "art/models/races/commonwealth/soldiers/commando.abp",
-   "sha256": "5e454bb9581a530710ee66db50fd37e8d468ae2795245fe9b2d466846f16abd9"
+   "sha256": "f58d2e96908a3bca1b684ee8535703eaa20d404ddafdfc2749f1538c98292e72"
   },
   {
    "file": "art/models/races/commonwealth/soldiers/lieutenant.abp",
-   "sha256": "ebef383ec95517d8fce02c1c468a3f841e8ce86fba47d0fb9bb84cca80124ed4"
+   "sha256": "c3d52ac93e742a94a503126f6ea8e11b9e41074d45183342ff8ef33501d9e38a"
   },
   {
    "file": "art/models/races/commonwealth/soldiers/piper.abp",
-   "sha256": "fe77fd80ff15fc9386a6bc69685d04f074fb2f8d783e764e7eb3df3a8e260476"
+   "sha256": "1700584db43d3ca548311992ae13c147c0c93050c646a9f03132252e48de151c"
   },
   {
    "file": "art/models/races/commonwealth/soldiers/sapper.abp",
-   "sha256": "73985bbb6d41f0af42965ff66dfb4e2ce7a0324cbd78dbc4083621eb30aaa400"
+   "sha256": "50d97e9245cddb0c4468f064c0ca97ba9fab0cfcdda789b99b0f528970c4a46e"
   },
   {
    "file": "art/models/races/commonwealth/soldiers/tommy.abp",
-   "sha256": "8d9226c7a0610c5f75ff60e0e2d3efdfe855863640abd4dbf758e0544f0e2df4"
+   "sha256": "06bcaae376575cdee1412830c815d246e9ca5c70f6a6a75e00494c9bc72dcc16"
   },
   {
    "file": "art/models/races/panzerelite/soldiers/fallshirmjager.abp",
-   "sha256": "634fc08ccc09b281aaecd52daf2e82cd23432ecd2222850aa6e150a4938cca62"
+   "sha256": "c304985a36b3c64025afec611d7781523a05b5d19118cb127595f6454b8d0e8b"
   },
   {
    "file": "art/models/races/panzerelite/soldiers/luftwaffe.abp",
-   "sha256": "f8d55a1f1851785e3d867bc8ebbdf25c89d1def47a7130eb724b6d0def1d2893"
+   "sha256": "2bb53c6a2bfac10409b84b9a6ae0b0d8718311aecca26a072af6cb01e06e47a2"
   },
   {
    "file": "art/models/races/panzerelite/soldiers/pgrenadier.abp",
-   "sha256": "5ca5ece2b4e510d1c281d5255c94589631568f0798cd3e7427dd623637529319"
+   "sha256": "cdb57e6325a4518413881101dcaac0c3e0889fc8967199a237d62a95056437f3"
   },
   {
    "file": "art/models/races/panzerelite/soldiers/tankbuster.abp",
-   "sha256": "35a9d71233e1562c826656ee1fce9c6b150e6c2f245e66c2a151a5e45c9802c6"
+   "sha256": "43686086669edf5e5dabf830e02aaa39b0c048cf82822e437f496dacde9192a7"
+  },
+  {
+   "file": "art/models/weapons/light_machineguns.rga",
+   "sha256": "fd281054d39bcc51b3f0654bcf36e824627d33a78e4937abc705c9b710360c7c"
+  },
+  {
+   "file": "art/models/weapons/light_machineguns.rgm",
+   "sha256": "4faab0dcc7678823b0853c8a78bdda887269be4414a3cd7bd3d6ec07c140ee53"
+  },
+  {
+   "file": "art/models/weapons/light_machineguns.rgo",
+   "sha256": "ec7c216d63cd80d366ebefdf0e2a0d8df0b0a098bbb9a65da05f442a57526205"
+  },
+  {
+   "file": "art/models/weapons/light_machineguns.sua",
+   "sha256": "f89c406612f8defa0ef03bd91936e797d83b3d1220ce8bb6ccfe836baf0b04f6"
   }
  ],
  "failures": []

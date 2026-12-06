@@ -195,7 +195,33 @@ TZ_Run({
   were withdrawn with the range change; they are in Git history at commit `d377837`.
 - Near the map edge a spawned squad is moved to where it fits, so a distance is what the case
   measures (`World_DistancePointToPoint` of the two positions), not what it asked for: in a lane
-  150 m from the start, trucks asked for 60 and 75 m away stood 43 and 57 m away.
+  150 m from the start, trucks asked for 60 and 75 m away stood 43 and 57 m away, and soldiers asked
+  for 32 and 41 m away stood 27.9 and 34.2 m away (`blitzkrieg_weapons`, run `20261206T104953Z`; that
+  case leaves lane 150 out and checks the distance it measured).
+- Squads move by themselves when they meet the enemy: their squad AI plans
+  ([infantry-behaviour.md](infantry-behaviour.md)) take them to cover, toward the enemy or away from
+  it. A case that measures a weapon's range from where a man stands sets both sides' retaliation and
+  reaction plans to the stock `empty-plan` (`Squad_SetRetaliationPlan(squad, "empty-plan")`,
+  `Squad_SetReactionPlan`), as stock `groups.scar` makes a squad "act dumb": with their plans, a
+  one-man holder and a one-man target 34 m apart each stepped about 2 m back and stood 36.2 m apart,
+  out of a 35 m weapon's range, and neither fired again (`blitzkrieg_weapons`, run
+  `20261206T114030Z`). `Squad_GetAttackTargets(squad, group)` fills `group` with the squad's
+  current targets, which tells "cannot reach it" (none) from "does not fire at it".
+- `Squad_IsAttacking(squad, 1)` also answers for the second before the call: a squad whose target is
+  replaced by one beyond its range still reads as attacking just after (`blitzkrieg_weapons`, run
+  `20261206T084812Z`: every weapon "engaged" 41 m away right after a fight at 32 m), so a case ignores
+  the first 2 s after it sets a scene. A price is read exactly with the tester's income stopped
+  (`Modify_PlayerResourceRate(me, RT_Manpower, 0)`, and munitions and fuel): the same run took about
+  19 manpower of income between the reading before a click and the one after the queue.
+- `SGroup_GetAvgHealth` divides by the squad's full size, its dead men included: a US line squad cut
+  to one man at full health read 0.17 (run `20261206T093255Z`). Read each living man's
+  `Entity_GetHealthPercentage` instead, and heal with `Entity_SetHealth(entity, 1.0)`. A squad's men
+  also stand metres in front of its centre, so a range measured from a squad's position to a whole
+  enemy squad is short by that much (an M1941 with the BAR's 35 m hit a squad whose centre stood
+  40.8 m away, run `20261206T091117Z`): cut a target squad to one man. On `2p_argentan_crossroads`
+  from the western start, a target in lane 70 (`TZ_NearStart(47 to 56, 70)`) lost health while the
+  tester's only squad neither fired nor moved, at 32 and 41 m alike (runs `20261206T091117Z`,
+  `094430Z`, `101829Z`; the cause was not found): `blitzkrieg_weapons` leaves that lane out.
 - Arguments measured in game (2026-11-22): `Squad_IsAttacking(squad, seconds)`;
   `Player_CanSeeSquad(player, squad, all)` needs its third, boolean argument; `Squad_CanSeeSquad`,
   `Entity_CanSeeEntity` and `Entity_CanAttackNow` refused every two- to four-argument list tried.

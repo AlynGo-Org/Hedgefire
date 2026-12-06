@@ -19,10 +19,14 @@ const {crc32} = require('node:zlib');
 const kit = path.resolve(__dirname, '..', '..');
 const suite = path.join(kit, 'tools/rgd-suite');
 const dist = path.join(suite, 'bundled/rgd-tools/dist');
-const {createAndLoadDictionaries} = require(path.join(dist, 'dictionary'));
+const {createAndLoadDictionaries, addToDictionary} = require(path.join(dist, 'dictionary'));
 const {parseRgd} = require(path.join(dist, 'reader'));
 const {buildRgd} = require(path.join(dist, 'writer'));
 const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.TXT')]);
+// Names the suite's dictionary lacks that Hedgefire's files hold: a building's squad table past
+// squad_20, as Blitzkrieg's platoon support building goes to squad_23 (the weapon shops' stand-ins go
+// further). Without them such entries read back as bare hashes, which a layer cannot find again.
+for (let i = 21; i <= 99; i++) addToDictionary(dict, `squad_${i}`);
 const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
 const source = path.join(kit, 'workspace/Hedgefire/DataAttrib/attrib');
 const TABLE_TYPES = [100, 101];

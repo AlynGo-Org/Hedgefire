@@ -1,0 +1,1119 @@
+{
+  "ok": true,
+  "design": "docs/blitzkrieg-weapons.md",
+  "settings": "config/blitzkrieg-copies.json, config/blitzkrieg-weapons.json, config/weapon-production.json",
+  "weapons": [
+    {
+      "id": "m6a3c_bazooka",
+      "from": "allies_m9bazooka_m6a3c",
+      "item": "slot_item/allies_m9bazooka_m6a3c.rgd",
+      "weapon": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m1_bazooka_atw_m6a3c.rgd",
+      "name": "M9 Bazooka (M6A3C Rockets)",
+      "icon": "weapons\\weapon_bazooka_m6a3c"
+    },
+    {
+      "id": "m1919a6",
+      "from": "allies_m1919a6_lmg_item",
+      "item": "slot_item/allies_m1919a6_lmg_item.rgd",
+      "weapon": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a6_lmg.rgd",
+      "name": "M1919A6 Machine Gun",
+      "icon": "weapons\\weapon_m1919a6"
+    },
+    {
+      "id": "m1941",
+      "from": "allies_m1941_lmg_item",
+      "item": "slot_item/allies_m1941_lmg_item.rgd",
+      "weapon": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1941_lmg.rgd",
+      "name": "M1941 Johnson Machine Gun",
+      "icon": "weapons\\weapon_m1941"
+    },
+    {
+      "id": "m12_shotgun",
+      "from": "allies_m12_shotgun",
+      "item": "slot_item/allies_m12_shotgun.rgd",
+      "weapon": "weapon/allies/small_arms/single_fire/rifle/m12_trenchgun.rgd",
+      "name": "M1912 Trench Gun",
+      "icon": "weapons\\weapon_m12_trenchgun"
+    },
+    {
+      "id": "m3_grease_gun",
+      "from": "allies_m3_grease_gun",
+      "item": "slot_item/allies_m3_grease_gun.rgd",
+      "weapon": "weapon/allies/small_arms/machine_gun/sub_machine_gun/hedgefire_bk_m3_smg.rgd",
+      "name": "M3 Grease Gun",
+      "icon": "weapons\\weapons_m3_grease_gun"
+    },
+    {
+      "id": "sten",
+      "from": "cw_sten_smg",
+      "item": "slot_item/cw_sten_smg.rgd",
+      "weapon": "weapon/allies_cw/small_arms/machine_gun/sub_machine_gun/hedgefire_bk_cw_sten_smg.rgd",
+      "name": "Sten",
+      "icon": "weapons\\weapon_sten"
+    },
+    {
+      "id": "grb39",
+      "from": "axis_grb39",
+      "item": "slot_item/axis_grb39.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/grenade/granatbuchse39.rgd",
+      "name": "Granatbuchse 39",
+      "icon": "weapons\\weapon_boysAT"
+    },
+    {
+      "id": "pzb39",
+      "from": "axis_pzb39",
+      "item": "slot_item/axis_pzb39.rgd",
+      "weapon": "weapon/panzerbuchse_at_rifle_pzb39.rgd",
+      "name": "Panzerbuchse 39",
+      "icon": "weapons\\weapon_boysAT"
+    },
+    {
+      "id": "mg34",
+      "from": "axis_mg34",
+      "item": "slot_item/axis_mg34.rgd",
+      "weapon": "weapon/axis/small_arms/machine_gun/light_machine_gun/mg34_lmg.rgd",
+      "name": "MG34",
+      "icon": "weapons\\weapon_mg42"
+    },
+    {
+      "id": "stg44_zf4",
+      "from": "axis_stg44_zf4",
+      "item": "slot_item/axis_stg44_zf4.rgd",
+      "weapon": "weapon/axis/small_arms/machine_gun/sub_machine_gun/mp44_assault_rifle_kch_zf.rgd",
+      "name": "StG 44 with ZF4 Scope",
+      "icon": "weapons\\weapon_mp44"
+    },
+    {
+      "id": "g43_scoped",
+      "from": "panzer_elite_g43_scoped",
+      "item": "slot_item/panzer_elite_g43_scoped.rgd",
+      "weapon": "weapon/axis_pe/small_arms/single_fire/rifle/gewehr_43_scoped.rgd",
+      "name": "G43 with Scope",
+      "icon": "weapons\\weapon_gewehr43_scoped"
+    }
+  ],
+  "scaling": [
+    {
+      "id": "m6a3c_bazooka",
+      "weapon": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m1_bazooka_atw_m6a3c.rgd",
+      "reference": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m1_bazooka_atw.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          45,
+          35
+        ],
+        "range.mid.medium": [
+          20,
+          17
+        ],
+        "range.mid.distant": [
+          40,
+          35
+        ],
+        "damage.min": [
+          70,
+          75
+        ],
+        "damage.max": [
+          100,
+          75
+        ],
+        "accuracy.short": [
+          1.25,
+          1
+        ],
+        "accuracy.medium": [
+          0.85,
+          0.6
+        ],
+        "accuracy.long": [
+          0.65,
+          0.35
+        ],
+        "accuracy.distant": [
+          0.45,
+          0.35
+        ],
+        "reload.duration.min": [
+          12,
+          7.5
+        ],
+        "reload.duration.max": [
+          12,
+          8.5
+        ]
+      }
+    },
+    {
+      "id": "m1919a6",
+      "weapon": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a6_lmg.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1918_browning_automatic_rifle.rgd",
+      "ratios": {
+        "damage": 1.2414,
+        "accuracy": 1.0323,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1.1111,
+          "cooldown.duration": 1.2857,
+          "reload.duration": 1.5
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.short": [
+          10,
+          8
+        ],
+        "range.mid.medium": [
+          20,
+          17
+        ],
+        "range.mid.distant": [
+          45,
+          35
+        ],
+        "damage.min": [
+          16,
+          8.6897
+        ],
+        "damage.max": [
+          20,
+          8.6897
+        ],
+        "accuracy.short": [
+          0.75,
+          0.7742
+        ],
+        "accuracy.medium": [
+          0.4,
+          0.4645
+        ],
+        "accuracy.long": [
+          0.25,
+          0.2065
+        ],
+        "accuracy.distant": [
+          0.2,
+          0.2065
+        ],
+        "burst.rate_of_fire.min": [
+          8,
+          7
+        ],
+        "burst.rate_of_fire.max": [
+          8,
+          7
+        ],
+        "burst.duration.min": [
+          1.25,
+          0.8333
+        ],
+        "burst.duration.max": [
+          1.25,
+          1.3889
+        ],
+        "cooldown.duration.min": [
+          2,
+          1.9286
+        ],
+        "cooldown.duration.max": [
+          2.5,
+          2.5714
+        ],
+        "reload.duration.min": [
+          5,
+          3.75
+        ],
+        "reload.duration.max": [
+          5.5,
+          5.25
+        ]
+      }
+    },
+    {
+      "id": "m1941",
+      "weapon": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1941_lmg.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1918_browning_automatic_rifle.rgd",
+      "ratios": {
+        "damage": 1.069,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 1.25,
+          "burst.duration": 0.8889,
+          "cooldown.duration": 1,
+          "reload.duration": 0.7857
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.short": [
+          10,
+          8
+        ],
+        "range.mid.medium": [
+          20,
+          17
+        ],
+        "range.mid.distant": [
+          45,
+          35
+        ],
+        "damage.min": [
+          13,
+          7.4828
+        ],
+        "damage.max": [
+          18,
+          7.4828
+        ],
+        "accuracy.distant": [
+          0.15,
+          0.2
+        ],
+        "burst.rate_of_fire.min": [
+          10,
+          8.75
+        ],
+        "burst.rate_of_fire.max": [
+          10,
+          8.75
+        ],
+        "burst.duration.min": [
+          1,
+          0.6667
+        ],
+        "burst.duration.max": [
+          1,
+          1.1111
+        ],
+        "reload.duration.min": [
+          2.5,
+          1.9643
+        ],
+        "reload.duration.max": [
+          3,
+          2.75
+        ]
+      }
+    },
+    {
+      "id": "m12_shotgun",
+      "weapon": "weapon/allies/small_arms/single_fire/rifle/m12_trenchgun.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg.rgd",
+      "ratios": {
+        "damage": 5.6667,
+        "accuracy": 1.5411,
+        "timings": {},
+        "fire_alike": false,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          30,
+          35
+        ],
+        "range.mid.long": [
+          20,
+          35
+        ],
+        "range.mid.distant": [
+          25,
+          35
+        ],
+        "damage.min": [
+          70,
+          28.3333
+        ],
+        "damage.max": [
+          100,
+          28.3333
+        ],
+        "accuracy.medium": [
+          0.55,
+          0.3082
+        ],
+        "accuracy.long": [
+          0.35,
+          0.1541
+        ],
+        "accuracy.distant": [
+          0.35,
+          0.1541
+        ]
+      }
+    },
+    {
+      "id": "m3_grease_gun",
+      "weapon": "weapon/allies/small_arms/machine_gun/sub_machine_gun/hedgefire_bk_m3_smg.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg.rgd",
+      "ratios": {
+        "damage": 0.9333,
+        "accuracy": 0.8973,
+        "timings": {
+          "burst.rate_of_fire": 0.6364,
+          "burst.duration": 1.5714,
+          "cooldown.duration": 1.1364,
+          "reload.duration": 1.0185
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.short": [
+          10,
+          8
+        ],
+        "range.mid.medium": [
+          20,
+          17
+        ],
+        "range.mid.distant": [
+          45,
+          35
+        ],
+        "damage.min": [
+          11,
+          4.6667
+        ],
+        "damage.max": [
+          17,
+          4.6667
+        ],
+        "accuracy.short": [
+          0.75,
+          0.6729
+        ],
+        "accuracy.medium": [
+          0.45,
+          0.1795
+        ],
+        "accuracy.long": [
+          0.07,
+          0.0897
+        ],
+        "accuracy.distant": [
+          0.04,
+          0.0897
+        ],
+        "burst.rate_of_fire.min": [
+          7,
+          6.3636
+        ],
+        "burst.rate_of_fire.max": [
+          7,
+          6.3636
+        ],
+        "burst.duration.min": [
+          1.43,
+          1.9643
+        ],
+        "burst.duration.max": [
+          1.43,
+          2.75
+        ],
+        "cooldown.duration.min": [
+          1,
+          3.8636
+        ],
+        "cooldown.duration.max": [
+          1.5,
+          4.5455
+        ],
+        "reload.duration.min": [
+          2.5,
+          2.9537
+        ],
+        "reload.duration.max": [
+          3,
+          3.7685
+        ]
+      }
+    },
+    {
+      "id": "sten",
+      "weapon": "weapon/allies_cw/small_arms/machine_gun/sub_machine_gun/hedgefire_bk_cw_sten_smg.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg.rgd",
+      "ratios": {
+        "damage": 0.9,
+        "accuracy": 0.911,
+        "timings": {
+          "burst.rate_of_fire": 0.9091,
+          "burst.duration": 1.0989,
+          "cooldown.duration": 2.0455,
+          "reload.duration": 1.2037
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.short": [
+          10,
+          8
+        ],
+        "range.mid.medium": [
+          20,
+          17
+        ],
+        "range.mid.distant": [
+          45,
+          35
+        ],
+        "damage.min": [
+          11,
+          4.5
+        ],
+        "damage.max": [
+          16,
+          4.5
+        ],
+        "accuracy.short": [
+          0.85,
+          0.6832
+        ],
+        "accuracy.medium": [
+          0.4,
+          0.1822
+        ],
+        "accuracy.long": [
+          0.03,
+          0.0911
+        ],
+        "accuracy.distant": [
+          0.05,
+          0.0911
+        ],
+        "burst.rate_of_fire.min": [
+          10,
+          9.0909
+        ],
+        "burst.rate_of_fire.max": [
+          10,
+          9.0909
+        ],
+        "burst.duration.min": [
+          1,
+          1.3736
+        ],
+        "burst.duration.max": [
+          1,
+          1.9231
+        ],
+        "cooldown.duration.min": [
+          2,
+          6.9545
+        ],
+        "cooldown.duration.max": [
+          2.5,
+          8.1818
+        ],
+        "reload.duration.min": [
+          3,
+          3.4907
+        ],
+        "reload.duration.max": [
+          3.5,
+          4.4537
+        ]
+      }
+    },
+    {
+      "id": "grb39",
+      "weapon": "weapon/axis/ballistic_weapon/grenade/granatbuchse39.rgd",
+      "reference": "weapon/allies_cw/small_arms/single_fire/rifle/cw_lee_enfield_rifle_grenade.rgd",
+      "ratios": {
+        "damage": null,
+        "accuracy": null,
+        "timings": {
+          "reload.duration": 0.4571
+        },
+        "fire_alike": true,
+        "hit_alike": false
+      },
+      "changes": {
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.short": [
+          10,
+          8
+        ],
+        "range.mid.medium": [
+          30,
+          17
+        ],
+        "range.mid.long": [
+          45,
+          35
+        ],
+        "range.mid.distant": [
+          60,
+          35
+        ],
+        "reload.duration.min": [
+          4,
+          3.6571
+        ],
+        "reload.duration.max": [
+          4,
+          4.3429
+        ]
+      }
+    },
+    {
+      "id": "pzb39",
+      "weapon": "weapon/panzerbuchse_at_rifle_pzb39.rgd",
+      "reference": "weapon/boys_at_rifle.rgd",
+      "ratios": {
+        "damage": 1.0909,
+        "accuracy": 1.1429,
+        "timings": {
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          65,
+          35
+        ],
+        "range.mid.short": [
+          3.5,
+          8
+        ],
+        "range.mid.medium": [
+          12,
+          15
+        ],
+        "range.mid.long": [
+          45,
+          35
+        ],
+        "range.mid.distant": [
+          50,
+          35
+        ],
+        "damage.min": [
+          60,
+          65.4545
+        ],
+        "damage.max": [
+          60,
+          65.4545
+        ],
+        "accuracy.short": [
+          1,
+          0.8571
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.6286
+        ],
+        "accuracy.long": [
+          0.7,
+          0.4
+        ],
+        "accuracy.distant": [
+          0.6,
+          0.4
+        ],
+        "cooldown.duration.min": [
+          2,
+          1.2
+        ],
+        "cooldown.duration.max": [
+          3,
+          1.5
+        ]
+      }
+    },
+    {
+      "id": "mg34",
+      "weapon": "weapon/axis/small_arms/machine_gun/light_machine_gun/mg34_lmg.rgd",
+      "reference": "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_lmg.rgd",
+      "ratios": {
+        "damage": 0.9231,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 0.6,
+          "burst.duration": 1.67,
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.long": [
+          35,
+          40
+        ],
+        "range.mid.distant": [
+          45,
+          40
+        ],
+        "damage.min": [
+          16,
+          4.6154
+        ],
+        "damage.max": [
+          20,
+          4.6154
+        ],
+        "accuracy.short": [
+          0.65,
+          0.75
+        ],
+        "accuracy.medium": [
+          0.35,
+          0.3
+        ],
+        "accuracy.long": [
+          0.15,
+          0.13
+        ],
+        "accuracy.distant": [
+          0.1,
+          0.13
+        ],
+        "burst.rate_of_fire.min": [
+          15,
+          9
+        ],
+        "burst.rate_of_fire.max": [
+          15,
+          9
+        ],
+        "burst.duration.max": [
+          1.67,
+          3.34
+        ]
+      }
+    },
+    {
+      "id": "stg44_zf4",
+      "weapon": "weapon/axis/small_arms/machine_gun/sub_machine_gun/mp44_assault_rifle_kch_zf.rgd",
+      "reference": "weapon/axis/small_arms/machine_gun/sub_machine_gun/mp44_assault_rifle.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.0968,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1,
+          "reload.duration": 0.9167
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.short": [
+          10,
+          6
+        ],
+        "range.mid.medium": [
+          20,
+          13
+        ],
+        "range.mid.distant": [
+          45,
+          35
+        ],
+        "damage.min": [
+          14,
+          7
+        ],
+        "damage.max": [
+          20,
+          7
+        ],
+        "accuracy.short": [
+          0.75,
+          0.9871
+        ],
+        "accuracy.medium": [
+          0.55,
+          0.329
+        ],
+        "accuracy.long": [
+          0.3,
+          0.1097
+        ],
+        "accuracy.distant": [
+          0.1,
+          0.1097
+        ],
+        "burst.rate_of_fire.min": [
+          8,
+          7
+        ],
+        "burst.rate_of_fire.max": [
+          8,
+          7
+        ],
+        "burst.duration.min": [
+          1.25,
+          0.5
+        ],
+        "cooldown.duration.min": [
+          1,
+          1.5
+        ],
+        "cooldown.duration.max": [
+          1.5,
+          2
+        ],
+        "reload.duration.min": [
+          2.5,
+          3.2083
+        ],
+        "reload.duration.max": [
+          3,
+          3.6667
+        ]
+      }
+    },
+    {
+      "id": "g43_scoped",
+      "weapon": "weapon/axis_pe/small_arms/single_fire/rifle/gewehr_43_scoped.rgd",
+      "reference": "weapon/allies_cw/small_arms/single_fire/rifle/cw_lee_enfield_sharpshooter.rgd",
+      "ratios": {
+        "damage": 1.2353,
+        "accuracy": 0.9778,
+        "timings": {
+          "cooldown.duration": 0.5,
+          "reload.duration": 0.6154
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.short": [
+          15,
+          8
+        ],
+        "range.mid.medium": [
+          25,
+          17
+        ],
+        "range.mid.distant": [
+          48,
+          35
+        ],
+        "damage.min": [
+          27,
+          12.3529
+        ],
+        "damage.max": [
+          36,
+          12.3529
+        ],
+        "accuracy.short": [
+          0.55,
+          0.6844
+        ],
+        "accuracy.medium": [
+          0.65,
+          0.5378
+        ],
+        "accuracy.long": [
+          0.55,
+          0.3911
+        ],
+        "accuracy.distant": [
+          0.45,
+          0.3911
+        ],
+        "cooldown.duration.min": [
+          1.25,
+          0.6
+        ],
+        "cooldown.duration.max": [
+          1.5,
+          0.85
+        ],
+        "reload.duration.min": [
+          1.5,
+          0.9231
+        ],
+        "reload.duration.max": [
+          2.5,
+          1.2308
+        ]
+      }
+    }
+  ],
+  "files": [
+    {
+      "file": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m1_bazooka_atw_m6a3c.rgd",
+      "from": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m1_bazooka_atw_m6a3c.rgd",
+      "sha256": "caadac8132497e4901307676139c5ec9ea3064b7725ba3c7a6d0ecb4c7423b7d"
+    },
+    {
+      "file": "slot_item/allies_m9bazooka_m6a3c.rgd",
+      "from": "slot_item/allies_m9bazooka_m6a3c.rgd",
+      "sha256": "044ffa248287875f2e68b72a7f4af6ffe625c5e944b91c6674827969658fc612"
+    },
+    {
+      "file": "ebps/gameplay/props/allied_m9bazooka_m6a3c_item.rgd",
+      "from": "ebps/gameplay/props/allied_m9bazooka_m6a3c_item.rgd",
+      "sha256": "ddb676ffad176c93cfa11a411e2290a2e146ba0bb6c7954474f410498b5126a1"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a6_lmg.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a6_lmg.rgd",
+      "sha256": "4936d4b6de6bfa8dc3eb2979d4605400d01bd51c27b995bc003470c6ea5252b1"
+    },
+    {
+      "file": "slot_item/allies_m1919a6_lmg_item.rgd",
+      "from": "slot_item/allies_m1919a6_lmg_item.rgd",
+      "sha256": "c91d9488ae2fde5e2d23dc4152499c93b342017b9235353d7196882f662d96d4"
+    },
+    {
+      "file": "ebps/gameplay/props/allied_m1919a6_item.rgd",
+      "from": "ebps/gameplay/props/allied_m1919a6_item.rgd",
+      "sha256": "2b433df995c932684cccee82032f1029ad3b5ba8eca7292fbd951f0979c6a923"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1941_lmg.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1941_lmg.rgd",
+      "sha256": "41c0875b2f7c020412f1c5f54f1cf6d21039cc75f09850aada3e6b953ca12f90"
+    },
+    {
+      "file": "slot_item/allies_m1941_lmg_item.rgd",
+      "from": "slot_item/allies_m1941_lmg_item.rgd",
+      "sha256": "3ef923aa0385c18d3b29d1e737b561992260ef7a6ffdff1d7c15ebffe148dabf"
+    },
+    {
+      "file": "ebps/gameplay/props/allied_m1941_item.rgd",
+      "from": "ebps/gameplay/props/allied_m1941_item.rgd",
+      "sha256": "b047117a7d9ac6e387dc59dbd00eefb39d094505e5056072038f3cb2ef304c34"
+    },
+    {
+      "file": "weapon/allies/small_arms/single_fire/rifle/m12_trenchgun.rgd",
+      "from": "weapon/allies/small_arms/single_fire/rifle/m12_trenchgun.rgd",
+      "sha256": "80cabaa9422a61b10a807a3fdd09a47b3e7ea24b797301197ed5550572e61748"
+    },
+    {
+      "file": "slot_item/allies_m12_shotgun.rgd",
+      "from": "slot_item/allies_m12_shotgun.rgd",
+      "sha256": "3a19fd77ce85ca243f32e22266e8eba15b3f011223027ad04a949987c06564ec"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/sub_machine_gun/hedgefire_bk_m3_smg.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/sub_machine_gun/m3_smg.rgd",
+      "sha256": "071c3ee523413b3681288beb8dba6df33fd85b7e7014393289106e92e3fcb225"
+    },
+    {
+      "file": "slot_item/allies_m3_grease_gun.rgd",
+      "from": "slot_item/allies_m3_grease_gun.rgd",
+      "sha256": "04d55f289a4d3785a4597e9cdb967e33676e76c01150f570c457c944284472dc"
+    },
+    {
+      "file": "weapon/allies_cw/small_arms/machine_gun/sub_machine_gun/hedgefire_bk_cw_sten_smg.rgd",
+      "from": "weapon/allies_cw/small_arms/machine_gun/sub_machine_gun/cw_sten_smg.rgd",
+      "sha256": "f925fa86c1034f9de6a081aae926e3c6e2469c10dd9f46a6e1831d1c40a026e8"
+    },
+    {
+      "file": "slot_item/cw_sten_smg.rgd",
+      "from": "slot_item/cw_sten_smg.rgd",
+      "sha256": "8b9c5750df9b1917c147a603add4ce1b04c4e30189f543726a53b3d45b83f34b"
+    },
+    {
+      "file": "ebps/projectile/axis_rifle_grenade_30mm.rgd",
+      "from": "ebps/projectile/axis_rifle_grenade_30mm.rgd",
+      "sha256": "493a9fb0d83dac9fb34443014e85dba4df7a54a15d09826937e19e866ef599a9"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/grenade/granatbuchse39.rgd",
+      "from": "weapon/axis/ballistic_weapon/grenade/granatbuchse39.rgd",
+      "sha256": "6981ce8fff1f3f84f1c8eaa0704f01d0f04a85db770e80299788cf16e07bdcb0"
+    },
+    {
+      "file": "slot_item/axis_grb39.rgd",
+      "from": "slot_item/axis_grb39.rgd",
+      "sha256": "268f2942d92c8838cb72c471ff7c37272619ff2cb3d95f637b997cab7736278b"
+    },
+    {
+      "file": "ebps/projectile/pzb39_shell.rgd",
+      "from": "ebps/projectile/pzb39_shell.rgd",
+      "sha256": "74e2401574950de092e399c5db6d2f506a07dc4e526efb7ccb33cbe5cff91ee9"
+    },
+    {
+      "file": "weapon/panzerbuchse_at_rifle_pzb39.rgd",
+      "from": "weapon/panzerbuchse_at_rifle_pzb39.rgd",
+      "sha256": "5b5432f24556791d07bcdba6c53216341fe0178791ac5b431828f4ed298a8ca0"
+    },
+    {
+      "file": "slot_item/axis_pzb39.rgd",
+      "from": "slot_item/axis_pzb39.rgd",
+      "sha256": "bbe925ecd7457935eabc6193c81eed89ab654de6cad66a104f5ed6ec164731df"
+    },
+    {
+      "file": "weapon/axis/small_arms/machine_gun/light_machine_gun/mg34_lmg.rgd",
+      "from": "weapon/axis/small_arms/machine_gun/light_machine_gun/mg34_lmg.rgd",
+      "sha256": "69af92e2f98648b4dbcffc5ad1d412e9443efe897e42cd429288ea0f2a5a094f"
+    },
+    {
+      "file": "slot_item/axis_mg34.rgd",
+      "from": "slot_item/axis_mg34.rgd",
+      "sha256": "f109da8b0a7e97112066708befc8b961523a07f97c16b9ec36583003c7de43cc"
+    },
+    {
+      "file": "ebps/gameplay/props/axis_mg34_item.rgd",
+      "from": "ebps/gameplay/props/axis_mg34_item.rgd",
+      "sha256": "cafbe7c2e26db4671ec3ab1a4b7e0bb2bfd036f6312667d6b7afcc45eac73df9"
+    },
+    {
+      "file": "weapon/axis/small_arms/machine_gun/sub_machine_gun/mp44_assault_rifle_kch_zf.rgd",
+      "from": "weapon/axis/small_arms/machine_gun/sub_machine_gun/mp44_assault_rifle_kch_zf.rgd",
+      "sha256": "6874ffee42d8e94c0f70cd8683a4ef20c750d88acfaa9e03277f6118f76f814e"
+    },
+    {
+      "file": "slot_item/axis_stg44_zf4.rgd",
+      "from": "slot_item/axis_stg44_zf4.rgd",
+      "sha256": "5224aeb17e12537aae004d017127504f8d7f46f8fe95913ade847799e2850a60"
+    },
+    {
+      "file": "weapon/axis_pe/small_arms/single_fire/rifle/gewehr_43_scoped.rgd",
+      "from": "weapon/axis_pe/small_arms/single_fire/rifle/gewehr_43_scoped.rgd",
+      "sha256": "401c949e4096fbddc17dff918114410f9a04da264b8f60c6c605f23177f0c076"
+    },
+    {
+      "file": "slot_item/panzer_elite_g43_scoped.rgd",
+      "from": "slot_item/panzer_elite_g43_scoped.rgd",
+      "sha256": "98f023dadd5f9bcdc56b7781286f2399763a28eca54dc81f801bd11a56a442cb"
+    }
+  ],
+  "strings": [
+    [
+      19020800,
+      "M9 Bazooka (M6A3C Rockets)"
+    ],
+    [
+      19020801,
+      "An M9 bazooka firing the M6A3C rocket, which reaches farther into armour than the stock M6A1."
+    ],
+    [
+      19020802,
+      "M1919A6 Machine Gun"
+    ],
+    [
+      19020803,
+      "The light version of the Browning .30 cal, with a shoulder stock and a bipod, fired from the hip on the move."
+    ],
+    [
+      19020804,
+      "M1941 Johnson Machine Gun"
+    ],
+    [
+      19020805,
+      "A light, fast-firing machine gun with a side magazine, made for the paratroopers."
+    ],
+    [
+      19020806,
+      "M1912 Trench Gun"
+    ],
+    [
+      19020807,
+      "A pump-action shotgun: deadly up close, little use beyond it."
+    ],
+    [
+      19020808,
+      "M3 Grease Gun"
+    ],
+    [
+      19020809,
+      "A cheap, slow-firing submachine gun."
+    ],
+    [
+      19020810,
+      "Sten"
+    ],
+    [
+      19020811,
+      "The British submachine gun, light and quick to fire."
+    ],
+    [
+      19020812,
+      "Granatbuchse 39"
+    ],
+    [
+      19020813,
+      "An anti-tank rifle turned grenade launcher, firing hollow-charge rifle grenades at vehicles."
+    ],
+    [
+      19020814,
+      "Panzerbuchse 39"
+    ],
+    [
+      19020815,
+      "The German anti-tank rifle: a light gun with a long reach against light vehicles."
+    ],
+    [
+      19020816,
+      "MG34"
+    ],
+    [
+      19020817,
+      "The German general-purpose machine gun, fed from a drum, a little slower firing than the MG42."
+    ],
+    [
+      19020818,
+      "StG 44 with ZF4 Scope"
+    ],
+    [
+      19020819,
+      "The assault rifle with a telescopic sight, for longer, steadier bursts."
+    ],
+    [
+      19020820,
+      "G43 with Scope"
+    ],
+    [
+      19020821,
+      "The semi-automatic rifle with a telescopic sight, accurate at range."
+    ]
+  ]
+}

@@ -8,7 +8,7 @@
   "mounted": ["WW2/Archives/WW2Data.sga", "WW2/Archives/WW2Art.sga", "WW2/Archives/WW2Sound.sga", "WW2/Archives/WW2ArtHigh.sga", "WW2/Archives/OFSPData.sga", "Engine/Archives/Engine.sga"],
   "mounted_note": "Archives the Hedgefire module mounts that hold models, textures, effects and sounds; with the mod's Data folder, what a held model may name (the build checks every texture, effect and sound).",
   "models": {
-    "note": "The model added for each visibility variable where a soldier has none, as a path under art/models/races without extension, as the stock blueprints spell it. By side where the armies' models differ: the side is the race folder of the soldier's blueprint. Each is the model the stock slot-weapon list (Common/CommonMeshes.abp) or the stock soldiers use for that variable; the build checks that the model shows meshes on it.",
+    "note": "The model added for each visibility variable where a soldier has none, as a path under art/models/races without extension, as the stock blueprints spell it (..\\ for Blitzkrieg's models under art/models/weapons). By side where the armies' models differ: the side is the race folder of the soldier's blueprint. Each is the model the stock slot-weapon list (Common/CommonMeshes.abp) or the stock soldiers use for that variable, or for Blitzkrieg's weapons (docs/blitzkrieg-weapons.md) the stock model their copy shows or Blitzkrieg's own model, which the mod carries (scripts/copy-blitzkrieg-art.py); the build checks that the model shows meshes on it.",
     "bar_visible": "Allies\\Soldiers\\Weapons\\BAR",
     "m1_carbine_visible": "Allies\\Soldiers\\Weapons\\M1_Carbine",
     "m9_bazooka_visible": "Allies\\Soldiers\\Weapons\\M9_Bazooka",
@@ -24,12 +24,25 @@
     "bren_visible": "Commonwealth\\Soldiers\\Weapons\\light_MG",
     "boys_at_rifle_visible": "Commonwealth\\Soldiers\\Weapons\\Boys_AT_Rifle",
     "leeenfield_visible": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+    "m1garand_visible": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+    "m3_greasegun_visible": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+    "sten_submg_visible": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+    "m1919a6_visible": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+    "m1941_lmg_visible": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+    "mg34_visible": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
     "flamethrower_visible": {
       "allies": "Allies\\Soldiers\\Weapons\\Flamethrower",
       "commonwealth": "Allies\\Soldiers\\Weapons\\Flamethrower",
       "axis": "Axis\\Soldiers\\Weapons\\Flamethrower",
       "panzerelite": "Axis\\Soldiers\\Weapons\\Flamethrower"
     }
+  },
+  "light_machine_guns": {
+    "note": "Blitzkrieg's light machine guns hang on the stock lmg_gun_bone, which only a light machine gun's motion moves. The stock one, in the MG42's own object (Axis/Soldiers/Weapons/MG42_light, which every soldier's motion blueprint lists), answers lightmg42_visible and bren_visible only, so a soldier holding one of Blitzkrieg's stood unarmed with the gun at his feet (run 20261206T084812Z). Blitzkrieg adds a motion object of its own for its guns to its motion blueprint (completemotiontree.abp): the stock MG42's motion without the MG42's meshes and effects, its animation file the stock one's size. This build copies that object from Blitzkrieg's archives (archives: the order Blitzkrieg.module mounts them), takes every gun of taken_off as never on in its tree (so it moves only a soldier holding a gun of variables and leaves the Bren and the stock MG42 to the stock motion), and lists it in Hedgefire's motion blueprint as Blitzkrieg does. model: its path as the motion blueprint names it, under art/models/races. Without Blitzkrieg installed, the files built before are kept while they match the report.",
+    "archives": ["Blitzkrieg/Archives/BKDataPatch.sga", "Blitzkrieg/Archives/BKData.sga", "Blitzkrieg/Archives/BKArt.sga"],
+    "model": "..\\Weapons\\LIGHT_MACHINEGUNS",
+    "variables": ["m1919a6_visible", "m1941_lmg_visible", "mg34_visible"],
+    "taken_off": ["bren_visible", "mg42_visible", "mg26(t)_visible", "mg30(t)_visible", "31m_visible"]
   },
   "flamethrower_note": "Both flamethrowers show on flamethrower_visible, so a soldier carries one of them: the Allied model for US and British soldiers (as the stock British blueprints do), the Axis one for Wehrmacht and Panzer Elite soldiers. A soldier showing a picked-up enemy flamethrower shows his own side's model.",
   "heavy_machine_guns": {

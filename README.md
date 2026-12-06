@@ -53,7 +53,11 @@ the anti-tank and heavy weapons with a second (Level 1 and 2 Production, the Fie
 Command Trucks, the Krieg Barracks and Sturm Armory, a Kommand and the Kampfgruppe Kompanie Upgrade),
 and the skirmish AI buys them too, through Hedgefire's copies of two stock AI scripts
 (`config/ai-scripts.json`).
-See `docs/weapon-production.md`. Every weapon they sell shows in the hands of every soldier who holds
+See `docs/weapon-production.md`. They also sell eleven of Blitzkrieg's hand-held weapons, on the stock
+scale: copies of the Blitzkrieg Mod team's weapons, models, sounds and icons, which Hedgefire carries
+itself, so the game needs no Blitzkrieg installed (`scripts/build-blitzkrieg-weapons.js`,
+`scripts/copy-blitzkrieg-art.py`, checked by `scripts/check-blitzkrieg-references.js`):
+`docs/blitzkrieg-weapons.md`. Every weapon they sell shows in the hands of every soldier who holds
 it, and a soldier holding a heavy machine gun is animated as a team's gunner (carried on the march,
 set up on its tripod to fire) through Hedgefire's copy of the gunners' motion tree:
 `docs/held-weapon-models.md`.

@@ -1,0 +1,321 @@
+{
+ "ok": true,
+ "design": "docs/blitzkrieg-weapons.md",
+ "settings": "config/blitzkrieg-copies.json (art)",
+ "source": "Blitzkrieg archives",
+ "files": [
+  {
+   "file": "art/models/gameplay/props/m1919a6_lmg.rgm",
+   "sha256": "760fc143b3280778995cbe5950d1e7f8138f76adea462419b4f04f59b8208804",
+   "bytes": 28646
+  },
+  {
+   "file": "art/models/gameplay/props/m1919a6_lmg.rgo",
+   "sha256": "37baf829b626f82338f56818a76c6a1223e0429d2b576f988a63239a646469da",
+   "bytes": 786
+  },
+  {
+   "file": "art/models/gameplay/props/m1919a6_lmg.sua",
+   "sha256": "19e2ca1fe5d18f4e3a91386c9e1539081de0e14a11c4ccd8a9ab07a06cc80b94",
+   "bytes": 159
+  },
+  {
+   "file": "art/models/gameplay/props/mg34.rgm",
+   "sha256": "5436def4ea81c25d4b481668d911372ef4b73accf9ade009f49d58d4205c9efc",
+   "bytes": 22930
+  },
+  {
+   "file": "art/models/gameplay/props/mg34.rgo",
+   "sha256": "37baf829b626f82338f56818a76c6a1223e0429d2b576f988a63239a646469da",
+   "bytes": 786
+  },
+  {
+   "file": "art/models/gameplay/props/mg34.sua",
+   "sha256": "19e2ca1fe5d18f4e3a91386c9e1539081de0e14a11c4ccd8a9ab07a06cc80b94",
+   "bytes": 159
+  },
+  {
+   "file": "art/models/races/allies/soldiers/weapons/m1919a6_lmg/model/m1919a6_dif.rgt",
+   "sha256": "2165b11838a758a5353cc3493dac6400be3fb57c0503c4f97bff2f9542461128",
+   "bytes": 79203
+  },
+  {
+   "file": "art/models/races/allies/soldiers/weapons/m1919a6_lmg/model/m1919a6_gls.rgt",
+   "sha256": "fc525cc0096e382cf93c31cc117366649ad613509336b79c4a153bb9b34c6b24",
+   "bytes": 21526
+  },
+  {
+   "file": "art/models/races/allies/soldiers/weapons/m1919a6_lmg/model/m1919a6_nrm.rgt",
+   "sha256": "cc358217b69f28c154b215b5376b28e08d317a94eabc6096c375d1e184a8623f",
+   "bytes": 40249
+  },
+  {
+   "file": "art/models/races/allies/soldiers/weapons/m1919a6_lmg/model/m1919a6_spc.rgt",
+   "sha256": "dda1f70fbf12ae22f1c0af0abe6376e42ca17990b694658d9298853d92800b1a",
+   "bytes": 13111
+  },
+  {
+   "file": "art/models/races/axis/projectiles/pzb_rifle_grenades.rgm",
+   "sha256": "c6fdd7dc5afe7821b6d0934aa625a09d956336fbf5dba780047212b276e61924",
+   "bytes": 9551
+  },
+  {
+   "file": "art/models/races/axis/projectiles/pzb_rifle_grenades.rgo",
+   "sha256": "c9729259ba2a983a10c023e8fa5230027d39bd71bbae549b7215b74bdec09eee",
+   "bytes": 2240
+  },
+  {
+   "file": "art/models/races/axis/projectiles/pzb_rifle_grenades.sua",
+   "sha256": "39215658e3f90ac3894b69225d36955807081b0d2c90e0c4d0184ccd02553d7d",
+   "bytes": 160
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/mg34/model/mg_34_dif.rgt",
+   "sha256": "748aa14381c368d0fac91b61b2d9ef927d1af5a0ff93a53274f60611c8846852",
+   "bytes": 28101
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/mg34/model/mg_34_gls.rgt",
+   "sha256": "2518717ebf5301677c9d09cfc463ae5787a75ee79d2ed4cbf3689cb656388865",
+   "bytes": 25134
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/mg34/model/mg_34_nrm.rgt",
+   "sha256": "a0e806e4f00450eda83fc84fc1a65c970b12f542cb87c0d293aefb9c84f29b55",
+   "bytes": 1254
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/mg34/model/mg_34_spc.rgt",
+   "sha256": "1972937bec2bf7e5eb5523af02e53cfc91b89e99be42a1a848e4411a5829ddcb",
+   "bytes": 25545
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/rgl39/model/granate_dif.rgt",
+   "sha256": "9a5a0e371a9c3e3398183360d237617eeb7cc441194094df20bba437cb584161",
+   "bytes": 7807
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/rgl39/model/granate_nrm.rgt",
+   "sha256": "bb84da9148f1a5f45cc34642bc98a012e573e62d711f63573c10e5993219799d",
+   "bytes": 10561
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/m1919a6_lmg.rgm",
+   "sha256": "9050189b18d7b8e865002f03ed0f327f98c6cefdcd222e3399b52ec630d187ef",
+   "bytes": 63204
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/m1919a6_lmg.rgo",
+   "sha256": "521f55edc2a030fdb6fc264279c40cae8debb0e38cade16ef092753a3b4efb83",
+   "bytes": 3899
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/m1919a6_lmg.sua",
+   "sha256": "cd2682120bfcfc976aa12a30392f1b9972cf9c195e5ab64057c7708aef6b8926",
+   "bytes": 160
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/textures/30cal_belt_dif.rgt",
+   "sha256": "86f234eee3c0fc53d4fb1653f1e7a67d1899a8a3df4289077457e7493d7d6850",
+   "bytes": 1459
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/textures/30cal_belt_gls.rgt",
+   "sha256": "bb418d4b479c265adcc5b4ab8a7249556425bcd72d79458e401ad95d91b1223d",
+   "bytes": 1358
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/textures/30cal_belt_nrm.rgt",
+   "sha256": "4e09ae2f1778d2cac0f52e7d39d1fe254bcb1cc16b113dc1e6e3e98336120089",
+   "bytes": 1410
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/textures/30cal_belt_spc.rgt",
+   "sha256": "401e6efdb854e1167d5e4fcc32f6766ca0b3af78d8a40f6b3f4b55307e223941",
+   "bytes": 1358
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/textures/m1919a6_lmg_dif.rgt",
+   "sha256": "e2f57778f23ab444a2e1e79e01d10f4f565a9bce40e0aff4708a59f2d4997b5f",
+   "bytes": 92510
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/textures/m1919a6_lmg_gls.rgt",
+   "sha256": "314ac4dd0f069a1b98af11d53d7d5260fedd4c13afdae6e99ad74be8e0f190e8",
+   "bytes": 92156
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/textures/m1919a6_lmg_nrm.rgt",
+   "sha256": "72ec996b6d8b41096e82d993c8efdad82680cb9557eac45809086aa6bf13a7bc",
+   "bytes": 59911
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a6_lmg/textures/m1919a6_lmg_spc.rgt",
+   "sha256": "a55a13eb0f23a385070c74f4534008eb606170d3139b4c4e10fb9589d9accc36",
+   "bytes": 88604
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1941_lmg/m1941_lmg.rgm",
+   "sha256": "8f912711e715f0d980c23c3a8766b505ff66825f279ea476bda540e656e67c99",
+   "bytes": 33720
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1941_lmg/m1941_lmg.rgo",
+   "sha256": "f36d5114f243e9940403f7d06ff0f8829e286fc8f6f5ca4821ba22ad01a91a8e",
+   "bytes": 3490
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1941_lmg/m1941_lmg.sua",
+   "sha256": "193db6d3ccac8719d6b23d83eb87111dd6a0dc9d3b036d4f13458463c0574fbf",
+   "bytes": 160
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1941_lmg/textures/m1941_lmg_dif.rgt",
+   "sha256": "2fa59df0ebfeb9b9e77e663f24b4981f75842a7fcb9a833739c336b6ca2addbd",
+   "bytes": 19269
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1941_lmg/textures/m1941_lmg_gls.rgt",
+   "sha256": "6147c53efd866c0b02f0ce44758a54fa0e7a656d24deceb0af78450335856e54",
+   "bytes": 5566
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1941_lmg/textures/m1941_lmg_nrm.rgt",
+   "sha256": "4400ed2f72831352d0737b533e03850c796e71e29ff95d251dca0cf560e54069",
+   "bytes": 33499
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1941_lmg/textures/m1941_lmg_spc.rgt",
+   "sha256": "83206dde217791c6b9cac433febc25b16329f0f4f7e2eca086bfec0d0ed5ab50",
+   "bytes": 13840
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/mg_34_lmg/mg_34_lmg.rga",
+   "sha256": "c73d3886bfd130ac78cd3bd145717d689f05cce0d2f81f53a6bc0f2de7be6429",
+   "bytes": 615
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/mg_34_lmg/mg_34_lmg.rgm",
+   "sha256": "b51c476ca63485a8627b62e9d6826cdf09f7ce5c2591342d68d5874e1c0b48d6",
+   "bytes": 128637
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/mg_34_lmg/mg_34_lmg.rgo",
+   "sha256": "9338dc882ec0dec6b880fc95d6630e32af6a9515a6e4167d284af1d2be367870",
+   "bytes": 4163
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/mg_34_lmg/mg_34_lmg.sua",
+   "sha256": "1cd2a8e9ef6ad056f95f9efee875e4ec2ec02c02dd5f18e5bb39da36091ca3a9",
+   "bytes": 160
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/mg_34_lmg/textures/mg_34_lmg_dif.rgt",
+   "sha256": "1052d9f5c4e94cfaf89937db160007039077c707833549d29534b51dfebdf8fe",
+   "bytes": 96527
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/mg_34_lmg/textures/mg_34_lmg_gls.rgt",
+   "sha256": "f0163578ce5956da4eddcaea5666d17cc5060ce974859659d3cc15cead2f32e5",
+   "bytes": 78013
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/mg_34_lmg/textures/mg_34_lmg_nrm.rgt",
+   "sha256": "1b801df77256c4cf3aa12d1d41f0dfbbaa3498379c242122be143e9d75ccedd9",
+   "bytes": 120476
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/mg_34_lmg/textures/mg_34_lmg_spc.rgt",
+   "sha256": "4709c08f2061a3b738245dccab51af25639f226d1561db377bdbd5ac090d3f17",
+   "bytes": 84462
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_package_anti_tank_m6a3c.rgt",
+   "sha256": "c4b7838aee75c4aa8235773d6e8c64846c8ed91ea65f6fe26641fd0be1cd9682",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_package_greasegun.rgt",
+   "sha256": "4bcfb88e53ca510c7dc22cb35ae284554b3370146a705f769a49f3e39f3fc3f9",
+   "bytes": 2937
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_package_m1941.rgt",
+   "sha256": "7116cba874e36d4e1a7367b0fa5b6d0bace572dddcbd2dfda8edf21c5866fc82",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_allied_m1919a6.rgt",
+   "sha256": "06b586529bb09560baf6dc3bc199ae4d330bd8445f04302353673433b982122a",
+   "bytes": 3536
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_axis_stg44_scope.rgt",
+   "sha256": "bc7ee3d2eec348522751686f462e9f01db5fe10e055662515ef514dfb3cd1c52",
+   "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/upgrades/package_mg34.rgt",
+   "sha256": "ad9fa6e985ec5453cb02117a4b3c380f11b1ce8cf313d09e6c2f89caa41f9146",
+   "bytes": 3154
+  },
+  {
+   "file": "art/ui/ingame/weapons/weapon_bazooka_m6a3c.rgt",
+   "sha256": "78b4d00a03e0602298317e47fe88b5621d6c40af7671b13c3545d8875de1ebe1",
+   "bytes": 15010
+  },
+  {
+   "file": "art/ui/ingame/weapons/weapon_gewehr43_scoped.rgt",
+   "sha256": "55f6b9ee1d2aa1c7b546de88a6b67cc87861e441ee65cc51520a93fa1dba8e48",
+   "bytes": 922
+  },
+  {
+   "file": "art/ui/ingame/weapons/weapon_m12_trenchgun.rgt",
+   "sha256": "781a673195c0317aa3d9a7622dd1f3b9d03761f81fde0777aaacf38e7f276200",
+   "bytes": 15011
+  },
+  {
+   "file": "art/ui/ingame/weapons/weapon_m1919a6.rgt",
+   "sha256": "7c749feda83abf54a527cc1be30e843f4c13e49680e0d628f2e2b7cc32ba6005",
+   "bytes": 15015
+  },
+  {
+   "file": "art/ui/ingame/weapons/weapon_m1941.rgt",
+   "sha256": "8d92ea728028916d368c89c5d2e35794f3c07b6326bc157bad5f0ee1a965c654",
+   "bytes": 15012
+  },
+  {
+   "file": "art/ui/ingame/weapons/weapon_sten.rgt",
+   "sha256": "5b5b330ac2369127f47a7622196670476a4093da90d1009b1a27cccca3fd1410",
+   "bytes": 1421
+  },
+  {
+   "file": "art/ui/ingame/weapons/weapons_m3_grease_gun.rgt",
+   "sha256": "c10fd22aca881b67e06516b766bf0465a3a227f64b1f7ccde824d47fd335cd5d",
+   "bytes": 1176
+  },
+  {
+   "file": "sound/wav/weapons/jeep_30calmg/jeep_30cal_loop1.smf",
+   "sha256": "2629c6525b570c97c343eaa6d1d2cdfac8373063df2f8fa17c6215ec4f15349f",
+   "bytes": 425046
+  },
+  {
+   "file": "sound/wav/weapons/jeep_30calmg/jeep_30calmg_loop_01.smf",
+   "sha256": "2629c6525b570c97c343eaa6d1d2cdfac8373063df2f8fa17c6215ec4f15349f",
+   "bytes": 425046
+  },
+  {
+   "file": "sound/weapons/m1919a6/m1919a6_fire.bsc",
+   "sha256": "e520f2c29afba3448f9f0888f594950161915363f1af60ed74a2b2bd294b07ef",
+   "bytes": 1869
+  }
+ ],
+ "bytes": 2322678,
+ "missing": [
+  {
+   "sound": "sound/weapons/m1919a6/m1919_a6_ringout.bsc",
+   "named_by": "art/models/weapons/american/small_arms/m1919a6_lmg/m1919a6_lmg"
+  }
+ ],
+ "failures": []
+}

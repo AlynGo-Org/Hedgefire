@@ -81,11 +81,46 @@
    "texture_sha256": "90380c189fc99c4d62d84f4b8ba92c330c8b91720d487fd630e3eabe92e1b6c7"
   },
   {
+   "name": "weapon m12_shotgun",
+   "source": "design/hedgefire/squad-weapons/hedgefire_drop_m12_shotgun.png",
+   "source_sha256": "3f4f3869bb0269cc2af9e4016577a8d09d5747e7f0188ea767113d16fcd6af49",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_m12_shotgun.rgt",
+   "texture_sha256": "e612e46f4ddd2bcd6b8fce8a62082b01cfbe83e480f77b87b8f40059c8deef24"
+  },
+  {
+   "name": "weapon sten",
+   "source": "design/hedgefire/squad-weapons/hedgefire_drop_sten.png",
+   "source_sha256": "3a35179d5d6521cb21bba321926dbf88ea83e2e97b2e145cfc8bdac7466bf55e",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_sten.rgt",
+   "texture_sha256": "9dfa75f812634f4daec8e516132471406060ae46ae29e761892a814d00a89bd1"
+  },
+  {
    "name": "weapon mg42_hmg",
    "source": "design/hedgefire/squad-weapons/hedgefire_drop_mg42.png",
    "source_sha256": "1ddb26412c5ac5999db34ebbfc90496419dc0cb26bacb1372df094f5b3328684",
    "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_mg42_hmg.rgt",
    "texture_sha256": "7f552da5ac9681111696fe6e6c75c16d96d1ad2696dcee9b52f6faa0b351eb13"
+  },
+  {
+   "name": "weapon grb39",
+   "source": "design/hedgefire/squad-weapons/hedgefire_drop_grb39.png",
+   "source_sha256": "851e9cc3594c03a1b388224a794b579787090531afc50d620b37125f1f57f4d2",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_grb39.rgt",
+   "texture_sha256": "4974b679e7de131eb6c3311d2a030adba68b290e21f4a34fa2da0df1ab4713ae"
+  },
+  {
+   "name": "weapon pzb39",
+   "source": "design/hedgefire/squad-weapons/hedgefire_drop_pzb39.png",
+   "source_sha256": "851e9cc3594c03a1b388224a794b579787090531afc50d620b37125f1f57f4d2",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_pzb39.rgt",
+   "texture_sha256": "4974b679e7de131eb6c3311d2a030adba68b290e21f4a34fa2da0df1ab4713ae"
+  },
+  {
+   "name": "weapon g43_scoped",
+   "source": "design/hedgefire/squad-weapons/hedgefire_drop_g43_scoped.png",
+   "source_sha256": "08e2e35a2a0a8a2df872f9928c7b3023bf5fec90f1274bcad12d41598247e365",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_g43_scoped.rgt",
+   "texture_sha256": "ced8a503d4615886f34a999b3284ad90edc0bcd593b2588952ed43eea3324b32"
   },
   {
    "name": "held m1919",

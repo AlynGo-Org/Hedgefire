@@ -142,8 +142,16 @@ for (const relative of packagePaths) {
 
 // --- Items -----------------------------------------------------------------------------------
 const weaponItems = new Set([...dropItems, ...[...packages.values()].filter(p => p.kind === 'weapon').flatMap(p => p.items.filter(item => !tools.has(item)))]);
+// An item no stock file has is a copy another build writes with its one slot (Blitzkrieg's weapons,
+// scripts/build-blitzkrieg-weapons.js); it is read from the mod source.
+const copied = relative => !fs.existsSync(path.join(lib.vanilla, relative));
+const itemData = relative => copied(relative) ? lib.parse(lib.readSource(relative)).gameData : vanillaData(relative);
 const itemFiles = [];
 for (const relative of [...weaponItems, ...tools].sort()) {
+  if (copied(relative)) {
+    assert.equal(get(lib.field(itemData(relative), 'slot_item_bag').value, 'slot_size'), config.capacity.weapon_slot_size, `${relative}: the copy takes more than one slot`);
+    continue;
+  }
   const data = structuredClone(vanillaData(relative));
   const bag = lib.field(data, 'slot_item_bag').value;
   assert.equal(get(bag, 'owner_type'), 'squad', `${relative}: not a squad item`);
@@ -154,7 +162,7 @@ for (const relative of [...weaponItems, ...tools].sort()) {
   itemFiles.push({relative, from, to: size, candidate: lib.rebuild(lib.readVanilla(relative), data)});
 }
 const groundOf = item => {
-  const ground = get(lib.field(vanillaData(item), 'slot_item_bag').value, 'drop_item_entity');
+  const ground = get(lib.field(itemData(item), 'slot_item_bag').value, 'drop_item_entity');
   assert(ground, `${item}: no ground entity`);
   return toRelative(ground);
 };

@@ -57,6 +57,24 @@ Hedgefire_SquadWeapons = {
 		{id = "bren", mark = BP_GetUpgradeBlueprint("upgrade/hedgefire_drop_order_bren.lua"), items = {
 			{item = BP_GetSlotItemBlueprint("slot_item/commonwealth_bren_mark_2.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/commonwealth_bren_item.lua"), remove = BP_GetAbilityBlueprint("abilities/hedgefire_drop_remove_commonwealth_bren_mark_2.lua")},
 		}},
+		{id = "m6a3c_bazooka", mark = BP_GetUpgradeBlueprint("upgrade/hedgefire_drop_order_m6a3c_bazooka.lua"), items = {
+			{item = BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka_m6a3c.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m9bazooka_m6a3c_item.lua"), remove = BP_GetAbilityBlueprint("abilities/hedgefire_drop_remove_allies_m9bazooka_m6a3c.lua")},
+		}},
+		{id = "grb39", mark = BP_GetUpgradeBlueprint("upgrade/hedgefire_drop_order_grb39.lua"), items = {
+			{item = BP_GetSlotItemBlueprint("slot_item/axis_grb39.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/hedgefire_grb39_item.lua"), remove = BP_GetAbilityBlueprint("abilities/hedgefire_drop_remove_axis_grb39.lua")},
+		}},
+		{id = "pzb39", mark = BP_GetUpgradeBlueprint("upgrade/hedgefire_drop_order_pzb39.lua"), items = {
+			{item = BP_GetSlotItemBlueprint("slot_item/axis_pzb39.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/hedgefire_pzb39_item.lua"), remove = BP_GetAbilityBlueprint("abilities/hedgefire_drop_remove_axis_pzb39.lua")},
+		}},
+		{id = "m1919a6", mark = BP_GetUpgradeBlueprint("upgrade/hedgefire_drop_order_m1919a6.lua"), items = {
+			{item = BP_GetSlotItemBlueprint("slot_item/allies_m1919a6_lmg_item.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m1919a6_item.lua"), remove = BP_GetAbilityBlueprint("abilities/hedgefire_drop_remove_allies_m1919a6_lmg_item.lua")},
+		}},
+		{id = "m1941", mark = BP_GetUpgradeBlueprint("upgrade/hedgefire_drop_order_m1941.lua"), items = {
+			{item = BP_GetSlotItemBlueprint("slot_item/allies_m1941_lmg_item.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m1941_item.lua"), remove = BP_GetAbilityBlueprint("abilities/hedgefire_drop_remove_allies_m1941_lmg_item.lua")},
+		}},
+		{id = "mg34", mark = BP_GetUpgradeBlueprint("upgrade/hedgefire_drop_order_mg34.lua"), items = {
+			{item = BP_GetSlotItemBlueprint("slot_item/axis_mg34.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/axis_mg34_item.lua"), remove = BP_GetAbilityBlueprint("abilities/hedgefire_drop_remove_axis_mg34.lua")},
+		}},
 	},
 }
 

@@ -717,5 +717,114 @@ class MotionTreeTests(unittest.TestCase):
         self.assertEqual(text.count('\r\n'), stock.count('\r\n') + 1)  # one comment line added
 
 
+class TakenOffTests(unittest.TestCase):
+    """The light machine guns' motion (config light_machine_guns): its conditions with the guns it leaves to
+    the stock motion taken as never on."""
+
+    def condition(self, name, value='on', any_of=False, negate=False):
+        import relic_chunky as rc
+        return rc.Condition(2, negate, name, value, any_of)
+
+    def test_a_condition_that_holds_while_they_are_off_goes(self):
+        c, off = self.condition, {'bren_visible', 'mg42_visible'}
+        kept = build.taken_off([c('mg42_visible', 'off'), c('bren_visible', 'off'), c('mg34_visible', 'off')], off, 'test')
+        self.assertEqual([str(x) for x in kept], ['mg34_visible == off'])
+        self.assertEqual(build.taken_off([c('bren_visible', negate=True)], off, 'test'), [])  # != on
+
+    def test_an_any_of_condition_that_needs_one_on_leaves_its_group(self):
+        c, off = self.condition, {'bren_visible', 'mg42_visible'}
+        kept = build.taken_off([c('lmg_state', 'invisible', negate=True), c('mg42_visible', any_of=True), c('mg34_visible', any_of=True)], off, 'test')
+        self.assertEqual([(str(x), x.any_of) for x in kept], [('lmg_state != invisible', False), ('mg34_visible == on', True)])
+
+    def test_a_list_that_needs_one_on_cannot_hold(self):
+        c, off = self.condition, {'bren_visible', 'mg42_visible'}
+        self.assertIsNone(build.taken_off([c('lmg_state', 'reload'), c('bren_visible')], off, 'test'))
+        self.assertIsNone(build.taken_off([c('bren_visible', 'off', negate=True)], off, 'test'))  # != off
+        self.assertIsNone(build.taken_off([c('bren_visible', any_of=True), c('mg42_visible', any_of=True), c('mg34_visible', 'off')], off, 'test'))
+
+    def test_what_one_list_cannot_say_is_refused(self):
+        c, off = self.condition, {'bren_visible'}
+        with self.assertRaises(ValueError):  # an alternative that always holds: its whole group would hold
+            build.taken_off([c('bren_visible', 'off', any_of=True), c('mg34_visible', any_of=True)], off, 'test')
+        with self.assertRaises(ValueError):
+            build.taken_off([c('bren_visible', 'maybe')], off, 'test')
+
+    def test_the_motion_blueprint_lists_the_motion_once(self):
+        blueprint = 'art/models/races/common/completemotiontree.abp'
+        stock = 'model =\r\n{\r\n\t"Weapons\\\\RIFLE",\r\n}\r\n'
+        text = build.with_motion(stock, blueprint, '..\\Weapons\\LIGHT_MACHINEGUNS')
+        self.assertEqual([build.resolve(blueprint, e) for e in build.entries(text)],
+                         ['art/models/races/common/weapons/rifle', 'art/models/weapons/light_machineguns'])
+        self.assertEqual(build.with_motion(text, blueprint, '..\\Weapons\\LIGHT_MACHINEGUNS'), text)
+
+
+def blitzkrieg_installed() -> bool:
+    import json
+    spec = json.loads(build.CONFIG.read_text(encoding='utf-8')).get('light_machine_guns')
+    return bool(spec) and all((build.GAME / path).is_file() for path in spec['archives'])
+
+
+@unittest.skipUnless(blitzkrieg_installed(), "Blitzkrieg's archives not installed")
+class LightMachineGunMotionTests(unittest.TestCase):
+    """Blitzkrieg's light machine guns' motion as the build writes it: its tree moves only a soldier holding
+    one of its guns (the Bren and the stock MG42 stay with the stock motion), it shows no mesh, and its
+    mesh, animation and simbox files are Blitzkrieg's own."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        import relic_chunky as rc
+        cls.config = json.loads(build.CONFIG.read_text(encoding='utf-8'))
+        cls.spec = cls.config['light_machine_guns']
+        cls.built = build.light_machine_gun_motion(cls.config, {})
+        cls.base = cls.built['base']
+        cls.rgo = rc.read(cls.built['files'][cls.base + '.rgo'])
+
+    def lists(self):
+        import relic_chunky as rc
+        return [(parent, rc.read_conditions(c.data)) for c, parent in rc.walk(self.rgo.chunks) if c.cid == b'CNBP']
+
+    def test_no_condition_names_a_gun_taken_off(self):
+        off = {v.lower() for v in self.spec['taken_off']}
+        for parent, conditions in self.lists():
+            with self.subTest(parent=parent.label):
+                self.assertFalse({c.variable.lower() for c in conditions} & off)
+
+    def test_the_weapon_node_answers_its_guns_and_the_no_weapon_node_their_absence(self):
+        guns = {v.lower() for v in self.spec['variables']}
+        nodes = [(p.label, cs) for p, cs in self.lists() if p.cid == b'NODE' and any(c.variable.lower().endswith('_visible') for c in cs)]
+        weapon = [cs for label, cs in nodes if any(c.any_of for c in cs)]
+        none = [cs for label, cs in nodes if label == 'noweapon']
+        self.assertEqual(len(weapon), 1)
+        self.assertEqual({c.variable.lower() for c in weapon[0] if c.any_of}, guns)
+        self.assertEqual(len(none), 1)
+        self.assertEqual({(c.variable.lower(), str(c.value).lower()) for c in none[0]}, {(g, 'off') for g in guns})
+
+    def test_it_shows_no_mesh_and_keeps_blitzkriegs_files(self):
+        import relic_chunky as rc
+        self.assertEqual(rc.selectors(self.rgo), [])
+        archives = [build.Archive(path) for path in self.spec['archives']]
+        for ext in ('.rgm', '.rga', '.sua'):
+            with self.subTest(ext=ext):
+                stock = next(a.read(self.base + ext) for a in archives if a.read(self.base + ext) is not None)
+                self.assertEqual(self.built['files'][self.base + ext], stock)
+
+    def test_every_transition_names_nodes_of_the_tree(self):
+        import relic_chunky as rc
+        root = next(c for c in build.chunk(self.rgo.chunks, b'MTRE').children if c.cid == b'NODE')
+        nodes = build.node_paths(root)
+        steps = [rc.read_transition(c.data) for c, parent in rc.walk(self.rgo.chunks) if c.cid == b'DATA' and parent is not None and parent.cid == b'TRNS']
+        self.assertTrue(steps)
+        for step in steps:
+            self.assertIn(step.source, nodes)
+            self.assertIn(step.target, nodes)
+
+    def test_its_gun_variables_are_the_two_lists(self):
+        import relic_chunky as rc
+        _, variables, _ = rc.read_variables(build.chunk(self.rgo.chunks, b'DTBP').data)
+        guns = {v.name.lower() for v in variables if v.name.lower().endswith('_visible')}
+        self.assertEqual(guns, {v.lower() for v in self.spec['variables'] + self.spec['taken_off']})
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -27,6 +27,8 @@ weapon's own planted gun ([the gun set up in front of him](#the-gun-set-up-in-fr
 | A condition on a variable that no model of the soldier declares never holds: the .50 cal's muzzle flash waits for `piercing_state` off, which only the team weapon's motion tree declares. Declared, the flash shows | runs `20261202T183646Z`, `20261202T184203Z` |
 | A model a weapon's variable needs that does not load (selectors naming meshes the `.rgm` lacks) leaves the weapon unusable to the animator: the soldier did not even take the pose | run `20261202T182304Z` |
 | A condition list (`.rgo` `DATACNBP`, of a selector, a behaviour, a motion tree node or a transition) ends with one 32-bit flag per condition: 0, it must hold; 1, it is one of the list's any-of conditions, of which one must hold. All 157,000 lists of the 4,241 stock `.rgo` files have exactly that; the .30 cal team weapon shows its gun while not invisible and visible (0) and its mesh flag is on or it is abandoned (1, not adjacent) | `scripts/relic_chunky.py`, `test-relic-chunky` |
+| **A light machine gun's soldier motion answers named guns only.** The stock motion of a held light machine gun is the tree of the MG42's own object (`Axis/Soldiers/Weapons/MG42_light`, in the shared motion tree), whose weapon node holds while `lightmg42_visible` or `bren_visible` is on and whose no-weapon node while both are off. Blitzkrieg's M1919A6, M1941 and MG34, on their own variables, hang on the same `lmg_gun_bone`, but no stock tree moved it: the soldier stood unarmed and the gun lay at his feet. Blitzkrieg lists a motion object of its own for its guns in its shared motion tree (`art/models/weapons/light_machineguns`: the MG42's motion without its meshes and effects, its animation file the stock one's size) | run `20261206T084812Z` (US, captures `02`, `03`); `BKArt.sga`, `BKDataPatch.sga` |
+| A motion object's high and low detail copies differ (the MG42's high tree plays 63 animations its low animation file lacks, the submachine guns' 350), so one copy of a stock path cannot serve both levels; a copy at a path of its own, with its own animation file, serves both | `WW2ArtHigh.sga`, `WW2ArtLow.sga` (2026-12-06) |
 
 ## The gunners' motion tree
 
@@ -78,7 +80,13 @@ twice (the stock DLC1 list dropped the MP40 that Pioneers list themselves).
    squad that can pick items up (the squad weapons scope; `scripts/list-held-weapon-facts.js`), the
    build resolves the stock blueprint and every blueprint it includes, reads which variables its
    models show, and adds a model for each variable of a sold weapon it lacks (config `models`): the
-   stock models of `CommonMeshes.abp` and of the stock soldiers. Both flamethrowers show on one
+   stock models of `CommonMeshes.abp` and of the stock soldiers, and for Blitzkrieg's hand-held
+   weapons ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-hand-held-weapons-2026-12-06)) the
+   stock M3, Sten, Garand and MP44 models their weapons name, and Blitzkrieg's own M1919A6, M1941 and
+   MG34 models (the ones its shared motion tree lists, under `art/models/weapons`), which
+   `scripts/copy-blitzkrieg-art.py` copies into the mod (their files are that copier's, not strays of
+   this build; none of their mesh names is any other model's of a soldier, read on 2026-12-06), moved
+   by the light machine guns' motion (item 4). Both flamethrowers show on one
    variable, so a soldier gets his own side's: the Allied one for US and British soldiers, the Axis
    one for Wehrmacht and Panzer Elite soldiers. Each override is the stock file with the added models
    before its table's closing brace. 21 soldier animators, campaign ones included; outside it: two
@@ -130,6 +138,21 @@ twice (the stock DLC1 list dropped the MP40 that Pioneers list themselves).
    there. All three guns take the MG42's set-up: the .30 cal's leaves the carried gun in the gunner's
    hand, where the gun's own entity takes over in the stock game (run `20261202T195936Z`: kneeling,
    the M1919 and the .50 cal at his side).
+4. **Blitzkrieg's light machine guns' motion** (`build-held-weapon-models.py`,
+   `light_machine_gun_motion`, config `light_machine_guns`), as Blitzkrieg's: its motion object
+   (`art/models/weapons/light_machineguns`: the stock MG42's light machine gun motion without the MG42's
+   meshes and effects, plus a bipod node) read from Blitzkrieg's archives in the order
+   `Blitzkrieg.module` mounts them, at its own path, which Hedgefire's `CompleteMotionTree.abp` lists
+   as Blitzkrieg's does (`..\..\Weapons\LIGHT_MACHINEGUNS`). Its `.rgm`, `.rga` and `.sua` stay
+   Blitzkrieg's; in its tree every gun Hedgefire leaves to the stock motion or does not sell
+   (`taken_off`: the Bren, Blitzkrieg's own MG42 variable and three guns of its own) is taken as never
+   on (`taken_off()`): a condition that holds while one is off goes, an any-of condition that needs one
+   on leaves its group, and a transition or behaviour that can then never hold goes (the Bren's
+   reloads, the Bren's and MG42's bipods: 11). So it moves only a soldier holding the M1919A6, the M1941
+   or the MG34, and the stock MG42 and the Bren keep the stock motion alone. Both detail levels use this
+   one copy (3.1 MB). Without Blitzkrieg installed, the files built before are kept while they match the
+   report. The StG44 is held as the stock MP44 (the same rifle): Blitzkrieg's scoped model needs its
+   submachine gun motion, whose animation file is 8.5 MB, for this one weapon.
 
 ### The gun set up in front of a held gunner
 
@@ -177,8 +200,10 @@ was not tried.
   the squads that can pick items up (read-only).
 - `scripts/build-held-weapon-models.py`: the soldier blueprints, the held models, the gunners'
   motion tree (`Data\art\models\races\common\weapons\hedgefire_heavy_machine_guns_sync.*`: the tree,
-  its mesh with the gun bones, its own animation file and its simbox) and the motion blueprint naming
-  it (`Data\art\models\races\common\completemotiontree.abp`); `reports/held-weapon-models.json`.
+  its mesh with the gun bones, its own animation file and its simbox), Blitzkrieg's light machine
+  guns' motion (`Data\art\models\weapons\light_machineguns.*`) and the motion blueprint naming both
+  (`Data\art\models\races\common\completemotiontree.abp`); `reports/held-weapon-models.json`, which
+  records the files this build wrote (a run that fails before writing keeps the earlier records).
 - `scripts/build-held-weapons.js`: the weapon copies and the heavy machine gun items;
   `reports/held-weapons-verification.json`.
 - `scripts/relic_chunky.py`: reads and writes `.rgm`/`.rgo`/`.rga` files (every stock weapon model
@@ -196,6 +221,7 @@ was not tried.
 Build order after a change:
 
 ```powershell
+tools\art-venv\Scripts\python.exe scripts\copy-blitzkrieg-art.py   # Blitzkrieg's models, before this build reads them
 node scripts/build-held-weapons.js --write
 node scripts/build-weapon-production.js --write          # refreshes the item icons it reports
 tools\art-venv\Scripts\python.exe scripts\export-weapon-icons.py
