@@ -1,0 +1,1711 @@
+{
+  "version": 1,
+  "note": "Written by scripts/inventory-blitzkrieg-weapons.js from reference/blitzkrieg (5.3.6, the patch layer over the base) against the stock data; docs/blitzkrieg-weapons.md. Edit the script, not this file.",
+  "hand_held": [
+    {
+      "id": "allies_m9bazooka_m6a3c",
+      "page": "anti_tank",
+      "class": "anti_tank_launcher",
+      "armies": [
+        "allies",
+        "allies_commonwealth"
+      ],
+      "list": "allied",
+      "item": "slot_item/allies_m9bazooka_m6a3c.rgd",
+      "weapon": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m1_bazooka_atw_m6a3c.rgd",
+      "ground": "ebps/gameplay/props/allied_m9bazooka_m6a3c_item.rgd",
+      "slot_size": 1,
+      "variants": [],
+      "given_by": [
+        "upgrade/allies/armory_frag_bombs.rgd",
+        "upgrade/allies/armory_m9_m6a3c.rgd",
+        "upgrade/allies/armory_p47_50cal_ap.rgd",
+        "upgrade/allies/items/allies_at_squad_anti_tank_refill.rgd",
+        "upgrade/allies/items/allies_at_squad_anti_tank_refill_m6.rgd",
+        "upgrade/allies_cw/items/commonwealth_sas_at_package.rgd"
+      ],
+      "reference": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m1_bazooka_atw.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "allies_m1919a6_lmg_item",
+      "page": "machine_guns",
+      "class": "machine_gun",
+      "armies": [
+        "allies"
+      ],
+      "list": "allied",
+      "item": "slot_item/allies_m1919a6_lmg_item.rgd",
+      "weapon": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a6_lmg.rgd",
+      "ground": "ebps/gameplay/props/allied_m1919a6_item.rgd",
+      "slot_size": 2,
+      "variants": [],
+      "given_by": [
+        "upgrade/allies/items/allies_rangers_m1919a6.rgd",
+        "upgrade/allies/items/allies_rangers_m1919a6_upgrade.rgd",
+        "upgrade/allies/items/allies_rifle_squad_m1919a6.rgd",
+        "upgrade/allies/items/allies_rifle_squad_m1919a6_82nd.rgd",
+        "upgrade/allies/items/allies_rifle_squad_m1919a6_urban_warfare.rgd"
+      ],
+      "reference": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1918_browning_automatic_rifle.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "allies_m1941_lmg_item",
+      "page": "machine_guns",
+      "class": "machine_gun",
+      "armies": [
+        "allies"
+      ],
+      "list": "allied",
+      "item": "slot_item/allies_m1941_lmg_item.rgd",
+      "weapon": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1941_lmg.rgd",
+      "ground": "ebps/gameplay/props/allied_m1941_item.rgd",
+      "slot_size": 2,
+      "variants": [],
+      "given_by": [
+        "upgrade/allies/items/allies_airborne_m1941_lmg_package.rgd",
+        "upgrade/allies/items/allies_squad_item_m1941_lmg_package_uws.rgd"
+      ],
+      "reference": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1918_browning_automatic_rifle.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "allies_m12_shotgun",
+      "page": "rifles",
+      "class": "shotgun",
+      "armies": [
+        "allies"
+      ],
+      "list": "allied",
+      "item": "slot_item/allies_m12_shotgun.rgd",
+      "weapon": "weapon/allies/small_arms/single_fire/rifle/m12_trenchgun.rgd",
+      "ground": "ebps/gameplay/props/allied_m1918_bar_item.rgd",
+      "slot_size": 1,
+      "variants": [],
+      "given_by": [
+        "upgrade/allies/items/allies_m12_shotgun_package.rgd",
+        "upgrade/allies/items/allies_riflemen_devils_squad_anti_infantry_package.rgd"
+      ],
+      "reference": "weapon/allies/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "allies_m3_grease_gun",
+      "page": "rifles",
+      "class": "submachine_gun",
+      "armies": [
+        "allies"
+      ],
+      "list": "allied",
+      "item": "slot_item/allies_m3_grease_gun.rgd",
+      "weapon": "weapon/allies/small_arms/machine_gun/sub_machine_gun/m3_smg.rgd",
+      "ground": null,
+      "slot_size": 1,
+      "variants": [],
+      "given_by": [
+        "upgrade/allies/items/allies_rifleman_m3_grease_gun_package.rgd"
+      ],
+      "reference": "weapon/allies/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "cw_sten_smg",
+      "page": "rifles",
+      "class": "submachine_gun",
+      "armies": [
+        "allies_commonwealth"
+      ],
+      "list": "allied",
+      "item": "slot_item/cw_sten_smg.rgd",
+      "weapon": "weapon/allies_cw/small_arms/machine_gun/sub_machine_gun/cw_sten_smg.rgd",
+      "ground": null,
+      "slot_size": 1,
+      "variants": [],
+      "given_by": [
+        "upgrade/allies_cw/items/commonwealth_canadians_sten_package.rgd"
+      ],
+      "reference": "weapon/allies/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "axis_grb39",
+      "page": "anti_tank",
+      "class": "grenade_launcher",
+      "armies": [
+        "axis"
+      ],
+      "list": "axis",
+      "item": "slot_item/axis_grb39.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/grenade/granatbuchse39.rgd",
+      "ground": "ebps/gameplay/props/boc_falschirmjager_pzb39_item.rgd",
+      "slot_size": 1,
+      "variants": [],
+      "given_by": [
+        "upgrade/axis/axis_grb39_package.rgd"
+      ],
+      "reference": "weapon/allies_cw/small_arms/single_fire/rifle/cw_lee_enfield_rifle_grenade.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "axis_pzb39",
+      "page": "anti_tank",
+      "class": "anti_tank_rifle",
+      "armies": [
+        "axis"
+      ],
+      "list": "axis",
+      "item": "slot_item/axis_pzb39.rgd",
+      "weapon": "weapon/panzerbuchse_at_rifle_pzb39.rgd",
+      "ground": "ebps/gameplay/props/boc_falschirmjager_pzb39_item.rgd",
+      "slot_size": 1,
+      "variants": [],
+      "given_by": [
+        "upgrade/axis/axis_pzb39_package_ak.rgd"
+      ],
+      "reference": "weapon/boys_at_rifle.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "axis_mg34",
+      "page": "machine_guns",
+      "class": "machine_gun",
+      "armies": [
+        "axis",
+        "axis_panzer_elite"
+      ],
+      "list": "axis",
+      "item": "slot_item/axis_mg34.rgd",
+      "weapon": "weapon/axis/small_arms/machine_gun/light_machine_gun/mg34_lmg.rgd",
+      "ground": "ebps/gameplay/props/axis_mg34_item.rgd",
+      "slot_size": 2,
+      "variants": [
+        "slot_item/axis_mg34_gebirgs.rgd"
+      ],
+      "given_by": [
+        "upgrade/axis/items/axis_squad_item_mg34.rgd",
+        "upgrade/axis/items/axis_squad_item_mg34_volksstrum.rgd",
+        "upgrade/axis_pe/items/panzer_elite_squad_item_mg34.rgd"
+      ],
+      "reference": "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_lmg.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "axis_stg44_zf4",
+      "page": "rifles",
+      "class": "assault_rifle",
+      "armies": [
+        "axis"
+      ],
+      "list": "axis",
+      "item": "slot_item/axis_stg44_zf4.rgd",
+      "weapon": "weapon/axis/small_arms/machine_gun/sub_machine_gun/mp44_assault_rifle_kch_zf.rgd",
+      "ground": null,
+      "slot_size": 1,
+      "variants": [],
+      "given_by": [
+        "upgrade/axis/items/axis_squad_item_mp44_scope.rgd"
+      ],
+      "reference": "weapon/axis/small_arms/machine_gun/sub_machine_gun/mp44_assault_rifle.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "panzer_elite_g43_scoped",
+      "page": "rifles",
+      "class": "scoped_rifle",
+      "armies": [
+        "axis_panzer_elite"
+      ],
+      "list": "axis",
+      "item": "slot_item/panzer_elite_g43_scoped.rgd",
+      "weapon": "weapon/axis_pe/small_arms/single_fire/rifle/gewehr_43_scoped.rgd",
+      "ground": null,
+      "slot_size": 1,
+      "variants": [],
+      "given_by": [
+        "upgrade/axis_pe/items/panzer_elite_squad_g43_package_gebirgsjaeger.rgd",
+        "upgrade/axis_pe/items/panzer_elite_squad_g43_scoped.rgd"
+      ],
+      "reference": "weapon/allies_cw/small_arms/single_fire/rifle/cw_lee_enfield_sharpshooter.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    }
+  ],
+  "team": [
+    {
+      "id": "m1919a4_30cal_hmg",
+      "army": "allies",
+      "page": "heavy",
+      "class": "heavy_machine_gun",
+      "entity": "ebps/gameplay/props/m1919a4_30cal_hmg.rgd",
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1919a4_browning_30_cal_hmg.rgd",
+      "squads": [
+        "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+        "sbps/races/allies/soldiers/ranger_team_30cal.rgd"
+      ],
+      "made_by": [
+        "abilities/ally_paradrop_ability_airborne_mg.rgd",
+        "abilities/ally_paradrop_mg_82nd.rgd",
+        "abilities/ally_truck_place_rangers_30cal.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "m1_80mm_mortar",
+      "army": "allies",
+      "page": "heavy",
+      "class": "mortar",
+      "entity": "ebps/props/m1_80mm_mortar.rgd",
+      "weapon": "weapon/allies/ballistic_weapon/mortar/m1_80mm_mortar.rgd",
+      "squads": [
+        "sbps/races/allies/soldiers/mortar_section_airborne.rgd",
+        "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd"
+      ],
+      "made_by": [
+        "abilities/ally_paradrop_ability_airborne_mortar.rgd",
+        "ebps/races/allies/buildings/barracks.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "m1a1_75mm_howitzer",
+      "army": "allies",
+      "page": "heavy",
+      "class": "howitzer",
+      "entity": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "weapon": "weapon/allies/ballistic_weapon/howitzer/m1a1_75mm_gun_barrage.rgd",
+      "squads": [
+        "sbps/races/allies/vehicles/m1a1_75mm_howitzer_base_squad.rgd",
+        "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+        "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad_paradrop.rgd"
+      ],
+      "made_by": [
+        "abilities/ally_paradrop_m1a1_howitzer.rgd",
+        "ebps/races/allies/buildings/glider_grounded_us.rgd",
+        "ebps/races/allies/buildings/glider_us.rgd",
+        "ebps/races/allies/buildings/motorpool.rgd"
+      ],
+      "variants": [
+        "ebps/races/allies/vehicles/m1a1_75mm_howitzer_single.rgd",
+        "ebps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer.rgd"
+      ],
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "m2_107mm_mortar",
+      "army": "allies",
+      "page": "heavy",
+      "class": "mortar",
+      "entity": "ebps/props/m2_107mm_mortar.rgd",
+      "weapon": "weapon/allies/ballistic_weapon/mortar/m2_107mm_mortar.rgd",
+      "squads": [
+        "sbps/races/allies/soldiers/mortar_section_m2.rgd"
+      ],
+      "made_by": [
+        "ebps/races/allies/buildings/mortar_gun_nest.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "m2hb_50cal_hmg",
+      "army": "allies",
+      "page": "heavy",
+      "class": "heavy_machine_gun",
+      "entity": "ebps/gameplay/props/m2hb_50cal_hmg.rgd",
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_hmg_tripod.rgd",
+      "squads": [
+        "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd"
+      ],
+      "made_by": [
+        "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "m3_37mm_at_gun",
+      "army": "allies",
+      "page": "heavy",
+      "class": "anti_tank_gun",
+      "entity": "ebps/races/allies/vehicles/m3_37mm_at_gun.rgd",
+      "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/m3_37mm_atg.rgd",
+      "squads": [
+        "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd"
+      ],
+      "made_by": [
+        "abilities/allies_truck_place_37mm_at.rgd",
+        "ebps/races/allies/buildings/hq.rgd",
+        "ebps/races/allies/buildings/hq_2.rgd",
+        "ebps/races/allies/buildings/hq_3.rgd",
+        "ebps/races/allies/buildings/hq_4.rgd",
+        "ebps/races/allies/buildings/hq_5.rgd",
+        "ebps/races/allies/buildings/hq_6.rgd",
+        "ebps/races/allies/buildings/hq_7.rgd",
+        "ebps/races/allies/buildings/hq_8.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "m55_maxson",
+      "army": "allies",
+      "page": "heavy",
+      "class": "heavy_machine_gun",
+      "entity": "ebps/races/allies/vehicles/m55_maxson.rgd",
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb.rgd",
+      "squads": [
+        "sbps/races/allies/vehicles/m55_maxson_squad.rgd"
+      ],
+      "made_by": [
+        "ebps/races/allies/buildings/quad_trailer_gun_nest.rgd",
+        "ebps/races/allies/buildings/quad_trailer_gun_nest_airborne.rgd"
+      ],
+      "variants": [
+        "ebps/races/allies/vehicles/m55_maxson_nest.rgd",
+        "ebps/races/allies/vehicles/m55_maxson_nest_starting.rgd"
+      ],
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "m5_76mm_towed_at_gun",
+      "army": "allies",
+      "page": "heavy",
+      "class": "anti_tank_gun",
+      "entity": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg.rgd",
+      "squads": [
+        "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+        "sbps/races/allies/vehicles/m5_76mm_at_squad_fhq.rgd",
+        "sbps/races/allies/vehicles/m5_76mm_at_squad_paradrop.rgd"
+      ],
+      "made_by": [
+        "abilities/allies_truck_place_76mm_at.rgd",
+        "abilities/ally_paradrop_57mm_at.rgd",
+        "ebps/races/allies/buildings/barracks_airborne.rgd",
+        "ebps/races/allies/buildings/motorpool.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "1897_75mm_atg",
+      "army": "allies_commonwealth",
+      "page": "heavy",
+      "class": "anti_tank_gun",
+      "entity": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/he/1897_75mm_he.rgd",
+      "squads": [
+        "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd"
+      ],
+      "made_by": [
+        "ebps/races/allies_commonwealth/buildings/glider_tetrarch.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "cw_2inch_mortar",
+      "army": "allies_commonwealth",
+      "page": "heavy",
+      "class": "mortar",
+      "entity": "ebps/gameplay/props/cw_2inch_mortar.rgd",
+      "weapon": "weapon/allies_cw/ballistic_weapon/mortar/cw_2inch_mortar.rgd",
+      "squads": [
+        "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+        "sbps/races/allies_commonwealth/soldiers/mortar_section_airborne.rgd"
+      ],
+      "made_by": [
+        "ebps/races/allies_commonwealth/buildings/glider_fhq.rgd",
+        "ebps/races/allies_commonwealth/buildings/hq.rgd",
+        "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+        "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/allies_cw/ballistic_weapon/mortar/cw_3inch_mortar.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "cw_4_2_inch_mortar",
+      "army": "allies_commonwealth",
+      "page": "heavy",
+      "class": "mortar",
+      "entity": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "weapon": "weapon/allies_cw/ballistic_weapon/mortar/cw_4_2_inch_mortar.rgd",
+      "squads": [
+        "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd"
+      ],
+      "made_by": [
+        "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/allies_cw/ballistic_weapon/mortar/cw_3inch_mortar.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "m1a1_75mm_howitzer",
+      "army": "allies_commonwealth",
+      "page": "heavy",
+      "class": "howitzer",
+      "entity": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "weapon": "weapon/allies/ballistic_weapon/howitzer/m1a1_75mm_gun_barrage.rgd",
+      "squads": [
+        "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd"
+      ],
+      "made_by": [
+        "ebps/races/allies_commonwealth/buildings/glider_tetrarch.rgd"
+      ],
+      "variants": [
+        "ebps/races/allies/vehicles/m1a1_75mm_howitzer_single.rgd",
+        "ebps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer.rgd"
+      ],
+      "reference": "weapon/allies_cw/ballistic_weapon/howitzer/cw_25_pounder_howitzer.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "37mm_pak36",
+      "army": "axis",
+      "page": "heavy",
+      "class": "anti_tank_gun",
+      "entity": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/37mm_pak_36.rgd",
+      "squads": [
+        "sbps/races/axis/vehicles/37mm_pak36.rgd"
+      ],
+      "made_by": [
+        "abilities/axis_truck_place_pak36.rgd",
+        "ebps/races/axis/buildings/hq.rgd",
+        "ebps/races/axis/buildings/hq_2.rgd",
+        "ebps/races/axis/buildings/hq_3.rgd",
+        "ebps/races/axis/buildings/hq_4.rgd",
+        "ebps/races/axis/buildings/hq_5.rgd",
+        "ebps/races/axis/buildings/hq_6.rgd",
+        "ebps/races/axis/buildings/hq_7.rgd",
+        "ebps/races/axis/buildings/hq_8.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "75mm_leig18",
+      "army": "axis",
+      "page": "heavy",
+      "class": "howitzer",
+      "entity": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/leig18_75mm_infantry_gun.rgd",
+      "squads": [
+        "sbps/races/axis/vehicles/75mm_leig18.rgd"
+      ],
+      "made_by": [
+        "ebps/races/axis/buildings/leig18_gun_nest.rgd",
+        "ebps/races/axis/buildings/platoon_support_building.rgd"
+      ],
+      "variants": [
+        "ebps/races/axis/vehicles/75mm_leig18_stellung.rgd"
+      ],
+      "reference": "weapon/allies/ballistic_weapon/howitzer/la_fiere_axis_m2a1_105mm_gun.rgd",
+      "blitzkrieg_reference": "stock"
+    },
+    {
+      "id": "75mm_pak40",
+      "army": "axis",
+      "page": "heavy",
+      "class": "anti_tank_gun",
+      "entity": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40.rgd",
+      "squads": [
+        "sbps/races/axis/vehicles/75mm_pak40.rgd"
+      ],
+      "made_by": [
+        "abilities/axis_halftrack_place_pak40.rgd",
+        "abilities/axis_truck_place_pak40.rgd",
+        "ebps/races/axis/buildings/pak40_gun_nest.rgd",
+        "ebps/races/axis/buildings/platoon_support_building.rgd"
+      ],
+      "variants": [
+        "ebps/races/axis/vehicles/75mm_pak40_stellung.rgd",
+        "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd"
+      ],
+      "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "88mm_pak43",
+      "army": "axis",
+      "page": "heavy",
+      "class": "anti_tank_gun",
+      "entity": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/88mm_pak_43.rgd",
+      "squads": [
+        "sbps/races/axis/vehicles/88mm_pak43.rgd"
+      ],
+      "made_by": [
+        "abilities/axis_halftrack_place_pak43.rgd",
+        "ebps/races/axis/buildings/pak43_gun_nest.rgd"
+      ],
+      "variants": [
+        "ebps/races/axis/vehicles/88mm_pak43_stellung.rgd"
+      ],
+      "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "flak38_2cm",
+      "army": "axis",
+      "page": "heavy",
+      "class": "anti_aircraft_gun",
+      "entity": "ebps/races/axis/vehicles/flak38_2cm.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak38_20mm_gun.rgd",
+      "squads": [
+        "sbps/races/axis/vehicles/flak38_squad.rgd"
+      ],
+      "made_by": [
+        "ebps/races/axis/buildings/flak38_gun_nest.rgd"
+      ],
+      "variants": [
+        "ebps/races/axis/vehicles/flak38_2cm_single.rgd",
+        "ebps/races/axis/vehicles/flak38_2cm_starting.rgd",
+        "ebps/races/axis_panzer_elite/vehicles/flak38_2cm_single.rgd"
+      ],
+      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "300mm_nebelwerfer",
+      "army": "axis_panzer_elite",
+      "page": "heavy",
+      "class": "rocket_launcher",
+      "entity": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer.rgd",
+      "squads": [
+        "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd"
+      ],
+      "made_by": [
+        "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd"
+      ],
+      "variants": [
+        "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer_stellung.rgd"
+      ],
+      "reference": "weapon/axis/ballistic_weapon/rockets/150mm_nebelwerfer.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "37mm_flak43_aagun",
+      "army": "axis_panzer_elite",
+      "page": "heavy",
+      "class": "anti_aircraft_gun",
+      "entity": "ebps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_ts.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_gun_he.rgd",
+      "squads": [
+        "sbps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_squad.rgd"
+      ],
+      "made_by": [
+        "ebps/races/axis_panzer_elite/buildings/flak43_gun_nest.rgd"
+      ],
+      "variants": [
+        "ebps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_single.rgd",
+        "ebps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_ts_single.rgd"
+      ],
+      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "37mm_pak36",
+      "army": "axis_panzer_elite",
+      "page": "heavy",
+      "class": "anti_tank_gun",
+      "entity": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/37mm_pak_36.rgd",
+      "squads": [
+        "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd"
+      ],
+      "made_by": [
+        "abilities/panzer_elite_truck_place_pak36.rgd",
+        "ebps/races/axis_panzer_elite/buildings/hq.rgd",
+        "ebps/races/axis_panzer_elite/buildings/hq_2.rgd",
+        "ebps/races/axis_panzer_elite/buildings/hq_3.rgd",
+        "ebps/races/axis_panzer_elite/buildings/hq_4.rgd",
+        "ebps/races/axis_panzer_elite/buildings/hq_5.rgd",
+        "ebps/races/axis_panzer_elite/buildings/hq_6.rgd",
+        "ebps/races/axis_panzer_elite/buildings/hq_7.rgd",
+        "ebps/races/axis_panzer_elite/buildings/hq_8.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "75mm_pak40",
+      "army": "axis_panzer_elite",
+      "page": "heavy",
+      "class": "anti_tank_gun",
+      "entity": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40.rgd",
+      "squads": [
+        "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd"
+      ],
+      "made_by": [
+        "abilities/panzer_elite_truck_place_pak40.rgd",
+        "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd"
+      ],
+      "variants": [
+        "ebps/races/axis/vehicles/75mm_pak40_stellung.rgd",
+        "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd"
+      ],
+      "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "flak38_2cm",
+      "army": "axis_panzer_elite",
+      "page": "heavy",
+      "class": "anti_aircraft_gun",
+      "entity": "ebps/races/axis/vehicles/flak38_2cm.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak38_20mm_gun.rgd",
+      "squads": [
+        "sbps/races/axis_panzer_elite/vehicles/flak38_squad.rgd"
+      ],
+      "made_by": [
+        "ebps/races/axis_panzer_elite/buildings/flak38_gun_nest.rgd"
+      ],
+      "variants": [
+        "ebps/races/axis/vehicles/flak38_2cm_single.rgd",
+        "ebps/races/axis/vehicles/flak38_2cm_starting.rgd",
+        "ebps/races/axis_panzer_elite/vehicles/flak38_2cm_single.rgd"
+      ],
+      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "granatewerfer_36_50mm_mortar",
+      "army": "axis_panzer_elite",
+      "page": "heavy",
+      "class": "mortar",
+      "entity": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/mortar/grw36_50mm_mortar.rgd",
+      "squads": [
+        "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd"
+      ],
+      "made_by": [
+        "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    },
+    {
+      "id": "granatewerfer_42_120mm_mortar",
+      "army": "axis_panzer_elite",
+      "page": "heavy",
+      "class": "mortar",
+      "entity": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "weapon": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar.rgd",
+      "squads": [
+        "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd"
+      ],
+      "made_by": [
+        "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd"
+      ],
+      "variants": [],
+      "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar.rgd",
+      "blitzkrieg_reference": "blitzkrieg"
+    }
+  ],
+  "pages": {
+    "allied:anti_tank": {
+      "stock": 4,
+      "blitzkrieg": 1,
+      "capacity": 9
+    },
+    "allied:machine_guns": {
+      "stock": 4,
+      "blitzkrieg": 2,
+      "capacity": 9
+    },
+    "allied:rifles": {
+      "stock": 4,
+      "blitzkrieg": 3,
+      "capacity": 9
+    },
+    "axis:anti_tank": {
+      "stock": 2,
+      "blitzkrieg": 2,
+      "capacity": 10
+    },
+    "axis:machine_guns": {
+      "stock": 2,
+      "blitzkrieg": 1,
+      "capacity": 10
+    },
+    "axis:rifles": {
+      "stock": 5,
+      "blitzkrieg": 2,
+      "capacity": 10
+    },
+    "allies:heavy": {
+      "stock": 0,
+      "blitzkrieg": 8,
+      "capacity": 10
+    },
+    "allies_commonwealth:heavy": {
+      "stock": 0,
+      "blitzkrieg": 4,
+      "capacity": 9
+    },
+    "axis:heavy": {
+      "stock": 0,
+      "blitzkrieg": 5,
+      "capacity": 10
+    },
+    "axis_panzer_elite:heavy": {
+      "stock": 0,
+      "blitzkrieg": 7,
+      "capacity": 10
+    }
+  },
+  "excluded": [
+    {
+      "item": "ebps/gameplay/props/cw_3inch_mortar_commando.rgd",
+      "reason": "a stock team's weapon (weapon/allies_cw/ballistic_weapon/mortar/cw_3inch_mortar)"
+    },
+    {
+      "item": "ebps/gameplay/props/cw_vickers_303_mg_commando.rgd",
+      "reason": "a stock team's weapon (weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg)"
+    },
+    {
+      "item": "ebps/gameplay/props/cw_vickers_303_mg_mobile.rgd",
+      "reason": "a stock team's weapon (weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg)"
+    },
+    {
+      "item": "ebps/gameplay/props/cw_vickers_303_mg_mobile_securement.rgd",
+      "reason": "a stock team's weapon (weapon/allies_cw/small_arms/machine_gun/heavy_machine_gun/cw_vickers_hmg_mobile_sp)"
+    },
+    {
+      "item": "ebps/gameplay/props/m1917_30cal_hmg_82nd.rgd",
+      "reason": "a stock team's weapon (weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg)"
+    },
+    {
+      "item": "ebps/gameplay/props/m1917_30cal_hmg_emplacement.rgd",
+      "reason": "a stock team's weapon (weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg)"
+    },
+    {
+      "item": "ebps/gameplay/props/m1919a4_tripod.rgd",
+      "reason": "a stock team's weapon (weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg)"
+    },
+    {
+      "item": "ebps/props/copy of mg42_hmg.rgd",
+      "reason": "a stock team's weapon (weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg)"
+    },
+    {
+      "item": "ebps/props/granatewerfer_34_81mm_mortar_fsj.rgd",
+      "reason": "a stock team's weapon (weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar)"
+    },
+    {
+      "item": "ebps/props/mg34_hmg.rgd",
+      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+    },
+    {
+      "item": "ebps/props/mg42_hmg_bunker.rgd",
+      "reason": "a stock team's weapon (weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg)"
+    },
+    {
+      "item": "ebps/props/mg42_hmg_nest.rgd",
+      "reason": "only a position's or a decoy's gun"
+    },
+    {
+      "item": "ebps/races/allies/buildings/machine_gun_nest_aa.rgd",
+      "reason": "a building (an emplacement)"
+    },
+    {
+      "item": "ebps/races/allies/vehicles/m2a1_105mm_howitzer_single.rgd",
+      "reason": "a stock team's weapon (weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun)"
+    },
+    {
+      "item": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
+      "reason": "only a position's or a decoy's gun"
+    },
+    {
+      "item": "ebps/races/allies/vehicles/pack_75mm_howitzer.rgd",
+      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+    },
+    {
+      "item": "ebps/races/allies/vehicles/pack_75mm_howitzer_mobile.rgd",
+      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+    },
+    {
+      "item": "ebps/races/allies_commonwealth/buildings/machine_gun_nest_vickers.rgd",
+      "reason": "a building (an emplacement)"
+    },
+    {
+      "item": "ebps/races/allies_commonwealth/vehicles/1897_75mm_howitzer.rgd",
+      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+    },
+    {
+      "item": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_dummy.rgd",
+      "reason": "only a position's or a decoy's gun"
+    },
+    {
+      "item": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_single.rgd",
+      "reason": "a stock team's weapon (weapon/allies_cw/ballistic_weapon/howitzer/cw_25_pounder_howitzer)"
+    },
+    {
+      "item": "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun_single.rgd",
+      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+    },
+    {
+      "item": "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun_starting.rgd",
+      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+    },
+    {
+      "item": "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun_move.rgd",
+      "reason": "a stock team's weapon (weapon/allies_cw/ballistic_weapon/anti_tank_gun/cw_17pounder_at)"
+    },
+    {
+      "item": "ebps/races/axis/vehicles/50mm_pak38_stellung.rgd",
+      "reason": "a stock team's weapon (weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38)"
+    },
+    {
+      "item": "ebps/races/axis/vehicles/88mm_flak_36_at_single.rgd",
+      "reason": "a stock team's weapon (weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg)"
+    },
+    {
+      "item": "ebps/races/axis/vehicles/flakvierling38_gun.rgd",
+      "reason": "a stock team's weapon (weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe)"
+    },
+    {
+      "item": "ebps/races/axis/vehicles/howitzer_single.rgd",
+      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+    },
+    {
+      "item": "ebps/races/axis/vehicles/pak_43_88mm.rgd",
+      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+    },
+    {
+      "item": "ebps/races/axis/vehicles/pak_43_88mm_folded.rgd",
+      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+    },
+    {
+      "item": "ebps/races/axis_panzer_elite/buildings/pantherturm.rgd",
+      "reason": "a building (an emplacement)"
+    },
+    {
+      "item": "ebps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
+      "reason": "a stock team's weapon (weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38)"
+    },
+    {
+      "item": "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at_single.rgd",
+      "reason": "a stock team's weapon (weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg)"
+    },
+    {
+      "item": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_gunnest.rgd",
+      "reason": "a stock team's weapon (weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe)"
+    },
+    {
+      "item": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_single.rgd",
+      "reason": "a stock team's weapon (weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe)"
+    },
+    {
+      "item": "slot_item/airborne_smoke_grenade.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allied_pershing_doubleshot.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_50cal_cckw_vehicle_item.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/allies_50cal_generic_mgnest_item.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/allies_50cal_m21_vehicle_item.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/allies_50cal_m8_turret_item.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/allies_50cal_stuart_recce_turret_item.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/allies_airborne_m1_garand.rgd",
+      "reason": "a line infantry rifle"
+    },
+    {
+      "item": "slot_item/allies_bazooka_tread_breaker_round.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_75mm_barrage.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_76mm_heat.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_76mm_heat_jumbo.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_bazooka.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_bazooka_m6a3c.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_he_chaffee_75mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_he_m10.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_he_m18_76mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_he_m26.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_he_m36.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_he_m36b1.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_he_sherman_75mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_he_sherman_76mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_fire_sherman_105mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_grenades_building.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_grenades_mk3.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_grenades_multiple.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_howitzer_fire_high_explosive_at.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_m10_fire_hitandrun.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_m10_smoke.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_m10_stun_shot.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_m18_stun_shot.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_m24_stun_shot.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_m2_flamethrower_item_no_icon.rgd",
+      "reason": "a stock item's weapon (weapon/allies/flame_throwers/m2_backpack_flamethrower)"
+    },
+    {
+      "item": "slot_item/allies_m2_incendiary.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_m3_canister_ammunition.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_pershing_ace_fire_longrange.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_rifle_grenade.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_rifle_grenade_heat.rgd",
+      "reason": "given to no squad by a Blitzkrieg upgrade or squad"
+    },
+    {
+      "item": "slot_item/allies_rifle_grenades_upgrade.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/allies_rifle_heat_grenade.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_rifle_smoke_grenade.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_scott_longrange.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_sherman_105_longrange.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/allies_sherman_calliope_t34e2.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/allies_throw_mine.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/ally_m10_camo.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/ambush.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/ambush_vehicle.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/ammunition_support.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/anti_spam.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/axis_aa_lockdown_slot_item.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_brandflasche.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_elefant_fire_longrange.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_feldarzt.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/axis_fire_grille_directfire.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_he_88_gunnest.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_heat_b_pz3_item.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_heat_b_pz4.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_heat_b_sdkfz_234.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_75mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_75mm_geschuetzwagen.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_75mm_marder.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_75mm_stug.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_88.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_88_jp.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_88_old.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_geschuetzwagen.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_jp.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_kingtiger.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_kingtiger_henschel.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_lfk18.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_panther.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_panther_handcrafted.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_high_explosive_pz4.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_leig_75mm_barrage.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_nebelwerfer_panzerwagen.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_panzerfaust_100.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_fire_stielgranate42.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_g43_rapidfire.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_geschuetzwagen_mg42.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/axis_granatbuchse39.rgd",
+      "reason": "given to no squad by a Blitzkrieg upgrade or squad"
+    },
+    {
+      "item": "slot_item/axis_grb39_46mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_grb39_61mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_grb39_he.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_grb39_smoke.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_grenades39.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_grenades_rkt.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_grenades_splitter.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_hhl3.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_incendiary_mortar.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_incendiary_mortar_halftrack.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_jagdpanzer_iv_48_heat.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_kar98_scoped.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_kingtiger_fire_longrange.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_kingtiger_fire_longrange_henschel.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_lmg_button.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_mg42_backup.rgd",
+      "reason": "a stock item's weapon (weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_lmg)"
+    },
+    {
+      "item": "slot_item/axis_mg42_hmg_stormtrooper_item.rgd",
+      "reason": "given to no squad by a Blitzkrieg upgrade or squad"
+    },
+    {
+      "item": "slot_item/axis_moebelwagen_groundfire.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_moebelwagen_moving.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_mortar_airburst.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_mp40_smg_no_slotsize.rgd",
+      "reason": "a stock item's weapon (weapon/axis/small_arms/machine_gun/sub_machine_gun/mp40_smg)"
+    },
+    {
+      "item": "slot_item/axis_nebelwerfer_210mm_steilfeuer.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_nebelwerfer_steilfeuer.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_panther_fastfire.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_panther_fire_longrange.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_panzerjaeger_shot.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_panzerschreck_fallshirms.rgd",
+      "reason": "a stock item's weapon (weapon/axis/ballistic_weapon/infantry_anti_tank_weapon/panzerschreck_atw)"
+    },
+    {
+      "item": "slot_item/axis_pw42_halftrack_mg42_front.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/axis_schwimmwagen_mg42.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/axis_schwimmwagen_transport.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/axis_stug_iv_top_mg42_sdkfz234_3.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/axis_stuh_directfire.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_stuh_fire_longrange.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_stupa_fire_longrange.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_tank_top_mg42_panther_bk.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/axis_tiger_fire_longrange.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_tiger_late_mg42_turret_mount.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/axis_tiger_nebelwerfer.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/axis_wgr40_mortar_halftrack.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/barbed_wire.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/churchill_crocodile_flame_projector_motordestroy.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commandos_weapon_support.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/commonwealth_boys_at_rifle_commandos.rgd",
+      "reason": "given to no squad by a Blitzkrieg upgrade or squad"
+    },
+    {
+      "item": "slot_item/commonwealth_boys_at_rifle_commandos_accessory.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_boys_at_rifle_commandos_mobile.rgd",
+      "reason": "given to no squad by a Blitzkrieg upgrade or squad"
+    },
+    {
+      "item": "slot_item/commonwealth_boys_at_shot.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_boys_dingo.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/commonwealth_bren_boys_carrier.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/commonwealth_bren_mark_2_callin.rgd",
+      "reason": "a stock item's weapon (weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg)"
+    },
+    {
+      "item": "slot_item/commonwealth_comet_apds.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_comet_fastfire.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_expert_wrench_no_slot.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_25pdr_groundtarget.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_75mm_autocar_barrage.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_barrage_targeted_25pdr.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_barrage_targeted_priest.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_churchill_95mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_cromwell_95mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_he_17pdr_achilles.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_he_77mm_comet.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_he_sherman_75mm.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_high_explosive_17pdr.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_high_explosive_17pdr_atgun.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_m60_priest.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_priest_airburst.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_fire_priest_groundtarget.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_firefly_longrange.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_gammon_bomb.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_kangaroo.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/commonwealth_lee_enfield_sniper_rifle_commando.rgd",
+      "reason": "given to no squad by a Blitzkrieg upgrade or squad"
+    },
+    {
+      "item": "slot_item/commonwealth_m10_fire_hitandrun.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_piats_mortar_barrage.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_rifle_grenade_he.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_rifle_grenade_smoke.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_tulip_rockets_l.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/commonwealth_tulip_rockets_r.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/copy of allies_m1919a6_lmg_item.rgd",
+      "reason": "a stock item's weapon (weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_lmg)"
+    },
+    {
+      "item": "slot_item/copy of commonwealth_fire_high_explosive_17pdr.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/copy of commonwealth_fire_m60_priest.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/cw_sas_enfield.rgd",
+      "reason": "a line infantry rifle"
+    },
+    {
+      "item": "slot_item/fhq.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/forward_hq.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/forward_hq_airborne.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/hide_ability.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/hulldown_active.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/lockdown.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/lockout_active.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/medic_halftrack.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/mortar_support.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/panzer_elite_falschirmjager_fg42_blanko.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/panzer_elite_fire_high_explosive_jagdtiger.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/panzer_elite_fire_hummel_fes.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/panzer_elite_flammenwerfer_42_item.rgd",
+      "reason": "a stock item's weapon (weapon/allies/flame_throwers/flammenwerfer_42_backpack)"
+    },
+    {
+      "item": "slot_item/panzer_elite_flammenwerfer_42_item_brandtrupp.rgd",
+      "reason": "a stock item's weapon (weapon/allies/flame_throwers/flammenwerfer_42_backpack)"
+    },
+    {
+      "item": "slot_item/panzer_elite_g43_gebirgs.rgd",
+      "reason": "a stock item's weapon (weapon/axis_pe/small_arms/single_fire/rifle/gewehr_43)"
+    },
+    {
+      "item": "slot_item/panzer_elite_grenade_bundled_stielgranate_incendiary.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/panzer_elite_hetzer_heat.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/panzer_elite_jagdpanther_deadshot.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/panzer_elite_sdkfz_250_halftrack_mg42_rear.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/panzer_elite_stuka_zu_fuss_incendiary.rgd",
+      "reason": "a vehicle or position mount"
+    },
+    {
+      "item": "slot_item/panzer_elite_tread_breaker_round_pzb39.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/pe_fire_high_explosive_hotchkiss.rgd",
+      "reason": "an ability item (accessory or player)"
+    },
+    {
+      "item": "slot_item/pgren_sprint.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/pioneer_support.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/retreat.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/slit_trench.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/submenue.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/tank_abilities_vet_1.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/tank_abilities_vet_2.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/tank_abilities_vet_3.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/tank_commander_abilities.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/tank_commander_barrage.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/technical_support.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/transporter_item.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/treads_lost.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    },
+    {
+      "item": "slot_item/weapon_support.rgd",
+      "reason": "no weapon (a marker or an ability)"
+    }
+  ]
+}

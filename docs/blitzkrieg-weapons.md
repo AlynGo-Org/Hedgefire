@@ -6,7 +6,7 @@ which makes the crewed team. Every shop then has four pages by kind. Request 3 o
 ([roadmap](roadmap.md#batch-of-2026-12-05)). The shops and their pages:
 [weapon-production.md](weapon-production.md).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Not built yet; the plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). The inventory is final (2026-12-06, below); the copies are being built. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 
@@ -37,17 +37,70 @@ Answers to the design review (owner, 2026-12-05):
 ## What Blitzkrieg has
 
 Read in `reference/blitzkrieg` (5.3.6, base and patch layers) against the stock data: 464 weapon
-files, 210 slot items and 69 team weapon entities that the stock game lacks. The preliminary list
-below is narrowed by `scripts/inventory-blitzkrieg-weapons.js` (a slot item that carries a weapon, a
-team weapon entity with its squad; variants such as `_single`, `_starting`, `_stellung`, `_fhq`,
-`_nest` and `copy of` folded into one) and recorded here once the build has run it.
+files, 210 slot items and 69 team weapon entities that the stock game lacks.
+`scripts/inventory-blitzkrieg-weapons.js` narrows them to the list below and writes it, with every
+item's weapon, squads, makers, folded variants and the reasons each other file stays out, to
+[`config/blitzkrieg-weapons.json`](../config/blitzkrieg-weapons.json) (`--check` verifies it against
+the reference data). Final on 2026-12-06: 11 hand-held and 24 team weapons.
 
-| Army | Hand-held (preliminary) | Team weapons (preliminary) |
+**What counts** (the script's rules):
+
+- A **hand-held** weapon is a Blitzkrieg-only slot item a squad holds as its own weapon (owner
+  squad, weapon type squad, hardpoint 1, not a vehicle's or a position's mount) that a Blitzkrieg
+  upgrade or squad gives; its army is that upgrade's or squad's folder. Out: abilities (accessory
+  and player items: grenades, mines, barrages, the scoped Kar98 the Grenadiers fire by ability, the
+  Panzerfaust 100), markers, items on a weapon a stock item already carries (the Fallschirmjäger
+  Panzerschreck, the Gebirgsjäger G43, the Brandtrupp flamethrower), the line infantry's own rifles
+  (the Rangers' Garand, the SAS Lee-Enfield), items no upgrade or squad gives (the commandos' Boys and
+  Lee-Enfield sniper rifle, the M1903 HEAT launcher), and the stormtroopers' carried 50 mm mortar,
+  which is the Granatwerfer 36 team's weapon.
+- A **team** weapon is a Blitzkrieg-only entity with `team_weapon_ext` whose squad an army's
+  building, gun position or call-in makes; Blitzkrieg makes several from positions an engineer
+  builds (the .50 cal, the 107 mm mortar, the Maxson, the Flak 38 and 43), and a position's gun folds
+  into the mobile version of its weapon. Out: entities whose main weapon a stock team fires (the
+  commandos' 3-inch mortar, the Fallschirmjäger mortar, the single 25-pounder, 88, Bofors and
+  howitzer), positions without a mobile version, and weapons no army makes in play (the MG34 team
+  and the 1897 howitzer, which only their own files name).
+- **Variants count once:** the suffixes `_single`, `_starting`, `_stellung`, `_fhq`, `_nest`,
+  `_gunnest`, `_bunker`, `_emplacement`, `_mobile`, `_securement`, `_folded`, `_dummy`, unit names
+  (`_commandos`, `_fsj`, `_82nd`, `_gebirgs`), `copy of`, one weapon file, or equal statistics.
+
+| Army | Hand-held | Team (the heavy weapons page) |
 | --- | --- | --- |
-| US | M1919A6 and M1941 Johnson light machine guns, M3 grease gun, M12 shotgun, M9 bazooka with M6A3C rockets | M1919A4 and M2HB machine guns, M1 81 mm and M2 107 mm mortars, M3 37 mm and M5 76 mm anti-tank guns, M1A1 75 mm pack howitzer, M55 Maxson |
-| Wehrmacht | MG34, StG44 with ZF4 scope, Kar98 and G43 with scopes, Panzerbuechse 39, Granatbuechse 39, Panzerfaust 100 | MG34 machine gun, Granatwerfer 36 (50 mm) and 42 (120 mm), Pak 36, Pak 40, Pak 43, LeIG 18, Flak 38 |
-| Panzer Elite | G43 with scope, FG42 and Flammenwerfer variants (folded into the stock ones if they are the same weapon) | Pak 40, Flak 43 (37 mm), 300 mm Nebelwerfer |
-| British | Sten, SAS Lee-Enfield, Lee-Enfield sniper rifle, Boys commando variants (folded) | 2-inch and 4.2-inch mortars, 75 mm Mle 1897 gun and howitzer, M1A1 75 mm pack howitzer |
+| US | M1919A6 and M1941 Johnson light machine guns, M3 grease gun, M12 shotgun, M9 bazooka with M6A3C rockets (also British) | M1919A4 and M2HB machine guns, M55 Maxson, M1 81 mm and M2 107 mm mortars, M3 37 mm and M5 76 mm anti-tank guns, M1A1 75 mm pack howitzer |
+| British | Sten | 2-inch and 4.2-inch mortars, 75 mm Mle 1897 gun, M1A1 75 mm pack howitzer |
+| Wehrmacht | MG34 (also Panzer Elite), StG44 with ZF4 scope, Panzerbüchse 39, Granatbüchse 39 | Pak 36, Pak 40, Pak 43, LeIG 18, Flak 38 |
+| Panzer Elite | G43 with scope | Granatwerfer 36 (50 mm) and 42 (120 mm), Pak 36, Pak 40, Flak 38, Flak 43 (37 mm), 300 mm Nebelwerfer |
+
+The hand-held weapons are shared by the two armies of a side, as today; each team belongs to the
+army that makes it in Blitzkrieg, so a weapon both armies make (the Pak 36 and 40, the Flak 38) is on
+both shops' heavy pages.
+
+**Pages** (weapons, stock + Blitzkrieg, against the cells): the allied anti-tank page 4 + 1 of 9,
+machine guns 4 + 2 of 9, rifles 4 + 3 of 9 (the flamethrower and the rifle grenade with the rifles);
+the axis anti-tank page 2 + 2 of 10, machine guns 2 + 1, rifles 5 + 2; the heavy pages US 8 of 10,
+British 4 of 9, Wehrmacht 5 of 10, Panzer Elite 7 of 10. The script fails if a page overflows.
+
+**Scale.** Each weapon takes the ranges of the stock weapon of its class, by army or side, and keeps
+Blitzkrieg's damage, accuracy and rate of fire relative to Blitzkrieg's own version of that stock
+weapon (each entry's `reference`; Blitzkrieg overrides all but the Wehrmacht howitzer's, which it
+inherits):
+
+| Class | Allied reference | Axis reference |
+| --- | --- | --- |
+| Light machine gun | BAR | MG42 |
+| Submachine gun, shotgun | Thompson | MP40 |
+| Assault rifle | | MP44 |
+| Scoped rifle | sharpshooter rifle | sharpshooter rifle |
+| Anti-tank launcher | bazooka | Panzerschreck |
+| Anti-tank rifle | Boys rifle | Boys rifle |
+| Grenade launcher | rifle grenade | rifle grenade |
+| Heavy machine gun (the Maxson too) | .30 cal M1917 | MG42 |
+| Mortar | US 60 mm; British 3-inch | GrW 34 81 mm |
+| Anti-tank gun | 57 mm (the 6-pounder's) | Pak 38 |
+| Howitzer, infantry gun | US 105 mm; British 25-pounder | the Wehrmacht 105 mm |
+| Anti-aircraft gun | Bofors | Flakvierling |
+| Rocket launcher | | 150 mm Nebelwerfer |
 
 ## Design
 

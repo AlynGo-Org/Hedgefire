@@ -1013,7 +1013,7 @@ git commit -m "Start Hedgefire from its own executable everywhere, and test the 
 - Create: `scripts/inventory-blitzkrieg-weapons.js`, `config/blitzkrieg-weapons.json`
 - Modify: `docs/blitzkrieg-weapons.md`
 
-- [ ] **Step 1: Write the inventory script** over `reference/blitzkrieg/{patch,base}/Data/attrib` and
+- [x] **Step 1: Write the inventory script** (Run record 91 to 95) over `reference/blitzkrieg/{patch,base}/Data/attrib` and
   `reference/vanilla`: hand-held = every Blitzkrieg-only `slot_item` that carries a weapon (its
   `weapon` field or the upgrade that grants it), team weapons = every Blitzkrieg-only `ebps` with
   `team_weapon_ext` and the squad that carries it; fold variants (`_single`, `_starting`,
@@ -1024,12 +1024,12 @@ git commit -m "Start Hedgefire from its own executable everywhere, and test the 
   the stock weapon of its class for scaling (the table of the design) and read Blitzkrieg's own
   version of that stock weapon. Output `config/blitzkrieg-weapons.json`.
 
-- [ ] **Step 2: Run it and read the list.** Expected: about 15 to 25 hand-held and 20 to 30 team
+- [x] **Step 2: Run it and read the list.** Done: 11 hand-held and 24 team weapons, every page within its cells (Run record 96). Expected: about 15 to 25 hand-held and 20 to 30 team
   weapons. Check every page fits its shop's cells (US 10 per page, British truck 9): the script
   fails if not. Record the list and the scaling table in `docs/blitzkrieg-weapons.md` ("What
   Blitzkrieg has", now final).
 
-- [ ] **Step 3: Commit.**
+- [x] **Step 3: Commit.**
 
 ```powershell
 python scripts/check-identity.py --tracked --git
@@ -1303,3 +1303,9 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 88. Ruling, Task 10: the start-up comparison takes Task 7's `--boots 30 --stock-executable` (run `20261206T015850Z`, the stock executable unchanged since) against a new `--boots 30` on the copy with the final mod — a stock run on the final mod would differ only in the executable.
 89. Ruling, Task 10: the LAN lobby and the campaign menu are not driven (Step 3: "the front end ... opens"): the LAN host needs a typed game name, and the campaign menu lies outside the posted-click permission (the lobby, the disc prompt, the Spotter button, the shop pages) — the owner opens both by hand in Task 16.
 90. Ruling, Task 10: Step 3's "the regression set of Task 15 on the copy" is Task 15's full set, which the runner runs on the copy by default — none.
+91. Ruling, Task 11: an army has a weapon when a Blitzkrieg upgrade of its own gives the item, or its building, gun position or call-in makes the team (Step 1: "assign each to Blitzkrieg's army (by path)"); a position's gun folds into the mobile version of its weapon and brings its makers, and map-placed or unmade versions stay out — the MG34 team and the 1897 howitzer, in the design's preliminary list, are made by nothing in Blitzkrieg and stay out.
+92. Ruling, Task 11: a stock weapon's variant is an item on a weapon a stock item already carries, or a team whose main weapon a stock team fires (refining Step 1's "a weapon file whose stats equal another's"): the M3 grease gun and the Sten are stock weapon files no stock item carries, and the Maxson's quad .50 is the stock M16 half-track's mount, so all three count as new — none.
+93. Ruling, Task 11: the line infantry's own rifles stay out (the Rangers' Garand, the SAS Lee-Enfield), and so do abilities however they fire (the scoped Kar98 the Grenadiers fire by ability, the Panzerfaust 100), while a grenade launcher held as a soldier's weapon counts (the Granatbüchse 39), as the stock shops' rifle grenade does — the design's preliminary list had the SAS rifle, the scoped Kar98 and the Panzerfaust; each is one rule away if the owner wants it.
+94. Task 11: in Blitzkrieg the Panzer Elite's Kampfgruppe Kompanie makes the 50 and 120 mm mortars (the design's preliminary list gave them to the Wehrmacht), and both German armies make the Pak 36, Pak 40 and Flak 38, so each army's heavy page has its own entry — measured in the data.
+95. Ruling, Task 11: the stock infantry page's flamethrowers and rifle grenade join the rifles and submachine guns page, and the BAR and the machine guns the machine gun page (Task 12 sets the stock weapons' pages by the same rule as the copies' weapon files) — every page fits either way.
+96. Task 11: 11 hand-held weapons, fewer than Step 2's estimate of 15 to 25: four of the preliminary list's were abilities, variants or line rifles, and three items no Blitzkrieg upgrade or squad gives — measured; the 24 team weapons fall within its estimate.
