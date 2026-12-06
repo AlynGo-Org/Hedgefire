@@ -119,7 +119,13 @@ const squads = RACES.flatMap(race => blueprints(`sbps/races/${race}`).map(relati
     standin: relative.split('/').includes(standin)};
 }));
 const baseTruck = squad => squad.entities.some(entity => typesOf(entity).includes(BASE_TRUCK_TYPE));
-const gun = entity => typesOf(entity).includes(GUN_TYPE) || (typesOf(entity).includes(TEAM_WEAPON_TYPE) && ARMY_VEHICLES.test(entity));
+// Or any team weapon (team_weapon_ext) in an army's vehicles folder: Blitzkrieg's 300 mm Nebelwerfer, a
+// towed launcher on the shops' heavy weapons page, is typed a vehicle only (scratch survey, 2026-12-06:
+// the only entity of the vehicles folders the types alone miss).
+const teamWeapon = relative => (fs.existsSync(path.join(lib.source, relative)) || fs.existsSync(path.join(lib.vanilla, relative)))
+  && optional(readData(relative), 'team_weapon_ext') !== undefined;
+const gun = entity => typesOf(entity).includes(GUN_TYPE)
+  || (ARMY_VEHICLES.test(entity) && (typesOf(entity).includes(TEAM_WEAPON_TYPE) || teamWeapon(entity)));
 const towed = squad => squad.entities.some(gun);
 const locked = squad => !squad.standin && ((VEHICLE_CLASSES.has(squad.kind) && !baseTruck(squad)) || towed(squad));
 const counted = squad => !squad.standin && (squad.kind === INFANTRY_CLASS || towed(squad));
@@ -151,6 +157,13 @@ for (const relative of ['sbps/races/axis/vehicles/50mm_pak38.rgd', 'sbps/races/a
   'sbps/races/axis/vehicles/150mm_nebelwerfer.rgd']) verify(has(infantryOnly.axis.squads, relative), `${relative}: not locked`);
 for (const relative of ['sbps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd', 'sbps/races/axis_panzer_elite/vehicles/88_flak_squad.rgd'])
   verify(has(infantryOnly.axis_panzer_elite.squads, relative), `${relative}: not locked`);
+// The shops' heavy weapons page (docs/blitzkrieg-weapons.md): its towed guns locked, its mortars and machine guns free.
+for (const relative of ['sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd', 'sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd'])
+  verify(has(infantryOnly.axis_panzer_elite.squads, relative), `${relative}: not locked`);
+for (const relative of ['sbps/races/allies/vehicles/m5_76mm_at_squad.rgd', 'sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd'])
+  verify(has(infantryOnly.allies.squads, relative), `${relative}: not locked`);
+for (const relative of ['sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd', 'sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd'])
+  verify(!has(infantryOnly.allies.squads, relative), `${relative}: locked`);
 for (const relative of ['sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd', 'sbps/races/allies_commonwealth/soldiers/mortar_section.rgd'])
   verify(!has(infantryOnly.allies_commonwealth.squads, relative), `${relative}: locked`);
 for (const relative of ['sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.rgd', 'sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.rgd',

@@ -345,11 +345,13 @@ bunker makes the Wehrmacht's Goliath), and a lock on a blueprint a player cannot
   above the stock races' `max_personnel_cap` of 125.
 - **Income:** `Modify_PlayerResourceRate` x0.5 or x2 for manpower, munitions and fuel.
 - **Infantry only:** per army, the squads with an AI vehicle class (the British HQ trucks, the
-  army's base, excepted) or a towed gun (an entity typed `no_vehicle_button`, or `team_weapon` in an
-  army's vehicles folder: the machine guns' props are `team_weapon` too and stay), the
+  army's base, excepted) or a towed gun (an entity typed `no_vehicle_button`, or typed `team_weapon`
+  or carrying `team_weapon_ext` in an army's vehicles folder: the machine guns' props are
+  `team_weapon` too and stay; Blitzkrieg types its 300 mm Nebelwerfer a vehicle only), the
   emplacements (`defence_building`, `commonwealth_emplacements`; not the trenches), and every
-  ability that names a locked squad: 36 US, 30 British, 61 Wehrmacht and 36 Panzer Elite squads,
-  2, 5, 4 and 2 emplacements, 26 abilities. A call-in that brings a vehicle among infantry (the US
+  ability that names a locked squad: 48 US, 40 British, 74 Wehrmacht and 47 Panzer Elite squads
+  since the heavy weapons page's towed guns and the squads that capture them joined (2026-12-06;
+  36, 30, 61 and 36 before), 2, 5, 4 and 2 emplacements, 26 abilities. A call-in that brings a vehicle among infantry (the US
   Infantry doctrine's Off-map Combat Group) is locked whole, as is the Armor doctrine's Allied War
   Machine, which names only vehicles: a lock takes a whole ability, and the design locks every
   vehicle. The shops' stand-ins, mortars and machine-gun teams stay, and so do the starting units,
@@ -395,6 +397,12 @@ module:
   the British `050203Z` (control `045725Z`); the lists' checks (the jeep, Sherman, 57 mm, 105 mm,
   6-pounder and Pak 38 locked, Riflemen, mortars, machine guns and stand-ins free, emplacements and
   vehicle call-ins locked, trenches free) pass in each.
+- Infantry only and Blitzkrieg's team weapons (2026-12-06, [blitzkrieg-weapons.md](blitzkrieg-weapons.md)):
+  on each shop's heavy weapons page every towed gun pressed queued nothing and the mortars and machine
+  guns were made and fired (`blitzkrieg_teams` with `HFIO=1` and `--win-condition zannihilate`): US
+  `20261206T171835Z`, British `172400Z`, Wehrmacht `172834Z`, Panzer Elite `173044Z`. Without a win
+  condition the module applies no option, and the same runs made every towed gun (`163937Z`,
+  `164509Z`).
 - All five at once, every option applied for every player without an error: the US against the
   Wehrmacht AI (`20261206T050327Z`, 42 checks), the British against the Panzer Elite AI (`050554Z`,
   40), and the Panzer Elite against the British AI with Unlimited, Double and 300 soldiers

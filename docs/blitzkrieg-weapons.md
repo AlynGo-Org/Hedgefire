@@ -6,7 +6,7 @@ which makes the crewed team. Every shop then has four pages by kind. Request 3 o
 ([roadmap](roadmap.md#batch-of-2026-12-05)). The shops and their pages:
 [weapon-production.md](weapon-production.md).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). The inventory is final (2026-12-06, below), the shops' four pages are built and verified (2026-12-06, [weapon-production.md](weapon-production.md#1-pages)), and the hand-held weapons are built and verified (2026-12-06, [below](#verified-the-hand-held-weapons-2026-12-06)); the team weapons are being built. Not released (releases are on hold). The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). The inventory is final (2026-12-06, below), the shops' four pages are built and verified (2026-12-06, [weapon-production.md](weapon-production.md#1-pages)), and the hand-held weapons are built and verified (2026-12-06, [below](#verified-the-hand-held-weapons-2026-12-06)), and so are the team weapons (2026-12-06, [below](#verified-the-team-weapons-2026-12-06)). Not released (releases are on hold). The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 
@@ -41,7 +41,8 @@ files, 210 slot items and 69 team weapon entities that the stock game lacks.
 `scripts/inventory-blitzkrieg-weapons.js` narrows them to the list below and writes it, with every
 item's weapon, squads, makers, folded variants and the reasons each other file stays out, to
 [`config/blitzkrieg-weapons.json`](../config/blitzkrieg-weapons.json) (`--check` verifies it against
-the reference data). Final on 2026-12-06: 11 hand-held and 24 team weapons.
+the reference data). Final on 2026-12-06: 11 hand-held and 19 team weapons (24 before the guns their
+crews cannot move were counted as positions the same day, [below](#positions)).
 
 **What counts** (the script's rules):
 
@@ -56,30 +57,32 @@ the reference data). Final on 2026-12-06: 11 hand-held and 24 team weapons.
   which is the Granatwerfer 36 team's weapon.
 - A **team** weapon is a Blitzkrieg-only entity with `team_weapon_ext` whose squad an army's
   building, gun position or call-in makes; Blitzkrieg makes several from positions an engineer
-  builds (the .50 cal, the 107 mm mortar, the Maxson, the Flak 38 and 43), and a position's gun folds
-  into the mobile version of its weapon. Out: entities whose main weapon a stock team fires (the
-  commandos' 3-inch mortar, the Fallschirmjäger mortar, the single 25-pounder, 88, Bofors and
-  howitzer), positions without a mobile version, and weapons no army makes in play (the MG34 team
-  and the 1897 howitzer, which only their own files name).
+  builds, and a position's gun folds into the mobile version of its weapon (the .50 cal's into the
+  M2HB tripod). A gun its crew cannot move (`team_weapon_type` `tp_stationary`, as the stock Bofors,
+  Flakvierling and 3-inch emplacement) is a position whatever its name. Out: entities whose main
+  weapon a stock team fires (the commandos' 3-inch mortar, the Fallschirmjäger mortar, the single
+  25-pounder, 88, Bofors and howitzer), positions without a mobile version (the Maxson, the 107 mm
+  mortar, the Flak 38 and the Flak 43: [Positions](#positions)), and weapons no army makes in play
+  (the MG34 team and the 1897 howitzer, which only their own files name).
 - **Variants count once:** the suffixes `_single`, `_starting`, `_stellung`, `_fhq`, `_nest`,
   `_gunnest`, `_bunker`, `_emplacement`, `_mobile`, `_securement`, `_folded`, `_dummy`, unit names
   (`_commandos`, `_fsj`, `_82nd`, `_gebirgs`), `copy of`, one weapon file, or equal statistics.
 
 | Army | Hand-held | Team (the heavy weapons page) |
 | --- | --- | --- |
-| US | M1919A6 and M1941 Johnson light machine guns, M3 grease gun, M12 shotgun, M9 bazooka with M6A3C rockets (also British) | M1919A4 and M2HB machine guns, M55 Maxson, M1 81 mm and M2 107 mm mortars, M3 37 mm and M5 76 mm anti-tank guns, M1A1 75 mm pack howitzer |
+| US | M1919A6 and M1941 Johnson light machine guns, M3 grease gun, M12 shotgun, M9 bazooka with M6A3C rockets (also British) | M1919A4 and M2HB machine guns, M1 81 mm mortar, M3 37 mm and M5 76 mm anti-tank guns, M1A1 75 mm pack howitzer |
 | British | Sten | 2-inch and 4.2-inch mortars, 75 mm Mle 1897 gun, M1A1 75 mm pack howitzer |
-| Wehrmacht | MG34 (also Panzer Elite), StG44 with ZF4 scope, Panzerbüchse 39, Granatbüchse 39 | Pak 36, Pak 40, Pak 43, LeIG 18, Flak 38 |
-| Panzer Elite | G43 with scope | Granatwerfer 36 (50 mm) and 42 (120 mm), Pak 36, Pak 40, Flak 38, Flak 43 (37 mm), 300 mm Nebelwerfer |
+| Wehrmacht | MG34 (also Panzer Elite), StG44 with ZF4 scope, Panzerbüchse 39, Granatbüchse 39 | Pak 36, Pak 40, Pak 43, LeIG 18 |
+| Panzer Elite | G43 with scope | Granatwerfer 36 (50 mm) and 42 (120 mm), Pak 36, Pak 40, 300 mm Nebelwerfer |
 
 The hand-held weapons are shared by the two armies of a side, as today; each team belongs to the
-army that makes it in Blitzkrieg, so a weapon both armies make (the Pak 36 and 40, the Flak 38) is on
-both shops' heavy pages.
+army that makes it in Blitzkrieg, so a weapon both armies make (the Pak 36 and 40) is on both shops'
+heavy pages.
 
 **Pages** (weapons, stock + Blitzkrieg, against the cells): the allied anti-tank page 4 + 1 of 9,
 machine guns 4 + 2 of 9, rifles 4 + 3 of 9 (the flamethrower and the rifle grenade with the rifles);
-the axis anti-tank page 2 + 2 of 10, machine guns 2 + 1, rifles 5 + 2; the heavy pages US 8 of 10,
-British 4 of 9, Wehrmacht 5 of 10, Panzer Elite 7 of 10. The script fails if a page overflows.
+the axis anti-tank page 2 + 2 of 10, machine guns 2 + 1, rifles 5 + 2; the heavy pages US 6 of 10,
+British 4 of 9, Wehrmacht 4 of 10, Panzer Elite 5 of 10. The script fails if a page overflows.
 
 **Scale.** Each weapon takes the ranges of the stock weapon of its class, by army or side, and keeps
 Blitzkrieg's damage, accuracy and rate of fire relative to Blitzkrieg's own version of that stock
@@ -95,11 +98,10 @@ inherits):
 | Anti-tank launcher | bazooka | Panzerschreck |
 | Anti-tank rifle | Boys rifle | Boys rifle |
 | Grenade launcher | rifle grenade | rifle grenade |
-| Heavy machine gun (the Maxson too) | .30 cal M1917 | MG42 |
+| Heavy machine gun | .30 cal M1917 | MG42 |
 | Mortar | US 60 mm; British 3-inch | GrW 34 81 mm |
 | Anti-tank gun | 57 mm (the 6-pounder's) | Pak 38 |
 | Howitzer, infantry gun | US 105 mm; British 25-pounder | the Wehrmacht 105 mm |
-| Anti-aircraft gun | Bofors | Flakvierling |
 | Rocket launcher | | 150 mm Nebelwerfer |
 
 ## Design
@@ -238,6 +240,111 @@ entries; the RGD suite's dictionary names only up to `squad_20`, so `scripts/lib
 `squad_21` to `squad_99` (without them the entries read back as bare hashes and a layer could not find
 them again).
 
+## Built: the team weapons (2026-12-06)
+
+**The page.** Each army's heavy weapons page lists its Blitzkrieg teams (`config/weapon-production.json`
+`weapons[]` with a `squad`): the US six (M1919A4 and M2HB machine guns, M1 81 mm mortar, M3 37 mm and
+M5 76 mm anti-tank guns, M1A1 pack howitzer), the British four (2-inch and 4.2-inch mortars, the 75 mm
+Mle 1897 gun, the M1A1 pack howitzer), the Wehrmacht four (Pak 36, Pak 40, Pak 43, LeIG 18) and the
+Panzer Elite five (Granatwerfer 36 and 42, Pak 36, Pak 40, the 300 mm Nebelwerfer, which Blitzkrieg's
+own text calls the 210 mm Nebelwerfer 42). A
+button makes the team itself at the shop: the shop's spawner lists the copied squad, whose
+requirements are the page's (the page open, both unlock steps) and whose button stands in its cell.
+Its price, time and population are its Blitzkrieg squad's: the sums of its loadout's entities, as the
+engine charges a squad (the report's `teams`). The teams fill the cells from 1 in the order above; the
+page's own button, the back arrow, stays in cell 11 in every shop. The US Supply Yard's page:
+
+```text
+ 1 M1919A4    2 M2HB        3 M1 81 mm     4 M3 37 mm
+ 5 M5 76 mm   6 M1A1        7              8
+ 9            10            11 back        12 rally point
+```
+
+The 300 mm Nebelwerfer, as the stock 150 mm, takes no attack order and fires only its barrages
+(Blitzkrieg's: 75 munitions each, the stock 150 mm's nothing; [measured](blitzkrieg-architecture.md#measured-in-game)).
+
+### Positions
+
+Blitzkrieg's Maxson, 107 mm mortar, Flak 38 and Flak 43 were on the pages first and
+left them the same day: their crews cannot move them (`tp_stationary`; the Maxson's and the Flaks'
+guns have no movement at all, the 107 mm's a top speed of 0), as the stock Bofors and Flakvierling
+emplacements. Blitzkrieg makes them from gun nests an engineer builds where they are to stand. Made by
+a shop, the Maxson was found and gone 0.3 s later (`blitzkrieg_teams`, runs `20261206T141949Z` and
+`143936Z`; spawned on open ground by script it stayed, `probe_team_spawn`, run `20261206T143628Z`),
+and a 107 mm would have stood by the shop for good. By the design's own rule, a position without a
+mobile version stays out; the inventory now takes a gun its crew cannot move for a position, and the
+weapon production layer still takes their squads out of a shop's table where an earlier build put them
+(`config/weapon-production.json` `retired_squads`).
+
+**Copies.** `scripts/lib/blitzkrieg-team.js`, called by `scripts/build-blitzkrieg-weapons.js` (settings
+`config/blitzkrieg-copies.json` `team`), copies each team's Blitzkrieg squad and, recursively, every
+attribute file it names that only Blitzkrieg holds: 192 files for the 19 teams (entities, crews,
+weapons, abilities, items, upgrades, projectiles, criticals and the squads that capture the guns). A
+name the mod or the stock attributes hold is used as it is, so a copy shares the stock grenades, smoke
+and hold-fire abilities. Where the copy differs from Blitzkrieg:
+
+- Blitzkrieg's own retreat (to an officer, a barracks or a retreat point, and its retreat item) is left
+  out (`team.drop`): it pulls in its officers, research and repair, 85 to 148 files per squad against 8
+  to 22 without; Hedgefire's retreat is the smart retreat ([smart-retreat.md](smart-retreat.md)).
+- A requirement on Blitzkrieg-only state becomes `required_none`; the team weapons' own requirements,
+  Blitzkrieg's gates for building them as emplacements (the Pak 43's phase 4 and Defensive doctrine),
+  go too, since the shop makes the squad. The abilities' doctrine options stay (the 4.2-inch mortar's
+  supercharge with the Royal Canadian Artillery, the Nebelwerfer's incendiary salvo with Scorched
+  Earth): Blitzkrieg's design on stock doctrines.
+- Names no file answers (Blitzkrieg's data errors) are mapped to the file meant (`team.references`),
+  and so are Blitzkrieg's own veterancy icon variants, to the stock families Hedgefire's ranks 4 and 5
+  follow. Blitzkrieg's ranks 4 and 5 on its squads give way to Hedgefire's
+  ([veterancy.md](veterancy.md)).
+- Strings: Blitzkrieg's English texts under Hedgefire ids (localization feature `blitzkrieg-team`,
+  19021200 onward, 82 lines). Where Blitzkrieg's names would mislead on the page, the team gets its
+  own (`team.names`): the M1919A4 team ("101st Airborne .30 cal. M1917 HMG Team" in Blitzkrieg) and
+  the M2HB squad and gun (the stock .30 cal team's strings in Blitzkrieg).
+- Every squad and team weapon layer of Hedgefire applies to the copies: veterancy, squad weapons,
+  weapon production, infantry behaviour, the sniper spotter, and crew flight on the thirteen guns that
+  need two men.
+
+**Scale.** The weapons of each team weapon follow the stock scale as the hand-held ones do, with these
+additions (the report's `teams[].scaling`, `team_ability_ranges`):
+
+- An area weapon is one whose area reaches beyond 2 m (`scale.area_radius`): Blitzkrieg gives its
+  machine guns a 2 m splash and the anti-tank guns' shots 0.5 to 1 m, while its shells and grenades
+  reach 4 m and more. So the M2HB scales against the .30 cal (10 a round against its 7), and the
+  anti-tank guns' HE shells and the 37 mm canister keep Blitzkrieg's damage, as the Granatbüchse does.
+- A team's other weapons take the team's reference unless their role has its own
+  (`team.weapons`): the LeIG 18's direct fire reaches as far as a gun's (the Pak 38's 60 m) and its
+  barrage as the 105 mm howitzer; the 4.2-inch mortar's supercharge as the stock supercharge (108 m);
+  the canister keeps its 40 m. A weapon two teams share is scaled once, by the first: the British M1A1
+  shares the US one's (the US 105 mm's scale).
+- A copied ability that fires one of the gun's hardpoints reaches no farther than that hardpoint's
+  weapons, as a stock barrage reaches its mortar's range: six abilities shortened (the 81 mm's barrage
+  85 m, the 4.2-inch mortar's 100 m, the British mortars' Victor Target 100 m and the 2-inch's smoke
+  140 m to 75, the 120 mm's barrage 120 to 85, the 4.2-inch supercharge 130 to 108).
+
+**Art.** `scripts/copy-blitzkrieg-art.py` now also reads Blitzkrieg's animator blueprints (`.abp`,
+recursively, models by paths from their folder) and textures a mesh names by its full path, takes with
+a unit or vehicle icon the world symbol and portrait the game derives from it (`symbols/<name>_symbol`,
+`portraits/<name>_portrait`: without it the M3 showed "BAD UI" above it, run `20261206T141949Z`), and
+lists what Blitzkrieg itself lacks instead of failing (the 81 mm shell's misspelt trail effect, the
+M3's two blast sounds): 318 files, 28.4 MB, with the guns, the crews Blitzkrieg dresses differently
+(the 82nd's paratroopers, the British mortar and gun crews, the Panzer Elite's camouflaged crews), the
+shells, and the icons. `scripts/check-blitzkrieg-references.js` reads the same derived names. Where
+Blitzkrieg ships its own version of a stock file at the stock path (the anti-tank guns' shared crew
+motion, the soldiers' complete motion tree), the copies use the stock one.
+
+**Infantry only** ([game-options.md](game-options.md)) locks the page's towed guns (the anti-tank guns,
+howitzers and the Nebelwerfer) and leaves its mortars and machine guns; a team weapon in an army's
+vehicles folder counts as a towed gun whatever its types (Blitzkrieg types the Nebelwerfer a vehicle
+only).
+
+**The AI** ([weapon-production.md](weapon-production.md#8-the-ai)): a heavy weapons budget beside the
+weapons one, on manpower (`ai.heavy`): one team at a time (none while a team of the page lives or is
+requested), an anti-tank gun while the enemy has vehicles, else by preference, with a reserve and an
+interval by difficulty; while it can pay none, it saves for the cheapest, as the stock unit purchase
+saves for a unit, and takes first claim on the AI's manpower until it asks for it, as the stock AI's
+unit budget does while its base is under attack.
+Hedgefire's copy of the stock unit purchase gives the page's teams no demand, so only this budget makes
+them.
+
 ## Approaches considered
 
 | Approach | Verdict |
@@ -281,3 +388,49 @@ them again).
   (ruling 119), the Granatbüchse that never hit (ruling 120), and idle squads stepping out of each
   other's range ([infantry-behaviour.md](infantry-behaviour.md)).
 - Start-up check: `--boots 20`, 20 of 20 starts clean (run `20261206T125631Z-boots`).
+
+### Verified: the team weapons (2026-12-06)
+
+On `2p_argentan_crossroads`; run ids are folders under `reports/runtime/`; rulings are the plan's
+Run record.
+
+- **Data**: `build-blitzkrieg-weapons.js --check` (19 teams, 192 files), `check-blitzkrieg-references.js`
+  (no reference resolves only to Blitzkrieg), `copy-blitzkrieg-art.py --check` (318 files), every
+  build's `--check`, the engine module's and the executable's checks and `manage.py check`: 28 checks,
+  all passing after the last build.
+- **Before the change**: `blitzkrieg_teams` failed its first check, no team on the page (run
+  `20261206T140119Z`), and `ai_weapon_production` its two heavy checks (run `20261206T141537Z`).
+- **The teams** (`blitzkrieg_teams`, new, at real time with its ACTION lines pressed by posted clicks):
+  every team of the army pressed on the heavy page, queued at its price, made within its time with its
+  crew, its gun and its population; a fresh team of its blueprint on a lane fires at a target inside its
+  range (an unarmed truck for the anti-tank guns, a line squad for the rest; the Nebelwerfer by its
+  barrage, ruling 147); cut to one man, a two-man gun's last man leaves it and flees and a machine
+  gun's keeps it. US `20261206T150128Z` (74 checks), British `151123Z` (50), Wehrmacht `151807Z` (50),
+  Panzer Elite `161811Z` (62), no failure; at low income too (ruling 149): US `153101Z`, British
+  `154041Z`, Wehrmacht `154711Z`.
+- **Infantry only** (`HFIO=1` with `--win-condition zannihilate`, ruling 149): every towed gun pressed
+  queued nothing, the mortars and machine guns were made and fired. US `20261206T171835Z` (60),
+  British `172400Z` (41), Wehrmacht `172834Z` (31), Panzer Elite `173044Z` (48), no failure.
+- **The page** (`weapon_production_pages`, no failure): US `20261206T165147Z` (12 checks), British
+  `165305Z` (14), Wehrmacht `165424Z` (12), Panzer Elite `165539Z` (12); the captures show each army's
+  teams from cell 1 in page order (US 1 to 6; British 1 to 4, the truck's build menu at 5; Wehrmacht 1
+  to 4; Panzer Elite 1 to 5), the back arrow at 11, greyed without the steps.
+  **The lock** (`weapon_production_locks`, US `20261206T165656Z`, 22 checks, ruling 154): with the first
+  step only a pressed M1919A4 queued nothing, after the second it was queued at its price; the page
+  greyed, then bright.
+- **Captures read**: every team firing on its lane (the M3's symbol shown, the Pak 40's crew around
+  its gun, the Nebelwerfer's launch smoke, rocket trail and hit).
+- **AI** (`ai_weapon_production`, twenty game minutes at speed 8, the tester's tank from minute 9,
+  a receiving squad given with it, rulings 150 to 153), every check passing in seven runs on the final
+  module: Panzer Elite `20261206T185919Z`, `190620Z`, `191321Z`; Wehrmacht `190248Z`, `192022Z`; British
+  `190950Z`; US `191651Z`. Each AI bought a rifle or machine gun and, once the tank stood, anti-tank
+  weapons, every weapon behind its lock and handed over or laid; it asked for one team at a time, and
+  after the tank (its earlier team removed) for an anti-tank gun, 43 to 512 s after it. Before the heavy weapons budget
+  saved with first claim, three runs asked for no team in twenty minutes (`162449Z`, `171127Z`,
+  `184005Z`; rulings 151, 152).
+- **Found by the cases and fixed**: positions their crews cannot move (ruling 142), towed guns moved by
+  script (143), the derived world symbol and portrait (144), retired squads left in the shops (145),
+  the Nebelwerfer's barrage (147), the AI's heavy weapons budget that never saved and seldom had
+  first claim (151, 152).
+- **Start-up check**: `--boots 20`, 20 of 20 starts clean (`20261206T184704Z-boots`; the AI module,
+  which changed after it, is not loaded before a game).

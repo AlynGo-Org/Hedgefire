@@ -21,7 +21,7 @@
 --   stay at or above its level's reserve, kept for its own upgrades.
 -- Each weapon has a kind, from its page (config/weapon-production.json, pages[].ai_kind): anti_tank
 -- (the anti-tank page), infantry (the rifles and machine gun pages) or heavy (the heavy weapons page,
--- not bought here). While an enemy has vehicles (by the AI's own army analysis) and its anti-tank page
+-- bought by the heavy weapons budget below, not by this one). While an enemy has vehicles (by the AI's own army analysis) and its anti-tank page
 -- is open, only anti-tank weapons, and the AI waits for one it can pay rather than spend its munitions
 -- on infantry weapons (run 20261204T064718Z: with a small share it bought 10-munition MP40s instead);
 -- after `anti_tank_wait` seconds of waiting it takes one infantry weapon (owner, 2026-12-04: the
@@ -30,6 +30,23 @@
 -- already bought; the list order breaks ties. No random numbers. A round without a purchase locks nothing, so
 -- the other budgets keep their munitions. Any error stops this budget only (`stopped`); the stock AI
 -- plays on.
+--
+-- The heavy weapons budget (docs/blitzkrieg-weapons.md, "Team weapons") is a manpower budget beside
+-- the stock unit purchase, which Hedgefire's copy of ai/strategy_unit_purchase.ai keeps off the teams
+-- (is_heavy). It asks for one team at a time: never while a team of the page lives or is requested,
+-- queued or being made; an anti-tank gun while an enemy has vehicles and one can be made, otherwise the
+-- highest preference less 10 per team of the same id already bought; the manpower after the price
+-- stays at or above its level's reserve, and its level's interval passes between two requests. While
+-- it can pay none, it saves for the cheapest, as the stock unit purchase saves for a unit ("lack of
+-- moola"): it returns that price and the reserve, which the stock budget system keeps from the budgets
+-- after it in the round (run 20261206T162449Z: without it the Panzer Elite AI, wanting an anti-tank gun
+-- of 345 or 585 manpower from game second 540, asked for none in twenty minutes, the stock budgets
+-- spending its manpower first). The stock system serves its budgets in the order of what each holds of
+-- its weighted share, so while it saves its weight is heavy_saving_weight, as the stock state analysis
+-- raises the unit budget to 1000 while the base is under attack (ai/state_analysis.ai), and its level's
+-- weight again once it asks for the team or wants none (runs 20261206T171127Z, 184005Z: an AI whose
+-- infantry purchases took its manpower as it came asked for no team). Any error stops this budget only
+-- (`heavy_stopped`).
 ----------------------------------------------------------------------------------------------------
 
 hedgefire_weapon_purchase = {
@@ -44,7 +61,19 @@ hedgefire_weapon_purchase = {
 		hard = {weight = 5, reserve = 35, interval = 90},
 		hardest = {weight = 6, reserve = 25, interval = 60},
 	},
-	-- Per army: the stand-ins its shops make, and the squads its weapons are handed to.
+	-- The heavy weapons budget (manpower, beside the stock unit budget): its name, its weight while it
+	-- saves for a team, and per difficulty its weight, the manpower kept after a price and the seconds
+	-- between two requests.
+	heavy_budget = "BUDGET_HedgefireHeavy",
+	heavy_saving_weight = 500,
+	heavy_levels = {
+		easy = {weight = 4, reserve = 100, interval = 300},
+		standard = {weight = 6, reserve = 75, interval = 240},
+		hard = {weight = 8, reserve = 50, interval = 180},
+		hardest = {weight = 10, reserve = 50, interval = 150},
+	},
+	-- Per army: the stand-ins and teams its shops make (an anti-tank gun marked), and the squads its
+	-- weapons are handed to.
 	armies = {
 		allies = {
 			weapons = {
@@ -66,6 +95,12 @@ hedgefire_weapon_purchase = {
 				{id = "bren", kind = "infantry", preference = 60, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bren.lua"},
 				{id = "m1919a6", kind = "infantry", preference = 50, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_m1919a6.lua"},
 				{id = "m1941", kind = "infantry", preference = 50, path = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_m1941.lua"},
+				{id = "m1919a4_30cal_hmg", kind = "heavy", preference = 50, path = "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.lua"},
+				{id = "m2hb_50cal_hmg", kind = "heavy", preference = 45, path = "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.lua"},
+				{id = "m1_80mm_mortar", kind = "heavy", preference = 50, path = "sbps/races/allies/soldiers/mortar_section_m1_81mm.lua"},
+				{id = "m3_37mm_at_gun", kind = "heavy", preference = 50, path = "sbps/races/allies/vehicles/m3_37mm_at_squad.lua", anti_tank = true},
+				{id = "m5_76mm_towed_at_gun", kind = "heavy", preference = 55, path = "sbps/races/allies/vehicles/m5_76mm_at_squad.lua", anti_tank = true},
+				{id = "us_m1a1_75mm_howitzer", kind = "heavy", preference = 35, path = "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.lua"},
 			},
 			receivers = {"sbps/races/allies/soldiers/rifleman_squad.lua", "sbps/races/allies/soldiers/airborne_infantry.lua", "sbps/races/allies/soldiers/ranger_team.lua", "sbps/races/allies/soldiers/engineer_infantry.lua"},
 		},
@@ -89,6 +124,10 @@ hedgefire_weapon_purchase = {
 				{id = "bren", kind = "infantry", preference = 60, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bren.lua"},
 				{id = "m1919a6", kind = "infantry", preference = 50, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_m1919a6.lua"},
 				{id = "m1941", kind = "infantry", preference = 50, path = "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_m1941.lua"},
+				{id = "cw_2inch_mortar", kind = "heavy", preference = 45, path = "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.lua"},
+				{id = "cw_4_2_inch_mortar", kind = "heavy", preference = 50, path = "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.lua"},
+				{id = "1897_75mm_atg", kind = "heavy", preference = 50, path = "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.lua", anti_tank = true},
+				{id = "cw_m1a1_75mm_howitzer", kind = "heavy", preference = 35, path = "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.lua"},
 			},
 			receivers = {"sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.lua", "sbps/races/allies_commonwealth/soldiers/commando_squad.lua", "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.lua", "sbps/races/allies_commonwealth/soldiers/sapper_squad.lua"},
 		},
@@ -107,6 +146,10 @@ hedgefire_weapon_purchase = {
 				{id = "mg42", kind = "infantry", preference = 60, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mg42.lua"},
 				{id = "mg42_hmg", kind = "infantry", preference = 40, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mg42_hmg.lua"},
 				{id = "mg34", kind = "infantry", preference = 55, path = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mg34.lua"},
+				{id = "wh_37mm_pak36", kind = "heavy", preference = 50, path = "sbps/races/axis/vehicles/37mm_pak36.lua", anti_tank = true},
+				{id = "wh_75mm_pak40", kind = "heavy", preference = 55, path = "sbps/races/axis/vehicles/75mm_pak40.lua", anti_tank = true},
+				{id = "88mm_pak43", kind = "heavy", preference = 45, path = "sbps/races/axis/vehicles/88mm_pak43.lua", anti_tank = true},
+				{id = "75mm_leig18", kind = "heavy", preference = 40, path = "sbps/races/axis/vehicles/75mm_leig18.lua"},
 			},
 			receivers = {"sbps/races/axis/soldiers/volksgrenadier_squad.lua", "sbps/races/axis/soldiers/grenadier_squad.lua", "sbps/races/axis/soldiers/stormtrooper_squad.lua", "sbps/races/axis/soldiers/knights_cross_holder.lua", "sbps/races/axis/soldiers/pioneer_squad.lua"},
 		},
@@ -125,12 +168,18 @@ hedgefire_weapon_purchase = {
 				{id = "mg42", kind = "infantry", preference = 60, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mg42.lua"},
 				{id = "mg42_hmg", kind = "infantry", preference = 40, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mg42_hmg.lua"},
 				{id = "mg34", kind = "infantry", preference = 55, path = "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mg34.lua"},
+				{id = "granatewerfer_36_50mm_mortar", kind = "heavy", preference = 45, path = "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.lua"},
+				{id = "granatewerfer_42_120mm_mortar", kind = "heavy", preference = 50, path = "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.lua"},
+				{id = "pe_37mm_pak36", kind = "heavy", preference = 50, path = "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.lua", anti_tank = true},
+				{id = "pe_75mm_pak40", kind = "heavy", preference = 55, path = "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.lua", anti_tank = true},
+				{id = "300mm_nebelwerfer", kind = "heavy", preference = 35, path = "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.lua"},
 			},
 			receivers = {"sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.lua", "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.lua", "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.lua", "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.lua", "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.lua"},
 		},
 	},
 }
 hedgefire_weapon_purchase.next_time = 0
+hedgefire_weapon_purchase.heavy_next_time = 0
 hedgefire_weapon_purchase.bought = {}
 hedgefire_weapon_purchase.waiting_since = nil
 
@@ -160,11 +209,13 @@ function hedgefire_weapon_purchase.level()
 	return data.levels[data.level_names[AIPlayer_GetDifficultyLevel(s_selfplayer)] or "standard"]
 end
 
--- True while a weapon of this AI is requested, queued, being made or not yet handed over.
-function hedgefire_weapon_purchase.busy()
+-- True while a weapon of this AI of the page kinds `heavy` names (true: the heavy weapons page's teams,
+-- false: the stand-ins of the other pages) is requested, queued or being made; a stand-in also until
+-- it is handed over, a team for as long as it lives.
+function hedgefire_weapon_purchase.busy(heavy)
 	local weapons = hedgefire_weapon_purchase.army.weapons
 	for i = 1, table.getn(weapons) do
-		if UtilPBG_CountTotal(weapons[i].squad) > 0 then return true end
+		if (weapons[i].kind == "heavy") == heavy and UtilPBG_CountTotal(weapons[i].squad) > 0 then return true end
 	end
 	return false
 end
@@ -255,7 +306,7 @@ end
 function hedgefire_weapon_purchase.try(available)
 	local data = hedgefire_weapon_purchase
 	if s_components[COMPONENT_BuildUnits] == false then return false end
-	if World_GetGameTime() < data.next_time or data.busy() or not data.room() then return false end
+	if World_GetGameTime() < data.next_time or data.busy(false) or not data.room() then return false end
 	local level = data.level()
 	local weapon, cost = data.choose(available, level.reserve)
 	if weapon == nil then return false end
@@ -276,19 +327,122 @@ function hedgefire_weapon_purchase.do_purchase(available)
 	return false
 end
 
+-- The heavy weapons budget's settings for this AI's difficulty, read every time.
+function hedgefire_weapon_purchase.heavy_level()
+	local data = hedgefire_weapon_purchase
+	return data.heavy_levels[data.level_names[AIPlayer_GetDifficultyLevel(s_selfplayer)] or "standard"]
+end
+
+-- Sets the heavy weapons budget's weight (ai/util/budget.ai's setweight), when it changes.
+function hedgefire_weapon_purchase.heavy_weight(weight)
+	local data = hedgefire_weapon_purchase
+	if data.heavy_weight_now == weight then return end
+	ai_budget:setweight(data.heavy_budget, weight)
+	data.heavy_weight_now = weight
+end
+
+-- The team to ask for and its price, or nil; and the price of the cheapest team it could ask for, or
+-- nil. Of the teams the engine lets it make, an anti-tank gun while an enemy has vehicles and one can be
+-- made, otherwise any; of those whose manpower leaves the reserve and whose fuel the budget holds, the
+-- highest preference less 10 per team of the same id already bought.
+function hedgefire_weapon_purchase.heavy_choose(available, reserve)
+	local data = hedgefire_weapon_purchase
+	local producible = data.producible()
+	local antiTank = false
+	if data.enemy_vehicles() then
+		for i = 1, table.getn(data.army.weapons) do
+			local weapon = data.army.weapons[i]
+			if weapon.kind == "heavy" and weapon.anti_tank and producible[weapon.id] then antiTank = true end
+		end
+	end
+	local best, bestScore, bestCost, cheapest = nil, nil, nil, nil
+	for i = 1, table.getn(data.army.weapons) do
+		local weapon = data.army.weapons[i]
+		if weapon.kind == "heavy" and producible[weapon.id] and (weapon.anti_tank or not antiTank) then
+			local cost = SquadStats_GetCost(s_self_modplayer, weapon.squad, DEFAULT_HERO_ID)
+			if cheapest == nil or cost.manpower < cheapest.manpower then cheapest = cost end
+			if (available.manpower or 0) - cost.manpower >= reserve and (available.fuel or 0) >= cost.fuel then
+				local score = weapon.preference - 10 * (data.bought[weapon.id] or 0)
+				if bestScore == nil or score > bestScore then best, bestScore, bestCost = weapon, score, cost end
+			end
+		end
+	end
+	return best, bestCost, cheapest
+end
+
+-- One heavy weapons round: true and the price after a request; false and the cheapest team's price with
+-- the reserve while it can pay none, which the stock budget system keeps from the budgets after it in
+-- the round (ai/util/budget.ai, as default.ai's squad abilities lock munitions), its weight then the
+-- saving weight; false otherwise, its weight its level's.
+function hedgefire_weapon_purchase.heavy_try(available)
+	local data = hedgefire_weapon_purchase
+	if s_components[COMPONENT_BuildUnits] == false then return false end
+	local level = data.heavy_level()
+	if World_GetGameTime() < data.heavy_next_time or data.busy(true) then
+		data.heavy_weight(level.weight)
+		return false
+	end
+	local weapon, cost, cheapest = data.heavy_choose(available, level.reserve)
+	if weapon == nil then
+		if cheapest == nil then
+			data.heavy_weight(level.weight)
+			return false
+		end
+		data.heavy_weight(data.heavy_saving_weight)
+		local wanted = ResourceAmount_Zero()
+		wanted.manpower = cheapest.manpower + level.reserve
+		wanted.fuel = cheapest.fuel
+		return false, wanted
+	end
+	Request_Production(s_selfplayer, data.group, data.priority, PITEM_Spawn, weapon.squad, 0)
+	data.bought[weapon.id] = (data.bought[weapon.id] or 0) + 1
+	data.heavy_next_time = World_GetGameTime() + level.interval
+	data.heavy_weight(level.weight)
+	return true, cost
+end
+
+-- The heavy weapons budget's purchase function (ai/util/budget.ai).
+function hedgefire_weapon_purchase.heavy_purchase(available)
+	local data = hedgefire_weapon_purchase
+	if data.heavy_stopped ~= nil then return false end
+	local ok, bought, cost = pcall(data.heavy_try, available)
+	if ok then return bought, cost end
+	data.heavy_stopped = tostring(bought)
+	return false
+end
+
+-- True for a heavy weapons page team of this AI's army: Hedgefire's copy of the stock unit purchase
+-- gives those no demand, so only the heavy weapons budget makes them.
+function hedgefire_weapon_purchase.is_heavy(pbg)
+	local army = hedgefire_weapon_purchase.army
+	if army == nil or army.by_id == nil then return false end
+	local weapon = army.by_id[BP_GetID(pbg)]
+	return weapon ~= nil and weapon.kind == "heavy"
+end
+
+-- Add budget `name` to the stock list of `budgetType` (the stock budget system refunds and kills its
+-- requests that never started), once.
+function hedgefire_weapon_purchase.listed(budgetType, name)
+	local defs = s_budget_info[budgetType].defs
+	for i = 1, table.getn(defs) do
+		if defs[i][1] == name then return end
+	end
+	table.insert(defs, {name, hedgefire_weapon_purchase.group})
+end
+
 -- Called by InitializeStrategies in Hedgefire's ai/default.ai, after the stock budgets.
 function hedgefire_weapon_purchase.register()
 	local data = hedgefire_weapon_purchase
 	local ok, problem = pcall(data.prepare)
 	if not ok then
 		data.stopped = tostring(problem)
+		data.heavy_stopped = tostring(problem)
 		return
 	end
 	if data.army == nil then return end
 	ai_budget:add(data.budget, data.do_purchase, data.level().weight, true)
-	local defs = s_budget_info[MUNITION_BUDGET_TYPE].defs
-	for i = 1, table.getn(defs) do
-		if defs[i][1] == data.budget then return end
-	end
-	table.insert(defs, {data.budget, data.group})
+	data.listed(MUNITION_BUDGET_TYPE, data.budget)
+	ai_budget:add(data.heavy_budget, data.heavy_purchase, data.heavy_level().weight, false)
+	data.heavy_weight_now = data.heavy_level().weight
+	data.listed(REGULAR_BUDGET_TYPE, data.heavy_budget)
 end

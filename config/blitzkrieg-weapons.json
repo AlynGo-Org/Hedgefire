@@ -296,23 +296,6 @@
       "blitzkrieg_reference": "blitzkrieg"
     },
     {
-      "id": "m2_107mm_mortar",
-      "army": "allies",
-      "page": "heavy",
-      "class": "mortar",
-      "entity": "ebps/props/m2_107mm_mortar.rgd",
-      "weapon": "weapon/allies/ballistic_weapon/mortar/m2_107mm_mortar.rgd",
-      "squads": [
-        "sbps/races/allies/soldiers/mortar_section_m2.rgd"
-      ],
-      "made_by": [
-        "ebps/races/allies/buildings/mortar_gun_nest.rgd"
-      ],
-      "variants": [],
-      "reference": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd",
-      "blitzkrieg_reference": "blitzkrieg"
-    },
-    {
       "id": "m2hb_50cal_hmg",
       "army": "allies",
       "page": "heavy",
@@ -352,27 +335,6 @@
       ],
       "variants": [],
       "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
-      "blitzkrieg_reference": "blitzkrieg"
-    },
-    {
-      "id": "m55_maxson",
-      "army": "allies",
-      "page": "heavy",
-      "class": "heavy_machine_gun",
-      "entity": "ebps/races/allies/vehicles/m55_maxson.rgd",
-      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb.rgd",
-      "squads": [
-        "sbps/races/allies/vehicles/m55_maxson_squad.rgd"
-      ],
-      "made_by": [
-        "ebps/races/allies/buildings/quad_trailer_gun_nest.rgd",
-        "ebps/races/allies/buildings/quad_trailer_gun_nest_airborne.rgd"
-      ],
-      "variants": [
-        "ebps/races/allies/vehicles/m55_maxson_nest.rgd",
-        "ebps/races/allies/vehicles/m55_maxson_nest_starting.rgd"
-      ],
-      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg.rgd",
       "blitzkrieg_reference": "blitzkrieg"
     },
     {
@@ -561,27 +523,6 @@
       "blitzkrieg_reference": "blitzkrieg"
     },
     {
-      "id": "flak38_2cm",
-      "army": "axis",
-      "page": "heavy",
-      "class": "anti_aircraft_gun",
-      "entity": "ebps/races/axis/vehicles/flak38_2cm.rgd",
-      "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak38_20mm_gun.rgd",
-      "squads": [
-        "sbps/races/axis/vehicles/flak38_squad.rgd"
-      ],
-      "made_by": [
-        "ebps/races/axis/buildings/flak38_gun_nest.rgd"
-      ],
-      "variants": [
-        "ebps/races/axis/vehicles/flak38_2cm_single.rgd",
-        "ebps/races/axis/vehicles/flak38_2cm_starting.rgd",
-        "ebps/races/axis_panzer_elite/vehicles/flak38_2cm_single.rgd"
-      ],
-      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe.rgd",
-      "blitzkrieg_reference": "blitzkrieg"
-    },
-    {
       "id": "300mm_nebelwerfer",
       "army": "axis_panzer_elite",
       "page": "heavy",
@@ -598,26 +539,6 @@
         "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer_stellung.rgd"
       ],
       "reference": "weapon/axis/ballistic_weapon/rockets/150mm_nebelwerfer.rgd",
-      "blitzkrieg_reference": "blitzkrieg"
-    },
-    {
-      "id": "37mm_flak43_aagun",
-      "army": "axis_panzer_elite",
-      "page": "heavy",
-      "class": "anti_aircraft_gun",
-      "entity": "ebps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_ts.rgd",
-      "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_gun_he.rgd",
-      "squads": [
-        "sbps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_squad.rgd"
-      ],
-      "made_by": [
-        "ebps/races/axis_panzer_elite/buildings/flak43_gun_nest.rgd"
-      ],
-      "variants": [
-        "ebps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_single.rgd",
-        "ebps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_ts_single.rgd"
-      ],
-      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe.rgd",
       "blitzkrieg_reference": "blitzkrieg"
     },
     {
@@ -664,27 +585,6 @@
         "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd"
       ],
       "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
-      "blitzkrieg_reference": "blitzkrieg"
-    },
-    {
-      "id": "flak38_2cm",
-      "army": "axis_panzer_elite",
-      "page": "heavy",
-      "class": "anti_aircraft_gun",
-      "entity": "ebps/races/axis/vehicles/flak38_2cm.rgd",
-      "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak38_20mm_gun.rgd",
-      "squads": [
-        "sbps/races/axis_panzer_elite/vehicles/flak38_squad.rgd"
-      ],
-      "made_by": [
-        "ebps/races/axis_panzer_elite/buildings/flak38_gun_nest.rgd"
-      ],
-      "variants": [
-        "ebps/races/axis/vehicles/flak38_2cm_single.rgd",
-        "ebps/races/axis/vehicles/flak38_2cm_starting.rgd",
-        "ebps/races/axis_panzer_elite/vehicles/flak38_2cm_single.rgd"
-      ],
-      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe.rgd",
       "blitzkrieg_reference": "blitzkrieg"
     },
     {
@@ -755,7 +655,7 @@
     },
     "allies:heavy": {
       "stock": 0,
-      "blitzkrieg": 8,
+      "blitzkrieg": 6,
       "capacity": 10
     },
     "allies_commonwealth:heavy": {
@@ -765,12 +665,12 @@
     },
     "axis:heavy": {
       "stock": 0,
-      "blitzkrieg": 5,
+      "blitzkrieg": 4,
       "capacity": 10
     },
     "axis_panzer_elite:heavy": {
       "stock": 0,
-      "blitzkrieg": 7,
+      "blitzkrieg": 5,
       "capacity": 10
     }
   },
@@ -812,6 +712,10 @@
       "reason": "a stock team's weapon (weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar)"
     },
     {
+      "item": "ebps/props/m2_107mm_mortar.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
+    },
+    {
       "item": "ebps/props/mg34_hmg.rgd",
       "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
     },
@@ -821,7 +725,7 @@
     },
     {
       "item": "ebps/props/mg42_hmg_nest.rgd",
-      "reason": "only a position's or a decoy's gun"
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
     },
     {
       "item": "ebps/races/allies/buildings/machine_gun_nest_aa.rgd",
@@ -832,8 +736,20 @@
       "reason": "a stock team's weapon (weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun)"
     },
     {
+      "item": "ebps/races/allies/vehicles/m55_maxson.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
+    },
+    {
+      "item": "ebps/races/allies/vehicles/m55_maxson_nest.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
+    },
+    {
+      "item": "ebps/races/allies/vehicles/m55_maxson_nest_starting.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
+    },
+    {
       "item": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
-      "reason": "only a position's or a decoy's gun"
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
     },
     {
       "item": "ebps/races/allies/vehicles/pack_75mm_howitzer.rgd",
@@ -853,7 +769,7 @@
     },
     {
       "item": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_dummy.rgd",
-      "reason": "only a position's or a decoy's gun"
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
     },
     {
       "item": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_single.rgd",
@@ -861,11 +777,11 @@
     },
     {
       "item": "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun_single.rgd",
-      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
     },
     {
       "item": "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun_starting.rgd",
-      "reason": "no army makes a squad that carries it (placed by maps or scripts, or captured)"
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
     },
     {
       "item": "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun_move.rgd",
@@ -878,6 +794,18 @@
     {
       "item": "ebps/races/axis/vehicles/88mm_flak_36_at_single.rgd",
       "reason": "a stock team's weapon (weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg)"
+    },
+    {
+      "item": "ebps/races/axis/vehicles/flak38_2cm.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
+    },
+    {
+      "item": "ebps/races/axis/vehicles/flak38_2cm_single.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
+    },
+    {
+      "item": "ebps/races/axis/vehicles/flak38_2cm_starting.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
     },
     {
       "item": "ebps/races/axis/vehicles/flakvierling38_gun.rgd",
@@ -900,12 +828,28 @@
       "reason": "a building (an emplacement)"
     },
     {
+      "item": "ebps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_single.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
+    },
+    {
+      "item": "ebps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_ts.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
+    },
+    {
+      "item": "ebps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_ts_single.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
+    },
+    {
       "item": "ebps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
       "reason": "a stock team's weapon (weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38)"
     },
     {
       "item": "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at_single.rgd",
       "reason": "a stock team's weapon (weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg)"
+    },
+    {
+      "item": "ebps/races/axis_panzer_elite/vehicles/flak38_2cm_single.rgd",
+      "reason": "only a position's or a decoy's gun (its crew cannot move it)"
     },
     {
       "item": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_gunnest.rgd",

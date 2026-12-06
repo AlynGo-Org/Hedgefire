@@ -33,11 +33,12 @@ Hedgefire_WeaponProduction.next = {}
 Hedgefire_WeaponProduction.made = 0
 Hedgefire_WeaponProduction.by_player = {}
 
--- The weapon that `squad` stands in for, among `army`'s weapons, or nil.
+-- The weapon that `squad` stands in for, among `army`'s weapons, or nil. A heavy weapons page team
+-- (team = true) is the squad the shop makes itself and stands in for nothing: the rule leaves it alone.
 function Hedgefire_WeaponProduction_Weapon(army, squad)
 	local blueprint = Squad_GetBlueprint(squad)
 	for i = 1, table.getn(army.weapons) do
-		if army.weapons[i].squad == blueprint then return army.weapons[i] end
+		if army.weapons[i].squad == blueprint and not army.weapons[i].team then return army.weapons[i] end
 	end
 	return nil
 end

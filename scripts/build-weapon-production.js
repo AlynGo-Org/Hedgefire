@@ -45,18 +45,24 @@ const round5 = value => Math.round(value / 5) * 5;
 const NO_ABILITY_ACTION = 'action\\ability_action\\no_action.lua';
 const UPGRADE_ADD = 'action\\ability_action\\upgrade_add.lua';
 const UPGRADE_REMOVE = 'action\\ability_action\\upgrade_remove.lua';
-const REQUIRED_NONE = 'requirements\\required_none.lua';
 const SLOT_ITEM_ADD = 'action\\upgrade_action\\slot_item_add.lua';
 const SLOT_ITEM_REPLACE = 'action\\upgrade_action\\slot_item_replace.lua';
 const firstId = localization.firstId('weapon-production');
 
-// --- Strings: name and help per weapon, then name and help per page -----------------------------
+// The weapons a stand-in makes, and the heavy weapons page's teams (a `squad`: Blitzkrieg's copies,
+// written by scripts/build-blitzkrieg-weapons.js with this layer's applyTeamGate; their names, prices,
+// times and population are their own).
+const items = config.weapons.filter(w => !w.squad);
+const teams = config.weapons.filter(w => w.squad);
+for (const team of teams) assert.equal(team.page, 'heavy', `${team.id}: a team belongs on the heavy weapons page`);
+
+// --- Strings: name and help per stand-in weapon, then name and help per page ----------------------
 const texts = [
-  ...config.weapons.flatMap(w => [w.name, `Makes one ${w.name}. It is placed on the ground in front of the building, where any infantry squad with room can pick it up.`]),
+  ...items.flatMap(w => [w.name, `Makes one ${w.name}. It is placed on the ground in front of the building, where any infantry squad with room can pick it up.`]),
   ...PAGES.flatMap(page => [config.pages[page].name, config.pages[page].help]),
 ];
-const weaponString = (weapon, field) => firstId + config.weapons.findIndex(w => w.id === weapon.id) * 2 + field;
-const pageString = (page, field) => firstId + config.weapons.length * 2 + PAGES.indexOf(page) * 2 + field;
+const weaponString = (weapon, field) => firstId + items.findIndex(w => w.id === weapon.id) * 2 + field;
+const pageString = (page, field) => firstId + items.length * 2 + PAGES.indexOf(page) * 2 + field;
 
 // --- The price and time rules ---------------------------------------------------------------------
 // A Blitzkrieg weapon's packages are Blitzkrieg's (docs/blitzkrieg-weapons.md, "Hand-held weapons":
@@ -68,7 +74,7 @@ const packageData = (weapon, relative) => {
   assert(file, `${weapon.id}: ${relative} is not in Blitzkrieg's attribute layers`);
   return lib.parse(fs.readFileSync(file)).gameData;
 };
-for (const weapon of config.weapons) {
+for (const weapon of items) {
   const gave = ref => weapon.items.includes(toRelative(ref ?? '').toLowerCase());
   const perWeapon = weapon.packages.map(pkg => {
     const bag = lib.field(packageData(weapon, pkg), 'upgrade_bag').value;
@@ -117,7 +123,33 @@ function describeNode(node) {
 
 // --- Icons: the package's own icon, or the exported one ---------------------------------------------
 const iconOf = weapon => weapon.icon ?? get(get(lib.field(vanillaData(weapon.packages[0]), 'upgrade_bag').value, 'ui_info'), 'icon_name');
-for (const weapon of config.weapons) assert(iconOf(weapon), `${weapon.id}: no icon`);
+for (const weapon of items) assert(iconOf(weapon), `${weapon.id}: no icon`);
+
+// --- Teams: their price, time and population, the sums of their loadouts' entities (as the engine
+// charges a squad), read from the mod source ---------------------------------------------------------
+const teamFile = relative => {
+  assert(fs.existsSync(path.join(lib.source, relative)), `${relative}: not in the mod source; run scripts/build-blitzkrieg-weapons.js --write`);
+  return lib.parse(lib.readSource(relative)).gameData;
+};
+function teamCost(team) {
+  const total = {manpower: 0, munition: 0, fuel: 0, seconds: 0, population: 0};
+  for (const row of tables(get(get(teamFile(team.squad), 'squad_loadout_ext'), 'unit_list'))) {
+    const type = get(get(row.value, 'type'), 'type');
+    const count = get(row.value, 'num');
+    if (!type || !count) continue;
+    const entity = sourceOrVanilla(toRelative(type).toLowerCase());
+    const cost = get(get(entity, 'cost_ext'), 'time_cost');
+    for (const name of ['manpower', 'munition', 'fuel']) total[name] += (get(get(cost, 'cost'), name) ?? 0) * count;
+    total.seconds += (get(cost, 'time_seconds') ?? 0) * count;
+    total.population += (get(get(entity, 'population_ext'), 'personnel_pop') ?? 0) * count;
+  }
+  for (const name of Object.keys(total)) total[name] = Math.round(total[name] * 100) / 100;
+  return total;
+}
+const teamCosts = new Map(teams.map(team => [team.id, teamCost(team)]));
+// Which teams are anti-tank guns, for the AI's heavy weapons budget (the inventory's class).
+const inventoryTeams = lib.readConfig('blitzkrieg-weapons.json').team;
+const antiTank = team => inventoryTeams.find(entry => `${entry.army}:${entry.id}` === team.team)?.class === 'anti_tank_gun';
 // A closed page's button shows its exported "enter" icon (ui_alternate_icon, shown while the toggle is
 // off); an open page's button the stock back icon (icon_name, shown while on). Config icons.enter_note.
 const enterIcon = (list, page) => `abilities\\hedgefire_weapons_page_${list}_${page}`;
@@ -129,10 +161,7 @@ function clearActions(bag) {
   for (const group of tables(list)) for (const action of tables(group.value)) lib.replaceNode(group.value, action.name, lib.instance(NO_ABILITY_ACTION));
   return list;
 }
-function onlyRequirements(requirements, nodes, relative) {
-  for (const slot of tables(requirements)) lib.replaceNode(requirements, slot.name, lib.instance(REQUIRED_NONE));
-  for (const node of nodes) layer.putRequirement(requirements, node, relative);
-}
+const onlyRequirements = layer.onlyRequirements;
 const toggleFiles = [];
 for (const shop of config.shops) {
   for (const page of PAGES) {
@@ -224,7 +253,7 @@ for (const fix of config.ground_fixes) {
 }
 // A ground version this build writes, a copy another build wrote (Blitzkrieg's, scripts/build-blitzkrieg-weapons.js), or stock.
 const groundData = weapon => groundFiles.find(file => file.weapon === weapon.id || (file.weapon === null && file.relative === weapon.ground))?.data ?? sourceOrVanilla(layer.groundRelative(weapon));
-for (const weapon of config.weapons) {
+for (const weapon of items) {
   const item = pickupOf(groundData(weapon));
   assert(weapon.items.includes(item), `${weapon.id}: its ground gives ${item}`);
   // Every weapon a shop sells takes one item slot (docs/squad-weapons.md, "Capacity").
@@ -242,7 +271,7 @@ function weaponsOfEntity(entity) {
 }
 for (const shop of config.shops) {
   const template = config.standin.templates[shop.army];
-  for (const weapon of layer.weaponsOf(shop)) {
+  for (const weapon of layer.weaponsOf(shop).filter(w => !w.squad)) {
     const entityRelative = layer.standinEntity(shop.army, weapon.id);
     const entityOriginal = lib.readVanilla(template.entity);
     const entity = structuredClone(lib.parse(entityOriginal).gameData);
@@ -280,10 +309,7 @@ for (const shop of config.shops) {
     const squadUi = lib.field(squad, 'squad_ui_ext').value;
     for (const [name, value] of Object.entries({icon_name: iconOf(weapon), screen_name: weaponString(weapon, 0), help_text: weaponString(weapon, 1),
       extra_text: 0, hotkey_name: '', ui_group_position: weapon.cell, has_speech_code: false})) lib.setField(squadUi, name, value);
-    const nodes = [layer.entityUpgrade(layer.markRelative(weapon.page), true, 'display')];
-    if (shop.weapon_requirement) nodes.push(layer.entityUpgrade(shop.weapon_requirement, true, 'usage'));
-    nodes.push(...layer.unlockNodes(shop, weapon.page));
-    onlyRequirements(lib.fieldAt(squad, ['squad_requirement_ext', 'requirement_table']).value, nodes, squadRelative);
+    layer.onlyRequirements(lib.fieldAt(squad, ['squad_requirement_ext', 'requirement_table']).value, layer.weaponNodes(shop, weapon), squadRelative);
     for (const route of [['squad_ability_ext', 'abilities'], ['squad_upgrade_ext', 'upgrades']]) {
       for (const entry of strings(get(get(squad, route[0]), route[1]))) entry.value = '';
     }
@@ -371,9 +397,13 @@ const scarData = [
     `\t\t\tpage_cells = {${PAGES.map(page => `${page} = ${shop.cells[page]}`).join(', ')}},`,
     `\t\t\treceivers = {${receiverTiers(shop)}},`,
     '\t\t\tweapons = {',
-    ...layer.weaponsOf(shop).map(w => `\t\t\t\t{id = "${w.id}", page = "${w.page}", cell = ${w.cell}, manpower = ${w.manpower ?? 0}, munition = ${w.munition}, seconds = ${w.seconds}, ` +
-      `squad = BP_GetSquadBlueprint("${luaPath(layer.standinSquad(shop.army, w.id))}"), ground = BP_GetEntityBlueprint("${luaPath(layer.groundRelative(w))}"), ` +
-      `item = BP_GetSlotItemBlueprint("${luaPath(pickupRelative(w))}")},`),
+    ...layer.weaponsOf(shop).map(w => w.squad
+      // A team: the shop makes the squad itself, which the rule leaves alone (team = true).
+      ? `\t\t\t\t{id = "${w.id}", page = "${w.page}", cell = ${w.cell}, team = true, manpower = ${teamCosts.get(w.id).manpower}, munition = ${teamCosts.get(w.id).munition}, ` +
+        `fuel = ${teamCosts.get(w.id).fuel}, seconds = ${teamCosts.get(w.id).seconds}, population = ${teamCosts.get(w.id).population}, squad = BP_GetSquadBlueprint("${luaPath(w.squad)}")},`
+      : `\t\t\t\t{id = "${w.id}", page = "${w.page}", cell = ${w.cell}, manpower = ${w.manpower ?? 0}, munition = ${w.munition}, seconds = ${w.seconds}, ` +
+        `squad = BP_GetSquadBlueprint("${luaPath(layer.standinSquad(shop.army, w.id))}"), ground = BP_GetEntityBlueprint("${luaPath(layer.groundRelative(w))}"), ` +
+        `item = BP_GetSlotItemBlueprint("${luaPath(pickupRelative(w))}")},`),
     '\t\t\t},',
     '\t\t},',
   ].join('\n')),
@@ -390,9 +420,12 @@ assert(scarutil.imports(importLine), `config/scarutil.json lacks ${importLine}`)
 const LEVELS = ['easy', 'standard', 'hard', 'hardest'];
 for (const level of LEVELS) for (const key of ['weight', 'reserve', 'interval']) {
   assert(Number.isFinite(config.ai.levels[level]?.[key]) && config.ai.levels[level][key] > 0, `config ai.levels.${level}.${key}`);
+  assert(Number.isFinite(config.ai.heavy?.levels?.[level]?.[key]) && config.ai.heavy.levels[level][key] >= 0, `config ai.heavy.levels.${level}.${key}`);
 }
+assert(typeof config.ai.heavy?.budget === 'string', 'config ai.heavy.budget: the heavy weapons budget name');
 for (const weapon of config.weapons) assert(Number.isFinite(config.ai.preference[weapon.id]), `config ai.preference lacks ${weapon.id}`);
 assert(Number.isFinite(config.ai.anti_tank_wait) && config.ai.anti_tank_wait > 0, 'config ai.anti_tank_wait');
+assert(Number.isFinite(config.ai.heavy.saving_weight) && config.ai.heavy.saving_weight > 0, 'config ai.heavy.saving_weight');
 // How the AI module groups the pages (config pages[].ai_kind): anti-tank weapons, infantry weapons (the
 // rifles and machine gun pages), heavy weapons.
 const AI_KINDS = ['anti_tank', 'infantry', 'heavy'];
@@ -406,12 +439,22 @@ const aiData = [
   '\tlevels = {',
   ...LEVELS.map(level => `\t\t${level} = {weight = ${config.ai.levels[level].weight}, reserve = ${config.ai.levels[level].reserve}, interval = ${config.ai.levels[level].interval}},`),
   '\t},',
-  '\t-- Per army: the stand-ins its shops make, and the squads its weapons are handed to.',
+  '\t-- The heavy weapons budget (manpower, beside the stock unit budget): its name, its weight while it',
+  '\t-- saves for a team, and per difficulty its weight, the manpower kept after a price and the seconds',
+  '\t-- between two requests.',
+  `\theavy_budget = "${config.ai.heavy.budget}",`,
+  `\theavy_saving_weight = ${config.ai.heavy.saving_weight},`,
+  '\theavy_levels = {',
+  ...LEVELS.map(level => `\t\t${level} = {weight = ${config.ai.heavy.levels[level].weight}, reserve = ${config.ai.heavy.levels[level].reserve}, interval = ${config.ai.heavy.levels[level].interval}},`),
+  '\t},',
+  '\t-- Per army: the stand-ins and teams its shops make (an anti-tank gun marked), and the squads its',
+  '\t-- weapons are handed to.',
   '\tarmies = {',
   ...config.shops.map(shop => [
     `\t\t${shop.army} = {`,
     '\t\t\tweapons = {',
-    ...layer.weaponsOf(shop).map(w => `\t\t\t\t{id = "${w.id}", kind = "${config.pages[w.page].ai_kind}", preference = ${config.ai.preference[w.id]}, path = "${luaPath(layer.standinSquad(shop.army, w.id))}"},`),
+    ...layer.weaponsOf(shop).map(w => `\t\t\t\t{id = "${w.id}", kind = "${config.pages[w.page].ai_kind}", preference = ${config.ai.preference[w.id]}, ` +
+      `path = "${luaPath(layer.madeSquad(shop, w))}"${w.squad && antiTank(w) ? ', anti_tank = true' : ''}},`),
     '\t\t\t},',
     `\t\t\treceivers = {${[...config.ai.receivers[shop.army].first, ...config.ai.receivers[shop.army].second].map(squad => `"${luaPath(squad)}"`).join(', ')}},`,
     '\t\t},',
@@ -471,12 +514,15 @@ for (const relative of layerFiles) {
   layer.apply(relative, again);
   verify(JSON.stringify(lib.canonical(again)) === JSON.stringify(lib.canonical(current)), `${relative} lacks the weapon production layer: rebuild the feature that writes it`);
 }
-// Every stand-in carries exactly its page's unlock, reason usage, read back from the mod source.
+// Every stand-in and team carries exactly its page's unlock, reason usage, read back from the mod
+// source; a team's button stands in its cell.
 for (const shop of config.shops) for (const weapon of layer.weaponsOf(shop)) {
-  const relative = layer.standinSquad(shop.army, weapon.id);
+  const relative = layer.madeSquad(shop, weapon);
   const filename = path.join(lib.source, relative);
-  if (!fs.existsSync(filename)) continue;
-  const table = lib.fieldAt(lib.parse(fs.readFileSync(filename)).gameData, ['squad_requirement_ext', 'requirement_table']).value;
+  if (!fs.existsSync(filename)) { if (weapon.squad) failures.push(`${relative}: not in the mod source; run scripts/build-blitzkrieg-weapons.js --write`); continue; }
+  const squadData = lib.parse(fs.readFileSync(filename)).gameData;
+  if (weapon.squad) verify(get(get(squadData, 'squad_ui_ext'), 'ui_group_position') === weapon.cell, `${relative}: its button is not in cell ${weapon.cell}`);
+  const table = lib.fieldAt(squadData, ['squad_requirement_ext', 'requirement_table']).value;
   const found = tables(table).map(entry => entry.value).filter(node => describeNode(node) !== null);
   const has = found.map(describeNode).sort();
   verify(JSON.stringify(has) === JSON.stringify(wantedUnlocks(shop, weapon.page)) && found.every(node => get(node, 'reason') === 'usage'),
@@ -492,7 +538,7 @@ for (const shop of config.shops) for (const page of PAGES) {
   verify(fs.existsSync(iconFile('workspace/Hedgefire/Data/art/ui/ingame', icon)), `${icon}: run scripts/export-weapon-icons.py`);
 }
 // The stock back icon (icons.back_icon) is checked against WW2Art.sga by scripts/export-weapon-icons.py.
-for (const weapon of config.weapons.filter(w => w.master)) {
+for (const weapon of items.filter(w => w.master)) {
   verify(fs.existsSync(path.join(lib.kit, 'workspace/Hedgefire/Data/art/ui/ingame', `${weapon.icon.replaceAll('\\', '/')}.rgt`)), `${weapon.icon}: run scripts/export-weapon-icons.py`);
 }
 
@@ -503,11 +549,12 @@ if (write && !failures.length) {
       weapons: layer.weaponsOf(shop).map(w => `${w.page} ${w.cell}: ${w.id}`),
       written_here: shop.buildings.filter(b => shopFiles.some(file => file.relative === b))})),
     unlocks: config.shops.map(shop => ({army: shop.army, ...Object.fromEntries(PAGES.map(page => [page, wantedUnlocks(shop, page)]))})),
-    weapons: config.weapons.map(w => ({id: w.id, manpower: w.manpower ?? 0, munition: w.munition, seconds: w.seconds,
+    weapons: items.map(w => ({id: w.id, manpower: w.manpower ?? 0, munition: w.munition, seconds: w.seconds,
       ground: layer.groundRelative(w), gives: pickupRelative(w), icon: iconOf(w)})),
+    teams: teams.map(w => ({id: w.id, armies: w.armies, squad: w.squad, anti_tank: antiTank(w), ...teamCosts.get(w.id)})),
     // The squad-panel icon of every item a sold weapon gives; scripts/export-weapon-icons.py checks
     // that each exists in what the game mounts for skirmish (config mounted_archives) or in the mod.
-    item_icons: [...new Set(config.weapons.flatMap(w => w.items))].map(item => ({item,
+    item_icons: [...new Set(items.flatMap(w => w.items))].map(item => ({item,
       icon: get(get(lib.field(sourceOrVanilla(item), 'slot_item_bag').value, 'ui_info'), 'icon_name')})),
     own_buttons: layerFiles.filter(relative => layer.ownerOf(relative)).map(relative => ({file: relative,
       written_by: shopFiles.some(file => file.relative === relative) ? 'build-weapon-production.js' : 'another build (it applies scripts/lib/weapon-production.js)'})),
@@ -525,6 +572,18 @@ if (write && !failures.length) {
       'python scripts/run-runtime-test.py probe_held_weapons --race <race> --timeout 600 (captures read by eye)'],
   };
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');
+}
+// A write that fails verification has still written its files: they are recorded as this build's, so
+// that the next run knows them (the US and Panzer Elite shops were taken for another build's after such
+// a run on 2026-12-06, and the next run left them without its layer). Files that match the plan on disk
+// are recorded; any other keeps its earlier record.
+if (write && failures.length) {
+  const records = new Map(previousFiles);
+  for (const {relative, candidate} of files) {
+    const filename = path.join(lib.source, relative);
+    if (fs.existsSync(filename) && fs.readFileSync(filename).equals(candidate)) records.set(relative, lib.sha(candidate));
+  }
+  fs.writeFileSync(reportPath, JSON.stringify({...(previousReport ?? {}), files: [...records].map(([file, sha256]) => ({file, sha256}))}, null, 2) + '\n');
 }
 if (failures.length) {
   console.error(failures.map(failure => `FAIL ${failure}`).join('\n'));

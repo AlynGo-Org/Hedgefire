@@ -32,9 +32,17 @@
         "machine_guns 3: cal50",
         "machine_guns 4: bren",
         "machine_guns 5: m1919a6",
-        "machine_guns 6: m1941"
+        "machine_guns 6: m1941",
+        "heavy 1: m1919a4_30cal_hmg",
+        "heavy 2: m2hb_50cal_hmg",
+        "heavy 3: m1_80mm_mortar",
+        "heavy 4: m3_37mm_at_gun",
+        "heavy 5: m5_76mm_towed_at_gun",
+        "heavy 6: us_m1a1_75mm_howitzer"
       ],
-      "written_here": []
+      "written_here": [
+        "ebps/races/allies/buildings/quarter_master.rgd"
+      ]
     },
     {
       "army": "allies_commonwealth",
@@ -66,7 +74,11 @@
         "machine_guns 3: cal50",
         "machine_guns 4: bren",
         "machine_guns 6: m1919a6",
-        "machine_guns 7: m1941"
+        "machine_guns 7: m1941",
+        "heavy 1: cw_2inch_mortar",
+        "heavy 2: cw_4_2_inch_mortar",
+        "heavy 3: 1897_75mm_atg",
+        "heavy 4: cw_m1a1_75mm_howitzer"
       ],
       "written_here": []
     },
@@ -94,7 +106,11 @@
         "rifles 7: g43_scoped",
         "machine_guns 1: mg42",
         "machine_guns 2: mg42_hmg",
-        "machine_guns 3: mg34"
+        "machine_guns 3: mg34",
+        "heavy 1: wh_37mm_pak36",
+        "heavy 2: wh_75mm_pak40",
+        "heavy 3: 88mm_pak43",
+        "heavy 4: 75mm_leig18"
       ],
       "written_here": []
     },
@@ -122,9 +138,16 @@
         "rifles 8: g43_scoped",
         "machine_guns 1: mg42",
         "machine_guns 2: mg42_hmg",
-        "machine_guns 3: mg34"
+        "machine_guns 3: mg34",
+        "heavy 1: granatewerfer_36_50mm_mortar",
+        "heavy 2: granatewerfer_42_120mm_mortar",
+        "heavy 3: pe_37mm_pak36",
+        "heavy 4: pe_75mm_pak40",
+        "heavy 5: 300mm_nebelwerfer"
       ],
-      "written_here": []
+      "written_here": [
+        "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd"
+      ]
     }
   ],
   "unlocks": [
@@ -487,6 +510,255 @@
       "icon": "abilities\\hedgefire_weapon_g43_scoped"
     }
   ],
+  "teams": [
+    {
+      "id": "m1919a4_30cal_hmg",
+      "armies": [
+        "allies"
+      ],
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+      "anti_tank": false,
+      "manpower": 310,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 36,
+      "population": 6
+    },
+    {
+      "id": "m2hb_50cal_hmg",
+      "armies": [
+        "allies"
+      ],
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+      "anti_tank": false,
+      "manpower": 300,
+      "munition": 20,
+      "fuel": 0,
+      "seconds": 36,
+      "population": 6
+    },
+    {
+      "id": "m1_80mm_mortar",
+      "armies": [
+        "allies"
+      ],
+      "squad": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+      "anti_tank": false,
+      "manpower": 330,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 66,
+      "population": 6
+    },
+    {
+      "id": "m3_37mm_at_gun",
+      "armies": [
+        "allies"
+      ],
+      "squad": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
+      "anti_tank": true,
+      "manpower": 285,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 50,
+      "population": 4
+    },
+    {
+      "id": "m5_76mm_towed_at_gun",
+      "armies": [
+        "allies"
+      ],
+      "squad": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+      "anti_tank": true,
+      "manpower": 455,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 90,
+      "population": 10
+    },
+    {
+      "id": "us_m1a1_75mm_howitzer",
+      "armies": [
+        "allies"
+      ],
+      "squad": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "anti_tank": false,
+      "manpower": 400,
+      "munition": 25,
+      "fuel": 0,
+      "seconds": 67,
+      "population": 10
+    },
+    {
+      "id": "cw_2inch_mortar",
+      "armies": [
+        "allies_commonwealth"
+      ],
+      "squad": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+      "anti_tank": false,
+      "manpower": 240,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 30,
+      "population": 4
+    },
+    {
+      "id": "cw_4_2_inch_mortar",
+      "armies": [
+        "allies_commonwealth"
+      ],
+      "squad": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
+      "anti_tank": false,
+      "manpower": 440,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 60,
+      "population": 8
+    },
+    {
+      "id": "1897_75mm_atg",
+      "armies": [
+        "allies_commonwealth"
+      ],
+      "squad": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
+      "anti_tank": true,
+      "manpower": 320,
+      "munition": 25,
+      "fuel": 0,
+      "seconds": 55,
+      "population": 6
+    },
+    {
+      "id": "cw_m1a1_75mm_howitzer",
+      "armies": [
+        "allies_commonwealth"
+      ],
+      "squad": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "anti_tank": false,
+      "manpower": 295,
+      "munition": 25,
+      "fuel": 0,
+      "seconds": 55,
+      "population": 10
+    },
+    {
+      "id": "wh_37mm_pak36",
+      "armies": [
+        "axis"
+      ],
+      "squad": "sbps/races/axis/vehicles/37mm_pak36.rgd",
+      "anti_tank": true,
+      "manpower": 330,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 26,
+      "population": 4
+    },
+    {
+      "id": "wh_75mm_pak40",
+      "armies": [
+        "axis"
+      ],
+      "squad": "sbps/races/axis/vehicles/75mm_pak40.rgd",
+      "anti_tank": true,
+      "manpower": 560,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 40,
+      "population": 8
+    },
+    {
+      "id": "88mm_pak43",
+      "armies": [
+        "axis"
+      ],
+      "squad": "sbps/races/axis/vehicles/88mm_pak43.rgd",
+      "anti_tank": true,
+      "manpower": 720,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 52,
+      "population": 14
+    },
+    {
+      "id": "75mm_leig18",
+      "armies": [
+        "axis"
+      ],
+      "squad": "sbps/races/axis/vehicles/75mm_leig18.rgd",
+      "anti_tank": false,
+      "manpower": 470,
+      "munition": 25,
+      "fuel": 0,
+      "seconds": 36,
+      "population": 8
+    },
+    {
+      "id": "granatewerfer_36_50mm_mortar",
+      "armies": [
+        "axis_panzer_elite"
+      ],
+      "squad": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
+      "anti_tank": false,
+      "manpower": 270,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 39,
+      "population": 6
+    },
+    {
+      "id": "granatewerfer_42_120mm_mortar",
+      "armies": [
+        "axis_panzer_elite"
+      ],
+      "squad": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
+      "anti_tank": false,
+      "manpower": 450,
+      "munition": 70,
+      "fuel": 0,
+      "seconds": 55,
+      "population": 10
+    },
+    {
+      "id": "pe_37mm_pak36",
+      "armies": [
+        "axis_panzer_elite"
+      ],
+      "squad": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
+      "anti_tank": true,
+      "manpower": 345,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 26,
+      "population": 4
+    },
+    {
+      "id": "pe_75mm_pak40",
+      "armies": [
+        "axis_panzer_elite"
+      ],
+      "squad": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "anti_tank": true,
+      "manpower": 585,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 40,
+      "population": 10
+    },
+    {
+      "id": "300mm_nebelwerfer",
+      "armies": [
+        "axis_panzer_elite"
+      ],
+      "squad": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
+      "anti_tank": false,
+      "manpower": 530,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 48,
+      "population": 12
+    }
+  ],
   "item_icons": [
     {
       "item": "slot_item/allies_m9bazooka.rgd",
@@ -794,7 +1066,8 @@
     "module": "Data/ai/hedgefire_weapon_purchase.ai",
     "copies": [
       "Data/ai/default.ai",
-      "Data/ai/rules_tech_purchase.ai"
+      "Data/ai/rules_tech_purchase.ai",
+      "Data/ai/strategy_unit_purchase.ai"
     ],
     "levels": {
       "easy": {
@@ -1506,6 +1779,14 @@
       "sha256": "fda8428ab8bd0a6465aca592ee4c5bdc0ce6ad531eedd1eed62ea3fddf089930"
     },
     {
+      "file": "ebps/races/allies/buildings/quarter_master.rgd",
+      "sha256": "ac12b3f2c73075479d5a64e10922db2bcd893564eb756ddeff42a90ac4e0311b"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd",
+      "sha256": "cf3fa27fb16e3458053d13d4e1bbbdc943d500887b24e083e7cba2243531dce6"
+    },
+    {
       "file": "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.rgd",
       "sha256": "75c5705ddbd27d088aecd973e66c03bac997f9b602148e5e380fb094385464d5"
     },
@@ -1597,7 +1878,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_weapon_production.scar",
-      "sha256": "38781fe6e26364175e601315db5cfe50a355b0b092031d229d2247369cb4f88f"
+      "sha256": "ebeb40a83b46669ea4f7084d413cbad036af335816e81415f6a09138ca22a75e"
     },
     {
       "file": "Data/scar/scarutil.scar",
@@ -1605,7 +1886,7 @@
     },
     {
       "file": "Data/ai/hedgefire_weapon_purchase.ai",
-      "sha256": "76d55f97c1aebf29830c6f2613de4098b11c97a41fa48416a54458c733e03369"
+      "sha256": "bbecf624b3ea4311391bd9ffa6f4d85c251bb897d29049f2b399e34ca5ec97bc"
     },
     {
       "file": "Data/ai/default.ai",
@@ -1614,6 +1895,10 @@
     {
       "file": "Data/ai/rules_tech_purchase.ai",
       "sha256": "ee49469a315a67f86e6b4881a32b95e2e649655cac66d44d7248544a9bd44943"
+    },
+    {
+      "file": "Data/ai/strategy_unit_purchase.ai",
+      "sha256": "97c52366aa3b0d7bb781849bd6a5134d0f4af7f820858d9146fddd13bf358e5a"
     }
   ],
   "strings": [

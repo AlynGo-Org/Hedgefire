@@ -1,12 +1,17 @@
 """Copy the art Blitzkrieg's weapons need into the mod (docs/blitzkrieg-weapons.md, "Copies").
 
 Settings: config/blitzkrieg-copies.json (`art`). From Blitzkrieg's archives, at build time only:
-- each model (under art/models): its .rgm, .rgo and, where Blitzkrieg has them, .rga and .sua; every
-  texture its mesh names (TSET) that no stock archive holds; every effect its actions name that no stock
-  archive holds (art/fx/<name>.*); every sound its actions name (sound/<name>.bsc) that no stock archive
-  holds, with the samples that sound plays (sound/wav/<sample>.smf) that no stock archive holds; a sound
-  that Blitzkrieg lacks too (its own misspelt name, silent there as well) is listed under `missing`;
-- each texture (under art/ui/ingame), as it is.
+- each model (under art/models): its .rgm, .rgo and, where Blitzkrieg has them, .rga, .sua and .muax (the
+  marker file an entity names); or, where the name is an animator blueprint (.abp), the blueprint and every
+  model or blueprint its `model` list names from its folder, recursively, that no stock archive holds;
+- for every model copied: every texture its mesh names (TSET, or by its full path under art) that no stock
+  archive holds; every effect its actions name that no stock archive holds (art/fx/<name>.*); every sound
+  its actions name (sound/<name>.bsc) that no stock archive holds, with the samples that sound plays
+  (sound/wav/<sample>.smf) that no stock archive holds; a sound, sample or effect that Blitzkrieg lacks
+  too (its own misspelt name, absent there as well) is listed under `missing`;
+- each texture (under art/ui/ingame), as it is; a unit or vehicle icon with the world symbol and the
+  portrait the game derives from it (symbols/<name>_symbol, portraits/<name>_portrait), where Blitzkrieg
+  has them.
 A dependency a stock archive holds is used from there and not copied. The files land under the mod's
 Data folder at their own paths; none of them has a stock file's path (refused). Without Blitzkrieg
 installed, the files an earlier run copied are kept while they match the hashes it recorded.
@@ -20,6 +25,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import posixpath
 import re
 import runpy
 import sys
@@ -96,38 +102,94 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         take(bsc)
         for sample in strings(out[bsc]):
             if re.match(r'(?i)weapons\\', sample):
-                take(f"sound/wav/{sample}.smf")
+                smf = f"sound/wav/{sample}.smf".lower().replace('\\', '/')
+                if smf not in sources.stock and sources.read(smf) is None:
+                    missing.append({'sample': smf, 'named_by': bsc})  # Blitzkrieg's own lack: silent there too
+                    continue
+                take(smf)
 
-    for model in config['art']['models']:
-        base = f'art/models/{model}'.lower()
-        if base + '.rgo' in sources.stock or base + '.rgm' in sources.stock:
-            raise SystemExit(f'{base}: a stock model has this path; copy it elsewhere')
+    def stock_model(base: str) -> bool:
+        return any(base + suffix in sources.stock for suffix in ('.rgo', '.rgm', '.abp'))
+
+    def model_files(base: str):
         take(base + '.rgm')
         take(base + '.rgo')
         take(base + '.rga', required=False)
         take(base + '.sua', required=False)
+        take(base + '.muax', required=False)  # the marker file an entity names (marker_ext file_timestamp)
         rgm, rgo = relic_chunky.read(out[base + '.rgm']), relic_chunky.read(out[base + '.rgo'])
         for c, _ in relic_chunky.walk(rgm.chunks):
             if c.cid == b'TSET':
                 take(f'{c.label}.rgt')
+        # A mesh may also name a texture by its full path (art\models\...), with or without .rgt: the Pak 40's
+        # name their textures so, the Pak 36's one under another model's folder.
+        for name in sorted(strings(out[base + '.rgm'])):
+            texture = name.lower().replace('\\', '/')
+            texture = texture if texture.endswith('.rgt') else texture + '.rgt'
+            if texture.startswith('art/') and texture not in sources.stock and sources.read(texture) is not None:
+                take(texture)
         actc = next((c for c, _ in relic_chunky.walk(rgo.chunks) if c.cid == b'ACTC'), None)
         text = set().union(*(strings(a.data) for a in actc.children)) if actc and actc.children else set()
         for fx in sorted(s for s in text if re.match(r'(?i)fx_\w+\\', s)):
             prefix = f"art/fx/{fx.lower().replace(chr(92), '/')}."
             if not any(p.startswith(prefix) for p in sources.stock):
                 found = sources.bk_paths(prefix)
-                if not found:
-                    raise SystemExit(f'{base}: effect {fx} is nowhere')
+                if not found:  # Blitzkrieg's own lack (its mortar shell's fx_special\Xortar_trail_00): none there either
+                    missing.append({'effect': fx, 'named_by': base})
+                    continue
                 for path in found:
                     take(path)
         for name in sorted(s for s in text if re.match(r'(?i)weapons\\', s)):
             sound(name, base)
+
+    def animator(base: str, abp: bytes):
+        """An animator blueprint at `base` (no extension): it and the models and blueprints its `model` list
+        names, by paths from its own folder, recursively; a listed model or blueprint a stock archive holds
+        (the shared crew motion of the anti-tank guns, the soldiers' complete motion tree) is used from there."""
+        take(base + '.abp')
+        folder = posixpath.dirname(base)
+        for listed in abp_models(abp):
+            path = posixpath.normpath(posixpath.join(folder, listed.lower().replace('\\', '/')))
+            if path.endswith('.abp'):
+                path = path[:-len('.abp')]
+                if path + '.abp' not in sources.stock and path + '.abp' not in out:
+                    nested = sources.read(path + '.abp')
+                    if nested is None:
+                        raise SystemExit(f'{base}.abp: {listed} is nowhere')
+                    animator(path, nested)
+            elif not stock_model(path) and path + '.rgm' not in out:
+                model_files(path)
+
+    for model in config['art']['models']:
+        base = f'art/models/{model}'.lower()
+        if stock_model(base):
+            raise SystemExit(f'{base}: a stock model has this path; copy it elsewhere')
+        abp = sources.read(base + '.abp')
+        if abp is None:
+            model_files(base)
+        else:
+            animator(base, abp)
     for texture in config['art']['textures']:
         path = f'art/ui/ingame/{texture}.rgt'.lower()
         if path in sources.stock:
             raise SystemExit(f'{path}: a stock texture has this path; the shop can name it as it is')
         take(path)
+        # A unit or vehicle icon also brings the world symbol and the portrait the game derives from it.
+        family = re.match(r'(units|vehicles)/(?:.*/)?([^/]+)$', texture.lower().replace('\\', '/'))
+        if family:
+            for derived in (f'art/ui/ingame/symbols/{family.group(2)}_symbol.rgt', f'art/ui/ingame/portraits/{family.group(2)}_portrait.rgt'):
+                take(derived, required=False)
     return out, missing
+
+
+def abp_models(abp: bytes) -> list[str]:
+    """The model paths an animator blueprint (.abp, Lua text) lists in its `model = { ... }` table, written as
+    [[path]] or "path", comments (--) left out."""
+    text = '\n'.join(line.split('--', 1)[0] for line in abp.decode('latin-1').splitlines())
+    block = re.search(r'model\s*=\s*\{(.*?)\}', text, re.S)
+    if not block:
+        raise SystemExit('an animator blueprint without a model list')
+    return [a or b for a, b in re.findall(r'\[\[(.*?)\]\]|"([^"]*)"', block.group(1))]
 
 
 def main(argv: list[str] | None = None) -> int:

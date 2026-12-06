@@ -180,13 +180,65 @@
       "written_by": "build-crew-flight.js"
     },
     {
+      "file": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/props/hedgefire_heavy_mortar.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/props/m1_80mm_mortar.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     }
   ],
-  "squads": 65,
-  "capture_squads": 8,
-  "without_retreat": 53,
+  "squads": 117,
+  "capture_squads": 11,
+  "without_retreat": 88,
   "scar": {
     "module": "Data/scar/hedgefire_crew_flight.scar",
     "import": "import(\"hedgefire_crew_flight.scar\")",
@@ -285,11 +337,11 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_crew_flight.scar",
-      "sha256": "29e6ae7fdfdbd3eed7b71051b98bb33b13dfacf0dbe2adea10b9173f4c42522c"
+      "sha256": "45ac6a74db704773b7c44885d8c39583327080a06258094841b4d53b124c1351"
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "c7d8ac97f44e2ad5a2cab73b91878892306147d81c338bee469aac10074c4e3a"
+      "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
     }
   ],
   "runtime_test": "python scripts/run-runtime-test.py crew_flight --race <race> (tests/runtime/cases/crew_flight.scar)"

@@ -1,0 +1,95 @@
+-- Probe: does a towed anti-tank gun attack an unarmed truck when ordered? In blitzkrieg_teams the
+-- copied M3 37 mm and M5 76 mm guns, moved to a lane by Squad_SetPosition and ordered to attack a truck
+-- 35 m away (Cmd_Attack), neither attacked nor hit it in 45 s (run 20261206T141949Z), while the machine
+-- guns and mortars fired at infantry. Each gun of GUNS (the stock 57 mm to compare) gets a lane and a
+-- truck of the opponent 35 m away, in two ways: spawned there (P), or spawned elsewhere and moved there
+-- by Squad_SetPosition facing the truck (M), as the case does; then Cmd_Attack. Every second for 30 s a
+-- line: attacking, the truck's health, the squad's active command, its men. Nothing is checked; the
+-- lines are read.
+-- Run: python scripts/run-runtime-test.py probe_towed_attack --race allies --enemy-race axis --timeout 600
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+
+local GUNS = {
+	{name = "stock 57 mm", squad = "sbps/races/allies/vehicles/m1_57mm_at_squad.lua"},
+	{name = "M3 37 mm", squad = "sbps/races/allies/vehicles/m3_37mm_at_squad.lua"},
+	{name = "M5 76 mm", squad = "sbps/races/allies/vehicles/m5_76mm_at_squad.lua"},
+}
+local TRUCK = BP_GetSquadBlueprint("sbps/races/axis/vehicles/opel_blitz_squad.lua")
+local me = Game_GetLocalPlayer()
+local count = 0
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		if World_GetPlayerAt(i) ~= me then return World_GetPlayerAt(i) end
+	end
+end
+local function f(value) return string.format("%.2f", value) end
+local function health(group)
+	if SGroup_CountSpawned(group) == 0 then return 0 end
+	local squad = SGroup_GetSpawnedSquadAt(group, 1)
+	return Entity_GetHealthPercentage(Squad_EntityAt(squad, 0))
+end
+
+local function probe(gun, way, lane)
+	local team, truck = nil, nil
+	return {
+		{name = gun.name .. " " .. way .. ": spawn", wait = 1, run = function()
+			count = count + 1
+			team = SGroup_Create("tz_pta_team_" .. count)
+			truck = SGroup_Create("tz_pta_truck_" .. count)
+			local here, there = TZ_NearStart(15, lane), TZ_NearStart(50, lane)
+			if way == "P" then
+				Util_CreateSquads(me, team, BP_GetSquadBlueprint(gun.squad), here)
+			else
+				Util_CreateSquads(me, team, BP_GetSquadBlueprint(gun.squad), TZ_NearStart(20, lane + 30))
+			end
+			Util_CreateSquads(opponent(), truck, TRUCK, there)
+			pcall(Squad_SetInvulnerableMinCap, SGroup_GetSpawnedSquadAt(truck, 1), 0.3, -1)
+			SGroup_SetInvulnerable(team, true)
+			gun.here, gun.there = here, there
+		end},
+		{name = gun.name .. " " .. way .. ": order", wait = 2, run = function()
+			if way == "M" then Squad_SetPosition(SGroup_GetSpawnedSquadAt(team, 1), gun.here, gun.there) end
+			Cmd_Attack(team, truck)
+			TZ_Log("info", gun.name .. " " .. way .. ": ordered at " .. f(World_DistancePointToPoint(Squad_GetPosition(SGroup_GetSpawnedSquadAt(team, 1)), Squad_GetPosition(SGroup_GetSpawnedSquadAt(truck, 1)))) .. " m")
+		end},
+	}, function()
+		local steps = {}
+		for second = 1, 30 do
+			table.insert(steps, {name = gun.name .. " " .. way .. ": " .. second, wait = 1, run = function()
+				if SGroup_CountSpawned(team) == 0 then return end
+				local squad = SGroup_GetSpawnedSquadAt(team, 1)
+				local ok, attacking = pcall(Squad_IsAttacking, squad, 1)
+				local okC, command = pcall(Squad_GetActiveCommand, squad)
+				TZ_Log("info", gun.name .. " " .. way .. " s" .. second .. ": attacking " .. tostring(ok and attacking) .. ", truck " .. f(health(truck))
+					.. ", command " .. tostring(okC and command) .. ", men " .. Squad_Count(squad))
+			end})
+		end
+		table.insert(steps, {name = gun.name .. " " .. way .. ": clear", run = function()
+			SGroup_DestroyAllSquads(team)
+			SGroup_DestroyAllSquads(truck)
+		end})
+		return steps
+	end
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+		FOW_RevealAll()
+	end},
+}
+local lane = 70
+for i = 1, table.getn(GUNS) do
+	for _, way in ipairs({"P", "M"}) do
+		lane = lane + 12
+		local first, rest = probe(GUNS[i], way, lane)
+		TZ_Append(steps, first)
+		TZ_Append(steps, rest())
+	end
+end
+TZ_Run(steps)

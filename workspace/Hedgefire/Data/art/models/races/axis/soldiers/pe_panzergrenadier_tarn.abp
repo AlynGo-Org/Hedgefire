@@ -1,0 +1,15 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	-- Weapons
+	"Weapons\\MG42_Heavy_Tripod_Sync",
+	"Weapons\\MP40",
+	"Weapons\\G43_rifle",
+	"Weapons\\Kar98",
+	"Weapons\\Flamethrower",
+
+	-- Mesh
+	"Wehrmacht\\Wehrmacht_ss_tarn",
+}

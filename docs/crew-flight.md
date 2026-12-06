@@ -31,7 +31,8 @@ Read in `reference/vanilla` and measured in game (`probe_batch_feasibility`):
   `critical_action\make_dead`, which kills him. They are every mortar, anti-tank gun and howitzer,
   the Nebelwerfer, the 88 and the Bofors, with campaign variants (the list is in
   `config/crew-flight.json`, written by the build); Hedgefire's heavy mortar, a copy of the US
-  mortar, is the 23rd.
+  mortar, is the 23rd, and since 2026-12-06 the thirteen of Blitzkrieg's guns on the shops' heavy
+  weapons page that need two men join them ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)): 36 in all.
 - Heavy machine guns (MG42, M1917, Vickers) also use `make_dead` but have one required role, so they
   fire on with one man. The Flakvierling and three campaign 88s use `no_action`. None of these
   changes.
@@ -65,12 +66,13 @@ Read in `reference/vanilla` and measured in game (`probe_batch_feasibility`):
 `no_action` in its place; Blitzkrieg's team weapons that Hedgefire copies
 ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)) get the same. It records the weapons and the squads
 that carry them in `config/crew-flight.json`, which the SCAR rule reads through its generated
-constants: every squad blueprint with one of them in a loadout row (65, capture squads among them),
-and every other capture squad that the weapons name (`team_weapon_ext.capture_squad_blueprint_*`,
-8). A capture crew that abandons its gun turns back into its men's own squad type (measured), so its
-last man stays with his player as a one-man squad; the listing only covers one that would not.
-`build-elite-mortar.js` applies the same layer (`scripts/lib/crew-flight.js`) to Hedgefire's heavy
-mortar. `--check` verifies that every listed weapon is overridden, that nothing else in the file
+constants: every squad blueprint with one of them in a loadout row (117 since Blitzkrieg's guns
+joined on 2026-12-06, 65 before, capture squads among them), and every other capture squad that the
+weapons name (`team_weapon_ext.capture_squad_blueprint_*`, 11; 8 before). A capture crew that abandons
+its gun turns back into its men's own squad type (measured), so its last man stays with his player as
+a one-man squad; the listing only covers one that would not. `build-elite-mortar.js` applies the same
+layer (`scripts/lib/crew-flight.js`) to Hedgefire's heavy mortar, and `build-blitzkrieg-weapons.js`
+to Blitzkrieg's guns. `--check` verifies that every listed weapon is overridden, that nothing else in the file
 changed, and that no team weapon in the mod source kills on abandon.
 
 ### The SCAR rule
@@ -136,6 +138,10 @@ can crew it as in the stock game; a carried mortar is removed, as in the stock g
   `203551Z` (Panzer Elite, 27). In 4 s at full run the men covered 22.9 to 29.9 m, the rifle squads
   9.7 to 15.5 m walking. On the stock data the same case failed at once: the mortar's and the gun's
   last men died (run `20261205T193851Z`).
+- Blitzkrieg's team weapons (2026-12-06, [blitzkrieg-weapons.md](blitzkrieg-weapons.md)): `blitzkrieg_teams`
+  cuts every team made on a heavy weapons page to one man; the last man of each of the thirteen guns that
+  need two left it and fled, and the machine guns' last men kept theirs. US `20261206T150128Z`, British
+  `151123Z`, Wehrmacht `151807Z`, Panzer Elite `161811Z`, no failure.
 - Data: `build-crew-flight.js --check` and every other build's `--check`; `verify-elite-mortar.js`;
   `manage.py check`.
 - Regressions: `elite_mortar_recruitment` (`20261205T203859Z`, 6 checks), `base_reinforcement_hq`

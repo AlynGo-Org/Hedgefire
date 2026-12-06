@@ -44,6 +44,14 @@ const groundRelative = weapon => weapon.ground ?? `ebps/gameplay/props/hedgefire
 const MARK = /^upgrade\\hedgefire_weapons_(page_[a-z_]+|open)\.lua$/;
 const TOGGLE = /^abilities\\hedgefire_weapons_page_[a-z_]+_\d+\.lua$/;
 const STANDIN = new RegExp(`\\\\${config.standin.folder}\\\\hedgefire_weapon_[a-z0-9_]+\\.lua$`);
+// The heavy weapons page's teams (weapons[] with a `squad`, Blitzkrieg's copies): the shop makes the
+// squad itself, without a stand-in (docs/blitzkrieg-weapons.md, "Team weapons").
+// The heavy weapons page's squads, and those an earlier version of the layer put in a shop (config
+// retired_squads), which strip takes out too.
+const TEAM_SQUADS = new Set([...config.weapons.filter(w => w.squad).map(w => w.squad), ...(config.retired_squads ?? [])]
+  .map(squad => squad.replace(/\.rgd$/, '.lua').replaceAll('/', '\\')));
+// The squad a weapon's button makes: its team, or its stand-in.
+const madeSquad = (shop, weapon) => weapon.squad ?? standinSquad(shop.army, weapon.id);
 
 const shopOf = relative => config.shops.find(shop => shop.buildings.includes(relative)) ?? null;
 const ownerOf = relative => config.shops.find(shop => shop.own.includes(relative)) ?? null;
@@ -165,8 +173,30 @@ function applyShop(relative, data) {
   const abilities = abilityTable(data);
   const toggles = PAGES.map(page => putString(abilities, 'ability_', toRef(toggleRelative(shop.list, page, shop.cells[page])), relative));
   const squads = lib.fieldAt(data, ['spawner_ext', 'squad_table']).value;
-  const standins = weaponsOf(shop).map(weapon => putString(squads, 'squad_', toRef(standinSquad(shop.army, weapon.id)), relative));
+  const standins = weaponsOf(shop).map(weapon => putString(squads, 'squad_', toRef(madeSquad(shop, weapon)), relative));
   return {relative, kind: 'shop', toggles, standins};
+}
+
+// The requirements a weapon's squad carries, a stand-in's or a team's: its page's mark present (reason
+// display: the button shows only while the page is open), the shop's weapon requirement, and the unlock
+// steps its page needs (reason usage); nothing else.
+function weaponNodes(shop, weapon) {
+  const nodes = [entityUpgrade(markRelative(weapon.page), true, 'display')];
+  if (shop.weapon_requirement) nodes.push(entityUpgrade(shop.weapon_requirement, true, 'usage'));
+  nodes.push(...unlockNodes(shop, weapon.page));
+  return nodes;
+}
+function onlyRequirements(requirements, nodes, relative) {
+  for (const slot of tables(requirements)) lib.replaceNode(requirements, slot.name, lib.instance(REQUIRED_NONE));
+  for (const node of nodes) putRequirement(requirements, node, relative);
+}
+// A heavy weapons page team, as the build that copies it applies this layer (`weapon` from weaponsOf):
+// the weapon's requirements in place of every requirement the squad had, and its button in its cell.
+function applyTeamGate(shop, weapon, data) {
+  assert(weapon.squad, `${weapon.id}: not a team`);
+  onlyRequirements(lib.fieldAt(data, ['squad_requirement_ext', 'requirement_table']).value, weaponNodes(shop, weapon), weapon.squad);
+  lib.setField(lib.field(data, 'squad_ui_ext').value, 'ui_group_position', weapon.cell);
+  return {relative: weapon.squad, kind: 'team', cell: weapon.cell};
 }
 
 // The reason of a page gate: display for squads and upgrades, as Blitzkrieg gates its submenu's
@@ -190,7 +220,7 @@ function strip(data) {
   const copy = structuredClone(data);
   const walk = table => {
     for (const entry of table.entries ?? []) {
-      if (typeof entry.value === 'string' && (TOGGLE.test(entry.value) || STANDIN.test(entry.value))) entry.value = '';
+      if (typeof entry.value === 'string' && (TOGGLE.test(entry.value) || STANDIN.test(entry.value) || TEAM_SQUADS.has(entry.value))) entry.value = '';
       if (entry.value?.entries) {
         if (entry.value.reference === ENTITY_UPGRADE && MARK.test(entry.value.entries.find(e => e.name === 'upgrade_name')?.value ?? '')) {
           entry.value = lib.instance(REQUIRED_NONE);
@@ -203,4 +233,5 @@ function strip(data) {
 }
 
 module.exports = {config, PAGES, STEPS, OPEN_MARK, toRef, toRelative, markRelative, toggleRelative, standinSquad, standinEntity, groundRelative,
-  shopOf, ownerOf, layerFiles, freeCells, weaponsOf, entityUpgrade, unlockNode, unlockNodes, putRequirement, requirementsOf, gateReason, apply, strip};
+  madeSquad, shopOf, ownerOf, layerFiles, freeCells, weaponsOf, entityUpgrade, unlockNode, unlockNodes, putRequirement, requirementsOf, gateReason,
+  weaponNodes, onlyRequirements, applyTeamGate, apply, strip};

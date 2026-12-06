@@ -225,8 +225,12 @@ const teamClass = file => {
   return null;
 };
 // A position's or decoy's gun is not a team of its own, but its army has the weapon: it folds into the
-// mobile version of the same weapon and brings its makers (Blitzkrieg's US quad trailer position makes
-// the position Maxson; the mobile Maxson is that weapon's team).
+// mobile version of the same weapon and brings its makers. A gun its crew cannot move (team_weapon_type
+// tp_stationary, as the stock Bofors, Flakvierling and 3-inch emplacement) is a position whatever its
+// name: Blitzkrieg's Maxson, 107 mm mortar, Flak 38 and Flak 43, which its gun nests make where an
+// engineer builds them; a shop made the Maxson and it vanished, and its 107 mm could never leave the
+// shop (blitzkrieg_teams, runs 20261206T141949Z and 143936Z).
+const STATIONARY = 'tp_stationary';
 const teamCandidates = bkFiles('ebps').filter(relative => !stockEntities.has(relative) && find(readBk(relative), 'team_weapon_ext')).map(relative => {
   if (/\/buildings\//.test(relative)) return out(relative, 'a building (an emplacement)');
   const weapons = [...new Set(strings(find(readBk(relative), 'combat_ext')).filter(text => /^weapon\\/i.test(text)).map(toRelative))];
@@ -235,7 +239,8 @@ const teamCandidates = bkFiles('ebps').filter(relative => !stockEntities.has(rel
   weapons.forEach(file => teamWeaponFiles.add(file));
   const carriers = squads.filter(squad => squad.entities.includes(relative)).map(squad => squad.relative);
   const made = carriers.flatMap(squad => (makers.get(squad) ?? []).map(maker => ({squad, ...maker})));
-  return {entity: relative, weapons, main: mainWeapon(weapons), carriers, made, position: POSITION.test(stem(path.posix.basename(relative))),
+  const stationary = find(find(readBk(relative), 'team_weapon_ext'), 'team_weapon_type') === STATIONARY;
+  return {entity: relative, weapons, main: mainWeapon(weapons), carriers, made, position: stationary || POSITION.test(stem(path.posix.basename(relative))),
     stats: statistics(readBk(mainWeapon(weapons)))};
 }).filter(Boolean);
 
@@ -280,7 +285,7 @@ const team = teamGroups.flatMap(group => {
   const mobile = group.filter(item => !item.position);
   const made = group.flatMap(item => item.made);
   if (!mobile.length || !made.length) {
-    group.forEach(item => out(item.entity, !mobile.length ? "only a position's or a decoy's gun" : 'no army makes a squad that carries it (placed by maps or scripts, or captured)'));
+    group.forEach(item => out(item.entity, !mobile.length ? "only a position's or a decoy's gun (its crew cannot move it)" : 'no army makes a squad that carries it (placed by maps or scripts, or captured)'));
     return [];
   }
   // Each army that makes it gets its own entry (heavy weapons are sold by that army's shop only), on
@@ -319,7 +324,9 @@ for (const entry of handHeld) verify(!entry.list.includes('+'), `${entry.id}: gi
 // Every page fits its shops: the stock weapons' pages by the same rule, plus the copies.
 const shops = lib.readConfig('weapon-production.json');
 const stockPages = {};
-for (const weapon of shops.weapons) {
+// The shops' own weapons only: the copies (a `blitzkrieg` hand-held weapon, a team with its `squad`) are
+// counted from this inventory below.
+for (const weapon of shops.weapons.filter(w => !w.blitzkrieg && !w.squad)) {
   const data = readStock(weapon.items[0]) ?? lib.parse(lib.readSource(weapon.items[0])).gameData;
   const file = toRelative(find(find(find(data, 'slot_item_bag'), 'weapon'), 'weapon'));
   const page = pageOf(file);
@@ -349,15 +356,16 @@ const has = (list, id, armyOrList) => list.some(entry => entry.id === id && (ent
 for (const id of ['allies_m3_grease_gun', 'allies_m1919a6_lmg_item', 'allies_m1941_lmg_item', 'allies_m12_shotgun']) verify(has(handHeld, id, 'allied'), `${id}: missing`);
 for (const id of ['axis_mg34', 'axis_stg44_zf4', 'axis_pzb39']) verify(has(handHeld, id, 'axis'), `${id}: missing`);
 verify(has(handHeld, 'cw_sten_smg', 'allied'), 'the Sten: missing');
-for (const id of ['m2hb_50cal_hmg', 'm1919a4_30cal_hmg', 'm1_80mm_mortar', 'm2_107mm_mortar', 'm3_37mm_at_gun', 'm5_76mm_towed_at_gun', 'm55_maxson'])
+for (const id of ['m2hb_50cal_hmg', 'm1919a4_30cal_hmg', 'm1_80mm_mortar', 'm3_37mm_at_gun', 'm5_76mm_towed_at_gun'])
   verify(has(team, id, 'allies'), `US ${id}: missing`);
-for (const id of ['37mm_pak36', '75mm_pak40', '88mm_pak43', '75mm_leig18', 'flak38_2cm']) verify(has(team, id, 'axis'), `Wehrmacht ${id}: missing`);
+for (const id of ['37mm_pak36', '75mm_pak40', '88mm_pak43', '75mm_leig18']) verify(has(team, id, 'axis'), `Wehrmacht ${id}: missing`);
 // In Blitzkrieg the Panzer Elite's Kampfgruppe Kompanie makes the 50 and 120 mm mortars, not the Wehrmacht.
-for (const id of ['300mm_nebelwerfer', '37mm_flak43_aagun', 'granatewerfer_36_50mm_mortar', 'granatewerfer_42_120mm_mortar', '75mm_pak40'])
+for (const id of ['300mm_nebelwerfer', 'granatewerfer_36_50mm_mortar', 'granatewerfer_42_120mm_mortar', '75mm_pak40'])
   verify(has(team, id, 'axis_panzer_elite'), `Panzer Elite ${id}: missing`);
 for (const id of ['cw_2inch_mortar', 'cw_4_2_inch_mortar', '1897_75mm_atg', 'm1a1_75mm_howitzer']) verify(has(team, id, 'allies_commonwealth'), `British ${id}: missing`);
-// Positions, decoys and stock teams' variants stay out.
+// Positions, decoys and stock teams' variants stay out; so do the guns their crews cannot move.
 verify(!team.some(entry => /mg42_hmg|25_pounder|cw_3inch|flakvierling|m5_76mm$/.test(entry.id)), "a position, a decoy or a stock team's variant counted");
+verify(!team.some(entry => /m55_maxson|m2_107mm_mortar|flak38_2cm|flak43/.test(entry.id)), 'a gun its crew cannot move counted');
 verify(!handHeld.some(entry => /grenades|mine|barrage|panzerfaust/.test(entry.id)), 'an ability counted as a weapon');
 
 const result = {

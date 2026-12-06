@@ -1,0 +1,96 @@
+-- Probe: how a Nebelwerfer fires. In blitzkrieg_teams the copied 300 mm Nebelwerfer, ordered to attack
+-- an enemy line squad 62 m away (Cmd_Attack), neither attacked nor hit it in 45 s (run 20261206T152337Z),
+-- while every other team fired. For the stock 150 mm Nebelwerfer and the copy, each spawned on its own lane
+-- with an enemy line squad 62 m away: first Cmd_Attack for 25 s, then its barrage ability at the squad's
+-- spot (Cmd_Ability) for 25 s; every second a line: attacking, the target's health, the squad's active
+-- command. Nothing is checked; the lines are read.
+-- Run: python scripts/run-runtime-test.py probe_nebelwerfer_fire --race axis_panzer_elite --enemy-race allies --timeout 600
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+
+local GUNS = {
+	{name = "stock 150 mm", squad = "sbps/races/axis/vehicles/150mm_nebelwerfer.lua", barrage = "abilities/axis_nebelwerfer_barrage.lua"},
+	{name = "copy 300 mm", squad = "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.lua", barrage = "abilities/axis_nebelwerfer_300mm_barrage.lua"},
+}
+local TARGET = "sbps/races/allies/soldiers/rifleman_squad.lua"
+local me = Game_GetLocalPlayer()
+local count = 0
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		if World_GetPlayerAt(i) ~= me then return World_GetPlayerAt(i) end
+	end
+end
+local function f(value) return string.format("%.2f", value) end
+local function health(group)
+	if SGroup_CountSpawned(group) == 0 then return 0 end
+	local squad = SGroup_GetSpawnedSquadAt(group, 1)
+	local sum = 0
+	for i = 0, Squad_Count(squad) - 1 do sum = sum + Entity_GetHealthPercentage(Squad_EntityAt(squad, i)) end
+	return sum / math.max(1, Squad_Count(squad))
+end
+
+local function probe(gun, lane)
+	local team, target = nil, nil
+	local steps = {
+		{name = gun.name .. ": spawn", wait = 1, run = function()
+			count = count + 1
+			team = SGroup_Create("tz_pnf_team_" .. count)
+			target = SGroup_Create("tz_pnf_target_" .. count)
+			Util_CreateSquads(me, team, BP_GetSquadBlueprint(gun.squad), TZ_NearStart(15, lane))
+			Util_CreateSquads(opponent(), target, BP_GetSquadBlueprint(TARGET), TZ_NearStart(77, lane))
+			pcall(Squad_SetRetaliationPlan, SGroup_GetSpawnedSquadAt(target, 1), "empty-plan")
+			pcall(Squad_SetReactionPlan, SGroup_GetSpawnedSquadAt(target, 1), "empty-plan")
+			SGroup_SetInvulnerable(team, true)
+			SGroup_SetInvulnerable(target, true)
+		end},
+		{name = gun.name .. ": attack order", wait = 2, run = function()
+			local squad = SGroup_GetSpawnedSquadAt(team, 1)
+			local asked = TZ_NearStart(15, lane)
+			local men = {}
+			for i = 0, Squad_Count(squad) - 1 do table.insert(men, BP_GetName(Entity_GetBlueprint(Squad_EntityAt(squad, i)))) end
+			TZ_Log("info", gun.name .. ": stands " .. f(World_DistancePointToPoint(Squad_GetPosition(squad), asked)) .. " m from the spot asked, men [" .. table.concat(men, ", ") .. "]")
+			Cmd_Attack(team, target)
+			TZ_Log("info", gun.name .. ": attack ordered at " .. f(World_DistancePointToPoint(Squad_GetPosition(squad), Squad_GetPosition(SGroup_GetSpawnedSquadAt(target, 1)))) .. " m")
+			Camera_FocusOnPosition(Squad_GetPosition(squad), false)
+		end},
+		{name = gun.name .. ": seen", wait = 3, run = function() TZ_Capture("probe-" .. string.gsub(gun.name, " ", "-") .. "-spawned") end},
+	}
+	local function watch(phase, seconds)
+		for second = 1, seconds do
+			table.insert(steps, {name = gun.name .. " " .. phase .. " " .. second, wait = 1, run = function()
+				if SGroup_CountSpawned(team) == 0 then return end
+				local squad = SGroup_GetSpawnedSquadAt(team, 1)
+				local ok, attacking = pcall(Squad_IsAttacking, squad, 1)
+				local okC, command = pcall(Squad_GetActiveCommand, squad)
+				TZ_Log("info", gun.name .. " " .. phase .. " s" .. second .. ": attacking " .. tostring(ok and attacking) .. ", target " .. f(health(target))
+					.. ", command " .. tostring(okC and command))
+			end})
+		end
+	end
+	watch("attack", 25)
+	table.insert(steps, {name = gun.name .. ": barrage", run = function()
+		local ok, problem = pcall(Cmd_Ability, team, BP_GetAbilityBlueprint(gun.barrage), Squad_GetPosition(SGroup_GetSpawnedSquadAt(target, 1)))
+		TZ_Log("info", gun.name .. ": barrage ordered " .. tostring(ok) .. (ok and "" or (": " .. tostring(problem))))
+	end})
+	watch("barrage", 12)
+	table.insert(steps, {name = gun.name .. ": barrage seen", run = function() TZ_Capture("probe-" .. string.gsub(gun.name, " ", "-") .. "-barrage") end})
+	watch("barrage late", 12)
+	table.insert(steps, {name = gun.name .. ": clear", run = function()
+		SGroup_DestroyAllSquads(team)
+		SGroup_DestroyAllSquads(target)
+	end})
+	return steps
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+		FOW_RevealAll()
+	end},
+}
+for i = 1, table.getn(GUNS) do TZ_Append(steps, probe(GUNS[i], 80 + i * 20)) end
+TZ_Run(steps)

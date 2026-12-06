@@ -884,6 +884,3055 @@
       }
     }
   ],
+  "teams": [
+    {
+      "id": "m1919a4_30cal_hmg",
+      "team": "allies:m1919a4_30cal_hmg",
+      "army": "allies",
+      "class": "heavy_machine_gun",
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+      "entity": "ebps/gameplay/props/m1919a4_30cal_hmg.rgd",
+      "required_roles": 1,
+      "crew": [
+        {
+          "entity": "ebps/races/allies/soldiers/machine_gun_crew_82nd.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 310,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 36,
+      "population": 6,
+      "scaling": [
+        {
+          "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1919a4_browning_30_cal_hmg.rgd",
+          "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg.rgd",
+          "ratios": {
+            "damage": 1,
+            "accuracy": 1,
+            "timings": {
+              "burst.rate_of_fire": 1,
+              "burst.duration": 1,
+              "cooldown.duration": 1,
+              "reload.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              5,
+              0
+            ],
+            "range.max": [
+              60,
+              40
+            ],
+            "range.mid.short": [
+              15,
+              10
+            ],
+            "range.mid.medium": [
+              25,
+              20
+            ],
+            "range.mid.long": [
+              35,
+              40
+            ],
+            "range.mid.distant": [
+              48,
+              40
+            ],
+            "damage.min": [
+              15,
+              7
+            ],
+            "damage.max": [
+              20,
+              7
+            ],
+            "accuracy.short": [
+              0.85,
+              0.75
+            ],
+            "accuracy.medium": [
+              0.65,
+              0.4
+            ],
+            "accuracy.long": [
+              0.25,
+              0.2
+            ],
+            "accuracy.distant": [
+              0.15,
+              0.2
+            ],
+            "burst.rate_of_fire.min": [
+              10,
+              8
+            ],
+            "burst.rate_of_fire.max": [
+              10,
+              8
+            ],
+            "burst.duration.min": [
+              2.5,
+              4
+            ],
+            "burst.duration.max": [
+              2.5,
+              5
+            ],
+            "cooldown.duration.min": [
+              0.15,
+              1.5
+            ],
+            "cooldown.duration.max": [
+              0.25,
+              2.5
+            ],
+            "reload.duration.min": [
+              5,
+              6
+            ],
+            "reload.duration.max": [
+              5.5,
+              6.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2hb_50cal_hmg",
+      "team": "allies:m2hb_50cal_hmg",
+      "army": "allies",
+      "class": "heavy_machine_gun",
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+      "entity": "ebps/gameplay/props/m2hb_50cal_hmg.rgd",
+      "required_roles": 1,
+      "crew": [
+        {
+          "entity": "ebps/races/allies/soldiers/machine_gun_crew_50cal.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 300,
+      "munition": 20,
+      "fuel": 0,
+      "seconds": 36,
+      "population": 6,
+      "scaling": [
+        {
+          "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_hmg_tripod.rgd",
+          "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg.rgd",
+          "ratios": {
+            "damage": 1.4286,
+            "accuracy": 0.9211,
+            "timings": {
+              "burst.rate_of_fire": 0.8,
+              "burst.duration": 1,
+              "cooldown.duration": 7.5,
+              "reload.duration": 1.0476
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              5,
+              0
+            ],
+            "range.max": [
+              60,
+              40
+            ],
+            "range.mid.short": [
+              15,
+              10
+            ],
+            "range.mid.medium": [
+              25,
+              20
+            ],
+            "range.mid.long": [
+              35,
+              40
+            ],
+            "range.mid.distant": [
+              48,
+              40
+            ],
+            "damage.min": [
+              20,
+              10
+            ],
+            "damage.max": [
+              30,
+              10
+            ],
+            "accuracy.short": [
+              0.75,
+              0.6908
+            ],
+            "accuracy.medium": [
+              0.45,
+              0.3684
+            ],
+            "accuracy.long": [
+              0.35,
+              0.1842
+            ],
+            "accuracy.distant": [
+              0.2,
+              0.1842
+            ],
+            "burst.rate_of_fire.min": [
+              8,
+              6.4
+            ],
+            "burst.rate_of_fire.max": [
+              8,
+              6.4
+            ],
+            "burst.duration.min": [
+              2,
+              4
+            ],
+            "burst.duration.max": [
+              3,
+              5
+            ],
+            "cooldown.duration.min": [
+              1,
+              11.25
+            ],
+            "cooldown.duration.max": [
+              2,
+              18.75
+            ],
+            "reload.duration.min": [
+              5,
+              6.2857
+            ],
+            "reload.duration.max": [
+              6,
+              6.8095
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_hmg_tripod_tread_breaker.rgd",
+          "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1917_browning_30_cal_hmg.rgd",
+          "ratios": {
+            "damage": 1.4286,
+            "accuracy": 0.8421,
+            "timings": {
+              "burst.rate_of_fire": 0.9,
+              "burst.duration": 0.8,
+              "cooldown.duration": 7.5,
+              "reload.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              5,
+              0
+            ],
+            "range.max": [
+              60,
+              40
+            ],
+            "range.mid.short": [
+              15,
+              10
+            ],
+            "range.mid.medium": [
+              25,
+              20
+            ],
+            "range.mid.long": [
+              35,
+              40
+            ],
+            "range.mid.distant": [
+              48,
+              40
+            ],
+            "damage.min": [
+              20,
+              10
+            ],
+            "damage.max": [
+              30,
+              10
+            ],
+            "accuracy.short": [
+              0.75,
+              0.6316
+            ],
+            "accuracy.medium": [
+              0.45,
+              0.3368
+            ],
+            "accuracy.long": [
+              0.2,
+              0.1684
+            ],
+            "accuracy.distant": [
+              0.2,
+              0.1684
+            ],
+            "burst.rate_of_fire.min": [
+              9,
+              7.2
+            ],
+            "burst.rate_of_fire.max": [
+              9,
+              7.2
+            ],
+            "burst.duration.min": [
+              1.5,
+              3.2
+            ],
+            "burst.duration.max": [
+              2.5,
+              4
+            ],
+            "cooldown.duration.min": [
+              1,
+              11.25
+            ],
+            "cooldown.duration.max": [
+              2,
+              18.75
+            ],
+            "reload.duration.min": [
+              5,
+              6
+            ],
+            "reload.duration.max": [
+              5.5,
+              6.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_80mm_mortar",
+      "team": "allies:m1_80mm_mortar",
+      "army": "allies",
+      "class": "mortar",
+      "squad": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+      "entity": "ebps/props/m1_80mm_mortar.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/allies/soldiers/mortar_gunner_m1_81mm.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 330,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 66,
+      "population": 6,
+      "scaling": [
+        {
+          "weapon": "weapon/allies/ballistic_weapon/mortar/m1_80mm_mortar_barrage.rgd",
+          "reference": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd",
+          "ratios": {
+            "damage": 1.3333,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 0.0268
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              5000,
+              75
+            ],
+            "range.mid.medium": [
+              45,
+              40
+            ],
+            "range.mid.long": [
+              85,
+              75
+            ],
+            "range.mid.distant": [
+              85,
+              75
+            ],
+            "damage.min": [
+              90,
+              26.6667
+            ],
+            "damage.max": [
+              90,
+              26.6667
+            ],
+            "cooldown.duration.min": [
+              0,
+              0.1607
+            ],
+            "cooldown.duration.max": [
+              0.75,
+              0.2143
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/allies/ballistic_weapon/mortar/m1_80mm_mortar.rgd",
+          "reference": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd",
+          "ratios": {
+            "damage": 1.3333,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              85,
+              75
+            ],
+            "range.mid.medium": [
+              45,
+              40
+            ],
+            "range.mid.long": [
+              65,
+              75
+            ],
+            "range.mid.distant": [
+              85,
+              75
+            ],
+            "damage.min": [
+              90,
+              26.6667
+            ],
+            "damage.max": [
+              90,
+              26.6667
+            ],
+            "cooldown.duration.min": [
+              12,
+              6
+            ],
+            "cooldown.duration.max": [
+              16,
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_37mm_at_gun",
+      "team": "allies:m3_37mm_at_gun",
+      "army": "allies",
+      "class": "anti_tank_gun",
+      "squad": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m3_37mm_at_gun.rgd",
+      "required_roles": 1,
+      "crew": [
+        {
+          "entity": "ebps/races/allies/soldiers/weapon_crew.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 285,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 50,
+      "population": 4,
+      "scaling": [
+        {
+          "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/m3_37mm_canister_ammunition.rgd",
+          "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+          "own": {
+            "ranges": null
+          },
+          "ratios": {
+            "damage": null,
+            "accuracy": null,
+            "timings": {},
+            "fire_alike": false,
+            "hit_alike": false
+          },
+          "changes": {}
+        },
+        {
+          "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/m3_37mm_atg.rgd",
+          "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+          "ratios": {
+            "damage": 0.6429,
+            "accuracy": 1,
+            "timings": {
+              "reload.duration": 0.8667
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              75,
+              60
+            ],
+            "range.mid.long": [
+              55,
+              60
+            ],
+            "range.mid.distant": [
+              70,
+              60
+            ],
+            "damage.min": [
+              40,
+              96.4286
+            ],
+            "damage.max": [
+              50,
+              96.4286
+            ],
+            "reload.duration.min": [
+              3,
+              2.1667
+            ],
+            "reload.duration.max": [
+              3.5,
+              2.1667
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "m5_76mm_towed_at_gun",
+      "team": "allies:m5_76mm_towed_at_gun",
+      "army": "allies",
+      "class": "anti_tank_gun",
+      "squad": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/allies/soldiers/weapon_crew.rgd",
+          "count": 5
+        }
+      ],
+      "manpower": 455,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 90,
+      "population": 10,
+      "scaling": [
+        {
+          "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg_he.rgd",
+          "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+          "ratios": {
+            "damage": null,
+            "accuracy": null,
+            "timings": {
+              "reload.duration": 1.8667
+            },
+            "fire_alike": true,
+            "hit_alike": false
+          },
+          "changes": {
+            "range.min": [
+              5,
+              0
+            ],
+            "range.max": [
+              50,
+              60
+            ],
+            "range.mid.short": [
+              10,
+              20
+            ],
+            "range.mid.medium": [
+              20,
+              40
+            ],
+            "range.mid.long": [
+              30,
+              60
+            ],
+            "range.mid.distant": [
+              40,
+              60
+            ],
+            "reload.duration.min": [
+              7,
+              4.6667
+            ],
+            "reload.duration.max": [
+              7,
+              4.6667
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg.rgd",
+          "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+          "ratios": {
+            "damage": 1.4286,
+            "accuracy": 1.0156,
+            "timings": {
+              "reload.duration": 1.2667
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              75,
+              60
+            ],
+            "range.mid.long": [
+              55,
+              60
+            ],
+            "range.mid.distant": [
+              70,
+              60
+            ],
+            "damage.min": [
+              80,
+              214.2857
+            ],
+            "damage.max": [
+              120,
+              214.2857
+            ],
+            "accuracy.medium": [
+              0.85,
+              0.9141
+            ],
+            "accuracy.long": [
+              0.75,
+              0.6602
+            ],
+            "accuracy.distant": [
+              0.65,
+              0.6602
+            ],
+            "reload.duration.min": [
+              4.5,
+              3.1667
+            ],
+            "reload.duration.max": [
+              5,
+              3.1667
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "us_m1a1_75mm_howitzer",
+      "team": "allies:m1a1_75mm_howitzer",
+      "army": "allies",
+      "class": "howitzer",
+      "squad": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/allies/soldiers/weapon_crew.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 400,
+      "munition": 25,
+      "fuel": 0,
+      "seconds": 67,
+      "population": 10,
+      "scaling": [
+        {
+          "weapon": "weapon/allies/ballistic_weapon/howitzer/m1a1_75mm_gun_barrage.rgd",
+          "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+          "ratios": {
+            "damage": 0.2985,
+            "accuracy": 1.0857,
+            "timings": {
+              "reload.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              20,
+              35
+            ],
+            "range.max": [
+              180,
+              275
+            ],
+            "range.mid.short": [
+              60,
+              80
+            ],
+            "range.mid.medium": [
+              90,
+              150
+            ],
+            "range.mid.long": [
+              130,
+              275
+            ],
+            "range.mid.distant": [
+              160,
+              275
+            ],
+            "damage.min": [
+              100,
+              59.7015
+            ],
+            "damage.max": [
+              100,
+              59.7015
+            ],
+            "accuracy.short": [
+              0.75,
+              0.8143
+            ],
+            "accuracy.medium": [
+              0.55,
+              0.5429
+            ],
+            "accuracy.long": [
+              0.35,
+              0.2714
+            ],
+            "accuracy.distant": [
+              0.25,
+              0.2714
+            ],
+            "reload.duration.min": [
+              3,
+              2.5
+            ],
+            "reload.duration.max": [
+              4,
+              2.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cw_2inch_mortar",
+      "team": "allies_commonwealth:cw_2inch_mortar",
+      "army": "allies_commonwealth",
+      "class": "mortar",
+      "squad": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+      "entity": "ebps/gameplay/props/cw_2inch_mortar.rgd",
+      "required_roles": 1,
+      "crew": [
+        {
+          "entity": "ebps/races/allies_commonwealth/soldiers/mortar_2inch_gunner.rgd",
+          "count": 2
+        }
+      ],
+      "manpower": 240,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 30,
+      "population": 4,
+      "scaling": [
+        {
+          "weapon": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_barrage_2inch.rgd",
+          "reference": "weapon/allies_cw/ballistic_weapon/mortar/cw_3inch_mortar.rgd",
+          "ratios": {
+            "damage": 0.7778,
+            "accuracy": 1,
+            "timings": {},
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              15,
+              20
+            ],
+            "range.max": [
+              9000,
+              75
+            ],
+            "damage.min": [
+              70,
+              15.5556
+            ],
+            "damage.max": [
+              70,
+              15.5556
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/allies_cw/ballistic_weapon/mortar/cw_2inch_mortar.rgd",
+          "reference": "weapon/allies_cw/ballistic_weapon/mortar/cw_3inch_mortar.rgd",
+          "ratios": {
+            "damage": 0.7778,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 0.7143
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              10,
+              20
+            ],
+            "range.max": [
+              70,
+              75
+            ],
+            "range.mid.short": [
+              20,
+              25
+            ],
+            "range.mid.long": [
+              60,
+              75
+            ],
+            "range.mid.distant": [
+              70,
+              75
+            ],
+            "damage.min": [
+              70,
+              15.5556
+            ],
+            "damage.max": [
+              70,
+              15.5556
+            ],
+            "cooldown.duration.min": [
+              8,
+              4.2857
+            ],
+            "cooldown.duration.max": [
+              12,
+              5.7143
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_barrage_2inch_smoke.rgd",
+          "reference": "weapon/allies_cw/ballistic_weapon/mortar/cw_3inch_mortar.rgd",
+          "ratios": {
+            "damage": 0,
+            "accuracy": 1,
+            "timings": {},
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              15,
+              20
+            ],
+            "range.max": [
+              9000,
+              75
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cw_4_2_inch_mortar",
+      "team": "allies_commonwealth:cw_4_2_inch_mortar",
+      "army": "allies_commonwealth",
+      "class": "mortar",
+      "squad": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
+      "entity": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/allies_commonwealth/soldiers/mortar_4_2_inch_gunner.rgd",
+          "count": 4
+        }
+      ],
+      "manpower": 440,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 60,
+      "population": 8,
+      "scaling": [
+        {
+          "weapon": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_4_2_barrage.rgd",
+          "reference": "weapon/allies_cw/ballistic_weapon/mortar/cw_3inch_mortar.rgd",
+          "ratios": {
+            "damage": 1.6111,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 0.5
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              25,
+              20
+            ],
+            "range.max": [
+              100,
+              75
+            ],
+            "range.mid.short": [
+              30,
+              25
+            ],
+            "range.mid.medium": [
+              90,
+              40
+            ],
+            "range.mid.long": [
+              120,
+              75
+            ],
+            "range.mid.distant": [
+              120,
+              75
+            ],
+            "damage.min": [
+              145,
+              32.2222
+            ],
+            "damage.max": [
+              145,
+              32.2222
+            ],
+            "cooldown.duration.min": [
+              6,
+              3
+            ],
+            "cooldown.duration.max": [
+              8,
+              4
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/allies_cw/ballistic_weapon/mortar/cw_4_2_inch_mortar.rgd",
+          "reference": "weapon/allies_cw/ballistic_weapon/mortar/cw_3inch_mortar.rgd",
+          "ratios": {
+            "damage": 1.8333,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              30,
+              20
+            ],
+            "range.max": [
+              110,
+              75
+            ],
+            "range.mid.short": [
+              40,
+              25
+            ],
+            "range.mid.medium": [
+              55,
+              40
+            ],
+            "range.mid.distant": [
+              90,
+              75
+            ],
+            "damage.min": [
+              165,
+              36.6667
+            ],
+            "damage.max": [
+              165,
+              36.6667
+            ],
+            "cooldown.duration.min": [
+              12,
+              6
+            ],
+            "cooldown.duration.max": [
+              16,
+              8
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_4_2_supercharge.rgd",
+          "reference": "weapon/allies_cw/ballistic_weapon/mortar/cw_3inch_mortar.rgd",
+          "own": {
+            "ranges": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_supercharge.rgd"
+          },
+          "ratios": {
+            "damage": 1.6111,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              130,
+              108
+            ],
+            "range.mid.medium": [
+              70,
+              90
+            ],
+            "range.mid.long": [
+              90,
+              120
+            ],
+            "damage.min": [
+              145,
+              32.2222
+            ],
+            "damage.max": [
+              145,
+              32.2222
+            ],
+            "cooldown.duration.min": [
+              12,
+              6
+            ],
+            "cooldown.duration.max": [
+              16,
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "1897_75mm_atg",
+      "team": "allies_commonwealth:1897_75mm_atg",
+      "army": "allies_commonwealth",
+      "class": "anti_tank_gun",
+      "squad": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/allies_commonwealth/soldiers/weapon_crew.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 320,
+      "munition": 25,
+      "fuel": 0,
+      "seconds": 55,
+      "population": 6,
+      "scaling": [
+        {
+          "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/he/1897_75mm_he.rgd",
+          "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+          "ratios": {
+            "damage": null,
+            "accuracy": null,
+            "timings": {
+              "reload.duration": 1.0667
+            },
+            "fire_alike": true,
+            "hit_alike": false
+          },
+          "changes": {
+            "range.max": [
+              75,
+              60
+            ],
+            "range.mid.short": [
+              15,
+              20
+            ],
+            "range.mid.medium": [
+              30,
+              40
+            ],
+            "range.mid.long": [
+              45,
+              60
+            ],
+            "range.mid.distant": [
+              55,
+              60
+            ],
+            "reload.duration.min": [
+              3.5,
+              2.6667
+            ],
+            "reload.duration.max": [
+              4.5,
+              2.6667
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cw_m1a1_75mm_howitzer",
+      "team": "allies_commonwealth:m1a1_75mm_howitzer",
+      "army": "allies_commonwealth",
+      "class": "howitzer",
+      "squad": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/allies_commonwealth/soldiers/weapon_crew.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 295,
+      "munition": 25,
+      "fuel": 0,
+      "seconds": 55,
+      "population": 10,
+      "scaling": [
+        {
+          "weapon": "weapon/allies/ballistic_weapon/howitzer/m1a1_75mm_gun_barrage.rgd",
+          "scaled_by": "us_m1a1_75mm_howitzer"
+        }
+      ]
+    },
+    {
+      "id": "wh_37mm_pak36",
+      "team": "axis:37mm_pak36",
+      "army": "axis",
+      "class": "anti_tank_gun",
+      "squad": "sbps/races/axis/vehicles/37mm_pak36.rgd",
+      "entity": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "required_roles": 1,
+      "crew": [
+        {
+          "entity": "ebps/races/axis/soldiers/weapon_crew.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 330,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 26,
+      "population": 4,
+      "scaling": [
+        {
+          "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/37mm_pak_36_he.rgd",
+          "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+          "ratios": {
+            "damage": null,
+            "accuracy": null,
+            "timings": {
+              "reload.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": false
+          },
+          "changes": {
+            "range.min": [
+              5,
+              0
+            ],
+            "range.mid.short": [
+              15,
+              20
+            ],
+            "range.mid.medium": [
+              30,
+              40
+            ],
+            "range.mid.long": [
+              45,
+              60
+            ],
+            "range.mid.distant": [
+              55,
+              60
+            ],
+            "reload.duration.min": [
+              3.5,
+              2.4
+            ],
+            "reload.duration.max": [
+              4,
+              2.4
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/37mm_pak_36.rgd",
+          "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+          "ratios": {
+            "damage": 0.6923,
+            "accuracy": 1.0156,
+            "timings": {
+              "reload.duration": 0.8667
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              5,
+              0
+            ],
+            "range.max": [
+              75,
+              60
+            ],
+            "range.mid.long": [
+              55,
+              60
+            ],
+            "range.mid.distant": [
+              70,
+              60
+            ],
+            "damage.min": [
+              40,
+              79.6154
+            ],
+            "damage.max": [
+              50,
+              79.6154
+            ],
+            "accuracy.medium": [
+              0.85,
+              0.9141
+            ],
+            "accuracy.long": [
+              0.75,
+              0.6602
+            ],
+            "accuracy.distant": [
+              0.65,
+              0.6602
+            ],
+            "reload.duration.min": [
+              2.5,
+              2.08
+            ],
+            "reload.duration.max": [
+              4,
+              2.08
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh_75mm_pak40",
+      "team": "axis:75mm_pak40",
+      "army": "axis",
+      "class": "anti_tank_gun",
+      "squad": "sbps/races/axis/vehicles/75mm_pak40.rgd",
+      "entity": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/axis/soldiers/weapon_crew.rgd",
+          "count": 5
+        }
+      ],
+      "manpower": 560,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 40,
+      "population": 8,
+      "scaling": [
+        {
+          "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40.rgd",
+          "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+          "ratios": {
+            "damage": 1.5385,
+            "accuracy": 1.0156,
+            "timings": {
+              "reload.duration": 1.1333
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              75,
+              60
+            ],
+            "range.mid.long": [
+              55,
+              60
+            ],
+            "range.mid.distant": [
+              70,
+              60
+            ],
+            "damage.min": [
+              80,
+              176.9231
+            ],
+            "damage.max": [
+              120,
+              176.9231
+            ],
+            "accuracy.medium": [
+              0.85,
+              0.9141
+            ],
+            "accuracy.long": [
+              0.75,
+              0.6602
+            ],
+            "accuracy.distant": [
+              0.65,
+              0.6602
+            ],
+            "reload.duration.min": [
+              3.5,
+              2.72
+            ],
+            "reload.duration.max": [
+              5,
+              2.72
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "88mm_pak43",
+      "team": "axis:88mm_pak43",
+      "army": "axis",
+      "class": "anti_tank_gun",
+      "squad": "sbps/races/axis/vehicles/88mm_pak43.rgd",
+      "entity": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/axis/soldiers/weapon_crew.rgd",
+          "count": 6
+        }
+      ],
+      "manpower": 720,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 52,
+      "population": 14,
+      "scaling": [
+        {
+          "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/88mm_pak_43.rgd",
+          "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd",
+          "ratios": {
+            "damage": 2.3077,
+            "accuracy": 1.25,
+            "timings": {
+              "reload.duration": 1.6667
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              80,
+              60
+            ],
+            "range.mid.long": [
+              55,
+              60
+            ],
+            "range.mid.distant": [
+              70,
+              60
+            ],
+            "damage.min": [
+              135,
+              265.3846
+            ],
+            "damage.max": [
+              165,
+              265.3846
+            ],
+            "accuracy.long": [
+              1,
+              0.8125
+            ],
+            "accuracy.distant": [
+              1,
+              0.8125
+            ],
+            "reload.duration.min": [
+              5.5,
+              4
+            ],
+            "reload.duration.max": [
+              7,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "75mm_leig18",
+      "team": "axis:75mm_leig18",
+      "army": "axis",
+      "class": "howitzer",
+      "squad": "sbps/races/axis/vehicles/75mm_leig18.rgd",
+      "entity": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/axis/soldiers/weapon_crew.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 470,
+      "munition": 25,
+      "fuel": 0,
+      "seconds": 36,
+      "population": 8,
+      "scaling": [
+        {
+          "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/leig18_75mm_infantry_gun_barrage.rgd",
+          "reference": "weapon/allies/ballistic_weapon/howitzer/la_fiere_axis_m2a1_105mm_gun.rgd",
+          "ratios": {
+            "damage": 0.45,
+            "accuracy": 1.8229,
+            "timings": {
+              "reload.duration": 1.6
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              20,
+              35
+            ],
+            "range.max": [
+              150,
+              275
+            ],
+            "range.mid.short": [
+              50,
+              80
+            ],
+            "range.mid.medium": [
+              80,
+              150
+            ],
+            "range.mid.long": [
+              100,
+              275
+            ],
+            "range.mid.distant": [
+              130,
+              275
+            ],
+            "accuracy.medium": [
+              0.85,
+              0.9114
+            ],
+            "accuracy.long": [
+              0.725,
+              0.4557
+            ],
+            "accuracy.distant": [
+              0.615,
+              0.4557
+            ],
+            "reload.duration.min": [
+              3.5,
+              4
+            ],
+            "reload.duration.max": [
+              4.5,
+              4
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/leig18_75mm_infantry_gun.rgd",
+          "reference": "weapon/allies/ballistic_weapon/howitzer/la_fiere_axis_m2a1_105mm_gun.rgd",
+          "own": {
+            "ranges": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd"
+          },
+          "ratios": {
+            "damage": 0.45,
+            "accuracy": 1.8229,
+            "timings": {
+              "reload.duration": 1.6
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              5,
+              0
+            ],
+            "range.mid.short": [
+              10,
+              20
+            ],
+            "range.mid.medium": [
+              25,
+              40
+            ],
+            "range.mid.long": [
+              40,
+              60
+            ],
+            "range.mid.distant": [
+              55,
+              60
+            ],
+            "accuracy.medium": [
+              0.85,
+              0.9114
+            ],
+            "accuracy.long": [
+              0.725,
+              0.4557
+            ],
+            "accuracy.distant": [
+              0.615,
+              0.4557
+            ],
+            "reload.duration.min": [
+              3.5,
+              4
+            ],
+            "reload.duration.max": [
+              4.5,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "granatewerfer_36_50mm_mortar",
+      "team": "axis_panzer_elite:granatewerfer_36_50mm_mortar",
+      "army": "axis_panzer_elite",
+      "class": "mortar",
+      "squad": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
+      "entity": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_50mm.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 270,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 39,
+      "population": 6,
+      "scaling": [
+        {
+          "weapon": "weapon/axis/ballistic_weapon/mortar/grw36_50mm_mortar.rgd",
+          "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar.rgd",
+          "ratios": {
+            "damage": 0.7778,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 0.7143
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              10,
+              15
+            ],
+            "range.max": [
+              70,
+              85
+            ],
+            "range.mid.medium": [
+              40,
+              45
+            ],
+            "range.mid.long": [
+              60,
+              85
+            ],
+            "range.mid.distant": [
+              70,
+              85
+            ],
+            "damage.min": [
+              70,
+              28
+            ],
+            "damage.max": [
+              70,
+              28
+            ],
+            "cooldown.duration.min": [
+              8,
+              4.2857
+            ],
+            "cooldown.duration.max": [
+              12,
+              5.7143
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/mortar/grw36_50mm_mortar_barrage.rgd",
+          "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar.rgd",
+          "ratios": {
+            "damage": 0.7778,
+            "accuracy": 1,
+            "timings": {},
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              10,
+              15
+            ],
+            "range.max": [
+              70,
+              85
+            ],
+            "range.mid.medium": [
+              40,
+              45
+            ],
+            "range.mid.long": [
+              60,
+              85
+            ],
+            "range.mid.distant": [
+              70,
+              85
+            ],
+            "damage.min": [
+              70,
+              28
+            ],
+            "damage.max": [
+              70,
+              28
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_barrage_2inch_smoke.rgd",
+          "scaled_by": "cw_2inch_mortar"
+        }
+      ]
+    },
+    {
+      "id": "granatewerfer_42_120mm_mortar",
+      "team": "axis_panzer_elite:granatewerfer_42_120mm_mortar",
+      "army": "axis_panzer_elite",
+      "class": "mortar",
+      "squad": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
+      "entity": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_120mm.rgd",
+          "count": 5
+        }
+      ],
+      "manpower": 450,
+      "munition": 70,
+      "fuel": 0,
+      "seconds": 55,
+      "population": 10,
+      "scaling": [
+        {
+          "weapon": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar_barrage_airburst.rgd",
+          "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar.rgd",
+          "ratios": {
+            "damage": 2.4444,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 0.0214
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              30,
+              15
+            ],
+            "range.max": [
+              130,
+              85
+            ],
+            "range.mid.short": [
+              45,
+              20
+            ],
+            "range.mid.medium": [
+              65,
+              45
+            ],
+            "range.mid.distant": [
+              100,
+              85
+            ],
+            "damage.min": [
+              220,
+              88
+            ],
+            "damage.max": [
+              220,
+              88
+            ],
+            "cooldown.duration.min": [
+              0.3,
+              0.1286
+            ],
+            "cooldown.duration.max": [
+              0.3,
+              0.1714
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar_barrage.rgd",
+          "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar.rgd",
+          "ratios": {
+            "damage": 2.4444,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 0.0214
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              30,
+              15
+            ],
+            "range.max": [
+              130,
+              85
+            ],
+            "range.mid.short": [
+              45,
+              20
+            ],
+            "range.mid.medium": [
+              65,
+              45
+            ],
+            "range.mid.distant": [
+              100,
+              85
+            ],
+            "damage.min": [
+              220,
+              88
+            ],
+            "damage.max": [
+              220,
+              88
+            ],
+            "cooldown.duration.min": [
+              0.3,
+              0.1286
+            ],
+            "cooldown.duration.max": [
+              0.3,
+              0.1714
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar_airburst.rgd",
+          "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar.rgd",
+          "ratios": {
+            "damage": 2.4444,
+            "accuracy": 0.9143,
+            "timings": {
+              "cooldown.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              30,
+              15
+            ],
+            "range.max": [
+              130,
+              85
+            ],
+            "range.mid.short": [
+              45,
+              20
+            ],
+            "range.mid.medium": [
+              65,
+              45
+            ],
+            "range.mid.distant": [
+              100,
+              85
+            ],
+            "damage.min": [
+              220,
+              88
+            ],
+            "damage.max": [
+              220,
+              88
+            ],
+            "accuracy.short": [
+              0.75,
+              0.6857
+            ],
+            "accuracy.medium": [
+              0.5,
+              0.4571
+            ],
+            "accuracy.long": [
+              0.25,
+              0.2286
+            ],
+            "accuracy.distant": [
+              0.1,
+              0.2286
+            ],
+            "cooldown.duration.min": [
+              12,
+              6
+            ],
+            "cooldown.duration.max": [
+              16,
+              8
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar.rgd",
+          "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar.rgd",
+          "ratios": {
+            "damage": 2.4444,
+            "accuracy": 0.9143,
+            "timings": {
+              "cooldown.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              30,
+              15
+            ],
+            "range.max": [
+              130,
+              85
+            ],
+            "range.mid.short": [
+              45,
+              20
+            ],
+            "range.mid.medium": [
+              65,
+              45
+            ],
+            "range.mid.distant": [
+              100,
+              85
+            ],
+            "damage.min": [
+              220,
+              88
+            ],
+            "damage.max": [
+              220,
+              88
+            ],
+            "accuracy.short": [
+              0.75,
+              0.6857
+            ],
+            "accuracy.medium": [
+              0.5,
+              0.4571
+            ],
+            "accuracy.long": [
+              0.25,
+              0.2286
+            ],
+            "accuracy.distant": [
+              0.1,
+              0.2286
+            ],
+            "cooldown.duration.min": [
+              12,
+              6
+            ],
+            "cooldown.duration.max": [
+              16,
+              8
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/mortar/smoke_grw42_120mm_mortar.rgd",
+          "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar.rgd",
+          "ratios": {
+            "damage": 0,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 0.0214
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              170,
+              85
+            ],
+            "cooldown.duration.min": [
+              0.3,
+              0.1286
+            ],
+            "cooldown.duration.max": [
+              0.3,
+              0.1714
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pe_37mm_pak36",
+      "team": "axis_panzer_elite:37mm_pak36",
+      "army": "axis_panzer_elite",
+      "class": "anti_tank_gun",
+      "squad": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
+      "entity": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "required_roles": 1,
+      "crew": [
+        {
+          "entity": "ebps/races/axis_panzer_elite/soldiers/weapon_crew.rgd",
+          "count": 3
+        }
+      ],
+      "manpower": 345,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 26,
+      "population": 4,
+      "scaling": [
+        {
+          "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/37mm_pak_36_he.rgd",
+          "scaled_by": "wh_37mm_pak36"
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/37mm_pak_36.rgd",
+          "scaled_by": "wh_37mm_pak36"
+        }
+      ]
+    },
+    {
+      "id": "pe_75mm_pak40",
+      "team": "axis_panzer_elite:75mm_pak40",
+      "army": "axis_panzer_elite",
+      "class": "anti_tank_gun",
+      "squad": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "entity": "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/axis_panzer_elite/soldiers/weapon_crew.rgd",
+          "count": 5
+        }
+      ],
+      "manpower": 585,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 40,
+      "population": 10,
+      "scaling": [
+        {
+          "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40.rgd",
+          "scaled_by": "wh_75mm_pak40"
+        }
+      ]
+    },
+    {
+      "id": "300mm_nebelwerfer",
+      "team": "axis_panzer_elite:300mm_nebelwerfer",
+      "army": "axis_panzer_elite",
+      "class": "rocket_launcher",
+      "squad": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
+      "entity": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "required_roles": 2,
+      "crew": [
+        {
+          "entity": "ebps/races/axis_panzer_elite/soldiers/weapon_crew.rgd",
+          "count": 4
+        }
+      ],
+      "manpower": 530,
+      "munition": 0,
+      "fuel": 0,
+      "seconds": 48,
+      "population": 12,
+      "scaling": [
+        {
+          "weapon": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage_steilfeuer.rgd",
+          "reference": "weapon/axis/ballistic_weapon/rockets/150mm_nebelwerfer.rgd",
+          "ratios": {
+            "damage": 2.8,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 1,
+              "reload.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              9999,
+              500
+            ],
+            "range.mid.short": [
+              50,
+              30
+            ],
+            "range.mid.medium": [
+              100,
+              50
+            ],
+            "range.mid.long": [
+              150,
+              500
+            ],
+            "range.mid.distant": [
+              5000,
+              500
+            ],
+            "damage.min": [
+              350,
+              70
+            ],
+            "damage.max": [
+              350,
+              84
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage.rgd",
+          "reference": "weapon/axis/ballistic_weapon/rockets/150mm_nebelwerfer.rgd",
+          "ratios": {
+            "damage": 2.8,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 1,
+              "reload.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              225,
+              500
+            ],
+            "range.mid.short": [
+              50,
+              30
+            ],
+            "range.mid.medium": [
+              100,
+              50
+            ],
+            "range.mid.long": [
+              150,
+              500
+            ],
+            "range.mid.distant": [
+              5000,
+              500
+            ],
+            "damage.min": [
+              350,
+              70
+            ],
+            "damage.max": [
+              350,
+              84
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_incendiary.rgd",
+          "reference": "weapon/axis/ballistic_weapon/rockets/150mm_nebelwerfer.rgd",
+          "ratios": {
+            "damage": 1.2,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 1,
+              "reload.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              225,
+              500
+            ],
+            "range.mid.short": [
+              50,
+              30
+            ],
+            "range.mid.medium": [
+              100,
+              50
+            ],
+            "range.mid.long": [
+              150,
+              500
+            ],
+            "range.mid.distant": [
+              5000,
+              500
+            ],
+            "damage.min": [
+              150,
+              30
+            ],
+            "damage.max": [
+              150,
+              36
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer.rgd",
+          "reference": "weapon/axis/ballistic_weapon/rockets/150mm_nebelwerfer.rgd",
+          "ratios": {
+            "damage": 2.8,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 1,
+              "reload.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.min": [
+              50,
+              30
+            ],
+            "range.max": [
+              200,
+              500
+            ],
+            "range.mid.medium": [
+              200,
+              50
+            ],
+            "range.mid.long": [
+              600,
+              500
+            ],
+            "range.mid.distant": [
+              750,
+              500
+            ],
+            "damage.min": [
+              350,
+              70
+            ],
+            "damage.max": [
+              350,
+              84
+            ]
+          }
+        },
+        {
+          "weapon": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage_incendiary.rgd",
+          "reference": "weapon/axis/ballistic_weapon/rockets/150mm_nebelwerfer.rgd",
+          "ratios": {
+            "damage": 1.2,
+            "accuracy": 1,
+            "timings": {
+              "cooldown.duration": 1,
+              "reload.duration": 1
+            },
+            "fire_alike": true,
+            "hit_alike": true
+          },
+          "changes": {
+            "range.max": [
+              225,
+              500
+            ],
+            "range.mid.short": [
+              50,
+              30
+            ],
+            "range.mid.medium": [
+              100,
+              50
+            ],
+            "range.mid.long": [
+              150,
+              500
+            ],
+            "range.mid.distant": [
+              5000,
+              500
+            ],
+            "damage.min": [
+              150,
+              30
+            ],
+            "damage.max": [
+              150,
+              36
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "team_layers": [
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/props/m1_80mm_mortar.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/vehicles/37mm_pak36.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/vehicles/75mm_pak40.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak40.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/vehicles/88mm_pak43.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak43.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/vehicles/75mm_leig18.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_lig18.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "layers": [
+        "crew flight"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    }
+  ],
+  "team_ability_ranges": [
+    {
+      "ability": "abilities/ally_sync_mortar_barrage_81mm.rgd",
+      "range": [
+        85,
+        75
+      ],
+      "teams": [
+        "m1_80mm_mortar"
+      ]
+    },
+    {
+      "ability": "abilities/commonwealth_sync_mortar_barrage_2inch_smoke.rgd",
+      "range": [
+        140,
+        75
+      ],
+      "teams": [
+        "cw_2inch_mortar",
+        "granatewerfer_36_50mm_mortar"
+      ]
+    },
+    {
+      "ability": "abilities/victor_targeter_mortar_canadians.rgd",
+      "range": [
+        100,
+        75
+      ],
+      "teams": [
+        "cw_2inch_mortar",
+        "cw_4_2_inch_mortar"
+      ]
+    },
+    {
+      "ability": "abilities/commonwealth_sync_4_2_mortar_supercharge.rgd",
+      "range": [
+        130,
+        108
+      ],
+      "teams": [
+        "cw_4_2_inch_mortar"
+      ]
+    },
+    {
+      "ability": "abilities/commonwealth_sync_4_2_mortar_barrage.rgd",
+      "range": [
+        100,
+        75
+      ],
+      "teams": [
+        "cw_4_2_inch_mortar"
+      ]
+    },
+    {
+      "ability": "abilities/axis_sync_mortar_barrage_120mm.rgd",
+      "range": [
+        120,
+        85
+      ],
+      "teams": [
+        "granatewerfer_42_120mm_mortar"
+      ]
+    }
+  ],
+  "team_gates": [
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_us_airborne_barracks_ability.rgd",
+        "abilities/retreat_to_retreat_point_allies.rgd",
+        "abilities/suppression_break_ability_retreat.rgd",
+        "abilities/retreat_to_us_airborne_captain_ability.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_us_captain_ability.rgd",
+        "abilities/retreat_to_retreat_point_allies.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/suppression_break_ability_retreat.rgd",
+        "abilities/retreat_to_us_captain_ability.rgd",
+        "abilities/retreat_to_retreat_point_allies.rgd"
+      ]
+    },
+    {
+      "file": "abilities/building_camo.rgd",
+      "gates_removed": 1,
+      "dropped": []
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_retreat_point_allies.rgd",
+        "abilities/retreat_to_us_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_retreat_point_axis.rgd",
+        "abilities/retreat_to_leutnant_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_hsf_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_76mm_he_slot2.rgd",
+      "gates_removed": 1,
+      "dropped": []
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd",
+        "abilities/retreat_to_retreat_point_commonwealth.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_retreat_point_allies.rgd",
+        "abilities/retreat_to_us_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_retreat_point_axis.rgd",
+        "abilities/retreat_to_leutnant_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_hsf_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "abilities/victor_target_ability_mortar_canadians.rgd",
+      "gates_removed": 2,
+      "dropped": []
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd",
+        "abilities/retreat_to_retreat_point_commonwealth.rgd"
+      ]
+    },
+    {
+      "file": "abilities/commonwealth_throw_grenade_commando_units.rgd",
+      "gates_removed": 1,
+      "dropped": []
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_retreat_point_allies.rgd",
+        "abilities/retreat_to_us_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_leutnant_ability.rgd",
+        "abilities/retreat_to_retreat_point_axis.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_hsf_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "critical/vehicle_kill_gunner_axis_geschuetzwagen.rgd",
+      "gates_removed": 1,
+      "dropped": []
+    },
+    {
+      "file": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "gates_removed": 3,
+      "dropped": []
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "abilities/retreat_to_hsf_ability.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_retreat_point_commonwealth.rgd",
+        "abilities/suppression_break_ability_retreat.rgd",
+        "abilities/retreat_to_captain_ability.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_retreat_point_allies.rgd",
+        "abilities/retreat_to_us_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_retreat_point_axis.rgd",
+        "abilities/retreat_to_leutnant_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "abilities/retreat_to_hsf_ability.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_hsf_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_retreat_point_allies.rgd",
+        "abilities/retreat_to_us_captain_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_retreat_point_axis.rgd",
+        "abilities/retreat_to_leutnant_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "gates_removed": 0,
+      "dropped": [
+        "slot_item/retreat.rgd",
+        "abilities/retreat_to_hsf_ability.rgd",
+        "abilities/suppression_break_ability_retreat.rgd"
+      ]
+    },
+    {
+      "file": "abilities/axis_nebelwerfer_300mm_barrage_incendiary.rgd",
+      "gates_removed": 1,
+      "dropped": []
+    }
+  ],
   "files": [
     {
       "file": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m1_bazooka_atw_m6a3c.rgd",
@@ -1024,6 +4073,966 @@
       "file": "slot_item/panzer_elite_g43_scoped.rgd",
       "from": "slot_item/panzer_elite_g43_scoped.rgd",
       "sha256": "98f023dadd5f9bcdc56b7781286f2399763a28eca54dc81f801bd11a56a442cb"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+      "sha256": "ff292fa692ada97fa2b537d6120f990868c58d16e8be7d8ac5d2b1d3746ce0f1"
+    },
+    {
+      "file": "abilities/hmg_camouflage_toggled.rgd",
+      "from": "abilities/hmg_camouflage_toggled.rgd",
+      "sha256": "d6c43d6c38fd361f6e1162929a324a0f7cebe23c9bf2171ee95747cc1ea3d393"
+    },
+    {
+      "file": "ebps/races/allies/soldiers/machine_gun_crew_82nd.rgd",
+      "from": "ebps/races/allies/soldiers/machine_gun_crew_82nd.rgd",
+      "sha256": "1910fc46cb91ba6c2375a890e8186d7739e487a1f2bf1e97f4f2b4f1b055d817"
+    },
+    {
+      "file": "abilities/infmoving_penalties.rgd",
+      "from": "abilities/infmoving_penalties.rgd",
+      "sha256": "09eea6808cf6f437a0d859d621849f9a98001bdfb0322a2f4ea54fbe56be16f0"
+    },
+    {
+      "file": "ebps/gameplay/props/m1919a4_30cal_hmg.rgd",
+      "from": "ebps/gameplay/props/m1919a4_30cal_hmg.rgd",
+      "sha256": "ea11d1b2d1b96e1214ce4447ad15d118ecae4937995efcb36b098f839f2c036e"
+    },
+    {
+      "file": "abilities/facing_ability_mg.rgd",
+      "from": "abilities/facing_ability_mg.rgd",
+      "sha256": "17f58717e1613601cef831f59c082a1ec9cd44f513fc6578a280194d22b7cc60"
+    },
+    {
+      "file": "abilities/hmg_mode_switch.rgd",
+      "from": "abilities/hmg_mode_switch.rgd",
+      "sha256": "f8bf26270b145ae29ee0d28ec8b78b4589612152982f2ad4619785dad151f88e"
+    },
+    {
+      "file": "abilities/all_low_tripod_wall_setup.rgd",
+      "from": "abilities/all_low_tripod_wall_setup.rgd",
+      "sha256": "332e52c6d8c63c671dfbd8bfa330aa292fcd00b2c92d65e890a4be34385e2c53"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1919a4_browning_30_cal_hmg.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m1919a4_browning_30_cal_hmg.rgd",
+      "sha256": "595df9f77a47559538e0546ebb65b0bc73a840677f13dbfe0d91dc3eb660a156"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+      "sha256": "b711882596ffffa0ed016a13bae9554492c27523a5fdd97aec50cff793dce80e"
+    },
+    {
+      "file": "ebps/races/allies/soldiers/machine_gun_crew_50cal.rgd",
+      "from": "ebps/races/allies/soldiers/machine_gun_crew_50cal.rgd",
+      "sha256": "ea00e53f12ff79301183aec8180e96869066c32035f8a54bc52607a9b799df2d"
+    },
+    {
+      "file": "ebps/gameplay/props/m2hb_50cal_hmg.rgd",
+      "from": "ebps/gameplay/props/m2hb_50cal_hmg.rgd",
+      "sha256": "3a035daef23273cc31f948812b98b9b84208dacd8d62231fc91a947ad16e59f0"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_hmg_tripod.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_hmg_tripod.rgd",
+      "sha256": "5ee30d3be4e36b14dd62981b26dc476c419e6c052c8dff49f52c24db14a2c4c9"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_hmg_tripod_tread_breaker.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_hmg_tripod_tread_breaker.rgd",
+      "sha256": "6d04b133ff8b5d05c9d3b1de6b45c489ad6fa505799e5da308b9c5a81e8aee9c"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+      "from": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+      "sha256": "0034833be9357764d883d96182b260f811a8ec561f237fb384fe837083be022e"
+    },
+    {
+      "file": "abilities/building_camo.rgd",
+      "from": "abilities/building_camo.rgd",
+      "sha256": "5d7ca240b6bdbe16894171c51121c00fc45fe4218600d86d5fb44513f446bc2e"
+    },
+    {
+      "file": "ebps/races/allies/soldiers/mortar_gunner_m1_81mm.rgd",
+      "from": "ebps/races/allies/soldiers/mortar_gunner_m1_81mm.rgd",
+      "sha256": "67d7caaa7591c71a14a00876f278ae6d3350d614bc75eb13e1fe058cccd4a5aa"
+    },
+    {
+      "file": "ebps/props/m1_80mm_mortar.rgd",
+      "from": "ebps/props/m1_80mm_mortar.rgd",
+      "sha256": "7473b3720e8ddc2d951c87389a52f6eb79c84a73e92159125f9f8f683344a6d2"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "sha256": "335f65d808ac3d9344c5fc11ef1aa4bbfc025eb5db2f8f5a9b27914b4ebc4176"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "sha256": "fbcd88bc9794d73abebefce35186125b7cf32039906d447c41d5dcdd3792022e"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "sha256": "5c8f964a23586f598994a6fd367c09db63236d2c01c9f55ed4d0c7f2399de6aa"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "sha256": "3a4181d38e5e3b43ede42026bd754841fd5362ecc8eb3aa507acb9266acef92e"
+    },
+    {
+      "file": "abilities/ally_sync_mortar_barrage_81mm.rgd",
+      "from": "abilities/ally_sync_mortar_barrage_81mm.rgd",
+      "sha256": "87ace8304aab93b1fd44bbed1d016e95af3b8ef8b7344793fdca519a576e44bb"
+    },
+    {
+      "file": "abilities/creeping_barrage_81mm_mortar.rgd",
+      "from": "abilities/creeping_barrage_81mm_mortar.rgd",
+      "sha256": "995fed94060a53d4913fde59de39ce528fc3a047a5106c04849f8e3738c8ce7d"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/mortar/m1_80mm_mortar_barrage.rgd",
+      "from": "weapon/allies/ballistic_weapon/mortar/m1_80mm_mortar_barrage.rgd",
+      "sha256": "0238c85e81579a25437c2c36d77529bc45927899cc6d0636d699644b24c72faa"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/mortar/m1_80mm_mortar.rgd",
+      "from": "weapon/allies/ballistic_weapon/mortar/m1_80mm_mortar.rgd",
+      "sha256": "6c346fd8d141560800b30d7225d854824645b82061cfc10ebf8bc978291b8947"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
+      "sha256": "7fd384c83f6945aa41b3d3b61d1582e25cdb5c76d8d10af4f035aa5123d32782"
+    },
+    {
+      "file": "abilities/ally_at_gun_m3_camouflage_toggled.rgd",
+      "from": "abilities/ally_at_gun_m3_camouflage_toggled.rgd",
+      "sha256": "0d528fa0176f72ff00a7a5ef726ec078c2920ca452143b81083375e2de9bbf85"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m3_37mm_at_gun.rgd",
+      "from": "ebps/races/allies/vehicles/m3_37mm_at_gun.rgd",
+      "sha256": "7f6af74fbcc00de8d372ed76840ad1f502d09e53ad9cf0bf4bf7d77c4ad4b1de"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "sha256": "a710606962c14d4c2ff7588d91adc2360808646f3038533c2b54a3fb1f5e8b36"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "sha256": "e9daa7bbb2b150c7c2eeb55479610670e56cf57aff80c6edf91c4eca72ad3b9a"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "sha256": "2c870224adcd018e230a554cefff1ff7bd2fc5ab97f3e0996fd7fc045d5424d5"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "sha256": "ff6fe3fd2074973eb7c7460d8f141750aaf072cdb8a51df9894cba9d3d16666a"
+    },
+    {
+      "file": "abilities/tankmoving_penalties.rgd",
+      "from": "abilities/tankmoving_penalties.rgd",
+      "sha256": "09eea6808cf6f437a0d859d621849f9a98001bdfb0322a2f4ea54fbe56be16f0"
+    },
+    {
+      "file": "abilities/ally_fire_canister_m3.rgd",
+      "from": "abilities/ally_fire_canister_m3.rgd",
+      "sha256": "7e423d931a2ecb30779b48b4a2ec449a373eeb640c29b71a86471fdd7d881f5d"
+    },
+    {
+      "file": "slot_item/allies_m3_canister_ammunition.rgd",
+      "from": "slot_item/allies_m3_canister_ammunition.rgd",
+      "sha256": "a4d0c235a5f096f59c2d97378f0b46b4e4833bc4e9e99bf5a17f6f24a60a6062"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/anti_tank_gun/m3_37mm_canister_ammunition.rgd",
+      "from": "weapon/allies/ballistic_weapon/anti_tank_gun/m3_37mm_canister_ammunition.rgd",
+      "sha256": "0ba07a1d2e79fdac4003d9e636630bab19bdcbded0c36126e67db78a71987815"
+    },
+    {
+      "file": "abilities/weapon_crew_last_man_at_guns.rgd",
+      "from": "abilities/weapon_crew_last_man_at_guns.rgd",
+      "sha256": "d1bccec15aa2e03c03b5d9fb3b5943aa53c0a272b17652283f2779d8b341e533"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/anti_tank_gun/m3_37mm_atg.rgd",
+      "from": "weapon/allies/ballistic_weapon/anti_tank_gun/m3_37mm_atg.rgd",
+      "sha256": "436fce29602d4086997c72e9f83ae17c72fbbe4181b887ba8809a414dea11965"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+      "sha256": "72fb17cc989eb6367595cb26f501c5fadeac138890f4348b2d7a779dcdd5ed4f"
+    },
+    {
+      "file": "abilities/ally_at_gun_m5_camouflage_toggled.rgd",
+      "from": "abilities/ally_at_gun_m5_camouflage_toggled.rgd",
+      "sha256": "73f474f1eafff1921d9a9cd681d8e0900ac6f9aa6225992403b7c5aabc74f105"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_76mm_he_slot2.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_76mm_he_slot2.rgd",
+      "sha256": "adf84dd6a528e903e69a57d99cc6f4416bd5ca21d92bfb9a509923c5d8d06333"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "from": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "sha256": "e832e42abd28310f9e2609c686a3fcc3084887a471588d3cbf7be761ca61a2c0"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "sha256": "095f37446f3906564a517a09db780a5070143ac0aca2de21e0fff81de13fb2e1"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "sha256": "bbd2078923ee1f6617902daffa6bd24a774292e8993a448892fe4659d0c3598f"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "sha256": "5c8431a58c10c8cdf243d5727ebfa01d33adef130a4e60d806512fd07cc7d3bf"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "sha256": "4e1c5bfc33d1536477b3ac518e3953490a20261440b5e2acd0816ebeea0f1ba6"
+    },
+    {
+      "file": "abilities/allied_hvap_shell_at_gun.rgd",
+      "from": "abilities/allied_hvap_shell_at_gun.rgd",
+      "sha256": "8e09bb880513c1bddd2c23f31950e175c49097005f0278d29e68a25ad70ca93e"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg_he.rgd",
+      "from": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg_he.rgd",
+      "sha256": "27038cb3bbb3e4fb6dd798e18d69445a03fe0de5cca78b1810f3b702b0d5dc34"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg.rgd",
+      "from": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg.rgd",
+      "sha256": "89e93c9b146a8b3a2ceed55fec70721d4c5d4c688240cb216fafeaffc0952336"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "sha256": "49d3e3e1ede578b5ab0a99c437a03865a1266fd318af107db53bad1776e619df"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "from": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "sha256": "5417ce5bbf6cc2798cb9c181f42e812d1a7e1ffdb1b4ba993cfcdc39b4a6cb85"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "sha256": "3f8bbe7f8d46cb5f25b2eee17ff51bddf0b5f694e7a4915ebe7bc14e3cf6fea2"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "sha256": "a4f5aca0564f7f1dc654ceaa0c9811b5449b648cb907e73a04fcf7c6ac214cf0"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "sha256": "0cb6ac5961a8124bcec593e7e643d56522f7b71d6d442a270ac85181a8ae1b9e"
+    },
+    {
+      "file": "abilities/ally_m1a1_barrage_ability.rgd",
+      "from": "abilities/ally_m1a1_barrage_ability.rgd",
+      "sha256": "b8b2bc0570c20d328b03b46c1d13c9f2905b0bbfd1a4ccf99217bfc21b21ac6c"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/howitzer/m1a1_75mm_gun_barrage.rgd",
+      "from": "weapon/allies/ballistic_weapon/howitzer/m1a1_75mm_gun_barrage.rgd",
+      "sha256": "905c24086c2941b1b1e041b2b528658af745177fcb1ecc7352cda07bba4b02e1"
+    },
+    {
+      "file": "ebps/projectile/m1a1_75mm_gun_shell_barrage.rgd",
+      "from": "ebps/projectile/m1a1_75mm_gun_shell_barrage.rgd",
+      "sha256": "b5c8cbb5c643ca9e31343c9578a36203f6220a3affba52da0fbf07bb54634385"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+      "sha256": "97b371b8537061646176b2cdac47b999c147a3228389ca0acf8ed89b77fd9874"
+    },
+    {
+      "file": "abilities/mortar_camouflage_toggled.rgd",
+      "from": "abilities/mortar_camouflage_toggled.rgd",
+      "sha256": "7709ebf51fc75a083027eab22fbae1b904ea8fd5aa1008f5fb749f3b23bb0769"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/soldiers/mortar_2inch_gunner.rgd",
+      "from": "ebps/races/allies_commonwealth/soldiers/mortar_2inch_gunner.rgd",
+      "sha256": "90607b4163b57e091fe735c131477a7c7f2d0e69e5aeef1447da9c38caac1d12"
+    },
+    {
+      "file": "ebps/gameplay/props/cw_2inch_mortar.rgd",
+      "from": "ebps/gameplay/props/cw_2inch_mortar.rgd",
+      "sha256": "4e05db5c2d778a8f6a385db82fc10a2fdd7ceb902a2c3149389e0486ebb9936a"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "sha256": "de1b1c0f01f01492b5a28ad7d99bb9f6d31f500ba44f4842e822025e3d71cdbe"
+    },
+    {
+      "file": "abilities/weapon_crew_last_man.rgd",
+      "from": "abilities/weapon_crew_last_man.rgd",
+      "sha256": "a324b44800b91c6ffcbf73d4691b133bc28d55fdaf5d82ee25e83afe3286fed0"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "sha256": "1be90ed3314a2757b6c0f3fac637a72f66cad79ae9ca9359448c11994638ee07"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "sha256": "4e4773b993bc42de78d009499b5c255dd8b75a1e0f70b6f8d3bb25d68de2cd8e"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "sha256": "eba1e68ab8d51bb1bf1390cdbeff43be537f864423e955565951cc1a6a2c91c7"
+    },
+    {
+      "file": "abilities/commonwealth_sync_mortar_barrage_2inch_smoke.rgd",
+      "from": "abilities/commonwealth_sync_mortar_barrage_2inch_smoke.rgd",
+      "sha256": "0178c7621219ce6bd937542e304f6176f67fed6c9e23751739e24bf0aadef081"
+    },
+    {
+      "file": "abilities/commonwealth_sync_mortar_barrage_2inch.rgd",
+      "from": "abilities/commonwealth_sync_mortar_barrage_2inch.rgd",
+      "sha256": "0b53df569a5b62739c4b15545d614bc598afad2f5b71b057a6093850c75cc5d2"
+    },
+    {
+      "file": "abilities/victor_targeter_mortar_canadians.rgd",
+      "from": "abilities/victor_targeter_mortar_canadians.rgd",
+      "sha256": "061d798febe248957b5878069847b98da602fdf404957757fa3499bb6c9f27df"
+    },
+    {
+      "file": "abilities/commonwealth_2inch_vt_cost.rgd",
+      "from": "abilities/commonwealth_2inch_vt_cost.rgd",
+      "sha256": "649541e2b72697c3f5f94f7f0d188777e5b82060b563141e45e8fb289c725585"
+    },
+    {
+      "file": "abilities/victor_target_ability_mortar_canadians.rgd",
+      "from": "abilities/victor_target_ability_mortar_canadians.rgd",
+      "sha256": "79f97be52d48c345cf0a6a1eec150a912973bda933aab3464e072ab0887d6472"
+    },
+    {
+      "file": "abilities/mortar_hold_fire_2inch.rgd",
+      "from": "abilities/mortar_hold_fire_2inch.rgd",
+      "sha256": "a9d4971fab0b8c1ee0cdd8aa4c375970a535ba97ffb8a70708163b06a94a2cf7"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_barrage_2inch.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_barrage_2inch.rgd",
+      "sha256": "ac1c8e351867e35af668e1f04c81197b458ec0256a42ba1e802e32c9b1d77688"
+    },
+    {
+      "file": "ebps/projectile/2inch_mortar_round.rgd",
+      "from": "ebps/projectile/2inch_mortar_round.rgd",
+      "sha256": "76c1a1fe11b015af385ab06d28fb01cf52d80655d783da0ad7321585d3a2177f"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/mortar/cw_2inch_mortar.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/mortar/cw_2inch_mortar.rgd",
+      "sha256": "90ad6bf25b634e6006fb56d4cc85e7a695875e247fff259bbf91992414dd180a"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_barrage_2inch_smoke.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_barrage_2inch_smoke.rgd",
+      "sha256": "5146155e6f46f4640f37248112ab112088a55342cd4c704f1d8c2c39102ed76d"
+    },
+    {
+      "file": "ebps/projectile/2inch_mortar_round_smoke.rgd",
+      "from": "ebps/projectile/2inch_mortar_round_smoke.rgd",
+      "sha256": "6d172c146e5f6411802ee25104fd5d86202fc8eac2803a4ef050dfef7b08955f"
+    },
+    {
+      "file": "ebps/gameplay/smoke_cloud_airborne_25.rgd",
+      "from": "ebps/gameplay/smoke_cloud_airborne_25.rgd",
+      "sha256": "19857f1c85d48567ce881c662cc044dd9dec45fe2d297829d5569d1cf02f47e2"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
+      "sha256": "e0fc58eeb6a78e826f8bba49a01e52240b9707ff76553bcedcba55e6f62e1f86"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/soldiers/mortar_4_2_inch_gunner.rgd",
+      "from": "ebps/races/allies_commonwealth/soldiers/mortar_4_2_inch_gunner.rgd",
+      "sha256": "8acf398c058c829034cc31ea565696eec9961cd3185ed97345343afebcf3ef60"
+    },
+    {
+      "file": "abilities/commonwealth_throw_grenade_commando_units.rgd",
+      "from": "abilities/commonwealth_throw_grenade_commando_units.rgd",
+      "sha256": "1fda74791af336e69de7a3da0145b7fc4e0479ee32325b8e97e6d90000b23262"
+    },
+    {
+      "file": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "from": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "sha256": "2858797fb694263fa039feb36b007539f123deed47b3da1e4cdb25675fa86cb5"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "sha256": "6041a88078933b9bada3f16bc8d744c312403d94da790ec289aa289ced4ff352"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "sha256": "9823d13a59690fda43bc79c4f506c7bf76b2bcb6fe418f2fc4e91f0d414a6d66"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "sha256": "a1c31fbb83313f058b49830ffd7cc3305d2bc018165c765e2f989f8bfb1a42a1"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "sha256": "61bd8be056addaa1e76d0dc105f13ff2cfc86dade0b67d28483d0b33079f43c9"
+    },
+    {
+      "file": "abilities/commonwealth_sync_4_2_mortar_supercharge.rgd",
+      "from": "abilities/commonwealth_sync_4_2_mortar_supercharge.rgd",
+      "sha256": "c068af33c26bd4ed92915fe6eff1551846641f8b01750e376d88d64dffa7bb07"
+    },
+    {
+      "file": "abilities/commonwealth_sync_4_2_mortar_barrage.rgd",
+      "from": "abilities/commonwealth_sync_4_2_mortar_barrage.rgd",
+      "sha256": "c707f6c4de109c4c7efd3a0bc2577629211aa2044d927ffa0f54081b8a757f38"
+    },
+    {
+      "file": "abilities/commonwealth_4inch_mortar_vt_cost.rgd",
+      "from": "abilities/commonwealth_4inch_mortar_vt_cost.rgd",
+      "sha256": "95879ae16f0554d34ba448f69a4b59abff1b93e894e6b3475d0352743cfdf587"
+    },
+    {
+      "file": "abilities/commonwealth_4inch_mortar_vt_cost_canadians.rgd",
+      "from": "abilities/commonwealth_4inch_mortar_vt_cost_canadians.rgd",
+      "sha256": "d1908df5a2458646a2a33d1c829c36da6f36b90fb11b9b1411dea082cfd3805d"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_4_2_barrage.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_4_2_barrage.rgd",
+      "sha256": "330b73feb6f41ae0b9dce2df34636f0e74d128fafe0001706e403dc57628d4a9"
+    },
+    {
+      "file": "ebps/projectile/grw_42_120mm_mortar_round.rgd",
+      "from": "ebps/projectile/grw_42_120mm_mortar_round.rgd",
+      "sha256": "c44cc8b2cf4bd3c5d9d39a65d37fa6c628cf29d2e0f3ef130b2f57f452bcf333"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/mortar/cw_4_2_inch_mortar.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/mortar/cw_4_2_inch_mortar.rgd",
+      "sha256": "33fbf479e2d45856fdd353ffdce7b0426fadeadc9e04d945e5403e9cad8e8cb6"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_4_2_supercharge.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_4_2_supercharge.rgd",
+      "sha256": "ac15dbd5282b65434fe3739724703505c9552b5cc1f8e81bceed865d72675682"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
+      "sha256": "90256c6ac22af0daddccef4229a7f9f9c3431675b1619d6abfc9ba8d2639276f"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "sha256": "5329613439c40b9961a8e3d205ca23b852a6763ef1bc4ecc332b6c2f7d04168a"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "sha256": "7925a8901c4b12cc88f3792b823eb6e1e141a4cb0909654afe4d5690e56719b5"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "sha256": "0c9fd7dec49c02893a1906dc386a4cbb0b3c6ec9b41f5e7010e6cdb8d8fa3123"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "sha256": "8c3627f2c2be2beaf5dec5ad7e3d126861827311cf1c06c859f5cd8f60f0d803"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "sha256": "5ca7fc8666d9bcb523ffd0f7783100b3eca6c3b9ef771a9b31c8ab58b773fedb"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/anti_tank_gun/he/1897_75mm_he.rgd",
+      "from": "weapon/allies/ballistic_weapon/anti_tank_gun/he/1897_75mm_he.rgd",
+      "sha256": "2f007f313ce686991d1e07201948877856961a811d9f62a2ea68f36d8e35970c"
+    },
+    {
+      "file": "ebps/projectile/cw_17_pounder_he.rgd",
+      "from": "ebps/projectile/cw_17_pounder_he.rgd",
+      "sha256": "add234640991f1bf7aff6a59479e89076eb54b066adb24a462732176d7664de9"
+    },
+    {
+      "file": "critical/vehicle_kill_gunner_axis_geschuetzwagen.rgd",
+      "from": "critical/vehicle_kill_gunner_axis_geschuetzwagen.rgd",
+      "sha256": "2790a07835b2f800f00bbf4e179013301e5b06eeb88569ffd533aa35021e4547"
+    },
+    {
+      "file": "slot_item/axis_geschuetzwagen_mg42.rgd",
+      "from": "slot_item/axis_geschuetzwagen_mg42.rgd",
+      "sha256": "595943431dca946c93229bd1e20109ab613b001a8bf3ce0b23cb12e199899200"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "sha256": "9aae31346e4e7c38cecf970b7837cb885033c771c9709d75f6a3d8da8ee4ada4"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer.rgd",
+      "sha256": "292761398ad659dc06be0b81f8334373aa9c5b2c59b29ab9f31e3557eed797ca"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/37mm_pak36.rgd",
+      "from": "sbps/races/axis/vehicles/37mm_pak36.rgd",
+      "sha256": "6b30c2ad8ac6eb53736a37a2fe79f603b39018f7751b1e759489bf4c2bd78850"
+    },
+    {
+      "file": "abilities/axis_at_gun_pak36_camouflage_toggled.rgd",
+      "from": "abilities/axis_at_gun_pak36_camouflage_toggled.rgd",
+      "sha256": "6d35145200f8fe9f56d5a698ee7fceb6123d82d611eabd8f1f181da8b6b0f572"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "from": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "sha256": "ec0f5642dede9477c204567f57b15bec7b34a69b484412545fc6c03f7fafa7b7"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "sha256": "5f9899366961f69d7918f32e512db7e3f5d71679b591c86a83c27d97f56a026c"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "sha256": "b539235e0754b6def4d64d03b9489f4969cba4874bc53bb8d2b23b93b2684cac"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "sha256": "b1706c3ae466f077bb4613f11be40604f14ed89ddc138bb9fd4381ad015582da"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "sha256": "e88e938aac5342efb84f0311d161be424db7113ecc2a6c64f57fbd3cda99cc6e"
+    },
+    {
+      "file": "abilities/axis_pak36_he_rounds.rgd",
+      "from": "abilities/axis_pak36_he_rounds.rgd",
+      "sha256": "3b46b66358b2a0c9f88f174aeca9b7b1a8292a145dca011d236c66eff1a38cf0"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/anti_tank_gun/37mm_pak_36.rgd",
+      "from": "weapon/axis/ballistic_weapon/anti_tank_gun/37mm_pak_36.rgd",
+      "sha256": "3dc3e52977582a3595835d1e37ae7a20d64681ab0de04e8791cad72fba01a086"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/anti_tank_gun/37mm_pak_36_he.rgd",
+      "from": "weapon/axis/ballistic_weapon/anti_tank_gun/37mm_pak_36_he.rgd",
+      "sha256": "83552f8ee9546cee121761869cc1c7b2bcca0628d98e9f8d980c77f9e1a2f021"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/75mm_pak40.rgd",
+      "from": "sbps/races/axis/vehicles/75mm_pak40.rgd",
+      "sha256": "d7605c113de2fbc41fa76b14a9485c7c61d792696ab846beb41e85812ca7ee26"
+    },
+    {
+      "file": "abilities/axis_at_gun_pak40_camouflage_toggled.rgd",
+      "from": "abilities/axis_at_gun_pak40_camouflage_toggled.rgd",
+      "sha256": "d6224f6cfdf96559e129e7fbbd69aca5012bd015069e5a93de979ea4b0ba8581"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "from": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "sha256": "224ecf753cfb044ed420098083e764a3fcc81309926cf9ea54129eaa2feadf5a"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "sha256": "5a7b4b37ef4923c1ba281aa895242b45de724a1e894b6b0ff26b6ba4405e92d9"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "sha256": "c0ce317835ea9cab1f36b8444adc28c418fe72e5010c46228fba2f3bcb39b02e"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak40.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak40.rgd",
+      "sha256": "1e01a0a737eb05b4a1513e388c139c248f9ddbc617364d2d0298f5ae31fa3171"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40.rgd",
+      "sha256": "f4275d5ddecbe4c003b4ad657bc1357fd86ff84f540de6aa712fdbc1dae7e86a"
+    },
+    {
+      "file": "abilities/axis_wolfram_shell_pak.rgd",
+      "from": "abilities/axis_wolfram_shell_pak.rgd",
+      "sha256": "5392e28bc5800c773a5cf04e682b84f732f81e41051c6bf8a55a502542b1cdbc"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40.rgd",
+      "from": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40.rgd",
+      "sha256": "dfdcb36af5ab5d7215309c6f84480af2c73d26f1cbd98ebf2521a8148a17ec6f"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/88mm_pak43.rgd",
+      "from": "sbps/races/axis/vehicles/88mm_pak43.rgd",
+      "sha256": "1ba6ef84619203052a2b213b14658818876dfde9c6bf538c54494f27c9001a01"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "from": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "sha256": "174dec4e3a6d90347f27786530d655e185428fc43f592feb6dbe3e2aba5a7b10"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "sha256": "e956d2cde0dfd85a9e0db284d031103aea41b781ab394af64cb1d855e37695f9"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "sha256": "997c0553b12a5da2ccb8809e1c550df63a1ace612c6940d44dd8558d37a88423"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak43.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak43.rgd",
+      "sha256": "0d319568e91817a003266162e00948e4b52108ed9a6ad0cd562f79b882849f58"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
+      "sha256": "7a0739f1c6d0cb74783aea542e0bf2263a569ce023fa7cad6c931cbcce45cecb"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/anti_tank_gun/88mm_pak_43.rgd",
+      "from": "weapon/axis/ballistic_weapon/anti_tank_gun/88mm_pak_43.rgd",
+      "sha256": "76f5163448ebb766ed0929b67f2c81735e24d967b35882432948ad622b728dfa"
+    },
+    {
+      "file": "ebps/projectile/nashorn_shell.rgd",
+      "from": "ebps/projectile/nashorn_shell.rgd",
+      "sha256": "85a34b665e044152bbcbd5c6979a66fbc9f267f650ffb4b8beb384da825cdbc3"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/75mm_leig18.rgd",
+      "from": "sbps/races/axis/vehicles/75mm_leig18.rgd",
+      "sha256": "6fdeec06033c2c214d923373b949e83fcf5ea9f8fcce830fbeb66ba39d3f420e"
+    },
+    {
+      "file": "abilities/axis_leig18_camouflage_toggled.rgd",
+      "from": "abilities/axis_leig18_camouflage_toggled.rgd",
+      "sha256": "ce38e9f71cdfed285cdef5d181720ebd660bf8cf4c93e92b464723aa76a63d97"
+    },
+    {
+      "file": "abilities/axis_lig18_barrage_ability.rgd",
+      "from": "abilities/axis_lig18_barrage_ability.rgd",
+      "sha256": "edef29f202aea2c54d0919ecf7ae2622f57ed11e860f00c44fe0d61b0a7cf4bd"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "from": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "sha256": "abd10028a2230703c0b954ef7e04624c90a61c49be5c1a44f3e7c326e6fb295a"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_lig18.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_lig18.rgd",
+      "sha256": "d7385b5e5daacc3347962ba61ceedfc643f9575917dffdc1b789de1e2b22d101"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "sha256": "b318f8ab6c5202e540b07e2a059f1f5b963e6bf830b43757d040435908ee0738"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "sha256": "3a111843b924c816a254f007423615a925dc6277f220f4aee217b6050c438da1"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/anti_tank_gun/leig18_75mm_infantry_gun_barrage.rgd",
+      "from": "weapon/axis/ballistic_weapon/anti_tank_gun/leig18_75mm_infantry_gun_barrage.rgd",
+      "sha256": "52887c3ef4a7070d7e37f772793a0bea56da64a6e69ba936f36ca3fecc5e46d1"
+    },
+    {
+      "file": "ebps/projectile/leig18_75mm_barrage.rgd",
+      "from": "ebps/projectile/leig18_75mm_barrage.rgd",
+      "sha256": "6c623065bbb740d74d7f03db8d551361a5cd57f433e2e8aa438dfec63662285f"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/anti_tank_gun/leig18_75mm_infantry_gun.rgd",
+      "from": "weapon/axis/ballistic_weapon/anti_tank_gun/leig18_75mm_infantry_gun.rgd",
+      "sha256": "a437bbb7e139954ef7ae36c132512d96aad202489c94c7733e64e14fa39ae0e7"
+    },
+    {
+      "file": "ebps/projectile/leig18_75mm.rgd",
+      "from": "ebps/projectile/leig18_75mm.rgd",
+      "sha256": "2b945d85016ffff5890318eccc63684d72a81384cbc074d20b1d97ae63066a27"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
+      "sha256": "181318181fb5d36c2168bfc02173ac70d35f6c520d2beccd8fc732e6c17b589a"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_50mm.rgd",
+      "from": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_50mm.rgd",
+      "sha256": "30367127a8218f1c548f7281b9f323f6b73ff47d521aaa75509dba12227809e2"
+    },
+    {
+      "file": "weapon/axis/small_arms/single_fire/rifle/kar_98k_rifle_weapon_crew.rgd",
+      "from": "weapon/axis/small_arms/single_fire/rifle/kar_98k_rifle_weapon_crew.rgd",
+      "sha256": "28d92db3e5964196c3456fa71bcd2c9bc0836a43051e2d8a6a9a5e811373cae4"
+    },
+    {
+      "file": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "from": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "sha256": "80df1ed1922eb3a7ebbe166cb7623cf8250707708ce8f302e8483e8f85701018"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "sha256": "bed4a66b083222ae1129176dc64866722ccf04a9a32b958afcd3e29db720d3dd"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "sha256": "b600fa4d78794f42753d47aa0275effa4cce327c75669e726ac5e76dcb8f7152"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "sha256": "9372515b797ad9f2626358ff65a6040c351e9b8d8cbe94ad5af573d2a9393bd3"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "sha256": "be61d85f2589c26f0d3fc2b4b94b4993c3c876dc6a9877c76569b800086d0c05"
+    },
+    {
+      "file": "abilities/panzer_elite_50mm_mortar_barrage.rgd",
+      "from": "abilities/panzer_elite_50mm_mortar_barrage.rgd",
+      "sha256": "d74cefa98290fbbbf3de465ccf51de4b8b11e336f03fb5f728baedfb31167323"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/mortar/grw36_50mm_mortar.rgd",
+      "from": "weapon/axis/ballistic_weapon/mortar/grw36_50mm_mortar.rgd",
+      "sha256": "abe1ce9725ce4e4a5a0e304e6cb2157afd2388f89e17234f628497c5b5dc0d86"
+    },
+    {
+      "file": "ebps/projectile/grw_36_50mm_mortar_round.rgd",
+      "from": "ebps/projectile/grw_36_50mm_mortar_round.rgd",
+      "sha256": "f472db509df3a3cffb134a66d5ad46dcd7fef4deee056e5263dcccd81ec1c851"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/mortar/grw36_50mm_mortar_barrage.rgd",
+      "from": "weapon/axis/ballistic_weapon/mortar/grw36_50mm_mortar_barrage.rgd",
+      "sha256": "ab621e8d485cc45c8dceb22750800c5fa4ac22ee331c61d39ce184eab615e3b3"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
+      "sha256": "3f043e22d91eae03fd0c1f17fe9ea33da9902fba85d39d59ac1d861a0eef4698"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_120mm.rgd",
+      "from": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_120mm.rgd",
+      "sha256": "0d217bbaba2f1721547fc2e5913694a264ba37481f467db54ef6147d166d6542"
+    },
+    {
+      "file": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "from": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "sha256": "7212c4363112fb9815645fede975c96ae569858325ed381273f9235fea68afaf"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "sha256": "a6a88f896a9fdcc8265660843a1d00219dad4b479c20ec236f8855bcb1172717"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "sha256": "4f02ed18858364606c75b11f0f6a5df2f65afc77ec106de5423405ba7ad6b7a6"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "sha256": "b9f28cb18315159c5c00183205cf85af6f40e5b0bfb5a984cac18e863a0cf09f"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "sha256": "8bde3392969d2211706e39d6bbbe456da2188441bdd07613b243419c56fbdee7"
+    },
+    {
+      "file": "abilities/axis_sync_mortar_barrage_120mm.rgd",
+      "from": "abilities/axis_sync_mortar_barrage_120mm.rgd",
+      "sha256": "5b2875208f03afa12823e135fe463e4968f258af696c6e41589ad83c1cf79a88"
+    },
+    {
+      "file": "abilities/panzer_elite_toggled_120mm_mortar_airburst.rgd",
+      "from": "abilities/panzer_elite_toggled_120mm_mortar_airburst.rgd",
+      "sha256": "acd6210bfe11e8801c7bc3db7db8b3298466b15b7f70bc29c8ec4983ab0ab46e"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar_airburst.rgd",
+      "from": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar_airburst.rgd",
+      "sha256": "992555eea5410ca71aac11960c392ca96498bd88ce04ad933d5ff117a1147e15"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar_barrage_airburst.rgd",
+      "from": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar_barrage_airburst.rgd",
+      "sha256": "f31ff9fd37d5b6de354cc1df4a95236b674c8f7338d28806cb0ec32fe724e5a9"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar_barrage.rgd",
+      "from": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar_barrage.rgd",
+      "sha256": "8d796faa087c0edab9522b6fecc1df2daa7435f85fa692e3c76d25bf585161dc"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar.rgd",
+      "from": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar.rgd",
+      "sha256": "406c9304d7308c50075049a13bb4f0db66fb67376671d55b646cddfe3be7a428"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/mortar/smoke_grw42_120mm_mortar.rgd",
+      "from": "weapon/axis/ballistic_weapon/mortar/smoke_grw42_120mm_mortar.rgd",
+      "sha256": "85737ce39abb57a819af2b266b7157de176598721f941a23a61d08dc1d85781c"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
+      "from": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
+      "sha256": "5d1973c0ab9808070e115eea7c1db6271a916e209dea207d134e3dc286a9fbeb"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "from": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "sha256": "5d8acab92c30b3683ca33ce144e7a21ef4524d8718c53fda3e04e29a5f4ea891"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "from": "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "sha256": "612472d787acd22469519788b114f84c5334d22409032366c71e9acf327a8974"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
+      "from": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
+      "sha256": "9768094c3a4237f5e88e7a29dc7b135906651776dadf2498ae0948ad6b64915c"
+    },
+    {
+      "file": "abilities/axis_nebelwerfer_300mm_barrage.rgd",
+      "from": "abilities/axis_nebelwerfer_300mm_barrage.rgd",
+      "sha256": "2e99b8c142f097c2c57cabe7fa8b2a2873aee2ee2c89b4bbef93df1b3e14122c"
+    },
+    {
+      "file": "ebps/gameplay/smoke_cloud_firing.rgd",
+      "from": "ebps/gameplay/smoke_cloud_firing.rgd",
+      "sha256": "422357e4eba18710af81ccd3526bd74432a28329489688e31f62be84f0f96a1e"
+    },
+    {
+      "file": "abilities/axis_nebelwerfer_300mm_barrage_incendiary.rgd",
+      "from": "abilities/axis_nebelwerfer_300mm_barrage_incendiary.rgd",
+      "sha256": "5df4a5de139f3ee27568e66d12e338e29ccb1d176ff6cc7051f9d807f98f43bc"
+    },
+    {
+      "file": "abilities/axis_nebelwerfer_300mm_barrage_steilfeuer.rgd",
+      "from": "abilities/axis_nebelwerfer_300mm_barrage_steilfeuer.rgd",
+      "sha256": "df9f62eaf2d1a8c4e334b2e24350dab73e205f4518e4fa4a36083c10dacd26cf"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "from": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "sha256": "8b5a576450ef3f977dc00b1345950ea4b8c10d57c3c4547c1b48e4e02017e081"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "sha256": "c93af3c1fc021da86ced42dc2058ffbac21630e7cea211f54681b035b0506a1a"
+    },
+    {
+      "file": "abilities/axis_nebelwerfer_barrage_steilfeuer.rgd",
+      "from": "abilities/axis_nebelwerfer_barrage_steilfeuer.rgd",
+      "sha256": "d424d737d2befb9ade1c9c52f65138b8ae49357c447ff108e3cb7821c2c5881d"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "sha256": "6b44a2b3b6570e32714c65c0885c8f03381019c773bbc785acffb9735c3c259d"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "sha256": "7b63721720ffaf7314cd8d70b991772cf922e20f4fbf92dbccb99a59028b3483"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "sha256": "35cfd748a7e57b3e141f02cbab2cc12e05eea2cb83470932c8561d113c32c873"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage_steilfeuer.rgd",
+      "from": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage_steilfeuer.rgd",
+      "sha256": "14a321f3a244db550d2033f30778dc060f8fd11f4955e5fe90032cb10752049c"
+    },
+    {
+      "file": "ebps/projectile/nebelwerfer_rocket_300mm_steilfeuer.rgd",
+      "from": "ebps/projectile/nebelwerfer_rocket_300mm_steilfeuer.rgd",
+      "sha256": "082a2231f1f69c3c81aa8bdb04c49fd7a63527f4ad34a8695d02627f5a75ddfc"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage.rgd",
+      "from": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage.rgd",
+      "sha256": "8b2e9f7a792df78fd9b918cee40242cc090eae24f53bdb375a6933af9b96687a"
+    },
+    {
+      "file": "ebps/projectile/nebelwerfer_rocket_300mm.rgd",
+      "from": "ebps/projectile/nebelwerfer_rocket_300mm.rgd",
+      "sha256": "39567a4481dd4ecfc298b1774b5047bb7770890a09fa8e97e9412b9d24b198f1"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_incendiary.rgd",
+      "from": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_incendiary.rgd",
+      "sha256": "35eb90e86ddbb2d489648a32fee33e5cc9c39692ea8863956f22ea729ec785ac"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer.rgd",
+      "from": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer.rgd",
+      "sha256": "7881813aa3c3941891db599d8e6be9e7fa7ab2e21a9d9fd069c5333e25ec8b2a"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage_incendiary.rgd",
+      "from": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage_incendiary.rgd",
+      "sha256": "ad8e517d6e309fd34d3d1c555b9a34f0fd22a69a2204737210cf4e54c62280a2"
     }
   ],
   "strings": [
@@ -1114,6 +5123,336 @@
     [
       19020821,
       "The semi-automatic rifle with a telescopic sight, accurate at range."
+    ]
+  ],
+  "team_strings": [
+    [
+      19021200,
+      "101st Airborne .30 cal. M1917 HMG Team"
+    ],
+    [
+      19021201,
+      "Camouflaged Ambush"
+    ],
+    [
+      19021202,
+      "The weapon team camouflages their position. This enables them to remain hidden from view and fire several devastating bursts at unsuspecting infantry, before temporarily revealing their position."
+    ],
+    [
+      19021203,
+      "Left click to activate or deactivate Ambush mode."
+    ],
+    [
+      19021204,
+      ".30 cal. Browning M1919A4 HMG"
+    ],
+    [
+      19021205,
+      "Change the Fire Mode"
+    ],
+    [
+      19021206,
+      "The HMG can switch between shooting in long bursts which suppress very fast but are also very inaccurate and short bursts which are a lot more accurate and thus deadly to infantry but their suppressive power is very low."
+    ],
+    [
+      19021207,
+      "Good for suppressing (question mark on icon) OR eliminating infantry (crosshair on icon)"
+    ],
+    [
+      19021208,
+      "Click to change fire modes. Once deployed the HMG is always in Suppression (long burst) mode."
+    ],
+    [
+      19021209,
+      ".30 cal M1919A4 Heavy Machine Gun Team"
+    ],
+    [
+      19021210,
+      "Utilizes a .30 cal M1919A4 heavy machine gun to lay down an enormous amount of suppressing fire on infantry."
+    ],
+    [
+      19021211,
+      ".50 cal M2HB Heavy Machine Gun Team"
+    ],
+    [
+      19021212,
+      "Utilizes a .50 cal M2HB heavy machine gun, deadly against infantry and able to damage light vehicles."
+    ],
+    [
+      19021213,
+      ".50 cal M2HB Heavy Machine Gun"
+    ],
+    [
+      19021214,
+      "81mm M1 Mortar Team"
+    ],
+    [
+      19021215,
+      "The 81mm M1 mortar is very effective against infantry, buildings, defenses and emplacements. Use this weapon to break the enemy's defensive rings."
+    ],
+    [
+      19021216,
+      "81mm M1 Mortar"
+    ],
+    [
+      19021217,
+      "37mm M3 L/57 Anti-Tank Gun"
+    ],
+    [
+      19021218,
+      "37mm anti-tank gun that can destroy light tanks. Also equipped with canister rounds for close-range use against infantry. The M3 gun crew may camouflage their position. This enables them to remain hidden from view and fire several shots at unsuspecting enemy vehicles before temporarily revealing their position. The first shot fired from this ambush position will receive bonuses."
+    ],
+    [
+      19021219,
+      "The gun crew camouflages their position. This enables them to remain hidden from view and fire several shots, at unsuspecting enemy vehicles, before temporarily revealing their position. The first shot, fired from this ambush position, will receive powerful bonuses. Camouflaging the gun will take some time."
+    ],
+    [
+      19021220,
+      "76mm M5 L/50 Anti-Tank Gun"
+    ],
+    [
+      19021221,
+      "Very effective against medium armor. The gun crew may camouflage their position. This enables them to remain hidden from view and fire several shots at unsuspecting enemy vehicles, before temporarily revealing their position. The first shot, fired from this ambush position, will receive powerful damage boost."
+    ],
+    [
+      19021222,
+      "Load High-Explosive rounds!"
+    ],
+    [
+      19021223,
+      "Some of the standard AP rounds will be replaced with HE (High-Explosive) rounds. These rounds are very effective against infantry, buildings, defenses and emplacements."
+    ],
+    [
+      19021224,
+      "Enables: H.E. M42A1 (High-Explosive) rounds."
+    ],
+    [
+      19021225,
+      "Fire HVAP M93 (High Velocity Armor-Piercing) round!"
+    ],
+    [
+      19021226,
+      "When this ability is active, every shot will gain +54% penetration power. Lasts 20 seconds."
+    ],
+    [
+      19021227,
+      "75mm M1A1 L/16 Pack Howitzer"
+    ],
+    [
+      19021228,
+      "The M1A1 Pack Howitzer is a mobile 75mm field gun that can be transported by a Glider or dropped via parachute."
+    ],
+    [
+      19021229,
+      "Artillery Salvo"
+    ],
+    [
+      19021230,
+      "2-Inch (51mm) Ordnance SBML Mortar"
+    ],
+    [
+      19021231,
+      "The 2-Inch (51mm) Ordnance SBML mortar is effective against infantry and weapon crews, as well as units in buildings, or defensive positions. Use this weapon to break the enemy's defensive rings."
+    ],
+    [
+      19021232,
+      "2-Inch Mortar Barrage"
+    ],
+    [
+      19021233,
+      "Bombard an area, with 2-Inch mortar shells."
+    ],
+    [
+      19021234,
+      "With the Victor-Target ability, all 2-inch and 4.2-inch mortar teams are ordered to fire at the targeted location, even if it is farther than their normal effective combat range."
+    ],
+    [
+      19021235,
+      "4.2-Inch (107mm) Ordnance ML Mortar Team"
+    ],
+    [
+      19021236,
+      "Used for the first time in 1942, at El Alamein. With HE ammunition, the 4.2-Inch mortar proved its punch against infantry and emplacements. Since then, it has played a valuable role in every British offensive."
+    ],
+    [
+      19021237,
+      "Very effective against infantry, buildings, defenses and emplacements."
+    ],
+    [
+      19021238,
+      "4.2-Inch Supercharged Mortar Barrage"
+    ],
+    [
+      19021239,
+      "Fire a 4.2-Inch mortar barrage at the targeted location!"
+    ],
+    [
+      19021240,
+      "4.2-Inch Mortar Barrage"
+    ],
+    [
+      19021241,
+      "M2A2 Mk.4 75mm Field gun"
+    ],
+    [
+      19021242,
+      "The M2A2 Mk.4 75mm field gun is derived from the French 1897 field gun. It was obsolete by 1940 against heavy armor, but still effective against infantry and light vehicles. Use this gun's long range to attack infantry and emplacements."
+    ],
+    [
+      19021243,
+      "37mm PaK 36 L/46.5 Anti-Tank Gun"
+    ],
+    [
+      19021244,
+      "Effective against light armor. Also equipped with High-Explosive rounds which are very deadly against infantry. The gun crew may camouflage their position, which will conceal them from the enemy, and give powerful bonuses to their first shot fired out of this position."
+    ],
+    [
+      19021245,
+      "Effective against armored vehicles."
+    ],
+    [
+      19021246,
+      "For a short period of time, the unit fires High-Explosive rounds. HE rounds are optimal for destroying infantry, light vehicles, buildings, defenses and emplacements. During this period, armored units will not be engaged."
+    ],
+    [
+      19021247,
+      "Main gun intact and manned!"
+    ],
+    [
+      19021248,
+      "High-Explosive rounds loaded!"
+    ],
+    [
+      19021249,
+      "75mm PaK 40 L/46 Anti-Tank Gun"
+    ],
+    [
+      19021250,
+      "Very effective against medium armor, with a long effective combat range, but a limited field of fire. The gun crew may camouflage their position. This enables them to remain hidden from view and fire several shots at unsuspecting enemy vehicles, before temporarily revealing their position. The first shot, fired from this ambush position, will receive powerful damage boost."
+    ],
+    [
+      19021251,
+      "Fire PzGr. 40, with Wolfram Core, Armor-Piercing round!"
+    ],
+    [
+      19021252,
+      "For a short period of time, this unit fires special armor piercing rounds."
+    ],
+    [
+      19021253,
+      "Increased armor penetration capability. The Panzergranate 39 can penetrate 124mm of steel armor, positioned at a 30 degree angle, at a distance of 500m. At 1000m, it can only penetrate 111mm. The rarely available Panzergranate 40, with wolfram core, is capable of penetrating 174mm at 500m and 150mm at 1000m."
+    ],
+    [
+      19021254,
+      "When this ability is active, every shot will gain +33% penetration power. Lasts 20 seconds."
+    ],
+    [
+      19021255,
+      "Gunner: Load Armor-Piercing rounds!"
+    ],
+    [
+      19021256,
+      "88mm Pak 43/41 L/71"
+    ],
+    [
+      19021257,
+      "The fearsome 88mm gun mounted on an infantry-mobile carriage makes this a very effective anti-tank weapon, capable of destroying any enemy tank. However, it is very heavy and thus extremely slow, and vulnerable to flanking."
+    ],
+    [
+      19021258,
+      "75mm le.IG 18 L/11.2 Light Infantry Gun"
+    ],
+    [
+      19021259,
+      "The leichte Infanterie Geschuetz 18 (Light Infantry Gun) is a light field gun, capable of effectively firing High-Explosive shells at soft targets."
+    ],
+    [
+      19021260,
+      "Grw.36 5cm Mortar Team"
+    ],
+    [
+      19021261,
+      "This weapon team uses a small 50mm mortar for indirect fire. It has shorter range than bigger mortars but can fire relatively quickly and accurately."
+    ],
+    [
+      19021262,
+      "Fire Mortar Barrage"
+    ],
+    [
+      19021263,
+      "The mortar will fire a 6-round barrage into the targetted area. Rounds will be fired as fast as possible."
+    ],
+    [
+      19021264,
+      "120mm s.GrW 42 Heavy Mortar Team"
+    ],
+    [
+      19021265,
+      "The 120mm schwere Granatwerfer 42 provides your forces with heavy medium range fire support."
+    ],
+    [
+      19021266,
+      "120mm s.GrW 42 Heavy Mortar"
+    ],
+    [
+      19021267,
+      "120mm Heavy Mortar Barrage"
+    ],
+    [
+      19021268,
+      "Several 120mm heavy mortar rounds will be fired at the targeted location."
+    ],
+    [
+      19021269,
+      "Very effective against infantry, light armor, buildings, defenses and emplacements."
+    ],
+    [
+      19021270,
+      "Impact Fuze with Delay"
+    ],
+    [
+      19021271,
+      "Enables: Mortar Teams can set the impact fuze of the mortar shells with a time delay. This will let the mortar rounds bounce off the ground and detonate in the air, which is much more effective against infantry."
+    ],
+    [
+      19021272,
+      "Very effective against infantry in cover!"
+    ],
+    [
+      19021273,
+      "Impact Fuze without Delay"
+    ],
+    [
+      19021274,
+      "210mm Nebelwerfer 42 Rocket Launcher"
+    ],
+    [
+      19021275,
+      "The Nebelwerfer 42 rocket launcher can fire five 210mm Wurfgranate 42 rockets."
+    ],
+    [
+      19021276,
+      "Area Barrage Salvo. Effective against infantry, light armor, buildings, defenses and emplacements."
+    ],
+    [
+      19021277,
+      "Fires a salvo of five 210mm Wurfgranate 42 rockets at the targeted location."
+    ],
+    [
+      19021278,
+      "Rocket Salvo with Incendiary Oil"
+    ],
+    [
+      19021279,
+      "High-Angle Rocket Salvo"
+    ],
+    [
+      19021280,
+      "Fires a high-angle salvo of six 150mm Nebelwerfer rockets at the targeted location. The rockets need much more time to reach the target area, but the possibility of hitting trees or buildings is significantly reduced. It is also more difficult for the enemy to track the rockets to the firing position."
+    ],
+    [
+      19021281,
+      "210mm Nebelwerfer 42 Rocket Launcher"
     ]
   ]
 }

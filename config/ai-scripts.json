@@ -26,6 +26,16 @@
          "with": ["\t\t\t-- Hedgefire: no dice roll here; the Kampfkraft Centre is the Wehrmacht's weapon shop",
                   "\t\t\t-- (docs/weapon-production.md, section 8). The stock conditions below still apply."]}
       ]
+    },
+    {
+      "path": "Data/ai/strategy_unit_purchase.ai",
+      "stock_path": "Data\\ai\\strategy_unit_purchase.ai",
+      "edits": [
+        {"why": "The heavy weapons page's teams are made by the heavy weapons budget alone, one at a time (docs/blitzkrieg-weapons.md, 'Team weapons'): the stock unit purchase would give them demand from their weapons' anti-class ratings and make several.",
+         "after": "\t\t\tlocal originalDemand = demand + demandoffset + capturerDemand",
+         "lines": ["\t\t\t-- Hedgefire: the heavy weapons page's teams are the heavy weapons budget's (hedgefire_weapon_purchase.ai).",
+                   "\t\t\tif hedgefire_weapon_purchase ~= nil and hedgefire_weapon_purchase.is_heavy(pbg) then originalDemand = 0 end"]}
+      ]
     }
   ]
 }

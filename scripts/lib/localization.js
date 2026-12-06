@@ -23,6 +23,7 @@ const RANGES = {
   'sniper-spotter': [19020600, 19020699],
   'game-options': [19020700, 19020799],
   'blitzkrieg-weapons': [19020800, 19021199],
+  'blitzkrieg-team': [19021200, 19021999],
 };
 
 function readEntries() {

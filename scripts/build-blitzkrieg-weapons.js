@@ -19,12 +19,21 @@
 //   "Capacity"), the icon of config weapons[].item_icon, Hedgefire's name and help, and its ground
 //   version: Blitzkrieg's copied, the shops' (config drop_ground) or none (config drop false);
 // - Blitzkrieg's ground version, where the shop sells that one: picking it up gives the copied item.
+// Per heavy weapons page team (config/weapon-production.json weapons[] with a `squad`): Blitzkrieg's
+// squad with every attribute file it names that only Blitzkrieg holds, recursively, gated and placed on
+// its page, scaled, with every squad and team weapon layer (scripts/lib/blitzkrieg-team.js).
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
 const squadWeapons = require('./lib/squad-weapons');
+const weaponProduction = require('./lib/weapon-production');
+const veterancy = require('./lib/veterancy');
+const infantryBehaviour = require('./lib/infantry-behaviour');
+const sniperSpotter = require('./lib/sniper-spotter');
+const crewFlight = require('./lib/crew-flight');
+const {planTeams} = require('./lib/blitzkrieg-team');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -59,6 +68,8 @@ const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
 const round = value => Math.round(value * 1e4) / 1e4;
 
 // --- Which weapons -----------------------------------------------------------------------------------
+const previous = fs.existsSync(REPORT) ? JSON.parse(fs.readFileSync(REPORT, 'utf8')) : null;
+const previousFiles = new Map((previous?.files ?? []).map(item => [item.file, item.sha256]));
 const sold = production.weapons.filter(w => w.blitzkrieg);
 const plans = sold.map(weapon => {
   const source = inventory.hand_held.find(item => item.id === weapon.blitzkrieg);
@@ -76,10 +87,12 @@ const firstId = localization.firstId('blitzkrieg-weapons');
 const stringOf = (index, field) => firstId + index * 2 + field;
 
 // --- Scaling (config scale) ------------------------------------------------------------------------------
-// The copy's ranges become the stock reference's; its damage and accuracy the stock reference's times
-// one ratio each, Blitzkrieg's copy against Blitzkrieg's own version of the reference (from the means;
-// accuracy capped at 1); its firing times the same per field pair, when both fire alike.
-function scale(bag, referenceStock, referenceBk) {
+// The copy's ranges become those of `ranges` (a stock weapon bag; null keeps Blitzkrieg's); its damage and
+// accuracy the stock reference's times one ratio each, Blitzkrieg's copy against Blitzkrieg's own version
+// of the reference (from the means; accuracy capped at 1); its firing times the same per field pair, when
+// both fire alike. `statistics` is {stock, blitzkrieg}, the two versions of the reference, or null, which
+// keeps Blitzkrieg's damage, accuracy and timings.
+function scale(bag, statistics, ranges) {
   const changes = {};
   const set = (route, value) => {
     const before = leaf(bag, route);
@@ -87,15 +100,17 @@ function scale(bag, referenceStock, referenceBk) {
     if (round(before) !== round(value)) changes[route] = [round(before), round(value)];
     setLeaf(bag, route, Math.fround(value));  // the file holds 32-bit floats
   };
-  for (const route of copies.scale.ranges) set(route, leaf(referenceStock, route));
+  if (ranges) for (const route of copies.scale.ranges) set(route, leaf(ranges, route));
+  if (!statistics) return {ratios: null, changes};
+  const {stock: referenceStock, blitzkrieg: referenceBk} = statistics;
   const ratioOf = routes => {
     const bk = mean(routes.map(route => leaf(referenceBk, route)));
     return bk > 0 ? mean(routes.map(route => leaf(bag, route))) / bk : null;
   };
   // Damage and accuracy scale only between weapons that hit alike, both by an area or both directly: the
   // Granatbuchse's direct hit (radius 0) took the area rifle grenade's accuracy, 5 % at 32 m, and never
-  // hit a truck (blitzkrieg_weapons, run 20261206T100109Z).
-  const byArea = weaponBag => leaf(weaponBag, 'area_effect.area_info.radius') > 0;
+  // hit a truck (blitzkrieg_weapons, run 20261206T100109Z). A machine gun's 2 m splash is a direct hit.
+  const byArea = weaponBag => leaf(weaponBag, 'area_effect.area_info.radius') > copies.scale.area_radius;
   const hitAlike = byArea(bag) === byArea(referenceBk);
   const damage = hitAlike ? ratioOf(copies.scale.damage) : null;
   if (damage !== null) for (const route of copies.scale.damage) set(route, leaf(referenceStock, route) * damage);
@@ -128,7 +143,7 @@ plans.forEach(({weapon, source, spec}, index) => {
   const bag = lib.field(weaponData, 'weapon_bag').value;
   const referenceStock = lib.field(lib.parse(lib.readVanilla(source.reference)).gameData, 'weapon_bag').value;
   const referenceBk = lib.field(lib.parse(bkFile(source.reference) ? readBk(source.reference) : lib.readVanilla(source.reference)).gameData, 'weapon_bag').value;
-  const scaled = scale(bag, referenceStock, referenceBk);
+  const scaled = scale(bag, {stock: referenceStock, blitzkrieg: referenceBk}, referenceStock);
   for (const [route, value] of Object.entries(spec.weapon_fields ?? {})) setLeaf(bag, route, value);
   const projectile = leaf(bag, 'projectile.projectile');
   if (projectile) {
@@ -179,9 +194,50 @@ plans.forEach(({weapon, source, spec}, index) => {
   }
 });
 
+// --- The heavy weapons page's teams --------------------------------------------------------------------------
+// The stock and Blitzkrieg versions of a reference weapon's bag, as the hand-held copies read them.
+const referenceBags = relative => ({
+  stock: lib.field(lib.parse(lib.readVanilla(relative)).gameData, 'weapon_bag').value,
+  blitzkrieg: lib.field(lib.parse(bkFile(relative) ? readBk(relative) : lib.readVanilla(relative)).gameData, 'weapon_bag').value,
+});
+// Every squad layer on a copied squad and the crew flight layer on a copied team weapon, as each
+// squad-writing build applies them (build-elite-mortar.js): the names of those that changed it.
+function applyLayers(relative, data, resolve) {
+  const applied = [];
+  if (relative.startsWith('sbps/')) {
+    // Blitzkrieg's own ranks 4 and 5 give way to Hedgefire's (docs/veterancy.md), which the layer adds.
+    const info = get(get(data, 'squad_veterancy_ext'), 'veterancy_rank_info');
+    if (info && info.entries.some(entry => veterancy.NEW_RANKS.includes(entry.name)) && veterancy.inScopePath(relative)) {
+      info.entries = info.entries.filter(entry => !veterancy.NEW_RANKS.includes(entry.name));
+      applied.push('Blitzkrieg ranks 4 and 5 removed');
+    }
+    if (veterancy.apply(relative, data, resolve)) applied.push('veterancy');
+    if (squadWeapons.apply(relative, data)) applied.push('squad weapons');
+    if (weaponProduction.apply(relative, data)) applied.push('weapon production');
+    if (infantryBehaviour.apply(relative, data)) applied.push('infantry behaviour');
+    if (sniperSpotter.apply(relative, data)) applied.push('sniper spotter');
+  }
+  if (relative.startsWith('ebps/') && crewFlight.apply(relative, data)) applied.push('crew flight');
+  return applied;
+}
+const heavy = production.shops.flatMap(shop => weaponProduction.weaponsOf(shop).filter(w => w.squad).map(w => ({...w, shop})));
+const teamPlan = planTeams({
+  copies, inventory, heavy, kit: lib.kit, bkFile, readBk, stockHas, copyPath, toRef, toRelative,
+  // A file this build wrote before is not the mod's own: the walk copies it again.
+  modHas: relative => !previousFiles.has(relative) && fs.existsSync(path.join(lib.source, relative)),
+  // A weapon of config team.weapons takes its own references: `ranges` and `statistics` name a stock
+  // weapon, null keeps Blitzkrieg's; an absent key is the team's reference.
+  scaleWeapon: (bag, reference, own = {}) => {
+    const statistics = own.statistics === null ? null : referenceBags(own.statistics ?? reference);
+    const ranges = own.ranges === null ? null : referenceBags(own.ranges ?? reference).stock;
+    return scale(bag, statistics, ranges);
+  },
+  applyTeamGate: (weapon, data) => weaponProduction.applyTeamGate(weapon.shop, weapon, data),
+  applyLayers, defaultResolve: veterancy.defaultResolve, firstStringId: localization.firstId('blitzkrieg-team'),
+});
+for (const file of teamPlan.files) plan(file.relative, file.candidate, file.from);
+
 // --- Write or verify ---------------------------------------------------------------------------------------
-const previous = fs.existsSync(REPORT) ? JSON.parse(fs.readFileSync(REPORT, 'utf8')) : null;
-const previousFiles = new Map((previous?.files ?? []).map(item => [item.file, item.sha256]));
 if (write) {
   for (const file of files) {
     const filename = path.join(lib.source, file.relative);
@@ -195,6 +251,7 @@ if (write) {
     fs.unlinkSync(filename);
   }
   localization.writeFeatureStrings('blitzkrieg-weapons', texts, previous?.strings ? [previous.strings] : []);
+  localization.writeFeatureStrings('blitzkrieg-team', teamPlan.strings, previous?.team_strings ? [previous.team_strings] : []);
 }
 const failures = [];
 for (const file of files) {
@@ -202,19 +259,26 @@ for (const file of files) {
   if (!fs.existsSync(filename) || !fs.readFileSync(filename).equals(file.candidate)) failures.push(`Source differs from the plan: ${file.relative}`);
 }
 try { localization.checkFeatureStrings('blitzkrieg-weapons', texts); } catch (error) { failures.push(error.message); }
+try { localization.checkFeatureStrings('blitzkrieg-team', teamPlan.strings); } catch (error) { failures.push(error.message); }
 if (write && !failures.length) {
   fs.writeFileSync(REPORT, JSON.stringify({
     ok: true, design: copies.design, settings: 'config/blitzkrieg-copies.json, config/blitzkrieg-weapons.json, config/weapon-production.json',
     weapons: plans.map(({weapon, source, spec}) => ({id: weapon.id, from: source.id, item: copyPath(source.item), weapon: copyPath(source.weapon),
       name: spec.name, icon: spec.item_icon})),
     scaling,
+    teams: teamPlan.teams,
+    team_layers: teamPlan.layers,
+    team_ability_ranges: teamPlan.ability_ranges,
+    team_gates: teamPlan.files.filter(file => file.gates || file.dropped.length).map(({relative, gates, dropped}) => ({file: relative, gates_removed: gates, dropped})),
     files: files.map(({relative, candidate, from}) => ({file: relative, from, sha256: lib.sha(candidate)})),
     strings: localization.featureEntries('blitzkrieg-weapons'),
+    team_strings: localization.featureEntries('blitzkrieg-team'),
   }, null, 2) + '\n');
 }
 if (failures.length) {
   console.error(failures.map(failure => `FAIL ${failure}`).join('\n'));
   process.exit(1);
 }
-console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source verified', weapons: plans.length, files: files.length,
+console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source verified', weapons: plans.length, teams: teamPlan.teams.length,
+  files: files.length, team_files: teamPlan.files.length, team_strings: teamPlan.strings.length,
   scaling: scaling.map(s => `${s.id}: damage x${s.ratios.damage}, accuracy x${s.ratios.accuracy}, timings ${JSON.stringify(s.ratios.timings)}`)}, null, 2));

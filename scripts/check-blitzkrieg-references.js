@@ -13,7 +13,9 @@
 //   mod's blueprints (.abp, their model lists resolved from their own folder), models (.rgo, .rgm, whose
 //   textures, effects and sounds they name) and sounds (.bsc, whose samples they name), tried as the paths
 //   the game looks such names up at: the name itself and the name under art/, art/ui/, art/ui/ingame/,
-//   art/models/, art/fx/, art/decals/, art/textures/, sound/ and sound/wav/, with any extension.
+//   art/models/, art/fx/, art/decals/, art/textures/, sound/ and sound/wav/, with any extension. A unit or
+//   vehicle icon also stands for the world symbol and the portrait the game derives from it
+//   (symbols/<name>_symbol, portraits/<name>_portrait).
 // A name is a reference when one of those paths exists somewhere. It passes when one exists in the mod
 // (workspace/Hedgefire) or in what Hedgefire.module mounts from the stock game (its data folders and
 // archives, maps aside); it fails when its paths exist only in Blitzkrieg (reference/blitzkrieg for
@@ -163,13 +165,31 @@ function stringValues(data, visit) {
   })(data);
 }
 
+// A unit or vehicle icon (art/ui/ingame/units/..., vehicles/...) also names the world symbol and the
+// portrait the game derives from it (symbols/<name>_symbol, portraits/<name>_portrait): the copied M3
+// gun showed "BAD UI" above it when only its icon was copied (run 20261206T141949Z). A stock icon's are
+// the stock game's own: what it lacks of them (the Pak 38's portrait, which only Blitzkrieg adds), its own
+// units lack too.
+const ICON_FAMILY = /^(units|vehicles)[\\/](?:.*[\\/])?([^\\/]+)$/i;
+const derived = value => {
+  const family = ICON_FAMILY.exec(value);
+  if (!family) return [];
+  const name = norm(value);
+  if (stock.find(ROOTS.map(root => root + name), true)) return [];
+  return [`symbols\\${family[2]}_symbol`, `portraits\\${family[2]}_portrait`];
+};
+
 // RGD files: every string value.
 for (const file of modAttrib) {
   const data = lib.parse(fs.readFileSync(path.join(lib.source, file))).gameData;
   const stockNames = new Set();
-  if (stockAttrib.has(file)) stringValues(lib.parse(lib.readVanilla(file)).gameData, value => stockNames.add(value));
+  if (stockAttrib.has(file)) stringValues(lib.parse(lib.readVanilla(file)).gameData, value => { stockNames.add(value); derived(value).forEach(name => stockNames.add(name)); });
   const from = `attrib/${file}`;
-  stringValues(data, value => /\.lua$/i.test(value) ? attribute(from, value, stockNames) : art(from, value, null, stockNames));
+  stringValues(data, value => {
+    if (/\.lua$/i.test(value)) return attribute(from, value, stockNames);
+    art(from, value, null, stockNames);
+    for (const name of derived(value)) art(from, name, null, stockNames);
+  });
 }
 
 // SCAR and AI scripts: the blueprint paths they name ("sbps/races/...", with \ or /, with or without .lua).

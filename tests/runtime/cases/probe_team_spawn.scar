@@ -1,0 +1,88 @@
+-- Probe: what becomes of a heavy weapons page team right after it spawns. In blitzkrieg_teams the US
+-- M55 Maxson squad made by the Supply Yard was found once and was gone a moment later (run
+-- 20261206T141949Z), with no SCAR error. For each squad of SQUADS (the Maxson and the other guns that
+-- one man crews), spawned beside the tester's start with Util_CreateSquads: every 0.25 s for 8 s, a
+-- line when anything changes: the group's spawned squads, the squad's men by blueprint, whether it is
+-- held (Squad_IsInHoldEntity, Squad_IsInHoldSquad), and the tester's squads and entities within 25 m by
+-- blueprint (what took its place). Nothing is checked; the lines are read.
+-- Run: python scripts/run-runtime-test.py probe_team_spawn --race allies --enemy-race axis --timeout 300
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local SQUADS = {
+	"sbps/races/allies/vehicles/m55_maxson_squad.lua",
+	"sbps/races/axis/vehicles/flak38_squad.lua",
+	"sbps/races/axis_panzer_elite/vehicles/37mm_flak43_aagun_squad.lua",
+	"sbps/races/allies/vehicles/m3_37mm_at_squad.lua",
+}
+local me = Game_GetLocalPlayer()
+local count = 0
+
+local function short(blueprint)
+	local ok, name = pcall(BP_GetName, blueprint)
+	if ok and name ~= nil then return tostring(name) end
+	return tostring(blueprint)
+end
+local function reading(group, at)
+	local parts = {"spawned " .. SGroup_CountSpawned(group) .. "/" .. SGroup_Count(group)}
+	if SGroup_CountSpawned(group) > 0 then
+		local squad = SGroup_GetSpawnedSquadAt(group, 1)
+		local men = {}
+		for i = 0, Squad_Count(squad) - 1 do table.insert(men, short(Entity_GetBlueprint(Squad_EntityAt(squad, i)))) end
+		local okE, inEntity = pcall(Squad_IsInHoldEntity, squad)
+		local okS, inSquad = pcall(Squad_IsInHoldSquad, squad)
+		table.insert(parts, "men [" .. table.concat(men, ", ") .. "], held " .. tostring(okE and inEntity) .. "/" .. tostring(okS and inSquad))
+	end
+	local near = {}
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+		if Squad_Count(squad) > 0 and World_DistancePointToPoint(Squad_GetPosition(squad), at) <= 25 then
+			table.insert(near, "squad " .. short(Squad_GetBlueprint(squad)) .. " x" .. Squad_Count(squad))
+		end
+	end)
+	local found = EGroup_CreateIfNotFound("tz_pts_near")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(me, found, at, 25, OT_Player)
+	EGroup_ForEach(found, function(gid, idx, entity)
+		local ok, squad = pcall(Entity_GetSquad, entity)
+		if not ok or squad == nil then table.insert(near, "entity " .. short(Entity_GetBlueprint(entity))) end
+	end)
+	table.insert(parts, "near: " .. table.concat(near, "; "))
+	return table.concat(parts, "; ")
+end
+
+local function probe(path)
+	local group = nil
+	local at = nil
+	local last = ""
+	return {
+		{name = path .. ": spawn", wait = 1, run = function()
+			count = count + 1
+			group = SGroup_Create("tz_pts_" .. count)
+			at = TZ_NearStart(30, 20 + count * 12)
+			Util_CreateSquads(me, group, BP_GetSquadBlueprint(path), at)
+			TZ_Log("info", path .. " t=0: " .. reading(group, at))
+			last = ""
+		end},
+		{name = path .. ": watch", timeout = 9, poll = function()
+			local now = reading(group, at)
+			if now ~= last then
+				TZ_Log("info", path .. " t=" .. string.format("%.2f", World_GetGameTime()) .. ": " .. now)
+				last = now
+			end
+			return false
+		end},
+		{name = path .. ": clear", run = function()
+			if group ~= nil then SGroup_DestroyAllSquads(group) end
+		end},
+	}
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+	end},
+}
+for i = 1, table.getn(SQUADS) do TZ_Append(steps, probe(SQUADS[i])) end
+TZ_Run(steps)

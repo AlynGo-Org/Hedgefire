@@ -50,7 +50,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--map` | `2p_argentan_crossroads`, or `4p_bedum` with `--ally-race` | Multiplayer scenario name |
 | `--race`, `--enemy-race` | `allies`, `axis` | `allies`, `axis`, `allies_commonwealth`, `axis_panzer_elite` |
 | `--ally-race` | none | An AI teammate of this race on the tester's team, the other players AI opponents (`--enemy-race`) on the other team; the map needs four starts. The launcher logs `teams|<index>:<team>,...` |
-| `--game-option ID=VALUE` | none | A lobby option, repeatable: the launcher calls `SetGameOption` with the engine module's four-letter id and the value, and logs `option|ID|VALUE|set`. `SLOC=1` fixes the starting locations: the tester then always takes the western start of `2p_argentan_crossroads`. Hedgefire's options are `HFPC`, `HFIN`, `HFIO`, `HFRS` and `HFCM` ([game-options.md](game-options.md#the-engine-module)). A value beyond an option's values still logs `set`, then the front end writes "GAMEINFO -- option out of range" to the warnings log and the game does not start |
+| `--game-option ID=VALUE` | none | A lobby option, repeatable: the launcher calls `SetGameOption` with the engine module's four-letter id and the value, and logs `option|ID|VALUE|set`. `SLOC=1` fixes the starting locations: the tester then always takes the western start of `2p_argentan_crossroads`. Hedgefire's options are `HFPC`, `HFIN`, `HFIO`, `HFRS` and `HFCM` ([game-options.md](game-options.md#the-engine-module)); its module applies them only in a game with a win condition, so a run that needs one takes `--win-condition` too (without it, `HFIO=1` read as set and nothing was locked: `blitzkrieg_teams`, run `20261206T163937Z`). A value beyond an option's values still logs `set`, then the front end writes "GAMEINFO -- option out of range" to the warnings log and the game does not start |
 | `--win-condition NAME` | none | A win condition, loaded as a lobby loads the one chosen: the launcher calls `AddWinCondition(NAME)` in `SCRIPT_Before` (`zannihilate`, `vptickerwin-annihilate`) and logs `wincondition|NAME|added`. Without it the game loads none, so `g_CheckAnnihilate` is nil and a rule that runs only in a lobby's game (smart retreat) stays off |
 | `--timeout` | 300 | Wall-clock seconds before the game is closed |
 | `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
@@ -198,6 +198,10 @@ TZ_Run({
   150 m from the start, trucks asked for 60 and 75 m away stood 43 and 57 m away, and soldiers asked
   for 32 and 41 m away stood 27.9 and 34.2 m away (`blitzkrieg_weapons`, run `20261206T104953Z`; that
   case leaves lane 150 out and checks the distance it measured).
+- A team weapon a case needs in a given place is spawned there (`Util_CreateSquads`), not moved: a
+  towed gun moved by `Squad_SetPosition` took no attack order, and a Nebelwerfer takes none at all, so
+  a case fires its barrage at the target's spot (`Cmd_Ability`) with the munitions it costs
+  ([measured](blitzkrieg-architecture.md#measured-in-game); `blitzkrieg_teams`).
 - Squads move by themselves when they meet the enemy: their squad AI plans
   ([infantry-behaviour.md](infantry-behaviour.md)) take them to cover, toward the enemy or away from
   it. A case that measures a weapon's range from where a man stands sets both sides' retaliation and

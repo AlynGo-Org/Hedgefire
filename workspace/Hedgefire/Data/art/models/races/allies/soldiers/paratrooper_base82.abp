@@ -1,0 +1,15 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+	"CommonItems.abp",
+
+	"Weapons\\Mk2 Pineapple Grenade",
+
+	"Paratrooper82\\Paratrooper82",
+}
+
+simvis_attributes =
+{
+	Intermediate_Model = 1
+}

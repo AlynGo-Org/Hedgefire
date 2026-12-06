@@ -29,8 +29,8 @@ the weapons unlock in two steps per army, and the AI buys them too
 [Verified (2026-12-03)](#verified-2026-12-03)). **Four pages** (owner, 2026-12-05, for Blitzkrieg's
 weapons): built and verified in Skirmish on 2026-12-06 by Task 12 of
 [`plans/2026-12-05-request-batch.md`](plans/2026-12-05-request-batch.md) (results:
-[Verified (2026-12-06)](#verified-2026-12-06)); the heavy weapons page is empty until Blitzkrieg's
-team weapons join it (Task 14).
+[Verified (2026-12-06)](#verified-2026-12-06)); the heavy weapons page holds Blitzkrieg's team
+weapons since Task 14 ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-team-weapons-2026-12-06)).
 
 ## Decisions (owner, 2026-12-02)
 
@@ -177,8 +177,9 @@ infantry weapons.
   their own squads (`commonwealth_building_enable_spawning`). The page buttons always show, so a page
   that is open when the truck packs up can still be closed.
 
-The US Supply Yard, as a sketch (`*` the open page's back arrow; the heavy weapons page is empty until
-Task 14 of the plan):
+The US Supply Yard, as a sketch (`*` the open page's back arrow; the heavy weapons page, with the US
+team weapons since Task 14 of the plan, is drawn in
+[blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-team-weapons-2026-12-06)):
 
 ```text
 Main mode                  Anti-tank page              Rifles page                Machine gun page
@@ -475,8 +476,30 @@ budget (`ai_budget:add`, and the munitions budget type's list). Each purchase ro
    own upgrades; then `Request_Production` with `PITEM_Spawn`, which queues the stand-in at the shop
    as a click does.
 
+**The heavy weapons page** (2026-12-06, [blitzkrieg-weapons.md](blitzkrieg-weapons.md)): its teams
+are made by a second budget of the same module, on manpower (`BUDGET_HedgefireHeavy`, a regular
+budget beside the stock ones; `config ai.heavy`): never while a team of the page lives, is queued or
+is requested, and only once its level's interval has passed since its last request; an anti-tank gun
+while an enemy has vehicles and one can be made, else the team of highest preference, less 10 for each
+of the same already bought; only one whose manpower leaves the level's reserve and whose fuel the
+budget holds. While it can pay none, it saves for the cheapest, as the stock unit purchase saves for a
+unit: it hands the stock budget system that team's price and the reserve, which the budgets after it in
+the round may not spend (`ai/util/budget.ai`). Without saving, the Panzer Elite AI, wanting an
+anti-tank gun of 345 or 585 manpower once the tester's tank stood, asked for none in twenty minutes
+(run `20261206T162449Z`).
+Hedgefire's copy of `ai/strategy_unit_purchase.ai` gives the page's teams no demand (`is_heavy`), so
+the stock unit purchase never makes them.
+
 The budget's weight, the reserve and the interval follow the AI's difficulty (easy rarely, hardest
-most), in `config/weapon-production.json` (`ai`); the module is
+most), in `config/weapon-production.json` (`ai`). The stock budget system serves its budgets in the
+order of what each holds of its weighted share of the income, and the stock state analysis raises the
+unit budget's weight from 42 to 1000 while the base is under attack (`ai/state_analysis.ai`), so that
+it alone is served first. The heavy weapons budget does the same while it saves for a team: its weight
+is `ai.heavy.saving_weight` (500, below that 1000) from the round in which it can pay none until it asks
+for the team, and its level's (4 to 10) otherwise. Without it an AI that wanted an anti-tank gun took
+six minutes or more to ask for one, or none in eleven (runs `20261206T171459Z`, `171127Z`), and with
+the level weights raised to 10 to 25 a Panzer Elite AI whose infantry purchases took its manpower as it
+came (never above 263 in thirteen minutes) asked for no team at all (run `184005Z`). The module is
 `scripts/templates/weapon-purchase.ai`, written with Hedgefire's copy of `ai/default.ai` (stock text
 plus the edits of `config/ai-scripts.json`) by `scripts/build-weapon-production.js`. The stand-ins keep AI class rating 0, so the stock unit
 purchase still never makes them.

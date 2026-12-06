@@ -20,7 +20,8 @@ const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entr
 const toRelative = ref => ref.replaceAll('\\', '/').replace(/\.lua$/, '.rgd');
 const weaponProduction = lib.readConfig('weapon-production.json');
 
-const items = [...new Set(weaponProduction.weapons.flatMap(weapon => weapon.items))].sort().map(item => {
+// The heavy weapons page's teams (a `squad`, no items) are made as squads, not held.
+const items = [...new Set(weaponProduction.weapons.flatMap(weapon => weapon.items ?? []))].sort().map(item => {
   const bag = optional(squadWeapons.fileData(item), 'slot_item_bag');
   const weapon = toRelative(optional(optional(bag, 'weapon'), 'weapon') ?? '');
   const data = weapon ? squadWeapons.fileData(weapon) : null;
