@@ -1,0 +1,124 @@
+{
+  "strings": [
+    [
+      19020700,
+      "Population cap"
+    ],
+    [
+      19020701,
+      "Choose the population limit of every player."
+    ],
+    [
+      19020702,
+      "Standard"
+    ],
+    [
+      19020703,
+      "150"
+    ],
+    [
+      19020704,
+      "200"
+    ],
+    [
+      19020705,
+      "250"
+    ],
+    [
+      19020706,
+      "350"
+    ],
+    [
+      19020707,
+      "Unlimited"
+    ],
+    [
+      19020708,
+      "Income"
+    ],
+    [
+      19020709,
+      "Choose the resource income of every player."
+    ],
+    [
+      19020710,
+      "Normal"
+    ],
+    [
+      19020711,
+      "Low"
+    ],
+    [
+      19020712,
+      "Double"
+    ],
+    [
+      19020713,
+      "Infantry only"
+    ],
+    [
+      19020714,
+      "Allow or disallow vehicles, emplacements and towed guns for every player."
+    ],
+    [
+      19020715,
+      "No"
+    ],
+    [
+      19020716,
+      "Yes"
+    ],
+    [
+      19020717,
+      "Reserves"
+    ],
+    [
+      19020718,
+      "Choose how many infantry soldiers each player may field in the whole game."
+    ],
+    [
+      19020719,
+      "Unlimited"
+    ],
+    [
+      19020720,
+      "100 soldiers"
+    ],
+    [
+      19020721,
+      "200 soldiers"
+    ],
+    [
+      19020722,
+      "300 soldiers"
+    ],
+    [
+      19020723,
+      "Company Commanders"
+    ],
+    [
+      19020724,
+      "Allow or disallow Company Commanders for every player."
+    ],
+    [
+      19020725,
+      "Yes"
+    ],
+    [
+      19020726,
+      "No"
+    ],
+    [
+      19020727,
+      "750 points"
+    ],
+    [
+      19020728,
+      "1250 points"
+    ],
+    [
+      19020729,
+      "2500 points"
+    ]
+  ]
+}

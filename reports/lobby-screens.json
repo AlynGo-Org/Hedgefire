@@ -1,0 +1,69 @@
+{
+  "note": "Written by scripts/build-lobby-screens.js: the lobby's dropdowns from the top, each with the point of its arrow in fractions of the window's client area (the screen stretches to the window). Read by scripts/run-runtime-test.py --lobby.",
+  "screen": "art/ui/screens/onlinegamesetup.screen",
+  "dropdowns": [
+    {
+      "widget": "cboWinCondition",
+      "arrow": [
+        0.83293,
+        0.51729
+      ]
+    },
+    {
+      "widget": "cboOption2",
+      "arrow": [
+        0.83293,
+        0.55135
+      ]
+    },
+    {
+      "widget": "cboOption0",
+      "arrow": [
+        0.83293,
+        0.58605
+      ]
+    },
+    {
+      "widget": "cboOption1",
+      "arrow": [
+        0.83293,
+        0.62097
+      ]
+    },
+    {
+      "widget": "cboOption3",
+      "arrow": [
+        0.83293,
+        0.65578
+      ]
+    },
+    {
+      "widget": "cboOption4",
+      "arrow": [
+        0.83293,
+        0.69059
+      ]
+    },
+    {
+      "widget": "cboOption5",
+      "arrow": [
+        0.83293,
+        0.7254
+      ]
+    },
+    {
+      "widget": "cboOption6",
+      "arrow": [
+        0.83293,
+        0.76021
+      ]
+    },
+    {
+      "widget": "cboOption7",
+      "arrow": [
+        0.83293,
+        0.79502
+      ]
+    }
+  ]
+}

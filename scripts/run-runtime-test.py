@@ -12,6 +12,7 @@ then reads the session logs and reports.
     python scripts/run-runtime-test.py --boots 20     start-up check: boot 20 times, count crashes
     python scripts/run-runtime-test.py --play garrison_repair_us   a prepared skirmish for a person to play
     python scripts/run-runtime-test.py --frontend-screens 4,12,30 [--movies]   screenshots of the real front end
+    python scripts/run-runtime-test.py --lobby        the skirmish lobby, every dropdown opened by posted clicks
 
 Documentation: docs/runtime-testing.md. Artifacts: reports/runtime/<run id>/ (not tracked).
 """
@@ -30,6 +31,7 @@ from pathlib import Path
 
 from branding import GAME, KIT, game_running
 from window_capture import capture
+from window_input import post_click
 
 RUNTIME = KIT / 'tests' / 'runtime'
 CASES = RUNTIME / 'cases'
@@ -55,6 +57,12 @@ RACES = ['allies', 'axis', 'allies_commonwealth', 'axis_panzer_elite']
 # --stock-executable starts the stock one instead, for comparisons.
 EXECUTABLE = GAME / 'HedgefireCOH.exe'
 STOCK_EXECUTABLE = GAME / 'RelicCOH.exe'
+# The lobby check's way into the skirmish lobby, as fractions of the window's client area (captures of
+# Hedgefire 2.604, 2560 x 1421): the disc prompt's Continue, shown over the Relic Online login about
+# 40 s after the start, then the main menu's Skirmish. The lobby's dropdowns come from the lobby
+# screen's build (scripts/build-lobby-screens.js).
+FRONTEND_PATH = {'continue': (0.49961, 0.58410), 'skirmish': (0.72656, 0.71288)}
+LOBBY_LAYOUT = KIT / 'reports' / 'lobby-screens.json'
 DEFAULT_MAP = '2p_argentan_crossroads'
 # A case with an AI teammate (--ally-race) needs a map with four starts: the tester and the teammate
 # on one team, two AI opponents on the other.
@@ -402,6 +410,62 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, 
     return result
 
 
+def lobby_steps(layout: dict) -> list[tuple[float, str, object]]:
+    """The lobby check's steps, each (seconds to wait first, action, argument): the disc prompt's
+    Continue, Skirmish, a capture of the lobby, then for every dropdown a click on its arrow, a capture
+    of the open list and a second click that closes it, and a last capture of the lobby."""
+    # The lobby takes no input for about 20 s after Skirmish (dropdown clicks at 13 to 19 s were lost,
+    # from 22 s every one opened: run 20261206T023618Z).
+    steps = [(45, 'click', FRONTEND_PATH['continue']), (8, 'click', FRONTEND_PATH['skirmish']), (25, 'capture', 'lobby')]
+    for dropdown in layout['dropdowns']:
+        arrow = tuple(dropdown['arrow'])
+        steps += [(1, 'click', arrow), (2, 'capture', f"open-{dropdown['widget']}"), (0, 'click', arrow)]
+    steps.append((2, 'capture', 'lobby-after'))
+    return steps
+
+
+def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
+    """The lobby check: start the real front end, drive it to the skirmish lobby by clicks posted into
+    the test game's window, open and close every option row's dropdown with a capture of each, then
+    close the game this check started. The captures are looked at by a person or an agent."""
+    if game_running():
+        raise RuntimeError('Company of Heroes is running. Runtime tests never start a second copy; close it first.')
+    if check_deployment:
+        deployment_ok()
+    steps = lobby_steps(json.loads(LOBBY_LAYOUT.read_text(encoding='utf-8')))
+    run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-lobby'
+    run_dir = RUNS / run_id
+    (run_dir / 'screens').mkdir(parents=True)
+    command = [str(executable), *FRONTEND_ARGS, '-nomovies']
+    process = subprocess.Popen(command, cwd=GAME)
+    done = []
+    try:
+        for wait, action, argument in steps:
+            deadline = time.monotonic() + wait
+            while time.monotonic() < deadline and process.poll() is None:
+                time.sleep(0.2)
+            if process.poll() is not None:
+                break
+            try:
+                if action == 'click':
+                    done.append({'click': list(argument), 'client': list(post_click(process.pid, *argument))})
+                else:
+                    file = run_dir / 'screens' / f'{len(done):02d}-{argument}.png'
+                    done.append({'capture': argument, 'file': file.relative_to(run_dir).as_posix(), 'method': capture(process.pid, file)})
+            except (OSError, RuntimeError) as error:
+                done.append({action: argument, 'error': str(error)})
+    finally:
+        exit_code = process.poll()  # None: still running when the check ended, as it should be
+        if exit_code is None:
+            process.kill()
+            process.wait(timeout=60)
+    passed = exit_code is None and len(done) == len(steps) and not any('error' in step for step in done)
+    result = {'run_id': run_id, 'deployment_checked': check_deployment, 'passed': passed, 'exit_code_before_close': exit_code,
+              'steps': done, 'command': [executable.name, *command[1:]]}
+    (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    return result
+
+
 def speed_value(text: str) -> int:
     if not text.isdigit() or not 1 <= int(text) <= MAX_SPEED:
         raise argparse.ArgumentTypeError(f'give a whole number from 1 (real time) to {MAX_SPEED}')
@@ -460,6 +524,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument('--frontend-screens', type=seconds_list, metavar='SECONDS',
                         help='instead of a case: start the real front end and capture it at these seconds (comma-separated)')
     parser.add_argument('--movies', action='store_true', help='with --frontend-screens: let the intro movies play')
+    parser.add_argument('--lobby', action='store_true',
+                        help='instead of a case: drive the real front end to the skirmish lobby by posted clicks and capture it with every dropdown open')
     parser.add_argument('--map', default=None,
                         help=f'multiplayer scenario name (default: {DEFAULT_MAP}, or {TEAM_MAP} with --ally-race)')
     parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')
@@ -478,8 +544,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument('--stock-executable', action='store_true',
                         help=f'start {STOCK_EXECUTABLE.name} instead of {EXECUTABLE.name}, to compare the two')
     args = parser.parse_args(argv)
-    if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens)) != 1:
-        parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS')
+    if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens, args.lobby or None)) != 1:
+        parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS, --lobby')
     if args.boots is not None and args.boots < 1:
         parser.error('--boots needs at least one start')
     if args.movies and args.frontend_screens is None:
@@ -501,6 +567,8 @@ def main() -> int:
     try:
         if args.frontend_screens is not None:
             result = frontend(args.frontend_screens, args.movies, not args.no_deployment_check, executable=executable)
+        elif args.lobby:
+            result = lobby(not args.no_deployment_check, executable=executable)
         elif args.play is not None:
             result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race,
                           args.game_option, args.win_condition, executable=executable)

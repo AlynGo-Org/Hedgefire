@@ -7,6 +7,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import window_input
+
 spec = importlib.util.spec_from_file_location('run_runtime_test', Path(__file__).with_name('run-runtime-test.py'))
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
@@ -199,10 +201,42 @@ class ExecutableTests(unittest.TestCase):
         self.assertEqual(self.started_with(['--frontend-screens', '5'], 'frontend'), 'HedgefireCOH.exe')
         self.assertEqual(runner.case_command('T1', 8)[0], str(runner.EXECUTABLE))
 
+    def test_the_lobby_check_starts_hedgefires_executable(self):
+        self.assertEqual(self.started_with(['--lobby'], 'lobby'), 'HedgefireCOH.exe')
+
     def test_the_stock_executable_for_comparisons(self):
         self.assertEqual(self.started_with(['--boots', '3', '--stock-executable'], 'boot_check'), 'RelicCOH.exe')
         self.assertEqual(self.started_with(['smoke', '--stock-executable'], 'run'), 'RelicCOH.exe')
         self.assertEqual(runner.case_command('T1', 8, runner.STOCK_EXECUTABLE)[0], str(runner.GAME / 'RelicCOH.exe'))
+
+
+class LobbyTests(unittest.TestCase):
+    """The lobby check drives the real front end to the skirmish lobby by posted clicks, captures it,
+    then opens and closes each dropdown of the lobby layout with a capture of each open list."""
+
+    LAYOUT = {'dropdowns': [{'widget': 'cboWinCondition', 'arrow': [0.83, 0.51]}, {'widget': 'cboOption7', 'arrow': [0.83, 0.79]}]}
+
+    def test_steps_reach_the_lobby_then_open_and_close_each_dropdown(self):
+        actions = [(action, argument) for _, action, argument in runner.lobby_steps(self.LAYOUT)]
+        self.assertEqual(actions[:3], [('click', runner.FRONTEND_PATH['continue']), ('click', runner.FRONTEND_PATH['skirmish']),
+                                       ('capture', 'lobby')])
+        self.assertEqual(actions[3:6], [('click', (0.83, 0.51)), ('capture', 'open-cboWinCondition'), ('click', (0.83, 0.51))])
+        self.assertEqual(actions[6:9], [('click', (0.83, 0.79)), ('capture', 'open-cboOption7'), ('click', (0.83, 0.79))])
+        self.assertEqual(actions[-1], ('capture', 'lobby-after'))
+
+    def test_the_first_click_waits_for_the_disc_prompt(self):
+        self.assertGreaterEqual(runner.lobby_steps(self.LAYOUT)[0][0], 40)
+
+    def test_lobby_is_a_mode_of_its_own(self):
+        self.assertTrue(runner.parse_args(['--lobby']).lobby)
+        with patch('sys.stderr'), self.assertRaises(SystemExit):
+            runner.parse_args(['smoke', '--lobby'])
+
+    def test_client_points_stay_inside_the_window(self):
+        self.assertEqual(window_input.client_point(2560, 1421, 0.25, 0.5), (640, 710))
+        self.assertEqual(window_input.client_point(2560, 1421, 1.0, 1.0), (2559, 1420))
+        with self.assertRaises(ValueError):
+            window_input.client_point(2560, 1421, 1.2, 0.5)
 
 
 class SpeedTests(unittest.TestCase):

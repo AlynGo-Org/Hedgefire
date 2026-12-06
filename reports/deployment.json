@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261206T014433634092Z",
+  "deployed_at_utc": "20261206T024156017595Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -131,7 +131,7 @@
     },
     {
       "path": "Hedgefire/Locale/English/Hedgefire.ucs",
-      "sha256": "4ee052472a94eed221d674543b7402fa1139f0d278ab1a14fa8e5812f909f482"
+      "sha256": "5884c3e08233d7760283c0b9cdf7af56bf88c79cf1f83058df7ece4337c42571"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/axis_off_map_defensive_bombardment.rgd",
@@ -3676,6 +3676,10 @@
     {
       "path": "Hedgefire/Data/art/ui/screens/fe_mm_01.screen",
       "sha256": "8d09d6ceb4fc774f63f1d9c8e3d4d6cdb7dff62c5cc4d6862fb7cc31b8f2e01f"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/screens/onlinegamesetup.screen",
+      "sha256": "699c1518f9eac76772d2db396f5736bee8578346aafe04aa8bc3fd8791215d11"
     },
     {
       "path": "Hedgefire/Data/art/ui/textures/hedgefire/empty.rgt",

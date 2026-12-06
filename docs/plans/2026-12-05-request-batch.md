@@ -864,18 +864,18 @@ git commit -m "Build Hedgefire's executable: disconnect grace, version 2.604, ei
   `onlinegamesetup.screen`
 - Modify: `docs/game-options.md`
 
-- [ ] **Step 1: Extract the originals** (`Engine.sga: Data\art\ui\screens\skirmishmissionsetup.screen`,
+- [x] **Step 1: Extract the originals** (onlinegamesetup.screen only: Run record 64) (`Engine.sga: Data\art\ui\screens\skirmishmissionsetup.screen`,
   `RelicOnline.sga: Data\art\ui\screens\onlinegamesetup.screen`) into `reference/ui-originals/` (git
   ignored, as the main menu's).
 
-- [ ] **Step 2: Write the build** with a `--check`: parse each screen with `luaparse` (as
+- [x] **Step 2: Write the build** (the panel grows upward: Run record 66, 67) with a `--check`: parse each screen with `luaparse` (as
   `patch-frontend.js`), add rows `cboOption3`..`cboOption7` (skirmish: `6`, `7` added, `3`..`5` already
   drawn; online: `3`..`7`) with their label, text, button and scroll-bar widgets copied from row 2 and
   moved down by row 2's offset from row 1, the panel and its background grown by the same amount,
   every widget below the rows moved down; assert no two rows overlap and every row stays inside the
   screen. Write both files.
 
-- [ ] **Step 3: See it in game** (posted clicks in the test game's window, permitted): start the copy
+- [x] **Step 3: See it in game** (`--lobby`: Run record 68 to 70) (posted clicks in the test game's window, permitted): start the copy
   with `--frontend-screens` extended to drive the menu (dismiss the disc prompt and the Relic Online
   login in that window, open Skirmish, capture; open LAN, host, capture). Look at both captures:
   eight rows in the stock look, labels and values readable, nothing overlapping, every dropdown
@@ -1278,3 +1278,8 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 63. Task 7 measured on the copy: the unit suites (`test-build-executable` 25, `test-pe-patch` 9, `test-build-engine-dll` 21, `test-manage` 20, `test-run-runtime-test` 26 with `test-branding`) pass, and with the row mapping broken on purpose the row test failed; `smoke` passed (`20261206T014457Z`) and the game reports 604; `--boots 30` gave 30 clean starts on the copy (`20261206T014604Z`) and 30 on `RelicCOH.exe` (`20261206T015850Z`); the lobby with the stock screen opened twice, offered the ticker's six points and started a skirmish, the front end's unloading destroying the eight rows (`20261206T021200Z`, `docs/game-options.md`).
 64. Ruling, Task 7: the lobby layouts of Task 8 change only `onlinegamesetup.screen`, the screen this panel binds (`Activating screen: OnlineGameSetup`, and it alone holds `lblOption%u`); `skirmishmissionsetup.screen` holds six `cboOption`/`txtOption` rows and no labels, the layout of the unreferenced binder at 0x926050 — if some path still opened it, its rows would show without their names.
 65. Ruling, Task 7: the new options' strings (ids from 19020700) are written with Task 8's layouts rather than Task 9's effects (Ruling 54 said Task 9), since the lobby shows them from Task 8 on: today the ticker's new points read `$19020727` and the like — none.
+66. Ruling, Task 8: the rules panel grows upward, not down (Step 2 moved every widget below the rows down): it sits on the bottom bar, which holds the Start and Main Menu buttons, so the map information above it makes the room: the map image at 0.16 of the screen's height instead of 0.233 (the most that keeps the panel's bottom stock), with its two lines and the MAP INFO button beside it — if the owner prefers the large preview, the rows would need a smaller spacing instead.
+67. Ruling, Task 8: the new rows are copies of row 1, the lowest stock row on screen (Step 2 said row 2, which stands first on screen, under the win condition), each with art ids above the stock ones — none.
+68. Ruling, Task 8: the runner's front-end drive is a mode of its own, `--lobby` (Step 3 said `--frontend-screens` extended): posted clicks from `scripts/window_input.py`, the way in measured from captures, the dropdowns' arrows from the screen's build (`reports/lobby-screens.json`); it waits 25 s in the lobby before its first click, the lobby taking no input for about 20 s (run `20261206T023618Z`) — a slower machine could lose the first clicks again.
+69. Task 8: the first lobby checks lost the win condition, ticker and starting location dropdowns (runs `20261206T023618Z`, `023919Z`): the map group kept its stock box, which took the clicks over the three rows moved up under it. The build shortens the box and now asserts that no other widget of the column reaches into the rules panel (it failed with the box left stock); all ten dropdowns then opened (`20261206T024205Z`).
+70. Ruling, Task 8: the LAN host's lobby is not driven (Step 3 asked for it): Create Game stays disabled until a game name is typed, and typing is keyboard input, outside the posted-click permission; the LAN lobby is the same form and screen as the Skirmish one, and a client's view needs a second machine (the LAN check by hand at the end) — if the host view differed, it would show first in that check.

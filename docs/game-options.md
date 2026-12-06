@@ -269,10 +269,34 @@ starts `RelicCOH.exe` for comparisons.
 
 ### The lobby layouts
 
-Hedgefire copies of `skirmishmissionsetup.screen` and `onlinegamesetup.screen` with eight option rows,
-in the stock look: the same widgets, art, fonts and spacing, the panel grown to fit and nothing
-overlapping. Written by `scripts/build-lobby-screens.js` from the stock files, as
-`scripts/patch-frontend.js` writes the main menu.
+A Hedgefire copy of `onlinegamesetup.screen`, the screen of the Skirmish and LAN lobby, with eight
+option rows, in the stock look: the same widgets, art, fonts and spacing, the panel grown to fit and
+nothing overlapping. Written by `scripts/build-lobby-screens.js` from the stock file, as
+`scripts/patch-frontend.js` writes the main menu. `skirmishmissionsetup.screen` is not this panel's
+screen (it has no `lblOption` labels; the unreferenced binder at 0x926050 matches it) and stays stock.
+
+**As built (2026-12-06).** The stock file is extracted from `RelicOnline.sga` into
+`reference/ui-originals/RelicOnline/` (git-ignored); the mod's `Data` folder comes first in the
+descriptor, so its copy wins. Rows 3 to 7 are copies of row 1 (the lowest stock row), renamed and with
+art ids of their own, under rows 2, 0 and 1 at the stock spacing. The rules panel sits on the bottom
+bar, so it grows upward by them, and the map information above makes the room: the map image at
+0.16 of the screen's height (stock 0.233), its two lines, a separating line and the MAP INFO button
+beside it instead of below, and the map group's box shortened to match. The build proves the written
+screen is the stock one with exactly these edits (both trees compared, the editor's widget list
+included) and that nothing overlaps, and writes where each dropdown opens (`reports/lobby-screens.json`)
+for the runner's lobby check. The options' labels and values are written into the English UCS by
+`scripts/build-game-options.js` from `config/game-options.json`.
+
+- Measured (`--lobby`, run `20261206T024205Z`): the lobby shows the eight rows with their names and
+  values, and every dropdown opens and closes with its values: the ticker's six points, Population
+  cap Standard to Unlimited, Income, Infantry only, Reserves, Company Commanders, and the stock win
+  condition, starting location and starting resources. The run before (`20261206T023919Z`) lost the
+  first three dropdowns: the map group kept its stock box, which took the clicks over the rows moved
+  up under it; the build now shortens it and checks that no other widget of the column reaches into
+  the rules panel.
+- The LAN host's lobby is the same form and screen; reaching it takes a typed game name (Create
+  Game stays disabled without one), so it is not driven by clicks. A client's view (the values as
+  text) needs a second machine and is part of the LAN check by hand.
 
 ### The SCAR module
 
