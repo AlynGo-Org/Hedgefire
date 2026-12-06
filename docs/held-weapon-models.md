@@ -83,7 +83,13 @@ twice (the stock DLC1 list dropped the MP40 that Pioneers list themselves).
    one for Wehrmacht and Panzer Elite soldiers. Each override is the stock file with the added models
    before its table's closing brace. 21 soldier animators, campaign ones included; outside it: two
    team weapons in campaign loadouts, and `maximillian_voss_tank`, which only the Tiger Ace archive
-   holds (config `not_soldiers`, `not_mounted`).
+   holds (config `not_soldiers`, `not_mounted`). A soldier whose own weapon's model his animator
+   lacks is listed with that weapon's variables (config `own_weapons`) and gets the model the same
+   way: the sniper's spotter ([sniper-spotter.md](sniper-spotter.md)) wears the US Lieutenant's
+   model, whose animator shows only his Colt .45, and carries a carbine, so the Lieutenant's
+   animator gets the stock carbine model (`m1_carbine_visible`); the two models share no mesh name,
+   so the campaign's Lieutenant keeps his Colt. Without it the spotter fired with empty hands
+   (run `20261205T234015Z`).
 2. **Held heavy machine guns** (config `heavy_machine_guns`). Each gun gets a held model, its own
    variable (`hf_<id>_visible`) and a Hedgefire copy of its weapon:
    - The model (`build-held-weapon-models.py`): a carried (sync) model's meshes, shown on the gun's

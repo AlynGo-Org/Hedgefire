@@ -1,0 +1,255 @@
+-- Probe (2026-12-06, Task 5 Step 1 of docs/plans/2026-12-05-request-batch.md): the mechanism of the
+-- sniper's spotter (docs/sniper-spotter.md), against a probe build copied into the deployed mod for
+-- one run (--no-deployment-check) and removed afterwards: two spotter entities (the US sniper's, with
+-- the Lieutenant's model and the M1 carbine; A on hardpoint_01, B on hardpoint_02 with hardpoint_01
+-- empty) and two copies of the mod's US sniper squad, each with a second loadout row (its spotter,
+-- num 0, max 1) and without squad_reinforce_ext. Info lines; a check fails only when the scene
+-- cannot be set up.
+-- 1. Squad_CanInstantReinforceNow, and whether Cmd_InstantReinforceUnit adds the spotter (two men, the
+--    second a spotter) without the Reinforce extension.
+-- 2. At rank 5: each man's sight (Entity_GetSightOuterRadius).
+-- 3. With the sniper killed: does the spotter alone fire at an enemy squad 52 m away (1.5 times the
+--    carbine's 35 m, which the rank's x2 on hardpoint_01 would reach), and at one 25 m away?
+-- 4. Player_AddResource with a negative amount.
+-- Lanes 70 and 100 m out from the start, clear from both starts of 2p_argentan_crossroads
+-- (docs/runtime-testing.md).
+-- Run: python scripts/run-runtime-test.py probe_sniper_spotter --no-deployment-check --timeout 400
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+local VARIANTS = {a = 70, b = 100}
+local SPOTTER = {}
+local SNIPER = BP_GetEntityBlueprint("ebps/races/allies/soldiers/sniper.lua")
+local TARGET = "sbps/races/axis/soldiers/grenadier_squad.lua"
+local state = {squads = {}, targets = {}, attacking = {}}
+
+local function f(value) return string.format("%.1f", value) end
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function describe(squad)
+	local text = ""
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		local kind = "other"
+		if Entity_GetBlueprint(entity) == SNIPER then kind = "sniper" end
+		for name, blueprint in pairs(SPOTTER) do
+			if Entity_GetBlueprint(entity) == blueprint then kind = "spotter_" .. name end
+		end
+		local okSight, sight = pcall(Entity_GetSightOuterRadius, entity)
+		text = text .. kind .. " (sight " .. (okSight and f(sight) or "?") .. ") "
+	end
+	return text
+end
+local function target(name, dx)
+	local group = SGroup_CreateIfNotFound("tz_pss_target_" .. name)
+	if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+	SGroup_Clear(group)
+	Util_CreateSquads(enemy, group, BP_GetSquadBlueprint(TARGET), TZ_NearStart(dx, VARIANTS[name]))
+	SGroup_SetInvulnerable(group, true)
+	state.targets[name] = group
+end
+local function watchSteps(label, seconds)
+	return {
+		{name = label .. " watch", poll = function()
+			state.since = state.since or World_GetGameTime()
+			for name in pairs(VARIANTS) do
+				local ok, attacking = pcall(Squad_IsAttacking, first(state.squads[name]), 1)
+				if ok and attacking then state.attacking[name] = true end
+			end
+			return World_GetGameTime() - state.since >= seconds
+		end, timeout = seconds + 5},
+		{name = label .. " result", run = function()
+			for name in pairs(VARIANTS) do
+				local d = World_DistancePointToPoint(Squad_GetPosition(first(state.squads[name])), Squad_GetPosition(first(state.targets[name])))
+				TZ_Log("info", label .. ": spotter " .. name .. " fired: " .. tostring(state.attacking[name] == true) .. " (target " .. f(d) .. " m away)")
+			end
+			state.since, state.attacking = nil, {}
+		end},
+	}
+end
+
+local steps = {
+	{name = "setup", wait = 2, run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then enemy = player; AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		for name, lane in pairs(VARIANTS) do
+			SPOTTER[name] = BP_GetEntityBlueprint("ebps/races/allies/soldiers/hedgefire_probe_spotter_" .. name .. ".lua")
+			local group = SGroup_CreateIfNotFound("tz_pss_" .. name)
+			Util_CreateSquads(me, group, BP_GetSquadBlueprint("sbps/races/allies/soldiers/hedgefire_probe_sniper_" .. name .. ".lua"), TZ_NearStart(30, lane))
+			SGroup_SetInvulnerable(group, true)
+			state.squads[name] = group
+		end
+		TZ_Check("probe squads placed", SGroup_CountSpawned(state.squads.a) == 1 and SGroup_CountSpawned(state.squads.b) == 1, "")
+	end},
+	{name = "reinforce", wait = 1, run = function()
+		for name in pairs(VARIANTS) do
+			local squad = first(state.squads[name])
+			local okNow, now = pcall(Squad_CanInstantReinforceNow, squad)
+			TZ_Log("info", name .. ": men " .. Squad_Count(squad) .. " of " .. Squad_GetMax(squad) .. ", Squad_CanInstantReinforceNow " .. tostring(okNow and now))
+			local ok, problem = pcall(Cmd_InstantReinforceUnit, state.squads[name], 1)
+			TZ_Log("info", name .. ": Cmd_InstantReinforceUnit " .. (ok and "called" or tostring(problem)))
+		end
+	end},
+	{name = "after the reinforcement", wait = 2, run = function()
+		for name in pairs(VARIANTS) do
+			TZ_Log("info", name .. " after: " .. Squad_Count(first(state.squads[name])) .. " men: " .. describe(first(state.squads[name])))
+		end
+	end},
+	{name = "rank 5", run = function()
+		for name in pairs(VARIANTS) do
+			local squad = first(state.squads[name])
+			local ok, problem = pcall(Squad_IncreaseVeterancyRank, squad, 5)
+			if not ok or Squad_GetVeterancyRank(squad) < 5 then
+				TZ_Log("info", name .. ": Squad_IncreaseVeterancyRank(squad, 5) " .. (ok and "left rank " .. Squad_GetVeterancyRank(squad) or tostring(problem)) .. "; experience instead")
+				Squad_IncreaseVeterancyExperience(squad, 100000, false, true)
+			end
+		end
+	end},
+	{name = "at rank 5", wait = 2, run = function()
+		for name in pairs(VARIANTS) do
+			local squad = first(state.squads[name])
+			TZ_Log("info", name .. " at rank " .. Squad_GetVeterancyRank(squad) .. ": " .. describe(squad))
+		end
+	end},
+	{name = "the snipers killed", run = function()
+		for name in pairs(VARIANTS) do
+			local squad = first(state.squads[name])
+			SGroup_SetInvulnerable(state.squads[name], false)
+			for i = Squad_Count(squad) - 1, 0, -1 do
+				local entity = Squad_EntityAt(squad, i)
+				if Entity_GetBlueprint(entity) == SNIPER then Entity_Kill(entity) end
+			end
+		end
+	end},
+	{name = "far targets", wait = 2, run = function()
+		for name in pairs(VARIANTS) do
+			SGroup_SetInvulnerable(state.squads[name], true)
+			TZ_Log("info", name .. " alone: " .. describe(first(state.squads[name])))
+			target(name, 82)
+		end
+	end},
+}
+TZ_Append(steps, watchSteps("52 m", 20))
+TZ_Append(steps, {
+	{name = "near targets", run = function()
+		for name in pairs(VARIANTS) do target(name, 55) end
+	end},
+})
+TZ_Append(steps, watchSteps("25 m", 20))
+-- 5. A building made the squad with both men (probe_spotter_production, run 20261205T224835Z), so
+--    the rule would take an unrequested spotter away at once: a new squad A2 has its spotter destroyed
+--    in the tick it appears (Entity_Destroy); then the spotter is brought by Cmd_InstantReinforceUnit
+--    (the squad has no Reinforce extension), killed (Entity_Kill) and brought again.
+local function spotterOf(squad)
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		if Entity_GetBlueprint(entity) ~= SNIPER then return entity end
+	end
+	return nil
+end
+TZ_Append(steps, {
+	{name = "A2 made, its spotter destroyed at once", run = function()
+		state.a2 = SGroup_CreateIfNotFound("tz_pss_a2")
+		Util_CreateSquads(me, state.a2, BP_GetSquadBlueprint("sbps/races/allies/soldiers/hedgefire_probe_sniper_a.lua"), TZ_NearStart(20, 130))
+		local squad = first(state.a2)
+		local spotter = spotterOf(squad)
+		TZ_Log("info", "A2 as made: " .. Squad_Count(squad) .. " men; destroying the spotter: " .. tostring(spotter ~= nil))
+		if spotter ~= nil then Entity_Destroy(spotter) end
+		TZ_Log("info", "A2 in the same tick: " .. Squad_Count(squad) .. " men")
+	end},
+	{name = "A2 a second later", wait = 1, run = function()
+		local squad = first(state.a2)
+		local okNow, now = pcall(Squad_CanInstantReinforceNow, squad)
+		TZ_Log("info", "A2 after 1 s: " .. Squad_Count(squad) .. " of " .. Squad_GetMax(squad) .. ": " .. describe(squad) .. "; Squad_CanInstantReinforceNow " .. tostring(okNow and now))
+		local ok, problem = pcall(Cmd_InstantReinforceUnit, state.a2, 1)
+		TZ_Log("info", "A2: Cmd_InstantReinforceUnit " .. (ok and "called" or tostring(problem)))
+	end},
+	{name = "A2 reinforced", wait = 2, run = function()
+		local squad = first(state.a2)
+		TZ_Log("info", "A2 2 s after the order: " .. Squad_Count(squad) .. " men: " .. describe(squad))
+		local spotter = spotterOf(squad)
+		if spotter ~= nil then Entity_Kill(spotter) end
+	end},
+	{name = "A2 spotter killed", wait = 3, run = function()
+		local squad = first(state.a2)
+		TZ_Log("info", "A2 after its spotter was killed: " .. Squad_Count(squad) .. " men")
+		local ok, problem = pcall(Cmd_InstantReinforceUnit, state.a2, 1)
+		TZ_Log("info", "A2: Cmd_InstantReinforceUnit again " .. (ok and "called" or tostring(problem)))
+	end},
+	{name = "A2 again", wait = 2, run = function()
+		local squad = first(state.a2)
+		TZ_Log("info", "A2 2 s after the second order: " .. Squad_Count(squad) .. " men: " .. describe(squad))
+	end},
+})
+-- 6. Without the Reinforce extension Cmd_InstantReinforceUnit added nobody (run 20261205T225036Z).
+--    Squad_Merge joins squads of one blueprint whatever their loadout limit (stock scar/groups.scar):
+--    squad M (its spotter destroyed at once) at rank 5; a temporary squad T of the same blueprint
+--    beside it, T's sniper destroyed at once, then Squad_Merge(M, T). Logged: M's men, rank and each
+--    man's sight (does the joined spotter take the rank's modifiers?), T left; then with M's sniper
+--    killed, does the joined spotter fire at an enemy 52 m away and at one 25 m away?
+TZ_Append(steps, {
+	{name = "M made", run = function()
+		state.m = SGroup_CreateIfNotFound("tz_pss_m")
+		Util_CreateSquads(me, state.m, BP_GetSquadBlueprint("sbps/races/allies/soldiers/hedgefire_probe_sniper_a.lua"), TZ_NearStart(30, 70))
+		local spotter = spotterOf(first(state.m))
+		if spotter ~= nil then Entity_Destroy(spotter) end
+		SGroup_SetInvulnerable(state.m, true)
+		Squad_IncreaseVeterancyExperience(first(state.m), 100000, false, true)
+		for name in pairs(VARIANTS) do
+			if SGroup_CountSpawned(state.squads[name]) > 0 then SGroup_DestroyAllSquads(state.squads[name]) end
+			if state.targets[name] ~= nil and SGroup_CountSpawned(state.targets[name]) > 0 then SGroup_DestroyAllSquads(state.targets[name]) end
+		end
+	end},
+	{name = "M at rank 5", wait = 2, run = function()
+		local squad = first(state.m)
+		TZ_Log("info", "M at rank " .. Squad_GetVeterancyRank(squad) .. ": " .. Squad_Count(squad) .. " men: " .. describe(squad))
+		state.t = SGroup_CreateIfNotFound("tz_pss_t")
+		Util_CreateSquads(me, state.t, BP_GetSquadBlueprint("sbps/races/allies/soldiers/hedgefire_probe_sniper_a.lua"), Squad_GetPosition(squad))
+		local temporary = first(state.t)
+		for i = Squad_Count(temporary) - 1, 0, -1 do
+			local entity = Squad_EntityAt(temporary, i)
+			if Entity_GetBlueprint(entity) == SNIPER then Entity_Destroy(entity) end
+		end
+		TZ_Log("info", "T before the merge: " .. Squad_Count(temporary) .. " men: " .. describe(temporary))
+		local ok, problem = pcall(Squad_Merge, squad, temporary)
+		TZ_Log("info", "Squad_Merge(M, T): " .. (ok and "called" or tostring(problem)))
+	end},
+	{name = "M merged", wait = 1, run = function()
+		local squad = first(state.m)
+		TZ_Log("info", "M after the merge: rank " .. Squad_GetVeterancyRank(squad) .. ", " .. Squad_Count(squad) .. " of " .. Squad_GetMax(squad) .. " men: " .. describe(squad) ..
+			"; T squads left " .. SGroup_CountSpawned(state.t))
+	end},
+	{name = "M's sniper killed", wait = 2, run = function()
+		local squad = first(state.m)
+		SGroup_SetInvulnerable(state.m, false)
+		for i = Squad_Count(squad) - 1, 0, -1 do
+			local entity = Squad_EntityAt(squad, i)
+			if Entity_GetBlueprint(entity) == SNIPER then Entity_Kill(entity) end
+		end
+	end},
+	{name = "M's spotter alone", wait = 2, run = function()
+		SGroup_SetInvulnerable(state.m, true)
+		TZ_Log("info", "M alone: " .. describe(first(state.m)))
+		state.squads = {a = state.m}
+		VARIANTS = {a = 70}
+		target("a", 82)
+	end},
+})
+TZ_Append(steps, watchSteps("merged, 52 m", 20))
+TZ_Append(steps, {
+	{name = "merged, near target", run = function() target("a", 55) end},
+})
+TZ_Append(steps, watchSteps("merged, 25 m", 20))
+TZ_Append(steps, {
+	{name = "resources", run = function()
+		Player_SetResource(me, RT_Manpower, 500)
+		local ok, problem = pcall(Player_AddResource, me, RT_Manpower, -120)
+		TZ_Log("info", "Player_AddResource(me, RT_Manpower, -120): " .. (ok and "called" or tostring(problem)) .. ", manpower " .. f(Player_GetResource(me, RT_Manpower)))
+		TZ_Check("scene measured", true, "see the info lines")
+	end},
+})
+TZ_Run(steps)

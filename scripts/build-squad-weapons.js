@@ -31,6 +31,7 @@ const veterancy = require('./lib/veterancy');
 const layer = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
 const infantryBehaviour = require('./lib/infantry-behaviour');
+const sniperSpotter = require('./lib/sniper-spotter');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -193,6 +194,7 @@ const squadEntries = squads.map(({relative}) => {
     // The infantry behaviour layer (scripts/lib/infantry-behaviour.js; build-infantry-behaviour.js
     // --check verifies it): a close-range squad gets the close-range attack plan.
     infantryBehaviour.apply(relative, data);
+    sniperSpotter.apply(relative, data);
     const candidate = lib.rebuild(original, data);
     const filename = path.join(lib.source, relative);
     const current = fs.existsSync(filename) ? fs.readFileSync(filename) : null;

@@ -10,6 +10,7 @@
   "models": {
     "note": "The model added for each visibility variable where a soldier has none, as a path under art/models/races without extension, as the stock blueprints spell it. By side where the armies' models differ: the side is the race folder of the soldier's blueprint. Each is the model the stock slot-weapon list (Common/CommonMeshes.abp) or the stock soldiers use for that variable; the build checks that the model shows meshes on it.",
     "bar_visible": "Allies\\Soldiers\\Weapons\\BAR",
+    "m1_carbine_visible": "Allies\\Soldiers\\Weapons\\M1_Carbine",
     "m9_bazooka_visible": "Allies\\Soldiers\\Weapons\\M9_Bazooka",
     "recoilless_visible": "Allies\\Soldiers\\Weapons\\M18_57mm_Recoiless_Rifle",
     "m1a1_thompson_visible": "Allies\\Soldiers\\Weapons\\M1A1_Thompson",
@@ -124,6 +125,12 @@
     "icon_style": {"template": "weapons\\weapon_mg42", "box": [10, 47, 53, 59], "fill": [231, 231, 231], "edge": 1},
     "sounds_note": "Two of Blitzkrieg's firing sounds (50calfir2, m1919a4_fire) play Blitzkrieg's own samples, which also replace stock Flakvierling samples of the same path, so the held models play the stock sound of the same gun instead: the vehicle .50 cal's and the US .30 cal team weapon's.",
     "anim_note": "The .50 cal's stock weapon follows cal30_tripod_State and names no visibility variable: no soldier's motion tree answers that state (in WW2ArtHigh.sga only a 2005 prototype tripod object and three structures name it). Its copy follows HeavyMachineGun_State like the other two, so the gunner carries and sets it up."
+  },
+  "own_weapons": {
+    "note": "Soldiers who hold a weapon of their own whose model their animator lacks, with the variables to cover; the build adds the models (config models) as it does for the weapons a soldier picks up. The sniper's spotter (docs/sniper-spotter.md) wears the US Lieutenant's model, whose animator lists his Colt .45 only, and carries a carbine (M1_Carbine_Visible), which the US riflemen's animator shows with this model.",
+    "animators": {
+      "races\\allies\\soldiers\\officer_lieutenant": {"variables": ["m1_carbine_visible"], "for": "ebps/races/allies/soldiers/hedgefire_spotter.rgd"}
+    }
   },
   "not_soldiers": {
     "races\\allies\\vehicles\\m1_57mm_antitank_gun\\m1_57mm_antitank_gun": "a team weapon in the loadout of a campaign commando squad (commando_squad_57mm_sp)",

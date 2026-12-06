@@ -1,0 +1,66 @@
+-- Probe (2026-12-06, Task 5 Step 1 of docs/plans/2026-12-05-request-batch.md): does a building make a
+-- squad with its loadout's `num` or its `max`? No stock or Blitzkrieg squad that a building makes has a
+-- row with num below max, so the spotter row (num 0, max 1) of docs/sniper-spotter.md has no
+-- precedent. Against a probe build copied into the deployed mod for one run (--no-deployment-check):
+-- the US sniper squad with a second row (a spotter entity, num 0, max 1). The opponent, a US AI, is
+-- given a Weapons Support Center and resources and asked through AI_DoString to make a sniper squad
+-- (Request_Production, as probe_ai_state asks for a stand-in); the made squad's men are logged.
+-- Info lines; a check fails only when no sniper is made.
+-- Run: python scripts/run-runtime-test.py probe_spotter_production --race axis --enemy-race allies --no-deployment-check --timeout 400
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+local SQUAD = "sbps/races/allies/soldiers/sniper_squad.lua"
+local state = {}
+
+local function nearStart(player, d)
+	local start = Player_GetStartingPosition(player)
+	local sx, sz = 1, 1
+	if start.x > 0 then sx = -1 end
+	if start.z > 0 then sz = -1 end
+	return World_Pos(start.x + sx * d, start.y, start.z + sz * d * 0.3)
+end
+local function snipers()
+	local found = {}
+	SGroup_ForEach(Player_GetSquads(enemy), function(gid, idx, squad)
+		if Squad_GetBlueprint(squad) == BP_GetSquadBlueprint(SQUAD) then table.insert(found, squad) end
+	end)
+	return found
+end
+
+TZ_Run({
+	{name = "setup", wait = 2, run = function()
+		FOW_RevealAll()
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(enemy, resource, 5000) end
+		state.shop = EGroup_CreateIfNotFound("tz_psp_shop")
+		Util_CreateEntities(enemy, state.shop, BP_GetEntityBlueprint("ebps/races/allies/buildings/support_weapons.lua"), nearStart(enemy, 35), 1)
+		TZ_Log("info", "snipers before: " .. table.getn(snipers()))
+	end},
+	{name = "ask", wait = 3, run = function()
+		local code = 'Request_Production(s_selfplayer, 13, 90, PITEM_Spawn, BP_GetSquadBlueprint("' .. SQUAD .. '"), 0)'
+		local ok, problem = pcall(AI_DoString, enemy, code)
+		TZ_Log("info", "AI_DoString: " .. (ok and "ran" or tostring(problem)))
+	end},
+	{name = "a sniper made", poll = function()
+		local found = snipers()
+		if table.getn(found) > 0 then state.squad = found[1] end
+		return state.squad ~= nil
+	end, timeout = 120, required = true},
+	{name = "its men", wait = 3, run = function()
+		local squad = state.squad
+		local sniper = BP_GetEntityBlueprint("ebps/races/allies/soldiers/sniper.lua")
+		local spotter = BP_GetEntityBlueprint("ebps/races/allies/soldiers/hedgefire_probe_spotter_a.lua")
+		local text = ""
+		for i = 0, Squad_Count(squad) - 1 do
+			local blueprint = Entity_GetBlueprint(Squad_EntityAt(squad, i))
+			if blueprint == sniper then text = text .. "sniper " elseif blueprint == spotter then text = text .. "spotter " else text = text .. "other " end
+		end
+		TZ_Log("info", "the made sniper squad: " .. Squad_Count(squad) .. " of " .. Squad_GetMax(squad) .. " men: " .. text)
+		TZ_Check("scene measured", true, "see the info lines")
+	end},
+})

@@ -5,7 +5,8 @@ A texture is written in the stock form of its family: a stock texture of the sam
 template, so the size, the DXT format and the chunk layout stay stock and only the pixels change.
 DXT5 blocks are compressed with Pillow's encoder or a direct one, whichever is closer.
 `fitted()` and `badge_layer()` build an icon from a Codex master and a stock badge (moved from
-export-upgrade-icons.py).
+export-upgrade-icons.py). `stock_texture()` copies a stock texture out of WW2Art.sga into
+reference/ui-originals the first time an export needs it (moved from export-weapon-icons.py).
 """
 from __future__ import annotations
 
@@ -18,7 +19,37 @@ import zlib
 from PIL import Image
 
 KIT = Path(__file__).resolve().parents[1]
+GAME = KIT.parent
+STOCK = KIT / 'reference/ui-originals/WW2Art/art/ui/ingame'
 reader = runpy.run_path(str(KIT / 'scripts/preview-rgt.py'))
+Sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga']
+
+
+def archive_file(archive: Path, wanted: str) -> bytes | None:
+    """The bytes of `wanted` (a path such as art/ui/ingame/x.rgt, any case) in an SGA archive, or None."""
+    sga = Sga(archive)
+    wanted = wanted.lower().replace('\\', '/')
+    for entry in sga.entries:
+        if entry['path'].lower().replace('\\', '/') == wanted:
+            with sga.path.open('rb') as stream:
+                stream.seek(sga.offset + entry['offset'])
+                data = stream.read(entry['compressed'])
+            return zlib.decompress(data) if entry['compressed'] != entry['size'] else data
+    return None
+
+
+def stock_texture(icon: str) -> Path:
+    """The stock RGT of `icon` (for example upgrades\\icon_package_anti_tank), copied from WW2Art.sga once."""
+    relative = icon.replace('\\', '/') + '.rgt'
+    path = STOCK / relative
+    if path.is_file():
+        return path
+    data = archive_file(GAME / 'WW2/Archives/WW2Art.sga', f'art/ui/ingame/{relative}')
+    if data is None:
+        raise SystemExit(f'{icon}: not in WW2Art.sga')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return path
 
 
 def from_master(master: Image.Image, native: tuple[int, int]) -> Image.Image:

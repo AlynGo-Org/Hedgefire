@@ -4,7 +4,10 @@ A US sniper who reaches his fifth star can call a spotter: a second man with a c
 who joins his squad and, while he lives, lets the sniper see and hit farther and more surely.
 Request 4 of the owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Not built yet; the plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the
+owner's), **built on 2026-12-06** and tested in game in Skirmish ([Verification](#verification));
+the owner's manual test is pending. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Where the build departs from the design below, [As built](#as-built) says how and why.
 
 ## Decisions (owner, 2026-12-05)
 
@@ -29,8 +32,42 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
   first loadout row with room (a sergeant lost alone came back; a rifleman and the sergeant lost, a
   rifleman came first). Run `20261205T152626Z`: `Cmd_InstantReinforceUnit` adds men far from every
   reinforcement point.
-- `Squad_Merge` cannot join a spotter to a sniper: it merges only squads of the same blueprint (stock
-  `scar/groups.scar`).
+- `Squad_Merge` merges only squads of the same blueprint, whatever their loadout limit (stock
+  `scar/groups.scar`), so it cannot join a spotter squad of its own blueprint to a sniper.
+- Measured on 2026-12-05 for the build (`probe_sniper_spotter`, `probe_spotter_production`, against a
+  probe build: two spotter entities and copies of the US sniper squad with a spotter row, num 0 and
+  max 1, without `squad_reinforce_ext`):
+  - **A building makes every row full.** The opponent's AI, asked through `AI_DoString` to make the
+    US sniper squad with that row at its Weapons Support Center, made it with both men (run
+    `20261205T224835Z`); no stock or Blitzkrieg squad that a building makes has a row below its
+    maximum. `Util_CreateSquads` with its default loadout (0) makes the full squad too.
+  - **No Reinforce extension, no instant reinforcement:** `Squad_CanInstantReinforceNow` was false
+    and `Cmd_InstantReinforceUnit` added nobody to a sniper whose spotter had been destroyed or killed
+    (run `20261205T225036Z`). `Entity_Destroy` of the spotter the moment the squad appeared left a
+    healthy one-man squad.
+  - **`Squad_Merge` joins a spotter:** a temporary squad of the sniper's own blueprint, its sniper
+    destroyed at once, merged into the sniper's squad: two of two men, the temporary squad gone (run
+    `20261205T225254Z`). The joined spotter did not take the rank's entity modifiers (sight 35 m
+    beside the five-star sniper's 70) but did take its weapon modifiers: with a stock carbine (35 m)
+    he fired at an enemy 50 m away.
+  - **A carbine on `hardpoint_02` with `hardpoint_01` empty never fired**, at 54 m or at 31 m; on
+    `hardpoint_01` it took the rank's range x2 and fired at 54 m (run `20261205T224459Z`).
+  - `Squad_IncreaseVeterancyRank(squad, 5)` is refused ("invalid number of arguments");
+    `Squad_IncreaseVeterancyExperience` reaches rank 5. `Player_AddResource` takes a negative amount.
+- Measured on 2026-12-06:
+  - **A sight addition is added to the stock radius, before the multipliers, and a sight reads at
+    most 127 m** (`probe_sight_modifiers`, run `20261205T233116Z`, US riflemen of 35 m): +40 read
+    75 m; x2 then +40 and +40 then x2 both read 127 m, as (35 + 40) x 2 = 150 would; x4 (140 m) read
+    127 m and x3.6 read 126 m. A five-star sniper (35 m, rank 1 x1.2, rank 5 x1.667) read 127 m with
+    +40 (the first build's bonus, run `20261205T232353Z`) and 110 m with x 11/7.
+  - **An ability made from the stock flare cannot target the fog** (`can_target_in_fow` false): Spot
+    on a hidden squad showed nothing (run `20261205T232353Z`). Blitzkrieg's `spotting` sets it true.
+  - **No stock ability plays a binocular animation:** none of the 3,195 stock `abilities`, `upgrade`,
+    `ebps` and `sbps` files sets an animator state about binoculars; Blitzkrieg's `binoculars_state`
+    belongs to its own motion tree.
+  - **The stock US Lieutenant holds a Colt .45, not a carbine:** his `ebps` gives him
+    `colt_m1911_45_pistol` and his animator (`Races\Allies\Soldiers\Officer_Lieutenant`) lists only
+    the Colt's model besides the shared motion tree and slot-weapon list.
 
 ## Design
 
@@ -98,23 +135,105 @@ If removing the Reinforce extension also stops `Cmd_InstantReinforceUnit` (measu
 request is answered by replacing the squad instead: a two-man squad of a `hedgefire_` sniper-with-
 spotter blueprint at the same place, raised to the old squad's rank and health.
 
+## As built
+
+Built on 2026-12-06 by `scripts/build-sniper-spotter.js` from
+[`config/sniper-spotter.json`](../config/sniper-spotter.json), the squad layer
+`scripts/lib/sniper-spotter.js` (applied by every build that writes a squad file) and the SCAR
+template `scripts/templates/sniper-spotter.scar`. Where it departs from the design above, on the
+measurements listed in [Precedents and measurements](#precedents-and-measurements) (the rulings are
+in the plan's Run record):
+
+- **The join.** Without the Reinforce extension no instant reinforcement adds a man, so the rule
+  makes a squad of the sniper's own blueprint beside him (made with both men), destroys its sniper at
+  once and merges the rest into his squad with `Squad_Merge`. The request mark stays until the
+  spotter has joined, at the rule's next step (0.5 s); no join failed in the runs, so the design's
+  2 s refund is not built. A sniper inside a structure or vehicle gets his spotter when he steps
+  out: a squad made outside and merged into a held one was not measured.
+- **A building makes every row full**, so a sniper squad comes out of a building with a spotter;
+  the rule destroys a spotter it did not bring as soon as it sees him (within 0.5 s).
+- **The spotter** is the US sniper's soldier (`sniper.rgd`: health, posture, camouflage) with the US
+  Lieutenant's model and portrait, sight 70 m (a joined spotter takes none of the rank's entity
+  modifiers), no cost and no population, and `hedgefire_spotter_carbine`: the stock carbine with its
+  distances divided by 2.4, because the squad's weapon modifiers do reach a joined spotter (rank 5's
+  range x2 and the bonus's x1.2 on `hardpoint_01`), so he fires as far as a stock carbine. The
+  Lieutenant's animator lists only his Colt .45, so the held weapon models build adds the stock carbine
+  model to it ([`config/held-weapon-models.json`](../config/held-weapon-models.json), `own_weapons`;
+  the two models share no mesh name, so the campaign's Lieutenant keeps his Colt). His model wears
+  binoculars on the chest.
+- **The bonus** multiplies the sniper's sight by 11/7 (70 m to 110 m) instead of adding 40 m, which
+  read 127 m. Range x1.2 and accuracy x1.25 apply to `hardpoint_01`, the spotter's carbine included
+  (his distances allow for it); the sight bonus does not reach him (70 m measured).
+- **The button**, `hedgefire_call_spotter`, takes cell 8 (the camouflage is at 7). It is built from
+  the stock `villers_bocage_drop_weapons` squad ability, whose own slot-item requirement is cleared:
+  it shows while the rank-5 mark is there and the presence and request marks are not. Its tooltip
+  shows its name, the 120 manpower, its help and its own usage line ("Left-click icon to call a
+  spotter. If he falls, he can be called again."); the template's usage line ("Left-click to drop
+  any found weapons") showed until the build cleared it, and the build now fails on any text a file
+  keeps from its template. Its icon is new, in the family of the stock US reinforcement abilities:
+  Codex drew the spotter and the export lays the stock white plus over him
+  (`design/hedgefire/sniper-spotter`, `scripts/export-spotter-icon.py`).
+- **Spot** is built from the stock campaign flare (`sp_m02_flare`), targeted: range 110 m, a 10 m
+  circle shown for 10 s, recharge 30 s, at cell 9, with the stock binoculars-and-eye icon of the
+  Wehrmacht's Observational Status (never on screen with the button: the button shows while no
+  spotter is in the squad, Spot only while one is). Unlike the flare it can target the fog and its
+  reveal outlives the ability, as every stock targeted reveal's does. It plays no binocular
+  animation (no stock ability has one), and it is instant, so his weapon stays on.
+- **The Replacement Depot** passes over the US sniper squads, which are short by design.
+- The selection panel names the squad "Sniper (1/1)" with the spotter in it (screenshots); the
+  panel's count was not looked into.
+
 ## Approaches considered
 
 | Approach | Verdict |
 | --- | --- |
-| A spotter row in the sniper's squad, filled by a scripted instant reinforcement (chosen) | Row order and instant reinforcement measured; one squad, one selection, the sniper keeps his veterancy |
-| `Squad_Merge` of a spotter squad | Merges only squads of the same blueprint |
+| A spotter row in the sniper's squad, filled by a scripted instant reinforcement (designed) | Refused without the Reinforce extension (measured); the row is filled by a merge instead |
+| `Squad_Merge` of a spotter squad | Merges only squads of the same blueprint; a squad of the sniper's own blueprint, its sniper removed, merges (built) |
 | A rank's squad-size modifier | Raises every row of the squad (measured for Riflemen), so it would also allow a second sniper |
 | A separate spotter squad that follows the sniper | Two squads, two selections; not a team |
 
 ## Verification
 
-- `sniper_spotter` (new case, US): below rank 5 no button and no Reinforce button; at rank 5 the
-  button shows; pressed (posted click), 120 manpower goes and the spotter joins (two men); the sniper's
-  sight reads 110 m (`Entity_GetSightOuterRadius`), his rifle engages a truck at 115 m that a five-star
-  sniper without a spotter leaves alone, and his hits on a moving target rise by about 25 %; Spot
-  reveals a hidden point; the spotter killed: bonuses gone, button back, bought again; the sniper
-  killed with the spotter alive: the spotter flees off the map. The opponent's AI sniper at rank 5
-  gets a spotter.
-- Screenshots: the button, the two-man badge, the spotter's model with binoculars during Spot.
-- By hand: the manual scene `sniper_spotter`.
+The case `tests/runtime/cases/sniper_spotter.scar` (US against the Wehrmacht's AI, fixed starts;
+its header lists the stages A to K) passed on 2026-12-06 on the committed data, run `20261206T000807Z`,
+28 checks:
+
+| Stage | Measured |
+| --- | --- |
+| A, B | a sniper squad made with both men keeps one; at rank 4 the button takes nothing; no reinforcement fills the row |
+| C | at rank 5 the button takes 120 manpower and the spotter joins (two men) at the rule's next step |
+| D | the sniper sees 110.0 m with his spotter, the control sniper 70.0 m |
+| E | the sniper with a spotter fires at an enemy squad 106.8 m away; the control, 108.1 m from one, does not |
+| F | Spot shows a hidden squad 93.5 m away for 11.3 s |
+| G | the spotter killed: one man, sight 70 m, the button brings a new one |
+| H | the sniper killed: his spotter flees (crew flight) and is gone after 19 s |
+| I | the opponent's AI, with a five-star sniper, gets a spotter and pays 120 manpower |
+| J | with the Replacement Depot bought, a sniper without a spotter beside the HQ stays one man |
+| K | screenshots in the open, below |
+
+- **The real button** (`tests/runtime/cases/ui_sniper_spotter.scar`, real time, a posted mouse move
+  and click on cell 8 as the owner allowed): one click took 118.9 manpower (120 less a moment's
+  income) once and brought the spotter (run `20261206T000206Z`); the capture of the hover showed the
+  tooltip with the template's usage line, which led to the fix above. With the fix: the same click and
+  charge, and the tooltip with its own usage line (run `20261206T000632Z`, `screens/hover-tooltip.png`).
+- **Seen failing first:** the stock build failed at C (run `20261205T230548Z`); the first build at D
+  (127 m), F (Spot could not target the fog) and I (run `20261205T232353Z`; I was the case's own
+  control sniper shooting the AI's sniper, now removed first); then F at 0.8 s (run
+  `20261205T233344Z`).
+- **Mutation:** the bonus's +40 and a reveal ending with the ability, put back in the deployed mod:
+  D failed at 127 m and F at 1.8 s (run `20261205T235225Z`). An earlier F, measured with the snipers'
+  fire held, passed that mutation at 10.3 s (run `20261205T235002Z`): with nothing to do the spotter
+  kept the ability running. F now runs with fire free.
+- **Open:** in one run a revealed squad stayed in view 20.8 s (run `20261205T234015Z`). F's log
+  showed the control sniper, 99.6 m from it with a 100 m reach, engaging it in a later run; that is
+  the suspected cause, not a measured one.
+- **Screenshots** (run `20261206T000807Z`, `screens/`): `01-rank5-button` (the new icon at cell 8),
+  `02-two-man-squad` (Spot's icon at cell 9), `03-spotter-close-up` (his model, binoculars on the
+  chest, the carbine in his hands), `04` to `06-spotter-firing` (both prone and firing, the carbine
+  shown). Before the carbine model was added the spotter showed no gun (run `20261205T234015Z`).
+- **Regressions** (US): `veterancy_five_ranks` (run `20261205T235526Z`, 24 checks),
+  `squad_weapons_capacity` (`20261205T235651Z`, 10 checks) and `crew_flight` (`20261206T000020Z`, 27
+  checks, after its speed margin was corrected: the plan's Run record, 45).
+- **By hand:** `python scripts/run-runtime-test.py --play sniper_spotter --race allies --enemy-race axis --game-option SLOC=1`
+  (`tests/runtime/play/sniper_spotter.scar`): a five-star sniper, 600 manpower, and enemy squads in
+  the fog 95, 105 and 115 m down his lane.

@@ -29,17 +29,15 @@ import json
 from pathlib import Path
 import runpy
 import sys
-import zlib
 
 from PIL import Image, ImageDraw, ImageFilter
 
 import relic_chunky
-from rgt_icons import encode, fitted, reader
+from rgt_icons import archive_file, encode, fitted, reader, stock_texture
 
 KIT = Path(__file__).resolve().parents[1]
 GAME = KIT.parent
 CONFIG = KIT / 'config/weapon-production.json'
-STOCK = KIT / 'reference/ui-originals/WW2Art/art/ui/ingame'
 TARGET = KIT / 'workspace/Hedgefire/Data/art/ui/ingame'
 REPORT = KIT / 'reports/weapon-production-icons.json'
 
@@ -52,33 +50,6 @@ Sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga']
 ITEM_REPORT = KIT / 'reports/weapon-production-verification.json'
 MOD_DATA = KIT / 'workspace/Hedgefire/Data'
 HELD = KIT / 'config/held-weapon-models.json'
-
-
-def archive_file(archive: Path, wanted: str) -> bytes | None:
-    """The bytes of `wanted` (a path such as art/ui/ingame/x.rgt, any case) in an SGA archive, or None."""
-    sga = Sga(archive)
-    wanted = wanted.lower().replace('\\', '/')
-    for entry in sga.entries:
-        if entry['path'].lower().replace('\\', '/') == wanted:
-            with sga.path.open('rb') as stream:
-                stream.seek(sga.offset + entry['offset'])
-                data = stream.read(entry['compressed'])
-            return zlib.decompress(data) if entry['compressed'] != entry['size'] else data
-    return None
-
-
-def stock_texture(icon: str) -> Path:
-    """The stock RGT of `icon` (for example upgrades\\icon_package_anti_tank), copied from WW2Art.sga once."""
-    relative = icon.replace('\\', '/') + '.rgt'
-    path = STOCK / relative
-    if path.is_file():
-        return path
-    data = archive_file(GAME / 'WW2/Archives/WW2Art.sga', f'art/ui/ingame/{relative}')
-    if data is None:
-        raise SystemExit(f'{icon}: not in WW2Art.sga')
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(data)
-    return path
 
 
 def mounted_ui(config: dict) -> set[str]:

@@ -24,6 +24,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const lib = require('./rgd-edit');
 const localization = require('./localization');
+const spotter = require('./sniper-spotter');
 
 const config = lib.readConfig('veterancy.json');
 const RANK_HASH = {veterancy_rank_04: 1648513076, veterancy_rank_05: 3107732083};
@@ -415,13 +416,16 @@ function plan(relative, data, resolve = defaultResolve) {
     rank4.upgrades = [pathUpgradeRef(auto.kind, auto.path, 4)];
     rank5.upgrades = [pathUpgradeRef(auto.kind, auto.path, 5)];
   }
+  // A US sniper's rank 5 marks the squad, which shows its Spotter button (docs/sniper-spotter.md).
+  const marker = spotter.rank5Marker(relative);
+  if (marker) rank5.upgrades = [...(rank5.upgrades ?? []), marker];
   const paths = listed ? ['offensive', 'defensive'].flatMap(p => [4, 5].map(level => pathUpgradeRef(listed, p, level))) : [];
   return {relative, kind, earning: pathStyle ? 'panzer_elite_paths' : rule === 'purchase' ? 'purchase' : 'combat', thresholds: [...xp, ...values],
     auto_path: auto ? `${auto.kind}_${auto.path}` : null, path_upgrades_listed: paths, rank4, rank5};
 }
 
 const lines = content => [...content.modifiers.map(m => `${short(m.name)} ${m.usage === 'addition' ? '+' : 'x'}${round(m.value)}${m.target ? ` @${short(m.target)}` : ''} (${m.why})`),
-  ...content.actions.map(a => a.why), ...(content.upgrades ?? []).map(u => `upgrade_add ${short(u)}`), ...content.notes.map(n => `note: ${n}`)];
+  ...content.actions.map(a => a.why), ...(content.upgrades ?? []).map(u => `upgrade_add ${u}`), ...content.notes.map(n => `note: ${n}`)];
 
 // Add ranks 4 and 5 (and listed path upgrades) to `data` in place. Returns the report entry, or
 // null for a squad out of scope.
@@ -455,4 +459,4 @@ function strip(data) {
   return copy;
 }
 
-module.exports = {config, STRING, toRef, toRelative, defaultResolve, inScopePath, kindOf, plan, apply, strip, rankEntries, NEW_RANKS, pathUpgradeRef};
+module.exports = {config, STRING, toRef, toRelative, defaultResolve, inScopePath, kindOf, plan, apply, strip, rankEntries, NEW_RANKS, pathUpgradeRef, modifierNode, MAIN_HARDPOINT};

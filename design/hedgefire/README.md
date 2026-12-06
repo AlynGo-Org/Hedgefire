@@ -16,6 +16,7 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 | `veterancy/` | Codex masters of the five-star veterancy textures (ranks 4 and 5 on the unit panel and in the rank-up message, levels 4 and 5 of the Kampfkraft and Panzer Elite path buttons), each with its prompt and references. `scripts/export-veterancy-icons.py` turns them into the game textures; see `docs/veterancy.md`. |
 | `base-reinforcement/` | Codex masters of the four Replacement Depot upgrade icons, one per army, each with its prompt, references and review. `scripts/export-upgrade-icons.py` fits the drawn subject into the icon, lays the stock upgrade badge over it and writes the game textures; see `docs/base-reinforcement.md`. |
 | `squad-weapons/` | Codex masters of the ten Drop icons, one per weapon type (`hedgefire_drop_<type>.png`), each with its prompt and review in the `.json` beside it. `scripts/export-drop-icons.py` fits the weapon into the icon, lays the stock drop badge over it and writes the game textures; see `docs/squad-weapons.md`. |
+| `sniper-spotter/` | The Codex master of the sniper's Spotter button (`hedgefire_call_spotter.png`), with its prompt, references and review in the `.json` beside it. `scripts/export-spotter-icon.py` fits the spotter into the icon, lays the stock white plus of the reinforcement abilities over it and writes the game texture; see `docs/sniper-spotter.md`. |
 
 ## Layout
 

@@ -1,0 +1,62 @@
+-- Probe: can the spotter show binoculars? (docs/sniper-spotter.md, "Precedents and measurements")
+-- The spotter wears the stock US Officer model, which shows meshes on the animator variable
+-- "binocular" (scripts/build-held-weapon-models.py's model reader). A five-star US sniper calls his
+-- spotter in the open; close-ups of the spotter before, with the variable set to 1, and after
+-- setting it back to 0.
+-- Run: python scripts/run-runtime-test.py probe_spotter_binoculars --race allies --enemy-race axis --game-option SLOC=1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local SNIPER = "sbps/races/allies/soldiers/sniper_squad.lua"
+local SPOTTER = "ebps/races/allies/soldiers/hedgefire_spotter.lua"
+local BUTTON = "abilities/hedgefire_call_spotter.lua"
+local group = nil
+
+local function spotter()
+	local squad = SGroup_GetSpawnedSquadAt(group, 1)
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		if Entity_GetBlueprint(entity) == BP_GetEntityBlueprint(SPOTTER) then return entity end
+	end
+	return nil
+end
+local function closeUp()
+	local p = Squad_GetPosition(SGroup_GetSpawnedSquadAt(group, 1))
+	pcall(SGroup_SnapFacePosition, group, World_Pos(p.x + 10, p.y, p.z - 10))
+	Camera_FocusOnPosition(p, false)
+	pcall(Camera_SetOrbit, 0)
+	pcall(Camera_SetZoomDist, 9)
+	pcall(Camera_SetDeclination, 0.75)
+end
+local function variable(value)
+	local ok, problem = pcall(Entity_SetAnimatorVariable, spotter(), "binocular", value)
+	TZ_Log("info", "binocular = " .. value .. ": " .. (ok and "set" or tostring(problem)))
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+		Player_SetResource(me, RT_Manpower, 500)
+		group = SGroup_CreateIfNotFound("tz_psb_sniper")
+		Util_CreateSquads(me, group, BP_GetSquadBlueprint(SNIPER), TZ_NearStart(30, 30))
+		local squad = SGroup_GetSpawnedSquadAt(group, 1)
+		local tries = 0
+		while Squad_GetVeterancyRank(squad) < 5 and tries < 2000 do
+			Squad_IncreaseVeterancyExperience(squad, 25, false, true)
+			tries = tries + 1
+		end
+	end},
+	{name = "call", wait = 2, run = function() Cmd_Ability(group, BP_GetAbilityBlueprint(BUTTON)) end},
+	{name = "the spotter", poll = function() return Squad_Count(SGroup_GetSpawnedSquadAt(group, 1)) == 2 and spotter() ~= nil end, timeout = 5},
+	{name = "close-up", wait = 1, run = closeUp},
+	{name = "before", wait = 8, run = function() pcall(Misc_ClearSelection); TZ_Capture("spotter-before") end},
+	{name = "on", wait = 2, run = function() variable(1) end},
+	{name = "with 1", wait = 3, run = function() closeUp(); TZ_Capture("spotter-binocular-1") end},
+	{name = "with 1 later", wait = 4, run = function() TZ_Capture("spotter-binocular-1-later") end},
+	{name = "off", wait = 2, run = function() variable(0) end},
+	{name = "with 0", wait = 3, run = function() TZ_Capture("spotter-binocular-0") end},
+	{name = "done", wait = 3, run = function() TZ_Check("probe ran", true, "") end},
+})

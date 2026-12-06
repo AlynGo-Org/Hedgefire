@@ -1,0 +1,11 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	"Weapons\\M1911A1_Colt_45",
+
+	"Officer\\Officer",
+	-- Hedgefire: the weapon of his own that this soldier could not show (docs/held-weapon-models.md)
+	"..\\..\\Allies\\Soldiers\\Weapons\\M1_Carbine",
+}

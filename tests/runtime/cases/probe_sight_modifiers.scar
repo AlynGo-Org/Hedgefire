@@ -1,0 +1,82 @@
+-- Probe: how the engine combines sight modifiers (docs/sniper-spotter.md, "Precedents and
+-- measurements"). The spotter's bonus added 40 m to a five-star US sniper's 70 m (35 m stock, rank 1
+-- x1.2, rank 5 x1.667) and the sniper read 127 m, not 110 m (run 20261205T232353Z). Measured here
+-- on US riflemen (35 m stock), with SCAR modifiers, and on a five-star US sniper:
+--   1. +40;  2. x2 then +40;  3. +40 then x2;  4. x4 (140 m: a cap?);  5. x3.6 (126 m);
+--   6. a five-star sniper +40;  7. a five-star sniper x(11/7).
+-- Run: python scripts/run-runtime-test.py probe_sight_modifiers --race allies --enemy-race axis --game-option SLOC=1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local RIFLEMEN = "sbps/races/allies/soldiers/rifleman_squad.lua"
+local SNIPER = "sbps/races/allies/soldiers/sniper_squad.lua"
+local SIGHT = "modifiers\\sight_radius_modifier.lua"
+local groups = {}
+
+local function f(value) return string.format("%.2f", value) end
+local function spawn(name, blueprint, dz)
+	local group = SGroup_CreateIfNotFound("tz_psm_" .. name)
+	SGroup_Clear(group)
+	Util_CreateSquads(me, group, BP_GetSquadBlueprint(blueprint), TZ_NearStart(15, dz))
+	groups[name] = group
+	return group
+end
+local function lead(name) return Squad_EntityAt(SGroup_GetSpawnedSquadAt(groups[name], 1), 0) end
+local function apply(name, usage, value)
+	Modifier_ApplyToEntity(Modifier_Create(MAT_Entity, SIGHT, usage, false, value, ""), lead(name))
+end
+local function read(label, name)
+	TZ_Log("info", label .. ": " .. f(Entity_GetSightOuterRadius(lead(name))) .. " m")
+end
+local function rank(name, target)
+	local squad = SGroup_GetSpawnedSquadAt(groups[name], 1)
+	local tries = 0
+	while Squad_GetVeterancyRank(squad) < target and tries < 2000 do
+		Squad_IncreaseVeterancyExperience(squad, 25, false, true)
+		tries = tries + 1
+	end
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+		for i = 1, 5 do spawn("r" .. i, RIFLEMEN, 20 + 12 * i) end
+		spawn("s6", SNIPER, 100)
+		spawn("s7", SNIPER, 112)
+	end},
+	{name = "stock", wait = 2, run = function()
+		for i = 1, 5 do read("rifleman " .. i .. " stock", "r" .. i) end
+		rank("s6", 5)
+		rank("s7", 5)
+		read("sniper 6 at rank " .. Squad_GetVeterancyRank(SGroup_GetSpawnedSquadAt(groups.s6, 1)), "s6")
+		read("sniper 7 at rank " .. Squad_GetVeterancyRank(SGroup_GetSpawnedSquadAt(groups.s7, 1)), "s7")
+	end},
+	{name = "first modifiers", wait = 1, run = function()
+		apply("r1", MUT_Addition, 40)
+		apply("r2", MUT_Multiplication, 2)
+		apply("r3", MUT_Addition, 40)
+		apply("r4", MUT_Multiplication, 4)
+		apply("r5", MUT_Multiplication, 3.6)
+		apply("s6", MUT_Addition, 40)
+		apply("s7", MUT_Multiplication, 11 / 7)
+	end},
+	{name = "read 1", wait = 1, run = function()
+		read("1. rifleman +40", "r1")
+		read("2a. rifleman x2", "r2")
+		read("3a. rifleman +40", "r3")
+		read("4. rifleman x4", "r4")
+		read("5. rifleman x3.6", "r5")
+		read("6. five-star sniper +40", "s6")
+		read("7. five-star sniper x11/7", "s7")
+		apply("r2", MUT_Addition, 40)
+		apply("r3", MUT_Multiplication, 2)
+	end},
+	{name = "read 2", wait = 1, run = function()
+		read("2b. rifleman x2 then +40", "r2")
+		read("3b. rifleman +40 then x2", "r3")
+		TZ_Check("probe ran", true, "")
+	end},
+})

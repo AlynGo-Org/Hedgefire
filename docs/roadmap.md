@@ -18,7 +18,7 @@ builder's review of the designs; the engine behaviours the designs rest on were 
 | 1 | Some squads die when one man is left: a three-man mortar team's third man is killed automatically when the other two die. This is unnatural. Find every squad in the game whose last man is killed automatically and change it: when that man is left alone, he flees out of the game, running at his full natural speed to the side of the map, leaving it, and disappearing. | [crew-flight.md](crew-flight.md) | Built 2026-12-05, tested in game for all four armies; manual test pending |
 | 2 | Blitzkrieg has several game modes that can be chosen when the game is set up and the map selected. Research them, report, and decide together which ones Hedgefire gets. | [game-options.md](game-options.md) | Approved 2026-12-05; being built |
 | 3 | Blitzkrieg designs many weapons and gives them to the armies in different forms. Add those weapons to Hedgefire, with a proposal of how they enter the game and its gameplay. | [blitzkrieg-weapons.md](blitzkrieg-weapons.md) | Approved 2026-12-05; being built |
-| 4 | When a US sniper reaches his fifth star, he can add a partner. The second man of the two-man team is a spotter: a simple weapon, but binoculars as his main tool, to extend the sniper's sight, as real snipers have an assistant for sight and guidance. The spotter's presence gives the sniper abilities such as more accuracy, sight and range. | [sniper-spotter.md](sniper-spotter.md) | Approved 2026-12-05; being built |
+| 4 | When a US sniper reaches his fifth star, he can add a partner. The second man of the two-man team is a spotter: a simple weapon, but binoculars as his main tool, to extend the sniper's sight, as real snipers have an assistant for sight and guidance. The spotter's presence gives the sniper abilities such as more accuracy, sight and range. | [sniper-spotter.md](sniper-spotter.md) | Built 2026-12-06, tested in game (US, the AI's sniper included); manual test pending |
 | 5 | In combat, infantry keep moving toward the enemy and expose themselves. Remove the pointless forward moves; keep the troops' natural behaviour, but keep the distance to the enemy and pick the best positions. | [infantry-behaviour.md](infantry-behaviour.md) | Built 2026-12-05, tested in game for all four armies; manual test pending |
 | 6 | Retreat should be smart: not always to the base, but to the nearest place where the squad can be reinforced, which may be the nearest building that reinforces, even a teammate's. Exception: engineers always return to the base or main HQ. | [smart-retreat.md](smart-retreat.md) | Built 2026-12-05, tested in game for all four armies (with one change in Hedgefire's engine module); manual test pending |
 | 7 | An option in which no army can use the Company Commander (the support doctrines). | [game-options.md](game-options.md) | Approved 2026-12-05; being built |
@@ -34,7 +34,9 @@ Found in the agent's review of the designs before the owner's (2026-12-05), and 
   spotter, a heavy weapon's crew) and never the shops' stand-in squads.
 - Infantry only locks towed guns, those of the shops' heavy weapons page included.
 - Blitzkrieg's two-man team weapons follow crew flight, and their capture squads too.
-- The five-star sniper's rank modifiers reach the sniper, not his spotter's carbine.
+- The five-star sniper's rank modifiers reach his spotter's carbine as well (measured), so its
+  distances allow for them and he fires as far as a stock carbine
+  ([sniper-spotter.md](sniper-spotter.md#as-built)).
 - Every new SCAR rule follows the multiplayer rule of
   [blitzkrieg-architecture.md](blitzkrieg-architecture.md#rules-for-future-features), and the batch's
   rules are measured together with about 300 squads on the map.

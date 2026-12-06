@@ -127,6 +127,42 @@ class PlanTests(unittest.TestCase):
         self.assertTrue(any('shows no meshes on g43_visible' in failure for failure in result['failures']))
 
 
+OFFICER = 'art/models/races/allies/soldiers/officer_lieutenant.abp'
+OWN_CONFIG = dict(CONFIG, models=dict(CONFIG['models'], m1_carbine_visible='Allies\\Soldiers\\Weapons\\M1_Carbine'),
+                  own_weapons={'animators': {'races\\allies\\soldiers\\officer_lieutenant':
+                                             {'variables': ['M1_Carbine_Visible'], 'for': 'ebps/x/spotter.rgd'}}})
+OWN_SHOWS = dict(SHOWS, **{'art/models/races/allies/soldiers/weapons/m1_carbine': {'m1_carbine_visible'}})
+
+
+class OwnWeaponTests(unittest.TestCase):
+    def test_a_soldiers_own_weapon_gets_its_model_and_nothing_the_shops_sell(self):
+        blueprints = {OFFICER: 'model = { "Weapons\\\\M1911A1_Colt_45", "Officer\\\\Officer" }'}
+        result = build.plan(OWN_CONFIG, {'items': ITEMS, 'animators': []}, StubModels(blueprints, OWN_SHOWS))
+        self.assertEqual(result['failures'], [])
+        (officer,) = result['soldiers']
+        self.assertEqual(officer['blueprint'], OFFICER)
+        self.assertEqual(officer['for'], 'ebps/x/spotter.rgd')
+        self.assertEqual([a['model'] for a in officer['added']], ['Allies\\Soldiers\\Weapons\\M1_Carbine'])
+        self.assertIn(build.OWN_WEAPON, officer['text'])
+        self.assertNotIn(build.OWN, officer['text'])
+
+    def test_an_own_weapon_already_shown_adds_nothing(self):
+        blueprints = {OFFICER: 'model = { "Weapons\\\\M1_Carbine" }'}
+        result = build.plan(OWN_CONFIG, {'items': ITEMS, 'animators': []}, StubModels(blueprints, OWN_SHOWS))
+        self.assertEqual(result['failures'], [])
+        self.assertIsNone(result['soldiers'][0]['text'])
+
+    def test_a_soldier_in_both_lists_fails(self):
+        blueprints = {OFFICER: 'model = { "Officer\\\\Officer" }'}
+        result = build.plan(OWN_CONFIG, {'items': ITEMS, 'animators': [animator('races\\allies\\soldiers\\officer_lieutenant')]},
+                            StubModels(blueprints, OWN_SHOWS))
+        self.assertTrue(any('also picks weapons up' in failure for failure in result['failures']))
+
+    def test_a_missing_blueprint_fails(self):
+        result = build.plan(OWN_CONFIG, {'items': ITEMS, 'animators': []}, StubModels({}, OWN_SHOWS))
+        self.assertTrue(any('own_weapons' in failure for failure in result['failures']))
+
+
 class HeldPartsTests(unittest.TestCase):
     def test_mesh_tags_keep_eight_characters(self):
         for gun in ({'id': 'mg42_hmg'}, {'id': 'm1919'}, {'id': 'cal50'}, {'id': 'x'}):

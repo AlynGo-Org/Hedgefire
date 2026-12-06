@@ -32,6 +32,7 @@ const veterancy = require('./lib/veterancy');
 const squadWeapons = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
 const infantryBehaviour = require('./lib/infantry-behaviour');
+const sniperSpotter = require('./lib/sniper-spotter');
 const pathMarks = require('./lib/path-marks');
 
 const args = process.argv.slice(2);
@@ -121,6 +122,9 @@ for (const relative of [...vanillaSquads, ...modSquads].filter(veterancy.inScope
     // The infantry behaviour layer (scripts/lib/infantry-behaviour.js; build-infantry-behaviour.js
     // --check verifies it): a close-range squad gets the close-range attack plan.
     infantryBehaviour.apply(relative, data);
+    // The sniper spotter layer (scripts/lib/sniper-spotter.js; build-sniper-spotter.js --check
+    // verifies it): the US sniper squads' spotter row, button and bonus.
+    sniperSpotter.apply(relative, data);
     squads.push({...entry, written_by: 'build-veterancy.js'});
     files.push({relative, candidate: lib.rebuild(original, data)});
   } else {
@@ -354,7 +358,7 @@ for (const {where, object, animation} of decorations) {
 }
 // Every upgrade the squads and the building reference exists.
 const exists = ref => [lib.source, lib.vanilla].some(root => fs.existsSync(path.join(root, ref.replace(/\.lua$/, '.rgd').replaceAll('\\', '/'))));
-for (const squad of squads) for (const ref of [...squad.path_upgrades_listed, ...[...squad.rank4, ...squad.rank5].filter(l => l.startsWith('upgrade_add ')).map(l => `upgrade\\axis_pe\\${l.slice(12)}.lua`)]) verify(exists(ref), `${squad.relative}: missing ${ref}`);
+for (const squad of squads) for (const ref of [...squad.path_upgrades_listed, ...[...squad.rank4, ...squad.rank5].filter(l => l.startsWith('upgrade_add ')).map(l => l.slice(12))]) verify(exists(ref), `${squad.relative}: missing ${ref}`);
 if (fs.existsSync(localization.UCS_PATH)) {
   try { localization.checkFeatureStrings('veterancy', strings); } catch (error) { failures.push(error.message); }
 } else failures.push('No UCS file');

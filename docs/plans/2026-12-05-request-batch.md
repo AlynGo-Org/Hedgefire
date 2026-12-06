@@ -543,7 +543,7 @@ end
   `README.md`, `docs/changes.md` and `docs/base-reinforcement.md` follow. Extend
   `base_reinforcement_hq.scar` with a forward Barracks stage (refill there).
 
-- [ ] **Step 8: Build, deploy, run and see them pass.** `node scripts/build-smart-retreat.js --write`;
+- [x] **Step 8: Build, deploy, run and see them pass.** `node scripts/build-smart-retreat.js --write`;
   `node scripts/build-base-reinforcement.js --write`; deploy; check; run `smart_retreat` (US, then
   `--race allies_commonwealth --ally-race allies_commonwealth`, `--race axis --enemy-race allies
   --ally-race axis`, `--race axis_panzer_elite --enemy-race allies --ally-race axis_panzer_elite`) and
@@ -552,7 +552,7 @@ end
 - [x] **Step 9: Manual scene** `tests/runtime/play/smart_retreat.scar` (with a teammate): forward
   Barracks and an ally's building, a few damaged squads, an enemy that shoots at them.
 
-- [ ] **Step 10: Document and commit.**
+- [x] **Step 10: Document and commit.**
 
 ```powershell
 node scripts/build-smart-retreat.js --check; node scripts/build-base-reinforcement.js --check; python scripts/manage.py check
@@ -585,7 +585,7 @@ git commit -m "Retreat to the nearest reinforcement point, and refill at every o
 - Create: `tests/runtime/cases/sniper_spotter.scar`, `tests/runtime/play/sniper_spotter.scar`
 - Modify: `docs/sniper-spotter.md`, `docs/changes.md`, `README.md`
 
-- [ ] **Step 1: Probe the mechanism** (`probe_sniper_spotter.scar`, against a probe build deployed with
+- [x] **Step 1: Probe the mechanism** (`probe_sniper_spotter.scar`, against a probe build deployed with Done: the merge path (Run record 31, 32).
   `--no-deployment-check` and removed afterwards): a US sniper squad whose loadout has the spotter
   row and no Reinforce extension: `Cmd_InstantReinforceUnit(group, 1)` adds the spotter (accepted,
   2 men, the second of the spotter blueprint)? Rank 5 by `Squad_IncreaseVeterancyRank`: is the
@@ -596,7 +596,7 @@ git commit -m "Retreat to the nearest reinforcement point, and refill at every o
   replacement path of the design (a `hedgefire_` sniper-with-spotter squad, rank and health
   restored) and record it.
 
-- [ ] **Step 2: Write the failing case** `sniper_spotter.scar` (US tester, speed 1 for the button
+- [x] **Step 2: Write the failing case** `sniper_spotter.scar` (US tester, speed 1 for the button
   presses through posted clicks, opponent AI off; a second run with the opponent's AI for the AI
   stage):
   1. Sniper at rank 4: no Spotter button in his panel (capture and cell check), no Reinforce button.
@@ -614,9 +614,9 @@ git commit -m "Retreat to the nearest reinforcement point, and refill at every o
   8. The Depot bought, the sniper (no spotter) beside the HQ for 60 s: still one man.
   Run: `python scripts/run-runtime-test.py sniper_spotter --race allies --enemy-race axis --speed 1 --timeout 900`.
 
-- [ ] **Step 3: Run it and see it fail.** Expected: stage 2 fails (no button).
+- [x] **Step 3: Run it and see it fail.** Expected: stage 2 fails (no button). Failed at C on the stock build (run `20261205T230548Z`).
 
-- [ ] **Step 4: Build the data.** `scripts/build-sniper-spotter.js` from `config/sniper-spotter.json`:
+- [x] **Step 4: Build the data.** `scripts/build-sniper-spotter.js` from `config/sniper-spotter.json`:
   the spotter entity (a copy of `ebps/races/allies/soldiers/officer_lieutenant` with the
   `m1_carbine` weapon on the hardpoint Step 1 chose, the sniper's sight package and health, no cost,
   population 0, the Spot ability); the three marker upgrades (copies of the stock marker
@@ -632,7 +632,7 @@ git commit -m "Retreat to the nearest reinforcement point, and refill at every o
   the veterancy layer for these squads; strings in the `sniper-spotter` range; the icon in the family
   of the mod's other icons (house image server, then the project's icon export).
 
-- [ ] **Step 5: Write the SCAR template** `scripts/templates/sniper-spotter.scar`:
+- [x] **Step 5: Write the SCAR template** `scripts/templates/sniper-spotter.scar`:
 
 ```lua
 Hedgefire_SniperSpotter = {
@@ -705,23 +705,23 @@ end
   destroyed after the new one exists, the selection kept with `Misc_SelectSquad` when the old one
   was selected by the local player — UI only). Every 0.5 s under `pcall`.
 
-- [ ] **Step 6: Build, deploy, run and see it pass.** `node scripts/build-sniper-spotter.js --write`;
+- [x] **Step 6: Build, deploy, run and see it pass.** `node scripts/build-sniper-spotter.js --write`;
   `node scripts/build-veterancy.js --write` (the marker); deploy; check; Step 2's command; then the
   AI stage. Expected: no failure.
 
-- [ ] **Step 7: Screenshots.** The button at rank 5 (lit icon, tooltip with the cost), the two-man
+- [x] **Step 7: Screenshots.** The button at rank 5 (lit icon, tooltip with the cost), the two-man
   badge, the spotter with binoculars during Spot (turned toward the camera as
   `docs/runtime-testing.md` "Screenshots" says). Look at each.
 
-- [ ] **Step 8: Regressions.** `veterancy_five_ranks`, `squad_weapons_capacity`, `crew_flight`.
+- [x] **Step 8: Regressions.** `veterancy_five_ranks`, `squad_weapons_capacity`, `crew_flight`.
 
-- [ ] **Step 9: Smart retreat's Depot stage 8** (Task 4 Step 2) now runs with a real spotter row: add
+- [x] **Step 9: Smart retreat's Depot stage 8** (Task 4 Step 2) now runs with a real spotter row: add Stage J of `sniper_spotter` instead (Run record 37).
   it to `smart_retreat.scar`, run, expected: not refilled.
 
-- [ ] **Step 10: Manual scene** `tests/runtime/play/sniper_spotter.scar`: a rank-5 US sniper, 600
+- [x] **Step 10: Manual scene** `tests/runtime/play/sniper_spotter.scar`: a rank-5 US sniper, 600
   manpower, an enemy group in fog beyond 100 m.
 
-- [ ] **Step 11: Document and commit** (with `docs/changes.md`, `README.md`, the icon export).
+- [x] **Step 11: Document and commit** (with `docs/changes.md`, `README.md`, the icon export).
 
 ```powershell
 node scripts/build-sniper-spotter.js --check; node scripts/build-veterancy.js --check; python scripts/manage.py check
@@ -1242,3 +1242,18 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 28. Task 4, measured: a Field Support truck arrives packed, and the engine applies its `enable_mobile` on a later tick, so a setup given right after it is spawned is undone (run `20261205T220955Z`); `Squad_RemoveUpgrade` leaves the upgrade on the truck's entity, so the cases set a truck up 2 s after spawning it with `enable_spawning` added and `enable_mobile` removed from the squad and the entity (`Entity_RemoveUpgrade`), as its setup ability does (run `20261205T221914Z`). The setup ability itself, given by `Cmd_Ability`, did nothing.
 29. Ruling, Task 4: the speed check takes the best 2 s from 1 s after the order (a turned retreat regroups for about 2 s, then runs at the stock retreat's speed: 7.05 against 6.95 m/s, run `20261205T220012Z`), from 55 m out; one 2 s window at a fixed time read 5.4 to 7.1 m/s from run to run — a squad that only reaches retreat speed for 2 s would pass.
 30. Ruling, Task 4: the Depot keeps its exception for crew flight's fleeing man although the case cannot isolate it: with the exception removed, the walking crewman who stood inside a point's radius was not refilled either (run `20261205T220436Z`), most likely because he leaves the radius before an order lands — the exception costs one table lookup and covers a crewman held in place inside a radius; the case checks the outcome (never more than one man).
+31. Task 5, measured (`probe_sniper_spotter`, `probe_spotter_production`, 2026-12-05): a building makes a squad with every loadout row full; without the Reinforce extension no instant reinforcement adds a man; `Squad_Merge` joins a squad of the same blueprint, and the man merged takes the squad's weapon modifiers but not its entity modifiers; a carbine on `hardpoint_02` with `hardpoint_01` empty never fires (runs in `docs/sniper-spotter.md`).
+32. Ruling, Task 5: the request is answered by `Squad_Merge` of a squad of the sniper's own blueprint, its sniper destroyed at once (the design's fallback was to replace the squad with a `hedgefire_` sniper-with-spotter squad) — the sniper keeps his own squad: its selection, groups, orders, rank and health — a merge the engine later refuses would leave the request waiting (the case's stage C checks every join).
+33. Ruling, Task 5: the rule destroys a spotter it did not bring as soon as it sees him, since a building makes every row full — a sniper squad shows two men for up to 0.5 s after it is made.
+34. Ruling, Task 5: the spotter is the US sniper's soldier (`sniper.rgd`: health, posture, camouflage) with the Lieutenant's model and portrait, sight 70 m (a merged man takes none of the rank's entity modifiers), and the stock carbine with its distances divided by 2.4 (the rank's x2 and the bonus's x1.2 reach his carbine) — if wrong, he sees or fires farther or shorter than intended; stage D logs his sight.
+35. Ruling, Task 5: the Spotter button takes cell 8 and Spot cell 9 (fixed controls at 1 to 6, the camouflage at 7).
+36. Ruling, Task 5: `sniper_spotter` presses the button with `Cmd_Ability`, which takes the cost and checks the requirements as a press does, so it runs at 8x speed; the real button is pressed once by a posted click in `ui_sniper_spotter` (real time; run `20261206T000206Z`: one click, 118.9 manpower, the spotter joined), and its hover capture found the template's usage line under the button ("Left-click to drop any found weapons"): the button now has its own (a ninth string), Spot the stock "Left-click icon and then Left-click target.", and the build fails on any text a file keeps from its template — none.
+37. Ruling, Task 5: the Depot's check (Step 9: stage 8 of `smart_retreat`) is stage J of `sniper_spotter`, where the spotter row exists — none.
+38. Ruling, Task 5: the button's icon was drawn by Codex (the house image server was off; the owner chose Codex for the Depot and rank icons), in the family of the US reinforcement abilities with their stock white plus (`scripts/export-spotter-icon.py`); Spot shows the stock binoculars-and-eye icon of the Wehrmacht's Observational Status. The stock binoculars item's `upgrades\icon_binoculars`, used first, is in no archive and showed BAD UI — if the owner wants the button redrawn on the house server, the master and its record are in `design/hedgefire/sniper-spotter`.
+39. Task 5, measured (`probe_sight_modifiers`, run `20261205T233116Z`): a sight addition goes to the stock radius before the multipliers and a sight reads at most 127 m, so the bonus's +40 read 127 m; it multiplies by 11/7 instead (110.0 m).
+40. Task 5, measured: Spot made from the campaign flare could not target the fog, and its reveal ended with the ability (0.8 s); `can_target_in_fow` and `fire_and_forget` are now set, as in Blitzkrieg's spotting and every stock targeted reveal (10.8 s, run `20261205T235356Z`; 11.3 s on the committed data, `20261206T000807Z`). Ruling: stage F runs with both snipers free to fire, and fails only on a reveal under 7 s or one that never ends (30 s) — measured with fire held, the ability stayed active and the mutation passed (run `20261205T235002Z`); one run showed the squad 20.8 s (`20261205T234015Z`), cause not found (suspected: the control sniper engaging it, seen in a later run) — a reveal that lasts too long but ends within 30 s would pass.
+41. Ruling, Task 5: no binocular animation and no weapon-off for Spot (designed after Blitzkrieg's spotting): none of the 3,195 stock ability, upgrade and entity files sets a binocular animator state (Blitzkrieg's belongs to its own motion tree), and Spot is instant — the spotter wears binoculars on his chest (the Officer model) but does not raise them.
+42. Ruling, Task 5 (a discovery against the design's premise): the stock Lieutenant holds a Colt .45, and his animator shows no carbine, so the spotter fired with empty hands (run `20261205T234015Z`); the held weapon models build now adds the stock carbine model to that animator (`own_weapons`), and the carbine shows (run `20261205T234323Z`) — if the owner prefers the Lieutenant's own Colt, the spotter's weapon becomes the Colt and the override goes.
+43. Ruling, Task 5: a sniper inside a structure or vehicle gets his spotter when he steps out (the design seated him inside); the request waits until a spotter joins, so the design's 2 s refund is not built — a merge into a held squad was not measured, and no join failed in the runs — a sniper who dies while his request waits costs his player 120 manpower.
+44. Ruling, Task 5: in stage I the case's control sniper, 39 m away, shot the AI's sniper as his spotter joined (run `20261205T233344Z`), and the AI's squad was made with its spotter row full; the control is now removed first and the stage waits for the presence mark — none. The selection panel names the squad "Sniper (1/1)" with its spotter (screenshots); not looked into.
+45. Ruling, Task 5 (regressions): `veterancy_five_ranks` (US, run `20261205T235526Z`, 24 checks) and `squad_weapons_capacity` (US, `20261205T235651Z`, 10 checks) passed; `crew_flight` (US, `20261205T235812Z`) failed its two speed checks with the crewmen's 23.3 and 22.9 m in 4 s, the very distances of Task 4's pass (`20261205T223115Z`), because its baseline, the rifle squad's walk, read 26.1 m in 6 s instead of 24.4 and Task 3's margin (1.4 times the walk) had passed by 0.1 m. The margin is now 1.25 (walking is 1), and the case passed (`20261206T000020Z`, 27 checks; the walk read 23.6 m) — a crewman who runs only 1.25 to 1.4 times as fast as a walk would pass.

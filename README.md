@@ -62,10 +62,11 @@ squad under fire stays in cover, through Hedgefire's copies of the stock squad A
 on his own side instead of dying: `docs/crew-flight.md`. A retreating squad runs to the nearest
 place where it can be reinforced, its own or a teammate's, and engineers to their HQ, through a SCAR
 rule and one more change in Hedgefire's engine module (a retreating squad takes a new retreat order):
-`docs/smart-retreat.md`.
+`docs/smart-retreat.md`. A five-star US sniper can call a spotter, who joins his squad and lets him
+see and shoot farther and hit more often, and whose Spot shows a far point: `docs/sniper-spotter.md`.
 Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
-veterancy squad layer, the squad weapons layer and the infantry behaviour layer, which every build
-that writes a squad file applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the
+veterancy squad layer, the squad weapons layer, the infantry behaviour layer and the sniper spotter
+layer, which every build that writes a squad file applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the
 weapon production layer, which every build that writes a shop building or one of its own buttons
 applies, and the mod's `scarutil.scar` imports, and its copies of stock AI scripts (`ai-scripts.js`));
 SCAR and AI templates that a build fills in are in `scripts/templates/`.

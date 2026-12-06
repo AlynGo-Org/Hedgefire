@@ -1,0 +1,324 @@
+-- Case: the sniper's spotter (docs/sniper-spotter.md), US tester, the opponent's AI off, fixed starts
+-- (the western start of 2p_argentan_crossroads, whose lanes 70 and 100 m out are clear), the map not
+-- revealed. The button is pressed with Cmd_Ability, which takes the cost and checks the requirements as
+-- a press does; its showing is looked at in screenshots.
+-- A. A US sniper squad S and a control C: each is made with both rows full (as a building makes it),
+--    and the rule takes the spotter it did not bring away: one man each.
+-- B. At rank 4 the button does nothing (no charge, no request mark, one man); no instant reinforcement.
+-- C. At rank 5 the button takes 120 manpower and brings the spotter: two men, the second a spotter.
+-- D. The bonus: the sniper's sight 110 m (the control's 70).
+-- E. An enemy squad 108 m away in S's lane: S fires at it; C, 108 m from one in its lane, does not.
+-- F. Spot, with S's sight cut by a modifier: an enemy squad 95 m away is hidden, Spot on it shows it
+--    for at least 7 s (its reveal lasts 10 s), and it is hidden again within 30 s.
+-- G. The spotter killed: one man, the presence mark and the bonus gone (sight 70), and the button
+--    brings a new spotter.
+-- H. The sniper killed with his spotter alive: crew flight takes the spotter, and he is gone within
+--    70 s.
+-- I. The opponent (an AI player) with a five-star US sniper and 300 manpower: a spotter joins within
+--    3 s and its manpower is 120 lower.
+-- J. With the Replacement Depot, a five-star sniper without a spotter beside the HQ stays one man.
+-- K. Screenshots of a sniper and his spotter in the open, turned to the camera: the spotter's model,
+--    then his carbine while he fires at a target 25 m away.
+-- Run: python scripts/run-runtime-test.py sniper_spotter --race allies --enemy-race axis --game-option SLOC=1 --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+local SNIPER_SQUAD = "sbps/races/allies/soldiers/sniper_squad.lua"
+local SPOTTER = "ebps/races/allies/soldiers/hedgefire_spotter.lua"
+local BUTTON = "abilities/hedgefire_call_spotter.lua"
+local SPOT = "abilities/hedgefire_spotter_spot.lua"
+local PRESENT = "upgrade/allies/hedgefire_spotter_present.lua"
+local REQUESTED = "upgrade/allies/hedgefire_spotter_requested.lua"
+local DEPOT = "upgrade/allies/hedgefire_replacement_depot.lua"
+local TARGET = "sbps/races/axis/soldiers/grenadier_squad.lua"
+local groups, state = {}, {}
+
+-- A blueprint, or nil where the build has not made it (an engine call given nil stops every script).
+local function blueprint(get, path)
+	local ok, found = pcall(get, path)
+	if ok then return found end
+	return nil
+end
+local function hasUpgrade(squad, path)
+	local upgrade = blueprint(BP_GetUpgradeBlueprint, path)
+	return upgrade ~= nil and Squad_HasUpgrade(squad, upgrade)
+end
+
+local function f(value) return string.format("%.1f", value) end
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function alive(group) return group ~= nil and SGroup_CountSpawned(group) > 0 end
+local function spawn(name, owner, blueprint, position)
+	local group = SGroup_CreateIfNotFound("tz_ss_" .. name)
+	if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+	SGroup_Clear(group)
+	Util_CreateSquads(owner, group, BP_GetSquadBlueprint(blueprint), position)
+	groups[name] = group
+	return group
+end
+-- The squad's spotter and sniper entities (nil when missing).
+local function members(group)
+	local squad = first(group)
+	local spotter, sniper = nil, nil
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		if Entity_GetBlueprint(entity) == blueprint(BP_GetEntityBlueprint, SPOTTER) then spotter = entity else sniper = entity end
+	end
+	return spotter, sniper
+end
+-- Experience in steps of 25 until the squad reaches `target` (Squad_IncreaseVeterancyRank refuses
+-- its arguments, probe_sniper_spotter run 20261205T224459Z).
+local function rank(group, target)
+	local squad = first(group)
+	local tries = 0
+	while Squad_GetVeterancyRank(squad) < target and tries < 2000 do
+		Squad_IncreaseVeterancyExperience(squad, 25, false, true)
+		tries = tries + 1
+	end
+end
+local function press(group)
+	local button = blueprint(BP_GetAbilityBlueprint, BUTTON)
+	if button == nil then TZ_Log("info", "no Spotter button"); return end
+	local ok, problem = pcall(Cmd_Ability, group, button)
+	if not ok then TZ_Log("info", "Cmd_Ability(button) raised " .. tostring(problem)) end
+end
+local function sight(entity) return Entity_GetSightOuterRadius(entity) end
+-- The spotter of `group` uses Spot on `target`'s position.
+local function spot(group, target)
+	local spotter = members(group)
+	local eg = EGroup_CreateIfNotFound("tz_ss_spotter")
+	EGroup_Clear(eg)
+	EGroup_Add(eg, spotter)
+	local ok, problem = pcall(Cmd_Ability, eg, BP_GetAbilityBlueprint(SPOT), Squad_GetPosition(target))
+	TZ_Log("info", "Spot " .. (ok and "ordered" or tostring(problem)))
+end
+local function look(group, name)
+	local squad = first(group)
+	Camera_FocusOnPosition(Squad_GetPosition(squad), false)
+	pcall(Misc_SelectSquad, squad, true)
+	TZ_Capture(name)
+end
+-- Steps: watch both squads for `seconds`: whether each one fires.
+local function watchSteps(label, seconds)
+	local data = {}
+	return {
+		{name = label .. ": watch", poll = function()
+			data.since = data.since or World_GetGameTime()
+			for _, name in ipairs({"s", "c"}) do
+				local ok, attacking = pcall(Squad_IsAttacking, first(groups[name]), 1)
+				if ok and attacking then data[name] = true end
+			end
+			return World_GetGameTime() - data.since >= seconds
+		end, timeout = seconds + 5},
+		{name = label .. ": result", run = function()
+			TZ_Check("E: the sniper with a spotter fires at 108 m", data.s == true, "")
+			TZ_Check("E: a five-star sniper without one does not", data.c ~= true, "")
+		end},
+	}
+end
+
+local steps = {
+	{name = "setup", run = function()
+		AI_Enable(enemy, false)
+		Player_SetResource(me, RT_Manpower, 1000)
+		spawn("s", me, SNIPER_SQUAD, TZ_NearStart(15, 70))
+		spawn("c", me, SNIPER_SQUAD, TZ_NearStart(15, 100))
+		TZ_Log("info", "S as made: " .. Squad_Count(first(groups.s)) .. " men")
+	end},
+	{name = "A: the uncalled spotters taken away", wait = 2, run = function()
+		TZ_Check("A: a spotter the rule did not bring is taken away", Squad_Count(first(groups.s)) == 1 and Squad_Count(first(groups.c)) == 1,
+			"S " .. Squad_Count(first(groups.s)) .. ", C " .. Squad_Count(first(groups.c)) .. " men")
+		rank(groups.s, 4)
+		TZ_Log("info", "S at rank " .. Squad_GetVeterancyRank(first(groups.s)))
+		state.manpower = Player_GetResource(me, RT_Manpower)
+		press(groups.s)
+	end},
+	{name = "B: rank 4", wait = 2, run = function()
+		local squad = first(groups.s)
+		TZ_Check("B: below rank 5 the button does nothing", not hasUpgrade(squad, REQUESTED) and Squad_Count(squad) == 1
+			and Player_GetResource(me, RT_Manpower) >= state.manpower, "men " .. Squad_Count(squad) .. ", manpower " .. f(state.manpower) .. " -> " .. f(Player_GetResource(me, RT_Manpower)))
+		local okNow, now = pcall(Squad_CanInstantReinforceNow, squad)
+		TZ_Check("B: no reinforcement fills the spotter's row", okNow and now == false, tostring(now))
+		rank(groups.s, 5)
+		rank(groups.c, 5)
+		TZ_Log("info", "S at rank " .. Squad_GetVeterancyRank(first(groups.s)) .. ", C at rank " .. Squad_GetVeterancyRank(first(groups.c)))
+		look(groups.s, "rank5-button")
+	end},
+	{name = "C: press at rank 5", wait = 3, run = function()
+		Player_SetResource(me, RT_Manpower, 500)
+		state.manpower = Player_GetResource(me, RT_Manpower)
+		state.pressed = World_GetGameTime()
+		press(groups.s)
+	end},
+	-- Required: every later stage needs the spotter (an engine call given nil stops every script).
+	{name = "C: the spotter joins", poll = function()
+		local spotter = members(groups.s)
+		return spotter ~= nil
+	end, timeout = 5, required = true},
+	{name = "C: joined", run = function()
+		local squad = first(groups.s)
+		local spotter, sniper = members(groups.s)
+		local paid = state.manpower - Player_GetResource(me, RT_Manpower) + 4 * (World_GetGameTime() - state.pressed)
+		TZ_Check("C: the button takes 120 manpower", paid >= 112 and paid <= 128, f(paid) .. " (income allowed for)")
+		TZ_Check("C: two men, the second a spotter", Squad_Count(squad) == 2 and spotter ~= nil and sniper ~= nil, Squad_Count(squad) .. " men")
+		TZ_Check("C: the request mark is gone", not hasUpgrade(squad, REQUESTED), "")
+	end},
+	{name = "D: the bonus", wait = 2, run = function()
+		local spotter, sniper = members(groups.s)
+		local _, control = members(groups.c)
+		TZ_Check("D: the presence mark", hasUpgrade(first(groups.s), PRESENT), "")
+		TZ_Check("D: the sniper sees 110 m with his spotter", math.abs(sight(sniper) - 110) < 0.5, f(sight(sniper)) .. " m; the control " .. f(sight(control)) .. " m")
+		TZ_Log("info", "D: the spotter sees " .. f(sight(spotter)) .. " m")
+		look(groups.s, "two-man-squad")
+	end},
+	{name = "E: targets 108 m away", wait = 3, run = function()
+		local t1 = spawn("t1", enemy, TARGET, TZ_NearStart(123, 70))
+		local t2 = spawn("t2", enemy, TARGET, TZ_NearStart(123, 100))
+		SGroup_SetInvulnerable(t1, true)
+		SGroup_SetInvulnerable(t2, true)
+		TZ_Log("info", "E: S " .. f(World_DistancePointToPoint(Squad_GetPosition(first(groups.s)), Squad_GetPosition(first(t1)))) .. " m from its target, C " ..
+			f(World_DistancePointToPoint(Squad_GetPosition(first(groups.c)), Squad_GetPosition(first(t2)))) .. " m from its")
+	end},
+}
+TZ_Append(steps, watchSteps("E", 30))
+TZ_Append(steps, {
+	{name = "F: Spot", run = function()
+		SGroup_DestroyAllSquads(groups.t1)
+		SGroup_DestroyAllSquads(groups.t2)
+		local spotter, sniper = members(groups.s)
+		local modifier = Modifier_Create(MAT_Entity, "modifiers\\sight_radius_modifier.lua", MUT_Multiplication, false, 0.25, "")
+		state.blind = {Modifier_ApplyToEntity(modifier, spotter), Modifier_ApplyToEntity(modifier, sniper)}
+		state.hidden = spawn("hidden", enemy, TARGET, TZ_NearStart(110, 70))
+		SGroup_SetInvulnerable(state.hidden, true)
+	end},
+	-- Spot as in play, both snipers free to fire. A reveal that ends with the ability showed the
+	-- squad for under 2 s (runs 20261205T233344Z, 20261205T235002Z); held fire hid that defect, as
+	-- the ability then stayed active (run 20261205T235002Z: 10.3 s). The squad may stay in view
+	-- longer when something else sees it (run 20261205T234015Z: 20.8 s, cause not found), so a
+	-- reveal fails only when it ends early or never (30 s). Each 2 s the log says who engages.
+	{name = "F: hidden", wait = 2, run = function()
+		local squad = first(state.hidden)
+		TZ_Log("info", "F: the enemy squad " .. f(World_DistancePointToPoint(Squad_GetPosition(first(groups.s)), Squad_GetPosition(squad))) .. " m away")
+		TZ_Check("F: hidden before Spot", not Player_CanSeeSquad(me, squad, false), "")
+		spot(groups.s, squad)
+		state.spotted = nil
+	end},
+	{name = "F: shown", poll = function()
+		if Player_CanSeeSquad(me, first(state.hidden), false) then state.spotted = state.spotted or World_GetGameTime() end
+		return state.spotted ~= nil
+	end, timeout = 8},
+	{name = "F: hidden again", poll = function()
+		local now = World_GetGameTime() - (state.spotted or World_GetGameTime())
+		state.next = state.next or 0
+		if now >= state.next then
+			local okS, s = pcall(Squad_IsAttacking, first(groups.s), 1)
+			local okC, c = pcall(Squad_IsAttacking, first(groups.c), 1)
+			TZ_Log("info", "F: at " .. f(now) .. " s seen " .. tostring(Player_CanSeeSquad(me, first(state.hidden), false))
+				.. ", S attacking " .. tostring(okS and s) .. ", C attacking " .. tostring(okC and c))
+			state.next = state.next + 2
+		end
+		return not Player_CanSeeSquad(me, first(state.hidden), false)
+	end, timeout = 30},
+	{name = "F: done", run = function()
+		local shown = World_GetGameTime() - (state.spotted or World_GetGameTime())
+		TZ_Check("F: Spot shows it for its 10 s", shown >= 7, f(shown) .. " s")
+		for i = 1, table.getn(state.blind) do Modifier_Remove(state.blind[i]) end
+		SGroup_DestroyAllSquads(state.hidden)
+	end},
+	{name = "G: the spotter killed", wait = 1, run = function()
+		local spotter = members(groups.s)
+		Entity_Kill(spotter)
+	end},
+	{name = "G: gone", wait = 2, run = function()
+		local squad = first(groups.s)
+		local _, sniper = members(groups.s)
+		TZ_Check("G: one man, the presence mark gone", Squad_Count(squad) == 1 and not hasUpgrade(squad, PRESENT), Squad_Count(squad) .. " men")
+		TZ_Check("G: the bonus gone (sight 70 m)", math.abs(sight(sniper) - 70) < 0.5, f(sight(sniper)) .. " m")
+		Player_SetResource(me, RT_Manpower, 500)
+		press(groups.s)
+	end},
+	{name = "G: called again", poll = function()
+		return members(groups.s) ~= nil
+	end, timeout = 5, required = true},
+	{name = "G: a new spotter", run = function()
+		TZ_Check("G: the button brings a new spotter", Squad_Count(first(groups.s)) == 2, Squad_Count(first(groups.s)) .. " men")
+	end},
+	{name = "H: the sniper killed", wait = 1, run = function()
+		local _, sniper = members(groups.s)
+		Entity_Kill(sniper)
+	end},
+	{name = "H: the spotter leaves", poll = function()
+		return alive(groups.s) and Hedgefire_CrewFlight_IsFleeing(first(groups.s))
+	end, timeout = 5},
+	{name = "H: gone", poll = function() return not alive(groups.s) end, timeout = 75},
+	{name = "H: done", run = function() TZ_Check("H: the spotter left the battle", not alive(groups.s), "") end},
+	{name = "I: the AI's sniper", run = function()
+		-- The control sniper, 39 m away with a 100 m reach, would shoot the AI's sniper.
+		SGroup_DestroyAllSquads(groups.c)
+		local group = spawn("ai", enemy, SNIPER_SQUAD, TZ_NearStart(40, 130))
+		rank(group, 5)
+		Player_SetResource(enemy, RT_Manpower, 300)
+		state.aiTime = World_GetGameTime()
+		TZ_Log("info", "I: the opponent is an AI player: " .. tostring(AI_IsAIPlayer(enemy)) .. ", rank " .. Squad_GetVeterancyRank(first(group)))
+	end},
+	-- The squad is made with its spotter row full, as a building makes it; the rule takes that
+	-- spotter away first, so a called spotter is the one the presence mark comes with.
+	{name = "I: the AI calls one", poll = function()
+		return hasUpgrade(first(groups.ai), PRESENT) and members(groups.ai) ~= nil
+	end, timeout = 5},
+	{name = "I: done", run = function()
+		local paid = 300 - Player_GetResource(enemy, RT_Manpower) + 4 * (World_GetGameTime() - state.aiTime)
+		TZ_Check("I: the AI's sniper has a spotter", Squad_Count(first(groups.ai)) == 2, Squad_Count(first(groups.ai)) .. " men")
+		TZ_Check("I: the AI paid 120 manpower", paid >= 112 and paid <= 128, f(paid) .. " (income allowed for)")
+	end},
+	{name = "J: the Depot", run = function()
+		Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(DEPOT))
+		local group = spawn("j", me, SNIPER_SQUAD, TZ_NearStart(8, 8))
+		rank(group, 5)
+	end},
+	{name = "J: beside the HQ", wait = 20, run = function()
+		TZ_Check("J: the Depot does not fill the spotter's row", Squad_Count(first(groups.j)) == 1 and Player_HasUpgrade(me, BP_GetUpgradeBlueprint(DEPOT)),
+			Squad_Count(first(groups.j)) .. " men")
+		SGroup_DestroyAllSquads(groups.j)
+	end},
+	-- K. The spotter's look, in the open and turned to the camera (docs/runtime-testing.md,
+	-- "Screenshots"): his model and binoculars, then his carbine while he fires at a target 25 m away.
+	{name = "K: a sniper in the open", run = function()
+		SGroup_DestroyAllSquads(groups.ai)
+		Player_SetResource(me, RT_Manpower, 500)
+		local group = spawn("k", me, SNIPER_SQUAD, TZ_NearStart(30, 30))
+		rank(group, 5)
+	end},
+	{name = "K: call", wait = 2, run = function() press(groups.k) end},
+	{name = "K: the spotter", poll = function() return members(groups.k) ~= nil end, timeout = 5},
+	{name = "K: close-up", wait = 1, run = function()
+		SGroup_SetInvulnerable(groups.k, true)  -- the target fires back
+		local p = Squad_GetPosition(first(groups.k))
+		pcall(SGroup_SnapFacePosition, groups.k, World_Pos(p.x + 10, p.y, p.z - 10))
+		Camera_FocusOnPosition(p, false)
+		pcall(Camera_SetOrbit, 0)
+		pcall(Camera_SetZoomDist, 9)
+		pcall(Camera_SetDeclination, 0.75)
+	end},
+	{name = "K: capture", wait = 8, run = function()
+		pcall(Misc_ClearSelection)
+		TZ_Capture("spotter-close-up")
+	end},
+	{name = "K: a target", wait = 3, run = function()
+		local p = Squad_GetPosition(first(groups.k))
+		SGroup_SetInvulnerable(spawn("k_target", enemy, TARGET, World_Pos(p.x + 18, p.y, p.z - 18)), true)
+	end},
+	{name = "K: firing 1", wait = 6, run = function() TZ_Capture("spotter-firing-1") end},
+	{name = "K: firing 2", wait = 1, run = function() TZ_Capture("spotter-firing-2") end},
+	{name = "K: firing 3", wait = 1, run = function() TZ_Capture("spotter-firing-3") end},
+	{name = "K: done", wait = 3, run = function()
+		SGroup_DestroyAllSquads(groups.k_target)
+		pcall(Camera_ResetToDefault)
+	end},
+})
+TZ_Run(steps)

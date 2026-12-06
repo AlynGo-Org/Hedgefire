@@ -20,6 +20,9 @@ const RANGES = {
   'base-reinforcement': [19020300, 19020399],
   'squad-weapons': [19020400, 19020499],
   'weapon-production': [19020500, 19020599],
+  'sniper-spotter': [19020600, 19020699],
+  'game-options': [19020700, 19020799],
+  'blitzkrieg-weapons': [19020800, 19021199],
 };
 
 function readEntries() {

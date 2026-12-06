@@ -1,0 +1,86 @@
+{
+  "design": "docs/sniper-spotter.md",
+  "note": "The sniper's spotter: at rank 5 a US sniper squad's Spotter button (120 manpower) brings a spotter who joins its squad; while he lives the sniper sees 110 m, shoots 120 m and is 25 % more accurate. Numbers: owner, 2026-12-05. The join, the carbine and the sight follow the measurements of 2026-12-05 in the design (Squad_Merge of a temporary squad of the sniper's own blueprint; a building makes the squad with both men, so the SCAR rule takes away a spotter it did not bring).",
+  "squads": [
+    "sbps/races/allies/soldiers/sniper_squad.rgd",
+    "sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
+    "sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.rgd"
+  ],
+  "squads_note": "Every US sniper squad that the veterancy layer gives five ranks (the kind sniper of config/veterancy.json, race allies).",
+  "cost": {"manpower": 120},
+  "spotter": {
+    "entity": "ebps/races/allies/soldiers/hedgefire_spotter.rgd",
+    "from": "ebps/races/allies/soldiers/sniper.rgd",
+    "from_note": "The US sniper's soldier, so that the spotter keeps the sniper's camouflage, health and posture; with the US Lieutenant's model (binoculars) and portrait.",
+    "animator": "Races\\Allies\\Soldiers\\Officer_Lieutenant",
+    "portrait_from": "ebps/races/allies/soldiers/officer_lieutenant.rgd",
+    "sight": 70,
+    "sight_note": "A spotter joins the squad after rank 5 and does not take the rank's entity modifiers (measured: 35 m beside the sniper's 70), so his own sight is the five-star sniper's.",
+    "weapon": "weapon/allies/small_arms/single_fire/rifle/hedgefire_spotter_carbine.rgd",
+    "weapon_from": "weapon/allies/small_arms/single_fire/rifle/m1_carbine.rgd",
+    "range_divisor": 2.4,
+    "range_divisor_note": "The squad's weapon modifiers reach a joined spotter (measured: a stock carbine fired at 50 m): the rank's range x2 on hardpoint_01 and the bonus's x1.2 while he lives. His carbine's distances are the stock carbine's divided by 2 x 1.2, so he fires as far as a stock carbine."
+  },
+  "markers": {
+    "template": "upgrade/ability_lock_out.rgd",
+    "rank5": "upgrade/allies/hedgefire_spotter_rank5.rgd",
+    "present": "upgrade/allies/hedgefire_spotter_present.rgd",
+    "requested": "upgrade/allies/hedgefire_spotter_requested.rgd"
+  },
+  "button": {
+    "ability": "abilities/hedgefire_call_spotter.rgd",
+    "template": "abilities/sp/villers_bocage_drop_weapons.rgd",
+    "ui_group_position": 8,
+    "icon": "abilities\\hedgefire_call_spotter"
+  },
+  "bonus": {
+    "ability": "abilities/hedgefire_spotter_bonus.rgd",
+    "template": "abilities/sp/sp_anim_movefaster.rgd",
+    "sight_times": 1.5714285714285714,
+    "sight_note": "The five-star sniper's 70 m to the owner's 110 m: x 11/7. An addition does not do it: the engine adds to the stock radius before the multipliers, and a sight reads at most 127 m. The sniper's 35 m + 40, x 2 for his ranks, read 127 m, and x 11/7 read 110 m (probe_sight_modifiers, run 20261205T233116Z).",
+    "range_times": 1.2,
+    "accuracy_times": 1.25
+  },
+  "spot": {
+    "ability": "abilities/hedgefire_spotter_spot.rgd",
+    "template": "abilities/sp/sp_m02_flare.rgd",
+    "ui_group_position": 9,
+    "icon": "abilities\\ability_axis_observational_status",
+    "icon_note": "The stock binoculars with the reveal eye (the Wehrmacht's Observational Status): what Spot does, in the stock family. Never on screen with the Spotter button: the button shows while no spotter is in the squad, Spot only while one is.",
+    "usage_text": 90202,
+    "usage_text_note": "The stock usage line \"Left-click icon and then Left-click target.\" of targeted abilities; the flare template has none.",
+    "range": 110,
+    "radius": 10,
+    "seconds": 10,
+    "recharge": 30
+  },
+  "icons": {
+    "note": "Exported by scripts/export-spotter-icon.py. The Spotter button's icon is in the family of the stock US reinforcement abilities (soldiers with a white plus at the top right): Codex drew the spotter alone with the top right empty (master and record in design/hedgefire/sniper-spotter); the export fits him into subject_box (left, top, right, bottom; bottom-left anchored) and lays the stock white plus over the top right, pixel for pixel. The template is the stock icon, so size, DXT5 format and chunk layout stay stock. Spot's icon is stock and only checked.",
+    "master": "design/hedgefire/sniper-spotter/hedgefire_call_spotter.png",
+    "template": "abilities/ability_allied_reinforcements",
+    "badge": {
+      "source": "abilities/ability_allied_reinforcements",
+      "boxes": [[47, 4, 60, 17]],
+      "boxes_note": "The white plus with its dark shadow in the reinforcements icon, where it stands clear of the bazooka (left, top, right, bottom); the paradrop and random reinforcement icons carry the same plus."
+    },
+    "subject_box": [1, 2, 63, 63]
+  },
+  "panel_note": "A squad's command card holds fixed controls at 1 to 6 (config/squad-weapons.json, cells.fixed); the US sniper squad's camouflage is at 7. The Spotter button takes 8 and the spotter's Spot 9.",
+  "strings": [
+    "Spotter",
+    "The sniper's spotter: binoculars and a carbine. While he lives his sniper sees and shoots farther and hits more often.",
+    "Call Spotter",
+    "A spotter with binoculars joins this five-star sniper. While he lives the sniper sees 110 m, shoots 120 m and hits 25 % more often.",
+    "Costs 120 manpower. Can be called again if the spotter falls.",
+    "Spot",
+    "The spotter looks through his binoculars at a point up to 110 m away and reveals it for 10 seconds.",
+    "Recharges in 30 seconds.",
+    "Left-click icon to call a spotter. If he falls, he can be called again."
+  ],
+  "strings_note": "The spotter's name and help text, the button's name, help and extra text, Spot's name, help and extra text, and the button's usage line (ui_usage_txt, the green line of its tooltip), in that order (IDs from 19020600).",
+  "scar": {
+    "template": "scripts/templates/sniper-spotter.scar",
+    "module": "Data/scar/hedgefire_sniper_spotter.scar",
+    "interval": 0.5
+  }
+}

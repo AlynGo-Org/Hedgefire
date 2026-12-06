@@ -1525,6 +1525,20 @@
      ]
     }
    ]
+  },
+  {
+   "animator": "races\\allies\\soldiers\\officer_lieutenant",
+   "blueprint": "art/models/races/allies/soldiers/officer_lieutenant.abp",
+   "squads": [],
+   "for": "ebps/races/allies/soldiers/hedgefire_spotter.rgd",
+   "added": [
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Carbine",
+     "variables": [
+      "m1_carbine_visible"
+     ]
+    }
+   ]
   }
  ],
  "outside": [
@@ -1558,6 +1572,10 @@
   {
    "file": "art/models/races/allies/soldiers/medic.abp",
    "sha256": "d318ae1765ec18d48812ab34521d95235587d6782c6d1b97d4640d2c1625758a"
+  },
+  {
+   "file": "art/models/races/allies/soldiers/officer_lieutenant.abp",
+   "sha256": "089987f139f462e660d3aa782c492bc92590f98cca4ecfb8d3a2ec9b850d2de3"
   },
   {
    "file": "art/models/races/allies/soldiers/paratrooper.abp",

@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261205T220549668838Z",
+  "deployed_at_utc": "20261206T000613265945Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -127,7 +127,7 @@
     },
     {
       "path": "Hedgefire/Locale/English/Hedgefire.ucs",
-      "sha256": "1f544a656c120446e1975013b4f0bb1db9d25b10364c9d4a459f3f8846e3cec0"
+      "sha256": "4ee052472a94eed221d674543b7402fa1139f0d278ab1a14fa8e5812f909f482"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/axis_off_map_defensive_bombardment.rgd",
@@ -136,6 +136,10 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/commonwealth_truck_hq_setup.rgd",
       "sha256": "069bcf0e891587a86d679a416b1764a175cdef1b59e1e9010816817ef32f94ba"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_call_spotter.rgd",
+      "sha256": "309a90ecc2074fc12e196353fa0242823b71429ded43e43306592ec483584c65"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_drop_bar_10.rgd",
@@ -410,6 +414,14 @@
       "sha256": "29faedd494b851c3f9cafcbb2b95c0d72101abbc093f296d337c1eb8e2f5cb8d"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_spotter_bonus.rgd",
+      "sha256": "1721d8e080b26b74863834b65b08ab7ba5368d913dc56fdff6a2a72af1a12547"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_spotter_spot.rgd",
+      "sha256": "c3b1b55319664e9c85d96989588f0db80e5c7435e255234af95dcd1e25e650bb"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_structure_repair.rgd",
       "sha256": "2749e6cc77146ef092e642383594670bac24ebaaba7f9c72f1d2fb0056fb43b8"
     },
@@ -590,6 +602,10 @@
       "sha256": "b5c9ea87ed8f30cd15a9845b798a063aebf2957797350a51f24824f2be453a2f"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/single_fire/rifle/hedgefire_spotter_carbine.rgd",
+      "sha256": "f0e3bb7a7388e02d8854b1d597a48516a58540ac2f4ad78d65075273c48ddae1"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/weapon/allies/small_arms/machine_gun/heavy_machine_gun/hedgefire_held_m2hb_hmg.rgd",
       "sha256": "63211f150ef133d3039b9b5c259b251e0482215cc62d680421ebd617837822f9"
     },
@@ -620,6 +636,18 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/allies/hedgefire_replacement_depot.rgd",
       "sha256": "42acc498569700fb71d778b9b55957c86e36adb4b65132e4b81a3905ee98590c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/allies/hedgefire_spotter_present.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/allies/hedgefire_spotter_rank5.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/allies/hedgefire_spotter_requested.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/allies_cw/commonwealth_building_enable_mobile.rgd",
@@ -1983,15 +2011,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/sniper_squad.rgd",
-      "sha256": "4e95bfd9749a57f156b0ca871d2a4c0852fdd15220a7524ad7200a02e3a7a395"
+      "sha256": "40daef4f1e509f70b89d08dcd62ddc61199618b0ba0daf70a14cfdea02994b85"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
-      "sha256": "33733e847262c88594f9b0fce4ff27e117c6654d1471e5b1cb088fca041e9316"
+      "sha256": "d0a2b39e61eff307991d90145d59f1aa8d7a62996f5cc8baa0c69ee3ce298e7e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.rgd",
-      "sha256": "6e18f50150c8b4aa9d4563fc89aee36ada3542b04ebb4093fe64560259431ed3"
+      "sha256": "0ecbadbffa10f00517d4907a4d76d4e090e9d95013943ec30b2d869289d9cc8e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
@@ -2536,6 +2564,10 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/hedgefire_mortar_ranger.rgd",
       "sha256": "c0b02c39e7b0d62e970f992d0da98e6f7637a6a4d7a44bba4e9cdc00a122f0ae"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/hedgefire_spotter.rgd",
+      "sha256": "f06646ff5483e60a2d01c8b4a3f78d223db26336b0bb3879957c9a1f2450c02c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/soldiers/sniper.rgd",
@@ -3582,6 +3614,10 @@
       "sha256": "e2dc2bf66597090c9fd5f05480e25f03831965aa5a2d3ef529f5498dd44644d4"
     },
     {
+      "path": "Hedgefire/Data/scar/hedgefire_sniper_spotter.scar",
+      "sha256": "26740040bb8c52deb8bb8a22a793226cd74a6a274a650bc3fbc643a8c68d5b74"
+    },
+    {
       "path": "Hedgefire/Data/scar/hedgefire_squad_weapons.scar",
       "sha256": "0d2c29c27e3811ca9d65c77d7bff4192af8d6f37e4e1483f2d1eab4a20db0912"
     },
@@ -3591,7 +3627,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/scarutil.scar",
-      "sha256": "c7d8ac97f44e2ad5a2cab73b91878892306147d81c338bee469aac10074c4e3a"
+      "sha256": "31461530ca0128c2b9163a8f857d189d9d422db293c32193bf1f37074d366cb3"
     },
     {
       "path": "Hedgefire/Data/squadai/cw-infantry-plan.squadai",
@@ -3692,6 +3728,10 @@
     {
       "path": "Hedgefire/Data/art/ui/textures/textures_fe/tov_logo_small.rgt",
       "sha256": "077c8ce90fc54a094562aee50e4a784f91ffb620ed7b2a24026e229484dcce15"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/abilities/hedgefire_call_spotter.rgt",
+      "sha256": "3755a364d49ced5ee3891ec18d79b131addcfd99fc58eff786159ffd606308ab"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_bar.rgt",
@@ -4008,6 +4048,10 @@
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/medic.abp",
       "sha256": "d318ae1765ec18d48812ab34521d95235587d6782c6d1b97d4640d2c1625758a"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/officer_lieutenant.abp",
+      "sha256": "089987f139f462e660d3aa782c492bc92590f98cca4ecfb8d3a2ec9b850d2de3"
     },
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/paratrooper.abp",

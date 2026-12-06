@@ -41,6 +41,7 @@ DATA = KIT / 'workspace/Hedgefire/Data'
 REPORT = KIT / 'reports/held-weapon-models.json'
 RACES = 'art/models/races'
 OWN = 'Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)'
+OWN_WEAPON = 'Hedgefire: the weapon of his own that this soldier could not show (docs/held-weapon-models.md)'
 Sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga']
 
 
@@ -117,8 +118,8 @@ def reference(blueprint: str, model: str) -> str:
     return '\\\\'.join(['..'] * depth + model.split('\\'))
 
 
-def with_models(text: str, models: list[str], blueprint: str) -> str:
-    """`text` with an entry per model before the model table's closing brace."""
+def with_models(text: str, models: list[str], blueprint: str, comment: str = OWN) -> str:
+    """`text` with `comment` and an entry per model before the model table's closing brace."""
     start, close = model_table(text)
     _, last = scan(text, start)
     newline = '\r\n' if '\r\n' in text else '\n'
@@ -128,7 +129,7 @@ def with_models(text: str, models: list[str], blueprint: str) -> str:
     line = text.rfind('\n', 0, close) + 1
     if text[line:close].strip():  # the brace shares its line with an entry
         line = close
-    block = f'\t-- {OWN}{newline}' + ''.join(f'\t"{reference(blueprint, model)}",{newline}' for model in models)
+    block = f'\t-- {comment}{newline}' + ''.join(f'\t"{reference(blueprint, model)}",{newline}' for model in models)
     return text[:line] + block + text[line:]
 
 
@@ -1005,26 +1006,49 @@ def plan(config: dict, facts: dict, models: Models) -> dict:
         if text is None:
             failures.append(f'{key}: no {blueprint} in {config["archives"]["blueprints"]}; list it in not_soldiers or not_mounted')
             continue
-        side = blueprint.split('/')[3]
-        covered = models.covered(blueprint)
-        added = []
-        for variable in sorted(set(variables) - covered):
-            model = model_for(config, variable, side)
-            path = resolve(f'{RACES}/x', model.replace('\\', '/'))
-            if variable not in models.shows(path):
-                failures.append(f'{model}: shows no meshes on {variable} (config models)')
-            if model not in [a['model'] for a in added]:
-                added.append({'model': model, 'variables': [variable]})
-            else:
-                next(a for a in added if a['model'] == model)['variables'].append(variable)
-        result = with_models(text, [a['model'] for a in added], blueprint) if added else None
-        missing = set(variables) - models.covered(blueprint, result)
-        if missing:
-            failures.append(f'{blueprint}: still shows no {sorted(missing)}')
+        added, result, problems = extend(config, models, blueprint, text, set(variables))
+        failures += problems
         soldiers.append({'animator': key, 'blueprint': blueprint, 'squads': animator['squads'], 'added': added,
                          'text': result})
+    # Soldiers who hold a weapon of their own that their animator lacks (config own_weapons).
+    for key, spec in config.get('own_weapons', {}).get('animators', {}).items():
+        blueprint = f"art/models/{key.replace(chr(92), '/')}.abp"
+        text = models.text(blueprint)
+        if text is None:
+            failures.append(f'{key}: no {blueprint} in {config["archives"]["blueprints"]} (own_weapons)')
+            continue
+        if any(s['blueprint'] == blueprint for s in soldiers):
+            failures.append(f'{key}: also picks weapons up; add its own_weapons variables to that plan')
+            continue
+        added, result, problems = extend(config, models, blueprint, text, {v.lower() for v in spec['variables']},
+                                         OWN_WEAPON)
+        failures += problems
+        soldiers.append({'animator': key, 'blueprint': blueprint, 'squads': [], 'for': spec['for'],
+                         'added': added, 'text': result})
     return {'variables': variables, 'soldiers': soldiers, 'outside': outside, 'failures': failures,
             'pending': sorted(pending)}
+
+
+def extend(config: dict, models: Models, blueprint: str, text: str, wanted: set[str],
+           comment: str = OWN) -> tuple[list[dict], str | None, list[str]]:
+    """The models the animator `blueprint` (its stock `text`) lacks for the variables `wanted`, its
+    text with them added (None when it lacks none), and what failed."""
+    side = blueprint.split('/')[3]
+    added, failures = [], []
+    for variable in sorted(wanted - models.covered(blueprint)):
+        model = model_for(config, variable, side)
+        path = resolve(f'{RACES}/x', model.replace('\\', '/'))
+        if variable not in models.shows(path):
+            failures.append(f'{model}: shows no meshes on {variable} (config models)')
+        if model not in [a['model'] for a in added]:
+            added.append({'model': model, 'variables': [variable]})
+        else:
+            next(a for a in added if a['model'] == model)['variables'].append(variable)
+    result = with_models(text, [a['model'] for a in added], blueprint, comment) if added else None
+    missing = wanted - models.covered(blueprint, result)
+    if missing:
+        failures.append(f'{blueprint}: still shows no {sorted(missing)}')
+    return added, result, failures
 
 
 def main(argv: list[str] | None = None) -> int:

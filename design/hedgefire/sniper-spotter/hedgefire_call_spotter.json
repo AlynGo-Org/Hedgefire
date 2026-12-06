@@ -1,0 +1,32 @@
+{
+  "texture": "abilities/hedgefire_call_spotter",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "why_codex": "The house image server was offline on 2026-12-06; the owner chose Codex for the Replacement Depot and rank icons (docs/base-reinforcement.md, docs/veterancy.md).",
+  "model": "gpt-6.1-sol",
+  "session": "01a2487f-c56f-79f2-8b38-1babfaa63588",
+  "created": "2026-12-06",
+  "prompt": "Use case: stylized-concept\nAsset type: an ability button icon for the 2006 real-time strategy game Company of Heroes, shown in game at 64 x 64 pixels; draw it large, it is scaled down later\nPrimary request: a new ability icon, \"Call Spotter\" (a spotter with binoculars joins a sniper's team), in exactly the family of the two reference icons: the same rendering, lighting, palette, contrast, edge treatment and level of detail, so that it passes for one of them.\nInput images: Image 1 and Image 2 are stock ability icons of this army, style references only; do not copy their subjects, and leave out their white plus sign.\nSubject: one United States Army lieutenant of 1944 acting as an observer: M1 steel helmet, olive drab field jacket and trousers, an M1 carbine slung on his back, raising a pair of binoculars to his eyes with both hands, looking towards the upper right. Seen from the knees up at a three-quarter angle, rendered like the 3D game renders of the soldiers in Image 1.\nComposition: square. The soldier is large and fills the left and lower parts of the square. The upper right quarter of the square stays completely empty and transparent: a white plus badge is added there afterwards.\nBackground: genuinely transparent. No frame, no backdrop, no ground plane, no box, no vignette.\nConstraints: no text, no letters, no numbers, no logos, no unit insignia, no plus sign; nothing else in the picture; a strong, simple silhouette that stays readable at 64 x 64 pixels, with the binoculars clearly visible.\n",
+  "references": [
+    {
+      "image": 1,
+      "texture": "abilities/ability_allied_reinforcements",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "339130862784192a2e9d182bd01b01a89723ebf544428ec95ed5da4ce96a357f"
+    },
+    {
+      "image": 2,
+      "texture": "abilities/ability_allied_paradrop_airborne",
+      "source": "stock (WW2Art.sga)",
+      "enlarged_sha256": "9132946b4cffe0360f20ef4c7e3b720e7c861be4413982d253dab6cdce2841d9"
+    }
+  ],
+  "reference_form": "each reference decoded and enlarged with Lanczos scaling to 256 x 256",
+  "attempts": [
+    {
+      "attempt": 1,
+      "verdict": "chosen: a US soldier in an M1 helmet and olive drab raising binoculars, a carbine slung at his side, the top right empty; two small shoulder bars Codex added vanish at 64 x 64"
+    }
+  ],
+  "master_sha256": "d3eb2bbc8a5aa23a2a7b8f40d0ce979ad5454a4b080f236dab4d21b20fa0e213",
+  "export": "scripts/export-spotter-icon.py (fits the subject, lays the stock white plus of the reinforcement icons over the top right corner)"
+}

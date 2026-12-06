@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "design": "docs/sniper-spotter.md",
+  "settings": "config/sniper-spotter.json",
+  "squads": [
+    {
+      "relative": "sbps/races/allies/soldiers/sniper_squad.rgd",
+      "layer": true,
+      "rank5_marker": true
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
+      "layer": true,
+      "rank5_marker": true
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.rgd",
+      "layer": true,
+      "rank5_marker": true
+    }
+  ],
+  "files": [
+    {
+      "file": "upgrade/allies/hedgefire_spotter_rank5.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/allies/hedgefire_spotter_present.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "upgrade/allies/hedgefire_spotter_requested.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "weapon/allies/small_arms/single_fire/rifle/hedgefire_spotter_carbine.rgd",
+      "sha256": "f0e3bb7a7388e02d8854b1d597a48516a58540ac2f4ad78d65075273c48ddae1"
+    },
+    {
+      "file": "ebps/races/allies/soldiers/hedgefire_spotter.rgd",
+      "sha256": "f06646ff5483e60a2d01c8b4a3f78d223db26336b0bb3879957c9a1f2450c02c"
+    },
+    {
+      "file": "abilities/hedgefire_call_spotter.rgd",
+      "sha256": "309a90ecc2074fc12e196353fa0242823b71429ded43e43306592ec483584c65"
+    },
+    {
+      "file": "abilities/hedgefire_spotter_bonus.rgd",
+      "sha256": "1721d8e080b26b74863834b65b08ab7ba5368d913dc56fdff6a2a72af1a12547"
+    },
+    {
+      "file": "abilities/hedgefire_spotter_spot.rgd",
+      "sha256": "c3b1b55319664e9c85d96989588f0db80e5c7435e255234af95dcd1e25e650bb"
+    }
+  ],
+  "data_files": [
+    {
+      "file": "Data/scar/hedgefire_sniper_spotter.scar",
+      "sha256": "26740040bb8c52deb8bb8a22a793226cd74a6a274a650bc3fbc643a8c68d5b74"
+    },
+    {
+      "file": "Data/scar/scarutil.scar",
+      "sha256": "31461530ca0128c2b9163a8f857d189d9d422db293c32193bf1f37074d366cb3"
+    }
+  ],
+  "strings": [
+    [
+      19020600,
+      "Spotter"
+    ],
+    [
+      19020601,
+      "The sniper's spotter: binoculars and a carbine. While he lives his sniper sees and shoots farther and hits more often."
+    ],
+    [
+      19020602,
+      "Call Spotter"
+    ],
+    [
+      19020603,
+      "A spotter with binoculars joins this five-star sniper. While he lives the sniper sees 110 m, shoots 120 m and hits 25 % more often."
+    ],
+    [
+      19020604,
+      "Costs 120 manpower. Can be called again if the spotter falls."
+    ],
+    [
+      19020605,
+      "Spot"
+    ],
+    [
+      19020606,
+      "The spotter looks through his binoculars at a point up to 110 m away and reveals it for 10 seconds."
+    ],
+    [
+      19020607,
+      "Recharges in 30 seconds."
+    ],
+    [
+      19020608,
+      "Left-click icon to call a spotter. If he falls, he can be called again."
+    ]
+  ],
+  "runtime_test": "python scripts/run-runtime-test.py sniper_spotter --race allies --enemy-race axis (tests/runtime/cases/sniper_spotter.scar)"
+}
