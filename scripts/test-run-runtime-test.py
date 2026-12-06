@@ -182,6 +182,29 @@ class ArgumentTests(unittest.TestCase):
             self.assertEqual(raised.exception.code, 2)
 
 
+class ExecutableTests(unittest.TestCase):
+    """Every run starts Hedgefire's own executable; --stock-executable starts the stock one, for comparisons."""
+
+    def started_with(self, argv, command):
+        with patch('sys.argv', ['run-runtime-test.py', *argv]), patch('builtins.print'), \
+                patch.object(runner, command, return_value={'passed': True}) as called:
+            runner.main()
+        return called.call_args.kwargs['executable'].name
+
+    def test_runs_start_hedgefires_executable(self):
+        self.assertEqual(runner.EXECUTABLE, runner.GAME / 'HedgefireCOH.exe')
+        self.assertEqual(self.started_with(['smoke'], 'run'), 'HedgefireCOH.exe')
+        self.assertEqual(self.started_with(['--boots', '3'], 'boot_check'), 'HedgefireCOH.exe')
+        self.assertEqual(self.started_with(['--play', 'smoke'], 'play'), 'HedgefireCOH.exe')
+        self.assertEqual(self.started_with(['--frontend-screens', '5'], 'frontend'), 'HedgefireCOH.exe')
+        self.assertEqual(runner.case_command('T1', 8)[0], str(runner.EXECUTABLE))
+
+    def test_the_stock_executable_for_comparisons(self):
+        self.assertEqual(self.started_with(['--boots', '3', '--stock-executable'], 'boot_check'), 'RelicCOH.exe')
+        self.assertEqual(self.started_with(['smoke', '--stock-executable'], 'run'), 'RelicCOH.exe')
+        self.assertEqual(runner.case_command('T1', 8, runner.STOCK_EXECUTABLE)[0], str(runner.GAME / 'RelicCOH.exe'))
+
+
 class SpeedTests(unittest.TestCase):
     """A case runs faster than real time by default; --speed 1 is real time; a scene for a person never speeds up."""
 

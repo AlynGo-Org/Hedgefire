@@ -87,6 +87,7 @@ class DeployRetirementTests(unittest.TestCase):
         self.source = self.kit / 'workspace'
         for name in manage.MODULES:
             self.write(self.source / name, f'[global]\nname = {name}\n')
+        self.write(self.source / manage.EXECUTABLE, 'the built executable')
         self.write(self.source / manage.NAME / 'DataAttrib/attrib/kept.rgd', 'kept')
         self.write(self.game / manage.NAME / 'DataAttrib/attrib/kept.rgd', 'kept')
         self.retired = self.game / manage.NAME / 'DataAttrib/attrib/retired.rgd'
@@ -142,6 +143,53 @@ class DeployRetirementTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'changed since it was deployed'):
             manage.deploy()
         self.assertTrue(self.retired.exists())
+
+    def test_the_executable_deploys_beside_the_modules(self):
+        manage.deploy()
+        self.assertEqual((self.game / manage.EXECUTABLE).read_text(encoding='utf-8'), 'the built executable')
+        manifest = json.loads((self.kit / 'reports/deployment.json').read_text(encoding='utf-8'))
+        self.assertIn(manage.EXECUTABLE, [item['path'] for item in manifest['files']])
+
+    def test_deploy_refuses_a_workspace_without_the_executable(self):
+        (self.source / manage.EXECUTABLE).unlink()
+        with self.assertRaises(FileNotFoundError):
+            manage.deploy()
+        self.assertFalse((self.game / manage.EXECUTABLE).exists())
+
+
+class ExecutableTests(unittest.TestCase):
+    """Hedgefire runs from its own executable, HedgefireCOH.exe, built by scripts/build-executable.py
+    from the stock RelicCOH.exe (docs/game-options.md, 'The executable')."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='manage-executable-test-')
+        self.folder = Path(self.temporary.name)
+        self.copy = self.folder / manage.EXECUTABLE
+        self.copy.write_bytes(b'built')
+        self.report = self.folder / 'executable.json'
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def test_the_built_copy_passes(self):
+        self.report.write_text(json.dumps({'output_sha256': manage.sha256(self.copy)}), encoding='utf-8')
+        self.assertEqual(manage.executable_problems(self.copy, self.report), [])
+
+    def test_a_copy_that_is_not_the_build_is_reported(self):
+        self.report.write_text(json.dumps({'output_sha256': '0' * 64}), encoding='utf-8')
+        self.assertEqual(manage.executable_problems(self.copy, self.report),
+                         [f'{manage.EXECUTABLE} is not the build of scripts/build-executable.py (run --write)'])
+
+    def test_a_missing_copy_or_report_is_reported(self):
+        self.assertEqual(manage.executable_problems(self.copy, self.report), [f'No build report for {manage.EXECUTABLE}'])
+        self.copy.unlink()
+        self.report.write_text(json.dumps({'output_sha256': '0' * 64}), encoding='utf-8')
+        self.assertEqual(manage.executable_problems(self.copy, self.report), [f'Missing {manage.EXECUTABLE} in the workspace'])
+
+    def test_baseline_guards_the_stock_executable(self):
+        baseline = json.loads((manage.KIT / 'reports' / 'original-baseline.json').read_text(encoding='utf-8'))
+        stock = json.loads((manage.KIT / 'config' / 'executable-patch.json').read_text(encoding='utf-8'))['stock']
+        self.assertEqual([item['sha256'] for item in baseline if item['path'] == 'RelicCOH.exe'], [stock['sha256']])
 
 
 class EngineModuleBaselineTests(unittest.TestCase):

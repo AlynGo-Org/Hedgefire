@@ -1,0 +1,115 @@
+{
+  "note": "Hedgefire's executable, HedgefireCOH.exe: a copy of the stock RelicCOH.exe 2.602.0.199 with the disconnect grace of _DisconnectTimeout, the version 2.604, and the lobby's option panel with eight rows (docs/game-options.md, 'The executable'). Built by scripts/build-executable.py. Addresses ('va') are virtual addresses at the preferred base 0x400000; 'offset' is a file offset, as _DisconnectTimeout lists its sites.",
+  "version": 1,
+  "version_note": "Raised with every change to the sites: 1, the disconnect grace, version 2.604 and eight lobby option rows (2026-12-06).",
+  "stock": {
+    "files": ["RelicCOH.exe.original", "RelicCOH.exe"],
+    "sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
+    "version": "2.602.0.199",
+    "note": "The first of the files that is the stock 2.602.0.199: RelicCOH.exe.original where _DisconnectTimeout patched RelicCOH.exe, else RelicCOH.exe itself."
+  },
+  "output": "HedgefireCOH.exe",
+  "section": {"name": ".hfcave", "characteristics": "0x60000020", "virtual_size": "0x1000"},
+  "templates": ["scripts/templates/lobby-rows.asm"],
+  "imports": {"combo_dtor": "0x0098E470"},
+  "imports_note": "The dropdown holder's destructor slot, which OnlineOptionsPanel's constructor loads into a register it gives up (0x835518); the other three slots (0x0098E540 label constructor, 0x0098E53C label destructor, 0x0098E494 dropdown constructor) are still in registers where the routines run.",
+  "disconnect": {
+    "note": "The disconnect grace of _DisconnectTimeout (its README and Set-DisconnectTimeout.ps1): the transport's 12 s connection timeout jumps to a compare against the grace in unused int3 padding, and the lag-grace countdown starts at the grace minus the 12 s the game adds. All jumps are relative.",
+    "seconds": 180,
+    "grace_extra": 12,
+    "timeout": {"va": "0x004BE621", "stock": "83F80C7230", "purpose": "cmp eax, 0Ch / jb 004BE656: the transport's 'silent for 12 s' test"},
+    "cave": {"va": "0x004E7F94", "stock": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC", "purpose": "int3 padding after a ret: cmp eax, seconds / jb keep / jmp drop"},
+    "keep": "0x004BE656",
+    "drop": "0x004BE626",
+    "grace": [
+      {"va": "0x008B4733", "stock": "1E000000", "purpose": "the lag grace base of mov [edi+114h], 1Eh at 0x008B472D"},
+      {"va": "0x008B4745", "stock": "0F000000", "purpose": "the lag grace base of mov [edi+114h], 0Fh at 0x008B473F"}
+    ]
+  },
+  "game_version": {
+    "note": "Each place the build carries the 602 of 2.602 (the sites of _DisconnectTimeout, which writes 603): a 'number' is the low byte of 602 (0x25A), a 'digit' the 2 of the text '602'. Both become 604.",
+    "stock": 602,
+    "version": 604,
+    "sites": [
+      {"offset": "0x0846DD", "kind": "number", "purpose": "network manager version"},
+      {"offset": "0x463F20", "kind": "number", "purpose": "main menu label, push 25Ah for '%d.%d.%d'"},
+      {"offset": "0x48462F", "kind": "number", "purpose": "GameMinorVersion, statistics"},
+      {"offset": "0x4C96EC", "kind": "number", "purpose": "GameMinorVersion, game information"},
+      {"offset": "0x4D265C", "kind": "number", "purpose": "version query"},
+      {"offset": "0x4D2E41", "kind": "number", "purpose": "log line 'Company Of Heroes, %d.%d.%d'"},
+      {"offset": "0x4D39AA", "kind": "number", "purpose": "multiplayer 'CRC & Version Info', text"},
+      {"offset": "0x4D39EE", "kind": "number", "purpose": "multiplayer 'CRC & Version Info', number"},
+      {"offset": "0x6146A1", "kind": "digit", "purpose": "build string 'live.2.602.0'"},
+      {"offset": "0x858A1A", "kind": "digit", "purpose": "version resource, FileVersion '2, 602, 0, 199'"},
+      {"offset": "0x858BBA", "kind": "digit", "purpose": "version resource, ProductVersion '2, 602, 0, 0'"},
+      {"offset": "0x85890C", "kind": "number", "purpose": "version resource, fixed file version"},
+      {"offset": "0x858914", "kind": "number", "purpose": "version resource, fixed product version"}
+    ]
+  },
+  "lobby": {
+    "note": "OnlineOptionsPanel, embedded at +0x12F0 of the one GameSetupForm, draws three option rows (docs/game-options.md, 'What exists'). The form's allocation grows by eight rows of widget holders, which live right after it in the stock order and strides; every access to the stock rows follows them. A 'holder' value is a row offset in the panel; 'texts_to_labels' the distance from a text to its label; 'rows' the row count; 'list_bytes' the id list's size; 'list' and 'list_end' a relocated address of the id list's start and end. Each value runs from 'at' to the end of the instruction.",
+    "rows": 8,
+    "stock_rows": 3,
+    "panel": "0x12F0",
+    "form_size": {"va": "0x0088037D", "stock": "6840610000", "at": 1, "purpose": "push 6140h; call operator new: the GameSetupForm's allocation, the only use of its size"},
+    "holders": [
+      {"name": "labels", "stock": "0x18", "size": "0xD0"},
+      {"name": "combos", "stock": "0x288", "size": "0x270"},
+      {"name": "texts", "stock": "0x9D8", "size": "0xD0"}
+    ],
+    "list": {
+      "stock": "0x009DA9E0",
+      "stock_ids": ["SLOC", "RSST", "VPTK"],
+      "settings": "config/game-options.json",
+      "offset": "0x200",
+      "note": "The eight-entry id list goes into the code section at this offset, read only: the stock three, then Hedgefire's options in the order of the settings. 0x00837183 ([eax*8+0x9DA9EC]) reads the table after the stock list and is not a site."
+    },
+    "branches": [
+      {"va": "0x00835553", "stock": "8D8E480C0000", "to": "construct_rows", "purpose": "OnlineOptionsPanel's constructor (0x8354C0), after the stock rows' vector constructions: make the eight rows"},
+      {"va": "0x00435E1B", "stock": "576A0368D0000000", "to": "destroy_rows", "purpose": "OnlineOptionsPanel's destructor (0x435D50), before the stock rows' vector destructions: destroy the eight rows"},
+      {"va": "0x00835379", "stock": "83C71889442414", "to": "fill_labels", "purpose": "0x835350, fill each row: add edi, 18h (a 3-byte form) makes the labels' pointer"},
+      {"va": "0x008367D3", "stock": "8D6E1889442414", "to": "select_labels", "purpose": "0x836770, select each row value: lea ebp, [esi+18h] (a 3-byte form) makes the labels' pointer"}
+    ],
+    "sites": [
+      {"va": "0x00834FA7", "stock": "8DAF88020000", "at": 2, "value": "holder", "purpose": "0x834FA0, show or hide every row: the dropdowns"},
+      {"va": "0x00834FAD", "stock": "8D9FD8090000", "at": 2, "value": "holder", "purpose": "0x834FA0: the texts"},
+      {"va": "0x00834FB3", "stock": "C744241003000000", "at": 4, "value": "rows", "purpose": "0x834FA0: its loop count"},
+      {"va": "0x00834FC0", "stock": "8B8340F6FFFF", "at": 2, "value": "texts_to_labels", "purpose": "0x834FA0: a label, read from its text"},
+      {"va": "0x00834FC9", "stock": "8D8B40F6FFFF", "at": 2, "value": "texts_to_labels", "purpose": "0x834FA0: a label, from its text"},
+      {"va": "0x008351F3", "stock": "8B9688020000", "at": 2, "value": "holder", "purpose": "0x8351C0, enable the dropdowns: row 0"},
+      {"va": "0x008351F9", "stock": "8D8E88020000", "at": 2, "value": "holder", "purpose": "0x8351C0: row 0"},
+      {"va": "0x00835211", "stock": "8B943088020000", "at": 3, "value": "holder", "purpose": "0x8351C0: row i"},
+      {"va": "0x00835218", "stock": "8D8C3088020000", "at": 3, "value": "holder", "purpose": "0x8351C0: row i"},
+      {"va": "0x00835230", "stock": "83FF03", "at": 2, "value": "rows", "purpose": "0x8351C0: its loop bound"},
+      {"va": "0x00835373", "stock": "8D8788020000", "at": 2, "value": "holder", "purpose": "0x835350, fill each row from the id list: the dropdowns (its labels: branch fill_labels)"},
+      {"va": "0x008353A2", "stock": "8BB9E0A99D00", "at": 2, "value": "list", "purpose": "0x835350: the row's option id"},
+      {"va": "0x00835493", "stock": "83F80C", "at": 2, "value": "list_bytes", "purpose": "0x835350: the end of the id list"},
+      {"va": "0x00835753", "stock": "8D8158030000", "at": 2, "value": "holder", "purpose": "0x835720, a dropdown changed: the first dropdown's list"},
+      {"va": "0x0083576C", "stock": "83FE03", "at": 2, "value": "rows", "purpose": "0x835720: its search bound"},
+      {"va": "0x008357DC", "stock": "8B34B5E0A99D00", "at": 3, "value": "list", "purpose": "0x835720: the changed row's option id"},
+      {"va": "0x00835B61", "stock": "8D8FD8090000", "at": 2, "value": "holder", "purpose": "0x835B10, the binder: the texts"},
+      {"va": "0x00835B67", "stock": "8D9788020000", "at": 2, "value": "holder", "purpose": "0x835B10: the dropdowns"},
+      {"va": "0x00835C0D", "stock": "81C340F6FFFF", "at": 2, "value": "texts_to_labels", "purpose": "0x835B10: a label, from its text"},
+      {"va": "0x00835D2E", "stock": "83FD03", "at": 2, "value": "rows", "purpose": "0x835B10: its loop bound (cboOption%u, lblOption%u, txtOption%u)"},
+      {"va": "0x008367DA", "stock": "81C688020000", "at": 2, "value": "holder", "purpose": "0x836770, select each row's value: the dropdowns (its labels: branch select_labels)"},
+      {"va": "0x008367E0", "stock": "8B9FE0A99D00", "at": 2, "value": "list", "purpose": "0x836770: the row's option id"},
+      {"va": "0x00836854", "stock": "83FF0C", "at": 2, "value": "list_bytes", "purpose": "0x836770: the end of the id list"},
+      {"va": "0x0083697A", "stock": "BDE0A99D00", "at": 1, "value": "list", "purpose": "0x8368C0, write each row's value as text: the id list"},
+      {"va": "0x0083697F", "stock": "81C6D8090000", "at": 2, "value": "holder", "purpose": "0x8368C0: the texts"},
+      {"va": "0x008369B1", "stock": "8B9640F6FFFF", "at": 2, "value": "texts_to_labels", "purpose": "0x8368C0: the ticker's label, from its text"},
+      {"va": "0x008369BA", "stock": "8D8E40F6FFFF", "at": 2, "value": "texts_to_labels", "purpose": "0x8368C0: the ticker's label, from its text"},
+      {"va": "0x00836A3F", "stock": "81FDECA99D00", "at": 2, "value": "list_end", "purpose": "0x8368C0: the end of the id list"},
+      {"va": "0x00836B7B", "stock": "8B96B8010000", "at": 2, "value": "holder", "purpose": "0x836AB0, show rows by the match category: category 3, label of row 2 (VPTK)"},
+      {"va": "0x00836B84", "stock": "8D8EB8010000", "at": 2, "value": "holder", "purpose": "0x836AB0: category 3, label of row 2"},
+      {"va": "0x00836BE3", "stock": "8B9668070000", "at": 2, "value": "holder", "purpose": "0x836AB0: category 3, dropdown of row 2"},
+      {"va": "0x00836BEC", "stock": "8D8E68070000", "at": 2, "value": "holder", "purpose": "0x836AB0: category 3, dropdown of row 2"},
+      {"va": "0x00836C1D", "stock": "8B96780B0000", "at": 2, "value": "holder", "purpose": "0x836AB0: category 3, text of row 2"},
+      {"va": "0x00836C26", "stock": "8D8E780B0000", "at": 2, "value": "holder", "purpose": "0x836AB0: category 3, text of row 2"},
+      {"va": "0x00836CC8", "stock": "8DAE88020000", "at": 2, "value": "holder", "purpose": "0x836AB0: categories 0 and 1, the dropdowns"},
+      {"va": "0x00836CCE", "stock": "8DBED8090000", "at": 2, "value": "holder", "purpose": "0x836AB0: categories 0 and 1, the texts"},
+      {"va": "0x00836CD4", "stock": "BB03000000", "at": 1, "value": "rows", "purpose": "0x836AB0: its loop count"},
+      {"va": "0x00836CE0", "stock": "8B9740F6FFFF", "at": 2, "value": "texts_to_labels", "purpose": "0x836AB0: a label, from its text"},
+      {"va": "0x00836CE9", "stock": "8D8F40F6FFFF", "at": 2, "value": "texts_to_labels", "purpose": "0x836AB0: a label, from its text"}
+    ]
+  }
+}

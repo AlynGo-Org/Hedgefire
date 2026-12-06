@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pefile
 
+import pe_patch
+
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parent
 spec = importlib.util.spec_from_file_location('build_engine_dll', HERE / 'build-engine-dll.py')
@@ -17,30 +19,6 @@ spec.loader.exec_module(build_engine_dll)
 CONFIG = json.loads((KIT / 'config/engine-patch.json').read_text(encoding='utf-8'))
 STOCK = KIT.parent / CONFIG['stock']['file']
 BASE = 0x10000000
-
-
-class TemplateTests(unittest.TestCase):
-    def test_routines_are_read_in_order_with_their_offsets_and_anchors(self):
-        template = ('; header\n;@routine a 0x000 anchor=7\n    nop ; one\n;@routine b 0x020\n'
-                    '    jmp {a}\n')
-        parts = build_engine_dll.routines(template)
-        self.assertEqual([(p['name'], p['offset'], p['anchor']) for p in parts], [('a', 0, 7), ('b', 0x20, None)])
-        self.assertEqual(build_engine_dll.routine_source('\n'.join(parts[1]['lines']), a='0x1000'), 'jmp 0x1000\n')
-
-    def test_comments_are_removed_before_assembling(self):
-        self.assertEqual(build_engine_dll.routine_source('; note\n    nop ; why\n\n    ret\n'), 'nop\nret\n')
-
-    def test_an_anchor_names_its_register_or_the_stack(self):
-        parts = build_engine_dll.routines(';@routine a 0x000 anchor=5:eax\n    nop\n;@routine b 0x020 anchor=5:stack\n'
-                                          '    nop\n;@routine c 0x040 anchor=7\n    nop\n;@routine d 0x060\n    nop\n')
-        self.assertEqual([p['register'] for p in parts], ['eax', 'stack', 'ebp', None])
-        with self.assertRaisesRegex(ValueError, 'unknown anchor register'):
-            build_engine_dll.routines(';@routine a 0x000 anchor=5:xyz\n    nop\n')
-
-    def test_offsets_from_an_anchor_carry_their_sign(self):
-        self.assertEqual(build_engine_dll.offset_text(0x1010, 0x1000), '+ 0x10')
-        self.assertEqual(build_engine_dll.offset_text(0x1000, 0x1010), '- 0x10')
-        self.assertEqual(build_engine_dll.relative(0x1000, 0x1010, 'eax'), 'eax - 0x10')
 
 
 @unittest.skipUnless(STOCK.exists(), 'the installed WW2Mod.dll is needed')
@@ -109,7 +87,7 @@ class EngineBuildTests(unittest.TestCase):
             anchor = routine['anchor']
             self.assertEqual(code[anchor - 5:anchor], b'\xE8\x00\x00\x00\x00', name)
             if routine['register'] != 'stack':
-                pop = 0x58 + build_engine_dll.REGISTERS[routine['register']]
+                pop = 0x58 + pe_patch.REGISTERS[routine['register']]
                 self.assertEqual(code[anchor], pop, f"{name}: pop {routine['register']} at the anchor")
 
     def test_new_sections(self):

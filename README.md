@@ -102,8 +102,9 @@ it: `docs/runtime-testing.md`.
 - **pefile 2024.8.26** and **keystone-engine 0.9.2** in the git-ignored `tools/engine-venv`
   (`python -m venv tools\engine-venv`, then
   `tools\engine-venv\Scripts\python -m pip install pefile==2024.8.26 keystone-engine==0.9.2`),
-  used by `scripts/build-engine-dll.py` to build Hedgefire's engine module
-  (`docs/base-reinforcement.md`).
+  used by `scripts/build-engine-dll.py` and `scripts/build-executable.py` (shared helpers in
+  `scripts/pe_patch.py`) to build Hedgefire's engine module (`docs/base-reinforcement.md`) and
+  executable (`docs/game-options.md`).
 - **Python 3.14.3**, **Node.js**, and **Git** were already available on this PC.
 - The game's **WorldBuilder.exe** and **Archive.exe** are already installed.
   WorldBuilder runs after a one-time setup and saves maps into the mod; Archive.exe
@@ -123,6 +124,7 @@ directory. Corsix includes its own license and resources beside its executable.
 | `workspace/Hedgefire/Data/` | Custom art, UI, scripts, and other game data |
 | `workspace/Hedgefire/Locale/English/` | New English UCS strings |
 | `workspace/Hedgefire/HedgefireMod.dll` | Hedgefire's engine module, built from the stock `WW2Mod.dll` by `scripts/build-engine-dll.py` and named in the descriptors' `DllName` (`docs/base-reinforcement.md`) |
+| `workspace/HedgefireCOH.exe` | Hedgefire's executable, built from the stock `RelicCOH.exe` by `scripts/build-executable.py` and deployed beside the descriptors: version 2.604, the disconnect grace, eight lobby option rows (`docs/game-options.md`) |
 | `reference/vanilla/Data/attrib/` | 5,268 RGD files extracted from the installed original archive |
 | `reference/blitzkrieg/` | Blitzkrieg attribute archives extracted for study (base and patch layers); copies into the mod follow the checklist in `docs/blitzkrieg-architecture.md` |
 | `backups/original-descriptors/` | Copies of the pre-existing module and INI files |

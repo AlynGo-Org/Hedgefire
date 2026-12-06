@@ -86,12 +86,49 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
 - **The game runs from a copy of its executable:** `RelicCOH.exe.original` copied to
   `HedgefireCOH.exe` in the game root started the mod, passed `smoke` (run `20261206T001757Z`)
   and started 5 times of 5 (`--boots 5`, run `20261206T001849Z`); the copy was removed afterwards.
-- **The executable's lobby** (`RelicCOH.exe` 2.602): both option panels bind exactly three option
-  rows by name (`cboOption%u`, `txtOption%u`, `lblOption%u`; `cmp ebp, 3` at 0x835D2E and 0x926208),
-  their widgets held inside the panel object. The layouts are data: `Engine.sga:
-  art/ui/screens/skirmishmissionsetup.screen` (rows 0 to 5 drawn) and `RelicOnline.sga:
-  art/ui/screens/onlinegamesetup.screen` (rows 0 to 2 and the weather row). The project already ships
-  a front-end screen of its own (`fe_mm_01.screen`, `scripts/patch-frontend.js`).
+- **The lobby, seen on 2026-12-06:** Skirmish opens the same "Game lobby" as LAN, whose "Game rules
+  and options" panel shows the win condition and three option rows: Victory Point Ticker, Starting
+  location, Starting resources (capture of the front end, Hedgefire 2.603). The layouts are data:
+  `RelicOnline.sga: art/ui/screens/onlinegamesetup.screen` (rows 0 to 2 and the weather row) for
+  this lobby, and `Engine.sga: art/ui/screens/skirmishmissionsetup.screen` (rows 0 to 5 drawn). The
+  project already ships a front-end screen of its own (`fe_mm_01.screen`, `scripts/patch-frontend.js`).
+- **The executable's lobby, mapped on 2026-12-06** (`RelicCOH.exe` 2.602; every function's callers,
+  vtable slots and absolute references checked). One panel class draws the option rows,
+  `OnlineOptionsPanel` (0x1E48 bytes, vtable 0x9ECB44), embedded at +0x12F0 in the one
+  `GameSetupForm` ("OnlineGameSetup"), which the front end makes once at start-up among its other
+  forms (`push 0x6140; call new` at 0x88037D, the only use of that size; the form's last fields are
+  +0x6130 to +0x6138, +0x6130 holding the map's match category). The panel's rows: labels (the
+  option's name, bound to the widgets `txtOption%u`) at +0x18 (3 x 0xD0), dropdowns (`cboOption%u`)
+  at +0x288 (3 x 0x270, each with its list at +0xD0), value texts (`lblOption%u`, under the
+  dropdown, for the players other than the host) at +0x9D8 (3 x 0xD0). The screen,
+  `onlinegamesetup.screen`, stands them in the order 2, 0, 1 (the ticker right under the win
+  condition, rows 0.035 of the screen's height apart), then the weather row. Its constructor (0x8354C0, called only by the form's) makes them with the vector
+  constructor (0x5F7D5C) from four imported constructor and destructor pointers; its destructor
+  (0x435D50, called only by the form's destructor, the form's two unwinding funclets and the panel's
+  own deleting destructor) destroys them before the other members. The functions that touch the rows,
+  all the panel's own:
+
+  | Function | Reached from | What it does with the rows |
+  | --- | --- | --- |
+  | 0x834FA0 | 0x836AB0 | shows or hides every widget: a loop of 3 (`mov [esp+0x10], 3`), labels reached from the texts at -0x9C0 |
+  | 0x8351C0 | the form (0x88B2CC) | enables the dropdowns: a loop `cmp edi, 3`, row 0 by itself |
+  | 0x835350 | slot +0x08 (0x836F80) | fills each row from the id list (label, values): `cmp eax, 0xC` over the list; the labels' pointer made by `add edi, 0x18`, a 3-byte instruction |
+  | 0x835720 | the binder (a dropdown's change) | finds the row of the changed list (`cmp esi, 3`, from +0x358) and sends that row's option from the list |
+  | 0x835B10 | slot +0x18 | binds `cboOption%u`, `lblOption%u`, `txtOption%u` (`cmp ebp, 3` at 0x835D2E; labels from texts by `add ebx, -0x9C0`) |
+  | 0x836770 | 0x836AB0 | selects each row's current value: `cmp edi, 0xC` over the list; labels by `lea ebp, [esi+0x18]`, a 3-byte instruction; the VPTK row hidden unless the win condition is the first |
+  | 0x8368C0 | 0x836AB0 | writes each row's value as text (players other than the host): the list's start and end as immediates (`mov ebp, 0x9DA9E0`, `cmp ebp, 0x9DA9EC`); labels at -0x9C0 |
+  | 0x836AB0 | the form (0x88B6C8), 0x836F00 | shows the rows by the match category: 0 and 1 all rows (a loop `mov ebx, 3`), 3 only row 2 (VPTK, by fixed offsets +0x1B8, +0x768, +0xB78), 2, 4 and 5 none |
+
+  The id list at 0x9DA9E0, [SLOC, RSST, VPTK] in `.rdata`, is read at five places (0x8353A2,
+  0x8357DC, 0x8367E0, 0x83697A, 0x836A3F); a sixth reference, 0x837183 (`[eax*8+0x9DA9EC]`), reads
+  the table that starts where the list ends and is not the list. No other code touches the rows: a
+  search of every instruction for the rows' offsets from the form (and from its sub-objects at
+  +0x40, +0x44, +0x48) found only other classes. The other module options never show there (the AI
+  difficulty is chosen per player). The same source file holds another form's seven-row panel
+  (0x834F30, 0x835610, 0x836140; rows at +0x420 and +0x9D0), and `GameRulesAndOptionsPanel` is the
+  online game browser's filter (`GameSelectForm`), not a lobby; the function at 0x926050 that binds
+  `cboOption%u` without labels has no reference at all. The stock maps' `.options` files hold only
+  weather lists, and the stock maps show all rows.
 
 ## Design
 
@@ -178,8 +215,17 @@ as `HedgefireMod.dll` is built from `WW2Mod.dll`. It carries:
 - the disconnect-timeout patch, so Hedgefire games keep the 180 s grace (`_DisconnectTimeout`'s
   documented sites);
 - the version 2.604, in the version resource and wherever the disconnect patch sets 2.603;
-- both option panels with eight option rows instead of three: their widget holders moved out of the
-  panel objects into storage of the patch, every access and loop bound following.
+- the lobby's option panel with eight rows instead of three. The form's allocation grows by the
+  eight rows' widget holders (0x2080 bytes, 0x6140 to 0x81C0), which live right after the form: the panel's +0x4E50
+  labels, +0x54D0 dropdowns, +0x6850 texts, in the stock order and strides. A routine in the panel's
+  constructor makes them after the stock rows, and one in its destructor destroys them before the
+  stock rows. Every access in the table above follows (displacements and immediates rewritten in
+  place, the two 3-byte instructions through routines), the loops count 8 rows and 0x20 bytes of
+  list, and the id list is an eight-entry list in the patch's section: SLOC, RSST, VPTK, then
+  HFPC, HFIN, HFIO, HFRS, HFCM (VPTK stays third, the row match category 3 shows by fixed offsets).
+  The stock rows stay made and unused, so an access missed would still reach a live widget holder.
+  The holders live per form, need no relocation, and would not be shared if the front end ever made
+  two forms.
 
 `RelicCOH.exe` keeps only the disconnect patch. Everything that starts the game moves to the copy:
 `Start-Mod.cmd`, the Hedgefire launcher (developer build and release), and the runtime runner, whose
@@ -189,6 +235,37 @@ release ships it ready-made beside `HedgefireMod.dll` (`docs/release.md`); the g
 `AGENTS.md` names it as it names the engine module. The `_DisconnectTimeout` tool keeps patching
 `RelicCOH.exe` only. If the game cannot run from a copy, the options fall back to the victory
 condition list (below); the original executable is not patched.
+
+**As built (2026-12-06, executable version 1).** `scripts/build-executable.py` writes
+`workspace/HedgefireCOH.exe` from `RelicCOH.exe.original` (or from `RelicCOH.exe` where that is the
+stock file), with the helpers it shares with the engine module's build (`scripts/pe_patch.py`).
+The disconnect grace (180 s) and the version (13 bytes, 604) are written in place as
+`_DisconnectTimeout` writes its own; the lobby's 39 value sites and 4 branches are listed in
+[`config/executable-patch.json`](../config/executable-patch.json), the branches' routines in
+[`scripts/templates/lobby-rows.asm`](../scripts/templates/lobby-rows.asm), and one new section
+(`.hfcave`) holds the routines and, at +0x200, the eight-entry id list. `manage.py deploy` installs
+the copy in the game root, and `manage.py check` refuses a copy whose hash is not the build
+report's (`reports/executable.json`). The runtime runner starts the copy; `--stock-executable`
+starts `RelicCOH.exe` for comparisons.
+
+- Unit tests (`scripts/test-build-executable.py`, 25): the copy differs from the stock file only at
+  the listed sites, the headers and the new section; the version resource reads 2.604.0.199; the
+  disconnect bytes are the tool's at 180 s; every row access reaches the new rows; no code reads
+  the stock list and `0x837183` still reads the table after it. With the row mapping broken on
+  purpose, the row test failed.
+- Measured: `smoke` on the copy passed (run `20261206T014457Z`), and the running game reports
+  version 604 (`started 78028 604` in its log); the copy started cleanly 30 times of 30
+  (`--boots 30`, run `20261206T014604Z`), as the stock `RelicCOH.exe` did (`--boots 30
+  --stock-executable`, run `20261206T015850Z`).
+- The lobby on the copy, with the stock screen (run `20261206T021200Z`, driven by posted clicks):
+  the main menu shows 2.604.0; Skirmish opens the lobby (`Activating screen: OnlineGameSetup`)
+  with its three stock rows and their values, while rows 3 to 7, which that screen has no widgets
+  for, stay unbound without harm (`WidgetProxy::Bind` leaves a proxy unbound when the widget is
+  missing; its "Bind failed" message reaches no log); the ticker's list offers its six points
+  (the three new labels show as `$19020727` and the like until the strings are written); the
+  lobby opens a second time after going back to the menu; Start Skirmish unloads the front end
+  (`UIFrontEnd - Unloading Front End`, where the panel's destructor destroys the eight rows) and
+  the map loads in 28 s.
 
 ### The lobby layouts
 

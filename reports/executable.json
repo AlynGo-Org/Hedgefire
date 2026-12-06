@@ -1,0 +1,83 @@
+{
+  "stock_sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
+  "output": "HedgefireCOH.exe",
+  "output_sha256": "7a91340686c65a76a8e92b02c24f5c28860a73d0ba8317ea04c90aaa24f184c5",
+  "output_bytes": 9263616,
+  "version": 1,
+  "game_version": "2.604.0.199",
+  "section_va": "0x00D6B000",
+  "disconnect_seconds": 180,
+  "lobby": {
+    "rows": 8,
+    "form_bytes": "0x6140 -> 0x81c0",
+    "panel_offsets": {
+      "labels": "0x4e50",
+      "combos": "0x54d0",
+      "texts": "0x6850"
+    },
+    "list": "0x00D6B200",
+    "ids": [
+      "SLOC",
+      "RSST",
+      "VPTK",
+      "HFPC",
+      "HFIN",
+      "HFIO",
+      "HFRS",
+      "HFCM"
+    ],
+    "sites": 39
+  },
+  "routines": [
+    {
+      "name": "construct_rows",
+      "va": "0x00D6B000",
+      "bytes": 85,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "destroy_rows",
+      "va": "0x00D6B080",
+      "bytes": 73,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "fill_labels",
+      "va": "0x00D6B100",
+      "bytes": 15,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "select_labels",
+      "va": "0x00D6B120",
+      "bytes": 15,
+      "anchor": null,
+      "register": null
+    }
+  ],
+  "branches": [
+    {
+      "va": "0x00835553",
+      "to": "construct_rows",
+      "purpose": "OnlineOptionsPanel's constructor (0x8354C0), after the stock rows' vector constructions: make the eight rows"
+    },
+    {
+      "va": "0x00435E1B",
+      "to": "destroy_rows",
+      "purpose": "OnlineOptionsPanel's destructor (0x435D50), before the stock rows' vector destructions: destroy the eight rows"
+    },
+    {
+      "va": "0x00835379",
+      "to": "fill_labels",
+      "purpose": "0x835350, fill each row: add edi, 18h (a 3-byte form) makes the labels' pointer"
+    },
+    {
+      "va": "0x008367D3",
+      "to": "select_labels",
+      "purpose": "0x836770, select each row value: lea ebp, [esi+18h] (a 3-byte form) makes the labels' pointer"
+    }
+  ]
+}

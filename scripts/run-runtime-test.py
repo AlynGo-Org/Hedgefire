@@ -51,8 +51,10 @@ GAME_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-nomovies', '-forceactive'
 # unless the check is about the intro movies.
 FRONTEND_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-forceactive', '-nosound']
 RACES = ['allies', 'axis', 'allies_commonwealth', 'axis_panzer_elite']
-# The executable every run starts (docs/game-options.md: Hedgefire's own copy once it is built).
-EXECUTABLE = GAME / 'RelicCOH.exe'
+# The executable every run starts: Hedgefire's own copy (docs/game-options.md, "The executable").
+# --stock-executable starts the stock one instead, for comparisons.
+EXECUTABLE = GAME / 'HedgefireCOH.exe'
+STOCK_EXECUTABLE = GAME / 'RelicCOH.exe'
 DEFAULT_MAP = '2p_argentan_crossroads'
 # A case with an AI teammate (--ally-race) needs a map with four starts: the tester and the teammate
 # on one team, two AI opponents on the other.
@@ -256,9 +258,9 @@ def launch(command: list[str], timeout: int, watcher: CaptureWatcher | None = No
     return 'startup_crash', STARTUP_CRASH_CODE, attempts
 
 
-def case_command(token: str, speed: int) -> list[str]:
+def case_command(token: str, speed: int, executable: Path = EXECUTABLE) -> list[str]:
     """The command line of a case run: the game, the scripted front end, the run's token and its speed."""
-    return [str(EXECUTABLE), *GAME_ARGS, '-init', game_relative(LAUNCHER),
+    return [str(executable), *GAME_ARGS, '-init', game_relative(LAUNCHER),
             '-hedgefire_test', token, '-hedgefire_speed', str(speed)]
 
 
@@ -274,7 +276,7 @@ def launcher_fields(map_name: str, race: str, enemy_race: str, token: str, ally_
 
 def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True,
         speed: int = DEFAULT_SPEED, ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None,
-        win_condition: str | None = None) -> dict:
+        win_condition: str | None = None, executable: Path = EXECUTABLE) -> dict:
     case_file = CASES / f'{case}.scar'
     if not case_file.is_file():
         raise RuntimeError(f'No such case: {case_file.relative_to(KIT)}')
@@ -290,7 +292,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     run_dir = RUNS / run_id
     (run_dir / 'logs').mkdir(parents=True)
     fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options, win_condition)
-    command = case_command(token, speed)
+    command = case_command(token, speed, executable)
 
     started = datetime.now(timezone.utc)
     watcher = CaptureWatcher(token, run_dir)
@@ -316,7 +318,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
         'speed': speed, 'deployment_checked': check_deployment, 'status': status, 'exit_code': exit_code, 'seconds': seconds,
         'attempts': attempts, 'startup_crashes': startup_crashes, 'passed': passed, 'screens': watcher.screens,
         'checks': sum(1 for kind in kinds if kind in ('pass', 'fail')), 'failures': failures,
-        'command': [EXECUTABLE.name, *command[1:]],
+        'command': [executable.name, *command[1:]],
         'logs': [path.name for path in collected],
         'lines': [f'{kind}|{text}' for _, kind, text in lines],
         # [wall seconds after the game's start, line] as the runner first saw each line while the game ran
@@ -326,7 +328,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     return result
 
 
-def boot_check(count: int, timeout: int, check_deployment: bool = True) -> dict:
+def boot_check(count: int, timeout: int, check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
     """Start the game `count` times with a front end that quits at once, and count start-up crashes.
     Unlike a case run, a crashed start is not retried: the crash rate is the result."""
     if game_running():
@@ -336,7 +338,7 @@ def boot_check(count: int, timeout: int, check_deployment: bool = True) -> dict:
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-boots'
     run_dir = RUNS / run_id
     run_dir.mkdir(parents=True)
-    command = [str(EXECUTABLE), *GAME_ARGS, '-init', game_relative(LAUNCHER)]
+    command = [str(executable), *GAME_ARGS, '-init', game_relative(LAUNCHER)]
     starts = []
     with BootFiles():
         for _ in range(count):
@@ -358,12 +360,12 @@ def boot_check(count: int, timeout: int, check_deployment: bool = True) -> dict:
     clean = sum(1 for start in starts if start['exit_code'] == BOOT_EXIT_CODE)
     result = {'run_id': run_id, 'boots': count, 'clean': clean, 'startup_crashes': crashes,
               'other': count - clean - crashes, 'deployment_checked': check_deployment,
-              'passed': clean == count, 'command': [EXECUTABLE.name, *command[1:]], 'starts': starts}
+              'passed': clean == count, 'command': [executable.name, *command[1:]], 'starts': starts}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
 
 
-def frontend(seconds: list[float], movies: bool, check_deployment: bool = True) -> dict:
+def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
     """Start the game's real front end, capture its window at the given seconds after the start, then
     close the game this check started. With movies the intro movies play (no -nomovies)."""
     if game_running():
@@ -373,7 +375,7 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True) 
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-frontend'
     run_dir = RUNS / run_id
     (run_dir / 'screens').mkdir(parents=True)
-    command = [str(EXECUTABLE), *FRONTEND_ARGS, *([] if movies else ['-nomovies'])]
+    command = [str(executable), *FRONTEND_ARGS, *([] if movies else ['-nomovies'])]
     started = time.monotonic()
     process = subprocess.Popen(command, cwd=GAME)
     screens = []
@@ -395,7 +397,7 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True) 
             process.wait(timeout=60)
     passed = exit_code is None and len(screens) == len(seconds) and all('file' in screen for screen in screens)
     result = {'run_id': run_id, 'movies': movies, 'deployment_checked': check_deployment, 'passed': passed,
-              'exit_code_before_close': exit_code, 'screens': screens, 'command': [EXECUTABLE.name, *command[1:]]}
+              'exit_code_before_close': exit_code, 'screens': screens, 'command': [executable.name, *command[1:]]}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
 
@@ -430,7 +432,7 @@ def win_condition_name(text: str) -> str:
 
 def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment: bool = True,
          ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None,
-         win_condition: str | None = None) -> dict:
+         win_condition: str | None = None, executable: Path = EXECUTABLE) -> dict:
     """Open a prepared skirmish for a person to play, and clean up after they close the game."""
     scene_file = SCENES / f'{scene}.scar'
     if not scene_file.is_file():
@@ -441,7 +443,7 @@ def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment
         deployment_ok()
     token = 'P' + datetime.now(timezone.utc).strftime('%H%M%S')
     fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options, win_condition)
-    command = [str(EXECUTABLE), *PLAY_ARGS, '-init', game_relative(LAUNCHER), '-hedgefire_test', token]
+    command = [str(executable), *PLAY_ARGS, '-init', game_relative(LAUNCHER), '-hedgefire_test', token]
     started = datetime.now(timezone.utc)
     with TestFiles(scene_file, fields):
         exit_code = subprocess.Popen(command, cwd=GAME).wait()
@@ -473,6 +475,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='with a case: game seconds per real second, 1 for real time; screenshots are taken at real time (default: %(default)s)')
     parser.add_argument('--no-deployment-check', action='store_true',
                         help='only for bisection experiments that change the deployed mod on purpose; never for a verdict')
+    parser.add_argument('--stock-executable', action='store_true',
+                        help=f'start {STOCK_EXECUTABLE.name} instead of {EXECUTABLE.name}, to compare the two')
     args = parser.parse_args(argv)
     if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens)) != 1:
         parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS')
@@ -493,18 +497,19 @@ def map_for(args: argparse.Namespace) -> str:
 def main() -> int:
     args = parse_args(sys.argv[1:])
     map_name = map_for(args)
+    executable = STOCK_EXECUTABLE if args.stock_executable else EXECUTABLE
     try:
         if args.frontend_screens is not None:
-            result = frontend(args.frontend_screens, args.movies, not args.no_deployment_check)
+            result = frontend(args.frontend_screens, args.movies, not args.no_deployment_check, executable=executable)
         elif args.play is not None:
             result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race,
-                          args.game_option, args.win_condition)
+                          args.game_option, args.win_condition, executable=executable)
         elif args.boots is not None:
-            result = boot_check(args.boots, args.timeout, not args.no_deployment_check)
+            result = boot_check(args.boots, args.timeout, not args.no_deployment_check, executable=executable)
         else:
             result = run(args.case, map_name, args.race, args.enemy_race, args.timeout, not args.no_deployment_check,
                          speed=args.speed, ally_race=args.ally_race, game_options=args.game_option,
-                         win_condition=args.win_condition)
+                         win_condition=args.win_condition, executable=executable)
     except (OSError, RuntimeError, ValueError) as error:
         print(f'Runtime test not run: {error}', file=sys.stderr)
         return 2

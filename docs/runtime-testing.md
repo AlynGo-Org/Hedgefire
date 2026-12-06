@@ -54,6 +54,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--timeout` | 300 | Wall-clock seconds before the game is closed |
 | `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
 | `--no-deployment-check` | off | Bisection only (rule 3) |
+| `--stock-executable` | off | Start the stock `RelicCOH.exe` instead of `HedgefireCOH.exe`, to compare the two (for example `--boots 30` on each) |
 
 A case run takes about 45 s before the case starts (start-up and map, [Speed](#speed)) plus the
 case's game time divided by the speed; a boot about 25 s. The runner prints the result and exits
@@ -78,8 +79,10 @@ The runner's own checks run without the game: `python -m unittest test-run-runti
 | Harness | `tests/runtime/harness.scar` | Step runner, checks, result lines, quit |
 | Cases | `tests/runtime/cases/*.scar` | One scenario each: set up, act, check |
 
-The runner starts
-`RelicCOH.exe -mod Hedgefire -dev -window -nomovies -forceactive -nosound -init hedgefire_launch.lua -hedgefire_test <token>`.
+The runner starts Hedgefire's own executable
+(`HedgefireCOH.exe`, [game-options.md](game-options.md#the-executable); `--stock-executable` starts
+`RelicCOH.exe` instead):
+`HedgefireCOH.exe -mod Hedgefire -dev -window -nomovies -forceactive -nosound -init hedgefire_launch.lua -hedgefire_test <token>`.
 For the run only, it writes `hedgefire_launch.lua` and `localexec.lua` into the game folder and
 the harness and case into the mod's profile data folder
 (`Documents\My Games\Company of Heroes\Hedgefire\Data\scar\hedgefire_runtime\`). It removes all

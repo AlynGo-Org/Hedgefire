@@ -808,18 +808,18 @@ git commit -m "Add Hedgefire's lobby options to the engine module, with a SCAR g
 - Modify: `scripts/manage.py` (deploy and check the copy), `scripts/test-manage.py`
 - Modify: `docs/game-options.md`
 
-- [ ] **Step 1: Can the game run from a copy?** Copy `RelicCOH.exe.original` to the game root as
+- [x] **Step 1: Can the game run from a copy?** Yes (Run record 46). Copy `RelicCOH.exe.original` to the game root as
   `HedgefireCOH.exe` by hand (a scratch step, removed after), point the runner's `EXECUTABLE` at it
   for one run, run `smoke` and `--boots 5`. Expected: both pass. If the game refuses to start from a
   copy (a crash, a refusal, a different data folder): **checkpoint 1** — stop and tell the owner with
   the measured result; the fallback is the victory condition list.
 
-- [ ] **Step 2: Read the disconnect patch's sites and the version.** From `../_DisconnectTimeout`'s
+- [x] **Step 2: Read the disconnect patch's sites and the version.** From `../_DisconnectTimeout`'s
   README and `Set-DisconnectTimeout.ps1` (read only): the byte sites of the 180 s timeout and of the
   version 2.603 (resource and the network version). Record them in `config/executable-patch.json`
   with their stock and patched bytes; the copy gets 2.604 in the same places.
 
-- [ ] **Step 3: Map the lobby panels.** With the research environment: both functions that bind
+- [x] **Step 3: Map the lobby panels.** Done, no checkpoint: one panel, every access found (Run record 56 to 58). With the research environment: both functions that bind
   `cboOption%u` (0x835B10, the one at 0x9260C8), their loop bounds (`cmp ebp, 3` at 0x835D2E,
   0x926208), every method of both panel classes that touches the per-row holders (offsets 0x18,
   0x288 and 0x9D8 from the panel, with their strides 0xD0, 0x270, 0xD0; confirm by reading the
@@ -828,18 +828,18 @@ git commit -m "Add Hedgefire's lobby options to the engine module, with a SCAR g
   `docs/game-options.md` ("The executable's lobby"). If the holders cannot be moved safely (an
   access that cannot be found or redirected, a size the allocator fixes elsewhere): **checkpoint 1**.
 
-- [ ] **Step 4: Write the failing unit tests** in `scripts/test-build-executable.py`: the output's
+- [x] **Step 4: Write the failing unit tests** in `scripts/test-build-executable.py`: the output's
   hash differs from the original only at listed sites; the version resource reads 2.604.0.199; every
   site's stock bytes match before patching; `--check` rebuilds byte for byte. Run them: fail.
 
-- [ ] **Step 5: Write the build and the routines.** `scripts/build-executable.py` (modelled on
+- [x] **Step 5: Write the build and the routines.** Holders after the form instead of `.hfdata` (Run record 57). `scripts/build-executable.py` (modelled on
   `build-engine-dll.py`: a `.hfcave` code section and a `.hfdata` section for the eight rows'
   holders, each site branching to its routine, version resource rewritten with pefile), the
   disconnect sites, the version, the loop bounds 3 → 8 and the holder accesses redirected into
   `.hfdata`. Output `workspace/HedgefireCOH.exe` (beside the module descriptors in the source tree);
   report `reports/executable.json`. Run the unit tests: pass.
 
-- [ ] **Step 6: Deploy and check.** `manage.py deploy` installs `HedgefireCOH.exe` in the game root;
+- [x] **Step 6: Deploy and check.** Done (Run record 63). `manage.py deploy` installs `HedgefireCOH.exe` in the game root;
   `check` verifies it against `--check`'s build; `test-manage.py` gains tests for both. Run the
   manage tests: pass. Then the runner's `EXECUTABLE` points at the copy for one `smoke` run and
   `--boots 30`: as many clean starts as the original's `--boots 30` (run both).
@@ -1268,3 +1268,13 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 53. Task 6: the value lists' pointers in the moved table need relocations of their own, so the base relocation table is rewritten into a third new section (`.hfreloc`) with those twelve added; the stock `.reloc` stays in the file, unread. Unit tests check that every stock relocation is kept and that no code still reads the stock table (a site left out failed that test: `0x10356846`).
 54. Ruling, Task 6: the new options' strings are defined now in `config/game-options.json` (ids from 19020700), and Task 9's build writes them into the UCS; the lobby shows them from Task 8 on.
 55. Ruling, Task 6 (regressions): `base_reinforcement_hq` (US, run `20261206T004033Z`, 31 checks), `base_reinforcement_hold` (US, `20261206T004140Z`, 35) and `--boots 20` (`20261206T004412Z`, 20 clean) passed. `smart_retreat`'s stage 1 speed check failed two runs of three (5.7, 6.3 and 7.5 m/s at best over 2 s against 1.4 times a walk of 4.7 to 5.1; runs `20261206T004252Z`, `005304Z`, `005425Z`) with the retreat untouched by Tasks 5 and 6: its windows ended 5 s after the order, some while the squad still regrouped or rounded the hedge. It now samples 8 s and asks 1.25 times the walk (a retreat runs about 1.5 times as fast), the state still checked over the first 5 s, and passed three runs of three (7.4, 7.2 and 7.2 m/s; `20261206T005639Z`, `005800Z`, `005922Z`) — a turned retreat slower than the stock one but faster than 1.25 times a walk would pass.
+56. Ruling, Task 7: one option panel gets eight rows, not two: the second binder of Step 3 (0x926050, `cmp ebp, 3` at 0x926208) has no reference at all, and `GameRulesAndOptionsPanel` is the online browser's filter; Skirmish and LAN both open the one `GameSetupForm` with `OnlineOptionsPanel` (`docs/game-options.md`) — none.
+57. Ruling, Task 7: the eight rows' widget holders live right after the `GameSetupForm`, whose only allocation (`push 0x6140` at 0x88037D) grows to 0x81C0, not in a `.hfdata` section of the patch (Step 5): the panel reaches them from its own pointer as before, so no access needs a relocation and two forms would never share them; the stock rows stay made and unused, so an access missed would still reach a live holder. The read-only id list goes into `.hfcave` at +0x200, so the executable gets one new section — if a second allocation of the form turned up, its panel would write past its object.
+58. Ruling, Task 7: the byte sites are listed once, in `config/executable-patch.json` (39 value sites and 4 branches, each with its purpose), and `docs/game-options.md` records the functions and their patterns with a link to it (Step 3 asked for every site in the doc) — none.
+59. Ruling, Task 7: the generic patching helpers moved from `build-engine-dll.py` into `scripts/pe_patch.py`, which both builds use; the engine module's tests pass and its `--check` stays byte-identical (`207bb1dd…`) — none.
+60. Ruling, Task 7: the build reads `RelicCOH.exe.original`, or `RelicCOH.exe` where that is the stock file (a machine without the disconnect tool) — none.
+61. Ruling, Task 7: the runner starts `HedgefireCOH.exe` from now on, and `--stock-executable` starts `RelicCOH.exe` (the runner part of Task 10 Step 2, taken now because Step 6 compares both); every later run tests the copy. Task 10 keeps the launchers, the release, `AGENTS.md` and the launch text of `README.md` — none.
+62. Ruling, Task 7: `manage.py check` verifies the workspace's executable against the hash in the build's report (`reports/executable.json`), the build itself needing the engine environment the check does not have; the deployment pairs then verify the game root's copy — a copy rebuilt by hand without its report fails the check until `--write` runs again.
+63. Task 7 measured on the copy: the unit suites (`test-build-executable` 25, `test-pe-patch` 9, `test-build-engine-dll` 21, `test-manage` 20, `test-run-runtime-test` 26 with `test-branding`) pass, and with the row mapping broken on purpose the row test failed; `smoke` passed (`20261206T014457Z`) and the game reports 604; `--boots 30` gave 30 clean starts on the copy (`20261206T014604Z`) and 30 on `RelicCOH.exe` (`20261206T015850Z`); the lobby with the stock screen opened twice, offered the ticker's six points and started a skirmish, the front end's unloading destroying the eight rows (`20261206T021200Z`, `docs/game-options.md`).
+64. Ruling, Task 7: the lobby layouts of Task 8 change only `onlinegamesetup.screen`, the screen this panel binds (`Activating screen: OnlineGameSetup`, and it alone holds `lblOption%u`); `skirmishmissionsetup.screen` holds six `cboOption`/`txtOption` rows and no labels, the layout of the unreferenced binder at 0x926050 — if some path still opened it, its rows would show without their names.
+65. Ruling, Task 7: the new options' strings (ids from 19020700) are written with Task 8's layouts rather than Task 9's effects (Ruling 54 said Task 9), since the lobby shows them from Task 8 on: today the ticker's new points read `$19020727` and the like — none.

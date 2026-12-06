@@ -17,6 +17,9 @@ GAME = KIT.parent
 SOURCE = KIT / "workspace"
 NAME = "Hedgefire"
 MODULES = [f"{NAME}{suffix}.module" for suffix in ("", "DLC1", "DLC2", "DLC3", "Ops")]
+# Hedgefire's own executable, built by scripts/build-executable.py (docs/game-options.md, "The executable").
+EXECUTABLE = f"{NAME}COH.exe"
+ROOT_FILES = [*MODULES, EXECUTABLE]
 FOLDERS = ["Data", "DataAttrib/attrib", "Locale/English", "Archives"]
 
 
@@ -83,7 +86,7 @@ def deployment_files(source_root: Path | None = None, game_root: Path | None = N
     The defaults are read at call time, so tests that point SOURCE and GAME elsewhere are honoured."""
     source_root = SOURCE if source_root is None else source_root
     game_root = GAME if game_root is None else game_root
-    for name in MODULES:
+    for name in ROOT_FILES:
         yield source_root / name, game_root / name
     mod_source = source_root / NAME
     for source in mod_source.rglob("*"):
@@ -104,7 +107,7 @@ def deploy() -> None:
             raise RuntimeError(f"Symbolic links are not supported: {source}")
         if not target.resolve().is_relative_to(GAME):
             raise RuntimeError(f"Destination outside game folder: {target}")
-        if target.name not in MODULES and not target.resolve().is_relative_to(allowed):
+        if target.name not in ROOT_FILES and not target.resolve().is_relative_to(allowed):
             raise RuntimeError(f"Destination outside mod folder: {target}")
         if not source.is_file():
             raise FileNotFoundError(source)
@@ -217,8 +220,21 @@ def original_file_problems(game: Path, baseline: list[dict]) -> list[str]:
     return problems
 
 
+def executable_problems(copy: Path, report: Path) -> list[str]:
+    """The workspace's executable must be the one scripts/build-executable.py last wrote (its report
+    holds the hash); the build itself needs the engine environment, which this check does not."""
+    if not copy.is_file():
+        return [f"Missing {EXECUTABLE} in the workspace"]
+    if not report.is_file():
+        return [f"No build report for {EXECUTABLE}"]
+    if sha256(copy) != json.loads(report.read_text(encoding="utf-8"))["output_sha256"]:
+        return [f"{EXECUTABLE} is not the build of scripts/build-executable.py (run --write)"]
+    return []
+
+
 def check() -> None:
     problems = identity_problems()
+    problems += executable_problems(SOURCE / EXECUTABLE, KIT / "reports" / "executable.json")
     pending_update = (KIT / 'reports' / 'branding-update-pending.json').exists()
     baseline = json.loads((KIT / "reports" / "original-baseline.json").read_text(encoding="utf-8"))
     problems += original_file_problems(GAME, baseline)
