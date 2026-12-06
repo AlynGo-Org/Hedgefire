@@ -14,3 +14,5 @@ workspace/Hedgefire/Data/art/models/**/*.abp -text
 workspace/Hedgefire/Data/art/models/**/*.sua -text
 workspace/Hedgefire/Data/art/models/**/*.rgm binary
 workspace/Hedgefire/Data/art/models/**/*.rgo binary
+# The lobby layout report, which scripts/build-lobby-screens.js --check compares as written (LF).
+reports/lobby-screens.json -text
