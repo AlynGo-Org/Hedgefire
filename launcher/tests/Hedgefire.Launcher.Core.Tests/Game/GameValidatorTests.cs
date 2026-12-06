@@ -58,6 +58,19 @@ public sealed class GameValidatorTests : IDisposable
     }
 
     [Fact]
+    public void Validate_WithHedgefiresExecutableBeside_StillJudgesTheOriginalGame()
+    {
+        var root = FakeGame.Create(_temp.Path);
+        File.Copy(TestGame.WithFileVersion(_temp.Path, new Version(2, 604, 0, 199)), Path.Combine(root, "HedgefireCOH.exe"));
+
+        var result = GameValidator.Validate(root);
+
+        Assert.Equal(GameValidationStatus.Valid, result.Status);
+        Assert.Equal(new Version(2, 602, 0, 199), result.FoundVersion);
+        Assert.Equal(new Version(2, 604, 0, 199), GameValidator.ReadVersion(Path.Combine(root, "HedgefireCOH.exe")));
+    }
+
+    [Fact]
     public void Validate_MissingArchive_ListsIt()
     {
         var root = FakeGame.Create(_temp.Path, archive: false);

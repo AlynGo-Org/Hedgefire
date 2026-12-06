@@ -26,6 +26,19 @@ if Misc_IsCommandLineOptionSet("hedgefire_speed") then
 	TZ.speed = tonumber(Misc_GetCommandLineString("hedgefire_speed")) or 1
 end
 
+-- The run's lobby options (the runner's --game-option, sent as -hedgefire_options ID=VALUE,...):
+-- the scripted front end sets them, and SCAR has no getter for most stock ones, so a case reads them
+-- here. TZ_GameOption("RSST") is the value the run set, or nil.
+TZ_GAME_OPTIONS = {}
+if Misc_IsCommandLineOptionSet("hedgefire_options") then
+	for id, value in string.gfind(Misc_GetCommandLineString("hedgefire_options"), "(%u%u%u%u)=(%d+)") do
+		TZ_GAME_OPTIONS[id] = tonumber(value)
+	end
+end
+function TZ_GameOption(id)
+	return TZ_GAME_OPTIONS[id]
+end
+
 function TZ_SetRate(speed)
 	local ok, problem = pcall(Scar_DebugConsoleExecute, "setsimrate(" .. (TZ_REAL_TIME_RATE * speed) .. ")")
 	if not ok then TZ_Log("info", "setsimrate refused: " .. tostring(problem)) end

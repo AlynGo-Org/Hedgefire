@@ -5,7 +5,7 @@ Points: a population cap, low or double income, infantry only, a limited reserve
 game without Company Commanders; the victory point option gains more values. Requests 2 and 7 of the
 owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Built on 2026-12-06: the engine module, the executable, the lobby and the options' effects, each tested in game (below); every launcher moves to the copy next. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Built on 2026-12-06: the engine module, the executable, the lobby and the options' effects, each tested in game (below), and every launcher starts the copy. Left for the owner's hands: LAN with two machines, saving and loading, the campaign menu. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 
@@ -266,6 +266,31 @@ starts `RelicCOH.exe` for comparisons.
   lobby opens a second time after going back to the menu; Start Skirmish unloads the front end
   (`UIFrontEnd - Unloading Front End`, where the panel's destructor destroys the eight rows) and
   the map loads in 28 s.
+
+**Every launcher on the copy (2026-12-06).** The Hedgefire launcher starts `HedgefireCOH.exe -mod
+Hedgefire -dev` and counts either executable as the game running (`GameProcess`); a release's
+payload carries the copy, and its manifest names it (`executable`), the one file besides the
+descriptors that the launcher writes in the game root, never `RelicCOH.exe` (`ManifestReader`,
+`scripts/release.py`, [release.md](release.md)). Since Task 7 the payload had held the copy, which the
+launcher refused as outside the mod; nothing was released meanwhile. The launcher still judges the
+installed game by `RelicCOH.exe` (2.602, or 2.603 with the disconnect patch); the copy is a payload
+file, checked by hash on every Play. `Start-Mod.cmd` (`scripts/launch-mod.py`) and the runtime runner
+start the copy too.
+
+- Tested: the launcher's tests (90 core, 25 interface) with the release path starting the copy,
+  installing it beside an untouched original, and refusing a manifest that names any other
+  executable; with those changes undone, seven of them failed. `test-release`, `test-branding`,
+  `test-manage` and `test-run-runtime-test` pass.
+- The side-effect round on the copy, in game: the stock options still work (`stock_options`:
+  Standard resources 410 manpower, 0 munitions, 15 fuel and High 1310, 50, 45 for the US, runs
+  `20261206T052447Z`, `052536Z`; fixed starts west, `052628Z`, while unfixed starts fell on either
+  side; locked teams start, `052809Z`; the ticker's 250, 500 and 1000, `052901Z` to `053042Z`). A
+  game with every new option, recorded and played back with the same case, stayed in step to the
+  same end state (`options_replay`, runs `051644Z`, `051839Z`, `052140Z`); with the income option
+  left out of the module the playback reported 704 sync errors (`052013Z`), so a replay that loses
+  the options shows. A skirmish cannot save itself from SCAR (`probe_save`, `052307Z`), so saving
+  and loading a game with the options is checked by hand, as are the LAN lobby (a typed game name)
+  and the campaign menu (outside the posted-click permission).
 
 ### The lobby layouts
 

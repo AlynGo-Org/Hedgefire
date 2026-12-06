@@ -56,6 +56,8 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
 | `--no-deployment-check` | off | Bisection only (rule 3) |
 | `--stock-executable` | off | Start the stock `RelicCOH.exe` instead of `HedgefireCOH.exe`, to compare the two (for example `--boots 30` on each) |
+| `--record NAME` | none | With a case: when the run passes, keep the game's recording (the profile's `playback/temp.rec`, which the next game overwrites) as `playback/NAME.rec` |
+| `--playback NAME` | none | With a case: play `playback/NAME.rec` back instead of a new game (the front end's `SetGamePlayback("playback:NAME.rec")`), running the same case, which must therefore act the same in both (players by index, not the local player: `options_replay`). The recording brings its map, players, options and win condition, so no `--game-option` or `--win-condition` goes with it. The run fails unless the logs say the playback began (`GAME -- Beginning playback`) and hold no sync error (`REC -- SyncCmd Checksum Error`, `simulation is out of sync`); `result.json` lists them under `playback` |
 
 A case run takes about 45 s before the case starts (start-up and map, [Speed](#speed)) plus the
 case's game time divided by the speed; a boot about 25 s. The runner prints the result and exits
@@ -159,6 +161,10 @@ TZ_Run({
   failed check, and `required = true` ends the case there). `wait` delays a step by game seconds.
   An error inside a step fails the case and ends it. A watchdog ends a case after 600 game seconds.
 - `TZ_Check(name, ok, detail)` records a check; `TZ_Log("info", text)` records a measurement.
+- `TZ_GameOption(id)` is the value of a lobby option the run set (`--game-option`), or nil: the
+  runner passes them on the game's command line too (`-hedgefire_options SLOC=1,RSST=1`), because the
+  front end that sets them is out of the mission's reach and SCAR has no getter for most stock ones
+  (`stock_options`).
 - `TZ_NearStart(dx, dz)` gives a point `dx`, `dz` metres from the tester's start, towards the map
   centre. Starts are assigned at random; offsets that pointed off the map made area searches miss
   objects on one start only. On `2p_argentan_crossroads` (288 by 288 m) the starts are near

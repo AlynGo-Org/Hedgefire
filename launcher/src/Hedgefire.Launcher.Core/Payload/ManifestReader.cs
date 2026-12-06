@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Hedgefire.Launcher.Core.Game;
 
 namespace Hedgefire.Launcher.Core.Payload;
 
@@ -48,9 +49,16 @@ public static partial class ManifestReader
             }
         }
 
+        // Only Hedgefire's own executable: the original RelicCOH.exe or any other program is never written.
+        if (!string.Equals(manifest.Executable, GameProcess.Executable, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidDataException($"Invalid executable: '{manifest.Executable}'.");
+        }
+
         foreach (var file in manifest.Files)
         {
-            if (!IsModPath(file.Path, manifest.ModFolder) && !manifest.Descriptors.Contains(file.Path, StringComparer.OrdinalIgnoreCase))
+            if (!IsModPath(file.Path, manifest.ModFolder) && !manifest.Descriptors.Contains(file.Path, StringComparer.OrdinalIgnoreCase)
+                && !string.Equals(file.Path, manifest.Executable, StringComparison.OrdinalIgnoreCase))
             {
                 throw new InvalidDataException($"A payload file lies outside the mod's own files: '{file.Path}'.");
             }

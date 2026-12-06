@@ -968,18 +968,18 @@ git commit -m "Apply the lobby's population cap, income, infantry only, reserves
   `launcher/tests`), `docs/release.md`, the game root's `AGENTS.md`, `README.md`
 - Modify: `docs/game-options.md`
 
-- [ ] **Step 1: Write the failing launcher tests** (`launcher/tests`, the existing test project): the
+- [x] **Step 1: Write the failing launcher tests** (Run record 83, 84) (`launcher/tests`, the existing test project): the
   developer path still starts `Start-Mod.cmd`; the release path starts `HedgefireCOH.exe` with
   `-mod Hedgefire`; the running-game check sees `HedgefireCOH`; the validator accepts a game folder
   with the copy and reports its version 2.604. Run `dotnet test` in `launcher`: fail.
 
-- [ ] **Step 2: Implement** the launcher changes, `launch-mod.py` (start the copy), the runner's
+- [x] **Step 2: Implement** (Run record 84, 85) the launcher changes, `launch-mod.py` (start the copy), the runner's
   `EXECUTABLE` (the copy, falling back to `RelicCOH.exe` only with `--stock-executable` for
   comparisons), `docs/release.md` (the copy ships beside `HedgefireMod.dll`), `AGENTS.md` (the copy,
   its version and its build, as the engine module's paragraph), `README.md`. Run `dotnet test`:
   pass; run `python -m unittest test-run-runtime-test test-manage` from `scripts`: pass.
 
-- [ ] **Step 3: The side-effect round, on the copy.** Every one recorded with its run id in
+- [x] **Step 3: The side-effect round, on the copy.** Done, with Run record 86 to 90. Every one recorded with its run id in
   `docs/game-options.md` ("Verified"):
   - `--boots 30` on the copy and `--boots 30 --stock-executable`: equal crash counts (0 expected);
   - every stock option still works: a run per starting resources value (High gives the stock high
@@ -993,7 +993,7 @@ git commit -m "Apply the lobby's population cap, income, infantry only, reserves
     opens (captures, posted clicks);
   - the regression set of Task 15 on the copy.
 
-- [ ] **Step 4: Commit.**
+- [x] **Step 4: Commit.**
 
 ```powershell
 python scripts/manage.py check
@@ -1295,3 +1295,11 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 80. Ruling, Task 9: every lock takes every army's lists for every player, not the player's own army's (Step 3: "per-army lists"): a player may own another army's squads (the Panzer Elite bunker makes the Wehrmacht's Goliath; a case spawns US squads for any tester), a lock on a blueprint a player cannot make does nothing, and no lock depends on the army's name any more — none. The starting units stay under infantry only (the Panzer Elite's Kettenkrad and two anti-aircraft guns), as in Blitzkrieg, whose locks also take production only — an infantry-only game against the Panzer Elite keeps that one Kettenkrad.
 81. Task 9: the case's reinforcement check needs room in the personnel cap; with the case's spent squads left on the map, a mutated build (the command lock only) still passed it (run `20261206T040846Z`). The case now removes them and checks the room first; the same mutation then failed the reinforcement, the count and the AI checks (run `20261206T041105Z`), and the module as built passes them — measured.
 82. Task 9: the infantry-only AI check's control was the AI's own purchases, and the Wehrmacht AI made no vehicle in 300 s in one control run of four (run `20261206T042208Z`), so the check could pass by default. The case now asks each opponent's AI, through its own production, for a locked squad that a building beside its start makes (the Wehrmacht a Pak 38, the Panzer Elite a 222, the British a Bren carrier), after raising its vehicle cap (it starts at 0, or 1 for the Panzer Elite, filled by its Kettenkrad): made in every control, refused under infantry only. Asked at buildings placed mid-map or without vehicle cap, the AI made nothing (runs `20261206T043227Z` to `20261206T045127Z`) — measured.
+83. Ruling, Task 10: the launcher keeps judging the installed game by `RelicCOH.exe` (Step 1: "the validator accepts a game folder with the copy and reports its version 2.604"): the copy is a payload file the launcher installs and checks by hash on every Play, and a player's game folder has no copy until then; the test checks that a folder with the copy is valid, reports the original's version, and that the copy reads 2.604 — none.
+84. Task 10: since Task 7 the payload held `HedgefireCOH.exe` (manage.py's deploy set), which the launcher's manifest reader refused as outside the mod's files, and `test-release` had six errors (not run in Task 7): the manifest now names the executable (`executable`), and the reader takes only `HedgefireCOH.exe` in the game root besides the descriptors; nothing was released meanwhile — measured.
+85. Ruling, Task 10: the developer launcher on the owner's desktop is not republished (README: `scripts/create-desktop-shortcut.ps1` after a launcher change): its Play runs `Start-Mod.cmd`, which now starts the copy and refuses while either executable runs; only its own running-game check sees `RelicCOH` alone until it is republished — the owner can republish it with that script.
+86. Task 10: replays are tested by the runner (`--record`, `--playback`): a game with every new option played back in step to the same end state, and with the income option left out of the module the playback reported 704 sync errors (runs `20261206T051644Z`, `051839Z`, `052140Z`; `052013Z`) — measured.
+87. Task 10: a skirmish cannot save itself from SCAR (`Scar_Autosave` returns nil and writes nothing, `probe_save`, run `20261206T052307Z`), so saving and loading a game with the options stays for the owner's hands, as Step 3 allows — measured.
+88. Ruling, Task 10: the start-up comparison takes Task 7's `--boots 30 --stock-executable` (run `20261206T015850Z`, the stock executable unchanged since) against a new `--boots 30` on the copy with the final mod — a stock run on the final mod would differ only in the executable.
+89. Ruling, Task 10: the LAN lobby and the campaign menu are not driven (Step 3: "the front end ... opens"): the LAN host needs a typed game name, and the campaign menu lies outside the posted-click permission (the lobby, the disc prompt, the Spotter button, the shop pages) — the owner opens both by hand in Task 16.
+90. Ruling, Task 10: Step 3's "the regression set of Task 15 on the copy" is Task 15's full set, which the runner runs on the copy by default — none.

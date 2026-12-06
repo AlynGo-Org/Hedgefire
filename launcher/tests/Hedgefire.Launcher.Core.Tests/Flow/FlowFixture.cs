@@ -16,7 +16,7 @@ internal sealed class FlowFixture : IDisposable
 
     public FlowFixture()
     {
-        Payload.Add("Hedgefire.module", "[global]").Add("Hedgefire/Data/a.rgd", "new a").Add("Hedgefire/Data/b.rgd", "b");
+        Payload.Add("Hedgefire.module", "[global]").Add("HedgefireCOH.exe", "Hedgefire's executable").Add("Hedgefire/Data/a.rgd", "new a").Add("Hedgefire/Data/b.rgd", "b");
         Payload.WriteManifest();
         Game = FakeGame.Create(_temp.Path);
         SettingsDirectory = Path.Combine(_temp.Path, "settings");

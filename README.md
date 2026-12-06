@@ -197,7 +197,7 @@ cannot update itself). Here the launcher runs in developer mode, so its Play run
 (`docs/hedgefire-design.md`, section 10.4). Friends install the launcher with its `Setup.exe`.
 
 1. Close any running copy of Company of Heroes.
-2. Open the desktop shortcut and press Play (or run `Start-Mod.cmd` directly). It selects artwork before launching `RelicCOH.exe -mod Hedgefire -dev`.
+2. Open the desktop shortcut and press Play (or run `Start-Mod.cmd` directly). It selects artwork before launching Hedgefire's own executable, `HedgefireCOH.exe -mod Hedgefire -dev` (`docs/game-options.md`).
 3. Confirm the main menu opens, then start a small Skirmish.
 4. Separately check the relevant original and Tales of Valor campaigns.
 5. For LAN, install identical game and mod versions on every participant's PC

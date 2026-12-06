@@ -15,13 +15,14 @@ public sealed class ManifestReaderTests : IDisposable
         return path;
     }
 
-    private static string Manifest(string filePath, string descriptors = "[\"Hedgefire.module\"]", string generated = "[]") =>
+    private static string Manifest(string filePath, string descriptors = "[\"Hedgefire.module\"]", string generated = "[]", string executable = "\"HedgefireCOH.exe\"") =>
         $$"""
         {
           "version": "1.0.0",
           "game_version": "2.602.0.199",
           "mod_folder": "Hedgefire",
           "descriptors": {{descriptors}},
+          "executable": {{executable}},
           "files": [{ "path": "{{filePath}}", "size": 3, "sha256": "{{new string('a', 64)}}" }],
           "generated": {{generated}}
         }
@@ -36,7 +37,30 @@ public sealed class ManifestReaderTests : IDisposable
         Assert.Equal("2.602.0.199", manifest.GameVersion);
         Assert.Equal("Hedgefire", manifest.ModFolder);
         Assert.Equal(["Hedgefire.module"], manifest.Descriptors);
+        Assert.Equal("HedgefireCOH.exe", manifest.Executable);
         Assert.Equal(new PayloadFile("Hedgefire/Data/a.rgd", 3, new string('a', 64)), manifest.Files[0]);
+    }
+
+    [Fact]
+    public void Manifest_AcceptsHedgefiresExecutableInTheGameRoot()
+    {
+        var manifest = ManifestReader.Read(Write(Manifest("HedgefireCOH.exe")));
+
+        Assert.Equal("HedgefireCOH.exe", manifest.Files[0].Path);
+    }
+
+    [Theory]
+    [InlineData("\"RelicCOH.exe\"")]
+    [InlineData("\"reliccoh.exe\"")]
+    [InlineData("\"Other.exe\"")]
+    [InlineData("\"Hedgefire/HedgefireCOH.exe\"")]
+    [InlineData("\"HedgefireCOH.dll\"")]
+    [InlineData("null")]
+    public void Manifest_RejectsAnyExecutableButHedgefires(string executable)
+    {
+        var file = Write(Manifest("Hedgefire/Data/a.rgd", executable: executable));
+
+        Assert.Throws<InvalidDataException>(() => ManifestReader.Read(file));
     }
 
     [Theory]

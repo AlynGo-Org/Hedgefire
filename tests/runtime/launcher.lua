@@ -19,6 +19,10 @@ local game_options = {%GAME_OPTIONS%}
 -- may be called only in SCRIPT_Before (RelicCOH.exe 2.602, 0x823550). Without it the game loads no
 -- win condition, which a lobby always does.
 local win_condition = "%WIN_CONDITION%"
+-- Empty unless the run plays a recorded game back (--playback NAME): SetGamePlayback takes the
+-- recording's data path, playback:NAME.rec (the profile's playback folder), and the recording brings
+-- its own map, players and options.
+local playback = "%PLAYBACK%"
 local run_id = "%RUN_ID%"
 
 local function log(text)
@@ -28,6 +32,12 @@ end
 log("loaded")
 
 SCRIPT_Before = function()
+	if playback ~= "" then
+		-- The data path: the name alone, or with .rec, is "unable to find playback file" (run 20261206T051839Z).
+		local ok, problem = pcall(SetGamePlayback, "playback:" .. playback .. ".rec")
+		log("playback|" .. playback .. "|" .. (ok and "started" or tostring(problem)))
+		return ok
+	end
 	local chosen = nil
 	local names = {}
 	for i = 0, GetMPScenarioCount() do
@@ -53,6 +63,7 @@ SCRIPT_Before = function()
 end
 
 SCRIPT_Connect = function()
+	if playback ~= "" then return end
 	for _, option in ipairs(game_options) do
 		local ok, problem = pcall(SetGameOption, option[1], option[2])
 		log("option|" .. option[1] .. "|" .. tostring(option[2]) .. "|" .. (ok and "set" or tostring(problem)))

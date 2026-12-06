@@ -39,7 +39,9 @@ def main():
         if args.prepare_only:
             print('Preparation complete. The game was not started.')
         else:
-            subprocess.Popen([str(GAME / 'RelicCOH.exe'), '-mod', 'Hedgefire', '-dev'], cwd=GAME)
+            # Hedgefire's own executable, which manage.py deploy installs beside the original (docs/game-options.md).
+            from manage import EXECUTABLE
+            subprocess.Popen([str(GAME / EXECUTABLE), '-mod', 'Hedgefire', '-dev'], cwd=GAME)
 
 
 if __name__ == '__main__':

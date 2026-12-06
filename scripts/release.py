@@ -40,6 +40,7 @@ manage = importlib.util.module_from_spec(_SPEC)
 sys.modules.setdefault('manage', manage)
 _SPEC.loader.exec_module(manage)
 MODULES = list(manage.MODULES)
+EXECUTABLE = manage.EXECUTABLE
 MOD = manage.NAME
 
 Runner = Callable[..., subprocess.CompletedProcess]
@@ -75,7 +76,9 @@ def build_payload(out: Path, workspace: Path = WORKSPACE, exclude: list[str] | N
 
 def build_manifest(payload: Path, version: str, game_version: str) -> dict:
     """The launcher's payload-manifest.json (Core/Payload/PayloadManifest.cs): every file with size
-    and SHA-256, the descriptors, and the artwork alias paths the launcher rewrites on every Play."""
+    and SHA-256, the descriptors, Hedgefire's executable (the one other file the launcher writes in
+    the game root, Core/Payload/ManifestReader.cs), and the artwork alias paths the launcher
+    rewrites on every Play."""
     files = []
     for path in sorted(payload.rglob('*')):
         relative = path.relative_to(payload).as_posix()
@@ -92,6 +95,7 @@ def build_manifest(payload: Path, version: str, game_version: str) -> dict:
         'game_version': game_version,
         'mod_folder': MOD,
         'descriptors': sorted(path.name for path in payload.glob('*.module')),
+        'executable': EXECUTABLE,
         'files': files,
         'generated': generated,
     }

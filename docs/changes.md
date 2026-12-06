@@ -49,7 +49,7 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Since | Release | Details |
 | --- | --- | --- | --- |
-| Hedgefire has its own executable, `HedgefireCOH.exe` in the game folder, built from the stock `RelicCOH.exe`: version 2.604, the three-minute disconnect grace, and eight option rows in the Skirmish and LAN lobby: the stock three and five for Hedgefire's options, in a lobby whose map information is made compact to fit them. The stock `RelicCOH.exe` stays as it is | 2026-12-06 | next | [game-options.md](game-options.md) |
+| Hedgefire has its own executable, `HedgefireCOH.exe` in the game folder, built from the stock `RelicCOH.exe`: version 2.604, the three-minute disconnect grace, and eight option rows in the Skirmish and LAN lobby: the stock three and five for Hedgefire's options, in a lobby whose map information is made compact to fit them. The launcher installs it with the mod and starts it, as `Start-Mod.cmd` does; the stock `RelicCOH.exe` stays as it is | 2026-12-06 | next | [game-options.md](game-options.md) |
 | Hedgefire runs on its own copy of the game's engine module, `Hedgefire\HedgefireMod.dll`, shipped with the mod; the stock `WW2Mod.dll` stays untouched | 2026-12-01 | next | [base-reinforcement.md](base-reinforcement.md) |
 | A new launcher background: a Sherman with hedge-cutter prongs and an American squad breaking through a Normandy hedgerow, from the intro's world | 2026-11-27 | next | [hedgefire-design.md](hedgefire-design.md), section 6 |
 | The launcher accepts the patched game 2.603.0.199, and its What's new card uses the full height | 2026-11-21 | 1.0.1 | [hedgefire-design.md](hedgefire-design.md), section 10 |

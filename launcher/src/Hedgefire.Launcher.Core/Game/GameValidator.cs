@@ -24,6 +24,8 @@ public sealed record GameValidation(
 /// <summary>Decides whether a folder holds Company of Heroes: Tales of Valor 2.602, the build Hedgefire targets.</summary>
 public static class GameValidator
 {
+    /// <summary>The original game's executable, which identifies the install and its build. Hedgefire runs from
+    /// its own copy (<see cref="GameProcess.Executable"/>), a payload file that a release installs beside it.</summary>
     public const string Executable = "RelicCOH.exe";
 
     /// <summary>The official build Hedgefire targets; the wrong-version message names it.</summary>

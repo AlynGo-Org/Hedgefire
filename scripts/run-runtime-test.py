@@ -266,25 +266,58 @@ def launch(command: list[str], timeout: int, watcher: CaptureWatcher | None = No
     return 'startup_crash', STARTUP_CRASH_CODE, attempts
 
 
-def case_command(token: str, speed: int, executable: Path = EXECUTABLE) -> list[str]:
-    """The command line of a case run: the game, the scripted front end, the run's token and its speed."""
-    return [str(executable), *GAME_ARGS, '-init', game_relative(LAUNCHER),
-            '-hedgefire_test', token, '-hedgefire_speed', str(speed)]
+def case_command(token: str, speed: int, executable: Path = EXECUTABLE, game_options: list[tuple[str, int]] | None = None) -> list[str]:
+    """The command line of a case run: the game, the scripted front end, the run's token and its speed,
+    and the run's lobby options as -hedgefire_options ID=VALUE,... for the case (TZ_GameOption), the
+    front end setting them being out of the mission's reach."""
+    command = [str(executable), *GAME_ARGS, '-init', game_relative(LAUNCHER),
+               '-hedgefire_test', token, '-hedgefire_speed', str(speed)]
+    if game_options:
+        command += ['-hedgefire_options', ','.join(f'{key}={value}' for key, value in game_options)]
+    return command
 
 
 def launcher_fields(map_name: str, race: str, enemy_race: str, token: str, ally_race: str | None = None,
-                    game_options: list[tuple[str, int]] | None = None, win_condition: str | None = None) -> dict:
+                    game_options: list[tuple[str, int]] | None = None, win_condition: str | None = None,
+                    playback: str | None = None) -> dict:
     """The %...% fields of the scripted front end; ALLY_RACE is empty without a teammate,
-    GAME_OPTIONS holds one Lua entry {"ID", value} per lobby option (both checked by game_option), and
-    WIN_CONDITION is empty unless a win condition is loaded (checked by win_condition_name)."""
+    GAME_OPTIONS holds one Lua entry {"ID", value} per lobby option (both checked by game_option),
+    WIN_CONDITION is empty unless a win condition is loaded (checked by win_condition_name), and
+    PLAYBACK is empty unless the run plays a recording back (checked by recording_name)."""
     return {'MAP': map_name.lower(), 'RACE': race, 'ENEMY_RACE': enemy_race, 'ALLY_RACE': ally_race or '',
             'GAME_OPTIONS': ', '.join(f'{{"{key}", {value}}}' for key, value in game_options or []),
-            'WIN_CONDITION': win_condition or '', 'RUN_ID': token}
+            'WIN_CONDITION': win_condition or '', 'PLAYBACK': playback or '', 'RUN_ID': token}
+
+
+def keep_recording(name: str) -> Path:
+    """Copy the game's recording of its last game (playback/temp.rec in the profile, which the next game
+    overwrites) to playback/NAME.rec, where --playback NAME finds it."""
+    folder = profile() / 'playback'
+    target = folder / f'{name}.rec'
+    shutil.copy2(folder / 'temp.rec', target)
+    return target
+
+
+# What the game writes when a playback starts, and when a simulation falls out of step with the
+# recording or the other players (RelicCOH.exe 2.602's own messages).
+PLAYBACK_BEGAN = 'GAME -- Beginning playback'
+SYNC_ERRORS = re.compile(r'[^\r\n]*(?:SyncCmd Checksum Error|simulation is out of sync|Sync Error Detected|Sync error)[^\r\n]*')
+
+
+def playback_report(logs: list[Path]) -> tuple[bool, list[str]]:
+    """Whether a playback began in these logs, and every sync error line they hold."""
+    began, problems = False, []
+    for log in logs:
+        text = log.read_text(encoding='utf-8', errors='replace')
+        began = began or PLAYBACK_BEGAN in text
+        problems += [line.strip() for line in SYNC_ERRORS.findall(text)]
+    return began, problems
 
 
 def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True,
         speed: int = DEFAULT_SPEED, ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None,
-        win_condition: str | None = None, executable: Path = EXECUTABLE) -> dict:
+        win_condition: str | None = None, executable: Path = EXECUTABLE, record: str | None = None,
+        playback: str | None = None) -> dict:
     case_file = CASES / f'{case}.scar'
     if not case_file.is_file():
         raise RuntimeError(f'No such case: {case_file.relative_to(KIT)}')
@@ -299,8 +332,10 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     token = 'T' + now.strftime('%H%M%S')
     run_dir = RUNS / run_id
     (run_dir / 'logs').mkdir(parents=True)
-    fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options, win_condition)
-    command = case_command(token, speed, executable)
+    if playback is not None and not (profile() / 'playback' / f'{playback}.rec').is_file():
+        raise RuntimeError(f'No recording playback/{playback}.rec in the profile; record one with --record {playback}')
+    fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options, win_condition, playback)
+    command = case_command(token, speed, executable, game_options)
 
     started = datetime.now(timezone.utc)
     watcher = CaptureWatcher(token, run_dir)
@@ -320,9 +355,18 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     failures = [text for _, kind, text in lines if kind == 'fail']
     startup_crashes = sum(1 for attempt in attempts if attempt['startup_crash'])
     passed = status == 'exited' and 'done' in kinds and not failures and not startup_crashes
+    recording = None
+    if record is not None and passed:
+        recording = keep_recording(record).name
+    replay = None
+    if playback is not None:
+        began, problems = playback_report(collected)
+        replay = {'name': playback, 'began': began, 'sync_errors': problems[:20], 'sync_error_count': len(problems)}
+        passed = passed and began and not problems
     result = {
         'run_id': run_id, 'token': token, 'case': case, 'map': map_name, 'race': race, 'enemy_race': enemy_race,
         'ally_race': ally_race, 'game_options': dict(game_options or []), 'win_condition': win_condition,
+        'recording': recording, 'playback': replay,
         'speed': speed, 'deployment_checked': check_deployment, 'status': status, 'exit_code': exit_code, 'seconds': seconds,
         'attempts': attempts, 'startup_crashes': startup_crashes, 'passed': passed, 'screens': watcher.screens,
         'checks': sum(1 for kind in kinds if kind in ('pass', 'fail')), 'failures': failures,
@@ -487,6 +531,13 @@ def game_option(text: str) -> tuple[str, int]:
     return match[1], int(match[2])
 
 
+def recording_name(text: str) -> str:
+    """A recording's name in the profile's playback folder: letters, digits, '_' and '-', no extension."""
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', text):
+        raise argparse.ArgumentTypeError(f'"{text}" is not a recording name (letters, digits, _ and -; no extension)')
+    return text
+
+
 def win_condition_name(text: str) -> str:
     """A win condition's name as the front end's AddWinCondition takes it: one plain word."""
     if not re.fullmatch(r'[A-Za-z0-9_-]+', text):
@@ -543,7 +594,16 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='only for bisection experiments that change the deployed mod on purpose; never for a verdict')
     parser.add_argument('--stock-executable', action='store_true',
                         help=f'start {STOCK_EXECUTABLE.name} instead of {EXECUTABLE.name}, to compare the two')
+    parser.add_argument('--record', type=recording_name, metavar='NAME',
+                        help='with a case: keep the game\'s recording as playback/NAME.rec in the profile when the run passes')
+    parser.add_argument('--playback', type=recording_name, metavar='NAME',
+                        help='with a case: play playback/NAME.rec back instead of a new game, running the same case; '
+                             'a sync error in the logs fails the run')
     args = parser.parse_args(argv)
+    if args.playback is not None and (args.game_option or args.win_condition or args.record or args.case is None):
+        parser.error('--playback goes with a case only: the recording carries its options and win condition')
+    if args.record is not None and args.case is None:
+        parser.error('--record goes with a case')
     if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens, args.lobby or None)) != 1:
         parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS, --lobby')
     if args.boots is not None and args.boots < 1:
@@ -577,7 +637,7 @@ def main() -> int:
         else:
             result = run(args.case, map_name, args.race, args.enemy_race, args.timeout, not args.no_deployment_check,
                          speed=args.speed, ally_race=args.ally_race, game_options=args.game_option,
-                         win_condition=args.win_condition, executable=executable)
+                         win_condition=args.win_condition, executable=executable, record=args.record, playback=args.playback)
     except (OSError, RuntimeError, ValueError) as error:
         print(f'Runtime test not run: {error}', file=sys.stderr)
         return 2

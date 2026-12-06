@@ -1,0 +1,19 @@
+-- Probe (Task 10's side-effect round, docs/game-options.md): can a skirmish save itself from SCAR?
+-- The campaign saves with Scar_Autosave(string id) (m01_d-day.scar, 219352); the probe calls it in a
+-- skirmish and reports what the call returned. Where the file lands is read in the profile after the
+-- run. Facts only: it fails only when the call cannot be made.
+--   python scripts/run-runtime-test.py probe_save --race allies --enemy-race axis --win-condition zannihilate --game-option HFPC=1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+TZ_MAX_SPEED = 1
+TZ_Run({
+	{name = "save", wait = 5, run = function()
+		local ok, result = pcall(Scar_Autosave, 219352)
+		TZ_Log("info", "Scar_Autosave(219352): " .. (ok and ("returned " .. tostring(result)) or ("raised " .. tostring(result))))
+		TZ_Check("the call was made", type(Scar_Autosave) == "function", type(Scar_Autosave))
+	end},
+	{name = "after the save", wait = 10, run = function()
+		TZ_Log("info", "game time " .. World_GetGameTime())
+	end},
+})

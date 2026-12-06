@@ -54,6 +54,7 @@ public sealed class LauncherFlowTests : IDisposable
     {
         _fixture.MakeDevInstall();
         _fixture.Install("Hedgefire.module", "[global]");
+        _fixture.Install("HedgefireCOH.exe", "Hedgefire's executable");
         _fixture.Install("Hedgefire/Data/a.rgd", "old a");
         _fixture.Install("Hedgefire/Data/b.rgd", "b");
         _fixture.Install("Hedgefire/Data/river.sgb", "excluded from the release");
@@ -117,8 +118,9 @@ public sealed class LauncherFlowTests : IDisposable
         Assert.Equal(["rotate", "start", "close"], _fixture.Events);
         Assert.Equal([_fixture.ModRoot], _fixture.Artwork.ModRoots);
         Assert.NotNull(_fixture.Settings.Load().LastArtwork);
+        Assert.Equal("Hedgefire's executable", _fixture.Read(GameProcess.Executable));
         var started = Assert.Single(_fixture.Processes.Started);
-        Assert.Equal(Path.Combine(_fixture.Game, GameValidator.Executable), started.FileName);
+        Assert.Equal(Path.Combine(_fixture.Game, GameProcess.Executable), started.FileName);
         Assert.Equal(["-mod", "Hedgefire", "-dev"], started.ArgumentList);
     }
 

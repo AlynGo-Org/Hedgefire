@@ -14,7 +14,7 @@ runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 
 FIELDS = {'MAP': '2p_argentan_crossroads', 'RACE': 'allies', 'ENEMY_RACE': 'axis', 'ALLY_RACE': '', 'GAME_OPTIONS': '',
-          'WIN_CONDITION': '',
+          'WIN_CONDITION': '', 'PLAYBACK': '',
           'RUN_ID': 'T120000'}
 
 
@@ -340,6 +340,58 @@ class GameOptionTests(unittest.TestCase):
         fields = runner.launcher_fields('2p_x', 'allies', 'axis', 'T1', game_options=[('SLOC', 1), ('GSPD', 2)])
         self.assertEqual(fields['GAME_OPTIONS'], '{"SLOC", 1}, {"GSPD", 2}')
         self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['GAME_OPTIONS'], '')
+
+
+class OptionsAndPlaybackTests(unittest.TestCase):
+    """A case reads the run's lobby options from the command line (-hedgefire_options); a run can keep
+    its recording (--record NAME) and play a recording back with the same case (--playback NAME),
+    which fails when the game reports a sync error (docs/runtime-testing.md)."""
+
+    def test_the_case_command_carries_the_options_without_spaces(self):
+        command = runner.case_command('T1', 8, game_options=[('SLOC', 1), ('HFPC', 5)])
+        self.assertEqual(command[command.index('-hedgefire_options') + 1], 'SLOC=1,HFPC=5')
+        self.assertNotIn('-hedgefire_options', runner.case_command('T1', 8))
+
+    def test_record_and_playback_names_are_plain_words(self):
+        self.assertEqual(runner.parse_args(['smoke', '--record', 'options_1']).record, 'options_1')
+        self.assertEqual(runner.parse_args(['smoke', '--playback', 'options_1']).playback, 'options_1')
+        for bad in ('a b', 'a.rec', '../x', ''):
+            with self.assertRaises(SystemExit, msg=bad), contextlib.redirect_stderr(io.StringIO()):
+                runner.parse_args(['smoke', '--playback', bad])
+
+    def test_a_playback_takes_its_options_from_the_recording(self):
+        for extra in (['--game-option', 'SLOC=1'], ['--win-condition', 'zannihilate'], ['--record', 'x']):
+            with self.assertRaises(SystemExit, msg=extra), contextlib.redirect_stderr(io.StringIO()):
+                runner.parse_args(['smoke', '--playback', 'options_1', *extra])
+
+    def test_fields_carry_the_playback(self):
+        self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1', playback='options_1')['PLAYBACK'], 'options_1')
+        self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['PLAYBACK'], '')
+
+    def test_the_recording_is_kept_under_its_name(self):
+        with tempfile.TemporaryDirectory(prefix='runtime-runner-test-') as folder:
+            playback = Path(folder) / 'playback'
+            playback.mkdir()
+            (playback / 'temp.rec').write_bytes(b'recorded')
+            with patch.object(runner, 'profile', return_value=Path(folder)):
+                kept = runner.keep_recording('options_1')
+            self.assertEqual(kept, playback / 'options_1.rec')
+            self.assertEqual(kept.read_bytes(), b'recorded')
+
+    def test_sync_errors_and_the_playback_start_are_found_in_the_logs(self):
+        with tempfile.TemporaryDirectory(prefix='runtime-runner-test-') as folder:
+            log = Path(folder) / 'warnings.txt'
+            log.write_text('GAME -- Beginning playback playback:options_1.rec\n'
+                           'REC -- SyncCmd Checksum Error - Frame=120  sync->checksum=0000ABCDm_nextChecksum=00001234\n',
+                           encoding='utf-8')
+            clean = Path(folder) / 'other.txt'
+            clean.write_text('GAME -- Beginning playback playback:options_2.rec\nnothing else\n', encoding='utf-8')
+            began, problems = runner.playback_report([log])
+            self.assertTrue(began)
+            self.assertEqual(len(problems), 1)
+            self.assertIn('SyncCmd Checksum Error', problems[0])
+            self.assertEqual(runner.playback_report([clean]), (True, []))
+            self.assertEqual(runner.playback_report([]), (False, []))
 
 
 class WinConditionTests(unittest.TestCase):

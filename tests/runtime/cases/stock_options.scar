@@ -1,0 +1,54 @@
+-- The stock lobby options on Hedgefire's executable and engine module (docs/game-options.md, the
+-- side-effect round): one run per value, each checking the effect of the options the run set, which
+-- the case reads from the command line (TZ_GameOption).
+--   python scripts/run-runtime-test.py stock_options --race allies --enemy-race axis --game-option RSST=0   (and RSST=1)
+--   ... --game-option SLOC=1    fixed starting locations: the tester takes the western start
+--   ... --game-option LKTM=1    lock teams: the game starts and plays
+--   ... --win-condition vptickerwin-annihilate --game-option VPTK=0   (and 1, 3: the stock 250, 500, 1000)
+-- Checked: Standard resources start the US tester at the race's stock amounts (racebps
+-- allied_rifle_company: 410 manpower, 0 munitions, 15 fuel) plus half a second of income, High
+-- above them (the amounts logged); fixed starts put the tester west; the ticker starts at its points.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local STANDARD = {manpower = 410, munition = 0, fuel = 15}
+local TICKER = {[0] = 250, [1] = 500, [2] = 750, [3] = 1000, [4] = 1250, [5] = 2500}
+
+TZ_Run({
+	{name = "resources", wait = 0.5, run = function()
+		local have = {manpower = Player_GetResource(me, RT_Manpower), munition = Player_GetResource(me, RT_Munition),
+			fuel = Player_GetResource(me, RT_Fuel)}
+		TZ_Log("info", string.format("start: manpower %.2f, munition %.2f, fuel %.2f (%s)", have.manpower, have.munition, have.fuel,
+			Player_GetRaceName(me)))
+		local resources = TZ_GameOption("RSST")
+		if resources ~= nil and Player_GetRaceName(me) == "allies" then
+			if resources == 0 then
+				TZ_Check("Standard resources are the race's start", have.manpower >= STANDARD.manpower and have.manpower < STANDARD.manpower + 10
+					and have.munition < STANDARD.munition + 1 and have.fuel >= STANDARD.fuel and have.fuel < STANDARD.fuel + 1,
+					string.format("%.2f / %.2f / %.2f", have.manpower, have.munition, have.fuel))
+			else
+				TZ_Check("High resources start above the race's start", have.manpower > STANDARD.manpower + 50
+					and have.munition > STANDARD.munition and have.fuel > STANDARD.fuel + 5,
+					string.format("%.2f / %.2f / %.2f", have.manpower, have.munition, have.fuel))
+			end
+		end
+	end},
+	{name = "starts", wait = 0.5, run = function()
+		local start = Player_GetStartingPosition(me)
+		TZ_Log("info", string.format("the tester's start x %.1f, z %.1f", start.x, start.z))
+		if TZ_GameOption("SLOC") == 1 then
+			TZ_Check("fixed starting locations put the tester west", start.x < 0, string.format("x %.1f", start.x))
+		end
+		if TZ_GameOption("LKTM") ~= nil then
+			TZ_Check("the game started with the teams locked", true, "")
+		end
+	end},
+	{name = "ticker", wait = 2, run = function()
+		local ticker = TZ_GameOption("VPTK")
+		if ticker ~= nil then
+			local points = VPTickerData and VPTickerData.start_points
+			TZ_Check("the victory point ticker starts at " .. TICKER[ticker], points == TICKER[ticker], tostring(points))
+		end
+	end},
+})

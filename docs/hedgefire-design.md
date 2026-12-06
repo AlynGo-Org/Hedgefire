@@ -105,7 +105,7 @@ AlynGo-Org/Hedgefire-Releases (public) ◄────────────�
 Friend's PC: %LocalAppData%\AlynGame.Hedgefire (launcher + payload, Velopack-managed)
         │  sync by manifest on Play
         ▼
-Game folder: Hedgefire\ and the five Hedgefire*.module files ──► RelicCOH.exe -mod Hedgefire -dev
+Game folder: Hedgefire\, the five Hedgefire*.module files and HedgefireCOH.exe ──► HedgefireCOH.exe -mod Hedgefire -dev
 ```
 
 The mod payload travels inside the launcher's Velopack package, so the launcher version and the mod
@@ -285,9 +285,12 @@ the game starts through the launcher); it carries no payload and cannot update i
 - Port of the current rotation: independent choice of loading and menu variant, never the
   immediately previous one, all nine combinations reachable; copies the chosen variant files to
   the alias paths listed in the catalog and verifies their hashes; state kept with the settings.
-- Play: refuse while `RelicCOH.exe` runs; otherwise sync, rotate, start
-  `RelicCOH.exe -mod Hedgefire -dev` (plus `-nomovies` only in the intro fallback) with the game
-  folder as working directory, then close the launcher.
+- Play: refuse while `RelicCOH.exe` or `HedgefireCOH.exe` runs; otherwise sync, rotate, start
+  `HedgefireCOH.exe -mod Hedgefire -dev` (plus `-nomovies` only in the intro fallback) with the game
+  folder as working directory, then close the launcher. `HedgefireCOH.exe` is Hedgefire's own copy
+  of the game's executable, which the payload installs beside the untouched original
+  ([game-options.md](game-options.md#the-executable)); the manifest names it, and the launcher
+  refuses a manifest that would write any other file in the game root besides the descriptors.
 
 ### 10.6 Errors and logs
 

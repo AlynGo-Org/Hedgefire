@@ -51,15 +51,29 @@ public sealed class SyncTests : IDisposable
     [Fact]
     public void Plan_NeverTouchesFilesOutsideModFolderAndDescriptors()
     {
-        _fixture.Add("Hedgefire.module", "[global]").Add("Hedgefire/Data/a.rgd", "a");
+        _fixture.Add("Hedgefire.module", "[global]").Add("HedgefireCOH.exe", "Hedgefire's executable").Add("Hedgefire/Data/a.rgd", "a");
         _fixture.Install("RelicCOH.exe", "the game");
         _fixture.Install("Blitzkrieg.module", "another mod");
         _fixture.Install("Blitzkrieg/Data/x.rgd", "another mod's data");
 
         var plan = Plan();
 
-        Assert.All(plan.Copy, file => Assert.True(file.Path == "Hedgefire.module" || file.Path.StartsWith("Hedgefire/", StringComparison.Ordinal)));
+        Assert.All(plan.Copy, file => Assert.True(file.Path is "Hedgefire.module" or "HedgefireCOH.exe" || file.Path.StartsWith("Hedgefire/", StringComparison.Ordinal)));
         Assert.Empty(plan.Delete);
+    }
+
+    [Fact]
+    public void Apply_InstallsHedgefiresExecutableInTheGameRootBesideTheUntouchedOriginal()
+    {
+        _fixture.Add("HedgefireCOH.exe", "Hedgefire's executable");
+        _fixture.Install("RelicCOH.exe", "the game");
+
+        var plan = Plan();
+        SyncExecutor.Apply(plan, _fixture.PayloadRoot, _fixture.GameRoot, progress: null, CancellationToken.None);
+
+        Assert.Equal(["HedgefireCOH.exe"], plan.Copy.Select(file => file.Path));
+        Assert.Equal("Hedgefire's executable", _fixture.Read("HedgefireCOH.exe"));
+        Assert.Equal("the game", _fixture.Read("RelicCOH.exe"));
     }
 
     [Fact]

@@ -29,9 +29,13 @@ and 11. That repository holds only releases and its README, whose source is
    2. runs the launcher's tests;
    3. publishes the launcher self-contained for win-x64 into `releases/<version>/publish/`;
    4. adds the payload: the files `manage.py deploy` installs, minus `config/release.json`'s
-      `exclude` globs. The unfinished river map is excluded until it is done;
-   5. writes `payload-manifest.json`, `launcher-config.json` (`feed`, `skip_movies: false`) and
-      `release-notes.md`;
+      `exclude` globs: the mod folder with `Hedgefire\HedgefireMod.dll`, the module descriptors and
+      Hedgefire's executable, `HedgefireCOH.exe`, which the launcher installs in the game root
+      beside the untouched `RelicCOH.exe` and starts on Play ([game-options.md](game-options.md#the-executable)).
+      The unfinished river map is excluded until it is done;
+   5. writes `payload-manifest.json` (its `executable` names `HedgefireCOH.exe`, the one file the
+      launcher writes in the game root besides the descriptors), `launcher-config.json` (`feed`,
+      `skip_movies: false`) and `release-notes.md`;
    6. runs the identity check over the published folder;
    7. packs it with `vpk pack` (package id `AlynGame.Hedgefire`, channel `win`) into
       `releases/feed/`.

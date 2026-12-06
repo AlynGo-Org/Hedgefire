@@ -53,6 +53,7 @@ class ReleaseTests(unittest.TestCase):
         self.workspace = self.root / 'workspace'
         for name in release.MODULES:
             self.write(self.workspace / name, '[global]\n')
+        self.write(self.workspace / release.EXECUTABLE, 'Hedgefire executable')
         self.write(self.workspace / 'Hedgefire' / 'Data' / 'a.rgd', 'a')
         self.write(self.workspace / 'Hedgefire' / 'Data' / 'scenarios' / 'mp' / '8p_hedgefire_river_crossing.sgb', 'unfinished map')
         catalog = {'version': 1, 'brand': 'Hedgefire', 'surfaces': {
@@ -86,7 +87,7 @@ class ReleaseTests(unittest.TestCase):
         copied = release.build_payload(payload, self.workspace, ['Hedgefire/Data/scenarios/*8p_hedgefire_river_crossing*'])
 
         relative = sorted(path.relative_to(payload).as_posix() for path in copied)
-        self.assertEqual(relative, sorted([*release.MODULES, 'Hedgefire/Branding/catalog.json', 'Hedgefire/Data/a.rgd']))
+        self.assertEqual(relative, sorted([*release.MODULES, release.EXECUTABLE, 'Hedgefire/Branding/catalog.json', 'Hedgefire/Data/a.rgd']))
         self.assertEqual((payload / 'Hedgefire' / 'Data' / 'a.rgd').read_text(encoding='utf-8'), 'a')
 
     def test_manifest_hashes_and_sizes_match_files(self):
@@ -97,6 +98,9 @@ class ReleaseTests(unittest.TestCase):
 
         self.assertEqual((manifest['version'], manifest['game_version'], manifest['mod_folder']), ('1.0.0', '2.602.0.199', 'Hedgefire'))
         self.assertEqual(manifest['descriptors'], sorted(release.MODULES))
+        # The launcher installs Hedgefire's executable in the game root (Core/Payload/ManifestReader.cs).
+        self.assertEqual(manifest['executable'], 'HedgefireCOH.exe')
+        self.assertIn('HedgefireCOH.exe', [item['path'] for item in manifest['files']])
         entry = next(item for item in manifest['files'] if item['path'] == 'Hedgefire/Data/a.rgd')
         self.assertEqual((entry['size'], entry['sha256']), (1, hashlib.sha256(b'a').hexdigest()))
         self.assertNotIn(release.MANIFEST, [item['path'] for item in manifest['files']])
