@@ -1,0 +1,471 @@
+-- Hedgefire's lobby options (docs/game-options.md, "The options"). The case reads the options of the
+-- run through the engine module's getters and checks the effect of each one set; a run with none set
+-- is the control. One run per option value, with a win condition (the options apply in a lobby's game
+-- only), fixed starts and the opponent's AI on:
+--   python scripts/run-runtime-test.py game_options --race allies --enemy-race axis --win-condition zannihilate --game-option SLOC=1 [--game-option HFPC=1]
+--   the options: HFPC=1, HFPC=5, HFIN=1, HFIN=2, HFIO=1, HFRS=1, HFCM=1; none (the control); and
+--   --win-condition vptickerwin-annihilate --game-option VPTK=2
+-- Checked:
+-- - Population cap 150 (HFPC=1) or Unlimited (HFPC=5): every player's personnel cap is 150 or 999.
+-- - Income Low (HFIN=1) or Double (HFIN=2): each resource's rate is 0.5 or 2 times the control's (the
+--   constants below, which the control run checks), within 10 %.
+-- - Infantry only (HFIO=1): the module locks each army's vehicles, towed guns, emplacements and
+--   vehicle call-ins, and none of its infantry, mortars, machine guns or the shops' stand-ins; the AI,
+--   given resources and its unlock buildings and asked through its own production for a locked
+--   squad one of them makes, makes none of the locked squads in 5 minutes. In the control it makes
+--   the squad it was asked for.
+-- - Reserves 100 (HFRS=1): the count starts at 100 and falls by each soldier the player gains: a
+--   squad made (-6), a man reinforced (-1), not a stand-in squad nor a crew's fleeing last man;
+--   below zero it says spent and goes on counting; the counter shows (captures). At zero a squad a
+--   man short beside the HQ is not reinforced (the Reinforce order; the US Replacement Depot), and
+--   the AI, its reserve spent, makes no infantry beyond what it had queued.
+-- - Every run: the module met no error applying the options.
+-- - Company Commanders Off (HFCM=1): after a fight the tester has no experience (RT_Action) and no
+--   command points (RT_Command), and no player holds a commander tree choice (capture: the button).
+--   In the control the fight earns experience and the AI takes a choice (capture to compare).
+-- - Victory Point Ticker 750 (VPTK=2): the victory point win condition starts at 750 points.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+
+-- The control run's rates (no option set; run 20261206T030015Z): the US tester's fixed start of
+-- 2p_argentan_crossroads, 1 s into the game. Munitions come only from points not held yet (rate 0),
+-- so only manpower and fuel show the factor.
+local NORMAL_RATES = {manpower = 4.5, munition = 0, fuel = 0.083360001444817}
+local CAPS = {[1] = 150, [2] = 200, [3] = 250, [4] = 350, [5] = 999}
+local FACTORS = {[1] = 0.5, [2] = 2}
+local RESERVES = {[1] = 100, [2] = 200, [3] = 300}
+
+local function read(getter)
+	local ok, value = pcall(getter)
+	if ok then return value end
+	return nil
+end
+local O = {
+	popcap = read(function() return Setup_GetHedgefirePopCap() end) or 0,
+	income = read(function() return Setup_GetHedgefireIncome() end) or 0,
+	infantry = read(function() return Setup_GetHedgefireInfantryOnly() end) or 0,
+	reserves = read(function() return Setup_GetHedgefireReserves() end) or 0,
+	commanders = read(function() return Setup_GetHedgefireCommanders() end) or 0,
+	ticker = read(function() return Setup_GetVictoryPointTickerOption() end),
+}
+local CONTROL = O.popcap == 0 and O.income == 0 and O.infantry == 0 and O.reserves == 0 and O.commanders == 0 and O.ticker == 500
+
+-- Each player's experience (RT_Action, which turns into command points) and command points
+-- (RT_Command, which the commander tree's choices cost).
+local function commandResources()
+	local parts = {}
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		table.insert(parts, "player " .. i .. " experience " .. tostring(Player_GetResource(player, RT_Action)) .. ", command points "
+			.. tostring(Player_GetResource(player, RT_Command)))
+	end
+	return table.concat(parts, "; ")
+end
+
+local function spawn(name, owner, blueprint, position)
+	local group = SGroup_CreateIfNotFound("game_options_" .. name)
+	SGroup_Clear(group)
+	Util_CreateSquads(owner, group, BP_GetSquadBlueprint(blueprint), position)
+	return group
+end
+
+local function listed(list, path)
+	for i = 1, table.getn(list or {}) do
+		if list[i] == path then return true end
+	end
+	return false
+end
+
+-- The module's lists for a race (empty without the module).
+local function locks(race)
+	local data = Hedgefire_GameOptions
+	if data == nil or data.infantry_only == nil or data.infantry_only[race] == nil then return {squads = {}, entities = {}} end
+	return data.infantry_only[race]
+end
+
+-- A player's squads on the module's infantry only lists (every army's, as the module locks them):
+-- [squad game ID] = blueprint name.
+local function lockedSquads(player)
+	local ids = {}
+	for _, army in pairs(Hedgefire_GameOptions and Hedgefire_GameOptions.infantry_only or {}) do
+		for i = 1, table.getn(army.squads) do ids[BP_GetID(BP_GetSquadBlueprint(army.squads[i]))] = true end
+	end
+	local found = {}
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+		if ids[BP_GetID(Squad_GetBlueprint(squad))] then found[Squad_GetGameID(squad)] = BP_GetName(Squad_GetBlueprint(squad)) end
+	end)
+	return found
+end
+-- The squads of `after` that `before` did not hold: their number and names.
+local function added(after, before)
+	local count, names = 0, {}
+	for id, name in pairs(after) do
+		if not before[id] then
+			count = count + 1
+			table.insert(names, name)
+		end
+	end
+	table.sort(names)
+	return count, table.concat(names, ", ")
+end
+
+local steps = {
+	{name = "options", wait = 1, run = function()
+		TZ_Log("info", "options popcap " .. O.popcap .. ", income " .. O.income .. ", infantry only " .. O.infantry .. ", reserves "
+			.. O.reserves .. ", commanders " .. O.commanders .. ", ticker " .. tostring(O.ticker) .. (CONTROL and " (the control)" or ""))
+		TZ_Check("the module is loaded in a lobby's game", Hedgefire_GameOptions ~= nil and Hedgefire_GameOptions.applied ~= nil,
+			"Hedgefire_GameOptions " .. tostring(Hedgefire_GameOptions))
+		TZ_Log("info", "at the start: " .. commandResources())
+		local known = true
+		for i = 1, World_GetPlayerCount() do
+			local race = Player_GetRaceName(World_GetPlayerAt(i))
+			local _, names = added(lockedSquads(World_GetPlayerAt(i)), {})
+			TZ_Log("info", "player " .. i .. ": " .. race .. ", squads of the locked lists at the start: " .. names)
+			known = known and Hedgefire_GameOptions ~= nil and Hedgefire_GameOptions.infantry_only[race] ~= nil
+		end
+		TZ_Check("the module's lists know every player's army", known, "")
+	end},
+}
+
+-- Population cap -----------------------------------------------------------------------------
+if O.popcap > 0 then
+	TZ_Append(steps, {
+		{name = "popcap", wait = 2, run = function()
+			for i = 1, World_GetPlayerCount() do
+				local cap = Player_GetMaxPopulation(World_GetPlayerAt(i), CT_Personnel)
+				TZ_Check("player " .. i .. "'s personnel cap is " .. CAPS[O.popcap], cap == CAPS[O.popcap], "cap " .. tostring(cap))
+			end
+		end},
+	})
+end
+
+-- Income (the control's rates are the US tester's) -----------------------------------------------
+if (O.income > 0 or CONTROL) and Player_GetRaceName(me) == "allies" then
+	TZ_Append(steps, {
+		{name = "income", wait = 1, run = function()
+			local rates = {manpower = Player_GetResourceRate(me, RT_Manpower), munition = Player_GetResourceRate(me, RT_Munition),
+				fuel = Player_GetResourceRate(me, RT_Fuel)}
+			TZ_Log("info", "rates manpower " .. rates.manpower .. ", munition " .. rates.munition .. ", fuel " .. rates.fuel)
+			local factor = FACTORS[O.income] or 1
+			for _, kind in ipairs({"manpower", "fuel"}) do
+				local expected = NORMAL_RATES[kind] * factor
+				TZ_Check(kind .. " rate is " .. factor .. " times the control's", expected > 0 and math.abs(rates[kind] - expected) <= 0.1 * expected,
+					rates[kind] .. " against " .. expected)
+			end
+		end},
+	})
+end
+
+-- Infantry only --------------------------------------------------------------------------------
+if O.infantry == 1 then
+	TZ_Append(steps, {
+		{name = "infantry only lists", wait = 1, run = function()
+			local us, cw, axis = locks("allies"), locks("allies_commonwealth"), locks("axis")
+			local callins = Hedgefire_GameOptions and Hedgefire_GameOptions.callins or {}
+			TZ_Check("the jeep is locked", listed(us.squads, "sbps/races/allies/vehicles/jeep_squad.lua"), "")
+			TZ_Check("the Sherman is locked", listed(us.squads, "sbps/races/allies/vehicles/m4_sherman_squad.lua"), "")
+			TZ_Check("the 57 mm anti-tank gun is locked", listed(us.squads, "sbps/races/allies/vehicles/m1_57mm_at_squad.lua"), "")
+			TZ_Check("the 105 mm howitzer is locked", listed(us.squads, "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.lua"), "")
+			TZ_Check("the British 6-pounder is locked", listed(cw.squads, "sbps/races/allies_commonwealth/vehicles/cw_6_pounder.lua"), "")
+			TZ_Check("the Pak 38 is locked", listed(axis.squads, "sbps/races/axis/vehicles/50mm_pak38.lua"), "")
+			TZ_Check("the British HQ trucks stay", not listed(cw.squads, "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.lua")
+				and not listed(cw.squads, "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.lua"), "")
+			TZ_Check("Riflemen stay", not listed(us.squads, "sbps/races/allies/soldiers/rifleman_squad.lua"), "")
+			TZ_Check("mortars stay", not listed(us.squads, "sbps/races/allies/soldiers/mortar_section.lua"), "")
+			TZ_Check("machine guns stay", not listed(us.squads, "sbps/races/allies/soldiers/heavy_machine_gun_section.lua"), "")
+			TZ_Check("the shops' stand-ins stay", not listed(us.squads, "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bazooka.lua"), "")
+			TZ_Check("British emplacements are locked", listed(cw.entities, "ebps/races/allies_commonwealth/buildings/anti_tank_gun_nest.lua")
+				and listed(cw.entities, "ebps/races/allies_commonwealth/buildings/mortar_gun_nest.lua"), "")
+			TZ_Check("the Wehrmacht bunker is locked", listed(axis.entities, "ebps/races/axis/buildings/axis_bunker.lua"), "")
+			TZ_Check("trenches stay", not listed(cw.entities, "ebps/races/allies_commonwealth/buildings/slit_trench.lua"), "")
+			TZ_Check("vehicle call-ins are locked", listed(callins, "abilities/calliope_reinforce.lua")
+				and listed(callins, "abilities/panzer_elite_reinforcements_hetzer.lua"), "")
+			TZ_Check("infantry and HQ truck call-ins stay", not listed(callins, "abilities/commonwealth_reinforcements_commandos.lua")
+				and not listed(callins, "abilities/commonwealth_armour_hq_reinforcements_ability.lua"), "")
+		end},
+	})
+end
+-- A locked squad each army's AI is asked for, through its own production (AI_DoString and
+-- Request_Production, as probe_ai_state asks), at a building it has from the start of the watch: the
+-- unlock buildings the case places, or the HQ. Made in the control, refused under infantry only. The
+-- AI's own purchases alone did not make a vehicle in every control run within 300 s (run
+-- 20261206T042208Z).
+local AI_ASK = {
+	axis = "sbps/races/axis/vehicles/50mm_pak38",
+	axis_panzer_elite = "sbps/races/axis_panzer_elite/vehicles/222_armored_car_squad",
+	allies_commonwealth = "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad",
+}
+local function countOf(player, path)
+	local id, count = BP_GetID(BP_GetSquadBlueprint(path .. ".lua")), 0
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+		if BP_GetID(Squad_GetBlueprint(squad)) == id then count = count + 1 end
+	end)
+	return count
+end
+
+local state_ai = {}
+if O.infantry == 1 or CONTROL then
+	TZ_Append(steps, {
+		{name = "AI given resources and its vehicle buildings", wait = 1, run = function()
+			-- The starting units stay (the Panzer Elite's Kettenkrad and anti-aircraft guns): only what
+			-- the AI makes from here counts.
+			state_ai.start = lockedSquads(enemy)
+			-- Room for vehicles: an army's vehicle cap starts at its race's base_vehicle_cap (0, or 1
+			-- for the Panzer Elite, whose Kettenkrad fills it) and grows with territory, so the AI
+			-- could make no vehicle early in a game whatever the locks.
+			local cap = Player_GetMaxPopulation(enemy, CT_Vehicle)
+			Player_SetMaxPopulation(enemy, CT_Vehicle, 20)
+			TZ_Log("info", "the AI's vehicle cap " .. tostring(cap) .. " -> " .. tostring(Player_GetMaxPopulation(enemy, CT_Vehicle)))
+			Player_SetResource(enemy, RT_Manpower, 3000)
+			Player_SetResource(enemy, RT_Munition, 1000)
+			Player_SetResource(enemy, RT_Fuel, 1000)
+			-- Beside the AI's own start, as probe_ai_state places the AI's shop: the AI asked for a
+			-- squad at buildings placed mid-map made nothing (runs 20261206T044311Z, 044624Z).
+			local start = Player_GetStartingPosition(enemy)
+			local toward = start.x > 0 and -1 or 1
+			TZ_GrantWeaponUnlock(enemy, "infantry", World_Pos(start.x + toward * 25, start.y, start.z + 20))
+			TZ_GrantWeaponUnlock(enemy, "anti_tank", World_Pos(start.x + toward * 25, start.y, start.z - 20))
+		end},
+		{name = "the AI asked for a locked squad", wait = 5, run = function()
+			local ask = AI_ASK[Player_GetRaceName(enemy)]
+			if ask == nil then
+				TZ_Log("info", "no squad to ask the " .. Player_GetRaceName(enemy) .. " AI for")
+				return
+			end
+			state_ai.asked, state_ai.before = ask, countOf(enemy, ask)
+			local ok, problem = pcall(AI_DoString, enemy,
+				'Request_Production(s_selfplayer, 13, 90, PITEM_Spawn, BP_GetSquadBlueprint("' .. ask .. '.lua"), 0)')
+			TZ_Check("the AI took the request", ok, tostring(problem))
+		end},
+		{name = "AI production watched", wait = 295, run = function()
+			local made, names = added(lockedSquads(enemy), state_ai.start)
+			TZ_Log("info", "the AI's squads of the locked lists made: " .. made .. (made > 0 and (": " .. names) or ""))
+			local got = state_ai.asked and (countOf(enemy, state_ai.asked) - state_ai.before) or 0
+			if O.infantry == 1 then
+				TZ_Check("the AI made no vehicle or towed gun", made == 0, made .. " made: " .. names)
+				if state_ai.asked then TZ_Check("the AI asked for a locked squad does not get it", got == 0, got .. " made") end
+			elseif state_ai.asked then
+				TZ_Check("control: the AI asked for that squad makes it", got > 0, got .. " made")
+			end
+		end},
+	})
+end
+
+-- Reserves -------------------------------------------------------------------------------------
+-- [BP_GetID] = true for every squad whose men count (the module's lists, all armies).
+local function countingIds()
+	local ids = {}
+	for _, list in pairs(Hedgefire_GameOptions and Hedgefire_GameOptions.infantry or {}) do
+		for i = 1, table.getn(list) do ids[BP_GetID(BP_GetSquadBlueprint(list[i]))] = true end
+	end
+	return ids
+end
+-- The AI's counting squads, by game ID.
+local function aiInfantry(ids)
+	local found = {}
+	SGroup_ForEach(Player_GetSquads(enemy), function(gid, idx, squad)
+		if ids[BP_GetID(Squad_GetBlueprint(squad))] then found[Squad_GetGameID(squad)] = true end
+	end)
+	return found
+end
+-- The counting squads queued in the AI's buildings and vehicles (ai_weapon_production's walk).
+local function aiQueuedInfantry(ids)
+	local count = 0
+	local function consider(entity)
+		local ok, list = pcall(TZ_ProductionQueue, entity)
+		if not ok then return end
+		for i = 1, table.getn(list) do
+			local known, id = pcall(BP_GetID, list[i])
+			if known and ids[id] then count = count + 1 end
+		end
+	end
+	local found = EGroup_CreateIfNotFound("game_options_ai_entities")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(enemy, found, World_Pos(0, 0, 0), 600, OT_Player)
+	EGroup_ForEach(found, function(gid, idx, entity) consider(entity) end)
+	SGroup_ForEach(Player_GetSquads(enemy), function(gid, idx, squad)
+		if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0)) end
+	end)
+	return count
+end
+local function newIn(after, before)
+	local count = 0
+	for id in pairs(after) do if not before[id] then count = count + 1 end end
+	return count
+end
+
+local RIFLEMEN = "sbps/races/allies/soldiers/rifleman_squad.lua"
+local MORTAR = "sbps/races/allies/soldiers/mortar_section.lua"
+local MORTAR_CREW = 3 -- three mortar_gunner and the mortar itself (m2_60mm_mortar), which is no soldier
+local GUNNER = "ebps/races/allies/soldiers/mortar_gunner.lua"
+local STAND_IN = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bazooka.lua"
+local function reserve()
+	if Hedgefire_GameOptions_Reserve == nil then return nil end
+	return Hedgefire_GameOptions_Reserve(me)
+end
+if O.reserves > 0 then
+	local full = RESERVES[O.reserves]
+	local state = {}
+	TZ_Append(steps, {
+		{name = "reserve at the start", wait = 1, run = function()
+			TZ_Check("the reserve starts at " .. full, reserve() == full, tostring(reserve()))
+			state.r1 = spawn("r1", me, RIFLEMEN, TZ_NearStart(20, 20))
+		end},
+		{name = "a squad made counts its men", wait = 2, run = function()
+			TZ_Check("a Riflemen squad takes 6", reserve() == full - 6, tostring(reserve()))
+			TZ_Capture("reserves-counting")
+		end},
+		{name = "a man killed", wait = 4, run = function()
+			Entity_Kill(Squad_EntityAt(SGroup_GetSpawnedSquadAt(state.r1, 1), 0))
+		end},
+		{name = "a man reinforced", wait = 2, run = function()
+			Cmd_InstantReinforceUnit(state.r1, 1)
+		end},
+		{name = "a man reinforced counts", wait = 2, run = function()
+			TZ_Check("a reinforced man takes 1", reserve() == full - 7, tostring(reserve()))
+			spawn("standin", me, STAND_IN, TZ_NearStart(25, 20))
+		end},
+		{name = "a stand-in does not count", wait = 2, run = function()
+			TZ_Check("a stand-in squad takes nothing", reserve() == full - 7, tostring(reserve()))
+			state.mortar = spawn("mortar", me, MORTAR, TZ_NearStart(30, 20))
+		end},
+		{name = "a mortar's crew counts", wait = 2, run = function()
+			TZ_Check("a mortar team takes its crew of " .. MORTAR_CREW, reserve() == full - 7 - MORTAR_CREW, tostring(reserve()))
+			local squad = SGroup_GetSpawnedSquadAt(state.mortar, 1)
+			local gunner, kept = BP_GetEntityBlueprint(GUNNER), false
+			for i = Squad_Count(squad) - 1, 0, -1 do
+				local entity = Squad_EntityAt(squad, i)
+				if Entity_GetBlueprint(entity) == gunner then
+					if kept then Entity_Kill(entity) else kept = true end
+				end
+			end
+		end},
+		{name = "a crew's last man flees uncounted", wait = 4, run = function()
+			TZ_Check("a fleeing last man takes nothing", reserve() == full - 7 - MORTAR_CREW, tostring(reserve()))
+			-- Enough Riflemen squads to spend what is left, in rows of 20.
+			state.many = {}
+			state.spend = math.floor((full - 7 - MORTAR_CREW) / 6) + 1
+			for n = 1, state.spend do
+				table.insert(state.many, spawn("many" .. n, me, RIFLEMEN, TZ_NearStart(40 + 2 * math.mod(n, 20), 40 + 4 * math.floor(n / 20))))
+			end
+		end},
+		{name = "spent", wait = 3, run = function()
+			local left = reserve()
+			TZ_Check("the reserve is counted below zero", left == full - 7 - MORTAR_CREW - 6 * state.spend and left < 0, tostring(left))
+			TZ_Check("the module says spent", Hedgefire_GameOptions_CanAddSoldier ~= nil and not Hedgefire_GameOptions_CanAddSoldier(me), "")
+			TZ_Capture("reserves-spent")
+		end},
+		-- At zero, a squad a man short beside the HQ gets the Reinforce button's order (and, for the
+		-- US, the Replacement Depot's), and stays short. The squads that spent the reserve go first, so
+		-- the population has room for the man and only the lock can refuse him.
+		{name = "a short squad beside the HQ", wait = 4, run = function()
+			for n = 1, table.getn(state.many) do SGroup_DestroyAllSquads(state.many[n]) end
+			state.short = spawn("short", me, RIFLEMEN, TZ_NearStart(12, 8))
+			if Player_GetRaceName(me) == "allies" then
+				Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint("upgrade/allies/hedgefire_replacement_depot.lua"))
+			end
+		end},
+		{name = "a man of it killed", wait = 2, run = function()
+			Entity_Kill(Squad_EntityAt(SGroup_GetSpawnedSquadAt(state.short, 1), 0))
+			Player_SetResource(me, RT_Manpower, 1000)
+		end},
+		{name = "the Reinforce order given", wait = 2, run = function()
+			local population, cap = Player_GetCurrentPopulation(me, CT_Personnel), Player_GetMaxPopulation(me, CT_Personnel)
+			TZ_Check("the population has room for the man", population < cap, population .. " of " .. cap)
+			state.left = reserve()
+			Cmd_ReinforceUnit(state.short, 1)
+		end},
+		{name = "no man added at zero", wait = 20, run = function()
+			local squad = SGroup_GetSpawnedSquadAt(state.short, 1)
+			TZ_Check("reinforcement is refused at zero", Squad_Count(squad) == 5, Squad_Count(squad) .. " men")
+			TZ_Check("nothing more is counted", reserve() == state.left, tostring(reserve()) .. " against " .. tostring(state.left))
+		end},
+		-- The AI under a spent reserve: what it had queued is made, nothing more, and it plays on.
+		{name = "the AI's reserve spent", wait = 3, run = function()
+			for i = 1, World_GetPlayerCount() do
+				if World_GetPlayerAt(i) == enemy then Hedgefire_GameOptions.reserve[i].left = 0 end
+			end
+			Player_SetResource(enemy, RT_Manpower, 3000)
+			Player_SetResource(enemy, RT_Munition, 1000)
+			Player_SetResource(enemy, RT_Fuel, 1000)
+			state.ids = countingIds()
+		end},
+		{name = "the AI's infantry locked", wait = 2, run = function()
+			TZ_Check("the AI's reserve says spent", not Hedgefire_GameOptions_CanAddSoldier(enemy), tostring(Hedgefire_GameOptions_Reserve(enemy)))
+			state.aiBefore = aiInfantry(state.ids)
+			state.aiQueued = aiQueuedInfantry(state.ids)
+			TZ_Log("info", "the AI's infantry squads queued at the lock: " .. state.aiQueued)
+		end},
+		{name = "the AI plays on", wait = 240, run = function()
+			local made = newIn(aiInfantry(state.ids), state.aiBefore)
+			local queued = aiQueuedInfantry(state.ids)
+			TZ_Log("info", "the AI's infantry squads made after the lock: " .. made .. ", still queued: " .. queued
+				.. ", reserve " .. tostring(Hedgefire_GameOptions_Reserve(enemy)))
+			TZ_Check("the AI makes no infantry beyond what it had queued", made <= state.aiQueued, made .. " made, " .. state.aiQueued .. " queued")
+		end},
+	})
+end
+
+-- Company Commanders ---------------------------------------------------------------------------
+if O.commanders == 1 or CONTROL then
+	TZ_Append(steps, {
+		{name = "a fight", wait = 1, run = function()
+			for n = 1, 5 do spawn("cm" .. n, me, RIFLEMEN, TZ_NearStart(60, 50 + 5 * n)) end
+			for n = 1, 5 do spawn("ce" .. n, enemy, "sbps/races/axis/soldiers/volksgrenadier_squad.lua", TZ_NearStart(85, 50 + 5 * n)) end
+		end},
+		{name = "after the fight", wait = 120, run = function()
+			local points = Player_GetResource(me, RT_Action)
+			-- Every commander tree choice and upgrade any player holds (the module's lists of every army,
+			-- read from the race blueprints; luaconsts.scar's UPG.COMMANDER_TREE has no Panzer Elite tree).
+			local choices = 0
+			for i = 1, World_GetPlayerCount() do
+				local player = World_GetPlayerAt(i)
+				for _, list in pairs(Hedgefire_GameOptions and Hedgefire_GameOptions.commander_tree or {}) do
+					for n = 1, table.getn(list) do
+						if Player_HasUpgrade(player, BP_GetUpgradeBlueprint(list[n])) then choices = choices + 1 end
+					end
+				end
+			end
+			TZ_Log("info", "after the fight: " .. commandResources() .. "; commander tree choices held " .. choices)
+			if O.commanders == 1 then
+				TZ_Check("no experience earned", points == 0, tostring(points))
+				TZ_Check("no command points", Player_GetResource(me, RT_Command) == 0, tostring(Player_GetResource(me, RT_Command)))
+				TZ_Check("no player holds a commander tree choice", choices == 0, tostring(choices))
+				TZ_Capture("commanders-off")
+			else
+				TZ_Check("control: the fight earns experience", points > 0, tostring(points))
+				TZ_Check("control: the AI takes a commander tree choice", choices > 0, tostring(choices))
+				TZ_Capture("commanders-control")
+			end
+		end},
+	})
+end
+
+-- Victory Point Ticker ---------------------------------------------------------------------------
+if O.ticker == 750 then
+	TZ_Append(steps, {
+		{name = "ticker", wait = 2, run = function()
+			local points = VPTickerData and VPTickerData.start_points
+			TZ_Check("the victory point win condition starts at 750", points == 750, tostring(points))
+		end},
+	})
+end
+
+-- All options at once take about 700 game seconds (the AI's 300 and 240, the fight's 120).
+TZ_WATCHDOG_SECONDS = 1200
+
+-- Every option applied for every player without an error (the module's own list).
+TZ_Append(steps, {
+	{name = "no error", wait = 1, run = function()
+		local problems = Hedgefire_GameOptions and Hedgefire_GameOptions.problems or {"no module"}
+		TZ_Check("every option applied without an error", table.getn(problems) == 0, table.concat(problems, "; "))
+	end},
+})
+
+TZ_Run(steps)

@@ -32,16 +32,26 @@
     "No",
     "750 points",
     "1250 points",
-    "2500 points"
+    "2500 points",
+    "Infantry soldiers left",
+    null,
+    "Infantry soldiers your army can still field. Each soldier made or reinforced takes one; at zero no infantry can be made or reinforced."
   ],
   "options": [
-    {"id": "HFPC", "getter": "Setup_GetHedgefirePopCap", "label": 0, "help": 1, "values": [2, 3, 4, 5, 6, 7], "default": 0},
-    {"id": "HFIN", "getter": "Setup_GetHedgefireIncome", "label": 8, "help": 9, "values": [10, 11, 12], "default": 0},
-    {"id": "HFIO", "getter": "Setup_GetHedgefireInfantryOnly", "label": 13, "help": 14, "values": [15, 16], "default": 0},
-    {"id": "HFRS", "getter": "Setup_GetHedgefireReserves", "label": 17, "help": 18, "values": [19, 20, 21, 22], "default": 0},
-    {"id": "HFCM", "getter": "Setup_GetHedgefireCommanders", "label": 23, "help": 24, "values": [25, 26], "default": 0}
+    {"id": "HFPC", "getter": "Setup_GetHedgefirePopCap", "label": 0, "help": 1, "values": [2, 3, 4, 5, 6, 7], "default": 0,
+      "effect": {"population_caps": [null, 150, 200, 250, 350, 999]}},
+    {"id": "HFIN", "getter": "Setup_GetHedgefireIncome", "label": 8, "help": 9, "values": [10, 11, 12], "default": 0,
+      "effect": {"income_factors": [null, 0.5, 2]}},
+    {"id": "HFIO", "getter": "Setup_GetHedgefireInfantryOnly", "label": 13, "help": 14, "values": [15, 16], "default": 0,
+      "effect": {"on_at": 1}},
+    {"id": "HFRS", "getter": "Setup_GetHedgefireReserves", "label": 17, "help": 18, "values": [19, 20, 21, 22], "default": 0,
+      "effect": {"soldiers": [null, 100, 200, 300]}},
+    {"id": "HFCM", "getter": "Setup_GetHedgefireCommanders", "label": 23, "help": 24, "values": [25, 26], "default": 0,
+      "effect": {"off_at": 1}}
   ],
-  "options_note": "In lobby order, after the seven stock options. Every default is the first value, which the setup's constructor's zero matches: Standard, Normal, No, Unlimited, Yes. A getter returns the value's index (0 = the first value).",
+  "options_note": "In lobby order, after the seven stock options. Every default is the first value, which the setup's constructor's zero matches: Standard, Normal, No, Unlimited, Yes. A getter returns the value's index (0 = the first value). `effect` gives the module (scripts/templates/game-options.scar) each value's meaning: a population cap (Unlimited is 999, as Blitzkrieg's), an income factor, a reserve of soldiers (null: the stock game), or the value that turns infantry only on and the Company Commanders off.",
+  "reserve_counter": {"title": 30, "description": 32},
+  "reserve_counter_note": "The objective that shows the local player's reserve as a counter (its count, then its title). Obj_Create reads a string id as a 32-bit float, which turns an odd id above 2^24 into its even neighbour (the option's label, 17, showed string 16), so the objective's two strings have even ids and string 31 is left unused (null; scripts/lib/localization.js).",
   "ticker": {
     "points": [250, 500, 750, 1000, 1250, 2500],
     "labels": [{"stock": 40640}, {"stock": 40641}, {"string": 27}, {"stock": 40642}, {"string": 28}, {"string": 29}],

@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261206T024156017595Z",
+  "deployed_at_utc": "20261206T041238619440Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -131,7 +131,7 @@
     },
     {
       "path": "Hedgefire/Locale/English/Hedgefire.ucs",
-      "sha256": "5884c3e08233d7760283c0b9cdf7af56bf88c79cf1f83058df7ece4337c42571"
+      "sha256": "089ba011ff88dc25dc4b81ed1f8a6bcf9e73330d5d8d7de712ff193784e09642"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/axis_off_map_defensive_bombardment.rgd",
@@ -3603,11 +3603,15 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_base_reinforcement.scar",
-      "sha256": "ca4d7faba219cc5d1da6198017520650427782f9bb2e8e39c34946868fc24fd0"
+      "sha256": "a15215a5dff6f8277e1be54fde54768880fb1228cf1c4823c3f4b5bf7b5341e4"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_crew_flight.scar",
       "sha256": "29e6ae7fdfdbd3eed7b71051b98bb33b13dfacf0dbe2adea10b9173f4c42522c"
+    },
+    {
+      "path": "Hedgefire/Data/scar/hedgefire_game_options.scar",
+      "sha256": "191edce6ce6f0e932801c6ff51e654aa3f08f89efccc7b9c775ce66ee098938a"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_garrison_repair.scar",
@@ -3619,7 +3623,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_sniper_spotter.scar",
-      "sha256": "26740040bb8c52deb8bb8a22a793226cd74a6a274a650bc3fbc643a8c68d5b74"
+      "sha256": "92fe052ee183bbaf8d9dcf560f11065e6fc561e75f09c895acef0c7506921ab5"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_squad_weapons.scar",
@@ -3631,7 +3635,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/scarutil.scar",
-      "sha256": "31461530ca0128c2b9163a8f857d189d9d422db293c32193bf1f37074d366cb3"
+      "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
     },
     {
       "path": "Hedgefire/Data/squadai/cw-infantry-plan.squadai",

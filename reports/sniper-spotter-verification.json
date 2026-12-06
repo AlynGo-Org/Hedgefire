@@ -56,11 +56,11 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_sniper_spotter.scar",
-      "sha256": "26740040bb8c52deb8bb8a22a793226cd74a6a274a650bc3fbc643a8c68d5b74"
+      "sha256": "92fe052ee183bbaf8d9dcf560f11065e6fc561e75f09c895acef0c7506921ab5"
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "31461530ca0128c2b9163a8f857d189d9d422db293c32193bf1f37074d366cb3"
+      "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
     }
   ],
   "strings": [

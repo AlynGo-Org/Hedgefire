@@ -901,7 +901,7 @@ git commit -m "Lay out eight option rows in the skirmish and LAN lobbies"
 - Create: `tests/runtime/cases/game_options.scar`, `tests/runtime/play/game_options.scar`
 - Modify: `docs/game-options.md`, `docs/changes.md`, `README.md`
 
-- [ ] **Step 1: Write the failing case** `game_options.scar`, one run per option value through
+- [x] **Step 1: Write the failing case** `game_options.scar` (getters and a control run instead of `TZ_GAME_OPTIONS`: Run record 72), one run per option value through
   `--game-option` (Task 6), each with the opponent's AI on:
   - population cap 150: `Player_GetMaxPopulation` 150 for every player; Unlimited: 999;
   - income Low: manpower gained over 60 s is half (±10 %) of a Normal run's; Double: twice;
@@ -917,10 +917,10 @@ git commit -m "Lay out eight option rows in the skirmish and LAN lobbies"
   - victory points 750: `WinCondition_GetVPTickets` starts at 750.
   Run each: `python scripts/run-runtime-test.py game_options --race allies --enemy-race axis --game-option Option_hfPopCap=1 --timeout 900` and so on (the case reads the option and checks the matching block).
 
-- [ ] **Step 2: Run them and see them fail.** Expected: every block fails (nothing applies the
+- [x] **Step 2: Run them and see them fail.** Done: runs `20261206T030015Z` to `030611Z` (Run record 72). Expected: every block fails (nothing applies the
   options).
 
-- [ ] **Step 3: Write the build and the module.** `scripts/build-game-options.js` writes the strings
+- [x] **Step 3: Write the build and the module.** Done, with Run record 71, 73 to 80. `scripts/build-game-options.js` writes the strings
   (labels and values), the per-army lists for infantry only (every `sbps` a building or ability of
   that army can make: vehicles by `squad_ai_ext`'s class or `type_ext` unit types, towed guns by
   `team_weapon_type` `tp_mobile`; emplacements `ebps` with emplacement types; vehicle call-in
@@ -942,14 +942,14 @@ git commit -m "Lay out eight option rows in the skirmish and LAN lobbies"
     counter through an objective with a counter (the stock functions the campaign uses for counted
     objectives; find them in `scar/` and record).
 
-- [ ] **Step 4: Build, deploy, run each and see them pass.** Expected: every block passes, the AI
+- [x] **Step 4: Build, deploy, run each and see them pass.** Done (docs/game-options.md, "Measured"; Run record 81, 82). Expected: every block passes, the AI
   plays on under each option (no SCAR error in the log, the AI still builds what it may).
 
-- [ ] **Step 5: Manual scene** `tests/runtime/play/game_options.scar` is the lobby itself: the owner
+- [x] **Step 5: Manual scene** `tests/runtime/play/game_options.scar` is the lobby itself: the owner
   starts a skirmish from the launcher; the scene file only documents what to try (the manual-scene
   list in Task 16 points at the lobby).
 
-- [ ] **Step 6: Document and commit.**
+- [x] **Step 6: Document and commit.**
 
 ```powershell
 node scripts/build-game-options.js --check; python scripts/manage.py check
@@ -1283,3 +1283,15 @@ Rulings made while running, in order (`Ruling: <what> — <why> — <what it cos
 68. Ruling, Task 8: the runner's front-end drive is a mode of its own, `--lobby` (Step 3 said `--frontend-screens` extended): posted clicks from `scripts/window_input.py`, the way in measured from captures, the dropdowns' arrows from the screen's build (`reports/lobby-screens.json`); it waits 25 s in the lobby before its first click, the lobby taking no input for about 20 s (run `20261206T023618Z`) — a slower machine could lose the first clicks again.
 69. Task 8: the first lobby checks lost the win condition, ticker and starting location dropdowns (runs `20261206T023618Z`, `023919Z`): the map group kept its stock box, which took the clicks over the three rows moved up under it. The build shortens the box and now asserts that no other widget of the column reaches into the rules panel (it failed with the box left stock); all ten dropdowns then opened (`20261206T024205Z`).
 70. Ruling, Task 8: the LAN host's lobby is not driven (Step 3 asked for it): Create Game stays disabled until a game name is typed, and typing is keyboard input, outside the posted-click permission; the LAN lobby is the same form and screen as the Skirmish one, and a client's view needs a second machine (the LAN check by hand at the end) — if the host view differed, it would show first in that check.
+71. Ruling, Task 9: the reserves count soldiers by entity, not each squad's growth (Step 3): a man killed and replaced between two walks leaves a squad's size unchanged, and the spotter's merge and the Depot's refill change squads in ways a size count misreads; each walk remembers only the soldiers present, so an entity id handed out again counts as the new soldier it is (a squad inside a structure or vehicle still lists its men, `base_reinforcement_hold`) — a soldier whose id the engine reused within half a second would go uncounted.
+72. Ruling, Task 9: one case checks every option against a control run with none set (Step 1 compared income with "a Normal run's"): the control's rates are constants in the case (US tester, western start, run `20261206T030015Z`), only manpower and fuel are compared (the munition rate is 0 at the start, no point held), and the control also proves that the AI makes a vehicle and takes a doctrine in the case's time, without which the infantry-only and commanders checks would pass by default — the income of armies other than the US is not compared.
+73. Ruling, Task 9: a towed gun is a squad with an entity typed `no_vehicle_button`, or `team_weapon` in an army's vehicles folder (Step 3 said `team_weapon_type` `tp_mobile`): the machine guns' props in the props folders are typed `team_weapon` too, and the build's design check failed with the US machine gun locked; every towed gun of the four armies is checked locked and the British machine gun and mortar free — none.
+74. Ruling, Task 9: a call-in that brings a vehicle among infantry (the US Infantry doctrine's Off-map Combat Group, three variants) is locked whole, and so is the Armor doctrine's Allied War Machine, which names only vehicles (Step 3: "vehicle call-in abilities"): Blitzkrieg locks only its own pure vehicle call-ins, but the design locks every vehicle and a lock takes a whole ability — an infantry-only game loses the Off-map Combat Group's infantry too.
+75. Task 9: Company Commanders Off locks each army's three commander trees read from the race blueprints (21 upgrades each), not `luaconsts.scar`'s `UPG.COMMANDER_TREE` (Step 3), which has no Panzer Elite tree and whose values `Player_SetUpgradeAvailability` refused ("type expected=UpgradeBlueprint, received=userdata", run `20261206T031725Z`); that one error had stopped every option after it, the AI's included, so each option is now applied for each player under its own `pcall` and the module keeps its errors for the case — measured.
+76. Task 9: Company Commanders Off also zeroes the command points (`RT_Command`), which the commander tree's choices cost, besides the experience (`RT_Action`) Step 3 named: the first build left the button showing one command point (run `20261206T032319Z`). It uses the stock `Player_StopEarningActionPoints` and makes the interface calls from a rule that runs once, as the campaign does (`__DisableCompanyCommanderTree`).
+77. Task 9: an objective reads its string ids as 32-bit floats: the counter's title, 19020717, showed 19020716 ("Yes", run `20261206T032319Z`). The counter's strings now have even ids (19020730, 19020732) and 19020731 is left unused, which `scripts/lib/localization.js` now allows (`null`); the build refuses an odd id for them — measured.
+78. Ruling, Task 9: the AI's reserve stage sets the AI's count to zero in the module's state instead of waiting for the AI to spend 100 soldiers (Step 4: "the AI plays on"), then gives it resources and checks for 240 s that it makes no infantry beyond what it had queued at the lock — a lock reached by counting is the tester's stage; the AI's own count reaching zero by play is not seen.
+79. Task 9: the reserve's lock at zero is the counting squads' production lock alone, which also refuses their reinforcement and greys the Reinforce button; Step 3's `Player_SetCommandAvailability(player, SCMD_ReinforceUnit, ITEM_LOCKED)` stopped neither and is not used (`probe_reserve_lock`, run `20261206T035256Z`). A British tester's US squad was reinforced at zero while only the British list was locked (run `20261206T033731Z`) — measured.
+80. Ruling, Task 9: every lock takes every army's lists for every player, not the player's own army's (Step 3: "per-army lists"): a player may own another army's squads (the Panzer Elite bunker makes the Wehrmacht's Goliath; a case spawns US squads for any tester), a lock on a blueprint a player cannot make does nothing, and no lock depends on the army's name any more — none. The starting units stay under infantry only (the Panzer Elite's Kettenkrad and two anti-aircraft guns), as in Blitzkrieg, whose locks also take production only — an infantry-only game against the Panzer Elite keeps that one Kettenkrad.
+81. Task 9: the case's reinforcement check needs room in the personnel cap; with the case's spent squads left on the map, a mutated build (the command lock only) still passed it (run `20261206T040846Z`). The case now removes them and checks the room first; the same mutation then failed the reinforcement, the count and the AI checks (run `20261206T041105Z`), and the module as built passes them — measured.
+82. Task 9: the infantry-only AI check's control was the AI's own purchases, and the Wehrmacht AI made no vehicle in 300 s in one control run of four (run `20261206T042208Z`), so the check could pass by default. The case now asks each opponent's AI, through its own production, for a locked squad that a building beside its start makes (the Wehrmacht a Pak 38, the Panzer Elite a 222, the British a Bren carrier), after raising its vehicle cap (it starts at 0, or 1 for the Panzer Elite, filled by its Kettenkrad): made in every control, refused under infantry only. Asked at buildings placed mid-map or without vehicle cap, the AI made nothing (runs `20261206T043227Z` to `20261206T045127Z`) — measured.

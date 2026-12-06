@@ -57,13 +57,22 @@ function featureEntries(feature, entries = readEntries()) {
   return [...entries].filter(([id]) => id >= first && id <= last).sort((a, b) => a[0] - b[0]);
 }
 
-// Replace the feature's lines with `strings` (index i -> first ID + i).
+// The [id, text] lines of `strings` (index i -> first ID + i). A null entry leaves its ID unused:
+// every ID of these ranges is above 2^24, and an engine function that reads a string ID as a 32-bit
+// float (the objectives' Obj_Create) turns an odd one into its even neighbour, so a string meant for
+// such a function needs an even ID (game options, run 20261206T032319Z: 19020717 showed 19020716).
+function featureLines(feature, strings) {
+  const [first] = rangeOf(feature);
+  return strings.map((text, i) => [first + i, text]).filter(([, text]) => text !== null);
+}
+
+// Replace the feature's lines with `strings` (featureLines).
 // `acceptPrevious` lists earlier fragments ([id, text] arrays) that may be replaced;
 // any other existing content in the range is an independent edit and is refused.
 function writeFeatureStrings(feature, strings, acceptPrevious = []) {
   const [first, last] = rangeOf(feature);
   assert(strings.length <= last - first + 1, `Too many strings for ${feature}`);
-  const desired = strings.map((text, i) => [first + i, text]);
+  const desired = featureLines(feature, strings);
   const entries = readEntries();
   const current = JSON.stringify(featureEntries(feature, entries));
   const known = [desired, [], ...acceptPrevious].map(item => JSON.stringify(item));
@@ -77,8 +86,7 @@ function writeFeatureStrings(feature, strings, acceptPrevious = []) {
 }
 
 function checkFeatureStrings(feature, strings) {
-  const [first] = rangeOf(feature);
-  assert.deepEqual(featureEntries(feature), strings.map((text, i) => [first + i, text]), `${feature} strings differ from the plan`);
+  assert.deepEqual(featureEntries(feature), featureLines(feature, strings), `${feature} strings differ from the plan`);
 }
 
-module.exports = {UCS_PATH, RANGES, readEntries, featureEntries, writeFeatureStrings, checkFeatureStrings, firstId: feature => rangeOf(feature)[0]};
+module.exports = {UCS_PATH, RANGES, readEntries, featureEntries, featureLines, writeFeatureStrings, checkFeatureStrings, firstId: feature => rangeOf(feature)[0]};

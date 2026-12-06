@@ -250,6 +250,12 @@ Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; th
   value, so only a rule without the roll passes.
 - **What the AI does with its own munitions.** A case that gives the AI resources shows what it can
   do; `probe_ai_weapon_economy` gives none and shows what it does in a game.
+- **Making the AI build a given squad.** Its own purchases are not a reliable control: in one of four
+  runs the Wehrmacht AI, given 3000 manpower and its unlock buildings, made no vehicle in 300 game
+  seconds. Ask it instead (`AI_DoString` with `Request_Production`, as `game_options` does), at a
+  building beside the AI's own start, with room in its caps: a vehicle needs vehicle cap, which starts
+  at 0 for most armies (`Player_SetMaxPopulation(player, CT_Vehicle, 20)`). Asked at buildings placed
+  mid-map or without that room, it made nothing ([measured](blitzkrieg-architecture.md#measured-in-game)).
 
 ### Screenshots
 

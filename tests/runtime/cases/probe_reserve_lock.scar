@@ -1,0 +1,79 @@
+-- Probe for the Reserves option (docs/game-options.md): which availability lock stops a squad's
+-- reinforcement. A US Riflemen squad a man short beside the tester's HQ gets the Reinforce
+-- button's order (Cmd_ReinforceUnit) under each lock in turn, each lock lifted after its trial;
+-- info lines say whether a man joined, and captures show the squad's panel with the squad
+-- selected (the Reinforce button). Facts only: it fails only when a trial cannot run.
+--   python scripts/run-runtime-test.py probe_reserve_lock --race allies --enemy-race axis
+-- Measured in game: the command lock (Player_SetCommandAvailability, SCMD_ReinforceUnit) did not stop
+-- the order for a British tester's US squad (game_options, run 20261206T033731Z).
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+end
+
+local RIFLEMEN = "sbps/races/allies/soldiers/rifleman_squad.lua"
+local SOLDIERS = {"ebps/races/allies/soldiers/infantry_rifleman.lua", "ebps/races/allies/soldiers/infantry_rifleman_sergeant.lua"}
+local group = SGroup_CreateIfNotFound("probe_reserve_lock")
+local function squad() return SGroup_GetSpawnedSquadAt(group, 1) end
+local function soldiers()
+	local list = {}
+	for i = 1, table.getn(SOLDIERS) do table.insert(list, BP_GetEntityBlueprint(SOLDIERS[i])) end
+	return list
+end
+local state = {}
+
+local LOCKS = {
+	{name = "no lock"},
+	{name = "the reinforce command locked",
+		set = function(availability) Player_SetCommandAvailability(me, SCMD_ReinforceUnit, availability) end},
+	{name = "the squad's production locked",
+		set = function(availability) Player_SetSquadProductionAvailability(me, BP_GetSquadBlueprint(RIFLEMEN), availability) end},
+	{name = "its soldiers' production locked",
+		set = function(availability) Player_SetEntityProductionAvailability(me, soldiers(), availability) end},
+}
+
+local steps = {
+	{name = "a Riflemen squad beside the HQ", run = function()
+		FOW_RevealAll()
+		Util_CreateSquads(me, group, BP_GetSquadBlueprint(RIFLEMEN), TZ_NearStart(12, 8))
+		TZ_Check("the squad is there", SGroup_CountSpawned(group) == 1, "")
+	end},
+}
+for n = 1, table.getn(LOCKS) do
+	local lock = LOCKS[n]
+	TZ_Append(steps, {
+		{name = lock.name .. ": a man short", wait = 2, run = function()
+			Entity_Kill(Squad_EntityAt(squad(), 0))
+			Player_SetResource(me, RT_Manpower, 1000)
+			if lock.set then lock.set(ITEM_LOCKED) end
+		end},
+		{name = lock.name .. ": the squad selected", wait = 3, run = function()
+			Camera_FocusOnPosition(Squad_GetPosition(squad()), false)
+			Misc_SelectSquad(squad(), true)
+			TZ_Capture("panel-" .. n)
+		end},
+		{name = lock.name .. ": the order", wait = 4, run = function()
+			state.before = Squad_Count(squad())
+			state.manpower = Player_GetResource(me, RT_Manpower)
+			local ok, problem = pcall(Cmd_ReinforceUnit, group, 1)
+			if not ok then TZ_Log("info", lock.name .. ": Cmd_ReinforceUnit raised " .. tostring(problem)) end
+		end},
+		{name = lock.name .. ": 20 s later", wait = 20, run = function()
+			local after = Squad_Count(squad())
+			TZ_Log("info", lock.name .. ": " .. state.before .. " -> " .. after .. " men, manpower "
+				.. string.format("%.0f", state.manpower) .. " -> " .. string.format("%.0f", Player_GetResource(me, RT_Manpower))
+				.. (after > state.before and " (reinforced)" or " (not reinforced)"))
+			if lock.set then lock.set(ITEM_DEFAULT) end
+			-- Back to full for the next trial, whatever happened.
+			local missing = Squad_GetMax(squad()) - Squad_Count(squad())
+			if missing > 0 then Cmd_InstantReinforceUnit(group, missing) end
+		end},
+	})
+end
+TZ_Append(steps, {
+	{name = "done", wait = 2, run = function() TZ_Check("every trial ran", true, "") end},
+})
+TZ_Run(steps)

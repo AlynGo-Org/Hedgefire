@@ -270,11 +270,11 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_base_reinforcement.scar",
-      "sha256": "ca4d7faba219cc5d1da6198017520650427782f9bb2e8e39c34946868fc24fd0"
+      "sha256": "a15215a5dff6f8277e1be54fde54768880fb1228cf1c4823c3f4b5bf7b5341e4"
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "c7d8ac97f44e2ad5a2cab73b91878892306147d81c338bee469aac10074c4e3a"
+      "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
     }
   ],
   "strings": [

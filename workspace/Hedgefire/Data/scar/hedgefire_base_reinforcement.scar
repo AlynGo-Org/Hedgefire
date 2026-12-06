@@ -56,7 +56,9 @@ function Hedgefire_BaseReinforcement_Step()
 	for p = 1, World_GetPlayerCount() do
 		local player = World_GetPlayerAt(p)
 		local upgrade = data.upgrades[Player_GetRaceName(player)]
-		if upgrade ~= nil and Player_HasUpgrade(player, upgrade) then
+		-- With the Reserves option spent (docs/game-options.md), the Depot adds nobody.
+		local spent = Hedgefire_GameOptions_CanAddSoldier ~= nil and not Hedgefire_GameOptions_CanAddSoldier(player)
+		if upgrade ~= nil and not spent and Player_HasUpgrade(player, upgrade) then
 			local points = Hedgefire_BaseReinforcement_Points(player)
 			if table.getn(points) > 0 then
 				SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)

@@ -5,7 +5,7 @@ Points: a population cap, low or double income, infantry only, a limited reserve
 game without Company Commanders; the victory point option gains more values. Requests 2 and 7 of the
 owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Not built yet; the plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Built on 2026-12-06: the engine module, the executable, the lobby and the options' effects, each tested in game (below); every launcher moves to the copy next. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 
@@ -302,8 +302,88 @@ for the runner's lobby check. The options' labels and values are written into th
 
 `hedgefire_game_options`, imported by Hedgefire's copy of `scarutil.scar` (template
 `scripts/templates/game-options.scar`): at the start of a Skirmish or LAN game it reads the options
-with `Setup_GetHedgefireOption` and applies them; the reserves rule runs every 0.5 s under `pcall`.
+with the engine module's getters and applies them; the reserves rule runs every 0.5 s under `pcall`.
 Campaign missions are left alone.
+
+**As built (2026-12-06).** `scripts/build-game-options.js` writes the options' strings into the
+English UCS, the module (`Data/scar/hedgefire_game_options.scar`) with every value's effect from
+[`config/game-options.json`](../config/game-options.json) and the lists it reads from the stock and
+Hedgefire data, the import into `scarutil.scar`, and `reports/game-options-verification.json`. At
+init, in a game with a win condition (`g_CheckAnnihilate`, which both stock win conditions set and
+a campaign mission does not), the module reads the five getters and applies each option to each
+player under its own `pcall`, so one error leaves the rest applied; it keeps the errors
+(`Hedgefire_GameOptions.problems`) and prints them to the SCAR log. The locks take every army's
+lists for every player, whatever its army: a player may own another army's squads (the Panzer Elite
+bunker makes the Wehrmacht's Goliath), and a lock on a blueprint a player cannot make does nothing.
+
+- **Population cap:** `Player_SetPopCapOverride` with 150, 200, 250, 350 or 999. The override goes
+  above the stock races' `max_personnel_cap` of 125.
+- **Income:** `Modify_PlayerResourceRate` x0.5 or x2 for manpower, munitions and fuel.
+- **Infantry only:** per army, the squads with an AI vehicle class (the British HQ trucks, the
+  army's base, excepted) or a towed gun (an entity typed `no_vehicle_button`, or `team_weapon` in an
+  army's vehicles folder: the machine guns' props are `team_weapon` too and stay), the
+  emplacements (`defence_building`, `commonwealth_emplacements`; not the trenches), and every
+  ability that names a locked squad: 36 US, 30 British, 61 Wehrmacht and 36 Panzer Elite squads,
+  2, 5, 4 and 2 emplacements, 26 abilities. A call-in that brings a vehicle among infantry (the US
+  Infantry doctrine's Off-map Combat Group) is locked whole, as is the Armor doctrine's Allied War
+  Machine, which names only vehicles: a lock takes a whole ability, and the design locks every
+  vehicle. The shops' stand-ins, mortars and machine-gun teams stay, and so do the starting units,
+  as in Blitzkrieg, whose locks also take production only: the Panzer Elite's Kettenkrad and the
+  two anti-aircraft guns at its HQ.
+- **Company Commanders Off:** for every player the stock `Player_StopEarningActionPoints`, its
+  experience (`RT_Action`) and command points (`RT_Command`) set to 0, and every choice and upgrade
+  of the armies' commander trees locked (three trees per army, 21 upgrades, read from the race blueprints: `luaconsts.scar`'s
+  `UPG.COMMANDER_TREE` lacks the Panzer Elite trees, and its values were refused, see
+  [measured](blitzkrieg-architecture.md#measured-in-game)); on each machine the campaign's two
+  interface calls, from a rule that runs once, as the campaign makes them. The first build zeroed
+  the experience only, and the button showed one command point.
+- **Reserves:** the rule notes every soldier present at init and, every 0.5 s, takes one from the
+  player's reserve for each soldier of a counting squad (the armies' infantry and towed-gun squads,
+  not the stand-ins) who was not there at the last walk, by entity game ID; a crew's fleeing last
+  man and the team weapons inside a squad (42 entity blueprints) do not count. Only the soldiers
+  present are remembered, so an id the engine hands out again counts as the new soldier it is. At
+  zero or below, every counting squad and the Spotter button are locked: a squad's production lock
+  refuses its reinforcement too and greys its Reinforce button, where the reinforce command's own
+  lock does neither ([measured](blitzkrieg-architecture.md#measured-in-game)). What was queued is
+  made and counted below zero. The Replacement Depot and the AI's spotter ask
+  `Hedgefire_GameOptions_CanAddSoldier` first. The local player's count shows as an objective with
+  a counter ("94 Infantry soldiers left"). An objective reads its string ids as 32-bit floats, so
+  the counter's two strings have even ids and the id between them is left unused.
+
+**Measured (2026-12-06, `game_options`, Annihilation, fixed starts, the opponent's AI on).** Before
+the module every block failed (runs `20261206T030015Z` to `030611Z`: caps 30, rates unchanged, no
+lists, no reserve, command points earned); the ticker's 750 already held (`030611Z`). On the built
+module:
+
+- Each option alone, the US against the Wehrmacht AI: Population cap Unlimited, both caps 999
+  (`20261206T042537Z`); Income Double, manpower 9 and fuel 0.167 a second against the control's
+  4.5 and 0.083 (`042626Z`), Low 2.25 and 0.042 in the combined runs; Company Commanders Off, no
+  experience or command points for either player after a two-minute fight and no commander tree
+  choice held, where in three controls the tester earned 10 to 28 experience and a command point,
+  and the AI 56 to 58 experience and took three choices (`042841Z`; controls `034002Z`, `040622Z`,
+  `042208Z`); Victory Point Ticker 750 (`042946Z`).
+- Infantry only: each army's AI, given 3000 manpower, its unlock buildings beside its start and
+  room in its vehicle cap, and asked through its own production for a locked squad, made that
+  squad and other vehicles in the control (a Pak 38 and StuGs, a 222 and Marders, a Bren carrier, a
+  command tank and a Stuart) and none of the locked squads under infantry only in 300 s: the
+  Wehrmacht `20261206T045910Z` (control `045340Z`), the Panzer Elite `050037Z` (control `045526Z`),
+  the British `050203Z` (control `045725Z`); the lists' checks (the jeep, Sherman, 57 mm, 105 mm,
+  6-pounder and Pak 38 locked, Riflemen, mortars, machine guns and stand-ins free, emplacements and
+  vehicle call-ins locked, trenches free) pass in each.
+- All five at once, every option applied for every player without an error: the US against the
+  Wehrmacht AI (`20261206T050327Z`, 42 checks), the British against the Panzer Elite AI (`050554Z`,
+  40), and the Panzer Elite against the British AI with Unlimited, Double and 300 soldiers
+  (`050820Z`, 40).
+- Reserves 100 (`041302Z`): 100 at the start, a Riflemen squad 94, a man reinforced 93, a stand-in
+  93, a mortar team 90 (its three gunners), its fleeing last man 90, sixteen squads more -6 and spent;
+  then, with room in the population cap, the Reinforce order beside the HQ added nobody and nothing
+  more was counted, and the AI, its reserve spent with 3000 manpower, made only the squad it had
+  queued. The counter shows ("94 Infantry soldiers left", then "0"). With the squad lock taken out
+  of the module the same case failed those three checks (`20261206T041105Z`).
+- `probe_reserve_lock` (`20261206T035256Z`) chose the lock: the squad's production lock refuses
+  reinforcement and greys the Reinforce button; the reinforce command's lock does neither.
+- The Company Commander button, captured: the control shows one command point and the experience
+  ring, Off shows 0 and no ring; whether the button can still be clicked is left to the manual check.
 
 ### Version
 

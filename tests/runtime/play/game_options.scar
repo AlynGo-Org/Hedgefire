@@ -1,0 +1,19 @@
+-- Manual test of the lobby's options (docs/game-options.md). The real test is the lobby itself: start
+-- Hedgefire from its launcher, open Skirmish (or host a LAN game), set the options in the Game rules
+-- and options panel and start the game. What to try:
+-- - Population cap 150 or Unlimited: the population count's maximum in the top bar.
+-- - Income Low or Double: the resource rates in the top bar against a Normal game's.
+-- - Infantry only Yes: every vehicle, towed gun, emplacement and vehicle call-in button disabled;
+--   infantry, mortars and machine guns as usual; the AI makes no vehicle.
+-- - Reserves 100: the objective panel's counter falls by each soldier made or reinforced; at zero the
+--   infantry buttons, Reinforce and the sniper's Spotter button are disabled, and the Replacement
+--   Depot refills nobody.
+-- - Company Commanders No: the Company Commander button disabled and no command points all game;
+--   the AI takes no doctrine.
+-- - Victory Point Ticker 750, 1250 or 2500, with Victory Point Control.
+-- The same options without the lobby (a prepared skirmish, opponent's AI on):
+--   python scripts/run-runtime-test.py --play game_options --race allies --enemy-race axis --win-condition zannihilate --game-option HFRS=1 --game-option HFCM=1
+-- This scene adds nothing to the game; nothing quits: the player closes the game, and the runner then
+-- removes its temporary files.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true

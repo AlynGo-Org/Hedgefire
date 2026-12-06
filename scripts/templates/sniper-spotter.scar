@@ -97,8 +97,10 @@ function Hedgefire_SniperSpotter_Squad(squad, player)
 	elseif spotter == nil and present then
 		Squad_RemoveUpgrade(squad, data.present_bp)
 	end
+	-- The AI calls a spotter itself, unless the Reserves option is spent (docs/game-options.md).
 	if spotter == nil and not requested and AI_IsAIPlayer(player) and Squad_HasUpgrade(squad, data.rank5_bp)
-		and Player_GetResource(player, RT_Manpower) >= data.cost then
+		and Player_GetResource(player, RT_Manpower) >= data.cost
+		and (Hedgefire_GameOptions_CanAddSoldier == nil or Hedgefire_GameOptions_CanAddSoldier(player)) then
 		Player_AddResource(player, RT_Manpower, -data.cost)
 		Cmd_InstantUpgrade(Hedgefire_SniperSpotter_Group(squad), data.requested_bp)
 	end
