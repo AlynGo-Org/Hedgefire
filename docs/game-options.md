@@ -46,6 +46,14 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
   start from the same file, that a Steam file check restores it, and that the launcher would have to
   write it on other PCs). The untouched original stays beside it as `RelicCOH.exe.original`; the
   stock game and the other installed mods are tested with the patched file.
+- Measured before moving the patch (2026-12-07, scratch probes, the patched executable started with
+  other modules): the stock game's and Blitzkrieg's front ends reach their lobbies, which show only
+  their stock rows (their screen has no `cboOption3` to `7`), but **starting a skirmish there ends
+  the game**: `GAMEINFO -- option out of range`, `UIFrontEnd::StartGame: Mod failed validation: 16`,
+  `FATAL EXIT` (stock `WW2Mod.dll`, which does not know Hedgefire's five options, now in the lobby
+  session's list). So the patch in `RelicCOH.exe` must put Hedgefire's options in that list only
+  when the loaded engine module has them; until it does, `RelicCOH.exe` keeps only the disconnect
+  patch.
 - **Releases** are discussed after the current work. Hedgefire's behaviour and file structure must be
   exactly like Blitzkrieg's ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#packaging-and-launch)).
 
