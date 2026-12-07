@@ -265,9 +265,25 @@ class ExecutableBuildTests(unittest.TestCase):
             self.assertEqual(self.site_value(site), 8, site['va'])
         for site in self.lobby_sites('list_bytes'):
             self.assertEqual(self.site_value(site), 0x20, site['va'])
-        # Five loops of the panel, and the size of the lobby session's option list (0x883550).
-        self.assertEqual(len(self.lobby_sites('rows')), 6)
-        self.assertEqual(len(self.lobby_sites('list_bytes')), 3)
+        # Five loops of the panel; the lobby session's list (0x883550) takes its size from the module.
+        self.assertEqual(len(self.lobby_sites('rows')), 5)
+        self.assertEqual(len(self.lobby_sites('list_bytes')), 2)
+
+    def test_the_session_lists_hedgefires_options_only_with_hedgefires_module(self):
+        # session_rows asks the engine module for its option count (slot +0xC0) and gives the list
+        # eight pairs from twelve options on, three below; session_loop_end runs for the list's size.
+        rows = self.routine_bytes('session_rows')
+        self.assertIn(bytes.fromhex('FF90C0000000'), rows)  # call dword ptr [eax+0C0h]
+        self.assertIn(bytes.fromhex('83F80C'), rows)        # cmp eax, 12
+        self.assertIn(bytes.fromhex('BA08000000'), rows)    # mov edx, 8
+        self.assertIn(bytes.fromhex('BA03000000'), rows)    # mov edx, 3
+        end = self.routine_bytes('session_loop_end')
+        self.assertIn(bytes.fromhex('8B54244C'), end)       # mov edx, [esp+4Ch]
+        self.assertIn(bytes.fromhex('2B542448'), end)       # sub edx, [esp+48h]
+        for va, name in ((0x8835CF, 'session_rows'), (0x88361E, 'session_loop_end')):
+            self.assertEqual(self.image[va - BASE], 0xE9, hex(va))
+            target = va + 5 + struct.unpack_from('<i', self.image, va - BASE + 1)[0]
+            self.assertEqual(target, int(self.routines[name]['va'], 16), name)
 
     def test_the_lobby_session_lists_all_eight_options(self):
         # 0x883550 makes the session's option list from the id list; a dropdown's choice is kept only

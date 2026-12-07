@@ -1,7 +1,7 @@
 {
   "note": "Hedgefire's executable, HedgefireCOH.exe: a copy of the stock RelicCOH.exe 2.602.0.199 with the disconnect grace of _DisconnectTimeout, the version 2.604, and the lobby's option panel with eight rows (docs/game-options.md, 'The executable'). Built by scripts/build-executable.py. Addresses ('va') are virtual addresses at the preferred base 0x400000; 'offset' is a file offset, as _DisconnectTimeout lists its sites.",
-  "version": 2,
-  "version_note": "Raised with every change to the sites: 1, the disconnect grace, version 2.604 and eight lobby option rows (2026-12-06); 2, the lobby session's own option list holds the eight options, so a choice in a new row is kept (2026-12-07).",
+  "version": 3,
+  "version_note": "Raised with every change to the sites: 1, the disconnect grace, version 2.604 and eight lobby option rows (2026-12-06); 2, the lobby session's own option list holds the eight options, so a choice in a new row is kept (2026-12-07); 3, it holds them only when the loaded engine module has them, so the stock game and other mods still start their skirmishes (2026-12-07).",
   "stock": {
     "files": ["RelicCOH.exe.original", "RelicCOH.exe"],
     "sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
@@ -50,6 +50,8 @@
     "note": "OnlineOptionsPanel, embedded at +0x12F0 of the one GameSetupForm, draws three option rows (docs/game-options.md, 'What exists'). The form's allocation grows by eight rows of widget holders, which live right after it in the stock order and strides; every access to the stock rows follows them. A 'holder' value is a row offset in the panel; 'texts_to_labels' the distance from a text to its label; 'rows' the row count; 'list_bytes' the id list's size; 'list' and 'list_end' a relocated address of the id list's start and end. Each value runs from 'at' to the end of the instruction.",
     "rows": 8,
     "stock_rows": 3,
+    "module_options": 12,
+    "module_options_note": "The option count of Hedgefire's engine module (the stock seven and Hedgefire's five; config/engine-patch.json): from it on, the lobby session lists Hedgefire's options (routine session_rows). The stock WW2Mod.dll counts seven.",
     "panel": "0x12F0",
     "form_size": {"va": "0x0088037D", "stock": "6840610000", "at": 1, "purpose": "push 6140h; call operator new: the GameSetupForm's allocation, the only use of its size"},
     "holders": [
@@ -72,7 +74,9 @@
       {"va": "0x00835553", "stock": "8D8E480C0000", "to": "construct_rows", "purpose": "OnlineOptionsPanel's constructor (0x8354C0), after the stock rows' vector constructions: make the eight rows"},
       {"va": "0x00435E1B", "stock": "576A0368D0000000", "to": "destroy_rows", "purpose": "OnlineOptionsPanel's destructor (0x435D50), before the stock rows' vector destructions: destroy the eight rows"},
       {"va": "0x00835379", "stock": "83C71889442414", "to": "fill_labels", "purpose": "0x835350, fill each row: add edi, 18h (a 3-byte form) makes the labels' pointer"},
-      {"va": "0x008367D3", "stock": "8D6E1889442414", "to": "select_labels", "purpose": "0x836770, select each row value: lea ebp, [esi+18h] (a 3-byte form) makes the labels' pointer"}
+      {"va": "0x008367D3", "stock": "8D6E1889442414", "to": "select_labels", "purpose": "0x836770, select each row value: lea ebp, [esi+18h] (a 3-byte form) makes the labels' pointer"},
+      {"va": "0x008835CF", "stock": "BA03000000", "to": "session_rows", "purpose": "0x883550, the lobby session's first option list: its size, eight when the loaded engine module has Hedgefire's options and three otherwise (the stock code reads the ids from a second copy of the stock three, 0x9DAFA8, and each value from the module; a choice in a dropdown changes only an option already in this list, 0x882CD0, so without the new ones every choice in a new row was dropped, lobby check 20261207T162839Z; with them under the stock module a skirmish's start failed validation)"},
+      {"va": "0x0088361E", "stock": "83FE0C89430472CA", "to": "session_loop_end", "purpose": "0x883550: the loop's end, as many pairs as session_rows gave the list"}
     ],
     "sites": [
       {"va": "0x00834FA7", "stock": "8DAF88020000", "at": 2, "value": "holder", "purpose": "0x834FA0, show or hide every row: the dropdowns"},
@@ -114,10 +118,8 @@
       {"va": "0x00836CD4", "stock": "BB03000000", "at": 1, "value": "rows", "purpose": "0x836AB0: its loop count"},
       {"va": "0x00836CE0", "stock": "8B9740F6FFFF", "at": 2, "value": "texts_to_labels", "purpose": "0x836AB0: a label, from its text"},
       {"va": "0x00836CE9", "stock": "8D8F40F6FFFF", "at": 2, "value": "texts_to_labels", "purpose": "0x836AB0: a label, from its text"},
-      {"va": "0x008835CF", "stock": "BA03000000", "at": 1, "value": "rows", "purpose": "0x883550, the lobby session's first option list: its size (the stock code reads the ids from a second list of the stock three, 0x9DAFA8, and each value from the engine module; a choice in a dropdown changes only an option already in this list, 0x882CD0, so without the new ones every choice in a new row was dropped: lobby check 20261207T162839Z)"},
       {"va": "0x008835F0", "stock": "8B8EA8AF9D00", "at": 2, "value": "session_list", "purpose": "0x883550: the option's id, written into the session's list"},
-      {"va": "0x0088360D", "stock": "8B86A8AF9D00", "at": 2, "value": "session_list", "purpose": "0x883550: the option's id, asked of the engine module for its value"},
-      {"va": "0x0088361E", "stock": "83FE0C", "at": 2, "value": "list_bytes", "purpose": "0x883550: the end of the id list"}
+      {"va": "0x0088360D", "stock": "8B86A8AF9D00", "at": 2, "value": "session_list", "purpose": "0x883550: the option's id, asked of the engine module for its value"}
     ]
   }
 }

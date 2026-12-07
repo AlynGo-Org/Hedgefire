@@ -85,3 +85,35 @@ construct_rows_pc:
     lea ebp, [esi + {labels}]
     mov dword ptr [esp + 0x14], eax
     jmp 0x8367DA
+
+;@routine session_rows 0x140
+; 0x883550, which makes the lobby session's option list, at 0x8835CF (mov edx, 3, the list's size):
+; ebp the engine module's DLLSetupInterface. Hedgefire's options go into the list only when the
+; loaded module has them, told by its option count (slot +0xC0: 12 in Hedgefire's module, 7 in the
+; stock WW2Mod.dll, which ends the start of a skirmish whose list holds options it does not know:
+; "Mod failed validation: 16"). edx the list's size, ecx kept, then back.
+    push eax
+    push ecx
+    mov eax, dword ptr [ebp]
+    mov ecx, ebp
+    call dword ptr [eax + 0xC0]
+    pop ecx
+    cmp eax, {module_options}
+    mov edx, {rows}
+    jae session_rows_all
+    mov edx, {stock_rows}
+session_rows_all:
+    pop eax
+    jmp 0x8835D4
+
+;@routine session_loop_end 0x180
+; 0x883550's loop over the id list, at 0x88361E (cmp esi, 0Ch; mov [ebx+4], eax; jb 0x8835F0): the
+; replaced store, then the loop runs for as many pairs as session_rows gave the list, read from the
+; list itself (its data and end pointers at [esp+48h] and [esp+4Ch]); edi is the next pair's byte
+; offset. edx is reloaded by the loop and cleared after it.
+    mov dword ptr [ebx + 4], eax
+    mov edx, dword ptr [esp + 0x4C]
+    sub edx, dword ptr [esp + 0x48]
+    cmp edi, edx
+    jb 0x8835F0
+    jmp 0x883626

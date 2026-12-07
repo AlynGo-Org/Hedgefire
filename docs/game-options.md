@@ -51,9 +51,12 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
   their stock rows (their screen has no `cboOption3` to `7`), but **starting a skirmish there ends
   the game**: `GAMEINFO -- option out of range`, `UIFrontEnd::StartGame: Mod failed validation: 16`,
   `FATAL EXIT` (stock `WW2Mod.dll`, which does not know Hedgefire's five options, now in the lobby
-  session's list). So the patch in `RelicCOH.exe` must put Hedgefire's options in that list only
-  when the loaded engine module has them; until it does, `RelicCOH.exe` keeps only the disconnect
-  patch.
+  session's list). So the patch now puts Hedgefire's options in that list only when the loaded engine
+  module has them (executable patch version 3: routine `session_rows` asks the module's
+  `DLLSetupInterface` for its option count, slot +0xC0, 12 in Hedgefire's module and 7 in the stock
+  one). Measured again: Hedgefire's lobby check still keeps every choice (`20261207T170317Z`), and a
+  skirmish started from the stock game's and from Blitzkrieg's lobbies loads to its press-any-key
+  screen with none of those errors in the log (scratch probes of 2026-12-07).
 - **Releases** are discussed after the current work. Hedgefire's behaviour and file structure must be
   exactly like Blitzkrieg's ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#packaging-and-launch)).
 

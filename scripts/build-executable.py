@@ -143,7 +143,8 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     cave = base + cave_rva
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])
     imports = {name: int(slot, 16) for name, slot in config['imports'].items()}
-    constants = {'rows': lobby['rows'], **{h['name']: layout[h['name']] for h in lobby['holders']}}
+    constants = {'rows': lobby['rows'], 'stock_rows': lobby['stock_rows'], 'module_options': lobby['module_options'],
+                 **{h['name']: layout[h['name']] for h in lobby['holders']}}
     code, placed = assemble(routines(template), cave, list_offset, imports, constants)
     id_list = struct.pack(f'<{len(ids)}I', *(fourcc(text) for text in ids))
     body = code + b'\xCC' * (list_offset - len(code)) + id_list

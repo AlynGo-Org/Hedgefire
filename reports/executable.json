@@ -1,9 +1,9 @@
 {
   "stock_sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
   "output": "HedgefireCOH.exe",
-  "output_sha256": "24c76dc33d7945a563f4acccc660bd1bd93d83e3daa3d67c4e73eaf6813dedc6",
+  "output_sha256": "742b6f300ec3ca37f0c8219655a7f88fe98d2b75187984d452deb0f3aa45af36",
   "output_bytes": 9263616,
-  "version": 2,
+  "version": 3,
   "game_version": "2.604.0.199",
   "section_va": "0x00D6B000",
   "disconnect_seconds": 180,
@@ -26,7 +26,7 @@
       "HFRS",
       "HFCM"
     ],
-    "sites": 43
+    "sites": 41
   },
   "routines": [
     {
@@ -56,6 +56,20 @@
       "bytes": 15,
       "anchor": null,
       "register": null
+    },
+    {
+      "name": "session_rows",
+      "va": "0x00D6B140",
+      "bytes": 35,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "session_loop_end",
+      "va": "0x00D6B180",
+      "bytes": 24,
+      "anchor": null,
+      "register": null
     }
   ],
   "branches": [
@@ -78,6 +92,16 @@
       "va": "0x008367D3",
       "to": "select_labels",
       "purpose": "0x836770, select each row value: lea ebp, [esi+18h] (a 3-byte form) makes the labels' pointer"
+    },
+    {
+      "va": "0x008835CF",
+      "to": "session_rows",
+      "purpose": "0x883550, the lobby session's first option list: its size, eight when the loaded engine module has Hedgefire's options and three otherwise (the stock code reads the ids from a second copy of the stock three, 0x9DAFA8, and each value from the module; a choice in a dropdown changes only an option already in this list, 0x882CD0, so without the new ones every choice in a new row was dropped, lobby check 20261207T162839Z; with them under the stock module a skirmish's start failed validation)"
+    },
+    {
+      "va": "0x0088361E",
+      "to": "session_loop_end",
+      "purpose": "0x883550: the loop's end, as many pairs as session_rows gave the list"
     }
   ]
 }
