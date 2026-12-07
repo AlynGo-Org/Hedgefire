@@ -37,6 +37,38 @@ Recorded for the spotter's next revision, whose design is still to be written an
   must reveal the point from where the spotter stands.
 - As in Blitzkrieg, a spotter who stands still raises his binoculars to his face, unless he is in a
   fight.
+- Approved the same day: the design of [Revision 2](#revision-2-approved-2026-12-07), approach A
+  (a squad upgrade in the purchase box), to be built after smart retreat's revision 2.
+
+## Revision 2 (approved 2026-12-07)
+
+The design for the decisions above. Approach A was the owner's choice between two: a squad upgrade
+whose spotter SCAR brings from the building (A), or the stock Reinforce of the squad's spotter row (B:
+the stock sniper squad has no `squad_reinforce_ext`, and whether its Reinforce could wait for the
+fifth star was not known).
+
+1. **The Spotter is a squad upgrade** shown in the sniper squad's purchase box, where the weapon
+   packages show ([squad-weapons.md](squad-weapons.md)): 200 manpower; usable at rank 5 with no
+   spotter in the squad or on his way, and only while the sniper has the marker of item 2 (a `usage`
+   requirement, so the button shows greyed elsewhere and its tooltip names the condition). The
+   Spotter ability at cell 8 goes.
+2. **The marker.** The SCAR rule gives the squad a hidden squad upgrade while it stands within the
+   reinforce radius of an active reinforcement point of its owner or a teammate (the smart retreat's
+   list, `Hedgefire_SmartRetreat_Points`, as the Replacement Depot reads it), and takes it away when
+   the squad leaves.
+3. **The arrival.** When the purchase completes, the rule makes the spotter at that point's building
+   (a temporary squad of the sniper's blueprint with its sniper destroyed, as now), orders him to the
+   sniper, again while the sniper moves, and joins him to the sniper's squad within 3 m
+   (`Squad_Merge`, as now). The agent's calls: if the sniper dies first, the spotter goes back into
+   the building and the 200 manpower come back; if the spotter dies on his way, the upgrade can be
+   bought again, as after he dies in the squad.
+4. **Spot** reveals the point from where the spotter stands, range 110 m, in the fog too. The walk the
+   owner saw is reproduced by a case first and its cause fixed.
+5. **Binoculars.** Blitzkrieg's binocular motion (the `binoculars_state` state machine of its motion
+   tree, "ready" raised and "unarmed" lowered, as its `aufklaerung` abilities set it) is copied into
+   Hedgefire for the spotter's animator, self-contained; the rule sets "ready" while the spotter
+   stands still and neither attacks nor is under attack, and "unarmed" otherwise.
+6. **The AI** buys the upgrade when its five-star sniper has the marker.
 
 ## Precedents and measurements
 
