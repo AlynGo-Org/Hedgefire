@@ -73,6 +73,12 @@ chooses the point, so the path is right from the first moment) approved on 2026-
   that was not converted charged nothing and added no one; converted with the stock
   `convert_ambient_building`, it keeps that upgrade and reinforced as a Barracks did (27 manpower, a
   man in 12 s).
+- **A bunker is a point after the Defensive doctrine's first unlock** (`base_reinforcement_bunker`,
+  run `20261207T180522Z`): `upgrade/axis_defense_01` gives every bunker of its player
+  (`axis_bunker`, `axis_bunker_starting_position`) a 25 m reinforce radius through a
+  `reinforce_radius_modifier`. Before it the engine refused the Reinforce button's order beside a
+  bunker. It is the only upgrade in the stock data and the mod's own that gives a blueprint a radius
+  (`apply_to_entity_type`); the British trucks' set-up upgrades change the truck's own radius.
 - **A retreating squad takes no new order** (`probe_retreat_states`, runs `20261205T214534Z`,
   `214745Z`): once a retreat has begun, neither `Cmd_Retreat` to another point, `Cmd_Stop` (with the
   new retreat in the same tick, 0.25 s or 1 s later), `Cmd_Move`, `Squad_SetPosition` on the spot nor
@@ -101,9 +107,12 @@ One rule, `hedgefire_smart_retreat`, in Hedgefire's copy of `scarutil.scar` (tem
 2. **Candidates.** The owner's and teammates' (`Player_GetTeam`) entities of the reinforcement-point
    blueprints in `config/smart-retreat.json`, written by `scripts/build-smart-retreat.js` from every
    entity blueprint with a reinforce radius, less the half-tracks (every blueprint named
-   `*halftrack*`): 318 points, of them 4 British trucks and 261 houses. A British truck counts only
-   while it has `commonwealth_building_enable_spawning` and not `_enable_mobile`, a house only while
-   it has one of the three stock conversion upgrades (measured above).
+   `*halftrack*`), and every blueprint that a player upgrade gives a radius: 320 points, of them 4
+   British trucks, 261 houses and the 2 Wehrmacht bunkers. A British truck counts only while it has
+   `commonwealth_building_enable_spawning` and not `_enable_mobile`, a house only while it has one of
+   the three stock conversion upgrades, a bunker only while its player owns `axis_defense_01`
+   (measured above; the bunkers were added on 2026-12-07 after the owner's manual test,
+   [base-reinforcement.md](base-reinforcement.md#the-owners-manual-test-2026-12-07)).
 3. **Engineers.** Squads of the 11 engineer blueprints listed there (US Engineers, Pioneers, Royal
    Engineers and their variants) are not turned: the engine's own retreat already takes them to
    their HQ (its retreat types are the HQ's), its wreck included.

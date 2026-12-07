@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261207T172024378329Z",
+  "deployed_at_utc": "20261207T180503910318Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -4895,7 +4895,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_smart_retreat.scar",
-      "sha256": "e2dc2bf66597090c9fd5f05480e25f03831965aa5a2d3ef529f5498dd44644d4"
+      "sha256": "27c65020cc43965492ecbe57afa96c2efc4ad857532c4bde5c8284a5720b5d08"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_sniper_spotter.scar",
@@ -6718,8 +6718,6 @@
       "sha256": "dfa2e7ba298c8cc579ae3aed70a61235df788c9fea3f992769dfde51a7750c57"
     }
   ],
-  "retired": [
-    "HedgefireCOH.exe"
-  ],
+  "retired": [],
   "note": "A file deployed earlier and removed from source is moved to the backup on the next deployment."
 }

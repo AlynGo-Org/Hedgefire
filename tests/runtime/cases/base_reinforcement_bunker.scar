@@ -1,0 +1,164 @@
+-- Base reinforcement and smart retreat at a Wehrmacht bunker (docs/base-reinforcement.md, "The
+-- owner's manual test (2026-12-07)"). The Defensive doctrine's first unlock (upgrade/axis_defense_01)
+-- gives every bunker of its player a 25 m reinforce radius through a reinforce_radius_modifier; the
+-- bunker's blueprint itself has none. Wehrmacht only. Checks, in order:
+--   the Replacement Depot is bought, and a bunker stands 70 m and more from the HQ;
+--   before the unlock: the bunker is not one of the player's reinforcement points, the engine refuses
+--   the Reinforce button's order beside it, and the Depot refills neither Grenadiers two short inside
+--   it nor Grenadiers two short standing 8 m from it;
+--   after the unlock: the bunker is a reinforcement point with a 25 m radius; the Depot refills both
+--   squads, the one inside held throughout and one soldier at a time;
+--   Grenadiers two short, 35 m beyond the bunker (away from the HQ), retreat to the bunker, not to
+--   the HQ, and stop inside its radius;
+--   both rules are still running.
+-- Run: python scripts/run-runtime-test.py base_reinforcement_bunker --race axis --enemy-race allies --win-condition zannihilate --timeout 600
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local GRENADIERS = "sbps/races/axis/soldiers/grenadier_squad.lua"
+local BUNKER = "ebps/races/axis/buildings/axis_bunker.lua"
+local UNLOCK = "upgrade/axis_defense_01.lua"
+local DEPOT = "upgrade/axis/hedgefire_replacement_depot.lua"
+local RETREAT_STATE = 11
+local BUNKER_RADIUS = 25
+
+local hq, bunker = nil, nil
+local bunkerGroup = EGroup_Create("tz_brb_bunker")
+local inside, beside, retreating = SGroup_Create("tz_brb_inside"), SGroup_Create("tz_brb_beside"), SGroup_Create("tz_brb_retreating")
+local t = {unheld = 0, jumps = 0, last = nil}
+local function f(x) return string.format("%.1f", x) end
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function short(sg) local squad = squadOf(sg) return Squad_GetMax(squad) - Squad_Count(squad) end
+local function held(sg) local squad = squadOf(sg) return squad ~= nil and (Squad_IsInHoldEntity(squad) or Squad_IsInHoldSquad(squad)) end
+local function manpower() return Player_GetResource(me, RT_Manpower) end
+local function distance(a, b) return World_DistancePointToPoint(a, b) end
+local function describe(sg)
+	local squad = squadOf(sg)
+	return Squad_Count(squad) .. "/" .. Squad_GetMax(squad) .. ", held " .. tostring(held(sg)) .. ", " ..
+		f(distance(Squad_GetPosition(squad), bunker.position)) .. " m from the bunker, " ..
+		f(distance(Squad_GetPosition(squad), hq.position)) .. " m from the HQ"
+end
+local function kill(sg, n) for i = 1, n do Entity_Kill(Squad_EntityAt(squadOf(sg), 0)) end end
+-- The bunker among the player's reinforcement points (the Replacement Depot's list, which is also the
+-- smart retreat's), or nil.
+local function bunkerPoint()
+	local points = Hedgefire_BaseReinforcement_Points(me)
+	local id = Entity_GetGameID(bunker.entity)
+	for i = 1, table.getn(points) do
+		if Entity_GetGameID(points[i].entity) == id then return points[i] end
+	end
+	return nil
+end
+-- A position `metres` from the bunker, on the line from the HQ through it (beyond it, away from the HQ).
+local function beyondBunker(metres)
+	local dx, dz = bunker.position.x - hq.position.x, bunker.position.z - hq.position.z
+	local length = math.sqrt(dx * dx + dz * dz)
+	return World_Pos(bunker.position.x + dx / length * metres, bunker.position.y, bunker.position.z + dz / length * metres)
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 3000)
+		Player_SetResource(me, RT_Munition, 1000)
+		Player_SetResource(me, RT_Fuel, 1000)
+		TZ_Log("info", "army " .. tostring(Player_GetRaceName(me)))
+	end},
+	{name = "Wehrmacht", poll = function() return Player_GetRaceName(me) == "axis" end, timeout = 1, required = true},
+	{name = "the rules are loaded", poll = function()
+		return Hedgefire_BaseReinforcement_Points ~= nil and Hedgefire_SmartRetreat ~= nil and Hedgefire_SmartRetreat.ready
+	end, timeout = 5, required = true},
+	-- At the start the player's only reinforcement point is the HQ; the nearest to the start is taken.
+	{name = "the HQ is found", poll = function()
+		local points, start, best = Hedgefire_BaseReinforcement_Points(me), TZ_NearStart(0, 0), nil
+		for i = 1, table.getn(points) do
+			local d = distance(points[i].position, start)
+			if best == nil or d < best then hq, best = points[i], d end
+		end
+		return hq ~= nil
+	end, timeout = 5, required = true},
+	{name = "the Depot", run = function() Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(DEPOT)) end},
+	{name = "the Depot owned", poll = function() return Player_HasUpgrade(me, BP_GetUpgradeBlueprint(DEPOT)) end, timeout = 10, required = true},
+	{name = "the bunker", run = function()
+		Util_CreateEntities(me, bunkerGroup, BP_GetEntityBlueprint(BUNKER), TZ_NearStart(70, -30), 1)
+		local entity = EGroup_GetSpawnedEntityAt(bunkerGroup, 1)
+		bunker = {entity = entity, position = Entity_GetPosition(entity)}
+		TZ_Check("the bunker stands away from the HQ", distance(bunker.position, hq.position) > hq.radius + BUNKER_RADIUS + 10,
+			f(distance(bunker.position, hq.position)) .. " m from the HQ")
+	end},
+	{name = "the squads", wait = 1, run = function()
+		Util_CreateSquads(me, inside, BP_GetSquadBlueprint(GRENADIERS), beyondBunker(-8))
+		Util_CreateSquads(me, beside, BP_GetSquadBlueprint(GRENADIERS), beyondBunker(8))
+	end},
+	{name = "into the bunker", wait = 1, run = function() Cmd_Garrison(inside, bunkerGroup, false, false, true) end},
+	{name = "inside", poll = function() return held(inside) end, timeout = 20, required = true},
+	{name = "losses", wait = 1, run = function()
+		kill(inside, 2)
+		kill(beside, 2)
+		TZ_Log("info", "inside: " .. describe(inside) .. "; beside: " .. describe(beside))
+	end},
+	-- The stock game: without the unlock a bunker is no reinforcement point.
+	{name = "before the unlock: the engine's answer", wait = 1, run = function()
+		t.manpower = manpower()
+		Cmd_ReinforceUnit(beside, 1)
+	end},
+	{name = "before the unlock", wait = 12, run = function()
+		local squad = squadOf(beside)
+		TZ_Check("before the unlock: the bunker is not a reinforcement point", bunkerPoint() == nil, "")
+		TZ_Check("before the unlock: the engine refuses a reinforcement beside the bunker",
+			not Squad_IsReinforcing(squad) and Squad_GetProductionQueueSize(squad) == 0 and short(beside) == 2,
+			"queue " .. Squad_GetProductionQueueSize(squad) .. ", " .. describe(beside))
+		TZ_Check("before the unlock: the Depot refills nobody inside the bunker", short(inside) == 2, describe(inside))
+	end},
+	{name = "the unlock", run = function() Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(UNLOCK)) end},
+	{name = "the unlock owned", poll = function() return Player_HasUpgrade(me, BP_GetUpgradeBlueprint(UNLOCK)) end, timeout = 10, required = true},
+	{name = "after the unlock: a point", wait = 1, run = function()
+		local point = bunkerPoint()
+		TZ_Check("after the unlock: the bunker is a reinforcement point with a 25 m radius",
+			point ~= nil and point.radius == BUNKER_RADIUS, point == nil and "not listed" or ("radius " .. tostring(point.radius)))
+	end},
+	-- Every 0.25 s: soldiers arriving two at once inside, and the squad leaving its hold.
+	{name = "the Depot refills", poll = function()
+		local now = Squad_Count(squadOf(inside))
+		if t.last ~= nil and now - t.last >= 2 then t.jumps = t.jumps + 1 end
+		t.last = now
+		if not held(inside) then t.unheld = t.unheld + 1 end
+		return short(inside) == 0 and short(beside) == 0
+	end, timeout = 40},
+	{name = "refilled", run = function()
+		TZ_Check("after the unlock: the Depot refills the squad inside the bunker", short(inside) == 0, describe(inside))
+		TZ_Check("after the unlock: the squad inside stays held throughout, one soldier at a time", t.unheld == 0 and t.jumps == 0,
+			t.unheld .. " samples unheld, " .. t.jumps .. " jumps")
+		TZ_Check("after the unlock: the Depot refills the squad beside the bunker", short(beside) == 0, describe(beside))
+	end},
+	{name = "a squad beyond the bunker", run = function()
+		SGroup_DestroyAllSquads(beside)
+		Util_CreateSquads(me, retreating, BP_GetSquadBlueprint(GRENADIERS), beyondBunker(35))
+	end},
+	{name = "its losses", wait = 2, run = function()
+		kill(retreating, 2)
+		TZ_Log("info", "before the retreat: " .. describe(retreating))
+	end},
+	{name = "retreat", wait = 1, run = function() Cmd_Retreat(retreating) end},
+	{name = "on the way", wait = 2, run = function()
+		TZ_Log("info", "2 s into the retreat: state " .. tostring(Squad_GetActiveCommand(squadOf(retreating))) .. ", " .. describe(retreating))
+	end},
+	{name = "the retreat ends", poll = function()
+		return Squad_GetActiveCommand(squadOf(retreating)) ~= RETREAT_STATE
+	end, timeout = 60},
+	{name = "where it stopped", wait = 1, run = function()
+		local squad = squadOf(retreating)
+		TZ_Check("the squad retreats to the bunker, not to the HQ",
+			distance(Squad_GetPosition(squad), bunker.position) <= BUNKER_RADIUS and distance(Squad_GetPosition(squad), hq.position) > hq.radius + 5,
+			describe(retreating))
+	end},
+	{name = "the rules are still running", run = function()
+		TZ_Check("the rules are still running", Rule_Exists(Hedgefire_BaseReinforcement_Tick) and Rule_Exists(Hedgefire_SmartRetreat_Tick), "")
+	end},
+}
+TZ_Run(steps)

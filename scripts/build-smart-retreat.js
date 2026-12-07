@@ -8,10 +8,11 @@
 //
 // Writes:
 // - config/smart-retreat.json: the reinforcement points (every entity blueprint of the stock data and
-//   the mod's own with spawner_ext.reinforce_radius > 0, less the half-tracks), each with its radius
-//   and kind (a British truck counts while set up, a house once converted, every other point always),
-//   the half-tracks left out, the engineer squads, and the upgrades that tell a truck's and a house's
-//   state (probe_retreat_states);
+//   the mod's own with spawner_ext.reinforce_radius > 0, less the half-tracks; and every blueprint a
+//   player upgrade gives a radius through a reinforce_radius_modifier), each with its radius and kind
+//   (a British truck counts while set up, a house once converted, an upgrade's point while its player
+//   owns the upgrade, every other point always), the half-tracks left out, the engineer squads, and
+//   the upgrades that tell a truck's and a house's state (probe_retreat_states);
 // - Data/scar/hedgefire_smart_retreat.scar from scripts/templates/smart-retreat.scar with those lists,
 //   and the mod's scarutil.scar (scripts/lib/scarutil.js);
 // - reports/smart-retreat-verification.json (with --write).
@@ -77,6 +78,32 @@ const kindOf = ({relative, data}) => {
 };
 const points = withRadius.filter(({relative}) => !halftracks.includes(relative))
   .map(point => ({blueprint: point.relative, radius: point.radius, kind: kindOf(point)}));
+// Points a player upgrade makes: a reinforce_radius_modifier that adds a radius to every entity of a
+// blueprint, from the moment the upgrade's player owns it. The Defensive doctrine's first unlock gives
+// every Wehrmacht bunker 25 m (upgrade/axis_defense_01; the owner's manual test of 2026-12-07,
+// tests/runtime/cases/base_reinforcement_bunker.scar).
+const radiusModifiers = (table, found = []) => {
+  for (const entry of table?.entries ?? []) {
+    if (!entry.value?.entries) continue;
+    if (entry.value.reference?.includes('reinforce_radius_modifier')) found.push(entry.value);
+    radiusModifiers(entry.value, found);
+  }
+  return found;
+};
+for (const upgrade of blueprints('upgrade')) {
+  const data = readData(upgrade);
+  for (const modifier of radiusModifiers(data)) {
+    const value = optional(modifier, 'value') ?? 0;
+    const target = optional(modifier, 'target_type_name');
+    if (optional(modifier, 'application_type') !== 'apply_to_entity_type' || !target || value <= 0) continue;
+    const blueprint = toRelative(target);
+    verify(optional(modifier, 'usage_type') === 'addition', `${upgrade}: a ${optional(modifier, 'usage_type')} radius modifier on ${blueprint}`);
+    verify(optional(optional(data, 'upgrade_bag'), 'owner_type') === 'player', `${upgrade}: not a player upgrade`);
+    verify(exists(blueprint) && !points.some(point => point.blueprint === blueprint), `${blueprint}: no such blueprint, or a point already`);
+    points.push({blueprint, radius: value, kind: 'upgrade', upgrade});
+  }
+}
+points.sort((a, b) => a.blueprint < b.blueprint ? -1 : a.blueprint > b.blueprint ? 1 : 0);
 const count = kind => points.filter(point => point.kind === kind).length;
 // The design's points must be there (docs/smart-retreat.md, "The stock behaviour").
 for (const [relative, kind] of [
@@ -86,7 +113,10 @@ for (const [relative, kind] of [
   ['ebps/races/allies_commonwealth/vehicles/hq.rgd', 'truck'], ['ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd', 'truck'],
   ['ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd', 'truck'], ['ebps/races/allies_commonwealth/buildings/glider_hq.rgd', 'always'],
   ['ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.rgd', 'house'],
+  ['ebps/races/axis/buildings/axis_bunker.rgd', 'upgrade'],
 ]) verify(points.some(point => point.blueprint === relative && point.kind === kind), `${relative}: not a point of kind ${kind}`);
+verify(points.some(point => point.blueprint === 'ebps/races/axis/buildings/axis_bunker.rgd' && point.radius === 25
+  && point.upgrade === 'upgrade/axis_defense_01.rgd'), 'The bunker: 25 m after upgrade/axis_defense_01');
 for (const relative of ['ebps/races/allies/vehicles/m3_halftrack.rgd', 'ebps/races/axis/vehicles/sdkfz_251_halftrack.rgd',
   'ebps/races/axis/vehicles/sdkfz_251_halftrack_rebuilt.rgd', 'ebps/races/axis_panzer_elite/vehicles/250_light_halftrack.rgd',
   'ebps/races/axis_panzer_elite/vehicles/250_light_halftrack_rebuilt.rgd']) verify(halftracks.includes(relative), `${relative}: not left out`);
@@ -101,9 +131,9 @@ verify(!engineers.some(relative => relative.includes('/axis_panzer_elite/')), 'T
 const scarData = [
   `\tinterval = ${luaNumber(INTERVAL)},`,
   `\tturn_away = ${luaNumber(TURN_AWAY)},`,
-  `\t-- Reinforcement points {blueprint, reinforce radius, kind}: ${points.length}, of them ${count('truck')} British trucks and ${count('house')} houses.`,
+  `\t-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: ${points.length}, of them ${count('truck')} British trucks, ${count('house')} houses and ${count('upgrade')} made by an upgrade.`,
   '\tpoints = {',
-  ...points.map(point => `\t\t{"${luaPath(point.blueprint)}", ${luaNumber(point.radius)}, "${point.kind}"},`),
+  ...points.map(point => `\t\t{"${luaPath(point.blueprint)}", ${luaNumber(point.radius)}, "${point.kind}"${point.upgrade ? `, "${luaPath(point.upgrade)}"` : ''}},`),
   '\t},',
   `\t-- Engineer squads, which keep the engine's retreat to their HQ (${engineers.length}).`,
   '\tengineers = {',
@@ -125,7 +155,7 @@ const importLine = `import("${path.basename(MODULE)}")`;
 assert(scarutil.imports(importLine), `config/scarutil.json lacks ${importLine}`);
 const dataFiles = [{relative: MODULE, text: template.replace(DATA_MARK, scarData)}, {relative: scarutil.path, text: scarutil.build()}];
 const configText = JSON.stringify({
-  note: 'Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates\'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted), the half-tracks left out, the engineer squads that keep the engine\'s retreat to their HQ, and the upgrades that tell a truck\'s and a house\'s state. The Replacement Depot refills at the same points.',
+  note: 'Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates\'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the half-tracks left out, the engineer squads that keep the engine\'s retreat to their HQ, and the upgrades that tell a truck\'s and a house\'s state. The Replacement Depot refills at the same points.',
   settings: {interval_seconds: INTERVAL, turn_away_metres: TURN_AWAY},
   truck_upgrades: {set_up: SET_UP, packed: PACKED}, conversions,
   points, halftracks_left_out: halftracks, engineers,
@@ -161,7 +191,7 @@ if (fs.existsSync(dataPath(scarutil.path))) {
 if (write && !failures.length) {
   fs.writeFileSync(reportPath, JSON.stringify({
     ok: true, design: 'docs/smart-retreat.md', settings: CONFIG,
-    points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house')},
+    points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house'), upgrades: count('upgrade')},
     halftracks_left_out: halftracks.length, engineers: engineers.length,
     scar: {module: MODULE, import: importLine, interval: INTERVAL, turn_away: TURN_AWAY},
     data_files: dataFiles.map(({relative, text}) => ({file: relative, sha256: lib.sha(Buffer.from(text, 'latin1'))})),
@@ -173,5 +203,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source verified',
-  points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house')},
+  points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house'), upgrades: count('upgrade')},
   halftracks_left_out: halftracks, engineers: engineers.length}, null, 2));

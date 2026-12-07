@@ -341,6 +341,24 @@ Grenadiers inside the bunker were not reinforced, although the scene gives the D
 first unlock that makes bunkers reinforcement points. A defect to reproduce and fix, first in the
 order of work ([roadmap](roadmap.md#requests-of-2026-12-07)).
 
+**Cause and fix (2026-12-07).** The unlock (`upgrade/axis_defense_01`) gives every bunker of its
+player (`axis_bunker`, `axis_bunker_starting_position`) a 25 m reinforce radius through a
+`reinforce_radius_modifier`; the bunker's blueprint itself has none. The list of reinforcement points
+that the Replacement Depot and smart retreat share was built only from blueprints with a radius of
+their own, so it never held a bunker: the Depot refilled no one at a bunker, and a squad retreating
+near one ran to the HQ. The list now also takes every blueprint a player upgrade gives a radius,
+counted while its player owns that upgrade ([smart-retreat.md](smart-retreat.md#the-scar-rule)). The
+Reinforce button pressed for a squad inside a bunker worked before and after (`base_reinforcement_hold`,
+Wehrmacht).
+
+- `base_reinforcement_bunker` (new): before the unlock the bunker is no point, the engine refuses the
+  Reinforce button's order beside it and the Depot refills no one; after it the bunker is a point of
+  25 m, the Depot refills Grenadiers inside it (held throughout, one soldier at a time) and beside it,
+  and Grenadiers 35 m beyond it retreat to it instead of the HQ. On the build before the fix 5 of its
+  18 checks failed (run `20261207T175127Z`); after it all 18 passed (`20261207T180522Z`).
+- After the fix, Wehrmacht: `smart_retreat` 43 (`20261207T180641Z`), `base_reinforcement_hq` 31
+  (`20261207T180809Z`).
+
 ## Calls made here (the owner may change them)
 
 - The upgrade's name, *Replacement Depot*, after the wartime replacement depots.

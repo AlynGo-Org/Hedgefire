@@ -14,8 +14,10 @@
 -- retreats, a squad that turns away from that point (its player pressed Retreat again, which sends
 -- it to the HQ) is sent to the nearest point again. Without any point the engine's retreat stands.
 --
--- A point is a blueprint with a reinforce radius (less the half-tracks); it is active always,
--- except a British truck (only while set up) and a house (only once converted).
+-- A point is a blueprint with a reinforce radius (less the half-tracks), or one a player upgrade gives
+-- a radius (a Wehrmacht bunker, after the Defensive doctrine's first unlock); it is active always,
+-- except a British truck (only while set up), a house (only once converted) and an upgrade's point
+-- (only while its player owns the upgrade).
 -- Hedgefire_SmartRetreat_Points is also the Replacement Depot's list of points
 -- (hedgefire_base_reinforcement.scar).
 --
@@ -27,7 +29,7 @@
 Hedgefire_SmartRetreat = {
 	interval = 0.25,
 	turn_away = 5,
-	-- Reinforcement points {blueprint, reinforce radius, kind}: 318, of them 4 British trucks and 261 houses.
+	-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: 320, of them 4 British trucks, 261 houses and 2 made by an upgrade.
 	points = {
 		{"ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x2_01/alms_brick_2x2_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.lua", 25, "house"},
@@ -313,6 +315,8 @@ Hedgefire_SmartRetreat = {
 		{"ebps/races/allies_commonwealth/vehicles/hq.lua", 25, "truck"},
 		{"ebps/races/allies_commonwealth/vehicles/hq_reinforcement.lua", 25, "truck"},
 		{"ebps/races/allies_commonwealth/vehicles/soldiers_hq.lua", 20, "truck"},
+		{"ebps/races/axis/buildings/axis_bunker.lua", 25, "upgrade", "upgrade/axis_defense_01.lua"},
+		{"ebps/races/axis/buildings/axis_bunker_starting_position.lua", 25, "upgrade", "upgrade/axis_defense_01.lua"},
 		{"ebps/races/axis/buildings/basic_support.lua", 20, "always"},
 		{"ebps/races/axis/buildings/basic_support_sp_noreqs.lua", 20, "always"},
 		{"ebps/races/axis/buildings/battalion_support_building.lua", 20, "always"},
@@ -380,11 +384,16 @@ Hedgefire_SmartRetreat.ready = false
 -- Whether a point takes reinforcements now (probe_retreat_states, runs 20261205T205541Z and
 -- 210104Z): a British truck while set up (its setup ability adds enable_spawning and removes
 -- enable_mobile; packing up does the reverse, and a truck with both reinforced nobody), a house once
--- converted (it keeps its conversion upgrade), every other point always.
-function Hedgefire_SmartRetreat_Active(entity, spec)
+-- converted (it keeps its conversion upgrade), an upgrade's point while its player owns the upgrade
+-- (a bunker before the Defensive doctrine's first unlock reinforces nobody: base_reinforcement_bunker),
+-- every other point always. `player` owns the entity.
+function Hedgefire_SmartRetreat_Active(entity, spec, player)
 	local data = Hedgefire_SmartRetreat
 	if spec.kind == "truck" then
 		return Entity_HasUpgrade(entity, data.set_up_bp) and not Entity_HasUpgrade(entity, data.packed_bp)
+	end
+	if spec.kind == "upgrade" then
+		return Player_HasUpgrade(player, spec.upgrade)
 	end
 	if spec.kind == "house" then
 		for i = 1, table.getn(data.conversion_bps) do
@@ -401,19 +410,20 @@ end
 function Hedgefire_SmartRetreat_Points(players)
 	local data = Hedgefire_SmartRetreat
 	local found, seen = {}, {}
-	local function consider(entity)
+	local function consider(entity, player)
 		local id = Entity_GetGameID(entity)
 		if seen[id] then return end
 		seen[id] = true
 		local spec = data.point_bps[BP_GetID(Entity_GetBlueprint(entity))]
-		if spec ~= nil and Hedgefire_SmartRetreat_Active(entity, spec) then
+		if spec ~= nil and Hedgefire_SmartRetreat_Active(entity, spec, player) then
 			table.insert(found, {entity = entity, position = Entity_GetPosition(entity), radius = spec.radius})
 		end
 	end
 	for i = 1, table.getn(players) do
-		EGroup_ForEach(Player_GetEntities(players[i]), function(gid, idx, entity) consider(entity) end)
-		SGroup_ForEach(Player_GetSquads(players[i]), function(gid, idx, squad)
-			if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0)) end
+		local player = players[i]
+		EGroup_ForEach(Player_GetEntities(player), function(gid, idx, entity) consider(entity, player) end)
+		SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+			if Squad_Count(squad) > 0 then consider(Squad_EntityAt(squad, 0), player) end
 		end)
 	end
 	return found
@@ -516,7 +526,9 @@ function Hedgefire_SmartRetreat_Prepare()
 	end
 	for i = 1, table.getn(data.points) do
 		local point = data.points[i]
-		data.point_bps[BP_GetID(blueprint(BP_GetEntityBlueprint, point[1]))] = {radius = point[2], kind = point[3]}
+		local spec = {radius = point[2], kind = point[3]}
+		if point[4] ~= nil then spec.upgrade = blueprint(BP_GetUpgradeBlueprint, point[4]) end
+		data.point_bps[BP_GetID(blueprint(BP_GetEntityBlueprint, point[1]))] = spec
 	end
 	for i = 1, table.getn(data.engineers) do
 		data.engineer_bps[BP_GetID(blueprint(BP_GetSquadBlueprint, data.engineers[i]))] = true
