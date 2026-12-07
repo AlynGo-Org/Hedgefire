@@ -53,6 +53,17 @@ weapons since Task 14 ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-t
 - Testing: posted clicks in the test game's window may press the buttons, to check making a weapon
   through them (`weapon_production_ui`).
 
+## Decisions (owner, 2026-12-07, after the British manual scene)
+
+- The British HQ truck's build menu (the green building with tools, which the stock `taskbar.lua`
+  always puts at cell 5) shows inside the shop's pages; it must not.
+- **Back** is always at the bottom-left cell (9) of every page, in every army.
+- The rally point's flag means nothing inside a page; it shows only at the building's top level.
+- A building's menu goes back to its top level when the building is deselected: the next time it is
+  selected it shows its own buttons, not the page left open. Every army.
+- First in the order of work ([roadmap](roadmap.md#requests-of-2026-12-07)); where the game cannot do
+  one of these, the owner is told why.
+
 ## What exists (stock data and Blitzkrieg, read 2026-12-02)
 
 **The buildings' command cards.** Twelve cells, numbered by row (1 to 4, 5 to 8, 9 to 12). A building

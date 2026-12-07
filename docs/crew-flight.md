@@ -126,6 +126,8 @@ can crew it as in the stock game; a carried mortar is removed, as in the stock g
 | Keep `make_dead`, spawn a runner in his place | A new squad, not the man who served the gun; his veterancy and decorations lost |
 
 ## Verification
+The owner played the manual scene on 2026-12-07 (US, 58 minutes) and raised nothing.
+
 
 - Determinism (Task 15, 2026-12-06): `scripts/templates/crew-flight.scar` read against the [multiplayer rule](blitzkrieg-architecture.md#rules-for-future-features):
   players by index, squads in the engine's order, tables keyed by game IDs, no random numbers;

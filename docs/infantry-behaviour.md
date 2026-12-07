@@ -180,5 +180,7 @@ as Blitzkrieg does. `scripts/build-infantry-behaviour.js` writes them from each 
 - Regression set (Task 15, 2026-12-07): the four armies' runs passed with every other case on the
   final deployment, but for the US stall above; the runs are listed once, in
   [roadmap.md](roadmap.md#verified-together).
+- The owner's manual test (2026-12-07, US, 45 minutes): the riflemen, the Engineers and the idle
+  squad under fire all as designed.
 - By hand: the manual scene `tests/runtime/play/infantry_behaviour.scar` (its squads checked in
   place for the US and the British before it was handed over).

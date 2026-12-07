@@ -280,6 +280,9 @@ payload manifest (`matches 1.0.0` or `differs: N files`), and Play delegates to 
 built from the kit's source (`scripts/create-desktop-shortcut.ps1`, owner's decision of 2026-11-27:
 the game starts through the launcher); it carries no payload and cannot update itself.
 
+Decided by the owner on 2026-12-07: Play starts the game itself, with no console window, on the
+development PC too; today it runs `Start-Mod.cmd`, whose window the owner saw before the game.
+
 ### 10.5 Artwork rotation and Play
 
 - Port of the current rotation: independent choice of loading and menu variant, never the

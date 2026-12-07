@@ -399,6 +399,9 @@ trucks are there; ordered to attack, each gun fires at its truck, which stands):
 checks each, no failure. A first layout put the trucks behind a hedge, which blocked the MG42's line
 of fire (runs `20261203T075013Z`, `075119Z`); the scene now uses the automated case's ground.
 
+The owner's manual test of 2026-12-07 (US): the guns carried, set up in front of the gunner and
+fired toward the target as designed; nothing to change.
+
 ## Calls made here (the owner may change them)
 
 1. **One flamethrower model per side.** A soldier shows his own side's flamethrower whichever he

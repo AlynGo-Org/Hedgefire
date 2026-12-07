@@ -114,7 +114,9 @@ Left open: `infantry_behaviour`'s stage D stall (ruling 159) and the one failure
 
 ## Requests of 2026-12-07
 
-Raised by the owner while playing the batch's manual scenes, in the order of work the owner set:
+Raised by the owner while playing the batch's manual scenes and the demo of everything not yet
+seen. Order of work (owner, 2026-12-07): rows 6 to 10 first, the defects and changes found in the
+demo, then rows 1 to 5 in order.
 
 | # | Request | Design | Status |
 | --- | --- | --- | --- |
@@ -123,3 +125,8 @@ Raised by the owner while playing the batch's manual scenes, in the order of wor
 | 3 | The sniper's spotter: a squad upgrade bought near a reinforcement point, the spotter walking out of it, 200 manpower, Spot fixed, binoculars raised when still | [sniper-spotter.md](sniper-spotter.md#revision-2-approved-2026-12-07) | Designed and approved |
 | 4 | Every infantry squad picks weapons up, crews included, unless the man holds a special weapon | [squad-weapons.md](squad-weapons.md#decisions-owner-2026-12-07) | Decided; designed after probes |
 | 5 | Blitzkrieg's vehicles in each army's production buildings, complete, on the stock scale | [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md) | Scoped; the inventory and the placement come for approval |
+| 6 | The lobby's new option rows: none of their dropdowns can be chosen, and their items show no hover | [game-options.md](game-options.md#decisions-owner-2026-12-07-after-testing-from-the-desktop-shortcut) | Defect, first |
+| 7 | Hedgefire's executable patch in the game's own `RelicCOH.exe`; `HedgefireCOH.exe` goes; behaviour and file structure exactly like Blitzkrieg's | [game-options.md](game-options.md#decisions-owner-2026-12-07-after-testing-from-the-desktop-shortcut) | Decided |
+| 8 | The launcher's Play starts the game itself, with no console window, on the development PC too | [hedgefire-design.md](hedgefire-design.md#104-development-pc) | Decided |
+| 9 | Squads inside a bunker are not reinforced | [base-reinforcement.md](base-reinforcement.md#the-owners-manual-test-2026-12-07) | Defect |
+| 10 | Shop menus: the British truck's build menu inside the pages; Back always bottom-left; the rally flag only at the top level; the menu back to its top level on deselection; every army | [weapon-production.md](weapon-production.md#decisions-owner-2026-12-07-after-the-british-manual-scene) | Decided |

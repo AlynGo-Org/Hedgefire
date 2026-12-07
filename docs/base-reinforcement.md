@@ -334,6 +334,13 @@ forward point, US 31, Wehrmacht 31, Panzer Elite 31, British 32 (runs `20261205T
 `222714Z`, `222820Z`, `221914Z`); `base_reinforcement_hold` US 35 (`20261205T223221Z`);
 `garrison_repair` 46 (`20261205T223336Z`).
 
+## The owner's manual test (2026-12-07)
+
+The owner played `base_reinforcement_axis` (37 minutes): everything as designed, except that the
+Grenadiers inside the bunker were not reinforced, although the scene gives the Defensive doctrine's
+first unlock that makes bunkers reinforcement points. A defect to reproduce and fix, first in the
+order of work ([roadmap](roadmap.md#requests-of-2026-12-07)).
+
 ## Calls made here (the owner may change them)
 
 - The upgrade's name, *Replacement Depot*, after the wartime replacement depots.

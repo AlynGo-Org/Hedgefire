@@ -36,6 +36,19 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
   that open over the main menu there ([runtime-testing.md](runtime-testing.md) records the
   permission).
 
+## Decisions (owner, 2026-12-07, after testing from the desktop shortcut)
+
+- **The lobby's new rows do not work:** none of their dropdowns can be chosen, and their items show
+  no hover as the stock rows' do, so the options could not be tried in a game. A defect, first in the
+  order of work: reproduced, then fixed.
+- **The executable:** the changes go into the game's own `RelicCOH.exe`, not into a separate
+  `HedgefireCOH.exe` (the owner chose this after being told that the stock game and every other mod
+  start from the same file, that a Steam file check restores it, and that the launcher would have to
+  write it on other PCs). The untouched original stays beside it as `RelicCOH.exe.original`; the
+  stock game and the other installed mods are tested with the patched file.
+- **Releases** are discussed after the current work. Hedgefire's behaviour and file structure must be
+  exactly like Blitzkrieg's ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#packaging-and-launch)).
+
 ## What exists
 
 - **Blitzkrieg's modes** are win conditions (`Data/scar/winconditions/<name>.scar` and

@@ -32,6 +32,12 @@ Read-only. Nothing in the installed `Blitzkrieg/` folder was changed.
 | Launch | .NET launcher: `RelicCOH.exe -mod Blitzkrieg -dev -nomovies` (or through Steam) | The Hedgefire launcher, or `Start-Mod.cmd` on the development PC: `HedgefireCOH.exe -mod Hedgefire -dev`, Hedgefire's own copy of the executable (`docs/game-options.md`) |
 | AI scripts | Changed `ai/*.ai` in `BKData.sga` | Two stock files with listed edits (`config/ai-scripts.json`) and one module of its own, loose in `Hedgefire\Data\ai` |
 
+The owner's decision of 2026-12-07: Hedgefire's behaviour and file structure are to be exactly like
+Blitzkrieg's; the release and packaging changes that follow are discussed with the owner after the
+current work. The first step is already decided: Hedgefire starts from the game's own `RelicCOH.exe`
+with its patch, as Blitzkrieg starts from `RelicCOH.exe`
+([game-options.md](game-options.md#decisions-owner-2026-12-07-after-testing-from-the-desktop-shortcut)).
+
 Loose override folders and `-dev` are the same deployment model. Archive layers suit a
 large mod that ships patches; this mod is small enough for loose files. Loose house overrides
 once made the game crash at start-up far more often; the cause was this project's RGD writer, which
