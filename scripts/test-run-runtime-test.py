@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import window_capture
 import window_input
 
 spec = importlib.util.spec_from_file_location('run_runtime_test', Path(__file__).with_name('run-runtime-test.py'))
@@ -212,17 +213,51 @@ class ExecutableTests(unittest.TestCase):
 
 class LobbyTests(unittest.TestCase):
     """The lobby check drives the real front end to the skirmish lobby by posted clicks, captures it,
-    then opens and closes each dropdown of the lobby layout with a capture of each open list."""
+    opens each dropdown of the lobby layout with a capture of the open list, then chooses one of its
+    items that is not the default and checks in the captures that the row's value changed."""
 
-    LAYOUT = {'dropdowns': [{'widget': 'cboWinCondition', 'arrow': [0.83, 0.51]}, {'widget': 'cboOption7', 'arrow': [0.83, 0.79]}]}
+    LAYOUT = {'dropdowns': [{'widget': 'cboWinCondition', 'arrow': [0.83, 0.51]}, {'widget': 'cboOption2', 'arrow': [0.83, 0.55]},
+                            {'widget': 'cboOption7', 'arrow': [0.83, 0.79]}]}
 
-    def test_steps_reach_the_lobby_then_open_and_close_each_dropdown(self):
+    def test_steps_reach_the_lobby_then_open_each_dropdown_and_choose(self):
         actions = [(action, argument) for _, action, argument in runner.lobby_steps(self.LAYOUT)]
         self.assertEqual(actions[:3], [('click', runner.FRONTEND_PATH['continue']), ('click', runner.FRONTEND_PATH['skirmish']),
                                        ('capture', 'lobby')])
+        # The win condition is opened and closed only.
         self.assertEqual(actions[3:6], [('click', (0.83, 0.51)), ('capture', 'open-cboWinCondition'), ('click', (0.83, 0.51))])
-        self.assertEqual(actions[6:9], [('click', (0.83, 0.79)), ('capture', 'open-cboOption7'), ('click', (0.83, 0.79))])
+        # The ticker chooses its third item (its second is the default); the other rows their second.
+        self.assertEqual(actions[6:10], [('click', (0.83, 0.55)), ('capture', 'open-cboOption2'),
+                                         ('click', runner.choose_point((0.83, 0.55), 3)), ('capture', 'chose-cboOption2')])
+        self.assertEqual(actions[10:14], [('click', (0.83, 0.79)), ('capture', 'open-cboOption7'),
+                                          ('click', runner.choose_point((0.83, 0.79), 2)), ('capture', 'chose-cboOption7')])
         self.assertEqual(actions[-1], ('capture', 'lobby-after'))
+
+    def test_a_list_item_lies_under_its_dropdown_left_of_the_arrow(self):
+        x, y = runner.choose_point((0.83, 0.79), 2)
+        self.assertAlmostEqual(x, 0.83 - 205 / 2560, places=4)
+        self.assertAlmostEqual(y, 0.79 + 54 / 1421, places=4)
+        self.assertGreater(runner.choose_point((0.83, 0.79), 3)[1], y)
+
+    def test_a_row_whose_value_box_changed_counts_as_chosen(self):
+        with tempfile.TemporaryDirectory() as folder:
+            width, height = 400, 200
+            plain = bytes([40, 40, 40, 255]) * (width * height)
+            changed = bytearray(plain)
+            for y in range(100, 105):  # light text, 30 x 5 pixels, inside the value box of the arrow (0.9, 0.5)
+                for x in range(316, 346):
+                    changed[(y * width + x) * 4:(y * width + x) * 4 + 3] = b'\xe0\xe0\xe0'
+            files = {name: Path(folder) / f'{name}.png' for name in ('lobby', 'chose-cboOption7', 'chose-cboOption3')}
+            window_capture.write_png(files['lobby'], width, height, plain)
+            window_capture.write_png(files['chose-cboOption7'], width, height, bytes(changed))
+            window_capture.write_png(files['chose-cboOption3'], width, height, plain)
+            layout = {'dropdowns': [{'widget': 'cboOption7', 'arrow': [0.9, 0.5]}, {'widget': 'cboOption3', 'arrow': [0.9, 0.5]},
+                                    {'widget': 'cboOption4', 'arrow': [0.9, 0.5]}]}
+            choices = {choice['widget']: choice for choice in runner.lobby_choices(layout, files)}
+        self.assertTrue(choices['cboOption7']['changed'])
+        self.assertFalse(choices['cboOption3']['changed'])
+        self.assertEqual(choices['cboOption3']['changed_pixels'], 0)
+        self.assertEqual(choices['cboOption7']['changed_pixels'], 150)
+        self.assertFalse(choices['cboOption4']['changed'])  # its capture is missing
 
     def test_the_first_click_waits_for_the_disc_prompt(self):
         self.assertGreaterEqual(runner.lobby_steps(self.LAYOUT)[0][0], 40)

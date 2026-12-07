@@ -153,7 +153,7 @@ class ExecutableBuildTests(unittest.TestCase):
     def test_no_relocation_in_changed_code(self):
         lobby, disconnect = CONFIG['lobby'], CONFIG['disconnect']
         changed = [(int(s['va'], 16), len(bytes.fromhex(s['stock'])))
-                   for s in [s for s in lobby['sites'] if s['value'] not in ('list', 'list_end')]
+                   for s in [s for s in lobby['sites'] if s['value'] not in ('list', 'session_list', 'list_end')]
                    + lobby['branches'] + [lobby['form_size'], disconnect['timeout'], disconnect['cave']] + disconnect['grace']]
         for va in self.relocated:
             for start, size in changed:
@@ -265,8 +265,18 @@ class ExecutableBuildTests(unittest.TestCase):
             self.assertEqual(self.site_value(site), 8, site['va'])
         for site in self.lobby_sites('list_bytes'):
             self.assertEqual(self.site_value(site), 0x20, site['va'])
-        self.assertEqual(len(self.lobby_sites('rows')), 5)
-        self.assertEqual(len(self.lobby_sites('list_bytes')), 2)
+        # Five loops of the panel, and the size of the lobby session's option list (0x883550).
+        self.assertEqual(len(self.lobby_sites('rows')), 6)
+        self.assertEqual(len(self.lobby_sites('list_bytes')), 3)
+
+    def test_the_lobby_session_lists_all_eight_options(self):
+        # 0x883550 makes the session's option list from the id list; a dropdown's choice is kept only
+        # for an option in that list (0x882CD0), so both reads must point at the eight-entry list.
+        list_va = int(self.report['lobby']['list'], 16)
+        sites = self.lobby_sites('session_list')
+        self.assertEqual(sorted(site['va'] for site in sites), ['0x008835F0', '0x0088360D'])
+        for site in sites:
+            self.assertEqual(self.dword(int(site['va'], 16) + site['at']), list_va, site['va'])
 
     def test_the_id_list_holds_eight_options_with_the_ticker_third(self):
         list_va = int(self.report['lobby']['list'], 16)

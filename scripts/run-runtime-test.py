@@ -30,7 +30,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from branding import GAME, KIT, game_running
-from window_capture import capture
+from window_capture import capture, changed_pixels
 from window_input import post_click
 
 RUNTIME = KIT / 'tests' / 'runtime'
@@ -454,18 +454,70 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, 
     return result
 
 
+# A dropdown's list opens under it: its first item 30 px below the dropdown's middle and the next ones
+# 24 px apart, the items' text from 205 px left of the arrow, in a client area of 2560 x 1421 (captures
+# of run 20261206T054434Z; the lobby scales with the window).
+LIST_FIRST, LIST_PITCH, LIST_LEFT, LIST_SIZE = 30, 24, 205, (2560, 1421)
+# The item the check chooses, never the row's default: the second, but the ticker's third (its second
+# is its default, 500 points). The win condition is only opened and closed: another one hides the
+# ticker's row and moves every row under it.
+CHOOSE_ITEM = {'cboOption2': 3}
+NOT_CHOSEN = {'cboWinCondition'}
+# A row's value text inside its dropdown, from the arrow's point, as fractions of the client area (the
+# text stands up to 0.022 under the layout's point in a 2560 x 1369 window); at least this many pixels
+# changed between the lobby's first capture and the capture after the choice is a changed value. Run
+# 20261207T162839Z: 137, 376 and 784 for the stock rows that changed ("500" to "750 points" the
+# fewest), 0 to 5 for the rows that did not.
+VALUE_BOX = (-0.115, -0.004, -0.012, 0.030)
+VALUE_CHANGED = 50
+
+
+def choose_point(arrow: tuple[float, float], item: int) -> tuple[float, float]:
+    """Where a dropdown's open list shows its `item` (1 the first), for a click."""
+    x, y = arrow
+    return (round(x - LIST_LEFT / LIST_SIZE[0], 5), round(y + (LIST_FIRST + LIST_PITCH * (item - 1)) / LIST_SIZE[1], 5))
+
+
+def value_box(arrow: tuple[float, float]) -> tuple[float, float, float, float]:
+    x, y = arrow
+    return (x + VALUE_BOX[0], y + VALUE_BOX[1], x + VALUE_BOX[2], y + VALUE_BOX[3])
+
+
 def lobby_steps(layout: dict) -> list[tuple[float, str, object]]:
     """The lobby check's steps, each (seconds to wait first, action, argument): the disc prompt's
-    Continue, Skirmish, a capture of the lobby, then for every dropdown a click on its arrow, a capture
-    of the open list and a second click that closes it, and a last capture of the lobby."""
+    Continue, Skirmish, a capture of the lobby, then for every dropdown a click on its arrow and a
+    capture of the open list; then a click on one of the list's items, not the default, and a capture
+    of the row with its new value (the win condition's list is closed instead); a last capture."""
     # The lobby takes no input for about 20 s after Skirmish (dropdown clicks at 13 to 19 s were lost,
-    # from 22 s every one opened: run 20261206T023618Z).
-    steps = [(45, 'click', FRONTEND_PATH['continue']), (8, 'click', FRONTEND_PATH['skirmish']), (25, 'capture', 'lobby')]
+    # from 22 s every one opened: run 20261206T023618Z). The disc prompt came 45 s after the start in
+    # December's first runs and 59 s on 2026-12-07 (the main menu at 60 s), so the first click waits 75 s.
+    steps = [(75, 'click', FRONTEND_PATH['continue']), (8, 'click', FRONTEND_PATH['skirmish']), (25, 'capture', 'lobby')]
     for dropdown in layout['dropdowns']:
-        arrow = tuple(dropdown['arrow'])
-        steps += [(1, 'click', arrow), (2, 'capture', f"open-{dropdown['widget']}"), (0, 'click', arrow)]
+        arrow, widget = tuple(dropdown['arrow']), dropdown['widget']
+        steps += [(1, 'click', arrow), (2, 'capture', f'open-{widget}')]
+        if widget in NOT_CHOSEN:
+            steps.append((0, 'click', arrow))
+        else:
+            steps += [(0.5, 'click', choose_point(arrow, CHOOSE_ITEM.get(widget, 2))), (2, 'capture', f'chose-{widget}')]
     steps.append((2, 'capture', 'lobby-after'))
     return steps
+
+
+def lobby_choices(layout: dict, screens: dict[str, Path]) -> list[dict]:
+    """For every chosen dropdown, whether its value changed: its value box in the lobby's first
+    capture against the capture after the choice. `screens` maps capture names to files."""
+    choices = []
+    for dropdown in layout['dropdowns']:
+        widget = dropdown['widget']
+        if widget in NOT_CHOSEN:
+            continue
+        before, after = screens.get('lobby'), screens.get(f'chose-{widget}')
+        if before is None or after is None:
+            choices.append({'widget': widget, 'changed': False, 'error': 'capture missing'})
+            continue
+        changed = changed_pixels(before, after, value_box(tuple(dropdown['arrow'])))
+        choices.append({'widget': widget, 'changed_pixels': changed, 'changed': changed >= VALUE_CHANGED})
+    return choices
 
 
 def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
@@ -476,7 +528,8 @@ def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
         raise RuntimeError('Company of Heroes is running. Runtime tests never start a second copy; close it first.')
     if check_deployment:
         deployment_ok()
-    steps = lobby_steps(json.loads(LOBBY_LAYOUT.read_text(encoding='utf-8')))
+    layout = json.loads(LOBBY_LAYOUT.read_text(encoding='utf-8'))
+    steps = lobby_steps(layout)
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-lobby'
     run_dir = RUNS / run_id
     (run_dir / 'screens').mkdir(parents=True)
@@ -503,9 +556,12 @@ def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
         if exit_code is None:
             process.kill()
             process.wait(timeout=60)
-    passed = exit_code is None and len(done) == len(steps) and not any('error' in step for step in done)
+    screens = {step['capture']: run_dir / step['file'] for step in done if 'capture' in step and 'file' in step}
+    choices = lobby_choices(layout, screens)
+    passed = (exit_code is None and len(done) == len(steps) and not any('error' in step for step in done)
+              and all(choice['changed'] for choice in choices))
     result = {'run_id': run_id, 'deployment_checked': check_deployment, 'passed': passed, 'exit_code_before_close': exit_code,
-              'steps': done, 'command': [executable.name, *command[1:]]}
+              'choices': choices, 'steps': done, 'command': [executable.name, *command[1:]]}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
 

@@ -92,6 +92,43 @@ def write_png(path: Path, width: int, height: int, bgra: bytes) -> None:
                      + chunk(b'IDAT', zlib.compress(bytes(rows), 6)) + chunk(b'IEND', b''))
 
 
+def read_png(path: Path) -> tuple[int, int, bytes]:
+    """Width, height and RGB rows (top first) of a PNG that write_png wrote: 8-bit RGB, every row's
+    filter 0, the image data in IDAT chunks."""
+    data = path.read_bytes()
+    width, height = struct.unpack('>II', data[16:24])
+    position, compressed = 8, bytearray()
+    while position < len(data):
+        length = struct.unpack('>I', data[position:position + 4])[0]
+        if data[position + 4:position + 8] == b'IDAT':
+            compressed += data[position + 8:position + 8 + length]
+        position += 12 + length
+    raw = zlib.decompress(bytes(compressed))
+    stride = width * 3 + 1
+    if any(raw[y * stride] for y in range(height)):
+        raise ValueError(f'{path.name}: a row filter other than 0, not a PNG of write_png')
+    return width, height, b''.join(raw[y * stride + 1:(y + 1) * stride] for y in range(height))
+
+
+def changed_pixels(first: Path, second: Path, box: tuple[float, float, float, float], limit: int = 80) -> int:
+    """How many pixels inside `box` (left, top, right, bottom as fractions of the image) changed between
+    two captures of one window: a pixel counts when one of its colour values moved by more than
+    `limit` (a text's glyphs do; the noise of an unchanged lobby row stayed under it)."""
+    width, height, a = read_png(first)
+    other_width, other_height, b = read_png(second)
+    if (other_width, other_height) != (width, height):
+        raise ValueError('the captures differ in size')
+    left, top = int(box[0] * width), int(box[1] * height)
+    right, bottom = max(left + 1, int(box[2] * width)), max(top + 1, int(box[3] * height))
+    count = 0
+    for y in range(top, bottom):
+        for x in range(left, right):
+            i = (y * width + x) * 3
+            if max(abs(a[i] - b[i]), abs(a[i + 1] - b[i + 1]), abs(a[i + 2] - b[i + 2])) > limit:
+                count += 1
+    return count
+
+
 def capture(pid: int, path: Path) -> str:
     """Save the window of `pid` to `path`; returns the method used, or raises RuntimeError."""
     hwnd = main_window(pid)

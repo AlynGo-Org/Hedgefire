@@ -128,6 +128,11 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     found = list(struct.unpack_from(f"<{len(lobby['list']['stock_ids'])}I", pe.get_memory_mapped_image(), stock_list - base))
     if found != [fourcc(text) for text in lobby['list']['stock_ids']]:
         raise ValueError(f"0x{stock_list:08X}: the stock id list is not {lobby['list']['stock_ids']}")
+    # The lobby session's own copy of the stock ids (0x883550 reads its first option list from it).
+    session_list = int(lobby['session_list']['stock'], 16)
+    found = list(struct.unpack_from(f"<{len(lobby['list']['stock_ids'])}I", pe.get_memory_mapped_image(), session_list - base))
+    if found != [fourcc(text) for text in lobby['list']['stock_ids']]:
+        raise ValueError(f"0x{session_list:08X}: the session's stock id list is not {lobby['list']['stock_ids']}")
     settings = json.loads((KIT / lobby['list']['settings']).read_text(encoding='utf-8'))
     ids = lobby['list']['stock_ids'] + [option['id'] for option in settings['options']]
     if len(ids) != lobby['rows']:
@@ -157,7 +162,7 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
         if len(jump) > len(old):
             raise ValueError(f'0x{va:08X}: the branch is longer than the replaced bytes')
         image.put(va, old, jump + NOP * (len(old) - len(jump)))
-    list_addresses = {'list': (stock_list, list_va),
+    list_addresses = {'list': (stock_list, list_va), 'session_list': (session_list, list_va),
                       'list_end': (stock_list + 4 * lobby['stock_rows'], list_va + 4 * lobby['rows'])}
     for site in lobby['sites']:
         va, old = int(site['va'], 16), bytes.fromhex(site['stock'])

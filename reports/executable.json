@@ -1,9 +1,9 @@
 {
   "stock_sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
   "output": "HedgefireCOH.exe",
-  "output_sha256": "7a91340686c65a76a8e92b02c24f5c28860a73d0ba8317ea04c90aaa24f184c5",
+  "output_sha256": "24c76dc33d7945a563f4acccc660bd1bd93d83e3daa3d67c4e73eaf6813dedc6",
   "output_bytes": 9263616,
-  "version": 1,
+  "version": 2,
   "game_version": "2.604.0.199",
   "section_va": "0x00D6B000",
   "disconnect_seconds": 180,
@@ -26,7 +26,7 @@
       "HFRS",
       "HFCM"
     ],
-    "sites": 39
+    "sites": 43
   },
   "routines": [
     {

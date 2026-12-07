@@ -332,6 +332,17 @@ for the runner's lobby check. The options' labels and values are written into th
   first three dropdowns: the map group kept its stock box, which took the clicks over the rows moved
   up under it; the build now shortens it and checks that no other widget of the column reaches into
   the rules panel.
+- **Choosing in a new row did nothing** (the owner, 2026-12-07; the check above only opened and
+  closed the lists). A dropdown's choice is sent through the lobby session's option list (0x835720 to
+  0x882CD0), which changes an option only if the list already holds it; the list is made by 0x883550
+  from a second copy of the three stock ids (0x9DAFA8, read at 0x8835F0 and 0x88360D, size 3 at
+  0x8835CF, bound 0xC at 0x88361E), so the new options were never in it and every choice in their
+  rows was dropped. Those four sites now give the eight-entry list (`session_list` in
+  `config/executable-patch.json`, version 2). The lobby check now chooses a value in every row:
+  before the fix the stock rows changed and the five new ones did not (run `20261207T162839Z`), after
+  it all eight did (`163702Z`); a skirmish started from the lobby with Population cap 150 and
+  Reserves 100 logged `Hedgefire game options: population cap 150, ..., reserves 100` (scratch
+  probe of 2026-12-07, the game left at its press-any-key screen).
 - The LAN host's lobby is the same form and screen; reaching it takes a typed game name (Create
   Game stays disabled without one), so it is not driven by clicks. A client's view (the values as
   text) needs a second machine and is part of the LAN check by hand.
