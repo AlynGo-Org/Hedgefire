@@ -3,7 +3,7 @@
 --
 -- SCAR print goes to LogFiles/scarlog.<session>.txt in the profile folder. Every result line has
 -- the form  Hedgefire-TEST|<run id>|<kind>|<text>  so that scripts/run-runtime-test.py can read it.
--- Kinds: info, pass, fail, done.
+-- Kinds: info, pass, fail, done, capture (TZ_Capture) and forbid (TZ_ForbidLog).
 --
 -- Inert unless the game was started for a test run (-hedgefire_test <run id>), so a bootstrap left
 -- behind by a crashed run cannot affect a normal game.
@@ -70,6 +70,14 @@ end
 
 function TZ_Log(kind, text)
 	print("Hedgefire-TEST|" .. TZ.run .. "|" .. kind .. "|" .. tostring(text))
+end
+
+-- Forbid a text in the game's own logs of this session (the art, sound and warnings logs; the scarlog
+-- aside): after the game ends the runner fails the run with every line that holds it, in any case, and
+-- passes the check when none does. For what SCAR cannot see, such as an action or a sound the engine
+-- could not load ("unable to load action [weapons\hit_mortar_heavy_", "m1919_a6_ringout").
+function TZ_ForbidLog(text)
+	TZ_Log("forbid", text)
 end
 
 function TZ_Check(name, ok, detail)

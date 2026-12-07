@@ -94,8 +94,17 @@ write. Nothing is deployed with the mod. The harness stays inert unless the game
 `-hedgefire_test`, so files left behind by a killed run cannot affect a normal game.
 
 In game, the case prints result lines `Hedgefire-TEST|<token>|<kind>|<text>` (kinds `info`, `pass`,
-`fail`, `done`) and calls `Game_QuitApp()`. A run passes when the game exited by itself, the case
-reached `done`, no check failed and the start did not crash.
+`fail`, `done`, `capture`, `forbid`) and calls `Game_QuitApp()`. A run passes when the game exited by
+itself, the case reached `done`, no check failed and the start did not crash.
+
+What SCAR cannot see, the game's own logs of the session may say: an action, effect or sound the
+engine could not load (the art log's `dca::ActionDatabase : unable to load action [weapons\...]`, the
+sound log's `Failed to open 'sound\weapons\...'`, `cannot load fx file`). `TZ_ForbidLog(text)`
+forbids a text there: after the game ends the runner adds a check per forbidden text, which fails
+with the lines of the collected logs (the scarlogs aside) that hold it, in any case, and passes when
+none does (`blitzkrieg_effects`, 2026-12-07). Forbid the names the change is about, not a whole
+kind of message: the stock game's own content logs missing names of its own (`[trail]`,
+`deflect_grenade_wood`).
 
 ### Engine facts the harness relies on
 

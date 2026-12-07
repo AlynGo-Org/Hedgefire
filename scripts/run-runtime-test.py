@@ -194,6 +194,24 @@ def parse(run_id: str, logs: list[Path]) -> list[tuple[str, str, str]]:
     return lines
 
 
+def forbidden(lines: list[tuple[str, str, str]], logs: list[Path]) -> list[tuple[str, str, str]]:
+    """A check for every text the case forbade in the game's own logs (kind 'forbid', TZ_ForbidLog):
+    it fails, with the lines that hold it, when a collected log other than a scarlog holds the text in
+    any case (the art log's "unable to load action [weapons\\hit_mortar_heavy_dirt]" of a copy's
+    missing action), and passes otherwise."""
+    texts = [text for _, kind, text in lines if kind == 'forbid']
+    if not texts:
+        return []
+    contents = [(log.name, log.read_text(encoding='utf-8', errors='replace').splitlines())
+                for log in logs if not log.name.startswith('scarlog.')]
+    checks = []
+    for text in texts:
+        found = [f'{name}: {row.strip()}' for name, rows in contents for row in rows if text.lower() in row.lower()]
+        detail = '; '.join(found[:5]) + (f' (+{len(found) - 5} more)' if len(found) > 5 else '') if found else 'none'
+        checks.append(('runner', 'fail' if found else 'pass', f'no log holds {text}|{detail}'))
+    return checks
+
+
 class CaptureWatcher:
     """Follows the session's scarlog while the game runs: captures the game window for every
     Hedgefire-TEST|<token>|capture|<name> line, and notes the wall-clock second (after the game's
@@ -353,6 +371,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
             shutil.copy2(path, target)
             collected.append(target)
     lines = parse(token, collected)
+    lines += forbidden(lines, collected)
     kinds = [kind for _, kind, _ in lines]
     failures = [text for _, kind, text in lines if kind == 'fail']
     startup_crashes = sum(1 for attempt in attempts if attempt['startup_crash'])

@@ -333,6 +333,37 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(lines[1][2], 'bunker: repair stops|gained 3')
 
 
+class ForbiddenTests(unittest.TestCase):
+    """A text a case forbids in the game's own logs (TZ_ForbidLog) is a check of the run."""
+
+    def test_a_forbidden_text_in_another_log_fails_and_an_absent_one_passes(self):
+        with tempfile.TemporaryDirectory(prefix='runtime-runner-test-') as folder:
+            scarlog = Path(folder) / 'scarlog.2026-12-07.10-00-00.txt'
+            scarlog.write_text('\n'.join([
+                'Hedgefire-TEST|T120000|forbid|unable to load action [weapons\\hit_mortar_heavy_',
+                'Hedgefire-TEST|T120000|forbid|m1919_a6_ringout',
+                'Hedgefire-TEST|T120000|done|checks=0|failures=0|time=40',
+            ]), encoding='utf-8')
+            art = Path(folder) / 'artmessages.2026-12-07.10-00-00.txt'
+            art.write_text('\n'.join([
+                'dca::ActionDatabase : unable to load action [trail].',
+                'dca::ActionDatabase : Unable to load action [Weapons\\hit_mortar_heavy_dirt].',
+                'dca::ActionDatabase : unable to load action [weapons\\hit_mortar_heavy_grass].',
+            ]), encoding='utf-8')
+            logs = [scarlog, art]
+            checks = runner.forbidden(runner.parse('T120000', logs), logs)
+        self.assertEqual([kind for _, kind, _ in checks], ['fail', 'pass'])
+        self.assertIn('hit_mortar_heavy_dirt', checks[0][2])
+        self.assertIn('hit_mortar_heavy_grass', checks[0][2])
+        self.assertTrue(checks[1][2].startswith('no log holds m1919_a6_ringout'))
+
+    def test_without_a_forbid_line_there_is_no_check(self):
+        with tempfile.TemporaryDirectory(prefix='runtime-runner-test-') as folder:
+            art = Path(folder) / 'artmessages.txt'
+            art.write_text('dca::ActionDatabase : unable to load action [trail].', encoding='utf-8')
+            self.assertEqual(runner.forbidden([], [art]), [])
+
+
 class TeamsTests(unittest.TestCase):
     """An AI teammate on the tester's team needs a map with four starts (docs/runtime-testing.md)."""
 
