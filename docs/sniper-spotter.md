@@ -23,6 +23,21 @@ Where the build departs from the design below, [As built](#as-built) says how an
 - If the sniper dies, the spotter flees as a crew's last man does ([crew-flight.md](crew-flight.md)).
 - US snipers only.
 
+## Decisions (owner, 2026-12-07, after playing the manual scene)
+
+Recorded for the spotter's next revision, whose design is still to be written and approved:
+
+- The button to get the spotter is not in the 12-cell command grid: it sits in the box left of the
+  grid, where a squad's weapon purchases are (the owner's screenshot of the scene).
+- It is active only while the sniper stands near a reinforcement point, any of the player's
+  reinforcement buildings, not only the HQ; the spotter comes out of the nearest one, walks to the
+  sniper and joins him, as a squad's reinforcement does, instead of appearing beside him.
+- The spotter costs 200 manpower (was 120).
+- Spot does not work as meant: the squad walks toward the point it is given until it sees it. It
+  must reveal the point from where the spotter stands.
+- As in Blitzkrieg, a spotter who stands still raises his binoculars to his face, unless he is in a
+  fight.
+
 ## Precedents and measurements
 
 - Blitzkrieg's British `artillery_spotter_squad` holds two entity types (`artillery_spotter` and
