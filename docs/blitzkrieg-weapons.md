@@ -34,6 +34,33 @@ Answers to the design review (owner, 2026-12-05):
   accuracy relative to that weapon. The owner withdrew Hedgefire's own range increases on 2026-11-26
   ([changes.md](changes.md)).
 
+## Decisions (owner, 2026-12-07, after playing the manual scene with the US)
+
+These replace the heavy weapons page of the decisions above; the revision's design is still to be
+written and approved.
+
+- **The weapon shops make no people, only weapons.** A weapon on its own (hand-held, no crew) stays in
+  the shops, where weapons have always been bought. A new team, which has its own men, weapon and
+  abilities, is bought in one of the army's production buildings, chosen by what the team is: the
+  building that makes the army's stock team of the same kind (machine gun teams where the army's
+  machine gun team is made, mortars beside its mortar, and so on). The table of which team goes to
+  which building comes to the owner for approval.
+- **A copied weapon brings everything that belongs to it.** The US 81 mm mortar's shells hit the
+  ground with no effect and no sound; every copy must carry its effects and sounds, firing, impact
+  and the rest.
+- **Defects seen in the scene, to be identified and fixed in every army:** one hand-held weapon is
+  not held, its soldier standing in a broken pose (the owner's screenshot, the M1941 Johnson as far
+  as the picture shows); the `.30 cal M1919A4` and `.50 cal M2HB` machine gun teams show no gun.
+- Order of work (owner, 2026-12-07): smart retreat's revision 2, then these weapons, then the
+  sniper spotter's revision 2.
+
+Read on 2026-12-07 in the owner's game logs (the scene of that day): the sound log could not open
+`sound\weapons\m1919a6\m1919_a6_ringout`, `sound\weapons\50cal\50_cal_ringout_test_2`,
+`sound\weapons\cw_37mm\...` and several explosion and debris sounds; the warnings log holds about
+10,200 "SPDx10 -- Unable to create vertex declaration" errors (`CreateInputLayout`, E_INVALIDARG),
+all in the two minutes the teams were on screen. Which of them stock runs show too is to be measured
+against a stock run before any is called a defect of the copies.
+
 ## What Blitzkrieg has
 
 Read in `reference/blitzkrieg` (5.3.6, base and patch layers) against the stock data: 464 weapon
