@@ -4,7 +4,7 @@
 (© 2026 AlynGo Ltd. · alyngo.com), shared with friends through its own launcher. Players install it
 from https://github.com/AlynGo-Org/Hedgefire-Releases (public; 1.0.0 published 2026-11-14); this
 kit is the private repository `AlynGo-Org/Hedgefire`. Every change the mod makes, with its date and
-release: `docs/changes.md`; what the owner has asked for and is not built yet: `docs/roadmap.md`.
+release: `docs/changes.md`; what the owner has asked for and has not yet tested: `docs/roadmap.md`.
 Identity, launcher and releases: `docs/hedgefire-design.md`; making a
 release: `docs/release.md`; the build plan: `docs/plans/`.
 
@@ -53,9 +53,9 @@ the anti-tank and heavy weapons with a second (Level 1 and 2 Production, the Fie
 Command Trucks, the Krieg Barracks and Sturm Armory, a Kommand and the Kampfgruppe Kompanie Upgrade),
 and the skirmish AI buys them too, through Hedgefire's copies of two stock AI scripts
 (`config/ai-scripts.json`).
-See `docs/weapon-production.md`. They also sell eleven of Blitzkrieg's hand-held weapons, on the stock
-scale: copies of the Blitzkrieg Mod team's weapons, models, sounds and icons, which Hedgefire carries
-itself, so the game needs no Blitzkrieg installed (`scripts/build-blitzkrieg-weapons.js`,
+See `docs/weapon-production.md`. They also sell eleven of Blitzkrieg's hand-held weapons, and their
+heavy weapons pages make Blitzkrieg's crewed team weapons, on the stock scale: copies of the Blitzkrieg
+Mod team's weapons, crews, models, sounds and icons, which Hedgefire carries itself, so the game needs no Blitzkrieg installed (`scripts/build-blitzkrieg-weapons.js`,
 `scripts/copy-blitzkrieg-art.py`, checked by `scripts/check-blitzkrieg-references.js`):
 `docs/blitzkrieg-weapons.md`. Every weapon they sell shows in the hands of every soldier who holds
 it, and a soldier holding a heavy machine gun is animated as a team's gunner (carried on the march,

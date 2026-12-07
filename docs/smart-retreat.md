@@ -5,7 +5,8 @@ instead of always to the HQ; engineers still go to the HQ. Request 6 of the owne
 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
 Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's);
-**built on 2026-12-05 and tested in game for all four armies** ([Verification](#verification)) by
+**built on 2026-12-05 and tested in game for all four armies** ([Verification](#verification)),
+verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)), by
 [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md), Task 4. Not released
 ([changes.md](changes.md)); LAN and the manual scene are checked by hand.
 

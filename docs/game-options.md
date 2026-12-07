@@ -5,7 +5,7 @@ Points: a population cap, low or double income, infantry only, a limited reserve
 game without Company Commanders; the victory point option gains more values. Requests 2 and 7 of the
 owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Built on 2026-12-06: the engine module, the executable, the lobby and the options' effects, each tested in game (below), and every launcher starts the copy. Left for the owner's hands: LAN with two machines, saving and loading, the campaign menu. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Built on 2026-12-06: the engine module, the executable, the lobby and the options' effects, each tested in game (below), and every launcher starts the copy; verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)). Left for the owner's hands: LAN with two machines, saving and loading, the campaign menu. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 

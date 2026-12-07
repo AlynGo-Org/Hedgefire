@@ -5,7 +5,8 @@ who joins his squad and, while he lives, lets the sniper see and hit farther and
 Request 4 of the owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
 Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the
-owner's), **built on 2026-12-06** and tested in game in Skirmish ([Verification](#verification));
+owner's), **built on 2026-12-06** and tested in game in Skirmish ([Verification](#verification)),
+verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together));
 the owner's manual test is pending. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 Where the build departs from the design below, [As built](#as-built) says how and why.
 

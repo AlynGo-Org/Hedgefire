@@ -1190,7 +1190,7 @@ git commit -m "Make Blitzkrieg's team weapons on each shop's heavy weapons page"
   `crew_flight` (7); no run of the set stopped on a SCAR error;
   [roadmap.md](../roadmap.md#verified-together).)
 
-- [ ] **Step 5: Commit** the case and the records.
+- [x] **Step 5: Commit** the case and the records. (Done: `1b41189`.)
 
 ```powershell
 python scripts/check-identity.py --tracked --git
@@ -1202,9 +1202,11 @@ git commit -m "Verify the batch of 2026-12-05 together: determinism, load and th
 
 ### Task 16: Hand-over
 
-- [ ] **Step 1: Docs.** `docs/roadmap.md`: every row "Built and verified", linked; each feature doc's
+- [x] **Step 1: Docs.** `docs/roadmap.md`: every row "Built and verified", linked; each feature doc's
   status and Verified; `docs/changes.md` lines complete; `README.md` sentences; memory
-  (`request-batch-2026-12-05.md`, `coh-project-state.md`).
+  (`request-batch-2026-12-05.md`, `coh-project-state.md`). (Done: the roadmap's rows and intro, the six
+  feature docs' statuses, the README's Blitzkrieg sentence and roadmap line, every changes line
+  checked, both memories.)
 
 - [ ] **Step 2: Commit.**
 

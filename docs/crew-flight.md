@@ -6,8 +6,9 @@ protection, to the edge of the map on his own side and disappears there. A towed
 field for any squad to crew; a carried mortar is removed when it is abandoned, as in the stock game.
 Request 1 of the owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **built on 2026-12-05** (designed and approved by the owner on 2026-12-05); not released
-(releases are on hold). The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md),
+Status: **built on 2026-12-05 and verified** for every army with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)) (designed and
+approved by the owner on 2026-12-05); the owner's manual test is pending; not released (releases
+are on hold). The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md),
 Task 3.
 
 ## Decisions (owner, 2026-12-05)

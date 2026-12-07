@@ -6,7 +6,7 @@ which makes the crewed team. Every shop then has four pages by kind. Request 3 o
 ([roadmap](roadmap.md#batch-of-2026-12-05)). The shops and their pages:
 [weapon-production.md](weapon-production.md).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). The inventory is final (2026-12-06, below), the shops' four pages are built and verified (2026-12-06, [weapon-production.md](weapon-production.md#1-pages)), and the hand-held weapons are built and verified (2026-12-06, [below](#verified-the-hand-held-weapons-2026-12-06)), and so are the team weapons (2026-12-06, [below](#verified-the-team-weapons-2026-12-06)). Not released (releases are on hold). The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). The inventory is final (2026-12-06, below), the shops' four pages are built and verified (2026-12-06, [weapon-production.md](weapon-production.md#1-pages)), and the hand-held weapons are built and verified (2026-12-06, [below](#verified-the-hand-held-weapons-2026-12-06)), and so are the team weapons (2026-12-06, [below](#verified-the-team-weapons-2026-12-06)); all of it verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)), and the owner's manual test is pending. Not released (releases are on hold). The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 

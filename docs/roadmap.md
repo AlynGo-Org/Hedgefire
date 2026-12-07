@@ -1,8 +1,8 @@
 # Roadmap
 
-Requests from the owner that are not built yet, with their status and their design. Each design
-holds the request's decisions, what was read and measured, and its verification; what is built is
-listed in [`changes.md`](changes.md).
+Requests from the owner that are not built yet or not yet tested by the owner, with their status
+and their design. Each design holds the request's decisions, what was read and measured, and its
+verification; what is built is listed in [`changes.md`](changes.md).
 
 ## Batch of 2026-12-05
 
@@ -15,13 +15,13 @@ builder's review of the designs; the engine behaviours the designs rest on were 
 
 | # | Request (the owner's words, translated) | Design | Status |
 | --- | --- | --- | --- |
-| 1 | Some squads die when one man is left: a three-man mortar team's third man is killed automatically when the other two die. This is unnatural. Find every squad in the game whose last man is killed automatically and change it: when that man is left alone, he flees out of the game, running at his full natural speed to the side of the map, leaving it, and disappearing. | [crew-flight.md](crew-flight.md) | Built 2026-12-05, tested in game for all four armies; manual test pending |
-| 2 | Blitzkrieg has several game modes that can be chosen when the game is set up and the map selected. Research them, report, and decide together which ones Hedgefire gets. | [game-options.md](game-options.md) | Approved 2026-12-05; being built |
-| 3 | Blitzkrieg designs many weapons and gives them to the armies in different forms. Add those weapons to Hedgefire, with a proposal of how they enter the game and its gameplay. | [blitzkrieg-weapons.md](blitzkrieg-weapons.md) | Approved 2026-12-05; being built |
-| 4 | When a US sniper reaches his fifth star, he can add a partner. The second man of the two-man team is a spotter: a simple weapon, but binoculars as his main tool, to extend the sniper's sight, as real snipers have an assistant for sight and guidance. The spotter's presence gives the sniper abilities such as more accuracy, sight and range. | [sniper-spotter.md](sniper-spotter.md) | Built 2026-12-06, tested in game (US, the AI's sniper included); manual test pending |
-| 5 | In combat, infantry keep moving toward the enemy and expose themselves. Remove the pointless forward moves; keep the troops' natural behaviour, but keep the distance to the enemy and pick the best positions. | [infantry-behaviour.md](infantry-behaviour.md) | Built 2026-12-05, tested in game for all four armies; manual test pending |
-| 6 | Retreat should be smart: not always to the base, but to the nearest place where the squad can be reinforced, which may be the nearest building that reinforces, even a teammate's. Exception: engineers always return to the base or main HQ. | [smart-retreat.md](smart-retreat.md) | Built 2026-12-05, tested in game for all four armies (with one change in Hedgefire's engine module); manual test pending |
-| 7 | An option in which no army can use the Company Commander (the support doctrines). | [game-options.md](game-options.md) | Approved 2026-12-05; being built |
+| 1 | Some squads die when one man is left: a three-man mortar team's third man is killed automatically when the other two die. This is unnatural. Find every squad in the game whose last man is killed automatically and change it: when that man is left alone, he flees out of the game, running at his full natural speed to the side of the map, leaving it, and disappearing. | [crew-flight.md](crew-flight.md) | Built and verified: built 2026-12-05, every army, [verified together](#verified-together); manual test pending |
+| 2 | Blitzkrieg has several game modes that can be chosen when the game is set up and the map selected. Research them, report, and decide together which ones Hedgefire gets. | [game-options.md](game-options.md) | Built and verified: built 2026-12-06 as five lobby options and three more victory point values, [verified together](#verified-together); LAN with two machines and the manual test pending |
+| 3 | Blitzkrieg designs many weapons and gives them to the armies in different forms. Add those weapons to Hedgefire, with a proposal of how they enter the game and its gameplay. | [blitzkrieg-weapons.md](blitzkrieg-weapons.md) | Built and verified: built 2026-12-06, eleven hand-held weapons and the heavy pages' team weapons, every army, [verified together](#verified-together); manual test pending |
+| 4 | When a US sniper reaches his fifth star, he can add a partner. The second man of the two-man team is a spotter: a simple weapon, but binoculars as his main tool, to extend the sniper's sight, as real snipers have an assistant for sight and guidance. The spotter's presence gives the sniper abilities such as more accuracy, sight and range. | [sniper-spotter.md](sniper-spotter.md) | Built and verified: built 2026-12-06, the US and the AI's sniper, [verified together](#verified-together); manual test pending |
+| 5 | In combat, infantry keep moving toward the enemy and expose themselves. Remove the pointless forward moves; keep the troops' natural behaviour, but keep the distance to the enemy and pick the best positions. | [infantry-behaviour.md](infantry-behaviour.md) | Built and verified: built 2026-12-05, every army, [verified together](#verified-together), but for the US close approach that stalls at times ([Limits](infantry-behaviour.md#limits)); manual test pending |
+| 6 | Retreat should be smart: not always to the base, but to the nearest place where the squad can be reinforced, which may be the nearest building that reinforces, even a teammate's. Exception: engineers always return to the base or main HQ. | [smart-retreat.md](smart-retreat.md) | Built and verified: built 2026-12-05 (with one change in Hedgefire's engine module), every army, [verified together](#verified-together); manual test pending |
+| 7 | An option in which no army can use the Company Commander (the support doctrines). | [game-options.md](game-options.md) | Built and verified: built 2026-12-06 as the Company Commanders off option, [verified together](#verified-together); manual test pending |
 
 ### How the designs meet
 
