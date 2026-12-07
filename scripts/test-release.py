@@ -99,8 +99,8 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual((manifest['version'], manifest['game_version'], manifest['mod_folder']), ('1.0.0', '2.602.0.199', 'Hedgefire'))
         self.assertEqual(manifest['descriptors'], sorted(release.MODULES))
         # The launcher installs Hedgefire's executable in the game root (Core/Payload/ManifestReader.cs).
-        self.assertEqual(manifest['executable'], 'HedgefireCOH.exe')
-        self.assertIn('HedgefireCOH.exe', [item['path'] for item in manifest['files']])
+        self.assertEqual(manifest['executable'], 'RelicCOH.exe')
+        self.assertIn('RelicCOH.exe', [item['path'] for item in manifest['files']])
         entry = next(item for item in manifest['files'] if item['path'] == 'Hedgefire/Data/a.rgd')
         self.assertEqual((entry['size'], entry['sha256']), (1, hashlib.sha256(b'a').hexdigest()))
         self.assertNotIn(release.MANIFEST, [item['path'] for item in manifest['files']])

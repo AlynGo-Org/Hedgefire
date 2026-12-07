@@ -1,4 +1,5 @@
 """Headless checks for manage.py deployment into a temporary game folder."""
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -97,6 +98,10 @@ class DeployRetirementTests(unittest.TestCase):
         files = [{'path': f'{manage.NAME}/DataAttrib/attrib/{name}.rgd', 'sha256': manage.sha256(self.game / manage.NAME / f'DataAttrib/attrib/{name}.rgd')}
                  for name in ('kept', 'retired')]
         self.write(self.kit / 'reports/deployment.json', json.dumps({'files': files}))
+        # The game's own executable: its untouched original kept beside it, as deploy requires.
+        self.write(self.game / 'RelicCOH.exe.original', 'the stock executable')
+        self.write(self.kit / 'reports/original-baseline.json',
+                   json.dumps([{'path': 'RelicCOH.exe', 'sha256': manage.sha256(self.game / 'RelicCOH.exe.original')}]))
         self.patches = [patch.object(manage, 'KIT', self.kit), patch.object(manage, 'GAME', self.game),
                         patch.object(manage, 'SOURCE', self.source), patch.object(branding, 'game_running', return_value=False)]
         for item in self.patches:
@@ -158,8 +163,8 @@ class DeployRetirementTests(unittest.TestCase):
 
 
 class ExecutableTests(unittest.TestCase):
-    """Hedgefire runs from its own executable, HedgefireCOH.exe, built by scripts/build-executable.py
-    from the stock RelicCOH.exe (docs/game-options.md, 'The executable')."""
+    """Hedgefire runs from the game's own RelicCOH.exe with Hedgefire's patch, built by
+    scripts/build-executable.py from the stock file (docs/game-options.md, 'The executable')."""
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix='manage-executable-test-')
@@ -190,6 +195,74 @@ class ExecutableTests(unittest.TestCase):
         baseline = json.loads((manage.KIT / 'reports' / 'original-baseline.json').read_text(encoding='utf-8'))
         stock = json.loads((manage.KIT / 'config' / 'executable-patch.json').read_text(encoding='utf-8'))['stock']
         self.assertEqual([item['sha256'] for item in baseline if item['path'] == 'RelicCOH.exe'], [stock['sha256']])
+
+
+class FormerRootFileTests(DeployRetirementTests):
+    """Hedgefire's separate executable, deployed into the game root before its patch moved into
+    RelicCOH.exe, is retired like any other file the source no longer has; other root files are not."""
+
+    def test_the_former_executable_is_retired(self):
+        former = self.game / 'HedgefireCOH.exe'
+        self.write(former, 'the separate executable')
+        manifest = json.loads((self.kit / 'reports/deployment.json').read_text(encoding='utf-8'))
+        manifest['files'].append({'path': 'HedgefireCOH.exe', 'sha256': manage.sha256(former)})
+        (self.kit / 'reports/deployment.json').write_text(json.dumps(manifest), encoding='utf-8')
+        manage.deploy()
+        self.assertFalse(former.exists())
+
+    def test_another_root_file_is_still_refused(self):
+        other = self.game / 'Other.exe'
+        self.write(other, 'not a Hedgefire file')
+        manifest = json.loads((self.kit / 'reports/deployment.json').read_text(encoding='utf-8'))
+        manifest['files'].append({'path': 'Other.exe', 'sha256': manage.sha256(other)})
+        (self.kit / 'reports/deployment.json').write_text(json.dumps(manifest), encoding='utf-8')
+        with self.assertRaises(RuntimeError):
+            manage.deploy()
+        self.assertTrue(other.exists())
+
+
+class OriginalExecutableTests(unittest.TestCase):
+    """Hedgefire's executable patch goes into the game's own RelicCOH.exe (owner, 2026-12-07); deploy
+    replaces it only while the untouched original is kept beside it as RelicCOH.exe.original."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='manage-original-test-')
+        self.game = Path(self.temporary.name)
+        self.stock = b'stock executable'
+        self.baseline = [{'path': 'RelicCOH.exe', 'sha256': hashlib.sha256(self.stock).hexdigest()}]
+        self.target = self.game / 'RelicCOH.exe'
+        self.kept = self.game / 'RelicCOH.exe.original'
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def test_a_kept_stock_original_lets_deploy_replace_the_executable(self):
+        self.target.write_bytes(b'patched by an earlier tool')
+        self.kept.write_bytes(self.stock)
+        manage.keep_original_executable(self.game, self.baseline)
+        self.assertEqual(self.kept.read_bytes(), self.stock)
+
+    def test_a_stock_executable_is_kept_before_it_is_replaced(self):
+        self.target.write_bytes(self.stock)
+        manage.keep_original_executable(self.game, self.baseline)
+        self.assertEqual(self.kept.read_bytes(), self.stock)
+
+    def test_a_kept_file_that_is_not_the_stock_one_is_refused(self):
+        self.target.write_bytes(self.stock)
+        self.kept.write_bytes(b'something else')
+        with self.assertRaises(RuntimeError):
+            manage.keep_original_executable(self.game, self.baseline)
+        self.assertEqual(self.kept.read_bytes(), b'something else')
+
+    def test_no_untouched_original_anywhere_is_refused(self):
+        self.target.write_bytes(b'patched by an earlier tool')
+        with self.assertRaises(RuntimeError):
+            manage.keep_original_executable(self.game, self.baseline)
+        self.assertFalse(self.kept.exists())
+
+    def test_the_executable_deploy_writes_is_the_games_own(self):
+        self.assertEqual(manage.EXECUTABLE, 'RelicCOH.exe')
+        self.assertIn('RelicCOH.exe', manage.ROOT_FILES)
 
 
 class EngineModuleBaselineTests(unittest.TestCase):

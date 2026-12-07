@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261207T170302531472Z",
+  "deployed_at_utc": "20261207T172024378329Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -22,7 +22,7 @@
       "sha256": "fdd351374b93a7d34b13fcaabe832dd5cfb09b00ea368331930b1b14ff6b4524"
     },
     {
-      "path": "HedgefireCOH.exe",
+      "path": "RelicCOH.exe",
       "sha256": "742b6f300ec3ca37f0c8219655a7f88fe98d2b75187984d452deb0f3aa45af36"
     },
     {
@@ -6718,6 +6718,8 @@
       "sha256": "dfa2e7ba298c8cc579ae3aed70a61235df788c9fea3f992769dfde51a7750c57"
     }
   ],
-  "retired": [],
+  "retired": [
+    "HedgefireCOH.exe"
+  ],
   "note": "A file deployed earlier and removed from source is moved to the backup on the next deployment."
 }

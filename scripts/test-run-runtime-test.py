@@ -195,20 +195,20 @@ class ExecutableTests(unittest.TestCase):
         return called.call_args.kwargs['executable'].name
 
     def test_runs_start_hedgefires_executable(self):
-        self.assertEqual(runner.EXECUTABLE, runner.GAME / 'HedgefireCOH.exe')
-        self.assertEqual(self.started_with(['smoke'], 'run'), 'HedgefireCOH.exe')
-        self.assertEqual(self.started_with(['--boots', '3'], 'boot_check'), 'HedgefireCOH.exe')
-        self.assertEqual(self.started_with(['--play', 'smoke'], 'play'), 'HedgefireCOH.exe')
-        self.assertEqual(self.started_with(['--frontend-screens', '5'], 'frontend'), 'HedgefireCOH.exe')
+        self.assertEqual(runner.EXECUTABLE, runner.GAME / 'RelicCOH.exe')
+        self.assertEqual(self.started_with(['smoke'], 'run'), 'RelicCOH.exe')
+        self.assertEqual(self.started_with(['--boots', '3'], 'boot_check'), 'RelicCOH.exe')
+        self.assertEqual(self.started_with(['--play', 'smoke'], 'play'), 'RelicCOH.exe')
+        self.assertEqual(self.started_with(['--frontend-screens', '5'], 'frontend'), 'RelicCOH.exe')
         self.assertEqual(runner.case_command('T1', 8)[0], str(runner.EXECUTABLE))
 
     def test_the_lobby_check_starts_hedgefires_executable(self):
-        self.assertEqual(self.started_with(['--lobby'], 'lobby'), 'HedgefireCOH.exe')
+        self.assertEqual(self.started_with(['--lobby'], 'lobby'), 'RelicCOH.exe')
 
     def test_the_stock_executable_for_comparisons(self):
-        self.assertEqual(self.started_with(['--boots', '3', '--stock-executable'], 'boot_check'), 'RelicCOH.exe')
-        self.assertEqual(self.started_with(['smoke', '--stock-executable'], 'run'), 'RelicCOH.exe')
-        self.assertEqual(runner.case_command('T1', 8, runner.STOCK_EXECUTABLE)[0], str(runner.GAME / 'RelicCOH.exe'))
+        self.assertEqual(self.started_with(['--boots', '3', '--stock-executable'], 'boot_check'), 'RelicCOH.exe.original')
+        self.assertEqual(self.started_with(['smoke', '--stock-executable'], 'run'), 'RelicCOH.exe.original')
+        self.assertEqual(runner.case_command('T1', 8, runner.STOCK_EXECUTABLE)[0], str(runner.GAME / 'RelicCOH.exe.original'))
 
 
 class LobbyTests(unittest.TestCase):

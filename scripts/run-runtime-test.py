@@ -55,8 +55,10 @@ FRONTEND_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-forceactive', '-nosou
 RACES = ['allies', 'axis', 'allies_commonwealth', 'axis_panzer_elite']
 # The executable every run starts: Hedgefire's own copy (docs/game-options.md, "The executable").
 # --stock-executable starts the stock one instead, for comparisons.
-EXECUTABLE = GAME / 'HedgefireCOH.exe'
-STOCK_EXECUTABLE = GAME / 'RelicCOH.exe'
+# The game's own executable with Hedgefire's patch (docs/game-options.md); the untouched original, kept
+# beside it, starts under its own name for comparisons.
+EXECUTABLE = GAME / 'RelicCOH.exe'
+STOCK_EXECUTABLE = GAME / 'RelicCOH.exe.original'
 # The lobby check's way into the skirmish lobby, as fractions of the window's client area (captures of
 # Hedgefire 2.604, 2560 x 1421): the disc prompt's Continue, shown over the Relic Online login about
 # 40 s after the start, then the main menu's Skirmish. The lobby's dropdowns come from the lobby

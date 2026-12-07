@@ -137,7 +137,7 @@ class BrandingTests(unittest.TestCase):
              patch('sys.argv', ['launch-mod.py', '--loading', 'a', '--menu', 'b']):
             launcher.main()
             # Hedgefire's own executable, not the original (docs/game-options.md).
-            start.assert_called_once_with([str(branding.GAME / 'HedgefireCOH.exe'), '-mod', 'Hedgefire', '-dev'], cwd=branding.GAME)
+            start.assert_called_once_with([str(branding.GAME / 'RelicCOH.exe'), '-mod', 'Hedgefire', '-dev'], cwd=branding.GAME)
 
     def test_deploy_refuses_to_touch_running_game(self):
         import manage

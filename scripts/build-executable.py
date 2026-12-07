@@ -1,4 +1,5 @@
-"""Hedgefire's executable, HedgefireCOH.exe: a copy of the stock RelicCOH.exe 2.602 with the disconnect
+"""Hedgefire's executable, the game's own RelicCOH.exe (the untouched original kept as RelicCOH.exe.original):
+the stock RelicCOH.exe 2.602 with the disconnect
 grace of _DisconnectTimeout, the version 2.604, and the lobby's option panel with eight rows instead
 of three (docs/game-options.md, "The executable"). Sites: config/executable-patch.json; routines:
 scripts/templates/lobby-rows.asm; shared helpers: scripts/pe_patch.py.

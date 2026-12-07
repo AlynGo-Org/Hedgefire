@@ -17,9 +17,15 @@ GAME = KIT.parent
 SOURCE = KIT / "workspace"
 NAME = "Hedgefire"
 MODULES = [f"{NAME}{suffix}.module" for suffix in ("", "DLC1", "DLC2", "DLC3", "Ops")]
-# Hedgefire's own executable, built by scripts/build-executable.py (docs/game-options.md, "The executable").
-EXECUTABLE = f"{NAME}COH.exe"
+# The game's own executable carries Hedgefire's patch (owner, 2026-12-07), built by
+# scripts/build-executable.py from the untouched original (docs/game-options.md, "The executable");
+# deploy replaces it only while that original is kept beside it as RelicCOH.exe.original.
+EXECUTABLE = "RelicCOH.exe"
 ROOT_FILES = [*MODULES, EXECUTABLE]
+# Files of the game root that an earlier deployment installed and the source no longer has; only these,
+# besides the mod folder, may be retired: Hedgefire's separate executable, whose patch moved into
+# RelicCOH.exe (2026-12-07).
+FORMER_ROOT_FILES = {"HedgefireCOH.exe"}
 FOLDERS = ["Data", "DataAttrib/attrib", "Locale/English", "Archives"]
 
 
@@ -111,6 +117,7 @@ def deploy() -> None:
             raise RuntimeError(f"Destination outside mod folder: {target}")
         if not source.is_file():
             raise FileNotFoundError(source)
+    keep_original_executable(GAME, json.loads((KIT / "reports" / "original-baseline.json").read_text(encoding="utf-8")))
     english_title = title_localization.prepare(GAME, SOURCE / NAME)
     previous_manifest = KIT / "reports" / "deployment.json"
     if not previous_manifest.exists() and (any(target.exists() for _, target in pairs)
@@ -149,7 +156,8 @@ def deploy() -> None:
     save_json(previous_manifest, {"deployed_at_utc": stamp, "files": manifest,
                                   "retired": [target.relative_to(GAME).as_posix() for target in retired],
                                   "note": "A file deployed earlier and removed from source is moved to the backup on the next deployment."})
-    print(f"Deployed {len(manifest)} files and retired {len(retired)}; original game files were not replaced.")
+    print(f"Deployed {len(manifest)} files and retired {len(retired)}; {EXECUTABLE} carries Hedgefire's patch, its original kept as "
+          f"{EXECUTABLE}.original; no other original game file was replaced.")
 
 
 def remove_emptied_folders(folder: Path, mod: Path) -> None:
@@ -172,7 +180,7 @@ def retired_files(manifest_path: Path, current: set[Path], allowed: Path) -> lis
         target = GAME / item["path"]
         if target in current or not target.exists():
             continue
-        if not target.resolve().is_relative_to(allowed):
+        if not target.resolve().is_relative_to(allowed) and item["path"] not in FORMER_ROOT_FILES:
             raise RuntimeError(f"Refusing to retire a file outside the mod folder: {item['path']}")
         if sha256(target) != item["sha256"]:
             raise RuntimeError(f"Deployed file changed since it was deployed; review it before retiring: {item['path']}")
@@ -203,6 +211,22 @@ def identity_problems(terms: Path | None = None) -> list[str]:
 # _DisconnectTimeout tool outside this kit (AGENTS.md). The tool keeps the untouched file beside it as
 # RelicCOH.exe.original, and that copy is then what the baseline guards.
 PATCHABLE_ORIGINALS = {"RelicCOH.exe"}
+
+
+def keep_original_executable(game: Path, baseline: list[dict]) -> None:
+    """Before deploy replaces the game's RelicCOH.exe with Hedgefire's build: RelicCOH.exe.original must be
+    the stock file the baseline records. Where it is missing and RelicCOH.exe is still that stock file,
+    it is copied there first; anything else is refused, so the original is never lost."""
+    stock = next(item["sha256"] for item in baseline if item["path"] == EXECUTABLE)
+    target, kept = game / EXECUTABLE, game / (EXECUTABLE + ".original")
+    if kept.is_file():
+        if sha256(kept) != stock:
+            raise RuntimeError(f"{kept.name} is not the stock {EXECUTABLE}; refusing to replace {EXECUTABLE}.")
+        return
+    if target.is_file() and sha256(target) == stock:
+        shutil.copy2(target, kept)
+        return
+    raise RuntimeError(f"No untouched {EXECUTABLE} to keep as {kept.name}; refusing to replace {EXECUTABLE}.")
 
 
 def original_file_problems(game: Path, baseline: list[dict]) -> list[str]:

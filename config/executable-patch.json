@@ -1,5 +1,5 @@
 {
-  "note": "Hedgefire's executable, HedgefireCOH.exe: a copy of the stock RelicCOH.exe 2.602.0.199 with the disconnect grace of _DisconnectTimeout, the version 2.604, and the lobby's option panel with eight rows (docs/game-options.md, 'The executable'). Built by scripts/build-executable.py. Addresses ('va') are virtual addresses at the preferred base 0x400000; 'offset' is a file offset, as _DisconnectTimeout lists its sites.",
+  "note": "Hedgefire's executable, the game's own RelicCOH.exe since 2026-12-07 (the owner's decision; the untouched original kept beside it as RelicCOH.exe.original): the stock RelicCOH.exe 2.602.0.199 with the disconnect grace of _DisconnectTimeout, the version 2.604, and the lobby's option panel with eight rows (docs/game-options.md, 'The executable'). Built by scripts/build-executable.py. Addresses ('va') are virtual addresses at the preferred base 0x400000; 'offset' is a file offset, as _DisconnectTimeout lists its sites.",
   "version": 3,
   "version_note": "Raised with every change to the sites: 1, the disconnect grace, version 2.604 and eight lobby option rows (2026-12-06); 2, the lobby session's own option list holds the eight options, so a choice in a new row is kept (2026-12-07); 3, it holds them only when the loaded engine module has them, so the stock game and other mods still start their skirmishes (2026-12-07).",
   "stock": {
@@ -8,7 +8,7 @@
     "version": "2.602.0.199",
     "note": "The first of the files that is the stock 2.602.0.199: RelicCOH.exe.original where _DisconnectTimeout patched RelicCOH.exe, else RelicCOH.exe itself."
   },
-  "output": "HedgefireCOH.exe",
+  "output": "RelicCOH.exe",
   "section": {"name": ".hfcave", "characteristics": "0x60000020", "virtual_size": "0x1000"},
   "templates": ["scripts/templates/lobby-rows.asm"],
   "imports": {"combo_dtor": "0x0098E470"},
