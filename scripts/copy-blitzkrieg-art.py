@@ -8,10 +8,21 @@ Settings: config/blitzkrieg-copies.json (`art`). From Blitzkrieg's archives, at 
   archive holds; every effect its actions name that no stock archive holds (art/fx/<name>.*); every sound
   its actions name (sound/<name>.bsc) that no stock archive holds, with the samples that sound plays
   (sound/wav/<sample>.smf) that no stock archive holds; a sound, sample or effect that Blitzkrieg lacks
-  too (its own misspelt name, absent there as well) is listed under `missing`;
+  too (its own misspelt name, absent there as well) gets its stand-in (below) or is listed under `missing`;
 - each texture (under art/ui/ingame), as it is; a unit or vehicle icon with the world symbol and the
   portrait the game derives from it (symbols/<name>_symbol, portraits/<name>_portrait), where Blitzkrieg
-  has them.
+  has them;
+- for each munition name (a weapon's fx_munition_name, whose hits the game plays from
+  art/actions/weapons/<event>_<munition>_<surface>.action) that no stock archive has actions for: every
+  such action of Blitzkrieg's, with the effects and sounds it names and the actions it calls that no stock
+  archive holds (the US 81 mm mortar's mortar_heavy hit with neither effect nor sound before, the owner's
+  scene of 2026-12-07);
+- each action the copies name by its path under art/actions (a weapon's on_fire_actions, a projectile's
+  on_detonate_actions: the M5's firing shockwave, the 2-inch mortar shell's), the same way;
+- for a sound or effect a copy names that Blitzkrieg lacks too (its own misspelt names: the M1919A6's
+  m1919_a6_ringout, the 37 mm canister shot's 2w_stuart_shotgun_blast), the file it evidently meant, from a
+  stock archive or Blitzkrieg's, under the name the copy uses (config art.stand_ins), with the samples a
+  sound plays; the rest are listed under `missing`.
 A dependency a stock archive holds is used from there and not copied. The files land under the mod's
 Data folder at their own paths; none of them has a stock file's path (refused). Without Blitzkrieg
 installed, the files an earlier run copied are kept while they match the hashes it recorded.
@@ -54,17 +65,23 @@ def strings(data: bytes) -> set[str]:
 
 
 class Sources:
-    """The stock paths, and Blitzkrieg's archives to read from."""
+    """The stock archives and their paths, and Blitzkrieg's archives to read from."""
 
     def __init__(self, config: dict):
-        self.stock = set()
-        for relative in STOCK:
-            if (GAME / relative).is_file():
-                self.stock |= set(Archive(relative).entries)
+        self.stock_archives = [Archive(relative) for relative in STOCK if (GAME / relative).is_file()]
+        self.stock = set().union(*(set(archive.entries) for archive in self.stock_archives))
         self.bk = [Archive(relative) for relative in config['art']['archives']]
 
     def read(self, path: str) -> bytes | None:
+        """A file of Blitzkrieg's archives, the first that holds it in their mount order."""
         for archive in self.bk:
+            data = archive.read(path)
+            if data is not None:
+                return data
+        return None
+
+    def read_stock(self, path: str) -> bytes | None:
+        for archive in self.stock_archives:
             data = archive.read(path)
             if data is not None:
                 return data
@@ -75,11 +92,16 @@ class Sources:
 
 
 def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
-    """Every file to copy, by its path under Data (lower case), from Blitzkrieg's archives; and the sounds a
-    copied model names that Blitzkrieg itself lacks (its own misspelt names, which play nothing in
-    Blitzkrieg either: the M1919A6's m1919_a6_ringout)."""
+    """Every file to copy, by its path under Data (lower case), from Blitzkrieg's archives (a stand-in from
+    a stock archive or Blitzkrieg's); and the names a copy holds that Blitzkrieg itself lacks and no stand-in
+    supplies (silent in Blitzkrieg too: the deflect sound its mortar actions name, deflect_mortar_wood, as
+    the stock grenade actions name a deflect_grenade_wood that the stock game lacks)."""
     out: dict[str, bytes] = {}
     missing: list[dict] = []
+    stand_ins = {path.lower(): source.lower() for path, source in config['art'].get('stand_ins', {}).items()}
+    for path in stand_ins:
+        if path in sources.stock or sources.read(path) is not None:
+            raise SystemExit(f'{path}: a stock archive or Blitzkrieg holds it; it needs no stand-in')
 
     def take(path: str, required: bool = True):
         path = path.lower().replace('\\', '/')
@@ -92,14 +114,8 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
             return
         out[path] = data
 
-    def sound(name: str, owner: str):
-        bsc = f"sound/{name.lower().replace(chr(92), '/')}.bsc"
-        if bsc in sources.stock:
-            return
-        if sources.read(bsc) is None:
-            missing.append({'sound': bsc, 'named_by': owner})
-            return
-        take(bsc)
+    def samples(bsc: str):
+        """The samples a sound (sound/<name>.bsc) plays, where no stock archive holds them."""
         for sample in strings(out[bsc]):
             if re.match(r'(?i)weapons\\', sample):
                 smf = f"sound/wav/{sample}.smf".lower().replace('\\', '/')
@@ -107,6 +123,32 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
                     missing.append({'sample': smf, 'named_by': bsc})  # Blitzkrieg's own lack: silent there too
                     continue
                 take(smf)
+
+    def stand_in(path: str) -> bool:
+        """A file a copy names that Blitzkrieg lacks too, supplied from the file it evidently meant (config
+        art.stand_ins): False when none is configured."""
+        source = stand_ins.get(path)
+        if source is None:
+            return False
+        if path not in out:
+            data = sources.read_stock(source) or sources.read(source)
+            if data is None:
+                raise SystemExit(f'{path}: its stand-in {source} is in neither a stock archive nor Blitzkrieg\'s')
+            out[path] = data
+            if path.endswith('.bsc'):
+                samples(path)
+        return True
+
+    def sound(name: str, owner: str):
+        bsc = f"sound/{name.lower().replace(chr(92), '/')}.bsc"
+        if bsc in sources.stock:
+            return
+        if sources.read(bsc) is None:
+            if not stand_in(bsc):
+                missing.append({'sound': bsc, 'named_by': owner})
+            return
+        take(bsc)
+        samples(bsc)
 
     def stock_model(base: str) -> bool:
         return any(base + suffix in sources.stock for suffix in ('.rgo', '.rgm', '.abp'))
@@ -130,17 +172,36 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
                 take(texture)
         actc = next((c for c, _ in relic_chunky.walk(rgo.chunks) if c.cid == b'ACTC'), None)
         text = set().union(*(strings(a.data) for a in actc.children)) if actc and actc.children else set()
+        named(text, base)
+
+    def named(text: set[str], owner: str):
+        """The effects (art/fx/<name>.*) and sounds an action's text names, where no stock archive holds
+        them."""
         for fx in sorted(s for s in text if re.match(r'(?i)fx_\w+\\', s)):
             prefix = f"art/fx/{fx.lower().replace(chr(92), '/')}."
             if not any(p.startswith(prefix) for p in sources.stock):
                 found = sources.bk_paths(prefix)
-                if not found:  # Blitzkrieg's own lack (its mortar shell's fx_special\Xortar_trail_00): none there either
-                    missing.append({'effect': fx, 'named_by': base})
+                if not found:  # Blitzkrieg's own lack: none there either, unless a stand-in is configured
+                    if not [stand_in(path) for path in stand_ins if path.startswith(prefix)]:
+                        missing.append({'effect': fx, 'named_by': owner})
                     continue
                 for path in found:
                     take(path)
         for name in sorted(s for s in text if re.match(r'(?i)weapons\\', s)):
-            sound(name, base)
+            sound(name, owner)
+
+    def action(path: str):
+        """An action file of Blitzkrieg's (a Relic chunky DATAACTN), with what it names and the actions it
+        calls (\\Terrain\\physics_big_explosion: art/actions/terrain/...) that no stock archive holds."""
+        if path in out or path in sources.stock:
+            return
+        take(path)
+        text = strings(out[path])
+        named(text, path)
+        for call in sorted(s for s in text if re.match(r'^\\[A-Za-z0-9_\\]+$', s)):
+            called = f"art/actions{call.lower().replace(chr(92), '/')}.action"
+            if called not in sources.stock and sources.read(called) is not None:
+                action(called)
 
     def animator(base: str, abp: bytes):
         """An animator blueprint at `base` (no extension): it and the models and blueprints its `model` list
@@ -179,6 +240,30 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         if family:
             for derived in (f'art/ui/ingame/symbols/{family.group(2)}_symbol.rgt', f'art/ui/ingame/portraits/{family.group(2)}_portrait.rgt'):
                 take(derived, required=False)
+    # The surfaces a round lands on are the ones the stock rain hits (art/actions/terrain/weather/
+    # hit_rain_<surface>.action), so airburst's actions are not airburst_small's.
+    surfaces = sorted({m.group(1) for p in sources.stock if (m := re.match(r'^art/actions/terrain/weather/hit_rain_(.+)\.action$', p))})
+    if 'dirt' not in surfaces:
+        raise SystemExit('the stock rain actions name no surfaces: the stock archives were not read')
+    for munition in config['art'].get('munitions', []):
+        pattern = re.compile(rf'^art/actions/weapons/(?:hit|deflect)_{re.escape(munition.lower())}_(?:{"|".join(map(re.escape, surfaces))})\.action$')
+        if any(pattern.match(p) for p in sources.stock):
+            raise SystemExit(f'{munition}: the stock art has its actions; the weapons use those')
+        found = [p for p in sources.bk_paths('art/actions/weapons/') if pattern.match(p)]
+        if not found:
+            raise SystemExit(f'{munition}: Blitzkrieg has no actions for it either')
+        for path in found:
+            action(path)
+    for name in config['art'].get('actions', []):
+        path = f"art/actions/{name.lower().replace(chr(92), '/')}.action"
+        if path in sources.stock:
+            raise SystemExit(f'{name}: the stock art has this action; the copies use it')
+        if sources.read(path) is None:
+            raise SystemExit(f'{name}: Blitzkrieg has no such action either')
+        action(path)
+    unused = sorted(set(stand_ins) - set(out))
+    if unused:
+        raise SystemExit(f'stand-ins no copy names: {", ".join(unused)}')
     return out, missing
 
 

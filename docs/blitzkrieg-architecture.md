@@ -377,6 +377,12 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
    in the stock archives needs nothing; one that resolves only in Blitzkrieg is copied too. A unit
    or vehicle icon also brings the world symbol and portrait the game derives from its name
    ([measured](#measured-in-game)), and a model may be an animator blueprint (`.abp`) naming others.
+   Actions count too: those a weapon or projectile names by path under `art/actions` (its firing and
+   detonation), and those the engine builds from a weapon's `fx_munition_name` where its round lands
+   (`art/actions/weapons/<hit|deflect>_<munition>_<surface>.action`), which no file names: a weapon
+   whose munition has them only in Blitzkrieg fires silent, invisible rounds
+   ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-copies-effects-and-sounds-2026-12-07)).
+   A name Blitzkrieg misspells and lacks itself gets the file it evidently meant, under that name.
 3. Give copied blueprints `hedgefire_` names where a stock file of the same path exists
    and must keep its stock behaviour, and update every reference to the new path.
 4. Move Blitzkrieg string IDs into a Hedgefire range in `scripts/lib/localization.js`

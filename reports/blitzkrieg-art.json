@@ -5,9 +5,764 @@
  "source": "Blitzkrieg archives",
  "files": [
   {
+   "file": "art/actions/weapons/deflect_airburst_small_armour.action",
+   "sha256": "49538b8a34153e4c11d135efe7306a2912451da240b3cbde7f9ac19ac28065d2",
+   "bytes": 165
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_barbwire.action",
+   "sha256": "f61cae3a1e08a0c33b140c3c1a90d7d643ea83989af938b6ce432f16e04d9af7",
+   "bytes": 167
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_building_brick.action",
+   "sha256": "ea3e39dcdb4e7d3b528ef807c38bd13714fd542367b3f54c4f13356cf98eb22f",
+   "bytes": 173
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_building_metal.action",
+   "sha256": "7e98089ce96408444fc4f89fb05db6fd4de496f974c2f7b7d10d89d664aec5b6",
+   "bytes": 173
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_building_shingle.action",
+   "sha256": "182b33fbb5232cb4e984a4644c9553614d1be6cd85f48fc55f8133d321913174",
+   "bytes": 175
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_building_stone.action",
+   "sha256": "86d453c30abb454818f0de61d39bf44cbc4aa88e897427eccc114dcaeb8220a3",
+   "bytes": 173
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_building_stucco.action",
+   "sha256": "36e8dd7afe33b346dc7b19f846a3db2376b2bcb6d61a2ed5b8872b69c12a2ce1",
+   "bytes": 174
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_building_terracotta.action",
+   "sha256": "33fc20fd93ac56ca428b2e8183ff0d6e2d7c1e4bec1387df5ef7df9a7f041df2",
+   "bytes": 178
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_building_wood.action",
+   "sha256": "c7d0595652e0bf44d101b228f3a882da5438a9851cac6c46ca7478ef54816faa",
+   "bytes": 172
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_canvasarmour.action",
+   "sha256": "da9a9d156ff6c17b2c7210305021977d82adbf173c49cf8bed420216eb2c6d9b",
+   "bytes": 171
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_dirt.action",
+   "sha256": "e5571b449ff0cc73bb2956808dd2b6b4d870335995c6a06d4b03732deead1e52",
+   "bytes": 163
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_flesh.action",
+   "sha256": "bf366d29ac6ab19d32485bd0c8a7ad3e52f666390febcc2b6e1d146100558c63",
+   "bytes": 164
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_foliage.action",
+   "sha256": "ddc082ae8732ea06fda1e0fd12593c8ba7bbdfa10f443c55a2849c102edfdb44",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_grass.action",
+   "sha256": "1d8cd7b23df7a6a2a5068d80120a5a1be530ef6e95839cca7dbe71bc71ba2e78",
+   "bytes": 164
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_metal.action",
+   "sha256": "31d8a4240243c9897697ae9b4486b7d66cc32d2b098a8958d33fcd0697760bb9",
+   "bytes": 164
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_mud.action",
+   "sha256": "0babfe1b43d98e7e9d7880a8548b4e1b764a07784e24ed36b4fd1e3f50b444c9",
+   "bytes": 162
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_sand.action",
+   "sha256": "237e2e93ecd27da54ca642b08292f86dc819527a528a15feda85a9851259a0ba",
+   "bytes": 163
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_sandbag.action",
+   "sha256": "955a20f0d08dd52191f91f30fb32d664ac1d18296f84a2427e6d003fc06c050b",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_stone.action",
+   "sha256": "21b01602830a1b42f5b3ed8cb37b2e4e5b5cbc200a62a112e67bcfcd5c9dd6d4",
+   "bytes": 164
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_stonebridge.action",
+   "sha256": "85fad710e8fff304a38c86a13467b9959b61880fa451f84b0f1151b629ccb7ad",
+   "bytes": 170
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_stoneobj.action",
+   "sha256": "feb1cb66878b0bc89ce73c760132e8f008501247a7e5cfc3e993ae571fa0357c",
+   "bytes": 167
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_stucco.action",
+   "sha256": "2f154f7e43487596bbb8ea319e17c74a5d486117447954820b3f476e77daa959",
+   "bytes": 165
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_water.action",
+   "sha256": "c3ee7768555f06350cfa7c7fc0245c260f35fad0151b80af9ddf26be78416756",
+   "bytes": 164
+  },
+  {
+   "file": "art/actions/weapons/deflect_airburst_small_wood.action",
+   "sha256": "b8031b1008dd786252f5d482f9794ed83de412710b88d5729232f5c1d849a016",
+   "bytes": 163
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_armour.action",
+   "sha256": "93d5698b32873488261a3dc8c43596cdae27909c10d878715443203a61ee370a",
+   "bytes": 158
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_barbwire.action",
+   "sha256": "203a073c0370e67e02ff2a3451a07df812b0b849aff15699b78fe918bd063fac",
+   "bytes": 160
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_building_brick.action",
+   "sha256": "53bd747e0dad90721ebf1a63f48cacab4b5efca21edd5e36358fe392548cb64e",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_building_metal.action",
+   "sha256": "c1d47cc4863a5a0c8f71fc9627bf40a93904164f68e0eeec06744be1c88eca94",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_building_shingle.action",
+   "sha256": "21026f8df5caf223d539cf5c6ebb225f34f9ef4de2f7a0c7e17cd6540be9f5e8",
+   "bytes": 168
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_building_stone.action",
+   "sha256": "74d7be983954d39cbae0a1f0cd3c1fe05b5024b565bd4c887caab60aedb82b4b",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_building_stucco.action",
+   "sha256": "e885d7957df9968806b6306ff534d1371687b7e173b1266255185df2895a8138",
+   "bytes": 167
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_building_terracotta.action",
+   "sha256": "027c165f9868b0a0d402330fa1f961abeef37101ccecf2d840dfa0950c63114f",
+   "bytes": 171
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_building_wood.action",
+   "sha256": "c0e9cd6f72c3551a2a6174bc9f82cab7e0cdb8560ee181cb6ceb3be02247de78",
+   "bytes": 165
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_canvasarmour.action",
+   "sha256": "63ded0be8878bc18833ed6480b27389afeb87b09d2111c47b69ecb8632bcb93c",
+   "bytes": 164
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_dirt.action",
+   "sha256": "bcf8fad0765e343f0077ae4256f638f2c6405fedee141a944c7a4cca512abd4b",
+   "bytes": 156
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_flesh.action",
+   "sha256": "74988996e6f84237c6504508ecede24d97cfaf86d000aa6c9f19764eb29e2f53",
+   "bytes": 157
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_foliage.action",
+   "sha256": "662491fd0db69e5b313e1306ff4d426876ee7a7c0c7178229d91b1e62efc76e9",
+   "bytes": 159
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_grass.action",
+   "sha256": "80d0682a9068f0766b680a30111c823e705a9ce8f5bb2d9639966a8a39cf75a6",
+   "bytes": 157
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_metal.action",
+   "sha256": "dcb3a744a1199bf7f2e433a4c338df85a569d7951e378650c65a3ee5478ec389",
+   "bytes": 157
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_mud.action",
+   "sha256": "ad1274c78378d8a75f4ea9e8896038e6444240f5858e4e5772b8ee5092b02303",
+   "bytes": 155
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_sand.action",
+   "sha256": "22ff71751ab9121285504c24d929a7ba68744bec29c909ffb7a0cc98782ec0d3",
+   "bytes": 156
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_sandbag.action",
+   "sha256": "66849f6d162c65138feefd88b38d13493a9376879d067475825211905452d2c0",
+   "bytes": 159
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_stone.action",
+   "sha256": "c34bb125a33fe38c36ce7815437af0ac9e31a8f050f6a73df6153dfb148ca84d",
+   "bytes": 157
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_stonebridge.action",
+   "sha256": "a86dae37a6a3d7d8318d8d221f059d00e59482a58e94472d41ae609d050988fd",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_stoneobj.action",
+   "sha256": "85e4d672df5a25f01e91679b0ffec7049d9f8ef678672a6cdb66492afb3699f8",
+   "bytes": 160
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_stucco.action",
+   "sha256": "b021055a3ece2a40ab84b1a44e8484f93f66e19c58ff2ecc2f87ff1830ab1124",
+   "bytes": 544
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_water.action",
+   "sha256": "037388b24b0257d26c55a2470305e7974d8df826d3b747eeb71062e3a5aecdfd",
+   "bytes": 439
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_heavy_wood.action",
+   "sha256": "f8a206ee65d04d9cd41c6a8855aedb555a64e5cc96f9135f8769ec98a5e486f7",
+   "bytes": 439
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_armour.action",
+   "sha256": "93d5698b32873488261a3dc8c43596cdae27909c10d878715443203a61ee370a",
+   "bytes": 158
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_barbwire.action",
+   "sha256": "203a073c0370e67e02ff2a3451a07df812b0b849aff15699b78fe918bd063fac",
+   "bytes": 160
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_building_brick.action",
+   "sha256": "53bd747e0dad90721ebf1a63f48cacab4b5efca21edd5e36358fe392548cb64e",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_building_metal.action",
+   "sha256": "c1d47cc4863a5a0c8f71fc9627bf40a93904164f68e0eeec06744be1c88eca94",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_building_shingle.action",
+   "sha256": "21026f8df5caf223d539cf5c6ebb225f34f9ef4de2f7a0c7e17cd6540be9f5e8",
+   "bytes": 168
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_building_stone.action",
+   "sha256": "74d7be983954d39cbae0a1f0cd3c1fe05b5024b565bd4c887caab60aedb82b4b",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_building_stucco.action",
+   "sha256": "e885d7957df9968806b6306ff534d1371687b7e173b1266255185df2895a8138",
+   "bytes": 167
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_building_terracotta.action",
+   "sha256": "027c165f9868b0a0d402330fa1f961abeef37101ccecf2d840dfa0950c63114f",
+   "bytes": 171
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_building_wood.action",
+   "sha256": "c0e9cd6f72c3551a2a6174bc9f82cab7e0cdb8560ee181cb6ceb3be02247de78",
+   "bytes": 165
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_canvasarmour.action",
+   "sha256": "63ded0be8878bc18833ed6480b27389afeb87b09d2111c47b69ecb8632bcb93c",
+   "bytes": 164
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_dirt.action",
+   "sha256": "bcf8fad0765e343f0077ae4256f638f2c6405fedee141a944c7a4cca512abd4b",
+   "bytes": 156
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_flesh.action",
+   "sha256": "74988996e6f84237c6504508ecede24d97cfaf86d000aa6c9f19764eb29e2f53",
+   "bytes": 157
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_foliage.action",
+   "sha256": "662491fd0db69e5b313e1306ff4d426876ee7a7c0c7178229d91b1e62efc76e9",
+   "bytes": 159
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_grass.action",
+   "sha256": "80d0682a9068f0766b680a30111c823e705a9ce8f5bb2d9639966a8a39cf75a6",
+   "bytes": 157
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_metal.action",
+   "sha256": "dcb3a744a1199bf7f2e433a4c338df85a569d7951e378650c65a3ee5478ec389",
+   "bytes": 157
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_mud.action",
+   "sha256": "ad1274c78378d8a75f4ea9e8896038e6444240f5858e4e5772b8ee5092b02303",
+   "bytes": 155
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_sand.action",
+   "sha256": "22ff71751ab9121285504c24d929a7ba68744bec29c909ffb7a0cc98782ec0d3",
+   "bytes": 156
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_sandbag.action",
+   "sha256": "66849f6d162c65138feefd88b38d13493a9376879d067475825211905452d2c0",
+   "bytes": 159
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_stone.action",
+   "sha256": "c34bb125a33fe38c36ce7815437af0ac9e31a8f050f6a73df6153dfb148ca84d",
+   "bytes": 157
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_stonebridge.action",
+   "sha256": "a86dae37a6a3d7d8318d8d221f059d00e59482a58e94472d41ae609d050988fd",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_stoneobj.action",
+   "sha256": "85e4d672df5a25f01e91679b0ffec7049d9f8ef678672a6cdb66492afb3699f8",
+   "bytes": 160
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_stucco.action",
+   "sha256": "b021055a3ece2a40ab84b1a44e8484f93f66e19c58ff2ecc2f87ff1830ab1124",
+   "bytes": 544
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_water.action",
+   "sha256": "037388b24b0257d26c55a2470305e7974d8df826d3b747eeb71062e3a5aecdfd",
+   "bytes": 439
+  },
+  {
+   "file": "art/actions/weapons/deflect_mortar_light_wood.action",
+   "sha256": "f8a206ee65d04d9cd41c6a8855aedb555a64e5cc96f9135f8769ec98a5e486f7",
+   "bytes": 439
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_armour.action",
+   "sha256": "198b5612b2518dc2a06717e772c0a7450f357db646747f9cf48b4af061502749",
+   "bytes": 161
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_barbwire.action",
+   "sha256": "4ab2b49ba6cbec83672938756ed76d2ac2489cdb5fa2cf6d321c952e062e2a6f",
+   "bytes": 163
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_building_brick.action",
+   "sha256": "de60051df6b3957ebcedaa6c48d73c369482366ba5de3c444ac5f7465a04289c",
+   "bytes": 169
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_building_metal.action",
+   "sha256": "f9fe1b222b4ecb4bb36b09b951987aa134e2f956b3c27b3e20c5dc315caf7885",
+   "bytes": 169
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_building_shingle.action",
+   "sha256": "02e5bf8ff7b05fab065288ef1fed795bb2fda2c8c85aea6261769e42ee836ae1",
+   "bytes": 171
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_building_stone.action",
+   "sha256": "09e59c25ab00b0a7bad54f5e01711d1384287c9a37952721682b400bc1ec2cc6",
+   "bytes": 169
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_building_stucco.action",
+   "sha256": "393ca61d49cc6d889c90abafdd5567e968c804d1a5ad9907fd873a149a0657cc",
+   "bytes": 170
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_building_terracotta.action",
+   "sha256": "c102ddd85ca7f814230f80c6a4ae0d51b927e63a0158129d51ebf2daddd6f40c",
+   "bytes": 174
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_building_wood.action",
+   "sha256": "3b25ba0b80869517357dc1e2690a3fe510ddb63df0c5f3012d8efc0e6b02a4c5",
+   "bytes": 168
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_canvasarmour.action",
+   "sha256": "4d2deec8fa8f373b4b7fc17dea9ca69c9992bd84186a8a11d92e6ecd14d4e8ed",
+   "bytes": 167
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_dirt.action",
+   "sha256": "2a1cf16b38acedd794cfbf0da0754ac6cbdbbc85d8aaad32267632ee6a111cc5",
+   "bytes": 853
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_flesh.action",
+   "sha256": "ead47744e95967dbbace050241ef703b896e2496754bcbedf8ab6178fedc6f3e",
+   "bytes": 160
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_foliage.action",
+   "sha256": "8db8ab6578c920b6e0a008888a4f36d6db1b2ad7b71f51aa4098032054fe39b7",
+   "bytes": 162
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_grass.action",
+   "sha256": "ec74adeb641c9b4a77888a66a7288f03a5bbd6b35803a436ea4c5b2ba702ad45",
+   "bytes": 160
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_metal.action",
+   "sha256": "edfb516526ec93aed0124c1a2bb1b97835e9bfd082b6619b99348e4a9c8e4c58",
+   "bytes": 160
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_mud.action",
+   "sha256": "befc4d23e3a741798b93f96a7ec54048d9605638f1630e00d9e2e3e0f3944113",
+   "bytes": 158
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_sand.action",
+   "sha256": "1031c00ddd19818e1ad58567efcc5219d72959048288dbd5a196a18f7508b682",
+   "bytes": 159
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_sandbag.action",
+   "sha256": "7e642757f88b91b3f87dbd69d74a11ef40b9be59b12b3d3e0a076e67c656b778",
+   "bytes": 162
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_stone.action",
+   "sha256": "b807578b156fb26b12f3b26ca9697d151ca4b665426fa95b3c5a32dfd1b06758",
+   "bytes": 160
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_stonebridge.action",
+   "sha256": "13a8da858c8ca66787749388ca2fca7832811e292926b1e396352f0db7b01baa",
+   "bytes": 166
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_stoneobj.action",
+   "sha256": "7992751b771b034d49352acfdc969ff8fba1a401e1a69f58438d4ee507f9643a",
+   "bytes": 163
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_stucco.action",
+   "sha256": "7ead645b187e87aaedf426cc5f405fa8e1f1202e350a65985e5322e0e684b9ca",
+   "bytes": 161
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_water.action",
+   "sha256": "67281c2eb9604e863f8eb7c836eb8670fba14385635b3747fab247e969e5f427",
+   "bytes": 726
+  },
+  {
+   "file": "art/actions/weapons/hit_airburst_small_wood.action",
+   "sha256": "9a8f8c04c71505918cb01d6f5cfb5835d3dddb28632b54bc28b1bf158d01cd47",
+   "bytes": 159
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_armour.action",
+   "sha256": "3c22bdf80a95b834a9bc538369fe8d10f5005361c6cebcf1993f4aa99c2d5ad0",
+   "bytes": 972
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_barbwire.action",
+   "sha256": "554c7b33f7781ccc439c355bf6f13ed7938b842fc2b805dbf197c9240c6a3aef",
+   "bytes": 889
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_building_brick.action",
+   "sha256": "67937b00a825965fffa514c9e63ab43feec1d092053a15102feda241c4ca68cc",
+   "bytes": 622
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_building_metal.action",
+   "sha256": "7ff0d7b79739616e4f32e74fbc81f6776168c0520ad70f495ac13cd51c217d99",
+   "bytes": 713
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_building_shingle.action",
+   "sha256": "6ac365e1cd50e903215e769df8ab04c60dd15fe9369ad2ae5e10e0af6c010b24",
+   "bytes": 626
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_building_stone.action",
+   "sha256": "a61602e9fef21de6253649567491f4fc99f185bc2b22bb08fbd6f6f6bcaa0e71",
+   "bytes": 633
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_building_stucco.action",
+   "sha256": "69da3faccca76fcead47005fbe5901bea69b564dd9cea822a75b5d4e32aa5cf5",
+   "bytes": 634
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_building_terracotta.action",
+   "sha256": "6678f89d9098f0615377002feef41ef107a389f46271454b47248ea5c595911b",
+   "bytes": 641
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_building_wood.action",
+   "sha256": "8d93cfcfd422eeec300af3aa9feb2d974db2681f00b902d35954e62d12341b31",
+   "bytes": 711
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_canvasarmour.action",
+   "sha256": "bf3d4c5bf9e35cb360c153d5a905bf57014eeabe22e8112fe6bc35197e2eec87",
+   "bytes": 715
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_dirt.action",
+   "sha256": "c989869eb822e1b63348dde4b13dd42abbb84380f9a44e5ddd955dc43c40e51b",
+   "bytes": 1166
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_flesh.action",
+   "sha256": "c989869eb822e1b63348dde4b13dd42abbb84380f9a44e5ddd955dc43c40e51b",
+   "bytes": 1166
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_foliage.action",
+   "sha256": "c989869eb822e1b63348dde4b13dd42abbb84380f9a44e5ddd955dc43c40e51b",
+   "bytes": 1166
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_grass.action",
+   "sha256": "e5c43267e2b8220f25a058acddc918171bf151fde92b18c49b68bf791aeca852",
+   "bytes": 1162
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_metal.action",
+   "sha256": "0198b8b69ee7a8352436e6ba99ff50b3d9f87a58826fa4738e0418e7fc170cc2",
+   "bytes": 704
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_mud.action",
+   "sha256": "e5c43267e2b8220f25a058acddc918171bf151fde92b18c49b68bf791aeca852",
+   "bytes": 1162
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_sand.action",
+   "sha256": "c989869eb822e1b63348dde4b13dd42abbb84380f9a44e5ddd955dc43c40e51b",
+   "bytes": 1166
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_sandbag.action",
+   "sha256": "6b7f837d595a1cccd48b8dbe60326d5d3550dff43b4c110533457f92f9bed0d7",
+   "bytes": 1169
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_stone.action",
+   "sha256": "80fb140e07129a8271c2bd1ecb1b0bb72e08a9f3ede2d64afaf7b73bb3b5df8a",
+   "bytes": 1164
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_stonebridge.action",
+   "sha256": "3aacad1a85fd1ecc39999552b1232fd211df3995067cf1e9b9290a378a2018f1",
+   "bytes": 1177
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_stoneobj.action",
+   "sha256": "3aacad1a85fd1ecc39999552b1232fd211df3995067cf1e9b9290a378a2018f1",
+   "bytes": 1177
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_stucco.action",
+   "sha256": "5d1c1e59d4f9597be4709ae1bf8991b37c99e9809320200240c5f1fbc1493e51",
+   "bytes": 1166
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_water.action",
+   "sha256": "19430af8aa585f5a4e664507345d33153b38c7ac1a9a204ea9d7b71508ce7b29",
+   "bytes": 888
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_heavy_wood.action",
+   "sha256": "5d1c1e59d4f9597be4709ae1bf8991b37c99e9809320200240c5f1fbc1493e51",
+   "bytes": 1166
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_armour.action",
+   "sha256": "09894d8385294bef956ff277f1bf88beccc64a9a6684820539e519eed49d17fa",
+   "bytes": 709
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_barbwire.action",
+   "sha256": "1af8d1f15c1e5c1d07bb4fbea3b6836597982458d2978aca2d29ecc92c8fdc1b",
+   "bytes": 626
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_building_brick.action",
+   "sha256": "21a574ba42a9a4df79f269d017aec71905f65e791274039116d389ae783a492d",
+   "bytes": 616
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_building_metal.action",
+   "sha256": "7ff0d7b79739616e4f32e74fbc81f6776168c0520ad70f495ac13cd51c217d99",
+   "bytes": 713
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_building_shingle.action",
+   "sha256": "c2e787974ca734356ba2e84565007f51ceeeba2f1ed22d44146f87e0138e1b28",
+   "bytes": 620
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_building_stone.action",
+   "sha256": "fdf03d10e8546c1a501728833ef246d5c2ea0d19c6c929fb892d5013acad024c",
+   "bytes": 627
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_building_stucco.action",
+   "sha256": "0365986a52d2d73784073a9a7817768e2b448a8c1fd1f534d84ebbc8bfb077b7",
+   "bytes": 628
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_building_terracotta.action",
+   "sha256": "b708fc736b520ded116116b7570f96f8908a2d3e01327a5f846785bbd9e93189",
+   "bytes": 635
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_building_wood.action",
+   "sha256": "8d93cfcfd422eeec300af3aa9feb2d974db2681f00b902d35954e62d12341b31",
+   "bytes": 711
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_canvasarmour.action",
+   "sha256": "bf3d4c5bf9e35cb360c153d5a905bf57014eeabe22e8112fe6bc35197e2eec87",
+   "bytes": 715
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_dirt.action",
+   "sha256": "89f4249df773a2b700fa794038d155ebb419ae7a589b103e84110435c318dbb2",
+   "bytes": 622
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_flesh.action",
+   "sha256": "89f4249df773a2b700fa794038d155ebb419ae7a589b103e84110435c318dbb2",
+   "bytes": 622
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_foliage.action",
+   "sha256": "89f4249df773a2b700fa794038d155ebb419ae7a589b103e84110435c318dbb2",
+   "bytes": 622
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_grass.action",
+   "sha256": "89f4249df773a2b700fa794038d155ebb419ae7a589b103e84110435c318dbb2",
+   "bytes": 622
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_metal.action",
+   "sha256": "0198b8b69ee7a8352436e6ba99ff50b3d9f87a58826fa4738e0418e7fc170cc2",
+   "bytes": 704
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_mud.action",
+   "sha256": "89f4249df773a2b700fa794038d155ebb419ae7a589b103e84110435c318dbb2",
+   "bytes": 622
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_sand.action",
+   "sha256": "89f4249df773a2b700fa794038d155ebb419ae7a589b103e84110435c318dbb2",
+   "bytes": 622
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_sandbag.action",
+   "sha256": "d72eb447caee265aeb60e6404c3171ddc70fceb2210decc62428a293528dd3c8",
+   "bytes": 625
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_stone.action",
+   "sha256": "99f10e430df51c34815d507053da77eef0db9c3dedad7ee840ba80cce3ed52b8",
+   "bytes": 620
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_stonebridge.action",
+   "sha256": "2493db0bc4e501a6879979487b3eaf72e584b74d5d9d8cd1ecc51eb8f2449a43",
+   "bytes": 633
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_stoneobj.action",
+   "sha256": "2493db0bc4e501a6879979487b3eaf72e584b74d5d9d8cd1ecc51eb8f2449a43",
+   "bytes": 633
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_stucco.action",
+   "sha256": "89f4249df773a2b700fa794038d155ebb419ae7a589b103e84110435c318dbb2",
+   "bytes": 622
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_water.action",
+   "sha256": "3d7f7b94e520065bf89f55dbf0461548327609a2188aa23ef64503892e520446",
+   "bytes": 631
+  },
+  {
+   "file": "art/actions/weapons/hit_mortar_light_wood.action",
+   "sha256": "89f4249df773a2b700fa794038d155ebb419ae7a589b103e84110435c318dbb2",
+   "bytes": 622
+  },
+  {
+   "file": "art/actions/weapons/splash_damage/canister_m3.action",
+   "sha256": "37f5f233fe93c29509d3a1126fdeab211f47a73641aa9db16961382148ffb1c8",
+   "bytes": 391
+  },
+  {
+   "file": "art/actions/weapons/splash_damage/canister_m3_muzzle.action",
+   "sha256": "bb0cfdb8fd0e3a1b4547614e4fcabb2095e65cf3d7a1fde655bacf6e353fb7a8",
+   "bytes": 375
+  },
+  {
+   "file": "art/actions/weapons/splash_damage/shockwave.action",
+   "sha256": "72ad6ea8da60aa59b14960dd98797969ab5e8a6f14f61bff3f8813ea26da2e19",
+   "bytes": 345
+  },
+  {
+   "file": "art/actions/weapons/splash_damage/shockwave_antitank_pak43.action",
+   "sha256": "3fd5193c397025b0036942215c365fb70b736a4767ebac33602c7e150c9d8a38",
+   "bytes": 1524
+  },
+  {
+   "file": "art/actions/weapons/splash_damage/shockwave_atgun_m5.action",
+   "sha256": "f7b517a45dd9f37a9e1d56642bacdedcd013806eab39f751dfe6cc92c11cfec0",
+   "bytes": 661
+  },
+  {
+   "file": "art/fx/fx_damage/glass/glass_09_new.bfx",
+   "sha256": "13ee3280030357bbede6146174de1a237b56c884024c23cf9e1541e2f9a072d7",
+   "bytes": 5694
+  },
+  {
    "file": "art/fx/fx_special/smoke_grenade_99.bfx",
    "sha256": "dfa2e7ba298c8cc579ae3aed70a61235df788c9fea3f992769dfde51a7750c57",
    "bytes": 1391
+  },
+  {
+   "file": "art/fx/fx_special/xortar_trail_00.bfx",
+   "sha256": "8230536532a58c81f9769238d0ae4c818d90e30d21bfc4a4a38617ea51865f62",
+   "bytes": 316
   },
   {
    "file": "art/models/environment/fx/smokeboxfiring.rgm",
@@ -1580,9 +2335,24 @@
    "bytes": 9995
   },
   {
+   "file": "sound/weapons/cw_37mm/2w_stuart_shotgun_blast.bsc",
+   "sha256": "638af87def4826802b9a5b341d9cbc7bb3f558eaa55b6e06c16961a00b4e6d04",
+   "bytes": 2059
+  },
+  {
+   "file": "sound/weapons/cw_37mm/aw_stuart_shotgun_blast.bsc",
+   "sha256": "638af87def4826802b9a5b341d9cbc7bb3f558eaa55b6e06c16961a00b4e6d04",
+   "bytes": 2059
+  },
+  {
    "file": "sound/weapons/m1919a4/m1919a4_fire.bsc",
    "sha256": "b254bdae4e6a2f3b8d88505743e4f06c97c8493910125303be2138df065d2805",
    "bytes": 1869
+  },
+  {
+   "file": "sound/weapons/m1919a6/m1919_a6_ringout.bsc",
+   "sha256": "45f91f76c3a4a381607af20168881c7bb9fd855670e2d617c84014d149fe8e31",
+   "bytes": 5925
   },
   {
    "file": "sound/weapons/m1919a6/m1919a6_fire.bsc",
@@ -1595,23 +2365,167 @@
    "bytes": 11591
   }
  ],
- "bytes": 29805808,
+ "bytes": 29882174,
  "missing": [
   {
-   "sound": "sound/weapons/m1919a6/m1919_a6_ringout.bsc",
-   "named_by": "art/models/weapons/american/small_arms/m1919a6_lmg/m1919a6_lmg"
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_armour.action"
   },
   {
-   "sound": "sound/weapons/cw_37mm/2w_stuart_shotgun_blast.bsc",
-   "named_by": "art/models/races/allies/vehicles/m3_37mm/m3_37mm"
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_barbwire.action"
   },
   {
-   "sound": "sound/weapons/cw_37mm/aw_stuart_shotgun_blast.bsc",
-   "named_by": "art/models/races/allies/vehicles/m3_37mm/m3_37mm"
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_brick.action"
   },
   {
-   "effect": "fx_special\\Xortar_trail_00",
-   "named_by": "art/models/races/allies/projectiles/mortar"
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_metal.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_shingle.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_stone.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_stucco.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_terracotta.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_wood.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_canvasarmour.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_dirt.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_flesh.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_foliage.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_grass.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_metal.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_mud.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_sand.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_sandbag.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_stone.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_heavy_stoneobj.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_armour.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_barbwire.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_building_brick.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_building_metal.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_building_shingle.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_building_stone.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_building_stucco.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_building_terracotta.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_building_wood.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_canvasarmour.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_dirt.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_flesh.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_foliage.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_grass.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_metal.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_mud.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_sand.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_sandbag.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_stone.action"
+  },
+  {
+   "sound": "sound/weapons/deflect_mortar_wood.bsc",
+   "named_by": "art/actions/weapons/deflect_mortar_light_stoneobj.action"
   }
  ],
  "failures": []

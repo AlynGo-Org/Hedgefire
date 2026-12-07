@@ -78,7 +78,11 @@ Read on 2026-12-07 in the owner's game logs (the scene of that day): the sound l
 `sound\weapons\cw_37mm\...` and several explosion and debris sounds; the warnings log holds about
 10,200 "SPDx10 -- Unable to create vertex declaration" errors (`CreateInputLayout`, E_INVALIDARG),
 all in the two minutes the teams were on screen. Which of them stock runs show too is to be measured
-against a stock run before any is called a defect of the copies.
+against a stock run before any is called a defect of the copies. Read in the files since
+([the copies' effects and sounds](#built-the-copies-effects-and-sounds-2026-12-07)): the M1919A6's
+ringout and the 37 mm gun's canister blasts are Blitzkrieg's own misspelt names, which now play the
+sound each meant; `50_cal_ringout_test_2` is named by no file of the mod or of the stock game, only by
+Blitzkrieg's own half-track models.
 
 ## What Blitzkrieg has
 
@@ -390,6 +394,42 @@ saves for a unit, and takes first claim on the AI's manpower until it asks for i
 unit budget does while its base is under attack.
 Hedgefire's copy of the stock unit purchase gives the page's teams no demand, so only this budget makes
 them.
+
+## Built: the copies' effects and sounds (2026-12-07)
+
+The owner's scene of 2026-12-07 found the US 81 mm mortar's shells landing with neither effect nor
+sound. The copies lacked two kinds of file that no name in the mod pointed the reference check at,
+and four names that Blitzkrieg itself misspells played nothing:
+
+- **Where a round lands.** The engine plays `art/actions/weapons/<event>_<munition>_<surface>.action`,
+  a name it builds itself: the event `hit` or `deflect`, the munition the weapon's `fx_munition_name`,
+  the surface the `fx_material_name` of what was hit or the terrain's (the 24 surfaces the stock rain
+  action covers, `art/actions/terrain/weather/hit_rain_<surface>`). Three munitions of the copies have
+  such actions only in Blitzkrieg's art: `mortar_heavy` (the US 81 mm mortar), `mortar_light` (the
+  British 2-inch mortar's barrage) and `airburst_small` (the Granatwerfer 42's airburst barrage). Their
+  144 actions are copied (`config/blitzkrieg-copies.json` `art.munitions`); the effects and sounds they
+  name are the stock game's.
+- **Actions named by their path.** A weapon's `on_fire_actions` and a projectile's `explosion_ext`
+  `on_detonate_actions` name actions under `art/actions` (`dca_action_name`). Five of the copies' are
+  only Blitzkrieg's and are copied (`art.actions`): the shockwave where the 2-inch and 50 mm mortar
+  shells burst, the 37 mm gun's canister shot (its muzzle and its spread), and the M5's and the
+  Pak 43's firing shockwave, with the one effect they name that no stock archive holds
+  (`fx_damage/glass/glass_09_new`).
+- **Blitzkrieg's own misspelt names** (ruling of 2026-12-07, after the owner's "every copy brings
+  everything that belongs to it"): each gets the file it evidently meant, under the name the copy uses
+  (`art.stand_ins`). The M1919A6's ringout, `m1919_a6_ringout`, is Blitzkrieg's `m1919a6_ringouts`
+  (its `m1919a6_a6_ringouts` plays the same samples). The M3 37 mm gun's canister blast, its firing
+  sound, `2w_stuart_shotgun_blast` and `aw_stuart_shotgun_blast`, is the stock Stuart's
+  `cw_stuart_shotgun_blast` from the same folder (Blitzkrieg's `cw_stuart_shotgun_blas2` plays a speech
+  line). The 81 mm shell's trail, `fx_special\Xortar_trail_00`, is the stock `mortar_trail_00`.
+  The deflect sound Blitzkrieg's mortar actions name, `deflect_mortar_wood`, gets none: the stock
+  game's own grenade actions name a `deflect_grenade_wood` that it lacks as well, so a deflected
+  round is silent in both games.
+
+`scripts/check-blitzkrieg-references.js` finds both kinds now. It reads the names under `art/actions/`
+and the action files' own strings, and it fails a mod weapon whose munition has an action that only
+Blitzkrieg holds. Without the 144 copies it failed exactly the three munitions; without the five named
+actions it failed the six references to them.
 
 ## Approaches considered
 

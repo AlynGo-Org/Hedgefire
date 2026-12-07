@@ -11,9 +11,10 @@
 //   the mod source or in the stock attributes (reference/vanilla: the AttribArchive the module mounts).
 // - Art and sound names: every other string value of those RGD files, and every printable string of the
 //   mod's blueprints (.abp, their model lists resolved from their own folder), models (.rgo, .rgm, whose
-//   textures, effects and sounds they name) and sounds (.bsc, whose samples they name), tried as the paths
-//   the game looks such names up at: the name itself and the name under art/, art/ui/, art/ui/ingame/,
-//   art/models/, art/fx/, art/decals/, art/textures/, sound/ and sound/wav/, with any extension. A unit or
+//   textures, effects and sounds they name), sounds (.bsc, whose samples they name) and actions (.action,
+//   whose effects, sounds and called actions they name), tried as the paths the game looks such names up
+//   at: the name itself and the name under art/, art/ui/, art/ui/ingame/, art/models/, art/fx/,
+//   art/actions/, art/decals/, art/textures/, sound/ and sound/wav/, with any extension. A unit or
 //   vehicle icon also stands for the world symbol and the portrait the game derives from it
 //   (symbols/<name>_symbol, portraits/<name>_portrait).
 // A name is a reference when one of those paths exists somewhere. It passes when one exists in the mod
@@ -23,6 +24,9 @@
 // stock game's own missing file, which Blitzkrieg happens to add (the US command platoon's icon), is
 // listed, not failed. Names that exist nowhere are not references (plan names, engine names, state
 // names) and are only counted.
+// - Munition actions: the hit and deflect actions the engine plays where a mod weapon's round lands,
+//   whose names it builds from the weapon's fx_munition_name (see "Munitions" below). Each one Blitzkrieg
+//   holds for such a munition must be in the mod or in the stock archives too.
 // Without Blitzkrieg installed its archives cannot be listed, so an art name only they hold counts as
 // existing nowhere; the output says which case ran.
 const fs = require('node:fs');
@@ -36,7 +40,7 @@ const MOD_DATA = path.join(lib.kit, 'workspace/Hedgefire/Data');
 const MODULE = path.join(GAME, 'Hedgefire.module');
 const BLITZKRIEG_ATTRIB = ['reference/blitzkrieg/patch/Data/attrib', 'reference/blitzkrieg/base/Data/attrib'].map(p => path.join(lib.kit, p));
 const BLITZKRIEG_ARCHIVES = path.join(GAME, 'Blitzkrieg/Archives');
-const ROOTS = ['', 'art/', 'art/ui/', 'art/ui/ingame/', 'art/models/', 'art/fx/', 'art/decals/', 'art/textures/', 'sound/', 'sound/wav/'];
+const ROOTS = ['', 'art/', 'art/ui/', 'art/ui/ingame/', 'art/models/', 'art/fx/', 'art/actions/', 'art/decals/', 'art/textures/', 'sound/', 'sound/wav/'];
 const ATTRIBUTE_FOLDERS = /^(abilities|ebps|sbps|slot_item|upgrade|weapon|critical|commander_tree|tuning|racebps|stance|ability_type|camouflage_stance_type|critical_type|damage|bags)\//;
 
 // A path as the game compares them: lower case, forward slashes, no "data:" drive, no doubled slashes.
@@ -202,7 +206,7 @@ for (const file of scripts) {
 }
 
 // Art and sound files: their printable strings; a blueprint's model list is relative to its folder.
-for (const file of [...mod.paths].filter(f => /\.(abp|rgo|rgm|bsc)$/.test(f))) {
+for (const file of [...mod.paths].filter(f => /\.(abp|rgo|rgm|bsc|action)$/.test(f))) {
   const data = fs.readFileSync(path.join(MOD_DATA, file));
   if (file.endsWith('.abp')) {
     const entries = [...data.toString('latin1').replace(/--[^\n]*/g, '').matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(m => m[1].replace(/\\(.)/g, '$1'));
@@ -210,6 +214,59 @@ for (const file of [...mod.paths].filter(f => /\.(abp|rgo|rgm|bsc)$/.test(f))) {
   } else {
     for (const value of new Set([...data.toString('latin1').matchAll(/[\x20-\x7e]{4,}/g)].map(m => m[0]))) art(file, value);
   }
+}
+
+// Munitions: where a weapon's round lands, the engine plays art/actions/weapons/<event>_<munition>_<surface>
+// .action (the event hit or deflect, the surface the fx_material_name of what was hit, or the terrain's),
+// a name no file holds: it is built from the weapon's fx_munition_name. An action of a mod weapon's
+// munition that only Blitzkrieg holds plays nothing without it: the US 81 mm mortar's mortar_heavy landed
+// with neither effect nor sound (the owner's scene of 2026-12-07) until scripts/copy-blitzkrieg-art.py
+// copied them (config art.munitions). The surfaces are the ones the stock rain hits
+// (art/actions/terrain/weather/hit_rain_<surface>.action): the hit materials' fx_material_name values and
+// the terrain's own stonebridge. An action file's munition is its name without the event and the
+// longest surface it ends with (deflect_shell_artillery_heavy_dirt is shell_artillery_heavy's, which no
+// weapon fires, not shell_artillery's). Munitions with no action anywhere are only counted.
+const HIT_ACTION = /^art\/actions\/weapons\/(?:hit|deflect)_(.+)\.action$/;
+const SURFACES = [...stock.paths].map(file => /^art\/actions\/terrain\/weather\/hit_rain_(.+)\.action$/.exec(file)?.[1])
+  .filter(Boolean).sort((a, b) => b.length - a.length);
+assert(SURFACES.includes('dirt') && SURFACES.includes('stonebridge'), 'the stock rain actions name no surfaces: the stock archives were not read');
+const fxMunition = buffer => {
+  const bag = lib.parse(buffer).gameData.entries.find(entry => entry.name === 'weapon_bag')?.value;
+  const name = bag?.entries?.find(entry => entry.name === 'fx_munition_name')?.value;
+  return typeof name === 'string' && name ? name.toLowerCase() : null;
+};
+const modMunitions = new Map();  // munition -> the mod's weapon files that fire it
+for (const file of [...modAttrib].filter(f => f.startsWith('weapon/'))) {
+  const munition = fxMunition(fs.readFileSync(path.join(lib.source, file)));
+  if (munition) modMunitions.set(munition, [...(modMunitions.get(munition) ?? []), file]);
+}
+// A place's weapon actions, by munition: munition -> its action files there.
+function munitionActions(place) {
+  const actions = new Map();
+  for (const file of place.paths) {
+    const rest = HIT_ACTION.exec(file)?.[1];
+    const surface = rest && SURFACES.find(name => rest.endsWith(`_${name}`));
+    if (!surface) continue;
+    const munition = rest.slice(0, -surface.length - 1);
+    actions.set(munition, [...(actions.get(munition) ?? []), file]);
+  }
+  return actions;
+}
+const [modActions, stockActions, blitzkriegActions] = [mod, stock, blitzkrieg].map(munitionActions);
+counts.munition = {mod: 0, stock: 0, blitzkrieg_only: 0, stock_own: 0, nowhere: 0};
+const munitionNowhere = [];
+for (const [munition, weapons] of [...modMunitions].sort(([a], [b]) => a.localeCompare(b))) {
+  const held = new Set([...(modActions.get(munition) ?? []), ...(stockActions.get(munition) ?? [])]);
+  const missing = (blitzkriegActions.get(munition) ?? []).filter(file => !held.has(file));
+  // The stock game's own lack: every weapon firing it is a stock weapon of the same path and munition.
+  const stockOwn = weapons.every(file => stockAttrib.has(file) && fxMunition(lib.readVanilla(file)) === munition);
+  if (missing.length && stockOwn) { counts.munition.stock_own++; inherited.add(`${weapons[0]}: munition ${munition} (as in the stock file; only Blitzkrieg holds ${missing.length} of its actions)`); }
+  else if (missing.length) {
+    counts.munition.blitzkrieg_only++;
+    failures.push(`${weapons.join(', ')}: munition ${munition} has ${missing.length} actions only Blitzkrieg holds (${missing.slice(0, 2).join(', ')}, ...)`);
+  } else if (modActions.has(munition)) counts.munition.mod++;
+  else if (stockActions.has(munition)) counts.munition.stock++;
+  else { counts.munition.nowhere++; munitionNowhere.push(munition); }
 }
 
 const result = {
@@ -223,6 +280,7 @@ const result = {
   },
   references: counts,
   attribute_nowhere: [...nowhere.attribute].sort().slice(0, 20),
+  munition_nowhere: munitionNowhere,
   stock_own: [...inherited].sort(),
   failures,
 };
