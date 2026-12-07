@@ -18,6 +18,7 @@ const squadWeapons = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
+const smartRetreat = require('./lib/smart-retreat');
 const crewFlight = require('./lib/crew-flight');
 const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.TXT')]);
 const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
@@ -262,6 +263,7 @@ weaponProduction.apply(files.squad, squad.data);
 // team plan, so it returns null and changes nothing.
 infantryBehaviour.apply(files.squad, squad.data);
 sniperSpotter.apply(files.squad, squad.data);
+smartRetreat.apply(files.squad, squad.data);
 const plan = assets.map(asset => ({asset, bytes: asset.encode()}));
 // The UCS file is shared with other features; this build owns only its ID range.
 assert.equal(config.localization_first_id, localization.firstId('elite-mortar'), 'Elite mortar strings must start at its reserved range');

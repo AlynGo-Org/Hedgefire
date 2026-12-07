@@ -32,6 +32,7 @@ const weaponProduction = require('./lib/weapon-production');
 const veterancy = require('./lib/veterancy');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
+const smartRetreat = require('./lib/smart-retreat');
 const crewFlight = require('./lib/crew-flight');
 const {planTeams} = require('./lib/blitzkrieg-team');
 
@@ -216,6 +217,7 @@ function applyLayers(relative, data, resolve) {
     if (weaponProduction.apply(relative, data)) applied.push('weapon production');
     if (infantryBehaviour.apply(relative, data)) applied.push('infantry behaviour');
     if (sniperSpotter.apply(relative, data)) applied.push('sniper spotter');
+    if (smartRetreat.apply(relative, data)) applied.push('smart retreat');
   }
   if (relative.startsWith('ebps/') && crewFlight.apply(relative, data)) applied.push('crew flight');
   return applied;

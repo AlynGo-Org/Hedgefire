@@ -1,19 +1,24 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "207bb1dd9c0636f90330bdf45d1f8ff7b6715b6d2d60aed010548ae356628b50",
-  "output_bytes": 7117312,
-  "version": 3,
+  "output_sha256": "0b458cd2e2baf1cefb11e47302adc3a8313d211e405db5420d9f2bbac7573cd2",
+  "output_bytes": 7118848,
+  "version": 4,
   "section_va": "0x10665000",
   "data_section_va": "0x10666000",
   "relocations": 227076,
   "symbols": {
+    "name_add_retreat_point": "0x106662CC",
+    "name_clear_retreat_points": "0x106662AC",
     "name_hfcm": "0x1066628C",
     "name_hfin": "0x10666234",
     "name_hfio": "0x10666250",
     "name_hfpc": "0x10666218",
     "name_hfrs": "0x10666270",
     "options": "0x10666000",
+    "retreat_count": "0x106662E8",
+    "retreat_owner": "0x106662EC",
+    "retreat_points": "0x106662F0",
     "tickers": "0x10666200",
     "value_hfcm": "0x106661FC",
     "value_hfin": "0x106661F0",
@@ -194,9 +199,30 @@
     {
       "name": "register_getters",
       "va": "0x10665480",
-      "bytes": 385,
+      "bytes": 533,
       "anchor": 5,
       "register": "stack"
+    },
+    {
+      "name": "clear_retreat_points",
+      "va": "0x10665700",
+      "bytes": 77,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "add_retreat_point",
+      "va": "0x10665780",
+      "bytes": 84,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "retreat_target",
+      "va": "0x10665800",
+      "bytes": 462,
+      "anchor": 9,
+      "register": "ebp"
     }
   ],
   "sites": [
@@ -259,6 +285,12 @@
       "branch": "jmp",
       "to": "reset_options",
       "purpose": "the game setup's constructor (0x10086A90), which zeroes the stock options: zeroes the five new values too"
+    },
+    {
+      "va": "0x10377E90",
+      "branch": "jmp",
+      "to": "retreat_target",
+      "purpose": "a retreat's target choice (stdcall Squad *, ConstTarget *; ret 8): the nearest of the reinforcement points the smart retreat publishes, its owner's and its teammates', from the first moment (docs/smart-retreat.md, 'Revision 2'); engineers and a game without published points keep the stock choice"
     }
   ],
   "pointer_sites": [

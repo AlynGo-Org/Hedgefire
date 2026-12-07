@@ -122,6 +122,10 @@ get_hfcm_pc:
 ; released. The anchor stays at [esp] while the five run, so every stock esp offset is 4 more here:
 ; the temporary at +0x4C after three pushes (Setup_SetPlayerTeam's place, +0x48), the unwind state
 ; at +0x88 after two (+0x84) and at +0x80 after none (+0x7C), with Setup_SetPlayerTeam's state 3.
+; Then the smart retreat's two functions (retreat-target.asm) are registered the same way, with the
+; binders the stock gives its functions of the same signature: Hedgefire_ClearRetreatPoints(player)
+; as Player_ClearPopCapOverride (0x10028AA0, at 0x1006AA4A) and Hedgefire_AddRetreatPoint(entity) as
+; Entity_Kill (0x1005EE40, at 0x1005DD4F); each binder builds its binding at ebx, as 0x100203A0 does.
 ; At the end the replaced instructions run and the registration returns as before.
     call register_getters_pc
 register_getters_pc:
@@ -209,6 +213,44 @@ register_getters_pc:
     push esi
     lea ebx, [esp + 0x4C]
     call 0x100203A0
+    push eax
+    push esi
+    mov ecx, edi
+    mov dword ptr [esp + 0x88], 3
+    mov eax, dword ptr [esp + 8]
+    call dword ptr [eax {scar_register_d}]
+    mov ecx, ebx
+    mov dword ptr [esp + 0x80], 0xFFFFFFFF
+    mov eax, dword ptr [esp]
+    call dword ptr [eax {binding_release_d}]
+
+    mov eax, dword ptr [esp]
+    lea ecx, [eax {clear_retreat_points_d}]
+    lea edx, [eax {name_clear_retreat_points_d}]
+    push ecx
+    push edx
+    push esi
+    lea ebx, [esp + 0x4C]
+    call 0x10028AA0
+    push eax
+    push esi
+    mov ecx, edi
+    mov dword ptr [esp + 0x88], 3
+    mov eax, dword ptr [esp + 8]
+    call dword ptr [eax {scar_register_d}]
+    mov ecx, ebx
+    mov dword ptr [esp + 0x80], 0xFFFFFFFF
+    mov eax, dword ptr [esp]
+    call dword ptr [eax {binding_release_d}]
+
+    mov eax, dword ptr [esp]
+    lea ecx, [eax {add_retreat_point_d}]
+    lea edx, [eax {name_add_retreat_point_d}]
+    push ecx
+    push edx
+    push esi
+    lea ebx, [esp + 0x4C]
+    call 0x1005EE40
     push eax
     push esi
     mov ecx, edi

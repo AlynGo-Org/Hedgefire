@@ -59,7 +59,7 @@ the end of this plan, keep going.
 **Files:**
 - Modify: `tests/runtime/cases/smart_retreat.scar`
 
-- [ ] **Step 1: A first-decision check after every retreat order.** Where the case orders a retreat
+- [x] **Step 1: A first-decision check after every retreat order.** Where the case orders a retreat
   (the two `Cmd_Retreat(groups[name])` calls, near lines 234 and 239), the case first removes the
   smart retreat rule (`Rule_Remove(Hedgefire_SmartRetreat_Tick)`, so only the engine's own choice is
   read), orders the retreat, samples every 0.125 s for 1 s and then adds the rule back exactly as the
@@ -78,11 +78,11 @@ TZ_Check(stage .. ": first decision heads for " .. expected,
   where `worst` is the largest distance from any sampled destination to the expected target's
   position and `reach` is the expected target's reinforce radius plus its footprint, as the case's
   "stopped at" check already computes it (`reach`, line 299).
-- [ ] **Step 2: Stage 7 under the new rule.** "the smart retreat rule gives him no target"
+- [x] **Step 2: Stage 7 under the new rule.** "the smart retreat rule gives him no target"
   (`data.turned`, line 348) reads a turn the rule will no longer make; replace it with: his
   destination lies farther from the forward point than its radius (crew flight's edge target, not the
   point).
-- [ ] **Step 3: Run it on the current mod and watch it fail.**
+- [x] **Step 3: Run it on the current mod and watch it fail.**
 
 ```powershell
 python scripts/run-runtime-test.py smart_retreat --race allies --enemy-race axis --ally-race allies --game-option SLOC=1 --win-condition zannihilate --timeout 900
@@ -97,13 +97,13 @@ python scripts/run-runtime-test.py smart_retreat --race allies --enemy-race axis
 - Modify: `scripts/build-smart-retreat.js`, `config/smart-retreat.json`
 - Output: the 11 engineer squad files under `workspace/Hedgefire/Data/attrib/sbps/`
 
-- [ ] **Step 1: The marker.** For each of the 11 engineer blueprints already listed in
+- [x] **Step 1: The marker.** For each of the 11 engineer blueprints already listed in
   `config/smart-retreat.json`, the build repeats the first entry of `squad_retreat_ext`
   `retreat_building_types` as one more `unit_typeNN` (the engine reads `unit_type00`, `01`, ... until
   one is missing: `0x103A11D0`). A list holding one unit type twice is the routine's sign of an
   engineer; the stock matching (any shared type) is unchanged. Note the marker's meaning in the
   config's notes.
-- [ ] **Step 2: The check.** `node scripts/build-smart-retreat.js --check` fails unless every
+- [x] **Step 2: The check.** `node scripts/build-smart-retreat.js --check` fails unless every
   engineer squad carries exactly one repeated entry and no other squad file of the mod or the stock
   game has a repeated entry. Run `--write`, then `--check`. Expected: exit 0.
 
@@ -129,21 +129,21 @@ Engine facts the routine uses (read 2026-12-07; check each before relying on it)
 | Set the target | `[ConstTarget::Reset()]`, then `[ConstTarget::Reset(Entity*, 0x18)]`, as `0x10377FD7` |
 | SCAR registration | binder `0x10028AA0` = `void f(Player*)` (as `Player_ClearPopCapOverride`, registered at `0x1006AA5E`); binder `0x1005EE40` = `void f(Entity*)` (as `Entity_Kill`, at `0x1005DD63`); registration import `0x10403244`, as `register_getters` in `game-options.asm` |
 
-- [ ] **Step 1: Write the failing build test.** In `scripts/test-build-engine-dll.py`, a test that the
+- [x] **Step 1: Write the failing build test.** In `scripts/test-build-engine-dll.py`, a test that the
   built module carries the hook at `0x10377E90` (a `jmp` to `retreat_target`) and the two names
   `Hedgefire_ClearRetreatPoints` and `Hedgefire_AddRetreatPoint` in its data section, and that the
   original 6 bytes are checked before the write. Run
   `./tools/engine-venv/Scripts/python.exe scripts/test-build-engine-dll.py`. Expected: the new test
   fails, the others pass.
-- [ ] **Step 2: The table.** In the module's data: 128 entries of `{Player* owner, unsigned id}` and a
+- [x] **Step 2: The table.** In the module's data: 128 entries of `{Player* owner, unsigned id}` and a
   count. `Hedgefire_ClearRetreatPoints(player)` removes that player's entries and remembers the player
   as the current owner; `Hedgefire_AddRetreatPoint(entity)` appends `{current owner, the entity's
   id}` (ignored when the table is full or no clear came first). Both are plain C-convention routines
   the binders call as they call `Player_ClearPopCapOverride` and `Entity_Kill`.
-- [ ] **Step 3: The registration.** Register both functions at the end of the `Setup_` registration,
+- [x] **Step 3: The registration.** Register both functions at the end of the `Setup_` registration,
   after the five getters, copying the stock sequences of `Player_ClearPopCapOverride` and
   `Entity_Kill` (binder, binding pushed, registration on the registry, the temporary released).
-- [ ] **Step 4: The routine `retreat_target`.** At `0x10377E90`, `jmp retreat_target`. The routine,
+- [x] **Step 4: The routine `retreat_target`.** At `0x10377E90`, `jmp retreat_target`. The routine,
   with every register kept for the stock path:
   1. table empty, squad null, owner null, or no retreat ext info: run the 6 replaced bytes and jump to
      `0x10377E96` (the stock choice);
@@ -153,7 +153,7 @@ Engine facts the routine uses (read 2026-12-07; check each before relying on it)
      from the squad (first found wins a tie);
   4. one found: `ConstTarget::Reset()` and `ConstTarget::Reset(entity, 0x18)` on the second argument,
      `mov al, 1`, `ret 8`; none: the stock choice.
-- [ ] **Step 5: Build and test.** `./tools/engine-venv/Scripts/python.exe scripts/build-engine-dll.py`
+- [x] **Step 5: Build and test.** `./tools/engine-venv/Scripts/python.exe scripts/build-engine-dll.py`
   then `--check`, then the tests of Step 1. Expected: all pass.
 
 ### Task 4: The SCAR module publishes the points
@@ -162,19 +162,19 @@ Engine facts the routine uses (read 2026-12-07; check each before relying on it)
 - Modify: `scripts/templates/smart-retreat.scar` (and its built copy through
   `node scripts/build-smart-retreat.js --write`)
 
-- [ ] **Step 1:** Each tick of `Hedgefire_SmartRetreat_Tick`, in a game with a win condition, for
+- [x] **Step 1:** Each tick of `Hedgefire_SmartRetreat_Tick`, in a game with a win condition, for
   each player: the active points it owns (`Hedgefire_SmartRetreat_Active`, as
   `Hedgefire_SmartRetreat_Points` gathers them), compared by entity id with what was last published
   for that player; when they differ, `Hedgefire_ClearRetreatPoints(player)` and
   `Hedgefire_AddRetreatPoint(entity)` for each, in the engine's order of the player's entities.
-- [ ] **Step 2:** Remove the turning: `Hedgefire_SmartRetreat_Send`, the new-retreat detection and
+- [x] **Step 2:** Remove the turning: `Hedgefire_SmartRetreat_Send`, the new-retreat detection and
   the "pressed again" follow-up (design steps 4 and 5). `Hedgefire_SmartRetreat_Points` and
   `Hedgefire_SmartRetreat_Team` stay for the Replacement Depot.
-- [ ] **Step 3:** If the engine module lacks the two functions (`DllName = WW2Mod`), log it once and
+- [x] **Step 3:** If the engine module lacks the two functions (`DllName = WW2Mod`), log it once and
   publish nothing: the stock retreat stands.
-- [ ] **Step 4:** `node scripts/build-smart-retreat.js --check`; the Lua syntax check of the kit
+- [x] **Step 4:** `node scripts/build-smart-retreat.js --check`; the Lua syntax check of the kit
   passes.
-- [ ] **Step 5: The retreat state's command filter** ([smart-retreat.md](../smart-retreat.md#the-engine-change),
+- [x] **Step 5: The retreat state's command filter** ([smart-retreat.md](../smart-retreat.md#the-engine-change),
   `scripts/templates/retreat-command.asm`). List every template that orders `Cmd_Retreat` to a point
   (`grep -n "Cmd_Retreat" scripts/templates/*.scar`). If one of them can order a squad that is
   already retreating (crew flight's last man of a team its player had retreated), the filter stays;
@@ -188,7 +188,7 @@ Engine facts the routine uses (read 2026-12-07; check each before relying on it)
   right from the first moment", since 2026-12-07), `docs/roadmap.md` (row 6), this plan's boxes
 - Deploy: `python scripts/manage.py deploy` when no game runs
 
-- [ ] **Step 1: Green.** Deploy, then `smart_retreat` for the four armies (the commands in the case's
+- [x] **Step 1: Green.** Deploy, then `smart_retreat` for the four armies (the commands in the case's
   header, each with `--ally-race` of its army). Expected: every check passes, "first decision heads
   for" included.
 - [ ] **Step 2: Regressions.** `crew_flight` (four armies), `base_reinforcement_hq`,
@@ -196,7 +196,7 @@ Engine facts the routine uses (read 2026-12-07; check each before relying on it)
   (US against the Panzer Elite AI: the AI retreats through the routine), `options_replay` (both
   variants), `--boots 20`, the headless checks (`build-*.js --check`, `build-engine-dll.py --check`,
   `manage.py check`). Expected: no failure.
-- [ ] **Step 3: Records and commit.** Write the run ids into `docs/smart-retreat.md`, update the
+- [x] **Step 3: Records and commit.** Write the run ids into `docs/smart-retreat.md`, update the
   docs listed above, tick these boxes, then:
 
 ```powershell
@@ -217,3 +217,34 @@ git commit -F commit-retreat-target.txt
 ## Run record
 
 Rulings made while running, in order (`Ruling: <what> — <why> — <what it costs if wrong>`):
+
+1. Ruling: the red run read stage 1 only — its first decision went 70.1 m from the forward point, to
+   the HQ (run `20261207T204415Z`, the case on the build before the change with
+   `--no-deployment-check`); the new check had used `data.samples` and `data.since`, which the speed
+   check of the same stage uses too, so the stage stopped there; renamed (`firstSamples`,
+   `firstWorst`, `firstSince`). The other stages are read on the new build — if wrong: a stage that
+   would have passed before too, which costs nothing.
+2. Ruling: an entity's id is the one `EntityController::GetID` gives (`[[controller + 0x48] + 0x2C]`),
+   read the same way when a point is published and when a target is chosen — `WW2Mod.dll` has no
+   game-id function of its own (`Entity_GetGameID` is the engine's), and one function on both sides
+   keeps them equal; if wrong: nothing, the id is only compared with itself.
+3. Ruling: a candidate must not be under construction (its extension 1 with +0x14 non-zero), as the
+   stock test at 0x10377D00 asks — the SCAR list never asked it, so a Barracks being built could be
+   chosen; if wrong: a point under construction waits until it is built.
+4. Ruling: the SCAR rule publishes every player's points again at every tick (0.25 s), without
+   comparing with the last publication — the module's table is not part of a saved game, and a
+   loaded game is right again within a tick; it costs a few dozen engine calls a tick.
+5. Ruling: at init, in every game, campaign missions too, SCAR clears each player's entries — the
+   table outlives a game within one session, and a Player of a new game can sit at the address of one
+   of an earlier game; cleared, no stale entry matches a current player.
+6. Ruling (Task 4, Step 5): the retreat state's command filter stays — crew flight orders
+   `Cmd_Retreat(group, edge)` (`scripts/templates/crew-flight.scar`) for the last man of a team its
+   player may already have retreated, and without the filter that order would be swallowed.
+7. Ruling: the engineer mark is a squad layer (`scripts/lib/smart-retreat.js`) applied by the five
+   builds that write squads, as the other squad layers are — all 11 engineer squads are written by
+   other builds; `build-smart-retreat.js --check` verifies them and that no other squad holds a type
+   twice.
+8. Ruling: the distance is measured on the ground (x and z), as a player reads "nearest"; the SCAR
+   rule measured in three dimensions, which differs only on slopes.
+9. Ruling: the SCAR module no longer carries the engineer list or the turn-away setting (`config`
+   keeps the list for the mark).

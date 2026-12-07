@@ -98,8 +98,17 @@ chooses the point, so the path is right from the first moment) approved on 2026-
 
 ### The SCAR rule
 
-One rule, `hedgefire_smart_retreat`, in Hedgefire's copy of `scarutil.scar` (template
-`scripts/templates/smart-retreat.scar`), every 0.25 s under `pcall`:
+Since Revision 2 ([below](#revision-2-the-engine-chooses-the-point), built 2026-12-07) the rule no
+longer turns retreats: it publishes the points, and the engine module chooses. One rule,
+`hedgefire_smart_retreat`, in Hedgefire's copy of `scarutil.scar` (template
+`scripts/templates/smart-retreat.scar`), every 0.25 s under `pcall`, in a game with a win condition:
+for each player by index, `Hedgefire_ClearRetreatPoints(player)`, then
+`Hedgefire_AddRetreatPoint(entity)` for each of its active points (step 2), in the engine's order. At
+init, in every game, each player's entries are cleared first, so that no entry of an earlier game of
+the session matches a player of this one. Without the engine module's two functions the stock
+retreat stands, and the SCAR log says so once.
+
+Until 2026-12-07 (Revision 1) the rule turned each retreat after the engine had begun it:
 
 1. **A new retreat.** A squad that is retreating (the stock `Squad_IsRetreating`) and that the rule
    has not yet handled in this retreat. A squad of the crew flight rule ([crew-flight.md](crew-flight.md))
@@ -115,7 +124,9 @@ One rule, `hedgefire_smart_retreat`, in Hedgefire's copy of `scarutil.scar` (tem
    [base-reinforcement.md](base-reinforcement.md#the-owners-manual-test-2026-12-07)).
 3. **Engineers.** Squads of the 11 engineer blueprints listed there (US Engineers, Pioneers, Royal
    Engineers and their variants) are not turned: the engine's own retreat already takes them to
-   their HQ (its retreat types are the HQ's), its wreck included.
+   their HQ (its retreat types are the HQ's), its wreck included. Since Revision 2 each of them
+   carries a mark in its squad data instead (its first retreat type once more,
+   `scripts/lib/smart-retreat.js`), by which the engine module leaves them the stock choice.
 4. **Nearest.** By straight-line distance from the squad. The squad is ordered
    `Cmd_Retreat(group, position)` to the target's position; the path ends at the building's edge,
    inside its reinforce radius, as the engine's own retreat ends at the HQ. If no candidate exists,
@@ -153,6 +164,31 @@ turns a retreat after the engine has begun it: the order goes out to the engine'
 HQ), the path preview shows the way there and the squad takes its first steps on it, and up to a
 quarter of a second later the rule sends it to the nearest point. The owner saw that correction in
 the manual scene and asked that the first decision be the right one.
+
+**Built on 2026-12-07** (plan [`plans/2026-12-07-retreat-target.md`](plans/2026-12-07-retreat-target.md);
+`scripts/templates/retreat-target.asm`, engine patch version 4):
+
+- The engine module keeps a table in its data section: up to 128 entries `{Player *owner, entity
+  id}` for all players together, the id the one `EntityController::GetID` gives. Two SCAR functions
+  it registers with the `Setup_` functions fill it, `Hedgefire_ClearRetreatPoints(player)` (removes
+  the player's entries and makes it the owner of the next additions) and
+  `Hedgefire_AddRetreatPoint(entity)`, with the binders the stock gives `Player_ClearPopCapOverride`
+  and `Entity_Kill`.
+- The target choice (`0x10377E90`) branches to `retreat_target`. Of the published entities that
+  belong to the squad's owner or a teammate (the stock ally test, `0x10379700`), stand alive and are
+  not under construction (as the stock test at `0x10377D00` asks), the one nearest the squad on the
+  ground becomes the target, set as the stock sets its own; the first found wins a tie, players by
+  index and each player's entities in the engine's order, so every machine of a network game
+  chooses the same. The stock choice stands for an empty table (a campaign mission), a squad without
+  an owner or retreat data, an engineer, and when no candidate stands.
+- Engineers: each of the 11 engineer squads holds its first retreat type twice
+  (`scripts/lib/smart-retreat.js`, a squad layer every build that writes a squad applies; the engine
+  reads the list up to its first empty entry, `0x103A11D0`). `build-smart-retreat.js --check` finds
+  the mark on all 11 and on no other squad of the stock game or the mod.
+- A retreat ordered to a point (`Cmd_Retreat(group, position)`, crew flight's fleeing man) never
+  reaches the target choice, which picks a target only for an order that names none; the retreat
+  state's command filter stays, because crew flight may order such a retreat for a squad its player
+  had already retreated.
 
 1. **The engine's choice.** Hedgefire's engine module puts a routine in front of the target choice
    (`0x10377E90`, [above](#the-stock-behaviour)). In a game where the smart retreat runs, for a squad
@@ -250,4 +286,17 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
 - Regressions with the engine module changed: `crew_flight` US 27 (`20261205T223115Z`),
   `base_reinforcement_hold` US 35 (`223221Z`), `garrison_repair` 46 (`223336Z`); 20 of 20 starts
   without a crash (`20261205T223438Z-boots`).
-- By hand: the manual scene, LAN and campaign.
+- **Revision 2** (2026-12-07): `smart_retreat` reads the order's first decision after every
+  retreat: for its first second, with the rule removed so that only the engine's choice is read,
+  every destination the squad has must lie within the expected place's reach. On the build before
+  the change the first stage's first decision went 70.1 m from the forward point, to the HQ (run
+  `20261207T204415Z`). With the engine module's choice every first decision passed, in every stage:
+  `20261207T204550Z` (US, 59 checks), `204721Z` (British, 59), `204854Z` (Wehrmacht, 59),
+  `205020Z` (Panzer Elite, 54: no engineers); the engineers' own retreat to their HQ (stage 4)
+  passed too, and so did stage 7, where the fleeing crewman's way never leads to the point. The
+  engine build's tests (`scripts/test-build-engine-dll.py`, 24) cover the hook, the registration
+  and the table; `build-smart-retreat.js --check` covers the engineer mark. Regressions:
+  `crew_flight` US 28 (`20261207T205208Z`), British 25 (`205328Z`), Wehrmacht 28 (`205454Z`);
+  the Panzer Elite's, `base_reinforcement_bunker`, `base_reinforcement_hq` and the starts are run
+  when the owner's game is closed (the regression set at the batch's end).
+- By hand: the manual scene (the owner's look at the path preview), LAN and campaign.

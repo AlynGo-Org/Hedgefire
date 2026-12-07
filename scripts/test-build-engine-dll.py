@@ -230,6 +230,49 @@ class EngineBuildTests(unittest.TestCase):
         calls = [i for i in range(len(code) - 4) if code[i] == 0xE8 and start + i + 5 + struct.unpack_from('<i', code, i + 1)[0] == 0x100203A0]
         self.assertEqual(len(calls), 5, 'one binding per getter')
 
+    def calls_to(self, name, target):
+        """The offsets in routine `name` of a call rel32 to `target`."""
+        code = self.routine_bytes(name)
+        start = int(self.routines[name]['va'], 16)
+        return [i for i in range(len(code) - 4) if code[i] == 0xE8 and start + i + 5 + struct.unpack_from('<i', code, i + 1)[0] == target]
+
+    def test_retreat_target_hooks_the_engine_choice(self):
+        # 0x10377E90 chooses a retreat's target (docs/smart-retreat.md, "Revision 2"); its first six
+        # bytes (push ebp; mov ebp, esp; and esp, -8) branch to retreat_target, which runs them on the
+        # stock path before going on at 0x10377E96.
+        site = next(site for site in CONFIG['sites'] if site['to'] == 'retreat_target')
+        self.assertEqual((site['va'], site['stock'], site['branch']), ('0x10377E90', '558BEC83E4F8', 'jmp'))
+        code = self.routine_bytes('retreat_target')
+        start = int(self.routines['retreat_target']['va'], 16)
+        replaced = code.find(bytes.fromhex('558BEC83E4F8'))
+        self.assertGreater(replaced, 0, 'the replaced instructions run on the stock path')
+        self.assertEqual(code[replaced + 6], 0xE9)
+        self.assertEqual(start + replaced + 11 + struct.unpack_from('<i', code, replaced + 7)[0], 0x10377E96)
+        self.assertEqual(code.count(bytes.fromhex('C20800')), 1, 'the chosen point returns as the stock choice does (ret 8)')
+        self.assertEqual(len(self.calls_to('retreat_target', 0x10379700)), 1, "the stock ally test decides a teammate's points")
+        self.assertEqual(len(self.calls_to('retreat_target', 0x10012910)), 1, "the squad's retreat data, for the engineers")
+
+    def test_retreat_point_functions_are_registered_with_their_names(self):
+        image = self.pe.get_memory_mapped_image()
+        for symbol, name in (('name_clear_retreat_points', 'Hedgefire_ClearRetreatPoints'), ('name_add_retreat_point', 'Hedgefire_AddRetreatPoint')):
+            va = self.symbols[symbol]
+            self.assertEqual(image[va - BASE:va - BASE + len(name) + 1], name.encode('ascii') + b'\0', symbol)
+        # As the stock registers Player_ClearPopCapOverride (void f(Player *), binder 0x10028AA0) and
+        # Entity_Kill (void f(Entity *), binder 0x1005EE40).
+        self.assertEqual(len(self.calls_to('register_getters', 0x10028AA0)), 1)
+        self.assertEqual(len(self.calls_to('register_getters', 0x1005EE40)), 1)
+        for name in ('clear_retreat_points', 'add_retreat_point'):
+            self.assertEqual(self.routine_bytes(name)[-3:], bytes.fromhex('C20400'), f'{name}: stdcall with one argument, as the stock functions')
+
+    def test_retreat_table_in_the_data_section(self):
+        capacity = CONFIG['retreat']['capacity']
+        image = self.pe.get_memory_mapped_image()
+        count, owner, points = (self.symbols[name] for name in ('retreat_count', 'retreat_owner', 'retreat_points'))
+        self.assertEqual(image[count - BASE:count - BASE + 8], bytes(8), 'empty, no owner at the start')
+        self.assertEqual(image[points - BASE:points - BASE + capacity * 8], bytes(capacity * 8))
+        data = self.sections['.hfdata']
+        self.assertLessEqual(points + capacity * 8, BASE + data.VirtualAddress + data.Misc_VirtualSize)
+
     def test_deterministic(self):
         again, _ = build_engine_dll.build(self.stock, CONFIG)
         self.assertEqual(again, self.output)

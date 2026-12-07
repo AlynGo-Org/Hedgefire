@@ -25,6 +25,9 @@
 --    target, the Depot does not refill him, and he goes on out of the radius (or is gone).
 -- 8. The same with the army's anti-tank gun (his squad cannot retreat; crew flight walks him); then a
 --    short squad standing at the forward point is refilled by the Depot.
+-- Every retreat: the order's first decision heads for the expected place. For its first second (with
+-- the smart retreat rule removed, so that only the engine's own choice is read) every destination the
+-- squad has lies within the place's reach (docs/smart-retreat.md, "Revision 2").
 -- Run: python scripts/run-runtime-test.py smart_retreat --race allies --enemy-race axis --ally-race allies --game-option SLOC=1 --win-condition zannihilate --timeout 900
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -231,7 +234,26 @@ local function retreatSteps(stage, name, target, reach, options)
 	local data = {}
 	local steps = {
 		{name = stage .. ": retreat", run = function()
+			if Rule_Exists(Hedgefire_SmartRetreat_Tick) then Rule_Remove(Hedgefire_SmartRetreat_Tick) end
+			data.firstSamples, data.firstWorst, data.firstSince = 0, 0, World_GetGameTime()
 			Cmd_Retreat(groups[name])
+		end},
+		-- The first decision: the destination of the order, sampled for one second.
+		{name = stage .. ": first decision", poll = function()
+			local squad = first(groups[name])
+			if squad ~= nil and Squad_HasDestination(squad) then
+				local d = distance(Squad_GetDestination(squad), places[target].position)
+				data.firstSamples = data.firstSamples + 1
+				if d > data.firstWorst then data.firstWorst = d end
+			end
+			return World_GetGameTime() - data.firstSince >= 1
+		end, timeout = 3},
+		{name = stage .. ": first decision read", run = function()
+			if not Rule_Exists(Hedgefire_SmartRetreat_Tick) then
+				Rule_AddInterval(Hedgefire_SmartRetreat_Tick, Hedgefire_SmartRetreat.interval)
+			end
+			TZ_Check(stage .. ": first decision heads for " .. target, data.firstSamples > 0 and data.firstWorst <= reach,
+				data.firstSamples .. " samples, farthest destination " .. f(data.firstWorst) .. " m from " .. target .. " (" .. reach .. " m allowed)")
 		end},
 	}
 	if options.twice then
@@ -321,9 +343,9 @@ local function reinforceSteps(stage, name)
 end
 
 -- Steps: follow the lone crewman in groups[name], who stood inside the forward point's radius when
--- his crew fell, for `seconds` while crew flight takes him away: the smart retreat rule never gives
--- him a target (its run for him has none), he is never more than one man (the Depot does not refill
--- him), and by the end he is gone or out of the point's radius.
+-- his crew fell, for `seconds` while crew flight takes him away: his destination never lies at the
+-- forward point (crew flight's own target, not the nearest point), he is never more than one man (the
+-- Depot does not refill him), and by the end he is gone or out of the point's radius.
 local function passSteps(stage, name, seconds)
 	local data = {}
 	return {
@@ -339,13 +361,14 @@ local function passSteps(stage, name, seconds)
 			if alive(groups[name]) then
 				local squad = first(groups[name])
 				if Squad_Count(squad) > data.most then data.most = Squad_Count(squad) end
-				local run = Hedgefire_SmartRetreat.handled[Squad_GetGameID(squad)]
-				if run ~= nil and run.target ~= nil then data.turned = true end
+				if Squad_HasDestination(squad) and distance(Squad_GetDestination(squad), places.P.position) <= places.P.radius then
+					data.turned = true
+				end
 			end
 			return World_GetGameTime() - data.since >= seconds
 		end, timeout = seconds + 5},
 		{name = stage .. ": left alone", run = function()
-			TZ_Check(stage .. ": the smart retreat rule gives him no target", not data.turned, "")
+			TZ_Check(stage .. ": his way does not lead to the point", not data.turned, "")
 			TZ_Check(stage .. ": not refilled at the point", data.most == 1, "at most " .. data.most .. " men")
 			if not alive(groups[name]) then
 				TZ_Check(stage .. ": he went on", true, "gone")

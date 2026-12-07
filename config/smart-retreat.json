@@ -1,8 +1,7 @@
 {
-  "note": "Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the half-tracks left out, the engineer squads that keep the engine's retreat to their HQ, and the upgrades that tell a truck's and a house's state. The Replacement Depot refills at the same points.",
+  "note": "Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the half-tracks left out, the engineer squads (marked in their squad data, scripts/lib/smart-retreat.js, so that the engine module's retreat choice leaves them the stock retreat to their HQ), and the upgrades that tell a truck's and a house's state. The SCAR module publishes the active points to the engine module, which chooses a retreat's nearest one; the Replacement Depot refills at the same points.",
   "settings": {
-    "interval_seconds": 0.25,
-    "turn_away_metres": 5
+    "interval_seconds": 0.25
   },
   "truck_upgrades": {
     "set_up": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",

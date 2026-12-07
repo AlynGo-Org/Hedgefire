@@ -33,6 +33,7 @@ const squadWeapons = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
+const smartRetreat = require('./lib/smart-retreat');
 const pathMarks = require('./lib/path-marks');
 
 const args = process.argv.slice(2);
@@ -125,6 +126,7 @@ for (const relative of [...vanillaSquads, ...modSquads].filter(veterancy.inScope
     // The sniper spotter layer (scripts/lib/sniper-spotter.js; build-sniper-spotter.js --check
     // verifies it): the US sniper squads' spotter row, button and bonus.
     sniperSpotter.apply(relative, data);
+    smartRetreat.apply(relative, data);
     squads.push({...entry, written_by: 'build-veterancy.js'});
     files.push({relative, candidate: lib.rebuild(original, data)});
   } else {

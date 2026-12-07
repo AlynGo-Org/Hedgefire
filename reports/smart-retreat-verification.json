@@ -14,18 +14,18 @@
   "scar": {
     "module": "Data/scar/hedgefire_smart_retreat.scar",
     "import": "import(\"hedgefire_smart_retreat.scar\")",
-    "interval": 0.25,
-    "turn_away": 5
+    "interval": 0.25
   },
   "data_files": [
     {
       "file": "Data/scar/hedgefire_smart_retreat.scar",
-      "sha256": "27c65020cc43965492ecbe57afa96c2efc4ad857532c4bde5c8284a5720b5d08"
+      "sha256": "37244dd5ea6d03a0b4fc214eb972ceebc72265828621e37349c98ebc4455b546"
     },
     {
       "file": "Data/scar/scarutil.scar",
       "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
     }
   ],
+  "files": [],
   "runtime_test": "python scripts/run-runtime-test.py smart_retreat --race <race> --enemy-race <race> --ally-race <race> --game-option SLOC=1 --win-condition zannihilate (tests/runtime/cases/smart_retreat.scar)"
 }

@@ -51,6 +51,7 @@ const baseReinforcement = require('./lib/base-reinforcement');
 const weaponProduction = require('./lib/weapon-production');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
+const smartRetreat = require('./lib/smart-retreat');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -533,6 +534,7 @@ const squadFiles = squadList.map(([relative, unlock]) => {
   // --check verifies it): the Pioneers, close-range squads, get the close-range attack plan.
   infantryBehaviour.apply(relative, squad);
   sniperSpotter.apply(relative, squad);
+  smartRetreat.apply(relative, squad);
   return {relative, unlock, candidate: lib.rebuild(original, squad), added, kitSlot};
 });
 const structurePlan = selectStructures();

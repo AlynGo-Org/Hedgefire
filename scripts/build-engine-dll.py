@@ -2,9 +2,11 @@
 reinforce wherever it could outside, while its hold has room for one soldier more, and seats the
 new soldier inside (docs/base-reinforcement.md; scripts/templates/seat-held-squad.asm), whose
 retreating squads take a new retreat order (docs/smart-retreat.md;
-scripts/templates/retreat-command.asm), and whose lobby options include Hedgefire's
-(docs/game-options.md; scripts/templates/game-options.asm, config/game-options.json). Sites and
-templates: config/engine-patch.json.
+scripts/templates/retreat-command.asm), whose lobby options include Hedgefire's
+(docs/game-options.md; scripts/templates/game-options.asm, config/game-options.json), and whose
+retreats go to the nearest reinforcement point that the smart retreat publishes
+(docs/smart-retreat.md, "Revision 2"; scripts/templates/retreat-target.asm). Sites and templates:
+config/engine-patch.json.
 
 The templates' routines are assembled into a new code section (.hfcave), each at its own offset;
 each code site branches to its routine, and each pointer site (a vtable slot) points at its
@@ -95,6 +97,22 @@ def option_data(image: bytes, base: int, data_va: int, spec: dict, options: dict
     return bytes(data), symbols, pointers, summary
 
 
+def retreat_data(at: int, spec: dict) -> tuple[bytes, dict]:
+    """The smart retreat's table (config retreat), from virtual address `at`: the two SCAR names, then
+    the count, the owner of the next additions and `capacity` entries {Player *owner, entity id}, all
+    zero at the start. Returns its bytes and its symbols (name: virtual address)."""
+    data = bytearray(align(at, 4) - at)
+    symbols = {}
+    for symbol, name in (('name_clear_retreat_points', spec['clear']), ('name_add_retreat_point', spec['add'])):
+        symbols[symbol] = at + len(data)
+        data += name.encode('ascii') + b'\0'
+        data += bytes(align(at + len(data), 4) - (at + len(data)))
+    for symbol, size in (('retreat_count', 4), ('retreat_owner', 4), ('retreat_points', 8 * spec['capacity'])):
+        symbols[symbol] = at + len(data)
+        data += bytes(size)
+    return bytes(data), symbols
+
+
 def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     """The patched module and its report. Raises ValueError on any unexpected input."""
     if sha256(stock) != config['stock']['sha256']:
@@ -115,11 +133,15 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     # The data, then the routines that reach it and the import slots relative to their anchors.
     options = json.loads((KIT / config['options']['settings']).read_text(encoding='utf-8'))
     content, symbols, pointers, summary = option_data(pe.get_memory_mapped_image(), base, data_va, config['options'], options)
+    retreat, retreat_symbols = retreat_data(data_va + len(content), config['retreat'])
+    content += retreat
+    symbols.update(retreat_symbols)
     if len(content) > data_size:
         raise ValueError(f'the data ({len(content)} bytes) does not fit its section ({data_size:#x})')
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])
     imports = {name: int(slot, 16) for name, slot in config['imports'].items()}
-    code, placed = assemble(routines(template), cave, cave_size, {**imports, **symbols})
+    code, placed = assemble(routines(template), cave, cave_size, {**imports, **symbols},
+                            {'retreat_capacity': config['retreat']['capacity']})
     addresses = {routine['name']: int(routine['va'], 16) for routine in placed}
     relocations, relocation_count = relocation_table(pe, [data_rva + offset for offset in pointers])
 

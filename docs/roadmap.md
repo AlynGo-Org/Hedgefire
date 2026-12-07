@@ -120,7 +120,7 @@ demo, then rows 1 to 5 in order.
 
 | # | Request | Design | Status |
 | --- | --- | --- | --- |
-| 1 | The retreat's path right from the first moment: no correction after the first decision | [smart-retreat.md](smart-retreat.md#revision-2-the-engine-chooses-the-point) | Designed and approved; planned ([plan](plans/2026-12-07-retreat-target.md)) |
+| 1 | The retreat's path right from the first moment: no correction after the first decision | [smart-retreat.md](smart-retreat.md#revision-2-the-engine-chooses-the-point) | Built 2026-12-07: the engine module chooses the nearest published point ([as built](smart-retreat.md#revision-2-the-engine-chooses-the-point)); `smart_retreat` passes for every army with the first-decision checks; the owner's look at the path preview pending |
 | 2 | The weapon shops make no people: each crewed team to the production building of its kind; every copy complete with its effects and sounds; the defects seen fixed in every army; the US 76 mm gun's range x1.5 | [blitzkrieg-weapons.md](blitzkrieg-weapons.md#decisions-owner-2026-12-07-after-playing-the-manual-scene-with-the-us) | Decided; the placement table approved on 2026-12-07 ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#decisions-owner-2026-12-07-after-playing-the-manual-scene-with-the-us)) |
 | 3 | The sniper's spotter: a squad upgrade bought near a reinforcement point, the spotter walking out of it, 200 manpower, Spot fixed, binoculars raised when still | [sniper-spotter.md](sniper-spotter.md#revision-2-approved-2026-12-07) | Designed and approved |
 | 4 | Every infantry squad picks weapons up, crews included, unless the man holds a special weapon | [squad-weapons.md](squad-weapons.md#decisions-owner-2026-12-07) | Decided; designed after probes |

@@ -15,8 +15,10 @@
 //   the upgrades that tell a truck's and a house's state (probe_retreat_states);
 // - Data/scar/hedgefire_smart_retreat.scar from scripts/templates/smart-retreat.scar with those lists,
 //   and the mod's scarutil.scar (scripts/lib/scarutil.js);
+// - the engineer squads that no other build writes, each the stock file with the engineer mark
+//   (scripts/lib/smart-retreat.js), which the engine module's retreat choice reads;
 // - reports/smart-retreat-verification.json (with --write).
-// No attribute file changes. In-game test: tests/runtime/cases/smart_retreat.scar.
+// In-game test: tests/runtime/cases/smart_retreat.scar.
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -29,10 +31,8 @@ const write = args[0] === '--write';
 const MODULE = 'Data/scar/hedgefire_smart_retreat.scar';
 const TEMPLATE = 'scripts/templates/smart-retreat.scar';
 const CONFIG = 'config/smart-retreat.json';
-// The rule's interval (s), and how far (m) a retreating squad may get from its point beyond the
-// nearest it came before it is sent there again (Retreat pressed again sends it to the HQ).
+// The rule's interval (s): how often each player's points are published to the engine module.
 const INTERVAL = 0.25;
-const TURN_AWAY = 5;
 // Half-tracks move and are often at the front (owner, 2026-12-05): every blueprint named so.
 const HALFTRACK = /halftrack/;
 // A British truck's state: its setup ability adds the first and removes the second; packing up does
@@ -127,17 +127,41 @@ for (const relative of ['sbps/races/allies/soldiers/engineer_infantry.rgd', 'sbp
   'sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd']) verify(engineers.includes(relative), `${relative}: not an engineer squad`);
 verify(!engineers.some(relative => relative.includes('/axis_panzer_elite/')), 'The Panzer Elite have no engineers');
 
+// --- The engineer mark (scripts/lib/smart-retreat.js) -------------------------------------------------
+// The layer marks the engineers config/smart-retreat.json lists, which this build writes: a change to
+// the list takes a second --write before the layer reads it.
+const markLayer = require('./lib/smart-retreat');
+verify(markLayer.ENGINEERS.size === engineers.length && engineers.every(relative => markLayer.ENGINEERS.has(relative)),
+  'config/smart-retreat.json lists other engineers than this build finds: run --write again');
+const previousFiles = new Map((previousReport?.files ?? []).map(item => [item.file, item.sha256]));
+// An engineer squad is this build's when the mod source holds no file for it, the stock bytes or this
+// build's earlier output; any other file belongs to the build that wrote it, which applies the layer.
+function writtenHere(relative) {
+  const filename = path.join(lib.source, relative);
+  if (!fs.existsSync(filename)) return true;
+  const current = fs.readFileSync(filename);
+  return current.equals(lib.readVanilla(relative)) || previousFiles.get(relative) === lib.sha(current);
+}
+const engineerFiles = engineers.filter(writtenHere).map(relative => {
+  const original = lib.readVanilla(relative);
+  const data = structuredClone(lib.parse(original).gameData);
+  markLayer.apply(relative, data);
+  return {relative, candidate: lib.rebuild(original, data)};
+});
+for (const relative of engineers) {
+  const own = engineerFiles.find(file => file.relative === relative);
+  verify(markLayer.marked(own ? lib.parse(own.candidate).gameData : readData(relative)),
+    `${relative}: no engineer mark (the build that writes it must apply scripts/lib/smart-retreat.js)`);
+}
+const twice = blueprints('sbps').filter(relative => !engineers.includes(relative) && markLayer.marked(readData(relative)));
+verify(twice.length === 0, `squads that hold a retreat type twice, read as engineers: ${twice.join(', ')}`);
+
 // --- SCAR -----------------------------------------------------------------------------------------
 const scarData = [
   `\tinterval = ${luaNumber(INTERVAL)},`,
-  `\tturn_away = ${luaNumber(TURN_AWAY)},`,
   `\t-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: ${points.length}, of them ${count('truck')} British trucks, ${count('house')} houses and ${count('upgrade')} made by an upgrade.`,
   '\tpoints = {',
   ...points.map(point => `\t\t{"${luaPath(point.blueprint)}", ${luaNumber(point.radius)}, "${point.kind}"${point.upgrade ? `, "${luaPath(point.upgrade)}"` : ''}},`),
-  '\t},',
-  `\t-- Engineer squads, which keep the engine's retreat to their HQ (${engineers.length}).`,
-  '\tengineers = {',
-  ...engineers.map(relative => `\t\t"${luaPath(relative)}",`),
   '\t},',
   '\t-- A British truck is set up while it has the first upgrade and not the second.',
   `\tset_up = "${luaPath(SET_UP)}",`,
@@ -155,8 +179,8 @@ const importLine = `import("${path.basename(MODULE)}")`;
 assert(scarutil.imports(importLine), `config/scarutil.json lacks ${importLine}`);
 const dataFiles = [{relative: MODULE, text: template.replace(DATA_MARK, scarData)}, {relative: scarutil.path, text: scarutil.build()}];
 const configText = JSON.stringify({
-  note: 'Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates\'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the half-tracks left out, the engineer squads that keep the engine\'s retreat to their HQ, and the upgrades that tell a truck\'s and a house\'s state. The Replacement Depot refills at the same points.',
-  settings: {interval_seconds: INTERVAL, turn_away_metres: TURN_AWAY},
+  note: 'Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates\'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the half-tracks left out, the engineer squads (marked in their squad data, scripts/lib/smart-retreat.js, so that the engine module\'s retreat choice leaves them the stock retreat to their HQ), and the upgrades that tell a truck\'s and a house\'s state. The SCAR module publishes the active points to the engine module, which chooses a retreat\'s nearest one; the Replacement Depot refills at the same points.',
+  settings: {interval_seconds: INTERVAL},
   truck_upgrades: {set_up: SET_UP, packed: PACKED}, conversions,
   points, halftracks_left_out: halftracks, engineers,
 }, null, 2) + '\n';
@@ -168,6 +192,11 @@ const otherReports = ['garrison-repair', 'base-reinforcement', 'squad-weapons', 
   .map(file => JSON.parse(fs.readFileSync(file, 'utf8')));
 const knownData = new Set([...otherReports.flatMap(r => r.data_files ?? []), ...(previousReport?.data_files ?? [])].map(item => `${item.file}|${item.sha256}`));
 if (write) {
+  for (const file of engineerFiles) {
+    const filename = path.join(lib.source, file.relative);
+    const earlier = fs.existsSync(filename) && previousFiles.get(file.relative) === lib.sha(fs.readFileSync(filename)) ? [fs.readFileSync(filename)] : [];
+    lib.writeSource(file.relative, file.candidate, earlier);
+  }
   for (const {relative, text} of dataFiles) {
     const filename = dataPath(relative);
     if (fs.existsSync(filename)) {
@@ -183,6 +212,10 @@ for (const {relative, text} of dataFiles) {
   verify(fs.existsSync(dataPath(relative)) && fs.readFileSync(dataPath(relative), 'latin1') === text, `${relative} differs from the plan`);
 }
 verify(fs.existsSync(path.join(lib.kit, CONFIG)) && fs.readFileSync(path.join(lib.kit, CONFIG), 'utf8') === configText, `${CONFIG} differs from the plan`);
+for (const file of engineerFiles) {
+  const filename = path.join(lib.source, file.relative);
+  verify(fs.existsSync(filename) && fs.readFileSync(filename).equals(file.candidate), `${file.relative} differs from the plan`);
+}
 if (fs.existsSync(dataPath(scarutil.path))) {
   const lines = fs.readFileSync(dataPath(scarutil.path), 'latin1').split(/\r?\n/);
   verify(lines.filter(line => line === importLine).length === 1, `${scarutil.path}: imports ${importLine} once`);
@@ -193,8 +226,9 @@ if (write && !failures.length) {
     ok: true, design: 'docs/smart-retreat.md', settings: CONFIG,
     points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house'), upgrades: count('upgrade')},
     halftracks_left_out: halftracks.length, engineers: engineers.length,
-    scar: {module: MODULE, import: importLine, interval: INTERVAL, turn_away: TURN_AWAY},
+    scar: {module: MODULE, import: importLine, interval: INTERVAL},
     data_files: dataFiles.map(({relative, text}) => ({file: relative, sha256: lib.sha(Buffer.from(text, 'latin1'))})),
+    files: engineerFiles.map(({relative, candidate}) => ({file: relative, sha256: lib.sha(candidate)})),
     runtime_test: 'python scripts/run-runtime-test.py smart_retreat --race <race> --enemy-race <race> --ally-race <race> --game-option SLOC=1 --win-condition zannihilate (tests/runtime/cases/smart_retreat.scar)',
   }, null, 2) + '\n');
 }

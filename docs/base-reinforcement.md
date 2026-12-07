@@ -129,7 +129,9 @@ in a new code section, `.hfcave` (source: `scripts/templates/seat-held-squad.asm
 commented there; sites and offsets: `config/engine-patch.json`). The same module carries two more
 changes: for smart retreat, the retreat state's command filter lets a new retreat order through
 ([smart-retreat.md](smart-retreat.md#the-engine-change); a vtable slot pointed at
-`scripts/templates/retreat-command.asm`); and Hedgefire's lobby options, with the option table moved
+`scripts/templates/retreat-command.asm`), and a retreat's target is the nearest published
+reinforcement point (`scripts/templates/retreat-target.asm`, the site `0x10377E90`;
+[smart-retreat.md](smart-retreat.md#revision-2-the-engine-chooses-the-point)); and Hedgefire's lobby options, with the option table moved
 into a data section and the base relocation table rewritten into a section of its own
 ([game-options.md](game-options.md#the-engine-module); `scripts/templates/game-options.asm`).
 Nothing else in the engine changes; `config/engine-patch.json` carries a version raised with every
