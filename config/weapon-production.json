@@ -251,7 +251,7 @@
     "front_margin": 5,
     "front_margin_note": "The ring's centre is the stand-in's spot, pushed out to the building's radius plus this margin when it lies closer; the margin exceeds the widest ring (4 m) by 1 m, so no slot lies inside the building. A case cannot make a building produce (probe_build_squad_call), so where the engine puts a produced stand-in is not measured; the push-out keeps the weapons reachable either way.",
     "edge_inset": 5,
-    "edge_inset_note": "A ring slot beyond the playable area moves inside it by this many metres (the map's centre is the origin, World_GetWidth and World_GetLength its size). A British HQ truck by the map's edge put its fourth to sixth weapons outside the area, where no squad could reach them (blitzkrieg_weapons, run 20261206T095210Z); crew flight keeps 3 m and still found the last metres of an edge unreachable, so 5.",
+    "edge_inset_note": "A ring slot beyond the playable area less this many metres is skipped for the next slot inside it; only when every slot lies beyond it is the weapon laid this far inside the edge (the map's centre is the origin, World_GetWidth and World_GetLength its size). A British HQ truck by the map's edge put its fourth to sixth weapons outside the area, where no squad could reach them (blitzkrieg_weapons, run 20261206T095210Z), and, moved onto the edge instead, five lay along it 0.9 m apart (weapon_production_delivery, run 20261207T001803Z); crew flight keeps 3 m and still found the last metres of an edge unreachable, so 5.",
     "rings": [{"radius": 2, "slots": 8}, {"radius": 4, "slots": 12}]
   },
   "retired_squads": ["sbps/races/allies/vehicles/m55_maxson_squad.rgd", "sbps/races/allies/soldiers/mortar_section_m2.rgd",

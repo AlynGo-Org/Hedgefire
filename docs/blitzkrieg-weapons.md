@@ -364,6 +364,8 @@ them.
   animation.
 - AI: the opponent buys hand-held weapons and builds a heavy weapon in a twenty-minute game.
 - By hand: the manual scene `blitzkrieg_weapons`.
+- Regression set (Task 15, 2026-12-07): this feature's cases passed with every other case on the
+  final deployment; the runs are listed once, in [roadmap.md](roadmap.md#verified-together).
 
 ### Verified: the hand-held weapons (2026-12-06)
 

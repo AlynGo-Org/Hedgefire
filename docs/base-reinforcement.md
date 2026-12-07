@@ -274,6 +274,11 @@ mission (by hand).
 
 ## Verification
 
+- Determinism (Task 15, 2026-12-06): `scripts/templates/base-reinforcement.scar` read against the [multiplayer rule](blitzkrieg-architecture.md#rules-for-future-features):
+  players by index, squads in the engine's order, tables keyed by game IDs, no random numbers;
+  nothing departs.
+- Regression set (Task 15, 2026-12-07): this feature's cases passed with every other case on the
+  final deployment; the runs are listed once, in [roadmap.md](roadmap.md#verified-together).
 Each run is reported with the case, the army, the number of checks and the run id
 (`runtime-testing.md`).
 

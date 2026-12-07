@@ -1878,7 +1878,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_weapon_production.scar",
-      "sha256": "ebeb40a83b46669ea4f7084d413cbad036af335816e81415f6a09138ca22a75e"
+      "sha256": "6f1d6fd6f8ea4c4583765e25b5fdc59970bf907756487e5f3ee82d14f42ab418"
     },
     {
       "file": "Data/scar/scarutil.scar",

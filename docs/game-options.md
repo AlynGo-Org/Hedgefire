@@ -442,6 +442,11 @@ entries. The plan stops there once to tell the owner.
 
 ## Verification
 
+- Determinism (Task 15, 2026-12-06): `scripts/templates/game-options.scar` read against the [multiplayer rule](blitzkrieg-architecture.md#rules-for-future-features):
+  players by index, squads in the engine's order, tables keyed by game IDs, no random numbers; the reserve counter, which is drawn, alone follows the local player;
+  nothing departs.
+- Regression set (Task 15, 2026-12-07): this feature's cases passed with every other case on the
+  final deployment; the runs are listed once, in [roadmap.md](roadmap.md#verified-together).
 - Behaviour: the harness's scripted front end sets each option (`SetGameOption`), and `game_options`
   (new case) checks each effect: the population cap, income measured over 60 s, every vehicle button
   locked and infantry free, the reserve counting down through production and reinforcement and the
@@ -453,7 +458,15 @@ entries. The plan stops there once to tell the owner.
   open, and every row's dropdown opens and closes; the campaign menu still opens missions.
 - Cost: with the population cap Unlimited and about 300 squads on the map, the game at speed 8 runs
   as fast with the batch's rules as without them, within 5 % (the runner's timeline gives the wall
-  seconds per game minute).
+  seconds per game minute). Measured on 2026-12-06 (`batch_load`, 302 squads, the US against the
+  Wehrmacht, both AIs off, phases with the seven running Hedgefire rules on and off in turn in one game,
+  plan Run record 155): the rules alone cost 4.0 % on the mean of three runs (`20261206T194417Z` 4.0 %,
+  `195130Z` 5.9 %, `200151Z` 2.1 %; twelve phases of a minute with the rules on, twelve off). With the
+  scene's activity (a team weapon cut to one man and a retreat every 5 s), the phases with the rules on
+  also carry what the rules make happen, the crewmen running to the map's edge and the retreats sent
+  to other points: 3 to 13 % in two-minute phases, too few to say more. The game ran 1.7 to 2.9 times
+  real time with all of it (the slowest phases while the machine had other work), so a game at its
+  normal speed has the time to spare.
 - Look: captures of both lobbies with every option shown and changed, through posted clicks in the
   test game's window (permitted by the owner on 2026-12-05); the menu shows version 2.604.
 - LAN: by hand, two machines, at the end.

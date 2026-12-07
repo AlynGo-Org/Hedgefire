@@ -35,10 +35,15 @@ TZ_Run({
 		Player_SetResource(me, RT_Fuel, 500)
 		TZ_Log("info", "army " .. tostring(race))
 	end},
-	{name = "the rule is loaded", poll = function() return Hedgefire_BaseReinforcement_Hqs ~= nil end, timeout = 2, required = true},
+	{name = "the rule is loaded", poll = function() return Hedgefire_BaseReinforcement_Points ~= nil end, timeout = 2, required = true},
+	-- At the start the player's only reinforcement point is the HQ; the nearest to the start is taken
+	-- (Hedgefire_BaseReinforcement_Points replaced the HQ list on 2026-12-06, smart retreat).
 	{name = "the HQ is found", poll = function()
-		local hqs = Hedgefire_BaseReinforcement_Hqs(me)
-		if table.getn(hqs) > 0 then hq = hqs[1] end
+		local points, start, best = Hedgefire_BaseReinforcement_Points(me), TZ_NearStart(0, 0), nil
+		for i = 1, table.getn(points) do
+			local d = World_DistancePointToPoint(points[i].position, start)
+			if best == nil or d < best then hq, best = points[i], d end
+		end
 		return hq ~= nil
 	end, timeout = 5, required = true},
 	{name = "select the HQ", wait = 2, run = function() EGroup_Add(hqGroup, hq.entity) select() end},

@@ -2,7 +2,7 @@
 -- (--race). No script call makes a building produce (probe_build_squad_call), so the case places
 -- each stand-in by the shop as the building would put it out, and checks what the rule does: for
 -- every weapon of the army the stand-in goes and its ground version lies by the building; five
--- stand-ins at once give five weapons apart; a line squad picks weapons up to one per man; an enemy
+-- stand-ins one after another give five weapons apart; a line squad picks weapons up to one per man; an enemy
 -- squad picks one up. The price, time, queue, cancel and rally point of real production are the
 -- build's data (checked by its asserts) and the owner's manual test.
 -- Run: python scripts/run-runtime-test.py weapon_production_delivery --race <race>
@@ -25,6 +25,7 @@ local enemyLine = nil
 local target = nil
 local targetId = nil
 local made = 0
+local lyingBefore = {}
 local count = 0
 local function newGroup(label) count = count + 1 return SGroup_Create("tz_wpd_" .. label .. "_" .. count) end
 local function f(value) return string.format("%.1f", value) end
@@ -79,10 +80,12 @@ local steps = {
 		EGroup_Add(shopGroup, shop)
 	end},
 }
+-- Every stand-in of the army's shop: the heavy weapons page's teams (since 2026-12-06) are squads the
+-- shop makes, which lie nowhere.
 for i = 1, table.getn(army and army.weapons or {}) do
 	local weapon = army.weapons[i]
 	local before = 0
-	TZ_Append(steps, {
+	if not weapon.team then TZ_Append(steps, {
 		{name = "stand-in " .. weapon.id, wait = 1, run = function()
 			before = table.getn(grounds(REACH, weapon.ground))
 			made = data.made
@@ -93,18 +96,40 @@ for i = 1, table.getn(army and army.weapons or {}) do
 			local now = table.getn(grounds(REACH, weapon.ground))
 			TZ_Check("ground " .. weapon.id, now == before + 1 and standins(weapon) == 0, before .. " -> " .. now .. " lying, stand-ins left " .. standins(weapon))
 		end},
+	}) end
+end
+-- Five stand-ins one after another, as the shop puts them out (its queue makes one at a time), and the
+-- five new weapons alone checked. Placed at once, the engine spread the five squads, each weapon's ring
+-- centred on its own squad's spot, and two lay 0.8 m apart (Wehrmacht, run 20261206T224030Z). The shop
+-- lays weapons on 20 slots in turn (config scar.rings): with 18 stand-ins on the allied list the five
+-- took slots 19, 20, 1, 2 and 3, one of them on the first weapon the loop had laid (run
+-- 20261206T215546Z, closest pair 0.0 m). The loop's weapons stay: the enemy's stage below picks one up.
+TZ_Append(steps, {{name = "five: before", wait = 1, run = function()
+	lyingBefore = {}
+	local list = grounds(REACH, army.weapons[1].ground)
+	for i = 1, table.getn(list) do lyingBefore[Entity_GetGameID(list[i])] = true end
+	made = data.made
+end}})
+for n = 1, 5 do
+	TZ_Append(steps, {
+		{name = "five: placed " .. n, run = function() Util_CreateSquads(me, newGroup("five"), army.weapons[1].squad, exit()) end},
+		{name = "five: delivered " .. n, poll = function() return data.made >= made + n end, timeout = 5},
 	})
 end
 TZ_Append(steps, {
-	{name = "five placed", wait = 1, run = function()
-		made = data.made
-		for n = 1, 5 do Util_CreateSquads(me, newGroup("five"), army.weapons[1].squad, exit()) end
-	end},
-	{name = "five delivered", poll = function() return data.made >= made + 5 end, timeout = 5},
 	{name = "five apart", wait = 1, run = function()
-		-- One of the first weapon was delivered in the loop above, so six lie by the building.
-		local list = grounds(REACH, army.weapons[1].ground)
-		TZ_Check("five apart", table.getn(list) == 6 and closest(list) > 1, table.getn(list) .. " lying, closest pair " .. f(closest(list)) .. " m")
+		local fresh, list = {}, grounds(REACH, army.weapons[1].ground)
+		for i = 1, table.getn(list) do
+			if not lyingBefore[Entity_GetGameID(list[i])] then table.insert(fresh, list[i]) end
+		end
+		-- Where each lies from the shop: run 20261206T215940Z found two of the five 0.9 m apart.
+		local where, there = {}, Entity_GetPosition(shop)
+		for i = 1, table.getn(fresh) do
+			local p = Entity_GetPosition(fresh[i])
+			table.insert(where, f(p.x - there.x) .. "," .. f(p.z - there.z))
+		end
+		TZ_Log("info", "five lying at (from the shop) " .. table.concat(where, "; "))
+		TZ_Check("five apart", table.getn(fresh) == 5 and closest(fresh) > 1, table.getn(fresh) .. " new lying, closest pair " .. f(closest(fresh)) .. " m")
 		Camera_FocusOnPosition(exit(), false)
 		TZ_Capture(race .. "-delivered")
 	end},

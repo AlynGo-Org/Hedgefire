@@ -152,6 +152,11 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
 
 ## Verification
 
+- Determinism (Task 15, 2026-12-06): `scripts/templates/smart-retreat.scar` read against the [multiplayer rule](blitzkrieg-architecture.md#rules-for-future-features):
+  players by index, squads in the engine's order, tables keyed by game IDs, no random numbers;
+  nothing departs.
+- Regression set (Task 15, 2026-12-07): this feature's cases passed with every other case on the
+  final deployment; the runs are listed once, in [roadmap.md](roadmap.md#verified-together).
 - `smart_retreat` (`tests/runtime/cases/`; each army with a teammate of its own army on `4p_bedum`,
   fixed starts, the annihilation win condition): a squad 55 m beyond its own forward point (US
   Barracks, Wehrmacht Quarters, Panzer Elite Kampfgruppe Kompanie, British Field Support truck set

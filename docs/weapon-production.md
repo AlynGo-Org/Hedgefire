@@ -276,11 +276,14 @@ squad table ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-hand-held-w
      shop's facing when the spot is at the centre), so no slot of the ring lies inside the building.
   3. It places the weapon's ground entity on the next slot of the ring: eight slots at 2 m, then
      twelve at 4 m. The offsets are fixed, with no random numbers, so every machine of a LAN game
-     places alike. The slot count is kept per shop. A slot beyond the playable area is moved inside it
-     by 5 m (`scar.edge_inset`; the map's centre is the origin, `World_GetWidth` and `World_GetLength`
-     its size): a British HQ truck by the map's edge, at the western start of `2p_argentan_crossroads`,
-     put its fourth to sixth weapons outside the area, where no squad could reach them
-     (`blitzkrieg_weapons`, runs `20261206T092446Z`, `095210Z`; fixed 2026-12-06).
+     places alike. The slot count is kept per shop. A slot beyond the playable area less 5 m
+     (`scar.edge_inset`; the map's centre is the origin, `World_GetWidth` and `World_GetLength` its
+     size) is skipped for the next one inside it, and only when every slot lies beyond it is the
+     weapon laid on its edge. A British HQ truck by the map's edge, at the western start of
+     `2p_argentan_crossroads`, first put its fourth to sixth weapons outside the area, where no squad
+     could reach them (`blitzkrieg_weapons`, runs `20261206T092446Z`, `095210Z`); moved onto the edge
+     instead, five of them lay along it 0.9 m apart (`weapon_production_delivery`, run
+     `20261207T001803Z`); fixed 2026-12-06 and 2026-12-07.
   4. It removes the stand-in with `Squad_Destroy`, at once and with nothing to see (the stand-in is
      invisible). The script event `GE_SquadKilled` fires once for it; despawning first changes
      nothing, and no stock skirmish or multiplayer script listens to that event.
@@ -657,6 +660,11 @@ read.
 
 ## Verification
 
+- Determinism (Task 15, 2026-12-06): `scripts/templates/weapon-production.scar` read against the [multiplayer rule](blitzkrieg-architecture.md#rules-for-future-features):
+  players by index, squads in the engine's order, tables keyed by game IDs, no random numbers;
+  nothing departs.
+- Regression set (Task 15, 2026-12-07): this feature's cases passed with every other case on the
+  final deployment; the runs are listed once, in [roadmap.md](roadmap.md#verified-together).
 - `weapon_production_pages`, all four armies: each page button sets its own mark and the open mark
   and clears both, one page at a time; captures of the main mode and every page are read (the own
   buttons hidden, the weapons in their cells, the closed pages' buttons with the right arrow, the

@@ -140,6 +140,41 @@ local function finished()
 		and last.lying - lyingAtStart >= tally.made and now - lastEvent >= 3
 end
 
+-- The presses, as ACTION lines for the posted-click driver (docs/runtime-testing.md, "Interactive
+-- cases"), each when the one before has shown: the anti-tank page opened by its button and its first
+-- weapon pressed twice; the second in the queue cancelled (its second place); the page closed, the
+-- machine gun page opened, its first weapon pressed and that page closed. Without them the case waited
+-- for a person and made nothing (run 20261206T233923Z).
+local press = {phase = 0, at = 0}
+local function cell(n)
+	local x, y = TZ_CellXY(n)
+	return "cell " .. n .. " (" .. x .. "," .. y .. ")"
+end
+local function action(text) TZ_Log("info", "ACTION " .. text) end
+local function weaponOf(page)
+	local best = nil
+	for w = 1, table.getn(army.weapons) do
+		local weapon = army.weapons[w]
+		if weapon.page == page and (best == nil or weapon.cell < best.cell) then best = weapon end
+	end
+	return best
+end
+local function drive()
+	local now = World_GetGameTime()
+	if press.phase == 0 then
+		local at = cell(weaponOf("anti_tank").cell)
+		action("ui: click " .. cell(army.page_cells.anti_tank) .. ", then click " .. at .. ", then click " .. at)
+		press.phase, press.at = 1, now
+	elseif press.phase == 1 and tally.queued >= 2 and now - press.at > 2 then
+		TZ_Log("info", "ACTION|click|1392,1400|the second in the queue, cancelled")
+		press.phase, press.at = 2, now
+	elseif press.phase == 2 and tally.cancelled >= 1 and now - press.at > 2 then
+		action("ui: click " .. cell(army.page_cells.anti_tank) .. ", then click " .. cell(army.page_cells.machine_guns)
+			.. ", then click " .. cell(weaponOf("machine_guns").cell) .. ", then click " .. cell(army.page_cells.machine_guns))
+		press.phase = 3
+	end
+end
+
 local started = 0
 TZ_Run({
 	{name = "rule loaded", poll = function() return army ~= nil end, timeout = 1, required = true},
@@ -173,6 +208,7 @@ TZ_Run({
 	end},
 	{name = "session", poll = function()
 		observe()
+		drive()
 		return finished() or World_GetGameTime() - started > SESSION
 	end, timeout = SESSION + 30},
 	{name = "end", run = function()

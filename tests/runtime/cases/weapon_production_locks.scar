@@ -79,6 +79,18 @@ local function queuedAll()
 	for w = 1, table.getn(army.weapons) do n = n + (all[army.weapons[w].id] or 0) end
 	return n
 end
+-- How many teams of the heavy weapons page the tester has: the rule's counter (data.made) counts the
+-- stand-ins it turns into weapons, and leaves the teams, squads the shop makes, alone (run
+-- 20261206T233033Z counted a waiting Panzer Elite mortar team as never made).
+local function teamsMade()
+	local n = 0
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+		for w = 1, table.getn(army.weapons) do
+			if army.weapons[w].team and army.weapons[w].squad == Squad_GetBlueprint(squad) then n = n + 1 end
+		end
+	end)
+	return n
+end
 -- Every 0.25 s: each weapon that entered the queue, with what the resources did at that moment.
 local function observe()
 	local now = World_GetGameTime()
@@ -224,12 +236,12 @@ TZ_Append(steps, each(pagesNeeding(2), openStage, "4"))
 if race ~= "allies" then
 	TZ_Append(steps, {
 		{name = "5: the first step destroyed", run = function()
-			fate = {queued = queuedAll(), made = data.made, mu = Player_GetResource(me, RT_Munition), time = World_GetGameTime()}
+			fate = {queued = queuedAll(), made = data.made, teams = teamsMade(), mu = Player_GetResource(me, RT_Munition), time = World_GetGameTime()}
 			if race == "allies_commonwealth" then Entity_Kill(Squad_EntityAt(holder, 0)) else Entity_Kill(holder) end
 			TZ_Log("info", "first step destroyed; weapons in the queue: " .. fate.queued)
 		end},
 		{name = "5: the queued weapon waits", wait = 60, run = function()
-			local made, munitions, still = data.made - fate.made, Player_GetResource(me, RT_Munition) - fate.mu, queuedAll()
+			local made, munitions, still = data.made - fate.made + teamsMade() - fate.teams, Player_GetResource(me, RT_Munition) - fate.mu, queuedAll()
 			TZ_Log("info", "MEASURED after the first step fell: queued " .. fate.queued .. ", made since " .. made ..
 				", munitions " .. f(munitions) .. " in " .. f(World_GetGameTime() - fate.time) .. " s, still queued " .. still)
 			TZ_Check("5: a queued weapon waits while its first step is gone, neither made nor refunded",
@@ -242,12 +254,12 @@ if race ~= "allies" then
 	TZ_Append(steps, {
 		{name = "7: the first step again", wait = 1, run = function()
 			holder = TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 75))
-			fate.back = {queued = queuedAll(), made = data.made, mu = Player_GetResource(me, RT_Munition), time = World_GetGameTime()}
+			fate.back = {queued = queuedAll(), made = data.made, teams = teamsMade(), mu = Player_GetResource(me, RT_Munition), time = World_GetGameTime()}
 			TZ_Log("info", "first step given again; weapons in the queue: " .. fate.back.queued)
 		end},
 		{name = "7: the waiting weapon leaves the queue", poll = function() return queuedAll() == 0 end, timeout = 90},
 		{name = "7: what became of it", run = function()
-			local made = data.made - fate.back.made
+			local made = data.made - fate.back.made + teamsMade() - fate.back.teams
 			TZ_Log("info", "MEASURED after the first step returned: queued " .. fate.back.queued .. ", made since " .. made ..
 				", munitions " .. f(Player_GetResource(me, RT_Munition) - fate.back.mu) .. " in " .. f(World_GetGameTime() - fate.back.time) .. " s, still queued " .. queuedAll())
 			TZ_Check("7: the waiting weapons are made once the first step stands again", made >= fate.back.queued and fate.back.queued > 0,

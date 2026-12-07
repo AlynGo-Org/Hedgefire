@@ -126,6 +126,11 @@ can crew it as in the stock game; a carried mortar is removed, as in the stock g
 
 ## Verification
 
+- Determinism (Task 15, 2026-12-06): `scripts/templates/crew-flight.scar` read against the [multiplayer rule](blitzkrieg-architecture.md#rules-for-future-features):
+  players by index, squads in the engine's order, tables keyed by game IDs, no random numbers;
+  nothing departs.
+- Regression set (Task 15, 2026-12-07): this feature's cases passed with every other case on the
+  final deployment; the runs are listed once, in [roadmap.md](roadmap.md#verified-together).
 - `crew_flight` (`tests/runtime/cases/`), each army: a mortar team and an anti-tank gun reduced to
   one man. Checked: the rule takes him; he lives, alone, without the weapon; the mortar man cannot be
   selected and retreats (state 11), the gun's crewman moves; an order from his player to go elsewhere

@@ -94,7 +94,11 @@ local steps = {
 		end)
 		for i = 1, table.getn(doomed) do Squad_Destroy(doomed[i]) end
 		spot = nearStart(enemy, 40, 0)
-		weapon = army.weapons[table.getn(army.weapons)]
+		-- The list's last stand-in: the heavy weapons page's teams, at its end since 2026-12-06, are squads
+		-- the shop makes, which the rule leaves alone (run 20261206T215119Z placed a LeIG 18 team).
+		for w = table.getn(army.weapons), 1, -1 do
+			if not army.weapons[w].team then weapon = army.weapons[w] break end
+		end
 		first = create(enemy, BP_GetSquadBlueprint(FIRST[race]), nearStart(enemy, 40, 12))
 		if SECOND[race] ~= nil then second = create(enemy, BP_GetSquadBlueprint(SECOND[race]), nearStart(enemy, 40, 4)) end
 		TZ_Log("info", "opponent " .. race .. ": AI enabled " .. tostring(AI_IsEnabled(enemy)) .. ", removed " .. table.getn(doomed) .. " squad(s), weapon " .. weapon.id)

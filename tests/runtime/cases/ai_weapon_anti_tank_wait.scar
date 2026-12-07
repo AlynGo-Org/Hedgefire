@@ -1,10 +1,13 @@
 -- Case: an AI that cannot pay an anti-tank weapon buys an infantry weapon after waiting 3 minutes
 -- (docs/weapon-production.md, "8. The AI", Choose; owner, 2026-12-04). The opponent (--enemy-race
 -- axis) gets its shop and both unlock steps at once, the tester an invulnerable tank in its base, so
--- the AI wants anti-tank weapons from the start; its munitions are held at 100 every 0.25 s, so the
--- Panzerschreck (75 and Hard's reserve of 35) never fits and the cheaper infantry weapons do. Twenty
--- game minutes; each weapon that enters the shop's queue is logged with the seconds since the one
--- before. Checked:
+-- the AI wants anti-tank weapons from the start; its munitions are held at 59 every 0.25 s, so no
+-- anti-tank weapon fits (the cheapest, Blitzkrieg's PzB 39 and GrB 39 at 25, with Hard's reserve of
+-- 35 need 60) and the MP40 and FG42 do (10 and 20). It was 100 until the Blitzkrieg weapons joined
+-- the shop, when the AI rightly bought a PzB 39 (run 20261206T214740Z). Twenty game
+-- minutes; each weapon of the munitions budget that enters the shop's queue is logged with the
+-- seconds since the one before (the heavy weapons page's teams are another budget's, on manpower).
+-- Checked:
 -- - it bought weapons (a rule waiting for an anti-tank weapon it can never pay buys none);
 -- - only infantry weapons;
 -- - at least 180 s between two purchases (falling back at once, it would buy every 90 s at Hard).
@@ -12,7 +15,7 @@
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 1400
-local MINUTES, MUNITIONS, GAP = 20, 100, 180
+local MINUTES, MUNITIONS, GAP = 20, 59, 180
 
 local me = Game_GetLocalPlayer()
 local data = Hedgefire_WeaponProduction
@@ -47,7 +50,7 @@ local function watch()
 	end)
 	for w = 1, table.getn(army.weapons) do
 		local weapon = army.weapons[w]
-		for n = 1, (counts[weapon.id] or 0) - (seen[weapon.id] or 0) do
+		for n = 1, (weapon.team and 0 or (counts[weapon.id] or 0) - (seen[weapon.id] or 0)) do
 			local now = World_GetGameTime()
 			local before = bought[table.getn(bought)]
 			table.insert(bought, {time = now, weapon = weapon})

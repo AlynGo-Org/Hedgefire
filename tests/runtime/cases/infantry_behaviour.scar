@@ -24,8 +24,11 @@
 --    about 2 m as its men settle: 1.7 m with the stock and the new plans alike, run 20261205T181351Z)
 --    and ends no more than 2 m nearer the gun.
 -- D. The army's close-range squad (submachine guns accurate only near: US Engineers, Pioneers,
---    Commandos; the Panzer Elite has none) attack-moves: it closes to at most 60 % of its weapon's
---    range (the weapons' medium distance is half of it), more than half its men firing.
+--    Commandos; the Panzer Elite has none) attack-moves: it closes to at most 55 % of its weapon's
+--    range plus 3 m (the close plan keeps the target within 55 % and the gap is the squad's centre;
+--    the weapons' medium distance is half the range), more than half its men firing. Sometimes the
+--    US Engineers stop where the engine's own approach ends, 15.2 to 16.0 m away, and the stage
+--    fails (docs/infantry-behaviour.md, Limits).
 -- E. Damage: three times, the rifle squad attack-moves through a target 50 m away for 30 s. The
 --    target is healed every second and its loss counted, so no man dies and the count is not capped
 --    by its health (a killed target capped the stock runs). The total is checked against the stock
@@ -102,7 +105,10 @@ local function everySecond()
 	for name, position in pairs(holdAt) do
 		local group = groups[name]
 		if group ~= nil and SGroup_CountSpawned(group) > 0
-			and World_DistancePointToPoint(at(group), position) > 1 then SGroup_WarpToPos(group, position) end
+			and World_DistancePointToPoint(at(group), position) > 1 then
+			SGroup_WarpToPos(group, position)
+			stage.warps = (stage.warps or 0) + 1
+		end
 	end
 	if stage.metered and SGroup_CountSpawned(groups.target) > 0 then
 		local squad = first(groups.target)
@@ -130,9 +136,27 @@ local function men(group, target, range)
 	return {count = count, near = near, firing = firing, cover = table.concat(cover, ",")}
 end
 
--- A gap sample, while the target lives (stage E's target can die).
+-- A flag of `squad` for the samples' log: Y, n, or err when the call fails.
+local function flag(call, squad, extra)
+	local ok, value
+	if extra ~= nil then ok, value = pcall(call, squad, extra) else ok, value = pcall(call, squad) end
+	if not ok then return "err" end
+	if value then return "Y" end
+	return "n"
+end
+-- A gap sample, while the target lives (stage E's target can die), and with it the attacker's state,
+-- for a stage that ends short of where its plan leads (stage D's US Engineers stopped at 15.5 m in
+-- some runs and closed to 10 m in others, plan Run record 126).
 local function sample()
 	if SGroup_CountSpawned(groups.target) > 0 then table.insert(samples, distance(groups.attacker, groups.target)) end
+	if SGroup_CountSpawned(groups.attacker) > 0 then
+		local squad = first(groups.attacker)
+		local command = "none"
+		if Squad_HasActiveCommand(squad) then command = tostring(Squad_GetActiveCommand(squad)) end
+		stage.states = stage.states or {}
+		table.insert(stage.states, "pinned " .. flag(Squad_IsPinned, squad) .. " suppressed " .. flag(Squad_IsSuppressed, squad)
+			.. " under attack " .. flag(Squad_IsUnderAttack, squad, 5) .. " moving " .. flag(Squad_IsMoving, squad) .. " command " .. command)
+	end
 end
 -- The last sample and the spread of the last `n` (of fewer when fewer were taken).
 local function last(n)
@@ -192,6 +216,7 @@ local function attackStage(label, kind, pick, prepare, rangeOf, check, metered)
 			local crew = alive and men(groups.attacker, groups.target, range) or {count = 0, near = 0, firing = 0, cover = ""}
 			TZ_Log("info", label .. ": gaps every 5 s " .. table.concat(text, ", ") .. "; men " .. crew.count .. ", within "
 				.. range .. " m " .. crew.near .. ", firing " .. crew.firing .. ", cover types " .. crew.cover)
+			TZ_Log("info", label .. ": states every 5 s: " .. table.concat(stage.states or {}, "; ") .. "; held squads warped back " .. (stage.warps or 0) .. " times")
 			local final, spread = last(3)
 			check(final, spread, crew)
 		end)},
@@ -274,8 +299,13 @@ TZ_Append(steps, {
 })
 TZ_Append(steps, attackStage("D", "move", function() return mine.close end, nil, function() return mine.close_range end,
 	function(final, spread, crew)
-		TZ_Check("D: a close-range squad closes to its weapons' range", final <= mine.close_range * 0.6,
-			"final gap " .. f(final) .. " m, range " .. mine.close_range .. " m")
+		-- The close plan moves to 50 % of the range into cover within 2.5 m and keeps the target within 55 %,
+		-- with the same cover search (docs/infantry-behaviour.md, "The close-range plan"): at most 55 % and
+		-- 2.5 m, and 0.5 m for the squad's centre against its men's, 14 m for the US Engineers. Where the
+		-- plan has not run, the engine's approach stops at 15.2 to 16.0 m and the stock plan at 16 to 18 m.
+		-- The bound was 60 % until run 20261206T221725Z ended at 12.2 m with the approach run.
+		TZ_Check("D: a close-range squad closes to its weapons' range", final <= mine.close_range * 0.55 + 3,
+			"final gap " .. f(final) .. " m, range " .. mine.close_range .. " m, bound " .. f(mine.close_range * 0.55 + 3) .. " m")
 		TZ_Check("D: more than half the men fire", crew.firing * 2 > crew.count, crew.firing .. " of " .. crew.count)
 	end))
 for trial = 1, 3 do

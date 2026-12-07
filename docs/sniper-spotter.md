@@ -194,6 +194,11 @@ in the plan's Run record):
 
 ## Verification
 
+- Determinism (Task 15, 2026-12-06): `scripts/templates/sniper-spotter.scar` read against the [multiplayer rule](blitzkrieg-architecture.md#rules-for-future-features):
+  players by index, squads in the engine's order, tables keyed by game IDs, no random numbers;
+  nothing departs.
+- Regression set (Task 15, 2026-12-07): this feature's cases passed with every other case on the
+  final deployment; the runs are listed once, in [roadmap.md](roadmap.md#verified-together).
 The case `tests/runtime/cases/sniper_spotter.scar` (US against the Wehrmacht's AI, fixed starts;
 its header lists the stages A to K) passed on 2026-12-06 on the committed data, run `20261206T000807Z`,
 28 checks:

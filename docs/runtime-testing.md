@@ -198,6 +198,9 @@ TZ_Run({
   150 m from the start, trucks asked for 60 and 75 m away stood 43 and 57 m away, and soldiers asked
   for 32 and 41 m away stood 27.9 and 34.2 m away (`blitzkrieg_weapons`, run `20261206T104953Z`; that
   case leaves lane 150 out and checks the distance it measured).
+- SCAR has no `os.clock` (`os` lacks it), so a rule's processor time cannot be read in game; what rules
+  cost is measured as wall seconds per game minute from the runner's timeline, with the rules removed
+  (`Rule_Remove`) and added back in turn in one game (`batch_load`, run `20261206T200151Z`).
 - A team weapon a case needs in a given place is spawned there (`Util_CreateSquads`), not moved: a
   towed gun moved by `Squad_SetPosition` took no attack order, and a Nebelwerfer takes none at all, so
   a case fires its barrage at the target's spot (`Cmd_Ability`) with the munitions it costs

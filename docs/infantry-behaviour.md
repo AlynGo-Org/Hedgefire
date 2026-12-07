@@ -119,16 +119,20 @@ as Blitzkrieg does. `scripts/build-infantry-behaviour.js` writes them from each 
 - The attack order's own approach (24 to 32 m) is the engine's: the plan does not pull a squad back
   that the order brought closer.
 - The close plan's approach does not always run: in `infantry_behaviour`'s stage D the US Engineers'
-  attack-move stopped 15.2 to 15.7 m from the target, where the engine's own approach stops, and
-  stayed (runs `20261206T115811Z`, `120544Z`, `121106Z`), as it did in runs of the design
-  (`20261205T175121Z`, `182226Z`, `183246Z`, `185918Z`); `20261206T121233Z` ended at 12.8 m. In the
-  same scene repeated on its own the approach ended 9.6 to 13.7 m away in 16 trials with either idle
-  plan (`probe_close_approach`, runs `20261206T125114Z` and `125333Z`), so the stall depends on what
-  came before in the game; its cause is not found (the Wehrmacht's Pioneers reached 9.1 m and the
-  Commandos 18.6 of 35 m in the same runs). A keeping move that also moves while the target stands
-  within the weapons' range (`always_move`) made it worse: 4 of 8 trials stood 15.5 to 18.1 m away
-  (run `20261206T124101Z`). Open for Task 15 of the
-  [plan](plans/2026-12-05-request-batch.md#task-15-the-whole-set-together).
+  attack-move sometimes stops 15.2 to 16.0 m from the target, where the engine's own approach stops,
+  and stays. It did in runs of the design (`20261205T175121Z`, `182226Z`, `183246Z`, `185918Z`), in
+  `20261206T115811Z`, `120544Z` and `121106Z`, and in 3 of the 14 US runs of Task 15's regression set
+  (`20261206T211838Z` 15.5 m, `20261207T002414Z` 16.0 m, `012840Z` 15.8 m; the others ended 9.7 to
+  13.3 m away). The states the case logs every 5 s show the stalled squad attack-moving, under fire,
+  all three men firing, neither pinned nor suppressed, its target not moved: it stops 10 s after the
+  start, where a closing squad goes on to 13.2 m within the next 5 s (`20261207T013027Z`). The
+  plan's move does not run, and SCAR does not show why. In the same scene repeated on its own the
+  approach ended 9.6 to 13.7 m away in 16 trials with either idle plan (`probe_close_approach`, runs
+  `20261206T125114Z` and `125333Z`), so the stall depends on what came before in the game; the
+  Wehrmacht's Pioneers (10.3 m) and the Commandos (19.8 of 35 m) closed in the set's runs. A keeping
+  move that also moves while the target stands within the weapons' range (`always_move`) made it
+  worse: 4 of 8 trials stood 15.5 to 18.1 m away (run `20261206T124101Z`). Open; the case fails when
+  it happens (plan Run record, rulings 126 and 159).
 
 ## Approaches considered
 
@@ -167,5 +171,12 @@ as Blitzkrieg does. `scripts/build-infantry-behaviour.js` writes them from each 
   `squad_weapons_drop` (`191741Z`, 64), `veterancy_five_ranks` (`191900Z`, 24),
   `ai_weapon_production` (`192029Z`, 6), `garrison_repair_armies --race axis` (`192309Z`, 52; the
   Pioneers' file changed). Start-up check: 20 of 20 starts clean (`20261205T192432Z-boots`).
+- Stage D's bound since Task 15 (2026-12-07): at most 55 % of the weapons' range plus 3 m (14 m for
+  the US Engineers), not 60 %: the close plan moves to 50 % into cover within 2.5 m and keeps the
+  target within 55 %, and the case measures the squad's centre, not its men; approaches that ran
+  ended 12.2 and 12.7 m away and failed the old bound (`20261206T221725Z`, `221904Z`).
+- Regression set (Task 15, 2026-12-07): the four armies' runs passed with every other case on the
+  final deployment, but for the US stall above; the runs are listed once, in
+  [roadmap.md](roadmap.md#verified-together).
 - By hand: the manual scene `tests/runtime/play/infantry_behaviour.scar` (its squads checked in
   place for the US and the British before it was handed over).

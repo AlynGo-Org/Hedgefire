@@ -313,17 +313,22 @@ TZ_Append(steps, {
 		spawn("mg_target", enemy, theirs.rifle, TZ_NearStart(70, 80))
 		SGroup_SetInvulnerable(groups.mg_target, true)
 	end},
+	-- The one man is made invulnerable: the stage tests that he keeps and fires the gun, and the target's
+	-- riflemen, shooting back, killed him within the 10 s once (Panzer Elite, run 20261206T211032Z).
 	{name = "6: one man left", wait = 3, run = function()
 		if mine.mg == nil then return end
 		cut(first(groups.mg), mine.mg_gun, "mg", 1)
+		SGroup_SetInvulnerable(groups.mg, true)
 		Cmd_Attack(groups.mg, groups.mg_target)
 	end},
 	{name = "6: checks", wait = 10, run = function()
 		if mine.mg == nil then return end
-		local squad = first(groups.mg)
-		local weapon, men = parts(squad, mine.mg_gun)
-		TZ_Check("6: a machine-gun team keeps its gun with one man", weapon ~= nil and table.getn(men) == 1, "men " .. table.getn(men) .. ", gun " .. tostring(weapon ~= nil))
-		TZ_Check("6: and fires", Squad_IsAttacking(squad, 8), "")
+		if TZ_Check("6: the machine-gun team is still there", SGroup_CountSpawned(groups.mg) > 0, "") then
+			local squad = first(groups.mg)
+			local weapon, men = parts(squad, mine.mg_gun)
+			TZ_Check("6: a machine-gun team keeps its gun with one man", weapon ~= nil and table.getn(men) == 1, "men " .. table.getn(men) .. ", gun " .. tostring(weapon ~= nil))
+			TZ_Check("6: and fires", Squad_IsAttacking(squad, 8), "")
+		end
 		SGroup_DestroyAllSquads(groups.mg)
 		SGroup_DestroyAllSquads(groups.mg_target)
 	end},

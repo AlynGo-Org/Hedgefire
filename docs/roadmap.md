@@ -46,3 +46,68 @@ Decisions that reach beyond one design: the game's executable may change for the
 refills at every reinforcement point ([base-reinforcement.md](base-reinforcement.md#decisions-user-2026-11-30));
 automated tests may click in the test game's window for the lobby, the Spotter button and the shops'
 new pages ([runtime-testing.md](runtime-testing.md)).
+
+### Verified together
+
+Task 15 of the [plan](plans/2026-12-05-request-batch.md#task-15-the-whole-set-together), 2026-12-06
+and 2026-12-07. Each failure met on the way and each call made is in the plan's Run record (rulings
+155 to 163).
+
+- Determinism: every SCAR template the batch added or changed was read against the
+  [multiplayer rule](blitzkrieg-architecture.md#rules-for-future-features); nothing departs (the
+  "Determinism" line of each feature doc's Verification).
+- Load: with 302 squads on the map the batch's rules cost 4.0 % of the game's pace
+  ([game-options.md](game-options.md#verification), "Cost"; ruling 155).
+- An AI game: `ai_weapon_production` (below) and `probe_ai_weapon_economy`, the AI with only its own
+  munitions for 20 minutes, for each army: the Wehrmacht AI made 2 weapons (`20261206T220104Z`), the
+  Panzer Elite 6 (`220440Z`), the British 1 (`220811Z`), the US 5 (`221150Z`).
+- The full regression set: every case in `tests/runtime/cases/` that is not a probe, each army where
+  the case takes one, at speed 8 (1 for the cases that click in the window), and 20 starts, all clean
+  (`20261207T000257Z-boots`). No run of the set stopped on a SCAR error (every run since Task 14
+  scanned). The set's runs before 2026-12-07 00:43 UTC ran on the deployment of commit `40c4b4c`,
+  and the runs of Task 14 it counts on the same but for the AI module (ruling 156); the weapon
+  production rule's edge fix (ruling 158) was deployed then, and every case that lays a shop's
+  weapons or reads where they lie ran again on it. The last run of each case and army, all passing
+  (checks in brackets):
+
+| Case | Final runs |
+| --- | --- |
+| `ai_kampfkraft_centre` | `20261206T214132Z` (2) |
+| `ai_squad_weapons` | `20261206T214505Z` (1) |
+| `ai_weapon_anti_tank_wait` | `20261206T223125Z` (4) |
+| `ai_weapon_production` | the AI as Panzer Elite `20261206T185919Z`, `190620Z`, `191321Z`; Wehrmacht `190248Z`, `192022Z`; British `190950Z`; US `191651Z` (10 each; Task 14's final runs, ruling 156) |
+| `base_reinforcement_hold` | US `20261206T202307Z` (35), Wehrmacht `202442Z` (39), British `202611Z` (23), Panzer Elite `202733Z` (16) |
+| `base_reinforcement_hq` | US `20261206T201711Z` (31), Wehrmacht `201836Z` (31), British `202001Z` (32), Panzer Elite `202139Z` (31) |
+| `batch_load` | `20261206T194417Z`, `195130Z`, `200151Z` (2 each; ruling 155) |
+| `blitzkrieg_teams` | US `20261206T150128Z` (74), British `151123Z` (50), Wehrmacht `151807Z` (50), Panzer Elite `161811Z` (62); Infantry only `171835Z` (60), `172400Z` (41), `172834Z` (31), `173044Z` (48) (Task 14, ruling 156) |
+| `blitzkrieg_weapons` | US `20261207T005738Z` (83), British `010518Z` (83), Wehrmacht `011251Z` (70), Panzer Elite `011906Z` (70) |
+| `branding_strings` | `20261206T201555Z` (15) |
+| `crew_flight` | US `20261206T222608Z` (28), Wehrmacht `222728Z` (28), British `222845Z` (25), Panzer Elite `223007Z` (28) |
+| `elite_mortar_recruitment` | `20261206T210507Z` (6) |
+| `game_options` | no option `20261206T213156Z` (9), all five `213415Z` (42) |
+| `garrison_repair` | `20261206T203314Z` (46) |
+| `garrison_repair_armies` | Wehrmacht `20261206T222438Z` (52; it failed once in three runs, ruling 161), British `203849Z` (18), Panzer Elite `203708Z` (54) |
+| `garrison_repair_house` | `20261206T203437Z` (30) |
+| `held_heavy_machine_guns` | US `20261206T212202Z`, Wehrmacht `212426Z`, British `212703Z`, Panzer Elite `212932Z` (10 each) |
+| `infantry_behaviour` | US `20261207T013356Z` (15; stage D stalled in 3 of its 14 runs, ruling 159 and [Limits](infantry-behaviour.md#limits)), Wehrmacht `014120Z` (15), British `014310Z` (15), Panzer Elite `014454Z` (13) |
+| `options_replay` | with the options `20261206T213657Z` (1), without `213813Z` (1) |
+| `smart_retreat` | US `20261206T211150Z` (43), Wehrmacht `211335Z` (43), British `211520Z` (43), Panzer Elite `211705Z` (40) |
+| `smoke` | US `20261206T201307Z` (3), Wehrmacht `201433Z` (3) |
+| `sniper_spotter` | `20261206T212019Z` (28) |
+| `squad_weapons_capacity` | US `20261206T204202Z` (10), Wehrmacht `204337Z` (10), British `204514Z` (10), Panzer Elite `204638Z` (6) |
+| `squad_weapons_drop` | US `20261206T204753Z`, Wehrmacht `204920Z`, British `205057Z`, Panzer Elite `205229Z` (64 each) |
+| `stock_options` | `RSST=0` `20261206T213928Z` (1), `RSST=1` `214029Z` (1) |
+| `ui_base_reinforcement` | US `20261206T222046Z`, Wehrmacht `222201Z`, British `203104Z`, Panzer Elite `203208Z` (3 each) |
+| `ui_garrison_repair` | `20261206T204014Z` (14) |
+| `ui_sniper_spotter` | `20261207T000141Z` (4) |
+| `ui_squad_weapons` | US `20261206T205357Z`, Wehrmacht `205511Z`, British `205624Z`, Panzer Elite `205736Z` (1 each) |
+| `veterancy_five_ranks` | US `20261206T205846Z` (24), Wehrmacht `210021Z` (65), British `210347Z` (9), Panzer Elite `210210Z` (28) |
+| `weapon_production_ai_delivery` | US against the Wehrmacht AI `20261207T004917Z` (5), against the Panzer Elite `005022Z` (4); Wehrmacht against the British `005129Z` (5), against the US `005235Z` (5) |
+| `weapon_production_delivery` | US `20261207T004357Z` (45), Wehrmacht `004517Z` (35), British `004637Z` (45), Panzer Elite `004759Z` (35) |
+| `weapon_production_locks` | US `20261206T165656Z` (22; Task 14), British `20261207T002745Z`, Wehrmacht `003134Z`, Panzer Elite `003523Z` (33 each) |
+| `weapon_production_pages` | US `20261206T165147Z` (12), British `165305Z` (14), Wehrmacht `165424Z` (12), Panzer Elite `165539Z` (12) (Task 14) |
+| `weapon_production_queue_wait` | `20261206T233622Z` (5) |
+| `weapon_production_ui` | US `20261207T005341Z`, Panzer Elite `005535Z` (7 each) |
+
+Left open: `infantry_behaviour`'s stage D stall (ruling 159) and the one failure of
+`garrison_repair_armies` for the Wehrmacht (ruling 161), neither explained.
