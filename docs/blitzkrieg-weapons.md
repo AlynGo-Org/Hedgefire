@@ -53,6 +53,21 @@ written and approved.
   as the picture shows); the `.30 cal M1919A4` and `.50 cal M2HB` machine gun teams show no gun.
 - **The US 76 mm anti-tank gun's range is 1.5 times** what it has now (owner, 2026-12-07), an
   exception to the stock scale above; built with these weapons' revision.
+- **Where each team is bought** (the table the owner approved on 2026-12-07, every army as proposed:
+  the building that makes the army's stock team of the same kind, read in the stock production
+  lists, and never the British HQ truck, which is a weapon shop; every building has the free cells):
+
+  | Army | Team | Building | Beside |
+  | --- | --- | --- | --- |
+  | US | M1919A4 and M2HB machine guns, M1 81 mm mortar | Weapon Support Center | the stock machine gun and mortar teams |
+  | US | M3 37 mm and M5 76 mm anti-tank guns, M1A1 75 mm pack howitzer | Motor Pool | the stock 57 mm anti-tank gun (the howitzer is a towed gun as well) |
+  | British | 2-inch and 4.2-inch mortars, 75 mm Mle 1897 gun, M1A1 pack howitzer | Field Support Truck | Sappers, Captain and Stuart (the British make no such team in their stock production) |
+  | Wehrmacht | Pak 36, Pak 40 and Pak 43 anti-tank guns, LeIG 18 infantry gun | Krieg Barracks | the stock Pak 38 and mortar |
+  | Panzer Elite | Granatwerfer 36 and 42 mortars | Kampfgruppe Kompanie | the 250 mortar half-track |
+  | Panzer Elite | Pak 36 and Pak 40 anti-tank guns | Panzerjäger Kommand | the Marder III |
+  | Panzer Elite | 300 mm Nebelwerfer | Panzer Artillerie Kommand | the Panzer Elite's artillery |
+
+  With the teams gone from the shops, their heavy weapons page has nothing left to sell.
 - Order of work (owner, 2026-12-07): smart retreat's revision 2, then these weapons, then the
   sniper spotter's revision 2, then pick-up for every infantry squad
   ([squad-weapons.md](squad-weapons.md#decisions-owner-2026-12-07)), then Blitzkrieg's vehicles
