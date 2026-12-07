@@ -47,6 +47,18 @@ checked by hand.
   changes a squad's item slots (the 119 in `modifiers/` checked), so a squad at rank 5 keeps the
   same slots and its extra soldier carries no special weapon.
 
+## Decisions (owner, 2026-12-07)
+
+To be designed and built after the revisions already queued (smart retreat, Blitzkrieg's weapons,
+the sniper spotter; [roadmap](roadmap.md)):
+
+- **Every infantry squad can pick weapons up**, the crews of machine guns and mortars too ("machine
+  gunners or mortar men can also pick up the weapons on the ground"), in every army. A man cannot
+  while he already holds a special weapon: one he picked up or bought, a sniper rifle or a
+  flamethrower.
+- A crew keeps serving its team weapon; how a crewman who picks a weapon up behaves with the gun is
+  measured with probes before the design.
+
 ## How the stock game holds weapons (measured)
 
 Probes in `tests/runtime/cases/`, stock data, 2026-12-01:

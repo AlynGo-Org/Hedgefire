@@ -111,3 +111,15 @@ and 2026-12-07. Each failure met on the way and each call made is in the plan's 
 
 Left open: `infantry_behaviour`'s stage D stall (ruling 159) and the one failure of
 `garrison_repair_armies` for the Wehrmacht (ruling 161), neither explained.
+
+## Requests of 2026-12-07
+
+Raised by the owner while playing the batch's manual scenes, in the order of work the owner set:
+
+| # | Request | Design | Status |
+| --- | --- | --- | --- |
+| 1 | The retreat's path right from the first moment: no correction after the first decision | [smart-retreat.md](smart-retreat.md#revision-2-the-engine-chooses-the-point) | Designed and approved; planned ([plan](plans/2026-12-07-retreat-target.md)) |
+| 2 | The weapon shops make no people: each crewed team to the production building of its kind; every copy complete with its effects and sounds; the defects seen fixed in every army; the US 76 mm gun's range x1.5 | [blitzkrieg-weapons.md](blitzkrieg-weapons.md#decisions-owner-2026-12-07-after-playing-the-manual-scene-with-the-us) | Decided; the placement table and the design come for approval |
+| 3 | The sniper's spotter: a squad upgrade bought near a reinforcement point, the spotter walking out of it, 200 manpower, Spot fixed, binoculars raised when still | [sniper-spotter.md](sniper-spotter.md#revision-2-approved-2026-12-07) | Designed and approved |
+| 4 | Every infantry squad picks weapons up, crews included, unless the man holds a special weapon | [squad-weapons.md](squad-weapons.md#decisions-owner-2026-12-07) | Decided; designed after probes |
+| 5 | Blitzkrieg's vehicles in each army's production buildings, complete, on the stock scale | [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md) | Scoped; the inventory and the placement come for approval |

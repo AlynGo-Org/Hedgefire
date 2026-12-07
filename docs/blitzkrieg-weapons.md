@@ -51,8 +51,12 @@ written and approved.
 - **Defects seen in the scene, to be identified and fixed in every army:** one hand-held weapon is
   not held, its soldier standing in a broken pose (the owner's screenshot, the M1941 Johnson as far
   as the picture shows); the `.30 cal M1919A4` and `.50 cal M2HB` machine gun teams show no gun.
+- **The US 76 mm anti-tank gun's range is 1.5 times** what it has now (owner, 2026-12-07), an
+  exception to the stock scale above; built with these weapons' revision.
 - Order of work (owner, 2026-12-07): smart retreat's revision 2, then these weapons, then the
-  sniper spotter's revision 2.
+  sniper spotter's revision 2, then pick-up for every infantry squad
+  ([squad-weapons.md](squad-weapons.md#decisions-owner-2026-12-07)), then Blitzkrieg's vehicles
+  ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md)).
 
 Read on 2026-12-07 in the owner's game logs (the scene of that day): the sound log could not open
 `sound\weapons\m1919a6\m1919_a6_ringout`, `sound\weapons\50cal\50_cal_ringout_test_2`,
