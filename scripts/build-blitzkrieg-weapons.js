@@ -92,16 +92,24 @@ const stringOf = (index, field) => firstId + index * 2 + field;
 // accuracy the stock reference's times one ratio each, Blitzkrieg's copy against Blitzkrieg's own version
 // of the reference (from the means; accuracy capped at 1); its firing times the same per field pair, when
 // both fire alike. `statistics` is {stock, blitzkrieg}, the two versions of the reference, or null, which
-// keeps Blitzkrieg's damage, accuracy and timings.
-function scale(bag, statistics, ranges) {
+// keeps Blitzkrieg's damage, accuracy and timings. `rangeFactor` is the owner's exception to the stock
+// scale (config team.weapons `range_factor`: the US 76 mm gun reaches 1.5 times as far, 2026-12-07): it
+// multiplies range.max and the four distance bands, never range.min, as the earlier range change did
+// (docs/range-sight.md, in Git history up to commit d377837); sight stays.
+function scale(bag, statistics, ranges, rangeFactor = 1) {
   const changes = {};
   const set = (route, value) => {
     const before = leaf(bag, route);
     assert.equal(typeof before, 'number', `weapon_bag.${route} is not a number`);
-    if (round(before) !== round(value)) changes[route] = [round(before), round(value)];
+    const first = changes[route]?.[0] ?? round(before);  // a field set twice reports its value before both
+    if (first !== round(value)) changes[route] = [first, round(value)];
+    else delete changes[route];
     setLeaf(bag, route, Math.fround(value));  // the file holds 32-bit floats
   };
   if (ranges) for (const route of copies.scale.ranges) set(route, leaf(ranges, route));
+  if (rangeFactor !== 1) {
+    for (const route of copies.scale.ranges.filter(route => route !== 'range.min')) set(route, leaf(bag, route) * rangeFactor);
+  }
   if (!statistics) return {ratios: null, changes};
   const {stock: referenceStock, blitzkrieg: referenceBk} = statistics;
   const ratioOf = routes => {
@@ -228,11 +236,12 @@ const teamPlan = planTeams({
   // A file this build wrote before is not the mod's own: the walk copies it again.
   modHas: relative => !previousFiles.has(relative) && fs.existsSync(path.join(lib.source, relative)),
   // A weapon of config team.weapons takes its own references: `ranges` and `statistics` name a stock
-  // weapon, null keeps Blitzkrieg's; an absent key is the team's reference.
+  // weapon, null keeps Blitzkrieg's; an absent key is the team's reference. `range_factor` multiplies
+  // its ranges after.
   scaleWeapon: (bag, reference, own = {}) => {
     const statistics = own.statistics === null ? null : referenceBags(own.statistics ?? reference);
     const ranges = own.ranges === null ? null : referenceBags(own.ranges ?? reference).stock;
-    return scale(bag, statistics, ranges);
+    return scale(bag, statistics, ranges, own.range_factor ?? 1);
   },
   applyTeamGate: (weapon, data) => weaponProduction.applyTeamGate(weapon.shop, weapon, data),
   applyLayers, defaultResolve: veterancy.defaultResolve, firstStringId: localization.firstId('blitzkrieg-team'),

@@ -224,7 +224,8 @@ function planTeams(context) {
       file.scaledBy = weapon.id;
       const own = team.weapons?.[file.from];
       if (own) usedWeapons.add(file.from);
-      scaling.push({weapon: relative, reference: source.reference, ...(own ? {own: {ranges: own.ranges, statistics: own.statistics}} : {}),
+      scaling.push({weapon: relative, reference: source.reference,
+        ...(own ? {own: {ranges: own.ranges, statistics: own.statistics, range_factor: own.range_factor}} : {}),
         ...scaleWeapon(lib.field(file.data, 'weapon_bag').value, source.reference, own ?? {})});
     }
     teams.push({id: weapon.id, team: weapon.team, army: source.army, class: source.class, squad: weapon.squad, entity: entity.relative,

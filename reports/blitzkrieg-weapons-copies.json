@@ -1442,6 +1442,9 @@
         {
           "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg_he.rgd",
           "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+          "own": {
+            "range_factor": 1.5
+          },
           "ratios": {
             "damage": null,
             "accuracy": null,
@@ -1458,23 +1461,23 @@
             ],
             "range.max": [
               50,
-              60
+              90
             ],
             "range.mid.short": [
               10,
-              20
+              30
             ],
             "range.mid.medium": [
               20,
-              40
+              60
             ],
             "range.mid.long": [
               30,
-              60
+              90
             ],
             "range.mid.distant": [
               40,
-              60
+              90
             ],
             "reload.duration.min": [
               7,
@@ -1489,6 +1492,9 @@
         {
           "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg.rgd",
           "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+          "own": {
+            "range_factor": 1.5
+          },
           "ratios": {
             "damage": 1.4286,
             "accuracy": 1.0156,
@@ -1501,14 +1507,22 @@
           "changes": {
             "range.max": [
               75,
-              60
+              90
             ],
             "range.mid.long": [
               55,
-              60
+              90
             ],
             "range.mid.distant": [
               70,
+              90
+            ],
+            "range.mid.short": [
+              20,
+              30
+            ],
+            "range.mid.medium": [
+              40,
               60
             ],
             "damage.min": [
@@ -4317,12 +4331,12 @@
     {
       "file": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg_he.rgd",
       "from": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg_he.rgd",
-      "sha256": "27038cb3bbb3e4fb6dd798e18d69445a03fe0de5cca78b1810f3b702b0d5dc34"
+      "sha256": "96be5c51b24c5c66606290a50c24c0d7fb3cd7848d90d79677ddc3d060065acf"
     },
     {
       "file": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg.rgd",
       "from": "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg.rgd",
-      "sha256": "89e93c9b146a8b3a2ceed55fec70721d4c5d4c688240cb216fafeaffc0952336"
+      "sha256": "a15b1fae57348ba936b334ed3c3fb6fb2e0da665d059ea84d56e070002f14245"
     },
     {
       "file": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",

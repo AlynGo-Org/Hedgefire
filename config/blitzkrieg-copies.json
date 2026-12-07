@@ -81,9 +81,11 @@
     "weapons": {
       "weapon/axis/ballistic_weapon/anti_tank_gun/leig18_75mm_infantry_gun.rgd": {"ranges": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd"},
       "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_4_2_supercharge.rgd": {"ranges": "weapon/allies_cw/ballistic_weapon/mortar/commonwealth_mortar_supercharge.rgd"},
-      "weapon/allies/ballistic_weapon/anti_tank_gun/m3_37mm_canister_ammunition.rgd": {"ranges": null}
+      "weapon/allies/ballistic_weapon/anti_tank_gun/m3_37mm_canister_ammunition.rgd": {"ranges": null},
+      "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg.rgd": {"range_factor": 1.5},
+      "weapon/allies/ballistic_weapon/anti_tank_gun/m5_76mm_atg_he.rgd": {"range_factor": 1.5}
     },
-    "weapons_note": "A team weapon's other weapons whose role the team's reference (config/blitzkrieg-weapons.json team[].reference) does not share, by Blitzkrieg's path: `ranges` and `statistics` (damage, accuracy, timings) each name the stock weapon they follow, null keeps Blitzkrieg's, an absent key is the team's reference. The LeIG 18's direct fire reaches as far as a gun's direct fire (the Pak 38's 60 m), not as far as the howitzer its barrage follows. The 4.2-inch mortar's supercharge reaches as far as the stock supercharge (108 m). The 37 mm canister has no stock counterpart and keeps Blitzkrieg's 40 m, which its ability names. Survey of 2026-12-06 (docs/blitzkrieg-weapons.md, 'Team weapons').",
+    "weapons_note": "A team weapon's other weapons whose role the team's reference (config/blitzkrieg-weapons.json team[].reference) does not share, by Blitzkrieg's path: `ranges` and `statistics` (damage, accuracy, timings) each name the stock weapon they follow, null keeps Blitzkrieg's, an absent key is the team's reference. The LeIG 18's direct fire reaches as far as a gun's direct fire (the Pak 38's 60 m), not as far as the howitzer its barrage follows. The 4.2-inch mortar's supercharge reaches as far as the stock supercharge (108 m). The 37 mm canister has no stock counterpart and keeps Blitzkrieg's 40 m, which its ability names. Survey of 2026-12-06 (docs/blitzkrieg-weapons.md, 'Team weapons'). `range_factor` multiplies a weapon's ranges after (range.max and the distance bands, not range.min; sight unchanged): the US 76 mm gun reaches 1.5 times its stock-scale 60 m, with its armour-piercing and its high-explosive rounds alike (owner, 2026-12-07).",
     "names": {
       "m1919a4_30cal_hmg": {"squad": ".30 cal M1919A4 Heavy Machine Gun Team",
                             "help": "Utilizes a .30 cal M1919A4 heavy machine gun to lay down an enormous amount of suppressing fire on infantry."},

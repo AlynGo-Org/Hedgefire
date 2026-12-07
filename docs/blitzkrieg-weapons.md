@@ -431,6 +431,16 @@ and the action files' own strings, and it fails a mod weapon whose munition has 
 Blitzkrieg holds. Without the 144 copies it failed exactly the three munitions; without the five named
 actions it failed the six references to them.
 
+## Built: the US 76 mm gun's range (2026-12-07)
+
+The owner's exception to the stock scale: the M5 76 mm anti-tank gun reaches 1.5 times its
+stock-scale range, 90 m instead of the stock 57 mm gun's 60 m, with its armour-piercing and its
+high-explosive rounds alike (the engine picks the round by the target). `config/blitzkrieg-copies.json`
+`team.weapons` gives both weapons a `range_factor` of 1.5, which the build applies after the stock
+ranges: `range.max` and the four distance bands (30, 60, 90 and 90 m), never `range.min`, as the
+earlier range change did (`docs/range-sight.md`, in Git history up to commit `d377837`). Its sight
+stays the gun's 40 m, so it fires that far at what another unit sees.
+
 ## Approaches considered
 
 | Approach | Verdict |
