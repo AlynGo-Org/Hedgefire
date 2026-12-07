@@ -246,7 +246,7 @@ local function weaponSteps(id)
 		{name = id .. ": on sale", run = function()
 			weapon = weaponOf(id)
 			if not TZ_Check(id .. ": the shop sells it", weapon ~= nil, weapon and (weapon.page .. " " .. weapon.cell) or "not sold") then return end
-			Cmd_Ability(shopGroup, army.toggles[weapon.page])
+			TZ_OpenPage(shopGroup, army, weapon.page)
 			state.mp, state.mu = Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition)
 		end},
 		{name = id .. ": press", wait = 2, run = function()
@@ -261,7 +261,7 @@ local function weaponSteps(id)
 			local dmp, dmu = state.mp - Player_GetResource(me, RT_Manpower), state.mu - Player_GetResource(me, RT_Munition)
 			TZ_Check(id .. ": queued at its price", near(dmu, weapon.munition, 0.5) and near(dmp, weapon.manpower or 0, 0.5),
 				"took " .. f(dmp) .. " MP, " .. f(dmu) .. " MU; price " .. (weapon.manpower or 0) .. " MP, " .. weapon.munition .. " MU")
-			Cmd_Ability(shopGroup, army.toggles[weapon.page])
+			TZ_ClosePage(shopGroup)
 			state.made = data.made
 		end},
 		{name = id .. ": made", poll = function() return weapon == nil or (data.made > state.made and grounds(weapon, Entity_GetPosition(shop), 25) > 0) end, timeout = 70},

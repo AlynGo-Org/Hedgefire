@@ -1,11 +1,13 @@
 -- Weapon production: the pages (docs/weapon-production.md, "Verification"), for the army of the run
 -- (--race). Every shop has four pages (docs/blitzkrieg-weapons.md, "Team weapons"): anti-tank, rifles
 -- and submachine guns, machine guns, and heavy weapons. Checks: the module lists the four pages in that
--- order and the army's shop has a button for each; each page button sets its page's mark and the mark
--- every page adds ("open"), and clears both again, one page at a time. Captures of the main mode and of
--- every page for reading: the shop's own buttons hidden on a page, the weapons in their cells, the open
--- page's button the back arrow in its cell, the other pages' buttons gone, and in the main mode the four
--- page buttons with their right arrows in their cells (config/weapon-production.json, shops[].cells).
+-- order and the army's shop has a button for each, and Back exists; each page button sets its page's
+-- mark and the mark every page adds ("open"); on a page another page's button changes nothing; Back
+-- clears both marks, one page at a time. Captures of the main mode and of every page for reading: the
+-- shop's own buttons hidden on a page, the weapons in their cells, Back at the bottom-left cell
+-- (data.back_cell) on every page, the page buttons gone, and in the main mode the four page buttons with
+-- their right arrows in their cells (config/weapon-production.json, shops[].cells); British: the two
+-- command trucks in cells 5 and 6 of the main mode and no build menu button anywhere.
 -- British only: packed up, a page still opens and closes. (Whether a packed truck makes a weapon cannot
 -- be checked by a case: no script call makes a building produce, probe_build_squad_call.)
 -- Run: python scripts/run-runtime-test.py weapon_production_pages --race <race>
@@ -25,7 +27,6 @@ local function show(name)
 	Misc_SelectEntity(shop)
 	TZ_Capture(race .. "-" .. name)
 end
-local function toggle(page) Cmd_Ability(shopGroup, army.toggles[page]) end
 -- The weapons of `page` with their cells, for the log beside the capture.
 local function weaponsOn(page)
 	local list = {}
@@ -40,16 +41,17 @@ local steps = {
 	{name = "four pages", run = function()
 		local listed = "none"
 		if data.pages ~= nil then listed = table.concat(data.pages, ",") end
-		local ok = listed == table.concat(PAGES, ",") and data.open_mark ~= nil
+		local ok = listed == table.concat(PAGES, ",") and data.open_mark ~= nil and data.back ~= nil and data.back_cell == 9
 		local missing = {}
 		for i = 1, table.getn(PAGES) do
-			if army.toggles[PAGES[i]] == nil then
+			if army.page_buttons[PAGES[i]] == nil then
 				ok = false
 				table.insert(missing, PAGES[i])
 			end
 		end
-		local detail = "pages " .. listed .. "; no button for " .. (table.getn(missing) > 0 and table.concat(missing, ",") or "none")
-		if not TZ_Check("the shop has the four pages", ok, detail) then TZ_Finish() end
+		local detail = "pages " .. listed .. "; no button for " .. (table.getn(missing) > 0 and table.concat(missing, ",") or "none") ..
+			"; Back " .. tostring(data.back ~= nil) .. " at cell " .. tostring(data.back_cell)
+		if not TZ_Check("the shop has the four pages and Back at cell 9", ok, detail) then TZ_Finish() end
 	end},
 	{name = "setup", run = function()
 		for i = 1, World_GetPlayerCount() do
@@ -72,15 +74,21 @@ local steps = {
 }
 for i = 1, table.getn(PAGES) do
 	local page = PAGES[i]
+	local other = PAGES[math.mod(i, table.getn(PAGES)) + 1]
 	TZ_Append(steps, {
-		{name = "open " .. page, wait = 2, run = function() toggle(page) end},
+		{name = "open " .. page, wait = 2, run = function() TZ_OpenPage(shopGroup, army, page) end},
 		{name = page .. " page", wait = 2, run = function()
 			TZ_Check(page .. " page: its mark and the open mark only", TZ_ShopMarks(shop) == page .. "+open", TZ_ShopMarks(shop))
-			TZ_Log("info", page .. " page: button at cell " .. tostring(army.page_cells[page]) .. "; weapons " .. weaponsOn(page))
+			TZ_Log("info", page .. " page: Back at cell " .. tostring(data.back_cell) .. "; weapons " .. weaponsOn(page))
 			show((i + 1) .. "-" .. page)
 		end},
-		{name = "close " .. page, wait = 2, run = function() toggle(page) end},
-		{name = page .. " closed", wait = 2, run = function() TZ_Check(page .. " closed: no mark", TZ_ShopMarks(shop) == "-", TZ_ShopMarks(shop)) end},
+		-- A page button is hidden and refused on a page: pressing the next page's changes nothing.
+		{name = page .. ": another page's button", wait = 2, run = function() TZ_OpenPage(shopGroup, army, other) end},
+		{name = page .. ": still " .. page, wait = 2, run = function()
+			TZ_Check(page .. " page: " .. other .. "'s button refused", TZ_ShopMarks(shop) == page .. "+open", TZ_ShopMarks(shop))
+		end},
+		{name = "back from " .. page, wait = 1, run = function() TZ_ClosePage(shopGroup) end},
+		{name = page .. " closed", wait = 2, run = function() TZ_Check(page .. " closed by Back: no mark", TZ_ShopMarks(shop) == "-", TZ_ShopMarks(shop)) end},
 	})
 end
 TZ_Append(steps, {
@@ -91,14 +99,14 @@ if race == "allies_commonwealth" then
 		{name = "pack up", run = function()
 			Cmd_InstantUpgrade(shopGroup, BP_GetUpgradeBlueprint("upgrade/allies_cw/commonwealth_building_enable_mobile.lua"))
 		end},
-		{name = "open a page while packed", wait = 3, run = function() toggle("heavy") end},
+		{name = "open a page while packed", wait = 3, run = function() TZ_OpenPage(shopGroup, army, "heavy") end},
 		{name = "page opens while packed", wait = 2, run = function()
 			TZ_Check("packed: page opens", TZ_ShopMarks(shop) == "heavy+open", TZ_ShopMarks(shop))
 			show("7-packed-page")
 		end},
 		-- Closed in a step of its own, after the capture is taken (a close in the same step came before
 		-- the frame: run 20261206T062557Z showed the main mode).
-		{name = "close while packed", wait = 3, run = function() toggle("heavy") end},
+		{name = "close while packed", wait = 3, run = function() TZ_ClosePage(shopGroup) end},
 		{name = "page closes while packed", wait = 2, run = function() TZ_Check("packed: page closes", TZ_ShopMarks(shop) == "-", TZ_ShopMarks(shop)) end},
 	})
 end

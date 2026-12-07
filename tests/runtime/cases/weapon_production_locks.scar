@@ -124,7 +124,6 @@ local function priced(page)
 	return near(e.dmu, e.weapon.munition, 2) and near(e.dmp, e.weapon.manpower or 0, 6),
 		e.weapon.id .. ": took " .. f(e.dmp) .. " MP, " .. f(e.dmu) .. " MU; price " .. (e.weapon.manpower or 0) .. " MP, " .. e.weapon.munition .. " MU"
 end
-local function toggle(page) Cmd_Ability(shopGroup, army.toggles[page]) end
 local function stage() stageStart = World_GetGameTime() end
 local function cell(n)
 	local x, y = TZ_CellXY(n)
@@ -137,11 +136,11 @@ local function show(name)
 	TZ_Capture(race .. "-" .. name)
 end
 
--- `page` is locked: opened by the case, its weapon pressed and the page closed by its own button by
--- the agent; nothing of it may be queued. `stop` ends the case when something was.
+-- `page` is locked: opened by the case, its weapon pressed and the page closed by Back by the agent;
+-- nothing of it may be queued. `stop` ends the case when something was.
 local function lockedStage(tag, page, stop)
 	return {
-		{name = tag .. ": open the " .. page .. " page", wait = 2, run = function() toggle(page) stage() end},
+		{name = tag .. ": open the " .. page .. " page", wait = 2, run = function() TZ_OpenPage(shopGroup, army, page) stage() end},
 		{name = tag .. ": show " .. page, wait = 2, run = function()
 			show(tag .. "-" .. page .. "-locked")
 			local press = "click " .. cell(weaponOf(page).cell)
@@ -149,7 +148,7 @@ local function lockedStage(tag, page, stop)
 				press = "hover " .. cell(weaponOf(page).cell) .. " for 2 s and capture the window, then " .. press
 				hovered = true
 			end
-			action(tag .. ": " .. press .. ", then click " .. cell(army.page_cells[page]))
+			action(tag .. ": " .. press .. ", then click " .. cell(data.back_cell))
 		end},
 		{name = tag .. ": the " .. page .. " page closed", poll = function() return TZ_ShopMarks(shop) == "-" end, timeout = ACT, required = true},
 		{name = tag .. ": a locked " .. page .. " weapon is not queued", wait = 1, run = function()
@@ -162,14 +161,14 @@ end
 -- and the case closes the page.
 local function openStage(tag, page)
 	return {
-		{name = tag .. ": open the " .. page .. " page", wait = 3, run = function() toggle(page) stage() end},
+		{name = tag .. ": open the " .. page .. " page", wait = 3, run = function() TZ_OpenPage(shopGroup, army, page) stage() end},
 		{name = tag .. ": show " .. page, wait = 2, run = function()
 			show(tag .. "-" .. page .. "-open")
 			action(tag .. ": click " .. cell(weaponOf(page).cell))
 		end},
 		{name = tag .. ": a " .. page .. " weapon is queued", poll = function() return table.getn(entered(page)) > 0 end, timeout = ACT, required = true},
 		{name = tag .. ": at its price", run = function() TZ_Check(tag .. ": " .. page .. " page unlocked: queued at its price", priced(page)) end},
-		{name = tag .. ": close the " .. page .. " page", wait = 1, run = function() toggle(page) end},
+		{name = tag .. ": close the " .. page .. " page", wait = 1, run = function() TZ_ClosePage(shopGroup) end},
 		{name = tag .. ": " .. page .. " closed", poll = function() return TZ_ShopMarks(shop) == "-" end, timeout = 10, required = true},
 	}
 end
@@ -190,7 +189,7 @@ local steps = {
 			local page = PAGES[i]
 			local needs = (data.steps ~= nil and data.steps[page] ~= nil) and table.concat(data.steps[page], ",") or "none"
 			table.insert(found, page .. " " .. needs)
-			ok = ok and needs == NEEDS[page] and army.toggles[page] ~= nil
+			ok = ok and needs == NEEDS[page] and army.page_buttons[page] ~= nil
 		end
 		if not TZ_Check("0: the four pages with their steps", ok, "pages " .. listed .. "; " .. table.concat(found, "; ")) then TZ_Finish() end
 	end},

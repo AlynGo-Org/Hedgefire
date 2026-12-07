@@ -4,14 +4,15 @@
 //
 // `apply(relative, data)` changes one file in place and returns what it did, or null for a file the
 // feature does not touch:
-// - a shop building (`shops[].buildings`): its page toggles, one per page (config `pages`), go into
-//   free `ability_ext.abilities` slots and its stand-ins into `spawner_ext.squad_table`, in new
+// - a shop building (`shops[].buildings`): its page buttons, one per page (config `pages`), and Back go
+//   into free `ability_ext.abilities` slots and its stand-ins into `spawner_ext.squad_table`, in new
 //   `squad_NN` entries past the stock ten where needed (Blitzkrieg's Krieg Barracks lists nineteen);
 // - a button the shop offers itself (`shops[].own`): one requirement, the open mark absent, reason
 //   display, hides it while any page is open (Blitzkrieg pattern 2, as its building submenu gates
-//   squads on its one submenu mark). Every page toggle adds the open mark beside its page's own mark,
+//   squads on its one submenu mark). Every page button adds the open mark beside its page's own mark,
 //   so a button needs one requirement slot whatever the number of pages (two of the British truck's
-//   squads have only three free).
+//   squads have only three free). A squad in `shops[].menu_cells` also leaves the stock build menu
+//   for a cell of its own.
 // Every build that writes one of these files applies it before encoding: build-veterancy.js,
 // build-squad-weapons.js, build-base-reinforcement.js, build-garrison-repair.js and
 // build-elite-mortar.js to theirs, build-weapon-production.js to the rest; its `--check` verifies
@@ -33,16 +34,19 @@ const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entr
 const slotNumber = name => Number(/_(\d+)$/.exec(name ?? '')?.[1]);
 
 const markRelative = page => `upgrade/hedgefire_weapons_page_${page}.rgd`;
-// The mark every page toggle adds beside its page's own: some page is open.
+// The mark every page button adds beside its page's own: some page is open.
 const OPEN_MARK = 'upgrade/hedgefire_weapons_open.rgd';
-const toggleRelative = (list, page, cell) => `abilities/hedgefire_weapons_page_${page}_${list}_${cell}.rgd`;
+// A page button, in the main mode at its page's cell, opens its page; Back, at config.back_cell on every
+// page of every shop, closes whichever page is open (owner, 2026-12-07).
+const pageButtonRelative = (list, page, cell) => `abilities/hedgefire_weapons_page_${page}_${list}_${cell}.rgd`;
+const BACK = 'abilities/hedgefire_weapons_back.rgd';
 const standinSquad = (army, id) => `sbps/races/${army}/${config.standin.folder}/hedgefire_weapon_${id}.rgd`;
 const standinEntity = (army, id) => `ebps/races/${army}/${config.standin.folder}/hedgefire_weapon_${id}.rgd`;
 const groundRelative = weapon => weapon.ground ?? `ebps/gameplay/props/hedgefire_${weapon.id}_item.rgd`;
 // Any mark of this layer, past pages included, so that stripping a file also removes the gates of an
 // earlier layout (the two pages anti-tank and infantry before 2026-12-06).
 const MARK = /^upgrade\\hedgefire_weapons_(page_[a-z_]+|open)\.lua$/;
-const TOGGLE = /^abilities\\hedgefire_weapons_page_[a-z_]+_\d+\.lua$/;
+const BUTTON = /^abilities\\hedgefire_weapons_(page_[a-z_]+_\d+|back)\.lua$/;
 const STANDIN = new RegExp(`\\\\${config.standin.folder}\\\\hedgefire_weapon_[a-z0-9_]+\\.lua$`);
 // The heavy weapons page's teams (weapons[] with a `squad`, Blitzkrieg's copies): the shop makes the
 // squad itself, without a stand-in (docs/blitzkrieg-weapons.md, "Team weapons").
@@ -58,12 +62,11 @@ const ownerOf = relative => config.shops.find(shop => shop.own.includes(relative
 // Every file the layer touches: shop buildings and own buttons.
 const layerFiles = () => [...new Set(config.shops.flatMap(shop => [...shop.buildings, ...shop.own]))].sort();
 
-// The cells free for weapons on `page` of `shop`: every cell but the page's own button (its back
-// arrow while it is open), the rally point (12) and a control the building always shows
-// (`skip_cells`, such as the British truck's build menu at 5). The other pages' buttons and the shop's
-// own buttons are hidden while the page is open and leave their cells to its weapons.
-function freeCells(shop, page) {
-  const taken = new Set([...(shop.skip_cells ?? []), shop.cells[page], 12]);
+// The cells free for weapons on a page of `shop`: every cell but Back's (config.back_cell), the rally
+// point (12) and a control the building always shows (`skip_cells`). The page buttons and the shop's
+// own buttons are hidden while a page is open and leave their cells to its weapons.
+function freeCells(shop) {
+  const taken = new Set([...(shop.skip_cells ?? []), config.back_cell, 12]);
   return Array.from({length: 12}, (_, i) => i + 1).filter(cell => !taken.has(cell));
 }
 
@@ -72,8 +75,8 @@ function freeCells(shop, page) {
 function weaponsOf(shop) {
   const sold = config.weapons.filter(w => w.list === shop.list && (!w.armies || w.armies.includes(shop.army)));
   for (const weapon of sold) assert(PAGES.includes(weapon.page), `${weapon.id}: no page ${weapon.page}`);
+  const free = freeCells(shop);
   return PAGES.flatMap(page => {
-    const free = freeCells(shop, page);
     return sold.filter(w => w.page === page).map((weapon, i) => {
       assert(i < free.length, `${shop.army}: the ${page} page has more weapons than free cells`);
       return {...weapon, cell: free[i]};
@@ -160,7 +163,8 @@ function putString(table, prefix, value, relative) {
 }
 
 // The building's ability table. A building without one (the US Supply Yard) first gets the stock
-// ability extension, as Blitzkrieg gave the US Motor Pool one for its submenu toggle.
+// ability extension, as Blitzkrieg gave the US Motor Pool one for its submenu toggle (the abilities
+// of this layer are the page buttons and Back).
 function abilityTable(data) {
   if (!data.entries.some(entry => entry.name === 'ability_ext')) {
     data.entries.push({name: 'ability_ext', hash: hash('ability_ext'), type: 100, value: lib.instance('ebpextensions\\ability_ext.lua')});
@@ -171,10 +175,11 @@ function abilityTable(data) {
 function applyShop(relative, data) {
   const shop = shopOf(relative);
   const abilities = abilityTable(data);
-  const toggles = PAGES.map(page => putString(abilities, 'ability_', toRef(toggleRelative(shop.list, page, shop.cells[page])), relative));
+  const buttons = [...PAGES.map(page => pageButtonRelative(shop.list, page, shop.cells[page])), BACK]
+    .map(button => putString(abilities, 'ability_', toRef(button), relative));
   const squads = lib.fieldAt(data, ['spawner_ext', 'squad_table']).value;
   const standins = weaponsOf(shop).map(weapon => putString(squads, 'squad_', toRef(madeSquad(shop, weapon)), relative));
-  return {relative, kind: 'shop', toggles, standins};
+  return {relative, kind: 'shop', buttons, standins};
 }
 
 // The requirements a weapon's squad carries, a stand-in's or a team's: its page's mark present (reason
@@ -206,6 +211,15 @@ const gateReason = relative => relative.startsWith('abilities/') ? 'usage_and_di
 
 function applyGate(relative, data) {
   putRequirement(requirementsOf(relative, data), entityUpgrade(OPEN_MARK, false, gateReason(relative)), relative);
+  // A squad that the stock game lists in the shop's build menu takes a cell of its own instead
+  // (shops[].menu_cells): with no item left in it, the building shows no build menu button, which no
+  // requirement hides on a page (owner, 2026-12-07; docs/weapon-production.md, "1. Pages").
+  const cell = ownerOf(relative).menu_cells?.[relative];
+  if (cell !== undefined) {
+    const ui = lib.field(data, 'squad_ui_ext').value;
+    lib.setField(ui, 'use_production_build_menu', false);
+    lib.setField(ui, 'ui_group_position', cell);
+  }
   return {relative, kind: 'own button'};
 }
 
@@ -220,7 +234,7 @@ function strip(data) {
   const copy = structuredClone(data);
   const walk = table => {
     for (const entry of table.entries ?? []) {
-      if (typeof entry.value === 'string' && (TOGGLE.test(entry.value) || STANDIN.test(entry.value) || TEAM_SQUADS.has(entry.value))) entry.value = '';
+      if (typeof entry.value === 'string' && (BUTTON.test(entry.value) || STANDIN.test(entry.value) || TEAM_SQUADS.has(entry.value))) entry.value = '';
       if (entry.value?.entries) {
         if (entry.value.reference === ENTITY_UPGRADE && MARK.test(entry.value.entries.find(e => e.name === 'upgrade_name')?.value ?? '')) {
           entry.value = lib.instance(REQUIRED_NONE);
@@ -232,6 +246,6 @@ function strip(data) {
   return copy;
 }
 
-module.exports = {config, PAGES, STEPS, OPEN_MARK, toRef, toRelative, markRelative, toggleRelative, standinSquad, standinEntity, groundRelative,
+module.exports = {config, PAGES, STEPS, OPEN_MARK, BACK, toRef, toRelative, markRelative, pageButtonRelative, standinSquad, standinEntity, groundRelative,
   madeSquad, shopOf, ownerOf, layerFiles, freeCells, weaponsOf, entityUpgrade, unlockNode, unlockNodes, putRequirement, requirementsOf, gateReason,
   weaponNodes, onlyRequirements, applyTeamGate, apply, strip};

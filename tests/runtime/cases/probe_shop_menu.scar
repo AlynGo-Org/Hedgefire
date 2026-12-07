@@ -1,0 +1,62 @@
+-- Probe (interactive): can a shop's page be a real taskbar menu? (docs/weapon-production.md, "Decisions
+-- (owner, 2026-12-07, after the British manual scene)"). Run with a probe build: a Hedgefire taskbar.lua
+-- whose building commands hold a production menu button at cell 7 opening a modal "hedgefire_page_1"
+-- (the building's production menu items by position, 13 to 24 on cells 1 to 12, and Back at cell 9),
+-- and the US bazooka stand-in made a production menu item at position 13.
+-- The US Supply Yard by the start, both unlock steps given, selected, the camera on it, at real time.
+-- The agent presses cell 7 with a posted click and captures the panel. Then the case deselects the
+-- shop (at 40 s) and selects it again (at 45 s), and logs the shop's queue every second; the agent
+-- captures again: a real menu would be gone after the new selection.
+-- Run: python scripts/run-runtime-test.py probe_shop_menu --race allies --speed 1 --timeout 300
+-- Answered on 2026-12-07 (runs 20261207T181415Z, 181741Z; docs/weapon-production.md, "Measured
+-- (2026-12-07)"): the menu buttons do not show on a building, so the probe build was removed.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 240
+
+local me = Game_GetLocalPlayer()
+local data = Hedgefire_WeaponProduction
+local army = data and data.armies[Player_GetRaceName(me)]
+local shopGroup = EGroup_Create("tz_psm_shop")
+local shop = nil
+local since = nil
+
+TZ_Run({
+	{name = "rule loaded", poll = function() return army ~= nil end, timeout = 1, required = true},
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 3000)
+		Player_SetResource(me, RT_Munition, 3000)
+		Util_CreateEntities(me, shopGroup, army.shops[1], TZ_NearStart(45, 15), 1)
+		shop = EGroup_GetSpawnedEntityAt(shopGroup, 1)
+		TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 45))
+		TZ_GrantWeaponUnlock(me, "second", TZ_NearStart(60, 45))
+	end},
+	{name = "selected", wait = 3, run = function()
+		Camera_FocusOnPosition(Entity_GetPosition(shop), false)
+		Misc_SelectEntity(shop)
+		since = World_GetGameTime()
+		local x, y = TZ_CellXY(7)
+		TZ_Log("info", "ACTION ui: capture, click cell 7 (" .. x .. "," .. y .. "), capture")
+	end},
+	{name = "watch", poll = function()
+		local t = World_GetGameTime() - since
+		local queue = TZ_ProductionQueue(shop)
+		if math.mod(math.floor(t * 4), 4) == 0 then TZ_Log("info", string.format("t %.0f queue %d", t, table.getn(queue))) end
+		return t >= 40
+	end, timeout = 60},
+	{name = "deselect", run = function()
+		pcall(Misc_ClearSelection)
+		TZ_Log("info", "deselected")
+	end},
+	{name = "reselect", wait = 5, run = function()
+		Misc_SelectEntity(shop)
+		TZ_Log("info", "ACTION ui: reselected; capture")
+	end},
+	{name = "keep", wait = 60, run = function() TZ_Log("info", "probe over") end},
+})

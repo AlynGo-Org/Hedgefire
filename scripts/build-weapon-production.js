@@ -5,13 +5,14 @@
 // config/weapon-production.json; the layer: scripts/lib/weapon-production.js. In-game tests:
 // tests/runtime/cases/weapon_production_*.scar.
 //
-//   node scripts/build-weapon-production.js --write   build marks, toggles, stand-ins, grounds, shops, own buttons, strings, SCAR
+//   node scripts/build-weapon-production.js --write   build marks, page buttons, Back, stand-ins, grounds, shops, own buttons, strings, SCAR
 //   node scripts/build-weapon-production.js --check   verify the mod source matches the plan
 //
 // Writes:
-// - a mark per page and the open mark (copies of upgrade/ability_lock_out), and the page toggles, one
-//   per side, page and cell (garrison repair's structure toggle fields on abilities/repair_ability),
-//   each adding its page's mark and the open mark while it is on;
+// - a mark per page and the open mark (copies of upgrade/ability_lock_out); the page buttons, one per
+//   side, page and cell, each adding its page's mark and the open mark, shown in the main mode only;
+//   and Back, shown on every page at config.back_cell, which removes them (abilities on
+//   abilities/repair_ability, garrison repair's structure ability, made instant: owner, 2026-12-07);
 // - per shop army and weapon, a stand-in squad and entity: invisible, silent, no population, the
 //   weapon's price and time, shown on its page in its cell;
 // - the new ground versions (a stock ground weapon with another model, pick-up item and name);
@@ -60,9 +61,11 @@ for (const team of teams) assert.equal(team.page, 'heavy', `${team.id}: a team b
 const texts = [
   ...items.flatMap(w => [w.name, `Makes one ${w.name}. It is placed on the ground in front of the building, where any infantry squad with room can pick it up.`]),
   ...PAGES.flatMap(page => [config.pages[page].name, config.pages[page].help]),
+  config.back.name, config.back.help,
 ];
 const weaponString = (weapon, field) => firstId + items.findIndex(w => w.id === weapon.id) * 2 + field;
 const pageString = (page, field) => firstId + items.length * 2 + PAGES.indexOf(page) * 2 + field;
+const backString = field => firstId + items.length * 2 + PAGES.length * 2 + field;
 
 // --- The price and time rules ---------------------------------------------------------------------
 // A Blitzkrieg weapon's packages are Blitzkrieg's (docs/blitzkrieg-weapons.md, "Hand-held weapons":
@@ -150,11 +153,10 @@ const teamCosts = new Map(teams.map(team => [team.id, teamCost(team)]));
 // Which teams are anti-tank guns, for the AI's heavy weapons budget (the inventory's class).
 const inventoryTeams = lib.readConfig('blitzkrieg-weapons.json').team;
 const antiTank = team => inventoryTeams.find(entry => `${entry.army}:${entry.id}` === team.team)?.class === 'anti_tank_gun';
-// A closed page's button shows its exported "enter" icon (ui_alternate_icon, shown while the toggle is
-// off); an open page's button the stock back icon (icon_name, shown while on). Config icons.enter_note.
+// A page button shows its page's exported "enter" icon; Back the stock back icon. Config icons.enter_note.
 const enterIcon = (list, page) => `abilities\\hedgefire_weapons_page_${list}_${page}`;
 
-// --- Marks and toggles ---------------------------------------------------------------------------
+// --- Marks, page buttons and Back ------------------------------------------------------------------
 const markFiles = [...PAGES.map(layer.markRelative), layer.OPEN_MARK].map(relative => ({relative, candidate: lib.readVanilla(config.mark_template)}));
 function clearActions(bag) {
   const list = lib.field(bag, 'action_list').value;
@@ -162,53 +164,63 @@ function clearActions(bag) {
   return list;
 }
 const onlyRequirements = layer.onlyRequirements;
-const toggleFiles = [];
+// An instant ability on the shop (activation timed for no time, as the stock off-map abilities of a
+// building are): no cost, no recharge, usable while a squad is inside, at `cell`; `actions` are
+// [action, mark] pairs run when pressed; `gate` the one requirement. A button hidden by a mark is gated
+// usage_and_display: an ability's display-only gate did not hide it (probe run 20261202T104827Z), as
+// for every ability this project hides by a mark (docs/blitzkrieg-architecture.md, pattern 2).
+function instantButton(relative, cell, actions, gate, icon, name, help) {
+  const original = lib.readVanilla(config.button_template);
+  const data = structuredClone(lib.parse(original).gameData);
+  const bag = lib.field(data, 'ability_bag').value;
+  for (const [field, value] of Object.entries({
+    activation: 'timed', enable_in_hold: true, casters_can_evacuate: false, garrison_target: false,
+    squad_caster: 'one_entity', target: 'tp_any', range: 0, range_ignore: true, chase_target: false,
+    is_default_action: false, disable_combat: false, duration_time: 0, ui_usage_txt: 0,
+    validate_actions: false, has_speech_code: false, recharge_time: 0,
+    toggled_recharge_time_on: 0, toggled_recharge_time_off: 0, ui_group: 'command_panel',
+    ui_group_position: cell, ui_alternate_icon: '',
+  })) lib.setField(bag, field, value);
+  const cost = lib.field(bag, 'cost').value;
+  for (const entry of cost.entries.filter(e => e.name !== '$REF')) lib.setField(cost, entry.name, 0);
+  onlyRequirements(lib.field(bag, 'requirements').value, [gate], relative);
+  const list = clearActions(bag);
+  actions.forEach(([action, mark], i) => {
+    lib.setField(lib.replaceNode(lib.field(list, 'start_self_actions').value, `action_0${i + 1}`, lib.instance(action)), 'upgrade', toRef(mark));
+  });
+  const ui = lib.field(bag, 'ui_info').value;
+  lib.setField(ui, 'icon_name', icon);
+  lib.setField(ui, 'hotkey_name', '');
+  lib.setField(ui, 'screen_name', name);
+  lib.setField(ui, 'help_text', help);
+  lib.setField(ui, 'extra_text', 0);
+  return {relative, candidate: lib.rebuild(original, data)};
+}
+const buttonFiles = [];
 for (const shop of config.shops) {
   for (const page of PAGES) {
-    const relative = layer.toggleRelative(shop.list, page, shop.cells[page]);
-    if (toggleFiles.some(file => file.relative === relative)) continue;
-    const original = lib.readVanilla(config.toggle_template);
-    const data = structuredClone(lib.parse(original).gameData);
-    const bag = lib.field(data, 'ability_bag').value;
-    for (const [name, value] of Object.entries({
-      activation: 'toggle', enable_in_hold: true, casters_can_evacuate: false, garrison_target: false,
-      squad_caster: 'one_entity', target: 'tp_any', range: 0, range_ignore: true, chase_target: false,
-      is_default_action: false, disable_combat: false, duration_time: -1, ui_usage_txt: 0,
-      validate_actions: false, has_speech_code: false, recharge_time: 0,
-      toggled_recharge_time_on: 1, toggled_recharge_time_off: 1, ui_group: 'command_panel',
-      ui_group_position: shop.cells[page], ui_alternate_icon: enterIcon(shop.list, page),
-    })) lib.setField(bag, name, value);
-    const cost = lib.field(bag, 'cost').value;
-    for (const entry of cost.entries.filter(e => e.name !== '$REF')) lib.setField(cost, entry.name, 0);
-    // While another page is open this button hides. An ability's display-only gate did not hide it
-    // (probe run 20261202T104827Z: both page buttons showed on each page), so it is usage_and_display,
-    // as the abilities this project hides by a mark are (docs/blitzkrieg-architecture.md, pattern 2).
-    const others = PAGES.filter(p => p !== page).map(other => layer.entityUpgrade(layer.markRelative(other), false, layer.gateReason(relative)));
-    onlyRequirements(lib.field(bag, 'requirements').value, others, relative);
-    // On, it adds its page's mark, which shows the page's weapons, and the open mark, which hides the
-    // shop's own buttons; off, it removes both.
-    const list = clearActions(bag);
-    for (const [slot, mark] of [['action_01', layer.markRelative(page)], ['action_02', layer.OPEN_MARK]]) {
-      lib.setField(lib.replaceNode(lib.field(list, 'start_self_actions').value, slot, lib.instance(UPGRADE_ADD)), 'upgrade', toRef(mark));
-      lib.setField(lib.replaceNode(lib.field(list, 'end_self_actions').value, slot, lib.instance(UPGRADE_REMOVE)), 'upgrade', toRef(mark));
-    }
-    const ui = lib.field(bag, 'ui_info').value;
-    lib.setField(ui, 'icon_name', config.icons.back_icon);
-    lib.setField(ui, 'hotkey_name', '');
-    lib.setField(ui, 'screen_name', pageString(page, 0));
-    lib.setField(ui, 'help_text', pageString(page, 1));
-    lib.setField(ui, 'extra_text', 0);
-    toggleFiles.push({relative, candidate: lib.rebuild(original, data)});
+    const relative = layer.pageButtonRelative(shop.list, page, shop.cells[page]);
+    if (buttonFiles.some(file => file.relative === relative)) continue;
+    // In the main mode only: it adds its page's mark, which shows the page's weapons, and the open
+    // mark, which hides the shop's own buttons and every page button.
+    buttonFiles.push(instantButton(relative, shop.cells[page], [[UPGRADE_ADD, layer.markRelative(page)], [UPGRADE_ADD, layer.OPEN_MARK]],
+      layer.entityUpgrade(layer.OPEN_MARK, false, 'usage_and_display'), enterIcon(shop.list, page), pageString(page, 0), pageString(page, 1)));
   }
 }
+// On every page: it removes every page's mark and the open mark, back to the main mode.
+assert(PAGES.length + 1 <= 5, 'Back removes every mark in the five action slots of the template');
+buttonFiles.push(instantButton(layer.BACK, config.back_cell, [...PAGES.map(page => [UPGRADE_REMOVE, layer.markRelative(page)]), [UPGRADE_REMOVE, layer.OPEN_MARK]],
+  layer.entityUpgrade(layer.OPEN_MARK, true, 'usage_and_display'), config.icons.back_icon, backString(0), backString(1)));
 // The page buttons share the main mode with the shop's own buttons, so each takes a cell of its own
 // that no own button, fixed control (skip_cells) or the rally point (12) uses (docs/blitzkrieg-weapons.md,
-// "Team weapons": the cells read in the data). A page button is an ability, and the command panel has
-// ability buttons for cells 5 to 12 only (the stock art/ui/screens/taskbar*.screen define
+// "Team weapons": the cells read in the data). A page button and Back are abilities, and the command
+// panel has ability buttons for cells 5 to 12 only (the stock art/ui/screens/taskbar*.screen define
 // command_ability_button_05 to _12): the Panzer Elite's anti-tank page button at 4 never showed (run
-// 20261206T063331Z), so a page button takes a cell from 5 to 11.
+// 20261206T063331Z), so they take cells from 5 to 11.
 const ABILITY_CELLS = [5, 6, 7, 8, 9, 10, 11];
-const ownCell = relative => {
+assert(ABILITY_CELLS.includes(config.back_cell), `back_cell ${config.back_cell}: no ability button there (cells 5 to 11)`);
+const ownCell = (shop, relative) => {
+  if (shop.menu_cells?.[relative] !== undefined) return shop.menu_cells[relative];
   const data = sourceOrVanilla(relative);
   if (relative.startsWith('sbps/')) return get(get(data, 'squad_ui_ext'), 'ui_group_position');
   if (relative.startsWith('upgrade/')) return get(get(data, 'upgrade_bag'), 'ui_group_position');
@@ -217,14 +229,19 @@ const ownCell = relative => {
 for (const shop of config.shops) {
   assert.deepEqual(Object.keys(shop.cells).sort(), [...PAGES].sort(), `${shop.army}: a cell for each page`);
   const buttons = PAGES.map(page => shop.cells[page]);
-  const owned = new Set(shop.own.map(ownCell));
+  const owned = new Set(shop.own.map(relative => ownCell(shop, relative)));
+  for (const [relative, cell] of Object.entries(shop.menu_cells ?? {})) {
+    assert(shop.own.includes(relative) && relative.startsWith('sbps/'), `${shop.army}: menu_cells names ${relative}, not one of its own squads`);
+    const sharing = shop.own.filter(other => other !== relative && ownCell(shop, other) === cell && !(other in (shop.never_shown ?? {})));
+    assert.deepEqual(sharing, [], `${shop.army}: ${relative}'s cell ${cell} is shared in the main mode`);
+  }
   assert.equal(new Set(buttons).size, buttons.length, `${shop.army}: two page buttons share a cell`);
   for (const page of PAGES) {
     const cell = shop.cells[page];
     assert(ABILITY_CELLS.includes(cell), `${shop.army}: the ${page} button's cell ${cell} has no ability button (cells 5 to 11)`);
     assert(!(shop.skip_cells ?? []).includes(cell) && !owned.has(cell), `${shop.army}: the ${page} button's cell ${cell} is taken in the main mode`);
     const onPage = layer.weaponsOf(shop).filter(weapon => weapon.page === page).map(weapon => weapon.cell);
-    assert(!onPage.includes(cell) && !onPage.includes(12), `${shop.army}: a ${page} weapon takes the page's button or the rally point`);
+    assert(!onPage.includes(config.back_cell) && !onPage.includes(12), `${shop.army}: a ${page} weapon takes Back's cell or the rally point`);
   }
 }
 
@@ -388,12 +405,15 @@ const scarData = [
   ...PAGES.map(page => `\t\t${page} = BP_GetUpgradeBlueprint("${luaPath(layer.markRelative(page))}"),`),
   '\t},',
   `\topen_mark = BP_GetUpgradeBlueprint("${luaPath(layer.OPEN_MARK)}"),`,
-  '\t-- Per army (Player_GetRaceName): its shop buildings, page toggles and their cells, and weapons.',
+  '\t-- Back, on every page of every shop, and its cell.',
+  `\tback = BP_GetAbilityBlueprint("${luaPath(layer.BACK)}"),`,
+  `\tback_cell = ${config.back_cell},`,
+  '\t-- Per army (Player_GetRaceName): its shop buildings, page buttons and their cells, and weapons.',
   '\tarmies = {',
   ...config.shops.map(shop => [
     `\t\t${shop.army} = {`,
     `\t\t\tshops = {${shop.buildings.map(b => `BP_GetEntityBlueprint("${luaPath(b)}")`).join(', ')}},`,
-    `\t\t\ttoggles = {${PAGES.map(page => `${page} = BP_GetAbilityBlueprint("${luaPath(layer.toggleRelative(shop.list, page, shop.cells[page]))}")`).join(', ')}},`,
+    `\t\t\tpage_buttons = {${PAGES.map(page => `${page} = BP_GetAbilityBlueprint("${luaPath(layer.pageButtonRelative(shop.list, page, shop.cells[page]))}")`).join(', ')}},`,
     `\t\t\tpage_cells = {${PAGES.map(page => `${page} = ${shop.cells[page]}`).join(', ')}},`,
     `\t\t\treceivers = {${receiverTiers(shop)}},`,
     '\t\t\tweapons = {',
@@ -471,7 +491,7 @@ const dataFiles = [{relative: config.scar.module, text: scarTemplate.replace(DAT
 const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
 
 // --- Write or verify ---------------------------------------------------------------------------------
-const files = [...markFiles, ...toggleFiles, ...groundFiles, ...standinFiles, ...shopFiles];
+const files = [...markFiles, ...buttonFiles, ...groundFiles, ...standinFiles, ...shopFiles];
 const otherReports = ['garrison-repair-verification.json', 'base-reinforcement-verification.json', 'squad-weapons-verification.json']
   .map(file => path.join(lib.kit, 'reports', file)).filter(file => fs.existsSync(file)).map(file => JSON.parse(fs.readFileSync(file, 'utf8')));
 const knownData = new Set([...otherReports.flatMap(r => r.data_files ?? []), ...(previousReport?.data_files ?? [])].map(item => `${item.file}|${item.sha256}`));
@@ -590,5 +610,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source verified', marks: markFiles.length,
-  toggles: toggleFiles.length, grounds: groundFiles.length, standins: standinFiles.length / 2,
+  buttons: buttonFiles.length, grounds: groundFiles.length, standins: standinFiles.length / 2,
   layer_files: {total: layerFiles.length, written_here: shopFiles.map(file => file.relative)}, data_files: dataFiles.length}, null, 2));

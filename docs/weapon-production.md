@@ -64,6 +64,11 @@ weapons since Task 14 ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-t
 - First in the order of work ([roadmap](roadmap.md#requests-of-2026-12-07)); where the game cannot do
   one of these, the owner is told why.
 
+Built on 2026-12-07 ([1. Pages](#1-pages)): Back at cell 9 of every page in every army, and the
+British truck's build menu gone from its pages. The game cannot do the other two: the rally point is
+a control the engine draws on every building that makes units, and nothing acts on a deselection
+(why, measured: [Measured (2026-12-07)](#measured-2026-12-07)).
+
 ## What exists (stock data and Blitzkrieg, read 2026-12-02)
 
 **The buildings' command cards.** Twelve cells, numbered by row (1 to 4, 5 to 8, 9 to 12). A building
@@ -142,38 +147,50 @@ anti-tank weapons, rifles and submachine guns (with the flamethrowers and the gr
 machine guns, and heavy weapons (the army's Blitzkrieg team weapons). Two before: anti-tank and
 infantry weapons.
 
-- Each shop building owns one toggle per page, `hedgefire_weapons_page_<page>`, a copy of
-  Blitzkrieg's `building_submenue`: no cost, one second's recharge, usable while a squad is inside.
-  Switched on, a toggle adds two marks to the building: its page's
-  (`upgrade/hedgefire_weapons_page_<page>`) and the open mark (`upgrade/hedgefire_weapons_open`),
-  each a copy of the stock marker `upgrade/ability_lock_out` (no action, no requirement, no button).
-  Switched off, it removes both.
+- Each shop building owns one page button per page, `hedgefire_weapons_page_<page>`, and Back,
+  `hedgefire_weapons_back`: abilities without cost or recharge, usable while a squad is inside, and
+  instant (activation `timed` for no time, as the stock off-map abilities of a building). A page
+  button adds two marks to the building: its page's (`upgrade/hedgefire_weapons_page_<page>`) and the
+  open mark (`upgrade/hedgefire_weapons_open`), each a copy of the stock marker
+  `upgrade/ability_lock_out` (no action, no requirement, no button). Back removes every page's mark and
+  the open mark. Until 2026-12-07 each page button was a toggle, a copy of Blitzkrieg's
+  `building_submenue`, that became its page's back arrow in its own cell; the owner asked for Back
+  always at the bottom-left, and a toggle that Back switched off from outside would stay on and need
+  a second press to open its page again.
 - **Main mode** (no mark): the building's own buttons and the four page buttons.
 - **A page** (its mark): its weapons in the order of section 2, each in the next free cell (each
-  stand-in asks for its cell in `squad_ui_ext.ui_group_position`); and its own button, now a back
-  arrow, which returns to the main mode. The other pages' buttons are hidden: each carries
-  `required_entity_upgrade` with `is_present` false on every other page's mark, reason
-  `usage_and_display`. The building's own buttons are hidden on the open mark: one requirement each,
-  `is_present` false, reason `display` (`usage_and_display` for an ability), as Blitzkrieg gates its
-  submenu's squads on its one submenu mark. One mark keeps each own button at one requirement slot:
-  two of the British truck's squads have only three free. Rally point stays.
-- **Cells.** A page holds every cell but its own button, the rally point (12) and a control the
-  building always shows: ten weapons, nine on the British truck, whose build menu stays at 5. The other
-  pages' buttons and the own buttons leave their cells to the page's weapons, and a weapon of a closed
-  page holds nothing against a page button ([Measured (2026-12-06)](#measured-2026-12-06)). The page
-  buttons are abilities, which the command panel shows only in cells 5 to 11 (the same), so each takes
-  a cell from 5 to 11 that no own button uses:
+  stand-in asks for its cell in `squad_ui_ext.ui_group_position`), and Back at the bottom-left cell
+  (9), shown and usable only on a page (the open mark present, reason `usage_and_display`). The page
+  buttons are hidden and refused on a page (the open mark absent, `usage_and_display`). The building's
+  own buttons are hidden on the open mark: one requirement each, `is_present` false, reason `display`
+  (`usage_and_display` for an ability), as Blitzkrieg gates its submenu's squads on its one submenu
+  mark. One mark keeps each own button at one requirement slot: two of the British truck's squads have
+  only three free. The rally point stays: the engine draws it (below).
+- **Cells.** A page holds every cell but Back's (9) and the rally point (12): ten weapons on every
+  shop. The page buttons and the own buttons leave their cells to the page's weapons, and a weapon of a
+  page holds nothing against a page button in the main mode ([Measured (2026-12-06)](#measured-2026-12-06)).
+  The page buttons and Back are abilities, which the command panel shows only in cells 5 to 11 (the
+  same), so each page button takes a cell from 5 to 11 that no own button uses; where a page button
+  or an own ability has cell 9 in the main mode (the US and Wehrmacht rifles, the British set-up),
+  it and Back show in turn there, each while the other is hidden (`weapon_production_pages`, 2026-12-07):
 
   | Shop | Own buttons | Anti-tank | Rifles | Machine guns | Heavy |
   | --- | --- | --- | --- | --- | --- |
   | US Supply Yard | 1, 2 | 8 | 9 | 10 | 11 |
-  | British HQ truck | 1 to 4, 6, 9 (build menu 5) | 7 | 8 | 10 | 11 |
+  | British HQ truck | 1 to 6, 9 | 7 | 8 | 10 | 11 |
   | Kampfkraft Centre | 1 to 4 | 8 | 9 | 10 | 11 |
   | Logistik Kompanie | 1 to 3, 6, 9, 10 | 5 | 7 | 8 | 11 |
 
   The design's Logistik cells were 4, 5, 8 and 11; at 4 the anti-tank page button never showed. The
-  build refuses a page button below cell 5 or in an own button's cell, and a page with more weapons
-  than its cells.
+  build refuses a page button below cell 5 or in an own button's cell, Back outside cells 5 to 11, and
+  a page with more weapons than its cells.
+- **The British truck's two command trucks** (the Field Support and Armor Command trucks) are buttons
+  of their own, in cells 5 and 6 of the main mode, hidden on a page as the truck's other own buttons
+  are (`shops[].menu_cells`). The stock truck lists them in a build menu, whose button showed on every
+  page (the owner's British scene, 2026-12-07): the game shows a build menu's button while the menu
+  lists any item, hidden by a requirement or not. With no item left, the button is gone. Cell 6 also
+  belongs to the stock Eselschreck donkey cart, which never shows in play: nothing grants its
+  `donkey_upgrade` (`shops[].never_shown`).
 - **What hides on a page**: every squad, upgrade and ability with a button that the building offers,
   stock and Hedgefire. That is:
   - Supply Yard: 2 upgrades.
@@ -185,18 +202,28 @@ infantry weapons.
   The trucks' economy and speed upgrades sit in the unit upgrade panel and stay, unless the probe
   finds them in the command cells.
 - **The British trucks** can make units only while set up. Their weapons carry the same requirement as
-  their own squads (`commonwealth_building_enable_spawning`). The page buttons always show, so a page
+  their own squads (`commonwealth_building_enable_spawning`). Back always shows on a page, so a page
   that is open when the truck packs up can still be closed.
+- **What the game cannot do** (the owner's requests of 2026-12-07; [Measured (2026-12-07)](#measured-2026-12-07)):
+  - *The rally point only in the main mode.* The rally point is a control the engine draws on every
+    building that makes units (`entity_commands` in the stock `game/taskbar.lua`, cell 12), and a
+    button given cell 12 does not show. The taskbar's only conditions are the engine's `in_hold` and
+    `is_converted_building`; none reads an upgrade, so nothing can hide it on a page.
+  - *The main mode again after the building is deselected.* A page is game state (the marks), which in
+    a network game only a player's own command may change; no binding of the taskbar acts on a
+    deselection, and SCAR that read the local selection to close a page would close it on one PC only
+    and break the network game. The interface's own menus, which the game leaves when the selection
+    changes (a build menu), cannot be opened from a building: their buttons do not show on one.
 
-The US Supply Yard, as a sketch (`*` the open page's back arrow; the heavy weapons page, with the US
-team weapons since Task 14 of the plan, is drawn in
+The US Supply Yard, as a sketch (`B` Back; the heavy weapons page, with the US team weapons since
+Task 14 of the plan, is drawn in
 [blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-team-weapons-2026-12-06)):
 
 ```text
 Main mode                  Anti-tank page              Rifles page                Machine gun page
 [Res 1][Res 2][    ][   ]  [Bazooka][M18][PIAT][Boys]  [Thom][M2  ][Sharp][RGr ]  [BAR ][M1919][.50][Bren]
-[     ][     ][    ][AT ]  [       ][   ][    ][AT* ]  [    ][    ][     ][    ]  [    ][     ][   ][    ]
-[Rifl ][ MG  ][Hvy ][Ral]  [       ][   ][    ][Ral ]  [Rif*][    ][     ][Ral ]  [    ][ MG* ][   ][Ral ]
+[     ][     ][    ][AT ]  [Rifle G][   ][    ][    ]  [ .. ][ .. ][ ..  ][    ]  [    ][     ][   ][    ]
+[Rifl ][ MG  ][Hvy ][Ral]  [B      ][   ][    ][Ral ]  [B   ][    ][     ][Ral ]  [B   ][     ][   ][Ral ]
 ```
 
 ## 2. Weapons, prices and times
@@ -370,15 +397,16 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 
 - `config/weapon-production.json`: the shops, page cells, the two lists, prices, times, icons, models
   and the ring.
-- `scripts/lib/weapon-production.js`: the layer that adds the page toggles to a shop building and the
-  page gates to its own squads, upgrades and abilities. Every build that writes one of those files
+- `scripts/lib/weapon-production.js`: the layer that adds the page buttons and Back to a shop building
+  and the page gates to its own squads, upgrades and abilities (and moves the British truck's command
+  trucks out of its build menu). Every build that writes one of those files
   applies it:
   - `build-veterancy.js`: the Kampfkraft Centre and its upgrades.
   - `build-base-reinforcement.js`: the British trucks and Replacement Depot.
   - The builds that write the British trucks' and the Logistik Kompanie's squads (the veterancy and
     squad weapons layers).
   - The feature's own build, for the rest.
-- `scripts/build-weapon-production.js`: the stand-ins, the new ground versions, the toggles and marks,
+- `scripts/build-weapon-production.js`: the stand-ins, the new ground versions, the page buttons, Back and marks,
   the Supply Yard and the Logistik Kompanie, the strings and the SCAR module (template
   `scripts/templates/weapon-production.scar`).
 - `scripts/export-weapon-icons.py`: the page buttons, the four weapon icons from the Drop masters,
@@ -668,6 +696,20 @@ read.
 | **A building's ability shows only in command cells 5 to 11.** The stock taskbar screens (`art/ui/screens/taskbar.screen` and `taskbar_widescreen.screen` in `WW2Art.sga`) define the entity ability buttons `command_ability_button_05` to `_12` only, while squads and upgrades take `command_button_01` to `_12` (`game/taskbar.lua`). The Panzer Elite's anti-tank page button at cell 4 never showed, neither in the main mode nor as its page's back arrow, with no other button asking for 4; at 5 it shows. No stock building has an ability below cell 5 | `20261206T062808Z`, `20261206T063331Z`, `20261206T063719Z` |
 | **A weapon of a closed page holds nothing against a page button, and a hidden page button leaves its cell to a weapon.** The Panzer Elite's Flammenwerfer stand-in at cell 5, the anti-tank page button's cell: in the main mode the button showed there; on the rifles page the Flammenwerfer showed there | `20261206T063719Z` |
 | A posted mouse move over a weapon button showed no tooltip in three tries over about 15 s (US, the rifles page); the requirement texts were read on 2026-12-03, and the steps' requirements are unchanged | `20261206T064024Z` |
+
+## Measured (2026-12-07)
+
+For the owner's requests of 2026-12-07 (Back, the rally point, the reset on deselection, the British
+build menu), with `probe_shop_menu` (a probe build: a Hedgefire `Data/game/taskbar.lua` and the US
+bazooka stand-in made a build-menu item) and `weapon_production_pages`; the captures were read.
+
+| Fact | Run |
+| --- | --- |
+| **A mod's own `Data/game/taskbar.lua` loads in place of the stock one**: the rally point's icon changed in the probe build. Blitzkrieg ships one too (`BKData.sga`, `BKDataPatch.sga`), the stock file with the squads' build menu at 6 instead of 5 | `20261207T181741Z` |
+| **The interface's menu buttons do not show on a building.** `production_menu_button` (the stock British truck's build menu, opening `production_menu_modal`), `squad_production_menu_button` and `hero_menu_button`, given cells 7, 6 and 5 in the building commands, showed nothing on the US Supply Yard, whose production list held an item flagged `use_production_build_menu`, and a press on cell 7 did nothing. So a page cannot be a menu of the interface, which the game would leave on deselection, and whose back button sits at 9 | `20261207T181415Z`, `181741Z` |
+| **An item flagged `use_production_build_menu` leaves a building's command card**: the bazooka's cell 1 stayed empty on the anti-tank page | `20261207T181415Z` |
+| **The taskbar's conditions are the engine's**: the bind names of `WW2Mod.dll` hold two checks for `if_switch`, `in_hold` and `is_converted_building`, and no upgrade test; the rally point (`modal_rally`, cell 12) is drawn for every building that makes units | the module's strings, read 2026-12-07 |
+| **Back and a main-mode ability share cell 9**, each showing while the other is hidden: the US and Wehrmacht rifles page button and the British set-up in the main mode, Back on every page; a posted click on Back returned the US Supply Yard to its main mode | `weapon_production_pages` `20261207T182911Z` (US), `183027Z` (British), `183148Z` (Wehrmacht), `183301Z` (Panzer Elite); `weapon_production_ui` `20261207T183438Z` (US, two weapons made through the buttons, each page closed by a click on Back) |
 
 ## Verification
 

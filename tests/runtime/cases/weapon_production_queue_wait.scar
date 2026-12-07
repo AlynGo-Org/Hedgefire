@@ -63,7 +63,7 @@ local function cell(n)
 	return "cell " .. n .. " (" .. x .. "," .. y .. ")"
 end
 local function action(text) TZ_Log("info", "ACTION " .. text) end
-local function toggle(page) Cmd_Ability(shopGroup, army.toggles[page]) end
+
 local function show(name)
 	Camera_FocusOnPosition(Entity_GetPosition(shop), false)
 	Misc_SelectEntity(shop)
@@ -88,7 +88,7 @@ TZ_Run({
 		TZ_GrantWeaponUnlock(me, "second", TZ_NearStart(60, 45))
 		TZ_Log("info", "both steps given")
 	end},
-	{name = "1: open the anti-tank page", wait = 3, run = function() toggle("anti_tank") end},
+	{name = "1: open the anti-tank page", wait = 3, run = function() TZ_OpenPage(shopGroup, army, "anti_tank") end},
 	{name = "1: show", wait = 2, run = function() show("1-anti-tank") action("1: click " .. cell(1)) end},
 	{name = "1: the weapon is queued", poll = function() return weaponsQueued() > 0 end, timeout = ACT, required = true},
 	{name = "1: the first step destroyed", run = function()
@@ -98,7 +98,7 @@ TZ_Run({
 	end},
 	{name = "2: the weapon waits past its time", wait = 25, run = function()
 		TZ_Log("info", "after 25 s: weapons queued " .. weaponsQueued() .. ", queue " .. table.getn(queue()) .. ", made " .. data.made)
-		toggle("anti_tank")
+		TZ_ClosePage(shopGroup)
 	end},
 	{name = "2: show", wait = 2, run = function()
 		show("2-main")

@@ -243,7 +243,7 @@ local function teamSteps(spec)
 			if not TZ_Check(id .. ": on the heavy weapons page", weapon ~= nil and weapon.page == "heavy" and weapon.team == true and gun ~= nil,
 				(weapon and (weapon.page .. " " .. weapon.cell) or "not sold") .. ", weapon blueprint " .. tostring(gun ~= nil)) then weapon = nil return end
 			if refused then TZ_Check(id .. ": in infantry only's locks", lockedByOption(weapon), "") end
-			Cmd_Ability(shopGroup, army.toggles.heavy)
+			TZ_OpenPage(shopGroup, army, "heavy")
 			state.before = resources()
 		end},
 		{name = id .. ": press", wait = 2, run = function()
@@ -262,7 +262,7 @@ local function teamSteps(spec)
 			if weapon == nil then return end
 			if refused then
 				TZ_Check(id .. ": infantry only: pressing it queues nothing", queuedOf(weapon) == 0, queuedOf(weapon) .. " queued")
-				Cmd_Ability(shopGroup, army.toggles.heavy)
+				TZ_ClosePage(shopGroup)
 				weapon = nil
 				return
 			end
@@ -270,7 +270,7 @@ local function teamSteps(spec)
 			local dmp, dmu, dfu = state.before.mp - now.mp, state.before.mu - now.mu, state.before.fu - now.fu
 			TZ_Check(id .. ": queued at its price", near(dmp, weapon.manpower or 0, 0.5) and near(dmu, weapon.munition or 0, 0.5) and near(dfu, weapon.fuel or 0, 0.5),
 				"took " .. f(dmp) .. " MP, " .. f(dmu) .. " MU, " .. f(dfu) .. " FU; price " .. (weapon.manpower or 0) .. " MP, " .. (weapon.munition or 0) .. " MU, " .. (weapon.fuel or 0) .. " FU")
-			Cmd_Ability(shopGroup, army.toggles.heavy)
+			TZ_ClosePage(shopGroup)
 			state.queued = World_GetGameTime()
 		end},
 		-- Made: a squad of its blueprint spawned and still there 2 s later. The US Maxson made by the Supply

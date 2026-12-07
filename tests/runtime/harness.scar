@@ -343,6 +343,15 @@ function TZ_ShopMarks(shop)
 	return table.concat(held, "+")
 end
 
+-- A shop's pages (docs/weapon-production.md, "1. Pages"): in the main mode a page button opens its page;
+-- on every page Back closes it. `army` is the shop army's table of Hedgefire_WeaponProduction.
+function TZ_OpenPage(shopGroup, army, page)
+	Cmd_Ability(shopGroup, army.page_buttons[page])
+end
+function TZ_ClosePage(shopGroup)
+	Cmd_Ability(shopGroup, Hedgefire_WeaponProduction.back)
+end
+
 -- Window coordinates of command panel cell `n` (1 to 12, row by row) in this machine's 2560 by 1421
 -- client area (docs/runtime-testing.md, "Interactive cases").
 function TZ_CellXY(n)
