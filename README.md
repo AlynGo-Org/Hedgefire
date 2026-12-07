@@ -133,7 +133,7 @@ directory. Corsix includes its own license and resources beside its executable.
 | `workspace/Hedgefire/Data/` | Custom art, UI, scripts, and other game data |
 | `workspace/Hedgefire/Locale/English/` | New English UCS strings |
 | `workspace/Hedgefire/HedgefireMod.dll` | Hedgefire's engine module, built from the stock `WW2Mod.dll` by `scripts/build-engine-dll.py` and named in the descriptors' `DllName` (`docs/base-reinforcement.md`) |
-| `workspace/HedgefireCOH.exe` | Hedgefire's executable, built from the stock `RelicCOH.exe` by `scripts/build-executable.py` and deployed beside the descriptors: version 2.604, the disconnect grace, eight lobby option rows (`docs/game-options.md`) |
+| `workspace/RelicCOH.exe` | Hedgefire's build of the game's executable, made from the stock `RelicCOH.exe` by `scripts/build-executable.py` and deployed over the game's `RelicCOH.exe`, the untouched original kept beside it as `RelicCOH.exe.original`: version 2.604, the disconnect grace, eight lobby option rows (`docs/game-options.md`) |
 | `reference/vanilla/Data/attrib/` | 5,268 RGD files extracted from the installed original archive |
 | `reference/blitzkrieg/` | Blitzkrieg attribute archives extracted for study (base and patch layers); copies into the mod follow the checklist in `docs/blitzkrieg-architecture.md` |
 | `backups/original-descriptors/` | Copies of the pre-existing module and INI files |
@@ -198,11 +198,12 @@ On this PC, as for players, the game starts through the launcher (owner's decisi
 desktop shortcut **Company of Heroes - Hedgefire (Dev)** opens the launcher built from this kit's
 source, which `scripts/create-desktop-shortcut.ps1` publishes to
 `%LocalAppData%\AlynGame\Hedgefire\dev-launcher` (run it again after a launcher change; that build
-cannot update itself). Here the launcher runs in developer mode, so its Play runs `Start-Mod.cmd`
+cannot update itself). Here the launcher runs in developer mode: its Play has the kit prepare the
+mod without a window (`scripts/launch-mod.py --prepare-only`) and then starts the game itself
 (`docs/hedgefire-design.md`, section 10.4). Friends install the launcher with its `Setup.exe`.
 
 1. Close any running copy of Company of Heroes.
-2. Open the desktop shortcut and press Play (or run `Start-Mod.cmd` directly). It selects artwork before launching Hedgefire's own executable, `HedgefireCOH.exe -mod Hedgefire -dev` (`docs/game-options.md`).
+2. Open the desktop shortcut and press Play (or run `Start-Mod.cmd` directly). It selects artwork before launching the game's executable, which carries Hedgefire's patch: `RelicCOH.exe -mod Hedgefire -dev` (`docs/game-options.md`).
 3. Confirm the main menu opens, then start a small Skirmish.
 4. Separately check the relevant original and Tales of Valor campaigns.
 5. For LAN, install identical game and mod versions on every participant's PC

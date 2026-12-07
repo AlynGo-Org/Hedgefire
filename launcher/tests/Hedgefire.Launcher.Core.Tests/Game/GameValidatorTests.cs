@@ -46,7 +46,7 @@ public sealed class GameValidatorTests : IDisposable
     }
 
     [Fact]
-    public void Validate_AnyOtherNeighbourBuild_IsWrongVersion()
+    public void Validate_HedgefiresBuildWithoutTheKeptOriginal_IsWrongVersion()
     {
         var other = TestGame.WithFileVersion(_temp.Path, new Version(2, 604, 0, 199));
         var root = FakeGame.Create(_temp.Path, executableSource: other);
@@ -58,16 +58,27 @@ public sealed class GameValidatorTests : IDisposable
     }
 
     [Fact]
-    public void Validate_WithHedgefiresExecutableBeside_StillJudgesTheOriginalGame()
+    public void Validate_HedgefiresBuildBesideTheKeptOriginal_JudgesTheOriginal()
     {
-        var root = FakeGame.Create(_temp.Path);
-        File.Copy(TestGame.WithFileVersion(_temp.Path, new Version(2, 604, 0, 199)), Path.Combine(root, "HedgefireCOH.exe"));
+        var root = FakeGame.Create(_temp.Path, executableSource: TestGame.WithFileVersion(_temp.Path, new Version(2, 604, 0, 199)));
+        File.Copy(TestGame.Executable, Path.Combine(root, "RelicCOH.exe.original"));
 
         var result = GameValidator.Validate(root);
 
         Assert.Equal(GameValidationStatus.Valid, result.Status);
         Assert.Equal(new Version(2, 602, 0, 199), result.FoundVersion);
-        Assert.Equal(new Version(2, 604, 0, 199), GameValidator.ReadVersion(Path.Combine(root, "HedgefireCOH.exe")));
+    }
+
+    [Fact]
+    public void Validate_KeptOriginalOfAnotherBuild_IsWrongVersion()
+    {
+        var root = FakeGame.Create(_temp.Path);
+        File.Copy(TestGame.WithFileVersion(_temp.Path, new Version(2, 700, 0, 199)), Path.Combine(root, "RelicCOH.exe.original"));
+
+        var result = GameValidator.Validate(root);
+
+        Assert.Equal(GameValidationStatus.WrongVersion, result.Status);
+        Assert.Equal(new Version(2, 700, 0, 199), result.FoundVersion);
     }
 
     [Fact]

@@ -10,7 +10,8 @@ namespace Hedgefire.Launcher.Core.Flow;
 
 /// <summary>
 /// What the launcher does behind its window (design section 10): find the game, check for an
-/// update, and on Play sync the mod files, rotate the artwork, start the game and close. Every
+/// update, and on Play sync the mod files (on the development PC: have the kit prepare them), rotate
+/// the artwork, start the game and close. Every
 /// change is published as a new <see cref="LauncherState"/>; this class shows no text and has no UI
 /// dependency.
 /// </summary>
@@ -138,21 +139,22 @@ public sealed class LauncherFlow : ILauncherActions
         {
             if (DevInstall.IsDevInstall(root))
             {
-                _ports.Processes.Start(GameProcess.CreateDevKitStartInfo(root));
-                _log.Information("Developer install: started the kit's Start-Mod.cmd");
-                _ports.CloseLauncher();
-                return;
+                Publish(state => state with { Game = GameStatus.Syncing, Progress = null, ErrorMessage = null });
+                await PrepareDevInstallAsync(root).ConfigureAwait(false);
             }
-
-            Publish(state => state with { Game = GameStatus.Syncing, Progress = 0, ErrorMessage = null });
-            var modRoot = await SyncAsync(root).ConfigureAwait(false);
-            if (modRoot is null)
+            else
             {
-                Publish(state => state with { Game = GameStatus.Ready, Progress = null });
-                return;
+                Publish(state => state with { Game = GameStatus.Syncing, Progress = 0, ErrorMessage = null });
+                var modRoot = await SyncAsync(root).ConfigureAwait(false);
+                if (modRoot is null)
+                {
+                    Publish(state => state with { Game = GameStatus.Ready, Progress = null });
+                    return;
+                }
+
+                RotateArtwork(modRoot);
             }
 
-            RotateArtwork(modRoot);
             _ports.Processes.Start(GameProcess.CreateStartInfo(root, _options.SkipMovies));
             _log.Information("Started the game in {GameRoot}", root);
             Publish(state => state with { Game = GameStatus.Running, Progress = null });
@@ -364,6 +366,27 @@ public sealed class LauncherFlow : ILauncherActions
         {
             _log.Warning(error, "The deployed files could not be compared with the release payload");
             return (null, null);
+        }
+    }
+
+    /// <summary>
+    /// Developer install: the kit's own deployment owns the mod files, so the kit prepares them (a staged
+    /// artwork update, the artwork rotation and its check) without a window, and its error, if any, is shown.
+    /// </summary>
+    private async Task PrepareDevInstallAsync(string root)
+    {
+        var result = await _ports.Processes.RunHiddenAsync(GameProcess.CreateDevKitPrepareInfo(root)).ConfigureAwait(false);
+        if (result.Output.Length > 0)
+        {
+            _log.Information("The kit's preparation reported: {Output}", result.Output);
+        }
+
+        if (result.ExitCode != 0)
+        {
+            // The whole report goes to the log; the window shows its last line, which names the error.
+            _log.Error("The kit's preparation ended with exit code {ExitCode}: {Error}", result.ExitCode, result.Error);
+            var last = result.Error.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).LastOrDefault();
+            throw new InvalidOperationException(last ?? $"The kit's preparation ended with exit code {result.ExitCode}.");
         }
     }
 

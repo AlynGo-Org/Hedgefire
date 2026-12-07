@@ -55,7 +55,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--timeout` | 300 | Wall-clock seconds before the game is closed |
 | `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
 | `--no-deployment-check` | off | Bisection only (rule 3) |
-| `--stock-executable` | off | Start the stock `RelicCOH.exe` instead of `HedgefireCOH.exe`, to compare the two (for example `--boots 30` on each) |
+| `--stock-executable` | off | Start the untouched original, `RelicCOH.exe.original`, instead of Hedgefire's build in `RelicCOH.exe`, to compare the two (for example `--boots 30` on each) |
 | `--record NAME` | none | With a case: when the run passes, keep the game's recording (the profile's `playback/temp.rec`, which the next game overwrites) as `playback/NAME.rec` |
 | `--playback NAME` | none | With a case: play `playback/NAME.rec` back instead of a new game (the front end's `SetGamePlayback("playback:NAME.rec")`), running the same case, which must therefore act the same in both (players by index, not the local player: `options_replay`). The recording brings its map, players, options and win condition, so no `--game-option` or `--win-condition` goes with it. The run fails unless the logs say the playback began (`GAME -- Beginning playback`) and hold no sync error (`REC -- SyncCmd Checksum Error`, `simulation is out of sync`); `result.json` lists them under `playback` |
 
@@ -82,10 +82,10 @@ The runner's own checks run without the game: `python -m unittest test-run-runti
 | Harness | `tests/runtime/harness.scar` | Step runner, checks, result lines, quit |
 | Cases | `tests/runtime/cases/*.scar` | One scenario each: set up, act, check |
 
-The runner starts Hedgefire's own executable
-(`HedgefireCOH.exe`, [game-options.md](game-options.md#the-executable); `--stock-executable` starts
-`RelicCOH.exe` instead):
-`HedgefireCOH.exe -mod Hedgefire -dev -window -nomovies -forceactive -nosound -init hedgefire_launch.lua -hedgefire_test <token>`.
+The runner starts the game's executable, which carries Hedgefire's patch
+(`RelicCOH.exe`, [game-options.md](game-options.md#the-executable); `--stock-executable` starts the
+untouched `RelicCOH.exe.original` instead):
+`RelicCOH.exe -mod Hedgefire -dev -window -nomovies -forceactive -nosound -init hedgefire_launch.lua -hedgefire_test <token>`.
 For the run only, it writes `hedgefire_launch.lua` and `localexec.lua` into the game folder and
 the harness and case into the mod's profile data folder
 (`Documents\My Games\Company of Heroes\Hedgefire\Data\scar\hedgefire_runtime\`). It removes all

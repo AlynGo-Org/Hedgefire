@@ -125,7 +125,6 @@ def verify_active(mod_root=MOD, state_file=STATE):
     return problems
 
 
-# Both executables run the game: the stock one and Hedgefire's copy (docs/game-options.md).
 # The game, its untouched original started for comparisons, and the separate copy an older Hedgefire
 # installed beside it (before the patch moved into RelicCOH.exe, 2026-12-07).
 GAME_EXECUTABLES = ('RelicCOH.exe', 'RelicCOH.exe.original', 'HedgefireCOH.exe')

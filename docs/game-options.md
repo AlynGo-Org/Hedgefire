@@ -45,7 +45,8 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
   `HedgefireCOH.exe` (the owner chose this after being told that the stock game and every other mod
   start from the same file, that a Steam file check restores it, and that the launcher would have to
   write it on other PCs). The untouched original stays beside it as `RelicCOH.exe.original`; the
-  stock game and the other installed mods are tested with the patched file.
+  stock game and the other installed mods are tested with the patched file. Built on 2026-12-07
+  ([The executable](#the-executable)).
 - Measured before moving the patch (2026-12-07, scratch probes, the patched executable started with
   other modules): the stock game's and Blitzkrieg's front ends reach their lobbies, which show only
   their stock rows (their screen has no `cboOption3` to `7`), but **starting a skirmish there ends
@@ -232,9 +233,11 @@ names. Sites and routines: [`config/engine-patch.json`](../config/engine-patch.j
 
 ### The executable
 
-`HedgefireCOH.exe` in the game root, a patched copy of `RelicCOH.exe.original` built by
-`scripts/build-executable.py` (sites, routines and the version in `config/executable-patch.json`),
-as `HedgefireMod.dll` is built from `WW2Mod.dll`. It carries:
+The game's own `RelicCOH.exe` carries Hedgefire's patch (the owner's decision of 2026-12-07,
+[above](#decisions-owner-2026-12-07-after-testing-from-the-desktop-shortcut)); the untouched
+original stays beside it as `RelicCOH.exe.original`. `scripts/build-executable.py` builds
+`workspace/RelicCOH.exe` from that original (sites, routines and the version in
+`config/executable-patch.json`), as `HedgefireMod.dll` is built from `WW2Mod.dll`. It carries:
 
 - the disconnect-timeout patch, so Hedgefire games keep the 180 s grace (`_DisconnectTimeout`'s
   documented sites);
@@ -251,17 +254,24 @@ as `HedgefireMod.dll` is built from `WW2Mod.dll`. It carries:
   The holders live per form, need no relocation, and would not be shared if the front end ever made
   two forms.
 
-`RelicCOH.exe` keeps only the disconnect patch. Everything that starts the game moves to the copy:
-`Start-Mod.cmd`, the Hedgefire launcher (developer build and release), and the runtime runner, whose
-scripted front end must reach the new options. `manage.py deploy` installs the copy in the game root
-beside the `Hedgefire*.module` files and `manage.py check` verifies it against its build; the
-release ships it ready-made beside `HedgefireMod.dll` (`docs/release.md`); the game root's
-`AGENTS.md` names it as it names the engine module. The `_DisconnectTimeout` tool keeps patching
-`RelicCOH.exe` only. If the game cannot run from a copy, the options fall back to the victory
-condition list (below); the original executable is not patched.
+- Hedgefire's options in the lobby session's list only when the loaded engine module has them
+  (patch version 3, routine `session_rows`; the decisions above), so the stock game and every other
+  mod still start their skirmishes from the same file.
 
-**As built (2026-12-06, executable version 1).** `scripts/build-executable.py` writes
-`workspace/HedgefireCOH.exe` from `RelicCOH.exe.original` (or from `RelicCOH.exe` where that is the
+Everything starts `RelicCOH.exe`, as Blitzkrieg's launcher does: `Start-Mod.cmd`, the Hedgefire
+launcher (developer build and release), the runtime runner (`--stock-executable` starts
+`RelicCOH.exe.original`), and the stock game and the other mods as before. `manage.py deploy` keeps
+`RelicCOH.exe.original`, which must be the stock file its baseline records (where it is missing and
+`RelicCOH.exe` is still stock, it copies it there first; anything else is refused), then installs
+the build as `RelicCOH.exe` beside the `Hedgefire*.module` files; `manage.py check` verifies the
+build against its report and the kept file against the baseline. A release ships the build in its
+payload, and the launcher keeps the player's own file as `RelicCOH.exe.original` before it first
+writes `RelicCOH.exe` and judges the installed game by that kept file
+([hedgefire-design.md](hedgefire-design.md#102-payload-and-sync)). The build includes the
+disconnect patch, so `RelicCOH.exe` keeps the 180 s grace the `_DisconnectTimeout` tool gave it.
+
+**As built (2026-12-06, executable version 1).** `scripts/build-executable.py` wrote
+`workspace/HedgefireCOH.exe` (since 2026-12-07 `workspace/RelicCOH.exe`) from `RelicCOH.exe.original` (or from `RelicCOH.exe` where that is the
 stock file), with the helpers it shares with the engine module's build (`scripts/pe_patch.py`).
 The disconnect grace (180 s) and the version (13 bytes, 604) are written in place as
 `_DisconnectTimeout` writes its own; the lobby's 39 value sites and 4 branches are listed in
@@ -291,7 +301,7 @@ starts `RelicCOH.exe` for comparisons.
   (`UIFrontEnd - Unloading Front End`, where the panel's destructor destroys the eight rows) and
   the map loads in 28 s.
 
-**Every launcher on the copy (2026-12-06).** The Hedgefire launcher starts `HedgefireCOH.exe -mod
+**Every launcher on the copy (2026-12-06; replaced on 2026-12-07, below).** The Hedgefire launcher starts `HedgefireCOH.exe -mod
 Hedgefire -dev` and counts either executable as the game running (`GameProcess`); a release's
 payload carries the copy, and its manifest names it (`executable`), the one file besides the
 descriptors that the launcher writes in the game root, never `RelicCOH.exe` (`ManifestReader`,
@@ -315,6 +325,28 @@ start the copy too.
   the options shows. A skirmish cannot save itself from SCAR (`probe_save`, `052307Z`), so saving
   and loading a game with the options is checked by hand, as are the LAN lobby (a typed game name)
   and the campaign menu (outside the posted-click permission).
+
+**In the game's own executable (2026-12-07, patch version 3).** The build is written to
+`workspace/RelicCOH.exe` and deployed over the game's `RelicCOH.exe`; the deploy retires the
+`HedgefireCOH.exe` left in the game root (`FORMER_ROOT_FILES`) and its backup
+(`backups/before-deploy-<time>`) holds that file and the `RelicCOH.exe` the `_DisconnectTimeout` tool
+had made. The launcher starts `RelicCOH.exe` and counts only that process as the game; its payload's
+manifest names `RelicCOH.exe`; its sync keeps the player's file before writing it, once, and leaves
+an executable that is not an accepted game build alone with an error naming its version; it judges
+the install by `RelicCOH.exe.original` when that exists. On the development PC Play runs the kit's
+preparation without a window and starts the game itself ([hedgefire-design.md](hedgefire-design.md#104-development-pc)).
+No release ever carried `HedgefireCOH.exe` (1.0.1 shipped no executable), so no player has one.
+
+- Tested: `test-manage` (33), `test-run-runtime-test`, `test-branding`, `test-release` (12) and the
+  launcher's tests (97 core, 25 interface), which cover keeping the player's file, never writing a
+  kept file again, refusing a 2.700 executable, judging the kept original (2.604 beside 2.602 is
+  valid, 2.604 alone is not) and the windowless preparation, its error and a Python traceback's
+  last line; with the keeping, the judging and the preparation undone, nine of them failed.
+- Measured: `manage.py check` reports no problem; `smoke` passed on `RelicCOH.exe`; the lobby check
+  kept every choice (`20261207T172206Z`); the launcher's own process adapter ran the kit's real
+  preparation in 2.6 s with no window (exit 0, "Hedgefire artwork: Loading B / Menu B"); the
+  published development launcher's library judges the game folder valid at 2.602.0.199 while
+  `RelicCOH.exe` reads 2.604.0.199. Play from the desktop shortcut is the owner's check.
 
 ### The lobby layouts
 

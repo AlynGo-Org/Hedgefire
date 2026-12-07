@@ -5,8 +5,8 @@ internal static class TestGame
 {
     public static string Root { get; } = Find();
 
-    /// <summary>The stock 2.602.0.199 executable: RelicCOH.exe.original when the owner's disconnect-timeout
-    /// patch has turned RelicCOH.exe into 2.603.0.199 (AGENTS.md), otherwise RelicCOH.exe.</summary>
+    /// <summary>The stock 2.602.0.199 executable: RelicCOH.exe.original when RelicCOH.exe carries a patch
+    /// (Hedgefire's build 2.604.0.199 on the development PC, AGENTS.md), otherwise RelicCOH.exe.</summary>
     public static string Executable
     {
         get

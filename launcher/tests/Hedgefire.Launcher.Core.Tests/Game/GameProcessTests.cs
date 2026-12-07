@@ -12,13 +12,13 @@ public sealed class GameProcessTests
     }
 
     [Fact]
-    public void CreateStartInfo_RunsHedgefiresOwnExecutableFromTheGameFolderWithoutAShell()
+    public void CreateStartInfo_RunsTheGamesOwnExecutableFromTheGameFolderWithoutAShell()
     {
         var root = @"E:\بازی\Company Of Heroes - Tales Of Valor";
 
         var info = GameProcess.CreateStartInfo(root, skipMovies: false);
 
-        Assert.Equal(Path.Combine(root, "HedgefireCOH.exe"), info.FileName);
+        Assert.Equal(Path.Combine(root, "RelicCOH.exe"), info.FileName);
         Assert.Equal(root, info.WorkingDirectory);
         Assert.False(info.UseShellExecute);
         Assert.Equal(["-mod", "Hedgefire", "-dev"], info.ArgumentList);
@@ -26,21 +26,28 @@ public sealed class GameProcessTests
     }
 
     [Fact]
-    public void ProcessNames_SeeTheOriginalGameAndHedgefiresExecutable()
+    public void Executables_AreTheGamesOwnAndThePlayersKeptOriginal()
     {
-        Assert.Equal(["RelicCOH", "HedgefireCOH"], GameProcess.ProcessNames);
-        Assert.Equal("HedgefireCOH.exe", GameProcess.Executable);
+        Assert.Equal("RelicCOH.exe", GameProcess.Executable);
+        Assert.Equal("RelicCOH.exe.original", GameProcess.OriginalExecutable);
+        Assert.Equal(["RelicCOH"], GameProcess.ProcessNames);
     }
 
     [Fact]
-    public void CreateDevKitStartInfo_RunsStartModCmdFromTheKit()
+    public void CreateDevKitPrepareInfo_RunsTheKitsPreparationWithoutAWindow()
     {
         var root = @"E:\Games\Company Of Heroes - Tales Of Valor";
+        var kit = Path.Combine(root, "_Modding");
 
-        var info = GameProcess.CreateDevKitStartInfo(root);
+        var info = GameProcess.CreateDevKitPrepareInfo(root);
 
-        Assert.Equal(Path.Combine(Environment.SystemDirectory, "cmd.exe"), info.FileName);
-        Assert.Equal(["/c", Path.Combine(root, "_Modding", "Start-Mod.cmd")], info.ArgumentList);
-        Assert.Equal(Path.Combine(root, "_Modding"), info.WorkingDirectory);
+        Assert.Equal("python", info.FileName);
+        Assert.Equal([Path.Combine(kit, "scripts", "launch-mod.py"), "--prepare-only"], info.ArgumentList);
+        Assert.Equal(kit, info.WorkingDirectory);
+        Assert.False(info.UseShellExecute);
+        Assert.True(info.CreateNoWindow);
+        Assert.True(info.RedirectStandardOutput);
+        Assert.True(info.RedirectStandardError);
+        Assert.Equal("1", info.Environment["PYTHONUTF8"]);
     }
 }

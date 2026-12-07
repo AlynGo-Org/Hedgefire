@@ -105,7 +105,7 @@ AlynGo-Org/Hedgefire-Releases (public) ◄────────────�
 Friend's PC: %LocalAppData%\AlynGame.Hedgefire (launcher + payload, Velopack-managed)
         │  sync by manifest on Play
         ▼
-Game folder: Hedgefire\, the five Hedgefire*.module files and HedgefireCOH.exe ──► HedgefireCOH.exe -mod Hedgefire -dev
+Game folder: Hedgefire\, the five Hedgefire*.module files and RelicCOH.exe (the player's file kept as RelicCOH.exe.original) ──► RelicCOH.exe -mod Hedgefire -dev
 ```
 
 The mod payload travels inside the launcher's Velopack package, so the launcher version and the mod
@@ -254,8 +254,11 @@ art set and intro. Since 2026-12-01 the payload also carries Hedgefire's engine 
   2. Copy missing or different files through a temporary file in the same folder, then replace
      atomically.
   3. Delete files inside `Hedgefire\` that are neither in the manifest nor generated aliases.
-  4. Never touch any other path. The five descriptors are the only files written in the game
-     root.
+  4. Never touch any other path. In the game root only the five descriptors and `RelicCOH.exe`,
+     which carries Hedgefire's patch, are written. Before Hedgefire's build first replaces
+     `RelicCOH.exe`, the player's file is kept as `RelicCOH.exe.original`: only an accepted game
+     build (10.3) is kept, any other executable is left alone and the sync stops with its version,
+     and a kept file is never written again.
 - A marker file in `Hedgefire\` records that the launcher owns the folder. If the folder exists
   without the marker (first install over a hand-copied mod), the launcher asks once before taking
   it over.
@@ -265,34 +268,40 @@ art set and intro. Since 2026-12-01 the payload also carries Hedgefire's engine 
 ### 10.3 Game discovery and validation
 
 Use the saved folder; else check plausible locations (retail registry keys if present, common
-install paths); else ask with a folder picker. Valid means `RelicCOH.exe` with FileVersion
-`2.602.0.199`, or `2.603.0.199` (the same build after the owner's disconnect-timeout patch,
-`../_DisconnectTimeout`; AGENTS.md), with `RelicCoH.module` and `WW2\Archives\WW2Data.sga`
-present. A wrong version shows the version found and the official one, 2.602.0.199. Settings live in `%AppData%\AlynGame\Hedgefire\settings.json`
+install paths); else ask with a folder picker. Valid means `RelicCOH.exe` present, the game's own
+build with FileVersion `2.602.0.199`, or `2.603.0.199` (the same build after the owner's
+disconnect-timeout patch, `../_DisconnectTimeout`; AGENTS.md), and `RelicCoH.module` and
+`WW2\Archives\WW2Data.sga` present. The build is read from `RelicCOH.exe.original` when that file
+exists (the player's file, kept before Hedgefire's build, version 2.604.0.199, replaced
+`RelicCOH.exe`), otherwise from `RelicCOH.exe`. A wrong version shows the version found and the official one, 2.602.0.199. Settings live in `%AppData%\AlynGame\Hedgefire\settings.json`
 (outside the Velopack install folder, which updates replace).
 
 ### 10.4 Development PC
 
 If the game folder contains `_Modding\.git`, the launcher runs in developer mode: it never writes
 to the game folder, shows `Developer install`, reports whether the deployed files match its own
-payload manifest (`matches 1.0.0` or `differs: N files`), and Play delegates to `Start-Mod.cmd`.
+payload manifest (`matches 1.0.0` or `differs: N files`). There Play has the kit prepare the mod
+without a window (`python scripts\launch-mod.py --prepare-only`: a staged artwork update, the
+artwork rotation and its check), shows the last line of its report as the error if it fails, and
+otherwise starts `RelicCOH.exe -mod Hedgefire -dev` itself.
 `manage.py deploy` stays the only writer on that PC. There the desktop shortcut opens a launcher
 built from the kit's source (`scripts/create-desktop-shortcut.ps1`, owner's decision of 2026-11-27:
 the game starts through the launcher); it carries no payload and cannot update itself.
 
-Decided by the owner on 2026-12-07: Play starts the game itself, with no console window, on the
-development PC too; today it runs `Start-Mod.cmd`, whose window the owner saw before the game.
+Decided by the owner on 2026-12-07 and built the same day: Play starts the game itself, with no
+console window, on the development PC too. Until then it ran `Start-Mod.cmd`, whose window the
+owner saw before the game.
 
 ### 10.5 Artwork rotation and Play
 
 - Port of the current rotation: independent choice of loading and menu variant, never the
   immediately previous one, all nine combinations reachable; copies the chosen variant files to
   the alias paths listed in the catalog and verifies their hashes; state kept with the settings.
-- Play: refuse while `RelicCOH.exe` or `HedgefireCOH.exe` runs; otherwise sync, rotate, start
-  `HedgefireCOH.exe -mod Hedgefire -dev` (plus `-nomovies` only in the intro fallback) with the game
-  folder as working directory, then close the launcher. `HedgefireCOH.exe` is Hedgefire's own copy
-  of the game's executable, which the payload installs beside the untouched original
-  ([game-options.md](game-options.md#the-executable)); the manifest names it, and the launcher
+- Play: refuse while `RelicCOH.exe` runs; otherwise sync (on the development PC, the kit's
+  preparation, 10.4), rotate, start `RelicCOH.exe -mod Hedgefire -dev` (plus `-nomovies` only in
+  the intro fallback) with the game folder as working directory, then close the launcher.
+  `RelicCOH.exe` carries Hedgefire's patch ([game-options.md](game-options.md#the-executable)); the
+  payload writes it after keeping the player's file (10.2), the manifest names it, and the launcher
   refuses a manifest that would write any other file in the game root besides the descriptors.
 
 ### 10.6 Errors and logs

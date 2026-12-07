@@ -53,8 +53,9 @@ public sealed class LauncherFlowTests : IDisposable
     public async Task Start_DevInstall_NeverWritesAndReportsMatch()
     {
         _fixture.MakeDevInstall();
+        File.Copy(TestGame.Executable, Path.Combine(_fixture.Game, GameProcess.OriginalExecutable));
         _fixture.Install("Hedgefire.module", "[global]");
-        _fixture.Install("HedgefireCOH.exe", "Hedgefire's executable");
+        _fixture.Install(GameProcess.Executable, "Hedgefire's executable");
         _fixture.Install("Hedgefire/Data/a.rgd", "old a");
         _fixture.Install("Hedgefire/Data/b.rgd", "b");
         _fixture.Install("Hedgefire/Data/river.sgb", "excluded from the release");
@@ -70,7 +71,7 @@ public sealed class LauncherFlowTests : IDisposable
     }
 
     [Fact]
-    public async Task Play_DevInstall_RunsStartModCmd()
+    public async Task Play_DevInstall_PreparesWithoutAWindowThenStartsTheGameItself()
     {
         _fixture.MakeDevInstall();
         var flow = _fixture.Create();
@@ -78,10 +79,51 @@ public sealed class LauncherFlowTests : IDisposable
 
         await flow.PlayAsync();
 
+        var prepared = Assert.Single(_fixture.Processes.RanHidden);
+        Assert.Equal([Path.Combine(_fixture.Game, "_Modding", "scripts", "launch-mod.py"), "--prepare-only"], prepared.ArgumentList);
+        Assert.True(prepared.CreateNoWindow);
         var started = Assert.Single(_fixture.Processes.Started);
-        Assert.Equal(Path.Combine(_fixture.Game, "_Modding", "Start-Mod.cmd"), started.ArgumentList[^1]);
+        Assert.Equal(Path.Combine(_fixture.Game, "RelicCOH.exe"), started.FileName);
+        Assert.Equal(["-mod", "Hedgefire", "-dev"], started.ArgumentList);
+        Assert.Equal(["prepare", "start", "close"], _fixture.Events);
+        Assert.Equal(GameStatus.Running, flow.State.Game);
         Assert.False(Directory.Exists(_fixture.ModRoot));
-        Assert.True(_fixture.Closed);
+    }
+
+    [Fact]
+    public async Task Play_DevInstall_FailedPreparationShowsItsErrorAndStartsNothing()
+    {
+        _fixture.MakeDevInstall();
+        _fixture.Processes.HiddenResult = new ProcessResult(1, "", "Unable to prepare Hedgefire: the staged branding update does not match its source catalog.");
+        var flow = _fixture.Create();
+        await flow.StartAsync();
+
+        await flow.PlayAsync();
+
+        Assert.Equal(GameStatus.Error, flow.State.Game);
+        Assert.Equal("Unable to prepare Hedgefire: the staged branding update does not match its source catalog.", flow.State.ErrorMessage);
+        Assert.Empty(_fixture.Processes.Started);
+        Assert.False(_fixture.Closed);
+    }
+
+    [Fact]
+    public async Task Play_DevInstall_TracebackShowsItsLastLineAndAnEmptyReportItsExitCode()
+    {
+        _fixture.MakeDevInstall();
+        _fixture.Processes.HiddenResult = new ProcessResult(1, "", "Traceback (most recent call last):\r\n  File \"launch-mod.py\", line 7, in <module>\r\nModuleNotFoundError: No module named 'branding'\r\n");
+        var flow = _fixture.Create();
+        await flow.StartAsync();
+
+        await flow.PlayAsync();
+
+        Assert.Equal("ModuleNotFoundError: No module named 'branding'", flow.State.ErrorMessage);
+
+        _fixture.Processes.HiddenResult = new ProcessResult(9009, "", "");
+        await flow.PlayAsync();
+
+        Assert.Equal(GameStatus.Error, flow.State.Game);
+        Assert.Contains("9009", flow.State.ErrorMessage, StringComparison.Ordinal);
+        Assert.Empty(_fixture.Processes.Started);
     }
 
     [Fact]
@@ -119,6 +161,7 @@ public sealed class LauncherFlowTests : IDisposable
         Assert.Equal([_fixture.ModRoot], _fixture.Artwork.ModRoots);
         Assert.NotNull(_fixture.Settings.Load().LastArtwork);
         Assert.Equal("Hedgefire's executable", _fixture.Read(GameProcess.Executable));
+        Assert.Equal(File.ReadAllBytes(TestGame.Executable), File.ReadAllBytes(Path.Combine(_fixture.Game, GameProcess.OriginalExecutable)));
         var started = Assert.Single(_fixture.Processes.Started);
         Assert.Equal(Path.Combine(_fixture.Game, GameProcess.Executable), started.FileName);
         Assert.Equal(["-mod", "Hedgefire", "-dev"], started.ArgumentList);

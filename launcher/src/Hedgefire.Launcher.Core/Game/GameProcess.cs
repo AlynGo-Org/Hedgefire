@@ -2,18 +2,21 @@ using System.Diagnostics;
 
 namespace Hedgefire.Launcher.Core.Game;
 
-/// <summary>Starts Hedgefire's own executable with the mod, or the kit's own Start-Mod.cmd on the development PC.</summary>
+/// <summary>Starts the game's own executable with the mod; on the development PC the kit prepares the mod first, without a window.</summary>
 public static class GameProcess
 {
     /// <summary>
-    /// Hedgefire's executable in the game folder: a patched copy of RelicCOH.exe that the release installs
-    /// beside the original (version 2.604, the disconnect grace and the lobby's option rows;
-    /// docs/game-options.md). The original RelicCOH.exe is never written.
+    /// The game's own executable in the game folder, which every module starts from. A release writes
+    /// Hedgefire's build of it there (version 2.604: the disconnect grace and the lobby's option rows;
+    /// docs/game-options.md), after keeping the player's file as <see cref="OriginalExecutable"/>.
     /// </summary>
-    public const string Executable = "HedgefireCOH.exe";
+    public const string Executable = "RelicCOH.exe";
 
-    /// <summary>The processes that are the game: the original executable and Hedgefire's copy.</summary>
-    public static readonly IReadOnlyList<string> ProcessNames = ["RelicCOH", "HedgefireCOH"];
+    /// <summary>The player's own executable, kept beside Hedgefire's build before it is first written, and never written again.</summary>
+    public const string OriginalExecutable = "RelicCOH.exe.original";
+
+    /// <summary>The process that is the game, whichever build of <see cref="Executable"/> runs.</summary>
+    public static readonly IReadOnlyList<string> ProcessNames = ["RelicCOH"];
 
     private static readonly string[] ModArguments = ["-mod", "Hedgefire", "-dev"];
 
@@ -36,7 +39,7 @@ public static class GameProcess
         return running;
     }
 
-    /// <summary>Hedgefire's executable from the game folder, arguments passed one by one (no shell, no quoting).</summary>
+    /// <summary>The game's executable from the game folder, arguments passed one by one (no shell, no quoting).</summary>
     public static ProcessStartInfo CreateStartInfo(string gameRoot, bool skipMovies)
     {
         var info = new ProcessStartInfo(Path.Combine(gameRoot, Executable)) { WorkingDirectory = gameRoot, UseShellExecute = false };
@@ -48,13 +51,29 @@ public static class GameProcess
         return info;
     }
 
-    /// <summary>On the development PC the kit's launcher rotates the artwork and starts the deployed mod.</summary>
-    public static ProcessStartInfo CreateDevKitStartInfo(string gameRoot)
+    /// <summary>
+    /// On the development PC: the kit's preparation (a staged artwork update, the artwork rotation and its
+    /// check; scripts/launch-mod.py), run by the kit's Python without a window. The launcher reads what it
+    /// reports and then starts the game itself.
+    /// </summary>
+    public static ProcessStartInfo CreateDevKitPrepareInfo(string gameRoot)
     {
         var kit = Path.Combine(gameRoot, "_Modding");
-        var info = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "cmd.exe")) { WorkingDirectory = kit, UseShellExecute = false };
-        info.ArgumentList.Add("/c");
-        info.ArgumentList.Add(Path.Combine(kit, "Start-Mod.cmd"));
+        var info = new ProcessStartInfo("python")
+        {
+            WorkingDirectory = kit,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
+        info.ArgumentList.Add(Path.Combine(kit, "scripts", "launch-mod.py"));
+        info.ArgumentList.Add("--prepare-only");
+
+        // Python writes its reports in UTF-8, whatever the console's code page would be.
+        info.Environment["PYTHONUTF8"] = "1";
+        info.StandardOutputEncoding = System.Text.Encoding.UTF8;
+        info.StandardErrorEncoding = System.Text.Encoding.UTF8;
         return info;
     }
 

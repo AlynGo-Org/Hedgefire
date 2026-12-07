@@ -49,7 +49,8 @@ public static partial class ManifestReader
             }
         }
 
-        // Only Hedgefire's own executable: the original RelicCOH.exe or any other program is never written.
+        // Only the game's own executable, which the sync replaces with Hedgefire's build after keeping the
+        // player's file; no other program, and never the kept original, is written.
         if (!string.Equals(manifest.Executable, GameProcess.Executable, StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidDataException($"Invalid executable: '{manifest.Executable}'.");

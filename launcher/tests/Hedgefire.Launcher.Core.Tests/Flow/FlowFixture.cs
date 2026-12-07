@@ -16,7 +16,7 @@ internal sealed class FlowFixture : IDisposable
 
     public FlowFixture()
     {
-        Payload.Add("Hedgefire.module", "[global]").Add("HedgefireCOH.exe", "Hedgefire's executable").Add("Hedgefire/Data/a.rgd", "new a").Add("Hedgefire/Data/b.rgd", "b");
+        Payload.Add("Hedgefire.module", "[global]").Add("RelicCOH.exe", "Hedgefire's executable").Add("Hedgefire/Data/a.rgd", "new a").Add("Hedgefire/Data/b.rgd", "b");
         Payload.WriteManifest();
         Game = FakeGame.Create(_temp.Path);
         SettingsDirectory = Path.Combine(_temp.Path, "settings");
@@ -122,6 +122,10 @@ internal sealed class FakeProcesses(List<string> events) : ISystemProcesses
 
     public List<ProcessStartInfo> Started { get; } = [];
 
+    public List<ProcessStartInfo> RanHidden { get; } = [];
+
+    public ProcessResult HiddenResult { get; set; } = new(0, "Preparation complete. The game was not started.", "");
+
     public List<string> Opened { get; } = [];
 
     public bool IsGameRunning() => GameRunning;
@@ -130,6 +134,13 @@ internal sealed class FakeProcesses(List<string> events) : ISystemProcesses
     {
         events.Add("start");
         Started.Add(info);
+    }
+
+    public Task<ProcessResult> RunHiddenAsync(ProcessStartInfo info)
+    {
+        events.Add("prepare");
+        RanHidden.Add(info);
+        return Task.FromResult(HiddenResult);
     }
 
     public void OpenFolder(string path) => Opened.Add(path);

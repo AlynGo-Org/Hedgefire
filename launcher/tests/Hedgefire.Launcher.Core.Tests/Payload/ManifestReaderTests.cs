@@ -15,7 +15,7 @@ public sealed class ManifestReaderTests : IDisposable
         return path;
     }
 
-    private static string Manifest(string filePath, string descriptors = "[\"Hedgefire.module\"]", string generated = "[]", string executable = "\"HedgefireCOH.exe\"") =>
+    private static string Manifest(string filePath, string descriptors = "[\"Hedgefire.module\"]", string generated = "[]", string executable = "\"RelicCOH.exe\"") =>
         $$"""
         {
           "version": "1.0.0",
@@ -37,26 +37,26 @@ public sealed class ManifestReaderTests : IDisposable
         Assert.Equal("2.602.0.199", manifest.GameVersion);
         Assert.Equal("Hedgefire", manifest.ModFolder);
         Assert.Equal(["Hedgefire.module"], manifest.Descriptors);
-        Assert.Equal("HedgefireCOH.exe", manifest.Executable);
+        Assert.Equal("RelicCOH.exe", manifest.Executable);
         Assert.Equal(new PayloadFile("Hedgefire/Data/a.rgd", 3, new string('a', 64)), manifest.Files[0]);
     }
 
     [Fact]
-    public void Manifest_AcceptsHedgefiresExecutableInTheGameRoot()
+    public void Manifest_AcceptsTheGamesOwnExecutableInTheGameRoot()
     {
-        var manifest = ManifestReader.Read(Write(Manifest("HedgefireCOH.exe")));
+        var manifest = ManifestReader.Read(Write(Manifest("RelicCOH.exe")));
 
-        Assert.Equal("HedgefireCOH.exe", manifest.Files[0].Path);
+        Assert.Equal("RelicCOH.exe", manifest.Files[0].Path);
     }
 
     [Theory]
-    [InlineData("\"RelicCOH.exe\"")]
-    [InlineData("\"reliccoh.exe\"")]
+    [InlineData("\"HedgefireCOH.exe\"")]
+    [InlineData("\"RelicCOH.exe.original\"")]
     [InlineData("\"Other.exe\"")]
-    [InlineData("\"Hedgefire/HedgefireCOH.exe\"")]
-    [InlineData("\"HedgefireCOH.dll\"")]
+    [InlineData("\"Hedgefire/RelicCOH.exe\"")]
+    [InlineData("\"RelicCOH.dll\"")]
     [InlineData("null")]
-    public void Manifest_RejectsAnyExecutableButHedgefires(string executable)
+    public void Manifest_RejectsAnyExecutableButTheGamesOwn(string executable)
     {
         var file = Write(Manifest("Hedgefire/Data/a.rgd", executable: executable));
 
@@ -68,7 +68,8 @@ public sealed class ManifestReaderTests : IDisposable
     [InlineData("Hedgefire/../../evil.dll")]
     [InlineData("C:/Windows/evil.dll")]
     [InlineData("/evil.dll")]
-    [InlineData("RelicCOH.exe")]
+    [InlineData("RelicCOH.exe.original")]
+    [InlineData("HedgefireCOH.exe")]
     [InlineData("Hedgefire\\\\Data\\\\a.rgd")]
     public void Manifest_RejectsPathEscapingTheGameRoot(string path)
     {

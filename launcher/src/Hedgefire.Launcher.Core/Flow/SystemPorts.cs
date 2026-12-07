@@ -14,6 +14,17 @@ public sealed class SystemProcesses : ISystemProcesses
 
     public void Start(ProcessStartInfo info) => GameProcess.Start(info);
 
+    public async Task<ProcessResult> RunHiddenAsync(ProcessStartInfo info)
+    {
+        using var process = Process.Start(info) ?? throw new InvalidOperationException($"Windows did not start {info.FileName}.");
+
+        // Both pipes are read while the program runs, so a full pipe never stalls it.
+        var output = process.StandardOutput.ReadToEndAsync();
+        var error = process.StandardError.ReadToEndAsync();
+        await process.WaitForExitAsync().ConfigureAwait(false);
+        return new ProcessResult(process.ExitCode, (await output.ConfigureAwait(false)).Trim(), (await error.ConfigureAwait(false)).Trim());
+    }
+
     public void OpenFolder(string path)
     {
         using var explorer = Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });

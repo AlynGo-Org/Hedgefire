@@ -49,31 +49,60 @@ public sealed class SyncTests : IDisposable
     }
 
     [Fact]
-    public void Plan_NeverTouchesFilesOutsideModFolderAndDescriptors()
+    public void Plan_NeverTouchesFilesOutsideModFolderDescriptorsAndExecutable()
     {
-        _fixture.Add("Hedgefire.module", "[global]").Add("HedgefireCOH.exe", "Hedgefire's executable").Add("Hedgefire/Data/a.rgd", "a");
+        _fixture.Add("Hedgefire.module", "[global]").Add("RelicCOH.exe", "Hedgefire's build").Add("Hedgefire/Data/a.rgd", "a");
         _fixture.Install("RelicCOH.exe", "the game");
         _fixture.Install("Blitzkrieg.module", "another mod");
         _fixture.Install("Blitzkrieg/Data/x.rgd", "another mod's data");
 
         var plan = Plan();
 
-        Assert.All(plan.Copy, file => Assert.True(file.Path is "Hedgefire.module" or "HedgefireCOH.exe" || file.Path.StartsWith("Hedgefire/", StringComparison.Ordinal)));
+        Assert.All(plan.Copy, file => Assert.True(file.Path is "Hedgefire.module" or "RelicCOH.exe" || file.Path.StartsWith("Hedgefire/", StringComparison.Ordinal)));
         Assert.Empty(plan.Delete);
     }
 
     [Fact]
-    public void Apply_InstallsHedgefiresExecutableInTheGameRootBesideTheUntouchedOriginal()
+    public void Apply_KeepsThePlayersExecutableBeforeWritingHedgefiresBuild()
     {
-        _fixture.Add("HedgefireCOH.exe", "Hedgefire's executable");
-        _fixture.Install("RelicCOH.exe", "the game");
+        _fixture.Add("RelicCOH.exe", "Hedgefire's build");
+        var players = File.ReadAllBytes(TestGame.Executable);
+        File.WriteAllBytes(PayloadFixture.Combine(_fixture.GameRoot, "RelicCOH.exe"), players);
 
         var plan = Plan();
         SyncExecutor.Apply(plan, _fixture.PayloadRoot, _fixture.GameRoot, progress: null, CancellationToken.None);
 
-        Assert.Equal(["HedgefireCOH.exe"], plan.Copy.Select(file => file.Path));
-        Assert.Equal("Hedgefire's executable", _fixture.Read("HedgefireCOH.exe"));
-        Assert.Equal("the game", _fixture.Read("RelicCOH.exe"));
+        Assert.Equal(["RelicCOH.exe"], plan.Copy.Select(file => file.Path));
+        Assert.Equal("Hedgefire's build", _fixture.Read("RelicCOH.exe"));
+        Assert.Equal(players, File.ReadAllBytes(PayloadFixture.Combine(_fixture.GameRoot, "RelicCOH.exe.original")));
+        Assert.False(_fixture.Exists("RelicCOH.exe.original" + SyncExecutor.TemporarySuffix));
+    }
+
+    [Fact]
+    public void Apply_NeverWritesAKeptOriginalAgain()
+    {
+        _fixture.Add("RelicCOH.exe", "Hedgefire's new build");
+        _fixture.Install("RelicCOH.exe", "Hedgefire's old build");
+        _fixture.Install("RelicCOH.exe.original", "the player's file");
+
+        SyncExecutor.Apply(Plan(), _fixture.PayloadRoot, _fixture.GameRoot, progress: null, CancellationToken.None);
+
+        Assert.Equal("Hedgefire's new build", _fixture.Read("RelicCOH.exe"));
+        Assert.Equal("the player's file", _fixture.Read("RelicCOH.exe.original"));
+    }
+
+    [Fact]
+    public void Apply_RefusesToReplaceAnExecutableThatIsNotTheGames()
+    {
+        _fixture.Add("Hedgefire.module", "[global]").Add("RelicCOH.exe", "Hedgefire's build");
+        var other = File.ReadAllBytes(TestGame.WithFileVersion(Path.GetDirectoryName(_fixture.GameRoot)!, new Version(2, 700, 0, 199)));
+        File.WriteAllBytes(PayloadFixture.Combine(_fixture.GameRoot, "RelicCOH.exe"), other);
+
+        var error = Assert.Throws<InvalidDataException>(() => SyncExecutor.Apply(Plan(), _fixture.PayloadRoot, _fixture.GameRoot, progress: null, CancellationToken.None));
+
+        Assert.Contains("2.700.0.199", error.Message, StringComparison.Ordinal);
+        Assert.Equal(other, File.ReadAllBytes(PayloadFixture.Combine(_fixture.GameRoot, "RelicCOH.exe")));
+        Assert.False(_fixture.Exists("RelicCOH.exe.original"));
     }
 
     [Fact]

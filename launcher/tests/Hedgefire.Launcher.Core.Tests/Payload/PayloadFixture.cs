@@ -61,7 +61,7 @@ internal sealed class PayloadFixture : IDisposable
     public bool Exists(string relative) => File.Exists(Combine(GameRoot, relative));
 
     public PayloadManifest Manifest() =>
-        new("1.0.0", "2.602.0.199", "Hedgefire", ["Hedgefire.module"], "HedgefireCOH.exe", [.. _files], [.. Generated]);
+        new("1.0.0", "2.602.0.199", "Hedgefire", ["Hedgefire.module"], "RelicCOH.exe", [.. _files], [.. Generated]);
 
     /// <summary>Writes <see cref="Manifest"/> into the payload folder, where the launcher reads it.</summary>
     public void WriteManifest() =>

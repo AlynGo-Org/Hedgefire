@@ -4,12 +4,20 @@ using Hedgefire.Launcher.Core.Headless;
 
 namespace Hedgefire.Launcher.Core.Flow;
 
-/// <summary>Processes on this PC: the running game, starting the game, opening a folder.</summary>
+/// <param name="ExitCode">The program's exit code.</param>
+/// <param name="Output">What it wrote to standard output, trimmed.</param>
+/// <param name="Error">What it wrote to standard error, trimmed.</param>
+public sealed record ProcessResult(int ExitCode, string Output, string Error);
+
+/// <summary>Processes on this PC: the running game, starting the game, a preparation run without a window, opening a folder.</summary>
 public interface ISystemProcesses
 {
     bool IsGameRunning();
 
     void Start(ProcessStartInfo info);
+
+    /// <summary>Runs a program to its end without a window (<paramref name="info"/> redirects both outputs) and returns what it reported.</summary>
+    Task<ProcessResult> RunHiddenAsync(ProcessStartInfo info);
 
     void OpenFolder(string path);
 }

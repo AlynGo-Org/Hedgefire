@@ -29,13 +29,13 @@ Read-only. Nothing in the installed `Blitzkrieg/` folder was changed.
 | Engine code | Stock `WW2Mod` DLL (`DllName = WW2Mod`) | Hedgefire's own patched copy, `Hedgefire\HedgefireMod.dll` (`docs/base-reinforcement.md`) |
 | Attributes | Loose `Blitzkrieg\DataAttrib` (30 hot-fix files, no houses) over archive layers `BKAttribMOD1`, `BKAttribPatch`, `BKAttribDLC2`, `BKAttribDLC1`, `BKAttrib` (with its 261 house overrides), then the stock archive. Missing layer names are tolerated and reserved for later patches | Loose `Hedgefire\DataAttrib` over the stock archives, including 234 house overrides (garrison repair) |
 | Data and art | Loose `Blitzkrieg\Data` over `BKDataPatch`, `BKData`, `BKArt*` and the stock archives; one archive per map | Loose `Hedgefire\Data` |
-| Launch | .NET launcher: `RelicCOH.exe -mod Blitzkrieg -dev -nomovies` (or through Steam) | The Hedgefire launcher, or `Start-Mod.cmd` on the development PC: `HedgefireCOH.exe -mod Hedgefire -dev`, Hedgefire's own copy of the executable (`docs/game-options.md`) |
+| Launch | .NET launcher: `RelicCOH.exe -mod Blitzkrieg -dev -nomovies` (or through Steam) | The Hedgefire launcher (on the development PC it has the kit prepare the mod without a window first), or `Start-Mod.cmd`: `RelicCOH.exe -mod Hedgefire -dev`, the game's own executable carrying Hedgefire's patch, the untouched original kept beside it as `RelicCOH.exe.original` (`docs/game-options.md`) |
 | AI scripts | Changed `ai/*.ai` in `BKData.sga` | Two stock files with listed edits (`config/ai-scripts.json`) and one module of its own, loose in `Hedgefire\Data\ai` |
 
 The owner's decision of 2026-12-07: Hedgefire's behaviour and file structure are to be exactly like
 Blitzkrieg's; the release and packaging changes that follow are discussed with the owner after the
-current work. The first step is already decided: Hedgefire starts from the game's own `RelicCOH.exe`
-with its patch, as Blitzkrieg starts from `RelicCOH.exe`
+current work. The first step is built (2026-12-07): Hedgefire starts from the game's own
+`RelicCOH.exe` with its patch, as Blitzkrieg starts from `RelicCOH.exe`
 ([game-options.md](game-options.md#decisions-owner-2026-12-07-after-testing-from-the-desktop-shortcut)).
 
 Loose override folders and `-dev` are the same deployment model. Archive layers suit a

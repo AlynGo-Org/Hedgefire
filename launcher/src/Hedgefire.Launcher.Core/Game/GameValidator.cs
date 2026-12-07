@@ -11,7 +11,7 @@ public enum GameValidationStatus
 }
 
 /// <param name="Root">The folder that was checked.</param>
-/// <param name="FoundVersion">RelicCOH.exe's file version, when the executable exists.</param>
+/// <param name="FoundVersion">The file version of the executable that identifies the install (the kept original, when there is one), when the executable exists.</param>
 /// <param name="Missing">Required files that are absent, relative to the root.</param>
 /// <param name="SuggestedRoot">For a folder inside a valid game folder, that game folder.</param>
 public sealed record GameValidation(
@@ -24,9 +24,8 @@ public sealed record GameValidation(
 /// <summary>Decides whether a folder holds Company of Heroes: Tales of Valor 2.602, the build Hedgefire targets.</summary>
 public static class GameValidator
 {
-    /// <summary>The original game's executable, which identifies the install and its build. Hedgefire runs from
-    /// its own copy (<see cref="GameProcess.Executable"/>), a payload file that a release installs beside it.</summary>
-    public const string Executable = "RelicCOH.exe";
+    /// <summary>The game's executable, which must exist in a game folder (<see cref="GameProcess.Executable"/>).</summary>
+    public const string Executable = GameProcess.Executable;
 
     /// <summary>The official build Hedgefire targets; the wrong-version message names it.</summary>
     public static readonly Version RequiredVersion = new(2, 602, 0, 199);
@@ -48,7 +47,7 @@ public static class GameValidator
             return new GameValidation(GameValidationStatus.NotFound, root, null, [], FindEnclosingGame(root));
         }
 
-        var version = ReadVersion(executable);
+        var version = ReadVersion(IdentifyingExecutable(root));
         if (!AcceptedVersions.Contains(version))
         {
             return new GameValidation(GameValidationStatus.WrongVersion, root, version, [], null);
@@ -58,6 +57,17 @@ public static class GameValidator
         return missing.Count > 0
             ? new GameValidation(GameValidationStatus.MissingFiles, root, version, missing, null)
             : new GameValidation(GameValidationStatus.Valid, root, version, [], null);
+    }
+
+    /// <summary>
+    /// The executable whose build identifies the install: the player's own file, kept as
+    /// <see cref="GameProcess.OriginalExecutable"/> once a release has written Hedgefire's build over
+    /// <see cref="Executable"/>, otherwise <see cref="Executable"/> itself.
+    /// </summary>
+    private static string IdentifyingExecutable(string root)
+    {
+        var original = Path.Combine(root, GameProcess.OriginalExecutable);
+        return File.Exists(original) ? original : Path.Combine(root, Executable);
     }
 
     internal static Version ReadVersion(string executable)

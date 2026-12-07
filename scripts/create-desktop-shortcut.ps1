@@ -4,8 +4,9 @@
 # 2026-11-27). The launcher is published from launcher/ into a folder outside the game and the kit,
 # %LocalAppData%\AlynGame\Hedgefire\dev-launcher, so it always shows the current source (artwork and
 # all) without a release. The game folder holds _Modding\.git, so the launcher runs in developer
-# mode: it never writes to the game folder, and Play delegates to Start-Mod.cmd, which rotates the
-# artwork and starts RelicCOH.exe -mod Hedgefire -dev (docs/hedgefire-design.md, section 10.4).
+# mode: it never writes to the game folder, and Play has the kit prepare the mod without a window
+# (scripts\launch-mod.py --prepare-only: a staged artwork update, the artwork rotation) and then
+# starts RelicCOH.exe -mod Hedgefire -dev itself (docs/hedgefire-design.md, section 10.4).
 # A build that Velopack did not install cannot update itself; run this script again after a launcher
 # change. The launcher-config.json written beside it names the public feed, as a release's does.
 #
