@@ -8,7 +8,9 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
 **built on 2026-12-05 and tested in game for all four armies** ([Verification](#verification)),
 verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)), by
 [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md), Task 4. Not released
-([changes.md](changes.md)); LAN and the manual scene are checked by hand.
+([changes.md](changes.md)); LAN and the manual scene are checked by hand. **Revision 2** (the engine
+chooses the point, so the path is right from the first moment) approved on 2026-12-07, to be built
+([below](#revision-2-the-engine-chooses-the-point)).
 
 ## Decisions (owner, 2026-12-05)
 
@@ -23,6 +25,10 @@ verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap
   refills them at every reinforcement point of its player, since retreating squads now stop at the
   nearest one ([base-reinforcement.md](base-reinforcement.md#decisions-user-2026-11-30) records the
   change).
+- 2026-12-07, after playing the manual scene: the destination is right from the first moment. The
+  path preview shown when Retreat is pressed and the squad's first step already lead to the chosen
+  point; no correction may follow the first decision. The engine chooses the point
+  ([Revision 2](#revision-2-the-engine-chooses-the-point), approved the same day).
 
 ## The stock behaviour
 
@@ -31,6 +37,17 @@ verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap
 - **The engine does not pick the nearest target.** With a second HQ (`hq_2`) placed 110 m forward,
   Riflemen 50 m from the stock HQ and 71 m from the second both retreated to the second, as did
   Riflemen beside it (`probe_batch_feasibility`, run `20261205T152452Z`).
+- **How the engine chooses** (read in `WW2Mod.dll` 2.602, 2026-12-07): one function,
+  `0x10377E90 (Squad*, ConstTarget*) -> bool`, picks a retreat order's target when the order names
+  none. It is called by the retreat state's command check (0x102B2040, which the Retreat button's
+  order passes), by the retreat state itself (0x102B21D0) and by the AI (0x103A9880, 0x103AA910), so
+  the path the player sees comes from it. It collects the squad owner's entities that pass
+  0x10377D00 (alive, not under construction, a unit type in the squad's `retreat_building_types`),
+  and only when the owner has none, those of every allied player (0x10379700 returning 2). It sorts
+  them (0x1009DD90, comparator 0x1009DCC0): an entity of unit type `hq` before every other, two `hq`
+  in no defined order, the others by straight-line distance from the squad. The first becomes the
+  target (`ConstTarget::Reset(Entity*, 0x18)`); with no candidate, the player's fallback position
+  (player +0x6E0, when +0x6EC is set), else no retreat.
 - A retreat ordered to a point (`Cmd_Retreat(group, position)`) keeps the retreat state and speed
   (run `20261205T152626Z`; see [crew-flight.md](crew-flight.md#the-stock-behaviour)).
 - A squad reinforces only inside the radius of a reinforcement point (`spawner_ext.reinforce_radius`;
@@ -120,6 +137,41 @@ module (run `20261205T215646Z`): the retreat to a point turned the squad; a move
 it running to the HQ; the rule sent a squad 35 m beyond a forward Barracks there (5.7 m from it 8 s
 later).
 
+### Revision 2: the engine chooses the point
+
+Approved by the owner on 2026-12-07, to be built after the batch's manual scenes. The design above
+turns a retreat after the engine has begun it: the order goes out to the engine's own target (the
+HQ), the path preview shows the way there and the squad takes its first steps on it, and up to a
+quarter of a second later the rule sends it to the nearest point. The owner saw that correction in
+the manual scene and asked that the first decision be the right one.
+
+1. **The engine's choice.** Hedgefire's engine module puts a routine in front of the target choice
+   (`0x10377E90`, [above](#the-stock-behaviour)). In a game where the smart retreat runs, for a squad
+   that is not an engineer, the target is the nearest point, by straight-line distance from the
+   squad, among the points published for the squad's owner and its allies; with none published, the
+   stock choice stands. Engineers, and every game where the rule does not run (campaign missions),
+   keep the stock choice.
+2. **The points come from SCAR.** The smart retreat module keeps the list it already keeps (HQs,
+   production buildings, British trucks while set up, converted houses; half-tracks out; the owner's
+   and teammates') and publishes it to the engine through a SCAR function the engine module
+   registers, as it registers the lobby options' getters ([game-options.md](game-options.md)). The
+   states stay in SCAR, where they are tested; the assembly holds no list of blueprints.
+3. **The rule stops turning retreats.** Steps 4 and 5 of [the SCAR rule](#the-scar-rule) go: the
+   order's own target is the nearest point, and Retreat pressed again chooses again from where the
+   squad stands. The rule keeps the list current; the Replacement Depot keeps reading the same
+   points.
+4. **Multiplayer.** The choice runs in the simulation, from a list SCAR keeps in the simulation, so
+   every machine of a LAN game chooses alike (ties keep the published order).
+5. **Verification.** `smart_retreat` checks that a retreating squad heads for its point from the
+   first sample after the order and never gains distance to it, for every army, at a teammate's
+   point, for engineers (to the HQ), past a packed British truck and an unconverted house, and for
+   the AI's squads; the owner sees the path preview in the manual scene.
+
+Left to the build: the signature of the new SCAR function and the existing binder it reuses, how
+the routine tells an engineer squad (the blueprints SCAR names, or their soldiers' unit type), and
+whether the retreat state's command filter ([the engine change](#the-engine-change)) is still
+needed by another feature.
+
 ### A teammate's points
 
 The stock game already reinforces a squad at a teammate's point (measured, above), so the
@@ -149,7 +201,8 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
 | --- | --- |
 | A SCAR rule that turns a new retreat toward the nearest point (chosen) | A retreat to a point is measured to keep the retreat; works for teammates' buildings without changing the engine's target choice. Built, it needed one engine change after all: a retreating squad swallowed the rule's order (measured), so the retreat state now lets a new retreat order through (ruling, 2026-12-05) |
 | A unit type on every reinforcement building in the squads' retreat lists | The engine does not pick the nearest (measured), so squads would run to an arbitrary one |
-| Patch the engine's target choice | Possible, but it moves the list of points, their states and the teammates into assembly; the filter change above is one comparison |
+| Patch the engine's target choice | Chosen for [revision 2](#revision-2-the-engine-chooses-the-point) (2026-12-07): only the engine's choice makes the preview and the first step right. The objection, the list of points, their states and the teammates moving into assembly, is met by SCAR publishing the points |
+| The rule turning the retreat faster (every simulation tick) | Shortens the wrong first steps, but the path preview still shows the HQ: SCAR cannot act before the engine's choice |
 
 ## Verification
 
