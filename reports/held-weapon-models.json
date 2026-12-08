@@ -367,6 +367,57 @@
  "motion_tree": {
   "model": "Common\\Weapons\\Hedgefire_Heavy_Machine_Guns_Sync",
   "blueprint": "art/models/races/common/completemotiontree.abp",
+  "source": "WW2/Archives/WW2ArtHigh.sga, weapon|heavymachinegun|weapon_m1919 from Blitzkrieg/Archives/BKDataPatch.sga, Blitzkrieg/Archives/BKData.sga, Blitzkrieg/Archives/BKArt.sga",
+  "blitzkrieg_layer": {
+   "layer": "weapon|heavymachinegun|weapon_m1919",
+   "nodes": 81,
+   "transitions": [
+    "weapon|heavymachinegun|weapon_m1919|-|mobile -> weapon|heavymachinegun|weapon_m1919|-|mobile: -",
+    "weapon|heavymachinegun|weapon_m1919|-|mobile|owner|slow -> weapon|heavymachinegun|weapon_m1919|-|mobile|owner|stop: matrix\\HMG\\Trans\\walk2crouch",
+    "weapon|heavymachinegun|weapon_m1919|-|mobile|owner|fast -> weapon|heavymachinegun|weapon_m1919|-|mobile|owner|stop: matrix\\HMG\\Trans\\run2crouch",
+    "weapon|heavymachinegun|weapon_m1919|-|mobile|owner -> weapon|heavymachinegun|weapon_m1919|-|setup|m1919: M1919_sync_setup",
+    "weapon|heavymachinegun|weapon_m1919|invisible -> weapon|heavymachinegun|weapon_m1919|-|setup|m1919: Instant_Setup",
+    "weapon|heavymachinegun|weapon_m1919|-|setup|m1919 -> weapon|heavymachinegun|weapon_m1919|-|setup|abandoned: M1919_sync_detach",
+    "weapon|heavymachinegun|weapon_m1919|-|setup|abandoned -> weapon|heavymachinegun|weapon_m1919|-|setup|m1919: M1919_sync_attach",
+    "weapon|heavymachinegun|weapon_m1919|-|setup|m1919 -> weapon|heavymachinegun|weapon_m1919|-|mobile|owner: M1919_sync_teardown",
+    "weapon|heavymachinegun|weapon_m1919|-|mobile|user -> weapon|heavymachinegun|weapon_m1919|-|setup|m1919: M1919_sync_attach",
+    "weapon|heavymachinegun|weapon_m1919|-|mobile|owner|medium -> weapon|heavymachinegun|weapon_m1919|-|mobile|owner|stop: matrix\\HMG\\Trans\\jog2crouch",
+    "weapon|heavymachinegun|weapon_m1919|-|mobile|owner|vfast -> weapon|heavymachinegun|weapon_m1919|-|mobile|owner|stop: matrix\\HMG\\Trans\\sprint2crouch"
+   ],
+   "animations": [
+    "M1919_sync_setup",
+    "M1919_sync_attach",
+    "M1919_sync_teardown",
+    "M1919_sync_detach"
+   ],
+   "events": [
+    "m1919_sync_attach hmg_attach_skeleton_2.30",
+    "m1919_sync_teardown act_show_m1919_setup",
+    "m1919_sync_teardown carried_hmg_show_mesh",
+    "m1919_sync_teardown detach_skeleton",
+    "m1919_sync_teardown act_hide_m1919_setup",
+    "m1919_sync_detach detach_skeleton",
+    "m1919_sync_setup carried_hmg_hide_mesh_3.85",
+    "m1919_sync_setup hmg_attach_skeleton_3.85",
+    "m1919_sync_setup act_show_m1919_setup",
+    "m1919_sync_setup act_hide_m1919_setup",
+    "m1919_sync_setup carried_hmg_show_mesh_failsafe",
+    "m1919_sync_setup detach_skeleton_failsafe"
+   ],
+   "actions": [
+    "act_hide_m1919_setup",
+    "act_show_m1919_setup",
+    "hmg_attach_skeleton_2.30",
+    "carried_hmg_hide_mesh_3.85",
+    "hmg_attach_skeleton_3.85"
+   ],
+   "variables": [
+    "garrisoned_state",
+    "m1919a4_hmg_visible",
+    "m2hb_hmg_visible",
+    "tripod_hmg_setup"
+   ]
+  },
   "layer": "hf_weapon",
   "transitions": [
    "weapon|heavymachinegun|hf_weapon|-|mobile -> weapon|heavymachinegun|hf_weapon|-|mobile: -",
@@ -400,7 +451,7 @@
    "hf_m1919_visible",
    "hf_cal50_visible"
   ],
-  "animations": 82,
+  "animations": 86,
   "gunner_animations": [
    "SETUP\\KNEEL\\STOP\\FIRE_MG42_TRI\\M_Centre",
    "SETUP\\KNEEL\\STOP\\RELOAD\\Reload_MG42_tri",
@@ -440,7 +491,16 @@
    "hmg_ammoclips2_bone",
    "hmg_ammoclips3_bone",
    "hmg_ammobelt3_bone"
-  ]
+  ],
+  "carried": {
+   "art/models/races/common/commonmeshes.abp": [
+    "..\\Weapons\\American\\Small_Arms\\M2HB_HMG\\M2HB_HMG_Sync",
+    "..\\Weapons\\American\\Small_Arms\\M1919A4_HMG\\M1919A4_HMG_Sync"
+   ],
+   "art/models/races/allies/soldiers/mg_gunner.abp": [
+    "..\\Weapons\\American\\Small_Arms\\M2HB_HMG\\M2HB_HMG_Sync"
+   ]
+  }
  },
  "light_machine_guns": {
   "base": "art/models/weapons/light_machineguns",
@@ -2292,6 +2352,10 @@
    "sha256": "3139d198ac1828df502d15e616eb5996c443d7de6ab026194558ea95b652eeef"
   },
   {
+   "file": "art/models/races/allies/soldiers/mg_gunner.abp",
+   "sha256": "fefc57ee21fde005c81f4958dfa3cd4d0ac3fcc98b3e9ec5493c77c6c1516cbc"
+  },
+  {
    "file": "art/models/races/allies/soldiers/officer_lieutenant.abp",
    "sha256": "089987f139f462e660d3aa782c492bc92590f98cca4ecfb8d3a2ec9b850d2de3"
   },
@@ -2356,6 +2420,10 @@
    "sha256": "ba9ff7e4d88de69a99a5bee68565924a73fa08472e300e7ae990c8687bb85e26"
   },
   {
+   "file": "art/models/races/common/commonmeshes.abp",
+   "sha256": "5dc207509f9434e56ace5aefe6a6b20079bc4486ee2af736fc20e2aab696fc63"
+  },
+  {
    "file": "art/models/races/common/completemotiontree.abp",
    "sha256": "e0a331072768e75439ff1f6f1af96466fa122f192e4240911c47282a09e83c63"
   },
@@ -2369,7 +2437,7 @@
   },
   {
    "file": "art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.rgo",
-   "sha256": "ae0b6b55be4378b28414e8ae202e0515578e9ff7daa1eb54f57aafe8ccf3867a"
+   "sha256": "4d8aa61273e4c103408df566530bd26f6b321dc1b3bfd60eae84cc767d796ae0"
   },
   {
    "file": "art/models/races/common/weapons/hedgefire_heavy_machine_guns_sync.sua",

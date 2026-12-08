@@ -500,6 +500,43 @@ cell another button takes):
   `ai_weapon_production` (the AI's teams from its production buildings), and the shop cases on three
   pages (`weapon_production_pages`, `weapon_production_locks`).
 
+## The defects seen in the scene (2026-12-08)
+
+The owner's scene of 2026-12-07 showed two defects ([above](#decisions-owner-2026-12-07-after-playing-the-manual-scene-with-the-us)):
+
+- **The M1919A4 and M2HB teams showed no gun.** `probe_team_gun_visibility` (run `20261208T064858Z`)
+  found the gun on its tripod once set up, its gunner walking beside it instead of manning it, and no
+  gun carried. A team weapon's gunner is moved by the gunners' motion tree that every soldier lists,
+  which Hedgefire already replaces for its held heavy machine guns; it was the stock tree, which answers
+  only the stock teams' guns. Blitzkrieg's copy of that tree adds a layer for its own team guns, and its
+  slot weapon list names the two guns carried. Both are Hedgefire's now as Blitzkrieg has them: the
+  build ports the layer into Hedgefire's gunners' tree and lists the two carried guns, which the mod
+  copies (`config/blitzkrieg-copies.json` `art.models`). The M2HB's gunner still carried nothing (run
+  `20261208T075233Z`): its crew is the stock US machine gun crew, whose blueprint names its own carried
+  gun and not that list, in Blitzkrieg too, so Hedgefire's copy of it names the M2HB's carried gun as
+  well. How, and what of Blitzkrieg's copy stays out: [held-weapon-models.md](held-weapon-models.md#design),
+  item 3. Since then the M1919A4's and the M2HB's gunners lie behind their guns on the tripod, fire
+  them, and take them up to carry them ([verified](held-weapon-models.md#blitzkriegs-team-guns-manned-2026-12-08)).
+  Every other copied team's crew already names its carried weapon (the mortars' crews the stock carried
+  mortars) or carries none (the anti-tank guns, howitzers and Nebelwerfer are pushed).
+- **The planted gun after every set-up** (ruling of 2026-12-08): with the carried gun shown, the M2HB
+  stood hidden on its tripod while it fired after some set-ups from carrying, its set-up tripod in front
+  of the gunner (`probe_team_gun_visibility`, runs `20261208T080615Z`, `081652Z`, `083316Z`;
+  `probe_team_gun_set_ups`, run `084326Z`: 1 of 3). Blitzkrieg's gun entity tree shows the planted gun and
+  hides the set-up tripod at 3.86 s of its 3.87 s set-up, 0.01 s after the gunner is attached, where the
+  stock gun entity does at the end of its set-up (the event time 999); the copy takes the stock time
+  (`config/blitzkrieg-copies.json` `art.event_times`, the tear-down's matching events too), and the gun
+  stood on its tripod after every one of eight set-ups (runs `084753Z`, `085048Z`). Two first guesses
+  were wrong and are not in the mod: the order of the models in the crew's blueprint (run `081652Z`) and
+  the M2HB's 6 s set-up, longer than that animation (one run at 3 s showed the gun, `082754Z`, the next
+  did not, `083316Z`).
+- **A hand-held weapon not held, its soldier in a broken pose** (the owner's screenshot: the M1941
+  Johnson as far as it shows). Not reproduced: `probe_held_johnson` gave the Johnson (and, beside it,
+  the M1919A6, on the same motion) to every squad kind the shops arm, standing, moving and firing in
+  close-ups, and every soldier held it (runs `20261208T065039Z` US, `065232Z` British; the art log
+  names no animation the motion lacks). The owner is asked in the manual scene which soldier it was
+  and what he was doing.
+
 ## Approaches considered
 
 | Approach | Verdict |

@@ -396,12 +396,23 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
    live only there (the Sten's squad-panel icon in `BKDataPatch.sga`).
 7. A held weapon also needs a motion that answers its variable: copy Blitzkrieg's motion object for
    it, not only the model ([held-weapon-models.md](held-weapon-models.md)).
+8. So does a team weapon's gunner: a crewed gun whose variable no layer of the gunners' motion tree
+   answers stands alone, its gunner beside it, and no carried gun shows. Port Blitzkrieg's layer for
+   it, and list its carried model where the crew's animator blueprint finds it: Blitzkrieg's
+   `commonmeshes.abp`, or the crew's own blueprint when it names no such list (the M2HB's crew, which
+   Blitzkrieg missed: [held-weapon-models.md](held-weapon-models.md#design), item 3). An event a copied
+   motion tree fires near the very end of an animation may not fire: Blitzkrieg's gun entity showed its
+   planted gun at 3.86 s of a 3.87 s set-up, and the gun stayed hidden after some set-ups; the copy uses the
+   stock end-of-animation time, 999 (`art.event_times`,
+   [blitzkrieg-weapons.md](blitzkrieg-weapons.md#the-defects-seen-in-the-scene-2026-12-08)).
 
 Models: Blitzkrieg's M1919A4 and M2HB heavy machine guns are Relic meshes that their archive
 holds; Hedgefire derives its held models from them at build time
 ([held-weapon-models.md](held-weapon-models.md)), with its own mesh, marker and action names and
 their team weapons' tripod meshes moved under the carried guns, and checks every texture, effect and
 sound they name against the stock archives. Its gunners' motion tree follows Blitzkrieg's (a copy at
-a path of its own with a layer of its own) but is built from the stock tree, not copied from theirs. Two of their firing
+a path of its own with a layer of its own): it is built from the stock tree, into which the build ports
+Blitzkrieg's layer for its team guns as Blitzkrieg has it, and not copied from theirs, whose stock layer
+answers Blitzkrieg's own MG42 instead of the stock team's. Two of their firing
 sounds play Blitzkrieg-only samples (stored under stock Flakvierling paths, which they would also
 replace), so the stock sound of the same gun takes their place.

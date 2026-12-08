@@ -1680,6 +1680,31 @@
    "bytes": 188
   },
   {
+   "file": "art/models/weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg_sync.muax",
+   "sha256": "b95b799e207863641bee39f6cbf7b7828ab2d3aef99753baa60252c9ba282c66",
+   "bytes": 980
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg_sync.rga",
+   "sha256": "c8639bd5e73bbd16e4c7af5620b1c9804d916884d4b7638fb32dd6e04af08899",
+   "bytes": 71809
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg_sync.rgm",
+   "sha256": "7bcf505994ee5064c38e4b347af058fd9893b451208ec2d302a9e4d1b4d0ad36",
+   "bytes": 36519
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg_sync.rgo",
+   "sha256": "db1b525cd303f8edaa022534198b5bec1a99f904451b195d610f313d1ee8f52e",
+   "bytes": 1821
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg_sync.sua",
+   "sha256": "9485075712be98a03e7ca51e608956c00f272649e4e40361a67bf809448f2dd9",
+   "bytes": 159
+  },
+  {
    "file": "art/models/weapons/american/small_arms/m1919a6_lmg/m1919a6_lmg.abp",
    "sha256": "a8de8d0fef8739d5ec525b2339fe6eeb48438c2db222584c500b78b3df15fe11",
    "bytes": 31
@@ -1815,6 +1840,26 @@
    "bytes": 188
   },
   {
+   "file": "art/models/weapons/american/small_arms/m2hb_hmg/m2hb_hmg_sync.muax",
+   "sha256": "b95b799e207863641bee39f6cbf7b7828ab2d3aef99753baa60252c9ba282c66",
+   "bytes": 980
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m2hb_hmg/m2hb_hmg_sync.rgm",
+   "sha256": "361968003485e9227c2c7e57bc0e6f1f9318e2b9aa1046fe8c28879a66cdea96",
+   "bytes": 42280
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m2hb_hmg/m2hb_hmg_sync.rgo",
+   "sha256": "0300ab541ae0dcae83622b9e3e0191342900a28f5a478f05605e41b8843fb536",
+   "bytes": 1810
+  },
+  {
+   "file": "art/models/weapons/american/small_arms/m2hb_hmg/m2hb_hmg_sync.sua",
+   "sha256": "4de4e05038cbf6ba55b2c414f15eda97d285d3520e625b942fb25194aeb7d7b7",
+   "bytes": 160
+  },
+  {
    "file": "art/models/weapons/german/small_arms/mg_34_lmg/mg_34_lmg.abp",
    "sha256": "d7eea4a75d71b9f22149c3c00dfb106fbf997e5678c67f11cefc67ce9d920961",
    "bytes": 29
@@ -1881,7 +1926,7 @@
   },
   {
    "file": "art/models/weapons/heavy_machineguns.rgo",
-   "sha256": "d0df5edfee641e1818be2a4970c8efb6e4e935a1a8de2bf975bbb02b65a7872c",
+   "sha256": "dd049f4d1f63e40491f2cd37056471c9199986812218321828e3dc85226cf0c8",
    "bytes": 99212
   },
   {
@@ -2365,7 +2410,7 @@
    "bytes": 11591
   }
  ],
- "bytes": 29882174,
+ "bytes": 30038692,
  "missing": [
   {
    "sound": "sound/weapons/deflect_mortar_wood.bsc",

@@ -22,7 +22,10 @@ Settings: config/blitzkrieg-copies.json (`art`). From Blitzkrieg's archives, at 
 - for a sound or effect a copy names that Blitzkrieg lacks too (its own misspelt names: the M1919A6's
   m1919_a6_ringout, the 37 mm canister shot's 2w_stuart_shotgun_blast), the file it evidently meant, from a
   stock archive or Blitzkrieg's, under the name the copy uses (config art.stand_ins), with the samples a
-  sound plays; the rest are listed under `missing`.
+  sound plays; the rest are listed under `missing`;
+- in a copied motion tree, the events config art.event_times names, moved to another time (Blitzkrieg's
+  gun entity showed its planted gun at 3.86 s of its 3.87 s set-up, which some set-ups did not reach: the
+  stock gun's end-of-animation time, 999, instead).
 A dependency a stock archive holds is used from there and not copied. The files land under the mod's
 Data folder at their own paths; none of them has a stock file's path (refused). Without Blitzkrieg
 installed, the files an earlier run copied are kept while they match the hashes it recorded.
@@ -39,6 +42,7 @@ from pathlib import Path
 import posixpath
 import re
 import runpy
+import struct
 import sys
 
 import relic_chunky
@@ -264,7 +268,39 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
     unused = sorted(set(stand_ins) - set(out))
     if unused:
         raise SystemExit(f'stand-ins no copy names: {", ".join(unused)}')
+    for path, repairs in config['art'].get('event_times', {}).items():
+        path = path.lower()
+        if path not in out:
+            raise SystemExit(f'{path}: config art.event_times names a file no copy brings')
+        out[path] = retimed(out[path], repairs, path)
     return out, missing
+
+
+def retimed(data: bytes, repairs: list[dict], path: str) -> bytes:
+    """An .rgo with the events of `repairs` ({animation, from, to}: the events its FOLDEVCT fires during that
+    animation, by its name in the tree, at `from` seconds) moved to `to` (config art.event_times: Blitzkrieg's
+    gun entity shows its planted gun at 3.86 s of its 3.87 s set-up, which some set-ups did not reach; the
+    stock gun entity does at the end of its set-up, the event time 999). Refused: a repair that moves no
+    event."""
+    chunky = relic_chunky.read(data)
+    modl = next(c for c in chunky.chunks if c.cid == b'MODL')
+    found = [c for c in modl.children if c.cid == b'EVCT']
+    if len(found) != 1:
+        raise SystemExit(f'{path}: {len(found)} event folders')
+    events = found[0].children[0::2]
+    if any(event.cid != b'EVNT' for event in events):
+        raise SystemExit(f'{path}: its event folder does not pair each event with its conditions')
+    for repair in repairs:
+        moved = 0
+        for event in events:
+            name, pos = relic_chunky._string(event.data, 0)
+            (time,) = struct.unpack_from('<f', event.data, pos)
+            if name.lower() == repair['animation'].lower() and abs(time - repair['from']) < 1e-3:
+                event.data = event.data[:pos] + struct.pack('<f', repair['to']) + event.data[pos + 4:]
+                moved += 1
+        if not moved:
+            raise SystemExit(f"{path}: no event of {repair['animation']} at {repair['from']} s (config art.event_times)")
+    return relic_chunky.write(chunky)
 
 
 def abp_models(abp: bytes) -> list[str]:

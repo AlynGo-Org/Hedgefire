@@ -135,6 +135,26 @@ def with_models(text: str, models: list[str], blueprint: str, comment: str = OWN
     return text[:line] + block + text[line:]
 
 
+def with_models_after(text: str, models: list[str], blueprint: str, after: str, comment: str = OWN) -> str:
+    """`text` with `comment` and an entry per model on the lines after the one live entry naming `after` (a
+    config model path), as the stock blueprints list a soldier's weapons before his mesh."""
+    start, close = model_table(text)
+    body = re.sub(r'--[^\n]*', lambda m: ' ' * len(m.group(0)), text[start:close])  # comments blanked
+    target = model_path(after)
+    hits = [m for m in re.finditer(r'"((?:[^"\\]|\\.)*)"', body)
+            if resolve(blueprint, re.sub(r'\\(.)', r'\1', m.group(1))) == target]
+    if len(hits) != 1:
+        raise ValueError(f'{blueprint}: {len(hits)} entries name {after}')
+    first = start + hits[0].start()
+    end = text.find('\n', first) + 1 or len(text)
+    if not text[start + hits[0].end():end].lstrip().startswith(','):
+        raise ValueError(f'{blueprint}: the entry naming {after} is not followed by a comma on its line')
+    indent = re.match(r'[ \t]*', text[text.rfind('\n', 0, first) + 1:]).group(0)
+    newline = '\r\n' if '\r\n' in text else '\n'
+    block = f'{indent}-- {comment}{newline}' + ''.join(f'{indent}"{reference(blueprint, model)}",{newline}' for model in models)
+    return text[:end] + block + text[end:]
+
+
 class Models:
     """Stock blueprints and objects, read once, and the objects this build makes (`generated`: model
     path without extension, lower case, to its .rgo bytes)."""
@@ -630,6 +650,7 @@ def dependencies(config: dict, held: list[dict]) -> list[str]:
 # --- The gunners' motion tree ------------------------------------------------------------------------------
 
 MOTION = 'Hedgefire: the gunners\' motion tree with the held heavy machine guns (docs/held-weapon-models.md)'
+CARRIED = "Hedgefire: Blitzkrieg's team guns carried, for their gunners (docs/held-weapon-models.md)"
 
 
 def held_conditions(conditions: list, team: set[str], held: list[str], owner: str) -> list:
@@ -666,12 +687,12 @@ def node_paths(node, prefix: str = '') -> dict[str, relic_chunky.Chunk]:
 
 
 def held_layer(rgo: relic_chunky.Chunky, tree: dict, held: list[str]) -> list[str]:
-    """The held guns' own layer of the gunners' motion tree (config motion_tree), beside the stock team
-    weapons' layer as Blitzkrieg's weapon_m1919 is: a copy of the stock layer whose conditions name the
-    held guns' variables instead of the team weapons' (held_conditions), without the nodes only a team
-    weapon uses (drop); and a copy of each of the stock layer's transitions between the nodes it keeps, the
-    team weapon's instant set-up and attach (replace_motions) playing the gunner's set-up instead
-    (set_up_motion), plus that set-up from no held gun to set up (entry). A held gun has no entity to
+    """The held guns' own layer of the gunners' motion tree (config motion_tree), after the team weapons'
+    layers (the stock one and Blitzkrieg's weapon_m1919), as Blitzkrieg adds its own: a copy of the stock layer
+    whose conditions name the held guns' variables instead of the team weapons' (held_conditions), without
+    the nodes only a team weapon uses (drop); and a copy of each of the stock layer's transitions between the
+    nodes it keeps, the team weapon's instant set-up and attach (replace_motions) playing the gunner's set-up
+    instead (set_up_motion), plus that set-up from no held gun to set up (entry). A held gun has no entity to
     attach the gunner to, so the set-up node plays the gun entity's gunner animations on him (gunner_node).
     Returns what was added, for the report."""
     root = next(c for c in chunk(rgo.chunks, b'MTRE').children if c.cid == b'NODE')
@@ -688,7 +709,8 @@ def held_layer(rgo: relic_chunky.Chunky, tree: dict, held: list[str]) -> list[st
     for path, node in {held_path: layer, **node_paths(layer, held_path + '|')}.items():
         cnbp = chunk(node.children, b'CNBP')
         cnbp.data = relic_chunky.write_conditions(held_conditions(relic_chunky.read_conditions(cnbp.data), team, held, path))
-    parent.children.insert(parent.children.index(stock) + 1, layer)
+    last = max(i for i, c in enumerate(parent.children) if c.cid == b'NODE')
+    parent.children.insert(last + 1, layer)
 
     mtre = chunk(rgo.chunks, b'MTRE')
     transitions = [c for c in mtre.children if c.cid == b'TRNS']
@@ -728,6 +750,134 @@ def held_layer(rgo: relic_chunky.Chunky, tree: dict, held: list[str]) -> list[st
         node.children.append(gunner_node(template, spec, tree['gunner']['prefix']))
     added += [f'{target}|{p}: {m}' for p, m in node_motions(node)]
     return added
+
+
+# --- Blitzkrieg's layer for its own team guns (config motion_tree.blitzkrieg_layer) ------------------------
+
+def same_animation(ours: relic_chunky.Chunk, theirs: relic_chunky.Chunk, animation) -> bool:
+    """Whether two trees' animations (FOLDANIM) of one name are the same: the same chunk, or references
+    (DATAXREF) whose animations have the same bytes (`animation(model, name)`, None where it is not found)."""
+    if relic_chunky._write(ours) == relic_chunky._write(theirs):
+        return True
+    refs = [next((c for c in anim.children if c.cid == b'XREF'), None) for anim in (ours, theirs)]
+    if None in refs:
+        return False
+    first, second = (animation(*relic_chunky.read_xref(ref.data)) for ref in refs)
+    return first is not None and first == second
+
+
+def animation_reader(high: Archive):
+    """`animation(model, name)`: the bytes of the animation a reference names (the FOLDANIM of the model's
+    .rga), found where the game finds it, the mod's Data before the stock high detail archive; None where
+    neither holds it."""
+    @lru_cache(maxsize=None)
+    def animations(path: str) -> dict[str, bytes]:
+        data = (DATA / path).read_bytes() if (DATA / path).is_file() else high.read(path)
+        if data is None:
+            return {}
+        return {c.label.lower(): relic_chunky._write(c) for c, _ in relic_chunky.walk(relic_chunky.read(data).chunks)
+                if c.kind == b'FOLD' and c.cid == b'ANIM'}
+    return lambda model, name: animations(model.replace('\\', '/').lower() + '.rga').get(name.lower())
+
+
+def event_parts(event: relic_chunky.Chunk) -> tuple[str, str]:
+    """A DATAEVNT's animation (the tree's name for it, lower case) and the action it triggers; a time lies
+    between them."""
+    name, pos = relic_chunky._string(event.data, 0)
+    return name, relic_chunky._string(event.data, pos + 4)[0]
+
+
+def blitzkrieg_layer(rgo: relic_chunky.Chunky, theirs: relic_chunky.Chunky, spec: dict, stock_layer: str,
+                     carried: list[relic_chunky.Chunky], animation) -> dict:
+    """Blitzkrieg's layer for its own team guns (spec['layer'], weapon_m1919: the M1919A4's and the M2HB's
+    gunners) from its copy of the gunners' tree (`theirs`) into the stock tree `rgo`, as Blitzkrieg has it:
+    the layer right after the stock layer; the transitions between its nodes after the stock transitions; the
+    animations they play that the stock tree lacks (Blitzkrieg's references to its M1919A4's carried model,
+    which the mod carries); the events of those animations and the actions the events name that the stock
+    tree lacks; and the declarations of the variables the layer, its transitions, events and actions and the
+    selectors of the carried guns' models (`carried`) name that the stock tree lacks. Blitzkrieg's other
+    changes to its copy stay out: its stock layer answers its own MG42's variable (mg_42_hmg_visible) instead
+    of the stock team's, which would leave the stock MG42 team's gunner without his layer, and gains its
+    other guns and guards for the two (a gunner of the layer rests in the stock layer's noweaspon node,
+    which plays nothing, as a held gunner does); its editor's preview action (_currentview) and string table.
+    Refused: an animation the layer plays under a name the stock tree has that is not the same animation
+    (same_animation; Blitzkrieg's instant set-up names its own copy of the stock one), an action an event
+    names that the trees define differently, an event Blitzkrieg adds that the port leaves out, a variable
+    named that neither tree declares. Returns what was ported, for the report."""
+    path = spec['layer']
+    mtre, their_mtre = chunk(rgo.chunks, b'MTRE'), chunk(theirs.chunks, b'MTRE')
+    ours = node_paths(next(c for c in mtre.children if c.cid == b'NODE'))
+    bk = node_paths(next(c for c in their_mtre.children if c.cid == b'NODE'))
+    if path in ours or path not in bk or path.rsplit('|', 1)[0] != stock_layer.rsplit('|', 1)[0]:
+        raise ValueError(f"{path}: not a layer of Blitzkrieg's tree alone beside {stock_layer}")
+    layer = copy.deepcopy(bk[path])
+    parent = ours[stock_layer.rsplit('|', 1)[0]]
+    parent.children.insert(parent.children.index(ours[stock_layer]) + 1, layer)
+
+    inside = lambda p: p == path or p.startswith(path + '|')
+    step = lambda t: relic_chunky.read_transition(chunk(t.children, b'DATA').data)
+    playing = lambda c: relic_chunky._string(c.data, 0)[0] if len(c.data) > 4 else ''
+    theirs_steps = [t for t in their_mtre.children if t.cid == b'TRNS']
+    if any(inside(step(t).source) != inside(step(t).target) for t in theirs_steps):
+        raise ValueError(f'{path}: a transition of Blitzkrieg\'s joins the layer to the rest of the tree')
+    transitions = [copy.deepcopy(t) for t in theirs_steps if inside(step(t).source)]
+    last = max(i for i, c in enumerate(mtre.children) if c.cid == b'TRNS')
+    mtre.children[last + 1:last + 1] = transitions
+
+    modl, their_modl = chunk(rgo.chunks, b'MODL'), chunk(theirs.chunks, b'MODL')
+    mine = {c.label.lower(): c for c in modl.children if c.cid == b'ANIM'}
+    order = [c.label.lower() for c in their_modl.children if c.cid == b'ANIM']
+    their_anims = {c.label.lower(): c for c in their_modl.children if c.cid == b'ANIM'}
+    played = {playing(c).lower() for c, _ in relic_chunky.walk([layer] + transitions) if c.cid == b'MOTN'} - {''}
+    for name in sorted(played & set(mine)):
+        if not same_animation(mine[name], their_anims[name], animation):
+            raise ValueError(f'{path}: plays {name}, which Blitzkrieg\'s tree names another animation than the stock one '
+                             '(or one the mod lacks: run scripts/copy-blitzkrieg-art.py)')
+    unnamed = sorted(played - set(mine) - set(their_anims))
+    if unnamed:
+        raise ValueError(f'{path}: plays {unnamed}, which neither tree names')
+    new = [copy.deepcopy(their_anims[name]) for name in order if name in played - set(mine)]
+    relic_chunky.add_animations(modl, new)
+
+    evct, their_evct = chunk(rgo.chunks, b'EVCT'), chunk(theirs.chunks, b'EVCT')
+    pairs = lambda folder: [(folder.children[i], folder.children[i + 1]) for i in range(0, len(folder.children), 2)]
+    have = {(e.data, c.data) for e, c in pairs(evct)}
+    ported = {a.label.lower() for a in new}
+    events = [(e, c) for e, c in pairs(their_evct) if event_parts(e)[0].lower() in ported]
+    left = [event_parts(e) for e, c in pairs(their_evct) if (e.data, c.data) not in have and event_parts(e)[0].lower() not in ported]
+    if left:
+        raise ValueError(f'{path}: Blitzkrieg\'s tree adds events the port leaves out: {left}')
+    evct.children += [copy.deepcopy(x) for pair in events for x in pair]
+
+    actc, their_actc = chunk(rgo.chunks, b'ACTC'), chunk(theirs.chunks, b'ACTC')
+    defined = {c.label.lower(): c for c in actc.children}
+    their_actions = {c.label.lower(): c for c in their_actc.children}
+    named = {event_parts(e)[1].lower() for e, _ in events}
+    differ = sorted(n for n in named & set(defined) if defined[n].data != their_actions.get(n, defined[n]).data)
+    undefined = sorted(named - set(defined) - set(their_actions))
+    if differ or undefined:
+        raise ValueError(f'{path}: its events name actions the trees define differently ({differ}) or neither defines ({undefined})')
+    actions = [copy.deepcopy(c) for c in their_actc.children if c.label.lower() in named - set(defined)]
+    actc.children += actions
+
+    dtbp = chunk(rgo.chunks, b'DTBP')
+    names, variables, rest = relic_chunky.read_variables(dtbp.data)
+    _, their_variables, _ = relic_chunky.read_variables(chunk(theirs.chunks, b'DTBP').data)
+    lists = [c.data for c, _ in relic_chunky.walk([layer] + transitions) if c.cid == b'CNBP'] + [c.data for _, c in events]
+    wanted = {x.variable.lower() for data in lists for x in relic_chunky.read_conditions(data)}
+    wanted |= {x.variable.lower() for model in carried for s in relic_chunky.selectors(model) for x in s.conditions}
+    set_by = b''.join(c.data for c in actc.children if c.label.lower() in named)
+    declared = {v.name.lower() for v in variables}
+    added = [v for v in their_variables if v.name.lower() not in declared
+             and (v.name.lower() in wanted or relic_chunky.pack(v.name) in set_by)]
+    undeclared = sorted(wanted - declared - {v.name.lower() for v in added})
+    if undeclared:
+        raise ValueError(f'{path}: names {undeclared}, which neither tree declares')
+    dtbp.data = relic_chunky.write_variables(names, variables + added, rest)
+    return {'layer': path, 'nodes': 1 + len(node_paths(layer)),
+            'transitions': [f'{step(t).source} -> {step(t).target}: {playing(chunk(t.children, b"MOTN")) or "-"}' for t in transitions],
+            'animations': [a.label for a in new], 'events': [' '.join(event_parts(e)) for e, _ in events],
+            'actions': [c.label for c in actions], 'variables': [v.name for v in added]}
 
 
 # --- The gunner's own animations (a gun entity's gunner, on the soldier) -------------------------------
@@ -909,47 +1059,83 @@ def burnt(data: bytes) -> bytes:
     return relic_chunky.write(chunky)
 
 
-def motion_tree(config: dict) -> dict:
-    """The gunners' motion tree with the held guns' layer (config heavy_machine_guns.motion_tree,
-    held_layer()): the stock high detail tree, its stock layer unchanged, the held guns' variables declared
-    as the team weapons' are; its animation file (gunner_animations), each named in the tree; its mesh file,
-    the gun entity's gun bones added to its skeleton (set_up_bones: the gunner animations move them), and
-    its simbox file; and the motion blueprint naming it instead of the stock tree. Returns the files by path
-    under Data, what was added, and failures: an animation the tree names that the high or the low animation
-    file lacks, a transition between nodes the tree lacks, or a mesh file that differs between the detail
-    levels, since one copy serves both."""
+def motion_tree(config: dict, earlier: dict) -> dict:
+    """The gunners' motion tree (config heavy_machine_guns.motion_tree): the stock high detail tree with
+    Blitzkrieg's layer for its own team guns (blitzkrieg_layer(), config blitzkrieg_layer: without it the
+    gunners of the copied M1919A4 and M2HB teams neither carried nor manned their guns, the owner's scene of
+    2026-12-07, run 20261208T064858Z) and the held guns' layer (held_layer()), the held guns' variables
+    declared as the team weapons' are; its animation file (gunner_animations), each named in the tree; its
+    mesh file, the gun entity's gun bones added to its skeleton (set_up_bones: the gunner animations move
+    them), and its simbox file; the motion blueprint naming it instead of the stock tree; and the blueprints
+    that name the carried models of Blitzkrieg's team guns for their gunners (`carried`: the slot weapon list,
+    as Blitzkrieg's commonmeshes.abp lists them, and the M2HB crew's own animator). Without Blitzkrieg's
+    archives, the tree's .rgo built before (`earlier`: path to sha256) is kept while it matches. Returns the
+    files by path under Data, what was added, and failures: an animation the tree names that the high or the
+    low stock animation file, or the mod's copy of the Blitzkrieg model it names, lacks; a transition between
+    nodes the tree lacks; a mesh file that differs between the detail levels, since one copy serves both; a
+    carried model the mod lacks."""
     tree, set_up = config['motion_tree'], config['set_up']
     high, low = Archive(tree['archive']), Archive(tree['low_archive'])
     stock, base = tree['stock'], model_path(tree['model'])
-    rgo = relic_chunky.read(high.read(stock + '.rgo'))
+    port = tree['blitzkrieg_layer']
     held = [gun['variable'] for gun in config['guns']]
-    added = held_layer(rgo, tree, held)
     gun_model = relic_chunky.read(Archive(set_up['gun_model']['archive']).read(set_up['gun_model']['model'] + '.rgm'))
     gun_bones = set_up_bones(gun_model, set_up)
     root_bone = next(b for b in gun_bones if b.parent is None and b.name.lower() == set_up['root'].lower())
-    dtbp = chunk(rgo.chunks, b'DTBP')
-    events, variables, rest = relic_chunky.read_variables(dtbp.data)
-    declared = {v.name.lower(): v for v in variables}
-    model = declared[tree['team_variables'][0].lower()]
-    variables += [relic_chunky.Variable(v, list(model.values), model.default) for v in held if v.lower() not in declared]
-    dtbp.data = relic_chunky.write_variables(events, variables, rest)
+    failures, carried = [], []
+    # The carried models, copied by scripts/copy-blitzkrieg-art.py (config/blitzkrieg-copies.json art.models).
+    for path in dict.fromkeys(model_path(m) for c in tree['carried'] for m in c['models']):
+        if (DATA / (path + '.rgo')).is_file() and (DATA / (path + '.rgm')).is_file():
+            carried.append(relic_chunky.read((DATA / (path + '.rgo')).read_bytes()))
+        else:
+            failures.append(f'{path}: a blueprint of motion_tree.carried names it and the mod lacks it (run scripts/copy-blitzkrieg-art.py)')
+    if all((GAME / path).is_file() for path in port['archives']):
+        archives = [Archive(path) for path in port['archives']]
+        theirs = next((d for d in (a.read(port['model'] + '.rgo') for a in archives) if d is not None), None)
+        if theirs is None:
+            raise SystemExit(f"{port['model']}.rgo: in none of {port['archives']}")
+        rgo = relic_chunky.read(high.read(stock + '.rgo'))
+        ported = blitzkrieg_layer(rgo, relic_chunky.read(theirs), port, tree['layer'], carried, animation_reader(high))
+        added = held_layer(rgo, tree, held)
+        dtbp = chunk(rgo.chunks, b'DTBP')
+        events, variables, rest = relic_chunky.read_variables(dtbp.data)
+        declared = {v.name.lower(): v for v in variables}
+        model = declared[tree['team_variables'][0].lower()]
+        variables += [relic_chunky.Variable(v, list(model.values), model.default) for v in held if v.lower() not in declared]
+        dtbp.data = relic_chunky.write_variables(events, variables, rest)
+        rgo_data = relic_chunky.write(rgo)
+        source_label = f"{tree['archive']}, {port['layer']} from {', '.join(port['archives'])}"
+    else:
+        target = DATA / (base + '.rgo')
+        if not target.is_file() or sha(target.read_bytes()) != earlier.get(base + '.rgo'):
+            raise SystemExit(f"{base}.rgo: Blitzkrieg's archives are not installed and no file built before matches the report")
+        rgo_data = target.read_bytes()
+        rgo = relic_chunky.read(rgo_data)
+        ported, added = None, []
+        source_label = 'the file built before (Blitzkrieg not installed)'
 
-    failures = []
     root = next(c for c in chunk(rgo.chunks, b'MTRE').children if c.cid == b'NODE')
     nodes = node_paths(root)
     for c, parent in relic_chunky.walk(rgo.chunks):
         if c.cid == b'DATA' and parent is not None and parent.cid == b'TRNS':
             step = relic_chunky.read_transition(c.data)
-            failures += [f'{stock}: a transition names no node {p}' for p in (step.source, step.target) if p not in nodes]
+            failures += [f'{base}: a transition names no node {p}' for p in (step.source, step.target) if p not in nodes]
     source = posixpath.splitext(tree['animations'])[0]
     animations = {level: {c.label.lower() for c, _ in relic_chunky.walk(relic_chunky.read(archive.read(tree['animations'])).chunks)
                           if c.kind == b'FOLD' and c.cid == b'ANIM'} for level, archive in (('high', high), ('low', low))}
     xrefs = [relic_chunky.read_xref(c.data) for c, _ in relic_chunky.walk(rgo.chunks) if c.cid == b'XREF']
     for model, name in xrefs:
-        if model.replace('\\', '/').lower() != source:
-            failures.append(f'{stock}: animation {name} comes from {model}, not {source}')
-        failures += [f'{stock}: animation {name} is not in the {level} detail {tree["animations"]}'
-                     for level, names in animations.items() if name.lower() not in names]
+        key = model.replace('\\', '/').lower()
+        if key == source:
+            failures += [f'{base}: animation {name} is not in the {level} detail {tree["animations"]}'
+                         for level, names in animations.items() if name.lower() not in names]
+            continue
+        # A Blitzkrieg model the ported layer plays, which the game finds in the mod's copy alone.
+        rga = DATA / (key + '.rga')
+        names = {c.label.lower() for c, _ in relic_chunky.walk(relic_chunky.read(rga.read_bytes()).chunks)
+                 if c.kind == b'FOLD' and c.cid == b'ANIM'} if rga.is_file() else set()
+        if name.lower() not in names:
+            failures.append(f'{base}: animation {name} is not in the mod\'s {key}.rga (run scripts/copy-blitzkrieg-art.py)')
     # Every motion a node or transition plays is one the tree names (a reference or a matrix) or one of
     # its own animation file.
     rga = gunner_animations(tree, high, set_up, root_bone)
@@ -957,7 +1143,7 @@ def motion_tree(config: dict) -> dict:
     played = {m.lower() for c, _ in relic_chunky.walk(rgo.chunks) if c.cid == b'MOTN' and len(c.data) > 4
               for m in [relic_chunky._string(c.data, 0)[0]]}
     named = {c.label.lower() for c, _ in relic_chunky.walk(rgo.chunks) if c.kind == b'FOLD' and c.cid == b'ANIM'}
-    failures += [f'{stock}: a node plays {m}, which neither the tree nor {base}.rga holds' for m in sorted(played - named - own)]
+    failures += [f'{base}: a node plays {m}, which neither the tree nor {base}.rga holds' for m in sorted(played - named - own)]
     failures += [f'{base}.rga: {m} is named by the tree too' for m in sorted(own & named)]
     stock_rgm = high.read(stock + '.rgm')
     if burnt(stock_rgm) != burnt(low.read(stock + '.rgm')):
@@ -966,12 +1152,22 @@ def motion_tree(config: dict) -> dict:
     relic_chunky.append_bones(rgm, gun_bones)
     blueprint = tree['blueprint']
     text = Archive(tree['blueprint_archive']).read(blueprint).decode('latin-1')
-    files = {base + '.rgo': relic_chunky.write(rgo), base + '.rgm': relic_chunky.write(rgm), base + '.rga': rga,
+    files = {base + '.rgo': rgo_data, base + '.rgm': relic_chunky.write(rgm), base + '.rga': rga,
              base + '.sua': Archive(tree['simbox_archive']).read(stock + '.sua'),
              blueprint: motion_blueprint(text, blueprint, stock, tree['model']).encode('latin-1')}
-    return {'model': tree['model'], 'blueprint': blueprint, 'layer': tree['held_layer'], 'transitions': added,
-            'variables': held, 'animations': len(xrefs), 'gunner_animations': gunner_names(tree),
-            'bones': [b.name for b in gun_bones], 'files': files, 'failures': failures}
+    for listed in tree['carried']:
+        if listed['blueprint'] in files:
+            raise ValueError(f"{listed['blueprint']}: listed twice in motion_tree")
+        listed_text = Archive(listed['archive']).read(listed['blueprint']).decode('latin-1')
+        if listed.get('after'):
+            listed_text = with_models_after(listed_text, listed['models'], listed['blueprint'], listed['after'], CARRIED)
+        else:
+            listed_text = with_models(listed_text, listed['models'], listed['blueprint'], CARRIED)
+        files[listed['blueprint']] = listed_text.encode('latin-1')
+    return {'model': tree['model'], 'blueprint': blueprint, 'source': source_label, 'blitzkrieg_layer': ported,
+            'layer': tree['held_layer'], 'transitions': added, 'variables': held, 'animations': len(xrefs),
+            'gunner_animations': gunner_names(tree), 'bones': [b.name for b in gun_bones],
+            'carried': {c['blueprint']: c['models'] for c in tree['carried']}, 'files': files, 'failures': failures}
 
 
 # --- Blitzkrieg's light machine guns' motion (config light_machine_guns) ----------------------------------
@@ -1169,7 +1365,7 @@ def main(argv: list[str] | None = None) -> int:
         held = [held_model(gun, archives, declarations, guns['set_up']) if installed(gun) else kept_model(gun, previous, earlier) for gun in guns['guns']]
     for model in held:
         models.generated[model_path(model['model'])] = model['rgo']
-    motion = motion_tree(guns) if guns.get('motion_tree') else None
+    motion = motion_tree(guns, earlier) if guns.get('motion_tree') else None
     result = plan(config, facts(), models)
     failures = list(result['failures']) + dependencies(config, held) + (motion['failures'] if motion else [])
     files = {s['blueprint']: s['text'].encode('latin-1') for s in result['soldiers'] if s['text'] is not None}

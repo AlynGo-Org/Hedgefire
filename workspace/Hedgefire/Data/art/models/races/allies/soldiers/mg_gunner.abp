@@ -1,0 +1,13 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+
+	-- Weapons
+	"Weapons\\30Cal_M1917_Browning_sync",
+	-- Hedgefire: Blitzkrieg's team guns carried, for their gunners (docs/held-weapon-models.md)
+	"..\\..\\..\\Weapons\\American\\Small_Arms\\M2HB_HMG\\M2HB_HMG_Sync",
+	"Weapons\\M1_Carbine",
+
+	-- Mesh
+	"Rifleman\\Rifleman",
+}

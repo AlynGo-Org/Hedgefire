@@ -47,7 +47,9 @@ machine gun and kneeling at it are nodes of its `Weapons\HEAVY_MACHINE_GUNS_Sync
 | A model plays the animations of its own `.rga` (beside its `.rgm` and `.rgo`) by name, as the gun entity's tree plays its own; a reference (`DATAXREF`) from a model to its own file is not loaded ("Unable to load XRef's anim") | runs `20261203T093353Z`, `093654Z` |
 | Three counts must say what a file holds, or what lies past them is not read: an `.rga`'s and an `.rgo`'s animations (`FOLDMODL` `DATAINFO`, 32 bits at byte 20: "Missing Chunk Type! (ANIM)", "Invalid animation"), a skeleton's bones (`FOLDSKEL` `DATAINFO`) and an object's mesh selectors (the first chunk of its `FOLDMSBP`, a `DATAMSD` version 1: a selector past it is ignored and its meshes are drawn whatever the gunner does) | runs `20261203T085937Z`, `093353Z`, `092748Z`; every stock file (`test-relic-chunky`) |
 | A bone a mesh model has that the motion model lacks follows its parent by the mesh model's own hierarchy: Blitzkrieg's M1919A4 and M2HB hang their guns on `m1919_hinge_pivot01` under `hmg_gun_bone`, which their gun entity's motion model lacks | `BKArt.sga`; runs `20261203T093859Z`, `094103Z` |
-| Blitzkrieg's copy of the tree (`art/models/weapons/heavy_machineguns_sync`, which its `completemotiontree.abp` names instead of the stock one) adds a layer of the same nodes for its own guns (`weapon_m1919`) with its own transitions | `reference/blitzkrieg`, `BKArt.sga` |
+| Blitzkrieg's copy of the tree (`art/models/weapons/heavy_machineguns_sync`, which its `completemotiontree.abp` names instead of the stock one) is the stock tree with a layer for its own team guns (`weapon_m1919`, on `m1919a4_hmg_visible` and `m2hb_hmg_visible`): 81 nodes; 11 transitions between them; four animations, the M1919A4's set-up, tear-down, attach and detach, references to its carried model (`m1919a4_hmg_sync`); their 12 events; five actions (the gunner attached to the gun at 2.30 s or 3.85 s, the carried gun hidden at 3.85 s, the set-up tripod shown and hidden through `tripod_hmg_setup`); and the variables they and the carried guns' selectors name (`m1919a4_hmg_visible`, `m2hb_hmg_visible`, `tripod_hmg_setup`, `garrisoned_state`). Its other changes: its stock layer answers its own MG42's variable (`mg_42_hmg_visible`; the stock `mg42_tripod_visible` is no longer declared) and its other guns', with guards against the two; its instant set-up names its own copy of the gun entity's animations, which holds the stock animation byte for byte; the editor's preview action (`_currentview`) and an unused string | `BKArt.sga`, `BKDataPatch.sga`; `BlitzkriegLayerTests` in `test-build-held-weapon-models` |
+| Blitzkrieg's gun entity tree (`heavy_machineguns.rgo`, its M1919A4's and M2HB's) shows the planted gun and hides its set-up tripod at 3.86 s of its 3.87 s set-up (`m1919_set_up`: `hmg_show_mesh`, `act_hide_m1919_setup`), 0.01 s after the gunner is attached (3.85 s); the stock gun entity shows its gun at the end of its set-up, the event time 999. With the M2HB's carried gun shown, the planted gun stayed hidden on its tripod while it fired after some set-ups from carrying, the set-up tripod in front of the gunner; with the stock time, after none. Neither the order of the models in the gunner's blueprint nor the M2HB's 6 s set-up was the cause | runs `20261208T080615Z`, `081652Z`, `083316Z`, `084326Z` (1 of 3 set-ups); `084753Z`, `085048Z` (none of 8); `082754Z` and `083316Z` (3 s: shown, then hidden) |
+| Blitzkrieg's carried M1919A4 and M2HB (`M1919A4_HMG_Sync`, `M2HB_HMG_Sync`, which its `commonmeshes.abp` lists) show their meshes on the guns' variables, the set-up tripod also on `tripod_hmg_setup` and `garrisoned_state`; none of their mesh names is a name of a model the stock list or the US machine gun crew's blueprint holds. The M1919A4 team's crew (`Paratrooper82`) names that list; the M2HB team's crew is the stock US machine gun crew (`MG_Gunner`), whose blueprint names its own carried gun and not the list, in Blitzkrieg too: with the list alone its gunner took the carrying pose with nothing in his hands. The mortars' crews name the stock carried mortars already; the anti-tank guns, howitzers and Nebelwerfer have none | the models' selectors and the crews' blueprints (2026-12-08); run `20261208T075233Z` |
 | One copy serves both model detail levels: the high and the low tree have the same nodes and conditions, the low one names fewer idle variations, and every animation the high one names (82) is in the low `heavy_machine_guns.rga` too; the two `.rgm` differ only in their build time | `scripts/build-held-weapon-models.py`, `test-build-held-weapon-models` |
 | Blitzkrieg's carried M1919A4 and M2HB carry no tripod; their set-up tripod lies at the model's origin, where their own set-up animation puts it down, not under the gun where the stock set-up leaves it. A mesh kept as its own `FOLDMESH` has its vertices in model space and its `DATANODE` holds its bone's world transform; moved by the team weapon's gun bone and the carried gun bone, Blitzkrieg's team weapon gun gives its carried gun (one offset of 4 mm or 2.4 cm for every vertex, normals within 1/127) | `FrameTests` in `test-relic-chunky` |
 
@@ -127,17 +129,42 @@ twice (the stock DLC1 list dropped the MP40 that Pioneers list themselves).
      M1919 and the .50 cal get one drawn from the side of their team-weapon models' gun meshes in the
      stock silhouette's colours and place.
 3. **The gunners' motion tree** (`build-held-weapon-models.py`, `motion_tree`, config
-   `heavy_machine_guns.motion_tree`), as Blitzkrieg's: a copy of the stock high detail tree at a
-   path of its own (`Common\Weapons\Hedgefire_Heavy_Machine_Guns_Sync`), which Hedgefire's copy of
-   `CompleteMotionTree.abp` names instead of the stock one. Its stock `weapon` layer stays as it is;
-   beside it a layer for the held guns (`hf_weapon`), a copy of the stock layer on the held guns'
-   variables without the nodes only a team weapon uses (`browning`, `abandoned`). Every way into its
-   set-up node plays the MG42 gunner's set-up (the stock set-up does; the instant set-up and a crew
-   member's attach are replaced by it; and the step from no held gun straight to set up gets it), and
-   the node plays the gun entity's gunner (below), so the gunner kneels behind the gun however he came
-   there. All three guns take the MG42's set-up: the .30 cal's leaves the carried gun in the gunner's
-   hand, where the gun's own entity takes over in the stock game (run `20261202T195936Z`: kneeling,
-   the M1919 and the .50 cal at his side).
+   `heavy_machine_guns.motion_tree`), as Blitzkrieg's: a copy of the stock high detail tree at a path
+   of its own (`Common\Weapons\Hedgefire_Heavy_Machine_Guns_Sync`), which Hedgefire's copy of
+   `CompleteMotionTree.abp` names instead of the stock one.
+   - **Blitzkrieg's layer for its team guns** (`blitzkrieg_layer`, config `blitzkrieg_layer`): the
+     build ports `weapon_m1919` from Blitzkrieg's copy of the tree exactly as Blitzkrieg has it, read
+     from its archives in the order its module mounts them: the layer's nodes after the stock layer, its
+     transitions, its four animations, their events, the actions they name and the variables they and
+     the carried guns name (the table above). Without it the gunners of the copied M1919A4 and M2HB
+     teams carried no gun and walked beside the gun set up instead of manning it (the owner's scene of
+     2026-12-07; `probe_team_gun_visibility`, run `20261208T064858Z`). Its animations are references
+     to Blitzkrieg's M1919A4 carried model, which the mod carries (`scripts/copy-blitzkrieg-art.py`).
+     The gunners find the carried guns where their blueprints name them (`carried`): Hedgefire's copy of
+     `Common/CommonMeshes.abp` lists Blitzkrieg's two (`M1919A4_HMG_Sync`, `M2HB_HMG_Sync`) as
+     Blitzkrieg's own list does, and its copy of the US machine gun crew's blueprint (`MG_Gunner`, the
+     M2HB team's crew, which names its own carried gun and not that list, in Blitzkrieg too) names the
+     M2HB's after the .30 cal's, as the stock file lists the crew's weapons before his mesh (`after`; run
+     `20261208T075233Z`: without it the M2HB's gunner took the carrying pose with nothing in his hands).
+     With it the copy of Blitzkrieg's gun entity tree shows the planted gun at the end of its set-up, as
+     the stock one does (`scripts/copy-blitzkrieg-art.py`, `art.event_times`), or the M2HB's planted gun
+     stayed hidden after some set-ups (the table above;
+     [blitzkrieg-weapons.md](blitzkrieg-weapons.md#the-defects-seen-in-the-scene-2026-12-08)). Blitzkrieg's other
+     changes to its copy stay out: its stock layer answers its own MG42's variable instead of the stock
+     team's, which would leave the stock MG42 team's gunner without his layer. The build refuses an
+     animation the layer plays under a stock name that is not the stock animation, an action named
+     that the two trees define differently, an event Blitzkrieg adds that the port leaves out, and a
+     variable named that neither tree declares. Without Blitzkrieg installed, the tree built before is
+     kept while it matches the report.
+   - **The held guns' layer**: the stock `weapon` layer stays as it is; after the two team weapon
+     layers, a layer for the held guns (`hf_weapon`), a copy of the stock layer on the held guns'
+     variables without the nodes only a team weapon uses (`browning`, `abandoned`). Every way into its
+     set-up node plays the MG42 gunner's set-up (the stock set-up does; the instant set-up and a crew
+     member's attach are replaced by it; and the step from no held gun straight to set up gets it), and
+     the node plays the gun entity's gunner (below), so the gunner kneels behind the gun however he
+     came there. All three guns take the MG42's set-up: the .30 cal's leaves the carried gun in the
+     gunner's hand, where the gun's own entity takes over in the stock game (run `20261202T195936Z`:
+     kneeling, the M1919 and the .50 cal at his side).
 4. **Blitzkrieg's light machine guns' motion** (`build-held-weapon-models.py`,
    `light_machine_gun_motion`, config `light_machine_guns`), as Blitzkrieg's: its motion object
    (`art/models/weapons/light_machineguns`: the stock MG42's light machine gun motion without the MG42's
@@ -201,9 +228,11 @@ was not tried.
 - `scripts/build-held-weapon-models.py`: the soldier blueprints, the held models, the gunners'
   motion tree (`Data\art\models\races\common\weapons\hedgefire_heavy_machine_guns_sync.*`: the tree,
   its mesh with the gun bones, its own animation file and its simbox), Blitzkrieg's light machine
-  guns' motion (`Data\art\models\weapons\light_machineguns.*`) and the motion blueprint naming both
-  (`Data\art\models\races\common\completemotiontree.abp`); `reports/held-weapon-models.json`, which
-  records the files this build wrote (a run that fails before writing keeps the earlier records).
+  guns' motion (`Data\art\models\weapons\light_machineguns.*`), the motion blueprint naming both
+  (`Data\art\models\races\common\completemotiontree.abp`) and the blueprints naming Blitzkrieg's
+  carried team guns (`Data\art\models\races\common\commonmeshes.abp`,
+  `Data\art\models\races\allies\soldiers\mg_gunner.abp`); `reports/held-weapon-models.json`,
+  which records the files this build wrote (a run that fails before writing keeps the earlier records).
 - `scripts/build-held-weapons.js`: the weapon copies and the heavy machine gun items;
   `reports/held-weapons-verification.json`.
 - `scripts/relic_chunky.py`: reads and writes `.rgm`/`.rgo`/`.rga` files (every stock weapon model
@@ -238,8 +267,11 @@ python scripts/manage.py deploy
 - In game, every army: `probe_held_weapons` (21 weapons on every soldier animator, captures read by
   eye) and `held_heavy_machine_guns` (each gun carried, set up, firing at its own target, moved and
   set up again); after a change to the gunners' tree or the planted guns, `probe_held_hmg_facing` at
-  speed 1 (the set-up and tear-down frame by frame beside the stock team) and the art log of every run
-  (no "Invalid animation" or "Unable to load XRef's anim" line the stock runs lack). Regressions of
+  speed 1 (the set-up and tear-down frame by frame beside the stock team), `probe_team_gun_visibility`
+  (the M1919A4 and M2HB teams beside the stock M1917 team: made, firing, carried),
+  `probe_team_gun_set_ups` (four set-ups from carrying each: one capture is too few for an intermittent
+  fault) and the art log of every run (no "Invalid animation" or "Unable to load XRef's anim" line the
+  stock runs lack); after a change to the copier's retimed events, `test-copy-blitzkrieg-art`. Regressions of
   the features that give and drop these items, and the start-up check (`--boots 20`), since soldier
   blueprints, models and items change.
 
@@ -371,6 +403,34 @@ Skirmish on `2p_argentan_crossroads` at speed 8; run ids are folders under `repo
   changed): 20 clean starts (`20261203T100921Z-boots`).
 - **Data**: `build-held-weapon-models.py --check`, `scripts/verify-toolchain.js` and `manage.py
   check`: ok.
+
+### Blitzkrieg's team guns manned (2026-12-08)
+
+- **As reported** (`probe_team_gun_visibility`, US, the stock M1917 team beside): the M1919A4's gun stood
+  on its tripod once set up and fired, its gunner walking beside it; no gun was carried (`20261208T064010Z`,
+  whose framing hid two teams, and `064858Z`).
+- **Unit tests**: `test-build-held-weapon-models` 65 (`BlitzkriegLayerTests`: the layer, its 11
+  transitions, its four animations, 12 events and five actions are Blitzkrieg's byte for byte, the stock
+  ones unchanged and the instant set-up the stock animation; every variable named is declared as
+  Blitzkrieg declares it; with the M1919A4's or the M2HB's variable on, the layer takes the gunner and no
+  other layer holds a node that plays, with a stock or a held gun's on it rests in `noweaspon`; the carried
+  guns are listed where their gunners find them; `SharedAnimationTests`; the models placed after a named
+  entry), `test-copy-blitzkrieg-art` 4 (the gun entity tree's four end events at 999, nothing else
+  changed; the stock gun shows its gun at 999; a repair matching no event refused), `test-relic-chunky` 24.
+  Put back once each: without the port 17 tests failed; without the M2HB crew's list its test failed.
+- **In game**, in the order the build was fixed (US): with the layer the M1919A4's gunner lay behind his
+  gun on its tripod, fired it and carried it when ordered back (`074756Z`, `075233Z`); the M2HB's lay
+  behind his gun but carried nothing (`075233Z`: his crew's blueprint lacked the carried model); named
+  there, he carried it, and after some set-ups from carrying the gun stood hidden on its tripod while he
+  fired (`080615Z`, `081652Z`, `083316Z`; `probe_team_gun_set_ups`, `084326Z`: 1 of 3); with the gun
+  entity tree's end events at 999, it stood on its tripod after all 12 set-ups (`084753Z`, `085048Z` as an
+  experiment, `085642Z` as built) and the team probe saw both guns carried, set up and firing beside the
+  stock team (`085942Z`). The art logs name no animation or reference the runs before lack.
+- **Regressions** (no failure): `held_heavy_machine_guns` US `20261208T090148Z` and Wehrmacht `090403Z`
+  (10 checks each: the held guns and the stock team), `blitzkrieg_effects` US `090621Z` (33 checks).
+- **Data**: `build-held-weapon-models.py --check`, `copy-blitzkrieg-art.py --check`,
+  `check-blitzkrieg-references.js`, `build-blitzkrieg-weapons.js --check`, `check-identity.py` and
+  `manage.py check`: ok.
 
 ## Manual test scene
 

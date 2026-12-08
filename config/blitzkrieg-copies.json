@@ -102,6 +102,7 @@
                "weapons/german/small_arms/mg_34_lmg/mg_34_lmg",
                "gameplay/props/m1919a6_lmg", "gameplay/props/mg34", "races/axis/projectiles/pzb_rifle_grenades",
                "weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg", "weapons/american/small_arms/m2hb_hmg/m2hb_hmg",
+               "weapons/american/small_arms/m1919a4_hmg/m1919a4_hmg_sync", "weapons/american/small_arms/m2hb_hmg/m2hb_hmg_sync",
                "races/allies/vehicles/m3_37mm/m3_37mm",
                "races/allies/vehicles/m5_antitank_gun/m5_antitank_gun/m5_antitank_gun",
                "races/allies/vehicles/m1a1_75mm_howitzer/m1a1_75mm_howitzer", "races/allies/vehicles/model_1897_field_gun/model_1897_atg",
@@ -124,6 +125,13 @@
                   "sound/weapons/cw_37mm/aw_stuart_shotgun_blast.bsc": "sound/weapons/cw_37mm/cw_stuart_shotgun_blast.bsc",
                   "art/fx/fx_special/xortar_trail_00.bfx": "art/fx/fx_special/mortar_trail_00.bfx"},
     "stand_ins_note": "Files the copies name that Blitzkrieg lacks too (its own misspelt names, silent or invisible in Blitzkrieg as well), supplied under the name the copy uses from the file it evidently meant (ruling of 2026-12-07, after the owner's 'every copy brings its effects and sounds'): the M1919A6's ringout from Blitzkrieg's m1919a6_ringouts (its m1919a6_a6_ringouts plays the same samples); the M3 37 mm gun's canister blast, its main firing sound, from the stock Stuart's cw_stuart_shotgun_blast (the same folder and name; Blitzkrieg's cw_stuart_shotgun_blas2 plays a speech line); the 81 mm mortar shell's trail from the stock mortar_trail_00. The deflect sound Blitzkrieg's mortar hit actions name (deflect_mortar_wood) has no stand-in: the stock game's own grenade actions name a deflect_grenade_wood it lacks too.",
+    "event_times": {
+      "art/models/weapons/heavy_machineguns.rgo": [
+        {"animation": "m1919_set_up", "from": 3.86, "to": 999},
+        {"animation": "m1919_teardown", "from": 3.86, "to": 999}
+      ]
+    },
+    "event_times_note": "Events of a copied motion tree moved to another time (scripts/copy-blitzkrieg-art.py retimed): the animation, by its name in the tree, the time its events fire at, in seconds, and the time they fire at in the copy. Blitzkrieg's gun entity tree for its M1919A4 and M2HB (heavy_machineguns, which both guns' animator blueprints name) shows the planted gun and hides its set-up tripod at 3.86 s of its 3.87 s set-up, and hides them at 3.86 s of its tear-down, 0.01 s after the gunner is attached; the stock gun entity shows its gun at the end of its set-up, an event time of 999. At 3.86 s the M2HB stood hidden on its tripod while it fired after some set-ups from carrying (probe_team_gun_set_ups, run 20261208T084326Z; probe_team_gun_visibility, runs 080615Z, 081652Z, 083316Z); at 999, after none of eight (runs 084753Z, 085048Z). Ruling of 2026-12-08 (docs/blitzkrieg-weapons.md).",
     "textures": ["upgrades/icon_package_anti_tank_m6a3c", "upgrades/icon_upgrade_allied_m1919a6", "upgrades/icon_package_m1941", "upgrades/package_mg34",
                  "upgrades/icon_package_greasegun", "upgrades/icon_upgrade_axis_stg44_scope",
                  "weapons/weapon_bazooka_m6a3c", "weapons/weapon_m1919a6", "weapons/weapon_m1941", "weapons/weapon_m12_trenchgun",

@@ -52,6 +52,17 @@ class BlueprintTextTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build.entries('model = { "A",\n')
 
+    def test_models_go_on_the_lines_after_a_named_entry(self):
+        """Before the soldier's mesh, as the stock blueprints list a soldier's weapons (the M2HB crew's
+        carried gun after the .30 cal's: run 20261208T080615Z)."""
+        text = build.with_models_after(STOCK, ['Allies\\Soldiers\\Weapons\\X'], RIFLEMAN, 'Allies\\Soldiers\\Weapons\\M1_Rifle')
+        self.assertEqual(build.entries(text), ['..\\..\\Common\\CommonMeshes.abp', 'Weapons\\M1_RIFLE', '..\\..\\Allies\\Soldiers\\Weapons\\X',
+                                               'Rifleman\\Rifleman'])
+        self.assertIn('"Weapons\\\\M1_RIFLE", -- in use\r\n\t-- Hedgefire:', text)
+        self.assertEqual(text.replace('\r\n', '\n').count('\n') - STOCK.replace('\r\n', '\n').count('\n'), 2)
+        with self.assertRaises(ValueError):  # only a live entry counts, not a commented one
+            build.with_models_after(STOCK, ['X'], RIFLEMAN, 'Allies\\Soldiers\\Weapons\\Old')
+
 
 class StubModels(build.Models):
     """Blueprints and the variables each model shows, made up."""
@@ -468,7 +479,7 @@ class BlitzkriegHeldModelTests(unittest.TestCase):
             self.assertTrue({(tag + n[len(tag):]).lower() for n in spec['tripod']['meshes']} <= shown)
 
 
-@unittest.skipUnless(ART_HIGH.exists(), 'stock WW2ArtHigh.sga not installed')
+@unittest.skipUnless(BK_ART.exists() and ART_HIGH.exists(), 'Blitzkrieg or the stock archives not installed')
 class MotionTreeTests(unittest.TestCase):
     """The gunners' motion tree with the held guns' layer: a soldier holding a gun is animated as the
     MG42 team weapon's gunner, every way into the set-up node plays the gunner's set-up, and the stock
@@ -482,7 +493,7 @@ class MotionTreeTests(unittest.TestCase):
         import relic_chunky as rc
         cls.config = json.loads(build.CONFIG.read_text(encoding='utf-8'))['heavy_machine_guns']
         cls.tree = cls.config['motion_tree']
-        cls.built = build.motion_tree(cls.config)
+        cls.built = build.motion_tree(cls.config, {})
         high = build.Archive(cls.tree['archive'])
         cls.stock = rc.read(high.read(cls.tree['stock'] + '.rgo'))
         cls.copy = rc.read(cls.built['files'][build.model_path(cls.tree['model']) + '.rgo'])
@@ -673,7 +684,9 @@ class MotionTreeTests(unittest.TestCase):
         files = self.built['files']
         base = build.model_path(self.tree['model'])
         self.assertEqual(self.built['failures'], [])
-        self.assertEqual(self.built['animations'], 82)  # every one in the high and the low animation file
+        # The stock tree's 82, every one in the high and the low animation file, and Blitzkrieg's for its
+        # layer, in the mod's copy of the model they name (the failures check both).
+        self.assertEqual(self.built['animations'], 82 + len(self.built['blitzkrieg_layer']['animations']))
         high, low = (build.Archive(self.tree[k]).read(self.tree['stock'] + '.rgm') for k in ('archive', 'low_archive'))
         self.assertEqual(build.burnt(high), build.burnt(low))
         stock, built = rc.read_bones(rc.read(high)), rc.read_bones(rc.read(files[base + '.rgm']))
@@ -692,7 +705,8 @@ class MotionTreeTests(unittest.TestCase):
         rga = rc.read(self.built['files'][base + '.rga'])
         self.assertEqual(rc.animation_count(next(c for c in rga.chunks if c.cid == b'MODL')), len(build.gunner_names(self.tree)))
         self.assertEqual(rc.animation_count(next(c for c in self.copy.chunks if c.cid == b'MODL')),
-                         rc.animation_count(next(c for c in self.stock.chunks if c.cid == b'MODL')))
+                         rc.animation_count(next(c for c in self.stock.chunks if c.cid == b'MODL'))
+                         + len(self.built['blitzkrieg_layer']['animations']))
         own_model = 'art\\models\\races\\' + self.tree['model'].lower()
         self.assertFalse([x for c, _ in rc.walk(self.copy.chunks) if c.cid == b'XREF' for x in [rc.read_xref(c.data)] if x[0].lower() == own_model])
 
@@ -715,6 +729,210 @@ class MotionTreeTests(unittest.TestCase):
         after = [build.resolve(blueprint, e) for e in build.entries(text)]
         self.assertEqual(after, [build.model_path(self.tree['model']) if e == self.tree['stock'] else e for e in before])
         self.assertEqual(text.count('\r\n'), stock.count('\r\n') + 1)  # one comment line added
+
+
+@unittest.skipUnless(BK_ART.exists() and ART_HIGH.exists(), 'Blitzkrieg or the stock archives not installed')
+class BlitzkriegLayerTests(unittest.TestCase):
+    """Blitzkrieg's layer for its own team guns (weapon_m1919) in the gunners' tree, as Blitzkrieg has it, so
+    that the copied M1919A4 and M2HB teams' gunners carry, set up and man their guns (the owner's scene of
+    2026-12-07; run 20261208T064858Z: on the stock tree the gunner walked beside the gun set up and carried
+    none): its nodes, transitions, animations, events and actions are Blitzkrieg's, every variable they and
+    the carried guns' models name is declared as Blitzkrieg declares it, and the stock layer is untouched."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        import relic_chunky as rc
+        cls.config = json.loads(build.CONFIG.read_text(encoding='utf-8'))['heavy_machine_guns']
+        cls.tree = cls.config['motion_tree']
+        cls.port = cls.tree['blitzkrieg_layer']
+        cls.layer = cls.port['layer']
+        cls.built = build.motion_tree(cls.config, {})
+        cls.copy = rc.read(cls.built['files'][build.model_path(cls.tree['model']) + '.rgo'])
+        cls.stock = rc.read(build.Archive(cls.tree['archive']).read(cls.tree['stock'] + '.rgo'))
+        cls.archives = [build.Archive(path) for path in cls.port['archives']]
+        cls.theirs = rc.read(cls.blitzkrieg(cls.port['model'] + '.rgo'))
+
+    @classmethod
+    def blitzkrieg(cls, path):
+        """A file of Blitzkrieg's, as its module mounts its archives."""
+        return next(d for d in (a.read(path) for a in cls.archives) if d is not None)
+
+    def nodes(self, chunky):
+        return build.node_paths(next(c for c in build.chunk(chunky.chunks, b'MTRE').children if c.cid == b'NODE'))
+
+    def transitions(self, chunky):
+        return [c for c in build.chunk(chunky.chunks, b'MTRE').children if c.cid == b'TRNS']
+
+    def inside(self, transition):
+        import relic_chunky as rc
+        step = rc.read_transition(build.chunk(transition.children, b'DATA').data)
+        return all(p == self.layer or p.startswith(self.layer + '|') for p in (step.source, step.target))
+
+    def events(self, chunky):
+        kids = build.chunk(chunky.chunks, b'EVCT').children
+        return [(kids[i].data, kids[i + 1].data) for i in range(0, len(kids), 2)]
+
+    def actions(self, chunky):
+        return {c.label: c.data for c in build.chunk(chunky.chunks, b'ACTC').children}
+
+    def test_the_layer_is_blitzkriegs_beside_the_stock_one(self):
+        import relic_chunky as rc
+        ours, theirs = self.nodes(self.copy), self.nodes(self.theirs)
+        self.assertEqual(rc._write(ours[self.layer]), rc._write(theirs[self.layer]))
+        parent = ours[self.layer.rsplit('|', 1)[0]]
+        self.assertEqual([c.label for c in parent.children if c.cid == b'NODE'],
+                         [self.tree['layer'].rsplit('|', 1)[1], self.layer.rsplit('|', 1)[1], self.tree['held_layer']])
+
+    def test_its_transitions_are_blitzkriegs_after_the_stock_ones(self):
+        import relic_chunky as rc
+        theirs = [rc._write(t) for t in self.transitions(self.theirs) if self.inside(t)]
+        self.assertEqual(len(theirs), 11)
+        stock = len(self.transitions(self.stock))
+        self.assertEqual([rc._write(t) for t in self.transitions(self.copy)][stock:stock + len(theirs)], theirs)
+        self.assertEqual(len([t for t in self.transitions(self.copy) if self.inside(t)]), len(theirs))
+
+    def test_the_animations_it_plays_are_blitzkriegs(self):
+        """The four it adds are Blitzkrieg's references to its M1919A4's carried model; the stock tree's stay
+        as they are. One it shares with the stock tree, the instant set-up, Blitzkrieg takes from its own
+        copy of the gun entity's animations, which holds the stock animation byte for byte."""
+        import relic_chunky as rc
+        anims = lambda chunky: {c.label.lower(): c for c in build.chunk(chunky.chunks, b'MODL').children if c.cid == b'ANIM'}
+        ours, stock, theirs = anims(self.copy), anims(self.stock), anims(self.theirs)
+        added = [label for label in ours if label not in stock]
+        self.assertEqual(added, ['m1919_sync_setup', 'm1919_sync_attach', 'm1919_sync_teardown', 'm1919_sync_detach'])
+        self.assertEqual(self.built['blitzkrieg_layer']['animations'], [ours[label].label for label in added])
+        for label in added:
+            self.assertEqual(rc._write(ours[label]), rc._write(theirs[label]))
+        for label, anim in stock.items():
+            self.assertEqual(rc._write(ours[label]), rc._write(anim), label)
+        steps = [t for t in self.transitions(self.copy) if self.inside(t)]
+        played = {rc._string(c.data, 0)[0].lower() for c, _ in rc.walk([self.nodes(self.copy)[self.layer]] + steps)
+                  if c.cid == b'MOTN' and len(c.data) > 4}
+        self.assertLessEqual(played, set(ours))
+        self.assertEqual(sorted(label for label in played & set(stock) if rc._write(stock[label]) != rc._write(theirs[label])), ['instant_setup'])
+        animation = lambda rga, name: next(rc._write(c) for c, _ in rc.walk(rc.read(rga).chunks)
+                                           if c.kind == b'FOLD' and c.cid == b'ANIM' and c.label.lower() == name.lower())
+        model, name = rc.read_xref(build.chunk(theirs['instant_setup'].children, b'XREF').data)
+        self.assertEqual(animation(self.blitzkrieg(model.replace('\\', '/').lower() + '.rga'), name),
+                         animation(build.Archive(self.tree['archive']).read(self.tree['animations']), name))
+
+    def test_its_events_and_actions_are_blitzkriegs(self):
+        """Blitzkrieg's twelve events of the four animations follow the stock events; every action an event
+        names is the tree's; the five actions they add are Blitzkrieg's, and the stock ones, the editor's
+        preview action (_currentview) included, stay as they are."""
+        import relic_chunky as rc
+        stock, ours, theirs = self.events(self.stock), self.events(self.copy), self.events(self.theirs)
+        self.assertEqual(ours[:len(stock)], stock)
+        self.assertEqual(ours[len(stock):], [e for e in theirs if e not in stock])
+        self.assertEqual(len(ours) - len(stock), 12)
+        mine, base, bk = self.actions(self.copy), self.actions(self.stock), self.actions(self.theirs)
+        named = {rc._string(e, rc._string(e, 0)[1] + 4)[0] for e, _ in ours}
+        self.assertLessEqual(named, set(mine))
+        self.assertEqual({k: v for k, v in mine.items() if k in base}, base)
+        added = [k for k in mine if k not in base]
+        self.assertEqual(added, ['act_hide_m1919_setup', 'act_show_m1919_setup', 'hmg_attach_skeleton_2.30',
+                                 'carried_hmg_hide_mesh_3.85', 'hmg_attach_skeleton_3.85'])
+        for name in added + sorted(named & set(base)):
+            self.assertEqual(mine[name], bk[name], name)
+
+    def test_every_variable_it_names_is_declared_as_blitzkrieg_declares_it(self):
+        """Its nodes, transitions and events, the states its actions set and the selectors of the carried
+        guns the slot weapon list adds name four variables the stock tree does not declare; a condition on a
+        variable that no model of the soldier declares never holds (docs/held-weapon-models.md)."""
+        import relic_chunky as rc
+        declared = lambda chunky: rc.read_variables(build.chunk(chunky.chunks, b'DTBP').data)[1]
+        ours, stock, theirs = declared(self.copy), declared(self.stock), declared(self.theirs)
+        self.assertEqual(ours[:len(stock)], stock)
+        bk = {v.name.lower(): v for v in theirs}
+        added = [v for v in ours[len(stock):] if v.name.lower() in bk]
+        self.assertEqual(sorted(v.name for v in added), ['garrisoned_state', 'm1919a4_hmg_visible', 'm2hb_hmg_visible', 'tripod_hmg_setup'])
+        for v in added:
+            self.assertEqual((v.values, v.default), (bk[v.name.lower()].values, bk[v.name.lower()].default), v.name)
+        steps = [t for t in self.transitions(self.copy) if self.inside(t)]
+        lists = [c.data for c, _ in rc.walk([self.nodes(self.copy)[self.layer]] + steps) if c.cid == b'CNBP']
+        lists += [c for _, c in self.events(self.copy)]
+        names = {x.variable.lower() for data in lists for x in rc.read_conditions(data)}
+        for model in {m for carried in self.tree['carried'] for m in carried['models']}:
+            rgo = rc.read((build.DATA / (build.model_path(model) + '.rgo')).read_bytes())
+            names |= {x.variable.lower() for s in rc.selectors(rgo) for x in s.conditions}
+        actions = b''.join(self.actions(self.copy).values())
+        names |= {v.name.lower() for v in theirs if rc.pack(v.name) in actions}
+        self.assertLessEqual(names, {v.name.lower() for v in ours})
+        self.assertIn('tripod_hmg_setup', names)
+
+    def test_a_blitzkrieg_gunner_takes_its_layer_and_no_other(self):
+        """With the M1919A4's or the M2HB's variable on, the layer takes the gunner (carrying while unarmed,
+        the set-up node once set up) and neither the stock nor the held layer holds a node that plays; with a
+        stock team weapon's or a held gun's on, the layer rests in its noweaspon node."""
+        import relic_chunky as rc
+        nodes = self.nodes(self.copy)
+        holds = lambda path, values: rc.holds(rc.read_conditions(build.chunk(nodes[path].children, b'CNBP').data), values)
+        guns = ['m1919a4_hmg_visible', 'm2hb_hmg_visible']
+        others = [v.lower() for v in self.tree['team_variables']] + [g['variable'].lower() for g in self.config['guns']]
+        base = {'locomotion': 'stand_stop', 'mood': 'calm', 'suppression': 'normal', 'heavymachinegun_ownership': 'owner',
+                'heavymachinegun_attach': 'detached', **{v: 'off' for v in guns + others}}
+        held_layer = self.tree['layer'].rsplit('|', 1)[0] + '|' + self.tree['held_layer']
+        for gun in guns:
+            for state in ('unarmed', 'ready', 'fire'):
+                values = {**base, gun: 'on', 'heavymachinegun_state': state}
+                with self.subTest(gun=gun, state=state):
+                    self.assertTrue(holds(self.layer + '|-', values))
+                    self.assertFalse(holds(self.layer + '|noweaspon', values))
+                    self.assertEqual(holds(self.layer + '|-|mobile', values), state == 'unarmed')
+                    self.assertEqual(holds(self.layer + '|-|setup', values) and holds(self.layer + '|-|setup|m1919', values), state != 'unarmed')
+                    for other in (self.tree['layer'], held_layer):
+                        self.assertFalse(holds(other + '|-', values), other)
+                        self.assertFalse(holds(other + '|invisible', values), other)
+        for other in others:
+            values = {**base, other: 'on', 'heavymachinegun_state': 'unarmed'}
+            with self.subTest(other=other):
+                self.assertFalse(holds(self.layer + '|-', values))
+                self.assertTrue(holds(self.layer + '|noweaspon', values))
+
+    def test_the_carried_guns_are_listed_where_their_gunners_find_them(self):
+        """Each list is its stock blueprint with the carried models added, which the mod holds: the slot
+        weapon list every soldier names, as Blitzkrieg's commonmeshes.abp lists them (run 20261208T064858Z:
+        no gun carried), and the M2HB crew's own animator, the stock US machine gun crew's, which names its
+        own carried gun and not the slot weapon list, in Blitzkrieg too (run 20261208T075233Z: the M2HB's
+        gunner carried nothing)."""
+        lists = {c['blueprint']: [build.model_path(m) for m in c['models']] for c in self.tree['carried']}
+        for carried in self.tree['carried']:
+            blueprint = carried['blueprint']
+            with self.subTest(blueprint=blueprint):
+                stock = build.Archive(carried['archive']).read(blueprint).decode('latin-1')
+                text = self.built['files'][blueprint].decode('latin-1')
+                expected = [build.resolve(blueprint, e) for e in build.entries(stock)]
+                at = expected.index(build.model_path(carried['after'])) + 1 if carried.get('after') else len(expected)
+                expected[at:at] = lists[blueprint]
+                self.assertEqual([build.resolve(blueprint, e) for e in build.entries(text)], expected)
+                for model in lists[blueprint]:
+                    for ext in ('.rgo', '.rgm'):
+                        self.assertTrue((build.DATA / (model + ext)).is_file(), model + ext)
+        common = 'art/models/races/common/commonmeshes.abp'
+        theirs = {build.resolve(common, e) for e in build.entries(self.blitzkrieg(common).decode('latin-1'))}
+        self.assertLessEqual(set(lists[common]), theirs)
+        self.assertIn('art/models/weapons/american/small_arms/m2hb_hmg/m2hb_hmg_sync', lists['art/models/races/allies/soldiers/mg_gunner.abp'])
+
+
+class SharedAnimationTests(unittest.TestCase):
+    """An animation Blitzkrieg's layer plays under a name the stock tree has is taken as the stock tree has
+    it only when it is the same animation: the same chunk, or references to the same bytes (Blitzkrieg's
+    instant set-up names its own copy of the stock animation)."""
+
+    def anim(self, model, name):
+        import relic_chunky as rc
+        xref = rc.Chunk(b'DATA', b'XREF', 1, b'', b'', rc.pack(model) + rc.pack(name))
+        return rc.Chunk(b'FOLD', b'ANIM', 1, b'', b'Instant_Setup\x00', children=[xref])
+
+    def test_references_to_the_same_bytes_are_the_same_animation(self):
+        files = {('a', 'x'): b'one', ('b', 'x'): b'one', ('c', 'x'): b'two'}
+        animation = lambda model, name: files.get((model, name))
+        ours = self.anim('a', 'x')
+        self.assertTrue(build.same_animation(ours, self.anim('a', 'x'), animation))
+        self.assertTrue(build.same_animation(ours, self.anim('b', 'x'), animation))
+        self.assertFalse(build.same_animation(ours, self.anim('c', 'x'), animation))
+        self.assertFalse(build.same_animation(ours, self.anim('d', 'x'), animation))  # found nowhere
 
 
 class TakenOffTests(unittest.TestCase):

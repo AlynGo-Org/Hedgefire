@@ -1,0 +1,94 @@
+-- Probe (2026-12-08): how often Blitzkrieg's M2HB team's planted gun stays hidden after a set-up from
+-- carrying, beside the M1919A4 team (the control, whose gun has always shown). With the M2HB's carried model
+-- on its crew's blueprint (MG_Gunner), the gun stood hidden on its tripod while it fired after such a
+-- set-up in three runs of probe_team_gun_visibility of four (20261208T080615Z, 081652Z, 083316Z; shown in
+-- 082754Z); without the carried model it showed in the one run that saw it (075233Z). One capture per
+-- set-up is too few to tell a cause from chance, so each team here sets up from carrying four times.
+-- Both teams on held_heavy_machine_guns' ground, 12 m apart, each with an enemy line squad RANGE m in
+-- front, held above half health and passive. Four times: each team is ordered back (alternately BACK m
+-- behind its place and to its place), captured carrying 8 s later, then ordered to attack its enemy and
+-- captured set up and firing 10 s after that (close-ups: orbit 0, zoom 10).
+-- Answer: with Blitzkrieg's gun entity tree, the M2HB stood hidden on its tripod after 1 of 3 set-ups
+-- (run 20261208T084326Z; a stray set-up tripod by the M1919A4 too). Its set-up shows the planted gun at
+-- 3.86 s of 3.87 s; moved to the stock end-of-animation time (999), the gun stood on its tripod after every
+-- one of 12 set-ups (runs 084753Z, 085048Z as an experiment on the mod's copy, 085642Z as built:
+-- config/blitzkrieg-copies.json art.event_times; docs/blitzkrieg-weapons.md).
+-- Run: python scripts/run-runtime-test.py probe_team_gun_set_ups --race allies --enemy-race axis --game-option SLOC=1 --speed 1 --timeout 400
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 380
+
+local TEAMS = {
+	{id = "m2hb", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.lua"},
+	{id = "m1919a4", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.lua"},
+}
+local ENEMY = "sbps/races/axis/soldiers/grenadier_squad.lua"
+local SPACING, RANGE, BACK, CYCLES = 12, 18, 8, 4
+-- held_heavy_machine_guns' facing: +x and -z, the camera (orbit 0) looking along +z.
+local DX, DZ = 0.7071, -0.7071
+local me = Game_GetLocalPlayer()
+local groups, targets, places = {}, {}, {}
+local function toward(p, distance) return World_Pos(p.x + DX * distance, p.y, p.z + DZ * distance) end
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		if World_GetPlayerAt(i) ~= me then return World_GetPlayerAt(i) end
+	end
+end
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function capture(tag)
+	local steps = {}
+	for i = 1, table.getn(TEAMS) do
+		table.insert(steps, {name = tag .. " " .. TEAMS[i].id, wait = 2, run = function()
+			if SGroup_CountSpawned(groups[i]) == 0 then return end
+			Camera_FocusOnPosition(Squad_GetPosition(squadOf(groups[i])), false)
+			pcall(Camera_SetOrbit, 0)
+			pcall(Camera_SetZoomDist, 10)
+			pcall(Camera_SetDeclination, 0.6)
+			TZ_Capture(tag .. "-" .. TEAMS[i].id)
+		end})
+	end
+	return steps
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+		FOW_RevealAll()
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+		-- Both rows inside the map: when -z points out of it, the teams stand further in.
+		local inward = Player_GetStartingPosition(me).z > 0 and -1 or 1
+		local c = TZ_NearStart(40, 25 + (inward > 0 and 32 or 0))
+		for i = 1, table.getn(TEAMS) do
+			places[i] = World_Pos(c.x + (i - 1) * SPACING, c.y, c.z)
+			groups[i] = SGroup_Create("tz_ptgs_" .. TEAMS[i].id)
+			Util_CreateSquads(me, groups[i], BP_GetSquadBlueprint(TEAMS[i].squad), places[i], nil, 1, nil, nil, nil, nil, toward(places[i], 10))
+			SGroup_SetInvulnerable(groups[i], true)
+			targets[i] = SGroup_Create("tz_ptgs_target_" .. TEAMS[i].id)
+			Util_CreateSquads(opponent(), targets[i], BP_GetSquadBlueprint(ENEMY), toward(places[i], RANGE))
+			pcall(Squad_SetRetaliationPlan, squadOf(targets[i]), "empty-plan")
+			pcall(Squad_SetReactionPlan, squadOf(targets[i]), "empty-plan")
+			pcall(Squad_SetInvulnerableMinCap, squadOf(targets[i]), 0.5, -1)
+		end
+	end},
+}
+for cycle = 1, CYCLES do
+	table.insert(steps, {name = "back " .. cycle, wait = 4, run = function()
+		for i = 1, table.getn(TEAMS) do
+			Cmd_Move(groups[i], math.mod(cycle, 2) == 1 and toward(places[i], -BACK) or places[i])
+		end
+	end})
+	table.insert(steps, {name = "walking " .. cycle, wait = 6, run = function() end})
+	TZ_Append(steps, capture(cycle .. "-carried"))
+	table.insert(steps, {name = "attack " .. cycle, wait = 1, run = function()
+		for i = 1, table.getn(TEAMS) do Cmd_Attack(groups[i], targets[i]) end
+	end})
+	table.insert(steps, {name = "setting up " .. cycle, wait = 10, run = function() end})
+	TZ_Append(steps, capture(cycle .. "-set-up"))
+end
+table.insert(steps, {name = "end", wait = 1, run = function() TZ_Check("probe ran", true, "read the captures") end})
+TZ_Run(steps)

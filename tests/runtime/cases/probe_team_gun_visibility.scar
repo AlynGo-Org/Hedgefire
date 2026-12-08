@@ -3,14 +3,15 @@
 -- fires). Their guns' meshes (art/models/weapons/american/small_arms/<gun>/<gun>.rgo) show only while the
 -- animator variable the gun's weapon names (weapon_bag anim_table visibility_name: m1919a4_hmg_visible,
 -- m2hb_hmg_visible) is on, besides the state conditions of the model itself.
--- The tester's three machine gun teams side by side on the open lane from the western start (run
--- 20261208T064010Z put two of them behind the HQ and under the command panel): the stock M1917 (the
--- control), the M1919A4 and the M2HB, each with an enemy line squad 25 m in front, held above half
--- health. Each team is captured in a close-up (focused on it, orbit 0, zoom 10, as held_heavy_machine_guns
--- looks at its gunners):
+-- The tester's three machine gun teams side by side on held_heavy_machine_guns' ground (runs
+-- 20261208T064010Z, behind the HQ, and 074756Z, on lanes from the western start, had trees hide some of
+-- them): the stock M1917 (the control), the M1919A4 and the M2HB, 10 m apart, each with an enemy line
+-- squad RANGE m in front, held above half health. Each team is captured in a close-up (focused on it,
+-- orbit 0, zoom 10, as held_heavy_machine_guns looks at its gunners, their front and right side):
 -- 1. as made; 2. after it is ordered to fire at its target; 3. after each copy's gun entity is given its
---    visibility variable by SCAR (Entity_SetAnimatorVariable, 1); 4. while it moves 15 m back, its gun
---    carried. Logged per team: its entities' blueprints and whether each is the gun.
+--    visibility variable by SCAR (Entity_SetAnimatorVariable, 1); 4. after it is ordered 15 m back (its
+--    gun torn down and carried); 5. walking forward again, past where it stood, its gun carried.
+--    Logged per team: its entities' blueprints and whether each is the gun.
 -- Answers by the captures: a copy's gun visible from the start (the variable is not the cause); visible
 -- only after step 2 (the engine does not set it for a team weapon); never visible (another cause: the
 -- model's other conditions or its meshes).
@@ -18,6 +19,14 @@
 -- tripod once set up, and setting its variable changes nothing; its gunner walks beside it instead of
 -- manning it, and a carried gun shows nowhere. The gunners' motion tree lacked Blitzkrieg's layer for its
 -- team guns (weapon_m1919) and the carried models its commonmeshes.abp lists (docs/held-weapon-models.md).
+-- With them (runs 20261208T074756Z, 075233Z), the M1919A4's gunner lies behind his gun on its tripod
+-- and fires it, and carries it when ordered back; the M2HB's lies behind his gun and fires it, but took
+-- the carrying pose with nothing in his hands: his crew's blueprint (MG_Gunner) names its own carried gun
+-- and not the slot weapon list, in Blitzkrieg too (docs/held-weapon-models.md, the carried guns). Named
+-- there (runs 080615Z, 081652Z, 083316Z), he carried it, but after some set-ups from carrying the gun
+-- stood hidden on its tripod while he fired: Blitzkrieg's gun entity shows it at 3.86 s of its 3.87 s
+-- set-up; at the stock end-of-animation time it shows after every set-up (probe_team_gun_set_ups,
+-- docs/blitzkrieg-weapons.md).
 -- Run: python scripts/run-runtime-test.py probe_team_gun_visibility --race allies --enemy-race axis --game-option SLOC=1 --speed 1 --timeout 300
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -25,15 +34,20 @@ TZ_MAX_SPEED = 1
 TZ_WATCHDOG_SECONDS = 280
 
 local TEAMS = {
-	{id = "m1917", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section.lua", dz = 92},
-	{id = "m1919a4", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.lua", dz = 104,
+	{id = "m1917", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section.lua"},
+	{id = "m1919a4", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.lua",
 		gun = "ebps/gameplay/props/m1919a4_30cal_hmg.lua", variable = "m1919a4_hmg_visible"},
-	{id = "m2hb", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.lua", dz = 116,
+	{id = "m2hb", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.lua",
 		gun = "ebps/gameplay/props/m2hb_50cal_hmg.lua", variable = "m2hb_hmg_visible"},
 }
 local ENEMY = "sbps/races/axis/soldiers/grenadier_squad.lua"
+local SPACING, RANGE = 10, 32
+-- The teams face +x and -z (held_heavy_machine_guns): the camera (orbit 0) looks along +z, so it sees
+-- their front and right side; each one's enemy stands RANGE m that way.
+local DX, DZ = 0.7071, -0.7071
 local me = Game_GetLocalPlayer()
-local groups, targets = {}, {}
+local groups, targets, places = {}, {}, {}
+local function toward(p, distance) return World_Pos(p.x + DX * distance, p.y, p.z + DZ * distance) end
 
 local function opponent()
 	for i = 1, World_GetPlayerCount() do
@@ -70,13 +84,17 @@ local steps = {
 		local ours = {}
 		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
 		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+		-- Both rows inside the map: when -z points out of it, the teams stand RANGE m further in.
+		local inward = Player_GetStartingPosition(me).z > 0 and -1 or 1
+		local c = TZ_NearStart(40, 25 + (inward > 0 and RANGE or 0))
 		for i = 1, table.getn(TEAMS) do
 			local team = TEAMS[i]
+			places[i] = World_Pos(c.x + (i - 2) * SPACING, c.y, c.z)
 			groups[i] = SGroup_Create("tz_ptgv_" .. team.id)
-			Util_CreateSquads(me, groups[i], BP_GetSquadBlueprint(team.squad), TZ_NearStart(25, team.dz), nil, 1, nil, nil, nil, nil, TZ_NearStart(50, team.dz))
+			Util_CreateSquads(me, groups[i], BP_GetSquadBlueprint(team.squad), places[i], nil, 1, nil, nil, nil, nil, toward(places[i], 10))
 			SGroup_SetInvulnerable(groups[i], true)
 			targets[i] = SGroup_Create("tz_ptgv_target_" .. team.id)
-			Util_CreateSquads(opponent(), targets[i], BP_GetSquadBlueprint(ENEMY), TZ_NearStart(50, team.dz))
+			Util_CreateSquads(opponent(), targets[i], BP_GetSquadBlueprint(ENEMY), toward(places[i], RANGE))
 			pcall(Squad_SetRetaliationPlan, squadOf(targets[i]), "empty-plan")
 			pcall(Squad_SetReactionPlan, squadOf(targets[i]), "empty-plan")
 			pcall(Squad_SetInvulnerableMinCap, squadOf(targets[i]), 0.5, -1)
@@ -121,9 +139,14 @@ TZ_Append(steps, {
 })
 TZ_Append(steps, closeUps("3-variable-set"))
 table.insert(steps, {name = "move back", wait = 1, run = function()
-	for i = 1, table.getn(TEAMS) do Cmd_Move(groups[i], TZ_NearStart(10, TEAMS[i].dz)) end
+	for i = 1, table.getn(TEAMS) do Cmd_Move(groups[i], toward(places[i], -15)) end
 end})
 table.insert(steps, {name = "packing", wait = 4, run = function() end})
 TZ_Append(steps, closeUps("4-carried"))
+table.insert(steps, {name = "move on", wait = 1, run = function()
+	for i = 1, table.getn(TEAMS) do Cmd_Move(groups[i], toward(places[i], 12)) end
+end})
+table.insert(steps, {name = "walking", wait = 5, run = function() end})
+TZ_Append(steps, closeUps("5-walking"))
 table.insert(steps, {name = "end", wait = 3, run = function() TZ_Check("probe ran", true, "read the captures and the art and warnings logs") end})
 TZ_Run(steps)
