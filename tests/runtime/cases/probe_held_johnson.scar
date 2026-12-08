@@ -1,0 +1,115 @@
+-- Probe (2026-12-07): which soldier stands in a broken pose holding Blitzkrieg's M1941 Johnson (the
+-- owner's scene of 2026-12-07: "one hand-held weapon is not held, its soldier standing in a broken pose";
+-- the M1941 as far as the picture shows). The Johnson, the M1919A6 and the MG34 are moved by the copy of
+-- Blitzkrieg's light machine gun motion object (docs/held-weapon-models.md, item 4), which each
+-- soldier's motion blueprint lists.
+-- For the army of the run (--race allies or allies_commonwealth): each squad kind the shops hand
+-- weapons to (config/weapon-production.json ai.receivers) in a row on the open lane from the western
+-- start, 12 m apart (run 20261208T064139Z placed them by the HQ, too far and hidden to judge), each given
+-- the M1941 (and, for the US riflemen, the M1919A6 beside, as a control on the same motion), then each
+-- captured in a close-up (orbit 0, zoom 9): 1. standing; 2. moving 10 m; 3. firing at an enemy line squad
+-- 30 m beyond the row, held above half health.
+-- Logged per squad: the items it holds. The art log's invalid animations name what the motion lacks.
+-- Answer (runs 20261208T065039Z US, 065232Z British): no broken pose in any of the eight squad kinds,
+-- standing, moving or firing; the owner's broken pose was not reproduced (docs/blitzkrieg-weapons.md).
+-- Run: python scripts/run-runtime-test.py probe_held_johnson --race <race> --enemy-race axis --game-option SLOC=1 --speed 1 --timeout 300
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 280
+
+local JOHNSON = "slot_item/allies_m1941_lmg_item.lua"
+local M1919A6 = "slot_item/allies_m1919a6_lmg_item.lua"
+local SQUADS = {
+	allies = {
+		{id = "riflemen", squad = "sbps/races/allies/soldiers/rifleman_squad.lua", item = JOHNSON},
+		{id = "airborne", squad = "sbps/races/allies/soldiers/airborne_infantry.lua", item = JOHNSON},
+		{id = "rangers", squad = "sbps/races/allies/soldiers/ranger_team.lua", item = JOHNSON},
+		{id = "engineers", squad = "sbps/races/allies/soldiers/engineer_infantry.lua", item = JOHNSON},
+		{id = "riflemen_m1919a6", squad = "sbps/races/allies/soldiers/rifleman_squad.lua", item = M1919A6},
+	},
+	allies_commonwealth = {
+		{id = "section", squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", item = JOHNSON},
+		{id = "canadians", squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.lua", item = JOHNSON},
+		{id = "commandos", squad = "sbps/races/allies_commonwealth/soldiers/commando_squad.lua", item = JOHNSON},
+		{id = "sappers", squad = "sbps/races/allies_commonwealth/soldiers/sapper_squad.lua", item = JOHNSON},
+	},
+}
+local ENEMY = "sbps/races/axis/soldiers/grenadier_squad.lua"
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local list = SQUADS[race] or {}
+local groups, target = {}, nil
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		if World_GetPlayerAt(i) ~= me then return World_GetPlayerAt(i) end
+	end
+end
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function spot(i, ahead) return TZ_NearStart(25 + (ahead or 0), 88 + 12 * i) end
+-- Close-ups of every squad, `tag` in the capture names.
+local function closeUps(tag)
+	local steps = {}
+	for i = 1, table.getn(list) do
+		table.insert(steps, {name = tag .. " " .. list[i].id, wait = 2, run = function()
+			if SGroup_CountSpawned(groups[i]) == 0 then return end
+			Camera_FocusOnPosition(Squad_GetPosition(squadOf(groups[i])), false)
+			pcall(Camera_SetOrbit, 0)
+			pcall(Camera_SetZoomDist, 9)
+			pcall(Camera_SetDeclination, 0.6)
+			TZ_Capture(tag .. "-" .. list[i].id)
+		end})
+	end
+	return steps
+end
+
+local steps = {
+	{name = "setup", run = function()
+		if not TZ_Check("an army with squads to try", table.getn(list) > 0, race) then TZ_Finish() return end
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+		FOW_RevealAll()
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+		for i = 1, table.getn(list) do
+			groups[i] = SGroup_Create("tz_phj_" .. list[i].id)
+			Util_CreateSquads(me, groups[i], BP_GetSquadBlueprint(list[i].squad), spot(i), nil, 1, nil, nil, nil, nil, spot(i, 20))
+			SGroup_SetInvulnerable(groups[i], true)
+		end
+		target = SGroup_Create("tz_phj_target")
+		Util_CreateSquads(opponent(), target, BP_GetSquadBlueprint(ENEMY), spot(math.ceil(table.getn(list) / 2), 40))
+		pcall(Squad_SetRetaliationPlan, squadOf(target), "empty-plan")
+		pcall(Squad_SetReactionPlan, squadOf(target), "empty-plan")
+		pcall(Squad_SetInvulnerableMinCap, squadOf(target), 0.5, -1)
+		-- The target, 40 m from the row, takes no harm until the attack.
+		SGroup_SetInvulnerable(target, true)
+	end},
+	{name = "give", wait = 2, run = function()
+		for i = 1, table.getn(list) do
+			local ok, problem = pcall(Squad_GiveSlotItem, squadOf(groups[i]), BP_GetSlotItemBlueprint(list[i].item))
+			TZ_Log("info", list[i].id .. ": given " .. list[i].item .. ": " .. tostring(ok) .. (ok and "" or (" " .. tostring(problem))))
+		end
+	end},
+	{name = "held", wait = 4, run = function()
+		for i = 1, table.getn(list) do
+			TZ_Log("info", list[i].id .. ": " .. Squad_Count(squadOf(groups[i])) .. " men, " .. Squad_GetSlotItemCount(squadOf(groups[i])) .. " items")
+		end
+	end},
+}
+TZ_Append(steps, closeUps("1-standing"))
+table.insert(steps, {name = "move", wait = 1, run = function()
+	for i = 1, table.getn(list) do Cmd_Move(groups[i], spot(i, 10)) end
+end})
+TZ_Append(steps, closeUps("2-moving"))
+table.insert(steps, {name = "attack", wait = 4, run = function()
+	SGroup_SetInvulnerable(target, false)
+	pcall(Squad_SetInvulnerableMinCap, squadOf(target), 0.5, -1)
+	for i = 1, table.getn(list) do Cmd_Attack(groups[i], target) end
+end})
+table.insert(steps, {name = "firing", wait = 5, run = function() end})
+TZ_Append(steps, closeUps("3-firing"))
+table.insert(steps, {name = "end", wait = 3, run = function() TZ_Check("probe ran", true, "read the captures and the art log") end})
+TZ_Run(steps)

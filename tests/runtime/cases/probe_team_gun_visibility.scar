@@ -1,0 +1,129 @@
+-- Probe (2026-12-07): why Blitzkrieg's M1919A4 and M2HB teams show no gun (the owner's scene of
+-- 2026-12-07; run 20261206T150128Z's capture shows the M1919A4 team's marker over empty ground while it
+-- fires). Their guns' meshes (art/models/weapons/american/small_arms/<gun>/<gun>.rgo) show only while the
+-- animator variable the gun's weapon names (weapon_bag anim_table visibility_name: m1919a4_hmg_visible,
+-- m2hb_hmg_visible) is on, besides the state conditions of the model itself.
+-- The tester's three machine gun teams side by side on the open lane from the western start (run
+-- 20261208T064010Z put two of them behind the HQ and under the command panel): the stock M1917 (the
+-- control), the M1919A4 and the M2HB, each with an enemy line squad 25 m in front, held above half
+-- health. Each team is captured in a close-up (focused on it, orbit 0, zoom 10, as held_heavy_machine_guns
+-- looks at its gunners):
+-- 1. as made; 2. after it is ordered to fire at its target; 3. after each copy's gun entity is given its
+--    visibility variable by SCAR (Entity_SetAnimatorVariable, 1); 4. while it moves 15 m back, its gun
+--    carried. Logged per team: its entities' blueprints and whether each is the gun.
+-- Answers by the captures: a copy's gun visible from the start (the variable is not the cause); visible
+-- only after step 2 (the engine does not set it for a team weapon); never visible (another cause: the
+-- model's other conditions or its meshes).
+-- Answer (runs 20261208T064010Z, whose framing hid two teams, and 064858Z): the M1919A4's gun shows on its
+-- tripod once set up, and setting its variable changes nothing; its gunner walks beside it instead of
+-- manning it, and a carried gun shows nowhere. The gunners' motion tree lacked Blitzkrieg's layer for its
+-- team guns (weapon_m1919) and the carried models its commonmeshes.abp lists (docs/held-weapon-models.md).
+-- Run: python scripts/run-runtime-test.py probe_team_gun_visibility --race allies --enemy-race axis --game-option SLOC=1 --speed 1 --timeout 300
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 280
+
+local TEAMS = {
+	{id = "m1917", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section.lua", dz = 92},
+	{id = "m1919a4", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.lua", dz = 104,
+		gun = "ebps/gameplay/props/m1919a4_30cal_hmg.lua", variable = "m1919a4_hmg_visible"},
+	{id = "m2hb", squad = "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.lua", dz = 116,
+		gun = "ebps/gameplay/props/m2hb_50cal_hmg.lua", variable = "m2hb_hmg_visible"},
+}
+local ENEMY = "sbps/races/axis/soldiers/grenadier_squad.lua"
+local me = Game_GetLocalPlayer()
+local groups, targets = {}, {}
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		if World_GetPlayerAt(i) ~= me then return World_GetPlayerAt(i) end
+	end
+end
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+-- A close-up of team `i` (held_heavy_machine_guns' look).
+local function look(i)
+	if SGroup_CountSpawned(groups[i]) == 0 then return end
+	Camera_FocusOnPosition(Squad_GetPosition(squadOf(groups[i])), false)
+	pcall(Camera_SetOrbit, 0)
+	pcall(Camera_SetZoomDist, 10)
+	pcall(Camera_SetDeclination, 0.6)
+end
+-- Close-ups of every team, `tag` in the capture names.
+local function closeUps(tag)
+	local steps = {}
+	for i = 1, table.getn(TEAMS) do
+		table.insert(steps, {name = tag .. " " .. TEAMS[i].id, wait = 2, run = function()
+			look(i)
+			TZ_Capture(tag .. "-" .. TEAMS[i].id)
+		end})
+	end
+	return steps
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+		FOW_RevealAll()
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+		for i = 1, table.getn(TEAMS) do
+			local team = TEAMS[i]
+			groups[i] = SGroup_Create("tz_ptgv_" .. team.id)
+			Util_CreateSquads(me, groups[i], BP_GetSquadBlueprint(team.squad), TZ_NearStart(25, team.dz), nil, 1, nil, nil, nil, nil, TZ_NearStart(50, team.dz))
+			SGroup_SetInvulnerable(groups[i], true)
+			targets[i] = SGroup_Create("tz_ptgv_target_" .. team.id)
+			Util_CreateSquads(opponent(), targets[i], BP_GetSquadBlueprint(ENEMY), TZ_NearStart(50, team.dz))
+			pcall(Squad_SetRetaliationPlan, squadOf(targets[i]), "empty-plan")
+			pcall(Squad_SetReactionPlan, squadOf(targets[i]), "empty-plan")
+			pcall(Squad_SetInvulnerableMinCap, squadOf(targets[i]), 0.5, -1)
+		end
+	end},
+	{name = "entities", wait = 3, run = function()
+		for i = 1, table.getn(TEAMS) do
+			local squad, parts = squadOf(groups[i]), {}
+			for e = 0, Squad_Count(squad) - 1 do
+				local entity = Squad_EntityAt(squad, e)
+				local isGun = TEAMS[i].gun ~= nil and Entity_GetBlueprint(entity) == BP_GetEntityBlueprint(TEAMS[i].gun)
+				table.insert(parts, BP_GetName(Entity_GetBlueprint(entity)) .. (isGun and " (the gun)" or ""))
+			end
+			TZ_Log("info", TEAMS[i].id .. ": " .. table.concat(parts, ", "))
+		end
+	end},
+}
+TZ_Append(steps, closeUps("1-made"))
+TZ_Append(steps, {
+	{name = "fire", wait = 2, run = function()
+		for i = 1, table.getn(TEAMS) do Cmd_Attack(groups[i], targets[i]) end
+	end},
+	{name = "firing", wait = 12, run = function() end},
+})
+TZ_Append(steps, closeUps("2-firing"))
+TZ_Append(steps, {
+	{name = "variable", wait = 2, run = function()
+		for i = 1, table.getn(TEAMS) do
+			local team = TEAMS[i]
+			if team.gun ~= nil then
+				local squad = squadOf(groups[i])
+				for e = 0, Squad_Count(squad) - 1 do
+					local entity = Squad_EntityAt(squad, e)
+					if Entity_GetBlueprint(entity) == BP_GetEntityBlueprint(team.gun) then
+						local ok, problem = pcall(Entity_SetAnimatorVariable, entity, team.variable, 1)
+						TZ_Log("info", team.id .. ": " .. team.variable .. " set: " .. tostring(ok) .. (ok and "" or (" " .. tostring(problem))))
+					end
+				end
+			end
+		end
+	end},
+})
+TZ_Append(steps, closeUps("3-variable-set"))
+table.insert(steps, {name = "move back", wait = 1, run = function()
+	for i = 1, table.getn(TEAMS) do Cmd_Move(groups[i], TZ_NearStart(10, TEAMS[i].dz)) end
+end})
+table.insert(steps, {name = "packing", wait = 4, run = function() end})
+TZ_Append(steps, closeUps("4-carried"))
+table.insert(steps, {name = "end", wait = 3, run = function() TZ_Check("probe ran", true, "read the captures and the art and warnings logs") end})
+TZ_Run(steps)

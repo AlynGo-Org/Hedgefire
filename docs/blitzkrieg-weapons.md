@@ -435,6 +435,22 @@ and the action files' own strings, and it fails a mod weapon whose munition has 
 Blitzkrieg holds. Without the 144 copies it failed exactly the three munitions; without the five named
 actions it failed the six references to them.
 
+**Verified in game** (`blitzkrieg_effects`, new, each army's copies fired on the western lane; what the
+engine could not load is forbidden in the session's art and sound logs, `TZ_ForbidLog`, the sound on):
+
+- **Red**, on the deployment before the copies: US `20261208T063727Z` (all seven names: `mortar_heavy_`,
+  `xortar_trail_00`, `splash_damage\canister_m3`, both canister blasts, `shockwave_atgun_m5`,
+  `m1919_a6_ringout`), British `062933Z` (`splash_damage\shockwave]`, `mortar_light_`), Wehrmacht
+  `063056Z` (`shockwave_antitank_pak43`), Panzer Elite `063208Z` (`splash_damage\shockwave]`). Two of
+  the case's first versions proved nothing and were corrected: a run without sound (`062752Z`) opens no
+  sound file, and the canister ability, which takes a unit, ignored an order at a position. The Panzer
+  Elite's airburst toggle could not be switched on in the red runs (its gun is spawned only set up, which
+  the case learned after: `probe_airburst_toggle`), so `airburst_small` has no red run; its copies are
+  those of the two munitions that had one.
+- **Green**, on the deployment with them: US `065947Z` (28 checks), British `070134Z` (12), Wehrmacht
+  `070256Z` (6), Panzer Elite `070403Z` (13: the mortar set up, its toggle on with 50 munitions spent,
+  its airburst barrage fired and landed), no forbidden name in any log.
+
 ## Built: the US 76 mm gun's range (2026-12-07)
 
 The owner's exception to the stock scale: the M5 76 mm anti-tank gun reaches 1.5 times its

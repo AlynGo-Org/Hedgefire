@@ -1,0 +1,64 @@
+-- Probe (2026-12-08): how a case switches on the Granatwerfer 42's airburst toggle
+-- (abilities/panzer_elite_toggled_120mm_mortar_airburst: activation toggle, target tp_any, 50 munitions,
+-- an ability of the gun entity). Neither the squad nor an EGroup of the gun entity as caster spent its
+-- munitions in blitzkrieg_effects (runs 20261208T063900Z, 064749Z). Each variant below is tried on a
+-- fresh team, set up 8 s, and logged with the munitions spent 3 s later:
+-- a) Cmd_Ability(squad group, toggle); b) Cmd_Ability(gun EGroup, toggle); c) Cmd_Ability(squad group,
+-- toggle, squad group); d) Cmd_Ability(gun EGroup, toggle, gun EGroup); e) Cmd_Ability(squad group,
+-- toggle, the squad's position); f) Cmd_Ability(gun EGroup, toggle, the gun's position).
+-- Answer (run 20261208T065841Z): the gun entity is spawned only while the mortar is set up, so the first
+-- variant already met a despawned gun; cast from the set-up gun's EGroup, the toggle spent its 50
+-- munitions (blitzkrieg_effects, run 20261208T070403Z).
+-- Run: python scripts/run-runtime-test.py probe_airburst_toggle --race axis_panzer_elite --enemy-race allies --game-option SLOC=1 --timeout 300
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local SQUAD = "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.lua"
+local GUN = "ebps/props/granatewerfer_42_120mm_mortar.lua"
+local TOGGLE = BP_GetAbilityBlueprint("abilities/panzer_elite_toggled_120mm_mortar_airburst.lua")
+local me = Game_GetLocalPlayer()
+local VARIANTS = {"a", "b", "c", "d", "e", "f"}
+local teams, guns, before = {}, {}, {}
+
+local function cast(variant, sg, eg)
+	local squadSpot = Squad_GetPosition(SGroup_GetSpawnedSquadAt(sg, 1))
+	local gunSpot = Entity_GetPosition(EGroup_GetSpawnedEntityAt(eg, 1))
+	if variant == "a" then return pcall(Cmd_Ability, sg, TOGGLE) end
+	if variant == "b" then return pcall(Cmd_Ability, eg, TOGGLE) end
+	if variant == "c" then return pcall(Cmd_Ability, sg, TOGGLE, sg) end
+	if variant == "d" then return pcall(Cmd_Ability, eg, TOGGLE, eg) end
+	if variant == "e" then return pcall(Cmd_Ability, sg, TOGGLE, squadSpot) end
+	return pcall(Cmd_Ability, eg, TOGGLE, gunSpot)
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+		Player_SetResource(me, RT_Munition, 3000)
+		Modify_PlayerResourceRate(me, RT_Munition, 0)
+		for i = 1, table.getn(VARIANTS) do
+			teams[i] = SGroup_Create("tz_pat_" .. VARIANTS[i])
+			Util_CreateSquads(me, teams[i], BP_GetSquadBlueprint(SQUAD), TZ_NearStart(25, 70 + 10 * i))
+			guns[i] = EGroup_Create("tz_pat_gun_" .. VARIANTS[i])
+			local squad = SGroup_GetSpawnedSquadAt(teams[i], 1)
+			for e = 0, Squad_Count(squad) - 1 do
+				if Entity_GetBlueprint(Squad_EntityAt(squad, e)) == BP_GetEntityBlueprint(GUN) then EGroup_Add(guns[i], Squad_EntityAt(squad, e)) end
+			end
+			TZ_Log("info", VARIANTS[i] .. ": gun found " .. tostring(EGroup_Count(guns[i]) > 0))
+		end
+	end},
+}
+for i = 1, table.getn(VARIANTS) do
+	table.insert(steps, {name = "cast " .. VARIANTS[i], wait = (i == 1) and 8 or 1, run = function()
+		before[i] = Player_GetResource(me, RT_Munition)
+		local ok, problem = cast(VARIANTS[i], teams[i], guns[i])
+		TZ_Log("info", VARIANTS[i] .. ": called " .. tostring(ok) .. (ok and "" or (" " .. tostring(problem))))
+	end})
+	table.insert(steps, {name = "spent " .. VARIANTS[i], wait = 3, run = function()
+		TZ_Log("info", VARIANTS[i] .. ": munitions spent " .. string.format("%.1f", before[i] - Player_GetResource(me, RT_Munition)))
+	end})
+end
+table.insert(steps, {name = "end", wait = 1, run = function() TZ_Check("probe ran", true, "see the info lines") end})
+TZ_Run(steps)
