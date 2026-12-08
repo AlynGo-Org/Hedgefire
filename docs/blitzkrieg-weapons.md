@@ -461,6 +461,12 @@ ranges: `range.max` and the four distance bands (30, 60, 90 and 90 m), never `ra
 earlier range change did (`docs/range-sight.md`, in Git history up to commit `d377837`). Its sight
 stays the gun's 40 m, so it fires that far at what another unit sees.
 
+**Verified** (`blitzkrieg_ranges`, new, US on the western lanes, the map revealed): before the change the
+armour-piercing round never engaged a truck 75 m away (run `20261208T063320Z`, the deployment of commit
+`894dcf4`); with it the gun hit the truck from 72.9 m and, ordered to attack a line squad (an anti-tank
+gun takes no infantry target of its own: run `070512Z`), hit it with its high-explosive round from
+68.7 m, beyond the stock scale's 60 m; its sight stayed 40 m (run `20261208T091030Z`, 7 checks).
+
 ## Built: the teams in their buildings (2026-12-07)
 
 The owner's placement table ([above](#decisions-owner-2026-12-07-after-playing-the-manual-scene-with-the-us)):
@@ -499,6 +505,16 @@ cell another button takes):
   team pressed in its building's cell, made at its price within its time, fires, its last man),
   `ai_weapon_production` (the AI's teams from its production buildings), and the shop cases on three
   pages (`weapon_production_pages`, `weapon_production_locks`).
+- **Verified** (no failure unless named): `weapon_production_pages` US 13 (`20261208T070628Z`), British
+  15 (`070748Z`), Wehrmacht 13 (`070908Z`), Panzer Elite 13 (`071025Z`); `ai_weapon_production`, ten
+  checks each, against the Wehrmacht's AI (`091203Z`), the Panzer Elite's (`091549Z`), the British
+  (`094235Z`; in `091937Z` it made weapons but kept its trucks from queueing anything for twenty
+  minutes, which the next run did not repeat) and the US (`092332Z`), the AI given its team buildings
+  with its second step (given at the start, a US AI built there first, took no territory and kept a
+  population cap of 30: `072305Z`); `weapon_production_delivery` US 45 (`093234Z`) and Wehrmacht 35
+  (`093350Z`); `weapon_production_ai_delivery` 5 (`093459Z`); 10 of 10 starts (`093600Z-boots`).
+  `blitzkrieg_teams` and `weapon_production_locks` press the buttons and run with the owner's manual
+  scenes.
 
 ## The defects seen in the scene (2026-12-08)
 

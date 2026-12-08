@@ -1,0 +1,160 @@
+-- Case: the owner's exceptions to the stock scale of Blitzkrieg's copies (docs/blitzkrieg-weapons.md,
+-- decisions of 2026-12-07): the US M5 76 mm anti-tank gun reaches 1.5 times its stock-scale 60 m, 90 m,
+-- with both its rounds (config/blitzkrieg-copies.json team.weapons `range_factor`), its sight unchanged.
+-- As cannon_range did for the stock guns (docs/range-sight.md, in Git history up to commit d377837):
+--   sight: the best sight among the squad's entities is still the gun's 40 m (its crew sees 35 m);
+--   reach: it hits a target at 75 m, beyond its stock-scale range and inside its new one: with no
+--          order an unarmed enemy Opel Blitz truck (its armour-piercing round; without an order the gun
+--          neither moves nor turns to a target it cannot reach), and ordered to attack it an enemy line
+--          squad held above half health (its high-explosive round: an anti-tank gun takes no infantry
+--          target of its own, run 20261208T070512Z), the hit counting only from beyond the stock-scale
+--          range, so a gun that walked closer fails.
+-- Hedges and buildings block the line of fire in many lanes of 2p_argentan_crossroads (probe_lane_survey):
+-- a shot tries the lanes in LANES until one gives it a clear line, giving one up after 10 s without
+-- engaging or 25 s without a hit. The map is revealed (FOW_RevealAll): the gun's 40 m sight cannot see
+-- 75 m.
+-- Red before the change (2026-12-07): the deployed build of commit 894dcf4, run with --no-deployment-check.
+-- Run: python scripts/run-runtime-test.py blitzkrieg_ranges --race allies --enemy-race axis --game-option SLOC=1 --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 800
+
+local TRUCK = "sbps/races/axis/vehicles/opel_blitz_squad.lua"
+local LINE = "sbps/races/axis/soldiers/grenadier_squad.lua"
+-- Lane offsets (m from the start, towards the map centre) with a clear line of fire for 70 m from the
+-- western start (probe_lane_survey, cannon_range).
+local LANES = {100, 70, 90, 110, 120, 130, 150}
+-- stock: its stock-scale range; new: its range now; sight: the best sight of its squad; at: the target's
+-- distance; target: the squad it fires at.
+local SHOTS = {
+	allies = {
+		{name = "M5 76 mm armour-piercing", sbp = "sbps/races/allies/vehicles/m5_76mm_at_squad.lua", stock = 60, new = 90, sight = 40, at = 75, target = TRUCK},
+		{name = "M5 76 mm high-explosive", sbp = "sbps/races/allies/vehicles/m5_76mm_at_squad.lua", stock = 60, new = 90, sight = 40, at = 75, target = LINE, order = true},
+	},
+}
+
+local shooter = SGroup_Create("tz_bkr_shooter")
+local target = SGroup_Create("tz_bkr_target")
+local scene = {}
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+
+local function opponent()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then return player end
+	end
+end
+local function first(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+-- Shooters stand 15 m from the start; the target is `distance` further towards the map centre.
+local function spot(lane, distance) return TZ_NearStart(15 + distance, lane) end
+local function clear()
+	SGroup_DestroyAllSquads(shooter)
+	SGroup_DestroyAllSquads(target)
+end
+local function firstLine(value) return string.gsub(tostring(value), "\n.*", "") end
+-- Squad_IsAttacking takes (squad, seconds) in this game (probe_spotter_vision).
+local function attacking(sg)
+	if SGroup_CountSpawned(sg) == 0 then return false end
+	local ok, value = pcall(Squad_IsAttacking, first(sg), 1)
+	return ok and value == true
+end
+-- The target's total health, 0 once it is gone (an error reading a dying one counts as gone).
+local function targetHealth()
+	if SGroup_CountSpawned(target) == 0 then return 0 end
+	local ok, health = pcall(function()
+		local squad, sum = first(target), 0
+		for i = 0, Squad_Count(squad) - 1 do sum = sum + Entity_GetHealth(Squad_EntityAt(squad, i)) end
+		return sum
+	end)
+	if ok then return health end
+	return 0
+end
+-- The best sight radius among the shooter's entities (a gun's crew sees less than the gun).
+local function sightOf(squad)
+	local best = 0
+	for i = 0, Squad_Count(squad) - 1 do
+		local radius = Entity_GetSightOuterRadius(Squad_EntityAt(squad, i))
+		if radius > best then best = radius end
+	end
+	return best
+end
+
+local function place(shot, lane)
+	clear()
+	local here, there = spot(lane, 0), spot(lane, shot.at)
+	Util_CreateSquads(me, shooter, BP_GetSquadBlueprint(shot.sbp), here, nil, 1, nil, nil, nil, nil, there)
+	Util_CreateSquads(opponent(), target, BP_GetSquadBlueprint(shot.target), there)
+	pcall(Squad_SetRetaliationPlan, first(target), "empty-plan")
+	pcall(Squad_SetReactionPlan, first(target), "empty-plan")
+	pcall(Squad_SetInvulnerableMinCap, first(target), 0.5, -1)
+	Camera_FocusOnPosition(here, false)
+	scene = {start = targetHealth(), placed = World_GetGameTime(), engaged = false}
+	if shot.order then Cmd_Attack(shooter, target) end
+	local measured = World_DistancePointToPoint(Squad_GetPosition(first(shooter)), Squad_GetPosition(first(target)))
+	TZ_Log("info", shot.name .. ": lane " .. lane .. ", target at " .. shot.at .. " m (measured " .. string.format("%.1f", measured) .. " m)")
+end
+
+local function watch()
+	if attacking(shooter) then scene.engaged = true end
+	if targetHealth() < scene.start then
+		if not scene.hit then
+			scene.hit = true
+			scene.from = World_DistancePointToPoint(Squad_GetPosition(first(shooter)), Squad_GetPosition(first(target)))
+		end
+	end
+end
+
+-- The gun must hit the target at shot.at, beyond its stock-scale range, in the first lane with a clear line.
+local function expectReach(shot)
+	local label = shot.name .. ": at " .. shot.at .. " m (stock scale " .. shot.stock .. ", now " .. shot.new .. ")"
+	local search = {}
+	return {
+		{name = label .. " placed", wait = 1, run = function()
+			search = {index = 1}
+			place(shot, LANES[1])
+		end},
+		{name = shot.name .. ": sight", wait = 1, run = function()
+			local ok, sight = pcall(sightOf, first(shooter))
+			TZ_Check(shot.name .. ": sight unchanged", ok and sight == shot.sight, firstLine(sight) .. ", expected " .. shot.sight)
+		end},
+		{name = label .. " lane search", timeout = 30 * table.getn(LANES), poll = function()
+			watch()
+			if scene.hit then return true end
+			local elapsed = World_GetGameTime() - scene.placed
+			if (not scene.engaged and elapsed >= 10) or elapsed >= 25 then
+				TZ_Log("info", shot.name .. ": lane " .. LANES[search.index] .. " gave no hit (engaged " .. tostring(scene.engaged) .. ")")
+				search.index = search.index + 1
+				if search.index > table.getn(LANES) then return true end
+				place(shot, LANES[search.index])
+			end
+			return false
+		end},
+		{name = label .. " verdict", run = function()
+			TZ_Check(label .. " hits", scene.hit == true and scene.from ~= nil and scene.from > shot.stock + 5,
+				"lane " .. tostring(LANES[search.index]) .. ", engaged " .. tostring(scene.engaged) .. ", hit from "
+				.. (scene.from and string.format("%.1f", scene.from) or "-") .. " m, health " .. scene.start .. " -> " .. targetHealth()
+				.. ", after " .. (World_GetGameTime() - scene.placed) .. " s")
+			TZ_Capture("m5-range-" .. (shot.target == TRUCK and "ap" or "he"))
+		end},
+		{name = label .. " cleared", wait = 2, run = clear},
+	}
+end
+
+local shots = SHOTS[race]
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+	FOW_RevealAll()
+	-- The tester's starting squads go, so that only the gun can reach the target.
+	local ours = {}
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+	for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+	TZ_Check("an army this case covers", shots ~= nil, tostring(race))
+end}}
+for i = 1, table.getn(shots or {}) do
+	TZ_Append(steps, expectReach(shots[i]))
+end
+TZ_Run(steps)

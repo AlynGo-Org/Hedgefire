@@ -6,15 +6,15 @@
 -- minute 7 its second (TZ_GrantWeaponUnlock; it may take a step itself); at minute 9 the tester gets
 -- a tank beside its start, invulnerable so that it stands to the end, and the AI has an enemy vehicle
 -- to answer (the AI's army analysis counts every enemy squad, seen or not). The crewed teams are made by
--- the army's production buildings (config/weapon-production.json teams, since 2026-12-07): the AI gets
--- those that are no unlock step beside its start (the US Weapon Support Center and Motor Pool, the Panzer
--- Elite Kampfgruppe Kompanie), and the British Field Support truck, its first step, is set up as soon as
--- it is given (TZ_SetUpTruck). From the tank until the AI asks for its next team, the case removes the
--- teams it has, so that its next team is asked for while the tank stands (one team at a time: a mortar
--- bought before the tank and alive to the end left no team to check, run 20261206T160823Z). With the tank the AI also gets a squad of its
--- first receiving kind, with room: the module asks for a weapon only while a receiving squad has a
--- soldier without an item, and the Panzer Elite AI's had none for minutes at a time while its munitions
--- piled up (run 20261206T180803Z; in run 174627Z it bought no weapon in the eleven minutes after the
+-- the army's production buildings (config/weapon-production.json teams, since 2026-12-07): with the
+-- second step the AI gets each of them it lacks beside its start, and the British Field Support truck,
+-- its first step, is set up a minute after it is given (TZ_SetUpTruck). From the tank until the AI asks
+-- for its next team, the case removes the teams it has, so that its next team is asked for while the
+-- tank stands (one team at a time: a mortar bought before the tank and alive to the end left no team to
+-- check, run 20261206T160823Z). With the tank the AI also gets a squad of its first receiving kind, with
+-- room: the module asks for a weapon only while a receiving squad has a soldier without an item, and
+-- the Panzer Elite AI's had none for minutes at a time while its munitions piled up (run
+-- 20261206T180803Z; in run 174627Z it bought no weapon in the eleven minutes after the
 -- tank). Each minute's line says how many receiving squads have room. Twenty game minutes. Every
 -- 0.5 s the case reads the queues of the opponent's shops and team buildings and its squads, and
 -- records each weapon or team that enters a queue with the steps held at that moment. Checked:
@@ -215,6 +215,24 @@ local function sampleRule()
 	local ok, problem = pcall(sample)
 	if not ok then TZ_Log("info", "sampler: " .. tostring(problem)) end
 end
+-- Each building that makes the AI's teams and that it lacks, beside its start (not a British truck: those
+-- are its unlock steps, given or built by then). Given with the second step, not at the start: a US AI
+-- given its Weapon Support Center at the start built its teams there first, took no territory, and its
+-- population cap stayed at 30 with 3000 manpower unspent (run 20261208T072305Z).
+local function giveTeamBuildings()
+	if Player_GetRaceName(side.player) == "allies_commonwealth" then return end
+	local placed = {}
+	for t = 1, table.getn(side.army.teams) do
+		local team = side.army.teams[t]
+		if not placed[team.building] and table.getn(entitiesOf(team.buildings)) == 0 then
+			placed[team.building] = true
+			local n = 0
+			for _ in pairs(placed) do n = n + 1 end
+			Util_CreateEntities(side.player, EGroup_Create("tz_awp_team_" .. n), team.buildings[1], nearStart(side.player, 25 + 22 * n, -25), 1)
+			TZ_Log("info", "the AI was given its " .. team.building)
+		end
+	end
+end
 local function grant(step)
 	if TZ_HasWeaponUnlock(side.player, step) then
 		TZ_Log("info", "the " .. step .. " step was taken by the AI")
@@ -259,25 +277,6 @@ local steps = {
 				if race ~= "allies_commonwealth" then
 					Util_CreateEntities(player, EGroup_Create("tz_awp_shop"), side.army.shops[1], nearStart(player, 45, 13), 1)
 				end
-				-- Its team buildings that are no unlock step, each once, beside its start.
-				local placed = {}
-				for t = 1, table.getn(side.army.teams) do
-					local building = side.army.teams[t].buildings[1]
-					local holder = false
-					for s = 1, 2 do
-						local step = TZ_WEAPON_UNLOCKS[race][({"first", "second"})[s]]
-						for h = 1, table.getn(step.holders or {}) do
-							if BP_GetEntityBlueprint(step.holders[h]) == building then holder = true end
-						end
-					end
-					if not holder and not placed[side.army.teams[t].building] then
-						placed[side.army.teams[t].building] = true
-						local n = 0
-						for _ in pairs(placed) do n = n + 1 end
-						Util_CreateEntities(player, EGroup_Create("tz_awp_team_" .. n), building, nearStart(player, 25 + 22 * n, -25), 1)
-						TZ_Log("info", "the AI was given its " .. side.army.teams[t].building)
-					end
-				end
 				Player_SetResource(player, RT_Munition, 800)
 			end
 		end
@@ -294,7 +293,10 @@ for minute = 1, MINUTES do
 			TZ_Log("info", "the AI's Field Support truck was set up")
 		end
 		if minute == FIRST_STEP then grant("first") end
-		if minute == SECOND_STEP then grant("second") end
+		if minute == SECOND_STEP then
+			grant("second")
+			giveTeamBuildings()
+		end
 		if minute == TANK_MINUTE then
 			tankGroup = SGroup_Create("tz_awp_tank")
 			Util_CreateSquads(me, tankGroup, BP_GetSquadBlueprint(TANK[Player_GetRaceName(me)]), TZ_NearStart(20, 10))

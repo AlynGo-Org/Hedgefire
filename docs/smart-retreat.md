@@ -297,7 +297,8 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
   passed too, and so did stage 7, where the fleeing crewman's way never leads to the point. The
   engine build's tests (`scripts/test-build-engine-dll.py`, 24) cover the hook, the registration
   and the table; `build-smart-retreat.js --check` covers the engineer mark. Regressions:
-  `crew_flight` US 28 (`20261207T205208Z`), British 25 (`205328Z`), Wehrmacht 28 (`205454Z`);
-  the Panzer Elite's, `base_reinforcement_bunker`, `base_reinforcement_hq` and the starts are run
-  when the owner's game is closed (the regression set at the batch's end).
+  `crew_flight` US 28 (`20261207T205208Z`), British 25 (`205328Z`), Wehrmacht 28 (`205454Z`),
+  Panzer Elite 28 (`20261208T093010Z`); `base_reinforcement_bunker` Wehrmacht 18 (`093130Z`);
+  `base_reinforcement_hq` US 31 (`092727Z`) and British 32 (`092845Z`); 10 of 10 starts without a
+  crash (`20261208T093600Z-boots`).
 - By hand: the manual scene (the owner's look at the path preview), LAN and campaign.
