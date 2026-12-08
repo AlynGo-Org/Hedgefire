@@ -66,9 +66,9 @@ Infantry in a fight advance only to where most of their men fire and take cover 
 squad under fire stays in cover, through Hedgefire's copies of the stock squad AI plans:
 `docs/infantry-behaviour.md`. A team weapon's last man, who cannot work it alone, runs off the map
 on his own side instead of dying: `docs/crew-flight.md`. A retreating squad runs to the nearest
-place where it can be reinforced, its own or a teammate's, and engineers to their HQ, through a SCAR
-rule and one more change in Hedgefire's engine module (a retreating squad takes a new retreat order):
-`docs/smart-retreat.md`. A five-star US sniper can call a spotter, who joins his squad and lets him
+place where it can be reinforced, its own or a teammate's, and engineers to their HQ: Hedgefire's
+engine module chooses it among the points a SCAR rule publishes, so the path leads there from the
+first moment: `docs/smart-retreat.md`. A five-star US sniper can call a spotter, who joins his squad and lets him
 see and shoot farther and hit more often, and whose Spot shows a far point: `docs/sniper-spotter.md`.
 The Skirmish and LAN lobby offers Hedgefire's options, freely combined: a population cap, low or
 double income, infantry only, a limited reserve of infantry soldiers and a game without Company

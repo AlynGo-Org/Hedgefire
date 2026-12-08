@@ -9,8 +9,9 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
 verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)), by
 [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md), Task 4. Not released
 ([changes.md](changes.md)); LAN and the manual scene are checked by hand. **Revision 2** (the engine
-chooses the point, so the path is right from the first moment) approved on 2026-12-07, to be built
-([below](#revision-2-the-engine-chooses-the-point)).
+chooses the point, so the path is right from the first moment) approved and built on 2026-12-07
+([below](#revision-2-the-engine-chooses-the-point)): `smart_retreat` passes for every army with the
+first-decision checks; the owner's look at the path preview is pending.
 
 ## Decisions (owner, 2026-12-05)
 
