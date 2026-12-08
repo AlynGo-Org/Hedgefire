@@ -55,6 +55,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--timeout` | 300 | Wall-clock seconds before the game is closed |
 | `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
 | `--no-deployment-check` | off | Bisection only (rule 3) |
+| `--sound` | off | With a case: the game's sound on. A case runs silent (`-nosound`), and a silent game opens no sound file, so its sound log never names one it could not open: a case that forbids a sound's name (`TZ_ForbidLog`) runs with it (`blitzkrieg_effects`) |
 | `--stock-executable` | off | Start the untouched original, `RelicCOH.exe.original`, instead of Hedgefire's build in `RelicCOH.exe`, to compare the two (for example `--boots 30` on each) |
 | `--record NAME` | none | With a case: when the run passes, keep the game's recording (the profile's `playback/temp.rec`, which the next game overwrites) as `playback/NAME.rec` |
 | `--playback NAME` | none | With a case: play `playback/NAME.rec` back instead of a new game (the front end's `SetGamePlayback("playback:NAME.rec")`), running the same case, which must therefore act the same in both (players by index, not the local player: `options_replay`). The recording brings its map, players, options and win condition, so no `--game-option` or `--win-condition` goes with it. The run fails unless the logs say the playback began (`GAME -- Beginning playback`) and hold no sync error (`REC -- SyncCmd Checksum Error`, `simulation is out of sync`); `result.json` lists them under `playback` |
@@ -104,7 +105,11 @@ forbids a text there: after the game ends the runner adds a check per forbidden 
 with the lines of the collected logs (the scarlogs aside) that hold it, in any case, and passes when
 none does (`blitzkrieg_effects`, 2026-12-07). Forbid the names the change is about, not a whole
 kind of message: the stock game's own content logs missing names of its own (`[trail]`,
-`deflect_grenade_wood`).
+`deflect_grenade_wood`). A sound's name needs the game's sound on (`--sound`): the red runs of
+2026-12-08 ran silent and never named the missing sounds the owner's own log named. A forbidden name
+also proves nothing unless the case makes the thing happen: an ability that takes a unit
+(`tp_entity_and_squad_entity`, the 37 mm canister shot) ignores an order at a position, and the gun
+fired its main round instead, so the case checks what it can (a toggle's munitions spent).
 
 ### Engine facts the harness relies on
 

@@ -286,11 +286,14 @@ def launch(command: list[str], timeout: int, watcher: CaptureWatcher | None = No
     return 'startup_crash', STARTUP_CRASH_CODE, attempts
 
 
-def case_command(token: str, speed: int, executable: Path = EXECUTABLE, game_options: list[tuple[str, int]] | None = None) -> list[str]:
+def case_command(token: str, speed: int, executable: Path = EXECUTABLE, game_options: list[tuple[str, int]] | None = None,
+                 sound: bool = False) -> list[str]:
     """The command line of a case run: the game, the scripted front end, the run's token and its speed,
     and the run's lobby options as -hedgefire_options ID=VALUE,... for the case (TZ_GameOption), the
-    front end setting them being out of the mission's reach."""
-    command = [str(executable), *GAME_ARGS, '-init', game_relative(LAUNCHER),
+    front end setting them being out of the mission's reach. A run is silent (-nosound) unless `sound`:
+    a silent game opens no sound file, so its sound log never names one it could not open."""
+    game_args = [arg for arg in GAME_ARGS if not (sound and arg == '-nosound')]
+    command = [str(executable), *game_args, '-init', game_relative(LAUNCHER),
                '-hedgefire_test', token, '-hedgefire_speed', str(speed)]
     if game_options:
         command += ['-hedgefire_options', ','.join(f'{key}={value}' for key, value in game_options)]
@@ -337,7 +340,7 @@ def playback_report(logs: list[Path]) -> tuple[bool, list[str]]:
 def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True,
         speed: int = DEFAULT_SPEED, ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None,
         win_condition: str | None = None, executable: Path = EXECUTABLE, record: str | None = None,
-        playback: str | None = None) -> dict:
+        playback: str | None = None, sound: bool = False) -> dict:
     case_file = CASES / f'{case}.scar'
     if not case_file.is_file():
         raise RuntimeError(f'No such case: {case_file.relative_to(KIT)}')
@@ -355,7 +358,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     if playback is not None and not (profile() / 'playback' / f'{playback}.rec').is_file():
         raise RuntimeError(f'No recording playback/{playback}.rec in the profile; record one with --record {playback}')
     fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options, win_condition, playback)
-    command = case_command(token, speed, executable, game_options)
+    command = case_command(token, speed, executable, game_options, sound)
 
     started = datetime.now(timezone.utc)
     watcher = CaptureWatcher(token, run_dir)
@@ -676,6 +679,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument('--playback', type=recording_name, metavar='NAME',
                         help='with a case: play playback/NAME.rec back instead of a new game, running the same case; '
                              'a sync error in the logs fails the run')
+    parser.add_argument('--sound', action='store_true',
+                        help="with a case: the game's sound on (a case runs silent, -nosound), for a case that forbids a "
+                             "sound the engine could not open (TZ_ForbidLog)")
     args = parser.parse_args(argv)
     if args.playback is not None and (args.game_option or args.win_condition or args.record or args.case is None):
         parser.error('--playback goes with a case only: the recording carries its options and win condition')
@@ -714,7 +720,8 @@ def main() -> int:
         else:
             result = run(args.case, map_name, args.race, args.enemy_race, args.timeout, not args.no_deployment_check,
                          speed=args.speed, ally_race=args.ally_race, game_options=args.game_option,
-                         win_condition=args.win_condition, executable=executable, record=args.record, playback=args.playback)
+                         win_condition=args.win_condition, executable=executable, record=args.record, playback=args.playback,
+                         sound=args.sound)
     except (OSError, RuntimeError, ValueError) as error:
         print(f'Runtime test not run: {error}', file=sys.stderr)
         return 2

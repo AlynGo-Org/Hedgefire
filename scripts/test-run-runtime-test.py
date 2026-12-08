@@ -293,6 +293,19 @@ class SpeedTests(unittest.TestCase):
                 runner.main()
 
 
+class SoundTests(unittest.TestCase):
+    """A case runs silent (-nosound) unless --sound asks for the game's sound, which a case needs to see
+    a sound file the engine could not open (the sound log's "Failed to open")."""
+
+    def test_a_case_is_silent_by_default_and_sound_drops_nosound(self):
+        self.assertIn('-nosound', runner.case_command('T1', 8))
+        self.assertNotIn('-nosound', runner.case_command('T1', 8, sound=True))
+        with patch('sys.argv', ['run-runtime-test.py', 'smoke', '--sound']), patch.object(runner, 'run', return_value={'passed': True}) as run, \
+                patch('builtins.print'):
+            runner.main()
+        self.assertTrue(run.call_args.kwargs['sound'])
+
+
 class TimelineTests(unittest.TestCase):
     """The runner notes when it first saw each of this run's lines in the live scarlog (seconds after the start)."""
 
