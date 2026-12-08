@@ -10,10 +10,10 @@ any squad can pick them up:
 | Wehrmacht | Kampfkraft Centre | the Axis list (Wehrmacht and Panzer Elite weapons) |
 | Panzer Elite | Logistik Kompanie | the Axis list |
 
-Four buttons on each of these buildings open a submenu page by kind: anti-tank weapons, rifles and
-submachine guns, machine guns, and heavy weapons (four pages since 2026-12-06 for Blitzkrieg's
-weapons, [blitzkrieg-weapons.md](blitzkrieg-weapons.md); before, two: anti-tank and infantry
-weapons). On a page, the building's own buttons give way to the weapons. A weapon is made like a
+Three buttons on each of these buildings open a submenu page by kind: anti-tank weapons, rifles and
+submachine guns, and machine guns (four pages from 2026-12-06 for Blitzkrieg's weapons, the fourth the
+heavy weapons page, whose crewed teams the army's production buildings make since 2026-12-07,
+[blitzkrieg-weapons.md](blitzkrieg-weapons.md); before, two: anti-tank and infantry weapons). On a page, the building's own buttons give way to the weapons. A weapon is made like a
 unit: it waits in the building's queue with a progress bar, several of one weapon can be queued, and
 a cancelled one is refunded.
 
@@ -29,8 +29,10 @@ the weapons unlock in two steps per army, and the AI buys them too
 [Verified (2026-12-03)](#verified-2026-12-03)). **Four pages** (owner, 2026-12-05, for Blitzkrieg's
 weapons): built and verified in Skirmish on 2026-12-06 by Task 12 of
 [`plans/2026-12-05-request-batch.md`](plans/2026-12-05-request-batch.md) (results:
-[Verified (2026-12-06)](#verified-2026-12-06)); the heavy weapons page holds Blitzkrieg's team
-weapons since Task 14 ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-team-weapons-2026-12-06)).
+[Verified (2026-12-06)](#verified-2026-12-06)); the heavy weapons page held Blitzkrieg's team
+weapons from Task 14 until 2026-12-07, when the owner moved them to the production buildings of their
+kind and the page went: **three pages** since
+([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-teams-in-their-buildings-2026-12-07)).
 
 ## Decisions (owner, 2026-12-02)
 
@@ -141,11 +143,11 @@ buys or picks up.
 
 ## 1. Pages
 
-Four pages since 2026-12-06 (owner, 2026-12-05:
-[blitzkrieg-weapons.md](blitzkrieg-weapons.md#decisions-owner-2026-12-05)), in this order:
-anti-tank weapons, rifles and submachine guns (with the flamethrowers and the grenade launchers),
-machine guns, and heavy weapons (the army's Blitzkrieg team weapons). Two before: anti-tank and
-infantry weapons.
+Three pages since 2026-12-07, in this order: anti-tank weapons, rifles and submachine guns (with the
+flamethrowers and the grenade launchers), and machine guns. From 2026-12-06 (owner, 2026-12-05:
+[blitzkrieg-weapons.md](blitzkrieg-weapons.md#decisions-owner-2026-12-05)) a fourth, heavy weapons,
+held the army's Blitzkrieg team weapons, until the owner moved them to the production buildings of
+their kind ("the shops make no people", 2026-12-07). Two before: anti-tank and infantry weapons.
 
 - Each shop building owns one page button per page, `hedgefire_weapons_page_<page>`, and Back,
   `hedgefire_weapons_back`: abilities without cost or recharge, usable while a squad is inside, and
@@ -215,15 +217,15 @@ infantry weapons.
     and break the network game. The interface's own menus, which the game leaves when the selection
     changes (a build menu), cannot be opened from a building: their buttons do not show on one.
 
-The US Supply Yard, as a sketch (`B` Back; the heavy weapons page, with the US team weapons since
-Task 14 of the plan, is drawn in
-[blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-team-weapons-2026-12-06)):
+The US Supply Yard, as a sketch (`B` Back; the heavy weapons page, `Hvy` in cell 11 until 2026-12-07,
+went with its teams to the production buildings:
+[blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-teams-in-their-buildings-2026-12-07)):
 
 ```text
 Main mode                  Anti-tank page              Rifles page                Machine gun page
 [Res 1][Res 2][    ][   ]  [Bazooka][M18][PIAT][Boys]  [Thom][M2  ][Sharp][RGr ]  [BAR ][M1919][.50][Bren]
 [     ][     ][    ][AT ]  [Rifle G][   ][    ][    ]  [ .. ][ .. ][ ..  ][    ]  [    ][     ][   ][    ]
-[Rifl ][ MG  ][Hvy ][Ral]  [B      ][   ][    ][Ral ]  [B   ][    ][     ][Ral ]  [B   ][     ][   ][Ral ]
+[Rifl ][ MG  ][    ][Ral]  [B      ][   ][    ][Ral ]  [B   ][    ][     ][Ral ]  [B   ][     ][   ][Ral ]
 ```
 
 ## 2. Weapons, prices and times
@@ -465,7 +467,9 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 
 Each army has two steps (config `shops[].unlocks`: `first` and `second`). The first opens the
 infantry weapons, since 2026-12-06 the rifles and machine gun pages; the second opens the anti-tank
-weapons and, since 2026-12-06, the heavy weapons page, each with the first (config `pages[].steps`).
+weapons, with the first (config `pages[].steps`), and since 2026-12-07 Blitzkrieg's crewed teams in the
+army's production buildings, which need both steps as the heavy weapons page did (owner, 2026-12-07;
+[blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-teams-in-their-buildings-2026-12-07)).
 
 | Army (shop) | The first step | The second step |
 | --- | --- | --- |
@@ -475,7 +479,8 @@ weapons and, since 2026-12-06, the heavy weapons page, each with the first (conf
 | Panzer Elite (Logistik Kompanie) | the Panzer-Jäger Kommand or the Panzer-Support Kommand: `required_binary_expr` `or` over `required_entity` on each | the Kampfgruppe Kompanie Upgrade, a player upgrade that in the stock game unlocks the Panzergrenadiers' Panzerschreck: `required_player_upgrade` `struktur_armaments_upgrade` |
 
 - **The anti-tank page needs both steps**, the infantry page's and its own (owner, 2026-12-03), so the
-  light weapons always come first, and so does the heavy weapons page (owner, 2026-12-05). The US's
+  light weapons always come first, and so did the heavy weapons page (owner, 2026-12-05), as the teams
+  in their buildings do now. The US's
   Level 2 needs Level 1 already.
 - Each stand-in's squad requirements get its page's unlock with reason `usage`: its button shows on
   the page greyed out, with the requirement in its help, as a stock unit's button does, and cannot be
@@ -510,17 +515,18 @@ budget (`ai_budget:add`, and the munitions budget type's list). Each purchase ro
    every enemy squad, seen or not) and its anti-tank page is open, and then an anti-tank weapon
    first: it waits until it can pay one, and after 3 minutes of waiting takes one infantry weapon
    instead, the wait starting again after any purchase (owner, 2026-12-04; `config ai.anti_tank_wait`);
-   else an infantry weapon. Since the four pages (2026-12-06) each weapon has a kind from its page
-   (config `pages[].ai_kind`): anti-tank, infantry (the rifles and machine gun pages, chosen together
-   as the infantry page was) or heavy, which this budget does not buy. Within the kind, by a
+   else an infantry weapon. Since the pages by kind (2026-12-06) each weapon has a kind from its page
+   (config `pages[].ai_kind`): anti-tank or infantry (the rifles and machine gun pages, chosen together
+   as the infantry page was); the crewed teams are kind heavy, which this budget does not buy. Within the kind, by a
    preference per weapon (config); never one that none of its squads can take.
 4. **Pay**: the price within the strategy's budget and above a munitions reserve kept for the AI's
    own upgrades; then `Request_Production` with `PITEM_Spawn`, which queues the stand-in at the shop
    as a click does.
 
-**The heavy weapons page** (2026-12-06, [blitzkrieg-weapons.md](blitzkrieg-weapons.md)): its teams
-are made by a second budget of the same module, on manpower (`BUDGET_HedgefireHeavy`, a regular
-budget beside the stock ones; `config ai.heavy`): never while a team of the page lives, is queued or
+**The crewed teams** (2026-12-06, on the heavy weapons page; since 2026-12-07 in the army's production
+buildings, where the engine makes a team the module asks for: [blitzkrieg-weapons.md](blitzkrieg-weapons.md)):
+they are made by a second budget of the same module, on manpower (`BUDGET_HedgefireHeavy`, a regular
+budget beside the stock ones; `config ai.heavy`): never while one of its teams lives, is queued or
 is requested, and only once its level's interval has passed since its last request; an anti-tank gun
 while an enemy has vehicles and one can be made, else the team of highest preference, less 10 for each
 of the same already bought; only one whose manpower leaves the level's reserve and whose fuel the
@@ -956,7 +962,7 @@ British use their HQ truck) with the camera on it, and two line squads in front 
 start locked: take the army's two steps as in a game. The scene gives what the steps themselves need:
 the Wehrmacht's Skirmish and Assault Phases and a Pioneer squad to build, and the British officers'
 upgrades for the trucks; the US research Level 1 and 2 Production at the Supply Yard, and the Panzer
-Elite build with their Panzer Grenadiers. To try: open the four pages, hover a locked weapon and read
+Elite build with their Panzer Grenadiers. To try: open the three pages, hover a locked weapon and read
 its requirement, take the first step and buy a rifle or a machine gun, take the second and buy an
 anti-tank weapon, destroy the first step's building or truck and see every page lock again; then the
 production itself as before (several of one weapon, a cancel, a rally point far away; the weapons
@@ -1025,8 +1031,8 @@ Rulings made while building the four pages (2026-12-06; the plan's Run record ho
     mark, instead of one gate per page on each own button: four gates did not fit two of the British
     truck's squads. If wrong: nothing a player sees.
 33. **Page icons**: the rifles page keeps the infantry page's icons, the machine gun page takes the
-    Bren and MG42 packages, the heavy weapons page the 57 mm and Pak 38 squad icons. If wrong: other
-    stock icons in `config page_icons`, or new art.
+    Bren and MG42 packages (the heavy weapons page, until 2026-12-07, the 57 mm and Pak 38 squad
+    icons). If wrong: other stock icons in `config page_icons`, or new art.
 34. **The Logistik Kompanie's page buttons stand at 5, 7, 8 and 11** instead of the design's 4, 5, 8
     and 11, because a building's ability shows only in cells 5 to 11 (Measured (2026-12-06)). If
     wrong: no other four cells are free there.

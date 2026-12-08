@@ -231,15 +231,10 @@ TZ_Append(steps, {
 		end
 		point.position = Entity_GetPosition(point.entity)
 	end},
-	-- The Field Support truck arrives packed: the engine applies its enable_mobile on a later tick
-	-- (upgrade_apply_ext), which would undo a setup given at once (smart_retreat, run
-	-- 20261205T220955Z). It is set up here as its setup ability does: enable_spawning added,
-	-- enable_mobile removed.
+	-- The Field Support truck arrives packed and is set up 2 s later (TZ_SetUpTruck).
 	{name = "the truck set up", wait = 2, run = function()
 		if point.truck == nil then return end
-		Cmd_InstantUpgrade(point.truck, BP_GetUpgradeBlueprint(army.spawning))
-		Squad_RemoveUpgrade(squadOf(point.truck), BP_GetUpgradeBlueprint(army.mobile))
-		Entity_RemoveUpgrade(point.entity, BP_GetUpgradeBlueprint(army.mobile))
+		TZ_SetUpTruck(point.truck)
 	end},
 	{name = "F by the forward point", wait = 2, run = function()
 		TZ_Log("info", "the forward point " .. string.format("%.1f", World_DistancePointToPoint(point.position, hq.position)) .. " m from the HQ")

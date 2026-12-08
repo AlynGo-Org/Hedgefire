@@ -1,14 +1,17 @@
--- Case (interactive): Blitzkrieg's team weapons on the shops' heavy weapons page
--- (docs/blitzkrieg-weapons.md, "Team weapons"), for the army of the run (--race). The buttons are pressed
--- by posted clicks in the test game's window (owner's permission for the shops' pages, 2026-12-05), as in
--- blitzkrieg_weapons: the case runs at real time, logs what to press as "ACTION" info lines with window
--- coordinates, and judges the rest itself. Both unlock steps are given at the start; that the page needs
--- the second step is weapon_production_locks' stage 3. Checks:
--- 0. The heavy page lists every team of the army (TEAMS below), and nothing else.
+-- Case (interactive): Blitzkrieg's team weapons in the army's production buildings
+-- (docs/blitzkrieg-weapons.md, "Built: the teams in their buildings"), for the army of the run (--race).
+-- The buttons are pressed by posted clicks in the test game's window (owner's permission for the shops'
+-- pages, 2026-12-05, which covers the teams' buttons), as in blitzkrieg_weapons: the case runs at real
+-- time, logs what to press as "ACTION" info lines with window coordinates, and judges the rest itself.
+-- The army's first unlock step is given at the start, and every building that makes a team stands
+-- beside the start (the British Field Support truck, the first step itself, set up). Checks:
+-- 0. The module lists every team of the army (TEAMS below) in its building and cell, and nothing else.
+-- 1. With the first step only, the first team pressed in its building queues nothing within 4 s (a team
+--    needs both steps: owner, 2026-12-07); then the second step is given.
 -- For every team, in the order of TEAMS:
--- 1. pressed on the page, it is queued at its price: manpower, munitions and fuel;
--- 2. it is made within its time (the sum of its loadout's times, as the build reads them), still there
---    2 s later, by the shop with its crew and its weapon, and the population rose by its own;
+-- 2. pressed in its building's cell, it is queued at its price: manpower, munitions and fuel; it is made
+--    within its time (the sum of its loadout's times, as the build reads them), still there 2 s later,
+--    by its building with its crew and its weapon, and the population rose by its own;
 -- 3. a fresh team of its blueprint on a lane (a towed gun moved there by script takes no attack order,
 --    see `place`), ordered to attack a target in its range (an unarmed truck for the anti-tank guns, an
 --    enemy line squad held above half health for the rest), sets up and fires within 45 s: the target
@@ -18,8 +21,8 @@
 --    munitions, which the case gives);
 -- 4. cut to one man: a weapon that needs two men (crew flight's list, docs/crew-flight.md) is left and
 --    the rule sends him away (Hedgefire_CrewFlight_IsFleeing); a weapon one man works stays with him.
--- With infantry only (--game-option HFIO=1, docs/game-options.md), the towed guns (TOWED) are in the
--- option's locks and pressing one queues nothing within 4 s, and the rest are made and fire as above.
+-- With infantry only (--game-option HFIO=1, docs/game-options.md), the towed guns are in the option's
+-- locks and pressing one queues nothing within 4 s, and the rest are made and fire as above.
 -- Run: python scripts/run-runtime-test.py blitzkrieg_teams --race <race> --speed 1 --timeout 2400 --game-option SLOC=1
 --      (for infantry only add --game-option HFIO=1 --win-condition zannihilate: the options apply only in
 --      a game with a win condition, which the harness loads only when asked)
@@ -30,7 +33,7 @@ TZ_WATCHDOG_SECONDS = 2300
 local ACT = 180
 local FIRE_SECONDS = 45
 
--- The armies' teams by the shops' ids (config/weapon-production.json), in page order: the team weapon's
+-- The armies' teams by their ids (config/weapon-production.json teams), in that order: the team weapon's
 -- blueprint, its crew, whether it needs two men (two required roles: crew flight), whether it is a towed
 -- gun (infantry only locks it), the target it is tested on and the target's distance (inside its range,
 -- beyond its minimum: config/blitzkrieg-copies.json and reports/blitzkrieg-weapons-copies.json), and for
@@ -82,8 +85,11 @@ do
 	local ok, value = pcall(function() return Setup_GetHedgefireInfantryOnly() end)
 	infantryOnly = ok and value ~= nil and value > 0
 end
-local shopGroup = EGroup_Create("tz_bkt_shop")
-local shop = nil
+-- The tester's buildings that make the teams, by building key (config team_buildings); the British Field
+-- Support truck's squad; and the team the lock stage presses.
+local buildings = {}
+local truck = nil
+local lock = nil
 local count = 0
 
 local function f(value) return string.format("%.1f", value) end
@@ -98,9 +104,9 @@ local function newGroup(name)
 	return SGroup_Create("tz_bkt_" .. name .. "_" .. count)
 end
 local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
-local function weaponOf(id)
-	for i = 1, table.getn(army.weapons) do
-		if army.weapons[i].id == id then return army.weapons[i] end
+local function teamOf(id)
+	for i = 1, table.getn(army.teams) do
+		if army.teams[i].id == id then return army.teams[i] end
 	end
 	return nil
 end
@@ -110,7 +116,7 @@ local function cell(n)
 end
 local function action(text) TZ_Log("info", "ACTION " .. text) end
 local function queuedOf(weapon)
-	local items, n = TZ_ProductionQueue(shop), 0
+	local items, n = TZ_ProductionQueue(buildings[weapon.building]), 0
 	for i = 1, table.getn(items) do
 		if items[i] == weapon.squad then n = n + 1 end
 	end
@@ -185,7 +191,7 @@ local function teamSteps(spec)
 	local target = newGroup("target")
 	local state = {}
 	local refused = infantryOnly and spec.towed
-	-- The team made at the shop gives way to a fresh one of its blueprint on the lane: a towed gun moved by
+	-- The team made in its building gives way to a fresh one of its blueprint on the lane: a towed gun moved by
 	-- Squad_SetPosition took no attack order (probe_towed_attack, run 20261206T143459Z: the copied M3 kept
 	-- command 0 for 25 s and the stock 57 mm attacked only after 23 s), where one spawned there fired
 	-- within 3 to 4 s, the copies as the stock gun. The made team's price, time, crew and population are
@@ -236,21 +242,22 @@ local function teamSteps(spec)
 		return state.scene.hit or (state.scene.since ~= nil and World_GetGameTime() - state.scene.since >= 2)
 	end
 	local steps = {
-		{name = id .. ": on the page", run = function()
-			weapon = weaponOf(id)
+		{name = id .. ": in its building", run = function()
+			weapon = teamOf(id)
 			local ok, blueprint = pcall(BP_GetEntityBlueprint, spec.gun)
 			gun = ok and blueprint or nil
-			if not TZ_Check(id .. ": on the heavy weapons page", weapon ~= nil and weapon.page == "heavy" and weapon.team == true and gun ~= nil,
-				(weapon and (weapon.page .. " " .. weapon.cell) or "not sold") .. ", weapon blueprint " .. tostring(gun ~= nil)) then weapon = nil return end
+			if not TZ_Check(id .. ": in its building", weapon ~= nil and buildings[weapon.building] ~= nil and gun ~= nil,
+				(weapon and (weapon.building .. " cell " .. weapon.cell .. ", standing " .. tostring(buildings[weapon.building] ~= nil)) or "made nowhere")
+				.. ", weapon blueprint " .. tostring(gun ~= nil)) then weapon = nil return end
 			if refused then TZ_Check(id .. ": in infantry only's locks", lockedByOption(weapon), "") end
-			TZ_OpenPage(shopGroup, army, "heavy")
 			state.before = resources()
 		end},
 		{name = id .. ": press", wait = 2, run = function()
 			if weapon == nil then return end
-			Camera_FocusOnPosition(Entity_GetPosition(shop), false)
-			Misc_SelectEntity(shop)
-			action(id .. ": click " .. cell(weapon.cell))
+			local building = buildings[weapon.building]
+			Camera_FocusOnPosition(Entity_GetPosition(building), false)
+			Misc_SelectEntity(building)
+			action(id .. ": click " .. cell(weapon.cell) .. " of the " .. weapon.building)
 			state.pressed = World_GetGameTime()
 		end},
 		{name = id .. ": queued", poll = function()
@@ -262,7 +269,6 @@ local function teamSteps(spec)
 			if weapon == nil then return end
 			if refused then
 				TZ_Check(id .. ": infantry only: pressing it queues nothing", queuedOf(weapon) == 0, queuedOf(weapon) .. " queued")
-				TZ_ClosePage(shopGroup)
 				weapon = nil
 				return
 			end
@@ -270,13 +276,12 @@ local function teamSteps(spec)
 			local dmp, dmu, dfu = state.before.mp - now.mp, state.before.mu - now.mu, state.before.fu - now.fu
 			TZ_Check(id .. ": queued at its price", near(dmp, weapon.manpower or 0, 0.5) and near(dmu, weapon.munition or 0, 0.5) and near(dfu, weapon.fuel or 0, 0.5),
 				"took " .. f(dmp) .. " MP, " .. f(dmu) .. " MU, " .. f(dfu) .. " FU; price " .. (weapon.manpower or 0) .. " MP, " .. (weapon.munition or 0) .. " MU, " .. (weapon.fuel or 0) .. " FU")
-			TZ_ClosePage(shopGroup)
 			state.queued = World_GetGameTime()
 		end},
 		-- Made: a squad of its blueprint spawned and still there 2 s later. The US Maxson made by the Supply
 		-- Yard was found once and gone a moment later (run 20261206T141949Z), where one spawned by script
 		-- stayed (probe_team_spawn, run 20261206T143628Z): a squad that goes is logged, despawned (still in
-		-- the group) or gone, and when.
+		-- the group) or gone, and when. A team made by its building, not by script, is the check here.
 		{name = id .. ": made", poll = function()
 			if weapon == nil then return true end
 			local now = World_GetGameTime()
@@ -305,7 +310,7 @@ local function teamSteps(spec)
 				table.getn(men) .. " men, weapon " .. tostring(held ~= nil) .. "; expected " .. spec.crew .. " men")
 			local rise = resources().pop - state.before.pop
 			TZ_Check(id .. ": the population rose by its own", near(rise, weapon.population or 0, 0.5), "rose " .. f(rise) .. ", its own " .. tostring(weapon.population))
-			TZ_Log("info", id .. ": stands " .. f(World_DistancePointToPoint(Squad_GetPosition(squad), Entity_GetPosition(shop))) .. " m from the shop")
+			TZ_Log("info", id .. ": stands " .. f(World_DistancePointToPoint(Squad_GetPosition(squad), Entity_GetPosition(buildings[weapon.building]))) .. " m from its building")
 		end},
 		{name = id .. ": to the lane", wait = 2, run = function()
 			if weapon == nil then return end
@@ -381,16 +386,16 @@ local steps = {
 			TZ_Finish()
 		end
 	end},
-	{name = "the page lists the army's teams", run = function()
+	{name = "the module lists the army's teams", run = function()
 		local expected, missing, extra = {}, {}, {}
 		for i = 1, table.getn(TEAMS[race]) do
 			expected[TEAMS[race][i].id] = true
-			if weaponOf(TEAMS[race][i].id) == nil then table.insert(missing, TEAMS[race][i].id) end
+			if teamOf(TEAMS[race][i].id) == nil then table.insert(missing, TEAMS[race][i].id) end
 		end
-		for i = 1, table.getn(army.weapons) do
-			if army.weapons[i].page == "heavy" and not expected[army.weapons[i].id] then table.insert(extra, army.weapons[i].id) end
+		for i = 1, table.getn(army.teams) do
+			if not expected[army.teams[i].id] then table.insert(extra, army.teams[i].id) end
 		end
-		if not TZ_Check("0: the heavy weapons page lists the army's teams", table.getn(missing) == 0 and table.getn(extra) == 0,
+		if not TZ_Check("0: the module lists the army's teams, each in its building", table.getn(missing) == 0 and table.getn(extra) == 0,
 			"missing " .. table.concat(missing, ", ") .. "; others " .. table.concat(extra, ", ")) then TZ_Finish() end
 	end},
 	{name = "setup", run = function()
@@ -406,27 +411,69 @@ local steps = {
 		Modify_PlayerResourceRate(me, RT_Manpower, 0)
 		Modify_PlayerResourceRate(me, RT_Munition, 0)
 		Modify_PlayerResourceRate(me, RT_Fuel, 0)
-		if race == "allies_commonwealth" then
-			shop = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, army.shops)
-		else
-			Util_CreateEntities(me, shopGroup, army.shops[1], TZ_NearStart(45, 15), 1)
-			shop = EGroup_GetSpawnedEntityAt(shopGroup, 1)
-		end
-		EGroup_Clear(shopGroup)
-		EGroup_Add(shopGroup, shop)
-		-- The tester's starting squads go but the shop (the British truck's squad), so that no other unit
+		-- The tester's starting squads go but the British HQ truck's (its base), so that no other unit
 		-- fires at the targets and the population is the teams' alone.
+		local base = nil
+		if race == "allies_commonwealth" then base = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, army.shops) end
 		local ours = {}
 		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
-			if Squad_Count(squad) == 0 or Entity_GetGameID(Squad_EntityAt(squad, 0)) ~= Entity_GetGameID(shop) then table.insert(ours, squad) end
+			if Squad_Count(squad) == 0 or base == nil or Entity_GetGameID(Squad_EntityAt(squad, 0)) ~= Entity_GetGameID(base) then table.insert(ours, squad) end
 		end)
 		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
-		TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 45))
-		TZ_GrantWeaponUnlock(me, "second", TZ_NearStart(60, 45))
+		-- The first step: an upgrade, or a building or truck that may make teams itself (the Krieg
+		-- Barracks, the Panzerjäger Kommand, the British Field Support truck).
+		local given = TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 45))
+		if given ~= nil then
+			local entity = given
+			if race == "allies_commonwealth" then
+				entity = Squad_EntityAt(given, 0)
+				truck = SGroup_CreateIfNotFound("tz_bkt_truck")
+				SGroup_Add(truck, given)
+			end
+			for i = 1, table.getn(army.teams) do
+				if Entity_GetBlueprint(entity) == army.teams[i].buildings[1] then buildings[army.teams[i].building] = entity end
+			end
+		end
+		-- Every other building that makes a team, in a row beside the start, away from the lane.
+		local placed = 0
+		for i = 1, table.getn(army.teams) do
+			local team = army.teams[i]
+			if buildings[team.building] == nil then
+				placed = placed + 1
+				local eg = EGroup_Create("tz_bkt_building_" .. placed)
+				Util_CreateEntities(me, eg, team.buildings[1], TZ_NearStart(15 + 30 * placed, 15), 1)
+				buildings[team.building] = EGroup_GetSpawnedEntityAt(eg, 1)
+			end
+		end
 		local ids = {}
 		for i = 1, table.getn(TEAMS[race]) do table.insert(ids, TEAMS[race][i].id) end
-		TZ_Log("info", "both steps given; infantry only " .. tostring(infantryOnly) .. "; teams: " .. table.concat(ids, ", "))
+		TZ_Log("info", "the first step given, " .. placed .. " buildings placed; infantry only " .. tostring(infantryOnly) .. "; teams: " .. table.concat(ids, ", "))
 	end},
+	-- The British truck arrives packed and is set up 2 s later (TZ_SetUpTruck).
+	{name = "the truck set up", wait = 2, run = function()
+		if truck ~= nil then TZ_SetUpTruck(truck) end
+	end},
+	-- 1. With the first step only, the first team stays locked: greyed in the capture, and pressing it
+	-- queues nothing in the 20 s the case waits for the click.
+	{name = "1: the first team with the first step only", wait = 2, run = function()
+		local first = teamOf(TEAMS[race][1].id)
+		if first == nil or buildings[first.building] == nil then return end
+		lock = {team = first, building = buildings[first.building]}
+		Camera_FocusOnPosition(Entity_GetPosition(lock.building), false)
+		Misc_SelectEntity(lock.building)
+		action(first.id .. ": click " .. cell(first.cell) .. " of the " .. first.building .. " (the first step only)")
+		lock.pressed = World_GetGameTime()
+	end},
+	{name = "1: locked shown", wait = 2, run = function() if lock ~= nil then TZ_Capture(race .. "-1-locked") end end},
+	{name = "1: waited for the click", poll = function() return lock == nil or World_GetGameTime() - lock.pressed >= 20 end, timeout = 30},
+	{name = "1: nothing queued", run = function()
+		if lock == nil then TZ_Check("1: a team to try with the first step only", false, "none made in a building") return end
+		local queued = queuedOf(lock.team)
+		TZ_Check("1: with the first step only, the team queues nothing", queued == 0, queued .. " queued")
+		TZ_GrantWeaponUnlock(me, "second", TZ_NearStart(60, 45))
+		TZ_Log("info", "the second step given")
+	end},
+	{name = "1: unlocked shown", wait = 3, run = function() if lock ~= nil then TZ_Capture(race .. "-1-unlocked") end end},
 }
 for i = 1, table.getn(TEAMS[race]) do
 	TZ_Append(steps, teamSteps(TEAMS[race][i]))

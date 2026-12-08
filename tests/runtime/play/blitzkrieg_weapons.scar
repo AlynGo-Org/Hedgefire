@@ -1,4 +1,4 @@
--- Manual test scene for Blitzkrieg's hand-held weapons (docs/blitzkrieg-weapons.md), for the player to
+-- Manual test scene for Blitzkrieg's weapons and teams (docs/blitzkrieg-weapons.md), for the player to
 -- play with any of the four armies:
 --   python scripts/run-runtime-test.py --play blitzkrieg_weapons --race allies --enemy-race axis
 --   python scripts/run-runtime-test.py --play blitzkrieg_weapons --race allies_commonwealth --enemy-race axis
@@ -6,14 +6,21 @@
 --   python scripts/run-runtime-test.py --play blitzkrieg_weapons --race axis_panzer_elite --enemy-race allies
 -- A few seconds after the mission starts: plenty of resources, the map revealed, the opponent's AI off,
 -- both of the army's unlock steps given, the army's shop beside the HQ (the British use their HQ truck)
--- with the camera on it, three line squads in front of it to pick the weapons up, and about 50 m beyond
--- them an enemy line squad and an unarmed enemy truck to fire at, both kept above half health.
+-- with the camera on it, every production building that makes one of the army's crewed teams beside it
+-- (the British Field Support truck set up), three line squads in front of it to pick the weapons up,
+-- and about 50 m beyond them an enemy line squad and an unarmed enemy truck to fire at, both kept above
+-- half health.
 -- Blitzkrieg's weapons follow the stock ones on the shop's pages: for the US and the British the M9
 -- bazooka with M6A3C rockets (anti-tank), the M1919A6 and the M1941 Johnson (machine guns), the M12
 -- shotgun, the M3 grease gun and the Sten (rifles and submachine guns); for the Wehrmacht and the Panzer
 -- Elite the Panzerbuchse 39 and the Granatbuchse 39 (anti-tank), the MG34 (machine guns), the StG44 and
 -- the G43 with a scope (rifles). A soldier holding one shows it in his hands; the machine guns and the
--- anti-tank weapons have Drop buttons.
+-- anti-tank weapons have Drop buttons. Blitzkrieg's crewed teams are bought in their production
+-- buildings (config/weapon-production.json teams): the US machine guns and 81 mm mortar at the Weapon
+-- Support Center, its 37 mm and 76 mm guns and pack howitzer at the Motor Pool; all four British teams at
+-- the Field Support truck; the Wehrmacht's Paks and LeIG 18 at the Krieg Barracks; the Panzer Elite's
+-- mortars at the Kampfgruppe Kompanie, its Paks at the Panzerjäger Kommand and its Nebelwerfer at the
+-- Panzer Artillerie Kommand.
 -- Nothing quits: the player closes the game, and the runner then removes its temporary files.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -27,6 +34,7 @@ local ENEMY_LINE = {allies = "sbps/races/axis/soldiers/grenadier_squad.lua", all
 	axis = "sbps/races/allies/soldiers/rifleman_squad.lua", axis_panzer_elite = "sbps/races/allies/soldiers/rifleman_squad.lua"}
 local TRUCK = "sbps/races/axis/vehicles/opel_blitz_squad.lua"
 local stage = 0
+local fieldTruck = nil
 ready = false
 
 local function opponent()
@@ -58,8 +66,30 @@ function TZ_PlayBlitzkriegWeapons()
 			Util_CreateEntities(me, group, army.shops[1], TZ_NearStart(45, 15), 1)
 			shop = EGroup_GetSpawnedEntityAt(group, 1)
 		end
-		TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 45))
+		local given = TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 45))
 		TZ_GrantWeaponUnlock(me, "second", TZ_NearStart(60, 45))
+		-- The buildings that make the teams, each once; the first step may be one of them.
+		local standing = {}
+		if given ~= nil then
+			local entity = given
+			if race == "allies_commonwealth" then
+				entity = Squad_EntityAt(given, 0)
+				fieldTruck = SGroup_CreateIfNotFound("tz_play_bkw_field_truck")
+				SGroup_Add(fieldTruck, given)
+			end
+			for i = 1, table.getn(army.teams) do
+				if Entity_GetBlueprint(entity) == army.teams[i].buildings[1] then standing[army.teams[i].building] = true end
+			end
+		end
+		local placed = 0
+		for i = 1, table.getn(army.teams) do
+			local team = army.teams[i]
+			if not standing[team.building] then
+				standing[team.building] = true
+				placed = placed + 1
+				Util_CreateEntities(me, EGroup_Create("tz_play_bkw_building_" .. placed), team.buildings[1], TZ_NearStart(15 + 30 * placed, 0), 1)
+			end
+		end
 		for n = 1, 3 do
 			Util_CreateSquads(me, SGroup_Create("tz_play_bkw_line_" .. n), BP_GetSquadBlueprint(LINE[race]), TZ_NearStart(35 + 6 * n, 30))
 		end
@@ -74,6 +104,9 @@ function TZ_PlayBlitzkriegWeapons()
 		end
 		Camera_FocusOnPosition(Entity_GetPosition(shop), false)
 		Misc_SelectEntity(shop)
+	elseif stage == 3 then
+		-- The British Field Support truck arrives packed and is set up now (TZ_SetUpTruck).
+		if fieldTruck ~= nil then TZ_SetUpTruck(fieldTruck) end
 		ready = true
 		TZ_Log("info", "play scene ready")
 		Rule_Remove(TZ_PlayBlitzkriegWeapons)

@@ -163,7 +163,7 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
 | --- | --- | --- |
 | Population cap | Standard, 150, 200, 250, 350, Unlimited | `Player_SetPopCapOverride` (Unlimited: 999), as Blitzkrieg |
 | Income | Normal, Low, Double | `Modify_PlayerResourceRate` x0.5 or x2 for manpower, munitions and fuel |
-| Infantry only | Off, On | Every vehicle, emplacement, towed gun (anti-tank guns and howitzers, those of the shops' heavy weapons page included) and vehicle call-in of each army locked, as Blitzkrieg's lists, built from the stock and Hedgefire data; mortars and machine-gun teams stay, as in Blitzkrieg |
+| Infantry only | Off, On | Every vehicle, emplacement, towed gun (anti-tank guns and howitzers, Blitzkrieg's teams in the production buildings included) and vehicle call-in of each army locked, as Blitzkrieg's lists, built from the stock and Hedgefire data; mortars and machine-gun teams stay, as in Blitzkrieg |
 | Reserves | Off, 100, 200, 300 | Below |
 | Company Commanders | On, Off | Off: the stock campaign's three calls for every player, and every commander tree choice locked (`Player_SetUpgradeAvailability`, the `UPG.COMMANDER_TREE` upgrades of `luaconsts.scar`), so no player, the AI included, can take a doctrine whose choice gives something by itself |
 | Victory Point Ticker (stock) | 250, 500, 750, 1000, 1250, 2500 points | The stock ticker; three values added |

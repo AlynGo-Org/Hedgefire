@@ -5,26 +5,29 @@
 -- theirs, the HQ truck) and 800 munitions. At minute 3 it is given its first step if it lacks it, at
 -- minute 7 its second (TZ_GrantWeaponUnlock; it may take a step itself); at minute 9 the tester gets
 -- a tank beside its start, invulnerable so that it stands to the end, and the AI has an enemy vehicle
--- to answer (the AI's army analysis counts every enemy squad, seen or not). From the tank until the AI
--- asks for its next team, the case removes the teams of the heavy weapons page it has, so that its next
--- team is asked for while the tank stands (one team at a time: a mortar bought before the tank and alive
--- to the end left no team to check, run 20261206T160823Z). With the tank the AI also gets a squad of its
+-- to answer (the AI's army analysis counts every enemy squad, seen or not). The crewed teams are made by
+-- the army's production buildings (config/weapon-production.json teams, since 2026-12-07): the AI gets
+-- those that are no unlock step beside its start (the US Weapon Support Center and Motor Pool, the Panzer
+-- Elite Kampfgruppe Kompanie), and the British Field Support truck, its first step, is set up as soon as
+-- it is given (TZ_SetUpTruck). From the tank until the AI asks for its next team, the case removes the
+-- teams it has, so that its next team is asked for while the tank stands (one team at a time: a mortar
+-- bought before the tank and alive to the end left no team to check, run 20261206T160823Z). With the tank the AI also gets a squad of its
 -- first receiving kind, with room: the module asks for a weapon only while a receiving squad has a
 -- soldier without an item, and the Panzer Elite AI's had none for minutes at a time while its munitions
 -- piled up (run 20261206T180803Z; in run 174627Z it bought no weapon in the eleven minutes after the
 -- tank). Each minute's line says how many receiving squads have room. Twenty game minutes. Every
--- 0.5 s the case reads the opponent's shop queues and its squads, and records each weapon or team that
--- enters a queue with the steps held at that moment. Checked:
+-- 0.5 s the case reads the queues of the opponent's shops and team buildings and its squads, and
+-- records each weapon or team that enters a queue with the steps held at that moment. Checked:
 -- - every weapon entered a queue behind its lock: the rifles and machine gun pages' after the first
---   step, the anti-tank and heavy weapons pages' after both (Hedgefire_WeaponProduction.steps);
--- - never two weapons queued or being made at once (the heavy weapons page's teams aside: a budget
---   of their own, docs/blitzkrieg-weapons.md, "Team weapons");
+--   step, the anti-tank page's and every team after both (Hedgefire_WeaponProduction.steps);
+-- - never two weapons queued or being made at once (the teams aside: a budget of their own,
+--   docs/blitzkrieg-weapons.md, "Team weapons");
 -- - it made a weapon, one of the rifles or machine gun pages (the AI's infantry weapons), and an
 --   anti-tank one once the tank stood and both steps were held;
 -- - every weapon made went to one of its squads or, when none could take it, lay by the shop (the
 --   rule's counters: handed plus laid equals made), and at least one was handed over;
--- - it queued a team of the heavy weapons page within the twenty minutes, never two at once (queued or
---   alive), and the first team it asked for after the tank stood is an anti-tank gun (AT_TEAMS).
+-- - it queued a team within the twenty minutes, never two at once (queued or alive), and the first team
+--   it asked for after the tank stood is an anti-tank gun (AT_TEAMS).
 -- Logged every minute: shops, queue, made, handed, laid, munitions, difficulty, steps.
 -- Earlier versions: the first build's Wehrmacht AI made 17 stand-ins (run 20261202T123916Z); with AI
 -- rating 0 it made none (runs 20261202T133834Z, 134102Z), the behaviour this case now reverses. Run
@@ -41,7 +44,7 @@ TZ_WATCHDOG_SECONDS = 1400
 local MINUTES, FIRST_STEP, TANK_MINUTE, SECOND_STEP = 20, 3, 9, 7
 -- The tester's tank, by the tester's army (the runs use the US or the Wehrmacht as the tester).
 local TANK = {allies = "sbps/races/allies/vehicles/m4_sherman_squad.lua", axis = "sbps/races/axis/vehicles/panzer_iv_squad.lua"}
--- The anti-tank guns of each army's heavy weapons page (config/weapon-production.json).
+-- The anti-tank guns among each army's teams (config/weapon-production.json teams).
 local AT_TEAMS = {m3_37mm_at_gun = true, m5_76mm_towed_at_gun = true, ["1897_75mm_atg"] = true, wh_37mm_pak36 = true,
 	wh_75mm_pak40 = true, ["88mm_pak43"] = true, pe_37mm_pak36 = true, pe_75mm_pak40 = true}
 
@@ -59,12 +62,13 @@ local function nearStart(player, d, across)
 	return World_Pos(start.x + sx * d, start.y, start.z + sz * across)
 end
 local function f(value) return string.format("%.0f", value) end
--- The opponent's shops anywhere on the map: buildings, or a vehicle squad's entity (the British HQ truck).
-local function shops()
+-- The opponent's entities of `blueprints` anywhere on the map: buildings, or a vehicle squad's entity
+-- (the British trucks).
+local function entitiesOf(blueprints)
 	local list = {}
 	local function consider(entity)
-		for s = 1, table.getn(side.army.shops) do
-			if Entity_GetBlueprint(entity) == side.army.shops[s] then table.insert(list, entity) end
+		for b = 1, table.getn(blueprints) do
+			if Entity_GetBlueprint(entity) == blueprints[b] then table.insert(list, entity) return end
 		end
 	end
 	local found = EGroup_CreateIfNotFound("tz_awp_found")
@@ -76,41 +80,51 @@ local function shops()
 	end)
 	return list
 end
--- The weapons queued at the opponent's shops, per weapon id, their total (the heavy weapons page's
--- teams aside), the number of shops, and the teams queued.
+local function shops() return entitiesOf(side.army.shops) end
+-- The blueprints of the buildings that make the army's teams.
+local function teamBuildings()
+	local list = {}
+	for t = 1, table.getn(side.army.teams) do
+		for b = 1, table.getn(side.army.teams[t].buildings) do table.insert(list, side.army.teams[t].buildings[b]) end
+	end
+	return list
+end
+-- The weapons queued at the opponent's shops and the teams queued at its team buildings, per id; the
+-- weapons' total, the number of shops, and the teams' total.
 local function queued()
 	local counts, total, teams = {}, 0, 0
-	local list = shops()
-	for s = 1, table.getn(list) do
-		local items = TZ_ProductionQueue(list[s])
-		for i = 1, table.getn(items) do
-			for w = 1, table.getn(side.army.weapons) do
-				local weapon = side.army.weapons[w]
-				if weapon.squad == items[i] then
-					counts[weapon.id] = (counts[weapon.id] or 0) + 1
-					if weapon.team then teams = teams + 1 else total = total + 1 end
+	local function read(entities, entries)
+		for e = 1, table.getn(entities) do
+			local items = TZ_ProductionQueue(entities[e])
+			for i = 1, table.getn(items) do
+				for w = 1, table.getn(entries) do
+					if entries[w].squad == items[i] then counts[entries[w].id] = (counts[entries[w].id] or 0) + 1 end
 				end
 			end
 		end
 	end
+	local list = shops()
+	read(list, side.army.weapons)
+	read(entitiesOf(teamBuildings()), side.army.teams)
+	for w = 1, table.getn(side.army.weapons) do total = total + (counts[side.army.weapons[w].id] or 0) end
+	for t = 1, table.getn(side.army.teams) do teams = teams + (counts[side.army.teams[t].id] or 0) end
 	return counts, total, table.getn(list), teams
 end
--- The opponent's living squads of the heavy weapons page, and their weapon ids.
+-- The opponent's living teams, and their ids.
 local function teamsAlive()
 	local squads, ids = {}, {}
 	SGroup_ForEach(Player_GetSquads(side.player), function(gid, idx, squad)
-		for w = 1, table.getn(side.army.weapons) do
-			if side.army.weapons[w].team and side.army.weapons[w].squad == Squad_GetBlueprint(squad) then
+		for t = 1, table.getn(side.army.teams) do
+			if side.army.teams[t].squad == Squad_GetBlueprint(squad) then
 				table.insert(squads, squad)
-				table.insert(ids, side.army.weapons[w].id)
+				table.insert(ids, side.army.teams[t].id)
 			end
 		end
 	end)
 	return table.getn(squads), squads, ids
 end
--- From the tank until the AI asks for its next team: its teams of the heavy weapons page, all asked for
--- before the tank (it asks for one at a time), are removed, so that the next one is asked for while an
--- enemy vehicle stands.
+-- From the tank until the AI asks for its next team: its teams, all asked for before the tank (it asks
+-- for one at a time), are removed, so that the next one is asked for while an enemy vehicle stands.
 local function clearTeams()
 	if tankAt == nil or side.first_team_after_tank ~= nil then return end
 	local n, squads, ids = teamsAlive()
@@ -136,7 +150,7 @@ local function readiness()
 			end
 		end
 		for w = 1, table.getn(side.army.weapons) do
-			if not side.army.weapons[w].team and side.army.weapons[w].squad == blueprint then standins = standins + 1 end
+			if side.army.weapons[w].squad == blueprint then standins = standins + 1 end
 		end
 	end)
 	return receiving, room, standins
@@ -178,12 +192,21 @@ local function sample()
 			if not unlocked then side.violations = side.violations + 1 end
 			if weapon.page == "anti_tank" and tankAt ~= nil then side.anti_tank = side.anti_tank + 1 end
 			if weapon.page == "rifles" or weapon.page == "machine_guns" then side.infantry = side.infantry + 1 end
-			if weapon.team then
-				side.teams = side.teams + 1
-				if tankAt ~= nil and side.first_team_after_tank == nil then side.first_team_after_tank = weapon.id end
-			end
 			TZ_Log("info", "queued " .. weapon.id .. " (" .. weapon.page .. ") at game second " .. f(World_GetGameTime()) ..
 				(unlocked and "" or " BEFORE ITS LOCK") .. "; munitions " .. f(Player_GetResource(side.player, RT_Munition)))
+		end
+	end
+	-- A team needs both steps (owner, 2026-12-07).
+	for t = 1, table.getn(side.army.teams) do
+		local team = side.army.teams[t]
+		for n = 1, (counts[team.id] or 0) - (side.counts[team.id] or 0) do
+			local unlocked = TZ_HasWeaponUnlock(side.player, "first") and TZ_HasWeaponUnlock(side.player, "second")
+			side.entered = side.entered + 1
+			if not unlocked then side.violations = side.violations + 1 end
+			side.teams = side.teams + 1
+			if tankAt ~= nil and side.first_team_after_tank == nil then side.first_team_after_tank = team.id end
+			TZ_Log("info", "queued the team " .. team.id .. " (" .. team.building .. ") at game second " .. f(World_GetGameTime()) ..
+				(unlocked and "" or " BEFORE ITS LOCK") .. "; manpower " .. f(Player_GetResource(side.player, RT_Manpower)))
 		end
 	end
 	side.counts = counts
@@ -198,8 +221,15 @@ local function grant(step)
 	else
 		local d = 25
 		if step == "second" then d = 65 end
-		TZ_GrantWeaponUnlock(side.player, step, nearStart(side.player, d, 30))
+		local given = TZ_GrantWeaponUnlock(side.player, step, nearStart(side.player, d, 30))
 		TZ_Log("info", "the " .. step .. " step given")
+		-- The British first step is the Field Support truck, which makes the army's teams once set up.
+		if Player_GetRaceName(side.player) == "allies_commonwealth" and step == "first" and given ~= nil then
+			local truck = SGroup_CreateIfNotFound("tz_awp_truck")
+			SGroup_Clear(truck)
+			SGroup_Add(truck, given)
+			side.truck = truck
+		end
 	end
 end
 local function record(minute)
@@ -229,6 +259,25 @@ local steps = {
 				if race ~= "allies_commonwealth" then
 					Util_CreateEntities(player, EGroup_Create("tz_awp_shop"), side.army.shops[1], nearStart(player, 45, 13), 1)
 				end
+				-- Its team buildings that are no unlock step, each once, beside its start.
+				local placed = {}
+				for t = 1, table.getn(side.army.teams) do
+					local building = side.army.teams[t].buildings[1]
+					local holder = false
+					for s = 1, 2 do
+						local step = TZ_WEAPON_UNLOCKS[race][({"first", "second"})[s]]
+						for h = 1, table.getn(step.holders or {}) do
+							if BP_GetEntityBlueprint(step.holders[h]) == building then holder = true end
+						end
+					end
+					if not holder and not placed[side.army.teams[t].building] then
+						placed[side.army.teams[t].building] = true
+						local n = 0
+						for _ in pairs(placed) do n = n + 1 end
+						Util_CreateEntities(player, EGroup_Create("tz_awp_team_" .. n), building, nearStart(player, 25 + 22 * n, -25), 1)
+						TZ_Log("info", "the AI was given its " .. side.army.teams[t].building)
+					end
+				end
 				Player_SetResource(player, RT_Munition, 800)
 			end
 		end
@@ -238,6 +287,12 @@ local steps = {
 for minute = 1, MINUTES do
 	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function()
 		record(minute)
+		-- The British Field Support truck given a minute ago, set up now that it has arrived packed.
+		if side.truck ~= nil and not side.truck_set then
+			TZ_SetUpTruck(side.truck)
+			side.truck_set = true
+			TZ_Log("info", "the AI's Field Support truck was set up")
+		end
 		if minute == FIRST_STEP then grant("first") end
 		if minute == SECOND_STEP then grant("second") end
 		if minute == TANK_MINUTE then
@@ -262,7 +317,7 @@ TZ_Append(steps, {{name = "end", wait = 1, run = function()
 	TZ_Check(side.name .. ": an anti-tank weapon once the tank stood", side.anti_tank >= 1, side.anti_tank .. " queued")
 	TZ_Check(side.name .. ": each weapon handed over or laid", t.handed + t.laid == t.made and t.handed >= 1,
 		t.made .. " made, " .. t.handed .. " handed, " .. t.laid .. " laid")
-	TZ_Check(side.name .. ": a team of the heavy weapons page in " .. MINUTES .. " minutes", side.teams >= 1, side.teams .. " queued")
+	TZ_Check(side.name .. ": a team in " .. MINUTES .. " minutes", side.teams >= 1, side.teams .. " queued")
 	TZ_Check(side.name .. ": one team at a time", side.heavy_busiest <= 1, "at most " .. side.heavy_busiest .. " queued or alive at once")
 	TZ_Check(side.name .. ": its first team after the tank stood is an anti-tank gun", side.first_team_after_tank ~= nil and AT_TEAMS[side.first_team_after_tank] == true,
 		"first " .. tostring(side.first_team_after_tank))

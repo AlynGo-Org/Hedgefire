@@ -80,12 +80,11 @@ local steps = {
 		EGroup_Add(shopGroup, shop)
 	end},
 }
--- Every stand-in of the army's shop: the heavy weapons page's teams (since 2026-12-06) are squads the
--- shop makes, which lie nowhere.
+-- Every stand-in of the army's shop (its crewed teams are made by production buildings and lie nowhere).
 for i = 1, table.getn(army and army.weapons or {}) do
 	local weapon = army.weapons[i]
 	local before = 0
-	if not weapon.team then TZ_Append(steps, {
+	TZ_Append(steps, {
 		{name = "stand-in " .. weapon.id, wait = 1, run = function()
 			before = table.getn(grounds(REACH, weapon.ground))
 			made = data.made
@@ -96,7 +95,7 @@ for i = 1, table.getn(army and army.weapons or {}) do
 			local now = table.getn(grounds(REACH, weapon.ground))
 			TZ_Check("ground " .. weapon.id, now == before + 1 and standins(weapon) == 0, before .. " -> " .. now .. " lying, stand-ins left " .. standins(weapon))
 		end},
-	}) end
+	})
 end
 -- Five stand-ins one after another, as the shop puts them out (its queue makes one at a time), and the
 -- five new weapons alone checked. Placed at once, the engine spread the five squads, each weapon's ring

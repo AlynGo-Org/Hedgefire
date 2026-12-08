@@ -12,7 +12,10 @@
 //   squads on its one submenu mark). Every page button adds the open mark beside its page's own mark,
 //   so a button needs one requirement slot whatever the number of pages (two of the British truck's
 //   squads have only three free). A squad in `shops[].menu_cells` also leaves the stock build menu
-//   for a cell of its own.
+//   for a cell of its own;
+// - a team building (`team_buildings[].entities`): its crewed teams (`teams`, Blitzkrieg's copies) into
+//   `spawner_ext.squad_table`, after its own squads (owner, 2026-12-07: the shops make no people). The
+//   build that copies a team gives its squad the team's requirements and cell (`applyTeamGate`).
 // Every build that writes one of these files applies it before encoding: build-veterancy.js,
 // build-squad-weapons.js, build-base-reinforcement.js, build-garrison-repair.js and
 // build-elite-mortar.js to theirs, build-weapon-production.js to the rest; its `--check` verifies
@@ -48,19 +51,31 @@ const groundRelative = weapon => weapon.ground ?? `ebps/gameplay/props/hedgefire
 const MARK = /^upgrade\\hedgefire_weapons_(page_[a-z_]+|open)\.lua$/;
 const BUTTON = /^abilities\\hedgefire_weapons_(page_[a-z_]+_\d+|back)\.lua$/;
 const STANDIN = new RegExp(`\\\\${config.standin.folder}\\\\hedgefire_weapon_[a-z0-9_]+\\.lua$`);
-// The heavy weapons page's teams (weapons[] with a `squad`, Blitzkrieg's copies): the shop makes the
-// squad itself, without a stand-in (docs/blitzkrieg-weapons.md, "Team weapons").
-// The heavy weapons page's squads, and those an earlier version of the layer put in a shop (config
-// retired_squads), which strip takes out too.
-const TEAM_SQUADS = new Set([...config.weapons.filter(w => w.squad).map(w => w.squad), ...(config.retired_squads ?? [])]
+// The crewed teams (config teams, Blitzkrieg's copies), each made by its army's production building of
+// its kind (config team_buildings), and the squads an earlier version of the layer put in a shop (config
+// retired_squads, the shops' heavy weapons page's teams until 2026-12-07 among them): strip takes them
+// out of every layer file, and apply puts each team back in its building alone.
+const TEAM_SQUADS = new Set([...config.teams.map(team => team.squad), ...(config.retired_squads ?? [])]
   .map(squad => squad.replace(/\.rgd$/, '.lua').replaceAll('/', '\\')));
-// The squad a weapon's button makes: its team, or its stand-in.
-const madeSquad = (shop, weapon) => weapon.squad ?? standinSquad(shop.army, weapon.id);
+// The squad a weapon's button makes: its stand-in.
+const madeSquad = (shop, weapon) => standinSquad(shop.army, weapon.id);
 
 const shopOf = relative => config.shops.find(shop => shop.buildings.includes(relative)) ?? null;
 const ownerOf = relative => config.shops.find(shop => shop.own.includes(relative)) ?? null;
-// Every file the layer touches: shop buildings and own buttons.
-const layerFiles = () => [...new Set(config.shops.flatMap(shop => [...shop.buildings, ...shop.own]))].sort();
+// The teams a production building makes, by any of its entity blueprints.
+const teamsIn = relative => config.teams.filter(team => config.team_buildings[team.building].entities.includes(relative));
+// Every file the layer touches: shop buildings, own buttons and team buildings.
+const layerFiles = () => [...new Set([...config.shops.flatMap(shop => [...shop.buildings, ...shop.own]),
+  ...Object.values(config.team_buildings).flatMap(building => building.entities)])].sort();
+for (const team of config.teams) {
+  const building = config.team_buildings[team.building];
+  assert(building, `${team.id}: no team building ${team.building}`);
+  assert.equal(building.army, team.army, `${team.id}: a ${team.army} team in a ${building.army} building`);
+  assert(config.shops.some(shop => shop.army === team.army), `${team.id}: no shop gives ${team.army} its unlock steps`);
+}
+for (const relative of Object.values(config.team_buildings).flatMap(building => building.entities)) {
+  assert(!shopOf(relative) && !ownerOf(relative), `${relative}: a team building is no shop and no shop's own button`);
+}
 
 // The cells free for weapons on a page of `shop`: every cell but Back's (config.back_cell), the rally
 // point (12) and a control the building always shows (`skip_cells`). The page buttons and the shop's
@@ -74,7 +89,7 @@ function freeCells(shop) {
 // page's free cells in order.
 function weaponsOf(shop) {
   const sold = config.weapons.filter(w => w.list === shop.list && (!w.armies || w.armies.includes(shop.army)));
-  for (const weapon of sold) assert(PAGES.includes(weapon.page), `${weapon.id}: no page ${weapon.page}`);
+  for (const weapon of sold) assert(PAGES.includes(weapon.page) && !weapon.squad, `${weapon.id}: no page ${weapon.page}, or a team among the weapons`);
   const free = freeCells(shop);
   return PAGES.flatMap(page => {
     return sold.filter(w => w.page === page).map((weapon, i) => {
@@ -182,9 +197,9 @@ function applyShop(relative, data) {
   return {relative, kind: 'shop', buttons, standins};
 }
 
-// The requirements a weapon's squad carries, a stand-in's or a team's: its page's mark present (reason
-// display: the button shows only while the page is open), the shop's weapon requirement, and the unlock
-// steps its page needs (reason usage); nothing else.
+// The requirements a stand-in's squad carries: its page's mark present (reason display: the button shows
+// only while the page is open), the shop's weapon requirement, and the unlock steps its page needs
+// (reason usage); nothing else.
 function weaponNodes(shop, weapon) {
   const nodes = [entityUpgrade(markRelative(weapon.page), true, 'display')];
   if (shop.weapon_requirement) nodes.push(entityUpgrade(shop.weapon_requirement, true, 'usage'));
@@ -195,13 +210,35 @@ function onlyRequirements(requirements, nodes, relative) {
   for (const slot of tables(requirements)) lib.replaceNode(requirements, slot.name, lib.instance(REQUIRED_NONE));
   for (const node of nodes) putRequirement(requirements, node, relative);
 }
-// A heavy weapons page team, as the build that copies it applies this layer (`weapon` from weaponsOf):
-// the weapon's requirements in place of every requirement the squad had, and its button in its cell.
-function applyTeamGate(shop, weapon, data) {
-  assert(weapon.squad, `${weapon.id}: not a team`);
-  onlyRequirements(lib.fieldAt(data, ['squad_requirement_ext', 'requirement_table']).value, weaponNodes(shop, weapon), weapon.squad);
-  lib.setField(lib.field(data, 'squad_ui_ext').value, 'ui_group_position', weapon.cell);
-  return {relative: weapon.squad, kind: 'team', cell: weapon.cell};
+
+// The requirements a team's squad carries (owner, 2026-12-07): its building in supply, as every stock
+// squad (the stock required_in_territory, the 57 mm gun's own node); the building's own requirement
+// (team_buildings[].requirement: the British truck set up, as its Sappers); and both unlock steps of its
+// army (shops[].unlocks), reason usage; nothing else, Blitzkrieg's own gates and caps included.
+function teamNodes(team) {
+  const shop = config.shops.find(candidate => candidate.army === team.army);
+  const building = config.team_buildings[team.building];
+  const nodes = [lib.instance('requirements\\required_in_territory.lua')];
+  if (building.requirement) nodes.push(entityUpgrade(building.requirement, true, 'usage'));
+  nodes.push(...STEPS.map(step => unlockNode(shop.unlocks[step])));
+  return nodes;
+}
+// A team, as the build that copies it applies this layer (`team` from config teams): the team's
+// requirements in place of every requirement the squad had, and its button in its building's cell,
+// not in a build menu.
+function applyTeamGate(team, data) {
+  onlyRequirements(lib.fieldAt(data, ['squad_requirement_ext', 'requirement_table']).value, teamNodes(team), team.squad);
+  const ui = lib.field(data, 'squad_ui_ext').value;
+  lib.setField(ui, 'ui_group_position', team.cell);
+  lib.setField(ui, 'use_production_build_menu', false);
+  return {relative: team.squad, kind: 'team', building: team.building, cell: team.cell};
+}
+
+// A team building: its teams in its squad table, after its own squads.
+function applyTeamBuilding(relative, data) {
+  const squads = lib.fieldAt(data, ['spawner_ext', 'squad_table']).value;
+  const teams = teamsIn(relative).map(team => putString(squads, 'squad_', toRef(team.squad), relative));
+  return {relative, kind: 'team building', teams};
 }
 
 // The reason of a page gate: display for squads and upgrades, as Blitzkrieg gates its submenu's
@@ -226,6 +263,7 @@ function applyGate(relative, data) {
 function apply(relative, data) {
   if (shopOf(relative)) return applyShop(relative, data);
   if (ownerOf(relative)) return applyGate(relative, data);
+  if (teamsIn(relative).length) return applyTeamBuilding(relative, data);
   return null;
 }
 
@@ -247,5 +285,5 @@ function strip(data) {
 }
 
 module.exports = {config, PAGES, STEPS, OPEN_MARK, BACK, toRef, toRelative, markRelative, pageButtonRelative, standinSquad, standinEntity, groundRelative,
-  madeSquad, shopOf, ownerOf, layerFiles, freeCells, weaponsOf, entityUpgrade, unlockNode, unlockNodes, putRequirement, requirementsOf, gateReason,
-  weaponNodes, onlyRequirements, applyTeamGate, apply, strip};
+  madeSquad, shopOf, ownerOf, teamsIn, layerFiles, freeCells, weaponsOf, entityUpgrade, unlockNode, unlockNodes, putRequirement, requirementsOf, gateReason,
+  weaponNodes, onlyRequirements, teamNodes, applyTeamGate, apply, strip};

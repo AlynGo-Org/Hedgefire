@@ -35,24 +35,24 @@ Hedgefire_WeaponProduction = {
 	offsets = {{2, 0}, {1.4142, 1.4142}, {0, 2}, {-1.4142, 1.4142}, {-2, 0}, {-1.4142, -1.4142}, {0, -2}, {1.4142, -1.4142}, {4, 0}, {3.4641, 2}, {2, 3.4641}, {0, 4}, {-2, 3.4641}, {-3.4641, 2}, {-4, 0}, {-3.4641, -2}, {-2, -3.4641}, {0, -4}, {2, -3.4641}, {3.4641, -2}},
 	-- The pages in their order, the unlock steps each needs, their marks and the open mark (read by the
 	-- tests and the harness).
-	pages = {"anti_tank", "rifles", "machine_guns", "heavy"},
-	steps = {anti_tank = {"first", "second"}, rifles = {"first"}, machine_guns = {"first"}, heavy = {"first", "second"}},
+	pages = {"anti_tank", "rifles", "machine_guns"},
+	steps = {anti_tank = {"first", "second"}, rifles = {"first"}, machine_guns = {"first"}},
 	marks = {
 		anti_tank = BP_GetUpgradeBlueprint("upgrade/hedgefire_weapons_page_anti_tank.lua"),
 		rifles = BP_GetUpgradeBlueprint("upgrade/hedgefire_weapons_page_rifles.lua"),
 		machine_guns = BP_GetUpgradeBlueprint("upgrade/hedgefire_weapons_page_machine_guns.lua"),
-		heavy = BP_GetUpgradeBlueprint("upgrade/hedgefire_weapons_page_heavy.lua"),
 	},
 	open_mark = BP_GetUpgradeBlueprint("upgrade/hedgefire_weapons_open.lua"),
 	-- Back, on every page of every shop, and its cell.
 	back = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_back.lua"),
 	back_cell = 9,
-	-- Per army (Player_GetRaceName): its shop buildings, page buttons and their cells, and weapons.
+	-- Per army (Player_GetRaceName): its shop buildings, page buttons and their cells, and weapons; and
+	-- its crewed teams, each made by its production building in its cell, which the rule leaves alone.
 	armies = {
 		allies = {
 			shops = {BP_GetEntityBlueprint("ebps/races/allies/buildings/quarter_master.lua")},
-			page_buttons = {anti_tank = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_anti_tank_allied_8.lua"), rifles = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_rifles_allied_9.lua"), machine_guns = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_machine_guns_allied_10.lua"), heavy = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_heavy_allied_11.lua")},
-			page_cells = {anti_tank = 8, rifles = 9, machine_guns = 10, heavy = 11},
+			page_buttons = {anti_tank = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_anti_tank_allied_8.lua"), rifles = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_rifles_allied_9.lua"), machine_guns = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_machine_guns_allied_10.lua")},
+			page_cells = {anti_tank = 8, rifles = 9, machine_guns = 10},
 			receivers = {{BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), BP_GetSquadBlueprint("sbps/races/allies/soldiers/airborne_infantry.lua"), BP_GetSquadBlueprint("sbps/races/allies/soldiers/ranger_team.lua")}, {BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")}},
 			weapons = {
 				{id = "bazooka", page = "anti_tank", cell = 1, manpower = 30, munition = 45, seconds = 20, squad = BP_GetSquadBlueprint("sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bazooka.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m9bazooka_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka.lua")},
@@ -73,18 +73,20 @@ Hedgefire_WeaponProduction = {
 				{id = "bren", page = "machine_guns", cell = 4, manpower = 0, munition = 40, seconds = 20, squad = BP_GetSquadBlueprint("sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bren.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/commonwealth_bren_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/commonwealth_bren_mark_2.lua")},
 				{id = "m1919a6", page = "machine_guns", cell = 5, manpower = 0, munition = 75, seconds = 25, squad = BP_GetSquadBlueprint("sbps/races/allies/hedgefire_weapons/hedgefire_weapon_m1919a6.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m1919a6_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/allies_m1919a6_lmg_item.lua")},
 				{id = "m1941", page = "machine_guns", cell = 6, manpower = 0, munition = 45, seconds = 20, squad = BP_GetSquadBlueprint("sbps/races/allies/hedgefire_weapons/hedgefire_weapon_m1941.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m1941_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/allies_m1941_lmg_item.lua")},
-				{id = "m1919a4_30cal_hmg", page = "heavy", cell = 1, team = true, manpower = 310, munition = 0, fuel = 0, seconds = 36, population = 6, squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.lua")},
-				{id = "m2hb_50cal_hmg", page = "heavy", cell = 2, team = true, manpower = 300, munition = 20, fuel = 0, seconds = 36, population = 6, squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.lua")},
-				{id = "m1_80mm_mortar", page = "heavy", cell = 3, team = true, manpower = 330, munition = 0, fuel = 0, seconds = 66, population = 6, squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/mortar_section_m1_81mm.lua")},
-				{id = "m3_37mm_at_gun", page = "heavy", cell = 4, team = true, manpower = 285, munition = 0, fuel = 0, seconds = 50, population = 4, squad = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m3_37mm_at_squad.lua")},
-				{id = "m5_76mm_towed_at_gun", page = "heavy", cell = 5, team = true, manpower = 455, munition = 0, fuel = 0, seconds = 90, population = 10, squad = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m5_76mm_at_squad.lua")},
-				{id = "us_m1a1_75mm_howitzer", page = "heavy", cell = 6, team = true, manpower = 400, munition = 25, fuel = 0, seconds = 67, population = 10, squad = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.lua")},
+			},
+			teams = {
+				{id = "m1919a4_30cal_hmg", building = "us_weapon_support_center", cell = 5, buildings = {BP_GetEntityBlueprint("ebps/races/allies/buildings/support_weapons.lua")}, manpower = 310, munition = 0, fuel = 0, seconds = 36, population = 6, squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.lua")},
+				{id = "m2hb_50cal_hmg", building = "us_weapon_support_center", cell = 6, buildings = {BP_GetEntityBlueprint("ebps/races/allies/buildings/support_weapons.lua")}, manpower = 300, munition = 20, fuel = 0, seconds = 36, population = 6, squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.lua")},
+				{id = "m1_80mm_mortar", building = "us_weapon_support_center", cell = 7, buildings = {BP_GetEntityBlueprint("ebps/races/allies/buildings/support_weapons.lua")}, manpower = 330, munition = 0, fuel = 0, seconds = 66, population = 6, squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/mortar_section_m1_81mm.lua")},
+				{id = "m3_37mm_at_gun", building = "us_motor_pool", cell = 4, buildings = {BP_GetEntityBlueprint("ebps/races/allies/buildings/motorpool.lua")}, manpower = 285, munition = 0, fuel = 0, seconds = 50, population = 4, squad = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m3_37mm_at_squad.lua")},
+				{id = "m5_76mm_towed_at_gun", building = "us_motor_pool", cell = 5, buildings = {BP_GetEntityBlueprint("ebps/races/allies/buildings/motorpool.lua")}, manpower = 455, munition = 0, fuel = 0, seconds = 90, population = 10, squad = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m5_76mm_at_squad.lua")},
+				{id = "us_m1a1_75mm_howitzer", building = "us_motor_pool", cell = 6, buildings = {BP_GetEntityBlueprint("ebps/races/allies/buildings/motorpool.lua")}, manpower = 400, munition = 25, fuel = 0, seconds = 67, population = 10, squad = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.lua")},
 			},
 		},
 		allies_commonwealth = {
 			shops = {BP_GetEntityBlueprint("ebps/races/allies_commonwealth/vehicles/hq.lua"), BP_GetEntityBlueprint("ebps/races/allies_commonwealth/vehicles/hq_reinforcement.lua")},
-			page_buttons = {anti_tank = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_anti_tank_allied_7.lua"), rifles = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_rifles_allied_8.lua"), machine_guns = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_machine_guns_allied_10.lua"), heavy = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_heavy_allied_11.lua")},
-			page_cells = {anti_tank = 7, rifles = 8, machine_guns = 10, heavy = 11},
+			page_buttons = {anti_tank = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_anti_tank_allied_7.lua"), rifles = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_rifles_allied_8.lua"), machine_guns = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_machine_guns_allied_10.lua")},
+			page_cells = {anti_tank = 7, rifles = 8, machine_guns = 10},
 			receivers = {{BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/tommy_squad.lua"), BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.lua"), BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/commando_squad.lua"), BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/commando_piat_squad.lua")}, {BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/sapper_squad.lua")}},
 			weapons = {
 				{id = "bazooka", page = "anti_tank", cell = 1, manpower = 30, munition = 45, seconds = 20, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bazooka.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m9bazooka_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka.lua")},
@@ -105,16 +107,18 @@ Hedgefire_WeaponProduction = {
 				{id = "bren", page = "machine_guns", cell = 4, manpower = 0, munition = 40, seconds = 20, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bren.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/commonwealth_bren_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/commonwealth_bren_mark_2.lua")},
 				{id = "m1919a6", page = "machine_guns", cell = 5, manpower = 0, munition = 75, seconds = 25, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_m1919a6.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m1919a6_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/allies_m1919a6_lmg_item.lua")},
 				{id = "m1941", page = "machine_guns", cell = 6, manpower = 0, munition = 45, seconds = 20, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_m1941.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m1941_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/allies_m1941_lmg_item.lua")},
-				{id = "cw_2inch_mortar", page = "heavy", cell = 1, team = true, manpower = 240, munition = 0, fuel = 0, seconds = 30, population = 4, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.lua")},
-				{id = "cw_4_2_inch_mortar", page = "heavy", cell = 2, team = true, manpower = 440, munition = 0, fuel = 0, seconds = 60, population = 8, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.lua")},
-				{id = "1897_75mm_atg", page = "heavy", cell = 3, team = true, manpower = 320, munition = 25, fuel = 0, seconds = 55, population = 6, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.lua")},
-				{id = "cw_m1a1_75mm_howitzer", page = "heavy", cell = 4, team = true, manpower = 295, munition = 25, fuel = 0, seconds = 55, population = 10, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.lua")},
+			},
+			teams = {
+				{id = "cw_2inch_mortar", building = "cw_field_support_truck", cell = 4, buildings = {BP_GetEntityBlueprint("ebps/races/allies_commonwealth/vehicles/soldiers_hq.lua")}, manpower = 240, munition = 0, fuel = 0, seconds = 30, population = 4, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.lua")},
+				{id = "cw_4_2_inch_mortar", building = "cw_field_support_truck", cell = 5, buildings = {BP_GetEntityBlueprint("ebps/races/allies_commonwealth/vehicles/soldiers_hq.lua")}, manpower = 440, munition = 0, fuel = 0, seconds = 60, population = 8, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.lua")},
+				{id = "1897_75mm_atg", building = "cw_field_support_truck", cell = 6, buildings = {BP_GetEntityBlueprint("ebps/races/allies_commonwealth/vehicles/soldiers_hq.lua")}, manpower = 320, munition = 25, fuel = 0, seconds = 55, population = 6, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.lua")},
+				{id = "cw_m1a1_75mm_howitzer", building = "cw_field_support_truck", cell = 7, buildings = {BP_GetEntityBlueprint("ebps/races/allies_commonwealth/vehicles/soldiers_hq.lua")}, manpower = 295, munition = 25, fuel = 0, seconds = 55, population = 10, squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.lua")},
 			},
 		},
 		axis = {
 			shops = {BP_GetEntityBlueprint("ebps/races/axis/buildings/quarter_master.lua")},
-			page_buttons = {anti_tank = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_anti_tank_axis_8.lua"), rifles = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_rifles_axis_9.lua"), machine_guns = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_machine_guns_axis_10.lua"), heavy = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_heavy_axis_11.lua")},
-			page_cells = {anti_tank = 8, rifles = 9, machine_guns = 10, heavy = 11},
+			page_buttons = {anti_tank = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_anti_tank_axis_8.lua"), rifles = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_rifles_axis_9.lua"), machine_guns = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_machine_guns_axis_10.lua")},
+			page_cells = {anti_tank = 8, rifles = 9, machine_guns = 10},
 			receivers = {{BP_GetSquadBlueprint("sbps/races/axis/soldiers/volksgrenadier_squad.lua"), BP_GetSquadBlueprint("sbps/races/axis/soldiers/grenadier_squad.lua"), BP_GetSquadBlueprint("sbps/races/axis/soldiers/stormtrooper_squad.lua"), BP_GetSquadBlueprint("sbps/races/axis/soldiers/knights_cross_holder.lua")}, {BP_GetSquadBlueprint("sbps/races/axis/soldiers/pioneer_squad.lua")}},
 			weapons = {
 				{id = "panzerschreck", page = "anti_tank", cell = 1, manpower = 0, munition = 75, seconds = 25, squad = BP_GetSquadBlueprint("sbps/races/axis/hedgefire_weapons/hedgefire_weapon_panzerschreck.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/axis_panzerschreck_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/axis_panzerschreck.lua")},
@@ -130,16 +134,18 @@ Hedgefire_WeaponProduction = {
 				{id = "mg42", page = "machine_guns", cell = 1, manpower = 0, munition = 75, seconds = 25, squad = BP_GetSquadBlueprint("sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mg42.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/axis_mg42_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/axis_mg42.lua")},
 				{id = "mg42_hmg", page = "machine_guns", cell = 2, manpower = 0, munition = 200, seconds = 45, squad = BP_GetSquadBlueprint("sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mg42_hmg.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/axis_mg42_hmg_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/axis_mg42_hmg_item.lua")},
 				{id = "mg34", page = "machine_guns", cell = 3, manpower = 0, munition = 75, seconds = 25, squad = BP_GetSquadBlueprint("sbps/races/axis/hedgefire_weapons/hedgefire_weapon_mg34.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/axis_mg34_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/axis_mg34.lua")},
-				{id = "wh_37mm_pak36", page = "heavy", cell = 1, team = true, manpower = 330, munition = 0, fuel = 0, seconds = 26, population = 4, squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/37mm_pak36.lua")},
-				{id = "wh_75mm_pak40", page = "heavy", cell = 2, team = true, manpower = 560, munition = 0, fuel = 0, seconds = 40, population = 8, squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/75mm_pak40.lua")},
-				{id = "88mm_pak43", page = "heavy", cell = 3, team = true, manpower = 720, munition = 0, fuel = 0, seconds = 52, population = 14, squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/88mm_pak43.lua")},
-				{id = "75mm_leig18", page = "heavy", cell = 4, team = true, manpower = 470, munition = 25, fuel = 0, seconds = 36, population = 8, squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/75mm_leig18.lua")},
+			},
+			teams = {
+				{id = "wh_37mm_pak36", building = "wh_krieg_barracks", cell = 5, buildings = {BP_GetEntityBlueprint("ebps/races/axis/buildings/platoon_support_building.lua")}, manpower = 330, munition = 0, fuel = 0, seconds = 26, population = 4, squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/37mm_pak36.lua")},
+				{id = "wh_75mm_pak40", building = "wh_krieg_barracks", cell = 6, buildings = {BP_GetEntityBlueprint("ebps/races/axis/buildings/platoon_support_building.lua")}, manpower = 560, munition = 0, fuel = 0, seconds = 40, population = 8, squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/75mm_pak40.lua")},
+				{id = "88mm_pak43", building = "wh_krieg_barracks", cell = 7, buildings = {BP_GetEntityBlueprint("ebps/races/axis/buildings/platoon_support_building.lua")}, manpower = 720, munition = 0, fuel = 0, seconds = 52, population = 14, squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/88mm_pak43.lua")},
+				{id = "75mm_leig18", building = "wh_krieg_barracks", cell = 8, buildings = {BP_GetEntityBlueprint("ebps/races/axis/buildings/platoon_support_building.lua")}, manpower = 470, munition = 25, fuel = 0, seconds = 36, population = 8, squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/75mm_leig18.lua")},
 			},
 		},
 		axis_panzer_elite = {
 			shops = {BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/logistik_kompanie.lua")},
-			page_buttons = {anti_tank = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_anti_tank_axis_5.lua"), rifles = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_rifles_axis_7.lua"), machine_guns = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_machine_guns_axis_8.lua"), heavy = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_heavy_axis_11.lua")},
-			page_cells = {anti_tank = 5, rifles = 7, machine_guns = 8, heavy = 11},
+			page_buttons = {anti_tank = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_anti_tank_axis_5.lua"), rifles = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_rifles_axis_7.lua"), machine_guns = BP_GetAbilityBlueprint("abilities/hedgefire_weapons_page_machine_guns_axis_8.lua")},
+			page_cells = {anti_tank = 5, rifles = 7, machine_guns = 8},
 			receivers = {{BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua"), BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.lua"), BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.lua"), BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.lua"), BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.lua"), BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.lua")}, {}},
 			weapons = {
 				{id = "panzerschreck_pe", page = "anti_tank", cell = 1, manpower = 0, munition = 75, seconds = 25, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_panzerschreck_pe.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/axis_pe_panzerschreck_item_dropped.lua"), item = BP_GetSlotItemBlueprint("slot_item/panzer_elite_panzerschreck_dropped.lua")},
@@ -155,11 +161,13 @@ Hedgefire_WeaponProduction = {
 				{id = "mg42", page = "machine_guns", cell = 1, manpower = 0, munition = 75, seconds = 25, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mg42.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/axis_mg42_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/axis_mg42.lua")},
 				{id = "mg42_hmg", page = "machine_guns", cell = 2, manpower = 0, munition = 200, seconds = 45, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mg42_hmg.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/axis_mg42_hmg_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/axis_mg42_hmg_item.lua")},
 				{id = "mg34", page = "machine_guns", cell = 3, manpower = 0, munition = 75, seconds = 25, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_mg34.lua"), ground = BP_GetEntityBlueprint("ebps/gameplay/props/axis_mg34_item.lua"), item = BP_GetSlotItemBlueprint("slot_item/axis_mg34.lua")},
-				{id = "granatewerfer_36_50mm_mortar", page = "heavy", cell = 1, team = true, manpower = 270, munition = 0, fuel = 0, seconds = 39, population = 6, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.lua")},
-				{id = "granatewerfer_42_120mm_mortar", page = "heavy", cell = 2, team = true, manpower = 450, munition = 70, fuel = 0, seconds = 55, population = 10, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.lua")},
-				{id = "pe_37mm_pak36", page = "heavy", cell = 3, team = true, manpower = 345, munition = 0, fuel = 0, seconds = 26, population = 4, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/37mm_pak36.lua")},
-				{id = "pe_75mm_pak40", page = "heavy", cell = 4, team = true, manpower = 585, munition = 0, fuel = 0, seconds = 40, population = 10, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/75mm_pak40.lua")},
-				{id = "300mm_nebelwerfer", page = "heavy", cell = 5, team = true, manpower = 530, munition = 0, fuel = 0, seconds = 48, population = 12, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.lua")},
+			},
+			teams = {
+				{id = "granatewerfer_36_50mm_mortar", building = "pe_kampfgruppe_kompanie", cell = 4, buildings = {BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.lua")}, manpower = 270, munition = 0, fuel = 0, seconds = 39, population = 6, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.lua")},
+				{id = "granatewerfer_42_120mm_mortar", building = "pe_kampfgruppe_kompanie", cell = 5, buildings = {BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.lua")}, manpower = 450, munition = 70, fuel = 0, seconds = 55, population = 10, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.lua")},
+				{id = "pe_37mm_pak36", building = "pe_panzerjager_kommand", cell = 4, buildings = {BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.lua")}, manpower = 345, munition = 0, fuel = 0, seconds = 26, population = 4, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/37mm_pak36.lua")},
+				{id = "pe_75mm_pak40", building = "pe_panzerjager_kommand", cell = 5, buildings = {BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.lua")}, manpower = 585, munition = 0, fuel = 0, seconds = 40, population = 10, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/75mm_pak40.lua")},
+				{id = "300mm_nebelwerfer", building = "pe_panzer_artillerie_kommand", cell = 4, buildings = {BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.lua")}, manpower = 530, munition = 0, fuel = 0, seconds = 48, population = 12, squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.lua")},
 			},
 		},
 	},
@@ -168,12 +176,13 @@ Hedgefire_WeaponProduction.next = {}
 Hedgefire_WeaponProduction.made = 0
 Hedgefire_WeaponProduction.by_player = {}
 
--- The weapon that `squad` stands in for, among `army`'s weapons, or nil. A heavy weapons page team
--- (team = true) is the squad the shop makes itself and stands in for nothing: the rule leaves it alone.
+-- The weapon that `squad` stands in for, among `army`'s weapons, or nil. The army's crewed teams
+-- (army.teams) are squads their production buildings make, which stand in for nothing: the rule
+-- leaves them alone.
 function Hedgefire_WeaponProduction_Weapon(army, squad)
 	local blueprint = Squad_GetBlueprint(squad)
 	for i = 1, table.getn(army.weapons) do
-		if army.weapons[i].squad == blueprint and not army.weapons[i].team then return army.weapons[i] end
+		if army.weapons[i].squad == blueprint then return army.weapons[i] end
 	end
 	return nil
 end

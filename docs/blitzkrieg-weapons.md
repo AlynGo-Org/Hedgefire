@@ -68,6 +68,10 @@ written and approved.
   | Panzer Elite | 300 mm Nebelwerfer | Panzer Artillerie Kommand | the Panzer Elite's artillery |
 
   With the teams gone from the shops, their heavy weapons page has nothing left to sell.
+- **What a team needs in its building** (owner, 2026-12-07, asked when the move was built): both
+  unlock steps of its army, as on the heavy weapons page (the US Level 2 Production, the British Armor
+  Command Truck, the Wehrmacht Sturm Armory, the Panzer Elite Kampfgruppe Kompanie Upgrade), not the
+  building alone and not Blitzkrieg's own caps and doctrines.
 - Order of work (owner, 2026-12-07): smart retreat's revision 2, then these weapons, then the
   sniper spotter's revision 2, then pick-up for every infantry squad
   ([squad-weapons.md](squad-weapons.md#decisions-owner-2026-12-07)), then Blitzkrieg's vehicles
@@ -440,6 +444,45 @@ high-explosive rounds alike (the engine picks the round by the target). `config/
 ranges: `range.max` and the four distance bands (30, 60, 90 and 90 m), never `range.min`, as the
 earlier range change did (`docs/range-sight.md`, in Git history up to commit `d377837`). Its sight
 stays the gun's 40 m, so it fires that far at what another unit sees.
+
+## Built: the teams in their buildings (2026-12-07)
+
+The owner's placement table ([above](#decisions-owner-2026-12-07-after-playing-the-manual-scene-with-the-us)):
+`config/weapon-production.json` lists the teams (`teams`) apart from the shops' weapons, each with its
+building (`team_buildings`) and its command cell there, the first cells the building's own squads,
+upgrades and abilities leave free, read from the buildings (`build-weapon-production.js` refuses a
+cell another button takes):
+
+| Building | Cells |
+| --- | --- |
+| US Weapon Support Center | 5 M1919A4, 6 M2HB, 7 M1 81 mm mortar (its own squads 1 to 3, the elite mortar section 4) |
+| US Motor Pool | 4 M3 37 mm, 5 M5 76 mm, 6 M1A1 pack howitzer |
+| British Field Support truck | 4 2-inch mortar, 5 4.2-inch mortar, 6 75 mm Mle 1897, 7 M1A1 pack howitzer |
+| Wehrmacht Krieg Barracks | 5 Pak 36, 6 Pak 40, 7 Pak 43, 8 LeIG 18 |
+| Panzer Elite Kampfgruppe Kompanie | 4 Granatwerfer 36, 5 Granatwerfer 42 |
+| Panzer Elite Panzerjäger Kommand | 4 Pak 36, 5 Pak 40 |
+| Panzer Elite Panzer Artillerie Kommand | 4 300 mm Nebelwerfer |
+
+- **The layer** (`scripts/lib/weapon-production.js`): a team building's spawner lists its teams after
+  its own squads; every build that writes such a building applies it (the elite mortar's build the
+  Weapon Support Center's, `build-weapon-production.js` the others), and the shops no longer list
+  them. The heavy weapons page, its mark, its two page buttons and their icons are gone.
+- **A team's requirements** (`teamNodes`, applied by `build-blitzkrieg-weapons.js` to the copied
+  squad), in place of every requirement Blitzkrieg gave it: its building in supply, the stock
+  `required_in_territory` node every stock squad carries (ruling of 2026-12-07: a building's units
+  follow the stock rule of the units beside them; the copies had none on the heavy weapons page); for
+  the British truck, the truck set up, the entity upgrade the truck's own Sappers need; and both
+  unlock steps of the army (the owner's answer above), reason usage, so the button shows greyed with
+  the engine's text until then. Its button stands in its cell, not in a build menu.
+- **The AI** asks for a team as before (`Request_Production`, the team budget of
+  [weapon-production.md](weapon-production.md#8-the-ai)); the engine makes it in the building that
+  lists it, so an AI without that building makes none of its teams.
+- **The data** (`Hedgefire_WeaponProduction.armies[army].teams`): each team's building, cell, building
+  blueprints, price, time, population and squad, for the cases.
+- **Cases**: `blitzkrieg_teams` (a team pressed with the first step only queues nothing, then every
+  team pressed in its building's cell, made at its price within its time, fires, its last man),
+  `ai_weapon_production` (the AI's teams from its production buildings), and the shop cases on three
+  pages (`weapon_production_pages`, `weapon_production_locks`).
 
 ## Approaches considered
 

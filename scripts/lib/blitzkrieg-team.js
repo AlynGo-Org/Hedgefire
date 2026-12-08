@@ -1,8 +1,8 @@
 'use strict';
 // Blitzkrieg's team weapons in Hedgefire (docs/blitzkrieg-weapons.md, "Team weapons"; settings:
 // config/blitzkrieg-copies.json `team`): the copies scripts/build-blitzkrieg-weapons.js writes for every
-// heavy weapons page entry of config/weapon-production.json, each naming a team of the inventory
-// (config/blitzkrieg-weapons.json `team`).
+// crewed team of config/weapon-production.json (`teams`, each made by its production building), each
+// naming a team of the inventory (config/blitzkrieg-weapons.json `team`).
 //
 // `planTeams(context)` returns {files, strings, teams, layers, ability_ranges}:
 // - files: [{relative, candidate, from, gates, dropped}] for the team's Blitzkrieg squad and,
@@ -11,7 +11,7 @@
 //   stock prefix where a stock file has that path; every reference to a copied file is moved to the
 //   copy. A field naming one of Blitzkrieg's own systems (`team.drop`) is emptied; a requirement that
 //   names Blitzkrieg-only state becomes required_none (`gates`); the team squad's own requirements are
-//   replaced by the weapon production layer's heavy gate (`context.applyTeamGate`). The weapons of the
+//   replaced by the weapon production layer's team gate (`context.applyTeamGate`). The weapons of the
 //   team's entity are scaled to the team's reference, or to their own (`team.weapons`), by
 //   `context.scaleWeapon(bag, reference, own)`; a copied ability that fires one of the entity's
 //   hardpoints reaches no farther than that hardpoint's weapons; then every copy gets the squad and
@@ -60,7 +60,7 @@ function eachNumber(table, visit) {
 }
 
 function planTeams(context) {
-  const {copies, inventory, heavy, kit, bkFile, readBk, stockHas, modHas, copyPath, toRef, toRelative,
+  const {copies, inventory, crewed, kit, bkFile, readBk, stockHas, modHas, copyPath, toRef, toRelative,
     scaleWeapon, applyTeamGate, applyLayers, defaultResolve, firstStringId} = context;
   const team = copies.team;
   const drop = team.drop.map(pattern => new RegExp(pattern));
@@ -156,7 +156,7 @@ function planTeams(context) {
   const entities = new Map();     // team id -> {squad, entity}
   const usedWeapons = new Set();  // config team.weapons keys applied
   const usedNames = new Set();    // config team.names keys applied
-  for (const weapon of heavy) {
+  for (const weapon of crewed) {
     const source = inventory.team.find(entry => `${entry.army}:${entry.id}` === weapon.team);
     assert(source, `${weapon.id}: no inventory team ${weapon.team}`);
     const root = team.squads[weapon.team] ?? source.squads[0];
@@ -187,7 +187,7 @@ function planTeams(context) {
     for (const name of Object.keys(total)) total[name] = Math.round(total[name] * 100) / 100;
 
     // The team weapon's own requirements are Blitzkrieg's for building it as an emplacement (the Maxson's
-    // Airborne doctrine, the Pak 43's phase 4 and Defensive doctrine); the page's gate is on the squad.
+    // Airborne doctrine, the Pak 43's phase 4 and Defensive doctrine); the team's gate is on the squad.
     const entityFile = files.get(entity.relative);
     for (const entry of get(get(entityFile?.data, 'requirement_ext'), 'requirement_table')?.entries ?? []) {
       const ref = isTable(entry) ? entry.value.reference ?? '' : '';
@@ -197,7 +197,7 @@ function planTeams(context) {
       }
     }
 
-    // The names config team.names gives where Blitzkrieg's would mislead on the page: the squad's
+    // The names config team.names gives where Blitzkrieg's would mislead in the building: the squad's
     // name, help and extra text (a text, or a stock string id) and the team weapon's name.
     const named = team.names?.[weapon.id];
     if (named) {
@@ -237,7 +237,7 @@ function planTeams(context) {
   for (const from of Object.keys(team.weapons ?? {})) {
     assert(usedWeapons.has(from), `config/blitzkrieg-copies.json team.weapons names ${from}, which no team's copy scales`);
   }
-  for (const id of Object.keys(team.names ?? {})) assert(usedNames.has(id), `config/blitzkrieg-copies.json team.names names ${id}, which is no heavy page entry`);
+  for (const id of Object.keys(team.names ?? {})) assert(usedNames.has(id), `config/blitzkrieg-copies.json team.names names ${id}, which is no team of config/weapon-production.json`);
 
   // A copied ability that fires a hardpoint of a team weapon reaches no farther than that hardpoint's
   // weapons, as the stock barrages reach their weapon's range (ally_sync_mortar_barrage 75 m, the 60 mm

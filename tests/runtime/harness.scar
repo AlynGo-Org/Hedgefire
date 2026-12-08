@@ -298,6 +298,19 @@ function TZ_GrantWeaponUnlock(player, name, position)
 	return EGroup_GetSpawnedEntityAt(group, 1)
 end
 
+-- Set up a British truck squad (`sgroup`) as its setup ability does: enable_spawning added, enable_mobile
+-- removed from the squad and its entity. A truck arrives packed, and the engine applies its enable_mobile
+-- on a later tick (upgrade_apply_ext), which would undo a setup given at once: call this a couple of
+-- seconds after the truck is made (smart_retreat, run 20261205T220955Z; base_reinforcement_hq).
+TZ_TRUCK_SPAWNING = "upgrade/allies_cw/commonwealth_building_enable_spawning.lua"
+TZ_TRUCK_MOBILE = "upgrade/allies_cw/commonwealth_building_enable_mobile.lua"
+function TZ_SetUpTruck(sgroup)
+	local squad = SGroup_GetSpawnedSquadAt(sgroup, 1)
+	Cmd_InstantUpgrade(sgroup, BP_GetUpgradeBlueprint(TZ_TRUCK_SPAWNING))
+	Squad_RemoveUpgrade(squad, BP_GetUpgradeBlueprint(TZ_TRUCK_MOBILE))
+	Entity_RemoveUpgrade(Squad_EntityAt(squad, 0), BP_GetUpgradeBlueprint(TZ_TRUCK_MOBILE))
+end
+
 -- True when `player` owns an entity of one of `blueprints` (paths) anywhere on the map: a building,
 -- or a vehicle squad's entity, which an entity search does not return.
 function TZ_OwnsAny(player, blueprints)

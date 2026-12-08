@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const {crc32} = require('node:zlib');
 const localization = require('./lib/localization');
+const weaponProduction = require('./lib/weapon-production');
 const kit = path.resolve(__dirname, '..');
 const game = path.dirname(kit);
 const suite = path.join(kit, 'tools/rgd-suite');
@@ -100,6 +101,14 @@ check('The new production option uses a free slot, leaves all existing building 
     }
   }
   building.spawner_ext.squad_table[config.production_table_slot] = '';
+  // The weapon production layer's teams after it (Blitzkrieg's US machine gun and mortar teams, owner,
+  // 2026-12-07; scripts/lib/weapon-production.js), each once, in slots the stock building leaves empty.
+  for (const team of weaponProduction.teamsIn(config.production_building)) {
+    const slots = Object.keys(building.spawner_ext.squad_table).filter(slot => building.spawner_ext.squad_table[slot] === ref(team.squad));
+    assert.equal(slots.length, 1, `${team.squad}: listed ${slots.length} times`);
+    if (slots[0] in original.spawner_ext.squad_table) building.spawner_ext.squad_table[slots[0]] = '';
+    else delete building.spawner_ext.squad_table[slots[0]];
+  }
   assert.deepEqual(building, original);
   // Revision 3 (user decisions, 2026-11-26): the template's requirements plus two in free slots.
   const requirements = structuredClone(squad.squad_requirement_ext);

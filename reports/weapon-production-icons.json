@@ -25,13 +25,6 @@
    "texture_sha256": "c05ea5e56e80d37eb539881246c3c9077b712718428870218d56c44ee7347b3d"
   },
   {
-   "name": "page allied heavy",
-   "source": "reference/ui-originals/WW2Art/art/ui/ingame/vehicles/vehicle_allied_57mm_towed_gun.rgt",
-   "source_sha256": "99fb603bc892fd61e1c3421169be33682bf9fd5bfde448829aa799df25133677",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_heavy.rgt",
-   "texture_sha256": "532a6773a9a437c1ac3ce380f148196d8d60681ca278f3b64c717c313f599ca9"
-  },
-  {
    "name": "page axis anti_tank",
    "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/package_panzerschrek.rgt",
    "source_sha256": "76ba23d61fb19df99923d6712d5e05517e211411c4c31821498c8b2c16df5339",
@@ -51,13 +44,6 @@
    "source_sha256": "60eab0ee3fa43324f8509c5e347d6f81b6ecb1d66975f943f87e9bfbf6ba08d2",
    "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_machine_guns.rgt",
    "texture_sha256": "c10fc535c863b28c68b8399b67637d213358be4f7e5d8c9f1d707ee47ad1d53e"
-  },
-  {
-   "name": "page axis heavy",
-   "source": "reference/ui-originals/WW2Art/art/ui/ingame/vehicles/vehicle_axis_pak38.rgt",
-   "source_sha256": "df05345516eb04345bcd4f2beaa16069bc234a44a02acba8b6196ca754e38541",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_heavy.rgt",
-   "texture_sha256": "d0b21a65ce6666ec90e19a58659291ce9621a5e9dcd8eb0182342d2dccda2bbe"
   },
   {
    "name": "weapon boys_rifle",

@@ -20,8 +20,9 @@
 --   unit purchase's check: the shop stands, the page is unlocked), and its munitions after the price
 --   stay at or above its level's reserve, kept for its own upgrades.
 -- Each weapon has a kind, from its page (config/weapon-production.json, pages[].ai_kind): anti_tank
--- (the anti-tank page), infantry (the rifles and machine gun pages) or heavy (the heavy weapons page,
--- bought by the heavy weapons budget below, not by this one). While an enemy has vehicles (by the AI's own army analysis) and its anti-tank page
+-- (the anti-tank page) or infantry (the rifles and machine gun pages); the crewed teams the army's
+-- production buildings make (config teams) are kind heavy, bought by the team budget below, not by this
+-- one. While an enemy has vehicles (by the AI's own army analysis) and its anti-tank page
 -- is open, only anti-tank weapons, and the AI waits for one it can pay rather than spend its munitions
 -- on infantry weapons (run 20261204T064718Z: with a small share it bought 10-munition MP40s instead);
 -- after `anti_tank_wait` seconds of waiting it takes one infantry weapon (owner, 2026-12-04: the
@@ -33,7 +34,8 @@
 --
 -- The heavy weapons budget (docs/blitzkrieg-weapons.md, "Team weapons") is a manpower budget beside
 -- the stock unit purchase, which Hedgefire's copy of ai/strategy_unit_purchase.ai keeps off the teams
--- (is_heavy). It asks for one team at a time: never while a team of the page lives or is requested,
+-- (is_heavy); the engine makes a requested team in the production building that lists it. It asks for
+-- one team at a time: never while one of its teams lives or is requested,
 -- queued or being made; an anti-tank gun while an enemy has vehicles and one can be made, otherwise the
 -- highest preference less 10 per team of the same id already bought; the manpower after the price
 -- stays at or above its level's reserve, and its level's interval passes between two requests. While
@@ -72,8 +74,8 @@ hedgefire_weapon_purchase = {
 		hard = {weight = 8, reserve = 50, interval = 180},
 		hardest = {weight = 10, reserve = 50, interval = 150},
 	},
-	-- Per army: the stand-ins and teams its shops make (an anti-tank gun marked), and the squads its
-	-- weapons are handed to.
+	-- Per army: the stand-ins its shops make and the teams its production buildings make (kind heavy, an
+	-- anti-tank gun marked), and the squads its weapons are handed to.
 	armies = {
 		allies = {
 			weapons = {
@@ -209,9 +211,9 @@ function hedgefire_weapon_purchase.level()
 	return data.levels[data.level_names[AIPlayer_GetDifficultyLevel(s_selfplayer)] or "standard"]
 end
 
--- True while a weapon of this AI of the page kinds `heavy` names (true: the heavy weapons page's teams,
--- false: the stand-ins of the other pages) is requested, queued or being made; a stand-in also until
--- it is handed over, a team for as long as it lives.
+-- True while a weapon of this AI of the kinds `heavy` names (true: the crewed teams, false: the shops'
+-- stand-ins) is requested, queued or being made; a stand-in also until it is handed over, a team for as
+-- long as it lives.
 function hedgefire_weapon_purchase.busy(heavy)
 	local weapons = hedgefire_weapon_purchase.army.weapons
 	for i = 1, table.getn(weapons) do
@@ -411,8 +413,8 @@ function hedgefire_weapon_purchase.heavy_purchase(available)
 	return false
 end
 
--- True for a heavy weapons page team of this AI's army: Hedgefire's copy of the stock unit purchase
--- gives those no demand, so only the heavy weapons budget makes them.
+-- True for a crewed team of this AI's army: Hedgefire's copy of the stock unit purchase gives those no
+-- demand, so only the heavy weapons budget makes them.
 function hedgefire_weapon_purchase.is_heavy(pbg)
 	local army = hedgefire_weapon_purchase.army
 	if army == nil or army.by_id == nil then return false end

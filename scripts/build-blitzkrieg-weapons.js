@@ -19,9 +19,9 @@
 //   "Capacity"), the icon of config weapons[].item_icon, Hedgefire's name and help, and its ground
 //   version: Blitzkrieg's copied, the shops' (config drop_ground) or none (config drop false);
 // - Blitzkrieg's ground version, where the shop sells that one: picking it up gives the copied item.
-// Per heavy weapons page team (config/weapon-production.json weapons[] with a `squad`): Blitzkrieg's
-// squad with every attribute file it names that only Blitzkrieg holds, recursively, gated and placed on
-// its page, scaled, with every squad and team weapon layer (scripts/lib/blitzkrieg-team.js).
+// Per crewed team (config/weapon-production.json teams): Blitzkrieg's squad with every attribute file it
+// names that only Blitzkrieg holds, recursively, gated and placed in its production building's cell,
+// scaled, with every squad and team weapon layer (scripts/lib/blitzkrieg-team.js).
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -203,7 +203,7 @@ plans.forEach(({weapon, source, spec}, index) => {
   }
 });
 
-// --- The heavy weapons page's teams --------------------------------------------------------------------------
+// --- The crewed teams, each in its production building ---------------------------------------------------
 // The stock and Blitzkrieg versions of a reference weapon's bag, as the hand-held copies read them.
 const referenceBags = relative => ({
   stock: lib.field(lib.parse(lib.readVanilla(relative)).gameData, 'weapon_bag').value,
@@ -230,9 +230,9 @@ function applyLayers(relative, data, resolve) {
   if (relative.startsWith('ebps/') && crewFlight.apply(relative, data)) applied.push('crew flight');
   return applied;
 }
-const heavy = production.shops.flatMap(shop => weaponProduction.weaponsOf(shop).filter(w => w.squad).map(w => ({...w, shop})));
+const crewed = production.teams;
 const teamPlan = planTeams({
-  copies, inventory, heavy, kit: lib.kit, bkFile, readBk, stockHas, copyPath, toRef, toRelative,
+  copies, inventory, crewed, kit: lib.kit, bkFile, readBk, stockHas, copyPath, toRef, toRelative,
   // A file this build wrote before is not the mod's own: the walk copies it again.
   modHas: relative => !previousFiles.has(relative) && fs.existsSync(path.join(lib.source, relative)),
   // A weapon of config team.weapons takes its own references: `ranges` and `statistics` name a stock
@@ -243,7 +243,7 @@ const teamPlan = planTeams({
     const ranges = own.ranges === null ? null : referenceBags(own.ranges ?? reference).stock;
     return scale(bag, statistics, ranges, own.range_factor ?? 1);
   },
-  applyTeamGate: (weapon, data) => weaponProduction.applyTeamGate(weapon.shop, weapon, data),
+  applyTeamGate: (team, data) => weaponProduction.applyTeamGate(team, data),
   applyLayers, defaultResolve: veterancy.defaultResolve, firstStringId: localization.firstId('blitzkrieg-team'),
 });
 for (const file of teamPlan.files) plan(file.relative, file.candidate, file.from);

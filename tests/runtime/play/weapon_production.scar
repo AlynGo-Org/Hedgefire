@@ -6,10 +6,11 @@
 --   python scripts/run-runtime-test.py --play weapon_production --race allies_commonwealth --enemy-race axis
 -- A few seconds after the mission starts: plenty of resources, the map revealed, the opponent's AI
 -- off, the army's shop beside the HQ (the British use their HQ truck) with the camera on it, and two
--- line squads in front of it to pick the weapons up. The shop has four pages: anti-tank weapons, rifles
--- and submachine guns, machine guns, and heavy weapons (docs/blitzkrieg-weapons.md). The weapons are
--- locked (docs/weapon-production.md, "7. Locks"): take the army's two steps as in a game; the first opens
--- the rifles and machine gun pages, the second the anti-tank and heavy weapons pages. The scene gives
+-- line squads in front of it to pick the weapons up. The shop has three pages: anti-tank weapons, rifles
+-- and submachine guns, and machine guns (docs/weapon-production.md, "1. Pages"). The weapons are locked
+-- (docs/weapon-production.md, "7. Locks"): take the army's two steps as in a game; the first opens the
+-- rifles and machine gun pages, the second the anti-tank page and the crewed teams in the army's
+-- production buildings (docs/blitzkrieg-weapons.md). The scene gives
 -- what the steps themselves need:
 -- the Wehrmacht's Skirmish and Assault Phases and a Pioneer squad to build, and the British officers'
 -- upgrades for the trucks; the US research Level 1 and 2 Production at the Supply Yard, and the Panzer

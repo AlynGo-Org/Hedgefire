@@ -257,8 +257,11 @@ veterancy.apply(files.squad, squad.data, relative => ownData.get(relative) ?? ve
 // returns null and changes nothing.
 squadWeapons.apply(files.squad, squad.data);
 // The weapon production layer (scripts/lib/weapon-production.js): the section is no shop's own
-// button, so it returns null and changes nothing.
+// button, so it returns null and changes nothing; the Weapon Support Center makes Blitzkrieg's US
+// machine gun and mortar teams after its own squads, this section among them (owner, 2026-12-07).
 weaponProduction.apply(files.squad, squad.data);
+assert(weaponProduction.apply(config.production_building, building.data)?.kind === 'team building',
+  `${config.production_building}: the weapon production layer no longer lists teams here; check this build's slot`);
 // The infantry behaviour layer (scripts/lib/infantry-behaviour.js): a mortar team names the weapon
 // team plan, so it returns null and changes nothing.
 infantryBehaviour.apply(files.squad, squad.data);

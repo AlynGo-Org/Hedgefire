@@ -11,8 +11,7 @@
       "cells": {
         "anti_tank": 8,
         "rifles": 9,
-        "machine_guns": 10,
-        "heavy": 11
+        "machine_guns": 10
       },
       "weapons": [
         "anti_tank 1: bazooka",
@@ -32,13 +31,7 @@
         "machine_guns 3: cal50",
         "machine_guns 4: bren",
         "machine_guns 5: m1919a6",
-        "machine_guns 6: m1941",
-        "heavy 1: m1919a4_30cal_hmg",
-        "heavy 2: m2hb_50cal_hmg",
-        "heavy 3: m1_80mm_mortar",
-        "heavy 4: m3_37mm_at_gun",
-        "heavy 5: m5_76mm_towed_at_gun",
-        "heavy 6: us_m1a1_75mm_howitzer"
+        "machine_guns 6: m1941"
       ],
       "written_here": [
         "ebps/races/allies/buildings/quarter_master.rgd"
@@ -53,8 +46,7 @@
       "cells": {
         "anti_tank": 7,
         "rifles": 8,
-        "machine_guns": 10,
-        "heavy": 11
+        "machine_guns": 10
       },
       "weapons": [
         "anti_tank 1: bazooka",
@@ -74,11 +66,7 @@
         "machine_guns 3: cal50",
         "machine_guns 4: bren",
         "machine_guns 5: m1919a6",
-        "machine_guns 6: m1941",
-        "heavy 1: cw_2inch_mortar",
-        "heavy 2: cw_4_2_inch_mortar",
-        "heavy 3: 1897_75mm_atg",
-        "heavy 4: cw_m1a1_75mm_howitzer"
+        "machine_guns 6: m1941"
       ],
       "written_here": []
     },
@@ -90,8 +78,7 @@
       "cells": {
         "anti_tank": 8,
         "rifles": 9,
-        "machine_guns": 10,
-        "heavy": 11
+        "machine_guns": 10
       },
       "weapons": [
         "anti_tank 1: panzerschreck",
@@ -106,11 +93,7 @@
         "rifles 7: g43_scoped",
         "machine_guns 1: mg42",
         "machine_guns 2: mg42_hmg",
-        "machine_guns 3: mg34",
-        "heavy 1: wh_37mm_pak36",
-        "heavy 2: wh_75mm_pak40",
-        "heavy 3: 88mm_pak43",
-        "heavy 4: 75mm_leig18"
+        "machine_guns 3: mg34"
       ],
       "written_here": []
     },
@@ -122,8 +105,7 @@
       "cells": {
         "anti_tank": 5,
         "rifles": 7,
-        "machine_guns": 8,
-        "heavy": 11
+        "machine_guns": 8
       },
       "weapons": [
         "anti_tank 1: panzerschreck_pe",
@@ -138,15 +120,106 @@
         "rifles 7: g43_scoped",
         "machine_guns 1: mg42",
         "machine_guns 2: mg42_hmg",
-        "machine_guns 3: mg34",
-        "heavy 1: granatewerfer_36_50mm_mortar",
-        "heavy 2: granatewerfer_42_120mm_mortar",
-        "heavy 3: pe_37mm_pak36",
-        "heavy 4: pe_75mm_pak40",
-        "heavy 5: 300mm_nebelwerfer"
+        "machine_guns 3: mg34"
       ],
       "written_here": [
         "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd"
+      ]
+    }
+  ],
+  "team_buildings": [
+    {
+      "building": "us_weapon_support_center",
+      "entities": [
+        "ebps/races/allies/buildings/support_weapons.rgd"
+      ],
+      "teams": [
+        "5: m1919a4_30cal_hmg",
+        "6: m2hb_50cal_hmg",
+        "7: m1_80mm_mortar"
+      ],
+      "written_here": []
+    },
+    {
+      "building": "us_motor_pool",
+      "entities": [
+        "ebps/races/allies/buildings/motorpool.rgd"
+      ],
+      "teams": [
+        "4: m3_37mm_at_gun",
+        "5: m5_76mm_towed_at_gun",
+        "6: us_m1a1_75mm_howitzer"
+      ],
+      "written_here": [
+        "ebps/races/allies/buildings/motorpool.rgd"
+      ]
+    },
+    {
+      "building": "cw_field_support_truck",
+      "entities": [
+        "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd"
+      ],
+      "teams": [
+        "4: cw_2inch_mortar",
+        "5: cw_4_2_inch_mortar",
+        "6: 1897_75mm_atg",
+        "7: cw_m1a1_75mm_howitzer"
+      ],
+      "written_here": [
+        "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd"
+      ]
+    },
+    {
+      "building": "wh_krieg_barracks",
+      "entities": [
+        "ebps/races/axis/buildings/platoon_support_building.rgd"
+      ],
+      "teams": [
+        "5: wh_37mm_pak36",
+        "6: wh_75mm_pak40",
+        "7: 88mm_pak43",
+        "8: 75mm_leig18"
+      ],
+      "written_here": [
+        "ebps/races/axis/buildings/platoon_support_building.rgd"
+      ]
+    },
+    {
+      "building": "pe_kampfgruppe_kompanie",
+      "entities": [
+        "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd"
+      ],
+      "teams": [
+        "4: granatewerfer_36_50mm_mortar",
+        "5: granatewerfer_42_120mm_mortar"
+      ],
+      "written_here": [
+        "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd"
+      ]
+    },
+    {
+      "building": "pe_panzerjager_kommand",
+      "entities": [
+        "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd"
+      ],
+      "teams": [
+        "4: pe_37mm_pak36",
+        "5: pe_75mm_pak40"
+      ],
+      "written_here": [
+        "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd"
+      ]
+    },
+    {
+      "building": "pe_panzer_artillerie_kommand",
+      "entities": [
+        "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd"
+      ],
+      "teams": [
+        "4: 300mm_nebelwerfer"
+      ],
+      "written_here": [
+        "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd"
       ]
     }
   ],
@@ -162,10 +235,6 @@
       ],
       "machine_guns": [
         "player upgrade upgrade\\allies\\allies_resource_upgrade.lua"
-      ],
-      "heavy": [
-        "player upgrade upgrade\\allies\\allies_resource_upgrade.lua",
-        "player upgrade upgrade\\allies\\allies_resource_upgrade_advanced.lua"
       ]
     },
     {
@@ -178,10 +247,6 @@
         "entity ebps\\races\\allies_commonwealth\\vehicles\\soldiers_hq.lua"
       ],
       "machine_guns": [
-        "entity ebps\\races\\allies_commonwealth\\vehicles\\soldiers_hq.lua"
-      ],
-      "heavy": [
-        "entity ebps\\races\\allies_commonwealth\\vehicles\\armoured_hq.lua",
         "entity ebps\\races\\allies_commonwealth\\vehicles\\soldiers_hq.lua"
       ]
     },
@@ -196,10 +261,6 @@
       ],
       "machine_guns": [
         "structure ebps\\races\\axis\\buildings\\platoon_support_building.lua"
-      ],
-      "heavy": [
-        "structure ebps\\races\\axis\\buildings\\company_support_building.lua",
-        "structure ebps\\races\\axis\\buildings\\platoon_support_building.lua"
       ]
     },
     {
@@ -213,10 +274,6 @@
       ],
       "machine_guns": [
         "entity ebps\\races\\axis_panzer_elite\\buildings\\panzerjager_kommand.lua or ebps\\races\\axis_panzer_elite\\buildings\\panzer_artillerie_kommand.lua"
-      ],
-      "heavy": [
-        "entity ebps\\races\\axis_panzer_elite\\buildings\\panzerjager_kommand.lua or ebps\\races\\axis_panzer_elite\\buildings\\panzer_artillerie_kommand.lua",
-        "player upgrade upgrade\\axis_pe\\struktur_armaments_upgrade.lua"
       ]
     }
   ],
@@ -513,9 +570,9 @@
   "teams": [
     {
       "id": "m1919a4_30cal_hmg",
-      "armies": [
-        "allies"
-      ],
+      "army": "allies",
+      "building": "us_weapon_support_center",
+      "cell": 5,
       "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
       "anti_tank": false,
       "manpower": 310,
@@ -526,9 +583,9 @@
     },
     {
       "id": "m2hb_50cal_hmg",
-      "armies": [
-        "allies"
-      ],
+      "army": "allies",
+      "building": "us_weapon_support_center",
+      "cell": 6,
       "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
       "anti_tank": false,
       "manpower": 300,
@@ -539,9 +596,9 @@
     },
     {
       "id": "m1_80mm_mortar",
-      "armies": [
-        "allies"
-      ],
+      "army": "allies",
+      "building": "us_weapon_support_center",
+      "cell": 7,
       "squad": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
       "anti_tank": false,
       "manpower": 330,
@@ -552,9 +609,9 @@
     },
     {
       "id": "m3_37mm_at_gun",
-      "armies": [
-        "allies"
-      ],
+      "army": "allies",
+      "building": "us_motor_pool",
+      "cell": 4,
       "squad": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
       "anti_tank": true,
       "manpower": 285,
@@ -565,9 +622,9 @@
     },
     {
       "id": "m5_76mm_towed_at_gun",
-      "armies": [
-        "allies"
-      ],
+      "army": "allies",
+      "building": "us_motor_pool",
+      "cell": 5,
       "squad": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
       "anti_tank": true,
       "manpower": 455,
@@ -578,9 +635,9 @@
     },
     {
       "id": "us_m1a1_75mm_howitzer",
-      "armies": [
-        "allies"
-      ],
+      "army": "allies",
+      "building": "us_motor_pool",
+      "cell": 6,
       "squad": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
       "anti_tank": false,
       "manpower": 400,
@@ -591,9 +648,9 @@
     },
     {
       "id": "cw_2inch_mortar",
-      "armies": [
-        "allies_commonwealth"
-      ],
+      "army": "allies_commonwealth",
+      "building": "cw_field_support_truck",
+      "cell": 4,
       "squad": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
       "anti_tank": false,
       "manpower": 240,
@@ -604,9 +661,9 @@
     },
     {
       "id": "cw_4_2_inch_mortar",
-      "armies": [
-        "allies_commonwealth"
-      ],
+      "army": "allies_commonwealth",
+      "building": "cw_field_support_truck",
+      "cell": 5,
       "squad": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
       "anti_tank": false,
       "manpower": 440,
@@ -617,9 +674,9 @@
     },
     {
       "id": "1897_75mm_atg",
-      "armies": [
-        "allies_commonwealth"
-      ],
+      "army": "allies_commonwealth",
+      "building": "cw_field_support_truck",
+      "cell": 6,
       "squad": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
       "anti_tank": true,
       "manpower": 320,
@@ -630,9 +687,9 @@
     },
     {
       "id": "cw_m1a1_75mm_howitzer",
-      "armies": [
-        "allies_commonwealth"
-      ],
+      "army": "allies_commonwealth",
+      "building": "cw_field_support_truck",
+      "cell": 7,
       "squad": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
       "anti_tank": false,
       "manpower": 295,
@@ -643,9 +700,9 @@
     },
     {
       "id": "wh_37mm_pak36",
-      "armies": [
-        "axis"
-      ],
+      "army": "axis",
+      "building": "wh_krieg_barracks",
+      "cell": 5,
       "squad": "sbps/races/axis/vehicles/37mm_pak36.rgd",
       "anti_tank": true,
       "manpower": 330,
@@ -656,9 +713,9 @@
     },
     {
       "id": "wh_75mm_pak40",
-      "armies": [
-        "axis"
-      ],
+      "army": "axis",
+      "building": "wh_krieg_barracks",
+      "cell": 6,
       "squad": "sbps/races/axis/vehicles/75mm_pak40.rgd",
       "anti_tank": true,
       "manpower": 560,
@@ -669,9 +726,9 @@
     },
     {
       "id": "88mm_pak43",
-      "armies": [
-        "axis"
-      ],
+      "army": "axis",
+      "building": "wh_krieg_barracks",
+      "cell": 7,
       "squad": "sbps/races/axis/vehicles/88mm_pak43.rgd",
       "anti_tank": true,
       "manpower": 720,
@@ -682,9 +739,9 @@
     },
     {
       "id": "75mm_leig18",
-      "armies": [
-        "axis"
-      ],
+      "army": "axis",
+      "building": "wh_krieg_barracks",
+      "cell": 8,
       "squad": "sbps/races/axis/vehicles/75mm_leig18.rgd",
       "anti_tank": false,
       "manpower": 470,
@@ -695,9 +752,9 @@
     },
     {
       "id": "granatewerfer_36_50mm_mortar",
-      "armies": [
-        "axis_panzer_elite"
-      ],
+      "army": "axis_panzer_elite",
+      "building": "pe_kampfgruppe_kompanie",
+      "cell": 4,
       "squad": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
       "anti_tank": false,
       "manpower": 270,
@@ -708,9 +765,9 @@
     },
     {
       "id": "granatewerfer_42_120mm_mortar",
-      "armies": [
-        "axis_panzer_elite"
-      ],
+      "army": "axis_panzer_elite",
+      "building": "pe_kampfgruppe_kompanie",
+      "cell": 5,
       "squad": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
       "anti_tank": false,
       "manpower": 450,
@@ -721,9 +778,9 @@
     },
     {
       "id": "pe_37mm_pak36",
-      "armies": [
-        "axis_panzer_elite"
-      ],
+      "army": "axis_panzer_elite",
+      "building": "pe_panzerjager_kommand",
+      "cell": 4,
       "squad": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
       "anti_tank": true,
       "manpower": 345,
@@ -734,9 +791,9 @@
     },
     {
       "id": "pe_75mm_pak40",
-      "armies": [
-        "axis_panzer_elite"
-      ],
+      "army": "axis_panzer_elite",
+      "building": "pe_panzerjager_kommand",
+      "cell": 5,
       "squad": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
       "anti_tank": true,
       "manpower": 585,
@@ -747,9 +804,9 @@
     },
     {
       "id": "300mm_nebelwerfer",
-      "armies": [
-        "axis_panzer_elite"
-      ],
+      "army": "axis_panzer_elite",
+      "building": "pe_panzer_artillerie_kommand",
+      "cell": 4,
       "squad": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
       "anti_tank": false,
       "manpower": 530,
@@ -1151,10 +1208,6 @@
       "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
     },
     {
-      "file": "upgrade/hedgefire_weapons_page_heavy.rgd",
-      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
-    },
-    {
       "file": "upgrade/hedgefire_weapons_open.rgd",
       "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
     },
@@ -1169,10 +1222,6 @@
     {
       "file": "abilities/hedgefire_weapons_page_machine_guns_allied_10.rgd",
       "sha256": "c76fb4e612c2c7b10a2b05156d002338d3083e79e15fad8ba3dcd1af234f2347"
-    },
-    {
-      "file": "abilities/hedgefire_weapons_page_heavy_allied_11.rgd",
-      "sha256": "6e6402ea3a36184f909c0358a1675613cf2c0475f612ba9098dd6e2ea7db4e16"
     },
     {
       "file": "abilities/hedgefire_weapons_page_anti_tank_allied_7.rgd",
@@ -1195,10 +1244,6 @@
       "sha256": "f95139559a039f737fe9c8828805f88493598fbc62c830a1588d93a061bf861a"
     },
     {
-      "file": "abilities/hedgefire_weapons_page_heavy_axis_11.rgd",
-      "sha256": "45c094809a8f253d81b89d35b2bbf02e7ac488430cc6b64fcdd97b80ee445450"
-    },
-    {
       "file": "abilities/hedgefire_weapons_page_anti_tank_axis_5.rgd",
       "sha256": "2a1d63b5086e9ea817777ee64fefc94db7316c3de4743071b16df65105138408"
     },
@@ -1212,7 +1257,7 @@
     },
     {
       "file": "abilities/hedgefire_weapons_back.rgd",
-      "sha256": "0a78ada88a86d1022878dfb84adefd599cb6fceb6a940b12563e6f96aa5e9a56"
+      "sha256": "f16ffcedc04d521de65585546d95ba8a846ca5684b4e89b1fa482181a07b758f"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_thompson_item.rgd",
@@ -1783,12 +1828,36 @@
       "sha256": "fda8428ab8bd0a6465aca592ee4c5bdc0ce6ad531eedd1eed62ea3fddf089930"
     },
     {
+      "file": "ebps/races/allies/buildings/motorpool.rgd",
+      "sha256": "b1d36dc8de41cb0f01f4124918b41cc98b4a9d2f623adf440ae54e61518b03bb"
+    },
+    {
       "file": "ebps/races/allies/buildings/quarter_master.rgd",
-      "sha256": "842c7e286b1eafbb91347137d1ef8365f6990ae1186452d8a402764e8a15f3da"
+      "sha256": "dc97e1b23c7d049c6e157932949d147cb5a08bbd90078e8117f964562b16c77c"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "sha256": "d7f1bc8611a11a647a1ff381642334ad42ff9ae9f56d898bb58787f1c23bb1e3"
+    },
+    {
+      "file": "ebps/races/axis/buildings/platoon_support_building.rgd",
+      "sha256": "0deb1df554ea551c8a2bd5c002a63b85db8f39d6057dda2ba8458dbf76b7c31d"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd",
+      "sha256": "e3a306b3b42cbbc83490972fa4db089e90fc80367368a7590658c99f5b355db9"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd",
-      "sha256": "3b47bf416c43b033e9f525d3bb264c18ac61affbfcf5745ac69e67b975853ae9"
+      "sha256": "b3f2443bea9779f79483a6de60ea74dd2255524c2759aa3f14f635b4bd3cebd5"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd",
+      "sha256": "931d061451647a27f6a0c960075c0af04b6c4eb769d55f834148d00af20e3a58"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd",
+      "sha256": "e2b520257dd98cb2bd22e514066dacaab930e99f34227711f4fe9edd7f25551f"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.rgd",
@@ -1882,7 +1951,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_weapon_production.scar",
-      "sha256": "462952d72a8f53fd95396cac2c3ce9f9e3bbe0c9ec1ee3f282b13426b17d5f69"
+      "sha256": "1642630fd1d2653a98041f637af6e836993e3cec1bbfb9b7b6aeab95c61561be"
     },
     {
       "file": "Data/scar/scarutil.scar",
@@ -1890,7 +1959,7 @@
     },
     {
       "file": "Data/ai/hedgefire_weapon_purchase.ai",
-      "sha256": "bbecf624b3ea4311391bd9ffa6f4d85c251bb897d29049f2b399e34ca5ec97bc"
+      "sha256": "9eb0273963ec973a83768412660b807694dc50c65552ba2021dfdab9bd0e27a4"
     },
     {
       "file": "Data/ai/default.ai",
@@ -2188,18 +2257,10 @@
     ],
     [
       19020570,
-      "Heavy Weapons"
-    ],
-    [
-      19020571,
-      "Shows the crewed heavy weapons this building makes: machine guns, mortars and guns."
-    ],
-    [
-      19020572,
       "Back"
     ],
     [
-      19020573,
+      19020571,
       "Returns to the building's own buttons."
     ]
   ],

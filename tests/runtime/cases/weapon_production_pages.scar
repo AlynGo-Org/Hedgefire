@@ -1,11 +1,12 @@
 -- Weapon production: the pages (docs/weapon-production.md, "Verification"), for the army of the run
--- (--race). Every shop has four pages (docs/blitzkrieg-weapons.md, "Team weapons"): anti-tank, rifles
--- and submachine guns, machine guns, and heavy weapons. Checks: the module lists the four pages in that
+-- (--race). Every shop has three pages (docs/weapon-production.md, "1. Pages"; the heavy weapons page
+-- went with its teams on 2026-12-07): anti-tank, rifles and submachine guns, and machine guns. Checks:
+-- the module lists the three pages in that
 -- order and the army's shop has a button for each, and Back exists; each page button sets its page's
 -- mark and the mark every page adds ("open"); on a page another page's button changes nothing; Back
 -- clears both marks, one page at a time. Captures of the main mode and of every page for reading: the
 -- shop's own buttons hidden on a page, the weapons in their cells, Back at the bottom-left cell
--- (data.back_cell) on every page, the page buttons gone, and in the main mode the four page buttons with
+-- (data.back_cell) on every page, the page buttons gone, and in the main mode the three page buttons with
 -- their right arrows in their cells (config/weapon-production.json, shops[].cells); British: the two
 -- command trucks in cells 5 and 6 of the main mode and no build menu button anywhere.
 -- British only: packed up, a page still opens and closes. (Whether a packed truck makes a weapon cannot
@@ -14,7 +15,7 @@
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 
-local PAGES = {"anti_tank", "rifles", "machine_guns", "heavy"}
+local PAGES = {"anti_tank", "rifles", "machine_guns"}
 local me = Game_GetLocalPlayer()
 local race = Player_GetRaceName(me)
 local data = Hedgefire_WeaponProduction
@@ -38,7 +39,7 @@ end
 
 local steps = {
 	{name = "rule loaded", poll = function() return army ~= nil end, timeout = 1, required = true},
-	{name = "four pages", run = function()
+	{name = "three pages", run = function()
 		local listed = "none"
 		if data.pages ~= nil then listed = table.concat(data.pages, ",") end
 		local ok = listed == table.concat(PAGES, ",") and data.open_mark ~= nil and data.back ~= nil and data.back_cell == 9
@@ -51,7 +52,7 @@ local steps = {
 		end
 		local detail = "pages " .. listed .. "; no button for " .. (table.getn(missing) > 0 and table.concat(missing, ",") or "none") ..
 			"; Back " .. tostring(data.back ~= nil) .. " at cell " .. tostring(data.back_cell)
-		if not TZ_Check("the shop has the four pages and Back at cell 9", ok, detail) then TZ_Finish() end
+		if not TZ_Check("the shop has the three pages and Back at cell 9", ok, detail) then TZ_Finish() end
 	end},
 	{name = "setup", run = function()
 		for i = 1, World_GetPlayerCount() do
@@ -99,9 +100,9 @@ if race == "allies_commonwealth" then
 		{name = "pack up", run = function()
 			Cmd_InstantUpgrade(shopGroup, BP_GetUpgradeBlueprint("upgrade/allies_cw/commonwealth_building_enable_mobile.lua"))
 		end},
-		{name = "open a page while packed", wait = 3, run = function() TZ_OpenPage(shopGroup, army, "heavy") end},
+		{name = "open a page while packed", wait = 3, run = function() TZ_OpenPage(shopGroup, army, "machine_guns") end},
 		{name = "page opens while packed", wait = 2, run = function()
-			TZ_Check("packed: page opens", TZ_ShopMarks(shop) == "heavy+open", TZ_ShopMarks(shop))
+			TZ_Check("packed: page opens", TZ_ShopMarks(shop) == "machine_guns+open", TZ_ShopMarks(shop))
 			show("7-packed-page")
 		end},
 		-- Closed in a step of its own, after the capture is taken (a close in the same step came before
