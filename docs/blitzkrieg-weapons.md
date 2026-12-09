@@ -523,7 +523,9 @@ cell another button takes):
   beside a structure, took the 2-inch mortar's price and made nothing in 150 s (`085822Z`), and its
   setup ability ordered there left it packed (`092208Z`). The case now places its buildings in
   territory and drives the truck to open ground, where its own setup ability set it up in 6.5 s and
-  the 2-inch mortar team came out in 29.8 s (its time 30).
+  the 2-inch mortar team came out in 29.8 s (its time 30). `weapon_production_locks`, the shops' three
+  pages pressed by posted clicks through both unlock steps: US 17 checks (`20261209T113119Z`), British
+  26 (`113641Z`), Wehrmacht 26 (`114200Z`), Panzer Elite 26 (`114652Z`), no failure.
 
 ## The defects seen in the scene (2026-12-08)
 
