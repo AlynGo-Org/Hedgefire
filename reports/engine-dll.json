@@ -1,7 +1,7 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "0b458cd2e2baf1cefb11e47302adc3a8313d211e405db5420d9f2bbac7573cd2",
+  "output_sha256": "122c3631401a72cd0fc53b06cc3e9c74d18ca464537f0de54a47dd06fcfb4710",
   "output_bytes": 7118848,
   "version": 4,
   "section_va": "0x10665000",
@@ -220,7 +220,7 @@
     {
       "name": "retreat_target",
       "va": "0x10665800",
-      "bytes": 462,
+      "bytes": 491,
       "anchor": 9,
       "register": "ebp"
     }

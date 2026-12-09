@@ -301,4 +301,12 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
   Panzer Elite 28 (`20261208T093010Z`); `base_reinforcement_bunker` Wehrmacht 18 (`093130Z`);
   `base_reinforcement_hq` US 31 (`092727Z`) and British 32 (`092845Z`); 10 of 10 starts without a
   crash (`20261208T093600Z-boots`).
+- **The module those runs used was not the committed template's** (found 2026-12-09 by
+  `build-engine-dll.py --check`): the module committed with Revision 2 held a 462-byte
+  `retreat_target`, while the committed `retreat-target.asm` assembles to 491 bytes, its inputs
+  unchanged and the build the same under three hash seeds; the module had not been rebuilt after the
+  template's last edit. Rebuilt from the committed template (`122c3631…`) and run again, all passing:
+  `smart_retreat` US 59 (`20261209T104749Z`), British 59 (`104942Z`), Wehrmacht 59 (`105132Z`),
+  Panzer Elite 54 (`105319Z`); `base_reinforcement_hq` US 31 (`104320Z`) and British 32 (`104457Z`);
+  `base_reinforcement_bunker` 18 (`104633Z`); `crew_flight` US 28 (`104146Z`).
 - By hand: the manual scene (the owner's look at the path preview), LAN and campaign.
