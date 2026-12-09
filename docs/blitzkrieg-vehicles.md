@@ -37,12 +37,36 @@ Answers to the questions below the [proposed inventory](#proposed-inventory-2026
   Depot, the British Kangaroo carrier, the Panzer Elite Hetzer, Marder III, Panzer IV and recon
   motorcycle) are made there as Blitzkrieg makes them; their stock call-ins stay as they are.
 - **The ace and reward Tigers** are added where Blitzkrieg makes them, with its conditions.
+- **Gates** (asked after reading Blitzkrieg's buildings, [Measured](#measured)): Blitzkrieg's own, as
+  far as Hedgefire has their state. Its building research (`motorpool_upgrade`, `tank_depot_upgrade`,
+  `upgrade_allied_m24` and the like) is copied and sold in the same building; a gate on the doctrine
+  chosen (Armor, Infantry or Airborne Company and the other armies' three) stays as Blitzkrieg has it;
+  where Blitzkrieg wants a node of its own commander trees, which Hedgefire's stock trees lack, choosing
+  that doctrine is enough. Hedgefire's doctrines do not change.
+- **With the Company Commanders off** (the lobby option, [game-options.md](game-options.md)): as with
+  no doctrine chosen: each cell shows its no-doctrine vehicle (the M16, not the M15A1), and a vehicle
+  only a doctrine brings cannot be built.
 
 ## Measured
 
 - Blitzkrieg's `sbps/races/<army>/vehicles` hold 55 squad files for the US, 61 for the British, 80
   for the Wehrmacht and 67 for the Panzer Elite (2026-12-07), stock vehicles, variants and towed
   guns among them; the inventory separates the distinct new vehicles.
+- **How Blitzkrieg's buildings list them** (2026-12-09, read from `reference/blitzkrieg`, patch layer
+  first): a building that makes more than its panel holds (the US Motor Pool 17 squads, the Tank Depot
+  13, the Wehrmacht Krieg Barracks, the Panzer Elite Logistik Kompanie, the British trucks) carries a
+  submenu ability (`abilities/building_submenue`, the British `building_submenue_cw`) that toggles an
+  entity marker (`upgrade/ability_lock_out_submenue`); a squad shows on the main page or the submenu by a
+  `display` requirement on that marker, so two squads share a cell, one per page. Each squad's other
+  requirements are its gates: the doctrine chosen (`allied_armor`, `allied_infantry`,
+  `allied_airborne`, stock player upgrades: the US Motor Pool's cell 2 is the M16 without Armor
+  Company and the M15A1 with it), nodes of Blitzkrieg's own commander trees (`allied_armor_20`,
+  `_22`, `_03`, `allied_infantry_03`, `_33`; the stock trees have `allied_armor_02` only), and
+  Blitzkrieg's own research (`upgrade/allies/research/motorpool_upgrade`, `tank_depot_upgrade`,
+  `tank_depot_upgrade_2`, `upgrade/allies/armory_hvss`, `upgrade/upgrade_allied_m24`,
+  `upgrade_allied_m36b1`, `upgrade_allied_m2_halftrack`). The building lists its research in its
+  upgrade table (the Motor Pool's `motorpool_upgrade`, the Tank Depot's two). Per building and squad:
+  cell, page and gates, by `bk-production` (session scratch, to become the inventory script).
 
 ## Proposed inventory (2026-12-09, for the owner's approval)
 
