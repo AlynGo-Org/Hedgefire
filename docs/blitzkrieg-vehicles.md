@@ -66,7 +66,14 @@ Answers to the questions below the [proposed inventory](#proposed-inventory-2026
   `tank_depot_upgrade_2`, `upgrade/allies/armory_hvss`, `upgrade/upgrade_allied_m24`,
   `upgrade_allied_m36b1`, `upgrade_allied_m2_halftrack`). The building lists its research in its
   upgrade table (the Motor Pool's `motorpool_upgrade`, the Tank Depot's two). Per building and squad:
-  cell, page and gates, by `bk-production` (session scratch, to become the inventory script).
+  cell, page and gates: `scripts/inventory-blitzkrieg-vehicles.js` (`config/blitzkrieg-vehicles.json`
+  `inventory`).
+- **Rewards**: two US gates name upgrades no building sells (`upgrade_allied_m24`,
+  `upgrade_allied_m36b1`): Blitzkrieg's reward medals grant them (`medals/reward_us_02_m24`,
+  `reward_us_04_m36`; about 40 such medals across the armies). Rewards are the stock reward units'
+  mechanism: Tales of Valor has nine medals, `reward_staghound_allies` granting the upgrade that brings
+  the T17 in place of the M8; a medal names the upgrade it grants (`medal_bag`, field `0x68209F28`), its
+  images and strings.
 
 ## Design (2026-12-09)
 

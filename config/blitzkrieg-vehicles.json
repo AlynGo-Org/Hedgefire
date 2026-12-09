@@ -1,0 +1,939 @@
+{
+  "design": "docs/blitzkrieg-vehicles.md",
+  "note": "Blitzkrieg's vehicles in Hedgefire's production buildings (row 5 of the requests of 2026-12-07). buildings, references and commander_nodes are set by hand; inventory is written by scripts/inventory-blitzkrieg-vehicles.js.",
+  "buildings": {
+    "allies": [
+      {
+        "file": "ebps/races/allies/buildings/motorpool.rgd"
+      },
+      {
+        "file": "ebps/races/allies/buildings/2nd_motorpool.rgd"
+      },
+      {
+        "file": "ebps/races/allies/buildings/hq.rgd"
+      }
+    ]
+  },
+  "buildings_note": "The production buildings whose Blitzkrieg version makes vehicles Hedgefire's lacks, per army, built army by army (the owner's order of 2026-12-09: the US first).",
+  "references": {
+    "sbps/races/allies/vehicles/autocar_75mm_squad.rgd": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
+    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
+    "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd",
+    "sbps/races/allies/vehicles/jeep_50cal_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd",
+    "sbps/races/allies/vehicles/jeep_calliope_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd",
+    "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd",
+    "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+    "sbps/races/allies/vehicles/m16_halftrack_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+    "sbps/races/allies/vehicles/m18_hellcat_squad.rgd": "sbps/races/allies/vehicles/m18_hellcat.rgd",
+    "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+    "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+    "sbps/races/allies/vehicles/m21_halftrack_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+    "sbps/races/allies/vehicles/m24_chaffee_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+    "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd": "sbps/races/allies/vehicles/m26_pershing_heavy_tank.rgd",
+    "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
+    "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
+    "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+    "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+    "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+    "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+    "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+    "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+    "sbps/races/allies/vehicles/m8_scott_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+    "sbps/races/allies/vehicles/priest_infantry_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+    "sbps/races/allies/vehicles/stuart_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+    "sbps/races/allies/vehicles/wc54_dodge_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd"
+  },
+  "references_note": "Per squad, the stock vehicle squad of its class held by both games, whose numbers set the copy's scale (design item 5; the agent's calls).",
+  "commander_nodes": {
+    "upgrade/allied_armor_03.rgd": "upgrade/allied_armor.rgd",
+    "upgrade/allied_armor_20.rgd": "upgrade/allied_armor.rgd",
+    "upgrade/allied_armor_22.rgd": "upgrade/allied_armor.rgd",
+    "upgrade/allied_infantry_03.rgd": "upgrade/allied_infantry.rgd",
+    "upgrade/allied_infantry_33.rgd": "upgrade/allied_infantry.rgd"
+  },
+  "commander_nodes_note": "Per node of Blitzkrieg's own commander trees that a gate names, the stock doctrine upgrade whose choice stands for it (the owner's decision of 2026-12-09).",
+  "inventory": [
+    {
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
+          "stock": false,
+          "cell": 8,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies/research/motorpool_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies/research/motorpool_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_allied_m24.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
+          "stock": false,
+          "cell": 7,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies/research/motorpool_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/stuart_squad.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies/research/motorpool_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_allied_m24.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
+          "stock": false,
+          "cell": 8,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
+          "stock": false,
+          "cell": 7,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies/research/motorpool_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
+          "stock": false,
+          "cell": 5,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [
+        "upgrade/allies/research/motorpool_upgrade.rgd"
+      ],
+      "submenu": [
+        "abilities/building_submenue.rgd"
+      ]
+    },
+    {
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor_03.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies/research/tank_depot_upgrade_2.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry_03.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies/research/tank_depot_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_allied_m36b1.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+          "stock": false,
+          "cell": 5,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor_02.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor_20.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies/research/tank_depot_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+          "stock": false,
+          "cell": 6,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor_22.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies/armory_hvss.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry_03.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies/research/tank_depot_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_allied_m36b1.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+          "stock": false,
+          "cell": 5,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry_33.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [
+        "upgrade/allies/research/tank_depot_upgrade.rgd",
+        "upgrade/allies/research/tank_depot_upgrade_2.rgd"
+      ],
+      "submenu": [
+        "abilities/building_submenue.rgd"
+      ]
+    },
+    {
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/hq.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+          "stock": false,
+          "cell": 6,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/jeep_squad.rgd",
+          "stock": true,
+          "cell": 2,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
+          "stock": true,
+          "cell": 5,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [],
+      "submenu": []
+    }
+  ],
+  "research_elsewhere": {
+    "upgrade/allies/armory_hvss.rgd": [
+      "ebps/races/allies/buildings/support_weapons.rgd"
+    ]
+  },
+  "rewards": {
+    "upgrade/upgrade_allied_m36b1.rgd": [
+      "medals/reward_us_04_m36.rgd"
+    ],
+    "upgrade/upgrade_allied_m24.rgd": [
+      "medals/reward_us_02_m24.rgd"
+    ]
+  }
+}

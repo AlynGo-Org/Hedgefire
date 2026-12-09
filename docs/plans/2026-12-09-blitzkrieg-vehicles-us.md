@@ -61,14 +61,14 @@ the end of this plan, keep going.
 
 ### Task 1: Inventory
 
-- [ ] `scripts/inventory-blitzkrieg-vehicles.js` (`--write`/`--check`): for each building of config
+- [x] `scripts/inventory-blitzkrieg-vehicles.js` (`--write`/`--check`): for each building of config
   `buildings` (US: `motorpool`, `2nd_motorpool`, `hq`), Blitzkrieg's production list against
   Hedgefire's (the mod source, else stock); each squad Blitzkrieg adds that is no towed gun: its file,
   cell (`squad_ui_ext.ui_group_position`), page (the `display` requirement on the submenu marker) and
   requirements (kind, upgrade, presence); the research those name and where Blitzkrieg sells it (the
   building's upgrade table). Writes `config/blitzkrieg-vehicles.json` `inventory`; the hand-set parts
   (`reference` per squad, rulings) live beside it and are checked, not written.
-- [ ] Set each US squad's `reference` (a stock vehicle squad held by both games, of its class) and the
+- [x] Set each US squad's `reference` (a stock vehicle squad held by both games, of its class) and the
   doctrine of each Blitzkrieg commander node the gates name (`allied_armor_20` to `allied_armor`).
 
 ### Task 2: The shared copier
@@ -114,3 +114,24 @@ the end of this plan, keep going.
 ## Run record
 
 Rulings and results, in the order made.
+
+1. Inventory (`scripts/inventory-blitzkrieg-vehicles.js`, run 2026-12-09): 28 US squads (Motor Pool 12, Tank
+   Depot 10, HQ 6 of which the Jeep and the CCKW truck are stock squads Blitzkrieg makes there); research
+   `motorpool_upgrade` (Motor Pool), `tank_depot_upgrade` and `_2` (Tank Depot); `armory_hvss`, which the
+   M4A3E8's gate names, sold at the Weapon Support Center (`support_weapons`), so the building layer
+   reaches that building too.
+2. Ruling: only the research a vehicle's gate names is copied (not Blitzkrieg's repair facility or HQ
+   healing upgrades, which no vehicle needs). Cost if wrong: those upgrades are another feature's.
+3. Ruling: Blitzkrieg's reward medals that grant a gated upgrade are copied: `reward_us_02_m24` (the M24
+   in place of the Stuart) and `reward_us_04_m36` (the M36B1 in place of the 76 mm Jumbo). Rewards are the
+   stock reward units' mechanism (Tales of Valor has nine, such as `reward_staghound_allies`, which brings
+   the T17 in place of the M8), so Hedgefire has their state, and the owner chose the reward Tigers as
+   Blitzkrieg has them. The case grants their upgrades by script; the reward list in the army
+   customization is the owner's to see in the manual scene. Cost if wrong: two rewards more in the list.
+4. Ruling: Blitzkrieg's tree nodes `allied_armor_03`, `_20`, `_22` stand for the Armor Company,
+   `allied_infantry_03` and `_33` for the Infantry Company (the owner's decision: the doctrine's choice is
+   enough).
+5. Ruling: the references per vehicle by class (config `references`): halftracks the M3, armoured cars
+   and light tanks the M8 Greyhound, Shermans and the Priest the M4, the Jacksons the M10, jeeps and the
+   Dodge the Jeep, trucks the CCKW, the Pershing and the Hellcat their stock selves. Blitzkrieg's game is
+   its layers over the stock data, so a stock squad serves as the reference in both.

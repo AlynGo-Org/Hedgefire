@@ -1,0 +1,165 @@
+'use strict';
+// Blitzkrieg's vehicles for Hedgefire (docs/blitzkrieg-vehicles.md, "Design (2026-12-09)", item 1): the
+// squads each of Blitzkrieg's production buildings makes that Hedgefire's version of the building lacks,
+// with each squad's cell, page and gates, and the research the gates name with the building that sells
+// it. Reads reference/blitzkrieg (the patch layer over the base) against the mod source, else the stock
+// data, and writes the `inventory` of config/blitzkrieg-vehicles.json; the hand-set parts of that file
+// (`buildings`, `references`, `commander_nodes`) are read and checked, never written.
+//
+//   node scripts/inventory-blitzkrieg-vehicles.js           write the inventory
+//   node scripts/inventory-blitzkrieg-vehicles.js --check   verify it matches the reference data
+//
+// Out: towed guns (a squad whose loadout names a team weapon: row 2 of the requests of 2026-12-07 placed
+// them), and a squad the building already makes in Hedgefire.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const lib = require('./lib/rgd-edit');
+
+const check = process.argv.includes('--check');
+const CONFIG = path.join(lib.kit, 'config/blitzkrieg-vehicles.json');
+const BK_LAYERS = ['patch', 'base'].map(layer => path.join(lib.kit, 'reference/blitzkrieg', layer, 'Data/attrib'));
+const SUBMENU = /submen/i;
+const get = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
+const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entries);
+const toRelative = ref => ref.replaceAll('\\', '/').replace(/\.lua$/, '.rgd');
+const short = ref => path.posix.basename(toRelative(ref), '.rgd');
+
+const bkFile = relative => BK_LAYERS.map(layer => path.join(layer, relative)).find(file => fs.existsSync(file)) ?? null;
+const bkData = relative => { const file = bkFile(relative); return file ? lib.parse(fs.readFileSync(file)).gameData : null; };
+const stockHas = relative => fs.existsSync(path.join(lib.vanilla, relative));
+// Hedgefire's version of a file: the mod source's, else stock.
+const ownData = relative => {
+  const own = path.join(lib.source, relative);
+  if (fs.existsSync(own)) return lib.parse(fs.readFileSync(own)).gameData;
+  return stockHas(relative) ? lib.parse(lib.readVanilla(relative)).gameData : null;
+};
+// Blitzkrieg's file where it has one, else Hedgefire's (a stock squad Blitzkrieg lists unchanged).
+const anyData = relative => bkData(relative) ?? ownData(relative);
+
+const listed = data => (get(get(data, 'spawner_ext'), 'squad_table')?.entries ?? [])
+  .filter(entry => typeof entry.value === 'string' && entry.value.endsWith('.lua')).map(entry => toRelative(entry.value));
+const upgradesOf = data => tables(get(data, 'upgrade_ext')).flatMap(table => table.value.entries)
+  .filter(entry => typeof entry.value === 'string' && entry.value.endsWith('.lua')).map(entry => toRelative(entry.value));
+const abilitiesOf = data => (get(get(data, 'ability_ext'), 'abilities')?.entries ?? [])
+  .filter(entry => typeof entry.value === 'string' && entry.value.endsWith('.lua')).map(entry => toRelative(entry.value));
+
+// Whether a squad's loadout names a team weapon (a towed gun's squad).
+function towed(squad) {
+  return tables(get(get(squad, 'squad_loadout_ext'), 'unit_list')).some(row => {
+    const type = get(get(row.value, 'type'), 'type');
+    return type && get(anyData(toRelative(type)), 'team_weapon_ext');
+  });
+}
+
+// A squad's gates: every requirement but required_none, with the upgrade it names and its reason.
+function gatesOf(squad) {
+  const out = [];
+  for (const entry of tables(get(get(squad, 'squad_requirement_ext'), 'requirement_table'))) {
+    const node = entry.value;
+    const kind = short(node.reference ?? '');
+    if (kind === 'required_none') continue;
+    const upgrade = get(node, 'upgrade_name');
+    out.push({kind, ...(upgrade ? {upgrade: toRelative(upgrade)} : {}), present: get(node, 'is_present') !== false, reason: get(node, 'reason')});
+  }
+  return out.sort((a, b) => `${a.kind}${a.upgrade}`.localeCompare(`${b.kind}${b.upgrade}`));
+}
+const pageOf = gates => {
+  const marker = gates.find(gate => gate.kind === 'required_entity_upgrade' && SUBMENU.test(gate.upgrade ?? '') && /display/.test(gate.reason ?? ''));
+  return marker ? (marker.present ? 'sub' : 'main') : 'both';
+};
+
+const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
+const inventory = [];
+for (const [army, buildings] of Object.entries(config.buildings)) {
+  for (const building of buildings) {
+    const theirs = bkData(building.file);
+    assert(theirs, `${building.file}: not in Blitzkrieg's layers`);
+    const ours = ownData(building.file);
+    assert(ours, `${building.file}: neither in the mod source nor stock`);
+    const have = new Set(listed(ours));
+    const squads = [];
+    for (const relative of listed(theirs)) {
+      if (have.has(relative)) continue;
+      const squad = anyData(relative);
+      assert(squad, `${building.file}: ${relative} is nowhere`);
+      if (towed(squad)) continue;
+      const gates = gatesOf(squad);
+      squads.push({file: relative, stock: stockHas(relative), cell: get(get(squad, 'squad_ui_ext'), 'ui_group_position'), page: pageOf(gates),
+        gates: gates.filter(gate => !(SUBMENU.test(gate.upgrade ?? '') && gate.kind === 'required_entity_upgrade'))});
+    }
+    // The research this building sells in Blitzkrieg that a gate of its squads names.
+    const named = new Set(squads.flatMap(squad => squad.gates.map(gate => gate.upgrade)).filter(Boolean));
+    const research = upgradesOf(theirs).filter(relative => !stockHas(relative) && named.has(relative));
+    const submenu = abilitiesOf(theirs).filter(relative => SUBMENU.test(relative));
+    inventory.push({army, building: building.file, squads, research, submenu});
+  }
+}
+
+// The hand-set parts: a reference for each squad, a doctrine for each commander node the gates name.
+const problems = [];
+const nodes = new Set();
+for (const entry of inventory) {
+  for (const squad of entry.squads) {
+    if (!squad.stock && !config.references?.[squad.file]) problems.push(`${squad.file}: no reference (config references)`);
+    for (const gate of squad.gates) {
+      if (gate.upgrade && !stockHas(gate.upgrade) && /^upgrade\/(allied|axis|cw|pe|commonwealth)[a-z_]*_\d+\.rgd$/.test(gate.upgrade)) nodes.add(gate.upgrade);
+    }
+  }
+}
+for (const node of nodes) if (!config.commander_nodes?.[node]) problems.push(`${node}: no doctrine (config commander_nodes)`);
+for (const [squad, reference] of Object.entries(config.references ?? {})) {
+  // Blitzkrieg's game is its layers over the stock data, so a stock squad is in both.
+  if (!stockHas(reference)) problems.push(`${squad}: its reference ${reference} is no stock squad`);
+}
+
+// Research a gate names that no building of the inventory sells: where Blitzkrieg sells it, if anywhere.
+const sold = new Set(inventory.flatMap(entry => entry.research));
+const gated = [...new Set(inventory.flatMap(entry => entry.squads.flatMap(squad => squad.gates.map(gate => gate.upgrade))))]
+  .filter(relative => relative && !stockHas(relative) && !nodes.has(relative) && !sold.has(relative)).sort();
+const sellers = {};
+if (gated.length) {
+  const walk = folder => fs.readdirSync(folder, {withFileTypes: true}).flatMap(entry => entry.isDirectory() ? walk(path.join(folder, entry.name))
+    : entry.name.endsWith('.rgd') ? [path.join(folder, entry.name)] : []);
+  const seen = new Set();
+  for (const layer of BK_LAYERS) {
+    for (const file of walk(path.join(layer, 'ebps'))) {
+      const relative = path.relative(layer, file).replaceAll('\\', '/');
+      if (seen.has(relative)) continue;
+      seen.add(relative);
+      const upgrades = upgradesOf(lib.parse(fs.readFileSync(file)).gameData);
+      for (const upgrade of gated) if (upgrades.includes(upgrade)) (sellers[upgrade] ??= []).push(relative);
+    }
+  }
+}
+// A reward medal (medals/, the stock reward units' mechanism: the player picks it for his army, and the
+// game grants its upgrade) that grants a gated upgrade no building sells.
+const MEDAL_UPGRADE = '0x68209F28';
+const rewards = {};
+const medalFolders = BK_LAYERS.map(layer => path.join(layer, 'medals')).filter(folder => fs.existsSync(folder));
+const medalSeen = new Set();
+for (const folder of medalFolders) {
+  for (const name of fs.readdirSync(folder).filter(file => file.endsWith('.rgd')).sort()) {
+    if (medalSeen.has(name)) continue;
+    medalSeen.add(name);
+    const bag = get(lib.parse(fs.readFileSync(path.join(folder, name))).gameData, 'medal_bag');
+    const granted = bag?.entries?.find(entry => entry.name === MEDAL_UPGRADE)?.value;
+    if (typeof granted === 'string' && gated.includes(toRelative(granted))) (rewards[toRelative(granted)] ??= []).push(`medals/${name}`);
+  }
+}
+for (const upgrade of gated) if (!sellers[upgrade] && !rewards[upgrade]) problems.push(`${upgrade}: a gate names it and no Blitzkrieg building sells it, nor any reward grants it`);
+
+const text = JSON.stringify(inventory, null, 1);
+if (check) {
+  const ok = JSON.stringify(config.inventory, null, 1) === text && JSON.stringify(config.research_elsewhere) === JSON.stringify(sellers)
+    && JSON.stringify(config.rewards) === JSON.stringify(rewards);
+  console.log(JSON.stringify({ok: ok && !problems.length, inventory: ok ? 'matches' : 'differs; run without --check', problems}, null, 1));
+  process.exit(ok && !problems.length ? 0 : 1);
+}
+config.inventory = inventory;
+config.research_elsewhere = sellers;
+config.rewards = rewards;
+fs.writeFileSync(CONFIG, JSON.stringify(config, null, 2) + '\n');
+console.log(JSON.stringify({ok: !problems.length, squads: inventory.reduce((n, e) => n + e.squads.length, 0),
+  research: [...sold], research_elsewhere: sellers, rewards, commander_nodes: [...nodes], problems}, null, 1));
+process.exit(problems.length ? 1 : 0);
