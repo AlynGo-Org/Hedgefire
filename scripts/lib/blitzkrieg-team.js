@@ -4,6 +4,10 @@
 // crewed team of config/weapon-production.json (`teams`, each made by its production building), each
 // naming a team of the inventory (config/blitzkrieg-weapons.json `team`).
 //
+// The copying itself (the recursion, the references, the strings, the gates) is the copier
+// scripts/lib/blitzkrieg-copy.js, which Blitzkrieg's vehicles share; the teams drop every gate on
+// Blitzkrieg-only state.
+//
 // `planTeams(context)` returns {files, strings, teams, layers, ability_ranges}:
 // - files: [{relative, candidate, from, gates, dropped}] for the team's Blitzkrieg squad and,
 //   recursively, every attribute file such a file names that only Blitzkrieg holds (a name the mod
@@ -21,125 +25,21 @@
 //   copies name them by the ids `context.firstStringId` onward (localization feature blitzkrieg-team).
 // - teams: per entry its squad, weapon entity, crew, required roles, its price, time and population
 //   (the sums of its loadout's entities, as the engine charges a squad), and its weapons' scaling.
-const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
-
-const REQUIRED_NONE = 'requirements\\required_none.lua';
-// UCS ids of Blitzkrieg's own strings: its file holds 15000052 to 18100503, the stock file 250 to
-// 11005454 (read 2026-12-06).
-const BLITZKRIEG_IDS = [15000000, 18999999];
-const get = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
-const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entries);
-const isTable = entry => entry.type === 100 || entry.type === 101;
-
-// Blitzkrieg's English strings by id (UTF-16LE with a BOM, "id<TAB>text" lines).
-function readUcs(file) {
-  assert(fs.existsSync(file), `${file}: Blitzkrieg's English strings are needed for the team copies' names`);
-  const entries = new Map();
-  for (const line of fs.readFileSync(file).subarray(2).toString('utf16le').split(/\r?\n/)) {
-    const match = /^(\d+)\t(.*)$/.exec(line);
-    if (match) entries.set(Number(match[1]), match[2]);
-  }
-  return entries;
-}
-
-// Every non-empty string leaf of `table` but $REF, and every number leaf.
-function eachString(table, visit) {
-  for (const entry of table.entries ?? []) {
-    if (entry.value?.entries) eachString(entry.value, visit);
-    else if (typeof entry.value === 'string' && entry.name !== '$REF' && entry.value !== '') visit(entry);
-  }
-}
-function eachNumber(table, visit) {
-  for (const entry of table.entries ?? []) {
-    if (entry.value?.entries) eachNumber(entry.value, visit);
-    else if (typeof entry.value === 'number') visit(entry);
-  }
-}
+const {createCopier, readUcs, eachString, eachNumber, REQUIRED_NONE, get, tables, isTable} = require('./blitzkrieg-copy');
 
 function planTeams(context) {
   const {copies, inventory, crewed, kit, bkFile, readBk, stockHas, modHas, copyPath, toRef, toRelative,
     scaleWeapon, applyTeamGate, applyLayers, defaultResolve, firstStringId} = context;
   const team = copies.team;
-  const drop = team.drop.map(pattern => new RegExp(pattern));
-  const ucs = readUcs(path.join(kit, '..', team.ucs));
-  // Blitzkrieg's names that no file answers, and the file each means (config team.references).
-  const references = new Map(Object.entries(team.references).map(([wrong, meant]) => [wrong.toLowerCase(), meant]));
-  const files = new Map();      // copy path -> {relative, from, original, data, gates, dropped}
-  const stringIds = new Map();  // Blitzkrieg id -> Hedgefire id
-  const strings = [];
-  const nowhere = [];           // references to files that exist nowhere: Blitzkrieg's data errors
-
-  // What a reference names: kept (in the mod source or the stock attributes), copied (Blitzkrieg
-  // only), or nowhere.
-  const kindOf = relative => modHas(relative) || stockHas(relative) ? 'known' : bkFile(relative) ? 'blitzkrieg' : 'nowhere';
-  const namesBlitzkrieg = node => {
-    let found = false;
-    eachString(node, entry => { if (/\.lua$/i.test(entry.value) && kindOf(toRelative(entry.value)) === 'blitzkrieg') found = true; });
-    return found;
-  };
-  // A requirement naming Blitzkrieg-only state becomes required_none, wherever it stands.
-  const dropGates = table => {
-    let dropped = 0;
-    for (const entry of table.entries ?? []) {
-      if (!isTable(entry)) continue;
-      const ref = entry.value.reference ?? '';
-      if (ref.startsWith('requirements\\') && ref !== REQUIRED_NONE && namesBlitzkrieg(entry.value)) {
-        entry.value = lib.instance(REQUIRED_NONE);
-        dropped++;
-      } else dropped += dropGates(entry.value);
-    }
-    return dropped;
-  };
-  const stringId = id => {
-    if (!stringIds.has(id)) {
-      stringIds.set(id, firstStringId + strings.length);
-      strings.push(ucs.get(id));
-    }
-    return stringIds.get(id);
-  };
-  // A text of config team.names, given its id in the same range.
-  const ownIds = new Map();
-  const ownString = text => {
-    if (!ownIds.has(text)) {
-      ownIds.set(text, firstStringId + strings.length);
-      strings.push(text);
-    }
-    return ownIds.get(text);
-  };
-
-  // Copy one Blitzkrieg file and, recursively, the Blitzkrieg-only files it names; returns its copy path.
-  function copy(relative, from, edit = null) {
-    const target = copyPath(relative);
-    if (files.has(target)) return target;
-    const original = readBk(relative);
-    const data = lib.parse(original).gameData;
-    eachString(data, leaf => { if (references.has(leaf.value.toLowerCase())) leaf.value = references.get(leaf.value.toLowerCase()); });
-    // The edit first: what it replaces (the team squad's own requirements) is neither copied nor named.
-    if (edit) edit(data);
-    const entry = {relative: target, from: relative, original, data, gates: dropGates(data), dropped: []};
-    files.set(target, entry);  // before the walk: references may loop
-    const queued = [];
-    eachString(data, leaf => {
-      if (!/\.lua$/i.test(leaf.value)) return;
-      const named = toRelative(leaf.value);
-      if (drop.some(pattern => pattern.test(named))) { entry.dropped.push(named); leaf.value = ''; return; }
-      const kind = kindOf(named);
-      if (kind === 'known') return;
-      if (kind === 'nowhere') { nowhere.push(`${relative}: ${leaf.value}`); return; }
-      queued.push(named);
-      leaf.value = toRef(copyPath(named));
-    });
-    eachNumber(data, leaf => {
-      if (leaf.value >= BLITZKRIEG_IDS[0] && leaf.value <= BLITZKRIEG_IDS[1] && ucs.has(leaf.value)) leaf.value = stringId(leaf.value);
-    });
-    for (const named of queued) copy(named, relative);
-    return target;
-  }
-  // A file's data as the build will write it: a planned copy, else the mod source's or stock.
-  const resolve = relative => files.get(relative)?.data ?? defaultResolve(relative);
+  // The shared copier with the team weapons' gates: every requirement on Blitzkrieg-only state goes.
+  const {copy, files, resolve, strings, ownString, nowhere} = createCopier({bkFile, readBk, stockHas, modHas, copyPath, toRef,
+    toRelative, defaultResolve, firstStringId, ucs: readUcs(path.join(kit, '..', team.ucs)),
+    // Blitzkrieg's names that no file answers, and the file each means (config team.references).
+    references: new Map(Object.entries(team.references).map(([wrong, meant]) => [wrong.toLowerCase(), meant])),
+    drop: team.drop.map(pattern => new RegExp(pattern))});
   // An entity's hardpoints by number (hardpoint_01 is 1, as an ability's use_hardpoint counts them),
   // each with the weapons it holds.
   const hardpointsOf = data => tables(get(get(data, 'combat_ext'), 'hardpoints')).map(hardpoint => ({

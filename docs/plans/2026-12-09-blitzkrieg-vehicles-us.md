@@ -73,10 +73,10 @@ the end of this plan, keep going.
 
 ### Task 2: The shared copier
 
-- [ ] Move `copy`, `kindOf`, `dropGates`, the string and reference handling out of `planTeams` into
+- [x] Move `copy`, `kindOf`, `dropGates`, the string and reference handling out of `planTeams` into
   `scripts/lib/blitzkrieg-copy.js` (`createCopier(context, options)`), the gate policy an option
   (`gate(entry, named)` returning keep, replace or none). `planTeams` uses it with today's policy.
-- [ ] `node scripts/build-blitzkrieg-weapons.js --check`: green, the report unchanged.
+- [x] `node scripts/build-blitzkrieg-weapons.js --check`: green, the report unchanged.
 
 ### Task 3: The vehicles build
 
