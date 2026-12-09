@@ -56,7 +56,8 @@
     "icon_note": "The stock binoculars with the reveal eye (the Wehrmacht's Observational Status): what Spot does, in the stock family. Never on screen with the Spotter button: the button shows while no spotter is in the squad, Spot only while one is.",
     "usage_text": 90202,
     "usage_text_note": "The stock usage line \"Left-click icon and then Left-click target.\" of targeted abilities; the flare template has none.",
-    "range": 110,
+    "range": 150,
+    "range_note": "The owner's 150 m (2026-12-09; it was 110 m, the sniper's sight with his spotter): a targeted ability walks its squad into range first, so the longer reach spares the walk; it reveals beyond the sniper's 120 m reach, as the owner accepted.",
     "radius": 10,
     "seconds": 10,
     "recharge": 30
@@ -80,7 +81,7 @@
     "A spotter with binoculars walks out of the nearest reinforcement point and joins this five-star sniper. While he lives the sniper sees 110 m, shoots 120 m and hits 25 % more often.",
     "Costs 200 manpower, given back if the sniper falls before his spotter reaches him. Can be bought again if the spotter falls.",
     "Spot",
-    "The spotter looks through his binoculars at a point up to 110 m away and reveals it for 10 seconds.",
+    "The spotter looks through his binoculars at a point up to 150 m away and reveals it for 10 seconds.",
     "Recharges in 30 seconds.",
     "Only at a reinforcement point"
   ],

@@ -6,11 +6,11 @@ the owner on 2026-12-07 ([roadmap](roadmap.md#requests-of-2026-12-07)); the copi
 [blitzkrieg-architecture.md](blitzkrieg-architecture.md), as Blitzkrieg's weapons did
 ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)).
 
-Status: **requested and scoped on 2026-12-07**; the inventory, the placement table and the design
-come to the owner for approval before anything is built. The [proposed inventory](#proposed-inventory-2026-12-09-for-the-owners-approval)
-of 2026-12-09 waits for that approval. Last in the order of work (owner,
-2026-12-07), after smart retreat's and the sniper spotter's revisions, Blitzkrieg's weapons and
-pick-up for every infantry squad.
+Status: **requested and scoped on 2026-12-07**; the [inventory](#proposed-inventory-2026-12-09-for-the-owners-approval)
+and its placement **approved by the owner on 2026-12-09** ([Decisions](#decisions-owner-2026-12-09)),
+to be built army by army, the US first. Last in the order of work (owner, 2026-12-07), after smart
+retreat's and the sniper spotter's revisions, Blitzkrieg's weapons and pick-up for every infantry
+squad.
 
 ## Decisions (owner, 2026-12-07)
 
@@ -26,6 +26,17 @@ pick-up for every infantry squad.
 - **Everything that belongs to a vehicle comes with it:** models, textures, animations, effects,
   sounds, weapons, abilities, upgrades, icons and strings; no reference to a Blitzkrieg file remains,
   and the game logs show no new error.
+
+## Decisions (owner, 2026-12-09)
+
+Answers to the questions below the [proposed inventory](#proposed-inventory-2026-12-09-for-the-owners-approval):
+
+- **The inventory and Blitzkrieg's placement are approved**, about 100 vehicles; they are built army
+  by army, the US first, each army copied, tested and recorded before the next.
+- **The stock vehicles Blitzkrieg also makes in a building** (the US Pershing and Hellcat in the Tank
+  Depot, the British Kangaroo carrier, the Panzer Elite Hetzer, Marder III, Panzer IV and recon
+  motorcycle) are made there as Blitzkrieg makes them; their stock call-ins stay as they are.
+- **The ace and reward Tigers** are added where Blitzkrieg makes them, with its conditions.
 
 ## Measured
 
@@ -64,7 +75,9 @@ call-in (Blitzkrieg's glider buildings drop them), and variants, which count onc
 | Panzer Elite | Panzer Artillerie Kommand | Panther Ausf. D and G, Panzer III N, Panzer IV Ausf. G and J, Panzer IV observation tank, Panzer IV short-barrelled, Tiger (early and late), Hetzer Flamm, Wespe, Marder III and Geschützwagen (Luftwaffe versions) |
 | Panzer Elite | Headquarters | Opel Blitz with Flak 38 |
 
-**Questions for the owner** (with the table): the stock vehicles Blitzkrieg also makes in a building
+**Questions for the owner** (with the table; answered on 2026-12-09, [Decisions](#decisions-owner-2026-12-09),
+but for the Airborne barracks' armoured jeep and the building names, which the build settles): the
+stock vehicles Blitzkrieg also makes in a building
 (the US Pershing and Hellcat in the Tank Depot, the British Kangaroo carrier, the Panzer Elite
 Hetzer, Marder III, Panzer IV and recon motorcycle, each on its stock entity) — add them there as
 Blitzkrieg does, or keep them as they are; the vehicles Blitzkrieg's

@@ -54,7 +54,7 @@
     },
     {
       "file": "abilities/hedgefire_spotter_spot.rgd",
-      "sha256": "c3b1b55319664e9c85d96989588f0db80e5c7435e255234af95dcd1e25e650bb"
+      "sha256": "854e023250a32fdb0328f6281d558d7c47f3a9801e60ce4c35f504c15cd86329"
     }
   ],
   "data_files": [
@@ -94,7 +94,7 @@
     ],
     [
       19020606,
-      "The spotter looks through his binoculars at a point up to 110 m away and reveals it for 10 seconds."
+      "The spotter looks through his binoculars at a point up to 150 m away and reveals it for 10 seconds."
     ],
     [
       19020607,

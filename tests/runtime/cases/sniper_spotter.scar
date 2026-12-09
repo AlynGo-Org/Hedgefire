@@ -16,9 +16,10 @@
 --    gone, the request mark gone, the presence mark there).
 -- F. S taken to its lane: sight 110 m (C 70 m); S fires at an enemy 108 m away, C at one 108 m from it
 --    does not.
--- G. Spot, both snipers' sight cut: an enemy 95 m away is hidden; Spot on it: S's squad moves under
---    1 m in 8 s (the owner's walk, 2026-12-07), the enemy is seen within 3 s, shows for at least 7 s
---    and hides again within 30 s.
+-- G. Spot, both snipers' sight cut: an enemy 140 m away is hidden, inside Spot's 150 m (the owner's
+--    range, 2026-12-09) and beyond the 110 m it had; Spot on it: S's squad moves under 1 m in 8 s (the
+--    owner's walk, 2026-12-07), the enemy is seen within 3 s, shows for at least 7 s and hides again
+--    within 30 s.
 -- H. The joined spotter killed: one man, the presence mark and the bonus gone (sight 70 m); back
 --    beside the HQ, a purchase brings a new one.
 -- I. The walking spotter killed: the request mark goes and a purchase brings another.
@@ -51,6 +52,8 @@ local REQUESTED = "upgrade/allies/hedgefire_spotter_requested.lua"
 local DEPOT = "upgrade/allies/hedgefire_replacement_depot.lua"
 local TARGET = "sbps/races/axis/soldiers/grenadier_squad.lua"
 local COST = 200
+-- Stage G's target from the sniper: inside Spot's 150 m and beyond its former 110 m.
+local SPOT_DISTANCE = 140
 local groups, state = {}, {}
 
 -- A blueprint, or nil where the build has not made it (an engine call given nil stops every script).
@@ -294,7 +297,7 @@ TZ_Append(steps, {
 		local _, control = members(groups.c)
 		local modifier = Modifier_Create(MAT_Entity, "modifiers\\sight_radius_modifier.lua", MUT_Multiplication, false, 0.25, "")
 		state.blind = {Modifier_ApplyToEntity(modifier, spotter), Modifier_ApplyToEntity(modifier, sniper), Modifier_ApplyToEntity(modifier, control)}
-		state.hidden = spawn("hidden", enemy, TARGET, TZ_NearStart(110, 70))
+		state.hidden = spawn("hidden", enemy, TARGET, TZ_NearStart(15 + SPOT_DISTANCE, 70))
 		SGroup_SetInvulnerable(state.hidden, true)
 	end},
 	-- Spot as in play, both snipers free to fire. A reveal that ends with the ability showed the squad

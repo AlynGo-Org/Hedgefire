@@ -44,6 +44,9 @@ Recorded for the spotter's next revision, whose design is still to be written an
   fight.
 - Approved the same day: the design of [Revision 2](#revision-2-approved-2026-12-07), approach A
   (a squad upgrade in the purchase box), to be built after smart retreat's revision 2.
+- Decided on 2026-12-09, after the probe found that Spot walks only to a point beyond its range
+  ([As built (Revision 2)](#as-built-revision-2)): Spot reaches **150 m** (it was 110 m), so the walk
+  becomes rarer; the spotter then reveals beyond the sniper's 120 m reach, which the owner accepted.
 
 ## Revision 2 (approved 2026-12-07)
 
@@ -67,8 +70,9 @@ fifth star was not known).
    (`Squad_Merge`, as now). The agent's calls: if the sniper dies first, the spotter goes back into
    the building and the 200 manpower come back; if the spotter dies on his way, the upgrade can be
    bought again, as after he dies in the squad.
-4. **Spot** reveals the point from where the spotter stands, range 110 m, in the fog too. The walk the
-   owner saw is reproduced by a case first and its cause fixed.
+4. **Spot** reveals the point from where the spotter stands, range 110 m (150 m since the owner's
+   decision of 2026-12-09), in the fog too. The walk the owner saw is reproduced by a case first and
+   its cause fixed.
 5. **Binoculars.** Blitzkrieg's binocular motion (the `binoculars_state` state machine of its motion
    tree, "ready" raised and "unarmed" lowered, as its `aufklaerung` abilities set it) is copied into
    Hedgefire for the spotter's animator, self-contained; the rule sets "ready" while the spotter
@@ -113,14 +117,14 @@ plan's Run record holds the rulings.
   `Hedgefire_SniperSpotter_Binoculars(entity)` gives the state for the cases.
 - **The Reserves option** locks the Spotter upgrade at zero (`Player_SetUpgradeAvailability`), as it
   locked the button.
-- **Spot** is unchanged: the walk the owner saw (item 4) did not reproduce within its 110 m range
-  (`probe_spotter_spot_walk`, runs `20261209T095901Z`, `100217Z`, `100453Z`): ordered to the squad, as
-  the command card gives it, or to the spotter, and with a spotter joined as in the owner's game, the
-  squad stayed where it stood (0.0 m) and a hidden enemy 94 m away showed within 1 s. Given a point
-  125 m away, beyond the range, the squad walked 15.1 m and stopped 109.7 m from it, the walk every
-  targeted ability makes into its range; the targeting ring shows the range. Stage G of
-  `sniper_spotter` holds the no-walk within range. Refusing a point beyond the range, or another
-  range, is the owner's to decide.
+- **Spot** reaches 150 m (the owner's decision of 2026-12-09; config `spot.range`, its help text
+  with it); the rest of it is unchanged. The walk the owner saw (item 4) did not reproduce within its
+  former 110 m range (`probe_spotter_spot_walk`, runs `20261209T095901Z`, `100217Z`, `100453Z`):
+  ordered to the squad, as the command card gives it, or to the spotter, and with a spotter joined as
+  in the owner's game, the squad stayed where it stood (0.0 m) and a hidden enemy 94 m away showed
+  within 1 s. Given a point 125 m away, beyond the range, the squad walked 15.1 m and stopped 109.7 m
+  from it, the walk every targeted ability makes into its range; the targeting ring shows the range.
+  The longer range makes that walk rarer. Stage G of `sniper_spotter` holds the no-walk at 140 m.
 
 ### Verification (Revision 2)
 
@@ -134,6 +138,10 @@ plan's Run record holds the rulings.
   left; the AI's sniper got none outside its points and one beside its HQ, for 200 manpower; the
   binoculars read `ready` while he stood still, `unarmed` while he moved and while the squad fought.
   The spotter reads 110 m of sight himself now (the first build measured 70 m).
+- Spot's 150 m (stage G given a hidden enemy 141 m away): red on the 110 m build, the squad walking
+  31.2 m and the enemy not seen within 8 s, run `20261209T123441Z` (every other check passing); on
+  the 150 m build 63 checks, no failure, run `20261209T123759Z`: the squad moved 0.0 m, the enemy
+  140.9 m away showed within 1.0 s and for 10.5 s.
 - `ui_sniper_spotter` (real time, posted input), 7 checks, no failure, run `20261209T102450Z`: the
   Spotter shows in the purchase box's first place; away from every point it is greyed, its tooltip
   says "Requires: Only at a reinforcement point" (captured on the hover), and a click takes

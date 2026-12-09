@@ -6,10 +6,11 @@
 -- manpower) only at a reinforcement point: greyed for the sniper out in the field, its tooltip saying
 -- why. The spotter walks out of the HQ and joins his sniper; with him the sniper sees 110 m and shoots
 -- 120 m; standing still out of a fight the spotter raises his binoculars.
--- Down the lane of the sniper 70 m out, in the fog: an enemy rifle squad 95 m from him (Spot, cell 9,
--- reveals it for 10 s from where the spotter stands), one 105 m away and one 115 m away (seen and shot
--- only with the spotter). The opponent's AI stays off, so the enemy squads stay where they are. Nothing
--- quits: the player closes the game, and the runner then removes its temporary files.
+-- Down the lane of the sniper 70 m out, in the fog: an enemy rifle squad 95 m from him and one 140 m
+-- away (Spot, cell 9, reaches 150 m and reveals its point for 10 s from where the spotter stands, the
+-- squad not moving), one 105 m away and one 115 m away (seen and shot only with the spotter). The
+-- opponent's AI stays off, so the enemy squads stay where they are. Nothing quits: the player closes
+-- the game, and the runner then removes its temporary files.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 
@@ -65,6 +66,7 @@ local function scene()
 		squads(enemy, "at_95", ENEMY, TZ_NearStart(110, 70))
 		squads(enemy, "at_105", ENEMY, TZ_NearStart(120, 70))
 		squads(enemy, "at_115", ENEMY, TZ_NearStart(130, 70))
+		squads(enemy, "at_140", ENEMY, TZ_NearStart(155, 70))
 	elseif stage == 3 then
 		local squad = SGroup_GetSpawnedSquadAt(near, 1)
 		Camera_FocusOnPosition(Squad_GetPosition(squad), false)

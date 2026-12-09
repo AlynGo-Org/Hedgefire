@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261209T101626146575Z",
+  "deployed_at_utc": "20261209T123741220599Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -131,7 +131,7 @@
     },
     {
       "path": "Hedgefire/Locale/English/Hedgefire.ucs",
-      "sha256": "cad54c00317f86468ccb75098429ececc48a610c549e2b6fc23dbd2890839a80"
+      "sha256": "b686b73ada01f46b9bb3b5d06ccf8737e7181f73dba2930c85f86cd935b819aa"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/allied_hvap_shell_at_gun.rgd",
@@ -655,7 +655,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_spotter_spot.rgd",
-      "sha256": "c3b1b55319664e9c85d96989588f0db80e5c7435e255234af95dcd1e25e650bb"
+      "sha256": "854e023250a32fdb0328f6281d558d7c47f3a9801e60ce4c35f504c15cd86329"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_structure_repair.rgd",
@@ -7390,9 +7390,6 @@
       "sha256": "f7b517a45dd9f37a9e1d56642bacdedcd013806eab39f751dfe6cc92c11cfec0"
     }
   ],
-  "retired": [
-    "Hedgefire/DataAttrib/attrib/abilities/hedgefire_call_spotter.rgd",
-    "Hedgefire/Data/art/ui/ingame/abilities/hedgefire_call_spotter.rgt"
-  ],
+  "retired": [],
   "note": "A file deployed earlier and removed from source is moved to the backup on the next deployment."
 }

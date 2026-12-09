@@ -73,7 +73,7 @@ the sniper spotter; [roadmap](roadmap.md)):
   half-track. No Panzerschreck shot was seen in the 20 s against the half-track: the crew served its
   own weapon.
 
-### Design (proposed 2026-12-09, for the owner's approval)
+### Design (approved 2026-12-09)
 
 1. **Every infantry squad picks up:** every squad of `sbps/races/<army>/soldiers` whose members are
    soldiers, or soldiers and a team weapon, campaign blueprints included, gets `can_pick_up`; the
@@ -87,9 +87,11 @@ the sniper spotter; [roadmap](roadmap.md)):
 4. **Cases:** `squad_weapons_*` extended to a crew of each army, an officer squad and a medic squad,
    each seen unable to pick up before the change.
 
-Questions for the owner: the US sniper squad with its spotter (one slot for the spotter, or none for
-the squad); the medics (they would fight with what they pick up); the officer squads and the gun
-capture crews (both included by item 1).
+The owner's answers (2026-12-09) to the questions that came with it:
+
+- **The US sniper squads pick nothing up**, with their spotter or without: they keep no slot.
+- **The medics pick nothing up**: they stay unarmed.
+- **The officer squads and the gun capture crews pick up**, like every other squad.
 
 ## How the stock game holds weapons (measured)
 
