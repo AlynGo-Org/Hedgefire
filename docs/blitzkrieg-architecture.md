@@ -405,6 +405,11 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
    planted gun at 3.86 s of a 3.87 s set-up, and the gun stayed hidden after some set-ups; the copy uses the
    stock end-of-animation time, 999 (`art.event_times`,
    [blitzkrieg-weapons.md](blitzkrieg-weapons.md#the-defects-seen-in-the-scene-2026-12-08)).
+9. Two builds that copy from Blitzkrieg are layered, never mutual: the later uses the earlier's copies
+   as Hedgefire's, and the earlier counts the later's as Blitzkrieg's, so its output does not depend on
+   whether the later has run. The vehicles are copied over the team weapons; when the teams' build
+   counted the vehicles' copies as Hedgefire's, its gates on Blitzkrieg-only state stayed and 83 of its
+   files changed ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#as-built-2026-12-09)).
 
 Models: Blitzkrieg's M1919A4 and M2HB heavy machine guns are Relic meshes that their archive
 holds; Hedgefire derives its held models from them at build time

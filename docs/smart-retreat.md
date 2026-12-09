@@ -116,8 +116,10 @@ Until 2026-12-07 (Revision 1) the rule turned each retreat after the engine had 
    is never one: its retreat leads off the map.
 2. **Candidates.** The owner's and teammates' (`Player_GetTeam`) entities of the reinforcement-point
    blueprints in `config/smart-retreat.json`, written by `scripts/build-smart-retreat.js` from every
-   entity blueprint with a reinforce radius, less the half-tracks (every blueprint named
-   `*halftrack*`), and every blueprint that a player upgrade gives a radius: 320 points, of them 4
+   entity blueprint with a reinforce radius, less the vehicles but the British trucks (the half-tracks
+   and, since 2026-12-09, Blitzkrieg's WC54 ambulance ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md)),
+   which move and are often at the front, as the owner decided for the half-tracks), and every
+   blueprint that a player upgrade gives a radius: 320 points, of them 4
    British trucks, 261 houses and the 2 Wehrmacht bunkers. A British truck counts only while it has
    `commonwealth_building_enable_spawning` and not `_enable_mobile`, a house only while it has one of
    the three stock conversion upgrades, a bunker only while its player owns `axis_defense_01`

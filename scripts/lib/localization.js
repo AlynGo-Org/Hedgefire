@@ -24,6 +24,7 @@ const RANGES = {
   'game-options': [19020700, 19020799],
   'blitzkrieg-weapons': [19020800, 19021199],
   'blitzkrieg-team': [19021200, 19021999],
+  'blitzkrieg-vehicles': [19022000, 19023999],
 };
 
 function readEntries() {

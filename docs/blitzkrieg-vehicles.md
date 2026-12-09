@@ -124,6 +124,60 @@ recorded before the next.
    posted click, which the owner allowed only for other buttons). Seen failing first on the build
    before (the squads absent).
 
+## As built (2026-12-09)
+
+Plan: [plans/2026-12-09-blitzkrieg-vehicles-us.md](plans/2026-12-09-blitzkrieg-vehicles-us.md), whose
+Run record holds every ruling with its reason. US first.
+
+### The copies (US)
+
+- `scripts/build-blitzkrieg-vehicles.js` copies the 26 US squads the stock game lacks and the two reward
+  medals that grant a gated upgrade: 211 attribute files and 181 strings (feature `blitzkrieg-vehicles`,
+  ids 19022000 on); report `reports/blitzkrieg-vehicles-verification.json`. The Jeep and the CCKW
+  truck Blitzkrieg makes in the HQ are stock squads: not copied, placed by the building layer.
+- **Layers between the builds.** The vehicles are copied over the teams: a file a team's copy holds
+  (`scripts/build-blitzkrieg-weapons.js`) is used as it is. The weapons build counts the vehicles'
+  copies as Blitzkrieg's state, so the teams' copies and gates are the same with or without the
+  vehicles (it fails if a team comes to name a vehicle's copy). Without that, the teams' gates on
+  Blitzkrieg's submenu marker, the M5's research and the ammunition item stayed once the vehicles had
+  copied those files: 83 team files and the team strings changed (seen 2026-12-09).
+- **Gates.** Kept: the doctrine upgrades, the research (`motorpool_upgrade`, `tank_depot_upgrade`,
+  `_2`, `armory_hvss`, `armory_advanced_self_repair`), the reward upgrades, the submenu marker, and
+  the vehicles' own state (their squad and entity upgrades, slot items, the one-of-a-kind limits); none
+  dropped. A condition on state Hedgefire never has stays and is false, with what it names copied so it
+  resolves: the armoured jeep's branch for Blitzkrieg's converted forward HQ (it is built at the HQ by
+  the other branch), the Chaffee's and the Jacksons' ambush item, which Blitzkrieg's bushes give (they
+  hide in cover by the other branch), the second slots of the ammunition items.
+- **Scale.** Each number of the copy's entity is Blitzkrieg's times the stock reference's over
+  Blitzkrieg's version (config `references`): the same vehicle in the stock data where there is one
+  (the US Stuart and Priest: the Commonwealth's), else one of its class. Not the M8 Greyhound for the
+  light tanks: Blitzkrieg doubled its hit points and raised its speed by 41 %, more than any other
+  vehicle's, which halved the light tanks' hit points; it sets the M20s' scale only. A number whose
+  reference has 0 in either game has no ratio and takes another reference (`number_references`: the
+  ammunition truck's manpower the jeep's, the jeeps' fuel the Greyhound's) or keeps Blitzkrieg's (the
+  truck's 25 munitions: no stock vehicle costs munitions); the build fails on any other. Every weapon
+  the build copies is scaled, wherever a copy names it (a hardpoint, an upgrade's `add_weapon`, the slot
+  item an ammunition or long-range ability gives, a barrage), against a stock weapon Blitzkrieg holds too
+  and that hits as it does (an area round, a direct hit), or the build fails; a long-range mode keeps
+  Blitzkrieg's reach over its gun (`range_factor`); a wreck's cook-off keeps Blitzkrieg's numbers.
+  Ranks 1 to 3 show the army's stock vehicle icons (`veterancy_icon_squads`).
+- **A consequence to show the owner:** Blitzkrieg cut the M4's and the M10's fuel more than the
+  Pershing's (x0.44, x0.64, x0.83), so the Shermans and the Jacksons cost more fuel against their stock
+  references than Blitzkrieg's prices suggest against its Pershing: the 76 mm Jumbo 180 and the M36B1
+  173 fuel, the stock Pershing 180 (Blitzkrieg: 80 and 110 against 150).
+- **Art** (`scripts/copy-blitzkrieg-art.py`, config/blitzkrieg-copies.json `art`): 25 models with the
+  tank crews in their hatches, 73 icons (each portrait with its symbol), 2 munitions' hit actions
+  (`shell_he_75mm`, `shell_heat`) and 11 firing and wreck actions: 1,121 files, 121 MB, with the
+  weapons'. A model the blueprint lists may be a motion object with no mesh (the M21's mortar gunner).
+  Textures the meshes name that no archive holds get the file evidently meant (`art.stand_ins`): the
+  M20's occlusion map the M8 Greyhound's, which its visible mesh uses; the 76 mm Shermans' maps named
+  with the words in another order (`tex_al_sherman_dif_76` for `tex_al_sherman_76_dif`). Silent as in
+  their own games: the half-tracks' `50_cal_ringout_test_2` (the stock M3's model names it too) and
+  the shell hit sounds Blitzkrieg's HE and HEAT actions name.
+- **Other builds that read the mod's data:** the smart retreat leaves Blitzkrieg's WC54 ambulance out of
+  the retreat points with the half-tracks ([smart-retreat.md](smart-retreat.md)); the lobby's Infantry
+  only option locks the new vehicles with the stock ones ([game-options.md](game-options.md)).
+
 ## Proposed inventory (2026-12-09, for the owner's approval)
 
 Read from `reference/blitzkrieg` (the patch layer over the base) against the stock data: the vehicle

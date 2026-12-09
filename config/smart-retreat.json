@@ -1,5 +1,5 @@
 {
-  "note": "Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the half-tracks left out, the engineer squads (marked in their squad data, scripts/lib/smart-retreat.js, so that the engine module's retreat choice leaves them the stock retreat to their HQ), and the upgrades that tell a truck's and a house's state. The SCAR module publishes the active points to the engine module, which chooses a retreat's nearest one; the Replacement Depot refills at the same points.",
+  "note": "Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the vehicles left out but the British trucks (they move and are often at the front: the half-tracks, Blitzkrieg's WC54 ambulance), the engineer squads (marked in their squad data, scripts/lib/smart-retreat.js, so that the engine module's retreat choice leaves them the stock retreat to their HQ), and the upgrades that tell a truck's and a house's state. The SCAR module publishes the active points to the engine module, which chooses a retreat's nearest one; the Replacement Depot refills at the same points.",
   "settings": {
     "interval_seconds": 0.25
   },
@@ -1616,9 +1616,10 @@
       "kind": "always"
     }
   ],
-  "halftracks_left_out": [
+  "vehicles_left_out": [
     "ebps/races/allies/vehicles/m3_halftrack.rgd",
     "ebps/races/allies/vehicles/villers_bocage_m3_halftrack.rgd",
+    "ebps/races/allies/vehicles/wc54_dodge.rgd",
     "ebps/races/axis/vehicles/sdkfz_251_halftrack.rgd",
     "ebps/races/axis/vehicles/sdkfz_251_halftrack_rebuilt.rgd",
     "ebps/races/axis/vehicles/sdkfz_251_halftrack_sp_m02.rgd",

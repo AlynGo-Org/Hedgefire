@@ -16,7 +16,7 @@
   },
   "buildings_note": "The production buildings whose Blitzkrieg version makes vehicles Hedgefire's lacks, per army, built army by army (the owner's order of 2026-12-09: the US first).",
   "references": {
-    "sbps/races/allies/vehicles/autocar_75mm_squad.rgd": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
+    "sbps/races/allies/vehicles/autocar_75mm_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
     "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
     "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd",
     "sbps/races/allies/vehicles/jeep_50cal_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd",
@@ -28,7 +28,7 @@
     "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
     "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
     "sbps/races/allies/vehicles/m21_halftrack_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
-    "sbps/races/allies/vehicles/m24_chaffee_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+    "sbps/races/allies/vehicles/m24_chaffee_squad.rgd": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
     "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd": "sbps/races/allies/vehicles/m26_pershing_heavy_tank.rgd",
     "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
     "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
@@ -38,12 +38,35 @@
     "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
     "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
     "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
-    "sbps/races/allies/vehicles/m8_scott_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
-    "sbps/races/allies/vehicles/priest_infantry_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
-    "sbps/races/allies/vehicles/stuart_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+    "sbps/races/allies/vehicles/m8_scott_squad.rgd": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
+    "sbps/races/allies/vehicles/priest_infantry_squad.rgd": "sbps/races/allies_commonwealth/vehicles/priest_squad.rgd",
+    "sbps/races/allies/vehicles/stuart_squad.rgd": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
     "sbps/races/allies/vehicles/wc54_dodge_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd"
   },
-  "references_note": "Per squad, the stock vehicle squad of its class held by both games, whose numbers set the copy's scale (design item 5; the agent's calls).",
+  "references_note": "Per squad, the stock squad whose numbers set the copy's scale (design item 5), a vehicle both games hold: the same vehicle where the stock data has it (the US Stuart and Priest: the Commonwealth's; Blitzkrieg left the Priest at its stock numbers), else one of its class: half-tracks (the Autocar 75 mm SP on its M3 chassis too) the M3, light tanks (the M24, the M8 Scott) the Stuart, armoured cars (the M20s) the M8 Greyhound, Shermans the M4, the Jacksons the M10, jeeps and the WC54 the jeep, trucks the CCKW, the Pershing and the Hellcat their stock selves (the agent's calls, 2026-12-09). The M8 Greyhound sets only its own family's scale: Blitzkrieg doubled its hit points and raised its speed by 41 %, more than any other vehicle's (the Stuart's by 17 % and -11 %), so it would have halved the light tanks' hit points.",
+  "number_references": {
+    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd": {
+      "cost_ext.time_cost.cost.manpower": "sbps/races/allies/vehicles/jeep_squad.rgd",
+      "cost_ext.time_cost.cost.munition": null
+    },
+    "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd": {
+      "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+    },
+    "sbps/races/allies/vehicles/jeep_calliope_squad.rgd": {
+      "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+    },
+    "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd": {
+      "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+    },
+    "sbps/races/allies/vehicles/wc54_dodge_squad.rgd": {
+      "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+    }
+  },
+  "veterancy_icon_squads": {
+    "allies": "sbps/races/allies/vehicles/m4_sherman_squad.rgd"
+  },
+  "veterancy_icon_squads_note": "Per army, the stock squad whose ranks 1 to 3 icons (icon, taskbar icon, kicker) the copies show: every stock US vehicle shows the same (odds/veterancy_gnrc_vehicle_lv1 to 3, odds/veterancy_kicker_allies_1 to 3); the scale reference may be another army's (the Commonwealth's Stuart and Priest, which show none).",
+  "number_references_note": "Per squad, the numbers of config scale.entity that take another reference: one whose own reference has 0 in either game, where no ratio exists. The ammunition truck's manpower follows the jeep's (the stock CCKW truck costs none: no player builds it in the stock game); the jeeps' and the WC54's fuel the M8 Greyhound's, a wheeled vehicle both games price at 30 fuel (the stock jeep costs none); null keeps Blitzkrieg's number where no stock vehicle has one: the ammunition truck's 25 munitions (no stock vehicle costs munitions).",
   "commander_nodes": {
     "upgrade/allied_armor_03.rgd": "upgrade/allied_armor.rgd",
     "upgrade/allied_armor_20.rgd": "upgrade/allied_armor.rgd",
@@ -935,5 +958,137 @@
     "upgrade/upgrade_allied_m24.rgd": [
       "medals/reward_us_02_m24.rgd"
     ]
-  }
+  },
+  "scale": {
+    "entity": [
+      "health_ext.hitpoints",
+      "moving_ext.speed_max",
+      "cost_ext.time_cost.cost.manpower",
+      "cost_ext.time_cost.cost.fuel",
+      "cost_ext.time_cost.cost.munition",
+      "cost_ext.time_cost.time_seconds"
+    ],
+    "entity_note": "Each number of the copy's entity: Blitzkrieg's own times the stock reference's over Blitzkrieg's version of the reference (design item 5)."
+  },
+  "weapon_references": [
+    {
+      "pattern": "/tank_gun/m1a1c_76mm_gun_heat",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m6_37mm_greyhound_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun(_he)?/m1a1c_76mm_",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun(_he)?/m1a2_76mm_m4a3e8_sherman",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun(_he)?/m3_75mm_m4a3e2_sherman",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun(_he)?/m6_75mm_m24_chaffee",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun_he/cw_m1897a4_75mm_gun_he_high_angle",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "range_factor": 3.3333
+    },
+    {
+      "pattern": "/tank_gun(_he)?/cw_m1897a4_75mm_gun",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun(_he)?/m3_90mm_m36",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/m1a2_37mm_autocannon",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m6_37mm_greyhound_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun_he/cw_m6_37mm_stuart_gun",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd"
+    },
+    {
+      "pattern": "/howitzer/m3_75mm_m8_scott_howitzer_long_range",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "range_factor": 1.5
+    },
+    {
+      "pattern": "/howitzer/m3_75mm_m8_scott_howitzer",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd"
+    },
+    {
+      "pattern": "/howitzer/m2_105mm_m4_sherman_indirect_fire",
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "ranges": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "range_factor": 1.5833
+    },
+    {
+      "pattern": "/howitzer/m2_105mm_m4_sherman_direct_fire",
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "ranges": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd"
+    },
+    {
+      "pattern": "/howitzer/cw_105mm_gun_(airburst|incendiary)",
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "ranges": null
+    },
+    {
+      "pattern": "/anti_tank_gun/75mm_pak_40_halftrack",
+      "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40_geschutzwagen.rgd"
+    },
+    {
+      "pattern": "/anti_tank_gun/m1_57mm_atg_t48",
+      "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd"
+    },
+    {
+      "pattern": "/infantry_anti_tank_weapon/m20_recoilless_rifle_jeep",
+      "reference": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m18_recoilless_rifle.rgd"
+    },
+    {
+      "pattern": "/mortar/allies_81mm_mortar_halftrack",
+      "reference": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd"
+    },
+    {
+      "pattern": "/rockets/calliope_jeep",
+      "reference": "weapon/allies/ballistic_weapon/rockets/calliope.rgd"
+    },
+    {
+      "pattern": "/heavy_machine_gun/(dual|quad)_50_cal_m2hb",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb.rgd"
+    },
+    {
+      "pattern": "/heavy_machine_gun/m2hb_m3_halftrack",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_m3_halftrack.rgd"
+    },
+    {
+      "pattern": "/heavy_machine_gun/m2hb_(armored_jeep|turret_mount)",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount.rgd"
+    },
+    {
+      "pattern": "^weapon/(ammo_explosions|ammo_explosions_small|ammo_truck_explosion|fuel_burning)\\.rgd$",
+      "reference": null
+    }
+  ],
+  "weapon_references_note": "Per weapon this build copies, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot item an ammunition or long-range ability gives, a barrage, a wreck's cook-off), the first entry whose pattern its Blitzkrieg path matches gives the stock weapon it is scaled against, one Blitzkrieg holds too, so that the ratio is Blitzkrieg's own balance (the agent's calls by role, 2026-12-09): the 75 mm and 76 mm tank guns, their HE, HEAT, HVAP and stun rounds, the Autocar's and the M8 Scott's 75 mm the M4 Sherman's 75 mm gun (Blitzkrieg holds no version of the stock upgunned 76 mm, so it cannot set a ratio); the 90 mm guns the Pershing's; the 37 mm guns the Greyhound's, but the Stuart's 37 mm HE the 75 mm gun and the Jumbo's 76 mm HEAT shot the Greyhound's 37 mm gun, each a gun that hits as it does (an area round, a direct hit: config/blitzkrieg-copies.json scale.area_radius), or its damage would stay on Blitzkrieg's scale; the Sherman 105's howitzer and the Priest's the stock 105 mm howitzer, the Sherman 105 at the Sherman's ranges, the Priest at Blitzkrieg's (its barrage reaches as its ability does); the T48's 57 mm the stock 57 mm gun; the Autocar's HE shot (Blitzkrieg's 251/22 Pak 40) the stock Geschuetzwagen's Pak 40; the jeep's recoilless rifle the stock one; the M21's 81 mm mortar the stock 60 mm mortar, as the US 81 mm team follows it (config/blitzkrieg-weapons.json); the Calliope jeep's rockets the Calliope's; the .50 cal mounts their stock mounts. `ranges`: the stock weapon whose ranges it takes, null to keep Blitzkrieg's, absent the reference's. `range_factor` multiplies them after, for a long-range mode: Blitzkrieg's own range over its reference gun's (the M8 Scott's long range 90 m and the Sherman 105's indirect fire 95 m over the 75 mm gun's 60 m, the Autocar's high-angle fire 200 m over 60 m). A null reference keeps Blitzkrieg's numbers: a destroyed vehicle's ammunition cooking off and its fuel burning, which no stock weapon does (Blitzkrieg's infantry has the stock hit points, 65 to 80).",
+  "name_fixes": {
+    "upgrade\\armory_advanced_self_repair.lua": "upgrade\\allies\\armory_advanced_self_repair.lua",
+    "abilities\\allies_defensive_smokecloud.lua": "abilities\\defensive_smokecloud.lua"
+  },
+  "name_fixes_note": "Names Blitzkrieg's vehicles give that no file answers, and the file each evidently means (as config/blitzkrieg-copies.json team.references does for the teams): the self repair upgrade is in upgrade/allies, the smoke cloud has no allies_ prefix.",
+  "drop": [
+    "^type_cover/tp_tankcrew\\.rgd$",
+    "^upgrade/axis/items/axis_stug_top_mg42\\.rgd$"
+  ],
+  "drop_note": "Fields naming a file that exists nowhere, in Blitzkrieg, the stock data or the mod (Blitzkrieg's own data errors, which its game ignores): emptied.",
+  "research_more": {
+    "upgrade/allies/armory_advanced_self_repair.rgd": [
+      "ebps/races/allies/buildings/support_weapons.rgd"
+    ]
+  },
+  "research_more_note": "Research a gate of the copies' abilities names (not a squad's gate, which the inventory reads), with the building Blitzkrieg sells it in: the US tanks' advanced self repair at the Weapon Support Center (read from reference/blitzkrieg, 2026-12-09)."
 }

@@ -128,11 +128,16 @@ plans.forEach(({weapon, source, spec}, index) => {
   }
 });
 
+// Blitzkrieg's vehicles (scripts/build-blitzkrieg-vehicles.js) are copied over the teams: they use a
+// team's copy as it is, and their own copies stay Blitzkrieg's state to this build, so the teams' copies
+// and gates are the same whether or not the vehicles were built (docs/blitzkrieg-vehicles.md, "As built").
+const VEHICLE_REPORT = path.join(lib.kit, 'reports/blitzkrieg-vehicles-verification.json');
+const vehicleCopies = new Set(fs.existsSync(VEHICLE_REPORT) ? JSON.parse(fs.readFileSync(VEHICLE_REPORT, 'utf8')).files.map(item => item.file) : []);
 const crewed = production.teams;
 const teamPlan = planTeams({
   copies, inventory, crewed, kit: lib.kit, bkFile, readBk, stockHas, copyPath, toRef, toRelative,
-  // A file this build wrote before is not the mod's own: the walk copies it again.
-  modHas: relative => !previousFiles.has(relative) && fs.existsSync(path.join(lib.source, relative)),
+  // A file this build wrote before is not the mod's own: the walk copies it again; nor is a vehicle's copy.
+  modHas: relative => !previousFiles.has(relative) && !vehicleCopies.has(relative) && fs.existsSync(path.join(lib.source, relative)),
   // A weapon of config team.weapons takes its own references: `ranges` and `statistics` name a stock
   // weapon, null keeps Blitzkrieg's; an absent key is the team's reference. `range_factor` multiplies
   // its ranges after.
@@ -145,6 +150,8 @@ const teamPlan = planTeams({
   applyLayers, defaultResolve: veterancy.defaultResolve, firstStringId: localization.firstId('blitzkrieg-team'),
 });
 for (const file of teamPlan.files) plan(file.relative, file.candidate, file.from);
+const taken = files.filter(file => vehicleCopies.has(file.relative)).map(file => file.relative);
+assert.equal(taken.length, 0, `Copies the vehicles build wrote, which a team now names: delete them, run this build, then scripts/build-blitzkrieg-vehicles.js --write (it uses the teams' copies):\n${taken.join('\n')}`);
 
 // --- Write or verify ---------------------------------------------------------------------------------------
 if (write) {

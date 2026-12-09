@@ -1,0 +1,5609 @@
+{
+  "ok": true,
+  "design": "docs/blitzkrieg-vehicles.md",
+  "settings": "config/blitzkrieg-vehicles.json",
+  "squads": [
+    {
+      "file": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 8,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/jeep_calliope.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/jeep_squad.rgd",
+        "number_references": {
+          "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+        },
+        "changes": {
+          "moving_ext.speed_max": [
+            7,
+            6.3
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            300,
+            275
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 1,
+      "page": "sub",
+      "copy": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m24_chaffee.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            400,
+            342.8571
+          ],
+          "moving_ext.speed_max": [
+            5.6,
+            6.2759
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            400,
+            350
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            35,
+            52.5
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            50,
+            56.25
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 7,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m20_command_vehicle.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            250,
+            125
+          ],
+          "moving_ext.speed_max": [
+            9,
+            6.4
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            350,
+            296.9697
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 3,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m21_mortar_halftrack.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6,
+            6.5217
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            35,
+            43.75
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/stuart_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 1,
+      "page": "sub",
+      "copy": "sbps/races/allies/vehicles/stuart_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/stuart_light_tank.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            350,
+            300
+          ],
+          "moving_ext.speed_max": [
+            5.8,
+            6.5
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            340,
+            297.5
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            30,
+            45
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            40,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 2,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m15a1_halftrack.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6.4,
+            6.9565
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            30,
+            37.5
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 8,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/wc54_dodge.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/jeep_squad.rgd",
+        "number_references": {
+          "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+        },
+        "changes": {
+          "moving_ext.speed_max": [
+            7.2,
+            6.48
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            180,
+            165
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 7,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/autocar_75mm.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6,
+            6.5217
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            35,
+            43.75
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 5,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m20_recon_vehicle.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            250,
+            125
+          ],
+          "moving_ext.speed_max": [
+            9,
+            6.4
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            275,
+            233.3333
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 2,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m16_halftrack.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6.44,
+            7
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            35,
+            43.75
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 2,
+      "page": "sub",
+      "copy": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m8_scott.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            350,
+            300
+          ],
+          "moving_ext.speed_max": [
+            5.8,
+            6.5
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            400,
+            350
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            40,
+            60
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            45,
+            50.625
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "cell": 4,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m3_halftrack_t48.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6.44,
+            7
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            20,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "cell": 4,
+      "page": "sub",
+      "copy": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+      "entity": "ebps/races/allies/vehicles/m26_pershing.rgd",
+      "scale": "the entity is no copy of this build"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "cell": 2,
+      "page": "sub",
+      "copy": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "entity": "ebps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            700,
+            509.0909
+          ],
+          "moving_ext.speed_max": [
+            4.2,
+            5.6
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            700,
+            656.25
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            110,
+            172.8571
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            75,
+            84.375
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "cell": 3,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m4a3_sherman.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            4.1,
+            5.2
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            450,
+            460.9756
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            55,
+            123.75
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            45,
+            55
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "cell": 5,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m4a3e2_sherman.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            3.5,
+            4.439
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            600,
+            614.6341
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            80,
+            180
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            55,
+            67.2222
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "cell": 3,
+      "page": "sub",
+      "copy": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "entity": "ebps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            600,
+            436.3636
+          ],
+          "moving_ext.speed_max": [
+            4.8,
+            6.4
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            600,
+            562.5
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            75,
+            117.8571
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            75,
+            84.375
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "cell": 6,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m4_sherman105_armor.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            4.1,
+            5.2
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            500,
+            512.1951
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            65,
+            146.25
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            50,
+            61.1111
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "cell": 2,
+      "page": "sub",
+      "copy": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m18_hellcat.rgd",
+      "scale": "the entity is no copy of this build"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "cell": 4,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m4a3e8_sherman.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            4.6,
+            5.8341
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            500,
+            512.1951
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            70,
+            157.5
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            50,
+            61.1111
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "cell": 4,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/m4a3e2_76mm_sherman.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            3.5,
+            4.439
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            780,
+            799.0244
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            80,
+            180
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            65,
+            79.4444
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "cell": 5,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/priest.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/priest_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            3.9,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/hq.rgd",
+      "cell": 6,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+      "entity": "ebps/races/allies/vehicles/deuce_and_half_cckw_truck_ammo.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
+        "number_references": {
+          "cost_ext.time_cost.cost.manpower": "sbps/races/allies/vehicles/jeep_squad.rgd",
+          "cost_ext.time_cost.cost.munition": null
+        },
+        "changes": {
+          "health_ext.hitpoints": [
+            200,
+            100
+          ],
+          "moving_ext.speed_max": [
+            7.2,
+            9
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            180,
+            165
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            20,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/hq.rgd",
+      "cell": 3,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/jeep_recoilless.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/jeep_squad.rgd",
+        "number_references": {
+          "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+        },
+        "changes": {
+          "moving_ext.speed_max": [
+            8,
+            7.2
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            280,
+            256.6667
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/hq.rgd",
+      "cell": 3,
+      "page": "both",
+      "copy": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/jeep_50cal_armored.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/jeep_squad.rgd",
+        "number_references": {
+          "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+        },
+        "changes": {
+          "moving_ext.speed_max": [
+            7.2,
+            6.48
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            320,
+            293.3333
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/hq.rgd",
+      "cell": 3,
+      "page": "main",
+      "copy": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/jeep_50cal.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/jeep_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            8,
+            7.2
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            280,
+            256.6667
+          ]
+        }
+      }
+    }
+  ],
+  "weapons": [
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/howitzer/cw_105mm_gun_airburst.rgd",
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "ranges": null,
+      "ratios": {
+        "damage": 0.597,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.7143
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "damage.min": [
+          200,
+          119.403
+        ],
+        "damage.max": [
+          200,
+          119.403
+        ],
+        "reload.duration.min": [
+          6,
+          4.2857
+        ],
+        "reload.duration.max": [
+          6,
+          4.2857
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/howitzer/cw_105mm_gun_incendiary.rgd",
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "ranges": null,
+      "ratios": {
+        "damage": 0.597,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.7143
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "damage.min": [
+          200,
+          119.403
+        ],
+        "damage.max": [
+          200,
+          119.403
+        ],
+        "reload.duration.min": [
+          6,
+          4.2857
+        ],
+        "reload.duration.max": [
+          6,
+          4.2857
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_m1897a4_75mm_gun_he_high_angle.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "range_factor": 3.3333,
+      "ratios": {
+        "damage": 1.4286,
+        "accuracy": 0.9143,
+        "timings": {
+          "reload.duration": 0.6364
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          50,
+          0
+        ],
+        "range.max": [
+          200,
+          133.332
+        ],
+        "range.mid.short": [
+          60,
+          33.333
+        ],
+        "range.mid.medium": [
+          90,
+          66.666
+        ],
+        "range.mid.long": [
+          130,
+          133.332
+        ],
+        "range.mid.distant": [
+          160,
+          133.332
+        ],
+        "damage.min": [
+          100,
+          125
+        ],
+        "damage.max": [
+          100,
+          125
+        ],
+        "accuracy.short": [
+          1,
+          0.9143
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9143
+        ],
+        "accuracy.long": [
+          0.65,
+          0.6857
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.6857
+        ],
+        "reload.duration.min": [
+          3.5,
+          3.8182
+        ],
+        "reload.duration.max": [
+          3.5,
+          3.8182
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_m6_37mm_stuart_gun_he.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 0.7857,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 0.7273
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.long": [
+          30,
+          40
+        ],
+        "damage.min": [
+          55,
+          68.75
+        ],
+        "damage.max": [
+          55,
+          68.75
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          3.5,
+          4.3636
+        ],
+        "reload.duration.max": [
+          4.5,
+          4.3636
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m1897a4_75mm_gun_he.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.5,
+        "accuracy": 0.9143,
+        "timings": {
+          "reload.duration": 0.6364
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.long": [
+          30,
+          40
+        ],
+        "damage.min": [
+          105,
+          131.25
+        ],
+        "damage.max": [
+          105,
+          131.25
+        ],
+        "accuracy.short": [
+          1,
+          0.9143
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9143
+        ],
+        "accuracy.long": [
+          0.65,
+          0.6857
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.6857
+        ],
+        "reload.duration.min": [
+          3.5,
+          3.8182
+        ],
+        "reload.duration.max": [
+          3.5,
+          3.8182
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m1897a4_75mm_gun.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 0.9143,
+        "timings": {
+          "reload.duration": 0.6364
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          50,
+          87.5
+        ],
+        "damage.max": [
+          90,
+          87.5
+        ],
+        "accuracy.short": [
+          1,
+          0.9143
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9143
+        ],
+        "accuracy.long": [
+          0.65,
+          0.6857
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.6857
+        ],
+        "reload.duration.min": [
+          3.5,
+          3.8182
+        ],
+        "reload.duration.max": [
+          3.5,
+          3.8182
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg_t48.rgd",
+      "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.2
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          65,
+          60
+        ],
+        "range.mid.short": [
+          15,
+          20
+        ],
+        "range.mid.medium": [
+          30,
+          40
+        ],
+        "range.mid.long": [
+          45,
+          60
+        ],
+        "range.mid.distant": [
+          55,
+          60
+        ],
+        "damage.min": [
+          50,
+          150
+        ],
+        "damage.max": [
+          90,
+          150
+        ],
+        "reload.duration.min": [
+          4,
+          3
+        ],
+        "reload.duration.max": [
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/howitzer/m2_105mm_m4_sherman_direct_fire.rgd",
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "ranges": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.3143,
+        "timings": {
+          "reload.duration": 7.1429
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          335,
+          200
+        ],
+        "damage.max": [
+          335,
+          200
+        ],
+        "accuracy.short": [
+          0.8,
+          0.9857
+        ],
+        "accuracy.medium": [
+          0.6,
+          0.6571
+        ],
+        "accuracy.long": [
+          0.5,
+          0.3286
+        ],
+        "accuracy.distant": [
+          0.4,
+          0.3286
+        ],
+        "reload.duration.min": [
+          25,
+          17.8571
+        ],
+        "reload.duration.max": [
+          25,
+          17.8571
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/howitzer/m2_105mm_m4_sherman_indirect_fire.rgd",
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "ranges": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "range_factor": 1.5833,
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.3143,
+        "timings": {
+          "reload.duration": 4.2857
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          95,
+          63.332
+        ],
+        "range.mid.medium": [
+          25,
+          31.666
+        ],
+        "range.mid.distant": [
+          55,
+          63.332
+        ],
+        "range.mid.short": [
+          10,
+          15.833
+        ],
+        "range.mid.long": [
+          40,
+          63.332
+        ],
+        "damage.min": [
+          335,
+          200
+        ],
+        "damage.max": [
+          335,
+          200
+        ],
+        "accuracy.short": [
+          0.8,
+          0.9857
+        ],
+        "accuracy.medium": [
+          0.6,
+          0.6571
+        ],
+        "accuracy.long": [
+          0.5,
+          0.3286
+        ],
+        "accuracy.distant": [
+          0.4,
+          0.3286
+        ],
+        "reload.duration.min": [
+          15,
+          10.7143
+        ],
+        "reload.duration.max": [
+          15,
+          10.7143
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/howitzer/m3_75mm_m8_scott_howitzer_long_range.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "range_factor": 1.5,
+      "ratios": {
+        "damage": 1.4286,
+        "accuracy": 0.8714,
+        "timings": {
+          "reload.duration": 1.4545
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          90,
+          60
+        ],
+        "range.mid.medium": [
+          25,
+          30
+        ],
+        "range.mid.distant": [
+          55,
+          60
+        ],
+        "range.mid.short": [
+          10,
+          15
+        ],
+        "range.mid.long": [
+          40,
+          60
+        ],
+        "damage.min": [
+          100,
+          125
+        ],
+        "damage.max": [
+          100,
+          125
+        ],
+        "accuracy.short": [
+          1,
+          0.8714
+        ],
+        "accuracy.medium": [
+          0.8,
+          0.8714
+        ],
+        "accuracy.long": [
+          0.75,
+          0.6536
+        ],
+        "accuracy.distant": [
+          0.5,
+          0.6536
+        ],
+        "reload.duration.min": [
+          8,
+          8.7273
+        ],
+        "reload.duration.max": [
+          8,
+          8.7273
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/howitzer/m3_75mm_m8_scott_howitzer.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.4286,
+        "accuracy": 0.8714,
+        "timings": {
+          "reload.duration": 1.8182
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          100,
+          125
+        ],
+        "damage.max": [
+          100,
+          125
+        ],
+        "accuracy.short": [
+          1,
+          0.8714
+        ],
+        "accuracy.medium": [
+          0.8,
+          0.8714
+        ],
+        "accuracy.long": [
+          0.75,
+          0.6536
+        ],
+        "accuracy.distant": [
+          0.5,
+          0.6536
+        ],
+        "reload.duration.min": [
+          10,
+          10.9091
+        ],
+        "reload.duration.max": [
+          10,
+          10.9091
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m20_recoilless_rifle_jeep.rgd",
+      "reference": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m18_recoilless_rifle.rgd",
+      "ratios": {
+        "damage": 1.5,
+        "accuracy": 0.9143,
+        "timings": {
+          "reload.duration": 0.5806
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          45,
+          35
+        ],
+        "damage.min": [
+          80,
+          93.75
+        ],
+        "damage.max": [
+          100,
+          93.75
+        ],
+        "accuracy.short": [
+          0.95,
+          0.9143
+        ],
+        "accuracy.medium": [
+          0.85,
+          0.5486
+        ],
+        "accuracy.long": [
+          0.75,
+          0.32
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.32
+        ],
+        "reload.duration.min": [
+          8,
+          4.0645
+        ],
+        "reload.duration.max": [
+          10,
+          5.2258
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/mortar/allies_81mm_mortar_halftrack_m45.rgd",
+      "reference": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd",
+      "ratios": {
+        "damage": 4.963,
+        "accuracy": 1,
+        "timings": {
+          "cooldown.duration": 0.0268
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "damage.min": [
+          335,
+          99.2593
+        ],
+        "damage.max": [
+          335,
+          99.2593
+        ],
+        "cooldown.duration.min": [
+          0,
+          0.1607
+        ],
+        "cooldown.duration.max": [
+          0.75,
+          0.2143
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/mortar/allies_81mm_mortar_halftrack.rgd",
+      "reference": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd",
+      "ratios": {
+        "damage": 1.3333,
+        "accuracy": 1,
+        "timings": {
+          "cooldown.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          20,
+          15
+        ],
+        "range.mid.medium": [
+          45,
+          40
+        ],
+        "range.mid.long": [
+          70,
+          75
+        ],
+        "range.mid.distant": [
+          70,
+          75
+        ],
+        "damage.min": [
+          90,
+          26.6667
+        ],
+        "damage.max": [
+          90,
+          26.6667
+        ],
+        "cooldown.duration.min": [
+          12,
+          6
+        ],
+        "cooldown.duration.max": [
+          16,
+          8
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/rockets/calliope_jeep.rgd",
+      "reference": "weapon/allies/ballistic_weapon/rockets/calliope.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "cooldown.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "damage.min": [
+          40,
+          30
+        ],
+        "damage.max": [
+          60,
+          50
+        ],
+        "cooldown.duration.min": [
+          0.1,
+          0
+        ],
+        "cooldown.duration.max": [
+          0.75,
+          0
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun_he/m1a1c_76mm_sherman_gun_he.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.1429,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 1.2727
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          35,
+          40
+        ],
+        "range.mid.distant": [
+          45,
+          40
+        ],
+        "damage.min": [
+          80,
+          100
+        ],
+        "damage.max": [
+          80,
+          100
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          7,
+          7.6364
+        ],
+        "reload.duration.max": [
+          7,
+          7.6364
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun_he/m1a1c_76mm_sherman_jumbo_gun_he.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.1429,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 1.2727
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          35,
+          40
+        ],
+        "range.mid.distant": [
+          45,
+          40
+        ],
+        "damage.min": [
+          80,
+          100
+        ],
+        "damage.max": [
+          80,
+          100
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          7,
+          7.6364
+        ],
+        "reload.duration.max": [
+          7,
+          7.6364
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun_he/m3_75mm_m4a3e2_sherman_gun_he.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.1429,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 1.0909
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          35,
+          40
+        ],
+        "range.mid.distant": [
+          45,
+          40
+        ],
+        "damage.min": [
+          80,
+          100
+        ],
+        "damage.max": [
+          80,
+          100
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          6,
+          6.5455
+        ],
+        "reload.duration.max": [
+          6,
+          6.5455
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun_he/m3_90mm_m36b1_gun_he.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.7143,
+        "timings": {
+          "reload.duration": 0.9333
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          35,
+          40
+        ],
+        "range.mid.distant": [
+          45,
+          40
+        ],
+        "damage.min": [
+          145,
+          137.5
+        ],
+        "damage.max": [
+          145,
+          137.5
+        ],
+        "accuracy.short": [
+          2,
+          1
+        ],
+        "accuracy.medium": [
+          2,
+          1
+        ],
+        "reload.duration.min": [
+          7,
+          5.6
+        ],
+        "reload.duration.max": [
+          7,
+          5.6
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun_he/m6_75mm_m24_chaffee_gun_he.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.3571,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 1.0909
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          35,
+          40
+        ],
+        "range.mid.distant": [
+          45,
+          40
+        ],
+        "damage.min": [
+          95,
+          118.75
+        ],
+        "damage.max": [
+          95,
+          118.75
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          6,
+          6.5455
+        ],
+        "reload.duration.max": [
+          6,
+          6.5455
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_gun_heat_jumbo.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m6_37mm_greyhound_gun.rgd",
+      "ratios": {
+        "damage": 2.4444,
+        "accuracy": 2.2857,
+        "timings": {
+          "reload.duration": 1.2
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          90,
+          122.2222
+        ],
+        "damage.max": [
+          130,
+          122.2222
+        ],
+        "accuracy.short": [
+          2,
+          1
+        ],
+        "accuracy.medium": [
+          2,
+          1
+        ],
+        "accuracy.long": [
+          2,
+          1
+        ],
+        "accuracy.distant": [
+          2,
+          1
+        ],
+        "reload.duration.min": [
+          4.2,
+          8.4
+        ],
+        "reload.duration.max": [
+          4.2,
+          8.4
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_gun_hvap.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.2857,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.2727
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          70,
+          112.5
+        ],
+        "damage.max": [
+          110,
+          112.5
+        ],
+        "reload.duration.min": [
+          7,
+          7.6364
+        ],
+        "reload.duration.max": [
+          7,
+          7.6364
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_gun.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.4286,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.1818
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          80,
+          125
+        ],
+        "damage.max": [
+          120,
+          125
+        ],
+        "reload.duration.min": [
+          6,
+          7.0909
+        ],
+        "reload.duration.max": [
+          7,
+          7.0909
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_jumbo_gun_hvap.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.2857,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.2727
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          70,
+          112.5
+        ],
+        "damage.max": [
+          110,
+          112.5
+        ],
+        "reload.duration.min": [
+          7,
+          7.6364
+        ],
+        "reload.duration.max": [
+          7,
+          7.6364
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_jumbo_gun.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.4286,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.1818
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          80,
+          125
+        ],
+        "damage.max": [
+          120,
+          125
+        ],
+        "reload.duration.min": [
+          6,
+          7.0909
+        ],
+        "reload.duration.max": [
+          7,
+          7.0909
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m1a2_37mm_autocannon_aa.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m6_37mm_greyhound_gun.rgd",
+      "ratios": {
+        "damage": 0.6667,
+        "accuracy": 0.7486,
+        "timings": {},
+        "fire_alike": false,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.short": [
+          20,
+          10
+        ],
+        "range.mid.medium": [
+          30,
+          20
+        ],
+        "range.mid.long": [
+          45,
+          40
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          25,
+          33.3333
+        ],
+        "damage.max": [
+          35,
+          33.3333
+        ],
+        "accuracy.short": [
+          0.955,
+          0.7486
+        ],
+        "accuracy.medium": [
+          0.755,
+          0.7486
+        ],
+        "accuracy.long": [
+          0.555,
+          0.5614
+        ],
+        "accuracy.distant": [
+          0.355,
+          0.5614
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m1a2_37mm_autocannon.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m6_37mm_greyhound_gun.rgd",
+      "ratios": {
+        "damage": 0.6667,
+        "accuracy": 0.7486,
+        "timings": {},
+        "fire_alike": false,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.short": [
+          20,
+          10
+        ],
+        "range.mid.medium": [
+          30,
+          20
+        ],
+        "range.mid.long": [
+          45,
+          40
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          25,
+          33.3333
+        ],
+        "damage.max": [
+          35,
+          33.3333
+        ],
+        "accuracy.short": [
+          0.955,
+          0.7486
+        ],
+        "accuracy.medium": [
+          0.755,
+          0.7486
+        ],
+        "accuracy.long": [
+          0.555,
+          0.5614
+        ],
+        "accuracy.distant": [
+          0.355,
+          0.5614
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m1a2_76mm_m4a3e8_sherman_hvap.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.3571,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.2727
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          75,
+          118.75
+        ],
+        "damage.max": [
+          115,
+          118.75
+        ],
+        "reload.duration.min": [
+          7,
+          7.6364
+        ],
+        "reload.duration.max": [
+          7,
+          7.6364
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m1a2_76mm_m4a3e8_sherman.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.4286,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.1818
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          80,
+          125
+        ],
+        "damage.max": [
+          120,
+          125
+        ],
+        "reload.duration.min": [
+          6,
+          7.0909
+        ],
+        "reload.duration.max": [
+          7,
+          7.0909
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4a3e2_sherman_gun.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          50,
+          87.5
+        ],
+        "damage.max": [
+          90,
+          87.5
+        ],
+        "reload.duration.min": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36_gun_df.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.9333
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          65,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          130,
+          137.5
+        ],
+        "damage.max": [
+          160,
+          137.5
+        ],
+        "reload.duration.min": [
+          6.5,
+          5.6
+        ],
+        "reload.duration.max": [
+          7.5,
+          5.6
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36_gun.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.0571,
+        "timings": {
+          "reload.duration": 0.9333
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          130,
+          137.5
+        ],
+        "damage.max": [
+          160,
+          137.5
+        ],
+        "accuracy.long": [
+          0.85,
+          0.7929
+        ],
+        "accuracy.distant": [
+          0.85,
+          0.7929
+        ],
+        "reload.duration.min": [
+          6.5,
+          5.6
+        ],
+        "reload.duration.max": [
+          7.5,
+          5.6
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36b1_gun_df.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_gun.rgd",
+      "ratios": {
+        "damage": 1.0345,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.9333
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          65,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          45,
+          40
+        ],
+        "range.mid.distant": [
+          60,
+          40
+        ],
+        "damage.min": [
+          135,
+          142.2414
+        ],
+        "damage.max": [
+          165,
+          142.2414
+        ],
+        "reload.duration.min": [
+          6.5,
+          5.6
+        ],
+        "reload.duration.max": [
+          7.5,
+          5.6
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36b1_gun.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.0571,
+        "timings": {
+          "reload.duration": 0.9333
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          45,
+          40
+        ],
+        "range.mid.distant": [
+          60,
+          40
+        ],
+        "damage.min": [
+          130,
+          137.5
+        ],
+        "damage.max": [
+          160,
+          137.5
+        ],
+        "accuracy.long": [
+          0.85,
+          0.7929
+        ],
+        "accuracy.distant": [
+          0.85,
+          0.7929
+        ],
+        "reload.duration.min": [
+          6.5,
+          5.6
+        ],
+        "reload.duration.max": [
+          7.5,
+          5.6
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m6_75mm_m24_chaffee_gun_stun.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 0,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.0909
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "reload.duration.min": [
+          6,
+          6.5455
+        ],
+        "reload.duration.max": [
+          6,
+          6.5455
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m6_75mm_m24_chaffee_gun.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.8182
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          50,
+          87.5
+        ],
+        "damage.max": [
+          90,
+          87.5
+        ],
+        "reload.duration.min": [
+          4,
+          4.9091
+        ],
+        "reload.duration.max": [
+          5,
+          4.9091
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/dual_50_cal_m2hb_aa.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.0108,
+        "timings": {
+          "burst.rate_of_fire": 0.5,
+          "burst.duration": 0.6667,
+          "cooldown.duration": 0.6667,
+          "reload.duration": 0.7143
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          3,
+          0
+        ],
+        "range.max": [
+          60,
+          45
+        ],
+        "damage.min": [
+          15,
+          5
+        ],
+        "damage.max": [
+          20,
+          5
+        ],
+        "accuracy.short": [
+          0.8,
+          0.4043
+        ],
+        "accuracy.medium": [
+          0.5,
+          0.4043
+        ],
+        "accuracy.long": [
+          0.35,
+          0.2022
+        ],
+        "accuracy.distant": [
+          0.22,
+          0.2022
+        ],
+        "burst.duration.min": [
+          2,
+          1.6667
+        ],
+        "burst.duration.max": [
+          2,
+          2.3333
+        ],
+        "cooldown.duration.min": [
+          2,
+          1.3333
+        ],
+        "cooldown.duration.max": [
+          2,
+          2.6667
+        ],
+        "reload.duration.min": [
+          5,
+          7.1429
+        ],
+        "reload.duration.max": [
+          5,
+          8.5714
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/dual_50_cal_m2hb.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.0541,
+        "timings": {
+          "burst.rate_of_fire": 0.5,
+          "burst.duration": 0.6667,
+          "cooldown.duration": 0.6667,
+          "reload.duration": 0.7143
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          3,
+          0
+        ],
+        "range.max": [
+          60,
+          45
+        ],
+        "damage.min": [
+          15,
+          5
+        ],
+        "damage.max": [
+          20,
+          5
+        ],
+        "accuracy.short": [
+          0.8,
+          0.4216
+        ],
+        "accuracy.medium": [
+          0.6,
+          0.4216
+        ],
+        "accuracy.long": [
+          0.35,
+          0.2108
+        ],
+        "accuracy.distant": [
+          0.2,
+          0.2108
+        ],
+        "burst.duration.min": [
+          2,
+          1.6667
+        ],
+        "burst.duration.max": [
+          2,
+          2.3333
+        ],
+        "cooldown.duration.min": [
+          2,
+          1.3333
+        ],
+        "cooldown.duration.max": [
+          2,
+          2.6667
+        ],
+        "reload.duration.min": [
+          5,
+          7.1429
+        ],
+        "reload.duration.max": [
+          5,
+          8.5714
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_armored_jeep.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.medium": [
+          25,
+          22.5
+        ],
+        "range.mid.long": [
+          45,
+          35
+        ],
+        "range.mid.distant": [
+          55,
+          35
+        ],
+        "damage.min": [
+          20,
+          7
+        ],
+        "damage.max": [
+          30,
+          7
+        ],
+        "accuracy.short": [
+          0.5,
+          0.25
+        ],
+        "accuracy.medium": [
+          0.3,
+          0.25
+        ],
+        "accuracy.long": [
+          0.2,
+          0.1
+        ],
+        "accuracy.distant": [
+          0.15,
+          0.1
+        ],
+        "burst.rate_of_fire.min": [
+          8,
+          6
+        ],
+        "burst.rate_of_fire.max": [
+          8,
+          6
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_m3_halftrack_m21.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_m3_halftrack.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.medium": [
+          25,
+          22.5
+        ],
+        "range.mid.long": [
+          45,
+          35
+        ],
+        "range.mid.distant": [
+          55,
+          35
+        ],
+        "damage.min": [
+          20,
+          7
+        ],
+        "damage.max": [
+          30,
+          7
+        ],
+        "accuracy.short": [
+          0.5,
+          0.45
+        ],
+        "accuracy.medium": [
+          0.3,
+          0.45
+        ],
+        "accuracy.distant": [
+          0.15,
+          0.2
+        ],
+        "burst.rate_of_fire.min": [
+          8,
+          6
+        ],
+        "burst.rate_of_fire.max": [
+          8,
+          6
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_m20.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.medium": [
+          25,
+          22.5
+        ],
+        "range.mid.long": [
+          45,
+          35
+        ],
+        "range.mid.distant": [
+          55,
+          35
+        ],
+        "damage.min": [
+          20,
+          7
+        ],
+        "damage.max": [
+          30,
+          7
+        ],
+        "accuracy.short": [
+          0.5,
+          0.25
+        ],
+        "accuracy.medium": [
+          0.3,
+          0.25
+        ],
+        "accuracy.long": [
+          0.2,
+          0.1
+        ],
+        "accuracy.distant": [
+          0.15,
+          0.1
+        ],
+        "burst.rate_of_fire.min": [
+          8,
+          6
+        ],
+        "burst.rate_of_fire.max": [
+          8,
+          6
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_m8_scott.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.medium": [
+          25,
+          22.5
+        ],
+        "range.mid.long": [
+          45,
+          35
+        ],
+        "range.mid.distant": [
+          55,
+          35
+        ],
+        "damage.min": [
+          20,
+          7
+        ],
+        "damage.max": [
+          30,
+          7
+        ],
+        "accuracy.short": [
+          0.5,
+          0.25
+        ],
+        "accuracy.medium": [
+          0.3,
+          0.25
+        ],
+        "accuracy.long": [
+          0.2,
+          0.1
+        ],
+        "accuracy.distant": [
+          0.15,
+          0.1
+        ],
+        "burst.rate_of_fire.min": [
+          8,
+          6
+        ],
+        "burst.rate_of_fire.max": [
+          8,
+          6
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb_aa.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.0108,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          45
+        ],
+        "damage.min": [
+          15,
+          5
+        ],
+        "damage.max": [
+          20,
+          5
+        ],
+        "accuracy.short": [
+          0.8,
+          0.4043
+        ],
+        "accuracy.medium": [
+          0.5,
+          0.4043
+        ],
+        "accuracy.long": [
+          0.35,
+          0.2022
+        ],
+        "accuracy.distant": [
+          0.22,
+          0.2022
+        ],
+        "reload.duration.min": [
+          6,
+          10
+        ],
+        "reload.duration.max": [
+          8,
+          12
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/ammo_explosions_small.rgd",
+      "kept": "no stock weapon of its role"
+    },
+    {
+      "weapon": "weapon/ammo_explosions.rgd",
+      "kept": "no stock weapon of its role"
+    },
+    {
+      "weapon": "weapon/ammo_truck_explosion.rgd",
+      "kept": "no stock weapon of its role"
+    },
+    {
+      "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40_halftrack.rgd",
+      "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40_geschutzwagen.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.925
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.mid.short": [
+          15,
+          10
+        ],
+        "range.mid.medium": [
+          30,
+          25
+        ],
+        "range.mid.long": [
+          45,
+          60
+        ],
+        "range.mid.distant": [
+          55,
+          60
+        ],
+        "damage.min": [
+          80,
+          185
+        ],
+        "damage.max": [
+          120,
+          185
+        ],
+        "accuracy.medium": [
+          0.85,
+          0.9
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.75
+        ],
+        "reload.duration.min": [
+          4,
+          6.9373
+        ],
+        "reload.duration.max": [
+          5,
+          6.9373
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/fuel_burning.rgd",
+      "kept": "no stock weapon of its role"
+    }
+  ],
+  "rewards": [
+    {
+      "upgrade": "upgrade/upgrade_allied_m36b1.rgd",
+      "medal": "medals/reward_us_04_m36.rgd",
+      "copy": "medals/reward_us_04_m36.rgd"
+    },
+    {
+      "upgrade": "upgrade/upgrade_allied_m24.rgd",
+      "medal": "medals/reward_us_02_m24.rgd",
+      "copy": "medals/reward_us_02_m24.rgd"
+    }
+  ],
+  "dropped_gates": [],
+  "veterancy_icons": [
+    {
+      "squad": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/stuart_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/stuart_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/stuart_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv1_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv2_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_gnrc_vehicle_lv3_4",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    }
+  ],
+  "layers": [
+    {
+      "file": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/stuart_squad.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+      "layers": [
+        "veterancy"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "file": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
+      "from": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
+      "gates": 0,
+      "sha256": "fd7eeed3bd6a6bc0fcac2c276cf07a48ec7da708f48ebddac0861d686c23a062"
+    },
+    {
+      "file": "upgrade/allies/research/motorpool_upgrade.rgd",
+      "from": "upgrade/allies/research/motorpool_upgrade.rgd",
+      "gates": 0,
+      "sha256": "12f53ed23450076022040b77796a4ba0cb9f89556fc6616ad0fbff8a0002c56f"
+    },
+    {
+      "file": "upgrade/ability_lock_out_submenue.rgd",
+      "from": "upgrade/ability_lock_out_submenue.rgd",
+      "gates": 0,
+      "sha256": "f5a36c362f46046b5ad078bcdd2891d2b5e5a01b8b6ce6c978c4d9f3f0be0f84"
+    },
+    {
+      "file": "abilities/ally_fire_jeep_calliope.rgd",
+      "from": "abilities/ally_fire_jeep_calliope.rgd",
+      "gates": 0,
+      "sha256": "2491b51d66ccb4f9d3f9f9da1c6ea8a97a14db7e9ac3537a957370ad05b61b46"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/jeep_calliope.rgd",
+      "from": "ebps/races/allies/vehicles/jeep_calliope.rgd",
+      "gates": 0,
+      "sha256": "ef91e1b9297245fcd3e5bb9b0a4548b453f8fbf7944de46def9ceadd8f58440e"
+    },
+    {
+      "file": "type_holdable/hold_panzerkommandant.rgd",
+      "from": "type_holdable/hold_panzerkommandant.rgd",
+      "gates": 0,
+      "sha256": "f7dcea4d31522b092c4de2bb3fe68c6ea807d8aa5adb6e8d16fccfd7ca19f03b"
+    },
+    {
+      "file": "weapon/ammo_explosions.rgd",
+      "from": "weapon/ammo_explosions.rgd",
+      "gates": 0,
+      "sha256": "f397a933345aac97be044973f667e8adc78cbeafa803951d50604527d9ee7f4e"
+    },
+    {
+      "file": "ebps/projectile/ammo_explosion.rgd",
+      "from": "ebps/projectile/ammo_explosion.rgd",
+      "gates": 0,
+      "sha256": "0f609770ae5549d5707d04e175095ad58927a2d36277c2747a0700af9bf908f7"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/rockets/calliope_jeep.rgd",
+      "from": "weapon/allies/ballistic_weapon/rockets/calliope_jeep.rgd",
+      "gates": 0,
+      "sha256": "35b6f77ea6059077b051cbdd6ddfdb50b453f78049a59bc42b07ab65dcb4d7ea"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+      "gates": 0,
+      "sha256": "ba495c372245771a24e0135b88e7479edc92965cf9882535bbea3a6159a69f5d"
+    },
+    {
+      "file": "upgrade/upgrade_allied_m24.rgd",
+      "from": "upgrade/upgrade_allied_m24.rgd",
+      "gates": 0,
+      "sha256": "b0aa67b4f5373a0f6b6ef905fa25e46e608b6c8b35faa7e8a1d36fca5ecfda9a"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_75mm_he.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_75mm_he.rgd",
+      "gates": 0,
+      "sha256": "d91ec8ac2e1d51a43be0ae9c204763951e5cc256209e09694af0aa9e0c23f8ad"
+    },
+    {
+      "file": "slot_item/ammunition_support.rgd",
+      "from": "slot_item/ammunition_support.rgd",
+      "gates": 0,
+      "sha256": "be9aef56ff62fad6ccc7287a223ce469e6bae217ac96af766a0ba0e6ba25fb3e"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m24_chaffee.rgd",
+      "from": "ebps/races/allies/vehicles/m24_chaffee.rgd",
+      "gates": 0,
+      "sha256": "1e23bc5d3c785d35136726f242c3b2344d4e2ecb998a4e4ccc1eceb457dd5a1a"
+    },
+    {
+      "file": "slot_item/tank_commander_barrage.rgd",
+      "from": "slot_item/tank_commander_barrage.rgd",
+      "gates": 0,
+      "sha256": "6642fcee8c6d52e44375e070d6e95bdc81b134713030d07857d282ce69a092e0"
+    },
+    {
+      "file": "turn_plan/tank_small.rgd",
+      "from": "turn_plan/tank_small.rgd",
+      "gates": 0,
+      "sha256": "53bcbdf75b607940fd6593e593e09b2c4ab3d42b72978897059674b461b7decf"
+    },
+    {
+      "file": "weapon/ammo_explosions_small.rgd",
+      "from": "weapon/ammo_explosions_small.rgd",
+      "gates": 0,
+      "sha256": "2713d6ec0ebf32e71fc8495a11345763b4a38a1b6754d6353e443ed6f27e0d70"
+    },
+    {
+      "file": "weapon/fuel_burning.rgd",
+      "from": "weapon/fuel_burning.rgd",
+      "gates": 0,
+      "sha256": "031ee7f9b146a4e60f5bd3eed6d658946bf10f5b977411d599611457aa0dd23b"
+    },
+    {
+      "file": "abilities/camouflage_toggled_m24.rgd",
+      "from": "abilities/camouflage_toggled_m24.rgd",
+      "gates": 0,
+      "sha256": "f055fe2f7ded4c0a9a855a6fce0503f2aac978a65a07260c71332ab87b424f0e"
+    },
+    {
+      "file": "slot_item/ambush.rgd",
+      "from": "slot_item/ambush.rgd",
+      "gates": 0,
+      "sha256": "be9aef56ff62fad6ccc7287a223ce469e6bae217ac96af766a0ba0e6ba25fb3e"
+    },
+    {
+      "file": "abilities/vehicle_cover_ability_infantry.rgd",
+      "from": "abilities/vehicle_cover_ability_infantry.rgd",
+      "gates": 0,
+      "sha256": "499b844846461fdcdc24a303f35bd7dadec36948b85ed78649fa08f0b6ec009a"
+    },
+    {
+      "file": "abilities/ally_m24_stun_shot.rgd",
+      "from": "abilities/ally_m24_stun_shot.rgd",
+      "gates": 0,
+      "sha256": "1ea7d40b8c7042b426f22a5f605a51e1563486e130ed4bf5d510d61e8411ae49"
+    },
+    {
+      "file": "slot_item/allies_m24_stun_shot.rgd",
+      "from": "slot_item/allies_m24_stun_shot.rgd",
+      "gates": 0,
+      "sha256": "220aaab77dda05143bc39dee6b024cdb40af28d7fea4ebb04007fc821d059821"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m6_75mm_m24_chaffee_gun_stun.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m6_75mm_m24_chaffee_gun_stun.rgd",
+      "gates": 0,
+      "sha256": "5ed33c6186f330bb2b672c840bd250b8232b4bf0ee686427f37eddb01ff38c30"
+    },
+    {
+      "file": "ebps/projectile/m3_75mm_gun_shell_stun.rgd",
+      "from": "ebps/projectile/m3_75mm_gun_shell_stun.rgd",
+      "gates": 0,
+      "sha256": "a64221202bcde73d793ab450d17ace0a1dc2eede0c020c0bc13b393347ece90a"
+    },
+    {
+      "file": "abilities/ally_fire_he_chaffee_75mm.rgd",
+      "from": "abilities/ally_fire_he_chaffee_75mm.rgd",
+      "gates": 0,
+      "sha256": "981a6856bbb4771183e877ac261e842c58da846a69c6a5deee7a9f8b2f15aff3"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_75mm_he_slot2.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_75mm_he_slot2.rgd",
+      "gates": 0,
+      "sha256": "0fb6e1eddc5ec77e036fa65355fcba7dd7e93a524970d01ce874e7d0e3c0c196"
+    },
+    {
+      "file": "slot_item/allies_fire_he_chaffee_75mm.rgd",
+      "from": "slot_item/allies_fire_he_chaffee_75mm.rgd",
+      "gates": 0,
+      "sha256": "520793754a02b771170b84ad765fde2a1f5a1d387b04e1b8ab9e3c2b0da17d04"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun_he/m6_75mm_m24_chaffee_gun_he.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun_he/m6_75mm_m24_chaffee_gun_he.rgd",
+      "gates": 0,
+      "sha256": "50d01b07c664bce306f057a4e980740289cb4c84b81d9e4fe8f76790bc605b68"
+    },
+    {
+      "file": "ebps/projectile/m3_75mm_gun_shell_chaffee_he.rgd",
+      "from": "ebps/projectile/m3_75mm_gun_shell_chaffee_he.rgd",
+      "gates": 0,
+      "sha256": "dccd895045efe6271364c2538301a4e0cd3b3ebf628590d2cd412c85e64ba784"
+    },
+    {
+      "file": "abilities/ally_direct_fire.rgd",
+      "from": "abilities/ally_direct_fire.rgd",
+      "gates": 0,
+      "sha256": "b53763d327cb81a84d34224ce0d0840f802307d36975df9c4995b09c58795162"
+    },
+    {
+      "file": "abilities/ally_tank_commander_artillery_strike_long.rgd",
+      "from": "abilities/ally_tank_commander_artillery_strike_long.rgd",
+      "gates": 0,
+      "sha256": "7274c708f16b58953399cbe8f10271967c24653d3ff8f0fe48409b5dc4a850ce"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m6_75mm_m24_chaffee_gun.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m6_75mm_m24_chaffee_gun.rgd",
+      "gates": 0,
+      "sha256": "d2e9a7a41eab04972e17a5cf1431b9d093985cda96e295d415646d6ad782c63b"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
+      "gates": 0,
+      "sha256": "8d7786cc96d07078d8b81be6959ece4de00ab8e7bbcbd058d6eb0bebcc6aaba5"
+    },
+    {
+      "file": "abilities/follow_ability_m20.rgd",
+      "from": "abilities/follow_ability_m20.rgd",
+      "gates": 0,
+      "sha256": "dd928bd2042bb4261bac259863dcd0b7fc57ca9869297c8a8114e001c65ab298"
+    },
+    {
+      "file": "abilities/mark_target_m20.rgd",
+      "from": "abilities/mark_target_m20.rgd",
+      "gates": 0,
+      "sha256": "bf5b16af280adc31f28bdcae4ddb14c56b3028fe9ca9371abe261ef3ae5d3ddc"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m20_command_vehicle.rgd",
+      "from": "ebps/races/allies/vehicles/m20_command_vehicle.rgd",
+      "gates": 0,
+      "sha256": "357de176eed3d773f899c8457eff3587ee5030b18efa32e46fa64caed113c985"
+    },
+    {
+      "file": "abilities/command_tank_force_multiplier_m20_vet2.rgd",
+      "from": "abilities/command_tank_force_multiplier_m20_vet2.rgd",
+      "gates": 0,
+      "sha256": "a2ffaa22f23465fd50e259f108980f28f8766c4b0c8e3de32d455510b9e2ebba"
+    },
+    {
+      "file": "abilities/command_tank_force_multiplier_m20.rgd",
+      "from": "abilities/command_tank_force_multiplier_m20.rgd",
+      "gates": 0,
+      "sha256": "c0b1b992cf1fba9b23acffae23610b8ef822fad9966ea75cfa244a7fa9fe7d58"
+    },
+    {
+      "file": "abilities/axis_command_piv_smoke_barrage.rgd",
+      "from": "abilities/axis_command_piv_smoke_barrage.rgd",
+      "gates": 0,
+      "sha256": "baa1a79c6571aab2aeb157c531d871ce6618115cd0982eb6ccd2dbdb74ff594d"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_m20.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_m20.rgd",
+      "gates": 0,
+      "sha256": "bb47ce2610f2178569625bbbc0d52cdecfb492e510f5e56f8750e23f57c03023"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+      "gates": 0,
+      "sha256": "66116c965581400175263ad8f0599416527d0df6679af25776f4cdea1755b9f9"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m21_mortar_halftrack.rgd",
+      "from": "ebps/races/allies/vehicles/m21_mortar_halftrack.rgd",
+      "gates": 0,
+      "sha256": "ab1298ebf353cc6295456fe4afc0cf91573b91c6839849da7de857c7231cdf8e"
+    },
+    {
+      "file": "slot_item/allies_50cal_m21_vehicle_item.rgd",
+      "from": "slot_item/allies_50cal_m21_vehicle_item.rgd",
+      "gates": 0,
+      "sha256": "f2514fd1a8e1f973f757fed5d602e9ffcd3604ae4e79b078500fbaa35ff4a6bb"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_m3_halftrack_m21.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_m3_halftrack_m21.rgd",
+      "gates": 0,
+      "sha256": "083c0251e44cf1a631b18e545ee8434bd458df802d7c81f0eed5df3dc66a3346"
+    },
+    {
+      "file": "abilities/allies_m21_halftrack_m45_mortar_barrage.rgd",
+      "from": "abilities/allies_m21_halftrack_m45_mortar_barrage.rgd",
+      "gates": 0,
+      "sha256": "c63a9ef4d5f32be3331749c753b2df24323232919c710487c308b8b6e6956250"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/mortar/allies_81mm_mortar_halftrack.rgd",
+      "from": "weapon/allies/ballistic_weapon/mortar/allies_81mm_mortar_halftrack.rgd",
+      "gates": 0,
+      "sha256": "489e638a35d3eee0584fc1ddc1b654b7e5ea83af94feb54a284ae9526e46bd47"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/mortar/allies_81mm_mortar_halftrack_m45.rgd",
+      "from": "weapon/allies/ballistic_weapon/mortar/allies_81mm_mortar_halftrack_m45.rgd",
+      "gates": 0,
+      "sha256": "da889873f5bd09eb9671f961d9264588a12b1ae0f1d8bf4d5688ceae95c8eb0d"
+    },
+    {
+      "file": "ebps/projectile/grw_34_81mm_wgr40_mortar_round.rgd",
+      "from": "ebps/projectile/grw_34_81mm_wgr40_mortar_round.rgd",
+      "gates": 0,
+      "sha256": "8f78a3d933228ba33af3c463c89d5a803b94c400c0aad5afdf9c2ee411bdf27b"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/stuart_squad.rgd",
+      "from": "sbps/races/allies/vehicles/stuart_squad.rgd",
+      "gates": 0,
+      "sha256": "0e0f7d1a3819bf7fccfc7dc547f5e17cd6c680e09f92d80fc0dc35d5b6c52d71"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_75mm_he_mode_stuart.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_75mm_he_mode_stuart.rgd",
+      "gates": 0,
+      "sha256": "d888329fa84a462a3dd53a6d0266d0bd0397971d2b36203af67c921dcbd7f873"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/stuart_light_tank.rgd",
+      "from": "ebps/races/allies/vehicles/stuart_light_tank.rgd",
+      "gates": 0,
+      "sha256": "347cd59363b9ad25e8786270a02d6c86992c8ac46083e348e2d72dd82afbc7cf"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_tetrarch.rgd",
+      "from": "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_tetrarch.rgd",
+      "gates": 0,
+      "sha256": "a1e6c94d34144c94668b69d12b5ef32b811f8682cc12991cdf188e27fae1b155"
+    },
+    {
+      "file": "abilities/allies_stuart_ammo_pzgr.rgd",
+      "from": "abilities/allies_stuart_ammo_pzgr.rgd",
+      "gates": 0,
+      "sha256": "280ba0951567c09303a8142d73adac78725533e5aba1c4eeb72ffbca494de465"
+    },
+    {
+      "file": "abilities/allies_stuart_ammo_he.rgd",
+      "from": "abilities/allies_stuart_ammo_he.rgd",
+      "gates": 0,
+      "sha256": "f94d525a97e0afcbd8f5823f987840aad49bfcfdf513563647f191cdb5c66bc7"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_m6_37mm_stuart_gun_he.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_m6_37mm_stuart_gun_he.rgd",
+      "gates": 0,
+      "sha256": "b62d6064be65ff68a875373c162ad8de3c5fa4f6752d2338e710f3df7da45f7f"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
+      "gates": 0,
+      "sha256": "a9498e99dfe76bb773fe774b5ca73875096101aa5239fef68396b1a88456a8f5"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m15a1_halftrack.rgd",
+      "from": "ebps/races/allies/vehicles/m15a1_halftrack.rgd",
+      "gates": 0,
+      "sha256": "14f706928133519f67590e54a2d82d530407754b7c0aefaefb2e3cdf2ff0b465"
+    },
+    {
+      "file": "abilities/ally_m15a1_aa_fire.rgd",
+      "from": "abilities/ally_m15a1_aa_fire.rgd",
+      "gates": 0,
+      "sha256": "1b3ba045450892a9ccaeb69a0b4ccc1933446481885a89b733bfe9ccc0ddef27"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/dual_50_cal_m2hb_aa.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/dual_50_cal_m2hb_aa.rgd",
+      "gates": 0,
+      "sha256": "17440363b2e62551ccc7512745033190b9c6d0f9011c0a5ece75fb1d63a81ade"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m1a2_37mm_autocannon_aa.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m1a2_37mm_autocannon_aa.rgd",
+      "gates": 0,
+      "sha256": "9d2b9cf5d87ca7ca46f0efea8319b0ab38dd45c8ce312c3b6b6dfaa0a42a9155"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/dual_50_cal_m2hb.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/dual_50_cal_m2hb.rgd",
+      "gates": 0,
+      "sha256": "1ea3ab33a78f51c3a78133acd392d1dd99e24c011dffb799a9466351e51e644d"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m1a2_37mm_autocannon.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m1a2_37mm_autocannon.rgd",
+      "gates": 0,
+      "sha256": "4e4fd4bdef0d1a4363760d3096ecd0b749649077f9214bb8a7cd3e5f0b6cec11"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
+      "from": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
+      "gates": 0,
+      "sha256": "cb04f91eb3542bde78a76b643d9ce40d88405be4be53fa28c1814c0b23e7d2d5"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/wc54_dodge.rgd",
+      "from": "ebps/races/allies/vehicles/wc54_dodge.rgd",
+      "gates": 0,
+      "sha256": "c19f1891e5b452a84a993035da81726e3ec4bb11f2b40215d277d72e09a85f4d"
+    },
+    {
+      "file": "slot_item/transporter_item.rgd",
+      "from": "slot_item/transporter_item.rgd",
+      "gates": 0,
+      "sha256": "e2aecd343ad0f9848888b173efa3804fe9a8e81201baf7e89b9e5de8aff04f46"
+    },
+    {
+      "file": "abilities/aufklaerung.rgd",
+      "from": "abilities/aufklaerung.rgd",
+      "gates": 0,
+      "sha256": "3eada39014f6ba7bbedd129ab5595c0109cb2c14f36330f8cfbdb3305e0fb61b"
+    },
+    {
+      "file": "abilities/ally_wc54_toggle_medic_station.rgd",
+      "from": "abilities/ally_wc54_toggle_medic_station.rgd",
+      "gates": 0,
+      "sha256": "b8b55497ce6fe079141dcdef24fed27b248834643e24e1c405e92dec30cf2fe4"
+    },
+    {
+      "file": "upgrade/ability_lock_out_truck.rgd",
+      "from": "upgrade/ability_lock_out_truck.rgd",
+      "gates": 0,
+      "sha256": "fb2c80bc776672aa550a83aab9311de2e88dea0834fd981f04c9a65a0d4596d7"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
+      "from": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
+      "gates": 0,
+      "sha256": "8e3c021b41bb2accb14a041013369ce810bab8e0b00e8832a6affd17d637c87a"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/autocar_75mm.rgd",
+      "from": "ebps/races/allies/vehicles/autocar_75mm.rgd",
+      "gates": 0,
+      "sha256": "57f7c13672889d8cdc52195337e97bd3f45bdab4636a83f0212c9a0e8a284ada"
+    },
+    {
+      "file": "abilities/commonwealth_howitzer_75mm_autocar_ability.rgd",
+      "from": "abilities/commonwealth_howitzer_75mm_autocar_ability.rgd",
+      "gates": 0,
+      "sha256": "47edf6aa1c8d141cfb0e1f216bedd8af915a750bbcf7ea1bddce638ef9c8f7c2"
+    },
+    {
+      "file": "slot_item/commonwealth_fire_75mm_autocar_barrage.rgd",
+      "from": "slot_item/commonwealth_fire_75mm_autocar_barrage.rgd",
+      "gates": 0,
+      "sha256": "37f25d2085305e84bcfd02991fce6317f792df775f9dac37d5ce150aa089419b"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_m1897a4_75mm_gun_he_high_angle.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_m1897a4_75mm_gun_he_high_angle.rgd",
+      "gates": 0,
+      "sha256": "e3d3114bb8e26a53275dba6e682d76fc903487472f92ac741a9d2e5f3f243a22"
+    },
+    {
+      "file": "ebps/projectile/m1897a4_75mm_gun_shell_artillery_fire.rgd",
+      "from": "ebps/projectile/m1897a4_75mm_gun_shell_artillery_fire.rgd",
+      "gates": 0,
+      "sha256": "4e238bd217d50a9b9c3b2eb49e6f76a8f4ff140ebcc04256b45705c915dbc4fd"
+    },
+    {
+      "file": "abilities/commonwealth_autocar_he_rounds.rgd",
+      "from": "abilities/commonwealth_autocar_he_rounds.rgd",
+      "gates": 0,
+      "sha256": "9a5b22cc210c5b7cdec7c729e20676f1e8433b55bb0a5054900934d42b508c0e"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m1897a4_75mm_gun.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m1897a4_75mm_gun.rgd",
+      "gates": 0,
+      "sha256": "3f605a57ac80ee81b81faebf684af0076eab548573cb7c6cbf704ac57e05149e"
+    },
+    {
+      "file": "ebps/projectile/m1897a4_75mm_gun_shell.rgd",
+      "from": "ebps/projectile/m1897a4_75mm_gun_shell.rgd",
+      "gates": 0,
+      "sha256": "0b033a2aff9724905f2f546b80ac441e430602e5f0de1d9b9392017dc6d86d2d"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40_halftrack.rgd",
+      "from": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40_halftrack.rgd",
+      "gates": 0,
+      "sha256": "27506e6f2f4abdfee2fa2939adf61f8b46ba96d65ff50257cade4cbd8fff2c2c"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m1897a4_75mm_gun_he.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m1897a4_75mm_gun_he.rgd",
+      "gates": 0,
+      "sha256": "bcc0e2461d0f804dc50d501592576ccc0462bfa62b1df9667d05c92f4e363c00"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
+      "gates": 0,
+      "sha256": "a715ff2032423bbf22448255e652afffae1943ecf6de4a4f5e9e828d94780fc3"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m20_recon_vehicle.rgd",
+      "from": "ebps/races/allies/vehicles/m20_recon_vehicle.rgd",
+      "gates": 0,
+      "sha256": "2da2dfeb00c5ffbbae9e3a15bfa4b176d4b24ce4220d33ef857acf9a6301389d"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
+      "gates": 0,
+      "sha256": "a447c52ed6b65955358897c848ec924e3e1595f00820d3f7fea2a94ba57abbc7"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m16_halftrack.rgd",
+      "from": "ebps/races/allies/vehicles/m16_halftrack.rgd",
+      "gates": 0,
+      "sha256": "f5fcc342ef8254972fc97f6850d364776b280cf227b6333fbad1df3e76c7e740"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb_aa.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb_aa.rgd",
+      "gates": 0,
+      "sha256": "54921c4d3a42972aa605dc03e60ff28f8e13bafd25dd57702f4ce4978b391c50"
+    },
+    {
+      "file": "abilities/ally_m16_aa_fire.rgd",
+      "from": "abilities/ally_m16_aa_fire.rgd",
+      "gates": 0,
+      "sha256": "7492c802e43c19323d6a1466e1a4458dc0a76e18aec3dece7d0177ded5c05179"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
+      "gates": 0,
+      "sha256": "d8f46f5edc1cba0d884d61d0056e33af2cfbd75ae623f18f07ef2859c57d0ab8"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m8_scott.rgd",
+      "from": "ebps/races/allies/vehicles/m8_scott.rgd",
+      "gates": 0,
+      "sha256": "a630fd867f53da7bbef157c3003c92ebb97ab1a28cca83d44426793f45e652f3"
+    },
+    {
+      "file": "slot_item/allies_50cal_m8_turret_item.rgd",
+      "from": "slot_item/allies_50cal_m8_turret_item.rgd",
+      "gates": 0,
+      "sha256": "4baf69b574aaeef85edd7cb1bd7f1696be37423283cc8a1ee42742d162d2ab31"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_m8_scott.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_m8_scott.rgd",
+      "gates": 0,
+      "sha256": "105040926bdca44316716697099f5acddf054bc41def3f25cd2352b1aea7f6f3"
+    },
+    {
+      "file": "abilities/ally_scott_longrange.rgd",
+      "from": "abilities/ally_scott_longrange.rgd",
+      "gates": 0,
+      "sha256": "a77dd013d971e387157aa7c4c84e554c9f7cd3ba3a586ab6e6bd084ef0171642"
+    },
+    {
+      "file": "slot_item/allies_scott_longrange.rgd",
+      "from": "slot_item/allies_scott_longrange.rgd",
+      "gates": 0,
+      "sha256": "85f008dd9ae8bea4b1a7682c06390c3079b5095a23c443abbccbaf4f35e1177a"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/howitzer/m3_75mm_m8_scott_howitzer_long_range.rgd",
+      "from": "weapon/allies/ballistic_weapon/howitzer/m3_75mm_m8_scott_howitzer_long_range.rgd",
+      "gates": 0,
+      "sha256": "90468537cb3dbd6c3b0b879dad284e7c4f534ceb7d4d57a1665c55c3f6329014"
+    },
+    {
+      "file": "ebps/projectile/m3_75mm_howitzer_shell.rgd",
+      "from": "ebps/projectile/m3_75mm_howitzer_shell.rgd",
+      "gates": 0,
+      "sha256": "d22e02d99e587e8291ec6074eb0878cc748371e866909382376fc42014ee602b"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/howitzer/m3_75mm_m8_scott_howitzer.rgd",
+      "from": "weapon/allies/ballistic_weapon/howitzer/m3_75mm_m8_scott_howitzer.rgd",
+      "gates": 0,
+      "sha256": "2e3b580454a49a3a47c04cea30a8b944c6aa02e02abe4bd2ca469a7a871e0760"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
+      "gates": 0,
+      "sha256": "fda3e2b0a3fe659d68eda15b1673bdee9750a1f655fcd11573f55c461ed68c15"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_57mm_apc.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_57mm_apc.rgd",
+      "gates": 0,
+      "sha256": "411b3ba56b27f39d6f7dc8aabbde8d5c4592935baa66964987ea3b0f811152aa"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m3_halftrack_t48.rgd",
+      "from": "ebps/races/allies/vehicles/m3_halftrack_t48.rgd",
+      "gates": 0,
+      "sha256": "d02ca6c34a05fd11cdb9b9b226be5853bc689ab1c2d6ccbebd4f9f256e3fdc00"
+    },
+    {
+      "file": "abilities/allied_at_apc_shell_t48.rgd",
+      "from": "abilities/allied_at_apc_shell_t48.rgd",
+      "gates": 0,
+      "sha256": "7fa73f185b06d1fe9cfe16e923f02c0435778525d616a8521272cfa8630e8185"
+    },
+    {
+      "file": "abilities/allies_m3_t48_camouflage_toggled.rgd",
+      "from": "abilities/allies_m3_t48_camouflage_toggled.rgd",
+      "gates": 0,
+      "sha256": "d5553b33eab481a8a564ff6079f4d0f09975a66f4ad385c81823f56edf2e5555"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg_t48.rgd",
+      "from": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg_t48.rgd",
+      "gates": 0,
+      "sha256": "f9d80b978e9cfd2ddf9130ddde34809c305e3b2167dc3c23df68823cbf81db15"
+    },
+    {
+      "file": "ebps/projectile/allied_57mm_t48_shell.rgd",
+      "from": "ebps/projectile/allied_57mm_t48_shell.rgd",
+      "gates": 0,
+      "sha256": "de4723087b8ce8e27742e704dd49d32f370312311d039192af46c2ce6860b305"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+      "from": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+      "gates": 0,
+      "sha256": "a9e628b680519aa13fa170f1e5581de2fad7474769497448e96f51b3fcae3269"
+    },
+    {
+      "file": "upgrade/allies/research/tank_depot_upgrade_2.rgd",
+      "from": "upgrade/allies/research/tank_depot_upgrade_2.rgd",
+      "gates": 0,
+      "sha256": "024ca10dd853fe4668e5ac3357429ff18b92c7844e8dddaf3da8b154cc476db4"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_m36_engine.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_m36_engine.rgd",
+      "gates": 0,
+      "sha256": "cfeca4e332f847d52068e65dab16f9e217dffc280b4984861ac6d8942ebed2ef"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "from": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "gates": 0,
+      "sha256": "06bf2628335bd158cebc95f328a7218577ba701ced3623eb95c59a96633c2b77"
+    },
+    {
+      "file": "upgrade/allies/research/tank_depot_upgrade.rgd",
+      "from": "upgrade/allies/research/tank_depot_upgrade.rgd",
+      "gates": 0,
+      "sha256": "38270c25529eb02553829ec3f9d4535bb6367ec97bad1e86804f1e70417f1149"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_90mm_apcr_slot2.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_90mm_apcr_slot2.rgd",
+      "gates": 0,
+      "sha256": "e72ff6ed1fe3af994a01f55576daf720a726434cf4519eb85954bbb4da51ce48"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "from": "ebps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+      "gates": 0,
+      "sha256": "47769cafd03a0e902c423609cfe3f964a0fb811e6e850b37dcd34ff288a57204"
+    },
+    {
+      "file": "abilities/ambush_camo_timed_m36_tankhunter.rgd",
+      "from": "abilities/ambush_camo_timed_m36_tankhunter.rgd",
+      "gates": 0,
+      "sha256": "4066751d2a6ad3ffe8b0df4b79600c428616ea3b363c482e43412a98c078d4ab"
+    },
+    {
+      "file": "slot_item/ally_m10_camo.rgd",
+      "from": "slot_item/ally_m10_camo.rgd",
+      "gates": 0,
+      "sha256": "e1e33d3d5cac8d71f1c39e2f5a96dcd382fab69c708aa8b88d4434e072a54d65"
+    },
+    {
+      "file": "upgrade/ability_lock_out_camo.rgd",
+      "from": "upgrade/ability_lock_out_camo.rgd",
+      "gates": 0,
+      "sha256": "2a6a1bd16e8ed81c0e0012624de9e9918fb679375e1fa2196de245779f5296a8"
+    },
+    {
+      "file": "abilities/allies_m36_dodge_bonus.rgd",
+      "from": "abilities/allies_m36_dodge_bonus.rgd",
+      "gates": 0,
+      "sha256": "06299dfe3128183684d10184bd94f51597957ec822e4b693338270651a432365"
+    },
+    {
+      "file": "abilities/allied_apcr_shell.rgd",
+      "from": "abilities/allied_apcr_shell.rgd",
+      "gates": 0,
+      "sha256": "9b4ea54cc78f706d9027390f7ed92541272370789dea48c5b9591fa387a7e35d"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_90mm_apcr_slot1.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_90mm_apcr_slot1.rgd",
+      "gates": 0,
+      "sha256": "65d23d92094efa535dad032f3db94081d71ec936fc2fc1dd4b0242cc540fbbc4"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36_gun_df.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36_gun_df.rgd",
+      "gates": 0,
+      "sha256": "dbf19a63e9d213ff878f46af67ea98b0a15f31478287dd0d3bcade8d0502ab4d"
+    },
+    {
+      "file": "ebps/projectile/m3_90mm_gun_shell_m36.rgd",
+      "from": "ebps/projectile/m3_90mm_gun_shell_m36.rgd",
+      "gates": 0,
+      "sha256": "3b20dafda1535c4d1e896d4ef4e0f6c104fba089c6da09361077b0dd1a1792b5"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36_gun.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36_gun.rgd",
+      "gates": 0,
+      "sha256": "a982dbe495123e6d576bd6f742003b3a4e8f49d2cf123fcda1dcee77c765947d"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_90mm_he_slot3.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_90mm_he_slot3.rgd",
+      "gates": 0,
+      "sha256": "a964e4cee15f7c6cbf158d9d35f1c9e72c97a93c69387238ed2563015cd20ab3"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "from": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "gates": 0,
+      "sha256": "0cbc0bd24679b13b6d93788d76cb230854cc0b463764bbaa0e54d89bc0e70a57"
+    },
+    {
+      "file": "upgrade/upgrade_allied_m36b1.rgd",
+      "from": "upgrade/upgrade_allied_m36b1.rgd",
+      "gates": 0,
+      "sha256": "b0aa67b4f5373a0f6b6ef905fa25e46e608b6c8b35faa7e8a1d36fca5ecfda9a"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "from": "ebps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+      "gates": 0,
+      "sha256": "91e3c8322904440aa029f5daa416855631ea94add5ad2bb7fc4e990ad4a50759"
+    },
+    {
+      "file": "abilities/allies/m36/lockdown.rgd",
+      "from": "abilities/allies/m36/lockdown.rgd",
+      "gates": 0,
+      "sha256": "1f860fa2c536d4d881e8d11c97d21ef362aa3e73ab2836b12abd39d54f838229"
+    },
+    {
+      "file": "abilities/allies_tank_self_repair.rgd",
+      "from": "abilities/allies_tank_self_repair.rgd",
+      "gates": 0,
+      "sha256": "2877862dfdb27cf215fc929508b407c72917113333ac0c3deaed91d7184f8488"
+    },
+    {
+      "file": "upgrade/allies/armory_advanced_self_repair.rgd",
+      "from": "upgrade/allies/armory_advanced_self_repair.rgd",
+      "gates": 0,
+      "sha256": "0515c26b9ff82a77a3e46687bbee760e6d7c9fc1c4f4ea04bf83af2e472196c0"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36b1_gun_df.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36b1_gun_df.rgd",
+      "gates": 0,
+      "sha256": "e798192ce848ee315f8f5369fcfbb4260443abb49174a4f20da6a15215afcb59"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36b1_gun.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_m36b1_gun.rgd",
+      "gates": 0,
+      "sha256": "449713769b0a21ca2853174ecbb5c04a9763a4364396d88fe92274dc4ba41a18"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun_he/m3_90mm_m36b1_gun_he.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun_he/m3_90mm_m36b1_gun_he.rgd",
+      "gates": 0,
+      "sha256": "07b244d3e17602d1056390b683cf054917d84af707a4f3b003ab88c5507b367e"
+    },
+    {
+      "file": "ebps/projectile/m3_90mm_gun_shell_m36_he.rgd",
+      "from": "ebps/projectile/m3_90mm_gun_shell_m36_he.rgd",
+      "gates": 0,
+      "sha256": "8af6b42fdac3a3eea07857f97c6257308d930dd5074f5e93f3375d411007051f"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "gates": 0,
+      "sha256": "4e29b99ce48759afa7aa59363d8e25c2a5ad36759acdbd27dc2363ab7f1eea2d"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_75mm_hvap.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_75mm_hvap.rgd",
+      "gates": 0,
+      "sha256": "86716cb8f4fc9b0a94cbbc945ae22f7ab64e8662a3bd4995ebe33f60ad5391ad"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m4a3_sherman.rgd",
+      "from": "ebps/races/allies/vehicles/m4a3_sherman.rgd",
+      "gates": 0,
+      "sha256": "6ecb6e9c828ee8f36c45e33f18049ff29ba270c633ae3169dc6989313c1fc8e7"
+    },
+    {
+      "file": "abilities/ally_sherman_suppression_ability.rgd",
+      "from": "abilities/ally_sherman_suppression_ability.rgd",
+      "gates": 0,
+      "sha256": "63e25c792ef4453b75c7787e4645f1fd1c49d59d2118c10b9b885dca61f711d5"
+    },
+    {
+      "file": "abilities/allied_hvap_shell.rgd",
+      "from": "abilities/allied_hvap_shell.rgd",
+      "gates": 0,
+      "sha256": "c553137b9482157ea7b83b4ab5b69e3c9988ea0ff1e1033c7703072282f99c9e"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_75mm_hvap_slot2.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_75mm_hvap_slot2.rgd",
+      "gates": 0,
+      "sha256": "644fac310bad2c3273bb4d7ea1a70a9dc1f3d0d8cc18518d587291ec62f9fca4"
+    },
+    {
+      "file": "abilities/allies_tank_self_repair_advanced.rgd",
+      "from": "abilities/allies_tank_self_repair_advanced.rgd",
+      "gates": 0,
+      "sha256": "670ae71d085bf13f4156116cbccc3f5624beb905fde2baa5dc4e75d5bd6b28b9"
+    },
+    {
+      "file": "abilities/defensive_smokecloud_sherman.rgd",
+      "from": "abilities/defensive_smokecloud_sherman.rgd",
+      "gates": 0,
+      "sha256": "f2badcaefb154f55e0d4c69e98076e8e4b107c372c315c9ed956b94ff83fc1dd"
+    },
+    {
+      "file": "abilities/ally_fire_he_sherman_76mm.rgd",
+      "from": "abilities/ally_fire_he_sherman_76mm.rgd",
+      "gates": 0,
+      "sha256": "7ea6a201421f8c7689ff2868296e1ae8b8d78ab72d920dfb39d8f639de903b36"
+    },
+    {
+      "file": "slot_item/allies_fire_he_sherman_76mm.rgd",
+      "from": "slot_item/allies_fire_he_sherman_76mm.rgd",
+      "gates": 0,
+      "sha256": "c9fe8a4853a747dc19798231ee5d6a72c2131de5bf027eb51595155b98be9143"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun_he/m1a1c_76mm_sherman_gun_he.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun_he/m1a1c_76mm_sherman_gun_he.rgd",
+      "gates": 0,
+      "sha256": "2513dcf8d772b465fe2ad143e72cec84248023c0f59f37f1d89932e144b9ba8a"
+    },
+    {
+      "file": "ebps/projectile/m1ac_76mm_gun_shell_m4a3(76)_he.rgd",
+      "from": "ebps/projectile/m1ac_76mm_gun_shell_m4a3(76)_he.rgd",
+      "gates": 0,
+      "sha256": "43e1fd7271d333b2b7bf7e7973a9ee31db4f6ab274b4b4f7264d50feb8d9b10d"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_gun_hvap.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_gun_hvap.rgd",
+      "gates": 0,
+      "sha256": "d7366712bec237343b2a689999e2bc28f91e780a1f00ece7a8c7ddae338a3e0a"
+    },
+    {
+      "file": "ebps/projectile/m1ac_76mm_gun_shell_m4a3(76).rgd",
+      "from": "ebps/projectile/m1ac_76mm_gun_shell_m4a3(76).rgd",
+      "gates": 0,
+      "sha256": "567e26c792d17a3088bb245a8f49e4e43cae25a0fc2f15595aec7201567f4d9e"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_gun.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_gun.rgd",
+      "gates": 0,
+      "sha256": "25b6fd8df0e21f58ab8e9300defe6d4728b1de208afd88cf12ce4810033d1653"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+      "gates": 0,
+      "sha256": "c4dd9c0935256d9f5ec0636b8c9457f17038cc1d2e02b782ff91c2c0e060c1ac"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_75mm_he_mode.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_75mm_he_mode.rgd",
+      "gates": 0,
+      "sha256": "c5ec75476be16174e39e47e3f5e6fbbb85cdac8425a7d5778a7473289456b1c8"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m4a3e2_sherman.rgd",
+      "from": "ebps/races/allies/vehicles/m4a3e2_sherman.rgd",
+      "gates": 0,
+      "sha256": "8d136e7867c3b82ffc17bc2f9b2c79a4fd0dc5d3598290029b346c6b98343787"
+    },
+    {
+      "file": "abilities/defensive_smokecloud_sherman_m4.rgd",
+      "from": "abilities/defensive_smokecloud_sherman_m4.rgd",
+      "gates": 0,
+      "sha256": "c83bc08c2b502961cf78d3e779488b2530dd6431717a89ab1220dd65824d4441"
+    },
+    {
+      "file": "abilities/allies_sherman_m4a3e2_ammo_pzgr.rgd",
+      "from": "abilities/allies_sherman_m4a3e2_ammo_pzgr.rgd",
+      "gates": 0,
+      "sha256": "095537df2e45bb9fa7cd28846af263b1ca3e0ef421ebedd21cc23c09f2a9d380"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4a3e2_sherman_gun.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4a3e2_sherman_gun.rgd",
+      "gates": 0,
+      "sha256": "bb29625d42eb5885c5e331d87470ffea2b229b1ef7aca90f6ad2768e3e7b88f6"
+    },
+    {
+      "file": "abilities/allies_sherman_m4a3e2_ammo_he.rgd",
+      "from": "abilities/allies_sherman_m4a3e2_ammo_he.rgd",
+      "gates": 0,
+      "sha256": "a4abbb8aa8a2f00df6f3b7c39d1208803f078be6eb267c35aa10d0b3b7b4df34"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun_he/m3_75mm_m4a3e2_sherman_gun_he.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun_he/m3_75mm_m4a3e2_sherman_gun_he.rgd",
+      "gates": 0,
+      "sha256": "9442918a6c491f18ca55923932632bc50d727994ee5aa137d7a979401bf4b156"
+    },
+    {
+      "file": "ebps/projectile/m3_75mm_gun_shell_jumbo_he.rgd",
+      "from": "ebps/projectile/m3_75mm_gun_shell_jumbo_he.rgd",
+      "gates": 0,
+      "sha256": "f6806d4e997f9db333bc44481d545a6fecb824c0f193077b3cf058cc9e74fa8d"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+      "gates": 0,
+      "sha256": "7ae0e31b4b6b02df5be8f1d62c0cf1c2734c3fae2f03cdb65e292dae23fceeed"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m4_sherman105_armor.rgd",
+      "from": "ebps/races/allies/vehicles/m4_sherman105_armor.rgd",
+      "gates": 0,
+      "sha256": "ffec680a6040b65b84c92fdad3996e1dc8369bbf40411a8cc1645c103e42b004"
+    },
+    {
+      "file": "abilities/ally_heavy_crush_bulldozer_ability_105mm.rgd",
+      "from": "abilities/ally_heavy_crush_bulldozer_ability_105mm.rgd",
+      "gates": 0,
+      "sha256": "ad6433fa92df61f6f5e5e1013238c675ecbbb6213a9e0290b7821de04891f9cd"
+    },
+    {
+      "file": "abilities/ally_sherman_105_longrange.rgd",
+      "from": "abilities/ally_sherman_105_longrange.rgd",
+      "gates": 0,
+      "sha256": "eecd3b3adcfac5553fce5789e3ef48fa57e5cae7168202bef650c1b4488bf460"
+    },
+    {
+      "file": "slot_item/allies_sherman_105_longrange.rgd",
+      "from": "slot_item/allies_sherman_105_longrange.rgd",
+      "gates": 0,
+      "sha256": "f1269ac26d455f52a2f3ada19b94df437051f33900dcdbaf2c9a45bd9479095b"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/howitzer/m2_105mm_m4_sherman_indirect_fire.rgd",
+      "from": "weapon/allies/ballistic_weapon/howitzer/m2_105mm_m4_sherman_indirect_fire.rgd",
+      "gates": 0,
+      "sha256": "2227d7b9d0e043ed849ec42fc5932245d1d746e8201f91a5ffa85861a8ba8426"
+    },
+    {
+      "file": "ebps/projectile/stuh_42_direktbeschuss.rgd",
+      "from": "ebps/projectile/stuh_42_direktbeschuss.rgd",
+      "gates": 0,
+      "sha256": "4f1efb745e6c671923365f46e0d3f560e43c9a28028f60cb7990ab07b6e2ed6d"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/howitzer/m2_105mm_m4_sherman_direct_fire.rgd",
+      "from": "weapon/allies/ballistic_weapon/howitzer/m2_105mm_m4_sherman_direct_fire.rgd",
+      "gates": 0,
+      "sha256": "f9d1208a70f2b5b47cf07af4555d584b6d0ecd79ecb549409e7fe77f029769cf"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+      "gates": 0,
+      "sha256": "103ce4d8e18d209401121fbb801b90d8de1dbbac88727528f5ca1b02975fb479"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+      "gates": 0,
+      "sha256": "1d51873c2ecf1f1717a7f6c4406b2634d823a529d81d53564fe77179f5d719eb"
+    },
+    {
+      "file": "upgrade/allies/armory_hvss.rgd",
+      "from": "upgrade/allies/armory_hvss.rgd",
+      "gates": 0,
+      "sha256": "4b3ff3c27725463aefaacb787d67901a8958344cdd079a3e381a140ced0a933d"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m4a3e8_sherman.rgd",
+      "from": "ebps/races/allies/vehicles/m4a3e8_sherman.rgd",
+      "gates": 0,
+      "sha256": "aa4ae9ea164e73ab61d4dd98651dba366a4d253d4d1344b6e07e31c4c23ddd37"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m1a2_76mm_m4a3e8_sherman_hvap.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m1a2_76mm_m4a3e8_sherman_hvap.rgd",
+      "gates": 0,
+      "sha256": "c47b124f10efc5f1ac17c31c058f6805bb49618b3df805f97df499ae310b57eb"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m1a2_76mm_m4a3e8_sherman.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m1a2_76mm_m4a3e8_sherman.rgd",
+      "gates": 0,
+      "sha256": "34a3b8cc7ef8e068be8945b74d0ecfbe34a080406b4d4f192e0aab225eab5d24"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+      "gates": 0,
+      "sha256": "aef06965fce69fcc0c06791116e8dbc286981ef62cb7e1d79bc590a47db78d2f"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_76mm_heat.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_76mm_heat.rgd",
+      "gates": 0,
+      "sha256": "ce069fb511db99b2d2713119f0d12e75dd1830fd7de9171c70c5e016f0fed7d4"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m4a3e2_76mm_sherman.rgd",
+      "from": "ebps/races/allies/vehicles/m4a3e2_76mm_sherman.rgd",
+      "gates": 0,
+      "sha256": "1f59d5011ed43af2499787caf015be65dece8f6066ce5df2604c202e4708a1f5"
+    },
+    {
+      "file": "abilities/allied_aphe_shell_jumbo.rgd",
+      "from": "abilities/allied_aphe_shell_jumbo.rgd",
+      "gates": 0,
+      "sha256": "5af4cefe7710c69b5e2bfe2b57aaed3121d8e046ac0e7802d0e917ead528be17"
+    },
+    {
+      "file": "slot_item/allies_fire_76mm_heat_jumbo.rgd",
+      "from": "slot_item/allies_fire_76mm_heat_jumbo.rgd",
+      "gates": 0,
+      "sha256": "a7405256f0ba387254085c1b2c921d898ea3221f2bef20a39bafdb842a17000a"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_gun_heat_jumbo.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_gun_heat_jumbo.rgd",
+      "gates": 0,
+      "sha256": "c6a86a05393c539703b536e6b81d9d24ff76eff21fab369c24f1774fbeaa3c67"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_jumbo_gun_hvap.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_jumbo_gun_hvap.rgd",
+      "gates": 0,
+      "sha256": "d6c52cb14acd96165e4beed5371cfff79bd260528b8d890fb2432e6a5186dd43"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_jumbo_gun.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_sherman_jumbo_gun.rgd",
+      "gates": 0,
+      "sha256": "376f05f2fc9a760f7b320a1d772c0711b14ec0defd77fa11d06122ab60be0e94"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun_he/m1a1c_76mm_sherman_jumbo_gun_he.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun_he/m1a1c_76mm_sherman_jumbo_gun_he.rgd",
+      "gates": 0,
+      "sha256": "93b6cbde5c1284deb8d24725387deaca6d1edf79ff3f463a967895c18eb136ed"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+      "from": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+      "gates": 0,
+      "sha256": "3d1aee0fe50748f45682991fea2015fa3e41109b31e53aceef903087291ffbda"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_squad_item_105mm_incendiary.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_squad_item_105mm_incendiary.rgd",
+      "gates": 0,
+      "sha256": "828e323cce676316df9af4a99b31465fd74af97bb2055b8224f282052e083f76"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/priest.rgd",
+      "from": "ebps/races/allies/vehicles/priest.rgd",
+      "gates": 0,
+      "sha256": "b007ec55f57d7fe10bad24cc12362bbc6fb89dfa59e27cc98969b8ea8e324ab9"
+    },
+    {
+      "file": "abilities/allies_priest_barrage_ability_incendiary.rgd",
+      "from": "abilities/allies_priest_barrage_ability_incendiary.rgd",
+      "gates": 0,
+      "sha256": "945d0c479defe1f18489f18ec30f56773a33661611cd1296c67fb928b47df248"
+    },
+    {
+      "file": "slot_item/commonwealth_fire_m60_priest.rgd",
+      "from": "slot_item/commonwealth_fire_m60_priest.rgd",
+      "gates": 0,
+      "sha256": "bca36995a760a4181e0176f692bb734106b8a8b863b57530d37af6696101be23"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/howitzer/cw_105mm_gun_incendiary.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/howitzer/cw_105mm_gun_incendiary.rgd",
+      "gates": 0,
+      "sha256": "0fe8fd6b5c1a5f9767078413fe4011df23c513d1e45c07e2469dcc5577d4e31b"
+    },
+    {
+      "file": "abilities/allies_priest_barrage_ability.rgd",
+      "from": "abilities/allies_priest_barrage_ability.rgd",
+      "gates": 0,
+      "sha256": "70b93d137e523d86ba4324177432e431ee82c954787ec886283654145f6baa64"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/howitzer/cw_105mm_gun_airburst.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/howitzer/cw_105mm_gun_airburst.rgd",
+      "gates": 0,
+      "sha256": "d6b5a34f2f472fec8565667b4dc5fbb138493409852e55095ad2d40259ae96c8"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+      "from": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+      "gates": 0,
+      "sha256": "78c21e454e83dc241c292dd0c481cd5c3e63df7608b6a0a133de95b83a682554"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/deuce_and_half_cckw_truck_ammo.rgd",
+      "from": "ebps/races/allies/vehicles/deuce_and_half_cckw_truck_ammo.rgd",
+      "gates": 0,
+      "sha256": "ab308dfa63a10d53dab4d96752be6e31e815a8d68816d6efb1ac9fdfb1e80eae"
+    },
+    {
+      "file": "weapon/ammo_truck_explosion.rgd",
+      "from": "weapon/ammo_truck_explosion.rgd",
+      "gates": 0,
+      "sha256": "baa2de4e5fd55a0ca014549cc6118a24e54f8550c86bfb71554b91a280993200"
+    },
+    {
+      "file": "critical/vehicle_damage_engine_incendiary.rgd",
+      "from": "critical/vehicle_damage_engine_incendiary.rgd",
+      "gates": 0,
+      "sha256": "14ed0cbb6bf9bb3ba422902721a549e8b35522418394cfd2c8a0b31851e6b8a1"
+    },
+    {
+      "file": "abilities/axis_ammunitions_supply.rgd",
+      "from": "abilities/axis_ammunitions_supply.rgd",
+      "gates": 0,
+      "sha256": "bfceb8d88009c8968a3306c0320a7c5eb8e38d29f4dd0499657b57666782c895"
+    },
+    {
+      "file": "abilities/ally_munitions_resupply_truck.rgd",
+      "from": "abilities/ally_munitions_resupply_truck.rgd",
+      "gates": 0,
+      "sha256": "355a25c8785881770d28fa4a5309555af7850b99f553e055becaf1fdd0df6387"
+    },
+    {
+      "file": "abilities/ally_incendiary_mortar_barrage_107mm.rgd",
+      "from": "abilities/ally_incendiary_mortar_barrage_107mm.rgd",
+      "gates": 0,
+      "sha256": "1dde3468678a62043bf527198d8715625fbdc32fed4306cbc81721a71ba7bd3f"
+    },
+    {
+      "file": "abilities/ally_sync_mortar_barrage_107mm.rgd",
+      "from": "abilities/ally_sync_mortar_barrage_107mm.rgd",
+      "gates": 0,
+      "sha256": "9aedbcda7959ad4dbcba757b63d713a13a364de6a5f45a7bdc23581d057cc604"
+    },
+    {
+      "file": "abilities/weapon_supply.rgd",
+      "from": "abilities/weapon_supply.rgd",
+      "gates": 0,
+      "sha256": "511b3147c8970752a441351ece324637bedb1eab8d55cbb3e025a7e2cf411735"
+    },
+    {
+      "file": "slot_item/weapon_support.rgd",
+      "from": "slot_item/weapon_support.rgd",
+      "gates": 0,
+      "sha256": "be9aef56ff62fad6ccc7287a223ce469e6bae217ac96af766a0ba0e6ba25fb3e"
+    },
+    {
+      "file": "abilities/ally_ammo_truck_mines.rgd",
+      "from": "abilities/ally_ammo_truck_mines.rgd",
+      "gates": 0,
+      "sha256": "98217ff9d2389ae0892881545f7a8e509c2a68b614174e207b1a6e12be25ca9f"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
+      "from": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
+      "gates": 0,
+      "sha256": "5b261968ae6661014397e48c6412d0fa4387d7e53476341ab9bf8b7f84b35d8f"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/jeep_recoilless.rgd",
+      "from": "ebps/races/allies/vehicles/jeep_recoilless.rgd",
+      "gates": 0,
+      "sha256": "2302dd029e13785021ac12023a40c0f6d68eb9ac27fa1996a7a73002d024bfc8"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m20_recoilless_rifle_jeep.rgd",
+      "from": "weapon/allies/ballistic_weapon/infantry_anti_tank_weapon/m20_recoilless_rifle_jeep.rgd",
+      "gates": 0,
+      "sha256": "8498b807fe7408e01d9e56950204c8749270db5396f4de86f7346239c84dcdad"
+    },
+    {
+      "file": "ebps/projectile/m18_recoiless_rifle_jeep.rgd",
+      "from": "ebps/projectile/m18_recoiless_rifle_jeep.rgd",
+      "gates": 0,
+      "sha256": "28f8b264f3aabed4f4ae4a40fef7c8706735428e62f01d3bca4ab7fb5e9ae2cb"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+      "from": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+      "gates": 0,
+      "sha256": "df197317a32d2217e74591d6bfd0bfcbf4dbda0607d68351cb03995366c3cdd6"
+    },
+    {
+      "file": "upgrade/convert_ambient_building_airborne.rgd",
+      "from": "upgrade/convert_ambient_building_airborne.rgd",
+      "gates": 0,
+      "sha256": "2d72a6161fca1dad108d7dda958501404d4eee03b5b563541f29fd3078f39d8f"
+    },
+    {
+      "file": "abilities/building_submenue_fhq.rgd",
+      "from": "abilities/building_submenue_fhq.rgd",
+      "gates": 0,
+      "sha256": "589e2b7b96239abb67baf475dbc702efab961e8aa3845db4b1810d75d9132811"
+    },
+    {
+      "file": "upgrade/ability_lock_out_submenue_fhq.rgd",
+      "from": "upgrade/ability_lock_out_submenue_fhq.rgd",
+      "gates": 0,
+      "sha256": "f5a36c362f46046b5ad078bcdd2891d2b5e5a01b8b6ce6c978c4d9f3f0be0f84"
+    },
+    {
+      "file": "slot_item/forward_hq.rgd",
+      "from": "slot_item/forward_hq.rgd",
+      "gates": 0,
+      "sha256": "be9aef56ff62fad6ccc7287a223ce469e6bae217ac96af766a0ba0e6ba25fb3e"
+    },
+    {
+      "file": "slot_item/forward_hq_airborne.rgd",
+      "from": "slot_item/forward_hq_airborne.rgd",
+      "gates": 0,
+      "sha256": "be9aef56ff62fad6ccc7287a223ce469e6bae217ac96af766a0ba0e6ba25fb3e"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/jeep_50cal_armored.rgd",
+      "from": "ebps/races/allies/vehicles/jeep_50cal_armored.rgd",
+      "gates": 0,
+      "sha256": "67cd05140d96527220d24a7be09818176babdb5de79cffa29086b0bdcbf4d524"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_armored_jeep.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_armored_jeep.rgd",
+      "gates": 0,
+      "sha256": "a64bf02e443fb14e61677ffd9d6ba04c8ea7167b1f6b3ed70e72b64afade4333"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+      "from": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+      "gates": 0,
+      "sha256": "8ccb64de5b8ba0e8f2ca59206b4afdc2184920a31d452472a762bd456bfaed1d"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/jeep_50cal.rgd",
+      "from": "ebps/races/allies/vehicles/jeep_50cal.rgd",
+      "gates": 0,
+      "sha256": "5c0431015039db21a823d1e62d15d2e2cdc834df7d9cc711513139f49ee91f8e"
+    },
+    {
+      "file": "medals/reward_us_04_m36.rgd",
+      "from": "medals/reward_us_04_m36.rgd",
+      "gates": 0,
+      "sha256": "2c47882bb8f4780794437267edbac8da62f5a05f129f1dd0f4df15f95aba29c9"
+    },
+    {
+      "file": "medals/reward_us_02_m24.rgd",
+      "from": "medals/reward_us_02_m24.rgd",
+      "gates": 0,
+      "sha256": "ef44273b3eec159e1a311d7d22e83a9a59e7ebff5b61d44fe0ff9ca38184e29d"
+    }
+  ],
+  "strings": [
+    [
+      19022000,
+      "Airborne Doctrine"
+    ],
+    [
+      19022001,
+      "Unit cap reached!"
+    ],
+    [
+      19022002,
+      "Rocket Launcher Jeep"
+    ],
+    [
+      19022003,
+      "This version of the Jeep is equipped with a 12-tube 4.5-inch (114mm) rocket launcher. It is effective against infantry, structures, and light vehicles. It is fast and lightly armored, so it should be driven away from the frontlines after firing. It fires the same rockets as the T34 Sherman Calliope."
+    ],
+    [
+      19022004,
+      "Expanded Production"
+    ],
+    [
+      19022005,
+      "Enables: Light tank production from the Motor Pool and the ability to construct the Tank Depot and Supply Depot. 18010469\u0001Expanded Production, of the Motor Pool"
+    ],
+    [
+      19022006,
+      "Fire a missile salvo from the launchers of the Jeep!"
+    ],
+    [
+      19022007,
+      "Area Barrage Salvo. Effective against infantry, light armor, buildings, defenses and emplacements."
+    ],
+    [
+      19022008,
+      "M24 Chaffee Light Tank"
+    ],
+    [
+      19022009,
+      "The M24 Chaffee is a light and fast recon tank. Its main purpose is aggressive reconnaissance towards the flanks of the enemy. It has the same 75mm main gun as the more common M4 Sherman, so it can destroy enemy medium tanks."
+    ],
+    [
+      19022010,
+      "Effective against medium armor and infantry. Armor: 10-38mm, Armament: 75mm M6 L/39 cannon, 1x M1919 MG (Bow), 1x M1919 (Coaxial), Maximum Speed: 56km/h."
+    ],
+    [
+      19022011,
+      "Load High-Explosive rounds!"
+    ],
+    [
+      19022012,
+      "Some of the standard AP rounds will be replaced with HE (High-Explosive) rounds. These rounds are very effective against infantry, buildings, defenses and emplacements."
+    ],
+    [
+      19022013,
+      "Enables: H.E. M48 (High-Explosive) rounds."
+    ],
+    [
+      19022014,
+      "Tank Depot, Ammunition Truck or deployed Commonwealth HQ Truck nearby!"
+    ],
+    [
+      19022015,
+      "The vehicle adopts a camouflaged stationary firing position. This enables it to remain hidden from view and fire one or more shots at unsuspecting enemy vehicles, before temporarily revealing its position. The first shot fired from this ambush position, will receive powerful damage boost. Camouflaging the vehicle will take some time."
+    ],
+    [
+      19022016,
+      "Tank Crewed"
+    ],
+    [
+      19022017,
+      "Bushes or trees nearby!"
+    ],
+    [
+      19022018,
+      "M89 White Phosphorus Round"
+    ],
+    [
+      19022019,
+      "Load the main gun with a M89 phosphorus round. The brilliant fireburst created on impact, will blind the enemy."
+    ],
+    [
+      19022020,
+      "Fire High-Explosive round!"
+    ],
+    [
+      19022021,
+      "Fire H.E. M48 High-Explosive round, to effectively destroy infantry, buildings, defenses and emplacements!"
+    ],
+    [
+      19022022,
+      "High-Explosive ammunition supply. You can load High-Explosive rounds near a Tank Depot, Ammunition Truck, or deployed Commonwealth HQ Truck."
+    ],
+    [
+      19022023,
+      "Main gun intact and manned!"
+    ],
+    [
+      19022024,
+      "High-Explosive Rounds"
+    ],
+    [
+      19022025,
+      "The tank commander can request a howitzer salvo on the targeted location."
+    ],
+    [
+      19022026,
+      "Activation in Commander Tree."
+    ],
+    [
+      19022027,
+      "Tank Commander on board."
+    ],
+    [
+      19022028,
+      "Armor Doctrine"
+    ],
+    [
+      19022029,
+      "M20 Command Car"
+    ],
+    [
+      19022030,
+      "A fast recon vehicle that commands and coordinates tank formations. It improves the combat ability of nearby friendly tanks with the use of special abilities."
+    ],
+    [
+      19022031,
+      "Coordinates tank assaults. Armor: 3-19mm, Armament: 1x .50 cal. Browning M2 HMG (External), Maximum Speed: 96km/h."
+    ],
+    [
+      19022032,
+      "The M20 Command Car will follow the selected vehicle at a safe distance."
+    ],
+    [
+      19022033,
+      "Fire the vehicle's six smoke grenade launchers, to lay down a smoke screen."
+    ],
+    [
+      19022034,
+      "M21 Mortar Carrier (81mm M1 Mortar)"
+    ],
+    [
+      19022035,
+      "The M21 Mortar Carrier is equipped with a 81mm mortar. Inside the M21, the crew of the mortar is well protected from small-arms fire."
+    ],
+    [
+      19022036,
+      "Very effective against infantry, light vehicles, buildings and emplacements."
+    ],
+    [
+      19022037,
+      "Heavy M45 HE Mortar Barrage"
+    ],
+    [
+      19022038,
+      "Fires a heavy M45 High-Explosive mortar round. The M45 has an increased High-Explosive charge, giving it an impact similar to that of a 105mm howitzer shell. Its range is shorter than that of the standard M1 mortar rounds."
+    ],
+    [
+      19022039,
+      "Very effective against infantry, light armor, buildings, defenses and emplacements."
+    ],
+    [
+      19022040,
+      "High-Explosive rounds currently loaded. Give the gunner the order to load Armor-Piercing rounds. Effective against armored vehicles."
+    ],
+    [
+      19022041,
+      "Armor-Piercing rounds loaded!"
+    ],
+    [
+      19022042,
+      "Armor-Piercing rounds currently loaded. Give the gunner the order to load High-Explosive rounds. Effective against infantry, buildings, defenses and emplacements."
+    ],
+    [
+      19022043,
+      "High-Explosive rounds loaded!"
+    ],
+    [
+      19022044,
+      "M15A1 Multiple Gun Motor Carriage"
+    ],
+    [
+      19022045,
+      "The M15A1 Multiple Gun Motor Carriage is well armed for the anti-aircraft and anti-infantry role, with one 37mm AA gun and two .50 cal. M2 HMG's. The gun mount only allows fire towards the rear of the vehicle. The vehicle can be driven in reverse to negate this."
+    ],
+    [
+      19022046,
+      "Very effective against infantry and light armor. Armor: 6-13mm, Armament: 1x 37mm M1A2 L/53.5 AA gun and twin .50 cal. Browning M2 HMGs, Maximum Speed: 72km/h."
+    ],
+    [
+      19022047,
+      "Stationary Anti-Aircraft Position"
+    ],
+    [
+      19022048,
+      "The vehicle adopts a stationary anti-aircraft position, enabling it to defend much more effectively against enemy aircraft. While in this position, ground units are no longer targeted."
+    ],
+    [
+      19022049,
+      "Infantry Doctrine"
+    ],
+    [
+      19022050,
+      "Dodge WC54 Light Ambulance Truck"
+    ],
+    [
+      19022051,
+      "With this ambulance truck, you can set up a first aid station anywhere and move it quickly to a different location if necessary. Medics will be deployed that can heal nearby friendly troops and collect wounded soldiers. If 6 casualties are collected, they will be assembled to form a new Riflemen Squad for free."
+    ],
+    [
+      19022052,
+      "Healing nearby infantry."
+    ],
+    [
+      19022053,
+      "Truck for fast and effective troop transport. Able to transport up to 20 soldiers. Unarmed."
+    ],
+    [
+      19022054,
+      "Binoculars"
+    ],
+    [
+      19022055,
+      "The recon unit surveys the surrounding area through binoculars, increasing sight range."
+    ],
+    [
+      19022056,
+      "Squad has to get up!"
+    ],
+    [
+      19022057,
+      "First Aid"
+    ],
+    [
+      19022058,
+      "Directs first aid. The vehicle cannot move in this mode, but infantry in the vicinity will be healed, and wounded soldiers will be retrieved."
+    ],
+    [
+      19022059,
+      "M3/T12 Half-track \"Autocar\" (75mm AT)"
+    ],
+    [
+      19022060,
+      "The M3/T12 \"Autocar\" is equipped with a 75mm cannon. The penetrating power of the elderly French M1897A4 cannon is insufficient against heavy German armor, however it is ideal for indirect fire support and for defense against light armor."
+    ],
+    [
+      19022061,
+      "Effective against infantry and medium armor. Armor: 6-16mm, Armament: 75mm M1897A4 L/36.3 cannon, Maximum Speed: 60km/h."
+    ],
+    [
+      19022062,
+      "Artillery Salvo"
+    ],
+    [
+      19022063,
+      "For a short period of time, the unit fires High-Explosive rounds. HE rounds are optimal for destroying infantry, light vehicles, buildings, defenses and emplacements. During this period, armored units will not be engaged."
+    ],
+    [
+      19022064,
+      "M20 Scout Car"
+    ],
+    [
+      19022065,
+      "The M20 Scout Car is a fast reconnaissance vehicle, with a long sight range and the ability to detect camouflaged units in the range of 40."
+    ],
+    [
+      19022066,
+      "Good for scouting. Armor: 3-19mm, Armament: 1x .50 cal. Browning M2 HMG (External), Maximum Speed: 96km/h."
+    ],
+    [
+      19022067,
+      "M16 Multiple Gun Motor Carriage"
+    ],
+    [
+      19022068,
+      "The M16 Multiple Gun Motor Carriage, with its quad .50 cal. HMGs, is best suited for use against infantry, light vehicles and aircraft."
+    ],
+    [
+      19022069,
+      "Very good against infantry, light armor and aircraft. Armor: 6-13mm, Armament: Quad .50 cal. Browning M2 HMGs, Maximum Speed: 72km/h"
+    ],
+    [
+      19022070,
+      "M8 \"Scott\" Howitzer Motor Carriage"
+    ],
+    [
+      19022071,
+      "The 75mm Howitzer Motor Carriage M8 \"Scott\" is based on the M5 Stuart light tank and has an open-top turret, with a 75mm howitzer. It can fire very accurately, even while moving at full speed, due to a gyrostabiliser. The howitzer is very effective against infantry."
+    ],
+    [
+      19022072,
+      "Effective against infantry, buildings, defenses and emplacements. Armor: 9-44mm, Armament: 75mm M2/M3 howitzer, 1x M2 HMG (Rear - External), Maximum Speed: 58km/h."
+    ],
+    [
+      19022073,
+      "Fire at Defenses!"
+    ],
+    [
+      19022074,
+      "The unit will fire a shot at enemy emplaced positions over exceptionally long distance. The target must not be in the Fog of War!"
+    ],
+    [
+      19022075,
+      "Effective against enemy armor at long range."
+    ],
+    [
+      19022076,
+      "Accurate Long Range Shot"
+    ],
+    [
+      19022077,
+      "M3-T48 Gun Motor Carriage (57mm AT)"
+    ],
+    [
+      19022078,
+      "The M3-T48 Gun Motor Carriage is equipped with a 57mm M1 L/50 Anti-Tank Gun. Because of its speed, this vehicle is excellent for quickly providing anti-tank support, wherever it is required on the battlefield."
+    ],
+    [
+      19022079,
+      "Load APC M86 (Armor-Piercing Capped) rounds!"
+    ],
+    [
+      19022080,
+      "Some of the standard AP shells will be replaced with APC M86 (Armor-Piercing Capped) rounds. These rounds have a significantly increased armor penetration capability, compared to standard AP rounds."
+    ],
+    [
+      19022081,
+      "Enables: APC M86 (Armor-Piercing Capped) rounds."
+    ],
+    [
+      19022082,
+      "APC M86 ammunition supply. You can load APC M86 rounds near a Tank Depot, Ammunition Truck or deployed Commonwealth HQ Truck."
+    ],
+    [
+      19022083,
+      "The gun crew camouflages their position. This enables them to remain hidden from view and fire several shots, at unsuspecting enemy vehicles, before temporarily revealing their position. The first shot, fired from this ambush position, will receive powerful bonuses. Camouflaging the gun will take some time."
+    ],
+    [
+      19022084,
+      "Very effective against heavy armor. Armor: 22-114mm, Armament: 90mm M3 L/52 cannon, 1x M1919 MG (Bow), 1x M1919 MG (Coaxial), Maximum Speed: 40km/h."
+    ],
+    [
+      19022085,
+      "Upgraded Production - Level 2"
+    ],
+    [
+      19022086,
+      "Enables: M26 Pershing heavy tank"
+    ],
+    [
+      19022087,
+      "Improved Engine"
+    ],
+    [
+      19022088,
+      "With the improved performance engine, the maximum speed of the M36 is increased to 50km/h."
+    ],
+    [
+      19022089,
+      "Must be near a Repair Station Bunker, Panzer Factory, or Ammunition Transport!"
+    ],
+    [
+      19022090,
+      "M36 \"Jackson\" Tank Destroyer"
+    ],
+    [
+      19022091,
+      "The M36 \"Jackson\" is a highly effective tank destroyer which can even destroy heavy German armor. It is an improved version of the M10 Wolverine, with thicker armor and the powerful 90mm M3 cannon of the M26 Pershing."
+    ],
+    [
+      19022092,
+      "Very effective against heavy armor. Armor: 19-108mm, Armament: 90mm M3 L/52 cannon, 1x M1919 MG (Bow) - M36B1 only, Maximum Speed: 42km/h."
+    ],
+    [
+      19022093,
+      "Upgraded Production"
+    ],
+    [
+      19022094,
+      "Increases the production speed of the Tank Depot by 25% and lowers the cost of some vehicles and light tanks."
+    ],
+    [
+      19022095,
+      "Enables: M36 / M36B1 \"Jackson\" Tank Destroyer."
+    ],
+    [
+      19022096,
+      "Load APCR M304 (Armor-Piercing Composite Rigid) rounds!"
+    ],
+    [
+      19022097,
+      "Some of the standard AP rounds will be replaced with APCR M304 (Armor-Piercing Composite Rigid) rounds. These rounds have a 70% higher armor penetration capability, compared to standard AP rounds."
+    ],
+    [
+      19022098,
+      "Enables: APCR M304 (Armor-Piercing Composite Rigid) rounds."
+    ],
+    [
+      19022099,
+      "Left click to activate or deactivate Ambush mode."
+    ],
+    [
+      19022100,
+      "Surface attack, good against infantry and light vehicles. The FH.Gr.40 \"REMOTE\" has a longer range and a higher explosive charge"
+    ],
+    [
+      19022101,
+      "Fire APCR M304 (Armor-Piercing Composite Rigid) round!"
+    ],
+    [
+      19022102,
+      "Enables: Usage of APCR M304 (Armor-Piercing Composite Rigid) rounds for the M26 Pershing heavy tank. These rounds have an increased (~70% better) armor penetration capability, compared to standard AP rounds."
+    ],
+    [
+      19022103,
+      "When this ability is active, every shot will gain +74% penetration power but will deal 15% less damage. Lasts 20 seconds."
+    ],
+    [
+      19022104,
+      "HVAP M93 ammunition supply. You can load HVAP M93 rounds near a Tank Depot, Ammuniton Truck or deployed Commonwealth HQ Truck."
+    ],
+    [
+      19022105,
+      "Enables: H.E. M71 (High-Explosive) rounds."
+    ],
+    [
+      19022106,
+      "M36B1 \"Jackson\" Tank Destroyer"
+    ],
+    [
+      19022107,
+      "The M36B1 \"Jackson\" is a highly effective tank destroyer which can destroy even heavy German armor. The B1 version is based on the M4A3 Sherman hull and chassis, with thicker armor and the powerful 90mm M3 cannon of the M26 Pershing."
+    ],
+    [
+      19022108,
+      "Rapid Firing Position"
+    ],
+    [
+      19022109,
+      "The vehicle adopts a stationary rapid firing position. This enables the driver to assist the main gun loader. The decreased reloading time will effectively increase the main gun's rate of fire. While stationary, the gunners sight range and accuracy will also be improved, resulting in a slightly increased effective combat range."
+    ],
+    [
+      19022110,
+      "Movement Mode"
+    ],
+    [
+      19022111,
+      "Stationary Firing Position"
+    ],
+    [
+      19022112,
+      "Field Repairs"
+    ],
+    [
+      19022113,
+      "The tank crew will make repairs to the tank, for a short period of time."
+    ],
+    [
+      19022114,
+      "Caution! During field repairs, the tank will not be able to move, nor fire! It will be a sitting duck for enemy units!"
+    ],
+    [
+      19022115,
+      "Must be out of combat!"
+    ],
+    [
+      19022116,
+      "An experienced tank crew with veterancy 1"
+    ],
+    [
+      19022117,
+      "Advanced Tank Repair Training"
+    ],
+    [
+      19022118,
+      "Tank crews will receive an advanced training in tank maintanance and field repairs thanks to which they will be able to repair their tanks faster."
+    ],
+    [
+      19022119,
+      "M4A3(76)W Sherman"
+    ],
+    [
+      19022120,
+      "The original M4 Sherman lacked effectiveness against German tanks, so the 75mm main gun was replaced with a longer 76mm cannon and the tank got additional armor and several other improvements to create the M4A3 Sherman (76)W. It is better against tanks but not as good against infantry."
+    ],
+    [
+      19022121,
+      "Very effective against medium armor and infantry. Armor: 22-102mm, Armament: 76mm M1 L/55 cannon, 1x M1919 MG (Bow), 1x M1919 MG (Coaxial), 1x M2 HMG (External), Maximum Speed 42km/h."
+    ],
+    [
+      19022122,
+      "Load HVAP M93 (High Velocity Armor-Piercing) rounds!"
+    ],
+    [
+      19022123,
+      "Some of the standard AP rounds will be replaced with HVAP M93 (High Velocity Armor-Piercing) rounds. These rounds have a significantly higher armor penetration capability, compared to standard AP rounds."
+    ],
+    [
+      19022124,
+      "Enables: HVAP M93 (High Velocity Armor-Piercing) rounds."
+    ],
+    [
+      19022125,
+      "MG Suppression Fire"
+    ],
+    [
+      19022126,
+      "Manned External MG"
+    ],
+    [
+      19022127,
+      "Fire HVAP M93 (High Velocity Armor-Piercing) round!"
+    ],
+    [
+      19022128,
+      "When this ability is active, every shot will gain +54% penetration power. Lasts 20 seconds."
+    ],
+    [
+      19022129,
+      "M4A3E2 \"Jumbo\" Sherman"
+    ],
+    [
+      19022130,
+      "The M4A3E2 \"Jumbo\" Sherman has much thicker armor than regular Shermans. It is ideally suited for taking out enemy infantry and to assault enemy defensive emplacements with High-Explosive (HE) rounds."
+    ],
+    [
+      19022131,
+      "Effective against emplacements. Armor: 19-178mm, Armament: 75mm M3 L/40 cannon, 1x M1919 MG (Bow), 1x M1919 MG (Coaxial), 1x M2 HMG (External), Maximum Speed: 35km/h."
+    ],
+    [
+      19022132,
+      "M4(105) Sherman"
+    ],
+    [
+      19022133,
+      "This Sherman is equipped with a 105mm Howitzer. It uses direct-fire to attack its targets but can do so over quite a long distance."
+    ],
+    [
+      19022134,
+      "Very effective against infantry. Armor: 19-76mm, Armament: 105mm M4 L/22.5 howitzer, 1x M1919 MG (Bow), 1x M1919 MG (Coaxial), 1x M2 HMG (External), Maximum Speed: 38km/h."
+    ],
+    [
+      19022135,
+      "M18 Hellcat Tank Destroyer"
+    ],
+    [
+      19022136,
+      "The M18 Hellcat is a successful tank destroyer, with a maximum speed of 80km/h. The M18's speed is also its best defense, since its thin armor can be penetrated by almost any German tank."
+    ],
+    [
+      19022137,
+      "Very effective against medium armor. Armor: 8-25mm, Armament: 76mm M1A2 L/55 cannon, 1x M2 HMG (External), Maximum Speed: 80km/h."
+    ],
+    [
+      19022138,
+      "M4A3E8(76)W \"Easy Eight\" Sherman"
+    ],
+    [
+      19022139,
+      "The M4A3E8(76)W \"Easy Eight\" was the final version of the Sherman during the war, and was based on the M4A3 Sherman, but has the improved HVSS (horizontal volute spring suspension) chassis, which gives it improved speed and cross-country ability. The gun is significantly more accurate while moving than previous models, and the Easy Eight had additional armor added in vulnerable locations."
+    ],
+    [
+      19022140,
+      "Very effective against medium armor and infantry. Armor: 22-102mm, Armament: 76mm M1 L/55 cannon, 1x M1919 MG (Bow), 1x M1919 MG (Coaxial), 1x M2 HMG (External), Maximum Speed: 46km/h."
+    ],
+    [
+      19022141,
+      "Sherman HVSS Chassis"
+    ],
+    [
+      19022142,
+      "Enables: Production of the M4A3E8(76)W \"Easy Eight\" Sherman."
+    ],
+    [
+      19022143,
+      "Research: M4A3E2(76) \"Jumbo\" Sherman"
+    ],
+    [
+      19022144,
+      "The M4A3E2 \"Jumbo\" Sherman has much thicker frontal armor than regular Shermans and is armed with a 76mm main gun, good enough to attack enemy medium tanks. The gun is not very effective against enemy heavy tanks."
+    ],
+    [
+      19022145,
+      "Very effective against medium armor. Armor: 19-178mm, Armament: 76mm M1 L/55 cannon, 1x M1919 MG (Bow), 1x M1919 MG (Coaxial), 1x M2 HMG (External), Maximum Speed: 35km/h."
+    ],
+    [
+      19022146,
+      "HVAP M93 (High-Velocity Armor Piercing) Rounds"
+    ],
+    [
+      19022147,
+      "This tank will receive a limited number of HVAP M93 (High Velocity Armor Piercing) rounds. These rounds have a significantly higher armor penetration capability and can penetrate up to 175mm of steel at 1000 meters."
+    ],
+    [
+      19022148,
+      "These rounds have a significantly higher armor penetration capability and can penetrate up to 175mm of steel at 1000 meters. The penetration drops a lot when shooting beyond this range so in order not to waste this ammunition, the crew will only fire at shorter range than the usual AP ammunition."
+    ],
+    [
+      19022149,
+      "Can reliably penetrate almost any tank but must be fired at closer range"
+    ],
+    [
+      19022150,
+      "APHE (Armor-Piercing High-Explosive) rounds"
+    ],
+    [
+      19022151,
+      "Load M.60 Phosphorus rounds!"
+    ],
+    [
+      19022152,
+      "Some of the standard AP rounds will be replaced with M.60 Phosphorus rounds. These rounds are excellent against clusters of infantry units or for clearing trenches."
+    ],
+    [
+      19022153,
+      "Enables: M.60 Phosphorus rounds."
+    ],
+    [
+      19022154,
+      "105mm Phosphorus Salvo"
+    ],
+    [
+      19022155,
+      "M.60 Phosphorus ammunition supply. You can load M.60 Phosphorus rounds near a Tank Depot, Ammunition Truck or deployed Commonwealth HQ Truck"
+    ],
+    [
+      19022156,
+      "GMC CCKW Truck"
+    ],
+    [
+      19022157,
+      "GMC Ammunition Transport carries ammunition supplies for your units as well as stacks of mines. Vehicles can gain upgrades near this truck anywhere on the map without returning back to base. It can also quickly create mine fields wherever needed."
+    ],
+    [
+      19022158,
+      "Can lay mines for lower cost and removes barrage costs from mortars when near them"
+    ],
+    [
+      19022159,
+      "107mm Mortar Barrage"
+    ],
+    [
+      19022160,
+      "Fires a 107mm Mortar Barrage at the targeted location."
+    ],
+    [
+      19022161,
+      "Drop Mines"
+    ],
+    [
+      19022162,
+      "Vehicle will drop mines at selected location. These mines can be triggered by any enemy unit, are strong against infantry and light vehicles and can immobilize tanks."
+    ],
+    [
+      19022163,
+      "Jeep with 75mm M20 Recoilless Rifle"
+    ],
+    [
+      19022164,
+      "The speed of the Jeep makes it an ideal recon vehicle and the 75mm M20 recoilless anti-tank rifle enables it to hunt light armor. Reveals hidden units at the range of 18."
+    ],
+    [
+      19022165,
+      "Effective against light armor."
+    ],
+    [
+      19022166,
+      "Armored Jeep with .50 cal. M2 HMG"
+    ],
+    [
+      19022167,
+      "This jeep is equipped with extra armor plating and a .50 caliber M2 heavy machine gun. It can easily defeat similar enemy scout vehicles. Reveals hidden units at the range of 7."
+    ],
+    [
+      19022168,
+      "Good against infantry, halftracks and armored cars"
+    ],
+    [
+      19022169,
+      "Upgrade to Airborne HQ"
+    ],
+    [
+      19022170,
+      "Deploy units from this building. Request additional troops and equipment by parachute drops in the surrounding area."
+    ],
+    [
+      19022171,
+      "Additional Production Options"
+    ],
+    [
+      19022172,
+      "Shows additional production options for this building."
+    ],
+    [
+      19022173,
+      "Left-click to show/hide additional production options for this building."
+    ],
+    [
+      19022174,
+      "Jeep with .50 cal. M2 HMG"
+    ],
+    [
+      19022175,
+      "This version of the Jeep is armed with a Browning M2 heavy machine gun .50 cal. Very effective against infantry but not as good at reconnaissance as the .30cal variant. Reveals hidden units at the range of 18."
+    ],
+    [
+      19022176,
+      "Good for supporting infantry, can reveal hidden units when close enough"
+    ],
+    [
+      19022177,
+      "Replaces the M4A3E2 Sherman \"Jumbo\". (Only available for the US Infantry Company!)."
+    ],
+    [
+      19022178,
+      "Replaces the M4A3E2 76mm Sherman \"Jumbo\". The Sherman has very strong frontal armor but its main gun is barely enough to attack enemy medium tanks. The \"Jackson\" is armed with a powerful 90mm cannon, capable of destroying even heavy tanks, but its armor leaves it vulnerable to most enemy tank guns."
+    ],
+    [
+      19022179,
+      "Replaces the M5 Stuart Light Tank. Available for all US Doctrines."
+    ],
+    [
+      19022180,
+      "Replaces the M5 Stuart light tank. The M24 Chaffee is lighter and faster than the M5 Stuart, and thanks to its 75mm gun, also has excellent firepower for its class. The Chaffee is more expensive though."
+    ]
+  ],
+  "failures": []
+}

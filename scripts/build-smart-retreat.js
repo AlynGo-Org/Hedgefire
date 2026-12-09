@@ -8,10 +8,10 @@
 //
 // Writes:
 // - config/smart-retreat.json: the reinforcement points (every entity blueprint of the stock data and
-//   the mod's own with spawner_ext.reinforce_radius > 0, less the half-tracks; and every blueprint a
+//   the mod's own with spawner_ext.reinforce_radius > 0, less the vehicles; and every blueprint a
 //   player upgrade gives a radius through a reinforce_radius_modifier), each with its radius and kind
 //   (a British truck counts while set up, a house once converted, an upgrade's point while its player
-//   owns the upgrade, every other point always), the half-tracks left out, the engineer squads, and
+//   owns the upgrade, every other point always), the vehicles left out, the engineer squads, and
 //   the upgrades that tell a truck's and a house's state (probe_retreat_states);
 // - Data/scar/hedgefire_smart_retreat.scar from scripts/templates/smart-retreat.scar with those lists,
 //   and the mod's scarutil.scar (scripts/lib/scarutil.js);
@@ -33,8 +33,10 @@ const TEMPLATE = 'scripts/templates/smart-retreat.scar';
 const CONFIG = 'config/smart-retreat.json';
 // The rule's interval (s): how often each player's points are published to the engine module.
 const INTERVAL = 0.25;
-// Half-tracks move and are often at the front (owner, 2026-12-05): every blueprint named so.
-const HALFTRACK = /halftrack/;
+// Vehicles move and are often at the front (owner, 2026-12-05: not the half-tracks): every vehicle
+// blueprint is left out but the British trucks, which are points while set up; Blitzkrieg's WC54
+// ambulance (docs/blitzkrieg-vehicles.md) is left out with the half-tracks (ruling of 2026-12-09).
+const VEHICLE = /^ebps\/races\/[a-z_]+\/vehicles\//;
 // A British truck's state: its setup ability adds the first and removes the second; packing up does
 // the reverse (upgrade/allies_cw, probe_retreat_states run 20261205T210104Z).
 const SET_UP = 'upgrade/allies_cw/commonwealth_building_enable_spawning.rgd';
@@ -70,13 +72,13 @@ for (const relative of [SET_UP, PACKED, ...conversions]) assert(exists(relative)
 const withRadius = blueprints('ebps').map(relative => ({relative, data: readData(relative)}))
   .map(({relative, data}) => ({relative, data, radius: optional(optional(data, 'spawner_ext'), 'reinforce_radius') ?? 0}))
   .filter(({radius}) => radius > 0);
-const halftracks = withRadius.filter(({relative}) => HALFTRACK.test(basename(relative))).map(({relative}) => relative);
 const kindOf = ({relative, data}) => {
   if (relative.startsWith('ebps/environment/')) return 'house';
   const upgrades = ['standard_upgrades', 'addon_upgrades'].flatMap(table => refs(optional(optional(data, 'upgrade_ext'), table))).map(toRelative);
   return upgrades.includes(PACKED) ? 'truck' : 'always';
 };
-const points = withRadius.filter(({relative}) => !halftracks.includes(relative))
+const vehicles = withRadius.filter(point => VEHICLE.test(point.relative) && kindOf(point) !== 'truck').map(({relative}) => relative);
+const points = withRadius.filter(({relative}) => !vehicles.includes(relative))
   .map(point => ({blueprint: point.relative, radius: point.radius, kind: kindOf(point)}));
 // Points a player upgrade makes: a reinforce_radius_modifier that adds a radius to every entity of a
 // blueprint, from the moment the upgrade's player owns it. The Defensive doctrine's first unlock gives
@@ -119,7 +121,7 @@ verify(points.some(point => point.blueprint === 'ebps/races/axis/buildings/axis_
   && point.upgrade === 'upgrade/axis_defense_01.rgd'), 'The bunker: 25 m after upgrade/axis_defense_01');
 for (const relative of ['ebps/races/allies/vehicles/m3_halftrack.rgd', 'ebps/races/axis/vehicles/sdkfz_251_halftrack.rgd',
   'ebps/races/axis/vehicles/sdkfz_251_halftrack_rebuilt.rgd', 'ebps/races/axis_panzer_elite/vehicles/250_light_halftrack.rgd',
-  'ebps/races/axis_panzer_elite/vehicles/250_light_halftrack_rebuilt.rgd']) verify(halftracks.includes(relative), `${relative}: not left out`);
+  'ebps/races/axis_panzer_elite/vehicles/250_light_halftrack_rebuilt.rgd']) verify(vehicles.includes(relative), `${relative}: not left out`);
 
 // --- The engineers ---------------------------------------------------------------------------
 const engineers = blueprints('sbps/races').filter(relative => ENGINEER.test(basename(relative)) && !/test/.test(basename(relative)));
@@ -179,10 +181,10 @@ const importLine = `import("${path.basename(MODULE)}")`;
 assert(scarutil.imports(importLine), `config/scarutil.json lacks ${importLine}`);
 const dataFiles = [{relative: MODULE, text: template.replace(DATA_MARK, scarData)}, {relative: scarutil.path, text: scarutil.build()}];
 const configText = JSON.stringify({
-  note: 'Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates\'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the half-tracks left out, the engineer squads (marked in their squad data, scripts/lib/smart-retreat.js, so that the engine module\'s retreat choice leaves them the stock retreat to their HQ), and the upgrades that tell a truck\'s and a house\'s state. The SCAR module publishes the active points to the engine module, which chooses a retreat\'s nearest one; the Replacement Depot refills at the same points.',
+  note: 'Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates\'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the vehicles left out but the British trucks (they move and are often at the front: the half-tracks, Blitzkrieg\'s WC54 ambulance), the engineer squads (marked in their squad data, scripts/lib/smart-retreat.js, so that the engine module\'s retreat choice leaves them the stock retreat to their HQ), and the upgrades that tell a truck\'s and a house\'s state. The SCAR module publishes the active points to the engine module, which chooses a retreat\'s nearest one; the Replacement Depot refills at the same points.',
   settings: {interval_seconds: INTERVAL},
   truck_upgrades: {set_up: SET_UP, packed: PACKED}, conversions,
-  points, halftracks_left_out: halftracks, engineers,
+  points, vehicles_left_out: vehicles, engineers,
 }, null, 2) + '\n';
 
 // --- Write or verify --------------------------------------------------------------------------
@@ -225,7 +227,7 @@ if (write && !failures.length) {
   fs.writeFileSync(reportPath, JSON.stringify({
     ok: true, design: 'docs/smart-retreat.md', settings: CONFIG,
     points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house'), upgrades: count('upgrade')},
-    halftracks_left_out: halftracks.length, engineers: engineers.length,
+    vehicles_left_out: vehicles.length, engineers: engineers.length,
     scar: {module: MODULE, import: importLine, interval: INTERVAL},
     data_files: dataFiles.map(({relative, text}) => ({file: relative, sha256: lib.sha(Buffer.from(text, 'latin1'))})),
     files: engineerFiles.map(({relative, candidate}) => ({file: relative, sha256: lib.sha(candidate)})),
@@ -238,4 +240,4 @@ if (failures.length) {
 }
 console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source verified',
   points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house'), upgrades: count('upgrade')},
-  halftracks_left_out: halftracks, engineers: engineers.length}, null, 2));
+  vehicles_left_out: vehicles, engineers: engineers.length}, null, 2));

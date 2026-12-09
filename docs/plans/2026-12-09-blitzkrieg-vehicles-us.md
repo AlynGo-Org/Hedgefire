@@ -80,13 +80,13 @@ the end of this plan, keep going.
 
 ### Task 3: The vehicles build
 
-- [ ] `scripts/build-blitzkrieg-vehicles.js --write/--check`: per inventory squad, the copy with the
+- [x] `scripts/build-blitzkrieg-vehicles.js --write/--check`: per inventory squad, the copy with the
   owner's gate policy (stock upgrade kept; commander node to its doctrine; research to its copy; other
   Blitzkrieg-only state `required_none`, listed); the scale of item 5 of the design (entity and weapon
   numbers against the reference, by role); the squad layers (as `applyLayers` for the teams); strings
   (feature `blitzkrieg-vehicles` in `scripts/lib/localization.js`); the report
   `reports/blitzkrieg-vehicles-verification.json`.
-- [ ] Art: the vehicles' models and icons in `config/blitzkrieg-copies.json` `art`, copied by
+- [x] Art: the vehicles' models and icons in `config/blitzkrieg-copies.json` `art`, copied by
   `scripts/copy-blitzkrieg-art.py`; `scripts/check-blitzkrieg-references.js` green.
 
 Implementation notes for Task 3 (read 2026-12-09):
@@ -156,4 +156,49 @@ Rulings and results, in the order made.
 5. Ruling: the references per vehicle by class (config `references`): halftracks the M3, armoured cars
    and light tanks the M8 Greyhound, Shermans and the Priest the M4, the Jacksons the M10, jeeps and the
    Dodge the Jeep, trucks the CCKW, the Pershing and the Hellcat their stock selves. Blitzkrieg's game is
-   its layers over the stock data, so a stock squad serves as the reference in both.
+   its layers over the stock data, so a stock squad serves as the reference in both. Revised in item 9.
+6. Art (2026-12-09): the vehicles' 25 models, 73 icons, 2 munitions and 11 actions added to
+   `config/blitzkrieg-copies.json` `art` from the reference check's failures (184 art names);
+   `check-blitzkrieg-references.js` green. The copier takes a model with no mesh (the M21's mortar
+   gunner: `.rgo` and `.rga` only) and gives a mesh texture that no archive holds its stand-in or lists it
+   as missing, as sounds were. Ruling: stand-ins for the M20's occlusion map (the M8's, which its visible
+   mesh uses) and the 76 mm Shermans' maps named with the words reordered (Blitzkrieg holds both orders
+   for its Canadian 76 mm Sherman). Cost if wrong: a texture on the wrong UVs, seen in the manual scene.
+   The half-tracks' `50_cal_ringout_test_2` stays silent: the stock M3's model names it and the stock
+   game lacks it too.
+7. Found 2026-12-09: `build-blitzkrieg-weapons.js --check` failed (83 team files and the team strings)
+   once the vehicles were copied: the teams' gate policy counted the vehicles' copies of Blitzkrieg's
+   submenu marker, the M5's research and the ammunition item as Hedgefire's state. Ruling: the builds
+   are layered, teams first: the weapons build counts the vehicles' copies as Blitzkrieg's (its plan is
+   the same with or without them) and fails if a team comes to name one; the vehicles build uses the
+   teams' copies. Seen failing, fixed, check green with the team files unchanged.
+8. Ruling: the smart retreat leaves out every vehicle with a reinforce radius but the British trucks
+   (it left out the `*halftrack*` blueprints): Blitzkrieg's WC54 ambulance moves and is often at the
+   front, the owner's reason for the half-tracks (2026-12-05). The SCAR module is unchanged; config
+   `halftracks_left_out` became `vehicles_left_out`. Cost if wrong: the WC54 not a retreat point.
+9. Ruling (scale, after reading every number): a squad's reference is the same vehicle in the stock data
+   where there is one (the US Stuart and Priest: the Commonwealth's), else its class; light tanks the
+   Stuart, not the M8 Greyhound, which Blitzkrieg alone doubled in hit points and made 41 % faster (the
+   Chaffee 400 became 200 hit points); the Autocar its M3 chassis, not the CCKW (its manpower became 0).
+   A number whose reference is 0 in either game fails the build unless config `number_references`
+   gives it another reference or keeps Blitzkrieg's (null): the ammunition truck's manpower the jeep's,
+   its munitions kept (no stock vehicle costs any), the jeeps' and WC54's fuel the Greyhound's. Every
+   copied weapon is scaled, not only the hardpoints' (15 were not: the ammunition abilities' slot items,
+   the M16's `add_weapon`, barrages, wreck cook-offs), against a stock weapon Blitzkrieg holds too (the
+   76 mm guns the 75 mm gun: Blitzkrieg has no version of the stock upgunned 76 mm, so the ratio mixed the
+   scales) that hits as the copy does (the Jumbo's HEAT shot the Greyhound's 37 mm, the Stuart's HE the
+   75 mm); both rules fail the build (each seen failing). Long-range modes keep Blitzkrieg's reach over
+   their gun (`range_factor`); the wreck cook-offs keep Blitzkrieg's numbers (its infantry has the stock
+   hit points). Veterancy ranks 1 to 3 take the army's stock vehicle icons (`veterancy_icon_squads`):
+   the Commonwealth's references show none. Cost if wrong: numbers the owner's scene shows, all in the
+   report.
+10. To show the owner: the Shermans' and Jacksons' fuel against their stock references (the 76 mm Jumbo
+    180, the M36B1 173, the stock Pershing 180) is higher than Blitzkrieg's prices suggest against its
+    Pershing (80 and 110 against 150): Blitzkrieg cut the M4's and M10's fuel more than the Pershing's.
+    Within the approved design (one reference per class); the owner decides at the scene.
+11. Ruling: a gate on the vehicles' own state that Hedgefire never has stays (false), what it names copied
+    so it resolves: the armoured jeep's branch for a converted forward HQ (built at the HQ by the other
+    branch), the ambush item of Blitzkrieg's bushes (cover by the other branch), the ammunition items'
+    second slots. Cost if wrong: four small dead files.
+12. Ruling: `docs/changes.md` gets its line with the building layer (Task 4), when the vehicles first
+    appear in a building; the copies alone change nothing a player sees.

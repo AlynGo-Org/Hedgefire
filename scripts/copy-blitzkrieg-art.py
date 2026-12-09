@@ -21,10 +21,10 @@ Settings: config/blitzkrieg-copies.json (`art`). From Blitzkrieg's archives, at 
   scene of 2026-12-07);
 - each action the copies name by its path under art/actions (a weapon's on_fire_actions, a projectile's
   on_detonate_actions: the M5's firing shockwave, the 2-inch mortar shell's), the same way;
-- for a sound or effect a copy names that Blitzkrieg lacks too (its own misspelt names: the M1919A6's
-  m1919_a6_ringout, the 37 mm canister shot's 2w_stuart_shotgun_blast), the file it evidently meant, from a
-  stock archive or Blitzkrieg's, under the name the copy uses (config art.stand_ins), with the samples a
-  sound plays; the rest are listed under `missing`;
+- for a sound, effect or mesh texture a copy names that Blitzkrieg lacks too (its own misspelt names: the
+  M1919A6's m1919_a6_ringout, the 37 mm canister shot's 2w_stuart_shotgun_blast, the M20's occlusion map),
+  the file it evidently meant, from a stock archive or Blitzkrieg's, under the name the copy uses (config
+  art.stand_ins), with the samples a sound plays; the rest are listed under `missing`;
 - in a copied motion tree, the events config art.event_times names, moved to another time (Blitzkrieg's
   gun entity showed its planted gun at 3.86 s of its 3.87 s set-up, which some set-ups did not reach: the
   stock gun's end-of-animation time, 999, instead).
@@ -160,15 +160,30 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         return any(base + suffix in sources.stock for suffix in ('.rgo', '.rgm', '.abp'))
 
     def model_files(base: str):
-        take(base + '.rgm')
         take(base + '.rgo')
+        # A motion object an animator blueprint lists has no mesh: its .rgo and .rga only (the M21's
+        # mortar gunner, the motion its crewman plays in the half-track).
+        take(base + '.rgm', required=False)
         take(base + '.rga', required=False)
         take(base + '.sua', required=False)
         take(base + '.muax', required=False)  # the marker file an entity names (marker_ext file_timestamp)
-        rgm, rgo = relic_chunky.read(out[base + '.rgm']), relic_chunky.read(out[base + '.rgo'])
+        rgo = relic_chunky.read(out[base + '.rgo'])
+        if base + '.rgm' in out:
+            mesh(base)
+        actc = next((c for c, _ in relic_chunky.walk(rgo.chunks) if c.cid == b'ACTC'), None)
+        text = set().union(*(strings(a.data) for a in actc.children)) if actc and actc.children else set()
+        named(text, base)
+
+    def mesh(base: str):
+        """The textures a model's mesh names that no stock archive holds."""
+        rgm = relic_chunky.read(out[base + '.rgm'])
         for c, _ in relic_chunky.walk(rgm.chunks):
             if c.cid == b'TSET':
-                take(f'{c.label}.rgt')
+                texture = f'{c.label}.rgt'.lower().replace('\\', '/')
+                if texture in sources.stock or sources.read(texture) is not None:
+                    take(texture)
+                elif not stand_in(texture):  # Blitzkrieg's own lack: drawn without it there too
+                    missing.append({'texture': texture, 'named_by': base})
         # A mesh may also name a texture by its full path (art\models\...), with or without .rgt: the Pak 40's
         # name their textures so, the Pak 36's one under another model's folder.
         for name in sorted(strings(out[base + '.rgm'])):
@@ -176,9 +191,6 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
             texture = texture if texture.endswith('.rgt') else texture + '.rgt'
             if texture.startswith('art/') and texture not in sources.stock and sources.read(texture) is not None:
                 take(texture)
-        actc = next((c for c, _ in relic_chunky.walk(rgo.chunks) if c.cid == b'ACTC'), None)
-        text = set().union(*(strings(a.data) for a in actc.children)) if actc and actc.children else set()
-        named(text, base)
 
     def named(text: set[str], owner: str):
         """The effects (art/fx/<name>.*) and sounds an action's text names, where no stock archive holds

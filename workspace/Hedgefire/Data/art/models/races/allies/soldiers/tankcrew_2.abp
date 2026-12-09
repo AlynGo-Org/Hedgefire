@@ -1,0 +1,10 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+	"CommonItems.abp",
+	
+
+	"tank_crew\\tank_overall_comp",
+	"helmet\\helmet_G",
+}

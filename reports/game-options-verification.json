@@ -135,7 +135,7 @@
   "counts": {
     "infantry_only": {
       "allies": {
-        "squads": 48,
+        "squads": 74,
         "emplacements": 2
       },
       "allies_commonwealth": {
@@ -186,38 +186,64 @@
           "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
           "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
           "sbps/races/allies/soldiers/heavy_weapon_capture_squad_quad_20mm_allies.rgd",
+          "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
           "sbps/races/allies/vehicles/battle_sim_m3_halftrack_squad_quad.rgd",
           "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
+          "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
           "sbps/races/allies/vehicles/eselschreck_squad.rgd",
+          "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+          "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+          "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
+          "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
           "sbps/races/allies/vehicles/jeep_squad.rgd",
           "sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.rgd",
           "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
           "sbps/races/allies/vehicles/m10_tank_destroyer_reinforcement.rgd",
+          "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
+          "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
           "sbps/races/allies/vehicles/m18_hellcat.rgd",
           "sbps/races/allies/vehicles/m18_hellcat_reinforcement.rgd",
+          "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
           "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
           "sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.rgd",
           "sbps/races/allies/vehicles/m1_57mm_at_squad_reinforcement.rgd",
           "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+          "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
+          "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
+          "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+          "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
           "sbps/races/allies/vehicles/m26_pershing_heavy_tank.rgd",
+          "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
           "sbps/races/allies/vehicles/m26_pershing_heavy_tank_capture.rgd",
           "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.rgd",
           "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad_airborne_sp.rgd",
+          "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+          "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
           "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
           "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+          "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
+          "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
           "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
           "sbps/races/allies/vehicles/m4_sherman_squad_calliope.rgd",
           "sbps/races/allies/vehicles/m4_sherman_squad_crocodile.rgd",
           "sbps/races/allies/vehicles/m4_sherman_squad_sp_m01.rgd",
+          "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+          "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+          "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+          "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
           "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
           "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
           "sbps/races/allies/vehicles/m8_greyhound_squad_reinforcement.rgd",
+          "sbps/races/allies/vehicles/m8_scott_squad.rgd",
+          "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
           "sbps/races/allies/vehicles/sp_boat_m_01.rgd",
           "sbps/races/allies/vehicles/sp_deuce_and_half_m05.rgd",
+          "sbps/races/allies/vehicles/stuart_squad.rgd",
           "sbps/races/allies/vehicles/t17_armoured_car_squad.rgd",
           "sbps/races/allies/vehicles/t17_squad_reinforcement.rgd",
           "sbps/races/allies/vehicles/villers_bocage_deuce_and_a_half_cckw_squad.rgd",
-          "sbps/races/allies/vehicles/villers_bocage_m3_halftrack_squad.rgd"
+          "sbps/races/allies/vehicles/villers_bocage_m3_halftrack_squad.rgd",
+          "sbps/races/allies/vehicles/wc54_dodge_squad.rgd"
         ],
         "entities": [
           "ebps/races/allies/buildings/machine_gun_nest.rgd",
@@ -906,7 +932,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_game_options.scar",
-      "sha256": "c22fa162301de3637a4e7b122cac693fba4c07e23bc4d667f5cdc9ac95ba1b1b"
+      "sha256": "be19fed264aa376f958052048c24e0f560c042e2476a50a488914e6a06486e96"
     },
     {
       "file": "Data/scar/scarutil.scar",
