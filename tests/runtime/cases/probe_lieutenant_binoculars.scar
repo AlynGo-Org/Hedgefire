@@ -1,0 +1,49 @@
+-- Probe (2026-12-09; docs/sniper-spotter.md, Revision 2, the binoculars): the stock binoculars prop is
+-- listed in the US Lieutenant's animator (Races\Allies\Soldiers\Officer_Lieutenant), which the spotter
+-- shares with the stock US Lieutenant and the campaign's McKay. Its state machine starts "invisible";
+-- the spotter rule sets it only on spotters. Does a Lieutenant whose state is never set look as he did?
+-- McKay's command platoon (sbps command_platoon_sp_mckay, his entity officer_sp_mckay on that animator)
+-- in the open, still and then walking; close-ups (orbit 0 and 180, zoom 8) of each. Read against the
+-- same captures with the prop's line taken out of the deployed animator (--no-deployment-check).
+-- Run: python scripts/run-runtime-test.py probe_lieutenant_binoculars --race allies --enemy-race axis --game-option SLOC=1 --timeout 300
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 280
+
+local me = Game_GetLocalPlayer()
+local SQUAD = "sbps/races/allies/soldiers/command_platoon_sp_mckay.lua"
+local group = SGroup_Create("tz_plb_mckay")
+
+local function look(orbit, name)
+	local p = Squad_GetPosition(SGroup_GetSpawnedSquadAt(group, 1))
+	Camera_FocusOnPosition(p, false)
+	pcall(Camera_SetOrbit, orbit)
+	pcall(Camera_SetZoomDist, 8)
+	pcall(Camera_SetDeclination, 0.7)
+	pcall(Misc_ClearSelection)
+	TZ_Capture(name)
+end
+
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+		Util_CreateSquads(me, group, BP_GetSquadBlueprint(SQUAD), TZ_NearStart(30, 30))
+		SGroup_SetInvulnerable(group, true)
+	end},
+	{name = "made", wait = 3, run = function()
+		local squad = SGroup_GetSpawnedSquadAt(group, 1)
+		local parts = {}
+		for i = 0, Squad_Count(squad) - 1 do table.insert(parts, BP_GetName(Entity_GetBlueprint(Squad_EntityAt(squad, i)))) end
+		TZ_Log("info", "McKay's squad: " .. table.concat(parts, ", "))
+		look(0, "still-front")
+	end},
+	{name = "still, behind", wait = 2, run = function() look(180, "still-behind") end},
+	{name = "walk", wait = 1, run = function() Cmd_Move(group, TZ_NearStart(45, 30)) end},
+	{name = "walking", wait = 2, run = function() look(0, "walking") end},
+	{name = "end", wait = 2, run = function() TZ_Check("probe ran", true, "read the captures") end},
+})

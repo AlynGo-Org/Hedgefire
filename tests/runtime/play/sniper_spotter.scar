@@ -1,12 +1,15 @@
--- Manual test scene for the sniper's spotter (docs/sniper-spotter.md), US only:
+-- Manual test scene for the sniper's spotter, Revision 2 (docs/sniper-spotter.md), US only:
 --   python scripts/run-runtime-test.py --play sniper_spotter --race allies --enemy-race axis --game-option SLOC=1
--- A few seconds after the mission starts: 600 manpower, the map not revealed, and 70 m out from the
--- player's start, where the camera goes: a five-star US sniper, selected. His Spotter button (cell 8)
--- calls a spotter for 120 manpower; with the spotter in his squad he sees 110 m and shoots 120 m.
--- Farther down the same lane, in the fog: an enemy rifle squad 95 m from the sniper (Spot, cell 9,
--- reveals it for 10 s), one 105 m away and one 115 m away (seen and shot only with the spotter).
--- The opponent's AI stays off, so the enemy squads stay where they are. Nothing quits: the player
--- closes the game, and the runner then removes its temporary files.
+-- A few seconds after the mission starts: 600 manpower, the map not revealed, and two five-star US
+-- snipers: one beside the HQ (inside its reinforce radius), selected, where the camera goes, and one
+-- 70 m out from the start. The Spotter is bought in the purchase box beside the command grid (200
+-- manpower) only at a reinforcement point: greyed for the sniper out in the field, its tooltip saying
+-- why. The spotter walks out of the HQ and joins his sniper; with him the sniper sees 110 m and shoots
+-- 120 m; standing still out of a fight the spotter raises his binoculars.
+-- Down the lane of the sniper 70 m out, in the fog: an enemy rifle squad 95 m from him (Spot, cell 9,
+-- reveals it for 10 s from where the spotter stands), one 105 m away and one 115 m away (seen and shot
+-- only with the spotter). The opponent's AI stays off, so the enemy squads stay where they are. Nothing
+-- quits: the player closes the game, and the runner then removes its temporary files.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 
@@ -15,12 +18,34 @@ local enemy = nil
 local SNIPER = "sbps/races/allies/soldiers/sniper_squad.lua"
 local ENEMY = "sbps/races/axis/soldiers/grenadier_squad.lua"
 local stage = 0
-local sniper = nil
+local near = nil
 
-local function squads(owner, name, blueprint, dx, dz)
+local function squads(owner, name, blueprint, position)
 	local group = SGroup_CreateIfNotFound("tz_play_ss_" .. name)
-	Util_CreateSquads(owner, group, BP_GetSquadBlueprint(blueprint), TZ_NearStart(dx, dz))
+	Util_CreateSquads(owner, group, BP_GetSquadBlueprint(blueprint), position)
 	return group
+end
+-- Experience in steps until rank 5 (Squad_IncreaseVeterancyRank refuses its arguments).
+local function fiveStars(group)
+	local squad = SGroup_GetSpawnedSquadAt(group, 1)
+	local tries = 0
+	while Squad_GetVeterancyRank(squad) < 5 and tries < 2000 do
+		Squad_IncreaseVeterancyExperience(squad, 25, false, true)
+		tries = tries + 1
+	end
+end
+-- 4 m inside the reinforce radius of the HQ (the player's point nearest its start), toward the lane.
+local function besideHq()
+	local start, best, bestDistance = Player_GetStartingPosition(me), nil, nil
+	local points = Hedgefire_SmartRetreat_Points({me})
+	for i = 1, table.getn(points) do
+		local distance = World_DistancePointToPoint(start, points[i].position)
+		if bestDistance == nil or distance < bestDistance then best, bestDistance = points[i], distance end
+	end
+	local lane = TZ_NearStart(15, 70)
+	local dx, dz = lane.x - best.position.x, lane.z - best.position.z
+	local length = math.sqrt(dx * dx + dz * dz)
+	return World_Pos(best.position.x + dx / length * (best.radius - 4), best.position.y, best.position.z + dz / length * (best.radius - 4))
 end
 
 local function scene()
@@ -34,22 +59,17 @@ local function scene()
 		Player_SetResource(me, RT_Munition, 300)
 		Player_SetResource(me, RT_Fuel, 100)
 	elseif stage == 2 then
-		sniper = squads(me, "sniper", SNIPER, 15, 70)
-		-- Experience in steps until rank 5 (Squad_IncreaseVeterancyRank refuses its arguments).
-		local squad = SGroup_GetSpawnedSquadAt(sniper, 1)
-		local tries = 0
-		while Squad_GetVeterancyRank(squad) < 5 and tries < 2000 do
-			Squad_IncreaseVeterancyExperience(squad, 25, false, true)
-			tries = tries + 1
-		end
-		squads(enemy, "at_95", ENEMY, 110, 70)
-		squads(enemy, "at_105", ENEMY, 120, 70)
-		squads(enemy, "at_115", ENEMY, 130, 70)
+		near = squads(me, "near", SNIPER, besideHq())
+		fiveStars(near)
+		fiveStars(squads(me, "out", SNIPER, TZ_NearStart(15, 70)))
+		squads(enemy, "at_95", ENEMY, TZ_NearStart(110, 70))
+		squads(enemy, "at_105", ENEMY, TZ_NearStart(120, 70))
+		squads(enemy, "at_115", ENEMY, TZ_NearStart(130, 70))
 	elseif stage == 3 then
-		local squad = SGroup_GetSpawnedSquadAt(sniper, 1)
+		local squad = SGroup_GetSpawnedSquadAt(near, 1)
 		Camera_FocusOnPosition(Squad_GetPosition(squad), false)
 		pcall(Misc_SelectSquad, squad, true)
-		TZ_Log("info", "play scene ready: sniper at rank " .. Squad_GetVeterancyRank(squad))
+		TZ_Log("info", "play scene ready: the sniper beside the HQ at rank " .. Squad_GetVeterancyRank(squad))
 		Rule_RemoveMe()
 	end
 end

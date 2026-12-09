@@ -76,6 +76,9 @@ class StubModels(build.Models):
     def shows(self, model):
         return frozenset(self.shown.get(model, ()))
 
+    def exists(self, model):
+        return model in self.shown
+
 
 CONFIG = {
     'archives': {'blueprints': 'stub'},
@@ -172,6 +175,37 @@ class OwnWeaponTests(unittest.TestCase):
     def test_a_missing_blueprint_fails(self):
         result = build.plan(OWN_CONFIG, {'items': ITEMS, 'animators': []}, StubModels({}, OWN_SHOWS))
         self.assertTrue(any('own_weapons' in failure for failure in result['failures']))
+
+
+def prop_config(props):
+    return dict(OWN_CONFIG, own_weapons={'animators': {'races\\allies\\soldiers\\officer_lieutenant':
+                                                       {'variables': ['M1_Carbine_Visible'], 'props': props, 'for': 'ebps/x/spotter.rgd'}}})
+
+
+PROP_SHOWS = dict(OWN_SHOWS, **{'art/models/races/allies/props/binoculars': set()})
+
+
+class OwnPropTests(unittest.TestCase):
+    def test_a_soldiers_own_prop_is_listed_after_his_weapon(self):
+        blueprints = {OFFICER: 'model = { "Weapons\\\\M1911A1_Colt_45", "Officer\\\\Officer" }'}
+        result = build.plan(prop_config(['Allies\\Props\\binoculars']), {'items': ITEMS, 'animators': []}, StubModels(blueprints, PROP_SHOWS))
+        self.assertEqual(result['failures'], [])
+        (officer,) = result['soldiers']
+        self.assertEqual([a['model'] for a in officer['added']], ['Allies\\Soldiers\\Weapons\\M1_Carbine', 'Allies\\Props\\binoculars'])
+        self.assertIn(build.OWN_PROP, officer['text'])
+        self.assertIn('"..\\\\..\\\\Allies\\\\Props\\\\binoculars"', officer['text'])
+        self.assertLess(officer['text'].index('M1_Carbine'), officer['text'].index('binoculars'))
+
+    def test_a_prop_already_listed_adds_nothing(self):
+        blueprints = {OFFICER: 'model = { "Weapons\\\\M1_Carbine", "..\\\\Props\\\\Binoculars" }'}
+        result = build.plan(prop_config(['Allies\\Props\\binoculars']), {'items': ITEMS, 'animators': []}, StubModels(blueprints, PROP_SHOWS))
+        self.assertEqual(result['failures'], [])
+        self.assertIsNone(result['soldiers'][0]['text'])
+
+    def test_a_prop_that_does_not_exist_fails(self):
+        blueprints = {OFFICER: 'model = { "Officer\\\\Officer" }'}
+        result = build.plan(prop_config(['Allies\\Props\\nothing']), {'items': ITEMS, 'animators': []}, StubModels(blueprints, PROP_SHOWS))
+        self.assertTrue(any('own_weapons props' in failure for failure in result['failures']))
 
 
 class HeldPartsTests(unittest.TestCase):

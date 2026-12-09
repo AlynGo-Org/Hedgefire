@@ -1,20 +1,30 @@
--- Case (interactive): the sniper's Spotter button pressed by a posted click (docs/sniper-spotter.md,
--- "Verification"; the owner allowed posted clicks for the Spotter button on 2026-12-05). Real time.
--- A five-star US sniper in the open, selected, the camera on him, 500 manpower, the opponent's AI off.
--- The case logs "ACTION|hover-then-click|2332,1298|..." for cell 8 (docs/runtime-testing.md,
--- "Interactive cases"); the agent moves the mouse there, captures the tooltip about 2 s later, then
--- clicks. Checked from what happened: one drop of 120 manpower and a spotter joining the squad.
+-- Case (interactive): the sniper's Spotter in the purchase box, Revision 2 (docs/sniper-spotter.md;
+-- the owner allowed posted input for the Spotter on 2026-12-05). Real time, the opponent's AI off, no
+-- manpower income.
+-- 1. A five-star US sniper outside every reinforcement point, selected: the panel captured (the Spotter
+--    greyed in the purchase box), then an "ACTION|hover|X,Y|..." line: the agent moves the mouse onto
+--    the button and captures its tooltip, which names the near-point condition. A click there now
+--    takes nothing.
+-- 2. The sniper walks beside the HQ (4 m inside its reinforce radius): the panel captured (the button
+--    available), then "ACTION|hover-then-click|X,Y|...": the agent clicks it. Checked from what
+--    happened: one drop of 200 manpower, a spotter walking out of the HQ, two men in the squad.
+-- BOX: the purchase box's first place (the Spotter's ui_group_position 1) in window coordinates on this
+-- machine (2560 by 1421 client, the frame 8 by 31): the centre of the first package icon of a British
+-- Infantry Section's panel (ui_squad_weapons, run 20261206T205624Z, client 1921,1248), checked against
+-- this case's own captures.
 -- Run: python scripts/run-runtime-test.py ui_sniper_spotter --race allies --enemy-race axis --game-option SLOC=1 --speed 1 --timeout 600
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_MAX_SPEED = 1
-local SESSION = 300
-TZ_WATCHDOG_SECONDS = SESSION + 120
+local SESSION = 240
+TZ_WATCHDOG_SECONDS = 2 * SESSION + 120
 
+local BOX = {x = 1929, y = 1279}
 local me = Game_GetLocalPlayer()
 local SNIPER = "sbps/races/allies/soldiers/sniper_squad.lua"
 local SPOTTER = "ebps/races/allies/soldiers/hedgefire_spotter.lua"
 local PRESENT = "upgrade/allies/hedgefire_spotter_present.lua"
+local COST = 200
 local group = nil
 local state = {drops = {}}
 
@@ -25,40 +35,91 @@ local function hasSpotter()
 	end
 	return false
 end
+local function present()
+	local ok, upgrade = pcall(BP_GetUpgradeBlueprint, PRESENT)
+	return ok and upgrade ~= nil and Squad_HasUpgrade(squad(), upgrade)
+end
+local function select()
+	Camera_FocusOnPosition(Squad_GetPosition(squad()), false)
+	pcall(Misc_ClearSelection)
+	Misc_SelectSquad(squad(), true)
+end
+-- The HQ: the player's reinforcement point nearest its start (as the smart retreat lists them).
+local function hq()
+	local start, best, bestDistance = Player_GetStartingPosition(me), nil, nil
+	local points = Hedgefire_SmartRetreat_Points({me})
+	for i = 1, table.getn(points) do
+		local distance = World_DistancePointToPoint(start, points[i].position)
+		if bestDistance == nil or distance < bestDistance then best, bestDistance = points[i], distance end
+	end
+	return best
+end
+-- Each 0.25 s: a drop of more than 100 manpower in one step is a purchase.
+local function watchDrops()
+	local now = Player_GetResource(me, RT_Manpower)
+	if state.last - now > 100 then table.insert(state.drops, state.last - now) end
+	state.last = now
+end
 
 TZ_Run({
 	{name = "setup", run = function()
 		for i = 1, World_GetPlayerCount() do
 			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
 		end
-		Player_SetResource(me, RT_Manpower, 500)
+		Modify_PlayerResourceRate(me, RT_Manpower, 0)
+		Player_SetResource(me, RT_Manpower, 1000)
 		group = SGroup_CreateIfNotFound("tz_uss_sniper")
-		Util_CreateSquads(me, group, BP_GetSquadBlueprint(SNIPER), TZ_NearStart(30, 30))
+		Util_CreateSquads(me, group, BP_GetSquadBlueprint(SNIPER), TZ_NearStart(30, 70))
 		local tries = 0
 		while Squad_GetVeterancyRank(squad()) < 5 and tries < 2000 do
 			Squad_IncreaseVeterancyExperience(squad(), 25, false, true)
 			tries = tries + 1
 		end
+		state.hq = hq()
+		TZ_Log("info", "the sniper " .. string.format("%.1f", World_DistancePointToPoint(Squad_GetPosition(squad()), state.hq.position)) .. " m from the HQ, its radius " .. state.hq.radius)
 	end},
-	{name = "selected", wait = 3, run = function()
-		TZ_Check("the sniper is alone before the click", Squad_Count(squad()) == 1, Squad_Count(squad()) .. " men")
-		Camera_FocusOnPosition(Squad_GetPosition(squad()), false)
-		Misc_SelectSquad(squad(), true)
+	{name = "1: away, selected", wait = 3, run = function()
+		TZ_Check("the sniper is alone", Squad_Count(squad()) == 1, Squad_Count(squad()) .. " men")
+		select()
+	end},
+	{name = "1: away, the panel", wait = 2, run = function()
+		TZ_Capture("away-panel")
 		state.last = Player_GetResource(me, RT_Manpower)
-		TZ_Log("info", "ACTION|hover-then-click|2332,1298|cell 8, the Spotter button")
+		state.since = World_GetGameTime()
+		TZ_Log("info", "ACTION|hover|" .. BOX.x .. "," .. BOX.y .. "|the Spotter in the purchase box, away from every reinforcement point: capture its tooltip, then click it once")
 	end},
-	-- Each 0.25 s: a drop of more than 100 manpower in one step is the button's price.
-	{name = "the spotter joins after a click", poll = function()
-		local now = Player_GetResource(me, RT_Manpower)
-		if state.last - now > 100 then table.insert(state.drops, state.last - now) end
-		state.last = now
-		return hasSpotter() and Squad_HasUpgrade(squad(), BP_GetUpgradeBlueprint(PRESENT))
+	{name = "1: away, the agent's hover and click", poll = function()
+		watchDrops()
+		return World_GetGameTime() - state.since >= SESSION / 4
+	end, timeout = SESSION / 4 + 5},
+	{name = "1: away, nothing bought", run = function()
+		TZ_Check("away from every point a click takes nothing", table.getn(state.drops) == 0 and not hasSpotter(), table.getn(state.drops) .. " drops")
+		local d = state.hq.radius - 4
+		local p, s = state.hq.position, Squad_GetPosition(squad())
+		local dx, dz = s.x - p.x, s.z - p.z
+		local length = math.sqrt(dx * dx + dz * dz)
+		state.near = World_Pos(p.x + dx / length * d, p.y, p.z + dz / length * d)
+		Cmd_Move(group, state.near)
+	end},
+	{name = "2: beside the HQ", poll = function()
+		return World_DistancePointToPoint(Squad_GetPosition(squad()), state.near) <= 3
+	end, timeout = 60},
+	{name = "2: selected", wait = 2, run = function() select() end},
+	{name = "2: the panel", wait = 2, run = function()
+		TZ_Capture("near-panel")
+		state.last = Player_GetResource(me, RT_Manpower)
+		TZ_Log("info", "ACTION|hover-then-click|" .. BOX.x .. "," .. BOX.y .. "|the Spotter in the purchase box, beside the HQ")
+	end},
+	{name = "2: the spotter joins after the click", poll = function()
+		watchDrops()
+		return hasSpotter() and present()
 	end, timeout = SESSION},
-	{name = "result", wait = 2, run = function()
+	{name = "2: result", wait = 2, run = function()
 		local paid = state.drops[1] or 0
-		TZ_Check("the click takes 120 manpower once", table.getn(state.drops) == 1 and paid >= 118 and paid <= 122,
+		TZ_Check("the click takes 200 manpower once", table.getn(state.drops) == 1 and math.abs(paid - COST) < 0.5,
 			table.getn(state.drops) .. " drops, the first " .. string.format("%.1f", paid))
 		TZ_Check("two men, the second a spotter", Squad_Count(squad()) == 2 and hasSpotter(), Squad_Count(squad()) .. " men")
+		select()
 		TZ_Capture("after-click")
 	end},
 	{name = "done", wait = 3, run = function() end},

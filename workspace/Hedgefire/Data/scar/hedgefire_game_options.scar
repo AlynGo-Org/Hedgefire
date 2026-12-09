@@ -24,7 +24,7 @@
 --   the Reinforce button, the Replacement Depot, a spotter, a heavy weapon's crew. The starting
 --   soldiers, the shops' stand-in squads, a crew's fleeing last man (docs/crew-flight.md) and the
 --   weapons inside a team weapon's squad do not count. At zero every counting squad is locked, which
---   refuses its production and its reinforcement, and so is the Spotter button; what was already
+--   refuses its production and its reinforcement, and so is the sniper's Spotter upgrade; what was already
 --   queued is made and counted below zero. The local player's count shows as an objective with a
 --   counter.
 -- The rule walks players by index and squads in the engine's order, keys its tables by game ID
@@ -685,9 +685,9 @@ Hedgefire_GameOptions = {
 		"ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_starting.lua",
 		"ebps/races/axis_panzer_elite/vehicles/villers_bocage_flakvierling_build_anywhere.lua",
 	},
-	-- Locked at zero with the infantry: the Spotter button (docs/sniper-spotter.md).
-	soldier_abilities = {
-		"abilities/hedgefire_call_spotter.lua",
+	-- Locked at zero with the infantry: the sniper's Spotter upgrade (docs/sniper-spotter.md).
+	soldier_upgrades = {
+		"upgrade/allies/hedgefire_spotter.lua",
 	},
 	-- Company Commanders Off, by army: every commander tree choice and upgrade locked.
 	commander_tree = {
@@ -895,13 +895,13 @@ function Hedgefire_GameOptions_Walk(player, state, count)
 	state.seen = present
 end
 
--- No soldiers left: every counting squad and the Spotter button locked. A squad's production lock
+-- No soldiers left: every counting squad and the Spotter upgrade locked. A squad's production lock
 -- also refuses its reinforcement and greys its Reinforce button, where the reinforce command's own
 -- lock (SCMD_ReinforceUnit) stops neither (probe_reserve_lock, run 20261206T035256Z).
 function Hedgefire_GameOptions_Spend(player, state)
 	local data = Hedgefire_GameOptions
 	Player_SetSquadProductionAvailability(player, data.counted_squads, ITEM_LOCKED)
-	Player_SetAbilityAvailability(player, data.soldier_ability_bps, ITEM_LOCKED)
+	Player_SetUpgradeAvailability(player, data.soldier_upgrade_bps, ITEM_LOCKED)
 	state.spent = true
 end
 
@@ -935,7 +935,7 @@ function Hedgefire_GameOptions_StartReserves(soldiers)
 	local data = Hedgefire_GameOptions
 	data.counted_squads = Hedgefire_GameOptions_Blueprints(BP_GetSquadBlueprint, Hedgefire_GameOptions_Merged(data.infantry))
 	for i = 1, table.getn(data.counted_squads) do data.counted_bps[BP_GetID(data.counted_squads[i])] = true end
-	data.soldier_ability_bps = Hedgefire_GameOptions_Blueprints(BP_GetAbilityBlueprint, data.soldier_abilities)
+	data.soldier_upgrade_bps = Hedgefire_GameOptions_Blueprints(BP_GetUpgradeBlueprint, data.soldier_upgrades)
 	local not_soldiers = Hedgefire_GameOptions_Blueprints(BP_GetEntityBlueprint, data.no_soldiers)
 	for i = 1, table.getn(not_soldiers) do data.no_soldier_bps[BP_GetID(not_soldiers[i])] = true end
 	for p = 1, World_GetPlayerCount() do

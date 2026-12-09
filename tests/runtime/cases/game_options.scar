@@ -17,8 +17,9 @@
 -- - Reserves 100 (HFRS=1): the count starts at 100 and falls by each soldier the player gains: a
 --   squad made (-6), a man reinforced (-1), not a stand-in squad nor a crew's fleeing last man;
 --   below zero it says spent and goes on counting; the counter shows (captures). At zero a squad a
---   man short beside the HQ is not reinforced (the Reinforce order; the US Replacement Depot), and
---   the AI, its reserve spent, makes no infantry beyond what it had queued.
+--   man short beside the HQ is not reinforced (the Reinforce order; the US Replacement Depot), a
+--   five-star US sniper beside the HQ buys no Spotter, and the AI, its reserve spent, makes no
+--   infantry beyond what it had queued.
 -- - Every run: the module met no error applying the options.
 -- - Company Commanders Off (HFCM=1): after a fight the tester has no experience (RT_Action) and no
 --   command points (RT_Command), and no player holds a commander tree choice (capture: the button).
@@ -385,6 +386,38 @@ if O.reserves > 0 then
 			local squad = SGroup_GetSpawnedSquadAt(state.short, 1)
 			TZ_Check("reinforcement is refused at zero", Squad_Count(squad) == 5, Squad_Count(squad) .. " men")
 			TZ_Check("nothing more is counted", reserve() == state.left, tostring(reserve()) .. " against " .. tostring(state.left))
+		end},
+		-- At zero the sniper's Spotter is locked too (docs/sniper-spotter.md): a five-star US sniper beside
+		-- the HQ, where he may buy one, buys none (no drop of its 200 manpower, no spotter walking out).
+		{name = "a five-star sniper beside the HQ", wait = 1, run = function()
+			if Player_GetRaceName(me) ~= "allies" then return end
+			SGroup_DestroyAllSquads(state.short)
+			state.sniper = spawn("sniper", me, "sbps/races/allies/soldiers/sniper_squad.lua", TZ_NearStart(12, 8))
+			local squad, tries = SGroup_GetSpawnedSquadAt(state.sniper, 1), 0
+			while Squad_GetVeterancyRank(squad) < 5 and tries < 2000 do
+				Squad_IncreaseVeterancyExperience(squad, 25, false, true)
+				tries = tries + 1
+			end
+		end},
+		{name = "the Spotter bought at zero", wait = 3, run = function()
+			if state.sniper == nil then return end
+			state.manpower = Player_GetResource(me, RT_Manpower)
+			local ok, upgrade = pcall(BP_GetUpgradeBlueprint, "upgrade/allies/hedgefire_spotter.lua")
+			if TZ_Check("the Spotter upgrade exists", ok and upgrade ~= nil, "") then pcall(Cmd_Upgrade, state.sniper, upgrade, 1, false) end
+		end},
+		{name = "no spotter at zero", wait = 12, run = function()
+			if state.sniper == nil then return end
+			local walking = 0
+			SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+				if Squad_GetBlueprint(squad) == BP_GetSquadBlueprint("sbps/races/allies/soldiers/sniper_squad.lua") and Squad_Count(squad) > 0
+					and Entity_GetBlueprint(Squad_EntityAt(squad, 0)) == BP_GetEntityBlueprint("ebps/races/allies/soldiers/hedgefire_spotter.lua") then
+					walking = walking + 1
+				end
+			end)
+			local now = Player_GetResource(me, RT_Manpower)
+			TZ_Check("the Spotter is locked at zero", now > state.manpower - 100 and walking == 0 and Squad_Count(SGroup_GetSpawnedSquadAt(state.sniper, 1)) == 1,
+				string.format("manpower %.1f -> %.1f, %d walking, %d men", state.manpower, now, walking, Squad_Count(SGroup_GetSpawnedSquadAt(state.sniper, 1))))
+			SGroup_DestroyAllSquads(state.sniper)
 		end},
 		-- The AI under a spent reserve: what it had queued is made, nothing more, and it plays on.
 		{name = "the AI's reserve spent", wait = 3, run = function()

@@ -1,0 +1,201 @@
+-- Probe (2026-12-09): does Spot make the sniper's squad walk toward its point? The owner, playing the
+-- first build's manual scene (2026-12-07): "the squad walks toward the point it is given until it sees
+-- it" (docs/sniper-spotter.md, Revision 2, item 4). Spot is meant to reveal its point from where the
+-- spotter stands, range 110 m.
+-- The spotter rule is removed first, so a US sniper squad made by script keeps both its men (as a
+-- building makes it) and no Spotter button or purchase is needed: a five-star sniper with his spotter
+-- in the open, and an enemy squad in the fog DISTANCE m down his lane, beyond both men's sight (70 m).
+-- Spot is ordered on the enemy's position twice, RECHARGE s apart (its recharge, so the second order
+-- can run): A. to the squad, as the player's click on the squad's command card gives it; B. to the
+-- spotter's entity, as sniper_spotter's stage gave it. For SECONDS s after each order the squad's
+-- distance from where it stood is sampled, and the time the enemy is first seen.
+-- Expected of a Spot that works: the squad moves under 1 m, and the enemy is seen within 3 s.
+-- Answer (runs 20261209T095901Z, 100217Z, 100453Z, on the first build's data): within Spot's 110 m the
+-- squad never moved, ordered as a squad (A) or as the spotter (B), and the enemy showed within 1 s;
+-- nor did a squad whose spotter joined by the first build's button at rank 5, as in the owner's game
+-- (D: 0.0 m). Beyond the range (C, a point 125 m away) the squad walked 15.1 m and stood 109.7 m from
+-- the point: the walk every targeted ability makes into its range. The first run's spotter, made in
+-- the squad, saw 127 m (the rank's); the later runs brought his sight under the enemy's distance.
+-- Run: python scripts/run-runtime-test.py probe_spotter_spot_walk --race allies --enemy-race axis --game-option SLOC=1 --timeout 300
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 280
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+local SNIPER_SQUAD = "sbps/races/allies/soldiers/sniper_squad.lua"
+local SPOTTER = "ebps/races/allies/soldiers/hedgefire_spotter.lua"
+local SPOT = "abilities/hedgefire_spotter_spot.lua"
+local TARGET = "sbps/races/axis/soldiers/grenadier_squad.lua"
+local LANE, DISTANCE, SECONDS, RECHARGE = 70, 95, 8, 32
+local s = SGroup_Create("tz_pssw_sniper")
+local t = SGroup_Create("tz_pssw_target")
+local state = {}
+
+local function f(value) return string.format("%.1f", value) end
+local function squadOf(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function spotter()
+	local squad = squadOf(s)
+	for i = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, i)
+		if Entity_GetBlueprint(entity) == BP_GetEntityBlueprint(SPOTTER) then return entity end
+	end
+	return nil
+end
+
+-- The steps of one order: `label`, and `order` giving it.
+local function phase(label, order)
+	return {
+		{name = label .. ": order", run = function()
+			TZ_Check(label .. ": the enemy hidden before Spot", not Player_CanSeeSquad(me, squadOf(t), false), "")
+			state.from = Squad_GetPosition(squadOf(s))
+			local ok, problem = pcall(order)
+			TZ_Log("info", label .. ": Spot " .. (ok and "ordered" or tostring(problem)))
+			state.ordered, state.moved, state.seen = World_GetGameTime(), 0, nil
+		end},
+		{name = label .. ": watch", poll = function()
+			local now = World_GetGameTime() - state.ordered
+			local moved = World_DistancePointToPoint(state.from, Squad_GetPosition(squadOf(s)))
+			if moved > state.moved then state.moved = moved end
+			if state.seen == nil and Player_CanSeeSquad(me, squadOf(t), false) then
+				state.seen = now
+				TZ_Log("info", label .. ": the enemy seen at " .. f(now) .. " s, the squad " .. f(moved) .. " m from where it stood")
+			end
+			return now >= SECONDS
+		end, timeout = SECONDS + 5},
+		{name = label .. ": result", run = function()
+			TZ_Check(label .. ": the squad stays where it stood", state.moved < 1, "moved up to " .. f(state.moved) .. " m in " .. SECONDS .. " s")
+			TZ_Check(label .. ": the enemy is seen within 3 s", state.seen ~= nil and state.seen <= 3, state.seen and (f(state.seen) .. " s") or "never")
+			pcall(Cmd_Stop, s)
+		end},
+	}
+end
+
+local steps = {
+	{name = "setup", run = function()
+		AI_Enable(enemy, false)
+		if Hedgefire_SniperSpotter_Tick ~= nil then Rule_Remove(Hedgefire_SniperSpotter_Tick) end
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+		Util_CreateSquads(me, s, BP_GetSquadBlueprint(SNIPER_SQUAD), TZ_NearStart(15, LANE))
+		local tries = 0
+		while Squad_GetVeterancyRank(squadOf(s)) < 5 and tries < 2000 do
+			Squad_IncreaseVeterancyExperience(squadOf(s), 25, false, true)
+			tries = tries + 1
+		end
+		SGroup_SetInvulnerable(s, true)
+		Util_CreateSquads(enemy, t, BP_GetSquadBlueprint(TARGET), TZ_NearStart(15 + DISTANCE, LANE))
+		SGroup_SetInvulnerable(t, true)
+		pcall(Squad_SetRetaliationPlan, squadOf(t), "empty-plan")
+		pcall(Squad_SetReactionPlan, squadOf(t), "empty-plan")
+	end},
+	-- A spotter made in the squad takes the rank's sight (127 m read in run 20261209T095901Z, where Spot
+	-- needed no walk); one who joins after rank 5 keeps his 70 m (docs/sniper-spotter.md), as in the
+	-- owner's game, so his sight is brought to 70 m.
+	{name = "ready", wait = 3, run = function()
+		local squad = squadOf(s)
+		TZ_Check("a sniper with his spotter", Squad_Count(squad) == 2 and spotter() ~= nil, Squad_Count(squad) .. " men")
+		local made = Entity_GetSightOuterRadius(spotter())
+		if made > 71 then
+			Modifier_ApplyToEntity(Modifier_Create(MAT_Entity, "modifiers\\sight_radius_modifier.lua", MUT_Multiplication, false, 70 / made, ""), spotter())
+		end
+		TZ_Log("info", "the spotter's sight as made " .. f(made))
+	end},
+	{name = "sights", wait = 1, run = function()
+		local squad = squadOf(s)
+		local sniper = nil
+		for i = 0, Squad_Count(squad) - 1 do
+			if Squad_EntityAt(squad, i) ~= spotter() then sniper = Squad_EntityAt(squad, i) end
+		end
+		TZ_Log("info", "the enemy " .. f(World_DistancePointToPoint(Squad_GetPosition(squad), Squad_GetPosition(squadOf(t)))) .. " m away; sight: spotter "
+			.. f(Entity_GetSightOuterRadius(spotter())) .. ", sniper " .. f(Entity_GetSightOuterRadius(sniper)))
+		-- The rank's 140 m reads 127 (the engine's cap, docs/sniper-spotter.md), so the factor leaves 77 m:
+		-- under the 94 m to the enemy, which is what matters here.
+		TZ_Check("the spotter sees less than the enemy's distance", Entity_GetSightOuterRadius(spotter()) < 90, f(Entity_GetSightOuterRadius(spotter())))
+	end},
+}
+TZ_Append(steps, phase("A (the squad)", function() Cmd_Ability(s, BP_GetAbilityBlueprint(SPOT), Squad_GetPosition(squadOf(t))) end))
+table.insert(steps, {name = "back where it stood", wait = 1, run = function() Cmd_Move(s, TZ_NearStart(15, LANE)) end})
+table.insert(steps, {name = "recharge", wait = RECHARGE, run = function() end})
+TZ_Append(steps, phase("B (the spotter)", function()
+	local eg = EGroup_CreateIfNotFound("tz_pssw_spotter")
+	EGroup_Clear(eg)
+	EGroup_Add(eg, spotter())
+	Cmd_Ability(eg, BP_GetAbilityBlueprint(SPOT), Squad_GetPosition(squadOf(t)))
+end))
+-- C. A point beyond Spot's 110 m (FAR m down the lane): the walk any targeted ability makes into its
+-- range is expected here; logged, not judged.
+local FAR = 125
+table.insert(steps, {name = "C: back", wait = 1, run = function() Cmd_Move(s, TZ_NearStart(15, LANE)) end})
+table.insert(steps, {name = "C: recharge", wait = RECHARGE, run = function() end})
+table.insert(steps, {name = "C: order", run = function()
+	state.from = Squad_GetPosition(squadOf(s))
+	local ok, problem = pcall(Cmd_Ability, s, BP_GetAbilityBlueprint(SPOT), TZ_NearStart(15 + FAR, LANE))
+	TZ_Log("info", "C (beyond the range, " .. FAR .. " m): Spot " .. (ok and "ordered" or tostring(problem)))
+	state.ordered, state.moved = World_GetGameTime(), 0
+end})
+table.insert(steps, {name = "C: watch", poll = function()
+	local moved = World_DistancePointToPoint(state.from, Squad_GetPosition(squadOf(s)))
+	if moved > state.moved then state.moved = moved end
+	return World_GetGameTime() - state.ordered >= 12
+end, timeout = 17})
+table.insert(steps, {name = "C: logged", run = function()
+	TZ_Log("info", "C: the squad moved up to " .. f(state.moved) .. " m in 12 s, and stands "
+		.. f(World_DistancePointToPoint(Squad_GetPosition(squadOf(s)), TZ_NearStart(15 + FAR, LANE))) .. " m from the point")
+	pcall(Cmd_Stop, s)
+end})
+-- D. As in the owner's game of 2026-12-07: a second sniper whose spotter joins by the first build's
+-- button at rank 5, the rule running (only on a build that still has the button), Spot on the enemy.
+local BUTTON = "abilities/hedgefire_call_spotter.lua"
+local d = SGroup_Create("tz_pssw_joined")
+table.insert(steps, {name = "D: a sniper", run = function()
+	local ok, button = pcall(BP_GetAbilityBlueprint, BUTTON)
+	if not ok or button == nil then TZ_Log("info", "D: no Spotter button in this build; skipped") return end
+	SGroup_DestroyAllSquads(s)
+	if Hedgefire_SniperSpotter_Init ~= nil then Hedgefire_SniperSpotter_Init() end
+	Player_SetResource(me, RT_Manpower, 1000)
+	Util_CreateSquads(me, d, BP_GetSquadBlueprint(SNIPER_SQUAD), TZ_NearStart(15, LANE))
+	SGroup_SetInvulnerable(d, true)
+	state.button = button
+end})
+table.insert(steps, {name = "D: rank 5 and the button", wait = 2, run = function()
+	if state.button == nil then return end
+	local tries = 0
+	while Squad_GetVeterancyRank(squadOf(d)) < 5 and tries < 2000 do
+		Squad_IncreaseVeterancyExperience(squadOf(d), 25, false, true)
+		tries = tries + 1
+	end
+	pcall(Cmd_Ability, d, state.button)
+end})
+table.insert(steps, {name = "D: joined", wait = 3, run = function()
+	if state.button == nil then return end
+	local squad = squadOf(d)
+	local joined = nil
+	for i = 0, Squad_Count(squad) - 1 do
+		if Entity_GetBlueprint(Squad_EntityAt(squad, i)) == BP_GetEntityBlueprint(SPOTTER) then joined = Squad_EntityAt(squad, i) end
+	end
+	TZ_Log("info", "D: " .. Squad_Count(squad) .. " men; the joined spotter's sight " .. (joined and f(Entity_GetSightOuterRadius(joined)) or "none")
+		.. "; the enemy seen before Spot: " .. tostring(Player_CanSeeSquad(me, squadOf(t), false)))
+	state.from = Squad_GetPosition(squad)
+	state.seenD = nil
+	local ok, problem = pcall(Cmd_Ability, d, BP_GetAbilityBlueprint(SPOT), Squad_GetPosition(squadOf(t)))
+	TZ_Log("info", "D: Spot " .. (ok and "ordered" or tostring(problem)))
+	state.ordered, state.moved = World_GetGameTime(), 0
+end})
+table.insert(steps, {name = "D: watch", poll = function()
+	if state.button == nil then return true end
+	local moved = World_DistancePointToPoint(state.from, Squad_GetPosition(squadOf(d)))
+	if moved > state.moved then state.moved = moved end
+	if state.seenD == nil and Player_CanSeeSquad(me, squadOf(t), false) then state.seenD = World_GetGameTime() - state.ordered end
+	return World_GetGameTime() - state.ordered >= SECONDS
+end, timeout = SECONDS + 5})
+table.insert(steps, {name = "D: result", run = function()
+	if state.button == nil then return end
+	TZ_Check("D (joined by the button): the squad stays where it stood", state.moved < 1, "moved up to " .. f(state.moved) .. " m in " .. SECONDS .. " s")
+	TZ_Check("D: the enemy is seen within 3 s", state.seenD ~= nil and state.seenD <= 3, state.seenD and (f(state.seenD) .. " s") or "never")
+end})
+TZ_Run(steps)

@@ -404,8 +404,8 @@ no physical input, no focus taken). The case judges what happened itself and end
 is done (`weapon_production_ui`). Posted clicks need the owner's permission for the feature (given for
 base reinforcement on 2026-11-30, weapon production on 2026-12-02, and on 2026-12-05 for the lobby of
 [game-options.md](game-options.md), including the disc prompt and the Relic Online login that open
-over the main menu, the sniper's Spotter button and the shops' new pages) and go only to the test
-game's window.
+over the main menu, the sniper's Spotter button, which its purchase box button replaced in Revision 2,
+and the shops' new pages) and go only to the test game's window.
 
 - Command panel cells in window coordinates on this machine (2560 by 1421 client): columns x = 2026,
   2128, 2230, 2332; rows y = 1197, 1298, 1395 (cells 1 to 12 row by row; 12 is the rally point). The

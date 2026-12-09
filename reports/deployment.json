@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261208T085628421658Z",
+  "deployed_at_utc": "20261209T101626146575Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -27,7 +27,7 @@
     },
     {
       "path": "Hedgefire/HedgefireMod.dll",
-      "sha256": "0b458cd2e2baf1cefb11e47302adc3a8313d211e405db5420d9f2bbac7573cd2"
+      "sha256": "122c3631401a72cd0fc53b06cc3e9c74d18ca464537f0de54a47dd06fcfb4710"
     },
     {
       "path": "Hedgefire/Branding/catalog.json",
@@ -131,7 +131,7 @@
     },
     {
       "path": "Hedgefire/Locale/English/Hedgefire.ucs",
-      "sha256": "114476e6b60bb0a727a185d267d47798cad82116109a82cab4f39b7a2fbceb4b"
+      "sha256": "cad54c00317f86468ccb75098429ececc48a610c549e2b6fc23dbd2890839a80"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/allied_hvap_shell_at_gun.rgd",
@@ -256,10 +256,6 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/facing_ability_mg.rgd",
       "sha256": "17f58717e1613601cef831f59c082a1ec9cd44f513fc6578a280194d22b7cc60"
-    },
-    {
-      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_call_spotter.rgd",
-      "sha256": "309a90ecc2074fc12e196353fa0242823b71429ded43e43306592ec483584c65"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_drop_bar_10.rgd",
@@ -1228,6 +1224,14 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/allies/hedgefire_replacement_depot.rgd",
       "sha256": "42acc498569700fb71d778b9b55957c86e36adb4b65132e4b81a3905ee98590c"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/allies/hedgefire_spotter.rgd",
+      "sha256": "c55764227affd34fbe6c550b654b5b49d78964c44ccaae453045de393d0a5061"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/allies/hedgefire_spotter_near_point.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/allies/hedgefire_spotter_present.rgd",
@@ -2975,15 +2979,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/sniper_squad.rgd",
-      "sha256": "40daef4f1e509f70b89d08dcd62ddc61199618b0ba0daf70a14cfdea02994b85"
+      "sha256": "d017e0e262ca7f7f65af16ea709e3f99c67e31726ef354e6b9eeec5a5ed594e7"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
-      "sha256": "d0a2b39e61eff307991d90145d59f1aa8d7a62996f5cc8baa0c69ee3ce298e7e"
+      "sha256": "7a5dc35ab23baeb1159c94d7fbe5701c99fed57ed148f0c60d6e17d5e3b19135"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.rgd",
-      "sha256": "0ecbadbffa10f00517d4907a4d76d4e090e9d95013943ec30b2d869289d9cc8e"
+      "sha256": "94236413b6957d6f95e0f0aee4a542cbe2c4b3f006f39eac77a78b01a45b4349"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
@@ -4903,7 +4907,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_game_options.scar",
-      "sha256": "8a3426dbc5922b4bf4b02b28ad7c470f0846baafb3a7b4949f108cc885f4b3ae"
+      "sha256": "c22fa162301de3637a4e7b122cac693fba4c07e23bc4d667f5cdc9ac95ba1b1b"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_garrison_repair.scar",
@@ -4915,7 +4919,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_sniper_spotter.scar",
-      "sha256": "92fe052ee183bbaf8d9dcf560f11065e6fc561e75f09c895acef0c7506921ab5"
+      "sha256": "6b8a763853ea378b4e2526ddb7e8bcecc6ee6d089196cf9ca52e3aa5449f3126"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_squad_weapons.scar",
@@ -5188,10 +5192,6 @@
     {
       "path": "Hedgefire/Data/art/ui/ingame/abilities/ability_general_mortar_airburst_enabled.rgt",
       "sha256": "c5e56c17e41e456f0ec39af9132baa69c80ed1c755066798fe8465ba4fcc3b4e"
-    },
-    {
-      "path": "Hedgefire/Data/art/ui/ingame/abilities/hedgefire_call_spotter.rgt",
-      "sha256": "3755a364d49ced5ee3891ec18d79b131addcfd99fc58eff786159ffd606308ab"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_bar.rgt",
@@ -5548,6 +5548,10 @@
     {
       "path": "Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_elite_mortar.rgt",
       "sha256": "339c7b5c9cfdb5b3573d94b8c0f111c678d4284b02b476c1a66c7124419d734c"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/upgrades/hedgefire_spotter.rgt",
+      "sha256": "3755a364d49ced5ee3891ec18d79b131addcfd99fc58eff786159ffd606308ab"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/upgrades/icon_package_anti_tank_m6a3c.rgt",
@@ -6475,7 +6479,7 @@
     },
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/officer_lieutenant.abp",
-      "sha256": "089987f139f462e660d3aa782c492bc92590f98cca4ecfb8d3a2ec9b850d2de3"
+      "sha256": "2de0932f2eff15481e934075a43a86cf3c9f612c91ac9365113afae247953446"
     },
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/paratrooper.abp",
@@ -7386,6 +7390,9 @@
       "sha256": "f7b517a45dd9f37a9e1d56642bacdedcd013806eab39f751dfe6cc92c11cfec0"
     }
   ],
-  "retired": [],
+  "retired": [
+    "Hedgefire/DataAttrib/attrib/abilities/hedgefire_call_spotter.rgd",
+    "Hedgefire/Data/art/ui/ingame/abilities/hedgefire_call_spotter.rgt"
+  ],
   "note": "A file deployed earlier and removed from source is moved to the backup on the next deployment."
 }

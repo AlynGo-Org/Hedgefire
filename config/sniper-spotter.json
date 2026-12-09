@@ -1,13 +1,14 @@
 {
   "design": "docs/sniper-spotter.md",
-  "note": "The sniper's spotter: at rank 5 a US sniper squad's Spotter button (120 manpower) brings a spotter who joins its squad; while he lives the sniper sees 110 m, shoots 120 m and is 25 % more accurate. Numbers: owner, 2026-12-05. The join, the carbine and the sight follow the measurements of 2026-12-05 in the design (Squad_Merge of a temporary squad of the sniper's own blueprint; a building makes the squad with both men, so the SCAR rule takes away a spotter it did not bring).",
+  "note": "The sniper's spotter, Revision 2 (owner, 2026-12-07): at rank 5, while it stands at a reinforcement point of its team, a US sniper squad buys the Spotter in its purchase box (200 manpower); the spotter walks out of that point's building and joins it; while he lives the sniper sees 110 m, shoots 120 m and is 25 % more accurate (owner, 2026-12-05). The join, the carbine and the sight follow the measurements of 2026-12-05 in the design (Squad_Merge of a temporary squad of the sniper's own blueprint; a building makes the squad with both men, so the SCAR rule takes away a spotter it did not bring).",
   "squads": [
     "sbps/races/allies/soldiers/sniper_squad.rgd",
     "sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
     "sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.rgd"
   ],
   "squads_note": "Every US sniper squad that the veterancy layer gives five ranks (the kind sniper of config/veterancy.json, race allies).",
-  "cost": {"manpower": 120},
+  "cost": {"manpower": 200},
+  "cost_note": "The owner's 200 manpower (2026-12-07; the first build's 120). The SCAR rule pays it back when the sniper falls before his spotter reaches him, and charges it for the AI.",
   "spotter": {
     "entity": "ebps/races/allies/soldiers/hedgefire_spotter.rgd",
     "from": "ebps/races/allies/soldiers/sniper.rgd",
@@ -25,13 +26,19 @@
     "template": "upgrade/ability_lock_out.rgd",
     "rank5": "upgrade/allies/hedgefire_spotter_rank5.rgd",
     "present": "upgrade/allies/hedgefire_spotter_present.rgd",
-    "requested": "upgrade/allies/hedgefire_spotter_requested.rgd"
+    "requested": "upgrade/allies/hedgefire_spotter_requested.rgd",
+    "near": "upgrade/allies/hedgefire_spotter_near_point.rgd",
+    "note": "rank5: added by the veterancy layer's rank 5; present: while a spotter this rule brought is in the squad (the bonus's requirement); requested: from a purchase until the spotter joins or falls on his way; near: while the squad stands within the reinforce radius of an active reinforcement point of its team (the Spotter's usage requirement)."
   },
-  "button": {
-    "ability": "abilities/hedgefire_call_spotter.rgd",
-    "template": "abilities/sp/villers_bocage_drop_weapons.rgd",
-    "ui_group_position": 8,
-    "icon": "abilities\\hedgefire_call_spotter"
+  "upgrade": {
+    "file": "upgrade/allies/hedgefire_spotter.rgd",
+    "template": "upgrade/allies/items/allies_paratrooper_anti_tank_package.rgd",
+    "template_note": "A stock US squad package, shown in a squad's purchase box (ui_group unit_upgrade_panel). Its actions, requirements, texts and AI weights go: the SCAR rule answers the purchase, and buys for the AI itself.",
+    "seconds": 5,
+    "seconds_note": "The agent's call (plan Run record): a short purchase; the spotter's walk from the building is the reinforcement-like wait.",
+    "ui_group_position": 1,
+    "ui_group_position_note": "The first place of the purchase box, as the first package of a stock squad (the Rangers' and the Tommies' take 1); the US sniper squad has no other upgrade.",
+    "icon": "upgrades\\hedgefire_spotter"
   },
   "bonus": {
     "ability": "abilities/hedgefire_spotter_bonus.rgd",
@@ -55,7 +62,7 @@
     "recharge": 30
   },
   "icons": {
-    "note": "Exported by scripts/export-spotter-icon.py. The Spotter button's icon is in the family of the stock US reinforcement abilities (soldiers with a white plus at the top right): Codex drew the spotter alone with the top right empty (master and record in design/hedgefire/sniper-spotter); the export fits him into subject_box (left, top, right, bottom; bottom-left anchored) and lays the stock white plus over the top right, pixel for pixel. The template is the stock icon, so size, DXT5 format and chunk layout stay stock. Spot's icon is stock and only checked.",
+    "note": "Exported by scripts/export-spotter-icon.py to the Spotter upgrade's icon (upgrade.icon; the first build's button had the same picture). It is in the family of the stock US reinforcement abilities (soldiers with a white plus at the top right): Codex drew the spotter alone with the top right empty (master and record in design/hedgefire/sniper-spotter); the export fits him into subject_box (left, top, right, bottom; bottom-left anchored) and lays the stock white plus over the top right, pixel for pixel. The template is the stock icon, so size, DXT5 format and chunk layout stay stock. Spot's icon is stock and only checked.",
     "master": "design/hedgefire/sniper-spotter/hedgefire_call_spotter.png",
     "template": "abilities/ability_allied_reinforcements",
     "badge": {
@@ -65,22 +72,33 @@
     },
     "subject_box": [1, 2, 63, 63]
   },
-  "panel_note": "A squad's command card holds fixed controls at 1 to 6 (config/squad-weapons.json, cells.fixed); the US sniper squad's camouflage is at 7. The Spotter button takes 8 and the spotter's Spot 9.",
+  "panel_note": "A squad's command card holds fixed controls at 1 to 6 (config/squad-weapons.json, cells.fixed); the US sniper squad's camouflage is at 7 and the spotter's Spot at 9. The Spotter is bought in the purchase box beside the card, as a squad's weapon packages are (its first upgrade place).",
   "strings": [
     "Spotter",
     "The sniper's spotter: binoculars and a carbine. While he lives his sniper sees and shoots farther and hits more often.",
     "Call Spotter",
-    "A spotter with binoculars joins this five-star sniper. While he lives the sniper sees 110 m, shoots 120 m and hits 25 % more often.",
-    "Costs 120 manpower. Can be called again if the spotter falls.",
+    "A spotter with binoculars walks out of the nearest reinforcement point and joins this five-star sniper. While he lives the sniper sees 110 m, shoots 120 m and hits 25 % more often.",
+    "Costs 200 manpower, given back if the sniper falls before his spotter reaches him. Can be bought again if the spotter falls.",
     "Spot",
     "The spotter looks through his binoculars at a point up to 110 m away and reveals it for 10 seconds.",
     "Recharges in 30 seconds.",
-    "Left-click icon to call a spotter. If he falls, he can be called again."
+    "Only at a reinforcement point"
   ],
-  "strings_note": "The spotter's name and help text, the button's name, help and extra text, Spot's name, help and extra text, and the button's usage line (ui_usage_txt, the green line of its tooltip), in that order (IDs from 19020600).",
+  "strings_note": "The spotter's name and help text, the Spotter upgrade's name, help and extra text, Spot's name, help and extra text, and the line the purchase box's tooltip shows while the sniper stands at no reinforcement point (the near-point requirement's ui_name), in that order (IDs from 19020600).",
   "scar": {
     "template": "scripts/templates/sniper-spotter.scar",
     "module": "Data/scar/hedgefire_sniper_spotter.scar",
-    "interval": 0.5
+    "interval": 0.5,
+    "join_distance": 3,
+    "join_distance_note": "The owner's join within 3 m (design, Revision 2, item 3).",
+    "resend_distance": 2,
+    "front_margin": 2,
+    "back_seconds": 60,
+    "back_note": "A spotter whose sniper fell before he arrived walks back to where he came out and leaves there, or after back_seconds wherever he is.",
+    "still_seconds": 2,
+    "still_step": 0.5,
+    "fight_seconds": 3,
+    "binoculars": {"machine": "binoculars_state", "raised": "ready", "lowered": "unarmed"},
+    "binoculars_note": "The stock binoculars prop's state machine (art/models/races/allies/props/binoculars, WW2ArtHigh: invisible, unarmed, ready, aim, fire; invisible by default) and the states Blitzkrieg's aufklaerung abilities set (animator_set_state: ready, then unarmed). The rule raises them once the spotter has moved under still_step m per interval for still_seconds while his squad, in the open, neither attacked nor was under attack in the last fight_seconds."
   }
 }

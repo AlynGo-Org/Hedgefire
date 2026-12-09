@@ -436,7 +436,8 @@ bunker makes the Wehrmacht's Goliath), and a lock on a blueprint a player cannot
   not the stand-ins) who was not there at the last walk, by entity game ID; a crew's fleeing last
   man and the team weapons inside a squad (42 entity blueprints) do not count. Only the soldiers
   present are remembered, so an id the engine hands out again counts as the new soldier it is. At
-  zero or below, every counting squad and the Spotter button are locked: a squad's production lock
+  zero or below, every counting squad and the sniper's Spotter upgrade (its button until Revision 2 of
+  [sniper-spotter.md](sniper-spotter.md)) are locked: a squad's production lock
   refuses its reinforcement too and greys its Reinforce button, where the reinforce command's own
   lock does neither ([measured](blitzkrieg-architecture.md#measured-in-game)). What was queued is
   made and counted below zero. The Replacement Depot and the AI's spotter ask

@@ -8,4 +8,6 @@ model =
 	"Officer\\Officer",
 	-- Hedgefire: the weapon of his own that this soldier could not show (docs/held-weapon-models.md)
 	"..\\..\\Allies\\Soldiers\\Weapons\\M1_Carbine",
+	-- Hedgefire: the prop of his own that this soldier could not show (docs/held-weapon-models.md)
+	"..\\..\\Allies\\Props\\binoculars",
 }

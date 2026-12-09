@@ -1,6 +1,7 @@
-"""Export the sniper's Spotter button icon from its Codex master (docs/sniper-spotter.md, "The button").
+"""Export the sniper's Spotter upgrade icon from its Codex master (docs/sniper-spotter.md, Revision 2; the
+first build's Spotter button had the same picture).
 
-Settings: config/sniper-spotter.json (`button.icon`, `spot.icon`, `icons`).
+Settings: config/sniper-spotter.json (`upgrade.icon`, `spot.icon`, `icons`).
 
 1. Codex drew the spotter alone on a transparent square, the top right corner left empty
    (design/hedgefire/sniper-spotter, the prompt and review in the `.json` beside the master). The
@@ -44,7 +45,7 @@ def build(config: dict) -> dict:
     image = fitted(Image.open(master), icons['subject_box'])
     image.alpha_composite(badge_layer(STOCK, icons['badge']))
     encoded, expected = encode(image, template)
-    name = config['button']['icon'].replace('\\', '/')
+    name = config['upgrade']['icon'].replace('\\', '/')
     return {'name': name, 'master': master, 'template': template, 'target': TARGET / f'{name}.rgt',
             'encoded': encoded, 'expected': expected, 'spot': stock_texture(config['spot']['icon'])}
 

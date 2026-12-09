@@ -1,6 +1,7 @@
 'use strict';
-// The sniper's spotter (docs/sniper-spotter.md): at rank 5 a US sniper's Spotter button brings a
-// spotter into his squad; while the spotter lives the sniper sees, shoots and hits farther.
+// The sniper's spotter (docs/sniper-spotter.md): at rank 5, at a reinforcement point of its team, a US
+// sniper's squad buys the Spotter in its purchase box and a spotter walks out to join it (Revision 2);
+// while the spotter lives the sniper sees, shoots and hits farther.
 // Settings: config/sniper-spotter.json. In-game test: tests/runtime/cases/sniper_spotter.scar.
 //
 //   node scripts/build-sniper-spotter.js --write   write the blueprints, strings, the SCAR module and the report
@@ -11,11 +12,13 @@
 //   own carbine, the five-star sniper's sight, no cost and no population, and the Spot ability);
 // - his carbine (the M1 carbine with its distances divided by the multipliers the squad's weapon
 //   modifiers give him once he has joined, so he fires as far as a stock carbine);
-// - three marker upgrades (copies of the stock marker ability_lock_out): the rank-5 mark, which the
-//   veterancy layer's rank 5 adds to the US sniper squads; the spotter's presence; the request;
-// - the Spotter button (a squad ability for 120 manpower, shown at rank 5 while the squad has neither a
-//   spotter nor a request, which adds the request), the bonus (an always-on squad ability while the
-//   presence mark holds: sight, range and accuracy) and Spot (the spotter's targeted reveal);
+// - four marker upgrades (copies of the stock marker ability_lock_out): the rank-5 mark, which the
+//   veterancy layer's rank 5 adds to the US sniper squads; the spotter's presence; the request (from
+//   a purchase until he joins); the near-point mark (while the squad stands at a reinforcement point);
+// - the Spotter upgrade (a squad upgrade in the purchase box for 200 manpower, shown at rank 5 while the
+//   squad has neither a spotter nor one on his way, bought only with the near-point mark; the SCAR rule
+//   answers it), the bonus (an always-on squad ability while the presence mark holds: sight, range and
+//   accuracy) and Spot (the spotter's targeted reveal);
 // - the `sniper-spotter` strings, Data/scar/hedgefire_sniper_spotter.scar from
 //   scripts/templates/sniper-spotter.scar, the mod's scarutil.scar (scripts/lib/scarutil.js);
 // - reports/sniper-spotter-verification.json (with --write).
@@ -40,14 +43,14 @@ const luaNumber = value => String(Number(value.toPrecision(6)));
 const optional = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
 const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entries);
 const NO_ACTION = 'action\\ability_action\\no_action.lua';
+const NO_UPGRADE_ACTION = 'action\\upgrade_action\\no_action.lua';
 const NO_MODIFIER = 'modifiers\\no_modifier.lua';
 const REQUIRED_NONE = 'requirements\\required_none.lua';
 const SQUAD_UPGRADE = 'requirements\\required_squad_upgrade.lua';
-const UPGRADE_ADD = 'action\\ability_action\\upgrade_add.lua';
 const APPLY_MODIFIERS = 'action\\ability_action\\apply_modifiers_action.lua';
 const REVEAL = 'action\\ability_action\\reveal_area.lua';
 const firstId = localization.firstId('sniper-spotter');
-assert.equal(config.strings.length, 9, 'Nine strings: the spotter, the button, Spot, the button\'s usage line');
+assert.equal(config.strings.length, 9, 'Nine strings: the spotter, the upgrade, Spot, the near-point requirement\'s line');
 const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
 const reportPath = path.join(lib.kit, 'reports/sniper-spotter-verification.json');
 const previousReport = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : null;
@@ -95,7 +98,7 @@ function putRequirement(requirements, node, label) {
 }
 
 // --- Markers and the carbine ------------------------------------------------------------------
-for (const key of ['rank5', 'present', 'requested']) files.push({relative: config.markers[key], candidate: lib.readVanilla(config.markers.template)});
+for (const key of ['rank5', 'present', 'requested', 'near']) files.push({relative: config.markers[key], candidate: lib.readVanilla(config.markers.template)});
 files.push({relative: config.spotter.weapon, candidate: edit(config.spotter.weapon_from, data => {
   const range = lib.fieldAt(data, ['weapon_bag', 'range']).value;
   const divide = (table, name) => {
@@ -133,28 +136,42 @@ files.push({relative: config.spotter.entity, candidate: edit(config.spotter.from
   lib.field(abilities, 'ability_01').value = toRef(config.spot.ability);
 })});
 
-// --- The button, the bonus and Spot ---------------------------------------------------------------
-files.push({relative: config.button.ability, candidate: edit(config.button.template, data => {
-  const bag = lib.field(data, 'ability_bag').value;
-  for (const list of tables(optional(bag, 'action_list'))) {
-    assert(tables(list.value).every(e => e.value.reference === NO_ACTION), `${config.button.template}: ${list.name} must be empty`);
+// --- The Spotter upgrade, the bonus and Spot -------------------------------------------------------
+files.push({relative: config.upgrade.file, candidate: edit(config.upgrade.template, data => {
+  const bag = lib.field(data, 'upgrade_bag').value;
+  assert.equal(optional(bag, 'ui_group'), 'unit_upgrade_panel', `${config.upgrade.template}: not a purchase box item`);
+  // The template's own actions go: the SCAR rule answers the purchase.
+  const actions = lib.field(bag, 'actions').value;
+  for (const entry of tables(actions)) {
+    if (entry.value.reference !== NO_UPGRADE_ACTION) lib.replaceNode(actions, entry.name, lib.instance(NO_UPGRADE_ACTION));
   }
-  lib.setField(bag, 'ui_group_position', config.button.ui_group_position);
-  lib.setField(bag, 'enable_in_hold', false);
-  lib.setField(bag, 'recharge_time', 0);
-  lib.setField(lib.field(bag, 'cost').value, 'manpower', config.cost.manpower);
-  setUi(lib.field(bag, 'ui_info').value, config.button.icon, firstId + 2);
-  lib.setField(bag, 'ui_usage_txt', firstId + 8);
+  const time = lib.field(bag, 'time_cost').value;
+  lib.setField(time, 'time_seconds', config.upgrade.seconds);
+  const cost = lib.field(time, 'cost').value;
+  for (const resource of cost.entries.filter(entry => entry.name !== '$REF')) lib.setField(cost, resource.name, 0);
+  lib.setField(cost, 'manpower', config.cost.manpower);
+  lib.setField(bag, 'ui_group_position', config.upgrade.ui_group_position);
+  lib.setField(bag, 'has_speech_code', false);
+  setUi(lib.field(bag, 'ui_info').value, config.upgrade.icon, firstId + 2);
+  // No weight for the AI's own planner: the SCAR rule buys for the AI.
+  (function zero(table) {
+    for (const entry of table.entries) {
+      if (entry.value?.entries) zero(entry.value);
+      else if (typeof entry.value === 'number') entry.value = 0;
+    }
+  })(lib.field(bag, 'ai_info').value);
   const requirements = lib.field(bag, 'requirements').value;
-  // The template's own slot item requirement (a Drop button's) goes; the button's three marks remain.
+  // The template's own requirements (its submenu mark and its squad size) go.
   for (const entry of tables(requirements)) {
     if (entry.value.reference !== REQUIRED_NONE) lib.replaceNode(requirements, entry.name, lib.instance(REQUIRED_NONE));
   }
-  putRequirement(requirements, squadUpgrade(config.markers.rank5, true, 'usage_and_display'), config.button.ability);
-  putRequirement(requirements, squadUpgrade(config.markers.present, false, 'usage_and_display'), config.button.ability);
-  putRequirement(requirements, squadUpgrade(config.markers.requested, false, 'usage_and_display'), config.button.ability);
-  const add = lib.replaceNode(lib.fieldAt(bag, ['action_list', 'start_self_actions']).value, 'action_01', lib.instance(UPGRADE_ADD));
-  lib.setField(add, 'upgrade', toRef(config.markers.requested));
+  putRequirement(requirements, squadUpgrade(config.markers.rank5, true, 'usage_and_display'), config.upgrade.file);
+  putRequirement(requirements, squadUpgrade(config.markers.present, false, 'usage_and_display'), config.upgrade.file);
+  putRequirement(requirements, squadUpgrade(config.markers.requested, false, 'usage_and_display'), config.upgrade.file);
+  putRequirement(requirements, squadUpgrade(config.upgrade.file, false, 'usage_and_display'), config.upgrade.file);
+  const near = squadUpgrade(config.markers.near, true, 'usage');
+  lib.setField(near, 'ui_name', firstId + 8);
+  putRequirement(requirements, near, config.upgrade.file);
 })});
 files.push({relative: config.bonus.ability, candidate: edit(config.bonus.template, data => {
   const bag = lib.field(data, 'ability_bag').value;
@@ -229,6 +246,16 @@ const scarData = [
   `\trank5 = "${luaPath(config.markers.rank5)}",`,
   `\tpresent = "${luaPath(config.markers.present)}",`,
   `\trequested = "${luaPath(config.markers.requested)}",`,
+  `\tnear = "${luaPath(config.markers.near)}",`,
+  `\tupgrade = "${luaPath(config.upgrade.file)}",`,
+  `\tjoin_distance = ${luaNumber(config.scar.join_distance)},`,
+  `\tresend_distance = ${luaNumber(config.scar.resend_distance)},`,
+  `\tfront_margin = ${luaNumber(config.scar.front_margin)},`,
+  `\tback_seconds = ${luaNumber(config.scar.back_seconds)},`,
+  `\tstill_seconds = ${luaNumber(config.scar.still_seconds)},`,
+  `\tstill_step = ${luaNumber(config.scar.still_step)},`,
+  `\tfight_seconds = ${luaNumber(config.scar.fight_seconds)},`,
+  `\tbinoculars = {machine = "${config.scar.binoculars.machine}", raised = "${config.scar.binoculars.raised}", lowered = "${config.scar.binoculars.lowered}"},`,
 ].join('\n') + '\n';
 const DATA_MARK = '--@DATA@--\n';
 const template = fs.readFileSync(path.join(lib.kit, config.scar.template), 'latin1');
@@ -272,10 +299,13 @@ if (fs.existsSync(dataPath(scarutil.path))) {
   const lines = fs.readFileSync(dataPath(scarutil.path), 'latin1').split(/\r?\n/);
   verify(lines.filter(line => line === importLine).length === 1, `${scarutil.path}: imports ${importLine} once`);
 }
-// The button's texture is the mod's own (a missing texture shows as BAD UI); Spot's is stock and
-// checked against WW2Art.sga by the export.
-const buttonIcon = `Data/art/ui/ingame/${config.button.icon.replaceAll('\\', '/')}.rgt`;
-verify(fs.existsSync(dataPath(buttonIcon)), `${buttonIcon}: run scripts/export-spotter-icon.py`);
+// The upgrade's texture is the mod's own (a missing texture shows as BAD UI); Spot's is stock and
+// checked against WW2Art.sga by the export. The first build's button and its texture are gone.
+const upgradeIcon = `Data/art/ui/ingame/${config.upgrade.icon.replaceAll('\\', '/')}.rgt`;
+verify(fs.existsSync(dataPath(upgradeIcon)), `${upgradeIcon}: run scripts/export-spotter-icon.py`);
+for (const retired of ['DataAttrib/attrib/abilities/hedgefire_call_spotter.rgd', 'Data/art/ui/ingame/abilities/hedgefire_call_spotter.rgt']) {
+  verify(!fs.existsSync(dataPath(retired)), `${retired}: the first build's Spotter button, replaced by the upgrade (Revision 2); delete it`);
+}
 
 if (write && !failures.length) {
   fs.writeFileSync(reportPath, JSON.stringify({

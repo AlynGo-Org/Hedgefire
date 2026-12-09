@@ -2315,6 +2315,10 @@
      "variables": [
       "m1_carbine_visible"
      ]
+    },
+    {
+     "model": "Allies\\Props\\binoculars",
+     "variables": []
     }
    ]
   }
@@ -2357,7 +2361,7 @@
   },
   {
    "file": "art/models/races/allies/soldiers/officer_lieutenant.abp",
-   "sha256": "089987f139f462e660d3aa782c492bc92590f98cca4ecfb8d3a2ec9b850d2de3"
+   "sha256": "2de0932f2eff15481e934075a43a86cf3c9f612c91ac9365113afae247953446"
   },
   {
    "file": "art/models/races/allies/soldiers/paratrooper.abp",

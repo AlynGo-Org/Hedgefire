@@ -33,6 +33,10 @@
       "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
     },
     {
+      "file": "upgrade/allies/hedgefire_spotter_near_point.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
       "file": "weapon/allies/small_arms/single_fire/rifle/hedgefire_spotter_carbine.rgd",
       "sha256": "f0e3bb7a7388e02d8854b1d597a48516a58540ac2f4ad78d65075273c48ddae1"
     },
@@ -41,8 +45,8 @@
       "sha256": "f06646ff5483e60a2d01c8b4a3f78d223db26336b0bb3879957c9a1f2450c02c"
     },
     {
-      "file": "abilities/hedgefire_call_spotter.rgd",
-      "sha256": "309a90ecc2074fc12e196353fa0242823b71429ded43e43306592ec483584c65"
+      "file": "upgrade/allies/hedgefire_spotter.rgd",
+      "sha256": "c55764227affd34fbe6c550b654b5b49d78964c44ccaae453045de393d0a5061"
     },
     {
       "file": "abilities/hedgefire_spotter_bonus.rgd",
@@ -56,7 +60,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_sniper_spotter.scar",
-      "sha256": "92fe052ee183bbaf8d9dcf560f11065e6fc561e75f09c895acef0c7506921ab5"
+      "sha256": "6b8a763853ea378b4e2526ddb7e8bcecc6ee6d089196cf9ca52e3aa5449f3126"
     },
     {
       "file": "Data/scar/scarutil.scar",
@@ -78,11 +82,11 @@
     ],
     [
       19020603,
-      "A spotter with binoculars joins this five-star sniper. While he lives the sniper sees 110 m, shoots 120 m and hits 25 % more often."
+      "A spotter with binoculars walks out of the nearest reinforcement point and joins this five-star sniper. While he lives the sniper sees 110 m, shoots 120 m and hits 25 % more often."
     ],
     [
       19020604,
-      "Costs 120 manpower. Can be called again if the spotter falls."
+      "Costs 200 manpower, given back if the sniper falls before his spotter reaches him. Can be bought again if the spotter falls."
     ],
     [
       19020605,
@@ -98,7 +102,7 @@
     ],
     [
       19020608,
-      "Left-click icon to call a spotter. If he falls, he can be called again."
+      "Only at a reinforcement point"
     ]
   ],
   "runtime_test": "python scripts/run-runtime-test.py sniper_spotter --race allies --enemy-race axis (tests/runtime/cases/sniper_spotter.scar)"

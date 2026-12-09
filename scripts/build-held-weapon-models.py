@@ -44,6 +44,7 @@ BLITZKRIEG_ART = KIT / 'reports/blitzkrieg-art.json'
 RACES = 'art/models/races'
 OWN = 'Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)'
 OWN_WEAPON = 'Hedgefire: the weapon of his own that this soldier could not show (docs/held-weapon-models.md)'
+OWN_PROP = 'Hedgefire: the prop of his own that this soldier could not show (docs/held-weapon-models.md)'
 Sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga']
 
 
@@ -185,6 +186,10 @@ class Models:
 
     def covered(self, blueprint: str, text: str | None = None) -> set[str]:
         return set().union(*(self.shows(model) for model in self.models(blueprint, text)))
+
+    def exists(self, model: str) -> bool:
+        """Whether the stock archive holds the model (a path without extension): its object or its mesh."""
+        return any(self.objects.read(model + extension) is not None for extension in ('.rgo', '.rgm'))
 
     def shows(self, model: str) -> frozenset[str]:
         """The variables that show some of the model's meshes (none when it has no .rgo, a mesh only)."""
@@ -1317,6 +1322,16 @@ def plan(config: dict, facts: dict, models: Models) -> dict:
         added, result, problems = extend(config, models, blueprint, text, {v.lower() for v in spec['variables']},
                                          OWN_WEAPON)
         failures += problems
+        # Props of his own, listed as Blitzkrieg lists them in its soldiers' animators: the sniper's
+        # spotter's binoculars, whose state machine the spotter rule sets (docs/sniper-spotter.md).
+        listed = set(models.models(blueprint, result))
+        props = [prop for prop in spec.get('props', []) if resolve(f'{RACES}/x', prop.replace('\\', '/')) not in listed]
+        for prop in props:
+            if not models.exists(resolve(f'{RACES}/x', prop.replace('\\', '/'))):
+                failures.append(f'{prop}: no such model in the stock archive (own_weapons props)')
+        if props:
+            result = with_models(text if result is None else result, props, blueprint, OWN_PROP)
+            added += [{'model': prop, 'variables': []} for prop in props]
         soldiers.append({'animator': key, 'blueprint': blueprint, 'squads': [], 'for': spec['for'],
                          'added': added, 'text': result})
     return {'variables': variables, 'soldiers': soldiers, 'outside': outside, 'failures': failures,

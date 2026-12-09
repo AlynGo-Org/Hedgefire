@@ -1,14 +1,19 @@
 # Sniper spotter
 
-A US sniper who reaches his fifth star can call a spotter: a second man with a carbine and binoculars
-who joins his squad and, while he lives, lets the sniper see and hit farther and more surely.
-Request 4 of the owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
+A US sniper who reaches his fifth star can get a spotter: a second man with a carbine and binoculars
+who joins his squad and, while he lives, lets the sniper see and hit farther and more surely. Since
+Revision 2 the squad buys him in its purchase box while it stands at a reinforcement point, and he
+walks out of that point's building to join it.
+Request 4 of the owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)); Revision 2 is
+row 3 of the requests of 2026-12-07 ([roadmap](roadmap.md#requests-of-2026-12-07)).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the
-owner's), **built on 2026-12-06** and tested in game in Skirmish ([Verification](#verification)),
-verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together));
-the owner's manual test is pending. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
-Where the build departs from the design below, [As built](#as-built) says how and why.
+Status: **designed and approved by the owner on 2026-12-05**, **built on 2026-12-06** and verified on
+2026-12-07 ([Verification](#verification)); the owner's manual test of 2026-12-07 led to
+[Revision 2](#revision-2-approved-2026-12-07), **approved on 2026-12-07 and built on 2026-12-09**
+([As built (Revision 2)](#as-built-revision-2); plan:
+[plans/2026-12-09-sniper-spotter-revision-2.md](plans/2026-12-09-sniper-spotter-revision-2.md)). The
+sections from [Design](#design) to [Verification](#verification) describe the first build; Revision 2
+replaces its button, cost and arrival and keeps the rest.
 
 ## Decisions (owner, 2026-12-05)
 
@@ -69,6 +74,77 @@ fifth star was not known).
    Hedgefire for the spotter's animator, self-contained; the rule sets "ready" while the spotter
    stands still and neither attacks nor is under attack, and "unarmed" otherwise.
 6. **The AI** buys the upgrade when its five-star sniper has the marker.
+
+## As built (Revision 2)
+
+Built on 2026-12-09 by the same build ([`scripts/build-sniper-spotter.js`](../scripts/build-sniper-spotter.js),
+[`config/sniper-spotter.json`](../config/sniper-spotter.json), the squad layer and the SCAR template),
+with the binoculars through [`scripts/build-held-weapon-models.py`](../scripts/build-held-weapon-models.py)
+and the Reserves lock through [`scripts/build-game-options.js`](../scripts/build-game-options.js). The
+plan's Run record holds the rulings.
+
+- **The Spotter** is `upgrade/allies/hedgefire_spotter`, made from the stock US squad package
+  `allies_paratrooper_anti_tank_package` (a purchase box item) with its actions, requirements, texts and
+  AI weights cleared: 200 manpower, 5 s, the first place of the purchase box, the same picture as the
+  first build's button (`upgrades\hedgefire_spotter`). Its requirements: the rank-5 mark present, the
+  presence mark, the request mark and itself absent (`usage_and_display`: hidden otherwise), and the
+  near-point mark present (`usage`: greyed elsewhere, its tooltip line "Only at a reinforcement
+  point"). The US sniper squads list it in their upgrade list; the cell-8 button and its icon are gone.
+- **The near-point mark** (`hedgefire_spotter_near_point`, a copy of the stock marker) is held by every
+  US sniper squad that stands within the reinforce radius of an active reinforcement point of its team,
+  as `Hedgefire_SmartRetreat_Points` lists them; the rule adds and removes it each half second.
+- **The arrival.** The rule takes a bought upgrade off the squad, adds the request mark and makes the
+  spotter at the front of the nearest point's building (its centre plus its radius and 2 m, toward the
+  sniper): a squad of the sniper's own blueprint with its sniper destroyed at once, as the first build
+  joined him. It sends him to the sniper again whenever the sniper has moved 2 m or he stops, and
+  merges him within 3 m of a sniper in the open; beside a sniper inside a structure or vehicle he waits.
+  A walking spotter killed: the request mark goes, the upgrade can be bought again, nothing is paid
+  back. The sniper killed first: his player gets the 200 manpower back at once, and the spotter walks
+  back to where he came out and leaves (or after 60 s). A purchase that finds a spotter there or on his
+  way is paid back.
+- **The AI**: an AI player's five-star sniper holding the near-point mark, with neither spotter nor
+  walker, gets one when its player has 200 manpower and the Reserves option allows a soldier; the rule
+  takes the manpower and makes the walker.
+- **Binoculars**: the stock binoculars prop (`Allies\Props\binoculars`, as Blitzkrieg's soldiers list
+  it) is added to the US Lieutenant's animator the spotter uses; its state machine `binoculars_state`
+  starts `invisible`. The rule sets `ready` (raised) once a joined spotter has moved under 0.5 m per
+  half second for 2 s while his squad, in the open, neither attacked nor was under attack in the last
+  3 s, and `unarmed` otherwise (`Entity_SetAnimatorState`, only on a change);
+  `Hedgefire_SniperSpotter_Binoculars(entity)` gives the state for the cases.
+- **The Reserves option** locks the Spotter upgrade at zero (`Player_SetUpgradeAvailability`), as it
+  locked the button.
+- **Spot** is unchanged: the walk the owner saw (item 4) did not reproduce within its 110 m range
+  (`probe_spotter_spot_walk`, runs `20261209T095901Z`, `100217Z`, `100453Z`): ordered to the squad, as
+  the command card gives it, or to the spotter, and with a spotter joined as in the owner's game, the
+  squad stayed where it stood (0.0 m) and a hidden enemy 94 m away showed within 1 s. Given a point
+  125 m away, beyond the range, the squad walked 15.1 m and stopped 109.7 m from it, the walk every
+  targeted ability makes into its range; the targeting ring shows the range. Stage G of
+  `sniper_spotter` holds the no-walk within range. Refusing a point beyond the range, or another
+  range, is the owner's to decide.
+
+### Verification (Revision 2)
+
+- `sniper_spotter` (rewritten for Revision 2; its header lists the stages A to O): red on the first
+  build's data at C (no near-point mark) and D (no walker), run `20261209T100709Z`; on the built
+  revision 63 checks, no failure, run `20261209T102214Z`. Measured there: the spotter came out 5 s
+  after the purchase, 9.8 m from the HQ's centre (its radius 6.3 m) and 12 m from the sniper, and
+  joined him 1.9 m from where the sniper had been sent on; the sniper sees 110 m with him (the
+  control 70 m) and fires at 108 m; Spot left the squad where it stood and showed a hidden squad 96 m
+  away within 1 s, for 11 s; the price came back the moment the sniper fell, and the walking spotter
+  left; the AI's sniper got none outside its points and one beside its HQ, for 200 manpower; the
+  binoculars read `ready` while he stood still, `unarmed` while he moved and while the squad fought.
+  The spotter reads 110 m of sight himself now (the first build measured 70 m).
+- `ui_sniper_spotter` (real time, posted input), 7 checks, no failure, run `20261209T102450Z`: the
+  Spotter shows in the purchase box's first place; away from every point it is greyed, its tooltip
+  says "Requires: Only at a reinforcement point" (captured on the hover), and a click takes
+  nothing; beside the HQ it is bright, one click took 200 manpower once and the spotter joined 9.3 s
+  later; with him in the squad the box is empty and Spot shows at cell 9. The panel still reads
+  "Sniper (1/1)", as with the first build.
+- The binoculars, looked at: the spotter standing still holds them at his face, the carbine in his
+  other hand (run `20261209T101905Z`). The campaign's McKay, on the same animator and never given a
+  state, shows no binoculars in hand with the prop listed or without it (`probe_lieutenant_binoculars`,
+  runs `20261209T102854Z` and `103215Z` with it, `103017Z` and `103338Z` without); his idle stance
+  differed between runs either way.
 
 ## Precedents and measurements
 

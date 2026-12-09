@@ -17,7 +17,7 @@
 //   HQ truck, which is a base; or a towed gun, a squad with a gun's entity), the emplacements (gun
 //   nests and bunkers, not trenches) and the abilities that call in such squads;
 // - reserves: the squads whose men count (infantry and towed guns, not the shops' stand-ins), the
-//   entities in them that are no soldiers (team weapons), and the Spotter button, locked at zero;
+//   entities in them that are no soldiers (team weapons), and the sniper's Spotter upgrade, locked at zero;
 // - Company Commanders Off: every upgrade of the army's commander trees (the race blueprint's
 //   company_commander_tree_NN, each tree's choice, lock_upgrade, and its upgrade_rowNN_colNN), which
 //   luaconsts.scar's UPG.COMMANDER_TREE lists only in part (no Panzer Elite tree).
@@ -109,7 +109,7 @@ const typesOf = relative => {
 };
 const standin = lib.readConfig('weapon-production.json').standin.folder;
 const crewWeapons = new Set(lib.readConfig('crew-flight.json').weapons);
-const spotterAbility = lib.readConfig('sniper-spotter.json').button.ability;
+const spotterUpgrade = lib.readConfig('sniper-spotter.json').upgrade.file;
 const squads = RACES.flatMap(race => blueprints(`sbps/races/${race}`).map(relative => {
   const data = readData(relative);
   const units = optional(optional(data, 'squad_loadout_ext'), 'unit_list');
@@ -217,8 +217,8 @@ const scarData = [
   '\t},',
   `\t-- The entities in those squads that are no soldiers: team weapons (${noSoldiers.length}).`,
   `\tno_soldiers = ${luaList('\t', noSoldiers)},`,
-  '\t-- Locked at zero with the infantry: the Spotter button (docs/sniper-spotter.md).',
-  `\tsoldier_abilities = ${luaList('\t', [spotterAbility])},`,
+  '\t-- Locked at zero with the infantry: the sniper\'s Spotter upgrade (docs/sniper-spotter.md).',
+  `\tsoldier_upgrades = ${luaList('\t', [spotterUpgrade])},`,
   '\t-- Company Commanders Off, by army: every commander tree choice and upgrade locked.',
   '\tcommander_tree = {',
   ...RACES.map(race => `\t\t${race} = ${luaList('\t\t', commanderTree[race])},`),

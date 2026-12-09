@@ -153,8 +153,9 @@
   },
   "own_weapons": {
     "note": "Soldiers who hold a weapon of their own whose model their animator lacks, with the variables to cover; the build adds the models (config models) as it does for the weapons a soldier picks up. The sniper's spotter (docs/sniper-spotter.md) wears the US Lieutenant's model, whose animator lists his Colt .45 only, and carries a carbine (M1_Carbine_Visible), which the US riflemen's animator shows with this model.",
+    "props_note": "Props (paths under art/models/races) the build adds after the weapons, as Blitzkrieg lists them in its soldiers' animators: the stock binoculars prop (WW2ArtHigh: a soldier rig, its state machine binoculars_state, invisible by default, so a Lieutenant whose state is never set looks as before), whose ready state the sniper spotter rule sets while the spotter stands still (docs/sniper-spotter.md, Revision 2, item 5).",
     "animators": {
-      "races\\allies\\soldiers\\officer_lieutenant": {"variables": ["m1_carbine_visible"], "for": "ebps/races/allies/soldiers/hedgefire_spotter.rgd"}
+      "races\\allies\\soldiers\\officer_lieutenant": {"variables": ["m1_carbine_visible"], "props": ["Allies\\Props\\binoculars"], "for": "ebps/races/allies/soldiers/hedgefire_spotter.rgd"}
     }
   },
   "not_soldiers": {
