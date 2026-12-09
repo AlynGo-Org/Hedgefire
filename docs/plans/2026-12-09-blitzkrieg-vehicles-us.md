@@ -89,6 +89,28 @@ the end of this plan, keep going.
 - [ ] Art: the vehicles' models and icons in `config/blitzkrieg-copies.json` `art`, copied by
   `scripts/copy-blitzkrieg-art.py`; `scripts/check-blitzkrieg-references.js` green.
 
+Implementation notes for Task 3 (read 2026-12-09):
+
+- Share, do not copy, the weapons build's helpers: move `toRef`, `toRelative` (lower case), `bkFile`
+  (`copies.layers`), `stockHas`, `readBk`, `copyPath` (`copies.stock_prefix`), `leaf`/`setLeaf`, the
+  weapon-bag `scale` (with `copies.scale`), `referenceBags` and `applyLayers` from
+  `scripts/build-blitzkrieg-weapons.js` into `scripts/lib/blitzkrieg-source.js`; the weapons build
+  imports them and its `--check` stays green.
+- `modHas` for the vehicles: the mod source holds the file and this build did not write it, so a
+  team's copy (the weapons build's) is used as it is, never copied or scaled twice.
+- The gate policy (`context.gate` of `scripts/lib/blitzkrieg-copy.js`): a binary expression
+  `recurse`; a requirement naming a node of `commander_nodes` gets that doctrine's upgrade and `keep`;
+  one naming research (`inventory[].research`, `research_elsewhere`) or a reward's upgrade (`rewards`)
+  `keep` (the walk copies it); any other `drop`, listed in the report.
+- The scale: the reference squad's entity (Hedgefire's: stock; Blitzkrieg's: its layer's file, else
+  stock) against the copy's entity: `health_ext.hitpoints`, `moving_ext.speed_max`, the cost and time of
+  `cost_ext.time_cost`, the population; each number the copy's times stock over Blitzkrieg's reference.
+  Weapons pair by role through a weapon reference table (config `weapon_references`: a pattern on the
+  Blitzkrieg weapon's path to a stock weapon: tank guns, vehicle machine guns, rockets, mortars,
+  howitzers), scaled by the shared `scale`; a weapon a team's copy already scaled is left.
+- Rewards: the medals of `rewards` copied (with their images under `art/ui/ingame/medals`, by
+  `copy-blitzkrieg-art.py` `art.textures`) and their strings.
+
 ### Task 4: The building layer
 
 - [ ] `scripts/lib/blitzkrieg-vehicles.js` `apply(relative, data)`: the squads into the production list,
