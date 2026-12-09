@@ -1,0 +1,157 @@
+-- Probe (2026-12-09; row 4 of the requests of 2026-12-07, docs/squad-weapons.md, "Decisions (owner,
+-- 2026-12-07)"): how a crewman who picks a weapon up behaves with his team weapon, before the design.
+-- Run against a probe build: the deployed Panzer Elite heavy_machine_gun_section and mortar_section
+-- given squad_item_slot_ext can_pick_up true and num_slots 3 (the stock crews cannot pick up), with
+-- --no-deployment-check, and the deployment restored after; on the deployed mod as built the crews
+-- pick nothing up, which is the control.
+-- Panzer Elite tester, the opponent's AI off, each team on a lane of its own:
+-- 1. A Panzerschreck on the ground 4 m from the team: the team is ordered to pick it up
+--    (SCMD_PickUpSlotItem); 15 s later its items and its men are logged (which entity holds what) and
+--    captured.
+-- 2. An enemy halftrack 35 m away, held above half health: the team is ordered to attack it; for 20 s
+--    each second is logged: whether the squad attacks, and the halftrack's health; then captured
+--    (does the team weapon fire, does the man with the schreck fire it).
+-- 3. An enemy rifle squad 40 m away, held above half health: the same, 20 s.
+-- 4. Ordered 20 m back: captured walking (does the crew carry its weapon, does the man keep the
+--    schreck), then set up again in place (ordered to attack the rifle squad) and captured.
+-- Answer (runs 20261209T111807Z as built, 112310Z against the probe build): as built neither crew picks
+-- anything up. Given can_pick_up and three slots, each picked the Panzerschreck up ("Panzerschreck
+-- Obtained"; one item), kept it while carrying its weapon and setting it up again, and its weapon kept
+-- firing: the MG42 at the half-track (health 1.0 to 0.8; the control 0.7) and at the riflemen (to 0.8;
+-- the control 0.6), the mortar at the riflemen (to 0.4; the control 0.3). No Panzerschreck shot was seen
+-- in the 20 s against the half-track (the mortar team's left it at 1.0, the control's mortar 0.8).
+-- Run: python scripts/run-runtime-test.py probe_crew_pickup --race axis_panzer_elite --enemy-race allies --game-option SLOC=1 --timeout 600 --no-deployment-check
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 580
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+local TEAMS = {
+	{id = "mg42", squad = "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_section.lua", lane = 70},
+	{id = "mortar", squad = "sbps/races/axis_panzer_elite/soldiers/mortar_section.lua", lane = 100},
+}
+local SCHRECK = BP_GetSlotItemBlueprint("slot_item/axis_panzerschreck.lua")
+local SCHRECK_GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/axis_panzerschreck_item.lua")
+local HALFTRACK = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m3_halftrack_squad.lua")
+local RIFLES = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local groups = {}
+
+local function f(value) return string.format("%.1f", value) end
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+-- The team's men and their blueprints, and its items.
+local function describe(team)
+	local squad = squadOf(groups[team.id])
+	if squad == nil then return "gone" end
+	local parts = {}
+	for i = 0, Squad_Count(squad) - 1 do table.insert(parts, BP_GetName(Entity_GetBlueprint(Squad_EntityAt(squad, i)))) end
+	return Squad_Count(squad) .. " entities (" .. table.concat(parts, ", ") .. "), " .. Squad_GetSlotItemCount(squad) .. " items, "
+		.. Squad_GetNumSlotItem(squad, SCHRECK) .. " schrecks"
+end
+local function health(sg)
+	local squad = squadOf(sg)
+	if squad == nil then return 0 end
+	local sum = 0
+	for i = 0, Squad_Count(squad) - 1 do sum = sum + Entity_GetHealthPercentage(Squad_EntityAt(squad, i)) end
+	return sum / math.max(Squad_Count(squad), 1)
+end
+local function look(team, tag)
+	local squad = squadOf(groups[team.id])
+	if squad == nil then return end
+	Camera_FocusOnPosition(Squad_GetPosition(squad), false)
+	pcall(Camera_SetOrbit, 0)
+	pcall(Camera_SetZoomDist, 14)
+	pcall(Camera_SetDeclination, 0.6)
+	pcall(Misc_ClearSelection)
+	TZ_Capture(team.id .. "-" .. tag)
+end
+local function hold(sg)
+	pcall(Squad_SetInvulnerableMinCap, squadOf(sg), 0.5, -1)
+	pcall(Squad_SetRetaliationPlan, squadOf(sg), "empty-plan")
+	pcall(Squad_SetReactionPlan, squadOf(sg), "empty-plan")
+end
+
+local steps = {
+	{name = "setup", run = function()
+		AI_Enable(enemy, false)
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+		for i = 1, table.getn(TEAMS) do
+			local team = TEAMS[i]
+			groups[team.id] = SGroup_Create("tz_pcp_" .. team.id)
+			Util_CreateSquads(me, groups[team.id], BP_GetSquadBlueprint(team.squad), TZ_NearStart(20, team.lane))
+			SGroup_SetInvulnerable(groups[team.id], true)
+			local ground = EGroup_Create("tz_pcp_ground_" .. team.id)
+			Util_CreateEntities(nil, ground, SCHRECK_GROUND, TZ_NearStart(24, team.lane), 1)
+			team.ground = ground
+		end
+	end},
+}
+for i = 1, table.getn(TEAMS) do
+	local team = TEAMS[i]
+	TZ_Append(steps, {
+		{name = team.id .. ": as made", wait = 2, run = function() TZ_Log("info", team.id .. " as made: " .. describe(team)) end},
+		{name = team.id .. ": pick up", run = function()
+			local ok, problem = pcall(Command_SquadEntity, me, groups[team.id], SCMD_PickUpSlotItem, team.ground, false)
+			TZ_Log("info", team.id .. ": pick-up order " .. (ok and "sent" or ("raised " .. tostring(problem))))
+		end},
+		{name = team.id .. ": picked", wait = 15, run = function()
+			TZ_Log("info", team.id .. " 15 s later: " .. describe(team) .. ", schrecks left on the ground " .. EGroup_CountSpawned(team.ground))
+			look(team, "1-picked")
+			team.halftrack = SGroup_Create("tz_pcp_halftrack_" .. team.id)
+			Util_CreateSquads(enemy, team.halftrack, HALFTRACK, TZ_NearStart(55, team.lane))
+			hold(team.halftrack)
+		end},
+		{name = team.id .. ": attack the halftrack", wait = 2, run = function()
+			team.since, team.next = World_GetGameTime(), 0
+			Cmd_Attack(groups[team.id], team.halftrack)
+		end},
+		{name = team.id .. ": against the halftrack", poll = function()
+			local now = World_GetGameTime() - team.since
+			if now >= team.next then
+				local ok, attacking = pcall(Squad_IsAttacking, squadOf(groups[team.id]), 1)
+				TZ_Log("info", team.id .. " vs halftrack at " .. f(now) .. " s: attacking " .. tostring(ok and attacking) .. ", halftrack health " .. f(health(team.halftrack)))
+				team.next = team.next + 2
+			end
+			return now >= 20
+		end, timeout = 25},
+		{name = team.id .. ": the halftrack seen", run = function()
+			look(team, "2-halftrack")
+			SGroup_DestroyAllSquads(team.halftrack)
+			team.rifles = SGroup_Create("tz_pcp_rifles_" .. team.id)
+			Util_CreateSquads(enemy, team.rifles, RIFLES, TZ_NearStart(60, team.lane))
+			hold(team.rifles)
+		end},
+		{name = team.id .. ": attack the rifles", wait = 2, run = function()
+			team.since, team.next = World_GetGameTime(), 0
+			Cmd_Attack(groups[team.id], team.rifles)
+		end},
+		{name = team.id .. ": against the rifles", poll = function()
+			local now = World_GetGameTime() - team.since
+			if now >= team.next then
+				local ok, attacking = pcall(Squad_IsAttacking, squadOf(groups[team.id]), 1)
+				TZ_Log("info", team.id .. " vs rifles at " .. f(now) .. " s: attacking " .. tostring(ok and attacking) .. ", rifles health " .. f(health(team.rifles)))
+				team.next = team.next + 2
+			end
+			return now >= 20
+		end, timeout = 25},
+		{name = team.id .. ": the rifles seen", run = function() look(team, "3-rifles") end},
+		{name = team.id .. ": back", wait = 1, run = function() Cmd_Move(groups[team.id], TZ_NearStart(1, team.lane)) end},
+		{name = team.id .. ": walking", wait = 4, run = function()
+			TZ_Log("info", team.id .. " walking: " .. describe(team))
+			look(team, "4-walking")
+		end},
+		{name = team.id .. ": set up again", wait = 12, run = function() Cmd_Attack(groups[team.id], team.rifles) end},
+		{name = team.id .. ": set up", wait = 12, run = function()
+			TZ_Log("info", team.id .. " set up again: " .. describe(team))
+			look(team, "5-set-up")
+			SGroup_DestroyAllSquads(team.rifles)
+		end},
+	})
+end
+table.insert(steps, {name = "end", wait = 1, run = function() TZ_Check("probe ran", true, "read the log and the captures") end})
+TZ_Run(steps)

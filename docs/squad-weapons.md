@@ -59,6 +59,38 @@ the sniper spotter; [roadmap](roadmap.md)):
 - A crew keeps serving its team weapon; how a crewman who picks a weapon up behaves with the gun is
   measured with probes before the design.
 
+### Measured for the design (2026-12-09)
+
+- **Who cannot pick up today:** among the multiplayer squads of `sbps/races/<army>/soldiers`, 72 of
+  137 can; the others are the British machine gun and mortar sections (and the commandos'), the
+  Panzer Elite machine gun and mortar sections, the officer squads (Wehrmacht, Panzer Elite, the US
+  command platoon), the medics, and the crews that capture enemy guns (`heavy_weapon_capture_*`).
+  The US and Wehrmacht machine gun and mortar teams already can.
+- **A crew that picks up** (`probe_crew_pickup`, runs `20261209T111807Z` as built and `112310Z`
+  with the Panzer Elite machine gun and mortar sections given `can_pick_up` and three slots): as built
+  neither picked anything up; so changed, each took a Panzerschreck from the ground, kept it while
+  carrying its weapon and setting it up again, and its weapon went on firing at riflemen and at a
+  half-track. No Panzerschreck shot was seen in the 20 s against the half-track: the crew served its
+  own weapon.
+
+### Design (proposed 2026-12-09, for the owner's approval)
+
+1. **Every infantry squad picks up:** every squad of `sbps/races/<army>/soldiers` whose members are
+   soldiers, or soldiers and a team weapon, campaign blueprints included, gets `can_pick_up`; the
+   capacity layer already applies to it once it can ([1. Capacity](#1-capacity)).
+2. **Slots per man without a special weapon of his own:** the full strength (rank 5's soldier
+   excluded, as now) less the men whose own weapon is a sniper rifle or a flamethrower; a picked or
+   bought weapon fills a slot as today. The team weapon's entity takes no slot. A squad left with no
+   slot (a sniper alone) stays unable to pick up.
+3. **Crews keep their gun:** nothing else changes for a crew: it serves its weapon, carries the
+   picked weapon along, and Drop shows for it as for any squad.
+4. **Cases:** `squad_weapons_*` extended to a crew of each army, an officer squad and a medic squad,
+   each seen unable to pick up before the change.
+
+Questions for the owner: the US sniper squad with its spotter (one slot for the spotter, or none for
+the squad); the medics (they would fight with what they pick up); the officer squads and the gun
+capture crews (both included by item 1).
+
 ## How the stock game holds weapons (measured)
 
 Probes in `tests/runtime/cases/`, stock data, 2026-12-01:
