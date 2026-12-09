@@ -65,7 +65,7 @@ const dropItems = new Set(config.types.flatMap(type => type.items));
 // --- Squads in scope -----------------------------------------------------------------------
 const vanillaSquads = walk(path.join(lib.vanilla, 'sbps')).map(f => path.relative(lib.vanilla, f).replaceAll('\\', '/'));
 const modSquads = walk(path.join(lib.source, 'sbps')).map(f => path.relative(lib.source, f).replaceAll('\\', '/')).filter(r => !fs.existsSync(path.join(lib.vanilla, r)));
-const squads = [...vanillaSquads, ...modSquads].sort().map(relative => ({relative, data: layer.fileData(relative)})).filter(squad => layer.inScope(squad.data));
+const squads = [...vanillaSquads, ...modSquads].sort().map(relative => ({relative, data: layer.fileData(relative)})).filter(squad => layer.inScope(squad.relative, squad.data));
 assert.equal(squads.filter(s => !modSquads.includes(s.relative)).length, config.expect.squads, `${config.expect.squads} item-carrying stock squads`);
 
 // --- Packages ------------------------------------------------------------------------------
@@ -185,7 +185,10 @@ function ownership(relative) {
 function withoutLayer(data) {
   const copy = layer.strip(data);
   const slots = get(copy, 'squad_item_slot_ext');
-  if (slots) lib.setField(slots, 'num_slots', 0);
+  if (slots) {
+    lib.setField(slots, 'num_slots', 0);
+    lib.setField(slots, 'can_pick_up', false);
+  }
   const ext = get(copy, 'squad_upgrade_ext');
   if (ext && typeof get(ext, 'number_of_slots') === 'number') lib.setField(ext, 'number_of_slots', 0);
   return JSON.stringify(lib.canonical(copy));
@@ -246,8 +249,9 @@ function abilityBase() {
   return {data, bag};
 }
 const cellsUsed = new Map(config.types.map(type => [type.id, new Set()]));
-for (const entry of squadEntries) for (const type of config.types) if (entry.cells[type.role] !== null) cellsUsed.get(type.id).add(entry.cells[type.role]);
-const withoutDrop = squadEntries.filter(entry => entry.cells.anti_tank === null || entry.cells.machine_gun === null).map(entry => entry.relative);
+// A squad the rule leaves with no slot (cells null) gets no Drop button and is not listed as lacking one.
+for (const entry of squadEntries) for (const type of config.types) if (entry.cells && entry.cells[type.role] !== null) cellsUsed.get(type.id).add(entry.cells[type.role]);
+const withoutDrop = squadEntries.filter(entry => entry.cells && (entry.cells.anti_tank === null || entry.cells.machine_gun === null)).map(entry => entry.relative);
 const abilityFiles = [];
 config.types.forEach((type, index) => {
   for (const cell of [...cellsUsed.get(type.id)].sort((a, b) => a - b)) {
@@ -370,7 +374,9 @@ if (write && !failures.length) {
     files: files.map(({relative, candidate}) => ({file: relative, sha256: lib.sha(candidate)})),
     data_files: dataFiles.map(({relative, text}) => ({file: relative, sha256: lib.sha(Buffer.from(text, 'latin1'))})),
     strings: localization.featureEntries('squad-weapons'),
-    runtime_tests: ['python scripts/run-runtime-test.py squad_weapons_drop --race <race>', 'python scripts/run-runtime-test.py squad_weapons_capacity --race <race> --timeout 900'],
+    runtime_tests: ['python scripts/run-runtime-test.py squad_weapons_drop --race <race> --game-option SLOC=1',
+      'python scripts/run-runtime-test.py squad_weapons_capacity --race <race> --timeout 900',
+      'python scripts/run-runtime-test.py squad_weapons_crews --race <race> --enemy-race <other side> --game-option SLOC=1 --timeout 900'],
   };
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');
 }

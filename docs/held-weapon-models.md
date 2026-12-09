@@ -91,15 +91,29 @@ twice (the stock DLC1 list dropped the MP40 that Pioneers list themselves).
    by the light machine guns' motion (item 4). Both flamethrowers show on one
    variable, so a soldier gets his own side's: the Allied one for US and British soldiers, the Axis
    one for Wehrmacht and Panzer Elite soldiers. Each override is the stock file with the added models
-   before its table's closing brace. 21 soldier animators, campaign ones included; outside it: two
-   team weapons in campaign loadouts, and `maximillian_voss_tank`, which only the Tiger Ace archive
-   holds (config `not_soldiers`, `not_mounted`). A soldier whose own weapon's model his animator
-   lacks is listed with that weapon's variables (config `own_weapons`) and gets the model the same
-   way: the sniper's spotter ([sniper-spotter.md](sniper-spotter.md)) wears the US Lieutenant's
-   model, whose animator shows only his Colt .45, and carries a carbine, so the Lieutenant's
-   animator gets the stock carbine model (`m1_carbine_visible`); the two models share no mesh name,
-   so the campaign's Lieutenant keeps his Colt. Without it the spotter fired with empty hands
-   (run `20261205T234015Z`).
+   before its table's closing brace. The facts read a squad's soldier rows only, so a crew's team
+   weapon or gun is not taken for a soldier. 32 soldier animators since every squad of men picks
+   weapons up (2026-12-09, [squad-weapons.md](squad-weapons.md#as-built-2026-12-09)): the machine gun,
+   mortar and gun crews and the officers came in; outside it: `maximillian_voss_tank`, which only the
+   Tiger Ace archive holds (config `not_mounted`; `not_soldiers` named the two campaign commando
+   squads' guns until the facts left guns out). Three kinds of blueprint are not taken from the stock
+   archive as they are:
+   - **Blitzkrieg's crews** (the 82nd's paratroopers, the Panzer Elite's camouflaged crews, the British
+     2-inch and 4.2-inch mortar crews; `config/blitzkrieg-copies.json` `art.held_blueprints`): this
+     build reads their blueprints from Blitzkrieg's archives and writes them with the added models;
+     `scripts/copy-blitzkrieg-art.py` copies what they list but not them. Without Blitzkrieg installed
+     each is kept as written while it matches the report.
+   - **The US machine gunners' blueprint** (`races\allies\soldiers\mg_gunner`), which the motion tree
+     (item 3) writes with Blitzkrieg's carried guns: the soldier's models are added to that text and
+     the one file is written.
+   - **A soldier in both lists**: one whose own weapon's model his animator lacks is listed with that
+     weapon's variables (config `own_weapons`) and gets the model the same way, in the same override
+     as the weapons he may pick up: the sniper's spotter ([sniper-spotter.md](sniper-spotter.md))
+     wears the US Lieutenant's model, whose animator shows only his Colt .45, and carries a carbine,
+     so the Lieutenant's animator gets the stock carbine model (`m1_carbine_visible`), and since
+     2026-12-09 the shops' weapons for the command platoon's Lieutenant; the two models share no mesh
+     name, so the campaign's Lieutenant keeps his Colt. Without it the spotter fired with empty hands
+     (run `20261205T234015Z`).
 2. **Held heavy machine guns** (config `heavy_machine_guns`). Each gun gets a held model, its own
    variable (`hf_<id>_visible`) and a Hedgefire copy of its weapon:
    - The model (`build-held-weapon-models.py`): a carried (sync) model's meshes, shown on the gun's
@@ -431,6 +445,25 @@ Skirmish on `2p_argentan_crossroads` at speed 8; run ids are folders under `repo
 - **Data**: `build-held-weapon-models.py --check`, `copy-blitzkrieg-art.py --check`,
   `check-blitzkrieg-references.js`, `build-blitzkrieg-weapons.js --check`, `check-identity.py` and
   `manage.py check`: ok.
+
+### The crews (2026-12-09)
+
+Every squad of men picks weapons up since 2026-12-09 ([squad-weapons.md](squad-weapons.md#as-built-2026-12-09)),
+so the animators of the machine gun, mortar and gun crews and of the officers came into item 1: 32
+soldier animators, 48 overrides, 433 models added; the build's tests 70 of 70 (two new: a blueprint
+given as a base text is extended in place of the stock one; Blitzkrieg's crew blueprints are read from
+Blitzkrieg and a blueprint they include from the mod; one changed: a soldier in both lists gets one
+override).
+
+- **Looked at** (`squad_weapons_crews` in real time, a close-up of every squad after its pick-up):
+  every crewman, officer and gun crewman shows the anti-tank weapon he picked up in his hands, the
+  copied Blitzkrieg crews included (the 82nd's M1919A4 team, the Panzer Elite 120 mm crew in
+  camouflage, the British 2-inch and 4.2-inch mortar crews), and the US Lieutenant with the
+  spotter's carbine model kept (runs `20261209T183317Z` US, `183711Z` Wehrmacht, `184047Z` Panzer
+  Elite, `184432Z` British).
+- Seen on the way, not this build's: the US command platoon, a campaign squad no multiplayer building
+  makes, shows "BAD UI" as its symbol above the Lieutenant when a script makes it: its icon
+  (`units\unit_allied_officer`) is in no stock archive.
 
 ## Manual test scene
 

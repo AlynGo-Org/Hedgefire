@@ -355,6 +355,10 @@
   "squads": [
     {
       "relative": "sbps/races/allies/soldiers/airborne_infantry.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -369,6 +373,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/airborne_infantry_at_crew.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -383,6 +391,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -397,6 +409,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp_noupgrade.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -411,6 +427,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/airborne_infantry_sp_m07.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -425,6 +445,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/battle_sim_airborne_infantry_recoilless.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -439,6 +463,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/battle_sim_ranger_team_bazooka.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -453,6 +481,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/battle_sim_rifleman_squad_bar.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -466,7 +498,47 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/allies/soldiers/command_platoon.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/command_platoon_sp_mckay.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/allies/soldiers/engineer_infantry.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -483,6 +555,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -499,6 +575,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -515,6 +595,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -531,6 +615,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/flamethrower_test.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -546,7 +634,137 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
-      "relative": "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
+      "relative": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_machine_gun_section_airborne_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_machine_gun_section_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_machine_gun_section_sp_m07.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_machine_gun_section_sp_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -560,7 +778,587 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_25_pounder.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_lig18.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mg.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        2,
+        2
+      ],
+      "cells": {
+        "anti_tank": 11,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/la_fiere_heavy_machine_gun_section_airborne.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/mortar_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/mortar_section_airborne.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/mortar_section_airborne_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/mortar_section_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/mortar_section_sp_m07.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/mortar_section_sp_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/allies/soldiers/ranger_team.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -575,6 +1373,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/ranger_team_sp_bazooka.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -589,6 +1391,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/rifleman_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -603,6 +1409,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/rifleman_squad_deadforever_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -617,6 +1427,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/rifleman_squad_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -631,6 +1445,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/rifleman_squad_sp_m01.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -645,6 +1463,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/rifleman_squad_sp_medic.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         1,
         1
@@ -659,6 +1481,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/rifleman_squad_sp_tutorial.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -673,6 +1499,10 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -686,7 +1516,173 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/vehicles/m1_57mm_at_squad_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad_airborne_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/allies_commonwealth/soldiers/captain.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         1,
         1
@@ -700,7 +1696,47 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/allies_commonwealth/soldiers/commando_hmg_squad.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
       "relative": "sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -715,6 +1751,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         3
@@ -729,6 +1769,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -743,9 +1787,13 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/commando_squad_57mm_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
-        4
+        3
       ],
       "cells": {
         "anti_tank": 7,
@@ -757,9 +1805,13 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/commando_squad_mg42_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
-        4
+        3
       ],
       "cells": {
         "anti_tank": 7,
@@ -771,6 +1823,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/commando_squad_no_veterancy_bonus.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         6,
         6
@@ -785,20 +1841,25 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/commando_squad_sniper_sp.rgd",
+      "can_pick_up": [
+        true,
+        false
+      ],
       "num_slots": [
         6,
-        1
+        0
       ],
-      "cells": {
-        "anti_tank": 12,
-        "machine_gun": null
-      },
+      "cells": null,
       "companions": [],
       "upgrade_count_unlimited": false,
       "written_by": "build-squad-weapons.js"
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -815,6 +1876,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/flamethrower_test.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -830,7 +1895,497 @@
       "written_by": "build-squad-weapons.js"
     },
     {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_passenger.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_reinforcement.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_88.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_bofors.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mg.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        2,
+        2
+      ],
+      "cells": {
+        "anti_tank": 11,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_quad_20mm_allies.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
       "relative": "sbps/races/allies_commonwealth/soldiers/infantry_piper_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -847,6 +2402,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         1,
         1
@@ -861,6 +2420,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/lieutenant_sp_m08.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         2,
         1
@@ -874,7 +2437,47 @@
       "written_by": "build-squad-weapons.js"
     },
     {
+      "relative": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        2,
+        2
+      ],
+      "cells": {
+        "anti_tank": 11,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/allies_commonwealth/soldiers/rifleman_squad_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -891,6 +2494,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/sapper_anim_test_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -905,6 +2512,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -921,6 +2532,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         2,
         2
@@ -935,6 +2550,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -951,6 +2570,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -967,6 +2590,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/tommy_squad_starting.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -981,6 +2608,10 @@
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/vehicle_crew_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         3
@@ -996,7 +2627,173 @@
       "written_by": "build-squad-weapons.js"
     },
     {
+      "relative": "sbps/races/allies_commonwealth/soldiers/vickers_mmg_section_mobile.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/villers_bocage_mortar_section_mobile.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        2
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/vehicles/25_pounder_artillery_squad.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/vehicles/commando_nebelwerfer_sp.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/vehicles/commando_pak38_sp.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/vehicles/cw_6_pounder.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.rgd",
+      "can_pick_up": [
+        false,
+        true
+      ],
+      "num_slots": [
+        1,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/soldiers/_test_grenadier_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -1011,6 +2808,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/battle_sim_grenadier_mg42.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -1025,6 +2826,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/battle_sim_grenadier_panzerschreck.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -1039,20 +2844,25 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/flame_test_squad.rgd",
-      "num_slots": [
-        2,
-        2
+      "can_pick_up": [
+        false,
+        false
       ],
-      "cells": {
-        "anti_tank": 11,
-        "machine_gun": 12
-      },
+      "num_slots": [
+        0,
+        0
+      ],
+      "cells": null,
       "companions": [],
       "upgrade_count_unlimited": false,
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
       "relative": "sbps/races/axis/soldiers/grenadier_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -1067,6 +2877,532 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/grenadier_squad_2_mg42_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_autotarget.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_shingle.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_trenchmg.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m03.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_25_pounder_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak40.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak43.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mg_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        2,
+        2
+      ],
+      "cells": {
+        "anti_tank": 11,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -1081,6 +3417,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/knights_cross_holder.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -1095,6 +3435,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/knights_cross_holder_single.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         1,
         1
@@ -1109,6 +3453,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/luftwaffe_trun_v0_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1122,13 +3470,71 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/soldiers/mortar_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/officer_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/soldiers/pioneer_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         2,
         2
       ],
       "cells": {
         "anti_tank": 11,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/sp/heavy_machine_gun_section_sp_suppression_only.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
         "machine_gun": 12
       },
       "companions": [],
@@ -1137,6 +3543,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         2,
         2
@@ -1150,7 +3560,83 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/soldiers/sp/sp_gen_heavy_machine_gun_section_no_suppression.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/sp/sp_gen_mg42_crew.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/sp/sp_gen_weapon_crew.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/sp_mortar_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -1165,6 +3651,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/trun_grenadier_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -1178,10 +3668,32 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
-      "relative": "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
+      "relative": "sbps/races/axis/soldiers/trun_heavy_machine_gun_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        2,
+        2
       ],
       "cells": {
         "anti_tank": 12,
@@ -1193,9 +3705,13 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
-        3,
-        3
+        2,
+        2
       ],
       "cells": {
         "anti_tank": 7,
@@ -1207,6 +3723,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -1221,6 +3741,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/trun_stormtrooper_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -1235,6 +3759,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/villers_bocage_crew_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         2,
         2
@@ -1249,6 +3777,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/villers_bocage_voss_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -1263,6 +3795,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1277,6 +3813,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_2_panzerfausts_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1291,6 +3831,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_deadforever_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1305,6 +3849,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_no_reinforce_cost.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1319,6 +3867,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_no_retreat.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1333,6 +3885,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_squad_sp_noleapfrog.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1347,6 +3903,10 @@
     },
     {
       "relative": "sbps/races/axis/soldiers/volksgrenadier_trun_v0_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1360,7 +3920,605 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/vehicles/150mm_nebelwerfer.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/37mm_pak36.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/50mm_pak38.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/50mm_pak38_sp_nocamo.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/75mm_leig18.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/75mm_pak40.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/88mm_pak43.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/howitzer_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/trun_50mm_pak38.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_25_pounder_axis_pe.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mg_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        2,
+        2
+      ],
+      "cells": {
+        "anti_tank": 11,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1375,6 +4533,10 @@
     },
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_trun_v0_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1388,7 +4550,65 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/officer_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         4,
         4
@@ -1403,6 +4623,10 @@
     },
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -1417,6 +4641,10 @@
     },
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -1431,6 +4659,10 @@
     },
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -1445,6 +4677,10 @@
     },
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -1459,6 +4695,10 @@
     },
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         3,
         3
@@ -1473,6 +4713,82 @@
     },
     {
       "relative": "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
       "num_slots": [
         5,
         5
@@ -1487,7 +4803,6 @@
     }
   ],
   "squads_without_a_drop_cell": [
-    "sbps/races/allies_commonwealth/soldiers/commando_squad_sniper_sp.rgd",
     "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
     "sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
     "sbps/races/axis/soldiers/villers_bocage_crew_squad.rgd",
@@ -2162,6 +5477,14 @@
       "sha256": "71a1ef0c68aec1ae7e7c3a99fc5831a5d5289a1ee87f06a2d99463144e3053a7"
     },
     {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_hmg_squad.rgd",
+      "sha256": "c6efc8c16cb9c0bcaddb8b6b218d5bf494f47601d365660c4fef02ada0e81609"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
+      "sha256": "ceda47430443fa5ba41ac8eb488396d1dd4b7c71ec19b7911bee67994562b2b7"
+    },
+    {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
       "sha256": "29e3e4aa428964c5bf0ccc730ec1b8f60eee687dc58a8deda5694f720cd55218"
     },
@@ -2175,11 +5498,11 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_57mm_sp.rgd",
-      "sha256": "79ff9db924b96e8a0b6033a03a1374cc5f50e1e739de2d77e3605b439e3fd601"
+      "sha256": "f35a5281b0728eefaabb85cb6316dbe6cc2ca901cb190f98dad65f4dd1905b1f"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_mg42_sp.rgd",
-      "sha256": "929e8b79738adfb3a16267ff320d18b9d6d46da39c9d088f4b0f38f73a47e1ee"
+      "sha256": "c6848e6cdf52dc99b579143671522989efc88eab9976a215c7886f06f1fe09ca"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_no_veterancy_bonus.rgd",
@@ -2187,11 +5510,67 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_sniper_sp.rgd",
-      "sha256": "cab467b1a03a53a901d9a27624826f19be0f5e047c0752d89010b56624084d03"
+      "sha256": "1b75372d03b5f08fa2e27ef3816e7ec4834bad84a65ccb384f4c15af6db82b9b"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/flamethrower_test.rgd",
       "sha256": "d5f6eb2e18c7775aa3d9eca21437a8ae9ceb93ff4aabfed19f2cdea77591d68b"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd",
+      "sha256": "0991d97d38da4382b1b434955afe37fe7d6d008e7be6c77c56e3f21ec6e7d7c2"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_passenger.rgd",
+      "sha256": "9a484f176b505c3284d5c9cc3c0266e919ebc8ca418ea15ad1e64b9078dea7c3"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_reinforcement.rgd",
+      "sha256": "0991d97d38da4382b1b434955afe37fe7d6d008e7be6c77c56e3f21ec6e7d7c2"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad.rgd",
+      "sha256": "ee4f7c953d685ebd7df1355306e3519a8d8a175390af4473d8c90cf04d0f77cd"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_88.rgd",
+      "sha256": "dc050b08fc83095803ae1d70e47c8bf67632aa93fd0fb16030b8e5f5525cda76"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery.rgd",
+      "sha256": "d9a572d6bb5ca1863e43458d084e3f9552b9821b44c76c0ec049f6253ca4c43a"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
+      "sha256": "ab6d158c3533e52fa7bd5b0f5f1b4d67643963d2bb9ef1f4d434402dbaa9f19f"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "sha256": "b25c0dbc1f87e8037e3d86a6f96487ce97de52f0bdb9db7dee07f85928e5217a"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
+      "sha256": "ec12f45c1822fef62cbdd8f1bb811d389f33ff9d3feb77c16782c191875ed248"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_bofors.rgd",
+      "sha256": "bbc2569d3fbd0d207b1d17a6359f273f330a0f157255a00cf7a1c0abc6f8a6f0"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mg.rgd",
+      "sha256": "700a3c6834eda662cd4ed23e56e9bbef341227118bb3101ad905ffcd886c91ab"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar.rgd",
+      "sha256": "eb0bf55df79ef2deca979b15c7dfac018accd5fde84a278bcf4bc8d899c8bece"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
+      "sha256": "e43d357ef1feffc49e6faec9964d62b17517e6cf04751b34065e5376edf5d537"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_quad_20mm_allies.rgd",
+      "sha256": "fb567482b4c5eae3b5d28c96ef1aad0a80e5ff8a450777f7352109ad83f93aa2"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/infantry_piper_squad.rgd",
@@ -2228,6 +5607,34 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/vehicle_crew_squad.rgd",
       "sha256": "b5654c959b6ec3dba9a8066310178a4fafd66399d0fe77717cb22c3b8ff9b8b4"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/vickers_mmg_section_mobile.rgd",
+      "sha256": "95bccf2a28265e12c22876a9f54150434bd6819f27947d3a1b5fc3538add365d"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/villers_bocage_mortar_section_mobile.rgd",
+      "sha256": "da1fda370277164b9228c99e5b179b6a9833e6be88d9a7eebb6e3505d44abb69"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/25_pounder_artillery_squad.rgd",
+      "sha256": "b03fbc082e3ccf0c922170d42b320f0c71f90d41896d66c2612f12768e288a1e"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/commando_nebelwerfer_sp.rgd",
+      "sha256": "8e8ee03ffd847d643fee6b1ae1b15a8878cf7dff7a2dc85c6c944a27950ab80e"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/commando_pak38_sp.rgd",
+      "sha256": "ac297bac83da5f0ef59dc3b59840ce5a6ad40c07e1c0f9848695b32c9a370489"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/cw_6_pounder.rgd",
+      "sha256": "20bfe7d40242e069e3479757124379f689e3d2d4122b17e92c7fe413ef9c33b7"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.rgd",
+      "sha256": "1bc452da97363a90d7f79732058cab665016b25b1481c41d970aa33ba7d98601"
     }
   ],
   "data_files": [
@@ -2435,7 +5842,8 @@
     ]
   ],
   "runtime_tests": [
-    "python scripts/run-runtime-test.py squad_weapons_drop --race <race>",
-    "python scripts/run-runtime-test.py squad_weapons_capacity --race <race> --timeout 900"
+    "python scripts/run-runtime-test.py squad_weapons_drop --race <race> --game-option SLOC=1",
+    "python scripts/run-runtime-test.py squad_weapons_capacity --race <race> --timeout 900",
+    "python scripts/run-runtime-test.py squad_weapons_crews --race <race> --enemy-race <other side> --game-option SLOC=1 --timeout 900"
   ]
 }

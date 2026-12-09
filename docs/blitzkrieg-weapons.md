@@ -383,7 +383,11 @@ M3's two blast sounds): 318 files, 28.4 MB, with the guns, the crews Blitzkrieg 
 (the 82nd's paratroopers, the British mortar and gun crews, the Panzer Elite's camouflaged crews), the
 shells, and the icons. `scripts/check-blitzkrieg-references.js` reads the same derived names. Where
 Blitzkrieg ships its own version of a stock file at the stock path (the anti-tank guns' shared crew
-motion, the soldiers' complete motion tree), the copies use the stock one.
+motion, the soldiers' complete motion tree), the copies use the stock one. Since 2026-12-09, when every
+squad of men picks weapons up ([squad-weapons.md](squad-weapons.md#as-built-2026-12-09)), the four crew
+blueprints themselves (`art.held_blueprints`) are written by `scripts/build-held-weapon-models.py`,
+from Blitzkrieg's own, with the models of the weapons a crewman may pick up; the copier copies what
+they list ([held-weapon-models.md](held-weapon-models.md#design)).
 
 **Infantry only** ([game-options.md](game-options.md)) locks the page's towed guns (the anti-tank guns,
 howitzers and the Nebelwerfer) and leaves its mortars and machine guns; a team weapon in an army's

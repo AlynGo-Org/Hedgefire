@@ -158,10 +158,8 @@
       "races\\allies\\soldiers\\officer_lieutenant": {"variables": ["m1_carbine_visible"], "props": ["Allies\\Props\\binoculars"], "for": "ebps/races/allies/soldiers/hedgefire_spotter.rgd"}
     }
   },
-  "not_soldiers": {
-    "races\\allies\\vehicles\\m1_57mm_antitank_gun\\m1_57mm_antitank_gun": "a team weapon in the loadout of a campaign commando squad (commando_squad_57mm_sp)",
-    "races\\axis\\soldiers\\weapons\\mg42_heavy_tripod": "a team weapon in the loadout of a campaign commando squad (commando_squad_mg42_sp)"
-  },
+  "not_soldiers": {},
+  "not_soldiers_note": "An animator the facts list (scripts/list-held-weapon-facts.js) that is not a soldier's, with the reason. None since 2026-12-09: the facts read only a squad's soldier rows, so a crew's team weapon or gun (the two campaign commando squads' 57 mm gun and MG42, listed here before) is not listed.",
   "not_mounted": {
     "races\\panzerelite\\soldiers\\maximillian_voss_tank": "only in DLC1Data.sga (Tiger Ace), which Hedgefire's skirmish, multiplayer and campaign modules do not mount"
   }

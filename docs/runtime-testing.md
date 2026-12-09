@@ -207,6 +207,12 @@ TZ_Run({
   eastern start 70 and 100 were clear and 30 to 50 and 110 blocked. A shot that only fails proves
   nothing until the same lane has carried a shot. The range cases and probes that measured this
   were withdrawn with the range change; they are in Git history at commit `d377837`.
+- A weapon a squad must pick up is laid beside its own men (a man's position plus under a metre), not a
+  few metres from the squad: fences and hedges on `2p_argentan_crossroads` left weapons laid 3 to 7 m
+  off out of a squad's reach at some spots and starts, so a pick-up failed there and passed elsewhere
+  (`squad_weapons_drop`, runs `20261209T190745Z` to `194944Z`; `squad_weapons_crews`, `183711Z`). A
+  lane clear for a shot is not clear for walking: `SLOC=1` is the south-western start, and its lane 70
+  runs through a fenced village near 113 m.
 - Near the map edge a spawned squad is moved to where it fits, so a distance is what the case
   measures (`World_DistancePointToPoint` of the two positions), not what it asked for: in a lane
   150 m from the start, trucks asked for 60 and 75 m away stood 43 and 57 m away, and soldiers asked

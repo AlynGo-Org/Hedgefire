@@ -1,5 +1,10 @@
--- Case: the Drop buttons (docs/squad-weapons.md, "Verification"). Run once per tester race:
---   python scripts/run-runtime-test.py squad_weapons_drop --race allies|axis|axis_panzer_elite|allies_commonwealth
+-- Case: the Drop buttons (docs/squad-weapons.md, "Verification"). Run once per tester race, from the
+-- fixed south-western start (SLOC=1):
+--   python scripts/run-runtime-test.py squad_weapons_drop --race allies|axis|axis_panzer_elite|allies_commonwealth --game-option SLOC=1
+-- Each type's squad stands on one of those lanes, and its weapons are laid beside its men: laid a few
+-- metres off, at (30, -36) from the south-western start a fence kept the other weapon out of reach of
+-- the first type's squad (runs 20261209T190745Z, 191747Z, 193637Z, 194124Z against 193931Z), and at
+-- (113, 70) another kept two Boys rifles out (runs 20261209T194354Z to 194944Z).
 -- For each drop type, the race's line squad first loses men (none holds an item yet, so nothing can
 -- fall to the ground with them), then picks up `carry` of the type and one weapon of the other role
 -- lying beside it (pick-up is limited by the slots only, so it holds spares; `carry` + 1 fits the
@@ -59,6 +64,26 @@ local function groundNear(position, blueprint, into)
 	return count
 end
 
+-- Spots beside the squad's soldiers, one per weapon, cycling through the men: every weapon lies 0.8 m
+-- from where a man of the squad stands. A spot a few metres off lay beyond a fence or hedge in some
+-- places, so a squad could not reach it (runs 20261209T180733Z, 183711Z, 190745Z, 194944Z).
+local function besideMen(squad, count)
+	local men = {}
+	for k = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, k)
+		if string.find(BP_GetName(Entity_GetBlueprint(entity)), "soldiers", 1, true) ~= nil and Entity_GetHealth(entity) > 0 then
+			table.insert(men, Entity_GetPosition(entity))
+		end
+	end
+	local spots = {}
+	for k = 1, count do
+		local p = men[math.mod(k - 1, table.getn(men)) + 1]
+		local ring = math.floor((k - 1) / table.getn(men))
+		table.insert(spots, World_Pos(p.x + 0.8 + 0.5 * ring, p.y, p.z + 0.5 * ring))
+	end
+	return spots
+end
+
 TZ_Append(steps, {
 	{name = "setup", run = function()
 		for i = 1, World_GetPlayerCount() do
@@ -78,17 +103,22 @@ for t = 1, table.getn(TYPES) do
 	if role == "machine_gun" then OTHER, OTHER_GROUND = BAZOOKA, BAZOOKA_GROUND end
 	local sg = SGroup_Create("tz_swd_" .. id)
 	local lying = EGroup_Create("tz_swd_lying_" .. id)
-	local spot = TZ_NearStart(30, -45 + 9 * t)
+	local dx, lane = 25 + 22 * math.mod(t - 1, 5), 70
+	if t > 5 then lane = 100 end
+	local spot = TZ_NearStart(dx, lane)
 	local position = nil
 	TZ_Append(steps, {
 		{name = id .. ": squad", wait = 1, run = function()
 			Util_CreateSquads(me, sg, BP_GetSquadBlueprint(line.squad), spot)
 		end},
-		{name = id .. ": men lost, weapons laid", wait = 1, run = function()
+		{name = id .. ": men lost", wait = 1, run = function()
 			local squad = squadOf(sg)
 			for i = 1, line.die do Entity_Kill(Squad_EntityAt(squad, 0)) end
-			for i = 1, line.carry do Util_CreateEntities(nil, lying, GROUND, TZ_NearStart(33 + i, -45 + 9 * t), 1) end
-			Util_CreateEntities(nil, lying, OTHER_GROUND, TZ_NearStart(37, -45 + 9 * t), 1)
+		end},
+		{name = id .. ": weapons laid", wait = 1, run = function()
+			local spots = besideMen(squadOf(sg), line.carry + 1)
+			for i = 1, line.carry do Util_CreateEntities(nil, lying, GROUND, spots[i], 1) end
+			Util_CreateEntities(nil, lying, OTHER_GROUND, spots[line.carry + 1], 1)
 		end},
 		{name = id .. ": pick up", wait = 1, run = function()
 			EGroup_ForEach(lying, function(gid, idx, entity)

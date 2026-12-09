@@ -1,0 +1,151 @@
+-- Probe (2026-12-09; row 4 of the requests of 2026-12-07, docs/squad-weapons.md, "Design (approved
+-- 2026-12-09)"): how a gun capture crew forms, before its item slots are chosen. A capture squad's
+-- loadout lists only its gun: the engine makes it when a squad captures an abandoned team weapon
+-- (team_weapon_ext capture_squad_blueprint_<race>, min_capture_crew_size), so its men and their
+-- weapons come from the capturing squad.
+-- US tester, the Wehrmacht's AI off, each test on a lane of its own:
+-- A. An enemy MG42 team whose gunners are killed in one step, leaving the gun; a US rifle squad (six
+--    men) given two BARs captures it (Cmd_CaptureTeamWeapon). 15 s later every squad of the tester is
+--    logged (blueprint, men, items, BARs) with the BARs lying within 20 m, and captured.
+-- B. The same with an enemy PaK 38 and its crew.
+-- C. Three bazookas laid beside each capture squad and pick-up ordered; 20 s later its items are
+--    logged.
+-- Run: python scripts/run-runtime-test.py probe_capture_pickup --race allies --enemy-race axis --game-option SLOC=1 --timeout 600
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 580
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+local RIFLES = "sbps/races/allies/soldiers/rifleman_squad.lua"
+local BAR = BP_GetSlotItemBlueprint("slot_item/allies_m1918_bar.lua")
+local BAR_GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m1918_bar_item.lua")
+local BAZOOKA = BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka.lua")
+local BAZOOKA_GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m9bazooka_item.lua")
+local TESTS = {
+	{id = "a", gun = "sbps/races/axis/soldiers/heavy_machine_gun_section.lua", lane = 40},
+	{id = "b", gun = "sbps/races/axis/vehicles/50mm_pak38.lua", lane = 80},
+}
+
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function describe(squad)
+	return BP_GetName(Squad_GetBlueprint(squad)) .. ": " .. Squad_Count(squad) .. " entities, " .. Squad_GetSlotItemCount(squad)
+		.. " items, " .. Squad_GetNumSlotItem(squad, BAR) .. " BARs, " .. Squad_GetNumSlotItem(squad, BAZOOKA) .. " bazookas"
+end
+local function lying(position, blueprint)
+	local found = EGroup_CreateIfNotFound("tz_pcap_found")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(me, found, position, 20, OT_Neutral)
+	local count = 0
+	EGroup_ForEach(found, function(gid, idx, entity) if Entity_GetBlueprint(entity) == blueprint then count = count + 1 end end)
+	return count
+end
+-- Every squad of the tester within 30 m of `position`.
+local function near(position)
+	local result = {}
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+		if Squad_Count(squad) > 0 and World_DistancePointToPoint(Squad_GetPosition(squad), position) <= 30 then table.insert(result, squad) end
+	end)
+	return result
+end
+local function look(position, tag)
+	Camera_FocusOnPosition(position, false)
+	pcall(Camera_SetOrbit, 0)
+	pcall(Camera_SetZoomDist, 16)
+	pcall(Camera_SetDeclination, 0.6)
+	pcall(Misc_ClearSelection)
+	TZ_Capture(tag)
+end
+
+local steps = {
+	{name = "setup", run = function()
+		AI_Enable(enemy, false)
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+	end},
+}
+for i = 1, table.getn(TESTS) do
+	local test = TESTS[i]
+	TZ_Append(steps, {
+		{name = test.id .. ": the gun and the riflemen", wait = 1, run = function()
+			test.crew = SGroup_Create("tz_pcap_crew_" .. test.id)
+			Util_CreateSquads(enemy, test.crew, BP_GetSquadBlueprint(test.gun), TZ_NearStart(45, test.lane))
+			test.rifles = SGroup_Create("tz_pcap_rifles_" .. test.id)
+			Util_CreateSquads(me, test.rifles, BP_GetSquadBlueprint(RIFLES), TZ_NearStart(25, test.lane))
+			SGroup_SetInvulnerable(test.rifles, true)
+			local squad = squadOf(test.rifles)
+			Squad_GiveSlotItem(squad, BAR)
+			Squad_GiveSlotItem(squad, BAR)
+		end},
+		{name = test.id .. ": the crew killed", wait = 3, run = function()
+			local crew = squadOf(test.crew)
+			local members = {}
+			for k = 0, Squad_Count(crew) - 1 do table.insert(members, Squad_EntityAt(crew, k)) end
+			test.gunEntities = EGroup_Create("tz_pcap_gun_" .. test.id)
+			local names = {}
+			for k = 1, table.getn(members) do
+				local name = BP_GetName(Entity_GetBlueprint(members[k]))
+				table.insert(names, name)
+			end
+			TZ_Log("info", test.id .. ": the enemy squad's entities " .. table.concat(names, ", "))
+			-- The gun is the entity whose blueprint appears once and is not a soldier's: the squad's
+			-- last distinct blueprint; every other entity is killed in this step.
+			local counts = {}
+			for k = 1, table.getn(names) do counts[names[k]] = (counts[names[k]] or 0) + 1 end
+			for k = 1, table.getn(members) do
+				if counts[names[k]] == 1 and string.find(names[k], "gunner") == nil and string.find(names[k], "crew") == nil then
+					EGroup_Add(test.gunEntities, members[k])
+					TZ_Log("info", test.id .. ": the gun " .. names[k])
+				else
+					Entity_Kill(members[k])
+				end
+			end
+		end},
+		{name = test.id .. ": capture", wait = 4, run = function()
+			TZ_Log("info", test.id .. ": before the capture: " .. describe(squadOf(test.rifles)))
+			local ok, problem = pcall(Cmd_CaptureTeamWeapon, test.rifles, test.gunEntities, false)
+			TZ_Log("info", test.id .. ": capture " .. (ok and "ordered" or tostring(problem)))
+		end},
+		{name = test.id .. ": captured", wait = 15, run = function()
+			local position = TZ_NearStart(45, test.lane)
+			local squads = near(position)
+			for k = 1, table.getn(squads) do TZ_Log("info", test.id .. ": tester squad " .. describe(squads[k])) end
+			TZ_Log("info", test.id .. ": BARs lying within 20 m " .. lying(position, BAR_GROUND))
+			look(position, test.id .. "-captured")
+			for k = 1, table.getn(squads) do
+				if string.find(BP_GetName(Squad_GetBlueprint(squads[k])), "capture") ~= nil then
+					test.capture = SGroup_Create("tz_pcap_capture_" .. test.id)
+					SGroup_Add(test.capture, squads[k])
+				end
+			end
+			TZ_Check(test.id .. ": a capture squad formed", test.capture ~= nil, "")
+		end},
+		{name = test.id .. ": bazookas laid", wait = 1, run = function()
+			if test.capture == nil then return end
+			test.ground = EGroup_Create("tz_pcap_ground_" .. test.id)
+			local at = Squad_GetPosition(squadOf(test.capture))
+			for k = 1, 3 do Util_CreateEntities(nil, test.ground, BAZOOKA_GROUND, World_Pos(at.x + 2 * k, at.y, at.z + 3), 1) end
+		end},
+		{name = test.id .. ": pick-up ordered", wait = 2, run = function()
+			if test.capture == nil then return end
+			EGroup_ForEach(test.ground, function(gid, idx, entity)
+				local single = EGroup_CreateIfNotFound("tz_pcap_single")
+				EGroup_Clear(single)
+				EGroup_Add(single, entity)
+				local ok, problem = pcall(Command_SquadEntity, me, test.capture, SCMD_PickUpSlotItem, single, true)
+				if not ok then TZ_Log("info", test.id .. ": pick-up raised " .. tostring(problem)) end
+			end)
+		end},
+		{name = test.id .. ": picked", wait = 20, run = function()
+			if test.capture == nil then return end
+			TZ_Log("info", test.id .. ": 20 s after the pick-up order: " .. describe(squadOf(test.capture)) .. ", bazookas left " .. EGroup_CountSpawned(test.ground))
+			look(Squad_GetPosition(squadOf(test.capture)), test.id .. "-picked")
+		end},
+	})
+end
+table.insert(steps, {name = "end", wait = 1, run = function() TZ_Check("probe ran", true, "read the log and the captures") end})
+TZ_Run(steps)

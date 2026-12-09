@@ -41,6 +41,7 @@ DATA = KIT / 'workspace/Hedgefire/Data'
 REPORT = KIT / 'reports/held-weapon-models.json'
 # The art scripts/copy-blitzkrieg-art.py copies into the same tree: its files, not strays of this build.
 BLITZKRIEG_ART = KIT / 'reports/blitzkrieg-art.json'
+BLITZKRIEG_COPIES = KIT / 'config/blitzkrieg-copies.json'
 RACES = 'art/models/races'
 OWN = 'Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)'
 OWN_WEAPON = 'Hedgefire: the weapon of his own that this soldier could not show (docs/held-weapon-models.md)'
@@ -160,15 +161,25 @@ class Models:
     """Stock blueprints and objects, read once, and the objects this build makes (`generated`: model
     path without extension, lower case, to its .rgo bytes)."""
 
-    def __init__(self, config: dict):
+    def __init__(self, config: dict, bases: dict[str, str] | None = None):
         self.blueprints = Archive(config['archives']['blueprints'])
         self.objects = Archive(config['archives']['models'])
         self.generated: dict[str, bytes] = {}
+        self.bases, self.data = bases or {}, DATA
 
     @lru_cache(maxsize=None)
     def text(self, blueprint: str) -> str | None:
+        """A blueprint's text: the stock archive's; else, for a Blitzkrieg blueprint this build extends
+        itself (config/blitzkrieg-copies.json art.held_blueprints), Blitzkrieg's own (`bases`), never the
+        mod's file, which is this build's output; else the mod's copy of a blueprint such a one includes
+        (copied by scripts/copy-blitzkrieg-art.py)."""
         data = self.blueprints.read(blueprint)
-        return None if data is None else data.decode('latin-1')
+        if data is not None:
+            return data.decode('latin-1')
+        if blueprint in self.bases:
+            return self.bases[blueprint]
+        copied = self.data / blueprint
+        return copied.read_bytes().decode('latin-1') if copied.is_file() else None
 
     def models(self, blueprint: str, text: str | None = None, seen: frozenset = frozenset()) -> list[str]:
         """Every model `blueprint` lists (its stock text, or `text`), through the blueprints it
@@ -1284,7 +1295,13 @@ def model_for(config: dict, variable: str, side: str) -> str:
     return choice
 
 
-def plan(config: dict, facts: dict, models: Models) -> dict:
+def plan(config: dict, facts: dict, models: Models, bases: dict[str, str] | None = None,
+         kept: dict[str, bytes] | None = None) -> dict:
+    """The models each soldier animator lacks. `bases`: a blueprint's text another part of this build writes
+    (the motion tree's carried guns in the machine gunners' blueprints), extended in place of the stock
+    text; `kept`: blueprints kept as an earlier run wrote them (Blitzkrieg's crews while Blitzkrieg is not
+    installed), not planned again."""
+    bases, kept = bases or {}, kept or {}
     pending = set(config.get('pending', {}).get('items', []))
     variables: dict[str, list[str]] = {}
     for item in facts['items']:
@@ -1293,6 +1310,7 @@ def plan(config: dict, facts: dict, models: Models) -> dict:
         if not item['visibility']:
             raise ValueError(f"{item['item']}: its weapon names no visibility variable; list it under pending")
         variables.setdefault(item['visibility'].lower(), []).append(item['item'])
+    own_weapons = config.get('own_weapons', {}).get('animators', {})
     soldiers, outside, failures = [], [], []
     for animator in facts['animators']:
         key = animator['animator']
@@ -1301,41 +1319,63 @@ def plan(config: dict, facts: dict, models: Models) -> dict:
         if reason:
             outside.append({'animator': key, 'why': reason, 'squads': animator['squads']})
             continue
-        text = models.text(blueprint)
+        if blueprint in kept:
+            soldiers.append({'animator': key, 'blueprint': blueprint, 'squads': animator['squads'], 'added': [],
+                             'kept': 'as built before (Blitzkrieg not installed)', 'text': None})
+            continue
+        text = bases.get(blueprint) or models.text(blueprint)
         if text is None:
             failures.append(f'{key}: no {blueprint} in {config["archives"]["blueprints"]}; list it in not_soldiers or not_mounted')
             continue
-        added, result, problems = extend(config, models, blueprint, text, set(variables))
+        # A soldier who also holds a weapon of his own (config own_weapons) gets it in the same override.
+        own = own_weapons.get(key)
+        wanted = set(variables) | ({v.lower() for v in own['variables']} if own else set())
+        added, result, problems = extend(config, models, blueprint, text, wanted)
         failures += problems
-        soldiers.append({'animator': key, 'blueprint': blueprint, 'squads': animator['squads'], 'added': added,
-                         'text': result})
-    # Soldiers who hold a weapon of their own that their animator lacks (config own_weapons).
-    for key, spec in config.get('own_weapons', {}).get('animators', {}).items():
+        if own:
+            added, result = own_props(models, blueprint, text, own, added, result, failures)
+        entry = {'animator': key, 'blueprint': blueprint, 'squads': animator['squads'], 'added': added, 'text': result}
+        if own:
+            entry['for'] = own['for']
+        if blueprint in bases:
+            entry['base'] = 'given'
+            if result is None:  # nothing to add: the given text is the soldier's as it is
+                entry['text'] = text
+        soldiers.append(entry)
+    # Soldiers who hold a weapon of their own that their animator lacks (config own_weapons), and pick
+    # nothing up.
+    for key, spec in own_weapons.items():
         blueprint = f"art/models/{key.replace(chr(92), '/')}.abp"
+        if any(s['blueprint'] == blueprint for s in soldiers):
+            continue
         text = models.text(blueprint)
         if text is None:
             failures.append(f'{key}: no {blueprint} in {config["archives"]["blueprints"]} (own_weapons)')
             continue
-        if any(s['blueprint'] == blueprint for s in soldiers):
-            failures.append(f'{key}: also picks weapons up; add its own_weapons variables to that plan')
-            continue
         added, result, problems = extend(config, models, blueprint, text, {v.lower() for v in spec['variables']},
                                          OWN_WEAPON)
         failures += problems
-        # Props of his own, listed as Blitzkrieg lists them in its soldiers' animators: the sniper's
-        # spotter's binoculars, whose state machine the spotter rule sets (docs/sniper-spotter.md).
-        listed = set(models.models(blueprint, result))
-        props = [prop for prop in spec.get('props', []) if resolve(f'{RACES}/x', prop.replace('\\', '/')) not in listed]
-        for prop in props:
-            if not models.exists(resolve(f'{RACES}/x', prop.replace('\\', '/'))):
-                failures.append(f'{prop}: no such model in the stock archive (own_weapons props)')
-        if props:
-            result = with_models(text if result is None else result, props, blueprint, OWN_PROP)
-            added += [{'model': prop, 'variables': []} for prop in props]
+        added, result = own_props(models, blueprint, text, spec, added, result, failures)
         soldiers.append({'animator': key, 'blueprint': blueprint, 'squads': [], 'for': spec['for'],
                          'added': added, 'text': result})
     return {'variables': variables, 'soldiers': soldiers, 'outside': outside, 'failures': failures,
             'pending': sorted(pending)}
+
+
+def own_props(models: Models, blueprint: str, text: str, spec: dict, added: list[dict], result: str | None,
+              failures: list[str]) -> tuple[list[dict], str | None]:
+    """Props of a soldier's own (config own_weapons props), listed after his weapons as Blitzkrieg lists
+    them in its soldiers' animators: the sniper's spotter's binoculars, whose state machine the spotter
+    rule sets (docs/sniper-spotter.md)."""
+    listed = set(models.models(blueprint, result))
+    props = [prop for prop in spec.get('props', []) if resolve(f'{RACES}/x', prop.replace('\\', '/')) not in listed]
+    for prop in props:
+        if not models.exists(resolve(f'{RACES}/x', prop.replace('\\', '/'))):
+            failures.append(f'{prop}: no such model in the stock archive (own_weapons props)')
+    if props:
+        result = with_models(text if result is None else result, props, blueprint, OWN_PROP)
+        added = added + [{'model': prop, 'variables': []} for prop in props]
+    return added, result
 
 
 def extend(config: dict, models: Models, blueprint: str, text: str, wanted: set[str],
@@ -1360,6 +1400,35 @@ def extend(config: dict, models: Models, blueprint: str, text: str, wanted: set[
     return added, result, failures
 
 
+def blitzkrieg_bases(earlier: dict[str, str]) -> tuple[dict[str, str], dict[str, bytes], list[str]]:
+    """Blitzkrieg's crew blueprints this build extends in place of scripts/copy-blitzkrieg-art.py, which
+    copies what they list but not them (config/blitzkrieg-copies.json art.held_blueprints: the crews of
+    Blitzkrieg's teams, who pick weapons up since 2026-12-09): their text read from Blitzkrieg's archives
+    (`bases`); without Blitzkrieg installed, each kept as an earlier run wrote it while it matches the
+    report (`kept`), else a failure."""
+    art = json.loads(BLITZKRIEG_COPIES.read_text(encoding='utf-8'))['art'] if BLITZKRIEG_COPIES.is_file() else {}
+    paths = [f"art/models/{entry.replace(chr(92), '/')}.abp".lower() for entry in art.get('held_blueprints', [])]
+    bases, kept, failures = {}, {}, []
+    if not paths:
+        return bases, kept, failures
+    if all((GAME / archive).is_file() for archive in art['archives']):
+        archives = [Archive(archive) for archive in art['archives']]
+        for path in paths:
+            data = next((d for d in (a.read(path) for a in archives) if d is not None), None)
+            if data is None:
+                failures.append(f"{path}: in none of {art['archives']} (art.held_blueprints)")
+            else:
+                bases[path] = data.decode('latin-1')
+    else:
+        for path in paths:
+            target = DATA / path
+            if target.is_file() and sha(target.read_bytes()) == earlier.get(path):
+                kept[path] = target.read_bytes()
+            else:
+                failures.append(f'{path}: Blitzkrieg is not installed and no file built before matches the report')
+    return bases, kept, failures
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -1369,7 +1438,8 @@ def main(argv: list[str] | None = None) -> int:
     config = json.loads(CONFIG.read_text(encoding='utf-8'))
     previous = json.loads(REPORT.read_text(encoding='utf-8')) if REPORT.is_file() else {}
     earlier = {item['file']: item['sha256'] for item in previous.get('files', [])}
-    models = Models(config)
+    bases, kept, base_failures = blitzkrieg_bases(earlier)
+    models = Models(config, bases)
     guns = config.get('heavy_machine_guns', {})
     installed = lambda gun: all((GAME / gun[k]['archive']).is_file() for k in ('carried', 'firing'))
     archives = {path: Archive(path) for path in {g[k]['archive'] for g in guns.get('guns', []) if installed(g) for k in ('carried', 'firing')}}
@@ -1381,17 +1451,22 @@ def main(argv: list[str] | None = None) -> int:
     for model in held:
         models.generated[model_path(model['model'])] = model['rgo']
     motion = motion_tree(guns, earlier) if guns.get('motion_tree') else None
-    result = plan(config, facts(), models)
-    failures = list(result['failures']) + dependencies(config, held) + (motion['failures'] if motion else [])
+    # A soldier blueprint the motion tree writes too (the carried guns in the US machine gunners'): the
+    # soldier's models go into the motion tree's text, and that one file is written.
+    motion_bases = {path: data.decode('latin-1') for path, data in motion['files'].items() if path.endswith('.abp')} if motion else {}
+    result = plan(config, facts(), models, motion_bases, kept)
+    failures = base_failures + list(result['failures']) + dependencies(config, held) + (motion['failures'] if motion else [])
     files = {s['blueprint']: s['text'].encode('latin-1') for s in result['soldiers'] if s['text'] is not None}
+    files.update(kept)
     for model in held:
         files[model_path(model['model']) + '.rgm'] = model['rgm']
         files[model_path(model['model']) + '.rgo'] = model['rgo']
     if motion:
-        clash = set(files) & set(motion['files'])
+        merged = {s['blueprint'] for s in result['soldiers'] if s.get('base') and s['text'] is not None}
+        clash = (set(files) & set(motion['files'])) - merged
         if clash:
             failures.append(f'the motion tree and the soldier blueprints both write {sorted(clash)}')
-        files.update(motion['files'])
+        files.update({path: data for path, data in motion['files'].items() if path not in merged})
     light = light_machine_gun_motion(config, earlier) if config.get('light_machine_guns') else None
     if light:
         if not motion:

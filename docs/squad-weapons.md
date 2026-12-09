@@ -65,7 +65,23 @@ the sniper spotter; [roadmap](roadmap.md)):
   137 can; the others are the British machine gun and mortar sections (and the commandos'), the
   Panzer Elite machine gun and mortar sections, the officer squads (Wehrmacht, Panzer Elite, the US
   command platoon), the medics, and the crews that capture enemy guns (`heavy_weapon_capture_*`).
-  The US and Wehrmacht machine gun and mortar teams already can.
+  Corrected the same day: the US and Wehrmacht machine gun and mortar teams, the snipers and the
+  Elite Mortar section carry `can_pick_up` but no slot (`num_slots` 0), so they cannot either; of the
+  238 squads of the soldiers folders, mod-only ones included, the layer took 78.
+- **Squads that name no soldier:** the 100 capture squads list only their gun, and one loadout row
+  with no entity whose count (2 to 6) is the crew of that gun (`unit_01`, 3 for a machine gun or a
+  57 mm gun, 5 for a PaK 40, 6 for a PaK 43). The towed guns' own squads (anti-tank guns, howitzers,
+  anti-aircraft guns, Nebelwerfers; 43 squads, 30 of them multiplayer) are in the `vehicles` folders
+  and list their crewmen as soldiers.
+- **A capture** (`probe_capture_pickup`, run `20261209T124346Z`, as built): a six-man US rifle squad
+  holding two BARs captured an abandoned MG42 and, on another lane, a PaK 38; each time three men went
+  to the capture squad (`heavy_weapon_capture_squad_mg`, `..._axis_at_gun`: the gun and three men,
+  no item) and the rifle squad kept its other three men and both BARs, none falling to the ground.
+  Three bazookas laid beside each capture squad stayed there: as built it cannot pick up.
+- **Special weapons of their own** (a weapon whose file or designer name says sniper or flame): the
+  US, Wehrmacht and campaign snipers, the campaign commando sniper and the campaign and test flame
+  pioneers. The Wehrmacht sniper's G43 is named only in its designer name ("Gewehr 43 Sniper
+  Rifle").
 - **A crew that picks up** (`probe_crew_pickup`, runs `20261209T111807Z` as built and `112310Z`
   with the Panzer Elite machine gun and mortar sections given `can_pick_up` and three slots): as built
   neither picked anything up; so changed, each took a Panzerschreck from the ground, kept it while
@@ -75,13 +91,15 @@ the sniper spotter; [roadmap](roadmap.md)):
 
 ### Design (approved 2026-12-09)
 
-1. **Every infantry squad picks up:** every squad of `sbps/races/<army>/soldiers` whose members are
-   soldiers, or soldiers and a team weapon, campaign blueprints included, gets `can_pick_up`; the
-   capacity layer already applies to it once it can ([1. Capacity](#1-capacity)).
+1. **Every infantry squad picks up:** every squad of `sbps/races/<army>` whose loadout names soldiers
+   (entities of `ebps/races/<army>/soldiers`), alone or with a team weapon or gun, and every capture
+   squad, campaign blueprints included, gets `can_pick_up`; the capacity layer already applies to it
+   once it can ([1. Capacity](#1-capacity)). The towed guns' crews too (the owner, 2026-12-09, below).
 2. **Slots per man without a special weapon of his own:** the full strength (rank 5's soldier
    excluded, as now) less the men whose own weapon is a sniper rifle or a flamethrower; a picked or
    bought weapon fills a slot as today. The team weapon's entity takes no slot. A squad left with no
-   slot (a sniper alone) stays unable to pick up.
+   slot (a sniper alone) stays unable to pick up. A capture squad's full strength is its crew row
+   (measured above).
 3. **Crews keep their gun:** nothing else changes for a crew: it serves its weapon, carries the
    picked weapon along, and Drop shows for it as for any squad.
 4. **Cases:** `squad_weapons_*` extended to a crew of each army, an officer squad and a medic squad,
@@ -92,6 +110,71 @@ The owner's answers (2026-12-09) to the questions that came with it:
 - **The US sniper squads pick nothing up**, with their spotter or without: they keep no slot.
 - **The medics pick nothing up**: they stay unarmed.
 - **The officer squads and the gun capture crews pick up**, like every other squad.
+- Asked after the capture probe: **the towed guns' own crews pick up too**, as the crews that capture
+  the same guns do (anti-tank guns, howitzers, anti-aircraft guns, Nebelwerfers).
+
+### As built (2026-12-09)
+
+Built in the squad layer, `scripts/lib/squad-weapons.js`, which every build that writes a squad file
+applies, with `config/squad-weapons.json` `pick_up`; plan:
+[plans/2026-12-09-pick-up-for-every-squad.md](plans/2026-12-09-pick-up-for-every-squad.md), whose Run
+record holds the rulings.
+
+- **Who:** every squad of `sbps/races/<army>` whose loadout names soldiers (entities of a soldiers
+  folder), or, naming none, one crew row (a capture squad): 246 squads, 172 of them stock (79 before),
+  the machine gun, mortar and towed guns' crews, the officers and the capture crews among them.
+- **Slots:** one per man of the soldier rows less the men whose own weapon is special (its weapon's
+  file path or designer name says sniper or flame); a capture squad one per man of its crew row (2 to
+  6). A gun in the loadout takes none: the two campaign commando squads with a gun went from 4 slots to
+  3, the campaign flame pioneers' squads from 3 to 2. A squad the rule leaves with no slot loses a
+  stock pick-up (the campaign's lone commando sniper, the test flame squad).
+- **Not taken:** the US sniper squads and the medics (the owner); the squads bound to a stationary gun
+  (`team_weapon_type` `tp_stationary`: the British mortar emplacements, the 88 mm Flak, the Bofors and
+  the Flakvierling, with their capture squads, 26 squads), whose crew cannot walk to a weapon (measured
+  below); and the campaign's four La Fiere paratrooper squads (`pick_up.unseen`), whose animators only
+  the DLC2 archive holds, so a weapon they picked up would not show in their hands (the agent's ruling;
+  [held-weapon-models.md](held-weapon-models.md#design)).
+- **Drop:** the new squads' Drop buttons take free cells as before (7, 9 or 11 for anti-tank weapons,
+  11 or 12 for machine guns); a squad without an ability list (the howitzers' crews, the British
+  25-pounder's, a few campaign crews) gets the stock `squad_ability_ext` for them.
+- **Held models:** the crews' and officers' animators get the weapons' models, Blitzkrieg's crews'
+  blueprints included ([held-weapon-models.md](held-weapon-models.md#design), item 1).
+
+### Verification (2026-12-09)
+
+- `squad_weapons_crews` (new; every army against the other side): each crew, towed gun crew,
+  officer squad and Blitzkrieg team listed for the army, fresh, with two more of the army's anti-tank
+  weapon than its slots laid beside it, holds exactly its slots after picking every one up and the
+  rest stay on the ground; the snipers and the British mortar emplacement hold none; the machine gun
+  team keeps its gun and its Drop button puts its weapons on the ground; a line squad that captures an
+  abandoned PaK 38 forms a capture squad of three, which picks three up. Red on the build before (runs
+  `20261209T174418Z` US, `174256Z` Wehrmacht, `174542Z` Panzer Elite, `174856Z` British: every crew,
+  officer, gun crew, team and capture squad took none); green after (`182153Z` British, `182326Z` US,
+  `182513Z` Wehrmacht, `182702Z` Panzer Elite: 18, 18, 18 and 16 checks), and in its final form
+  (two more Blitzkrieg teams, the 82nd's M1919A4 and the British 2-inch mortar, a close-up of every
+  squad, the weapons laid beside the men, the fixed south-western start): `20261209T200059Z` US (20),
+  `200246Z` Wehrmacht (18), `200421Z` Panzer Elite (16), `200554Z` British (20), no failure.
+- Regressions on the build: `squad_weapons_capacity` (US `20261209T184856Z`, Wehrmacht `185735Z`,
+  Panzer Elite `190620Z`, British `191547Z`), `ui_squad_weapons` (`185230Z`, `190057Z`, `190934Z`,
+  `191941Z`), `crew_flight` (`185347Z`, `190216Z`, `191108Z`, `192107Z`), `held_heavy_machine_guns`
+  (`185510Z`, `190347Z`, `191304Z`, `192244Z`), `sniper_spotter` (`192517Z`, 63 checks) and
+  `blitzkrieg_weapons` US with its posted clicks (83 checks): no failure. `squad_weapons_drop` failed
+  its first type for the Panzer Elite and the British from the south-western start, the other weapon
+  laid 7 m off behind a fence (runs `190745Z`, `191747Z`, `193637Z`, `194124Z`; from the other start
+  it passed, `193931Z`); nothing of those squads, their animators or the drop rule had changed. The
+  case now lays the weapons beside the men from the fixed start: 64 checks for every army
+  (`195254Z` Panzer Elite, `195443Z` British, `195652Z` US, `195907Z` Wehrmacht).
+- Measured on the way: the British 3-inch mortar section, given two slots, took none of five PIATs 3 m
+  away in 40 s (run `20261209T180733Z`): its gun is `tp_stationary`, the stationary rule above.
+  Blitzkrieg's 4.2-inch mortar team took three in the case's first layout, where some of its PIATs lay
+  out of reach, and four of six within 10 s in the open (`probe_mortar_pickup`, run
+  `20261209T182007Z`); the case's squads now stand three to a row.
+- The engine makes no medic squad from a script outside an Aid Station (their men are medic entities
+  under a medic cap; `Util_CreateSquads` made none, run `20261209T172430Z`), so the case does not make
+  them; their files stay stock, which `build-squad-weapons.js --check` holds (they are out of scope).
+- A carried machine gun whose crew was killed in one step lay on the ground in some runs and was gone
+  in others (the US .30 cal and the MG42, runs `20261209T173455Z`, `173808Z`, `173944Z`); a towed gun
+  stays (as [crew-flight.md](crew-flight.md) found), so the case captures a PaK 38.
 
 ## How the stock game holds weapons (measured)
 
@@ -151,7 +234,9 @@ requirement, a requirement on how many of the item the squad owns).
 - Every infantry squad that can pick items up (`squad_item_slot_ext.can_pick_up` true, `num_slots`
   above 0) gets `num_slots` = its full strength: the `max` of its loadout rows that name a soldier
   (Riflemen and Airborne 6, Grenadiers 4, Panzer Grenadiers 3, Tommies 5, US Engineers 3, Pioneers
-  2). These are 79 squad blueprints, 36 of them multiplayer; campaign blueprints are included.
+  2). These are 79 squad blueprints, 36 of them multiplayer; campaign blueprints are included. Since
+  2026-12-09 every squad of men picks up and gets the same count, crews and officers included
+  ([As built (2026-12-09)](#as-built-2026-12-09)).
   Veterancy's rank 5 soldier adds no slot (decision; `capacity.veterancy_soldier` false in
   `config/squad-weapons.json`).
 - Every weapon item (a squad slot item whose `slot_item_bag` has a weapon) takes one slot
@@ -423,7 +508,11 @@ slots; three machine guns; a second line squad; two buyers; a house about 70 m o
 To try: pick the pile up (the squad takes as many as its slots, the rest stays); press a Drop button
 (the weapons of that type land around the squad) and pick them up with the second squad; buy a
 package until its button is gone; take a squad with a weapon into the house and press Drop (nothing
-happens). Checked as a temporary case for each army (the scene sets up, the line squad picks up one
+happens). Since 2026-12-09 the scene also sets out, 55 m out, the army's machine gun team, a towed
+anti-tank gun and an officer squad (the British: Blitzkrieg's 4.2-inch mortar team), each with four
+of the army's anti-tank weapon lying beside it, and further out (110 m) an enemy PaK 38 whose crew is
+killed as the scene starts, leaving its gun to capture with a line squad: the crews and the officer take one
+weapon per man, and so does the capture crew from the three lying beside the gun. Checked as a temporary case for each army (the scene sets up, the line squad picks up one
 weapon per man and drops them, every buyer's first purchase is accepted): runs `20261201T193725Z`,
 `20261201T194613Z`, `20261201T195249Z`, `20261201T195955Z`, after the capacity correction, no
 failure. The owner played it with the US on 2026-12-01; the capacity correction came from that game.

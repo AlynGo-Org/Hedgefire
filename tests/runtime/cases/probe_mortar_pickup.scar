@@ -1,0 +1,94 @@
+-- Probe (2026-12-09; row 4 of the requests of 2026-12-07, docs/squad-weapons.md): why Blitzkrieg's
+-- British 4.2-inch mortar team (four men, four item slots) took three of six PIATs laid beside it in
+-- squad_weapons_crews (runs 20261209T180733Z, 181341Z) while every other crew took one per man.
+-- British tester, the opponent's AI off:
+-- A. The team, six PIATs laid 3 m away, every pick-up ordered (queued): every 10 s for 90 s its items
+--    and each entity's blueprint and distance from the first PIAT are logged; captured at the end.
+-- B. A second team given four PIATs with Squad_GiveSlotItem (one per man without an item): its items.
+-- C. A Panzer Elite 120 mm mortar team (five men, five slots, which took five) as the control of A.
+-- Run: python scripts/run-runtime-test.py probe_mortar_pickup --race allies_commonwealth --enemy-race axis --timeout 600
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 580
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+local MORTAR = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.lua")
+local CONTROL = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.lua")
+local PIAT = BP_GetSlotItemBlueprint("slot_item/commonwealth_piat.lua")
+local PIAT_GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/commonwealth_piat_item.lua")
+local teams = {
+	{id = "a", bp = MORTAR, at = TZ_NearStart(30, 20)},
+	{id = "c", bp = CONTROL, at = TZ_NearStart(30, 60)},
+}
+local given = SGroup_Create("tz_pmp_given")
+
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function describe(team)
+	local squad = squadOf(team.sg)
+	local first = nil
+	EGroup_ForEach(team.ground, function(gid, idx, entity) if first == nil then first = Entity_GetPosition(entity) end end)
+	local parts = {}
+	for k = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, k)
+		local name = string.gsub(BP_GetName(Entity_GetBlueprint(entity)), "^.*\\", "")
+		local d = first and string.format("%.1f", World_DistancePointToPoint(Entity_GetPosition(entity), first)) or "-"
+		table.insert(parts, name .. "@" .. d)
+	end
+	return Squad_GetSlotItemCount(squad) .. " items, " .. EGroup_CountSpawned(team.ground) .. " left; " .. table.concat(parts, " ")
+end
+
+local steps = {
+	{name = "setup", run = function()
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		for i = 1, table.getn(teams) do
+			local team = teams[i]
+			team.sg = SGroup_Create("tz_pmp_" .. team.id)
+			Util_CreateSquads(me, team.sg, team.bp, team.at)
+			SGroup_SetInvulnerable(team.sg, true)
+		end
+		Util_CreateSquads(me, given, MORTAR, TZ_NearStart(60, 20))
+	end},
+	{name = "laid", wait = 3, run = function()
+		for i = 1, table.getn(teams) do
+			local team = teams[i]
+			team.ground = EGroup_Create("tz_pmp_ground_" .. team.id)
+			local at = Squad_GetPosition(squadOf(team.sg))
+			for k = 1, 6 do Util_CreateEntities(nil, team.ground, PIAT_GROUND, World_Pos(at.x + 2 * k - 7, at.y, at.z + 3), 1) end
+			TZ_Log("info", team.id .. " as made: " .. describe(team))
+		end
+		local squad = squadOf(given)
+		for k = 1, 4 do Squad_GiveSlotItem(squad, PIAT) end
+		TZ_Log("info", "b: given four, holds " .. Squad_GetSlotItemCount(squad) .. " of " .. Squad_Count(squad) .. " entities")
+	end},
+	{name = "ordered", wait = 2, run = function()
+		for i = 1, table.getn(teams) do
+			local team = teams[i]
+			EGroup_ForEach(team.ground, function(gid, idx, entity)
+				local single = EGroup_CreateIfNotFound("tz_pmp_single")
+				EGroup_Clear(single)
+				EGroup_Add(single, entity)
+				Command_SquadEntity(me, team.sg, SCMD_PickUpSlotItem, single, true)
+			end)
+		end
+	end},
+}
+for t = 10, 90, 10 do
+	table.insert(steps, {name = "at " .. t .. " s", wait = 10, run = function()
+		for i = 1, table.getn(teams) do TZ_Log("info", teams[i].id .. " at " .. t .. " s: " .. describe(teams[i])) end
+	end})
+end
+table.insert(steps, {name = "look", wait = 1, run = function()
+	local squad = squadOf(teams[1].sg)
+	Camera_FocusOnPosition(Squad_GetPosition(squad), false)
+	pcall(Camera_SetZoomDist, 14)
+	pcall(Camera_SetDeclination, 0.6)
+	pcall(Misc_ClearSelection)
+	TZ_Capture("a-after")
+	TZ_Check("probe ran", true, "read the log and the capture")
+end})
+TZ_Run(steps)

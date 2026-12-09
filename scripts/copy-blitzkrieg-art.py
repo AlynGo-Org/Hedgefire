@@ -3,7 +3,9 @@
 Settings: config/blitzkrieg-copies.json (`art`). From Blitzkrieg's archives, at build time only:
 - each model (under art/models): its .rgm, .rgo and, where Blitzkrieg has them, .rga, .sua and .muax (the
   marker file an entity names); or, where the name is an animator blueprint (.abp), the blueprint and every
-  model or blueprint its `model` list names from its folder, recursively, that no stock archive holds;
+  model or blueprint its `model` list names from its folder, recursively, that no stock archive holds; a
+  blueprint of `art.held_blueprints` itself is not copied: scripts/build-held-weapon-models.py writes it,
+  with the models of the weapons its soldier may pick up;
 - for every model copied: every texture its mesh names (TSET, or by its full path under art) that no stock
   archive holds; every effect its actions name that no stock archive holds (art/fx/<name>.*); every sound
   its actions name (sound/<name>.bsc) that no stock archive holds, with the samples that sound plays
@@ -207,11 +209,19 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
             if called not in sources.stock and sources.read(called) is not None:
                 action(called)
 
+    held = {f"art/models/{entry.replace(chr(92), '/')}".lower() for entry in config['art'].get('held_blueprints', [])}
+    unknown = held - {f'art/models/{model}'.lower() for model in config['art']['models']}
+    if unknown:
+        raise SystemExit(f'art.held_blueprints: {sorted(unknown)} are not models of art.models')
+
     def animator(base: str, abp: bytes):
         """An animator blueprint at `base` (no extension): it and the models and blueprints its `model` list
         names, by paths from its own folder, recursively; a listed model or blueprint a stock archive holds
-        (the shared crew motion of the anti-tank guns, the soldiers' complete motion tree) is used from there."""
-        take(base + '.abp')
+        (the shared crew motion of the anti-tank guns, the soldiers' complete motion tree) is used from there.
+        A blueprint of art.held_blueprints is left to scripts/build-held-weapon-models.py, which writes it with
+        the models of the weapons its soldier may pick up; what it lists is copied here."""
+        if base not in held:
+            take(base + '.abp')
         folder = posixpath.dirname(base)
         for listed in abp_models(abp):
             path = posixpath.normpath(posixpath.join(folder, listed.lower().replace('\\', '/')))

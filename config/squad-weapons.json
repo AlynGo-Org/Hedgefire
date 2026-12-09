@@ -1,12 +1,38 @@
 {
   "note": "Squad weapons (docs/squad-weapons.md): one special weapon per man of the full squad, repeatable weapon packages, a Drop button per weapon type. Built by scripts/build-squad-weapons.js; the squad change is scripts/lib/squad-weapons.js.",
   "design": "docs/squad-weapons.md",
-  "expect": {"squads": 79},
+  "expect": {"squads": 172},
+  "expect_note": "The stock squads the layer takes: 79 that picked up before the owner's pick-up for every squad of men (2026-12-09), 172 since (scripts/lib/squad-weapons.js inScope; the squads of pick_up.never and unseen and those bound to a stationary gun excepted).",
   "capacity": {
-    "rule": "num_slots = the sum of max over the loadout rows that name a soldier (the owner's rule, 2026-12-01: a six-man squad holds six, so veterancy's rank 5 soldier adds no slot; no stock modifier changes item slots); every weapon item takes 1 slot and every tool 0",
+    "rule": "num_slots = the sum of max over the loadout rows that name a soldier (the owner's rule, 2026-12-01: a six-man squad holds six, so veterancy's rank 5 soldier adds no slot; no stock modifier changes item slots), less the men whose own weapon is special, or a capture squad's crew row (pick_up); every weapon item takes 1 slot and every tool 0",
     "veterancy_soldier": false,
     "weapon_slot_size": 1,
     "tool_slot_size": 0
+  },
+  "pick_up": {
+    "rule": "Every squad of men picks weapons up (the owner, 2026-12-07 and 2026-12-09; docs/squad-weapons.md, Design (approved 2026-12-09)): a squad whose loadout names soldiers holds one weapon per man of its soldier rows less the men whose own weapon is special; a squad that names no soldier but one crew row (a gun capture squad) holds one per man of that row; a squad left with no slot, and the squads of never, pick nothing up.",
+    "soldiers": "^ebps/races/[a-z_]+/soldiers/",
+    "soldiers_note": "A soldier row names an entity of a soldiers folder; a team weapon or gun in the same loadout (ebps/props, ebps/gameplay/props, ebps/races/<army>/vehicles) takes no slot.",
+    "special": {"path": "sniper|flame_throwers", "name": "sniper|flame|flamm"},
+    "special_note": "A man whose own weapon (his entity's hardpoints) has a file path or designer name (weapon_bag.name) matching these, case-insensitive, holds a special weapon and takes no slot: the snipers (the Wehrmacht sniper's G43 is named only in its designer name, Gewehr 43 Sniper Rifle) and the flame pioneers.",
+    "never": [
+      "sbps/races/allies/soldiers/sniper_squad.rgd",
+      "sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
+      "sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.rgd",
+      "sbps/races/allies/soldiers/medic_squad.rgd",
+      "sbps/races/axis/soldiers/medic_squad.rgd",
+      "sbps/races/axis_panzer_elite/soldiers/medic_squad.rgd"
+    ],
+    "never_note": "The owner's answers of 2026-12-09: the US sniper squads, with their spotter or without, and the medics pick nothing up; they keep their stock item slots.",
+    "stationary": "tp_stationary",
+    "stationary_note": "A squad whose loadout names a team weapon of this team_weapon_type (team_weapon_ext; the British 3-inch mortar emplacements) cannot walk to a weapon on the ground: its crew stays at the gun. Measured: given can_pick_up and two slots, a British mortar section ordered to pick five PIATs up 3 m away took none in 40 s (run 20261209T180733Z), while carried (tp_carried) and towed (tp_mobile) guns' crews took one per man. Such a squad keeps its stock pick-up (none).",
+    "unseen": [
+      "sbps/races/allies/soldiers/la_fiere_able_company_3man.rgd",
+      "sbps/races/allies/soldiers/la_fiere_able_company_v0.rgd",
+      "sbps/races/allies/soldiers/la_fiere_baker_company_3man.rgd",
+      "sbps/races/allies/soldiers/la_fiere_baker_company_v0.rgd"
+    ],
+    "unseen_note": "The agent's ruling of 2026-12-09 (docs/plans/2026-12-09-pick-up-for-every-squad.md, Run record): the campaign's La Fiere paratroopers keep their stock pick-up (none). Their animators (races/allies/soldiers/dlc2_paratroop, _02) are only in DLC2Data.sga, which scripts/build-held-weapon-models.py does not extend, so a weapon they picked up would not show in their hands, the defect the owner reported on 2026-12-02 (docs/held-weapon-models.md)."
   },
   "tools": ["slot_item/minesweeper.rgd", "slot_item/commonwealth_demo_charges.rgd", "slot_item/commonwealth_expert_wrench.rgd"],
   "one_per_squad": ["upgrade/axis/items/axis_squad_item_minesweeper.rgd"],

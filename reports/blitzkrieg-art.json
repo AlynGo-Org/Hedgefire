@@ -865,11 +865,6 @@
    "bytes": 123
   },
   {
-   "file": "art/models/races/allies/soldiers/paratrooper82.abp",
-   "sha256": "95efb1ab47fa489efe10985222782087b8b11027802e9232866c969958e19eea",
-   "bytes": 69
-  },
-  {
    "file": "art/models/races/allies/soldiers/paratrooper82/paratrooper82.muax",
    "sha256": "bd3b538d3d86f8db2fccc09d36a8260a85eb2f26ce686facfbc894dd2019ffd8",
    "bytes": 392
@@ -1175,11 +1170,6 @@
    "bytes": 160
   },
   {
-   "file": "art/models/races/axis/soldiers/pe_panzergrenadier_tarn.abp",
-   "sha256": "b2e68fccd1688fa202b3da28238364143d81a202658442337f08ae36e22bb9f1",
-   "bytes": 285
-  },
-  {
    "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_wehrmacht_wss_tarn.rgt",
    "sha256": "f01febbfbeb802ebeec9955c4c4f134e90814fc2ef856d8754b54e8689d6f4c7",
    "bytes": 516102
@@ -1445,11 +1435,6 @@
    "bytes": 657666
   },
   {
-   "file": "art/models/races/commonwealth/soldiers/tommy_mortar.abp",
-   "sha256": "b1ec8fbe1ec47a7eafe190e1fd95f2792c93fcbc36ff3cfbaa5fca4584edae19",
-   "bytes": 387
-  },
-  {
    "file": "art/models/races/commonwealth/soldiers/tommy_mortar/tommy_mortar.rgm",
    "sha256": "c891881433a3bc080802821032fe51edfacabc45c664baa9dc6aa769ab724d81",
    "bytes": 613167
@@ -1463,11 +1448,6 @@
    "file": "art/models/races/commonwealth/soldiers/tommy_mortar/tommy_mortar.sua",
    "sha256": "325b0e376c3163c111786be0fb7b0809070172ca8f1f8a3a7973ad2c0eaf7c98",
    "bytes": 154
-  },
-  {
-   "file": "art/models/races/commonwealth/soldiers/weapon_crew.abp",
-   "sha256": "c41b8771fbe5cb01a8f93f081559d799efbc22e2a886d0880b7d01ae9334b48f",
-   "bytes": 355
   },
   {
    "file": "art/models/races/commonwealth/soldiers/weapon_crew/weapon_crew.rgm",
@@ -2410,7 +2390,7 @@
    "bytes": 11591
   }
  ],
- "bytes": 30038692,
+ "bytes": 30037596,
  "missing": [
   {
    "sound": "sound/weapons/deflect_mortar_wood.bsc",

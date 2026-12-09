@@ -5,6 +5,8 @@ made-up blueprints and models.
 """
 import importlib.util
 from pathlib import Path
+import tempfile
+import types
 import unittest
 
 spec = importlib.util.spec_from_file_location('build', Path(__file__).with_name('build-held-weapon-models.py'))
@@ -133,6 +135,19 @@ class PlanTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.plan({}, [], ITEMS + [{'item': 'slot_item/odd.rgd', 'visibility': ''}])
 
+    def test_a_base_text_is_extended_in_place_of_the_stock_one(self):
+        # A blueprint another part writes (the motion tree's carried guns in the US machine gunners'):
+        # the soldier's models are added to that text, not to the stock one.
+        blueprints = {RIFLEMAN: 'model = { "Rifleman\\\\Rifleman" }'}
+        base = 'model = { "Rifleman\\\\Rifleman", "Carried\\\\Gun" }'
+        result = build.plan(CONFIG, {'items': ITEMS, 'animators': [animator('races\\allies\\soldiers\\rifleman')]},
+                            StubModels(blueprints, SHOWS), bases={RIFLEMAN: base})
+        self.assertEqual(result['failures'], [])
+        (rifleman,) = result['soldiers']
+        self.assertIn('Carried\\\\Gun', rifleman['text'])
+        self.assertIn('Flamethrower', rifleman['text'])
+        self.assertEqual(rifleman['base'], 'given')
+
     def test_a_configured_model_that_does_not_show_its_variable_fails(self):
         blueprints = {RIFLEMAN: 'model = { "Rifleman\\\\Rifleman" }'}
         shows = dict(SHOWS)
@@ -166,15 +181,50 @@ class OwnWeaponTests(unittest.TestCase):
         self.assertEqual(result['failures'], [])
         self.assertIsNone(result['soldiers'][0]['text'])
 
-    def test_a_soldier_in_both_lists_fails(self):
+    def test_a_soldier_in_both_lists_gets_his_own_weapon_and_the_shops_in_one_override(self):
+        # The US Lieutenant: the spotter's carbine (own_weapons) and, since every squad of men picks
+        # weapons up (2026-12-09), the shops' weapons for the command platoon.
         blueprints = {OFFICER: 'model = { "Officer\\\\Officer" }'}
-        result = build.plan(OWN_CONFIG, {'items': ITEMS, 'animators': [animator('races\\allies\\soldiers\\officer_lieutenant')]},
-                            StubModels(blueprints, OWN_SHOWS))
-        self.assertTrue(any('also picks weapons up' in failure for failure in result['failures']))
+        result = build.plan(prop_config(['Allies\\Props\\binoculars']),
+                            {'items': ITEMS, 'animators': [animator('races\\allies\\soldiers\\officer_lieutenant')]},
+                            StubModels(blueprints, PROP_SHOWS))
+        self.assertEqual(result['failures'], [])
+        (officer,) = result['soldiers']
+        self.assertEqual(officer['for'], 'ebps/x/spotter.rgd')
+        self.assertEqual(officer['squads'], ['sbps/x.rgd'])
+        self.assertEqual([a['model'] for a in officer['added']],
+                         ['Allies\\Soldiers\\Weapons\\Flamethrower', 'Axis\\Soldiers\\Weapons\\G43',
+                          'Allies\\Soldiers\\Weapons\\M1_Carbine', 'Allies\\Props\\binoculars'])
+        self.assertEqual(officer['text'].count('M1_Carbine'), 1)
 
     def test_a_missing_blueprint_fails(self):
         result = build.plan(OWN_CONFIG, {'items': ITEMS, 'animators': []}, StubModels({}, OWN_SHOWS))
         self.assertTrue(any('own_weapons' in failure for failure in result['failures']))
+
+
+class ModelSourceTests(unittest.TestCase):
+    """Where Models finds a blueprint the stock archive lacks."""
+
+    def models(self, bases, data):
+        models = build.Models.__new__(build.Models)
+        models.blueprints = types.SimpleNamespace(read=lambda path: None)
+        models.bases, models.data = bases, data
+        return models
+
+    def test_a_blueprint_this_build_writes_reads_its_base_and_a_copied_one_the_mods_file(self):
+        # Blitzkrieg's crew blueprints this build extends (config/blitzkrieg-copies.json art.held_blueprints)
+        # are read from Blitzkrieg, never from the mod's file, which is this build's own output; a
+        # blueprint they include, copied by scripts/copy-blitzkrieg-art.py, is read from the mod.
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder)
+            soldiers = data / 'art/models/races/allies/soldiers'
+            soldiers.mkdir(parents=True)
+            (soldiers / 'paratrooper_base82.abp').write_text('model = { "Base" }', encoding='latin-1')
+            (soldiers / 'paratrooper82.abp').write_text('model = { "Ours" }', encoding='latin-1')
+            models = self.models({'art/models/races/allies/soldiers/paratrooper82.abp': 'model = { "Theirs" }'}, data)
+            self.assertEqual(models.text('art/models/races/allies/soldiers/paratrooper82.abp'), 'model = { "Theirs" }')
+            self.assertEqual(models.text('art/models/races/allies/soldiers/paratrooper_base82.abp'), 'model = { "Base" }')
+            self.assertIsNone(models.text('art/models/races/allies/soldiers/nobody.abp'))
 
 
 def prop_config(props):

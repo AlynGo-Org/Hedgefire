@@ -1,0 +1,330 @@
+-- Case: every squad of men picks weapons up (row 4 of the requests of 2026-12-07; docs/squad-weapons.md,
+-- "Design (approved 2026-12-09)"). Run once per tester race, against the other side:
+--   python scripts/run-runtime-test.py squad_weapons_crews --race allies|allies_commonwealth --enemy-race axis --game-option SLOC=1 --timeout 900
+--   python scripts/run-runtime-test.py squad_weapons_crews --race axis|axis_panzer_elite --enemy-race allies --game-option SLOC=1 --timeout 900
+-- Each squad listed for the race is made fresh (its men are its full strength) on a spot of its own,
+-- with SLOTS + 2 of the race's anti-tank weapon laid beside its men, and ordered to pick every one up
+-- (queued); 60 s later it holds exactly SLOTS and the rest lie on the ground: one weapon per man of a
+-- machine gun or mortar crew, a towed gun's crew, an officer squad and a Blitzkrieg team; none for the
+-- snipers (the owner's answers of 2026-12-09) and the British mortar emplacement, whose crew cannot leave
+-- its stationary gun (config pick_up.stationary; given two slots it took none, run 20261209T180733Z). The medics, which never pick up either, are not made
+-- here: the engine makes no medic squad outside an Aid Station (their entities are medic_ext ones,
+-- under a medic cap; Util_CreateSquads made none, run 20261209T172430Z), and the build verifies their
+-- files stay stock.
+-- A capture: an enemy PaK 38 loses its crew in one step and the race's line squad captures the gun
+-- (Cmd_CaptureTeamWeapon); the capture squad that forms (three men, its crew row) picks up three of
+-- five. A towed gun stays on the field when its crew is gone (docs/crew-flight.md); a carried machine
+-- gun did in some runs and was gone in others (the US .30 cal and the MG42, runs 20261209T173455Z,
+-- 173808Z, 173944Z), so it does not serve here.
+-- Drop: the race's machine gun team, after its pick-up, still has its gun and presses its anti-tank
+-- Drop button (Cmd_Ability, as a click): its weapons lie within 6 m and it holds none.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+local function S(relative) return "sbps/races/" .. relative .. ".lua" end
+-- Per race: the anti-tank weapon laid, the line squad that captures, the enemy's machine gun team,
+-- the anti-tank Drop cell of the race's machine gun team (the layer's cellsFor), and the squads with
+-- the slots the rule gives them (the full strength less the men whose own weapon is special; the
+-- never list: 0).
+local RACES = {
+	allies = {
+		weapon = {item = "allies_m9bazooka", ground = "allied_m9bazooka_item", type = "bazooka"},
+		line = S("allies/soldiers/rifleman_squad"), enemy_team = S("axis/vehicles/50mm_pak38"), drop_cell = 7,
+		squads = {
+			{S("allies/soldiers/heavy_machine_gun_section"), 3},
+			{S("allies/soldiers/mortar_section"), 3},
+			{S("allies/soldiers/heavy_machine_gun_section_m2hb"), 3},
+			{S("allies/soldiers/heavy_machine_gun_section_82nd"), 3},
+			{S("allies/vehicles/m1_57mm_at_squad"), 3},
+			{S("allies/soldiers/command_platoon"), 1},
+			{S("allies/soldiers/sniper_squad"), 0},
+		},
+	},
+	axis = {
+		weapon = {item = "axis_panzerschreck", ground = "axis_panzerschreck_item", type = "panzerschreck"},
+		line = S("axis/soldiers/grenadier_squad"), enemy_team = S("axis/vehicles/50mm_pak38"), drop_cell = 7,
+		squads = {
+			{S("axis/soldiers/heavy_machine_gun_section"), 3},
+			{S("axis/soldiers/mortar_section"), 3},
+			{S("axis/soldiers/officer_squad"), 1},
+			{S("axis/vehicles/50mm_pak38"), 3},
+			{S("axis/vehicles/75mm_pak40"), 5},
+			{S("axis/soldiers/sniper"), 0},
+		},
+	},
+	axis_panzer_elite = {
+		weapon = {item = "axis_panzerschreck", ground = "axis_panzerschreck_item", type = "panzerschreck"},
+		line = S("axis_panzer_elite/soldiers/panzer_grenadier_squad"), enemy_team = S("axis/vehicles/50mm_pak38"), drop_cell = 7,
+		squads = {
+			{S("axis_panzer_elite/soldiers/heavy_machine_gun_section"), 3},
+			{S("axis_panzer_elite/soldiers/mortar_section"), 3},
+			{S("axis_panzer_elite/soldiers/officer_squad"), 1},
+			{S("axis_panzer_elite/vehicles/50mm_pak38"), 3},
+			{S("axis_panzer_elite/soldiers/mortar_120mm_pe_section"), 5},
+		},
+	},
+	allies_commonwealth = {
+		weapon = {item = "commonwealth_piat", ground = "commonwealth_piat_item", type = "piat"},
+		line = S("allies_commonwealth/soldiers/tommy_squad"), enemy_team = S("axis/vehicles/50mm_pak38"), drop_cell = 9,
+		squads = {
+			{S("allies_commonwealth/soldiers/heavy_machine_gun_section"), 3},
+			{S("allies_commonwealth/soldiers/mortar_section"), 0},
+			{S("allies_commonwealth/soldiers/commando_hmg_squad"), 3},
+			{S("allies_commonwealth/vehicles/cw_towed_at_squad"), 3},
+			{S("allies_commonwealth/vehicles/25_pounder_artillery_squad"), 3},
+			{S("allies_commonwealth/soldiers/mortar_4_2_inch"), 4},
+			{S("allies_commonwealth/soldiers/mortar_section_2inch_fhq"), 2},
+		},
+	},
+}
+local plan = RACES[race]
+local GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/" .. plan.weapon.ground .. ".lua")
+local steps = {}
+
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function short(path) return string.gsub(string.gsub(path, "^sbps/races/", ""), "%.lua$", "") end
+-- A blueprint, or nil where the build has not made it (an engine call given nil stops every script).
+local function ability(path)
+	local ok, found = pcall(BP_GetAbilityBlueprint, path)
+	if ok then return found end
+	return nil
+end
+local function groundNear(position, radius)
+	local found = EGroup_CreateIfNotFound("tz_swcr_scan")
+	EGroup_Clear(found)
+	World_GetEntitiesNearPoint(me, found, position, radius, OT_Neutral)
+	local count = 0
+	EGroup_ForEach(found, function(gid, idx, entity) if Entity_GetBlueprint(entity) == GROUND then count = count + 1 end end)
+	return count
+end
+-- Spots beside the squad's soldiers, one per weapon, cycling through the men: every weapon lies 0.8 m
+-- from where a man of the squad stands. A spot a few metres off lay beyond a fence or hedge in some
+-- places, so a squad could not reach it (runs 20261209T180733Z, 183711Z, 190745Z, 194944Z).
+local function besideMen(squad, count)
+	local men = {}
+	for k = 0, Squad_Count(squad) - 1 do
+		local entity = Squad_EntityAt(squad, k)
+		if string.find(BP_GetName(Entity_GetBlueprint(entity)), "soldiers", 1, true) ~= nil and Entity_GetHealth(entity) > 0 then
+			table.insert(men, Entity_GetPosition(entity))
+		end
+	end
+	local spots = {}
+	for k = 1, count do
+		local p = men[math.mod(k - 1, table.getn(men)) + 1]
+		local ring = math.floor((k - 1) / table.getn(men))
+		table.insert(spots, World_Pos(p.x + 0.8 + 0.5 * ring, p.y, p.z + 0.5 * ring))
+	end
+	return spots
+end
+-- `count` ground weapons beside the men of `squad`, into `into`.
+local function lay(squad, count, into)
+	local spots = besideMen(squad, count)
+	for k = 1, count do Util_CreateEntities(nil, into, GROUND, spots[k], 1) end
+end
+local function orderPickUp(sg, ground)
+	EGroup_ForEach(ground, function(gid, idx, entity)
+		local single = EGroup_CreateIfNotFound("tz_swcr_single")
+		EGroup_Clear(single)
+		EGroup_Add(single, entity)
+		Command_SquadEntity(me, sg, SCMD_PickUpSlotItem, single, true)
+	end)
+end
+-- Spots on the two lanes 70 and 100 m out from the fixed south-western start (SLOC=1), six to a lane;
+-- the weapons lie beside the men (besideMen): laid 3 m off, a wall or hedge left some out of a squad's
+-- reach (the 4.2-inch team took 3 of 4 at (58, 58), runs 20261209T180733Z, 181341Z, and 4 of 6 within
+-- 10 s in the open, probe_mortar_pickup 20261209T182007Z; the PaK 40 2 of 5 beside a wall, run
+-- 20261209T183711Z).
+local function spot(i)
+	return TZ_NearStart(25 + 22 * math.mod(i - 1, 6), 70 + 30 * math.floor((i - 1) / 6))
+end
+
+TZ_Append(steps, {
+	{name = "setup", run = function()
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+	end},
+})
+
+-- The squads of the race.
+local entries = {}
+for i = 1, table.getn(plan.squads) do
+	table.insert(entries, {path = plan.squads[i][1], slots = plan.squads[i][2], sg = SGroup_Create("tz_swcr_" .. i), ground = EGroup_Create("tz_swcr_ground_" .. i)})
+end
+TZ_Append(steps, {
+	{name = "squads made", wait = 1, run = function()
+		for i = 1, table.getn(entries) do
+			local entry = entries[i]
+			Util_CreateSquads(me, entry.sg, BP_GetSquadBlueprint(entry.path), spot(i))
+			SGroup_SetInvulnerable(entry.sg, true)
+		end
+	end},
+	{name = "weapons laid", wait = 3, run = function()
+		for i = 1, table.getn(entries) do
+			local entry = entries[i]
+			local squad = squadOf(entry.sg)
+			TZ_Check(short(entry.path) .. " made", squad ~= nil, "")
+			if squad == nil then
+				entry.missing = true
+			else
+				entry.entities = Squad_Count(squad)
+				entry.items = Squad_GetSlotItemCount(squad)
+				lay(squad, entry.slots + 2, entry.ground)
+				TZ_Log("info", short(entry.path) .. ": " .. entry.entities .. " entities, " .. entry.items .. " items as made")
+			end
+		end
+	end},
+	{name = "pick-up ordered", wait = 2, run = function()
+		for i = 1, table.getn(entries) do
+			if not entries[i].missing then orderPickUp(entries[i].sg, entries[i].ground) end
+		end
+	end},
+	{name = "picked", wait = 60, run = function()
+		for i = 1, table.getn(entries) do
+			local entry = entries[i]
+			local squad = squadOf(entry.sg)
+			if squad ~= nil and not entry.missing then
+				local held = Squad_GetSlotItemCount(squad) - entry.items
+				local left = EGroup_CountSpawned(entry.ground)
+				TZ_Check(short(entry.path) .. " holds " .. entry.slots, held == entry.slots and left == entry.slots + 2 - held,
+					held .. " held, " .. left .. " left on the ground, " .. Squad_Count(squad) .. " entities (" .. entry.entities .. " as made)")
+				if held ~= entry.slots then
+					Camera_FocusOnPosition(Squad_GetPosition(squad), false)
+					TZ_Capture("short-" .. i)
+				end
+			end
+		end
+	end},
+})
+
+-- Close-ups of every squad holding its weapons (the held weapon models of its men,
+-- docs/held-weapon-models.md), one step each so that the camera settles.
+for i = 1, table.getn(entries) do
+	local entry = entries[i]
+	if entry.slots > 0 then
+		table.insert(steps, {name = "look: " .. short(entry.path), wait = 1, run = function()
+			local squad = squadOf(entry.sg)
+			if squad == nil then return end
+			Camera_FocusOnPosition(Squad_GetPosition(squad), false)
+			pcall(Camera_SetOrbit, 0)
+			pcall(Camera_SetZoomDist, 12)
+			pcall(Camera_SetDeclination, 0.55)
+			pcall(Misc_ClearSelection)
+		end})
+		table.insert(steps, {name = "look: captured " .. i, wait = 1, run = function() TZ_Capture("held-" .. i) end})
+	end
+end
+
+-- Drop: the race's machine gun team (the first squad of its list).
+local team = entries[1]
+local DROP = "abilities/hedgefire_drop_" .. plan.weapon.type .. "_" .. plan.drop_cell .. ".lua"
+TZ_Append(steps, {
+	{name = "drop: the team keeps its gun", wait = 1, run = function()
+		local squad = squadOf(team.sg)
+		if squad == nil or team.missing then team.missing = true; return end
+		TZ_Check("drop: " .. short(team.path) .. " keeps its entities", Squad_Count(squad) == team.entities, Squad_Count(squad) .. " of " .. team.entities)
+		team.before = Squad_GetSlotItemCount(squad)
+		team.at = Squad_GetPosition(squad)
+		team.lying = groundNear(team.at, 6)
+		local drop = ability(DROP)
+		local ok, problem = false, "no ability " .. DROP
+		if drop ~= nil then ok, problem = pcall(Cmd_Ability, team.sg, drop) end
+		TZ_Log("info", "drop: " .. (ok and "pressed" or tostring(problem)) .. " holding " .. team.before)
+	end},
+	{name = "drop: dropped", wait = 8, run = function()
+		local squad = squadOf(team.sg)
+		if squad == nil or team.missing then return end
+		local now = groundNear(Squad_GetPosition(squad), 6)
+		TZ_Check("drop: it holds none", Squad_GetSlotItemCount(squad) == team.items, Squad_GetSlotItemCount(squad) .. " items")
+		TZ_Check("drop: its weapons lie beside it", team.before - team.items > 0 and now >= team.lying + team.before - team.items,
+			now .. " within 6 m (" .. team.lying .. " before, " .. (team.before - team.items) .. " held)")
+	end},
+})
+
+-- A capture.
+local capture = {crew = SGroup_Create("tz_swcr_enemy_team"), line = SGroup_Create("tz_swcr_line"), gun = EGroup_Create("tz_swcr_gun"), ground = EGroup_Create("tz_swcr_capture_ground")}
+TZ_Append(steps, {
+	{name = "capture: the enemy team and the line squad", wait = 1, run = function()
+		Util_CreateSquads(enemy, capture.crew, BP_GetSquadBlueprint(plan.enemy_team), TZ_NearStart(110, 40))
+		Util_CreateSquads(me, capture.line, BP_GetSquadBlueprint(plan.line), TZ_NearStart(90, 40))
+		SGroup_SetInvulnerable(capture.line, true)
+	end},
+	{name = "capture: the enemy crew killed", wait = 3, run = function()
+		local squad = squadOf(capture.crew)
+		capture.at = Squad_GetPosition(squad)
+		local members = {}
+		for k = 0, Squad_Count(squad) - 1 do table.insert(members, Squad_EntityAt(squad, k)) end
+		local names = {}
+		for k = 1, table.getn(members) do
+			local name = BP_GetName(Entity_GetBlueprint(members[k]))
+			table.insert(names, name)
+			if string.find(name, "soldiers", 1, true) ~= nil then
+				Entity_Kill(members[k])
+			else
+				capture.gunBlueprint = Entity_GetBlueprint(members[k])
+				EGroup_Add(capture.gun, members[k])
+			end
+		end
+		TZ_Log("info", "capture: the enemy team's entities " .. table.concat(names, ", "))
+	end},
+	-- The gun left: one lying within 15 m with its blueprint, the enemy's or no one's, else the
+	-- squad's own gun entity. Neither alone serves every team: the US .30 cal was not a spawned entity
+	-- of its squad and lay on the ground 3 s later (run 20261209T172821Z, 173455Z); the MG42's own
+	-- entity counted as not spawned 3 s after its crew died and was found nowhere, yet a capture
+	-- ordered on it went through (runs 20261209T172654Z, 173335Z).
+	{name = "capture: the gun left", wait = 3, run = function()
+		local found = EGroup_CreateIfNotFound("tz_swcr_gun_scan")
+		EGroup_Clear(found)
+		World_GetEntitiesNearPoint(me, found, capture.at, 15, OT_Neutral)
+		World_GetEntitiesNearPoint(me, found, capture.at, 15, OT_Enemy)
+		capture.lying = EGroup_Create("tz_swcr_gun_lying")
+		EGroup_ForEach(found, function(gid, idx, entity)
+			if capture.gunBlueprint ~= nil and Entity_GetBlueprint(entity) == capture.gunBlueprint and EGroup_CountSpawned(capture.lying) == 0 then EGroup_Add(capture.lying, entity) end
+		end)
+		TZ_Log("info", "capture: the gun lying " .. EGroup_CountSpawned(capture.lying) .. ", the squad's own " .. EGroup_Count(capture.gun))
+	end},
+	{name = "capture: ordered", wait = 1, run = function()
+		if EGroup_CountSpawned(capture.lying) > 0 then capture.gun = capture.lying end
+		Cmd_CaptureTeamWeapon(capture.line, capture.gun, false)
+	end},
+	-- A capture squad of the tester near the gun, polled: capturing takes a while.
+	{name = "capture: forming", poll = function()
+		local at = TZ_NearStart(110, 40)
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+			if capture.squad == nil and string.find(BP_GetName(Squad_GetBlueprint(squad)), "capture", 1, true) ~= nil
+				and World_DistancePointToPoint(Squad_GetPosition(squad), at) < 30 then
+				capture.squad = SGroup_Create("tz_swcr_capture")
+				SGroup_Add(capture.squad, squad)
+			end
+		end)
+		return capture.squad ~= nil
+	end, timeout = 45},
+	{name = "capture: formed", wait = 2, run = function()
+		TZ_Check("capture: a capture squad formed", capture.squad ~= nil, "")
+		if capture.squad == nil then return end
+		local squad = squadOf(capture.squad)
+		capture.items = Squad_GetSlotItemCount(squad)
+		TZ_Log("info", "capture: " .. BP_GetName(Squad_GetBlueprint(squad)) .. ", " .. Squad_Count(squad) .. " entities, " .. capture.items .. " items")
+		lay(squad, 5, capture.ground)
+	end},
+	{name = "capture: pick-up ordered", wait = 2, run = function()
+		if capture.squad ~= nil then orderPickUp(capture.squad, capture.ground) end
+	end},
+	{name = "capture: picked", wait = 40, run = function()
+		if capture.squad == nil then return end
+		local squad = squadOf(capture.squad)
+		local held = Squad_GetSlotItemCount(squad) - capture.items
+		TZ_Check("capture: the capture squad holds 3", held == 3 and EGroup_CountSpawned(capture.ground) == 2,
+			held .. " held, " .. EGroup_CountSpawned(capture.ground) .. " left on the ground")
+	end},
+})
+TZ_Run(steps)

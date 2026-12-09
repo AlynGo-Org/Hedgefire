@@ -1,14 +1,16 @@
 'use strict';
 // Squad weapons: the squad layer. Design: docs/squad-weapons.md; settings: config/squad-weapons.json.
 //
-// `apply(relative, data)` changes one infantry squad that can pick items up: its item slots become
-// its full strength (one weapon per man; build-squad-weapons.js gives every weapon one slot and
-// every tool none); it lists the Drop ability of every weapon type in the squad's anti-tank or
-// machine-gun cell; it lists the companion of each listed package that has one; and a squad that
-// offers a British one-of-three group stops counting its upgrades (the group's requirements keep the
-// choice). Every build that writes a squad file applies it after the veterancy layer:
-// build-veterancy.js, build-garrison-repair.js and build-elite-mortar.js to theirs,
-// build-squad-weapons.js to the others; `build-squad-weapons.js --check` verifies every squad file.
+// `apply(relative, data)` changes one squad of men (config pick_up): it can pick items up and its item
+// slots become one per man of its full strength who holds no special weapon of his own, or of a
+// capture squad's crew row (build-squad-weapons.js gives every weapon one slot and every tool none);
+// it lists the Drop ability of every weapon type in the squad's anti-tank or machine-gun cell; it
+// lists the companion of each listed package that has one; and a squad that offers a British
+// one-of-three group stops counting its upgrades (the group's requirements keep the choice). A squad
+// the rule leaves with no slot loses a stock pick-up and gets nothing else. Every build that writes a
+// squad file applies it after the veterancy layer: build-veterancy.js, build-garrison-repair.js,
+// build-elite-mortar.js and build-blitzkrieg-weapons.js to theirs, build-squad-weapons.js to the
+// others; `build-squad-weapons.js --check` verifies every squad file.
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -36,20 +38,81 @@ function fileData(relative) {
   return fs.existsSync(path.join(lib.vanilla, relative)) ? lib.parse(lib.readVanilla(relative)).gameData : null;
 }
 
-function inScope(data) {
-  const slots = optional(data, 'squad_item_slot_ext');
-  return optional(slots, 'can_pick_up') === true && optional(slots, 'num_slots') > 0;
+// --- Who picks up (config pick_up) -----------------------------------------------------------
+const SOLDIER = new RegExp(config.pick_up.soldiers);
+const SPECIAL_PATH = new RegExp(config.pick_up.special.path, 'i');
+const SPECIAL_NAME = new RegExp(config.pick_up.special.name, 'i');
+// The squads that keep their stock pick-up: the owner's never list, and the squads whose soldiers would
+// not show a picked weapon (unseen: their animators are beyond the held weapon models build).
+const NEVER = new Set([...config.pick_up.never, ...(config.pick_up.unseen ?? [])]);
+
+// The loadout rows: the entity each names ('' for none), with its num and max.
+function loadoutRows(data) {
+  return tables(optional(optional(data, 'squad_loadout_ext'), 'unit_list')).map(entry => ({
+    entity: toRelative(optional(optional(entry.value, 'type'), 'type') ?? ''),
+    num: optional(entry.value, 'num'),
+    max: optional(entry.value, 'max'),
+  }));
+}
+// The rows that name a soldier (an entity of a soldiers folder); a team weapon or gun is not one.
+const soldierRows = data => loadoutRows(data).filter(row => SOLDIER.test(row.entity));
+
+// Whether a soldier's own weapon is special: a sniper rifle or a flamethrower, by the weapon's file
+// path or its designer name (the Wehrmacht sniper's G43 says so only in its name).
+const specialCache = new Map();
+function holdsSpecial(entity) {
+  if (!specialCache.has(entity)) {
+    const weapons = tables(optional(optional(fileData(entity), 'combat_ext'), 'hardpoints'))
+      .flatMap(hardpoint => tables(optional(hardpoint.value, 'weapon_table')))
+      .map(entry => optional(entry.value, 'weapon'))
+      .filter(ref => typeof ref === 'string' && ref.endsWith('.lua')).map(toRelative);
+    specialCache.set(entity, weapons.some(weapon => SPECIAL_PATH.test(weapon)
+      || SPECIAL_NAME.test(String(optional(optional(fileData(weapon), 'weapon_bag'), 'name') ?? ''))));
+  }
+  return specialCache.get(entity);
 }
 
-// The men of the full squad: the max of the loadout rows that name a soldier, plus the soldier
-// veterancy adds at rank 5 where it adds one (its rank 5 carries a max_squad_size modifier).
-function fullStrength(relative, data) {
-  const rows = tables(lib.fieldAt(data, ['squad_loadout_ext', 'unit_list']).value).map(entry => entry.value);
-  const men = rows.filter(row => optional(optional(row, 'type'), 'type')).reduce((sum, row) => sum + optional(row, 'max'), 0);
-  assert(men > 0, `${relative}: no soldier in its loadout`);
-  if (!config.capacity.veterancy_soldier) return men;
+// The item slots the rule gives a squad, or null for a squad it does not take (a squad of never, or
+// one that names neither a soldier nor a single crew row): one per man of the soldier rows who holds
+// no special weapon of his own, plus the soldier veterancy adds at rank 5 where the config counts it;
+// for a capture squad, which names no soldier, one per man of its crew row (an entity-less row above
+// one man: the capturing squad's men join it, measured 2026-12-09).
+function slotsFor(relative, data) {
+  if (NEVER.has(relative) || stationary(data)) return null;
+  const rows = loadoutRows(data);
+  const soldiers = rows.filter(row => SOLDIER.test(row.entity));
+  if (soldiers.length) {
+    const men = soldiers.reduce((sum, row) => sum + row.max, 0);
+    const special = soldiers.filter(row => holdsSpecial(row.entity)).reduce((sum, row) => sum + row.max, 0);
+    return men - special + (men - special > 0 ? veterancySoldier(relative, data) : 0);
+  }
+  const crew = rows.filter(row => !row.entity && row.max > 1);
+  return crew.length === 1 ? crew[0].max : null;
+}
+// Whether the squad is bound to a stationary team weapon (config pick_up.stationary: the British mortar
+// emplacements), whose crew cannot walk to a weapon on the ground.
+function stationary(data) {
+  return loadoutRows(data).some(row => row.entity && !SOLDIER.test(row.entity)
+    && optional(optional(fileData(row.entity), 'team_weapon_ext'), 'team_weapon_type') === config.pick_up.stationary);
+}
+function veterancySoldier(relative, data) {
+  if (!config.capacity.veterancy_soldier) return 0;
   const planned = veterancy.plan(relative, veterancy.strip(data));
-  return men + (planned?.rank5.modifiers.some(modifier => /max_squad_size/.test(modifier.name)) ? 1 : 0);
+  return planned?.rank5.modifiers.some(modifier => /max_squad_size/.test(modifier.name)) ? 1 : 0;
+}
+// Whether the stock squad picks up (the stock file where there is one: the layer's own output must not
+// change the answer).
+function picksUpInStock(relative, data) {
+  const stock = fs.existsSync(path.join(lib.vanilla, relative)) ? lib.parse(lib.readVanilla(relative)).gameData : data;
+  const slots = optional(stock, 'squad_item_slot_ext');
+  return optional(slots, 'can_pick_up') === true && optional(slots, 'num_slots') > 0;
+}
+// The layer takes every squad the rule gives slots, and a squad it gives none that picks up in stock
+// (a sniper or a flame man alone), which then loses the pick-up.
+function inScope(relative, data) {
+  const slots = slotsFor(relative, data);
+  if (slots === null) return false;
+  return slots > 0 || picksUpInStock(relative, data);
 }
 
 // The command-card cells the squad's buttons take, from the fixed squad controls, plant demolitions
@@ -90,6 +153,19 @@ function cellsFor(relative, data) {
   return {anti_tank: antiTank, machine_gun: machineGun};
 }
 
+// The squad's ability list. A squad without one (the British emplacement crews, the howitzers' and
+// the Bofors' crews, a few campaign crews) gets the stock extension every other squad lists, taken
+// from its template file, so that its Drop buttons have a place.
+const ABILITY_EXT = 'sbpextensions\\squad_ability_ext.lua';
+function abilityList(data) {
+  if (!optional(data, 'squad_ability_ext')) {
+    const model = lib.parse(lib.readVanilla('sbps/races/allies/soldiers/rifleman_squad.rgd')).gameData.entries.find(entry => entry.name === 'squad_ability_ext');
+    assert.equal(model?.value?.reference, ABILITY_EXT, 'rifleman_squad: no squad_ability_ext to copy the entry from');
+    data.entries.push({name: model.name, hash: model.hash, type: model.type, value: lib.instance(ABILITY_EXT)});
+  }
+  return lib.fieldAt(data, ['squad_ability_ext', 'abilities']).value;
+}
+
 function firstFree(table, prefix, relative) {
   const free = table.entries.filter(entry => entry.name?.startsWith(prefix) && entry.value === '').sort((a, b) => slotNumber(a.name) - slotNumber(b.name))[0];
   assert(free, `${relative}: no free ${prefix} slot`);
@@ -98,14 +174,20 @@ function firstFree(table, prefix, relative) {
 
 // The layer, in place. Returns the report entry, or null for a squad out of scope.
 function apply(relative, data) {
-  if (!inScope(data)) return null;
-  const slots = lib.field(data, 'squad_item_slot_ext').value;
-  const before = optional(slots, 'num_slots');
-  const strength = fullStrength(relative, data);
-  lib.setField(slots, 'num_slots', strength);
+  if (!inScope(relative, data)) return null;
+  const slotsExt = optional(data, 'squad_item_slot_ext');
+  assert(slotsExt, `${relative}: no squad_item_slot_ext`);
+  const before = {can_pick_up: optional(slotsExt, 'can_pick_up'), num_slots: optional(slotsExt, 'num_slots')};
+  const strength = slotsFor(relative, data);
+  lib.setField(slotsExt, 'can_pick_up', strength > 0);
+  lib.setField(slotsExt, 'num_slots', strength);
+  if (strength === 0) {
+    return {relative, can_pick_up: [before.can_pick_up, false], num_slots: [before.num_slots, 0], cells: null, companions: [], upgrade_count_unlimited: false};
+  }
   const cells = cellsFor(relative, data);
-  const abilities = lib.fieldAt(data, ['squad_ability_ext', 'abilities']).value;
-  for (const type of config.types.filter(kind => cells[kind.role] !== null)) {
+  const dropTypes = config.types.filter(kind => cells[kind.role] !== null);
+  const abilities = dropTypes.length ? abilityList(data) : null;
+  for (const type of dropTypes) {
     firstFree(abilities, 'ability_', relative).value = toRef(abilityRelative(type.id, cells[type.role]));
   }
   const ext = optional(data, 'squad_upgrade_ext');
@@ -115,7 +197,7 @@ function apply(relative, data) {
   for (const pkg of companions) firstFree(upgrades, 'upgrade_', relative).value = toRef(companionRelative(pkg));
   const grouped = listed.some(ref => GROUPED.has(ref));
   if (grouped) lib.setField(ext, 'number_of_slots', -1);
-  return {relative, num_slots: [before, strength], cells, companions, upgrade_count_unlimited: grouped};
+  return {relative, can_pick_up: [before.can_pick_up, true], num_slots: [before.num_slots, strength], cells, companions, upgrade_count_unlimited: grouped};
 }
 
 // The squad's data without the layer's lists (`apply` sets the counts again from the loadout).
@@ -126,4 +208,4 @@ function strip(data) {
   return copy;
 }
 
-module.exports = {config, toRef, toRelative, fileData, inScope, fullStrength, cellsFor, apply, strip, abilityRelative, removalRelative, markRelative, companionRelative};
+module.exports = {config, toRef, toRelative, fileData, inScope, slotsFor, soldierRows, cellsFor, apply, strip, abilityRelative, removalRelative, markRelative, companionRelative};

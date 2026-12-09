@@ -40,17 +40,16 @@ const squads = [...new Set([...rgdFiles(lib.vanilla, 'sbps'), ...rgdFiles(lib.so
 const animators = new Map();
 for (const squad of squads) {
   const data = squadWeapons.fileData(squad);
-  if (!squadWeapons.inScope(data)) continue;
-  for (const row of tables(optional(optional(data, 'squad_loadout_ext'), 'unit_list')).map(entry => entry.value)) {
-    const ebps = optional(optional(row, 'type'), 'type');
-    if (!ebps) continue;
-    const entity = squadWeapons.fileData(toRelative(ebps));
+  if (!squadWeapons.inScope(squad, data) || !(squadWeapons.slotsFor(squad, data) > 0)) continue;
+  // The soldier rows only: a crew's team weapon or gun holds no picked weapon.
+  for (const {entity: soldier} of squadWeapons.soldierRows(data)) {
+    const entity = squadWeapons.fileData(soldier);
     const animator = optional(optional(entity, 'entity_blueprint_ext'), 'animator');
     if (!animator) continue;
     const key = animator.replaceAll('/', '\\').toLowerCase();
     if (!animators.has(key)) animators.set(key, {animator: key, squads: new Set(), soldiers: new Set()});
     animators.get(key).squads.add(squad);
-    animators.get(key).soldiers.add(toRelative(ebps));
+    animators.get(key).soldiers.add(soldier);
   }
 }
 console.log(JSON.stringify({

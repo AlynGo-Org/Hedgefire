@@ -372,7 +372,7 @@ for (const shop of config.shops) {
     const ai = lib.field(squad, 'squad_ai_ext').value;
     lib.setField(ai, 'class_rating', config.standin.ai.class_rating);
     lib.setField(ai, 'special_unit_type', config.standin.ai.special_unit_type);
-    assert(!squadWeapons.inScope(squad) && !veterancy.inScopePath(squadRelative), `${squadRelative}: a squad layer would take it`);
+    assert(!squadWeapons.inScope(squadRelative, squad) && !veterancy.inScopePath(squadRelative), `${squadRelative}: a squad layer would take it`);
     standinFiles.push({relative: squadRelative, candidate: lib.rebuild(squadOriginal, squad)});
   }
 }
@@ -410,7 +410,7 @@ const layerFiles = layer.layerFiles();
 const shopFiles = layerFiles.filter(writtenHere).map(relative => {
   const original = lib.readVanilla(relative);
   const data = structuredClone(lib.parse(original).gameData);
-  if (relative.startsWith('sbps/')) assert(!squadWeapons.inScope(data) && !veterancy.plan(relative, data), `${relative}: a squad layer applies, so its build must write it`);
+  if (relative.startsWith('sbps/')) assert(!squadWeapons.inScope(relative, data) && !veterancy.plan(relative, data), `${relative}: a squad layer applies, so its build must write it`);
   layer.apply(relative, data);
   return {relative, candidate: lib.rebuild(original, data)};
 });

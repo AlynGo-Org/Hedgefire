@@ -1,0 +1,34 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+
+	-- Weapons
+	"Weapons\\Granatwerfer_34_sync",
+	"Weapons\\MP40",
+
+	-- Mesh
+	"Wehrmacht\\Wehrmacht",
+	-- Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)
+	"..\\..\\Allies\\Soldiers\\Weapons\\BAR",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Boys_AT_Rifle",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\light_MG",
+	"..\\..\\PanzerElite\\Soldiers\\Weapons\\FG42",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Flamethrower",
+	"..\\..\\Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+	"..\\..\\..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+	"..\\..\\..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+	"..\\..\\Allies\\Soldiers\\Weapons\\M1A1_Thompson",
+	"..\\..\\Allies\\Soldiers\\Weapons\\M1_Rifle",
+	"..\\..\\Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+	"..\\..\\Allies\\Soldiers\\Weapons\\M9_Bazooka",
+	"..\\..\\..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+	"..\\..\\Axis\\Soldiers\\Weapons\\MP44",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Panzerschreck",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Piat_AT_Launcher",
+	"..\\..\\Allies\\Soldiers\\Weapons\\M18_57mm_Recoiless_Rifle",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+}

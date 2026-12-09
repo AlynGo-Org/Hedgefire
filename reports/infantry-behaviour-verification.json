@@ -36,7 +36,7 @@
       "to": "Engineer-attack-plan",
       "weapon": "weapon/allies_cw/small_arms/machine_gun/sub_machine_gun/cw_sten_smg_silencer.rgd",
       "medium_accuracy": 0.20000000298023224,
-      "written_by": "build-infantry-behaviour.js"
+      "written_by": "build-squad-weapons.js"
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
@@ -119,12 +119,7 @@
       "written_by": "build-garrison-repair.js"
     }
   ],
-  "files": [
-    {
-      "file": "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
-      "sha256": "8884d58235f3d67734d1ba4b059fde62cc469f6fd709f86e264f57defb2588e9"
-    }
-  ],
+  "files": [],
   "data_files": [
     {
       "file": "Data/squadai/infantry-plan.squadai",

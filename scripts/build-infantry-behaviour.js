@@ -43,7 +43,7 @@ const garrisonSquads = new Set(JSON.parse(fs.readFileSync(path.join(lib.kit, 're
 function writerOf(relative, stock) {
   if (garrisonSquads.has(relative)) return 'build-garrison-repair.js';
   if (veterancy.plan(relative, stock)) return 'build-veterancy.js';
-  if (squadWeapons.inScope(stock)) return 'build-squad-weapons.js';
+  if (squadWeapons.inScope(relative, stock)) return 'build-squad-weapons.js';
   return 'build-infantry-behaviour.js';
 }
 const sourceData = relative => {
