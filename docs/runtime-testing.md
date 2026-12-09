@@ -418,6 +418,18 @@ game's window.
   the cells' window coordinates (`weapon_production_locks`); the agent watches the newest SCAR log for
   those lines and presses them in order. A posted mouse move (`move_mouse_in_window`) shows a
   button's tooltip after about 2 s, so a requirement's text is read from a capture of the hover.
+- A building a case places outside the tester's territory makes nothing: every button of its panel
+  shows greyed, "Requires: Must be in territory" (the US Motor Pool placed 75 m out along x,
+  `blitzkrieg_teams`, run `20261209T083716Z`). `World_IsInSupply(player, position)` tells a spot in
+  the player's territory; `blitzkrieg_teams` places its buildings only there and captures each
+  building's panel before it is pressed.
+- `TZ_SetUpTruck` (the setup upgrades alone) makes a British truck a reinforcement point
+  (`base_reinforcement_hq`), but a Field Support truck set up so where it was given, beside a
+  structure, took a team's price and made nothing (`blitzkrieg_teams`, run `20261209T085822Z`); which
+  of the two, the upgrades or the spot, was not separated. A case that needs the truck to produce
+  drives it to open ground and orders its own setup ability (`commonwealth_truck_setup_instant`,
+  `Cmd_Ability(group, ability, its position, nil, true)`): set up in 6.5 s, a team made in its time
+  (run `20261209T095041Z`).
 
 ## Crashes
 

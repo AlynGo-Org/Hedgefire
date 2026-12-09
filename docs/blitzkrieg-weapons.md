@@ -509,12 +509,21 @@ cell another button takes):
   15 (`070748Z`), Wehrmacht 13 (`070908Z`), Panzer Elite 13 (`071025Z`); `ai_weapon_production`, ten
   checks each, against the Wehrmacht's AI (`091203Z`), the Panzer Elite's (`091549Z`), the British
   (`094235Z`; in `091937Z` it made weapons but kept its trucks from queueing anything for twenty
-  minutes, which the next run did not repeat) and the US (`092332Z`), the AI given its team buildings
+  minutes, which the next run did not repeat; its Field Support truck is set up by the harness's
+  upgrades, so the case reads what the AI queues there, not what comes out) and the US (`092332Z`),
+  the AI given its team buildings
   with its second step (given at the start, a US AI built there first, took no territory and kept a
   population cap of 30: `072305Z`); `weapon_production_delivery` US 45 (`093234Z`) and Wehrmacht 35
   (`093350Z`); `weapon_production_ai_delivery` 5 (`093459Z`); 10 of 10 starts (`093600Z-boots`).
-  `blitzkrieg_teams` and `weapon_production_locks` press the buttons and run with the owner's manual
-  scenes.
+  `blitzkrieg_teams`, every team pressed in its building by posted clicks: US 78 checks
+  (`20261209T084735Z`), British 56 (`095041Z`), Wehrmacht 55 (`093205Z`), Panzer Elite 69
+  (`094213Z`), no failure. Its first runs failed on the scene, not the mod: the US Motor Pool stood
+  outside the tester's territory, every button greyed "Requires: Must be in territory"
+  (`083716Z`); the British Field Support truck, set up by the harness's upgrades where it was given,
+  beside a structure, took the 2-inch mortar's price and made nothing in 150 s (`085822Z`), and its
+  setup ability ordered there left it packed (`092208Z`). The case now places its buildings in
+  territory and drives the truck to open ground, where its own setup ability set it up in 6.5 s and
+  the 2-inch mortar team came out in 29.8 s (its time 30).
 
 ## The defects seen in the scene (2026-12-08)
 

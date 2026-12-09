@@ -89,6 +89,7 @@ end
 -- Support truck's squad; and the team the lock stage presses.
 local buildings = {}
 local truck = nil
+local truckSince = nil
 local lock = nil
 local count = 0
 
@@ -182,6 +183,22 @@ local function clearGuns(gun, position)
 	end)
 end
 
+-- A spot for a building in the tester's territory (World_IsInSupply), at least 28 m from each spot in
+-- `used`, or nil. Offsets from the start (TZ_NearStart's: positive toward the map's middle), the lane
+-- (100 m out along z) kept clear.
+local SPOTS = {{45, 15}, {25, -20}, {55, -20}, {45, 45}, {75, 15}, {-20, 25}, {-20, 55}, {75, -20}}
+local function buildingSpot(used)
+	for i = 1, table.getn(SPOTS) do
+		local spot = TZ_NearStart(SPOTS[i][1], SPOTS[i][2])
+		local free = World_IsInSupply(me, spot)
+		for j = 1, table.getn(used) do
+			if World_DistancePointToPoint(spot, used[j]) < 28 then free = false end
+		end
+		if free then return spot end
+	end
+	return nil
+end
+
 -- The steps for one team `spec`.
 local function teamSteps(spec)
 	local id = spec.id
@@ -252,11 +269,20 @@ local function teamSteps(spec)
 			if refused then TZ_Check(id .. ": in infantry only's locks", lockedByOption(weapon), "") end
 			state.before = resources()
 		end},
-		{name = id .. ": press", wait = 2, run = function()
+		-- The building alone is selected and its panel captured before the press, so that a press that
+		-- queues nothing can be read from the capture (the Motor Pool's greyed buttons, run 20261209T083716Z).
+		{name = id .. ": selected", wait = 2, run = function()
 			if weapon == nil then return end
 			local building = buildings[weapon.building]
 			Camera_FocusOnPosition(Entity_GetPosition(building), false)
+			pcall(Misc_ClearSelection)
 			Misc_SelectEntity(building)
+		end},
+		{name = id .. ": panel shown", wait = 2, run = function()
+			if weapon ~= nil then TZ_Capture(race .. "-" .. id .. "-panel") end
+		end},
+		{name = id .. ": press", wait = 1, run = function()
+			if weapon == nil then return end
 			action(id .. ": click " .. cell(weapon.cell) .. " of the " .. weapon.building)
 			state.pressed = World_GetGameTime()
 		end},
@@ -434,25 +460,70 @@ local steps = {
 				if Entity_GetBlueprint(entity) == army.teams[i].buildings[1] then buildings[army.teams[i].building] = entity end
 			end
 		end
-		-- Every other building that makes a team, in a row beside the start, away from the lane.
+		-- Every other building that makes a team, beside the start, away from the lane, in the tester's
+		-- territory: a building outside it makes nothing (the US Motor Pool placed 75 m out along x showed
+		-- every button greyed, "Requires: Must be in territory", run 20261209T083716Z).
+		local used = {TZ_NearStart(60, 45)}  -- where the second step is given
+		if given ~= nil then table.insert(used, race == "allies_commonwealth" and Squad_GetPosition(given) or Entity_GetPosition(given)) end
 		local placed = 0
 		for i = 1, table.getn(army.teams) do
 			local team = army.teams[i]
 			if buildings[team.building] == nil then
-				placed = placed + 1
-				local eg = EGroup_Create("tz_bkt_building_" .. placed)
-				Util_CreateEntities(me, eg, team.buildings[1], TZ_NearStart(15 + 30 * placed, 15), 1)
-				buildings[team.building] = EGroup_GetSpawnedEntityAt(eg, 1)
+				local spot = buildingSpot(used)
+				if TZ_Check("a spot in the tester's territory for the " .. team.building, spot ~= nil, "") then
+					placed = placed + 1
+					table.insert(used, spot)
+					local eg = EGroup_Create("tz_bkt_building_" .. placed)
+					Util_CreateEntities(me, eg, team.buildings[1], spot, 1)
+					buildings[team.building] = EGroup_GetSpawnedEntityAt(eg, 1)
+					TZ_Log("info", team.building .. " placed " .. f(World_DistancePointToPoint(spot, Player_GetStartingPosition(me))) .. " m from the start")
+				end
 			end
 		end
 		local ids = {}
 		for i = 1, table.getn(TEAMS[race]) do table.insert(ids, TEAMS[race][i].id) end
 		TZ_Log("info", "the first step given, " .. placed .. " buildings placed; infantry only " .. tostring(infantryOnly) .. "; teams: " .. table.concat(ids, ", "))
 	end},
-	-- The British truck arrives packed and is set up 2 s later (TZ_SetUpTruck).
-	{name = "the truck set up", wait = 2, run = function()
-		if truck ~= nil then TZ_SetUpTruck(truck) end
+	-- The British truck arrives packed and is set up with its own setup ability, as a player sets it up,
+	-- which adds its spawning upgrade about 10 s later (probe_retreat_states). Set up by TZ_SetUpTruck's
+	-- upgrades alone, it queued the 2-inch mortar team, took its price, and made nothing in 150 s (run
+	-- 20261209T085822Z); ordered to set up where it was given, beside a structure, it stayed packed (run
+	-- 20261209T092208Z: its teams greyed, "Requires: Set Up"). So it first drives to open ground in the
+	-- tester's territory (where the US Weapon Support Center stands in the US run), then sets up there:
+	-- the instant setup ability, and the stock setup ability when that does not take within 15 s.
+	{name = "the truck to open ground", wait = 2, run = function()
+		if truck == nil then return end
+		local spot = TZ_NearStart(45, 15)
+		TZ_Check("open ground for the truck in the tester's territory", World_IsInSupply(me, spot), "")
+		Cmd_Move(truck, spot)
 	end},
+	{name = "the truck there", poll = function()
+		if truck == nil then return true end
+		return World_DistancePointToPoint(Squad_GetPosition(SGroup_GetSpawnedSquadAt(truck, 1)), TZ_NearStart(45, 15)) <= 4
+			and not Squad_IsMoving(SGroup_GetSpawnedSquadAt(truck, 1))
+	end, timeout = 60},
+	{name = "the truck set up", wait = 1, run = function()
+		if truck == nil then return end
+		local ok, problem = pcall(Cmd_Ability, truck, BP_GetAbilityBlueprint("abilities/commonwealth_truck_setup_instant.lua"), Squad_GetPosition(SGroup_GetSpawnedSquadAt(truck, 1)), nil, true)
+		TZ_Log("info", "the truck's instant setup ability " .. (ok and "ordered" or ("raised " .. tostring(problem))))
+	end},
+	{name = "the truck spawns", poll = function()
+		if truck == nil then return true end
+		truckSince = truckSince or World_GetGameTime()
+		return Entity_HasUpgrade(Squad_EntityAt(SGroup_GetSpawnedSquadAt(truck, 1), 0), BP_GetUpgradeBlueprint(TZ_TRUCK_SPAWNING))
+			or World_GetGameTime() - truckSince >= 15
+	end, timeout = 20},
+	{name = "the truck set up by the stock ability", run = function()
+		if truck == nil then return end
+		local entity = Squad_EntityAt(SGroup_GetSpawnedSquadAt(truck, 1), 0)
+		if Entity_HasUpgrade(entity, BP_GetUpgradeBlueprint(TZ_TRUCK_SPAWNING)) then return end
+		local ok, problem = pcall(Cmd_Ability, truck, BP_GetAbilityBlueprint("abilities/commonwealth_truck_setup.lua"), Squad_GetPosition(SGroup_GetSpawnedSquadAt(truck, 1)), nil, true)
+		TZ_Log("info", "the truck's stock setup ability " .. (ok and "ordered" or ("raised " .. tostring(problem))))
+	end},
+	{name = "the truck set up at last", poll = function()
+		if truck == nil then return true end
+		return Entity_HasUpgrade(Squad_EntityAt(SGroup_GetSpawnedSquadAt(truck, 1), 0), BP_GetUpgradeBlueprint(TZ_TRUCK_SPAWNING))
+	end, timeout = 30},
 	-- 1. With the first step only, the first team stays locked: greyed in the capture, and pressing it
 	-- queues nothing in the 20 s the case waits for the click.
 	{name = "1: the first team with the first step only", wait = 2, run = function()
@@ -460,6 +531,7 @@ local steps = {
 		if first == nil or buildings[first.building] == nil then return end
 		lock = {team = first, building = buildings[first.building]}
 		Camera_FocusOnPosition(Entity_GetPosition(lock.building), false)
+		pcall(Misc_ClearSelection)
 		Misc_SelectEntity(lock.building)
 		action(first.id .. ": click " .. cell(first.cell) .. " of the " .. first.building .. " (the first step only)")
 		lock.pressed = World_GetGameTime()
