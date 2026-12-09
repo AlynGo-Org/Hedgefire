@@ -6,9 +6,9 @@ the owner on 2026-12-07 ([roadmap](roadmap.md#requests-of-2026-12-07)); the copi
 [blitzkrieg-architecture.md](blitzkrieg-architecture.md), as Blitzkrieg's weapons did
 ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)).
 
-Status: **requested and scoped on 2026-12-07**; the [inventory](#proposed-inventory-2026-12-09-for-the-owners-approval)
-and its placement **approved by the owner on 2026-12-09** ([Decisions](#decisions-owner-2026-12-09)),
-to be built army by army, the US first. Last in the order of work (owner, 2026-12-07), after smart
+Status: **requested and scoped on 2026-12-07**; the [inventory](#proposed-inventory-2026-12-09-for-the-owners-approval),
+its placement and the gates **approved by the owner on 2026-12-09** ([Decisions](#decisions-owner-2026-12-09));
+the [design](#design-2026-12-09) written the same day; to be built army by army, the US first. Last in the order of work (owner, 2026-12-07), after smart
 retreat's and the sniper spotter's revisions, Blitzkrieg's weapons and pick-up for every infantry
 squad.
 
@@ -67,6 +67,55 @@ Answers to the questions below the [proposed inventory](#proposed-inventory-2026
   `upgrade_allied_m36b1`, `upgrade_allied_m2_halftrack`). The building lists its research in its
   upgrade table (the Motor Pool's `motorpool_upgrade`, the Tank Depot's two). Per building and squad:
   cell, page and gates, by `bk-production` (session scratch, to become the inventory script).
+
+## Design (2026-12-09)
+
+The how, built on the decisions above; the agent's calls, which the owner may change at the manual
+scene, are marked so. Built army by army, the US first: each army copied, placed, tested in game and
+recorded before the next.
+
+1. **Inventory** (`config/blitzkrieg-vehicles.json`, written by an inventory script from Blitzkrieg's
+   buildings): per army, per building, the squads Blitzkrieg makes there that Hedgefire's building
+   lacks (the new vehicles, the stock vehicles Blitzkrieg makes buildable, the ace and reward Tigers),
+   each with Blitzkrieg's cell, page and gates; the research its gates name; and the stock reference
+   vehicle of its class (item 5). Towed guns stay out (row 2 placed them).
+2. **Copies** (`scripts/build-blitzkrieg-vehicles.js`): each squad from `reference/blitzkrieg`
+   (patch layer first) with every attribute file it names that only Blitzkrieg holds, recursively, by
+   the copier the team weapons use (`scripts/lib/blitzkrieg-team.js`), taken out into a module both
+   builds share; a file the mod already holds (a team's copy, a stock file) is used as it is. Strings
+   in a range of their own (feature `blitzkrieg-vehicles`); art by `scripts/copy-blitzkrieg-art.py`
+   (`art.models`, `art.textures`: the vehicles' models, icons, symbols and portraits);
+   `scripts/check-blitzkrieg-references.js` refuses any reference that resolves only to Blitzkrieg.
+3. **Gates** (the owner's decision): a requirement on a stock upgrade (the doctrine chosen) stays; one
+   on a node of Blitzkrieg's own commander trees becomes the choice of that node's doctrine
+   (`allied_armor_20` the Armor Company); one on Blitzkrieg's research names the copied research, which
+   the building sells where Blitzkrieg's does; any other requirement on Blitzkrieg-only state becomes
+   `required_none` and is listed in the report.
+4. **Placement** (`scripts/lib/blitzkrieg-vehicles.js`, a building layer, applied by every build that
+   writes one of these buildings, as the squad layers are: the weapon production build its team
+   buildings, the base reinforcement build the HQs, this build the rest; `--check` verifies every
+   building): the squads join the building's production list; the building gets Blitzkrieg's submenu
+   ability and marker (copied, `hedgefire_` named where a stock file has the path) and sells the copied
+   research. Blitzkrieg's squads keep its cell and page. The agent's call: a squad Hedgefire already
+   makes there that Blitzkrieg's building lacks (the ToV T17, row 2's teams) keeps its cell on the
+   main page and moves to a free cell of the submenu where a Blitzkrieg squad of the main page takes
+   that cell; the layout per building is in the report and in the manual scene.
+5. **The stock scale** (the owner's decision of 2026-12-07): each vehicle has a reference, a stock
+   vehicle of its class held by both games (the agent's call per vehicle, config `reference`); each
+   number of the copy (hit points, speeds, price, time, population; each weapon's damage, range,
+   accuracy, rates and penetration, by role: main gun to main gun, coaxial to coaxial) is Blitzkrieg's
+   own times the stock reference's over Blitzkrieg's version of the reference, as the weapons were
+   scaled ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)). Blitzkrieg rescales unevenly (read
+   2026-12-09: tank guns' range x1.5, coaxial machine guns' damage about x4, the Greyhound's hit
+   points x2, speeds and fuel lower), so no single factor serves.
+6. **Layers** on the copied squads and entities, as on the teams (`applyLayers`): veterancy, smart
+   retreat and the rest that reach vehicles.
+7. **Tests**: a case per army (`blitzkrieg_vehicles`): each vehicle, its gates granted by script,
+   built in its building (the production queue, not a click), comes out, drives 20 m and fires its
+   main gun at a target; its numbers read against the scale; no new error in the game's logs; the
+   building's pages captured with the submenu toggled by script (`Cmd_Ability` on the building; no
+   posted click, which the owner allowed only for other buttons). Seen failing first on the build
+   before (the squads absent).
 
 ## Proposed inventory (2026-12-09, for the owner's approval)
 
