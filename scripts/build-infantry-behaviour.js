@@ -14,6 +14,7 @@ const layer = require('./lib/infantry-behaviour');
 const veterancy = require('./lib/veterancy');
 const squadWeapons = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
+const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -79,6 +80,7 @@ for (const relative of [...vanillaSquads, ...modSquads].sort()) {
   veterancy.apply(relative, data);
   squadWeapons.apply(relative, data);
   weaponProduction.apply(relative, data);
+  blitzkriegVehicles.apply(relative, data);
   layer.apply(relative, data);
   squadFiles.push({relative, candidate: lib.rebuild(stockBuffer, data)});
 }

@@ -31,6 +31,7 @@ const localization = require('./lib/localization');
 const veterancy = require('./lib/veterancy');
 const squadWeapons = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
+const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
@@ -120,6 +121,7 @@ for (const relative of [...vanillaSquads, ...modSquads].filter(veterancy.inScope
     // The weapon production layer (scripts/lib/weapon-production.js; build-weapon-production.js
     // --check verifies it): it hides a shop's own squads while a page is open.
     weaponProduction.apply(relative, data);
+    blitzkriegVehicles.apply(relative, data);
     // The infantry behaviour layer (scripts/lib/infantry-behaviour.js; build-infantry-behaviour.js
     // --check verifies it): a close-range squad gets the close-range attack plan.
     infantryBehaviour.apply(relative, data);
@@ -172,6 +174,7 @@ for (const group of GROUPS) {
     const relative = `upgrade/axis/hedgefire_veteran_${group}_${level}.rgd`;
     // The Kampfkraft Centre is a weapon shop: its purchases hide while a page is open.
     weaponProduction.apply(relative, data);
+    blitzkriegVehicles.apply(relative, data);
     purchaseFiles.push({relative, group, level, candidate: lib.rebuild(original, data),
       squads: tables(lib.field(bag, 'actions').value).map(e => optional(e.value, 'squad_type')).filter(Boolean).map(short)});
   }
@@ -190,6 +193,7 @@ const building = (() => {
   });
   // Its weapon pages: the page toggles and the stand-ins (scripts/lib/weapon-production.js).
   weaponProduction.apply(relative, data);
+  blitzkriegVehicles.apply(relative, data);
   return {relative, candidate: lib.rebuild(original, data)};
 })();
 

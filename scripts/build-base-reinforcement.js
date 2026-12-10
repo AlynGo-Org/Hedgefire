@@ -27,6 +27,7 @@ const localization = require('./lib/localization');
 const scarutil = require('./lib/scarutil');
 const layer = require('./lib/base-reinforcement');
 const weaponProduction = require('./lib/weapon-production');
+const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -70,6 +71,7 @@ const upgradeFiles = Object.entries(config.armies).map(([army, spec]) => {
   // The British HQ truck is a weapon shop: its Replacement Depot hides while a page is open
   // (scripts/lib/weapon-production.js; the other armies' depots are not on a shop).
   weaponProduction.apply(spec.upgrade, data);
+  blitzkriegVehicles.apply(spec.upgrade, data);
   return {relative: spec.upgrade, army, candidate: lib.rebuild(original, data)};
 });
 
@@ -112,6 +114,7 @@ const hqFiles = hqs.filter(relative => !writtenByGarrison.has(relative)).map(rel
   // The British HQ trucks are weapon shops: page toggles and stand-ins
   // (scripts/lib/weapon-production.js; build-weapon-production.js --check verifies it).
   weaponProduction.apply(relative, data);
+  blitzkriegVehicles.apply(relative, data);
   return {relative, slot, candidate: lib.rebuild(original, data)};
 });
 

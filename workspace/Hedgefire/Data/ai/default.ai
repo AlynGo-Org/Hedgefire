@@ -34,6 +34,8 @@ import( 'tactics/player-tactics.ai' )
 
 import( 'ai-view.ai' )
 import( 'hedgefire_weapon_purchase.ai' )
+import( 'hedgefire_blitzkrieg_ai.ai' )
+import( 'hedgefire_tactics.ai' )
 
 ------------------------------------------------------------
 -- globals

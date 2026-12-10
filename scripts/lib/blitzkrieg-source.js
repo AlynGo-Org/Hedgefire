@@ -9,8 +9,9 @@
 // - get, leaf, setLeaf: a field, and a leaf by dotted route and its setter;
 // - scale(bag, statistics, ranges, rangeFactor): a weapon bag on the stock scale (`copies.scale`);
 // - referenceBags(relative): the stock and Blitzkrieg versions of a reference weapon's bag;
-// - applyLayers(relative, data, resolve): every squad layer on a copied squad and the crew flight layer
-//   on a copied entity, as each squad-writing build applies them: the names of those that changed it.
+// - applyLayers(relative, data, resolve): every squad layer on a copied squad, the crew flight layer on a
+//   copied entity, as each squad-writing build applies them, and the Blitzkrieg vehicles layer on any copy
+//   a building's layout places: the names of those that changed it.
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -22,6 +23,7 @@ const infantryBehaviour = require('./infantry-behaviour');
 const sniperSpotter = require('./sniper-spotter');
 const smartRetreat = require('./smart-retreat');
 const crewFlight = require('./crew-flight');
+const blitzkriegVehicles = require('./blitzkrieg-vehicles');
 
 function createSource(copies) {
   const LAYERS = copies.layers.map(layer => path.join(lib.kit, layer));
@@ -122,6 +124,8 @@ function createSource(copies) {
       if (smartRetreat.apply(relative, data)) applied.push('smart retreat');
     }
     if (relative.startsWith('ebps/') && crewFlight.apply(relative, data)) applied.push('crew flight');
+    // A squad, research or submenu toggle a building of Blitzkrieg's vehicles places (its cell and page).
+    if (blitzkriegVehicles.apply(relative, data)) applied.push('blitzkrieg vehicles');
     return applied;
   }
   return {toRef, toRelative, bkFile, stockHas, readBk, copyPath, get, leaf, setLeaf, mean, round, scale, referenceBags, applyLayers};

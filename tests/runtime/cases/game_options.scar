@@ -131,6 +131,12 @@ local steps = {
 			known = known and Hedgefire_GameOptions ~= nil and Hedgefire_GameOptions.infantry_only[race] ~= nil
 		end
 		TZ_Check("the module's lists know every player's army", known, "")
+		-- The tester's own buildings at the start (its HQ) cannot fall: the AI, given resources below, may
+		-- destroy a passive tester, and the annihilate win condition then ends the game in its game-over
+		-- dialog, which waits for a click (run 20261210T003137Z: "Annihilate: killing a player from team:
+		-- 0" after the AI's production check, then the run's timeout), as blitzkrieg_vehicles keeps its HQ.
+		local ok, problem = pcall(EGroup_SetInvulnerable, Player_GetEntities(Game_GetLocalPlayer()), true)
+		TZ_Check("the tester's buildings cannot fall", ok, tostring(problem))
 	end},
 }
 
@@ -240,8 +246,10 @@ if O.infantry == 1 or CONTROL then
 				return
 			end
 			state_ai.asked, state_ai.before = ask, countOf(enemy, ask)
-			local ok, problem = pcall(AI_DoString, enemy,
-				'Request_Production(s_selfplayer, 13, 90, PITEM_Spawn, BP_GetSquadBlueprint("' .. ask .. '.lua"), 0)')
+			-- In the harness's request group, which no budget kills (in 13 the weapon purchases' budget
+			-- killed a request that never started, so "not made" could not tell a lock from a killed request).
+			local ok, problem = pcall(AI_DoString, enemy, 'Request_Production(s_selfplayer, ' .. TZ_AI_REQUEST_GROUP
+				.. ', 90, PITEM_Spawn, BP_GetSquadBlueprint("' .. ask .. '.lua"), 0)')
 			TZ_Check("the AI took the request", ok, tostring(problem))
 		end},
 		{name = "AI production watched", wait = 295, run = function()

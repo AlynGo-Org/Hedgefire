@@ -16,6 +16,7 @@ const lib = require('./lib/rgd-edit');
 const veterancy = require('./lib/veterancy');
 const squadWeapons = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
+const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
@@ -260,8 +261,12 @@ squadWeapons.apply(files.squad, squad.data);
 // button, so it returns null and changes nothing; the Weapon Support Center makes Blitzkrieg's US
 // machine gun and mortar teams after its own squads, this section among them (owner, 2026-12-07).
 weaponProduction.apply(files.squad, squad.data);
+blitzkriegVehicles.apply(files.squad, squad.data);
 assert(weaponProduction.apply(config.production_building, building.data)?.kind === 'team building',
   `${config.production_building}: the weapon production layer no longer lists teams here; check this build's slot`);
+// The Blitzkrieg vehicles layer (scripts/lib/blitzkrieg-vehicles.js): the Weapon Support Center sells
+// the US tanks' research Blitzkrieg sells there (HVSS, advanced self repair).
+blitzkriegVehicles.apply(config.production_building, building.data);
 // The infantry behaviour layer (scripts/lib/infantry-behaviour.js): a mortar team names the weapon
 // team plan, so it returns null and changes nothing.
 infantryBehaviour.apply(files.squad, squad.data);

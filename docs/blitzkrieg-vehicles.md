@@ -45,7 +45,10 @@ Answers to the questions below the [proposed inventory](#proposed-inventory-2026
   that doctrine is enough. Hedgefire's doctrines do not change.
 - **With the Company Commanders off** (the lobby option, [game-options.md](game-options.md)): as with
   no doctrine chosen: each cell shows its no-doctrine vehicle (the M16, not the M15A1), and a vehicle
-  only a doctrine brings cannot be built.
+  only a doctrine brings cannot be built. Correction of 2026-12-10, read from the gates as copied: the
+  example was wrong; the M16 needs the Infantry or the Airborne Company and the M15A1 the Armor
+  Company, so with no doctrine neither is made, as in Blitzkrieg (`blitzkrieg_vehicles` checks it).
+  The decision itself, as with no doctrine, stands.
 
 ## Measured
 
@@ -61,7 +64,11 @@ Answers to the questions below the [proposed inventory](#proposed-inventory-2026
   requirements are its gates: the doctrine chosen (`allied_armor`, `allied_infantry`,
   `allied_airborne`, stock player upgrades: the US Motor Pool's cell 2 is the M16 without Armor
   Company and the M15A1 with it), nodes of Blitzkrieg's own commander trees (`allied_armor_20`,
-  `_22`, `_03`, `allied_infantry_03`, `_33`; the stock trees have `allied_armor_02` only), and
+  `_22`, `_03`, `allied_infantry_03`, `_33`, and nodes named as the stock trees' are: read
+  2026-12-10, Blitzkrieg gives its own nodes the stock nodes' names with its own content, its
+  `allied_armor_00` "Research: M4A3(76)W Sherman" where the stock one is "Raid", `allied_armor_02` the
+  M4A3E2 Jumbo where the stock one is the Pershing, `allied_armor_10` "Research: M18 Hellcat" where the
+  stock one is "Fast Deployment"), and
   Blitzkrieg's own research (`upgrade/allies/research/motorpool_upgrade`, `tank_depot_upgrade`,
   `tank_depot_upgrade_2`, `upgrade/allies/armory_hvss`, `upgrade/upgrade_allied_m24`,
   `upgrade_allied_m36b1`, `upgrade_allied_m2_halftrack`). The building lists its research in its
@@ -144,7 +151,10 @@ Run record holds every ruling with its reason. US first.
 - **Gates.** Kept: the doctrine upgrades, the research (`motorpool_upgrade`, `tank_depot_upgrade`,
   `_2`, `armory_hvss`, `armory_advanced_self_repair`), the reward upgrades, the submenu marker, and
   the vehicles' own state (their squad and entity upgrades, slot items, the one-of-a-kind limits); none
-  dropped. A condition on state Hedgefire never has stays and is false, with what it names copied so it
+  dropped. Every node of a commander tree a gate names becomes its doctrine (config `commander_nodes`),
+  the nodes named as the stock trees' too ([Measured](#measured)): kept as stock nodes, they bound the
+  M4A3 to the Armor Company's Raid and left the M4A3, the M4A3E8 and Blitzkrieg's Hellcat unbuildable
+  until such a node was bought (found 2026-12-10 by reading each vehicle's gates under each doctrine). A condition on state Hedgefire never has stays and is false, with what it names copied so it
   resolves: the armoured jeep's branch for Blitzkrieg's converted forward HQ (it is built at the HQ by
   the other branch), the Chaffee's and the Jacksons' ambush item, which Blitzkrieg's bushes give (they
   hide in cover by the other branch), the second slots of the ammunition items.
@@ -167,16 +177,120 @@ Run record holds every ruling with its reason. US first.
   173 fuel, the stock Pershing 180 (Blitzkrieg: 80 and 110 against 150).
 - **Art** (`scripts/copy-blitzkrieg-art.py`, config/blitzkrieg-copies.json `art`): 25 models with the
   tank crews in their hatches, 73 icons (each portrait with its symbol), 2 munitions' hit actions
-  (`shell_he_75mm`, `shell_heat`) and 11 firing and wreck actions: 1,121 files, 121 MB, with the
+  (`shell_he_75mm`, `shell_heat`) and 11 firing and wreck actions: 1,124 files, 121 MB, with the
   weapons'. A model the blueprint lists may be a motion object with no mesh (the M21's mortar gunner).
   Textures the meshes name that no archive holds get the file evidently meant (`art.stand_ins`): the
   M20's occlusion map the M8 Greyhound's, which its visible mesh uses; the 76 mm Shermans' maps named
-  with the words in another order (`tex_al_sherman_dif_76` for `tex_al_sherman_76_dif`). Silent as in
-  their own games: the half-tracks' `50_cal_ringout_test_2` (the stock M3's model names it too) and
-  the shell hit sounds Blitzkrieg's HE and HEAT actions name.
+  with the words in another order (`tex_al_sherman_dif_76` for `tex_al_sherman_76_dif`); the M4A3E8's
+  mudguards, whose material names its maps under a folder Blitzkrieg never shipped, the M4A3(76)W's
+  mudguards' (the same mesh; found 2026-12-10 in the art log, "Using default texture for ...", which the
+  copier missed while it read only texture sets and strings: it now reads the textures the meshes'
+  materials name). Drawn with the engine's default texture as in Blitzkrieg: the M8 HMC's mudguards
+  material, which names Relic's own `\ww2\datasrc\engine\texture_white`. Silent as in their own games:
+  the half-tracks' `50_cal_ringout_test_2` (the stock M3's model names it too) and the shell hit sounds
+  Blitzkrieg's HE and HEAT actions name.
 - **Other builds that read the mod's data:** the smart retreat leaves Blitzkrieg's WC54 ambulance out of
   the retreat points with the half-tracks ([smart-retreat.md](smart-retreat.md)); the lobby's Infantry
   only option locks the new vehicles with the stock ones ([game-options.md](game-options.md)).
+- **The AI's tactics.** The M21's barrage, the Priest's, the Sherman 105's squad tactics, the HVAP and APCR
+  rounds and the Shermans' smoke name AI functions only Blitzkrieg's AI scripts define; the US AI stopped
+  ("Fatal AI Error") as soon as it had made the M21 (run `20261209T222447Z`). Hedgefire's AI holds them
+  since 2026-12-10 ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#copying-from-blitzkrieg), rule
+  12), the teams' too.
+- **Names with the binary extension.** Blitzkrieg's .50 cal jeep names its machine gun
+  `...\m2hb_jeep_hmg.rgd`, and its squads that capture the M1A1 pack howitzer name the gun
+  `...\m1a1_75mm_howitzer.rgd` (row 2's teams, copied on 2026-12-06): the game's own names end in `.lua`
+  (none of the 1,943 stock entity blueprints holds a `.rgd` name), the copier follows only those, so the
+  jeep's copy stood unarmed. `scripts/check-blitzkrieg-references.js` refuses such a name since
+  2026-12-10 (seen failing on all four), and the name fixes give each its `.lua` name.
+
+### The buildings (US)
+
+The building layer, `scripts/lib/blitzkrieg-vehicles.js` (design item 4), applied by every build that
+writes one of its files: `build-weapon-production.js` (the Motor Pool), `build-garrison-repair.js` (the
+HQ), `build-elite-mortar.js` (the Weapon Support Center), `build-veterancy.js` and
+`build-squad-weapons.js` (the stock squads), the vehicles build (the Tank Depot, which no other build
+writes, and its copies); `build-blitzkrieg-vehicles.js --check` verifies every file in the mod source
+(seen failing on the twelve other builds' files until they were rebuilt).
+
+- **The panel.** Cells 1 to 11 on two pages; Blitzkrieg's research and toggle and the building's own
+  upgrades and abilities show on both. The building's own upgrades and abilities and weapon production's
+  teams (their cells are the owner's of 2026-12-07) stay; Blitzkrieg's squads, research and toggle take
+  Blitzkrieg's cell and page where those leave it free; the building's own squads keep their stock cell on
+  the main page where nothing of the layer or the teams stands. What loses its cell moves with the squads
+  that share it (a reward's or a doctrine's alternative) to the first cell free on its page, else on the
+  other (the agent's call: Hedgefire's own squads, which players know, take the free main-page cells
+  first). The layout of each building is in the report (`layouts`):
+
+  | Building | Main page | Submenu |
+  | --- | --- | --- |
+  | Motor Pool | 1 M3 half-track, 2 M15A1 (Armor) or M16 (Infantry, Airborne), 3 M21, 4 to 6 the teams, 7 M20 command car (Armor) or Autocar (Infantry), 8 Calliope jeep (Armor) or WC54 (Infantry), 9 the research, 10 M8 (or the T17 reward), 11 the toggle | 1 M24 (reward) or Stuart, 2 M8 Scott, 3 57 mm gun, 4 T48, 5 M20 utility car |
+  | Tank Depot | 1 M10 (or the Hellcat reward), 2 Crocodile, 3 M4A3, 4 M4A3E8 (Armor) or 76 mm Jumbo (Infantry), 5 75 mm Jumbo (Armor) or Priest (Infantry), 6 Sherman 105, 7 the two research steps, 8 M4, 9 and 10 the stock upgrades, 11 the toggle | 2 M36B1 (Infantry, reward) or Blitzkrieg's Hellcat (Armor, Airborne), 3 M36, 4 Pershing |
+  | HQ (no submenu, as Blitzkrieg's) | 1 Engineers, 2 jeep, 3 .50 cal jeep (Infantry), recoilless jeep (Armor) or armoured jeep (Airborne), 4 Replacement Depot, 5 CCKW truck, 6 Eselschreck and the Airborne engineers (stock), 7 structure repair, 8 ammunition truck, 9 satchel charges | |
+  | Weapon Support Center | its squads and teams, 8 advanced self repair, 9 HVSS | |
+
+- **Pages.** A squad of a building with the submenu carries one requirement on Blitzkrieg's mark
+  (`upgrade/ability_lock_out_submenue`), reason display: absent for the main page, present for the
+  submenu, as Blitzkrieg gates its squads. Weapon production's teams in the Motor Pool get theirs from
+  their own layer (`config/weapon-production.json` `team_buildings[].page_mark`; the weapons build counts
+  that mark as Hedgefire's state, so the teams' gate keeps it). A squad placed on the submenu must be made
+  by no other building (it would be hidden there): the layout refuses one.
+- **The toggle** is Blitzkrieg's `abilities/building_submenue` with Hedgefire's toggle icons (config
+  `submenu_icons`, [blitzkrieg-architecture.md](blitzkrieg-architecture.md#rules-for-future-features)):
+  the stock back button while open, the same plaque mirrored into a right arrow while closed
+  (`scripts/export-vehicle-icons.py`), in cell 11 of both buildings. The right arrow's hover state is the
+  stock back button's (`icon_command_back_hover`) mirrored: a command button shows `<icon>_hover` under
+  the mouse, and without it the art log named the missing texture (run `20261210T000717Z`).
+- **The stock CCKW truck**, which Blitzkrieg makes in the HQ and no player builds in the stock game,
+  costs Blitzkrieg's 150 manpower on the jeep's scale, 137.5 (config `stock_prices`); the jeep keeps its
+  stock price. It needs the Barracks, as in Blitzkrieg and as the jeep does in both (config
+  `stock_requirements`, which the building layer applies): the stock file has no structure requirement,
+  and the tester's HQ panel showed the truck alone buildable without one (run `20261210T001626Z`); with
+  it the truck's button is greyed there like the jeep's, and the AI with a Barracks makes it (run
+  `20261210T002634Z`). `build-blitzkrieg-vehicles.js` fails while a stock squad Blitzkrieg makes
+  buildable requires other structures than Blitzkrieg's file does.
+- **Two Hellcats.** Tales of Valor's reward puts its Hellcat in the M10's cell; Blitzkrieg's own Hellcat
+  is on the submenu with the Armor or Airborne Company: a player with both sees two Hellcat buttons, the
+  owner's decision of 2026-12-09 kept the stock rewards as they are.
+
+### Verification (US, 2026-12-10)
+
+`blitzkrieg_vehicles` (`--race allies --enemy-race allies --game-option SLOC=1`), red on the deployment
+before the copies (26 squad blueprints missing, run `20261209T222301Z`), green with them: runs
+`20261210T000717Z` and `001626Z` (219 checks), `002634Z` with the CCKW truck's Barracks (220), and
+`013140Z` in its final form (220: the harness's `TZ_FireScene`, the Priest's gun fired by its barrage).
+
+- **Made in their buildings, by doctrine.** The US AI, its own unit purchases off, made each of the 28
+  squads in the building and phase the layout gives it: no doctrine 7 (the M16 and the M15A1 refused),
+  Armor with the M24 reward 12, Infantry 7, Infantry with the M36B1 reward 1, Airborne 1, each within
+  16 to 400 game seconds of the request.
+- **Each vehicle**, spawned for the tester: its hit points the scaled ones, driven 20 m, and every armed
+  one firing at a target in its range (its target losing health, or the vehicle attacking at two moments
+  1.5 s apart, within 60 s; the M15A1's target behind it, its mount facing the rear; the Calliope's and
+  the Priest's guns by their barrages: ordered to attack a squad 50 m ahead, the Priest drives up to it
+  and fires its machine gun instead, run `20261210T012941Z`).
+- **Regressions** on the build: `blitzkrieg_teams` US with its posted clicks (`20261210T013557Z`, 82
+  checks: the Motor Pool's teams made from cells 4 to 6 of its main page at their price, time, crew and
+  population), `weapon_production_pages` US (`004830Z`, 14), `base_reinforcement_hq` US (`004944Z`,
+  32), `ai_weapon_production` with the US AI (`005102Z`, 11), `game_options` control and infantry only
+  (`010612Z`, 11; `010831Z`, 24), `ai_crew_pickup` (`20261209T231805Z`, 4), 20 starts without a crash
+  (`20261210T005454Z`).
+- **What the player sees.** The Motor Pool's and the Tank Depot's main pages and submenus and the HQ,
+  with no doctrine, Armor and Infantry (15 captures), looked at against the layout above: every button's
+  icon loads; a doctrine's squads are greyed or hidden as their requirements say (measured by each cell's
+  mean colour: the M20 command car greyed without Armor, bright with it); the toggle in cell 11 shows the
+  right arrow while closed and the back button while open; the jeep and the truck greyed in a HQ without
+  a Barracks.
+- **The session's logs** against the 123 runs of the day before the copies: no fatal SCAR or AI error;
+  none of the copied actions and hits (`TZ_ForbidLog`); the mudguard textures and the toggle's hover
+  texture found missing were supplied (above); what is left is Blitzkrieg's and the stock game's own
+  (the M8 HMC's `texture_white`; actions their models name that neither archive holds).
+- **The AI with the copies.** It made and fought with every vehicle without a Fatal AI Error once its
+  missing functions were supplied ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#copying-from-blitzkrieg),
+  rule 12) and the towed guns' crews' pick-up filter defined
+  ([squad-weapons.md](squad-weapons.md#the-ais-pick-up-tactic-found-2026-12-10)).
+- **Not covered in game:** the buttons pressed by a player (no script call makes a building produce for
+  the tester, and posted clicks do not cover vehicle buttons): the owner's manual scene.
 
 ## Proposed inventory (2026-12-09, for the owner's approval)
 

@@ -28,6 +28,9 @@ const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
 const veterancy = require('./lib/veterancy');
+const squadWeapons = require('./lib/squad-weapons');
+const weaponProduction = require('./lib/weapon-production');
+const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const {createCopier, readUcs, eachString, tables} = require('./lib/blitzkrieg-copy');
 const {createSource} = require('./lib/blitzkrieg-source');
 
@@ -51,10 +54,13 @@ const nodes = new Map(Object.entries(config.commander_nodes ?? {}));
 const SUBMENU = /submen/i;
 const droppedGates = [];
 // A node of Blitzkrieg's commander trees stands for its doctrine: the config's own map, else the stock
-// doctrine upgrade its name begins with (allied_armor_21 the Armor Company).
+// doctrine upgrade its name begins with (allied_armor_21 the Armor Company). Blitzkrieg gives its own nodes
+// the stock nodes' names too (its allied_armor_00 is "Research: M4A3(76)W Sherman", the stock one "Raid"),
+// so every node a copy's gate names is Blitzkrieg's, whether or not a stock file has its name.
+const TREE_NODE = /^(upgrade\/(?:allied|axis|cw|commonwealth|pe|panzer_elite)[a-z_]*?)_\d+\.rgd$/;
 const doctrineOf = upgrade => {
   if (nodes.has(upgrade)) return nodes.get(upgrade);
-  const match = /^(upgrade\/(?:allied|axis|cw|commonwealth|pe|panzer_elite)[a-z_]*?)_\d+\.rgd$/.exec(upgrade);
+  const match = TREE_NODE.exec(upgrade);
   return match && stockHas(`${match[1]}.rgd`) ? `${match[1]}.rgd` : null;
 };
 // The vehicles' own state, which the walk copies with them: their squad and entity upgrades, their slot
@@ -101,7 +107,36 @@ for (const entry of config.inventory) {
   }
 }
 const rewards = Object.entries(config.rewards ?? {}).flatMap(([upgrade, medals]) => medals.map(medal => ({upgrade, medal, copy: copy(medal, null)})));
+// Blitzkrieg's submenu toggle of each building that has one (the inventory's `submenu`), with Hedgefire's
+// toggle icons (config submenu_icons; docs/blitzkrieg-architecture.md, "Rules for future features": a
+// toggle that opens a submenu shows a right arrow while off and the stock back button while on).
+const toggles = [...new Set(config.inventory.flatMap(entry => entry.submenu))].map(ability => copy(ability, null, data => {
+  const bag = lib.field(data, 'ability_bag').value;
+  lib.setField(lib.field(bag, 'ui_info').value, 'icon_name', config.submenu_icons.on);
+  lib.setField(bag, 'ui_alternate_icon', config.submenu_icons.off);
+}));
 assert.equal(nowhere.length, 0, `References to files that are nowhere (give each its file in config/blitzkrieg-copies.json team.references):\n${nowhere.join('\n')}`);
+
+// The gates on a tree node whose name a stock file also has (the gate above saw only Blitzkrieg-only state):
+// each the node's doctrine as well (the owner's decision of 2026-12-09: choosing the doctrine is enough).
+const treeNodes = [];
+for (const file of files.values()) {
+  (function walk(table) {
+    for (const entry of table.entries ?? []) {
+      if (!entry.value?.entries) continue;
+      const node = entry.value;
+      const named = node.reference === 'requirements\\required_player_upgrade.lua' ? get(node, 'upgrade_name') : null;
+      const upgrade = typeof named === 'string' && named ? toRelative(named) : null;
+      if (upgrade && TREE_NODE.test(upgrade)) {
+        const doctrine = doctrineOf(upgrade);
+        assert(doctrine, `${file.relative}: no doctrine for the tree node ${upgrade} (config commander_nodes)`);
+        lib.setField(node, 'upgrade_name', toRef(doctrine));
+        treeNodes.push({file: file.relative, node: upgrade, doctrine});
+      }
+      walk(node);
+    }
+  })(file.data);
+}
 
 // --- The stock scale ----------------------------------------------------------------------------------------
 // The data of a squad's vehicle: the entity of its first loadout row.
@@ -212,6 +247,55 @@ for (const file of files.values()) {
 }
 const planned = [...files.values()].map(({relative, from, original, data, gates}) => ({relative, from, candidate: lib.rebuild(original, data), gates}));
 
+// --- Stock files ----------------------------------------------------------------------------------------------
+// A stock squad Blitzkrieg makes buildable whose stock entity has no price (the CCKW truck: no player builds
+// it in the stock game) takes Blitzkrieg's on the stock scale: per number, config stock_prices names the
+// reference squad of its ratio; any other number keeps the stock entity's. The build fails on a stock squad
+// of the inventory whose entity lacks a number Blitzkrieg's has and that stock_prices does not price.
+const stockSquads = config.inventory.flatMap(entry => entry.squads.filter(squad => squad.stock).map(squad => squad.file));
+const priced = [];
+for (const squad of stockSquads) {
+  const entity = entityOf(stockData(squad));
+  const routes = config.scale.entity.filter(route => !leaf(stockData(entity), route) && leaf(bkData(entity), route));
+  const prices = config.stock_prices?.[squad] ?? {};
+  assert.deepEqual(Object.keys(prices).sort(), routes.sort(), `${squad}: config stock_prices must price ${routes.join(', ') || 'nothing'}`);
+  if (!routes.length) continue;
+  const original = lib.readVanilla(entity);
+  const data = structuredClone(lib.parse(original).gameData);
+  const changes = {};
+  for (const route of routes) {
+    const referenceEntity = entityOf(stockData(prices[route]));
+    const stock = leaf(stockData(referenceEntity), route);
+    const theirs = leaf(bkData(referenceEntity), route);
+    assert(stock && theirs, `${squad} ${route}: ${prices[route]} has ${stock} in the stock data, ${theirs} in Blitzkrieg's`);
+    const value = leaf(bkData(entity), route) * stock / theirs;
+    setLeaf(data, route, Math.fround(value));
+    changes[route] = [leaf(bkData(entity), route), round(value), prices[route]];
+  }
+  applyLayers(entity, data, resolve);
+  planned.push({relative: entity, from: null, candidate: lib.rebuild(original, data), gates: 0});
+  priced.push({squad, entity, changes});
+}
+// The building layer's files no other build writes (scripts/lib/blitzkrieg-vehicles.js): the mod source
+// lacks them or holds the stock bytes or this build's earlier output (the Tank Depot). Each the stock file
+// with every layer that reaches it.
+function writtenHere(relative) {
+  if (!stockHas(relative)) return false;
+  const filename = path.join(lib.source, relative);
+  if (!fs.existsSync(filename)) return true;
+  const current = fs.readFileSync(filename);
+  return current.equals(lib.readVanilla(relative)) || previousFiles.get(relative) === lib.sha(current);
+}
+const placedFiles = blitzkriegVehicles.layerFiles();
+for (const relative of placedFiles.filter(relative => !files.has(relative) && writtenHere(relative))) {
+  const original = lib.readVanilla(relative);
+  const data = structuredClone(lib.parse(original).gameData);
+  if (relative.startsWith('sbps/')) assert(!squadWeapons.inScope(relative, data) && !veterancy.plan(relative, data), `${relative}: a squad layer applies, so its build must write it`);
+  weaponProduction.apply(relative, data);
+  blitzkriegVehicles.apply(relative, data);
+  planned.push({relative, from: null, candidate: lib.rebuild(original, data), gates: 0});
+}
+
 // --- Write or verify ----------------------------------------------------------------------------------------
 if (write) {
   for (const file of planned) {
@@ -233,17 +317,50 @@ for (const file of planned) {
   if (!fs.existsSync(filename) || !fs.readFileSync(filename).equals(file.candidate)) failures.push(`Source differs from the plan: ${file.relative}`);
 }
 try { localization.checkFeatureStrings('blitzkrieg-vehicles', strings); } catch (error) { failures.push(error.message); }
+// Every file of the building layer in the mod source carries it, whoever wrote it (another build's file
+// fails the check, not this build's own output, which the report records for the next run either way).
+const layerFailures = [];
+for (const relative of placedFiles) {
+  const filename = path.join(lib.source, relative);
+  if (!fs.existsSync(filename)) { layerFailures.push(`${relative}: not in the mod source`); continue; }
+  const current = lib.parse(fs.readFileSync(filename)).gameData;
+  const again = blitzkriegVehicles.strip(structuredClone(current));
+  blitzkriegVehicles.apply(relative, again);
+  if (JSON.stringify(lib.canonical(again)) !== JSON.stringify(lib.canonical(current))) layerFailures.push(`${relative} lacks the Blitzkrieg vehicles layer: rebuild the feature that writes it`);
+}
+// Blitzkrieg's conditions on the stock squads it makes buildable (the owner's decision of 2026-12-09): each
+// one's structure requirements in the mod source are Blitzkrieg's; config stock_requirements adds what the
+// stock file lacks (the CCKW truck's Barracks, which the tester's HQ panel showed missing on 2026-12-10).
+const squadRequirements = data => data.entries.find(entry => entry.name === 'squad_requirement_ext')?.value?.entries
+  .find(entry => entry.name === 'requirement_table')?.value;
+for (const squad of stockSquads) {
+  const filename = path.join(lib.source, squad);
+  const mine = blitzkriegVehicles.structuresIn(squadRequirements(fs.existsSync(filename) ? lib.parse(fs.readFileSync(filename)).gameData : stockData(squad)));
+  const theirs = blitzkriegVehicles.structuresIn(squadRequirements(bkData(squad)));
+  if (JSON.stringify(mine) !== JSON.stringify(theirs)) {
+    layerFailures.push(`${squad} requires ${mine.join(', ') || 'no structure'}, Blitzkrieg's ${theirs.join(', ') || 'none'}: config stock_requirements, then rebuild the feature that writes it`);
+  }
+}
+// Each building's panel: every squad and button with its cell and page.
+const layouts = [...blitzkriegVehicles.buildings.keys()].map(building => {
+  const placed = blitzkriegVehicles.layout(building);
+  const row = ([relative, place]) => ({file: relative, cell: place.cell, ...(place.page ? {page: place.page} : {}), kind: place.kind,
+    ...(place.moved ? {moved_from: place.from} : {})});
+  return {building, submenu: placed.submenu, squads: [...placed.squads].map(row).sort((a, b) => a.page.localeCompare(b.page) || a.cell - b.cell),
+    buttons: [...placed.buttons].map(row).sort((a, b) => a.cell - b.cell)};
+});
 
 const report = {
-  ok: !failures.length, design: 'docs/blitzkrieg-vehicles.md', settings: 'config/blitzkrieg-vehicles.json',
+  ok: !failures.length && !layerFailures.length, design: 'docs/blitzkrieg-vehicles.md', settings: 'config/blitzkrieg-vehicles.json',
+  layouts, toggles, stock_prices: priced,
   squads: squads.map(({file, army, building, cell, page, copy: copied, entity, scale: scaled}) => ({file, army, building, cell, page, copy: copied, entity, scale: scaled})),
-  weapons, rewards, dropped_gates: droppedGates, veterancy_icons: veterancyIcons, layers,
+  weapons, rewards, dropped_gates: droppedGates, tree_nodes: treeNodes, veterancy_icons: veterancyIcons, layers,
   files: planned.map(file => ({file: file.relative, from: file.from, gates: file.gates, sha256: lib.sha(file.candidate)})),
-  strings: localization.featureEntries('blitzkrieg-vehicles'), failures,
+  strings: localization.featureEntries('blitzkrieg-vehicles'), failures: [...failures, ...layerFailures],
 };
 if (write && !failures.length) fs.writeFileSync(REPORT, JSON.stringify(report, null, 2) + '\n');
-if (failures.length) {
-  console.error(failures.map(failure => `FAIL ${failure}`).join('\n'));
+if (failures.length || layerFailures.length) {
+  console.error([...failures, ...layerFailures].map(failure => `FAIL ${failure}`).join('\n'));
   process.exit(1);
 }
 console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source verified', squads: squads.length, rewards: rewards.length,

@@ -229,7 +229,7 @@
   ],
   "team_buildings": {
     "us_weapon_support_center": {"army": "allies", "entities": ["ebps/races/allies/buildings/support_weapons.rgd"]},
-    "us_motor_pool": {"army": "allies", "entities": ["ebps/races/allies/buildings/motorpool.rgd"]},
+    "us_motor_pool": {"army": "allies", "entities": ["ebps/races/allies/buildings/motorpool.rgd"], "page_mark": "upgrade/ability_lock_out_submenue.rgd"},
     "cw_field_support_truck": {"army": "allies_commonwealth", "entities": ["ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd"],
                                "requirement": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd"},
     "wh_krieg_barracks": {"army": "axis", "entities": ["ebps/races/axis/buildings/platoon_support_building.rgd"]},
@@ -237,7 +237,7 @@
     "pe_panzerjager_kommand": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd"]},
     "pe_panzer_artillerie_kommand": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd"]}
   },
-  "team_buildings_note": "The production buildings that make Blitzkrieg's crewed teams (owner's placement table of 2026-12-07; docs/blitzkrieg-weapons.md): for each, its entity blueprints, whose spawner lists the teams (scripts/lib/weapon-production.js), and the requirement every squad it makes carries beside the unlock steps: the British truck set up (the stock Sappers' entity upgrade).",
+  "team_buildings_note": "The production buildings that make Blitzkrieg's crewed teams (owner's placement table of 2026-12-07; docs/blitzkrieg-weapons.md): for each, its entity blueprints, whose spawner lists the teams (scripts/lib/weapon-production.js), and the requirement every squad it makes carries beside the unlock steps: the British truck set up (the stock Sappers' entity upgrade). page_mark: the building has Blitzkrieg's vehicle submenu (docs/blitzkrieg-vehicles.md; scripts/lib/blitzkrieg-vehicles.js checks it): its teams stay on the main page, the mark absent, reason display, as Blitzkrieg gates the squads of its main page.",
   "teams": [
     {"id": "m1919a4_30cal_hmg", "army": "allies", "building": "us_weapon_support_center", "cell": 5, "team": "allies:m1919a4_30cal_hmg", "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd"},
     {"id": "m2hb_50cal_hmg", "army": "allies", "building": "us_weapon_support_center", "cell": 6, "team": "allies:m2hb_50cal_hmg", "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd"},

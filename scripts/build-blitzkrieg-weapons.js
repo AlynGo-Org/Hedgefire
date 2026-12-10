@@ -133,11 +133,16 @@ plans.forEach(({weapon, source, spec}, index) => {
 // and gates are the same whether or not the vehicles were built (docs/blitzkrieg-vehicles.md, "As built").
 const VEHICLE_REPORT = path.join(lib.kit, 'reports/blitzkrieg-vehicles-verification.json');
 const vehicleCopies = new Set(fs.existsSync(VEHICLE_REPORT) ? JSON.parse(fs.readFileSync(VEHICLE_REPORT, 'utf8')).files.map(item => item.file) : []);
+// But for the marks the weapon production layer itself names (config/weapon-production.json
+// team_buildings[].page_mark: Blitzkrieg's submenu mark, which the vehicles build copies): a team in a
+// building with the vehicles' submenu keeps its main-page requirement on it, as Hedgefire's state.
+const productionMarks = new Set(Object.values(production.team_buildings).map(building => building.page_mark).filter(Boolean));
 const crewed = production.teams;
 const teamPlan = planTeams({
   copies, inventory, crewed, kit: lib.kit, bkFile, readBk, stockHas, copyPath, toRef, toRelative,
   // A file this build wrote before is not the mod's own: the walk copies it again; nor is a vehicle's copy.
-  modHas: relative => !previousFiles.has(relative) && !vehicleCopies.has(relative) && fs.existsSync(path.join(lib.source, relative)),
+  modHas: relative => productionMarks.has(relative)
+    || (!previousFiles.has(relative) && !vehicleCopies.has(relative) && fs.existsSync(path.join(lib.source, relative))),
   // A weapon of config team.weapons takes its own references: `ranges` and `statistics` name a stock
   // weapon, null keeps Blitzkrieg's; an absent key is the team's reference. `range_factor` multiplies
   // its ranges after.

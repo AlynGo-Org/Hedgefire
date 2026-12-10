@@ -113,20 +113,21 @@ Implementation notes for Task 3 (read 2026-12-09):
 
 ### Task 4: The building layer
 
-- [ ] `scripts/lib/blitzkrieg-vehicles.js` `apply(relative, data)`: the squads into the production list,
+- [x] `scripts/lib/blitzkrieg-vehicles.js` `apply(relative, data)`: the squads into the production list,
   the submenu ability and marker, the research into the upgrade table; the layout of design item 4;
   applied by `build-weapon-production.js` (Motor Pool), the HQ's writer, and the vehicles build (Tank
   Depot); `--check` of each verifies it.
 
 ### Task 5: In game
 
-- [ ] Case `tests/runtime/cases/blitzkrieg_vehicles.scar` (US): per vehicle, gates granted by script,
+- [x] Case `tests/runtime/cases/blitzkrieg_vehicles.scar` (US): per vehicle, gates granted by script,
   built in its building's queue, out, 20 m driven, main gun fired at a target; the numbers against the
   scale; the pages captured with the submenu toggled by `Cmd_Ability`; red on the deployment before.
-- [ ] Build, check everything (`run-all-checks`), deploy, green; look at the captures; the game's
-  warnings log free of new missing models, textures, sounds.
-- [ ] Regressions: `blitzkrieg_teams` and `weapon_production_pages` (US), `base_reinforcement_hq` (US),
-  the boots.
+- [x] Build, check everything (`run-all-checks`), deploy, green; look at the captures; the game's
+  warnings log free of new missing models, textures, sounds (run record items 18 to 21; verification in
+  [blitzkrieg-vehicles.md](../blitzkrieg-vehicles.md#verification-us-2026-12-10)).
+- [x] Regressions: `blitzkrieg_teams` and `weapon_production_pages` (US), `base_reinforcement_hq` (US),
+  the boots (with `ai_weapon_production`, `game_options` and `ai_crew_pickup`: run record item 22).
 
 ### Task 6: Docs and commit
 
@@ -202,3 +203,104 @@ Rulings and results, in the order made.
     second slots. Cost if wrong: four small dead files.
 12. Ruling: `docs/changes.md` gets its line with the building layer (Task 4), when the vehicles first
     appear in a building; the copies alone change nothing a player sees.
+13. Ruling (Task 4, the panel): the owner's cells for the teams (2026-12-07) outrank design item 4, the
+    agent's call: the teams stay, and a Blitzkrieg squad whose cell a team holds moves (the T48, the M20
+    utility car). A building's own squads keep their stock cell unless an item of the layer takes it, and
+    a stock overlap stays (the HQ's Eselschreck and Airborne engineers share cell 6 in the stock game);
+    what moves takes the first cell free on its page, else the other, Hedgefire's own squads first (the
+    M8 keeps the Motor Pool's main page, cell 10). A building Blitzkrieg gives no submenu gets none (the
+    HQ). Blitzkrieg's research shares its cell where Blitzkrieg's does (the Tank Depot's two steps).
+    Cost if wrong: cells moved in `scripts/lib/blitzkrieg-vehicles.js`, seen in the manual scene.
+14. Ruling: weapon production's own check counted the vehicles' submenu squads in the teams' cells
+    without pages (the T48 on the submenu's cell 4 against the 37 mm team on the main page's); in a building
+    of the vehicles' layout, the layout checks the teams' cells page by page, and weapon production's check
+    leaves its squads and buttons out. The teams' main-page requirement is weapon production's own
+    (`team_buildings[].page_mark`), since its check compares a team's requirements exactly.
+15. Found 2026-12-10, reading each vehicle's gates under each doctrine (scratch `gate-eval`): the M4A3,
+    the M4A3E8 and Blitzkrieg's Hellcat could never be built. Their gates name commander tree nodes under
+    the stock nodes' names, which Blitzkrieg gives its own content (its `allied_armor_00` is "Research:
+    M4A3(76)W Sherman", the stock one "Raid"); the gate policy kept them as stock state. Ruling, under the
+    owner's decision on tree nodes: every tree node a copy's gate names becomes its doctrine, stock-named or
+    not (config `commander_nodes`; the inventory now reads nested gates). Cost if wrong: those vehicles
+    come with the doctrine alone, as the other Blitzkrieg nodes do.
+16. Found 2026-12-10: the .50 cal jeep's copy had no machine gun (Blitzkrieg names it with the `.rgd`
+    extension, which the copier does not follow), and row 2's three M1A1 capture squads name their gun so.
+    The reference check now refuses such names (seen failing on the four); the name fixes give the `.lua`
+    names. The correction to the decisions' M16 example is in the spec (2026-12-10).
+17. The case's way (Task 5): no script call makes a building produce a squad for the tester, and the
+    owner's posted clicks do not cover vehicle buttons, so the US AI opponent makes each vehicle in its
+    buildings through its own production (`AI_DoString`, `Request_Production`, as `game_options` does), its
+    doctrine and rewards changed between phases (`Player_RemoveUpgrade`, which the engine module exports;
+    `Cmd_InstantUpgrade`); the tester's copies are driven and fire.
+18. Found 2026-12-10, the case's first run on the new build (`20261209T222447Z`; the owner saw the game
+    window show "Fatal AI Error - Execution Paused" and said he had met it in a game of his own before):
+    the AI log's "failed to call tactic demand function TacticDemand_NearEnemyClump_M21_Mortar_HE", once
+    the AI had made the M21. Fourteen AI functions the copies name (the vehicles' and row 2's teams':
+    the 81 mm and 4.2-inch mortars' barrages, the M5's HVAP round) exist only in Blitzkrieg's AI scripts.
+    Ruling: copy them, as every other dependency, with the Blitzkrieg-only helpers and constant settings
+    they use (`scripts/build-blitzkrieg-ai.js`, `Data/ai/hedgefire_blitzkrieg_ai.ai`, imported by the mod's
+    `default.ai`); the reference check refuses a name no AI script defines (seen failing on fourteen, green
+    with the module); the cases forbid the AI log's "failed to call". The test game was stopped by the
+    agent (the harness's own game, its AI paused for good). Cost if wrong: an AI tactic tuned by Blitzkrieg
+    (its barrage distances, 70 to 180 m) where the stock game has none.
+19. Found 2026-12-10, the case's second run (`20261209T224054Z`; the owner saw the game paused again and
+    asked for a way to notice such errors instead of waiting): the AI log's "failed to call filter
+    TacticFilter_TrivialReject". The runner now ends a run at the first fatal SCAR or AI error and fails
+    every run whose logs hold one ([runtime-testing.md](../runtime-testing.md#fatal-errors); the same error
+    then ended run `230253Z` 2.5 s after it was written, where `224054Z` waited until the agent closed the
+    game at 759 s), so the cases' "failed to call" forbids went. The cause was row 4, not the vehicles: squad
+    weapons let 16 towed gun squads pick up whose AI pick-up filter is `TacticFilter_TrivialReject`, which
+    no script defines ([squad-weapons.md](../squad-weapons.md#the-ais-pick-up-tactic-found-2026-12-10);
+    `ai_crew_pickup` red at the second the AI's gun was made). Ruling: define it as returning false
+    (`Data/ai/hedgefire_tactics.ai`), so the AI's gun crews do not pick up, as before row 4, and drop the
+    reference check's exemption for names stock attribute files use. Cost if wrong: the AI's towed gun
+    crews leave weapons on the ground that a player's crews would take; giving them
+    `TacticFilter_TrivialAccept` in the squad layer instead is a small change.
+20. Found 2026-12-10, the case's first full run with the AI working (`20261209T232005Z`, 197 checks, 35
+    failed), each traced in game before a change: (a) the AI made 5 of the first phase's 7 vehicles and
+    none afterwards. Its personnel reached its cap, 124 of 125, at game second 660, its own army bought
+    with the 30,000 of each resource the case gives (run `233434Z`, the AI's state logged every minute),
+    and the case's requests were in task group 13, which Hedgefire's weapon purchases took after the
+    probe that chose it: the stock budget system kills its budgets' requests that have not started, so
+    a request waiting for a busy building was lost. Ruling: the harness's own group
+    (`TZ_AI_REQUEST_GROUP`, 20), the AI's own unit purchases off during the phases (the stock
+    `EnableComponent(false, COMPONENT_BuildUnits)`), each phase's leftover requests killed; `game_options`
+    and the probes that asked in 13 moved to the group too. (b) Three vehicles "did not fire": the T48
+    killed its 100-point truck with its first round within the 2 s the check skipped; the M24 fired in a
+    clean lane (`20261209T234013Z`) where the case had left the hulks of the earlier tests' trucks on the
+    targets' spots; the M15A1's mount faces the rear and turns 145 degrees either way, so a target ahead,
+    behind its cab, is out of its reach (Blitzkrieg's data, unchanged). Ruling: a hit counts from the
+    order on, the lane is cleared by despawning, the M15A1's target stands behind it. (c) The art log of
+    every run since the vehicles named three textures of the M4A3E8's mudguards, drawn with the engine's
+    default texture: the copier read texture sets and strings, not the textures materials name; it now
+    does, and they come from the M4A3(76)W's identical mudguards (`art.stand_ins`). The M8 HMC's
+    mudguards material names Relic's own `\ww2\datasrc\engine\texture_white`: listed under `missing`, no
+    stand-in (what a white map would look like there is unknown).
+21. Found 2026-12-10 in the green runs (`20261210T000717Z`, 219 checks; `001626Z`) and their captures:
+    (a) the M21 had passed by chance: its mortar reads as attacking one second per round, 13 to 26 s and
+    then about 12 s apart (`20261210T000443Z`, three trials), so "attacking for 2 s without a break" never
+    held. Ruling: a vehicle fires when its target loses health or it reads as attacking at two moments
+    1.5 s apart, within 60 s. (b) The submenu toggle's right arrow had no `_hover` texture, which the
+    stock back button has: exported from it, mirrored. (c) The tester's HQ showed the CCKW truck
+    buildable without a Barracks: Blitzkrieg requires one, the stock call-in's file none. Ruling: config
+    `stock_requirements`, applied by the building layer, and a check that every stock squad Blitzkrieg
+    makes buildable requires Blitzkrieg's structures; the case gives the AI a Barracks. The other new
+    lines of the art, design and warnings logs were older than the vehicles (in 23 to 1,081 runs since
+    November) or Blitzkrieg's and the stock game's own: actions its models name that neither archive
+    holds (`team_colour_1_action`, `set_random_variable`, `tube_num_00`, `act_snd_blitz_boost`; the
+    stock Pershing's `snd_pershing_70mm_fire`; `attach_gunner02`, which the stock Bofors and 88 mm name
+    too), and the armoured jeep's gunner, which Blitzkrieg's unchanged entity creates twice.
+22. The regressions (2026-12-10), each failure traced before a change, none in the mod: `game_options`'
+    control timed out once, its AI having destroyed the passive tester under the annihilate win
+    condition (ruling: the tester's buildings invulnerable, as `blitzkrieg_vehicles` keeps its HQ; green
+    `010612Z`, and infantry only `010831Z`); `blitzkrieg_teams` failed twice in `20261210T011031Z`: one
+    posted click queued the .30 cal team twice (the capture before the next press shows it), and the
+    75 mm howitzer did not fire within its 45 s (24.5 s the run before). Ruling: the fire check of both
+    cases moves to the harness (`TZ_FireScene`: health lost from the order on, or attacking at two
+    moments 1.5 s apart, within 60 s), and the agent looks at the queue before each press; green
+    `013557Z` (82 checks). The Priest then did not fire once in `blitzkrieg_vehicles` (`012529Z`):
+    ordered to attack a squad 50 m ahead it drives up to it and fires its machine gun
+    (`tmp_priest_fire`, run `012941Z`, three trials, not kept); its gun is now fired by its barrage
+    (`013140Z`, 220 checks). Green as well: `weapon_production_pages` US (`004830Z`),
+    `base_reinforcement_hq` US (`004944Z`), `ai_weapon_production` with the US AI (`005102Z`), 20
+    starts (`005454Z`).

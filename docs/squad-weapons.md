@@ -176,6 +176,32 @@ record holds the rulings.
   in others (the US .30 cal and the MG42, runs `20261209T173455Z`, `173808Z`, `173944Z`); a towed gun
   stays (as [crew-flight.md](crew-flight.md) found), so the case captures a PaK 38.
 
+### The AI's pick-up tactic (found 2026-12-10)
+
+- **Defect.** A squad's AI pick-up tactic names a tactic filter (`squad_ai_ext` `pickup_tactic`
+  `tactic_filter`), which the AI player calls by name. In the stock data and Blitzkrieg's, every squad
+  that names `TacticFilter_TrivialReject` cannot pick up (stock 56 of 56, Blitzkrieg 117 and 126), every
+  squad that can names `TacticFilter_TrivialAccept` (stock 111 of 111, Blitzkrieg 91 and 70), and no
+  stock or Blitzkrieg AI script defines `TacticFilter_TrivialReject`: their AI never asks it. The layer
+  above gave `can_pick_up` to 16 squads that name it, the towed guns' crews of the US and the British
+  (the 37, 57 and 76 mm anti-tank guns, the 75 and 105 mm howitzers, the 6-pounder, the 25-pounder,
+  the towed anti-tank gun, the 1897 75 mm, the commandos' captured guns). An AI that owned one stopped
+  at once ("Fatal AI Error - Execution Paused"; the AI log: "ERROR - Player 1001 AITactic AIPickUpTactic
+  failed to call filter TacticFilter_TrivialReject"): `blitzkrieg_vehicles`, runs `20261209T224054Z` and
+  `230253Z`, and `ai_crew_pickup` (new), run `20261209T230934Z`, at the second the AI's 57 mm gun was
+  made, before any weapon lay near it.
+- **Fix.** Hedgefire's AI defines the filter as the counterpart of the stock
+  `TacticFilter_TrivialAccept`: it returns false (`Data/ai/hedgefire_tactics.ai`, written by hand,
+  imported by the mod's `default.ai`, `config/ai-scripts.json`). The AI keeps its gun crews from picking
+  up, as before the layer; a player's crews pick up. The reference check no longer passes a name because
+  a stock attribute file names it ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#copying-from-blitzkrieg),
+  rule 12): it refused `TacticFilter_TrivialReject` before the module and passes with it.
+- **Verified:** `ai_crew_pickup` (the US AI's 57 mm gun beside its start, 30 s alone, then three
+  bazookas laid beside its crew and 60 s more) was red before the module (run `20261209T230934Z`, the
+  error at the second the gun was made) and green after (`231341Z`, `231558Z`, and `231805Z` in its final
+  form: 4 checks, no AI log written). The AI drove the gun off at once (43 m away 15 s after the weapons
+  were laid), so the case shows the AI playing on, not its crews' choice.
+
 ## How the stock game holds weapons (measured)
 
 Probes in `tests/runtime/cases/`, stock data, 2026-12-01:

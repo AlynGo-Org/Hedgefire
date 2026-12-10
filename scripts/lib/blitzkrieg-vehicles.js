@@ -1,0 +1,316 @@
+'use strict';
+// Blitzkrieg's vehicles in Hedgefire's production buildings: the building and squad layer
+// (docs/blitzkrieg-vehicles.md, "Design (2026-12-09)", item 4; settings: config/blitzkrieg-vehicles.json,
+// whose inventory scripts/inventory-blitzkrieg-vehicles.js reads from Blitzkrieg's buildings).
+//
+// layout(building, data): the building's command panel with this layer. Cells 1 to 11 on two pages, the
+// main page and Blitzkrieg's submenu (cell 12 is the rally point); an upgrade or ability shows on both.
+// Placed in this order, each where what comes before leaves its cell free:
+//   1. the building's own upgrades and abilities (stock and other features'), and the teams the weapon
+//      production layer puts there (their cells are the owner's, 2026-12-07), which never move;
+//   2. Blitzkrieg's: its submenu toggle, its research, and its squads of the inventory, at Blitzkrieg's
+//      cell and page (squads Blitzkrieg gives one cell are a doctrine's or a reward's alternatives);
+//   3. the building's own squads, at their stock cell on the main page.
+// A squad or button whose cell is taken moves, with the squads that share its cell, to the first cell
+// free on its page, else on the other page (a squad, where the building has the submenu); a button to the
+// first cell free on both pages. The build fails where none is free. `data`: the building as a writer
+// holds it, its other layers applied; without it, the mod source's file, else the stock one.
+//
+// apply(relative, data): one file in place, or null for a file the layer does not touch:
+// - a building of a layout: Blitzkrieg's squads in its production list, its research in its upgrade
+//   table, the submenu toggle in its abilities;
+// - a squad of a layout (not a team, whose page the weapon production layer gives: config
+//   weapon-production.json team_buildings[].page_mark): its cell, and in a building with the submenu its
+//   page, one requirement on the submenu mark, reason display (absent for the main page, present for the
+//   submenu), as Blitzkrieg gates its squads; any other requirement on the mark goes; and a stock squad
+//   Blitzkrieg makes buildable, the structure Blitzkrieg requires that the stock file does not (config
+//   stock_requirements: the CCKW truck's Barracks), in its first free slot unless it is there already;
+// - a research or submenu toggle of a layout: its cell.
+// strip(data): the data without the layer's strings and mark requirements (cells are set by apply).
+// Every build that writes one of these files applies it before encoding (beside the weapon production
+// layer): build-weapon-production.js (the Motor Pool), build-garrison-repair.js (the HQ),
+// build-elite-mortar.js (the Weapon Support Center), build-veterancy.js and build-squad-weapons.js (the
+// stock squads), scripts/build-blitzkrieg-vehicles.js the rest (the Tank Depot, the copies); its --check
+// verifies every one in the mod source.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const lib = require('./rgd-edit');
+const production = require('./weapon-production');
+const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
+
+const config = lib.readConfig('blitzkrieg-vehicles.json');
+const MARK = config.submenu_mark;
+const CELLS = Array.from({length: 11}, (_, i) => i + 1);
+const REQUIRED_NONE = 'requirements\\required_none.lua';
+const ENTITY_UPGRADE = 'requirements\\required_entity_upgrade.lua';
+const get = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
+const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entries);
+const toRef = relative => relative.replace(/\.rgd$/, '.lua').replaceAll('/', '\\');
+const toRelative = ref => ref.replaceAll('\\', '/').replace(/\.lua$/, '.rgd').toLowerCase();
+const strings = table => (table?.entries ?? []).filter(entry => entry.name !== '$REF' && typeof entry.value === 'string' && entry.value.endsWith('.lua'))
+  .map(entry => toRelative(entry.value));
+
+const vanilla = relative => fs.existsSync(path.join(lib.vanilla, relative)) ? lib.parse(lib.readVanilla(relative)).gameData : null;
+const current = relative => fs.existsSync(path.join(lib.source, relative)) ? lib.parse(lib.readSource(relative)).gameData : vanilla(relative);
+
+// The buildings of the layer, each with Blitzkrieg's squads (the inventory's), its research and its toggle.
+const buildings = new Map();
+const entryOf = relative => {
+  if (!buildings.has(relative)) buildings.set(relative, {building: relative, squads: [], research: [], submenu: []});
+  return buildings.get(relative);
+};
+for (const entry of config.inventory) {
+  const building = entryOf(entry.building);
+  building.army = entry.army;
+  building.squads.push(...entry.squads);
+  building.research.push(...entry.research);
+  building.submenu.push(...entry.submenu);
+}
+for (const [upgrade, sellers] of [...Object.entries(config.research_elsewhere ?? {}), ...Object.entries(config.research_more ?? {})]) {
+  for (const seller of sellers) entryOf(seller).research.push(upgrade);
+}
+for (const building of buildings.values()) assert(building.submenu.length <= 1, `${building.building}: two submenu toggles`);
+// Every string the layer puts in a building, by kind of table.
+const OWN = {
+  squads: new Set([...buildings.values()].flatMap(b => b.squads.map(s => s.file))),
+  upgrades: new Set([...buildings.values()].flatMap(b => b.research)),
+  abilities: new Set([...buildings.values()].flatMap(b => b.submenu)),
+};
+const cellOf = relative => {
+  assert(Number.isInteger(config.panel_cells?.[relative]), `${relative}: no cell in config panel_cells (run scripts/inventory-blitzkrieg-vehicles.js)`);
+  return config.panel_cells[relative];
+};
+
+// The weapon production layer's teams in a building (config/weapon-production.json).
+const teamsIn = relative => production.config.teams.filter(team => production.config.team_buildings[team.building].entities.includes(relative));
+
+function buttonCell(relative, bagName) {
+  const bag = get(current(relative), bagName);
+  if (bagName === 'upgrade_bag' && get(bag, 'ui_group') !== 'command_panel') return 0;
+  if (bagName === 'ability_bag' && get(bag, 'activation') === 'always_on') return 0;
+  return get(bag, 'ui_group_position') ?? 0;
+}
+
+const layouts = new Map();
+function layout(building, data = null) {
+  const key = building;
+  if (!data && layouts.has(key)) return layouts.get(key);
+  const spec = buildings.get(building);
+  assert(spec, `${building}: no building of the layer`);
+  const source = data ?? current(building);
+  // Per page, per cell, what stands there: {what, by}: 'layer' (this layer's), 'team', or 'building' (the
+  // building's own squads and buttons).
+  const pages = {main: new Map(), sub: new Map()};
+  const holders = (cell, page) => (pages[page].get(cell) ?? []).map(holder => holder.what);
+  const take = (cell, page, what, by = 'layer') => {
+    for (const p of page === 'both' ? ['main', 'sub'] : [page]) pages[p].set(cell, [...(pages[p].get(cell) ?? []), {what, by}]);
+  };
+  const free = (cell, page) => (page === 'both' ? ['main', 'sub'] : [page]).every(p => !holders(cell, p).length);
+  // A cell no item of this layer and no team takes: where the building's own squads stay (a stock squad and
+  // a stock button may share a cell, as the US HQ's Eselschreck and Airborne engineers do).
+  const freeOfLayer = (cell, page) => (page === 'both' ? ['main', 'sub'] : [page])
+    .every(p => !(pages[p].get(cell) ?? []).some(holder => holder.by !== 'building'));
+  const hasSubmenu = spec.submenu.length > 0;
+  const squads = new Map();
+  const buttons = new Map();
+
+  // 1. The building's own upgrades and abilities, and the teams.
+  for (const upgrade of tables(get(source, 'upgrade_ext')).flatMap(table => strings(table.value)).filter(u => !OWN.upgrades.has(u))) {
+    const cell = buttonCell(upgrade, 'upgrade_bag');
+    if (cell > 0) take(cell, 'both', upgrade, 'building');
+  }
+  for (const ability of strings(get(get(source, 'ability_ext'), 'abilities')).filter(a => !OWN.abilities.has(a))) {
+    const cell = buttonCell(ability, 'ability_bag');
+    if (cell > 0) take(cell, 'both', ability, 'building');
+  }
+  const teams = teamsIn(building);
+  for (const team of teams) {
+    // A team in a building with the submenu stays on its main page by the weapon production layer's own
+    // requirement (config/weapon-production.json team_buildings[].page_mark).
+    if (hasSubmenu) {
+      assert.equal(production.config.team_buildings[team.building].page_mark, MARK,
+        `${team.building}: config/weapon-production.json page_mark must be ${MARK}, the submenu mark of ${building}`);
+    }
+    assert(free(team.cell, 'main'), `${building}: team ${team.squad} in cell ${team.cell}, which ${holders(team.cell, 'main').join(', ')} takes`);
+    take(team.cell, 'main', team.squad, 'team');
+    squads.set(team.squad, {cell: team.cell, page: 'main', kind: 'team', moved: false});
+  }
+
+  const displaced = [];
+  // 2. Blitzkrieg's toggle and research (buttons), then its squads by cell.
+  for (const ability of spec.submenu) {
+    const cell = cellOf(ability);
+    assert(free(cell, 'both'), `${building}: the submenu toggle's cell ${cell} is taken by ${[...holders(cell, 'main'), ...holders(cell, 'sub')].join(', ')}`);
+    take(cell, 'both', ability);
+    buttons.set(ability, {cell, kind: 'submenu', moved: false});
+  }
+  const byCell = (items, cellFn) => {
+    const groups = new Map();
+    for (const item of items) groups.set(cellFn(item), [...(groups.get(cellFn(item)) ?? []), item]);
+    return [...groups.entries()].sort((a, b) => a[0] - b[0]);
+  };
+  // Research Blitzkrieg gives one cell (the Tank Depot's two steps, the second shown once the first is
+  // bought) shares it, as in Blitzkrieg, and moves together.
+  for (const [cell, group] of byCell([...new Set(spec.research)], cellOf)) {
+    if (free(cell, 'both')) {
+      for (const upgrade of group) {
+        take(cell, 'both', upgrade);
+        buttons.set(upgrade, {cell, kind: 'research', moved: false});
+      }
+    } else displaced.push({members: group, button: true, from: cell});
+  }
+  for (const [cell, group] of byCell(spec.squads, squad => squad.cell)) {
+    if (group.every(squad => free(cell, squad.page))) {
+      for (const squad of group) {
+        take(cell, squad.page, squad.file);
+        squads.set(squad.file, {cell, page: squad.page, kind: 'blitzkrieg', moved: false});
+      }
+    } else displaced.push({members: group.map(squad => squad.file), pages: group.map(squad => squad.page), from: cell, kind: 'blitzkrieg'});
+  }
+  // 3. The building's own squads, at their stock cell (a Hedgefire squad's own) on the main page.
+  const teamSquads = new Set(teams.map(team => team.squad));
+  const own = strings(get(get(source, 'spawner_ext'), 'squad_table')).filter(s => !teamSquads.has(s) && !OWN.squads.has(s));
+  const ownCell = squad => get(get(vanilla(squad) ?? current(squad), 'squad_ui_ext'), 'ui_group_position');
+  for (const [cell, group] of byCell(own, ownCell)) {
+    if (freeOfLayer(cell, 'main')) {
+      for (const squad of group) {
+        take(cell, 'main', squad, 'building');
+        squads.set(squad, {cell, page: 'main', kind: 'own', moved: false});
+      }
+    } else {
+      for (const squad of group) assert(vanilla(squad), `${building}: ${squad}, no stock squad, would move`);
+      displaced.push({members: group, pages: group.map(() => 'main'), from: cell, kind: 'own'});
+    }
+  }
+
+  // The displaced, in order: buttons, the building's own squads (familiar ones keep the main page where
+  // a cell is free there), Blitzkrieg's, each by its cell.
+  const rank = item => (item.button ? 0 : item.kind === 'own' ? 1 : 2);
+  for (const item of displaced.sort((a, b) => rank(a) - rank(b) || a.from - b.from)) {
+    if (item.button) {
+      const cell = CELLS.find(c => free(c, 'both'));
+      assert(cell, `${building}: no cell free on both pages for ${item.members.join(', ')}`);
+      for (const member of item.members) {
+        take(cell, 'both', member);
+        buttons.set(member, {cell, kind: 'research', moved: true, from: item.from});
+      }
+      continue;
+    }
+    // A group keeps its pages if it can: the first page it holds, then the other (with the submenu).
+    const wanted = item.pages.includes('sub') ? ['sub', 'main'] : ['main', 'sub'];
+    let placed = null;
+    for (const page of wanted.filter(p => p === 'main' || hasSubmenu)) {
+      const cell = CELLS.find(c => item.members.every((member, i) => free(c, item.pages[i] === 'both' ? 'both' : page)));
+      if (cell) { placed = {cell, page}; break; }
+    }
+    assert(placed, `${building}: no free cell for ${item.members.join(', ')} (cell ${item.from} taken)`);
+    item.members.forEach((member, i) => {
+      const page = item.pages[i] === 'both' ? 'both' : placed.page;
+      take(placed.cell, page, member);
+      squads.set(member, {cell: placed.cell, page, kind: item.kind, moved: true, from: item.from});
+    });
+  }
+  const result = {building, army: spec.army, submenu: hasSubmenu, squads, buttons,
+    added: {squads: spec.squads.map(squad => squad.file), upgrades: spec.research, abilities: spec.submenu}};
+  if (!data) layouts.set(key, result);
+  return result;
+}
+
+// The place of every file the layer touches outside its buildings: squad or button -> {building, ...}. A
+// file holds one cell (and a squad one page), so a file placed in two buildings (the submenu toggle in the
+// Motor Pool and the Tank Depot) must stand in the same cell, on the same page, of a building with or
+// without the submenu alike.
+function places() {
+  const found = new Map();
+  for (const building of buildings.keys()) {
+    const placed = layout(building);
+    for (const [relative, place] of [...placed.squads, ...placed.buttons]) {
+      if (place.kind === 'team') continue;
+      const earlier = found.get(relative);
+      assert(!earlier || (earlier.cell === place.cell && earlier.page === place.page && earlier.submenu === placed.submenu),
+        `${relative}: placed in ${earlier?.building} (cell ${earlier?.cell}) and ${building} (cell ${place.cell}) apart`);
+      if (!earlier) found.set(relative, {building, submenu: placed.submenu, ...place});
+    }
+  }
+  return found;
+}
+
+function markNode(present) {
+  const node = lib.instance(ENTITY_UPGRADE);
+  lib.setField(node, 'upgrade_name', toRef(MARK));
+  lib.setField(node, 'is_present', present);
+  lib.setField(node, 'reason', 'display');
+  return node;
+}
+const isMarkNode = node => node.reference === ENTITY_UPGRADE && toRelative(get(node, 'upgrade_name') ?? '') === MARK;
+// The structures a requirement table requires (required_structure nodes, nested ones too), as paths.
+function structuresIn(table) {
+  const found = [];
+  for (const entry of table?.entries ?? []) {
+    if (!entry.value?.entries) continue;
+    if (entry.value.reference === 'requirements\\required_structure.lua') found.push(toRelative(get(entry.value, 'structure_name') ?? ''));
+    else found.push(...structuresIn(entry.value));
+  }
+  return found.sort();
+}
+function stripMarks(table) {
+  for (const entry of table.entries ?? []) {
+    if (!entry.value?.entries) continue;
+    if (isMarkNode(entry.value)) entry.value = lib.instance(REQUIRED_NONE);
+    else stripMarks(entry.value);
+  }
+}
+// The table a building's upgrades go in; a building without an upgrade extension gets the stock one.
+function upgradeTable(data) {
+  if (!data.entries.some(entry => entry.name === 'upgrade_ext')) {
+    data.entries.push({name: 'upgrade_ext', hash: hash('upgrade_ext'), type: 100, value: lib.instance('ebpextensions\\upgrade_ext.lua')});
+  }
+  return lib.fieldAt(data, ['upgrade_ext', 'standard_upgrades']).value;
+}
+
+function apply(relative, data) {
+  if (buildings.has(relative)) {
+    strip(data);
+    const placed = layout(relative, data);
+    const squadTable = lib.fieldAt(data, ['spawner_ext', 'squad_table']).value;
+    const listed = new Set(strings(squadTable));
+    const squads = placed.added.squads.filter(squad => !listed.has(squad)).map(squad => production.putString(squadTable, 'squad_', toRef(squad), relative));
+    const upgrades = placed.added.upgrades.map(upgrade => production.putString(upgradeTable(data), 'upgrade_', toRef(upgrade), relative));
+    const abilities = placed.submenu ? placed.added.abilities.map(ability => production.putString(production.abilityTable(data), 'ability_', toRef(ability), relative)) : [];
+    return {relative, kind: 'building', squads, upgrades, abilities};
+  }
+  const place = places().get(relative);
+  if (!place) return null;
+  if (relative.startsWith('sbps/')) {
+    lib.setField(lib.field(data, 'squad_ui_ext').value, 'ui_group_position', place.cell);
+    const requirements = production.requirementsOf(relative, data);
+    stripMarks(requirements);
+    if (place.submenu && place.page !== 'both') production.putRequirement(requirements, markNode(place.page === 'sub'), relative);
+    const structure = config.stock_requirements?.[relative]?.structure;
+    if (structure && !structuresIn(requirements).includes(structure)) {
+      production.putRequirement(requirements, production.unlockNode({requirement: 'structure', structure}), relative);
+    }
+    return {relative, kind: 'squad', building: place.building, cell: place.cell, page: place.page, ...(structure ? {structure} : {})};
+  }
+  const bag = lib.field(data, relative.startsWith('abilities/') ? 'ability_bag' : 'upgrade_bag').value;
+  lib.setField(bag, 'ui_group_position', place.cell);
+  return {relative, kind: place.kind, building: place.building, cell: place.cell};
+}
+
+function strip(data) {
+  for (const [ext, field, own] of [['spawner_ext', 'squad_table', OWN.squads], ['ability_ext', 'abilities', OWN.abilities]]) {
+    for (const entry of get(get(data, ext), field)?.entries ?? []) if (typeof entry.value === 'string' && own.has(toRelative(entry.value))) entry.value = '';
+  }
+  for (const table of tables(get(data, 'upgrade_ext'))) {
+    for (const entry of table.value.entries) if (typeof entry.value === 'string' && OWN.upgrades.has(toRelative(entry.value))) entry.value = '';
+  }
+  const requirements = get(get(data, 'squad_requirement_ext'), 'requirement_table');
+  if (requirements) stripMarks(requirements);
+  return data;
+}
+
+// Every file the layer touches: its buildings, the squads, research and toggles they place.
+const layerFiles = () => [...new Set([...buildings.keys(), ...places().keys()])].sort();
+
+module.exports = {config, MARK, buildings, layout, places, apply, strip, layerFiles, markNode, structuresIn};

@@ -40,6 +40,10 @@
 --      (a US opponent: --race axis --enemy-race allies)
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
+-- A tactic an AI's team names and its scripts lack stops that AI ("Fatal AI Error"): the 81 mm mortar's and
+-- the 4.2-inch mortar's barrages and the M5's HVAP round name Blitzkrieg's AI functions, which
+-- scripts/build-blitzkrieg-ai.js copies since 2026-12-10 (docs/blitzkrieg-architecture.md, rule 12). The
+-- runner fails every run whose AI log holds such an error (docs/runtime-testing.md, "Fatal errors").
 TZ_WATCHDOG_SECONDS = 1400
 local MINUTES, FIRST_STEP, TANK_MINUTE, SECOND_STEP = 20, 3, 9, 7
 -- The tester's tank, by the tester's army (the runs use the US or the Wehrmacht as the tester).

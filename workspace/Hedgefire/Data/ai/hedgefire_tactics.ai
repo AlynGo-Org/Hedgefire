@@ -1,0 +1,17 @@
+----------------------------------------------------------------------------------------------------
+-- Hedgefire's own AI tactic functions: the ones Hedgefire's squads and abilities name that no stock or
+-- Blitzkrieg AI script defines. The AI calls a squad's tactic functions by name, and a name it lacks
+-- stops that AI player ("Fatal AI Error - Execution Paused"). Written by hand; imported by the mod's copy
+-- of default.ai (config/ai-scripts.json). Blitzkrieg's functions are copied into hedgefire_blitzkrieg_ai.ai
+-- by scripts/build-blitzkrieg-ai.js; scripts/check-blitzkrieg-references.js refuses a name no script defines.
+----------------------------------------------------------------------------------------------------
+
+-- The counterpart of the stock TacticFilter_TrivialAccept (ai/tactics/tactics.ai): the tactic is never
+-- used. The stock data and Blitzkrieg's give it to the pick-up tactic of every squad that cannot pick
+-- items up (vehicles and towed guns), so their AI never asks it and neither defines it. Squad weapons
+-- let the towed guns' crews pick up (docs/squad-weapons.md, "The AI's pick-up tactic"), and the AI then
+-- asked it as soon as it owned such a gun and stopped (runs 20261209T224054Z, 20261209T230934Z). The AI
+-- keeps its gun crews from picking up, as before; a player's crews pick up.
+function TacticFilter_TrivialReject(squad)
+	return false
+end

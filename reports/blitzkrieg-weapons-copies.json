@@ -4379,7 +4379,7 @@
     {
       "file": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
       "from": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
-      "sha256": "0f560fff1fcda921c62c317b7146d1323842205d468c15e35f00537c9ce8cada"
+      "sha256": "dd15ea7e8c01ba96f12ba13225dc2303a4dffda1a7dd40a480c181105d23a313"
     },
     {
       "file": "abilities/ally_at_gun_m3_camouflage_toggled.rgd",
@@ -4444,7 +4444,7 @@
     {
       "file": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
       "from": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
-      "sha256": "06a98355657f0f0b92226bf0a5e5e6972cb0a087332335ac8fd7731d2a0cc040"
+      "sha256": "cda08b0ff929bf9faeb3578e935fe1916b8256ac3ede682d76e02de97d8ed98a"
     },
     {
       "file": "abilities/ally_at_gun_m5_camouflage_toggled.rgd",
@@ -4499,7 +4499,7 @@
     {
       "file": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
       "from": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
-      "sha256": "80cd7fbee9a80def7233b699074b88407166f0c33a1a2c28cc87e22c8e70f8a6"
+      "sha256": "f21ff83f200d22be8f56525dec9241be6f1e7efcc9e636e8711daa93fdda0169"
     },
     {
       "file": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
@@ -4509,17 +4509,17 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
-      "sha256": "980863681423da97d5df03c9e1d72dae524ac130cdc1debcd370bc1de2a7ff3b"
+      "sha256": "c79fd3101bb5f7228e50fa47bfedc882f2c9ef95c4ac0fa18e5144b0e5581875"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
-      "sha256": "4b915ce012c3db7efe4fb2a5e62fa94359ccf3d91f95f167c35d2d7ae2389fe0"
+      "sha256": "8de087a20322382a5173b92cdfb5c4bb0ddd1a394fa82b960d875626617d6534"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
-      "sha256": "8e61151dee943063b36685714443ee6b4cf0bcfa50bb4cd62924aedb72bf04d3"
+      "sha256": "5d6a12a9fcbbeb55106e542d181d2fa196c8851e19e7cd2401ee53d122636f6c"
     },
     {
       "file": "abilities/ally_m1a1_barrage_ability.rgd",

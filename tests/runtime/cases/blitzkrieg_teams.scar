@@ -14,8 +14,9 @@
 --    by its building with its crew and its weapon, and the population rose by its own;
 -- 3. a fresh team of its blueprint on a lane (a towed gun moved there by script takes no attack order,
 --    see `place`), ordered to attack a target in its range (an unarmed truck for the anti-tank guns, an
---    enemy line squad held above half health for the rest), sets up and fires within 45 s: the target
---    loses health, or the team attacks for 2 s. A rocket launcher takes no attack order, the stock 150 mm
+--    enemy line squad held above half health for the rest), sets up and fires within 60 s: the target
+--    loses health, or the team attacks at two moments 1.5 s apart (the harness's TZ_FireScene). A rocket
+--    launcher takes no attack order, the stock 150 mm
 --    Nebelwerfer as the copy (probe_nebelwerfer_fire, run 20261206T161516Z: 25 s of command 3, never
 --    attacking): it fires its barrage at the target's spot, as a player fires it (the copy's costs 75
 --    munitions, which the case gives);
@@ -31,7 +32,9 @@ TZ_CASE_LOADED = true
 TZ_MAX_SPEED = 1
 TZ_WATCHDOG_SECONDS = 2300
 local ACT = 180
-local FIRE_SECONDS = 45
+-- Long enough for a slow gun's rounds (TZ_FireScene): the 75 mm howitzer fired 24.5 s after its order in
+-- run 20261209T084735Z and not within 45 s in run 20261210T011031Z.
+local FIRE_SECONDS = 60
 
 -- The armies' teams by their ids (config/weapon-production.json teams), in that order: the team weapon's
 -- blueprint, its crew, whether it needs two men (two required roles: crew flight), whether it is a towed
@@ -144,26 +147,6 @@ local function parts(squad, gun)
 	end
 	return weapon, men
 end
--- The mean health of `sg`'s living men, each as a share of his own maximum (blitzkrieg_weapons).
-local function health(sg)
-	if SGroup_CountSpawned(sg) == 0 then return 0 end
-	local squad = squadOf(sg)
-	local men = Squad_Count(squad)
-	if men == 0 then return 0 end
-	local sum = 0
-	for i = 0, men - 1 do sum = sum + Entity_GetHealthPercentage(Squad_EntityAt(squad, i)) end
-	return sum / men
-end
-local function heal(sg)
-	if SGroup_CountSpawned(sg) == 0 then return end
-	local squad = squadOf(sg)
-	for i = 0, Squad_Count(squad) - 1 do Entity_SetHealth(Squad_EntityAt(squad, i), 1.0) end
-end
-local function attacking(sg)
-	if SGroup_CountSpawned(sg) == 0 then return false end
-	local ok, value = pcall(Squad_IsAttacking, squadOf(sg), 1)
-	return ok and value == true
-end
 local function lockedByOption(weapon)
 	local lists = Hedgefire_GameOptions and Hedgefire_GameOptions.infantry_only and Hedgefire_GameOptions.infantry_only[race]
 	if lists == nil then return false end
@@ -229,7 +212,10 @@ local function teamSteps(spec)
 		state.here = here
 	end
 	local function order()
-		state.scene = {placed = World_GetGameTime(), last = health(target), hit = false, since = nil}
+		-- The harness's fire scene (TZ_FireScene): the target's loss of health from the order on, or the
+		-- team attacking at two moments 1.5 s apart (the 75 mm howitzer took more than 45 s once, run
+		-- 20261210T011031Z, 24.5 s in run 20261209T084735Z).
+		state.scene = TZ_FireScene(team, target, spec.target == "infantry")
 		local spot = Squad_GetPosition(squadOf(target))
 		if spec.barrage ~= nil then
 			Cmd_Ability(team, BP_GetAbilityBlueprint(spec.barrage), spot)
@@ -238,25 +224,6 @@ local function teamSteps(spec)
 		end
 		TZ_Log("info", id .. ": target at " .. f(World_DistancePointToPoint(Squad_GetPosition(squadOf(team)), spot)) .. " m"
 			.. (spec.barrage ~= nil and ", its barrage fired at its spot" or ""))
-	end
-	local function watch()
-		local now = health(target)
-		if World_GetGameTime() - state.scene.placed >= 2 then
-			if now < state.scene.last - 0.001 then state.scene.hit = true end
-			if attacking(team) then
-				if state.scene.since == nil then state.scene.since = World_GetGameTime() end
-			else
-				state.scene.since = nil
-			end
-		end
-		state.scene.last = now
-		if spec.target == "infantry" and now < 0.9 then
-			heal(target)
-			state.scene.last = 1.0
-		end
-	end
-	local function fired()
-		return state.scene.hit or (state.scene.since ~= nil and World_GetGameTime() - state.scene.since >= 2)
 	end
 	local steps = {
 		{name = id .. ": in its building", run = function()
@@ -349,14 +316,13 @@ local function teamSteps(spec)
 		end},
 		{name = id .. ": fires", timeout = FIRE_SECONDS + 5, poll = function()
 			if weapon == nil then return true end
-			watch()
-			return fired() or World_GetGameTime() - state.scene.placed >= FIRE_SECONDS
+			state.scene.watch()
+			return state.scene.fired() or World_GetGameTime() - state.scene.placed >= FIRE_SECONDS
 		end},
 		{name = id .. ": fired", run = function()
 			if weapon == nil then return end
-			TZ_Check(id .. ": sets up and fires " .. spec.distance .. " m away", fired(),
-				"hit " .. tostring(state.scene.hit) .. ", attacking for " .. (state.scene.since and f(World_GetGameTime() - state.scene.since) or "0") .. " s, after "
-				.. f(World_GetGameTime() - state.scene.placed) .. " s")
+			TZ_Check(id .. ": sets up and fires " .. spec.distance .. " m away", state.scene.fired(),
+				state.scene.detail() .. ", after " .. f(World_GetGameTime() - state.scene.placed) .. " s")
 			TZ_Capture(race .. "-" .. id .. "-firing")
 		end},
 		{name = id .. ": one man", wait = 2, run = function()

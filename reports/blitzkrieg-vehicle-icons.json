@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "design": "docs/blitzkrieg-vehicles.md",
+ "settings": "config/blitzkrieg-vehicles.json (submenu_icons)",
+ "icons": [
+  {
+   "name": "submenu off",
+   "source": "commands\\icon_command_back",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/commands/hedgefire_vehicle_submenu.rgt",
+   "texture_sha256": "91e35a2e68ee5e66868b99e4e7ca8dbcdf11a52ad1b3924dd631ac66ecee02e2"
+  },
+  {
+   "name": "submenu off, hover",
+   "source": "commands\\icon_command_back_hover",
+   "texture": "workspace/Hedgefire/Data/art/ui/ingame/commands/hedgefire_vehicle_submenu_hover.rgt",
+   "texture_sha256": "1e6354cfe6b976d1e4fda6fcfa48e35c58060e81cf5dfe84dea9afd5b289ab4d"
+  }
+ ],
+ "failures": []
+}

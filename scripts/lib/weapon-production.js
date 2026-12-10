@@ -213,13 +213,16 @@ function onlyRequirements(requirements, nodes, relative) {
 
 // The requirements a team's squad carries (owner, 2026-12-07): its building in supply, as every stock
 // squad (the stock required_in_territory, the 57 mm gun's own node); the building's own requirement
-// (team_buildings[].requirement: the British truck set up, as its Sappers); and both unlock steps of its
-// army (shops[].unlocks), reason usage; nothing else, Blitzkrieg's own gates and caps included.
+// (team_buildings[].requirement: the British truck set up, as its Sappers); in a building with
+// Blitzkrieg's vehicle submenu, its main page (team_buildings[].page_mark absent, reason display:
+// scripts/lib/blitzkrieg-vehicles.js); and both unlock steps of its army (shops[].unlocks), reason usage;
+// nothing else, Blitzkrieg's own gates and caps included.
 function teamNodes(team) {
   const shop = config.shops.find(candidate => candidate.army === team.army);
   const building = config.team_buildings[team.building];
   const nodes = [lib.instance('requirements\\required_in_territory.lua')];
   if (building.requirement) nodes.push(entityUpgrade(building.requirement, true, 'usage'));
+  if (building.page_mark) nodes.push(entityUpgrade(building.page_mark, false, 'display'));
   nodes.push(...STEPS.map(step => unlockNode(shop.unlocks[step])));
   return nodes;
 }
@@ -286,4 +289,4 @@ function strip(data) {
 
 module.exports = {config, PAGES, STEPS, OPEN_MARK, BACK, toRef, toRelative, markRelative, pageButtonRelative, standinSquad, standinEntity, groundRelative,
   madeSquad, shopOf, ownerOf, teamsIn, layerFiles, freeCells, weaponsOf, entityUpgrade, unlockNode, unlockNodes, putRequirement, requirementsOf, gateReason,
-  weaponNodes, onlyRequirements, teamNodes, applyTeamGate, apply, strip};
+  weaponNodes, onlyRequirements, teamNodes, applyTeamGate, apply, strip, putString, abilityTable};

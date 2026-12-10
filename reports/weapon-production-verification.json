@@ -1829,7 +1829,7 @@
     },
     {
       "file": "ebps/races/allies/buildings/motorpool.rgd",
-      "sha256": "b1d36dc8de41cb0f01f4124918b41cc98b4a9d2f623adf440ae54e61518b03bb"
+      "sha256": "3dc3f4bfd8bea13370a88bd3b299cc6f1a51f0a1616eff5d27aff9a56f1e612b"
     },
     {
       "file": "ebps/races/allies/buildings/quarter_master.rgd",
@@ -1963,7 +1963,7 @@
     },
     {
       "file": "Data/ai/default.ai",
-      "sha256": "47b1fe70d5d4bfaea9a661444a9d2379c7984dd39ef7ee70d99683bc8d7ab2ab"
+      "sha256": "ae140eb02b4c2c1f404fe534d3e6b270ef5b85262f3e8193b56f0aaddd457164"
     },
     {
       "file": "Data/ai/rules_tech_purchase.ai",

@@ -1,0 +1,409 @@
+-- Case: Blitzkrieg's US vehicles in Hedgefire's production buildings (docs/blitzkrieg-vehicles.md, "As built";
+-- plan docs/plans/2026-12-09-blitzkrieg-vehicles-us.md, Task 5). The US opponent is the AI: no script call makes
+-- a building produce a squad for the tester and the owner's posted clicks do not cover vehicle buttons
+-- (docs/runtime-testing.md), so the AI makes each vehicle in its building, asked through its own production
+-- (AI_DoString and Request_Production, as game_options asks). Its doctrine changes from phase to phase
+-- (Player_RemoveUpgrade, Cmd_InstantUpgrade); its Motor Pool, Tank Depot, Supply Yard and Weapon Support Center
+-- stand beside its start, with the vehicles' research and room for vehicles. Checks:
+-- 0. every vehicle's squad blueprint exists (a build without the copies has none: the case ends there);
+-- 1. by phase (no doctrine; Armor with the M24 reward; Infantry; Infantry with the M36B1 reward; Airborne),
+--    the AI asked for each vehicle the phase's gates allow makes it in its building; with no doctrine (the
+--    lobby's Company Commanders off, the owner's "as with no doctrine") neither the M16 nor the M15A1;
+-- 2. the tester's Motor Pool, Tank Depot and HQ panels captured with no doctrine, Armor and Infantry, the
+--    Motor Pool's and Tank Depot's submenu opened and closed by their toggle (Cmd_Ability; the mark held
+--    while open), for the owner's eyes and the agent's;
+-- 3. every vehicle, spawned for the tester on a clear lane: its hit points are the scaled ones
+--    (reports/blitzkrieg-vehicles-verification.json), it drives 20 m, and an armed one fires at a target in
+--    its range within 60 s (an unarmed truck for the guns, an enemy line squad held up for the rest, the
+--    Calliope jeep's and the Priest's barrages at the line squad's spot; behind the M15A1, whose mount
+--    faces the rear): the
+--    target loses health, or the vehicle reads as attacking at two moments 1.5 s apart.
+-- The AI's own unit purchases are off while it makes the vehicles, and its state is logged every minute.
+-- The copied actions (firing shockwaves, tracers, the HE and HEAT rounds' hits) must load: forbidden in the logs.
+-- Run: python scripts/run-runtime-test.py blitzkrieg_vehicles --race allies --enemy-race allies --timeout 2400 --game-option SLOC=1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 5000
+local LANE = 100
+-- Long enough for a mortar's second round (the M21's: 25 to 38 s after the order, run 20261210T000443Z).
+local FIRE_SECONDS = 60
+local PHASE_SECONDS = 900
+local REFUSED_SECONDS = 120
+
+local V = "sbps/races/allies/vehicles/"
+-- Each vehicle: its squad (under V), the building that makes it, the phase that allows it, the target it is
+-- tested on and the target's distance (inside its main weapon's range), the hit points of its entity as the
+-- build scaled them, and the barrage ability of a rocket launcher.
+local VEHICLES = {
+	{id = "m21_halftrack_squad", building = "motorpool", phase = "none", target = "infantry", distance = 45, hp = 315},
+	{id = "stuart_squad", building = "motorpool", phase = "none", target = "vehicle", distance = 30, hp = 300},
+	{id = "m20_recon_vehicle_squad", building = "motorpool", phase = "none", target = "infantry", distance = 25, hp = 125},
+	{id = "m3_halftrack_t48_squad", building = "motorpool", phase = "none", target = "vehicle", distance = 35, hp = 315},
+	{id = "deuce_and_a_half_cckw_squad_ammo", building = "hq", phase = "none", target = "none", hp = 100},
+	{id = "jeep_squad", building = "hq", phase = "none", target = "infantry", distance = 25, hp = 185},
+	{id = "deuce_and_a_half_cckw_squad", building = "hq", phase = "none", target = "none", hp = 100},
+	{id = "jeep_calliope_squad", building = "motorpool", phase = "armor", target = "barrage", distance = 60, hp = 185,
+		barrage = "abilities/ally_fire_jeep_calliope.lua"},
+	{id = "m24_chaffee_squad", building = "motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 342.86},
+	{id = "m20_command_vehicle_squad", building = "motorpool", phase = "armor", target = "infantry", distance = 25, hp = 125},
+	-- Its mount faces the rear and turns 145 degrees either way (Blitzkrieg's data), so the 70 degrees ahead,
+	-- behind the cab, are out of its reach and it does not turn its hull: its target stands behind it (with
+	-- the target ahead it held one for 30 s and never fired, run 20261209T234013Z).
+	{id = "m15a1_halftrack_squad", building = "motorpool", phase = "armor", target = "infantry", distance = 25, hp = 200, behind = true},
+	{id = "m26_pershing_heavy_tank_build", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 990},
+	{id = "m4a3_sherman_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 700},
+	{id = "m4a3e2_jumbo_sherman_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 750},
+	{id = "m36_jackson_tank_destroyer", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 436.36},
+	{id = "m4_sherman105_armor_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 636},
+	{id = "m18_hellcat_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 400},
+	{id = "m4a3e8_sherman_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 700},
+	{id = "jeep_recoilless_squad", building = "hq", phase = "armor", target = "vehicle", distance = 25, hp = 185},
+	{id = "wc54_dodge_squad", building = "motorpool", phase = "infantry", target = "none", hp = 200},
+	{id = "autocar_75mm_squad", building = "motorpool", phase = "infantry", target = "vehicle", distance = 30, hp = 315},
+	{id = "m16_halftrack_squad", building = "motorpool", phase = "infantry", target = "infantry", distance = 25, hp = 315},
+	{id = "m8_scott_squad", building = "motorpool", phase = "infantry", target = "infantry", distance = 30, hp = 300},
+	{id = "m4a3e2_76mm_jumbo_sherman_squad", building = "2nd_motorpool", phase = "infantry", target = "vehicle", distance = 30, hp = 750},
+	-- Ordered to attack a squad 50 m ahead, the Priest drives up to it and fires its machine gun, not its
+	-- 105 mm (run 20261210T012941Z: three times to 1.6 m in 15 s; once it did not get there in 60 s, run
+	-- 20261210T012529Z): its gun fires by its barrage, as a player fires it.
+	{id = "priest_infantry_squad", building = "2nd_motorpool", phase = "infantry", target = "barrage", distance = 50, hp = 400,
+		barrage = "abilities/allies_priest_barrage_ability.lua"},
+	{id = "jeep_50cal_squad", building = "hq", phase = "infantry", target = "infantry", distance = 25, hp = 185},
+	{id = "m36b1_jackson_tank_destroyer", building = "2nd_motorpool", phase = "infantry_m36b1", target = "vehicle", distance = 30, hp = 509.09},
+	{id = "jeep_50cal_armored_squad", building = "hq", phase = "airborne", target = "infantry", distance = 25, hp = 185},
+}
+-- The player upgrades of each phase (doctrines and rewards); every other doctrine and reward is removed.
+local DOCTRINES = {"upgrade/allied_armor.lua", "upgrade/allied_infantry.lua", "upgrade/allied_airborne.lua",
+	"upgrade/upgrade_allied_m24.lua", "upgrade/upgrade_allied_m36b1.lua"}
+local PHASES = {
+	{name = "none", upgrades = {}, refused = {"m16_halftrack_squad", "m15a1_halftrack_squad"}},
+	{name = "armor", upgrades = {"upgrade/allied_armor.lua", "upgrade/upgrade_allied_m24.lua"}},
+	{name = "infantry", upgrades = {"upgrade/allied_infantry.lua"}},
+	{name = "infantry_m36b1", upgrades = {"upgrade/allied_infantry.lua", "upgrade/upgrade_allied_m36b1.lua"}},
+	{name = "airborne", upgrades = {"upgrade/allied_airborne.lua"}},
+}
+local RESEARCH = {"upgrade/allies/research/motorpool_upgrade.lua", "upgrade/allies/research/tank_depot_upgrade.lua",
+	"upgrade/allies/research/tank_depot_upgrade_2.lua", "upgrade/allies/armory_hvss.lua", "upgrade/allies/armory_advanced_self_repair.lua"}
+local B = "ebps/races/allies/buildings/"
+-- The AI's buildings, each at {metres towards the centre, metres aside} from its start: the vehicles'
+-- buildings, and the Barracks, which the HQ's jeep and CCKW truck require (Blitzkrieg's condition).
+local AI_BUILDINGS = {{"motorpool", 30, -45}, {"2nd_motorpool", 30, -15}, {"quarter_master", 30, 15}, {"support_weapons", 30, 45},
+	{"barracks", 60, 0}}
+local SUBMENU = "abilities/building_submenue.lua"
+local MARK = "upgrade/ability_lock_out_submenue.lua"
+local TRUCK = "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.lua"
+local LINE = "sbps/races/allies/soldiers/rifleman_squad.lua"
+
+-- The copied actions and the rounds' hits the vehicles fire with (config/blitzkrieg-copies.json art).
+for _, name in ipairs({"shockwave_tank_medium", "shockwave_tank_m10", "shockwave_tank_m36", "shockwave_tank_jumbo_76",
+	"shockwave_tank_sherman_105", "shockwave_halftrack_251_22", "hvap_tracer_sherman_m4a3", "hvap_tracer_sherman_m4a3e2"}) do
+	TZ_ForbidLog("unable to load action [weapons\\splash_damage\\" .. name)
+end
+for _, name in ipairs({"hit_shell_he_75mm", "hit_shell_heat", "deflect_shell_he_75mm", "deflect_shell_heat"}) do
+	TZ_ForbidLog("unable to load action [weapons\\" .. name)
+end
+-- An AI function a vehicle's tactics name and the AI lacks stops the AI ("Fatal AI Error"; the AI log:
+-- "failed to call tactic demand function TacticDemand_NearEnemyClump_M21_Mortar_HE", run 20261209T222447Z):
+-- the runner ends and fails such a run (docs/runtime-testing.md, "Fatal errors").
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	local player = World_GetPlayerAt(i)
+	if player ~= me then enemy = player end
+end
+local function f(value) return string.format("%.1f", value) end
+local function bp(id) return BP_GetSquadBlueprint(V .. id .. ".lua") end
+local function countOf(player, id)
+	local wanted, count = BP_GetID(bp(id)), 0
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+		if BP_GetID(Squad_GetBlueprint(squad)) == wanted then count = count + 1 end
+	end)
+	return count
+end
+local function destroyAll(player, id)
+	local wanted = BP_GetID(bp(id))
+	local group = SGroup_CreateIfNotFound("tz_bv_destroy")
+	SGroup_Clear(group)
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+		if BP_GetID(Squad_GetBlueprint(squad)) == wanted then SGroup_Add(group, squad) end
+	end)
+	SGroup_DestroyAllSquads(group)
+end
+local function near(player, d, across)
+	local start = Player_GetStartingPosition(player)
+	local sx = 1
+	if start.x > 0 then sx = -1 end
+	return World_Pos(start.x + sx * d, start.y, start.z + across)
+end
+local missing = {}
+local state = {made = {}}
+-- What the AI has to make the vehicles with: its resources, its population against its caps, its squads.
+local function aiState()
+	local squads = 0
+	SGroup_ForEach(Player_GetSquads(enemy), function() squads = squads + 1 end)
+	return "manpower " .. f(Player_GetResource(enemy, RT_Manpower)) .. ", munitions " .. f(Player_GetResource(enemy, RT_Munition))
+		.. ", fuel " .. f(Player_GetResource(enemy, RT_Fuel)) .. ", population " .. f(Player_GetCurrentPopulation(enemy, CT_Personnel))
+		.. " of " .. f(Player_GetMaxPopulation(enemy, CT_Personnel)) .. ", vehicles " .. f(Player_GetCurrentPopulation(enemy, CT_Vehicle))
+		.. " of " .. f(Player_GetMaxPopulation(enemy, CT_Vehicle)) .. ", " .. squads .. " squads"
+end
+
+local steps = {
+	{name = "blueprints", run = function()
+		for _, v in ipairs(VEHICLES) do
+			local ok = pcall(bp, v.id)
+			if not ok then table.insert(missing, v.id) end
+		end
+		TZ_Check("every vehicle's squad blueprint exists", table.getn(missing) == 0, table.getn(missing) .. " missing: " .. table.concat(missing, ", "))
+	end},
+	{name = "the blueprints are there", poll = function() return table.getn(missing) == 0 end, timeout = 1, required = true},
+	{name = "the AI's buildings, research and room", run = function()
+		TZ_Check("the opponent is the US AI", enemy ~= nil and Player_GetRaceName(enemy) == "allies" and AI_IsAIPlayer(enemy), tostring(enemy and Player_GetRaceName(enemy)))
+		-- Room for vehicles (an army's vehicle cap starts at its race's base, 0: game_options); the game
+		-- holds them at 25 vehicles and 125 personnel (run 20261209T233434Z).
+		Player_SetMaxPopulation(enemy, CT_Vehicle, 200)
+		if CT_Personnel ~= nil then Player_SetMaxPopulation(enemy, CT_Personnel, 300) end
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(enemy, resource, 30000) end
+		-- The AI's own unit purchases off (the stock designers' switch, which Hedgefire's weapon purchases
+		-- obey too), so that its buildings make the vehicles asked for: with them on, the AI filled its
+		-- population, 124 of 125 at game second 660, and made nothing more (run 20261209T233434Z).
+		local off, problem = pcall(AI_DoString, enemy, "EnableComponent(false, COMPONENT_BuildUnits)")
+		TZ_Check("the AI's own unit purchases are off", off, tostring(problem))
+		-- The AI spends what it is given on its own army too: the tester's HQ, whose panel is captured
+		-- later, stands whatever it sends.
+		local hq = EGroup_CreateIfNotFound("tz_bv_me_hq")
+		EGroup_Clear(hq)
+		local found = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, {BP_GetEntityBlueprint(B .. "hq.lua")})
+		if found ~= nil then
+			EGroup_Add(hq, found)
+			local ok, problem = pcall(EGroup_SetInvulnerable, hq, true)
+			if not ok then TZ_Log("info", "the tester's HQ is not invulnerable: " .. tostring(problem)) end
+		end
+		for _, building in ipairs(AI_BUILDINGS) do
+			local name = building[1]
+			local group = EGroup_CreateIfNotFound("tz_bv_ai_" .. name)
+			Util_CreateEntities(enemy, group, BP_GetEntityBlueprint(B .. name .. ".lua"), near(enemy, building[2], building[3]), 1)
+			TZ_Check("the AI's " .. name .. " stands", EGroup_Count(group) == 1, "")
+		end
+		for _, upgrade in ipairs(RESEARCH) do Cmd_InstantUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)) end
+	end},
+	{name = "the AI's research", wait = 2, run = function()
+		for _, upgrade in ipairs(RESEARCH) do
+			TZ_Check("the AI holds " .. upgrade, Player_HasUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)), "")
+		end
+	end},
+}
+
+-- 1. The AI's production, phase by phase.
+for _, phase in ipairs(PHASES) do
+	local wanted = {}
+	for _, v in ipairs(VEHICLES) do if v.phase == phase.name then table.insert(wanted, v) end end
+	local refused = phase.refused or {}
+	local before = {}
+	local asked = nil
+	TZ_Append(steps, {
+		{name = phase.name .. ": doctrine", run = function()
+			local keep = {}
+			for _, upgrade in ipairs(phase.upgrades) do keep[upgrade] = true end
+			for _, upgrade in ipairs(DOCTRINES) do
+				local blueprint = BP_GetUpgradeBlueprint(upgrade)
+				if not keep[upgrade] and Player_HasUpgrade(enemy, blueprint) then pcall(Player_RemoveUpgrade, enemy, blueprint) end
+			end
+			for _, upgrade in ipairs(phase.upgrades) do
+				if not Player_HasUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)) then Cmd_InstantUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)) end
+			end
+		end},
+		{name = phase.name .. ": asked", wait = 2, run = function()
+			local held = {}
+			for _, upgrade in ipairs(DOCTRINES) do
+				local has = Player_HasUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade))
+				if has then table.insert(held, upgrade) end
+			end
+			TZ_Check(phase.name .. ": the AI holds exactly the phase's doctrine and rewards", table.getn(held) == table.getn(phase.upgrades), "holds " .. table.concat(held, ", "))
+			for _, v in ipairs(wanted) do before[v.id] = countOf(enemy, v.id) end
+			for _, id in ipairs(refused) do before[id] = countOf(enemy, id) end
+			local list = {}
+			for _, v in ipairs(wanted) do table.insert(list, v.id) end
+			for _, id in ipairs(refused) do table.insert(list, id) end
+			for _, id in ipairs(list) do
+				local ok, problem = pcall(AI_DoString, enemy, 'Request_Production(s_selfplayer, ' .. TZ_AI_REQUEST_GROUP
+					.. ', 95, PITEM_Spawn, BP_GetSquadBlueprint("' .. V .. id .. '.lua"), 0)')
+				if not ok then TZ_Check(phase.name .. ": the AI took the request for " .. id, false, tostring(problem)) end
+			end
+			asked = World_GetGameTime()
+			TZ_Log("info", phase.name .. ": asked for " .. table.concat(list, ", "))
+		end},
+		{name = phase.name .. ": made", poll = function()
+			local minute = math.floor((World_GetGameTime() - asked) / 60)
+			if minute ~= state.logged then
+				state.logged = minute
+				TZ_Log("info", phase.name .. ": the AI at " .. (minute * 60) .. " s: " .. aiState())
+			end
+			for _, v in ipairs(wanted) do
+				if state.made[v.id] == nil and countOf(enemy, v.id) > before[v.id] then
+					state.made[v.id] = World_GetGameTime() - asked
+					TZ_Log("info", phase.name .. ": " .. v.id .. " made " .. f(state.made[v.id]) .. " s after the request")
+					destroyAll(enemy, v.id)
+				end
+			end
+			local done = World_GetGameTime() - asked >= REFUSED_SECONDS or table.getn(refused) == 0
+			for _, v in ipairs(wanted) do if state.made[v.id] == nil then done = false end end
+			return done
+		end, timeout = PHASE_SECONDS},
+		{name = phase.name .. ": checked", run = function()
+			for _, v in ipairs(wanted) do
+				TZ_Check(phase.name .. ": the AI makes " .. v.id .. " in its " .. v.building, state.made[v.id] ~= nil, state.made[v.id] and (f(state.made[v.id]) .. " s") or "not made")
+			end
+			for _, id in ipairs(refused) do
+				local got = countOf(enemy, id) - before[id]
+				TZ_Check(phase.name .. ": " .. id .. " is refused", got == 0, got .. " made in " .. f(World_GetGameTime() - asked) .. " s")
+				if got > 0 then destroyAll(enemy, id) end
+			end
+			-- A request the phase's gates refused waits in the group: it goes, so that no later phase makes it.
+			pcall(AI_DoString, enemy, "Task_KillInactiveTasksInGroup(s_selfplayer, " .. TZ_AI_REQUEST_GROUP .. ")")
+		end},
+	})
+end
+
+-- 2. The tester's panels, by doctrine, with the submenu opened and closed.
+local panels = {}
+TZ_Append(steps, {
+	{name = "the AI stands still", run = function()
+		AI_Enable(enemy, false)
+		-- Its army leaves the field, so that nothing of it reaches the tester's lane.
+		SGroup_DestroyAllSquads(Player_GetSquads(enemy))
+		for _, name in ipairs({"motorpool", "2nd_motorpool"}) do
+			local group = EGroup_CreateIfNotFound("tz_bv_me_" .. name)
+			Util_CreateEntities(me, group, BP_GetEntityBlueprint(B .. name .. ".lua"), TZ_NearStart(30, name == "motorpool" and 20 or 50), 1)
+			panels[name] = group
+		end
+		panels.hq = EGroup_CreateIfNotFound("tz_bv_me_hq")
+		TZ_Check("the tester's Motor Pool, Tank Depot and HQ stand", EGroup_Count(panels.motorpool) == 1
+			and EGroup_Count(panels["2nd_motorpool"]) == 1 and EGroup_Count(panels.hq) == 1, "")
+		for _, upgrade in ipairs(RESEARCH) do Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(upgrade)) end
+		Player_SetResource(me, RT_Manpower, 5000)
+		Player_SetResource(me, RT_Fuel, 2000)
+		Player_SetResource(me, RT_Munition, 2000)
+	end},
+})
+local function show(name)
+	local entity = EGroup_GetSpawnedEntityAt(panels[name], 1)
+	Camera_FocusOnPosition(Entity_GetPosition(entity), false)
+	pcall(Misc_ClearSelection)
+	Misc_SelectEntity(entity)
+	return entity
+end
+local function marked(name)
+	return Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(panels[name], 1), BP_GetUpgradeBlueprint(MARK))
+end
+for _, doctrine in ipairs({{name = "none"}, {name = "armor", upgrade = "upgrade/allied_armor.lua"}, {name = "infantry", upgrade = "upgrade/allied_infantry.lua"}}) do
+	TZ_Append(steps, {
+		{name = "panels " .. doctrine.name .. ": doctrine", run = function()
+			for _, upgrade in ipairs(DOCTRINES) do
+				local blueprint = BP_GetUpgradeBlueprint(upgrade)
+				if Player_HasUpgrade(me, blueprint) and upgrade ~= doctrine.upgrade then pcall(Player_RemoveUpgrade, me, blueprint) end
+			end
+			if doctrine.upgrade ~= nil then Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(doctrine.upgrade)) end
+		end},
+	})
+	for _, name in ipairs({"motorpool", "2nd_motorpool", "hq"}) do
+		TZ_Append(steps, {
+			{name = name .. " " .. doctrine.name .. ": selected", wait = 2, run = function() show(name) end},
+			{name = name .. " " .. doctrine.name .. ": main page", wait = 2, run = function() TZ_Capture("panel-" .. doctrine.name .. "-" .. name .. "-main") end},
+		})
+		if name ~= "hq" then
+			TZ_Append(steps, {
+				{name = name .. " " .. doctrine.name .. ": submenu opened", wait = 1, run = function()
+					Cmd_Ability(panels[name], BP_GetAbilityBlueprint(SUBMENU))
+				end},
+				{name = name .. " " .. doctrine.name .. ": the mark held", poll = function() return marked(name) end, timeout = 5},
+				{name = name .. " " .. doctrine.name .. ": submenu shown", wait = 1, run = function()
+					show(name)
+					TZ_Check(name .. " " .. doctrine.name .. ": its toggle opens the submenu", marked(name), "")
+				end},
+				{name = name .. " " .. doctrine.name .. ": submenu page", wait = 2, run = function() TZ_Capture("panel-" .. doctrine.name .. "-" .. name .. "-submenu") end},
+				{name = name .. " " .. doctrine.name .. ": submenu closed", wait = 1, run = function()
+					Cmd_Ability(panels[name], BP_GetAbilityBlueprint(SUBMENU))
+				end},
+				{name = name .. " " .. doctrine.name .. ": the mark gone", poll = function() return not marked(name) end, timeout = 5},
+			})
+		end
+	end
+end
+
+-- 3. Every vehicle for the tester: hit points, 20 m driven, its main weapon fired.
+local function newGroup(name)
+	local group = SGroup_CreateIfNotFound("tz_bv_" .. name)
+	SGroup_DestroyAllSquads(group)
+	SGroup_Clear(group)
+	return group
+end
+local function squadOf(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+for _, v in ipairs(VEHICLES) do
+	local vehicle, target = nil, nil
+	local scene = {}
+	TZ_Append(steps, {
+		{name = v.id .. ": placed", run = function()
+			vehicle = newGroup("vehicle")
+			target = newGroup("target")
+			Util_CreateSquads(me, vehicle, bp(v.id), TZ_NearStart(15, LANE))
+			SGroup_SetInvulnerable(vehicle, true)
+			local entity = Squad_EntityAt(squadOf(vehicle), 0)
+			local ok, most = pcall(Entity_GetHealthMax, entity)
+			TZ_Check(v.id .. ": its hit points are the scaled ones", ok and math.abs(most - v.hp) < 0.5, "max " .. tostring(most) .. ", wanted " .. v.hp)
+			scene.from = Squad_GetPosition(squadOf(vehicle))
+			Cmd_Move(vehicle, TZ_NearStart(35, LANE))
+		end},
+		{name = v.id .. ": driven", poll = function()
+			return World_DistancePointToPoint(scene.from, Squad_GetPosition(squadOf(vehicle))) >= 15
+		end, timeout = 40},
+		{name = v.id .. ": drove", run = function()
+			TZ_Check(v.id .. ": it drives", World_DistancePointToPoint(scene.from, Squad_GetPosition(squadOf(vehicle))) >= 15,
+				f(World_DistancePointToPoint(scene.from, Squad_GetPosition(squadOf(vehicle)))) .. " m")
+		end},
+	})
+	if v.target ~= "none" then
+		TZ_Append(steps, {
+			{name = v.id .. ": target", wait = 2, run = function()
+				local spot = Squad_GetPosition(squadOf(vehicle))
+				local there = TZ_NearStart(v.behind and (35 - v.distance) or (35 + v.distance), LANE)
+				if v.target == "vehicle" then
+					Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(TRUCK), there)
+				else
+					Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(LINE), there)
+				end
+				pcall(Squad_SetRetaliationPlan, squadOf(target), "empty-plan")
+				pcall(Squad_SetReactionPlan, squadOf(target), "empty-plan")
+				pcall(Squad_SetInvulnerableMinCap, squadOf(target), 0.5, -1)
+				scene.fire = TZ_FireScene(vehicle, target, v.target ~= "vehicle")
+				if v.barrage ~= nil then
+					Cmd_Ability(vehicle, BP_GetAbilityBlueprint(v.barrage), Squad_GetPosition(squadOf(target)))
+				else
+					Cmd_Attack(vehicle, target)
+				end
+				TZ_Log("info", v.id .. ": target at " .. f(World_DistancePointToPoint(spot, Squad_GetPosition(squadOf(target)))) .. " m")
+			end},
+			-- The harness's fire scene (TZ_FireScene): the target's loss of health from the order on, or
+			-- the vehicle attacking at two moments 1.5 s apart.
+			{name = v.id .. ": fires", poll = function()
+				scene.fire.watch()
+				return scene.fire.fired()
+			end, timeout = FIRE_SECONDS},
+			{name = v.id .. ": fired", run = function()
+				TZ_Check(v.id .. ": it fires at its target", scene.fire.fired(), scene.fire.detail())
+			end},
+		})
+	end
+	TZ_Append(steps, {
+		{name = v.id .. ": cleared", run = function()
+			-- Despawned first, so that no wreck stays on the lane for the next vehicle's shot (killed, the
+			-- trucks left hulks where the next targets stood).
+			for _, group in ipairs({vehicle, target}) do
+				SGroup_ForEach(group, function(gid, idx, squad) Squad_DeSpawn(squad) end)
+				SGroup_DestroyAllSquads(group)
+			end
+		end},
+	})
+end
+
+TZ_Run(steps)

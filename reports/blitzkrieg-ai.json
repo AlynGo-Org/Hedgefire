@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "design": "docs/blitzkrieg-architecture.md (Copying from Blitzkrieg, rule 12)",
+  "module": "workspace/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai",
+  "module_sha256": "56314b179c5b1313976dec4793c8fa52fd90ac41df19fbd16744934cdb0b7a15",
+  "copied": [
+    {
+      "name": "PositionTargetFilter_BestClump_107mm_Mortar",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/ally_sync_mortar_barrage_107mm.rgd"
+      ]
+    },
+    {
+      "name": "PositionTargetFilter_BestClump_M21_Mortar_HE",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/allies_m21_halftrack_m45_mortar_barrage.rgd"
+      ]
+    },
+    {
+      "name": "PositionTargetFilter_BestClump_M2_Mortar",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/ally_sync_mortar_barrage_81mm.rgd"
+      ]
+    },
+    {
+      "name": "PositionTargetFilter_BestClump_Priest",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/allies_priest_barrage_ability.rgd"
+      ]
+    },
+    {
+      "name": "PositionTargetFilter_MobileArtilleryRetreat",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+        "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd"
+      ]
+    },
+    {
+      "name": "TacticDemand_IsShootingVeh",
+      "from": "data/ai/tactics/tactics-demand.ai",
+      "named_by": [
+        "abilities/allied_apcr_shell.rgd",
+        "abilities/allied_hvap_shell.rgd",
+        "abilities/allied_hvap_shell_at_gun.rgd"
+      ]
+    },
+    {
+      "name": "TacticDemand_NearEnemyClump_107mm_Mortar",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/ally_sync_mortar_barrage_107mm.rgd"
+      ]
+    },
+    {
+      "name": "TacticDemand_NearEnemyClump_M21_Mortar_HE",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/allies_m21_halftrack_m45_mortar_barrage.rgd"
+      ]
+    },
+    {
+      "name": "TacticDemand_NearEnemyClump_M2_Mortar",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/ally_sync_mortar_barrage_81mm.rgd"
+      ]
+    },
+    {
+      "name": "TacticDemand_NearEnemyClump_Priest",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/allies_priest_barrage_ability.rgd"
+      ]
+    },
+    {
+      "name": "TacticDemand_NearEnemySquads",
+      "from": "data/ai/tactics/tactics-demand.ai",
+      "named_by": [
+        "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd"
+      ]
+    },
+    {
+      "name": "TacticFilter_AttackedAndLowHealthVehicle",
+      "from": "data/ai/tactics/tactics-filters.ai",
+      "named_by": [
+        "abilities/defensive_smokecloud_sherman.rgd",
+        "abilities/defensive_smokecloud_sherman_m4.rgd"
+      ]
+    },
+    {
+      "name": "TacticFilter_EnemyNear",
+      "from": "data/ai/tactics/tactics-filters.ai",
+      "named_by": [
+        "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd"
+      ]
+    },
+    {
+      "name": "TacticFilter_IsShootingVehicle_Quick",
+      "from": "data/ai/tactics/tactics-filters.ai",
+      "named_by": [
+        "abilities/allied_apcr_shell.rgd",
+        "abilities/allied_hvap_shell.rgd",
+        "abilities/allied_hvap_shell_at_gun.rgd"
+      ]
+    }
+  ],
+  "helpers": [
+    "have_clumps_near_range"
+  ],
+  "settings": [
+    "s_CombatHistoryTicks_Quick",
+    "s_NearClumpDistanceCap_107mm_Mortar",
+    "s_NearClumpDistanceCap_M21_Mortar_HE",
+    "s_NearClumpDistanceCap_M2_Mortar",
+    "s_NearClumpDistanceCap_Priest"
+  ],
+  "failures": []
+}

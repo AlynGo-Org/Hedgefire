@@ -30,6 +30,7 @@ const scarutil = require('./lib/scarutil');
 const veterancy = require('./lib/veterancy');
 const layer = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
+const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
@@ -203,6 +204,7 @@ const squadEntries = squads.map(({relative}) => {
     // The weapon production layer (scripts/lib/weapon-production.js; build-weapon-production.js
     // --check verifies it): it hides a shop's own squads while a page is open.
     weaponProduction.apply(relative, data);
+    blitzkriegVehicles.apply(relative, data);
     // The infantry behaviour layer (scripts/lib/infantry-behaviour.js; build-infantry-behaviour.js
     // --check verifies it): a close-range squad gets the close-range attack plan.
     infantryBehaviour.apply(relative, data);

@@ -416,6 +416,10 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
   squad-panel icons, and the check that every sold item's icon can be shown.
 - The stand-ins stay out of the other squad layers. The veterancy scope leaves out their
   `hedgefire_weapons` folder, and they pick nothing up, so the squad weapons layer skips them.
+- The US Motor Pool, where weapon production puts its crewed teams, also holds Blitzkrieg's vehicles and
+  their submenu: this build applies their building layer to it beside its own, and the teams' cells
+  carry the main page's mark (`team_buildings[].page_mark`;
+  [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#the-buildings-us)).
 
 ## Unlocks and the AI (designed 2026-12-03)
 

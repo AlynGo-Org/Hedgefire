@@ -246,6 +246,20 @@ TZ_Run({
 - SCAR has no `os.clock` (`os` lacks it), so a rule's processor time cannot be read in game; what rules
   cost is measured as wall seconds per game minute from the runner's timeline, with the rules removed
   (`Rule_Remove`) and added back in turn in one game (`batch_load`, run `20261206T200151Z`).
+- Whether a squad fires at a target it was ordered to attack: the harness's `TZ_FireScene(shooter,
+  target, heal)`, polled with `watch()` and read with `fired()` and `detail()`: the target's loss of
+  health from the order on (its death too), or the shooter attacking at two moments 1.5 s apart, 2 s
+  after the order on. A slow gun reads as attacking only in the second of each round (the M21's mortar
+  13 to 26 s after the order, then about 12 s apart, run `20261210T000443Z`; the 75 mm howitzer once
+  took more than 45 s, run `20261210T011031Z`), so a fire window is 60 s.
+- A vehicle a case destroys (`SGroup_DestroyAllSquads`) leaves its hulk where it stood. A lane that
+  several scenes use in turn is cleared by despawning first (`Squad_DeSpawn` on each squad, then the
+  destroy): in `blitzkrieg_vehicles` (run `20261209T232005Z`) the M24 held fire for 45 s at a truck
+  placed where an earlier scene's truck had been destroyed, and fired at once in a clean lane (run
+  `20261209T234013Z`). A weapon on a mount that does not face forward reaches only its own arc, and
+  the vehicle does not turn its hull for it (`tracking.normal.max_left` and `max_right` around the
+  hardpoint's `heading`; `pivot_only` false): the M15A1's mount faces the rear, so its target stands
+  behind it.
 - A team weapon a case needs in a given place is spawned there (`Util_CreateSquads`), not moved: a
   towed gun moved by `Squad_SetPosition` took no attack order, and a Nebelwerfer takes none at all, so
   a case fires its barrage at the target's spot (`Cmd_Ability`) with the munitions it costs
@@ -338,12 +352,28 @@ Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; th
   value, so only a rule without the roll passes.
 - **What the AI does with its own munitions.** A case that gives the AI resources shows what it can
   do; `probe_ai_weapon_economy` gives none and shows what it does in a game.
+- **A passive tester can lose.** With a win condition loaded (`--win-condition zannihilate`), an AI given
+  resources destroyed the tester's HQ, the game ended in its game-over dialog, which waits for a click,
+  and the run waited for its timeout (`game_options`, run `20261210T003137Z`). A case that gives the AI
+  resources makes the tester's buildings invulnerable from its start
+  (`EGroup_SetInvulnerable(Player_GetEntities(tester), true)`, as `game_options` and
+  `blitzkrieg_vehicles` do).
 - **Making the AI build a given squad.** Its own purchases are not a reliable control: in one of four
   runs the Wehrmacht AI, given 3000 manpower and its unlock buildings, made no vehicle in 300 game
-  seconds. Ask it instead (`AI_DoString` with `Request_Production`, as `game_options` does), at a
-  building beside the AI's own start, with room in its caps: a vehicle needs vehicle cap, which starts
-  at 0 for most armies (`Player_SetMaxPopulation(player, CT_Vehicle, 20)`). Asked at buildings placed
-  mid-map or without that room, it made nothing ([measured](blitzkrieg-architecture.md#measured-in-game)).
+  seconds. Ask it instead (`AI_DoString` with `Request_Production`, as `game_options` does), in the
+  harness's task group `TZ_AI_REQUEST_GROUP` (20), at a building beside the AI's own start, with room
+  in its caps: a vehicle needs vehicle cap, which starts at 0 for most armies
+  (`Player_SetMaxPopulation(player, CT_Vehicle, 20)`; the game holds it at 25, and the personnel cap at
+  125). Asked at buildings placed mid-map or without that room, it made nothing
+  ([measured](blitzkrieg-architecture.md#measured-in-game)). Measured on 2026-12-10
+  (`blitzkrieg_vehicles`, run `20261209T233434Z`): asked in group 13, which Hedgefire's weapon purchases
+  use, a request that waited for a busy building was lost, because the stock budget system kills the
+  requests of its budgets' groups that have not started; and an AI given 30,000 of each resource filled
+  its personnel cap with its own army by game second 660 (124 of 125) and made nothing more. A case
+  that asks for many squads therefore turns the AI's own unit purchases off,
+  `AI_DoString(player, "EnableComponent(false, COMPONENT_BuildUnits)")` (the stock designers' switch,
+  which Hedgefire's weapon purchases obey too), and kills its own requests that are left between
+  phases (`Task_KillInactiveTasksInGroup(s_selfplayer, group)`).
 
 ### Screenshots
 
@@ -449,6 +479,11 @@ and the shops' new pages) and go only to the test game's window.
   rally point.
 - Give the panel a moment after a page or menu button before the next click: a click right after it
   pressed the button the main mode still showed (run `20261202T142110Z` queued a British squad).
+- Look at the building's production queue before each press (`capture_window`; the first place at
+  (1290, 1385) is dark when empty): one posted click once queued the .30 cal team twice, and the second
+  team, made during the next team's check, raised the population by twice that team's own
+  (`blitzkrieg_teams`, run `20261210T011031Z`; the capture before the next press showed it queued). The
+  price, read as the team is queued, was taken once.
 - A case that needs a press at a given moment logs it as an info line starting with `ACTION`, with
   the cells' window coordinates (`weapon_production_locks`); the agent watches the newest SCAR log for
   those lines and presses them in order. A posted mouse move (`move_mouse_in_window`) shows a

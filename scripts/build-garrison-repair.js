@@ -49,6 +49,7 @@ const squadWeapons = require('./lib/squad-weapons');
 const scarutilLib = require('./lib/scarutil');
 const baseReinforcement = require('./lib/base-reinforcement');
 const weaponProduction = require('./lib/weapon-production');
+const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
@@ -530,6 +531,7 @@ const squadFiles = squadList.map(([relative, unlock]) => {
   // The weapon production layer (scripts/lib/weapon-production.js): no squad written here is a
   // shop's own button today, so it changes nothing; it stays so a future one is covered.
   weaponProduction.apply(relative, squad);
+  blitzkriegVehicles.apply(relative, squad);
   // The infantry behaviour layer (scripts/lib/infantry-behaviour.js; build-infantry-behaviour.js
   // --check verifies it): the Pioneers, close-range squads, get the close-range attack plan.
   infantryBehaviour.apply(relative, squad);
@@ -551,6 +553,7 @@ const structureFiles = structurePlan.selected.map(({relative, kind}) => {
   baseReinforcement.applyHq(relative, data);
   // The weapon production layer: no structure written here is a shop today; it changes nothing.
   weaponProduction.apply(relative, data);
+  blitzkriegVehicles.apply(relative, data);
   return {relative, kind, slot, candidate: lib.rebuild(original, data)};
 });
 // The SCAR rule takes a converted house to own the house toggle: every convertible, garrisonable
@@ -860,8 +863,9 @@ const structureChecks = structureFiles.map(({relative, kind}) => {
   const vanillaData = lib.parse(lib.readVanilla(relative)).gameData;
   // Everything but the ability list stays vanilla, the health extension included; an HQ's upgrade
   // list also carries the Replacement Depot layer (scripts/lib/base-reinforcement.js), which
-  // build-base-reinforcement.js --check verifies.
-  const withoutAbilities = data => lib.canonical({entries: baseReinforcement.strip(data).entries.filter(e => e.name !== 'ability_ext')});
+  // build-base-reinforcement.js --check verifies, and the US HQ's production list Blitzkrieg's vehicles
+  // (scripts/lib/blitzkrieg-vehicles.js), which build-blitzkrieg-vehicles.js --check verifies.
+  const withoutAbilities = data => lib.canonical({entries: blitzkriegVehicles.strip(baseReinforcement.strip(data)).entries.filter(e => e.name !== 'ability_ext')});
   assert.deepEqual(withoutAbilities(builtData), withoutAbilities(vanillaData), `${relative}: only the ability list changes`);
   assert.equal(get(lib.field(builtData, 'health_ext').value, 'can_repair'), true, `${relative}: repairable, so the modifier raises its health`);
   assert(relative.startsWith('ebps/races/'), `${relative}: player structures get the structure toggle`);

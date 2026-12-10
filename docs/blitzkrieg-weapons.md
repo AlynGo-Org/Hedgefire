@@ -499,7 +499,22 @@ cell another button takes):
   follow the stock rule of the units beside them; the copies had none on the heavy weapons page); for
   the British truck, the truck set up, the entity upgrade the truck's own Sappers need; and both
   unlock steps of the army (the owner's answer above), reason usage, so the button shows greyed with
-  the engine's text until then. Its button stands in its cell, not in a build menu.
+  the engine's text until then. Its button stands in its cell, not in a build menu. Since 2026-12-10 a
+  team in a building with Blitzkrieg's vehicle submenu (the US Motor Pool) also stays on the main page:
+  Blitzkrieg's submenu mark absent, reason display (`team_buildings[].page_mark`;
+  [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#the-buildings-us)).
+- **The AI's tactics** (found 2026-12-10): the 81 mm mortar's and the 4.2-inch mortar's barrages and the
+  M5's HVAP round name AI functions only Blitzkrieg's AI scripts define (`TacticDemand_NearEnemyClump_M2_Mortar`
+  and its target filter, `_107mm_Mortar`, `TacticDemand_IsShootingVeh`); an AI that had such a team
+  stopped with a Fatal AI Error as soon as it weighed the ability (the owner met it in a game of his own;
+  the vehicles' M21 showed the same in `blitzkrieg_vehicles`, run `20261209T222447Z`). Hedgefire's AI now
+  holds Blitzkrieg's definitions ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#copying-from-blitzkrieg),
+  rule 12), and the runner ends and fails a run whose AI log holds such an error
+  ([runtime-testing.md](runtime-testing.md#fatal-errors)).
+- **Names with the binary extension** (found 2026-12-10): the squads that capture the M1A1 pack howitzer
+  named the gun `...\m1a1_75mm_howitzer.rgd`, as Blitzkrieg's own do; the game's names end in `.lua`,
+  and the team's name fixes (`team.references`) now give the `.lua` name.
+  `scripts/check-blitzkrieg-references.js` refuses such a name.
 - **The AI** asks for a team as before (`Request_Production`, the team budget of
   [weapon-production.md](weapon-production.md#8-the-ai)); the engine makes it in the building that
   lists it, so an AI without that building makes none of its teams.

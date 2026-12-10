@@ -3,7 +3,7 @@
  "design": "docs/veterancy.md",
  "revision": 2,
  "summary": {
-  "squads": 306,
+  "squads": 332,
   "written_here": 239,
   "written_by_other_builds": [
    "sbps/races/allies/soldiers/engineer_infantry.rgd",
@@ -34,9 +34,35 @@
    "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
    "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
    "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+   "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
+   "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+   "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+   "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+   "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
+   "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
+   "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
+   "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
+   "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
    "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+   "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
+   "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
+   "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+   "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+   "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+   "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+   "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
    "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
+   "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
+   "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+   "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+   "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+   "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+   "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
    "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+   "sbps/races/allies/vehicles/m8_scott_squad.rgd",
+   "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+   "sbps/races/allies/vehicles/stuart_squad.rgd",
+   "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak40.rgd",
@@ -78,14 +104,14 @@
    "line_infantry": 75,
    "machine_gun": 21,
    "anti_tank_gun": 48,
-   "artillery": 55,
-   "light_vehicle": 60,
+   "artillery": 57,
+   "light_vehicle": 77,
    "sniper": 6,
-   "tank": 39,
+   "tank": 46,
    "officer": 2
   },
   "earning": {
-   "combat": 120,
+   "combat": 146,
    "panzer_elite_paths": 74,
    "purchase": 112
   },
@@ -293,7 +319,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
-   "sha256": "69164be2cfdb47a34afc351f84927870fcb94c506cf16204bc8480bc431045a1"
+   "sha256": "805c582c968b7c2f9f90c3ea274ee128c3dc03ec16a84fa75848efa52157cb33"
   },
   {
    "file": "sbps/races/allies/vehicles/eselschreck_squad.rgd",
@@ -309,7 +335,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
-   "sha256": "48b998ad68ad3dcfd0be5c379af4ef33ea53a7e781b9c78462ae2a919d53f4a7"
+   "sha256": "e49c658ba14f88497f66798842c520956f4fcd2feb5f3ee233197992fb5dbe41"
   },
   {
    "file": "sbps/races/allies/vehicles/m10_tank_destroyer_reinforcement.rgd",
@@ -317,7 +343,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m18_hellcat.rgd",
-   "sha256": "7c2b14ee3714dbf08b1c57c233a31a11f52bce2d5667abb7534bb1d4ccf27526"
+   "sha256": "16b7e96fc61c85ababdc690206ad3036cb5e4a002f982fe7301bb099dcc4744f"
   },
   {
    "file": "sbps/races/allies/vehicles/m18_hellcat_reinforcement.rgd",
@@ -325,7 +351,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
-   "sha256": "fee829295c399e7d0f1921a263f8b3f77a3d98499685d05ebb9141a5276b929a"
+   "sha256": "7728006bcec0a74472996c74379d62318f19985d78a189862b04e44dc6846047"
   },
   {
    "file": "sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.rgd",
@@ -353,11 +379,11 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
-   "sha256": "77bc3c182a267a784f5c264f018057a088badcd562eecb9e29bfa23e19b34326"
+   "sha256": "1ea72679a1618890aecc44c5d6e62ebf739bfbad933eb7ce7e5c40dc9f81d281"
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
-   "sha256": "48da6569880a5b0a0c9dd54b54978d3373787058e6ccd9ad9d85b0b840a6ef3e"
+   "sha256": "9946ca149e9b433d52326ab6121f3c7c9fdb283751fa4ac7704a2f8ae922b44e"
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad_calliope.rgd",
@@ -365,7 +391,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad_crocodile.rgd",
-   "sha256": "16c0df58e367451301278b0cdcf08c9a32778538fa145e301eb44381fc20d2e1"
+   "sha256": "e952ccd68bf093b10f7aabc4f3cdc780b1f719fddd6761fb9ee36708a407f718"
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad_sp_m01.rgd",
@@ -373,7 +399,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
-   "sha256": "af3bcca826278b37806fc1f2536dbed8b8d15ea110b2f01a3abcfa044c2d9e48"
+   "sha256": "4dc892b28983aeb15d6e467aa078cc10e4daa52a6d779b72f7803d28ba630547"
   },
   {
    "file": "sbps/races/allies/vehicles/m8_greyhound_squad_reinforcement.rgd",
@@ -389,7 +415,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/t17_armoured_car_squad.rgd",
-   "sha256": "b5a52f27d019aa9e36cd6029702a9ebf67b2003519c7e47e8481eb2e552251d7"
+   "sha256": "0c2c64b95a1247018f54429eac4561768600b5e54062ae5e56a1d7b0f0d4e8ba"
   },
   {
    "file": "sbps/races/allies/vehicles/t17_squad_reinforcement.rgd",
@@ -8423,6 +8449,223 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    6,
+    12,
+    18,
+    30,
+    54
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (55 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    6,
+    12,
+    18,
+    30,
+    54
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (55 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
+   "kind": "artillery",
+   "earning": "combat",
+   "thresholds": [
+    6,
+    12,
+    18,
+    30,
+    54
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "ability_max_range_modifier +67.5 @ally_fire_jeep_calliope (range 135 -> 202.5 ally_fire_jeep_calliope)",
+    "ability_recharge_time_modifier x0.7 @ally_fire_jeep_calliope (recharge x0.7 ally_fire_jeep_calliope)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    6,
+    12,
+    18,
+    30,
+    54
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (55 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    12,
+    24,
+    36,
+    60,
+    108
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (50 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+   "kind": "tank",
+   "earning": "combat",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "reload_weapon_modifier x0.8696 @hardpoint_01 (reload_rate times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "received_penetration_modifier x0.9 (received_penetration times 0.9)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (46 m))",
+    "health_maximum_modifier x1.2 (health times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
    "kind": "artillery",
    "earning": "combat",
@@ -8443,6 +8686,175 @@
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
     "ability_max_range_modifier +75 @ally_m1a1_barrage_ability (range 150 -> 225 ally_m1a1_barrage_ability)",
     "ability_recharge_time_modifier x0.7 @ally_m1a1_barrage_ability (recharge x0.7 ally_m1a1_barrage_ability)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (60 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+   "kind": "tank",
+   "earning": "combat",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "reload_weapon_modifier x0.8696 @hardpoint_01 (reload_rate times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "received_penetration_modifier x0.9 (received_penetration times 0.9)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "health_maximum_modifier x1.2 (health times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -8471,6 +8883,155 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+   "kind": "tank",
+   "earning": "combat",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "reload_weapon_modifier x0.8696 @hardpoint_01 (reload_rate times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "received_penetration_modifier x0.9 (received_penetration times 0.9)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "health_maximum_modifier x1.2 (health times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+   "kind": "tank",
+   "earning": "combat",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "reload_weapon_modifier x0.8696 @hardpoint_01 (reload_rate times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "received_penetration_modifier x0.9 (received_penetration times 0.9)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "health_maximum_modifier x1.2 (health times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+   "kind": "tank",
+   "earning": "combat",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "reload_weapon_modifier x0.8696 @hardpoint_01 (reload_rate times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "received_penetration_modifier x0.9 (received_penetration times 0.9)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "health_maximum_modifier x1.2 (health times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+   "kind": "tank",
+   "earning": "combat",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "reload_weapon_modifier x0.8696 @hardpoint_01 (reload_rate times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "received_penetration_modifier x0.9 (received_penetration times 0.9)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "health_maximum_modifier x1.2 (health times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+   "kind": "tank",
+   "earning": "combat",
+   "thresholds": [
+    18,
+    36,
+    72,
+    144,
+    288
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "reload_weapon_modifier x0.8696 @hardpoint_01 (reload_rate times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "received_penetration_modifier x0.9 (received_penetration times 0.9)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "health_maximum_modifier x1.2 (health times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
    "kind": "light_vehicle",
    "earning": "combat",
@@ -8489,6 +9050,108 @@
    ],
    "rank5": [
     "sight_radius_modifier x1.5 (sight x1.5 stock (40/35 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    12,
+    24,
+    36,
+    60,
+    108
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+   "kind": "artillery",
+   "earning": "combat",
+   "thresholds": [
+    18,
+    36,
+    72,
+    144,
+    288
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "range_weapon_modifier x1.5 @hardpoint_02 (range x1.5 stock (hardpoint_02))",
+    "range_weapon_modifier x1.5 @hardpoint_03 (range x1.5 stock (hardpoint_03))",
+    "range_weapon_modifier x1.5 @hardpoint_04 (range x1.5 stock (hardpoint_04))",
+    "range_weapon_modifier x1.5 @hardpoint_05 (range x1.5 stock (hardpoint_05))",
+    "ability_max_range_modifier +90 @allies_priest_barrage_ability (range 180 -> 270 allies_priest_barrage_ability)",
+    "ability_max_range_modifier +90 @allies_priest_barrage_ability_incendiary (range 180 -> 270 allies_priest_barrage_ability_incendiary)",
+    "ability_recharge_time_modifier x0.7 @allies_priest_barrage_ability (recharge x0.7 allies_priest_barrage_ability)",
+    "ability_recharge_time_modifier x0.7 @allies_priest_barrage_ability_incendiary (recharge x0.7 allies_priest_barrage_ability_incendiary)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/stuart_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
     "received_damage_modifier x0.85 (received_damage times 0.85)",
     "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
    ],

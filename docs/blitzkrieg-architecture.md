@@ -30,7 +30,7 @@ Read-only. Nothing in the installed `Blitzkrieg/` folder was changed.
 | Attributes | Loose `Blitzkrieg\DataAttrib` (30 hot-fix files, no houses) over archive layers `BKAttribMOD1`, `BKAttribPatch`, `BKAttribDLC2`, `BKAttribDLC1`, `BKAttrib` (with its 261 house overrides), then the stock archive. Missing layer names are tolerated and reserved for later patches | Loose `Hedgefire\DataAttrib` over the stock archives, including 234 house overrides (garrison repair) |
 | Data and art | Loose `Blitzkrieg\Data` over `BKDataPatch`, `BKData`, `BKArt*` and the stock archives; one archive per map | Loose `Hedgefire\Data` |
 | Launch | .NET launcher: `RelicCOH.exe -mod Blitzkrieg -dev -nomovies` (or through Steam) | The Hedgefire launcher (on the development PC it has the kit prepare the mod without a window first), or `Start-Mod.cmd`: `RelicCOH.exe -mod Hedgefire -dev`, the game's own executable carrying Hedgefire's patch, the untouched original kept beside it as `RelicCOH.exe.original` (`docs/game-options.md`) |
-| AI scripts | Changed `ai/*.ai` in `BKData.sga` | Two stock files with listed edits (`config/ai-scripts.json`) and one module of its own, loose in `Hedgefire\Data\ai` |
+| AI scripts | Changed `ai/*.ai` in `BKData.sga` | Three stock files with listed edits (`config/ai-scripts.json`) and two modules of its own, loose in `Hedgefire\Data\ai`: the weapon purchases, and Blitzkrieg's AI functions its copies name ([rule 12](#copying-from-blitzkrieg)) |
 
 The owner's decision of 2026-12-07: Hedgefire's behaviour and file structure are to be exactly like
 Blitzkrieg's; the release and packaging changes that follow are discussed with the owner after the
@@ -333,7 +333,9 @@ that gate, not the squad-upgrade gate, explains the visible button.
   button that lights up while on takes the `_hover` texture as its `icon_name`, as Blitzkrieg's do.
   A toggle that opens a submenu shows where it leads instead: a right arrow while off and the stock
   back button (`commands/icon_command_back`) while on (weapon production's page buttons, owner's
-  request of 2026-12-02). The feature's build checks both.
+  request of 2026-12-02). The feature's build checks both. A command icon (`art/ui/ingame/commands`)
+  also needs its `_hover` texture wherever the stock icon it stands beside has one: the game loads it
+  for the button and logs it missing otherwise.
 - A button on a structure: an ability in the structure's `ability_ext`, shown by
   `required_entity_upgrade` on a marker that units add to it (the forward HQ pattern). Its
   position must also be free among the in-hold abilities of every squad that can be inside, and lie
@@ -410,6 +412,28 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
    whether the later has run. The vehicles are copied over the team weapons; when the teams' build
    counted the vehicles' copies as Hedgefire's, its gates on Blitzkrieg-only state stayed and 83 of its
    files changed ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#as-built-2026-12-09)).
+10. A gate on a commander tree node is on Blitzkrieg's tree even where a stock file has the node's name:
+    Blitzkrieg gives its own nodes the stock nodes' names with its own content (its `allied_armor_00` is
+    "Research: M4A3(76)W Sherman", the stock one "Raid"). Read the node's strings in Blitzkrieg before
+    taking it for the stock one; kept as stock state, it made three US vehicles unbuildable.
+11. An attribute name ending in `.rgd` is Blitzkrieg's error (the game's names end in `.lua`, and no stock
+    entity blueprint holds one): give it the `.lua` name it means. The copier does not follow it and
+    `scripts/check-blitzkrieg-references.js` refuses it.
+12. AI functions are dependencies too. A squad or ability names its AI tactic demand and its target and
+    tactic filters by name (`TacticDemand_NearEnemyClump_M21_Mortar_HE`), and the AI player calls them; one
+    its scripts lack stops every script of that AI ("Fatal AI Error - Execution Paused", the AI log's
+    "failed to call tactic demand function ..."). Blitzkrieg defines its own in its AI scripts
+    (`BKData.sga` `ai/tactics/*.ai`). `scripts/build-blitzkrieg-ai.js` copies each one a copy names, with
+    the Blitzkrieg-only functions and constant settings it uses, recursively, into Hedgefire's module
+    `Data/ai/hedgefire_blitzkrieg_ai.ai`, imported by the mod's copy of `default.ai`
+    (`config/ai-scripts.json`); `scripts/check-blitzkrieg-references.js` refuses a name no AI script of the
+    stock game or the mod defines (seen failing on fourteen names). Found 2026-12-10: the US AI stopped as
+    soon as it had made an M21 half-track, and the row 2 teams' mortar barrages and the M5's HVAP round
+    named such functions too (the owner met the error in a game of his own). A name a stock attribute file
+    uses is no exception: the stock data names `TacticFilter_TrivialReject`, which no stock or Blitzkrieg
+    script defines, only on squads whose AI never asks it, and the AI stopped once squad weapons let such
+    squads pick up. A name neither defines goes in Hedgefire's own `Data/ai/hedgefire_tactics.ai`, written
+    by hand ([squad-weapons.md](squad-weapons.md#the-ais-pick-up-tactic-found-2026-12-10)).
 
 Models: Blitzkrieg's M1919A4 and M2HB heavy machine guns are Relic meshes that their archive
 holds; Hedgefire derives its held models from them at build time

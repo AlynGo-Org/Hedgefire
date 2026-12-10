@@ -6,8 +6,9 @@ Settings: config/blitzkrieg-copies.json (`art`). From Blitzkrieg's archives, at 
   model or blueprint its `model` list names from its folder, recursively, that no stock archive holds; a
   blueprint of `art.held_blueprints` itself is not copied: scripts/build-held-weapon-models.py writes it,
   with the models of the weapons its soldier may pick up;
-- for every model copied: every texture its mesh names (TSET, or by its full path under art) that no stock
-  archive holds; every effect its actions name that no stock archive holds (art/fx/<name>.*); every sound
+- for every model copied: every texture its mesh names (its texture sets, the textures its materials name,
+  and any full path under art in it) that no stock archive holds; every effect its actions name that no
+  stock archive holds (art/fx/<name>.*); every sound
   its actions name (sound/<name>.bsc) that no stock archive holds, with the samples that sound plays
   (sound/wav/<sample>.smf) that no stock archive holds; a sound, sample or effect that Blitzkrieg lacks
   too (its own misspelt name, absent there as well) gets its stand-in (below) or is listed under `missing`;
@@ -22,7 +23,8 @@ Settings: config/blitzkrieg-copies.json (`art`). From Blitzkrieg's archives, at 
 - each action the copies name by its path under art/actions (a weapon's on_fire_actions, a projectile's
   on_detonate_actions: the M5's firing shockwave, the 2-inch mortar shell's), the same way;
 - for a sound, effect or mesh texture a copy names that Blitzkrieg lacks too (its own misspelt names: the
-  M1919A6's m1919_a6_ringout, the 37 mm canister shot's 2w_stuart_shotgun_blast, the M20's occlusion map),
+  M1919A6's m1919_a6_ringout, the 37 mm canister shot's 2w_stuart_shotgun_blast, the M20's occlusion map;
+  the M4A3E8's mudguards, named under a folder Blitzkrieg never shipped),
   the file it evidently meant, from a stock archive or Blitzkrieg's, under the name the copy uses (config
   art.stand_ins), with the samples a sound plays; the rest are listed under `missing`;
 - in a copied motion tree, the events config art.event_times names, moved to another time (Blitzkrieg's
@@ -68,6 +70,21 @@ def sha(data: bytes) -> str:
 
 def strings(data: bytes) -> set[str]:
     return {s.decode('latin-1') for s in re.findall(rb'[\x20-\x7e]{4,}', data)}
+
+
+# A material's variable in a mesh (.rgm: DATA VAR under FOLD MTRL): its name, its type and its value, each
+# value with its 32-bit length; type 9 is a texture, by its path without extension ('' for none).
+MATERIAL_VARIABLE = b'\x00VAR'
+TEXTURE_VARIABLE = 9
+
+
+def material_texture(body: bytes) -> str:
+    """The texture a material variable names, or '' when it names none."""
+    (length,) = struct.unpack_from('<I', body, 0)
+    kind, size = struct.unpack_from('<II', body, 4 + length)
+    if kind != TEXTURE_VARIABLE:
+        return ''
+    return body[12 + length:12 + length + size].rstrip(b'\x00').decode('latin-1')
 
 
 class Sources:
@@ -175,22 +192,28 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         named(text, base)
 
     def mesh(base: str):
-        """The textures a model's mesh names that no stock archive holds."""
+        """The textures a model's mesh names that no stock archive holds: its texture sets (TSET), the
+        textures its materials name (what the engine loads), and any full path under art in it (the Pak 40's
+        name their textures so, the Pak 36's one under another model's folder). One that Blitzkrieg lacks
+        too is drawn with the engine's default texture ("Using default texture for ..." in the art log: the
+        M4A3E8's mudguards, under a folder Blitzkrieg never shipped; the M8 HMC's mudguards material, Relic's
+        own \\ww2\\datasrc\\engine\\texture_white), so it takes its stand-in or is listed under `missing`."""
         rgm = relic_chunky.read(out[base + '.rgm'])
-        for c, _ in relic_chunky.walk(rgm.chunks):
+        names = {name for name in strings(out[base + '.rgm']) if name.lower().replace('\\', '/').startswith('art/')}
+        for c, parent in relic_chunky.walk(rgm.chunks):
             if c.cid == b'TSET':
-                texture = f'{c.label}.rgt'.lower().replace('\\', '/')
-                if texture in sources.stock or sources.read(texture) is not None:
-                    take(texture)
-                elif not stand_in(texture):  # Blitzkrieg's own lack: drawn without it there too
-                    missing.append({'texture': texture, 'named_by': base})
-        # A mesh may also name a texture by its full path (art\models\...), with or without .rgt: the Pak 40's
-        # name their textures so, the Pak 36's one under another model's folder.
-        for name in sorted(strings(out[base + '.rgm'])):
-            texture = name.lower().replace('\\', '/')
+                names.add(c.label)
+            elif c.cid == MATERIAL_VARIABLE and parent is not None and parent.cid == b'MTRL':
+                names.add(material_texture(c.data))
+        for name in sorted(names - {''}):
+            texture = name.lower().replace('\\', '/').lstrip('/')
             texture = texture if texture.endswith('.rgt') else texture + '.rgt'
-            if texture.startswith('art/') and texture not in sources.stock and sources.read(texture) is not None:
+            if texture in sources.stock:
+                continue
+            if sources.read(texture) is not None:
                 take(texture)
+            elif not stand_in(texture):  # Blitzkrieg's own lack: drawn without it there too
+                missing.append({'texture': texture, 'named_by': base})
 
     def named(text: set[str], owner: str):
         """The effects (art/fx/<name>.*) and sounds an action's text names, where no stock archive holds

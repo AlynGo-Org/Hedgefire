@@ -148,8 +148,8 @@
       "file": "ebps/races/allies/buildings/support_weapons.rgd",
       "template": "ebps/races/allies/buildings/support_weapons.rgd",
       "template_sha256": "474cb2a19e5314d84f3863358d5e5648d297d52f7c9fa206630a056eb7424441",
-      "sha256": "9a75240a62696186a6f6056288db65cf070118f6069528c4681379950dfcebb0",
-      "bytes": 29896
+      "sha256": "acb4d1436615265dc7b578af5beecd90587e79bea844521fab035c27b239902c",
+      "bytes": 29972
     }
   ],
   "game_started": false,

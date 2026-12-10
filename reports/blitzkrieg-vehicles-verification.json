@@ -2,6 +2,388 @@
   "ok": true,
   "design": "docs/blitzkrieg-vehicles.md",
   "settings": "config/blitzkrieg-vehicles.json",
+  "layouts": [
+    {
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "submenu": true,
+      "squads": [
+        {
+          "file": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
+          "cell": 2,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
+          "cell": 2,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
+          "cell": 3,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
+          "cell": 4,
+          "page": "main",
+          "kind": "team"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+          "cell": 5,
+          "page": "main",
+          "kind": "team"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+          "cell": 6,
+          "page": "main",
+          "kind": "team"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
+          "cell": 7,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
+          "cell": 7,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
+          "cell": 8,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
+          "cell": 8,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+          "cell": 10,
+          "page": "main",
+          "kind": "own",
+          "moved_from": 2
+        },
+        {
+          "file": "sbps/races/allies/vehicles/t17_armoured_car_squad.rgd",
+          "cell": 10,
+          "page": "main",
+          "kind": "own",
+          "moved_from": 2
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
+          "cell": 1,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/stuart_squad.rgd",
+          "cell": 1,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
+          "cell": 2,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
+          "cell": 3,
+          "page": "sub",
+          "kind": "own",
+          "moved_from": 3
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
+          "cell": 4,
+          "page": "sub",
+          "kind": "blitzkrieg",
+          "moved_from": 4
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
+          "cell": 5,
+          "page": "sub",
+          "kind": "blitzkrieg",
+          "moved_from": 5
+        }
+      ],
+      "buttons": [
+        {
+          "file": "upgrade/allies/research/motorpool_upgrade.rgd",
+          "cell": 9,
+          "kind": "research"
+        },
+        {
+          "file": "abilities/building_submenue.rgd",
+          "cell": 11,
+          "kind": "submenu"
+        }
+      ]
+    },
+    {
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "submenu": true,
+      "squads": [
+        {
+          "file": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m18_hellcat.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4_sherman_squad_crocodile.rgd",
+          "cell": 2,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+          "cell": 3,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+          "cell": 4,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
+          "cell": 4,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+          "cell": 5,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
+          "cell": 5,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+          "cell": 6,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+          "cell": 8,
+          "page": "main",
+          "kind": "own",
+          "moved_from": 3
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
+          "cell": 2,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+          "cell": 2,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
+          "cell": 3,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
+          "cell": 4,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        }
+      ],
+      "buttons": [
+        {
+          "file": "upgrade/allies/research/tank_depot_upgrade.rgd",
+          "cell": 7,
+          "kind": "research",
+          "moved_from": 9
+        },
+        {
+          "file": "upgrade/allies/research/tank_depot_upgrade_2.rgd",
+          "cell": 7,
+          "kind": "research",
+          "moved_from": 9
+        },
+        {
+          "file": "abilities/building_submenue.rgd",
+          "cell": 11,
+          "kind": "submenu"
+        }
+      ]
+    },
+    {
+      "building": "ebps/races/allies/buildings/hq.rgd",
+      "submenu": false,
+      "squads": [
+        {
+          "file": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+          "cell": 3,
+          "page": "both",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/soldiers/engineer_infantry.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/jeep_squad.rgd",
+          "cell": 2,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
+          "cell": 3,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+          "cell": 3,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
+          "cell": 5,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/eselschreck_squad.rgd",
+          "cell": 6,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+          "cell": 8,
+          "page": "main",
+          "kind": "blitzkrieg",
+          "moved_from": 6
+        }
+      ],
+      "buttons": []
+    },
+    {
+      "building": "ebps/races/allies/buildings/support_weapons.rgd",
+      "submenu": false,
+      "squads": [
+        {
+          "file": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies/soldiers/mortar_section.rgd",
+          "cell": 2,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies/soldiers/sniper_squad.rgd",
+          "cell": 3,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
+          "cell": 4,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+          "cell": 5,
+          "page": "main",
+          "kind": "team"
+        },
+        {
+          "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+          "cell": 6,
+          "page": "main",
+          "kind": "team"
+        },
+        {
+          "file": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+          "cell": 7,
+          "page": "main",
+          "kind": "team"
+        }
+      ],
+      "buttons": [
+        {
+          "file": "upgrade/allies/armory_advanced_self_repair.rgd",
+          "cell": 8,
+          "kind": "research"
+        },
+        {
+          "file": "upgrade/allies/armory_hvss.rgd",
+          "cell": 9,
+          "kind": "research",
+          "moved_from": 5
+        }
+      ]
+    }
+  ],
+  "toggles": [
+    "abilities/building_submenue.rgd"
+  ],
+  "stock_prices": [
+    {
+      "squad": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/deuce_and_half_cckw_truck.rgd",
+      "changes": {
+        "cost_ext.time_cost.cost.manpower": [
+          150,
+          137.5,
+          "sbps/races/allies/vehicles/jeep_squad.rgd"
+        ]
+      }
+    }
+  ],
   "squads": [
     {
       "file": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
@@ -2843,6 +3225,76 @@
       }
     },
     {
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_jeep_hmg.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.medium": [
+          25,
+          22.5
+        ],
+        "range.mid.long": [
+          45,
+          35
+        ],
+        "range.mid.distant": [
+          55,
+          35
+        ],
+        "damage.min": [
+          20,
+          7
+        ],
+        "damage.max": [
+          30,
+          7
+        ],
+        "accuracy.short": [
+          0.5,
+          0.25
+        ],
+        "accuracy.medium": [
+          0.3,
+          0.25
+        ],
+        "accuracy.long": [
+          0.2,
+          0.1
+        ],
+        "accuracy.distant": [
+          0.15,
+          0.1
+        ],
+        "burst.rate_of_fire.min": [
+          8,
+          6
+        ],
+        "burst.rate_of_fire.max": [
+          8,
+          6
+        ]
+      }
+    },
+    {
       "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_m3_halftrack_m21.rgd",
       "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_m3_halftrack.rgd",
       "ratios": {
@@ -3187,6 +3639,43 @@
     }
   ],
   "dropped_gates": [],
+  "tree_nodes": [
+    {
+      "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "node": "upgrade/allied_armor_00.rgd",
+      "doctrine": "upgrade/allied_armor.rgd"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "node": "upgrade/allied_airborne_00.rgd",
+      "doctrine": "upgrade/allied_airborne.rgd"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
+      "node": "upgrade/allied_infantry_02.rgd",
+      "doctrine": "upgrade/allied_infantry.rgd"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
+      "node": "upgrade/allied_armor_02.rgd",
+      "doctrine": "upgrade/allied_armor.rgd"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+      "node": "upgrade/allied_armor_10.rgd",
+      "doctrine": "upgrade/allied_armor.rgd"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
+      "node": "upgrade/allied_airborne_10.rgd",
+      "doctrine": "upgrade/allied_airborne.rgd"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
+      "node": "upgrade/allied_armor_00.rgd",
+      "doctrine": "upgrade/allied_armor.rgd"
+    }
+  ],
   "veterancy_icons": [
     {
       "squad": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
@@ -3445,169 +3934,231 @@
     {
       "file": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "upgrade/allies/research/motorpool_upgrade.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/stuart_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "upgrade/allies/research/tank_depot_upgrade_2.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "upgrade/allies/research/tank_depot_upgrade.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "upgrade/allies/armory_advanced_self_repair.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "upgrade/allies/armory_hvss.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
       "layers": [
-        "veterancy"
+        "veterancy",
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "abilities/building_submenue.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
       ]
     }
   ],
@@ -3616,7 +4167,7 @@
       "file": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
       "from": "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
       "gates": 0,
-      "sha256": "fd7eeed3bd6a6bc0fcac2c276cf07a48ec7da708f48ebddac0861d686c23a062"
+      "sha256": "0fda6977e2624ed2cd876d81bd91d1725a57a0286dd4c5fa5a38da600fa6d9e5"
     },
     {
       "file": "upgrade/allies/research/motorpool_upgrade.rgd",
@@ -3670,7 +4221,7 @@
       "file": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
       "from": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
       "gates": 0,
-      "sha256": "ba495c372245771a24e0135b88e7479edc92965cf9882535bbea3a6159a69f5d"
+      "sha256": "c6de836f20a4c34dd2fa06d7885dbaa0708a60519b0dc29eba1a6c315a8fa7c4"
     },
     {
       "file": "upgrade/upgrade_allied_m24.rgd",
@@ -3814,7 +4365,7 @@
       "file": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
       "from": "sbps/races/allies/vehicles/m20_command_vehicle_squad.rgd",
       "gates": 0,
-      "sha256": "8d7786cc96d07078d8b81be6959ece4de00ab8e7bbcbd058d6eb0bebcc6aaba5"
+      "sha256": "bcbfba89523acee41872cd4c104927c78c2cddec5432cb66d1696fc5a55a0131"
     },
     {
       "file": "abilities/follow_ability_m20.rgd",
@@ -3862,7 +4413,7 @@
       "file": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
       "from": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
       "gates": 0,
-      "sha256": "66116c965581400175263ad8f0599416527d0df6679af25776f4cdea1755b9f9"
+      "sha256": "24b267812c4ff453d807053f740e66ef94f5821fb83d1746f1e2f986611c2534"
     },
     {
       "file": "ebps/races/allies/vehicles/m21_mortar_halftrack.rgd",
@@ -3910,7 +4461,7 @@
       "file": "sbps/races/allies/vehicles/stuart_squad.rgd",
       "from": "sbps/races/allies/vehicles/stuart_squad.rgd",
       "gates": 0,
-      "sha256": "0e0f7d1a3819bf7fccfc7dc547f5e17cd6c680e09f92d80fc0dc35d5b6c52d71"
+      "sha256": "524c31b567c44aa85029087a8f7a325705e0a67d081af994976a00c41335df0f"
     },
     {
       "file": "upgrade/allies/items/allies_squad_item_75mm_he_mode_stuart.rgd",
@@ -3952,7 +4503,7 @@
       "file": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
       "from": "sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
       "gates": 0,
-      "sha256": "a9498e99dfe76bb773fe774b5ca73875096101aa5239fef68396b1a88456a8f5"
+      "sha256": "24c678c4d4deb257ea10075af498eca67c10bc05bab1653e40a587f8ba356df5"
     },
     {
       "file": "ebps/races/allies/vehicles/m15a1_halftrack.rgd",
@@ -3994,7 +4545,7 @@
       "file": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
       "from": "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
       "gates": 0,
-      "sha256": "cb04f91eb3542bde78a76b643d9ce40d88405be4be53fa28c1814c0b23e7d2d5"
+      "sha256": "df7c90f59b6cef2266ed08625924662dee5269ade43cf76319abacfcd109c90b"
     },
     {
       "file": "ebps/races/allies/vehicles/wc54_dodge.rgd",
@@ -4030,7 +4581,7 @@
       "file": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
       "from": "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
       "gates": 0,
-      "sha256": "8e3c021b41bb2accb14a041013369ce810bab8e0b00e8832a6affd17d637c87a"
+      "sha256": "9bab1222966a564a0b25722f5284879e0deb59dba8554b53216ac78622787207"
     },
     {
       "file": "ebps/races/allies/vehicles/autocar_75mm.rgd",
@@ -4096,7 +4647,7 @@
       "file": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
       "from": "sbps/races/allies/vehicles/m20_recon_vehicle_squad.rgd",
       "gates": 0,
-      "sha256": "a715ff2032423bbf22448255e652afffae1943ecf6de4a4f5e9e828d94780fc3"
+      "sha256": "7815e4769e46841ba0bc7fa92987c8ce99aa02602cd8387a07eeb8657484555c"
     },
     {
       "file": "ebps/races/allies/vehicles/m20_recon_vehicle.rgd",
@@ -4108,7 +4659,7 @@
       "file": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
       "from": "sbps/races/allies/vehicles/m16_halftrack_squad.rgd",
       "gates": 0,
-      "sha256": "a447c52ed6b65955358897c848ec924e3e1595f00820d3f7fea2a94ba57abbc7"
+      "sha256": "91da45186447addc3dd0c2c2b11b391c8a8278ccbb83949ac7adc9bef38864eb"
     },
     {
       "file": "ebps/races/allies/vehicles/m16_halftrack.rgd",
@@ -4132,7 +4683,7 @@
       "file": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
       "from": "sbps/races/allies/vehicles/m8_scott_squad.rgd",
       "gates": 0,
-      "sha256": "d8f46f5edc1cba0d884d61d0056e33af2cfbd75ae623f18f07ef2859c57d0ab8"
+      "sha256": "986589b0775bbd967ff4f5fddee9578344d68488f55417c3b850f55e6af134fb"
     },
     {
       "file": "ebps/races/allies/vehicles/m8_scott.rgd",
@@ -4186,7 +4737,7 @@
       "file": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
       "from": "sbps/races/allies/vehicles/m3_halftrack_t48_squad.rgd",
       "gates": 0,
-      "sha256": "fda3e2b0a3fe659d68eda15b1673bdee9750a1f655fcd11573f55c461ed68c15"
+      "sha256": "581d172a2e8e3aabf621509b06a4b634cee3f78d341b20e41c73af29d91b0436"
     },
     {
       "file": "upgrade/allies/items/allies_squad_item_57mm_apc.rgd",
@@ -4228,13 +4779,13 @@
       "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
       "from": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
       "gates": 0,
-      "sha256": "a9e628b680519aa13fa170f1e5581de2fad7474769497448e96f51b3fcae3269"
+      "sha256": "a0851b98cca6ac3581dcafe7c69a7e328eb60cdcc6269a417f1bb193906fb740"
     },
     {
       "file": "upgrade/allies/research/tank_depot_upgrade_2.rgd",
       "from": "upgrade/allies/research/tank_depot_upgrade_2.rgd",
       "gates": 0,
-      "sha256": "024ca10dd853fe4668e5ac3357429ff18b92c7844e8dddaf3da8b154cc476db4"
+      "sha256": "6c622b794883ff176248cae66fd3603eac3ed32506c684c6b1899c2a5e1ae16a"
     },
     {
       "file": "upgrade/allies/items/allies_squad_item_m36_engine.rgd",
@@ -4246,13 +4797,13 @@
       "file": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
       "from": "sbps/races/allies/vehicles/m36_jackson_tank_destroyer.rgd",
       "gates": 0,
-      "sha256": "06bf2628335bd158cebc95f328a7218577ba701ced3623eb95c59a96633c2b77"
+      "sha256": "8af2bedd10e92bccb291408b41f624c378ed5d0457ad3f62250b728a3cd7d34f"
     },
     {
       "file": "upgrade/allies/research/tank_depot_upgrade.rgd",
       "from": "upgrade/allies/research/tank_depot_upgrade.rgd",
       "gates": 0,
-      "sha256": "38270c25529eb02553829ec3f9d4535bb6367ec97bad1e86804f1e70417f1149"
+      "sha256": "d2b9c4b1b9d7cd6167599360369a0292c59c9ae52cefe26e1a756d8976a26255"
     },
     {
       "file": "upgrade/allies/items/allies_squad_item_90mm_apcr_slot2.rgd",
@@ -4330,7 +4881,7 @@
       "file": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
       "from": "sbps/races/allies/vehicles/m36b1_jackson_tank_destroyer.rgd",
       "gates": 0,
-      "sha256": "0cbc0bd24679b13b6d93788d76cb230854cc0b463764bbaa0e54d89bc0e70a57"
+      "sha256": "69384eed4a4565c11a3945b5556505c010739ed40a47a383a84b09c85c582843"
     },
     {
       "file": "upgrade/upgrade_allied_m36b1.rgd",
@@ -4390,7 +4941,7 @@
       "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
       "from": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
       "gates": 0,
-      "sha256": "4e29b99ce48759afa7aa59363d8e25c2a5ad36759acdbd27dc2363ab7f1eea2d"
+      "sha256": "1ade3e928c7ed356314fee1a538db45ced7444712a4a1dbf4d1293073578093d"
     },
     {
       "file": "upgrade/allies/items/allies_squad_item_75mm_hvap.rgd",
@@ -4480,7 +5031,7 @@
       "file": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
       "from": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
       "gates": 0,
-      "sha256": "c4dd9c0935256d9f5ec0636b8c9457f17038cc1d2e02b782ff91c2c0e060c1ac"
+      "sha256": "37290cc0217d122ec5f75bf71fcf12c024d09314de3cb48dedf95d1d1f1db090"
     },
     {
       "file": "upgrade/allies/items/allies_squad_item_75mm_he_mode.rgd",
@@ -4534,7 +5085,7 @@
       "file": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
       "from": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
       "gates": 0,
-      "sha256": "7ae0e31b4b6b02df5be8f1d62c0cf1c2734c3fae2f03cdb65e292dae23fceeed"
+      "sha256": "a4a577339c3eb85ec6adbbb7999cb6b59d650a098918da240d91b7ec9db738d6"
     },
     {
       "file": "ebps/races/allies/vehicles/m4_sherman105_armor.rgd",
@@ -4582,19 +5133,19 @@
       "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
       "from": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
       "gates": 0,
-      "sha256": "103ce4d8e18d209401121fbb801b90d8de1dbbac88727528f5ca1b02975fb479"
+      "sha256": "c79362c35f73048bc1b554f1995ce7ed8b8d00a69b4dcc8ed9551c0a6a8e88e7"
     },
     {
       "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
       "from": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
       "gates": 0,
-      "sha256": "1d51873c2ecf1f1717a7f6c4406b2634d823a529d81d53564fe77179f5d719eb"
+      "sha256": "ac32d201256a9109172f1a79d10a9dbe389ed41f6ecd7f58996b07d0ff7f1b50"
     },
     {
       "file": "upgrade/allies/armory_hvss.rgd",
       "from": "upgrade/allies/armory_hvss.rgd",
       "gates": 0,
-      "sha256": "4b3ff3c27725463aefaacb787d67901a8958344cdd079a3e381a140ced0a933d"
+      "sha256": "3b8473e4399c75696d6b3d1a215d2d07f19808a15df7025b038531da6bfeb05b"
     },
     {
       "file": "ebps/races/allies/vehicles/m4a3e8_sherman.rgd",
@@ -4618,7 +5169,7 @@
       "file": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
       "from": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
       "gates": 0,
-      "sha256": "aef06965fce69fcc0c06791116e8dbc286981ef62cb7e1d79bc590a47db78d2f"
+      "sha256": "4d92f75ab89cfc7742b26a251e368643d0e3e257b5363fd9bc08c6484dcb7ee0"
     },
     {
       "file": "upgrade/allies/items/allies_squad_item_76mm_heat.rgd",
@@ -4672,7 +5223,7 @@
       "file": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
       "from": "sbps/races/allies/vehicles/priest_infantry_squad.rgd",
       "gates": 0,
-      "sha256": "3d1aee0fe50748f45682991fea2015fa3e41109b31e53aceef903087291ffbda"
+      "sha256": "7fcb83407f4a6c958232d3ac2dc0095e9358c0c5ddabaebdd24d12fe9b61201b"
     },
     {
       "file": "upgrade/allies_cw/items/commonwealth_squad_item_105mm_incendiary.rgd",
@@ -4720,7 +5271,7 @@
       "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
       "from": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
       "gates": 0,
-      "sha256": "78c21e454e83dc241c292dd0c481cd5c3e63df7608b6a0a133de95b83a682554"
+      "sha256": "5aec64f2ce5435fea01a78c3515635941a44f22192ef9c6302d7fdadfa31c961"
     },
     {
       "file": "ebps/races/allies/vehicles/deuce_and_half_cckw_truck_ammo.rgd",
@@ -4786,7 +5337,7 @@
       "file": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
       "from": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
       "gates": 0,
-      "sha256": "5b261968ae6661014397e48c6412d0fa4387d7e53476341ab9bf8b7f84b35d8f"
+      "sha256": "3d24becbba39f28a845e180499f91325ca9b0731fd9652b67e0071760b1716ce"
     },
     {
       "file": "ebps/races/allies/vehicles/jeep_recoilless.rgd",
@@ -4858,13 +5409,19 @@
       "file": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
       "from": "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
       "gates": 0,
-      "sha256": "8ccb64de5b8ba0e8f2ca59206b4afdc2184920a31d452472a762bd456bfaed1d"
+      "sha256": "098f07cb82e0053d40753058d22efecfa8617b62f7fab11d21ef3e2053ea8902"
     },
     {
       "file": "ebps/races/allies/vehicles/jeep_50cal.rgd",
       "from": "ebps/races/allies/vehicles/jeep_50cal.rgd",
       "gates": 0,
-      "sha256": "5c0431015039db21a823d1e62d15d2e2cdc834df7d9cc711513139f49ee91f8e"
+      "sha256": "81fecf57d1a475875a1f04def21144fe0b0563d8f3f2d69dc61bbfa08421dce4"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_jeep_hmg.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_jeep_hmg.rgd",
+      "gates": 0,
+      "sha256": "1290f206c2c1093f4271f96e0496ff43998072f0903c6548da65ea090a6a4566"
     },
     {
       "file": "medals/reward_us_04_m36.rgd",
@@ -4877,6 +5434,24 @@
       "from": "medals/reward_us_02_m24.rgd",
       "gates": 0,
       "sha256": "ef44273b3eec159e1a311d7d22e83a9a59e7ebff5b61d44fe0ff9ca38184e29d"
+    },
+    {
+      "file": "abilities/building_submenue.rgd",
+      "from": "abilities/building_submenue.rgd",
+      "gates": 0,
+      "sha256": "5232bc06c97fcd2075bacd3c8204a41462fd257425bdd1f732be02960c7a709b"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/deuce_and_half_cckw_truck.rgd",
+      "from": null,
+      "gates": 0,
+      "sha256": "b7a4fd5732edfaf1ff3a9e3fd6689e8fc5aa4089d26e2815c77481cb350064fc"
+    },
+    {
+      "file": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "from": null,
+      "gates": 0,
+      "sha256": "aea30408f0e3c7a347e9716b6bd76de455d36385b3774c7644d8fc284c95e19f"
     }
   ],
   "strings": [

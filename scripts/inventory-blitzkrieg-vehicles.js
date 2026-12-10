@@ -2,9 +2,11 @@
 // Blitzkrieg's vehicles for Hedgefire (docs/blitzkrieg-vehicles.md, "Design (2026-12-09)", item 1): the
 // squads each of Blitzkrieg's production buildings makes that Hedgefire's version of the building lacks,
 // with each squad's cell, page and gates, and the research the gates name with the building that sells
-// it. Reads reference/blitzkrieg (the patch layer over the base) against the mod source, else the stock
-// data, and writes the `inventory` of config/blitzkrieg-vehicles.json; the hand-set parts of that file
-// (`buildings`, `references`, `commander_nodes`) are read and checked, never written.
+// it. Reads reference/blitzkrieg (the patch layer over the base) against the stock buildings (the mod
+// source's carry this feature's layer, scripts/lib/blitzkrieg-vehicles.js) and writes the `inventory`,
+// `research_elsewhere`, `rewards` and `panel_cells` (Blitzkrieg's command cell of each research and
+// submenu toggle the layout places) of config/blitzkrieg-vehicles.json; the hand-set parts of that file
+// (`buildings`, `references`, `commander_nodes`, `research_more`) are read and checked, never written.
 //
 //   node scripts/inventory-blitzkrieg-vehicles.js           write the inventory
 //   node scripts/inventory-blitzkrieg-vehicles.js --check   verify it matches the reference data
@@ -69,14 +71,28 @@ const pageOf = gates => {
   return marker ? (marker.present ? 'sub' : 'main') : 'both';
 };
 
+// Every node of Blitzkrieg's commander trees a squad's requirements name, nested ones included. Blitzkrieg
+// gives its own nodes the stock nodes' names too (its allied_armor_00 is "Research: M4A3(76)W Sherman", the
+// stock one "Raid"), so a node counts whether or not a stock file has its name.
+const TREE_NODE = /^upgrade\/(allied|axis|cw|pe|commonwealth)[a-z_]*_\d+\.rgd$/;
+const nodes = new Set();
+function treeNodes(table) {
+  for (const entry of tables(table)) {
+    const named = get(entry.value, 'upgrade_name');
+    if (typeof named === 'string' && TREE_NODE.test(toRelative(named))) nodes.add(toRelative(named));
+    treeNodes(entry.value);
+  }
+}
+
 const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
 const inventory = [];
 for (const [army, buildings] of Object.entries(config.buildings)) {
   for (const building of buildings) {
     const theirs = bkData(building.file);
     assert(theirs, `${building.file}: not in Blitzkrieg's layers`);
-    const ours = ownData(building.file);
-    assert(ours, `${building.file}: neither in the mod source nor stock`);
+    // The stock building: the mod source's lists the vehicles this feature adds.
+    assert(stockHas(building.file), `${building.file}: no stock building`);
+    const ours = lib.parse(lib.readVanilla(building.file)).gameData;
     const have = new Set(listed(ours));
     const squads = [];
     for (const relative of listed(theirs)) {
@@ -84,6 +100,7 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
       const squad = anyData(relative);
       assert(squad, `${building.file}: ${relative} is nowhere`);
       if (towed(squad)) continue;
+      treeNodes(get(get(squad, 'squad_requirement_ext'), 'requirement_table'));
       const gates = gatesOf(squad);
       squads.push({file: relative, stock: stockHas(relative), cell: get(get(squad, 'squad_ui_ext'), 'ui_group_position'), page: pageOf(gates),
         gates: gates.filter(gate => !(SUBMENU.test(gate.upgrade ?? '') && gate.kind === 'required_entity_upgrade'))});
@@ -98,13 +115,9 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
 
 // The hand-set parts: a reference for each squad, a doctrine for each commander node the gates name.
 const problems = [];
-const nodes = new Set();
 for (const entry of inventory) {
   for (const squad of entry.squads) {
     if (!squad.stock && !config.references?.[squad.file]) problems.push(`${squad.file}: no reference (config references)`);
-    for (const gate of squad.gates) {
-      if (gate.upgrade && !stockHas(gate.upgrade) && /^upgrade\/(allied|axis|cw|pe|commonwealth)[a-z_]*_\d+\.rgd$/.test(gate.upgrade)) nodes.add(gate.upgrade);
-    }
   }
 }
 for (const node of nodes) if (!config.commander_nodes?.[node]) problems.push(`${node}: no doctrine (config commander_nodes)`);
@@ -149,16 +162,28 @@ for (const folder of medalFolders) {
 }
 for (const upgrade of gated) if (!sellers[upgrade] && !rewards[upgrade]) problems.push(`${upgrade}: a gate names it and no Blitzkrieg building sells it, nor any reward grants it`);
 
+// Blitzkrieg's command cell of each research and submenu toggle the buildings get (the building layer
+// places each there where the panel leaves it free).
+const panelCells = {};
+const placed = [...inventory.flatMap(entry => [...entry.research, ...entry.submenu]), ...Object.keys(sellers), ...Object.keys(config.research_more ?? {})];
+for (const relative of [...new Set(placed)].sort()) {
+  const data = bkData(relative);
+  assert(data, `${relative}: not in Blitzkrieg's layers`);
+  const bag = get(data, relative.startsWith('abilities/') ? 'ability_bag' : 'upgrade_bag');
+  panelCells[relative] = get(bag, 'ui_group_position');
+}
+
 const text = JSON.stringify(inventory, null, 1);
 if (check) {
   const ok = JSON.stringify(config.inventory, null, 1) === text && JSON.stringify(config.research_elsewhere) === JSON.stringify(sellers)
-    && JSON.stringify(config.rewards) === JSON.stringify(rewards);
+    && JSON.stringify(config.rewards) === JSON.stringify(rewards) && JSON.stringify(config.panel_cells) === JSON.stringify(panelCells);
   console.log(JSON.stringify({ok: ok && !problems.length, inventory: ok ? 'matches' : 'differs; run without --check', problems}, null, 1));
   process.exit(ok && !problems.length ? 0 : 1);
 }
 config.inventory = inventory;
 config.research_elsewhere = sellers;
 config.rewards = rewards;
+config.panel_cells = panelCells;
 fs.writeFileSync(CONFIG, JSON.stringify(config, null, 2) + '\n');
 console.log(JSON.stringify({ok: !problems.length, squads: inventory.reduce((n, e) => n + e.squads.length, 0),
   research: [...sold], research_elsewhere: sellers, rewards, commander_nodes: [...nodes], problems}, null, 1));

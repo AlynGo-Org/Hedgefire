@@ -31,6 +31,7 @@ const scarutil = require('./lib/scarutil');
 const squadWeapons = require('./lib/squad-weapons');
 const veterancy = require('./lib/veterancy');
 const layer = require('./lib/weapon-production');
+const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const aiScripts = require('./lib/ai-scripts');
 
 const args = process.argv.slice(2);
@@ -60,12 +61,15 @@ const teams = config.teams;
 // A team's cell is free in each of its building's blueprints: no squad of the building's own (another
 // build's too: the elite mortar section in the Weapon Support Center's cell 4), no command-panel upgrade
 // and no ability it shows stands there (cells 1 to 11; 12 is the rally point), and no other team of the
-// building takes it (scratch survey of the seven buildings, 2026-12-07).
+// building takes it (scratch survey of the seven buildings, 2026-12-07). The squads and buttons the
+// Blitzkrieg vehicles layer places (scripts/lib/blitzkrieg-vehicles.js) leave the teams their cells by
+// its own layout, page by page, so they are not counted here.
 const teamSquads = new Set(teams.map(team => team.squad));
+const vehiclePlaces = blitzkriegVehicles.places();
 function ownCells(relative) {
   const data = sourceOrVanilla(relative);
   const cells = new Map();
-  const put = (cell, what) => { if (cell > 0) cells.set(cell, [...(cells.get(cell) ?? []), what]); };
+  const put = (cell, what) => { if (cell > 0 && !vehiclePlaces.has(what)) cells.set(cell, [...(cells.get(cell) ?? []), what]); };
   for (const squad of strings(get(get(data, 'spawner_ext'), 'squad_table')).filter(e => e.value).map(e => toRelative(e.value))
     .filter(squad => !teamSquads.has(squad))) {
     put(get(get(sourceOrVanilla(squad), 'squad_ui_ext'), 'ui_group_position'), squad);
@@ -412,6 +416,7 @@ const shopFiles = layerFiles.filter(writtenHere).map(relative => {
   const data = structuredClone(lib.parse(original).gameData);
   if (relative.startsWith('sbps/')) assert(!squadWeapons.inScope(relative, data) && !veterancy.plan(relative, data), `${relative}: a squad layer applies, so its build must write it`);
   layer.apply(relative, data);
+  blitzkriegVehicles.apply(relative, data);
   return {relative, candidate: lib.rebuild(original, data)};
 });
 

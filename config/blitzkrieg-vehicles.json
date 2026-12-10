@@ -15,6 +15,13 @@
     ]
   },
   "buildings_note": "The production buildings whose Blitzkrieg version makes vehicles Hedgefire's lacks, per army, built army by army (the owner's order of 2026-12-09: the US first).",
+  "submenu_mark": "upgrade/ability_lock_out_submenue.rgd",
+  "submenu_note": "Blitzkrieg's submenu: its toggle (each building's `submenu` of the inventory, abilities/building_submenue) adds this entity mark to the building, and a squad shows on the main page with the mark absent, on the submenu with it present (a requirement, reason display). The building layer (scripts/lib/blitzkrieg-vehicles.js) lays out each building's panel: docs/blitzkrieg-vehicles.md, 'As built'.",
+  "submenu_icons": {
+    "on": "commands\\icon_command_back",
+    "off": "commands\\hedgefire_vehicle_submenu"
+  },
+  "submenu_icons_note": "The submenu toggle's icons, Hedgefire's own for a toggle that opens a submenu (docs/blitzkrieg-architecture.md, 'Rules for future features', from the owner's request of 2026-12-02): while on, the stock back button; while off, the same plaque mirrored into a right arrow (scripts/export-vehicle-icons.py). Blitzkrieg's toggle shows its 'build more' icons.",
   "references": {
     "sbps/races/allies/vehicles/autocar_75mm_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
     "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
@@ -67,14 +74,30 @@
   },
   "veterancy_icon_squads_note": "Per army, the stock squad whose ranks 1 to 3 icons (icon, taskbar icon, kicker) the copies show: every stock US vehicle shows the same (odds/veterancy_gnrc_vehicle_lv1 to 3, odds/veterancy_kicker_allies_1 to 3); the scale reference may be another army's (the Commonwealth's Stuart and Priest, which show none).",
   "number_references_note": "Per squad, the numbers of config scale.entity that take another reference: one whose own reference has 0 in either game, where no ratio exists. The ammunition truck's manpower follows the jeep's (the stock CCKW truck costs none: no player builds it in the stock game); the jeeps' and the WC54's fuel the M8 Greyhound's, a wheeled vehicle both games price at 30 fuel (the stock jeep costs none); null keeps Blitzkrieg's number where no stock vehicle has one: the ammunition truck's 25 munitions (no stock vehicle costs munitions).",
+  "stock_prices": {
+    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd": {
+      "cost_ext.time_cost.cost.manpower": "sbps/races/allies/vehicles/jeep_squad.rgd"
+    }
+  },
+  "stock_prices_note": "Per stock squad Blitzkrieg makes buildable whose stock entity lacks a number Blitzkrieg's has, the reference squad of that number's ratio: the CCKW truck, which no player builds in the stock game (no manpower), costs Blitzkrieg's 150 manpower on the jeep's scale. Its other numbers stay stock; so do the jeep's (Blitzkrieg also makes it in the HQ).",
+  "stock_requirements": {
+    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd": {"structure": "ebps/races/allies/buildings/barracks.rgd"}
+  },
+  "stock_requirements_note": "Per stock squad Blitzkrieg makes buildable, the structure Blitzkrieg requires that the stock file does not (the owner's 'Blitzkrieg's conditions as far as Hedgefire has them', 2026-12-09): the CCKW truck, a call-in in the stock game, needs the Barracks in Blitzkrieg's HQ, as the jeep does in both (found 2026-12-10 in the tester's HQ panel, where the truck alone was buildable without one). The building layer puts it in the squad's first free requirement slot, as Blitzkrieg's file has it; scripts/build-blitzkrieg-vehicles.js fails while a stock squad's structure requirements differ from Blitzkrieg's.",
   "commander_nodes": {
+    "upgrade/allied_airborne_00.rgd": "upgrade/allied_airborne.rgd",
+    "upgrade/allied_airborne_10.rgd": "upgrade/allied_airborne.rgd",
+    "upgrade/allied_armor_00.rgd": "upgrade/allied_armor.rgd",
+    "upgrade/allied_armor_02.rgd": "upgrade/allied_armor.rgd",
     "upgrade/allied_armor_03.rgd": "upgrade/allied_armor.rgd",
+    "upgrade/allied_armor_10.rgd": "upgrade/allied_armor.rgd",
     "upgrade/allied_armor_20.rgd": "upgrade/allied_armor.rgd",
     "upgrade/allied_armor_22.rgd": "upgrade/allied_armor.rgd",
+    "upgrade/allied_infantry_02.rgd": "upgrade/allied_infantry.rgd",
     "upgrade/allied_infantry_03.rgd": "upgrade/allied_infantry.rgd",
     "upgrade/allied_infantry_33.rgd": "upgrade/allied_infantry.rgd"
   },
-  "commander_nodes_note": "Per node of Blitzkrieg's own commander trees that a gate names, the stock doctrine upgrade whose choice stands for it (the owner's decision of 2026-12-09).",
+  "commander_nodes_note": "Per node of Blitzkrieg's own commander trees that a gate names, the stock doctrine upgrade whose choice stands for it (the owner's decision of 2026-12-09). Blitzkrieg gives its own nodes the stock nodes' names too, with its own content: its allied_armor_00 is 'Research: M4A3(76)W Sherman' (stock: 'Raid'), allied_armor_02 the M4A3E2 Jumbo (stock: the Pershing), allied_armor_10 'Research: M18 Hellcat' (stock: 'Fast Deployment'), allied_airborne_00 and allied_infantry_02 the M4A3(76)W again (stock: 'Paratroopers', 'Off-Map Combat Group'), allied_airborne_10 'Research: M10 and M18' (stock: 'Air Recon'), read from Blitzkrieg's strings on 2026-12-10. So every node a gate names is listed here, whether or not a stock file has its name: kept as the stock node, a gate would bind a vehicle to an unrelated stock ability (the M4A3 to the Armor Company's Raid).",
   "inventory": [
     {
       "army": "allies",
@@ -1066,7 +1089,7 @@
       "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_m3_halftrack.rgd"
     },
     {
-      "pattern": "/heavy_machine_gun/m2hb_(armored_jeep|turret_mount)",
+      "pattern": "/heavy_machine_gun/m2hb_(armored_jeep|jeep_hmg|turret_mount)",
       "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount.rgd"
     },
     {
@@ -1077,9 +1100,10 @@
   "weapon_references_note": "Per weapon this build copies, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot item an ammunition or long-range ability gives, a barrage, a wreck's cook-off), the first entry whose pattern its Blitzkrieg path matches gives the stock weapon it is scaled against, one Blitzkrieg holds too, so that the ratio is Blitzkrieg's own balance (the agent's calls by role, 2026-12-09): the 75 mm and 76 mm tank guns, their HE, HEAT, HVAP and stun rounds, the Autocar's and the M8 Scott's 75 mm the M4 Sherman's 75 mm gun (Blitzkrieg holds no version of the stock upgunned 76 mm, so it cannot set a ratio); the 90 mm guns the Pershing's; the 37 mm guns the Greyhound's, but the Stuart's 37 mm HE the 75 mm gun and the Jumbo's 76 mm HEAT shot the Greyhound's 37 mm gun, each a gun that hits as it does (an area round, a direct hit: config/blitzkrieg-copies.json scale.area_radius), or its damage would stay on Blitzkrieg's scale; the Sherman 105's howitzer and the Priest's the stock 105 mm howitzer, the Sherman 105 at the Sherman's ranges, the Priest at Blitzkrieg's (its barrage reaches as its ability does); the T48's 57 mm the stock 57 mm gun; the Autocar's HE shot (Blitzkrieg's 251/22 Pak 40) the stock Geschuetzwagen's Pak 40; the jeep's recoilless rifle the stock one; the M21's 81 mm mortar the stock 60 mm mortar, as the US 81 mm team follows it (config/blitzkrieg-weapons.json); the Calliope jeep's rockets the Calliope's; the .50 cal mounts their stock mounts. `ranges`: the stock weapon whose ranges it takes, null to keep Blitzkrieg's, absent the reference's. `range_factor` multiplies them after, for a long-range mode: Blitzkrieg's own range over its reference gun's (the M8 Scott's long range 90 m and the Sherman 105's indirect fire 95 m over the 75 mm gun's 60 m, the Autocar's high-angle fire 200 m over 60 m). A null reference keeps Blitzkrieg's numbers: a destroyed vehicle's ammunition cooking off and its fuel burning, which no stock weapon does (Blitzkrieg's infantry has the stock hit points, 65 to 80).",
   "name_fixes": {
     "upgrade\\armory_advanced_self_repair.lua": "upgrade\\allies\\armory_advanced_self_repair.lua",
-    "abilities\\allies_defensive_smokecloud.lua": "abilities\\defensive_smokecloud.lua"
+    "abilities\\allies_defensive_smokecloud.lua": "abilities\\defensive_smokecloud.lua",
+    "weapon\\allies\\small_arms\\machine_gun\\heavy_machine_gun\\m2hb_jeep_hmg.rgd": "weapon\\allies\\small_arms\\machine_gun\\heavy_machine_gun\\m2hb_jeep_hmg.lua"
   },
-  "name_fixes_note": "Names Blitzkrieg's vehicles give that no file answers, and the file each evidently means (as config/blitzkrieg-copies.json team.references does for the teams): the self repair upgrade is in upgrade/allies, the smoke cloud has no allies_ prefix.",
+  "name_fixes_note": "Names Blitzkrieg's vehicles give that no file answers, and the file each evidently means (as config/blitzkrieg-copies.json team.references does for the teams): the self repair upgrade is in upgrade/allies, the smoke cloud has no allies_ prefix, and the .50 cal jeep names its machine gun with the binary file's extension (.rgd), which the copier did not follow: the copy stood unarmed until scripts/check-blitzkrieg-references.js began to refuse such names (2026-12-10).",
   "drop": [
     "^type_cover/tp_tankcrew\\.rgd$",
     "^upgrade/axis/items/axis_stug_top_mg42\\.rgd$"
@@ -1090,5 +1114,13 @@
       "ebps/races/allies/buildings/support_weapons.rgd"
     ]
   },
-  "research_more_note": "Research a gate of the copies' abilities names (not a squad's gate, which the inventory reads), with the building Blitzkrieg sells it in: the US tanks' advanced self repair at the Weapon Support Center (read from reference/blitzkrieg, 2026-12-09)."
+  "research_more_note": "Research a gate of the copies' abilities names (not a squad's gate, which the inventory reads), with the building Blitzkrieg sells it in: the US tanks' advanced self repair at the Weapon Support Center (read from reference/blitzkrieg, 2026-12-09).",
+  "panel_cells": {
+    "abilities/building_submenue.rgd": 11,
+    "upgrade/allies/armory_advanced_self_repair.rgd": 8,
+    "upgrade/allies/armory_hvss.rgd": 5,
+    "upgrade/allies/research/motorpool_upgrade.rgd": 9,
+    "upgrade/allies/research/tank_depot_upgrade.rgd": 9,
+    "upgrade/allies/research/tank_depot_upgrade_2.rgd": 9
+  }
 }

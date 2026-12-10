@@ -213,7 +213,10 @@ Rules the build must keep, learned while building the experiment and the module:
     (radius 25; the stock truck upgrades `commonwealth_building_enable_mobile` and
     `commonwealth_building_enable_spawning` change the reinforce radius when the truck packs up and
     sets up; a packed truck refills nothing, measured).
-  - The button is at command-card position 4 (see "Calls made here").
+  - The button is at command-card position 4 (see "Calls made here"). The US HQ also makes
+    Blitzkrieg's jeeps and trucks; their building layer, which this build applies to the HQ files it
+    writes beside its own, keeps the upgrade in its cell
+    ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#the-buildings-us)).
 - One SCAR rule, `Data\scar\hedgefire_base_reinforcement.scar`, built from a template in
   `scripts/templates/` and imported by the mod's `scarutil.scar` beside the garrison repair rule
   (`garrison-repair.md`), with the same safety: the body runs under `pcall`, an error is printed to

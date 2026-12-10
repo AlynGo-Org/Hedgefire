@@ -23,9 +23,10 @@ for i = 1, World_GetPlayerCount() do
 end
 local AXIS = "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_"
 local US = "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_"
--- AI code: ask the AI's shop for the stand-in `path`, in task group 13, which the stock AI does not use.
+-- AI code: ask the AI's shop for the stand-in `path`, in the harness's request group (TZ_AI_REQUEST_GROUP;
+-- this probe used 13 on 2026-12-03, before Hedgefire's weapon purchases took that group).
 local function ask(path)
-	return 'Request_Production(s_selfplayer, 13, 90, PITEM_Spawn, BP_GetSquadBlueprint("' .. path .. '.lua"), 0)'
+	return 'Request_Production(s_selfplayer, ' .. TZ_AI_REQUEST_GROUP .. ', 90, PITEM_Spawn, BP_GetSquadBlueprint("' .. path .. '.lua"), 0)'
 end
 local TARGET_QUESTIONS = {
 	{weapon = "g43", condition = "true",

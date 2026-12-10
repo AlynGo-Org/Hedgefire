@@ -42,7 +42,7 @@ TZ_Run({
 		TZ_Log("info", "snipers before: " .. table.getn(snipers()))
 	end},
 	{name = "ask", wait = 3, run = function()
-		local code = 'Request_Production(s_selfplayer, 13, 90, PITEM_Spawn, BP_GetSquadBlueprint("' .. SQUAD .. '"), 0)'
+		local code = 'Request_Production(s_selfplayer, ' .. TZ_AI_REQUEST_GROUP .. ', 90, PITEM_Spawn, BP_GetSquadBlueprint("' .. SQUAD .. '"), 0)'
 		local ok, problem = pcall(AI_DoString, enemy, code)
 		TZ_Log("info", "AI_DoString: " .. (ok and "ran" or tostring(problem)))
 	end},

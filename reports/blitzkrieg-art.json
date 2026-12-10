@@ -3695,6 +3695,21 @@
    "bytes": 104846
   },
   {
+   "file": "art/models/races/american/vehicles/m4a3e8(76)w/textures/medium_tank_mudguards_dif.rgt",
+   "sha256": "16f4ed2bc17bf0fc0750c73c053104fad5e1ab800ac7b32165424b2054cbb2d3",
+   "bytes": 65535
+  },
+  {
+   "file": "art/models/races/american/vehicles/m4a3e8(76)w/textures/medium_tank_mudguards_nrm.rgt",
+   "sha256": "7e819e554a02ccdee2cca27aaae48f7de68f250e5eace3efaad97f75bd484cc0",
+   "bytes": 99423
+  },
+  {
+   "file": "art/models/races/american/vehicles/m4a3e8(76)w/textures/medium_tank_mudguards_spc.rgt",
+   "sha256": "6fa534bcca9f3473a1b12b3ca4ac74fb85d73185d42fd6fd74b33c021d5c0b93",
+   "bytes": 30996
+  },
+  {
    "file": "art/models/races/axis/projectiles/pzb_rifle_grenades.rgm",
    "sha256": "c6fdd7dc5afe7821b6d0934aa625a09d956336fbf5dba780047212b276e61924",
    "bytes": 9551
@@ -5610,7 +5625,7 @@
    "bytes": 11591
   }
  ],
- "bytes": 121514942,
+ "bytes": 121710896,
  "missing": [
   {
    "sound": "sound/weapons/jeep/jeep_30cal_piercing.bsc",
@@ -5631,6 +5646,10 @@
   {
    "sound": "sound/weapons/50cal/50_cal_ringout_test_2.bsc",
    "named_by": "art/models/races/british/vehicles/autocar_75mm_sp/m3_tracks_wheels"
+  },
+  {
+   "texture": "ww2/datasrc/engine/texture_white.rgt",
+   "named_by": "art/models/races/american/vehicles/75mm_hmc_m8/75mm_hmc_m8"
   },
   {
    "sound": "sound/weapons/deflect_mortar_wood.bsc",

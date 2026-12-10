@@ -191,6 +191,13 @@ for (const file of modAttrib) {
   const from = `attrib/${file}`;
   stringValues(data, value => {
     if (/\.lua$/i.test(value)) return attribute(from, value, stockNames);
+    // An attribute file named by its binary file's extension, which no stock file does (none of the
+    // stock entity blueprints, 2026-12-10): Blitzkrieg's .50 cal jeep named its machine gun so, and its
+    // copy stood unarmed; the name it means is the .lua one (config name fixes).
+    if (/\.rgd$/i.test(value) && ATTRIBUTE_FOLDERS.test(norm(value))) {
+      failures.push(`${from}: ${value} names an attribute file by its binary extension; the game's names end in .lua`);
+      return;
+    }
     art(from, value, null, stockNames);
     for (const name of derived(value)) art(from, name, null, stockNames);
   });
@@ -267,6 +274,26 @@ for (const [munition, weapons] of [...modMunitions].sort(([a], [b]) => a.localeC
   } else if (modActions.has(munition)) counts.munition.mod++;
   else if (stockActions.has(munition)) counts.munition.stock++;
   else { counts.munition.nowhere++; munitionNowhere.push(munition); }
+}
+
+// AI functions: every tactic demand and target or tactic filter a mod attribute file names must be
+// defined by an AI script of the stock game or the mod (Data/ai): the AI calls it by name, and one it lacks
+// stops that AI player's scripts ("Fatal AI Error"; scripts/build-blitzkrieg-ai.js copies Blitzkrieg's). A
+// stock attribute file's name is no exception: the stock data names TacticFilter_TrivialReject, which no
+// stock script defines, on squads the AI never asks it for, and a squad made able to pick up made the AI
+// ask (docs/squad-weapons.md, "The AI's pick-up tactic").
+{
+  const aiNames = require('./lib/ai-names');
+  const defined = new Set([...aiNames.functionsOf(aiNames.archiveScripts([aiNames.STOCK_ARCHIVE])).keys(),
+    ...aiNames.functionsOf(aiNames.ownScripts()).keys()]);
+  counts.ai_function = {defined: 0, undefined: 0};
+  for (const [name, users] of aiNames.namesIn(lib.source)) {
+    if (defined.has(name)) counts.ai_function.defined++;
+    else {
+      counts.ai_function.undefined++;
+      failures.push(`${users.slice(0, 3).join(', ')}${users.length > 3 ? ` (+${users.length - 3})` : ''}: AI function ${name} is defined by no AI script of the mod or the stock game (scripts/build-blitzkrieg-ai.js --write copies Blitzkrieg's; one Blitzkrieg lacks too goes in Data/ai/hedgefire_tactics.ai)`);
+    }
+  }
 }
 
 const result = {
