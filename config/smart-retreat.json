@@ -1625,6 +1625,7 @@
     "ebps/races/allies_commonwealth/vehicles/churchill_mkvi_tank.rgd",
     "ebps/races/allies_commonwealth/vehicles/churchill_mkvii_qf_75mm_tank.rgd",
     "ebps/races/allies_commonwealth/vehicles/churchill_tank_build.rgd",
+    "ebps/races/axis/vehicles/250_light_armoured_car.rgd",
     "ebps/races/axis/vehicles/sdkfz_251_halftrack.rgd",
     "ebps/races/axis/vehicles/sdkfz_251_halftrack_rebuilt.rgd",
     "ebps/races/axis/vehicles/sdkfz_251_halftrack_sp_m02.rgd",
@@ -1632,7 +1633,8 @@
     "ebps/races/axis/vehicles/sp_m02_halftrack_convoy.rgd",
     "ebps/races/axis/vehicles/sturmtiger.rgd",
     "ebps/races/axis_panzer_elite/vehicles/250_light_halftrack.rgd",
-    "ebps/races/axis_panzer_elite/vehicles/250_light_halftrack_rebuilt.rgd"
+    "ebps/races/axis_panzer_elite/vehicles/250_light_halftrack_rebuilt.rgd",
+    "ebps/races/axis_panzer_elite/vehicles/251_sanni_halftrack.rgd"
   ],
   "engineers": [
     "sbps/races/allies/soldiers/engineer_infantry.rgd",

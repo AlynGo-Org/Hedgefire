@@ -13,9 +13,9 @@
 // Blitzkrieg's commander trees (config commander_nodes) names that node's doctrine instead; one on
 // research a building of the inventory sells, research sold elsewhere (research_elsewhere), a reward's
 // upgrade (rewards) or a building's submenu marker stays, and the walk copies what it names, as does one on
-// files the copies bring anyway (a second pass); any other requirement on Blitzkrieg-only state reads as
-// Blitzkrieg reads it for a player without that state: always met where it asks the state's absence, never
-// met where it asks its presence; each is listed in the report.
+// files the copies bring anyway (a second pass); any other requirement on Blitzkrieg-only state goes, as one of
+// Blitzkrieg's gates Hedgefire lacks the state of: from a table of requirements it holds, from an OR it goes as a
+// branch that never holds; each is listed in the report.
 // Scale (design item 5): the copy's entity takes each number of config scale.entity as Blitzkrieg's own
 // times the stock reference's over Blitzkrieg's version of the reference (the reference squad's entity,
 // or for one number the squad config number_references gives); every weapon this build copied takes the
@@ -69,7 +69,7 @@ const doctrineOf = upgrade => {
 // The vehicles' own state, which the walk copies with them: their squad and entity upgrades, their slot
 // items, their squads (a limit of one Calliope).
 const OWN_STATE = new Set(['required_squad_upgrade', 'required_entity_upgrade', 'required_slot_item', 'required_squad']);
-function gate(node) {
+function gate(node, inOr = false) {
   const kind = kindOf(node);
   // A binary expression, and a table of requirements whatever it is labelled (Blitzkrieg's Hellcat squad
   // labels its whole requirement table required_player_upgrade), are looked into.
@@ -87,13 +87,17 @@ function gate(node) {
   if (OWN_STATE.has(kind) || (upgrade && SUBMENU.test(upgrade))) return 'keep';
   const names = [];
   eachString(node, entry => { if (/\.lua$/i.test(entry.value)) names.push(toRelative(entry.value)); });
-  // State Hedgefire never has reads as Blitzkrieg reads it for a player without it: a requirement that it be
-  // absent (is_present false, none owned, a NOT) always holds, one that it be present never does. Made always
-  // met, the second kind lifted the limit it set inside an OR: the Wehrmacht fire direction ability, "own a
-  // Grille, a howitzer or an 88", held with none of them (found 2026-12-10).
+  // A gate on state Hedgefire never has is one of Blitzkrieg's that Hedgefire lacks, and goes (the owner's decision
+  // of 2026-12-09: Blitzkrieg's gates "as far as Hedgefire has their state"): from a table of requirements, all of
+  // which must hold, a gone one holds (the Panzer Elite Logistik Kompanie's research, which Blitzkrieg ties to its
+  // own research building); from an OR it goes as that branch, which never holds. Made always met there, it lifted
+  // the OR's limit: the Wehrmacht fire direction ability, "own a Grille, a howitzer or an 88", and the British
+  // Victor target held with none of them (found 2026-12-10). A branch of an OR that asks the state's absence would
+  // hold rather than go: none is known, and the build fails on one.
   const absent = kind === 'required_unary_expr' || get(node, 'is_present') === false || get(node, 'max_owned') === 0;
-  droppedGates.push({requirement: kind, names, verdict: absent ? 'always met' : 'never met'});
-  return absent ? 'drop' : 'never';
+  assert(!(inOr && absent), `a branch of an OR asks the absence of Blitzkrieg-only state (${names.join(', ')}): decide it by hand`);
+  droppedGates.push({requirement: kind, names, verdict: inOr ? 'never met (a branch of an OR)' : 'always met'});
+  return inOr ? 'never' : 'drop';
 }
 
 // --- The copies ---------------------------------------------------------------------------------------------
@@ -115,7 +119,9 @@ function copyAll(gatePolicy) {
     ucs: readUcs(path.join(lib.kit, '..', copies.team.ucs)),
     // The teams' fixes and drops (config/blitzkrieg-copies.json team) and the vehicles' own.
     references: new Map(Object.entries({...copies.team.references, ...config.name_fixes}).map(([wrong, meant]) => [wrong.toLowerCase(), meant])),
-    drop: [...copies.team.drop, ...config.drop].map(pattern => new RegExp(pattern))});
+    drop: [...copies.team.drop, ...config.drop].map(pattern => new RegExp(pattern)),
+    // Stock files Blitzkrieg's version of which the copies take, under the stock prefix (config blitzkrieg_versions).
+    fromBlitzkrieg: new Set(Object.keys(config.blitzkrieg_versions ?? {}))});
   const {copy} = copier;
   const copyToggle = ability => copy(ability, null, data => {
     const bag = lib.field(data, 'ability_bag').value;
@@ -167,7 +173,7 @@ const namesOnlyBrought = node => {
   const blitzkriegOnly = names.filter(name => !stockHas(name) && bkFile(name));
   return blitzkriegOnly.length > 0 && blitzkriegOnly.every(name => brought.has(copyPath(name)));
 };
-const {copier, squads, rewards, toggles} = copyAll(node => namesOnlyBrought(node) ? 'keep' : gate(node));
+const {copier, squads, rewards, toggles} = copyAll((node, inOr) => namesOnlyBrought(node) ? 'keep' : gate(node, inOr));
 const {files, resolve, strings, nowhere} = copier;
 assert.deepEqual(rewards.map(reward => reward.upgrade).sort(), Object.keys(config.rewards ?? {}).sort(), 'every reward is named by its army\'s squads');
 assert.equal(nowhere.length, 0, `References to files that are nowhere (give each its file in config/blitzkrieg-copies.json team.references):\n${nowhere.join('\n')}`);
@@ -344,11 +350,13 @@ const planned = [...files.values()].map(({relative, from, original, data, gates}
 // builds them in the stock game; the King Tiger of Blitzkrieg's Tiger ace: the stock game calls it in, at no
 // fuel and no time) takes Blitzkrieg's on the stock scale: per number, config stock_prices names the reference
 // squad of its ratio; any other number keeps the stock entity's. The build fails on such a squad whose entity
-// lacks a number Blitzkrieg's has and that stock_prices does not price.
+// lacks a number Blitzkrieg's has and that stock_prices does not price. An entity two squads field (the Panzer
+// Elite's stock Panzer IV: Blitzkrieg's Tank Hunter Panzer IV and its copy of the stock squad) is priced once,
+// by the first.
 const stockSquads = config.inventory.flatMap(entry => entry.squads.filter(squad => squad.stock).map(squad => squad.file));
 const stockEntities = [...stockSquads.map(squad => ({squad, entity: entityOf(stockData(squad))})),
-  ...squads.filter(squad => squad.scale === NOT_COPIED && stockHas(squad.entity)).map(squad => ({squad: squad.file, entity: squad.entity}))];
-assert.equal(new Set(stockEntities.map(item => item.entity)).size, stockEntities.length, 'a stock entity two squads of the inventory field is priced once');
+  ...squads.filter(squad => squad.scale === NOT_COPIED && stockHas(squad.entity)).map(squad => ({squad: squad.file, entity: squad.entity}))]
+  .filter((item, index, all) => all.findIndex(other => other.entity === item.entity) === index);
 const priced = [];
 for (const {squad, entity} of stockEntities) {
   const routes = config.scale.entity.filter(route => !leaf(stockData(entity), route) && leaf(bkData(entity), route));

@@ -1245,15 +1245,15 @@
     },
     {
       "file": "abilities/hedgefire_weapons_page_anti_tank_axis_5.rgd",
-      "sha256": "2a1d63b5086e9ea817777ee64fefc94db7316c3de4743071b16df65105138408"
+      "sha256": "cf19bc7103c7091938cede8d182bc5ef22025b032c954b492caaef3291a4b1bb"
     },
     {
       "file": "abilities/hedgefire_weapons_page_rifles_axis_7.rgd",
-      "sha256": "80fd2d8cb4222811c164d3849860d9cf1c2a8237a29256829f78fb55211029fb"
+      "sha256": "86573e41f69a04ae52646ef730e3af839ae8c24474db8477dfb8c097883430ca"
     },
     {
       "file": "abilities/hedgefire_weapons_page_machine_guns_axis_8.rgd",
-      "sha256": "f7f6c1646a2d293bd04b4fcea216ac56f8534fafa82517e6ab0490700a405427"
+      "sha256": "c627405b07e7f7d144c1b8662d24c3643eb28bd189e6176d7dd0722f9621bd1b"
     },
     {
       "file": "abilities/hedgefire_weapons_back.rgd",
@@ -1821,7 +1821,7 @@
     },
     {
       "file": "abilities/axis_off_map_defensive_bombardment.rgd",
-      "sha256": "2493006a10584f9a137ae43431637e73cae0f4121bc14634205b5b71daeaf4f7"
+      "sha256": "ae65f4221dc9e0d0dfbb902afd10a5d93dabefff7faf46f976861366d88b30d5"
     },
     {
       "file": "abilities/commonwealth_truck_hq_setup.rgd",
@@ -1849,15 +1849,15 @@
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd",
-      "sha256": "b3f2443bea9779f79483a6de60ea74dd2255524c2759aa3f14f635b4bd3cebd5"
+      "sha256": "6983bad0680c7ff8ff4a94bb2b84eaa5e7ae6238eb66bd85010b25748eba0a81"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd",
-      "sha256": "931d061451647a27f6a0c960075c0af04b6c4eb769d55f834148d00af20e3a58"
+      "sha256": "4a959b77f9b4ca4ffe957803865d5f2f9f3e1dfc9e3b0bcf45668780e7c98682"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd",
-      "sha256": "e2b520257dd98cb2bd22e514066dacaab930e99f34227711f4fe9edd7f25551f"
+      "sha256": "802180661dcc96c3bc23f0c0838c62e0d2bbb049875882066b8a47c40d9dae7c"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.rgd",
@@ -1941,11 +1941,11 @@
     },
     {
       "file": "upgrade/axis_pe/upgrade_at_grenade.rgd",
-      "sha256": "3703af05ad51a8c25ddd3d8f66bb616efdb671576023f970ab21184f70c8701d"
+      "sha256": "8caf978344669508ee139a244b3ab86a553a28fc92dea04f3e374e6c9defa825"
     },
     {
       "file": "upgrade/axis_pe/upgrade_squad_size.rgd",
-      "sha256": "8e3d9cd4290b02045101051f59b7687dd6ddd9154fb303f68b7fa06b06ea1f42"
+      "sha256": "7e39c8b9ad3c5ceba5cb1e318feab478f0edc6fb4669a339bae4e194d7ed51b1"
     }
   ],
   "data_files": [

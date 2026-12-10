@@ -5,17 +5,19 @@
 //
 // `createCopier(context)` returns {copy, files, resolve, strings, ownString, nowhere}:
 // - copy(relative, from, edit): one Blitzkrieg file and, recursively, every attribute file it names that
-//   only Blitzkrieg holds (a name the mod source or the stock attributes hold is used as it is), each at
+//   only Blitzkrieg holds (a name the mod source or the stock attributes hold is used as it is, but for the
+//   stock paths of `context.fromBlitzkrieg`, whose Blitzkrieg version is copied), each at
 //   `context.copyPath(relative)` (its own path, or under the stock prefix where a stock file has that
 //   path), every reference to a copied file moved to the copy; returns the copy path. `edit(data)` runs
 //   first (what it replaces is neither copied nor named). A name of `context.references` is replaced by
 //   the file it means, and a name with the binary extension (.rgd) by its .lua name; a field naming a file
 //   of `context.drop` is emptied; Blitzkrieg's UCS ids become ids from `context.firstStringId` on, in order
 //   of first use.
-// - Gates: a requirement that names Blitzkrieg-only state is put to `context.gate(node)`: 'drop' makes it
-//   required_none, always met (counted in the file's `gates`), 'never' a requirement no player meets (`never`,
-//   counted too), 'keep' leaves it (the walk then copies what it names; the gate may first rewrite the node),
-//   'recurse' looks inside it (a binary expression). Without `context.gate` every such requirement is dropped.
+// - Gates: a requirement that names Blitzkrieg-only state is put to `context.gate(node, inOr)` (`inOr`: the node
+//   is a branch of an OR expression): 'drop' makes it required_none, always met (counted in the file's `gates`),
+//   'never' a requirement no player meets (`never`, counted too), 'keep' leaves it (the walk then copies what it
+//   names; the gate may first rewrite the node), 'recurse' looks inside it (a binary expression). Without
+//   `context.gate` every such requirement is dropped.
 // - files: copy path -> {relative, from, original, data, gates, dropped}; resolve(relative): a planned
 //   copy's data, else `context.defaultResolve(relative)`.
 // - strings: the texts of the Hedgefire ids, in order; ownString(text): a text of Hedgefire's own, given
@@ -81,27 +83,33 @@ function createCopier(context) {
   const references = context.references ?? new Map();
   const drop = context.drop ?? [];
   const gate = context.gate ?? (() => 'drop');
+  // Stock paths whose Blitzkrieg version the copies take, copied under the stock prefix like a Blitzkrieg-only
+  // file (`context.fromBlitzkrieg`): the Panzer Elite Panzer IV entity, which no stock weapon arms.
+  const fromBlitzkrieg = context.fromBlitzkrieg ?? new Set();
   const files = new Map();      // copy path -> {relative, from, original, data, gates, dropped}
   const stringIds = new Map();  // Blitzkrieg id -> Hedgefire id
   const strings = [];
   const nowhere = [];
 
   // What a reference names: kept (in the mod source or the stock attributes), copied (Blitzkrieg
-  // only), or nowhere.
-  const kindOf = relative => modHas(relative) || stockHas(relative) ? 'known' : bkFile(relative) ? 'blitzkrieg' : 'nowhere';
+  // only, or a stock path of `fromBlitzkrieg`), or nowhere.
+  const kindOf = relative => fromBlitzkrieg.has(relative) ? 'blitzkrieg'
+    : modHas(relative) || stockHas(relative) ? 'known' : bkFile(relative) ? 'blitzkrieg' : 'nowhere';
   const namesBlitzkrieg = node => {
     let found = false;
     eachString(node, entry => { if (/\.lua$/i.test(entry.value) && kindOf(toRelative(entry.value)) === 'blitzkrieg') found = true; });
     return found;
   };
-  // Each requirement naming Blitzkrieg-only state, wherever it stands, put to the gate policy.
-  const applyGates = table => {
+  // Each requirement naming Blitzkrieg-only state, wherever it stands, put to the gate policy with whether it is a
+  // branch of an OR (the requirement tables of a binary expression whose operation is "or"; a table of
+  // requirements and an AND hold when all of theirs do).
+  const applyGates = (table, inOr = false) => {
     let dropped = 0;
     for (const entry of table.entries ?? []) {
       if (!isTable(entry)) continue;
       const ref = entry.value.reference ?? '';
       if (ref.startsWith('requirements\\') && ref !== REQUIRED_NONE && namesBlitzkrieg(entry.value)) {
-        const verdict = gate(entry.value);
+        const verdict = gate(entry.value, inOr);
         assert(['drop', 'never', 'keep', 'recurse'].includes(verdict), `gate: ${verdict} is no verdict`);
         if (verdict === 'drop') {
           entry.value = lib.instance(REQUIRED_NONE);
@@ -109,8 +117,8 @@ function createCopier(context) {
         } else if (verdict === 'never') {
           entry.value = never(get(entry.value, 'reason'));
           dropped++;
-        } else if (verdict === 'recurse') dropped += applyGates(entry.value);
-      } else dropped += applyGates(entry.value);
+        } else if (verdict === 'recurse') dropped += applyGates(entry.value, get(entry.value, 'operation') === 'or');
+      } else dropped += applyGates(entry.value, ref.startsWith('requirements\\') ? get(entry.value, 'operation') === 'or' : inOr);
     }
     return dropped;
   };

@@ -382,7 +382,12 @@ Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; th
   (`AI_DoString(player, "s_commandtree_enabled = false; Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_CommandTree)")`):
   the stock AI asks for a doctrine every 10 s while it holds none, and that request may wait behind the case's
   own; in `blitzkrieg_vehicles` it came 166 s into the phase without a doctrine and the AI made a squad the
-  phase refuses (run `20261210T123833Z`). Check the doctrine at the phase's end as well as at its start.
+  phase refuses (run `20261210T123833Z`). Check the doctrine at the phase's end as well as at its start. So with
+  any upgrade a case switches: the Panzer Elite AI bought its light and heavy arms upgrades itself, which the
+  phases switched, and made neither Tiger (run `20261210T133124Z`); `blitzkrieg_vehicles` therefore also removes
+  the AI's tech and add-on budgets and ends its build order
+  (`ai_budget:remove('BUDGET_Tech'); ai_budget:remove('BUDGET_AddOn'); s_buildorder_phase = false`, with their
+  task groups' inactive tasks killed).
 - **A British AI's producers are trucks.** Its HQ truck stands set up at its start; a case spawns its Field
   Support and Armoured Command trucks on a spot in its territory (`World_IsInSupply`; the eastern start's
   40 m towards the centre and 30 m aside lies outside it) and sets them up (`TZ_TruckSetupSteps`), and spawns

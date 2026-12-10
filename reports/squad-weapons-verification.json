@@ -272,7 +272,7 @@
         "slot_item/axis_mp44.rgd",
         "slot_item/axis_mp44.rgd"
       ],
-      "squads": 2,
+      "squads": 3,
       "written": true,
       "companion": null
     },
@@ -3668,6 +3668,60 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/stormtrooper_command_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/stormtrooper_demolition_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": null
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
       "can_pick_up": [
         true,
@@ -4839,6 +4893,7 @@
     }
   ],
   "squads_without_a_drop_cell": [
+    "sbps/races/axis/soldiers/stormtrooper_demolition_squad.rgd",
     "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
     "sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
     "sbps/races/axis/soldiers/villers_bocage_crew_squad.rgd",

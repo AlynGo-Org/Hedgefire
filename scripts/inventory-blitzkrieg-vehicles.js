@@ -204,9 +204,12 @@ for (const [squad, reference] of Object.entries(config.references ?? {})) {
   if (!stockHas(reference)) problems.push(`${squad}: its reference ${reference} is no stock squad`);
 }
 
-// Research a gate names that no building of the inventory sells: where Blitzkrieg sells it, if anywhere.
+// Research a gate names that no building of the inventory sells: where Blitzkrieg sells it, if anywhere. Only a
+// gate that asks the upgrade's presence needs a seller: one that asks its absence holds while nobody sells it
+// (the Panzer Elite's short Panzer IVs and Panzer III N ask the absence of upgrade_panzer_elite_stug, which no
+// building sells and no reward grants).
 const sold = new Set(inventory.flatMap(entry => entry.research));
-const gated = [...new Set(inventory.flatMap(entry => entry.squads.flatMap(squad => squad.gates.map(gate => gate.upgrade))))]
+const gated = [...new Set(inventory.flatMap(entry => entry.squads.flatMap(squad => squad.gates.filter(gate => gate.present).map(gate => gate.upgrade))))]
   .filter(relative => relative && !stockHas(relative) && !nodes.has(relative) && !sold.has(relative)).sort();
 const sellers = {};
 if (gated.length) {

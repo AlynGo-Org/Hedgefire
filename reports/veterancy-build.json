@@ -3,7 +3,7 @@
  "design": "docs/veterancy.md",
  "revision": 2,
  "summary": {
-  "squads": 377,
+  "squads": 415,
   "written_here": 239,
   "written_by_other_builds": [
    "sbps/races/allies/soldiers/engineer_infantry.rgd",
@@ -115,6 +115,7 @@
    "sbps/races/axis/vehicles/panzer_iv_ausf_h_squad.rgd",
    "sbps/races/axis/vehicles/panzer_iv_ausf_j_squad.rgd",
    "sbps/races/axis/vehicles/panzer_iv_command_squad.rgd",
+   "sbps/races/axis/vehicles/sdkfz_184_ferdinand_elefant_squad.rgd",
    "sbps/races/axis/vehicles/sdkfz_234_3_squad.rgd",
    "sbps/races/axis/vehicles/sdkfz_234_puma_squad.rgd",
    "sbps/races/axis/vehicles/sdkfz_250_9_halftrack_squad.rgd",
@@ -140,24 +141,61 @@
    "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
    "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
    "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/221_armoured_car_pzb41_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/234_4_pak40_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/250_9_light_halftrack_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/250_kwk_36_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/251_sanni_halftrack_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/253_observation_halftrack_squad.rgd",
    "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
    "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/geschutzwagen_luft_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/geschutzwagen_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_222_armored_car_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_light_halftrack_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_mortar_halftrack_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_sniper_halftrack_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_hotchkiss_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_wirblewind_flak_panzer_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/hetzer_flamm_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/hetzer_squad_build_pe.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad_build_pe.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_l48_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/jagdtiger_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/marderiii_luft_squad.rgd",
    "sbps/races/axis_panzer_elite/vehicles/nashorn_squad.rgd",
-   "sbps/races/axis_panzer_elite/vehicles/panzer_iii_n_squad.rgd"
+   "sbps/races/axis_panzer_elite/vehicles/nashorn_squad_th.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/opel_blitz_flak_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/panther_ausfd_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/panther_ausfd_ts_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/panzer_iii_n_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_g_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_j_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/panzer_iv_beobachtung_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby_th.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_th.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/recon_squad_build.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/tiger_ace_reward.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/tiger_ace_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/tiger_squad.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/tiger_squad_late.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/wespe_squad.rgd"
   ],
   "kinds": {
    "line_infantry": 78,
    "machine_gun": 21,
-   "anti_tank_gun": 50,
-   "artillery": 59,
-   "light_vehicle": 98,
+   "anti_tank_gun": 54,
+   "artillery": 60,
+   "light_vehicle": 111,
    "sniper": 6,
-   "tank": 63,
+   "tank": 83,
    "officer": 2
   },
   "earning": {
-   "combat": 189,
-   "panzer_elite_paths": 76,
+   "combat": 190,
+   "panzer_elite_paths": 113,
    "purchase": 112
   },
   "purchases": 8,
@@ -996,7 +1034,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
-   "sha256": "e1bece6fbbb729893a35494b9aedd96283fd2a2da98ee23a98dc810f367e04f9"
+   "sha256": "ed382a8be03b9f6267c9beb14cccff216a295683635258adf6c66dafade66b3c"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
@@ -1008,11 +1046,11 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/221_armoured_car_squad.rgd",
-   "sha256": "62b8d042e8ebda978435d4f61d5bad0b3495dec5bc98c3f4a4a5ad048a36d5ac"
+   "sha256": "1c17c62d465df39ba195855dcab576816ae78d58e849bbc9c9e8e4081f81c908"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/222_armored_car_squad.rgd",
-   "sha256": "14697c524a1a6d7f782de57af91f070119e816c775af6eac847587868ee1339f"
+   "sha256": "a07f3a494707725210b3f4d1aca68144d008bef499a6435badfbae19a63b3132"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/223_armoured_car_squad.rgd",
@@ -1028,15 +1066,15 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/250_sniper_halftrack_squad.rgd",
-   "sha256": "67084102c0a034be8a5fbee5e0aec34f18d2e5e092c2cb960845d88df7bfb8f5"
+   "sha256": "d7bbb1a8e17e43fecd9754da3428c2c8f31bb0dda48f0bdc830d9fc564ab5e53"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/250_vampire_halftrack_squad.rgd",
-   "sha256": "433116a31d192a65d3291b6fb1caca321fe485e89bfc0f237ea08b8a6be3e6c7"
+   "sha256": "4e4a5efd79fa96aedaccaac238d049126d6670a572358f89a0350694985f67a3"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/251_heavy_halftrack_squad.rgd",
-   "sha256": "6c739d3de23cb93dec52c2ed5c0cb8e24b2a79b4ae9ba94ce659ae926fde162e"
+   "sha256": "60050bad91e6e626fe44a4661f28019ec160475d72a25e02fa69c6555274c22f"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
@@ -1048,7 +1086,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/bergetiger_squad.rgd",
-   "sha256": "8b65fb78eee9469007360a687874131ca4eabe88877d639f02441250372e1a37"
+   "sha256": "fd5d358cf6cc995a8892030900d09606a7b3b4152319b24d92d5203ee467bc08"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/eselschreck_squad.rgd",
@@ -1076,7 +1114,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hotchkiss_squad.rgd",
-   "sha256": "3e470b95a9910856ec9f53f848f2b6d1a6c1271615fb7086c034f2e409f243f7"
+   "sha256": "e39081833b0a39526003d8da0cbedcd4b5654498218205393ff46690c7fbe860"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hummel_squad.rgd",
@@ -1088,7 +1126,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/marderiii_squad.rgd",
-   "sha256": "5ebfbb86ec974cd5423eae7ba1e2f750553bfd145df45e36fc0d25a12efe85e9"
+   "sha256": "2f693cb28356ae6a9e247f244cee6e62b7a54f5a5f031993078dcf0deb897f84"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panther_squad.rgd",
@@ -1096,7 +1134,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panzer_elite_schwimmwagen.rgd",
-   "sha256": "b0dcc89842fb5ceba4cf7fe7c77bc71e424055b562c6518aa755eb88a912b462"
+   "sha256": "1537d47c20cf0a07cd0b7d4b9702bf6cbee9caad89ecaa3e2d1ef0f17035a77c"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad.rgd",
@@ -1104,11 +1142,11 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby.rgd",
-   "sha256": "6f8ef0aa38d5cbb548ef9050febb74bd62f7c7c5619de4816f18524e64325890"
+   "sha256": "3574055453fad9d7ae7962801e0ca24078323d8972519330e2b4052b8d938720"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/recon_squad.rgd",
-   "sha256": "b93d4aab96e4fc34b1cd3f6a23e92ead766872e9a1769bde2f94c68d97c908bf"
+   "sha256": "221bf28e8d4b814a6ea79cfde4c3b5a444593c678ed224dfaaba3e6a227191e9"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/sp_camo_panther_squad.rgd",
@@ -10504,6 +10542,30 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis/vehicles/sdkfz_184_ferdinand_elefant_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis/vehicles/sdkfz_234_3_squad.rgd",
    "kind": "light_vehicle",
    "earning": "combat",
@@ -11076,6 +11138,120 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis_panzer_elite/vehicles/221_armoured_car_pzb41_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.3333 (sight x1.5 stock (40 m x1.125 from ranks 1-3))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/234_4_pak40_squad.rgd",
+   "kind": "anti_tank_gun",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/250_9_light_halftrack_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.3333 (sight x1.5 stock (40 m x1.125 from ranks 1-3))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/250_kwk_36_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.3333 (sight x1.5 stock (40 m x1.125 from ranks 1-3))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/251_sanni_halftrack_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.3333 (sight x1.5 stock (40 m x1.125 from ranks 1-3))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/253_observation_halftrack_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.3333 (sight x1.5 stock (50 m x1.125 from ranks 1-3))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
    "kind": "anti_tank_gun",
    "earning": "panzer_elite_paths",
@@ -11114,6 +11290,323 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis_panzer_elite/vehicles/geschutzwagen_luft_squad.rgd",
+   "kind": "anti_tank_gun",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/geschutzwagen_squad.rgd",
+   "kind": "anti_tank_gun",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_222_armored_car_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.3333 (sight x1.5 stock (35 m x1.125 from ranks 1-3))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_light_halftrack_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.3333 (sight x1.5 stock (35 m x1.125 from ranks 1-3))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_mortar_halftrack_squad.rgd",
+   "kind": "artillery",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "range_weapon_modifier x1.5 @hardpoint_02 (range x1.5 stock (hardpoint_02))",
+    "range_weapon_modifier x1.5 @hardpoint_03 (range x1.5 stock (hardpoint_03))",
+    "ability_max_range_modifier +35 @panzer_elite_incendiary_mortar_barrage (range 70 -> 105 panzer_elite_incendiary_mortar_barrage)",
+    "ability_max_range_modifier +35 @panzer_elite_sync_mortar_barrage (range 70 -> 105 panzer_elite_sync_mortar_barrage)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_sniper_halftrack_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.3333 (sight x1.5 stock (35 m x1.125 from ranks 1-3))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_hotchkiss_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_wirblewind_flak_panzer_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/hetzer_flamm_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/hetzer_squad_build_pe.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad_build_pe.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_l48_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/jagdtiger_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/marderiii_luft_squad.rgd",
+   "kind": "anti_tank_gun",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis_panzer_elite/vehicles/nashorn_squad.rgd",
    "kind": "light_vehicle",
    "earning": "panzer_elite_paths",
@@ -11133,6 +11626,84 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis_panzer_elite/vehicles/nashorn_squad_th.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/opel_blitz_flak_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/panther_ausfd_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/panther_ausfd_ts_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iii_n_squad.rgd",
    "kind": "light_vehicle",
    "earning": "panzer_elite_paths",
@@ -11148,6 +11719,224 @@
    "rank4": [],
    "rank5": [
     "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_g_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_j_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_beobachtung_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby_th.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_th.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/recon_squad_build.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (55 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/tiger_ace_reward.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/tiger_ace_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/tiger_squad.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/tiger_squad_late.rgd",
+   "kind": "tank",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/wespe_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   }

@@ -8,9 +8,11 @@ the owner on 2026-12-07 ([roadmap](roadmap.md#requests-of-2026-12-07)); the copi
 
 Status: **requested and scoped on 2026-12-07**; the [inventory](#proposed-inventory-2026-12-09-for-the-owners-approval),
 its placement and the gates **approved by the owner on 2026-12-09** ([Decisions](#decisions-owner-2026-12-09));
-the [design](#design-2026-12-09) written the same day; built army by army: the US
-([as built](#as-built-2026-12-09)) and the British ([as built](#as-built-british-2026-12-10)) built and verified in
-game, the Wehrmacht and the Panzer Elite next. Last in the order of work (owner, 2026-12-07), after smart
+the [design](#design-2026-12-09) written the same day; built army by army and each verified in game: the US
+([as built](#as-built-2026-12-09)), the British ([as built](#as-built-british-2026-12-10)), the Wehrmacht
+([as built](#as-built-wehrmacht-2026-12-10)) and the Panzer Elite ([as built](#as-built-panzer-elite-2026-12-10));
+**all four built on 2026-12-10**, the buttons pressed by a player left to the owner's
+[manual scene](#manual-scene). Last in the order of work (owner, 2026-12-07), after smart
 retreat's and the sniper spotter's revisions, Blitzkrieg's weapons and pick-up for every infantry
 squad.
 
@@ -493,7 +495,93 @@ chosen in the army builder before the game.
 python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race allies --enemy-race axis
 python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race allies_commonwealth --enemy-race axis
 python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race axis --enemy-race allies
+python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race axis_panzer_elite --enemy-race allies
 ```
+
+## As built (Panzer Elite, 2026-12-10)
+
+Plan: [plans/2026-12-10-blitzkrieg-vehicles-panzer-elite.md](plans/2026-12-10-blitzkrieg-vehicles-panzer-elite.md), on the
+machinery of the three earlier armies; its Measured section and Run record hold the facts this section rests on.
+
+- **The buildings.** 39 vehicles: the HQ 2 (Blitzkrieg's recon motorcycle, the Flak 38 Opel Blitz, which requires
+  a Logistik Kompanie), the Logistik Kompanie 11 with Blitzkrieg's research (`upg_logistikkompanie`, which five of
+  them require), the Panzer Artillerie Kommand 18, the Panzerjäger Kommand 8. The Kampfgruppe Kompanie adds none.
+- **The Logistik Kompanie** is also the weapon shop: its pages and the vehicles' submenu never show together
+  (`shops[].page_mark`, as the British HQ truck's), and Blitzkrieg's half-tracks on its main page (cells 1 to 4)
+  carry weapon production's open mark, absent, as the shop's own buttons do, so a shop page hides them: without
+  it the 250 mortar half-track stood at cell 4 of the anti-tank and machine gun pages, which leave that cell free
+  (runs `20261210T142125Z`, `153043Z`; the first shop building with Blitzkrieg's squads on its main page, the
+  British trucks' being on their submenu). Its two pages hold everything only so: the building's own
+  buttons (the anti-tank grenade and squad size upgrades, the defensive bombardment) show on the main page alone,
+  as the shop's page buttons do (config `main_page_own_buttons`); its three own squads, which Blitzkrieg's main page
+  displaces, stand on the submenu; and the research, which finds no cell free on both pages (the stock grenade
+  upgrade holds Blitzkrieg's cell 9), stands on the submenu beside the vehicles that need it.
+- **Two added submenus.** The Panzer Artillerie Kommand and the Panzerjäger Kommand get Blitzkrieg's toggle (config
+  `added_submenus`, the Sturm Armory's ruling): Blitzkrieg's squads on the main page at its cells, the stock squads
+  on the submenu at their stock cells, weapon production's teams on the main page.
+- **Gates.** The doctrines Scorched Earth, Tank Hunter and Luftwaffe; fourteen Blitzkrieg tree nodes standing for
+  them; nine reward medals; the stock light and heavy arms upgrades the two Kommands sell, which Blitzkrieg's
+  Panzerjäger vehicles (Jagdpanther, Jagdpanzer IV/70, Jagdtiger) and Panzer Artillerie vehicles (the Tigers, the
+  Panther G) ask each with the other's absence. A requirement on Blitzkrieg-only state goes from a table of
+  requirements and becomes a branch that never holds in an OR (the Logistik research's Truppenforschung, a
+  Blitzkrieg building, goes: [blitzkrieg-architecture.md](blitzkrieg-architecture.md#copying-from-blitzkrieg),
+  rule 5). A full requirement table (the stock table holds seven slots: the Jagdpanther's and the Jagdtiger's) makes
+  room for the page mark by emptying a requirement it repeats: their tree node, which turns into the doctrine they
+  already require.
+- **Scale** (config `references`), the copies whose vehicle is a stock entity priced once per entity (the Panzer
+  Elite Panzer IV, which Blitzkrieg's Tank Hunter Panzer IV and its copy of the stock squad share); numbers without a
+  ratio and weapons by role in config `number_references_note` and `weapon_references_note`.
+- **Blitzkrieg's data errors** fixed or emptied: the 250 mortar half-track names its three grenade upgrades with a
+  leading space, the Jagdtiger its high explosive gun under the wrong folder (`name_fixes`); the Jagdtiger wreck's
+  rebuilt squad and entity, which Blitzkrieg never shipped (`drop`, as the Sturmtiger's).
+- **Art.** 14 models, 52 icons, 6 actions (3,019 files with the earlier armies'); eight stand-ins and four names
+  Blitzkrieg lacks itself (config/blitzkrieg-copies.json `stand_ins_note`).
+- **Shared files.** Blitzkrieg's submenu toggle (`abilities/building_submenue`) now also hides while a shop page is
+  open, since the Logistik Kompanie is the first shop to carry it (no other building has a shop page); the
+  Panzer Elite shop's page buttons hide while the vehicles' submenu is open. The earlier armies' 722 other copies
+  keep their bytes.
+
+### Verification (Panzer Elite, 2026-12-10)
+
+`blitzkrieg_vehicles` (`--race axis_panzer_elite --enemy-race axis_panzer_elite --game-option SLOC=1`): red on the
+deployment before the copies (38 of the 39 squad blueprints missing, the Panzer III N squad having come with the
+Wehrmacht copy; run `20261210T132828Z`); the first run on the copies (`133124Z`, 361 checks) found the four faults
+of the plan's Run record (item 14); green with their fixes (`140008Z`, `141222Z`, 362 checks each) and again with
+the shop pages' fix below (`154455Z`, 362 checks).
+
+- **Made in their buildings, by doctrine, reward and arms upgrade.** The Panzer Elite AI, its own unit, commander
+  tree and tech purchases off ([runtime-testing.md](runtime-testing.md)), its Logistik Kompanie, Kampfgruppe
+  Kompanie, Panzer Artillerie Kommand and Panzerjäger Kommand beside its start and Blitzkrieg's Logistik research
+  held, made each of the 39 squads in the building the layout gives it, in fifteen phases: no doctrine 8 (the 253
+  observation half-track, the Hotchkiss and the Hetzer refused), Scorched Earth with the light arms 7 (the Tank
+  Hunter Panzer IV and the Luftwaffe Panther refused), Tank Hunter with the light arms 8 (the two Tigers, the Tank
+  Hunter Panther and Blitzkrieg's Panzer IV refused), Tank Hunter with the heavy arms 3 (the Jagdpanther and the
+  Jagdtiger refused), Luftwaffe 3 (the Luftwaffe Geschützwagen refused), and ten reward phases 1 each (each refusing
+  the vehicle its reward replaces), within 30 to 329 game seconds of the request.
+- **Each vehicle**, spawned for the tester: its hit points the scaled ones (39), driven 20 m (39), and every armed
+  one firing at a target in its range (36; the 250 mortar half-track and the Wespe by their barrages).
+- **What the player sees:** the three buildings' submenus opened by their toggles with each doctrine (12, the
+  captures looked at); on the Logistik Kompanie a shop page refuses the vehicles' toggle and the submenu a page
+  button; the two Kommands' teams on their main pages (`blitzkrieg_teams` below).
+- **The shop's pages** (found by looking, fixed): Blitzkrieg's half-tracks on the Logistik Kompanie's main page
+  showed on a shop page wherever its weapons left a cell free, the 250 mortar half-track at cell 4 of the anti-tank
+  and machine gun pages (`weapon_production_pages` `142125Z`, its captures; `weapon_production_ui` `153043Z`); they
+  carry the open mark now ([as built](#as-built-panzer-elite-2026-12-10)), and the pages show only their weapons and
+  Back (`weapon_production_pages` `154250Z`, 14 checks, its captures looked at).
+- **The session's logs:** no fatal SCAR or AI error; of the vehicles' textures only the 250/9 gun mesh's dirt and
+  gloss maps drawn with the default, which Blitzkrieg lacks itself (the log's other defaults are the stock map's
+  and interface's own).
+- **Regressions** on the build: `weapon_production_pages` Panzer Elite (`142125Z`, 14 checks), `base_reinforcement_hq`
+  Panzer Elite (`142308Z`, 32), `game_options` Panzer Elite control and infantry only (`142845Z`, 7; `143107Z`, 22),
+  `smart_retreat` Panzer Elite (`143320Z`, 55), `blitzkrieg_vehicles` Wehrmacht (`143511Z`, 344), British (`144217Z`,
+  248) and US (`144705Z`, 233), 20 starts without a crash (`145147Z`), `blitzkrieg_teams` Panzer Elite with its posted
+  clicks (`151912Z`, 70: each team made in its building at its price and time, crewed, firing), `weapon_production_ui`
+  Panzer Elite with its posted clicks (`153043Z`, 8).
+- **`ai_weapon_production` with the Panzer Elite AI:** green once in three (`151451Z`, 11). `142447Z` and `150957Z`
+  failed its rifle-or-machine-gun and hand-over checks, every weapon laid by the shop, as `20261206T070458Z` had
+  before this stage: from game minute 4 every receiving squad of that AI held an item per man. This stage touches
+  neither the module, the AI's scripts nor the Panzer Elite infantry; open (plan Run record item 17).
+- **Not covered in game:** the buttons pressed by a player: the owner's [manual scene](#manual-scene).
 
 ## Proposed inventory (2026-12-09, for the owner's approval)
 

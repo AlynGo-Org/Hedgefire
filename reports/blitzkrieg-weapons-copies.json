@@ -5104,12 +5104,12 @@
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
-      "sha256": "4aed3b16c534661b9ff4131dac624a9e1f57f38c5681b1a7a611bba44a3365ca"
+      "sha256": "c051cd79141f955e8e1925ebdb74b88587feb7fc8989d3a81e7b5120a3b1aa16"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
-      "sha256": "e60d14cd69719f6150f36738bfba9f7b6ffaa76ed2f86981d4d45ba447287d5e"
+      "sha256": "93b8517f5b91ae53e9f22d54bd0308813c5bce14cda297ea495351650064e3cc"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
@@ -5119,7 +5119,7 @@
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
-      "sha256": "28f6619c970c7ed76c1ef99336207d3a54790720c7fe28cdba069340d6d148de"
+      "sha256": "d8dc9c49b9f12e4d46ce8e74bd1e391de755630f15e0c0d6d50ab33b3dfb437d"
     },
     {
       "file": "abilities/axis_nebelwerfer_300mm_barrage.rgd",

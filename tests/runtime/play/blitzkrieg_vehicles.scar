@@ -3,14 +3,16 @@
 --   python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race allies --enemy-race axis
 --   python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race allies_commonwealth --enemy-race axis
 --   python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race axis --enemy-race allies
+--   python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race axis_panzer_elite --enemy-race allies
 -- A few seconds after the mission starts: plenty of resources and command points, the map revealed, the
 -- opponent's AI off, and beside the HQ the army's buildings whose panels Blitzkrieg's vehicles join (the
 -- British: the Field Support and Armoured Command trucks, which the player sets up as in a game, and the
 -- officers whose upgrades their vehicles need). The camera is on the first. The research Blitzkrieg sells in a
 -- building (the US Motor Pool's, Tank Depot's and Weapon Support Center's, the Wehrmacht Panzer Command's heavy
--- tank research) is the player's to buy there; the Wehrmacht's three phases, which its buildings require, are
--- given. Choose a doctrine in the commander tree to see its vehicles; a reward vehicle needs its reward chosen in
--- the army builder before the game, as in any game.
+-- tank research, the Panzer Elite Logistik Kompanie's research on its vehicles' submenu) is the player's to buy
+-- there, as are the Panzer Elite's light and heavy arms upgrades in its Kommands; the Wehrmacht's three phases,
+-- which its buildings require, are given. Choose a doctrine in the commander tree to see its vehicles; a reward
+-- vehicle needs its reward chosen in the army builder before the game, as in any game.
 -- Nothing quits: the player closes the game, and the runner then removes its temporary files.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -23,6 +25,7 @@ local race = Player_GetRaceName(me)
 local US = "ebps/races/allies/buildings/"
 local CW = "sbps/races/allies_commonwealth/"
 local WH = "ebps/races/axis/buildings/"
+local PE = "ebps/races/axis_panzer_elite/buildings/"
 local ARMIES = {
 	allies = {buildings = {US .. "motorpool.lua", US .. "2nd_motorpool.lua", US .. "support_weapons.lua", US .. "barracks.lua"}},
 	allies_commonwealth = {trucks = {CW .. "vehicles/soldiers_hq_squad.lua", CW .. "vehicles/armoured_hq_squad.lua"},
@@ -30,6 +33,8 @@ local ARMIES = {
 	axis = {buildings = {WH .. "platoon_support_building.lua", WH .. "company_support_building.lua", WH .. "battalion_support_building.lua",
 		WH .. "basic_support.lua"},
 		upgrades = {"upgrade/axis/research/phase_2.lua", "upgrade/axis/research/phase_3.lua", "upgrade/axis/research/phase_4.lua"}},
+	axis_panzer_elite = {buildings = {PE .. "logistik_kompanie.lua", PE .. "kampfgruppe_kompanie.lua", PE .. "panzer_artillerie_kommand.lua",
+		PE .. "panzerjager_kommand.lua"}},
 }
 -- Candidate spots {metres towards the centre, metres aside}, tried in order; a spot is taken when it lies in the
 -- player's territory and 25 m from every spot taken before.

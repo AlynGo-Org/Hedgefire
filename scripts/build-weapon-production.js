@@ -268,6 +268,9 @@ const ABILITY_CELLS = [5, 6, 7, 8, 9, 10, 11];
 assert(ABILITY_CELLS.includes(config.back_cell), `back_cell ${config.back_cell}: no ability button there (cells 5 to 11)`);
 const ownCell = (shop, relative) => {
   if (shop.menu_cells?.[relative] !== undefined) return shop.menu_cells[relative];
+  // An own squad Blitzkrieg's vehicles displace onto their submenu (the Panzer Elite Logistik Kompanie's:
+  // scripts/lib/blitzkrieg-vehicles.js) stands in no cell of the main mode.
+  if (vehiclePlaces.get(relative)?.page === 'sub') return null;
   const data = sourceOrVanilla(relative);
   if (relative.startsWith('sbps/')) return get(get(data, 'squad_ui_ext'), 'ui_group_position');
   if (relative.startsWith('upgrade/')) return get(get(data, 'upgrade_bag'), 'ui_group_position');

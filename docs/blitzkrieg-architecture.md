@@ -400,18 +400,26 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
    fields with other requirements (the British Staghound, a reward in the stock game and a Field Support truck
    unit in Blitzkrieg; the AVRE, a call-in and an Armoured Command truck unit) is copied from Blitzkrieg so
    (`hedgefire_bk_`), and the stock squad keeps its role
-   ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#as-built-british-2026-12-10)).
+   ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#as-built-british-2026-12-10)). A stock entity a copy names is
+   used as it is, unless the stock file would make the vehicle another thing: the Panzer Elite Panzer IV entity holds
+   no weapon in the stock game (no player builds it), so Blitzkrieg's two Panzer IV squads on it stood unarmed (run
+   `20261210T133124Z`); config `blitzkrieg_versions` copies Blitzkrieg's version of such a file under the prefix. Nor
+   is such an entity's squad a scale reference: on the stock Panzer Elite Panzer IV squad (300 manpower, 30 s) the
+   Panzer IV family took a placeholder's prices; the real Panzer IV is (2026-12-10).
 4. Move Blitzkrieg string IDs into a Hedgefire range in `scripts/lib/localization.js`
    and update every `screen_name`, `help_text` and `extra_text` that uses them.
 5. Remove or replace gates on Blitzkrieg-only state (for example its `ability_lock_out_*`
    marker upgrades or player upgrades that this mod does not grant), or the copy will
-   never show. State Hedgefire never has reads as Blitzkrieg reads it for a player without it: a
-   requirement that it be absent always holds, one that it be present never does (a NOT of an all-met table,
-   `never` in `scripts/lib/blitzkrieg-copy.js`); made always met, the second kind lifted the limit it set inside
-   an OR (the Wehrmacht fire direction ability, "own a Grille, a howitzer or an 88", and the British Victor
-   target held with none of them; found 2026-12-10). A gate on a file the copies bring anyway is not
-   Blitzkrieg-only state: `scripts/build-blitzkrieg-vehicles.js` copies twice and keeps it the second time (the
-   Grille, the one retreat point a Feldwebel may place).
+   never show. A gate on state Hedgefire never has is one of Blitzkrieg's that Hedgefire lacks the state of, and
+   goes (the owner's "as far as Hedgefire has their state"): from a table of requirements, all of which must
+   hold, it goes and holds (the Panzer Elite Logistik Kompanie's research, which Blitzkrieg ties to its own
+   Truppenforschung building); from an OR it goes as that branch, which never holds (a NOT of an all-met table,
+   `never` in `scripts/lib/blitzkrieg-copy.js`). Made always met there, it lifted the limit the OR set (the
+   Wehrmacht fire direction ability, "own a Grille, a howitzer or an 88", and the British Victor target held with
+   none of them; found 2026-12-10). A branch of an OR that asks the state's absence would hold rather than go:
+   none is known, and the build fails on one. A gate on a file the copies bring anyway is not Blitzkrieg-only
+   state: `scripts/build-blitzkrieg-vehicles.js` copies twice and keeps it the second time (the Grille, the one
+   retreat point a Feldwebel may place).
 6. Verify headlessly that no reference in the mod resolves only to Blitzkrieg data
    before deploying (`scripts/check-blitzkrieg-references.js`), then test in game. Read
    Blitzkrieg's archives in the order its module mounts them, the patch archives first: some files

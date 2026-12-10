@@ -92,6 +92,8 @@
      "cells": {"anti_tank": 5, "rifles": 7, "machine_guns": 8},
      "unlocks": {"first": {"requirement": "entity", "entities": ["ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd", "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd"]},
                  "second": {"requirement": "player_upgrade", "upgrade": "upgrade/axis_pe/struktur_armaments_upgrade.rgd"}},
+     "page_mark": "upgrade/ability_lock_out_submenue.rgd",
+     "page_mark_note": "The Logistik Kompanie has Blitzkrieg's vehicle submenu too (docs/blitzkrieg-vehicles.md, 2026-12-10), and the two never show together, as on the British HQ truck.",
      "own": ["abilities/axis_off_map_defensive_bombardment.rgd",
        "sbps/races/axis_panzer_elite/vehicles/221_armoured_car_squad.rgd", "sbps/races/axis_panzer_elite/vehicles/250_vampire_halftrack_squad.rgd", "sbps/races/axis_panzer_elite/vehicles/251_heavy_halftrack_squad.rgd",
        "upgrade/axis_pe/upgrade_at_grenade.rgd", "upgrade/axis_pe/upgrade_squad_size.rgd"]}
@@ -236,8 +238,8 @@
                                "requirement": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd", "page_mark": "upgrade/ability_lock_out_submenue.rgd"},
     "wh_krieg_barracks": {"army": "axis", "entities": ["ebps/races/axis/buildings/platoon_support_building.rgd"], "page_mark": "upgrade/ability_lock_out_submenue.rgd"},
     "pe_kampfgruppe_kompanie": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd"]},
-    "pe_panzerjager_kommand": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd"]},
-    "pe_panzer_artillerie_kommand": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd"]}
+    "pe_panzerjager_kommand": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd"], "page_mark": "upgrade/ability_lock_out_submenue.rgd"},
+    "pe_panzer_artillerie_kommand": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd"], "page_mark": "upgrade/ability_lock_out_submenue.rgd"}
   },
   "team_buildings_note": "The production buildings that make Blitzkrieg's crewed teams (owner's placement table of 2026-12-07; docs/blitzkrieg-weapons.md): for each, its entity blueprints, whose spawner lists the teams (scripts/lib/weapon-production.js), and the requirement every squad it makes carries beside the unlock steps: the British truck set up (the stock Sappers' entity upgrade). page_mark: the building has Blitzkrieg's vehicle submenu (docs/blitzkrieg-vehicles.md; scripts/lib/blitzkrieg-vehicles.js checks it): its teams stay on the main page, the mark absent, reason display, as Blitzkrieg gates the squads of its main page.",
   "teams": [

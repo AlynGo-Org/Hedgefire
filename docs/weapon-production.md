@@ -431,6 +431,15 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
   never comes. The vehicles' layout counts the page buttons on the main page only and Back on neither, and
   leaves the stand-ins to the pages ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#as-built-british-2026-12-10);
   checked in `blitzkrieg_vehicles`: the toggle refused on a page, a page button refused on the submenu).
+- The Panzer Elite Logistik Kompanie, a shop, holds Blitzkrieg's vehicles and their submenu too (2026-12-10), the
+  British HQ truck's way, and more: its own buttons (the anti-tank grenade and squad size upgrades, the defensive
+  bombardment) show on its main page only, the submenu's mark absent as on the page buttons, and its three own
+  squads stand on the submenu, displaced by Blitzkrieg's main page (config/blitzkrieg-vehicles.json
+  `main_page_own_buttons`; [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#as-built-panzer-elite-2026-12-10)). This
+  build counts an own squad the vehicles place on their submenu in no cell of the main mode, so its page buttons
+  keep 5, 7 and 8. Blitzkrieg's half-tracks on its main page carry this layer's open mark, absent, as its own
+  buttons do, so a page hides them (the vehicles' layer puts it). The Panzer Artillerie Kommand's and the Panzerjäger Kommand's teams carry the main page's mark
+  (`team_buildings[].page_mark`), since both got a submenu of their own for Blitzkrieg's vehicles.
 
 ## Unlocks and the AI (designed 2026-12-03)
 

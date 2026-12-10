@@ -20,8 +20,11 @@
 // which this layer leaves alone; build-blitzkrieg-vehicles.js hides the toggle while a page is open.
 // A squad or button whose cell is taken moves, with the squads that share its cell, to the first cell
 // free on its page, else on the other page (a squad, where the building has the submenu); a button to the
-// first cell free on both pages. The build fails where none is free. `data`: the building as a writer
-// holds it, its other layers applied; without it, the mod source's file, else the stock one.
+// first cell free on both pages, or, where none is and the building has the submenu, a research to the
+// first cell free on the submenu once every squad stands, shown there alone (the Panzer Elite Logistik
+// Kompanie: the stock anti-tank grenade upgrade holds Blitzkrieg's cell 9, its own squads and the shop's
+// page buttons the main page's other cells). The build fails where none is free. `data`: the building as a
+// writer holds it, its other layers applied; without it, the mod source's file, else the stock one.
 //
 // apply(relative, data): one file in place, or null for a file the layer does not touch:
 // - a building of a layout: Blitzkrieg's squads in its production list, its research in its upgrade
@@ -29,10 +32,15 @@
 // - a squad of a layout (not a team, whose page the weapon production layer gives: config
 //   weapon-production.json team_buildings[].page_mark): its cell, and in a building with the submenu its
 //   page, one requirement on the submenu mark, reason display (absent for the main page, present for the
-//   submenu), as Blitzkrieg gates its squads; any other requirement on the mark goes; and a stock squad
-//   Blitzkrieg makes buildable, the structure Blitzkrieg requires that the stock file does not (config
-//   stock_requirements: the CCKW truck's Barracks), in its first free slot unless it is there already;
-// - a research or submenu toggle of a layout: its cell.
+//   submenu), as Blitzkrieg gates its squads; any other requirement on the mark goes; on the main page of a
+//   weapon shop's building (the Panzer Elite Logistik Kompanie), one requirement on the weapon production
+//   layer's open mark, absent, reason display, so that it hides while a shop page is open as the shop's own
+//   buttons do (which carry it from that layer); and a stock squad Blitzkrieg makes buildable, the
+//   structure Blitzkrieg requires that the stock file does not (config stock_requirements: the CCKW
+//   truck's Barracks), in its first free slot unless it is there already;
+// - a research or submenu toggle of a layout: its cell; a research placed on the submenu alone, one
+//   requirement on the submenu mark, present, reason display (the mark hides upgrades on a building as it
+//   hides squads: docs/blitzkrieg-architecture.md, "Measured in game").
 // strip(data): the data without the layer's strings and mark requirements (cells are set by apply).
 // Every build that writes one of these files applies it before encoding (beside the weapon production
 // layer): build-weapon-production.js (the Motor Pool), build-garrison-repair.js (the HQ),
@@ -48,6 +56,7 @@ const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dis
 
 const config = lib.readConfig('blitzkrieg-vehicles.json');
 const MARK = config.submenu_mark;
+const MAIN_PAGE_OWN_BUTTONS = new Set(Object.keys(config.main_page_own_buttons ?? {}));
 const CELLS = Array.from({length: 11}, (_, i) => i + 1);
 const REQUIRED_NONE = 'requirements\\required_none.lua';
 const ENTITY_UPGRADE = 'requirements\\required_entity_upgrade.lua';
@@ -127,15 +136,27 @@ function layout(building, data = null) {
   }
   const pageButtons = new Set(shop ? production.PAGES.map(page => production.pageButtonRelative(shop.list, page, shop.cells[page])) : []);
   const standins = new Set(shop ? production.weaponsOf(shop).map(weapon => production.madeSquad(shop, weapon)) : []);
+  // A building whose own buttons show on its main page only (config main_page_own_buttons): its submenu
+  // holds Blitzkrieg's squads, the building's own squads it displaces and the research alone.
+  const ownButtonsMainOnly = MAIN_PAGE_OWN_BUTTONS.has(building);
+  assert(!ownButtonsMainOnly || hasSubmenu, `${building}: config main_page_own_buttons names it, and it has no submenu`);
+  const ownButtonPage = ownButtonsMainOnly ? 'main' : 'both';
+  const ownButtons = new Map();
 
   // 1. The building's own upgrades and abilities, and the teams.
   for (const upgrade of tables(get(source, 'upgrade_ext')).flatMap(table => strings(table.value)).filter(u => !OWN.upgrades.has(u))) {
     const cell = buttonCell(upgrade, 'upgrade_bag');
-    if (cell > 0) take(cell, 'both', upgrade, 'building');
+    if (cell > 0) {
+      take(cell, ownButtonPage, upgrade, 'building');
+      if (ownButtonsMainOnly) ownButtons.set(upgrade, {cell, page: 'main', kind: 'own-button', moved: false});
+    }
   }
   for (const ability of strings(get(get(source, 'ability_ext'), 'abilities')).filter(a => !OWN.abilities.has(a) && a !== production.BACK)) {
     const cell = buttonCell(ability, 'ability_bag');
-    if (cell > 0) take(cell, pageButtons.has(ability) ? 'main' : 'both', ability, 'building');
+    if (cell > 0) {
+      take(cell, pageButtons.has(ability) ? 'main' : ownButtonPage, ability, 'building');
+      if (ownButtonsMainOnly && !pageButtons.has(ability)) ownButtons.set(ability, {cell, page: 'main', kind: 'own-button', moved: false});
+    }
   }
   const teams = teamsIn(building);
   for (const team of teams) {
@@ -202,11 +223,17 @@ function layout(building, data = null) {
   }
 
   // The displaced, in order: buttons, the building's own squads (familiar ones keep the main page where
-  // a cell is free there), Blitzkrieg's, each by its cell.
+  // a cell is free there), Blitzkrieg's, each by its cell; then the research that found no cell free on
+  // both pages, on the submenu.
   const rank = item => (item.button ? 0 : item.kind === 'own' ? 1 : 2);
+  const submenuOnly = [];
   for (const item of displaced.sort((a, b) => rank(a) - rank(b) || a.from - b.from)) {
     if (item.button) {
       const cell = CELLS.find(c => free(c, 'both'));
+      if (!cell && hasSubmenu) {
+        submenuOnly.push(item);
+        continue;
+      }
       assert(cell, `${building}: no cell free on both pages for ${item.members.join(', ')}`);
       for (const member of item.members) {
         take(cell, 'both', member);
@@ -228,7 +255,15 @@ function layout(building, data = null) {
       squads.set(member, {cell: placed.cell, page, kind: item.kind, moved: true, from: item.from});
     });
   }
-  const result = {building, army: spec.army, submenu: hasSubmenu, squads, buttons,
+  for (const item of submenuOnly) {
+    const cell = CELLS.find(c => free(c, 'sub'));
+    assert(cell, `${building}: no cell free on both pages or on the submenu for ${item.members.join(', ')}`);
+    for (const member of item.members) {
+      take(cell, 'sub', member);
+      buttons.set(member, {cell, page: 'sub', kind: 'research', moved: true, from: item.from});
+    }
+  }
+  const result = {building, army: spec.army, submenu: hasSubmenu, squads, buttons, ownButtons,
     added: {squads: spec.squads.map(squad => squad.file), upgrades: spec.research, abilities: spec.submenu}};
   if (!data) layouts.set(key, result);
   return result;
@@ -242,7 +277,7 @@ function places() {
   const found = new Map();
   for (const building of buildings.keys()) {
     const placed = layout(building);
-    for (const [relative, place] of [...placed.squads, ...placed.buttons]) {
+    for (const [relative, place] of [...placed.squads, ...placed.buttons, ...placed.ownButtons]) {
       if (place.kind === 'team') continue;
       const earlier = found.get(relative);
       assert(!earlier || (earlier.cell === place.cell && earlier.page === place.page && earlier.submenu === placed.submenu),
@@ -253,14 +288,32 @@ function places() {
   return found;
 }
 
-function markNode(present) {
+function markNode(present, reason = 'display') {
   const node = lib.instance(ENTITY_UPGRADE);
   lib.setField(node, 'upgrade_name', toRef(MARK));
   lib.setField(node, 'is_present', present);
-  lib.setField(node, 'reason', 'display');
+  lib.setField(node, 'reason', reason);
   return node;
 }
 const isMarkNode = node => node.reference === ENTITY_UPGRADE && toRelative(get(node, 'upgrade_name') ?? '') === MARK;
+// A requirement by what it asks, its help text (ui_name) aside.
+const askedOf = node => JSON.stringify([node.reference, (node.entries ?? []).filter(entry => entry.name !== '$REF' && entry.name !== 'ui_name')
+  .map(entry => [entry.name, entry.value?.entries ? askedOf(entry.value) : entry.value]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))]);
+// The mark requirement in the first free slot. A table without one (the stock table holds seven slots) first
+// empties a requirement that another of the table repeats, keeping the first: the Panzer Elite Jagdpanther's and
+// Jagdtiger's tree node, which commander_nodes rewrites to the doctrine the table already requires (2026-12-10).
+function putMark(requirements, node, relative) {
+  const slots = tables(requirements);
+  if (!slots.some(entry => entry.value.reference === REQUIRED_NONE)) {
+    const seen = new Set();
+    for (const entry of slots.sort((a, b) => Number(a.name.replace(/\D/g, '')) - Number(b.name.replace(/\D/g, '')))) {
+      const asked = askedOf(entry.value);
+      if (seen.has(asked)) lib.replaceNode(requirements, entry.name, lib.instance(REQUIRED_NONE));
+      seen.add(asked);
+    }
+  }
+  production.putRequirement(requirements, node, relative);
+}
 // The structures a requirement table requires (required_structure nodes, nested ones too), as paths.
 function structuresIn(table) {
   const found = [];
@@ -271,12 +324,28 @@ function structuresIn(table) {
   }
   return found.sort();
 }
-function stripMarks(table) {
+function stripMarks(table, isMark = isMarkNode) {
   for (const entry of table.entries ?? []) {
     if (!entry.value?.entries) continue;
-    if (isMarkNode(entry.value)) entry.value = lib.instance(REQUIRED_NONE);
-    else stripMarks(entry.value);
+    if (isMark(entry.value)) entry.value = lib.instance(REQUIRED_NONE);
+    else stripMarks(entry.value, isMark);
   }
+}
+// A requirement on the weapon production layer's open mark (some shop page is open).
+const isOpenMarkNode = node => node.reference === ENTITY_UPGRADE && toRelative(get(node, 'upgrade_name') ?? '') === production.OPEN_MARK;
+// The squads of this layer that stand on the main page of a weapon shop's building, the shop's own aside
+// (the weapon production layer gates those): the Panzer Elite Logistik Kompanie's Blitzkrieg half-tracks.
+// Without the open mark a shop page showed them in every cell its weapons leave free (Blitzkrieg's 250
+// mortar half-track at cell 4 of the anti-tank and machine gun pages: runs 20261210T142125Z, 153043Z).
+function shopMainPageSquads() {
+  const found = new Set();
+  for (const building of buildings.keys()) {
+    if (!production.shopOf(building)) continue;
+    for (const [relative, place] of layout(building).squads) {
+      if (place.kind !== 'team' && place.page !== 'sub' && !production.ownerOf(relative)) found.add(relative);
+    }
+  }
+  return found;
 }
 // The table a building's upgrades go in; a building without an upgrade extension gets the stock one.
 function upgradeTable(data) {
@@ -307,7 +376,13 @@ function apply(relative, data) {
     lib.setField(ui, 'ui_group_position', place.cell);
     const requirements = production.requirementsOf(relative, data);
     stripMarks(requirements);
-    if (place.submenu && place.page !== 'both') production.putRequirement(requirements, markNode(place.page === 'sub'), relative);
+    if (place.submenu && place.page !== 'both') putMark(requirements, markNode(place.page === 'sub'), relative);
+    if (!production.ownerOf(relative)) {
+      stripMarks(requirements, isOpenMarkNode);
+      if (shopMainPageSquads().has(relative)) {
+        putMark(requirements, production.entityUpgrade(production.OPEN_MARK, false, production.gateReason(relative)), relative);
+      }
+    }
     const structure = config.stock_requirements?.[relative]?.structure;
     if (structure && !structuresIn(requirements).includes(structure)) {
       production.putRequirement(requirements, production.unlockNode({requirement: 'structure', structure}), relative);
@@ -315,8 +390,22 @@ function apply(relative, data) {
     return {relative, kind: 'squad', building: place.building, cell: place.cell, page: place.page, ...(structure ? {structure} : {})};
   }
   const bag = lib.field(data, relative.startsWith('abilities/') ? 'ability_bag' : 'upgrade_bag').value;
+  if (place.kind === 'own-button') {
+    // The building's own button, at its own cell, shown while the submenu is closed: an upgrade hides by a
+    // display requirement, an ability only by one of usage_and_display (docs/blitzkrieg-architecture.md,
+    // "Measured in game").
+    const requirements = production.requirementsOf(relative, data);
+    stripMarks(requirements);
+    putMark(requirements, markNode(false, relative.startsWith('abilities/') ? 'usage_and_display' : 'display'), relative);
+    return {relative, kind: place.kind, building: place.building, cell: place.cell, page: place.page};
+  }
   lib.setField(bag, 'ui_group_position', place.cell);
-  return {relative, kind: place.kind, building: place.building, cell: place.cell};
+  if (relative.startsWith('upgrade/')) {
+    const marks = get(bag, 'requirements');
+    if (marks) stripMarks(marks);
+    if (place.page === 'sub') putMark(production.requirementsOf(relative, data), markNode(true), relative);
+  }
+  return {relative, kind: place.kind, building: place.building, cell: place.cell, ...(place.page ? {page: place.page} : {})};
 }
 
 function strip(data) {
