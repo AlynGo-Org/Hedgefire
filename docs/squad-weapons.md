@@ -193,7 +193,8 @@ record holds the rulings.
 - **Fix.** Hedgefire's AI defines the filter as the counterpart of the stock
   `TacticFilter_TrivialAccept`: it returns false (`Data/ai/hedgefire_tactics.ai`, written by hand,
   imported by the mod's `default.ai`, `config/ai-scripts.json`). The AI keeps its gun crews from picking
-  up, as before the layer; a player's crews pick up. The reference check no longer passes a name because
+  up, as before the layer; a player's crews pick up (kept by the owner on 2026-12-10, against letting
+  the AI's gun crews pick up as a player's do). The reference check no longer passes a name because
   a stock attribute file names it ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#copying-from-blitzkrieg),
   rule 12): it refused `TacticFilter_TrivialReject` before the module and passes with it.
 - **Verified:** `ai_crew_pickup` (the US AI's 57 mm gun beside its start, 30 s alone, then three
