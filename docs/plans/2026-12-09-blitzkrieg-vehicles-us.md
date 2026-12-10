@@ -131,8 +131,9 @@ Implementation notes for Task 3 (read 2026-12-09):
 
 ### Task 6: Docs and commit
 
-- [ ] `docs/blitzkrieg-vehicles.md` (as built, verification), `docs/changes.md`, `docs/roadmap.md` row
-  5, the weapon production and base reinforcement docs where their buildings gained the layer; commit.
+- [x] `docs/blitzkrieg-vehicles.md` (as built, verification), `docs/changes.md`, `docs/roadmap.md` row
+  5, the weapon production and base reinforcement docs where their buildings gained the layer; commit
+  (`168ac14`; the runner's fatal error handling `71abd48`).
 
 ## Run record
 
