@@ -581,6 +581,8 @@ the shop pages' fix below (`154455Z`, 362 checks).
   failed its rifle-or-machine-gun and hand-over checks, every weapon laid by the shop, as `20261206T070458Z` had
   before this stage: from game minute 4 every receiving squad of that AI held an item per man. This stage touches
   neither the module, the AI's scripts nor the Panzer Elite infantry; open (plan Run record item 17).
+- **The full regression set** after the four armies, on the commit of this stage: every case passing for every
+  army but two failures outside row 5, and 20 clean starts ([roadmap.md](roadmap.md#verified-together-2026-12-10)).
 - **Not covered in game:** the buttons pressed by a player: the owner's [manual scene](#manual-scene).
 
 ## Proposed inventory (2026-12-09, for the owner's approval)

@@ -130,3 +130,69 @@ demo, then rows 1 to 5 in order.
 | 8 | The launcher's Play starts the game itself, with no console window, on the development PC too | [hedgefire-design.md](hedgefire-design.md#104-development-pc) | Built 2026-12-07: the kit's preparation runs without a window and the launcher starts `RelicCOH.exe`; the owner's check from the desktop shortcut pending |
 | 9 | Squads inside a bunker are not reinforced | [base-reinforcement.md](base-reinforcement.md#the-owners-manual-test-2026-12-07) | Fixed 2026-12-07: the points the Depot and smart retreat share held no bunker, which only the unlock's modifier makes a point (`base_reinforcement_bunker`: 5 of 18 checks failing before, 18 of 18 after); the owner's check in the scene pending |
 | 10 | Shop menus: the British truck's build menu inside the pages; Back always bottom-left; the rally flag only at the top level; the menu back to its top level on deselection; every army | [weapon-production.md](weapon-production.md#decisions-owner-2026-12-07-after-the-british-manual-scene) | Built 2026-12-07: Back at the bottom-left of every page in every army, the British build menu gone from the pages (its two command trucks are buttons of their own); the game cannot hide the rally point on a page nor act on a deselection ([why](weapon-production.md#measured-2026-12-07)); the owner's check pending |
+
+### Verified together (2026-12-10)
+
+Once row 5 was built, the full regression set ran on the deployment of commit `db8091d`: every case in
+`tests/runtime/cases/` that is not a probe, each army where the case takes one, at speed 8 (1 for the
+cases that click in the window, pressed by posted clicks), and 20 starts, all clean
+(`20261210T204246Z-boots`). Runs made earlier the same day on this build, or on one that differs only in
+files the case does not read, count: the Panzer Elite stage's regressions and `blitzkrieg_vehicles` for
+every army ([plan](plans/2026-12-10-blitzkrieg-vehicles-panzer-elite.md#run-record), items 16 and 18).
+`batch_load`, a load measurement against a run without the rules, did not run. No run stopped on a fatal
+SCAR or AI error. Each case's runs, in order (checks in brackets):
+
+| Case | Runs (checks) |
+| --- | --- |
+| `ai_crew_pickup` | US `20261210T184856Z` (4) |
+| `ai_kampfkraft_centre` | US `20261210T183732Z` (3) |
+| `ai_squad_weapons` | US `20261210T184139Z` (2) |
+| `ai_weapon_anti_tank_wait` | US `20261210T184450Z` (5) |
+| `ai_weapon_production` | the AI as Panzer Elite `20261210T151451Z` (11), the AI as Wehrmacht `185032Z` (11), the AI as British `185449Z` (11), the AI as US `185904Z` (11) |
+| `base_reinforcement_bunker` | Wehrmacht `20261210T161849Z` (19) |
+| `base_reinforcement_hold` | US `20261210T160513Z` (36), Wehrmacht `160719Z` (40), British `160930Z` (24), Panzer Elite `161355Z` (17) |
+| `base_reinforcement_hq` | Panzer Elite `20261210T142308Z` (32), US `155921Z` (32), Wehrmacht `160104Z` (32), British `160304Z` (33) |
+| `blitzkrieg_effects` | US `20261210T192037Z` (34), British `192225Z` (13), Wehrmacht `192406Z` (7), Panzer Elite `192529Z` (14) |
+| `blitzkrieg_ranges` | US `20261210T192651Z` (8) |
+| `blitzkrieg_teams` | Wehrmacht `20261210T120606Z` (56), Panzer Elite `151912Z` (70), US `192828Z` (82), British `193940Z` (58) |
+| `blitzkrieg_vehicles` | Wehrmacht `20261210T143511Z` (344), British `144217Z` (248), US `144705Z` (233), Panzer Elite `154455Z` (362) |
+| `blitzkrieg_weapons` | US `20261210T194815Z` (84), British `195556Z` (84), Wehrmacht `200336Z` (71), Panzer Elite `200954Z` (71) |
+| `branding_strings` | US `20261210T155755Z` (16) |
+| `crew_flight` | US `20261210T172909Z` (29), Wehrmacht `173100Z` (29), British `173251Z` (26), Panzer Elite `173436Z` (29) |
+| `elite_mortar_recruitment` | US `20261210T172722Z` (7) |
+| `game_options` | Panzer Elite no option `20261210T142845Z` (7), Panzer Elite infantry only `143107Z` (22), US no option `182428Z` (11), US all five `182731Z` (46) |
+| `garrison_repair` | US `20261210T163520Z` (47) |
+| `garrison_repair_armies` | Wehrmacht `20261210T163933Z` (53), Panzer Elite `164138Z` (55), British `164349Z` (19) |
+| `garrison_repair_house` | US `20261210T163736Z` (31) |
+| `held_heavy_machine_guns` | US `20261210T175422Z` (11), Wehrmacht `180030Z` (11), British `181010Z` (11), Panzer Elite `181901Z` (11) |
+| `infantry_behaviour` | US `20261210T174259Z` (16, failed), Wehrmacht `174518Z` (16), British `174726Z` (16), Panzer Elite `174930Z` (14) |
+| `options_replay` | recorded with the options `20261210T183100Z` (2), replayed `183250Z` (2) |
+| `smart_retreat` | Panzer Elite `20261210T143320Z` (55), US `173625Z` (60, failed), Wehrmacht `173830Z` (60), British `174046Z` (60), US `203644Z` (60), US `203846Z` (60), US `204043Z` (60) |
+| `smoke` | US `20261210T155510Z` (4), Wehrmacht `155636Z` (4) |
+| `sniper_spotter` | US `20261210T175138Z` (64) |
+| `squad_weapons_capacity` | US `20261210T164820Z` (11), Wehrmacht `165037Z` (11), British `165246Z` (11), Panzer Elite `165445Z` (7) |
+| `squad_weapons_crews` | US `20261210T170438Z` (21), Wehrmacht `170642Z` (19), British `170843Z` (21), Panzer Elite `171050Z` (17) |
+| `squad_weapons_drop` | US `20261210T165634Z` (65), Wehrmacht `165841Z` (65), British `170039Z` (65), Panzer Elite `170236Z` (65) |
+| `stock_options` | RSST=0 `20261210T183435Z` (2), RSST=1 `183604Z` (2) |
+| `ui_base_reinforcement` | US `20261210T162613Z` (4), Wehrmacht `162840Z` (4), British `163059Z` (4), Panzer Elite `163323Z` (4) |
+| `ui_garrison_repair` | US `20261210T164535Z` (15) |
+| `ui_sniper_spotter` | US `20261210T203349Z` (8) |
+| `ui_squad_weapons` | US `20261210T171250Z` (2), Wehrmacht `171435Z` (2), British `171612Z` (2), Panzer Elite `171751Z` (2) |
+| `veterancy_five_ranks` | US `20261210T171926Z` (25), Wehrmacht `172131Z` (66), Panzer Elite `172344Z` (29), British `172539Z` (10) |
+| `weapon_production_ai_delivery` | US against the Wehrmacht AI `20261210T190308Z` (6), US against the Panzer Elite AI `190430Z` (5), Wehrmacht against the British AI `190547Z` (6), Wehrmacht against the US AI `190718Z` (6) |
+| `weapon_production_delivery` | US `20261210T190843Z` (46), Wehrmacht `191026Z` (36), British `191208Z` (46), Panzer Elite `191400Z` (36) |
+| `weapon_production_locks` | US `20261210T201620Z` (18), British `201828Z` (27), Wehrmacht `202201Z` (27), Panzer Elite `202539Z` (27) |
+| `weapon_production_pages` | Panzer Elite `20261210T154250Z` (14), US `191536Z` (14), British `191712Z` (16), Wehrmacht `191855Z` (14) |
+| `weapon_production_queue_wait` | British `20261210T202910Z` (6) |
+| `weapon_production_ui` | Panzer Elite `20261210T153043Z` (8), US `203144Z` (8) |
+
+Failed, none of them from row 5:
+
+- `smart_retreat` US, stage 1b (`20261210T173625Z`): sent to the right point from the first decision, the
+  squad stopped 21.6 m from the Barracks, 1.6 m beyond its reinforce radius; the three US runs after it
+  passed. Open: [smart-retreat.md](smart-retreat.md#verification), "Where a retreat ends".
+- `infantry_behaviour` US, stage D (`20261210T174259Z`): the Engineers' approach stalled at 15.7 m, the
+  known limit ([infantry-behaviour.md](infantry-behaviour.md#limits)).
+- `ai_weapon_production` with the Panzer Elite AI failed two runs of three earlier that day (`142447Z`,
+  `150957Z`), every weapon laid by the shop while the AI's squads were full, as once on 2026-12-06. Open:
+  [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#verification-panzer-elite-2026-12-10).

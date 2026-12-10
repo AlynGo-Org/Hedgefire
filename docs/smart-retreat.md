@@ -311,4 +311,12 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
   `smart_retreat` US 59 (`20261209T104749Z`), British 59 (`104942Z`), Wehrmacht 59 (`105132Z`),
   Panzer Elite 54 (`105319Z`); `base_reinforcement_hq` US 31 (`104320Z`) and British 32 (`104457Z`);
   `base_reinforcement_bunker` 18 (`104633Z`); `crew_flight` US 28 (`104146Z`).
+- **Where a retreat ends (open, found 2026-12-10).** Since Revision 2 the engine's own retreat to the
+  chosen point ends farther from it: US squads stopped 11.9 to 21.6 m from a US Barracks (reinforce
+  radius 20 m), where the rule's ordered retreats of Revision 1 had stopped 3.3 to 7.6 m away. Of the
+  108 stops at a point the case measured in 18 runs since (every army), one lay beyond the radius:
+  stage 1b of `20261210T173625Z` (US), 21.6 m, the first decision heading for the right point; the
+  three US runs after it stopped 11.9 to 18.2 m away in that stage. A squad that stops so cannot be
+  reinforced, nor refilled by the Replacement Depot, until it steps 2 m in. The runs of the full
+  regression set: [roadmap.md](roadmap.md#verified-together-2026-12-10).
 - By hand: the manual scene (the owner's look at the path preview), LAN and campaign.

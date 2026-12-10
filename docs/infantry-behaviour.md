@@ -125,7 +125,8 @@ as Blitzkrieg does. `scripts/build-infantry-behaviour.js` writes them from each 
   and stays. It did in runs of the design (`20261205T175121Z`, `182226Z`, `183246Z`, `185918Z`), in
   `20261206T115811Z`, `120544Z` and `121106Z`, and in 3 of the 14 US runs of Task 15's regression set
   (`20261206T211838Z` 15.5 m, `20261207T002414Z` 16.0 m, `012840Z` 15.8 m; the others ended 9.7 to
-  13.3 m away). The states the case logs every 5 s show the stalled squad attack-moving, under fire,
+  13.3 m away), and in the one US run of the set of 2026-12-10 (`20261210T174259Z`, 15.7 m;
+  [roadmap.md](roadmap.md#verified-together-2026-12-10)). The states the case logs every 5 s show the stalled squad attack-moving, under fire,
   all three men firing, neither pinned nor suppressed, its target not moved: it stops 10 s after the
   start, where a closing squad goes on to 13.2 m within the next 5 s (`20261207T013027Z`). The
   plan's move does not run, and SCAR does not show why. In the same scene repeated on its own the
