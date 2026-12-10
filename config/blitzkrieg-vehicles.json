@@ -12,9 +12,23 @@
       {
         "file": "ebps/races/allies/buildings/hq.rgd"
       }
+    ],
+    "allies_commonwealth": [
+      {
+        "file": "ebps/races/allies_commonwealth/vehicles/hq.rgd"
+      },
+      {
+        "file": "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd"
+      },
+      {
+        "file": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd"
+      },
+      {
+        "file": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd"
+      }
     ]
   },
-  "buildings_note": "The production buildings whose Blitzkrieg version makes vehicles Hedgefire's lacks, per army, built army by army (the owner's order of 2026-12-09: the US first).",
+  "buildings_note": "The production buildings whose Blitzkrieg version makes vehicles Hedgefire's lacks, per army, built army by army (the owner's order of 2026-12-09: the US first). The British build in trucks, vehicle squads whose entities list what they make: the HQ truck and its second form hq_reinforcement (Blitzkrieg gives both the same list), the Field Support truck (soldiers_hq) and the Armoured Command truck (armoured_hq).",
   "submenu_mark": "upgrade/ability_lock_out_submenue.rgd",
   "submenu_note": "Blitzkrieg's submenu: its toggle (each building's `submenu` of the inventory, abilities/building_submenue) adds this entity mark to the building, and a squad shows on the main page with the mark absent, on the submenu with it present (a requirement, reason display). The building layer (scripts/lib/blitzkrieg-vehicles.js) lays out each building's panel: docs/blitzkrieg-vehicles.md, 'As built'.",
   "submenu_icons": {
@@ -48,9 +62,34 @@
     "sbps/races/allies/vehicles/m8_scott_squad.rgd": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
     "sbps/races/allies/vehicles/priest_infantry_squad.rgd": "sbps/races/allies_commonwealth/vehicles/priest_squad.rgd",
     "sbps/races/allies/vehicles/stuart_squad.rgd": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
-    "sbps/races/allies/vehicles/wc54_dodge_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd"
+    "sbps/races/allies/vehicles/wc54_dodge_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/autocar_75mm_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd": "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd": "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/c15ta_armoured_truck_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd": "sbps/races/allies_commonwealth/vehicles/churchill_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd": "sbps/races/allies_commonwealth/vehicles/churchill_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd": "sbps/races/allies_commonwealth/vehicles/churchill_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd": "sbps/races/allies_commonwealth/vehicles/churchill_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd": "sbps/races/allies_commonwealth/vehicles/churchill_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/comet_squad.rgd": "sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/crusader_aa_squad.rgd": "sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad.rgd": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad.rgd": "sbps/races/allies_commonwealth/vehicles/staghound_armoured_car_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad_build.rgd": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
+    "sbps/races/allies_commonwealth/vehicles/m16_halftrack_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/m3_halftrack_t48_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/sherman_v_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad.rgd"
   },
-  "references_note": "Per squad, the stock squad whose numbers set the copy's scale (design item 5), a vehicle both games hold: the same vehicle where the stock data has it (the US Stuart and Priest: the Commonwealth's; Blitzkrieg left the Priest at its stock numbers), else one of its class: half-tracks (the Autocar 75 mm SP on its M3 chassis too) the M3, light tanks (the M24, the M8 Scott) the Stuart, armoured cars (the M20s) the M8 Greyhound, Shermans the M4, the Jacksons the M10, jeeps and the WC54 the jeep, trucks the CCKW, the Pershing and the Hellcat their stock selves (the agent's calls, 2026-12-09). The M8 Greyhound sets only its own family's scale: Blitzkrieg doubled its hit points and raised its speed by 41 %, more than any other vehicle's (the Stuart's by 17 % and -11 %), so it would have halved the light tanks' hit points.",
+  "references_note": "Per squad, the stock squad whose numbers set the copy's scale (design item 5), a vehicle both games hold: the same vehicle where the stock data has it (the US Stuart and Priest: the Commonwealth's; Blitzkrieg left the Priest at its stock numbers), else one of its class: half-tracks (the Autocar 75 mm SP on its M3 chassis too) the M3, light tanks (the M24, the M8 Scott) the Stuart, armoured cars (the M20s) the M8 Greyhound, Shermans the M4, the Jacksons the M10, jeeps and the WC54 the jeep, trucks the CCKW, the Pershing and the Hellcat their stock selves (the agent's calls, 2026-12-09). The M8 Greyhound sets only its own family's scale: Blitzkrieg doubled its hit points and raised its speed by 41 %, more than any other vehicle's (the Stuart's by 17 % and -11 %), so it would have halved the light tanks' hit points. British (2026-12-10, plan 2026-12-10-blitzkrieg-vehicles-british.md ruling 8): the Bren carrier variants the Bren carrier, the Stuart recce the Stuart, the Tetrarchs the Tetrarch, the C15TA trucks the jeep (as the WC54), the Daimler scout and armoured cars the M8 Greyhound (the light armoured car, as the M20s), the British T48, Autocar, M16 and M21 the M3, the Crusader AA and the Comet the Cromwell, the Sherman V the US M4 Sherman (the 75 mm Sherman: the Firefly would price it at 286 manpower and 50 fuel), the Achilles the US M10, the gun Churchills the Churchill; the Kangaroo, Staghound and AVRE copies stand on stock entities, which no scale touches.",
   "number_references": {
     "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd": {
       "cost_ext.time_cost.cost.manpower": "sbps/races/allies/vehicles/jeep_squad.rgd",
@@ -67,13 +106,32 @@
     },
     "sbps/races/allies/vehicles/wc54_dodge_squad.rgd": {
       "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+    },
+    "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd": {
+      "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+    },
+    "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd": {
+      "moving_ext.speed_max": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd"
+    },
+    "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd": {
+      "moving_ext.speed_max": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd"
+    },
+    "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd": {
+      "moving_ext.speed_max": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd"
+    },
+    "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd": {
+      "moving_ext.speed_max": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd"
+    },
+    "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd": {
+      "moving_ext.speed_max": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd"
     }
   },
   "veterancy_icon_squads": {
-    "allies": "sbps/races/allies/vehicles/m4_sherman_squad.rgd"
+    "allies": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+    "allies_commonwealth": "sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
   },
-  "veterancy_icon_squads_note": "Per army, the stock squad whose ranks 1 to 3 icons (icon, taskbar icon, kicker) the copies show: every stock US vehicle shows the same (odds/veterancy_gnrc_vehicle_lv1 to 3, odds/veterancy_kicker_allies_1 to 3); the scale reference may be another army's (the Commonwealth's Stuart and Priest, which show none).",
-  "number_references_note": "Per squad, the numbers of config scale.entity that take another reference: one whose own reference has 0 in either game, where no ratio exists. The ammunition truck's manpower follows the jeep's (the stock CCKW truck costs none: no player builds it in the stock game); the jeeps' and the WC54's fuel the M8 Greyhound's, a wheeled vehicle both games price at 30 fuel (the stock jeep costs none); null keeps Blitzkrieg's number where no stock vehicle has one: the ammunition truck's 25 munitions (no stock vehicle costs munitions).",
+  "veterancy_icon_squads_note": "Per army, the stock squad whose ranks 1 to 3 icons (icon, taskbar icon, kicker) the copies show: every stock US vehicle shows the same (odds/veterancy_gnrc_vehicle_lv1 to 3, odds/veterancy_kicker_allies_1 to 3); the scale reference may be another army's (the Commonwealth's Stuart and Priest, which show none). An army outside Hedgefire's veterancy scope (the British: officers only, docs/veterancy.md) gives its copies its stock vehicle's whole rank table instead (the Cromwell's: no combat ranks, no icons), as every British vehicle in Hedgefire; Blitzkrieg gives its British vehicles combat ranks 1 to 4 (plan 2026-12-10, ruling 7).",
+  "number_references_note": "Per squad, the numbers of config scale.entity that take another reference: one whose own reference has 0 in either game, where no ratio exists. The ammunition truck's manpower follows the jeep's (the stock CCKW truck costs none: no player builds it in the stock game); the jeeps' and the WC54's fuel the M8 Greyhound's, a wheeled vehicle both games price at 30 fuel (the stock jeep costs none); null keeps Blitzkrieg's number where no stock vehicle has one: the ammunition truck's 25 munitions (no stock vehicle costs munitions). The British C15TA ambulance's fuel follows the Greyhound's as the WC54's does (the jeep has none). The gun Churchills' speed follows the AVRE's: Blitzkrieg's call-in Churchill alone moves at 1.3 where every Churchill it builds, its AVRE too, moves at 2.5, so on the Churchill's ratio (2.88) they would run at 7.2, faster than any stock tank (plan 2026-12-10, ruling 8).",
   "stock_prices": {
     "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd": {
       "cost_ext.time_cost.cost.manpower": "sbps/races/allies/vehicles/jeep_squad.rgd"
@@ -81,9 +139,13 @@
   },
   "stock_prices_note": "Per stock squad Blitzkrieg makes buildable whose stock entity lacks a number Blitzkrieg's has, the reference squad of that number's ratio: the CCKW truck, which no player builds in the stock game (no manpower), costs Blitzkrieg's 150 manpower on the jeep's scale. Its other numbers stay stock; so do the jeep's (Blitzkrieg also makes it in the HQ).",
   "stock_requirements": {
-    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd": {"structure": "ebps/races/allies/buildings/barracks.rgd"}
+    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd": {
+      "structure": "ebps/races/allies/buildings/barracks.rgd"
+    }
   },
   "stock_requirements_note": "Per stock squad Blitzkrieg makes buildable, the structure Blitzkrieg requires that the stock file does not (the owner's 'Blitzkrieg's conditions as far as Hedgefire has them', 2026-12-09): the CCKW truck, a call-in in the stock game, needs the Barracks in Blitzkrieg's HQ, as the jeep does in both (found 2026-12-10 in the tester's HQ panel, where the truck alone was buildable without one). The building layer puts it in the squad's first free requirement slot, as Blitzkrieg's file has it; scripts/build-blitzkrieg-vehicles.js fails while a stock squad's structure requirements differ from Blitzkrieg's.",
+  "commander_node_pattern": "^(upgrade/(?:allied|axis|cw|commonwealth|pe|panzer_elite|royal)[a-z_]*?)_\\d+\\.rgd$",
+  "commander_node_pattern_note": "A node of a commander tree, as a gate names it (scripts/inventory-blitzkrieg-vehicles.js and scripts/build-blitzkrieg-vehicles.js read this one pattern): the doctrine's upgrade, then _ and the node's number. Group 1 is the doctrine's path without .rgd (upgrade/allied_armor, upgrade/royal_engineers). Blitzkrieg's named nodes (royal_engineers_mkvi) do not match: a gate on one fails the inventory, which then names it.",
   "commander_nodes": {
     "upgrade/allied_airborne_00.rgd": "upgrade/allied_airborne.rgd",
     "upgrade/allied_airborne_10.rgd": "upgrade/allied_airborne.rgd",
@@ -95,9 +157,16 @@
     "upgrade/allied_armor_22.rgd": "upgrade/allied_armor.rgd",
     "upgrade/allied_infantry_02.rgd": "upgrade/allied_infantry.rgd",
     "upgrade/allied_infantry_03.rgd": "upgrade/allied_infantry.rgd",
-    "upgrade/allied_infantry_33.rgd": "upgrade/allied_infantry.rgd"
+    "upgrade/allied_infantry_33.rgd": "upgrade/allied_infantry.rgd",
+    "upgrade/royal_canadian_artillery_20.rgd": "upgrade/royal_canadian_artillery.rgd",
+    "upgrade/royal_commandos_00.rgd": "upgrade/royal_commandos.rgd",
+    "upgrade/royal_engineers_01.rgd": "upgrade/royal_engineers.rgd",
+    "upgrade/royal_engineers_10.rgd": "upgrade/royal_engineers.rgd",
+    "upgrade/royal_engineers_12.rgd": "upgrade/royal_engineers.rgd",
+    "upgrade/royal_engineers_21.rgd": "upgrade/royal_engineers.rgd",
+    "upgrade/royal_engineers_30.rgd": "upgrade/royal_engineers.rgd"
   },
-  "commander_nodes_note": "Per node of Blitzkrieg's own commander trees that a gate names, the stock doctrine upgrade whose choice stands for it (the owner's decision of 2026-12-09). Blitzkrieg gives its own nodes the stock nodes' names too, with its own content: its allied_armor_00 is 'Research: M4A3(76)W Sherman' (stock: 'Raid'), allied_armor_02 the M4A3E2 Jumbo (stock: the Pershing), allied_armor_10 'Research: M18 Hellcat' (stock: 'Fast Deployment'), allied_airborne_00 and allied_infantry_02 the M4A3(76)W again (stock: 'Paratroopers', 'Off-Map Combat Group'), allied_airborne_10 'Research: M10 and M18' (stock: 'Air Recon'), read from Blitzkrieg's strings on 2026-12-10. So every node a gate names is listed here, whether or not a stock file has its name: kept as the stock node, a gate would bind a vehicle to an unrelated stock ability (the M4A3 to the Armor Company's Raid).",
+  "commander_nodes_note": "Per node of Blitzkrieg's own commander trees that a gate names, the stock doctrine upgrade whose choice stands for it (the owner's decision of 2026-12-09). Blitzkrieg gives its own nodes the stock nodes' names too, with its own content: its allied_armor_00 is 'Research: M4A3(76)W Sherman' (stock: 'Raid'), allied_armor_02 the M4A3E2 Jumbo (stock: the Pershing), allied_armor_10 'Research: M18 Hellcat' (stock: 'Fast Deployment'), allied_airborne_00 and allied_infantry_02 the M4A3(76)W again (stock: 'Paratroopers', 'Off-Map Combat Group'), allied_airborne_10 'Research: M10 and M18' (stock: 'Air Recon'), read from Blitzkrieg's strings on 2026-12-10. So every node a gate names is listed here, whether or not a stock file has its name: kept as the stock node, a gate would bind a vehicle to an unrelated stock ability (the M4A3 to the Armor Company's Raid). British (read 2026-12-10 in Blitzkrieg's strings): royal_engineers_01 'Infantry Tank Churchill Mk.IV and Mk.VI', _10 'Research: M10 Achilles', _12 the Churchill 95 mm howitzer, _21 'Churchill MK VII', _30 'Research: Cruiser Tank Comet I', royal_canadian_artillery_20 the Churchill Mk.IV and Mk.VI, royal_commandos_00 the Achilles. Not royal_engineers_11, whose Blitzkrieg version keeps the stock node's screen name (the AVRE's): a node Blitzkrieg keeps as the stock one is Hedgefire's state, its gate kept (docs/blitzkrieg-architecture.md, rule 10).",
   "inventory": [
     {
       "army": "allies",
@@ -967,6 +1036,953 @@
       ],
       "research": [],
       "submenu": []
+    },
+    {
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd",
+          "stock": false,
+          "cell": 7,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_cw_wasp_uc.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [],
+      "submenu": [
+        "abilities/building_submenue_cw.rgd"
+      ]
+    },
+    {
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd",
+          "stock": false,
+          "cell": 7,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_cw_wasp_uc.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [],
+      "submenu": [
+        "abilities/building_submenue_cw.rgd"
+      ]
+    },
+    {
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_captain_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd",
+          "stock": false,
+          "cell": 5,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_captain_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_commandos.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_cw_tetrarch_cs.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/c15ta_armoured_truck_squad.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_british_c15ta.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/m3_halftrack_t48_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/m16_halftrack_squad.rgd",
+          "stock": false,
+          "cell": 8,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_captain_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad_build.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_captain_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_british_c15ta.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/autocar_75mm_squad.rgd",
+          "stock": false,
+          "cell": 5,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_canadian_artillery.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_commandos.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd",
+          "stock": false,
+          "cell": 5,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_captain_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_commandos.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_cw_tetrarch_cs.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd",
+          "stock": false,
+          "cell": 7,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_captain_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad.rgd",
+          "from": "sbps/races/allies_commonwealth/vehicles/staghound_armoured_car_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_captain_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [],
+      "submenu": [
+        "abilities/building_submenue.rgd"
+      ]
+    },
+    {
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_command_tank_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers_21.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers.rgd",
+              "present": true,
+              "reason": "display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/crusader_aa_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/sherman_v_squad.rgd",
+          "stock": false,
+          "cell": 6,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad.rgd",
+          "from": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd",
+          "stock": false,
+          "cell": 5,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers_11.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_captain_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_commandos.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/comet_squad.rgd",
+          "stock": false,
+          "cell": 7,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_command_tank_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers_30.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_unary_expr",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_unary_expr",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_command_tank_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers_01.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers.rgd",
+              "present": true,
+              "reason": "display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_command_tank_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_canadian_artillery.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_command_tank_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers_12.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_engineers.rgd",
+              "present": true,
+              "reason": "display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_captain_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/royal_commandos.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        }
+      ],
+      "research": [],
+      "submenu": [
+        "abilities/building_submenue_cw_armoured_truck.rgd"
+      ]
     }
   ],
   "research_elsewhere": {
@@ -975,8 +1991,17 @@
     ]
   },
   "rewards": {
+    "upgrade/upgrade_cw_wasp_uc.rgd": [
+      "medals/reward_cw_01_wasp_carrier.rgd"
+    ],
     "upgrade/upgrade_allied_m36b1.rgd": [
       "medals/reward_us_04_m36.rgd"
+    ],
+    "upgrade/upgrade_british_c15ta.rgd": [
+      "medals/reward_cw_00_c15ta.rgd"
+    ],
+    "upgrade/upgrade_cw_tetrarch_cs.rgd": [
+      "medals/reward_cw_03_tetrarch_cs.rgd"
     ],
     "upgrade/upgrade_allied_m24.rgd": [
       "medals/reward_us_02_m24.rgd"
@@ -1093,22 +2118,96 @@
       "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount.rgd"
     },
     {
+      "pattern": "/tank_gun_he/cw_17_pounder_achilles_gun_he",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/cw_17_pounder_achilles_gun",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun_he/cw_20mm_crusader_he",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_40mm_bofors_aa_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun(_he)?/cw_77mm_comet_gun",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/cw_2_pounder_(daimler|tetrarch)_gun",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_tetrarch_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/cw_75mm_qf_churchill_gun_he",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/cw_75mm_qf_churchill_gun",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_qf_6_pdr_churchill_gun.rgd"
+    },
+    {
+      "pattern": "/light_machine_gun/bren_mark_2_lmg_dingo",
+      "reference": "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_carrier.rgd"
+    },
+    {
+      "pattern": "/flame_throwers/wasp_carrier_flamethrower",
+      "reference": "weapon/allies_cw/flame_throwers/commonwealth_flamethrower.rgd",
+      "range_factor": 1.5
+    },
+    {
+      "pattern": "/mortar/flammenwerfer_dot",
+      "reference": "weapon/axis_pe/ballistic_weapon/mortar/incendiary_mortar_dot.rgd"
+    },
+    {
+      "pattern": "^weapon/plane_weapons/stuka_bomb\\.rgd$",
+      "reference": "weapon/plane_weapons/five_hundred_pound.rgd"
+    },
+    {
+      "pattern": "/howitzer/cw_qf_95mm_churchill_gun_direct",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_close_support_tetrarch_gun.rgd"
+    },
+    {
+      "pattern": "/howitzer/cw_qf_95mm_churchill_gun",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_close_support_tetrarch_gun.rgd",
+      "range_factor": 2.3333
+    },
+    {
+      "pattern": "/tank_gun_he/m3_75mm_m4a4_sherman_gun_he",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd"
+    },
+    {
+      "pattern": "/light_machine_gun/m1919a4_hull_sherman_5",
+      "reference": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_hull.rgd"
+    },
+    {
+      "pattern": "/tank_gun/cw_m3_75mm_m4a4_sherman_gun",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd"
+    },
+    {
+      "pattern": "/rockets/rp3_rocket",
+      "reference": "weapon/allies/ballistic_weapon/rockets/calliope.rgd",
+      "range_factor": 0.8
+    },
+    {
       "pattern": "^weapon/(ammo_explosions|ammo_explosions_small|ammo_truck_explosion|fuel_burning)\\.rgd$",
       "reference": null
     }
   ],
-  "weapon_references_note": "Per weapon this build copies, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot item an ammunition or long-range ability gives, a barrage, a wreck's cook-off), the first entry whose pattern its Blitzkrieg path matches gives the stock weapon it is scaled against, one Blitzkrieg holds too, so that the ratio is Blitzkrieg's own balance (the agent's calls by role, 2026-12-09): the 75 mm and 76 mm tank guns, their HE, HEAT, HVAP and stun rounds, the Autocar's and the M8 Scott's 75 mm the M4 Sherman's 75 mm gun (Blitzkrieg holds no version of the stock upgunned 76 mm, so it cannot set a ratio); the 90 mm guns the Pershing's; the 37 mm guns the Greyhound's, but the Stuart's 37 mm HE the 75 mm gun and the Jumbo's 76 mm HEAT shot the Greyhound's 37 mm gun, each a gun that hits as it does (an area round, a direct hit: config/blitzkrieg-copies.json scale.area_radius), or its damage would stay on Blitzkrieg's scale; the Sherman 105's howitzer and the Priest's the stock 105 mm howitzer, the Sherman 105 at the Sherman's ranges, the Priest at Blitzkrieg's (its barrage reaches as its ability does); the T48's 57 mm the stock 57 mm gun; the Autocar's HE shot (Blitzkrieg's 251/22 Pak 40) the stock Geschuetzwagen's Pak 40; the jeep's recoilless rifle the stock one; the M21's 81 mm mortar the stock 60 mm mortar, as the US 81 mm team follows it (config/blitzkrieg-weapons.json); the Calliope jeep's rockets the Calliope's; the .50 cal mounts their stock mounts. `ranges`: the stock weapon whose ranges it takes, null to keep Blitzkrieg's, absent the reference's. `range_factor` multiplies them after, for a long-range mode: Blitzkrieg's own range over its reference gun's (the M8 Scott's long range 90 m and the Sherman 105's indirect fire 95 m over the 75 mm gun's 60 m, the Autocar's high-angle fire 200 m over 60 m). A null reference keeps Blitzkrieg's numbers: a destroyed vehicle's ammunition cooking off and its fuel burning, which no stock weapon does (Blitzkrieg's infantry has the stock hit points, 65 to 80).",
+  "weapon_references_note": "Per weapon this build copies, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot item an ammunition or long-range ability gives, a barrage, a wreck's cook-off), the first entry whose pattern its Blitzkrieg path matches gives the stock weapon it is scaled against, one Blitzkrieg holds too, so that the ratio is Blitzkrieg's own balance (the agent's calls by role, 2026-12-09): the 75 mm and 76 mm tank guns, their HE, HEAT, HVAP and stun rounds, the Autocar's and the M8 Scott's 75 mm the M4 Sherman's 75 mm gun (Blitzkrieg holds no version of the stock upgunned 76 mm, so it cannot set a ratio); the 90 mm guns the Pershing's; the 37 mm guns the Greyhound's, but the Stuart's 37 mm HE the 75 mm gun and the Jumbo's 76 mm HEAT shot the Greyhound's 37 mm gun, each a gun that hits as it does (an area round, a direct hit: config/blitzkrieg-copies.json scale.area_radius), or its damage would stay on Blitzkrieg's scale; the Sherman 105's howitzer and the Priest's the stock 105 mm howitzer, the Sherman 105 at the Sherman's ranges, the Priest at Blitzkrieg's (its barrage reaches as its ability does); the T48's 57 mm the stock 57 mm gun; the Autocar's HE shot (Blitzkrieg's 251/22 Pak 40) the stock Geschuetzwagen's Pak 40; the jeep's recoilless rifle the stock one; the M21's 81 mm mortar the stock 60 mm mortar, as the US 81 mm team follows it (config/blitzkrieg-weapons.json); the Calliope jeep's rockets the Calliope's; the .50 cal mounts their stock mounts. `ranges`: the stock weapon whose ranges it takes, null to keep Blitzkrieg's, absent the reference's. `range_factor` multiplies them after, for a long-range mode: Blitzkrieg's own range over its reference gun's (the M8 Scott's long range 90 m and the Sherman 105's indirect fire 95 m over the 75 mm gun's 60 m, the Autocar's high-angle fire 200 m over 60 m). A null reference keeps Blitzkrieg's numbers: a destroyed vehicle's ammunition cooking off and its fuel burning, which no stock weapon does (Blitzkrieg's infantry has the stock hit points, 65 to 80). British (2026-12-10): the 17-pounder the Firefly's, the 2-pounders the Tetrarch's, the Churchill's QF 75 mm (a direct hit) the Churchill's 6-pounder; the Comet's 77 mm, whose rounds hit by an area, and every high-explosive round the Cromwell's 75 mm; the Crusader's 20 mm (an area round) the Bofors, Blitzkrieg's own area round, where the stock 20 mm guns hit directly; the Dingo's Bren the Bren carrier's; the Wasp's flamethrower the British infantry flamethrower's, reaching half as far again as it, as Blitzkrieg's does (30 m against 20; the Crocodile's flame projector hits by an area); its burning ground the incendiary mortar's (Blitzkrieg's holds the same numbers); the Stuka bomb that Blitzkrieg's Royal Engineers sappers detonate when held with hold ground on (a self-destruction) the stock 500-pound bomb. The Churchill 95 mm's howitzer the Tetrarch CS's (the stock British close-support tank howitzer), its indirect mode reaching 2.33 times as far as its direct one, as Blitzkrieg's does (140 m against 60); the Sherman V's 75 mm and its high-explosive round the M4's 75 mm (the same gun) and its hull machine gun the stock hull M1919A4. The Tulip's RP-3 rockets, fired from a tank as the Calliope's are, the Calliope's, reaching four fifths as far as it, as Blitzkrieg's do (200 m against 250).",
   "name_fixes": {
     "upgrade\\armory_advanced_self_repair.lua": "upgrade\\allies\\armory_advanced_self_repair.lua",
     "abilities\\allies_defensive_smokecloud.lua": "abilities\\defensive_smokecloud.lua",
-    "weapon\\allies\\small_arms\\machine_gun\\heavy_machine_gun\\m2hb_jeep_hmg.rgd": "weapon\\allies\\small_arms\\machine_gun\\heavy_machine_gun\\m2hb_jeep_hmg.lua"
+    " abilities\\commonwealth_comet_apds.lua": "abilities\\commonwealth_comet_apds.lua",
+    "abilities\\ability_axis_round_up_armour_piercing.lua": "abilities\\ability_cmnw_at_gun_armor_piercing_rounds"
   },
-  "name_fixes_note": "Names Blitzkrieg's vehicles give that no file answers, and the file each evidently means (as config/blitzkrieg-copies.json team.references does for the teams): the self repair upgrade is in upgrade/allies, the smoke cloud has no allies_ prefix, and the .50 cal jeep names its machine gun with the binary file's extension (.rgd), which the copier did not follow: the copy stood unarmed until scripts/check-blitzkrieg-references.js began to refuse such names (2026-12-10).",
+  "name_fixes_note": "Names Blitzkrieg's vehicles give that no file answers, and the file each evidently means (as config/blitzkrieg-copies.json team.references does for the teams): the self repair upgrade is in upgrade/allies, the smoke cloud has no allies_ prefix; the British Comet names its targeted APDS ability with a leading space, and its other APDS ability gives an ability's file name as its icon, where the stock APDS ability's icon is evidently meant (2026-12-10). A name with the binary file's extension (.rgd) is read as its .lua name by the copier itself (scripts/lib/blitzkrieg-copy.js): the .50 cal jeep's machine gun (its copy stood unarmed until scripts/check-blitzkrieg-references.js began to refuse such names, 2026-12-10), and among the British the Churchill 95 mm's and the Sherman V's own entities, the Sherman V's gun and shells, the Achilles' shells, the Tulip rockets' slot item and rocket, and the Stuka bomb's projectile (2026-12-10), one leading to the next.",
   "drop": [
     "^type_cover/tp_tankcrew\\.rgd$",
-    "^upgrade/axis/items/axis_stug_top_mg42\\.rgd$"
+    "^upgrade/axis/items/axis_stug_top_mg42\\.rgd$",
+    "^upgrade/allies_cw/sapper_re_in_bren\\.rgd$",
+    "^critical/vehicle_crew_stunned\\.rgd$"
   ],
-  "drop_note": "Fields naming a file that exists nowhere, in Blitzkrieg, the stock data or the mod (Blitzkrieg's own data errors, which its game ignores): emptied.",
+  "drop_note": "Fields naming a file that exists nowhere, in Blitzkrieg, the stock data or the mod (Blitzkrieg's own data errors, which its game ignores): emptied. British (2026-12-10): the Royal Engineers' repair carrier applies an upgrade on its spawn that no file holds, and the Daimlers' 2-pounder names a vehicle crew stun critical that neither game holds (nor any file like it).",
   "research_more": {
     "upgrade/allies/armory_advanced_self_repair.rgd": [
       "ebps/races/allies/buildings/support_weapons.rgd"
@@ -1117,6 +2216,8 @@
   "research_more_note": "Research a gate of the copies' abilities names (not a squad's gate, which the inventory reads), with the building Blitzkrieg sells it in: the US tanks' advanced self repair at the Weapon Support Center (read from reference/blitzkrieg, 2026-12-09).",
   "panel_cells": {
     "abilities/building_submenue.rgd": 11,
+    "abilities/building_submenue_cw.rgd": 11,
+    "abilities/building_submenue_cw_armoured_truck.rgd": 11,
     "upgrade/allies/armory_advanced_self_repair.rgd": 8,
     "upgrade/allies/armory_hvss.rgd": 5,
     "upgrade/allies/research/motorpool_upgrade.rgd": 9,

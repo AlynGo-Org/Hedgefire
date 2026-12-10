@@ -10,7 +10,12 @@
 //      production layer puts there (their cells are the owner's, 2026-12-07), which never move;
 //   2. Blitzkrieg's: its submenu toggle, its research, and its squads of the inventory, at Blitzkrieg's
 //      cell and page (squads Blitzkrieg gives one cell are a doctrine's or a reward's alternatives);
-//   3. the building's own squads, at their stock cell on the main page.
+//   3. the building's own squads, at their stock cell (the cell weapon production gives the British HQ
+//      truck's command trucks, its menu_cells) on the main page.
+// A weapon shop's building (the British HQ truck) has the shop's pages beside the submenu, and the two
+// never show together (config/weapon-production.json shops[].page_mark): its page buttons show on the main
+// page only, Back on neither (only on a shop page), and its weapon stand-ins belong to the shop's pages,
+// which this layer leaves alone; build-blitzkrieg-vehicles.js hides the toggle while a page is open.
 // A squad or button whose cell is taken moves, with the squads that share its cell, to the first cell
 // free on its page, else on the other page (a squad, where the building has the submenu); a button to the
 // first cell free on both pages. The build fails where none is free. `data`: the building as a writer
@@ -114,15 +119,21 @@ function layout(building, data = null) {
   const hasSubmenu = spec.submenu.length > 0;
   const squads = new Map();
   const buttons = new Map();
+  const shop = production.shopOf(building);
+  if (shop && hasSubmenu) {
+    assert.equal(shop.page_mark, MARK, `${building}: config/weapon-production.json shops[].page_mark must be ${MARK}, so that the shop's page buttons hide on the submenu`);
+  }
+  const pageButtons = new Set(shop ? production.PAGES.map(page => production.pageButtonRelative(shop.list, page, shop.cells[page])) : []);
+  const standins = new Set(shop ? production.weaponsOf(shop).map(weapon => production.madeSquad(shop, weapon)) : []);
 
   // 1. The building's own upgrades and abilities, and the teams.
   for (const upgrade of tables(get(source, 'upgrade_ext')).flatMap(table => strings(table.value)).filter(u => !OWN.upgrades.has(u))) {
     const cell = buttonCell(upgrade, 'upgrade_bag');
     if (cell > 0) take(cell, 'both', upgrade, 'building');
   }
-  for (const ability of strings(get(get(source, 'ability_ext'), 'abilities')).filter(a => !OWN.abilities.has(a))) {
+  for (const ability of strings(get(get(source, 'ability_ext'), 'abilities')).filter(a => !OWN.abilities.has(a) && a !== production.BACK)) {
     const cell = buttonCell(ability, 'ability_bag');
-    if (cell > 0) take(cell, 'both', ability, 'building');
+    if (cell > 0) take(cell, pageButtons.has(ability) ? 'main' : 'both', ability, 'building');
   }
   const teams = teamsIn(building);
   for (const team of teams) {
@@ -168,10 +179,11 @@ function layout(building, data = null) {
       }
     } else displaced.push({members: group.map(squad => squad.file), pages: group.map(squad => squad.page), from: cell, kind: 'blitzkrieg'});
   }
-  // 3. The building's own squads, at their stock cell (a Hedgefire squad's own) on the main page.
+  // 3. The building's own squads, at their stock cell (a Hedgefire squad's own; the cell weapon production
+  // gives a shop's squad out of the build menu) on the main page.
   const teamSquads = new Set(teams.map(team => team.squad));
-  const own = strings(get(get(source, 'spawner_ext'), 'squad_table')).filter(s => !teamSquads.has(s) && !OWN.squads.has(s));
-  const ownCell = squad => get(get(vanilla(squad) ?? current(squad), 'squad_ui_ext'), 'ui_group_position');
+  const own = strings(get(get(source, 'spawner_ext'), 'squad_table')).filter(s => !teamSquads.has(s) && !OWN.squads.has(s) && !standins.has(s));
+  const ownCell = squad => production.ownerOf(squad)?.menu_cells?.[squad] ?? get(get(vanilla(squad) ?? current(squad), 'squad_ui_ext'), 'ui_group_position');
   for (const [cell, group] of byCell(own, ownCell)) {
     if (freeOfLayer(cell, 'main')) {
       for (const squad of group) {
@@ -283,7 +295,11 @@ function apply(relative, data) {
   const place = places().get(relative);
   if (!place) return null;
   if (relative.startsWith('sbps/')) {
-    lib.setField(lib.field(data, 'squad_ui_ext').value, 'ui_group_position', place.cell);
+    const ui = lib.field(data, 'squad_ui_ext').value;
+    // A squad in a production build menu shows at the menu's button (the British HQ truck's cell 5), not in
+    // its own cell: weapon production takes the truck's two command trucks out of it, applied before this.
+    assert(!get(ui, 'use_production_build_menu'), `${relative}: in a production build menu, where its cell ${place.cell} would not show`);
+    lib.setField(ui, 'ui_group_position', place.cell);
     const requirements = production.requirementsOf(relative, data);
     stripMarks(requirements);
     if (place.submenu && place.page !== 'both') production.putRequirement(requirements, markNode(place.page === 'sub'), relative);

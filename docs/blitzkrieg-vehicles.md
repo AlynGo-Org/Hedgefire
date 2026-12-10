@@ -292,6 +292,60 @@ before the copies (26 squad blueprints missing, run `20261209T222301Z`), green w
 - **Not covered in game:** the buttons pressed by a player (no script call makes a building produce for
   the tester, and posted clicks do not cover vehicle buttons): the owner's manual scene.
 
+## As built (British, 2026-12-10)
+
+Plan: [plans/2026-12-10-blitzkrieg-vehicles-british.md](plans/2026-12-10-blitzkrieg-vehicles-british.md), on the
+US machinery; its Measured section and rulings hold the facts this section rests on.
+
+- **The trucks.** Blitzkrieg's British vehicles come from four truck entities: the HQ truck and its second form
+  (`vehicles/hq.rgd`, `hq_reinforcement.rgd`, the same list), the Field Support truck (`soldiers_hq.rgd`) and the
+  Armoured Command truck (`armoured_hq.rgd`). Their lists also add infantry and team squads, which stay out
+  (the inventory takes a squad only when its first loadout entity's unit types name `vehicle`). 27 vehicles,
+  every path lower case (Blitzkrieg spells some in mixed case).
+- **Two stock squads Blitzkrieg fields otherwise**, the Staghound (the stock reward of the Armoured Command
+  truck, Blitzkrieg's a Field Support truck unit with the Captain) and the AVRE (the stock Royal Engineers'
+  call-in, Blitzkrieg's an Armoured Command truck unit), are copied from Blitzkrieg under the stock prefix
+  (`hedgefire_bk_`), so the stock squads keep their reward and call-in; a stock squad whose Blitzkrieg version
+  requires what the stock file does (the US jeep, the CCKW truck with its Barracks) is placed as it is.
+- **Gates.** Blitzkrieg's British tree nodes (`royal_engineers_01`, `_10`, `_12`, `_21`, `_30`,
+  `royal_canadian_artillery_11`, `_20`, `royal_commandos_00`; config `commander_node_pattern`) stand for their
+  doctrines; `royal_engineers_11`, which Blitzkrieg keeps as the stock node (the same screen name), stays
+  Hedgefire's own node. The officers' upgrades (Lieutenant, Captain, Command Tank) are stock state the race's
+  start actions hold while an officer lives. Three reward medals: the Wasp, the C15TA armoured truck (in
+  place of the Kangaroo) and the Tetrarch CS. The Armoured Command truck's submenu toggle needs the Royal
+  Engineers, as in Blitzkrieg.
+- **Scale** (design item 5; references in config `references`): the Churchills on the stock Churchill but
+  their speed on the AVRE (Blitzkrieg's Churchill call-in alone moves at 1.3, its built Churchills at 2.5);
+  the Daimlers on the M8 Greyhound, the C15TAs on the jeep, the Comet and Crusader AA on the Cromwell, the
+  Sherman V on the US M4, the Achilles on the US M10 (its speed comes out at 9.05: Blitzkrieg's is a third
+  faster than its M10). Every weapon on a stock weapon of its role that hits as it does (the 17-pounder the
+  Firefly's, the 2-pounders the Tetrarch's, the 95 mm howitzer the Tetrarch CS's, the Wasp's flamethrower the
+  infantry one's reaching 1.5 times as far, the Tulip's RP-3 rockets the Calliope's).
+- **Veterancy.** Blitzkrieg gives its British vehicles combat ranks; Hedgefire's British earn ranks through
+  their officers only, so the copies take the rank table of the stock Cromwell: no combat ranks, as every
+  British vehicle.
+- **Names.** A name with the binary extension (`.rgd`) is read as its `.lua` name by the copier itself
+  (`scripts/lib/blitzkrieg-copy.js`): the Churchill 95 mm's and the Sherman V's squads named their own
+  entities so, one name leading to the next. The Comet's APDS ability named with a leading space and an
+  ability file name given as an icon are fixed in config `name_fixes`; two names nothing answers dropped.
+- **Art.** 19 models, 45 icons, 3 actions and the Stuka bomb's low-angle munition (1,573 files with the US
+  ones); the copier also takes the textures a model's actions swap in (the C15TA's ambulance) and a mesh
+  Blitzkrieg ships alone (the 100 kg bomb); stand-ins for the Churchill's `2ex_` maps and the Sherman V's
+  occlusion map; the Churchills' turret and suspension sounds, which the stock Churchill names too, silent
+  as in both games.
+- **The panels** (report `layouts`): HQ trucks, main page Tommies 1, Lieutenant 2, Bren carrier 3, the
+  Replacement Depot 4, Field Support and Armoured Command trucks 5 and 6, the shop's page buttons 7, 8, 10,
+  setup 9, the vehicles' toggle 11; submenu C15TA ambulance 1, Wasp 2, Daimler armoured car 3, Daimler scout
+  car 5 (Blitzkrieg's 4 is the Replacement Depot's), the repair carrier 7. The shop's page buttons hide while
+  the submenu is open and the toggle while a page is open (config/weapon-production.json `shops[].page_mark`).
+  Field Support truck: Sappers 1, Captain 2, Stuart 3, row 2's teams 4 to 7 on the main page; the submenu
+  holds its ten vehicles at Blitzkrieg's cells. Armoured Command truck: Cromwell (or the Kangaroo reward) 1,
+  Crusader AA 2, Firefly 3, Achilles or the Royal Artillery's Churchill 4, Command Tank (or the Staghound
+  reward) 5, Sherman V 6, Comet 7; submenu the five Churchills 1 to 5.
+- **Other builds.** Smart retreat leaves the C15TAs and three Churchills, which have a reinforce radius, out
+  of the retreat points with the half-tracks, and counts the repair carrier's Royal Engineers sappers among
+  the engineers; the lobby's Infantry only option locks the new vehicles.
+
 ## Proposed inventory (2026-12-09, for the owner's approval)
 
 Read from `reference/blitzkrieg` (the patch layer over the base) against the stock data: the vehicle

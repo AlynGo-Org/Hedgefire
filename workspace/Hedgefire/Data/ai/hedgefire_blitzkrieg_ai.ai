@@ -9,6 +9,7 @@
 -- Settings
 s_CombatHistoryTicks_Quick = 4 * 1 -- data/ai/tactics/tactics.ai
 s_NearClumpDistanceCap_107mm_Mortar = 100 -- data/ai/tactics/tactics-positiontargetfilters.ai
+s_NearClumpDistanceCap_Churchill_95mm_Barrage = 120 -- data/ai/tactics/tactics-positiontargetfilters.ai
 s_NearClumpDistanceCap_M2_Mortar = 75 -- data/ai/tactics/tactics-positiontargetfilters.ai
 s_NearClumpDistanceCap_M21_Mortar_HE = 70 -- data/ai/tactics/tactics-positiontargetfilters.ai
 s_NearClumpDistanceCap_Priest = 180 -- data/ai/tactics/tactics-positiontargetfilters.ai
@@ -115,6 +116,16 @@ function PositionTargetFilter_BestClump_107mm_Mortar(squad)
 end
 
 -- From data/ai/tactics/tactics-positiontargetfilters.ai
+function PositionTargetFilter_BestClump_Churchill_95mm_Barrage(squad)
+	local i = AIPlayer_GetFowBestClumpIdx(s_selfplayer, squad, s_NearClumpDistanceCap_Churchill_95mm_Barrage)
+	if i < 0 then
+		return World_Pos(COORD_INVALID, COORD_INVALID, COORD_INVALID)
+	end
+
+	return AIPlayer_GetClumpPosition(s_selfplayer,i)
+end
+
+-- From data/ai/tactics/tactics-positiontargetfilters.ai
 function PositionTargetFilter_BestClump_M2_Mortar(squad)
 	--local sim_squad = AISquad_ConvertToSimSquad(squad) Tested and so far worked need future implemantation
 	--local rank = Squad_GetVeterancyRank(sim_squad)
@@ -172,6 +183,11 @@ end
 -- From data/ai/tactics/tactics-positiontargetfilters.ai
 function TacticDemand_NearEnemyClump_107mm_Mortar(squad,near_entities,near_squads)
 	return TacticDemand_Boolean(squad, have_clumps_near_range, {s_NearClumpDistanceCap_107mm_Mortar})
+end
+
+-- From data/ai/tactics/tactics-positiontargetfilters.ai
+function TacticDemand_NearEnemyClump_Churchill_95mm_Barrage(squad,near_entities,near_squads)
+	return TacticDemand_Boolean(squad, have_clumps_near_range, {s_NearClumpDistanceCap_Churchill_95mm_Barrage})
 end
 
 -- From data/ai/tactics/tactics-positiontargetfilters.ai

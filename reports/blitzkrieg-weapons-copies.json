@@ -4539,7 +4539,7 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
-      "sha256": "016edc41ac3af70ce5ed565f71ce69ac445bbd6078c674de83c00f5258584c5c"
+      "sha256": "1d95ff01e30cbf87f722386f3a3e6fec6f17d931fe3025d3e73867b4112ae1c3"
     },
     {
       "file": "abilities/mortar_camouflage_toggled.rgd",
@@ -4644,7 +4644,7 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
-      "sha256": "e93060248cae29196f12b3565facdd4c6b89235f62928d6ef309e14115ce25c0"
+      "sha256": "933a94dda585d8123a1ac8defced4329fa06396f794a6774f4e93ec77fb6c2d6"
     },
     {
       "file": "ebps/races/allies_commonwealth/soldiers/mortar_4_2_inch_gunner.rgd",
@@ -4724,7 +4724,7 @@
     {
       "file": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
       "from": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
-      "sha256": "a40bb99257d8179937e1f940c15302b29c8326da487042a5049e4fbf71bed5b3"
+      "sha256": "ef009d5c95757fc26f0c51b6d1cf844830e178ae436bae8ee77c17ff19b8bbd0"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
@@ -4774,7 +4774,7 @@
     {
       "file": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
       "from": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
-      "sha256": "788d4ad38eec6cffb81007b84524d8419e6dcd3fabf2cb61120ff90ddd14c1b3"
+      "sha256": "e3722af233f4b993b480debd23f3b428ee01487c489d104666ae18795a723ae1"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer.rgd",

@@ -1221,15 +1221,15 @@
     },
     {
       "file": "abilities/hedgefire_weapons_page_machine_guns_allied_10.rgd",
-      "sha256": "c76fb4e612c2c7b10a2b05156d002338d3083e79e15fad8ba3dcd1af234f2347"
+      "sha256": "74971dbc20ad39588bbecbcf3c93c0a2e6aa1c28ebe86d02ae7468cb3bc29b90"
     },
     {
       "file": "abilities/hedgefire_weapons_page_anti_tank_allied_7.rgd",
-      "sha256": "b202ee800e3faff9dbcf322d5604a315c3c9bbab227d0ea388792ef230ed0210"
+      "sha256": "0125c6364a1d13dc0af69daf88f5f6de06453fa28a52bcb06cbba05a688c6d68"
     },
     {
       "file": "abilities/hedgefire_weapons_page_rifles_allied_8.rgd",
-      "sha256": "410b33850555d2461ccaac456da511283e6e193aed1f906c2e080034cb963695"
+      "sha256": "d89a9ec18a421edac80fd4e2ca794dc4086e3ecc83cb29d68d8a95af7b85f39c"
     },
     {
       "file": "abilities/hedgefire_weapons_page_anti_tank_axis_8.rgd",
@@ -1837,7 +1837,7 @@
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
-      "sha256": "d7f1bc8611a11a647a1ff381642334ad42ff9ae9f56d898bb58787f1c23bb1e3"
+      "sha256": "e3aae31ec30d878532f06aaa841520e7c26d43a527d746efbc755e2dec928978"
     },
     {
       "file": "ebps/races/axis/buildings/platoon_support_building.rgd",
@@ -1861,19 +1861,19 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.rgd",
-      "sha256": "5cda737bc0941dfaf716bf6a60257017bb027efbdf7095665f346479809678a4"
+      "sha256": "2e01909d9277ac8cfbab159f66fab58d79e1f30f2251ff893af0a5b3914d8843"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad.rgd",
-      "sha256": "25d64bb68653704f2acbcf897d958141b76b83806987244aa0f80105fca8ba8d"
+      "sha256": "4d06ac3265e2f777e77aa4dcbf532a6b779f6ec6a2163b5aed328bb5e1a82698"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/eselschreck_squad.rgd",
-      "sha256": "fab913226c1a5de45d12abfff28138178ed3ffde7c5ec4b40b20f2a7e88c0453"
+      "sha256": "64133c218a24988c4c21885e124306cd08abff50119899d1892d04c9bea1e174"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.rgd",
-      "sha256": "71aa56f9ec0fc75bf8dd1f74db5a07c7bf32fd4ca153544fff89a8de487dc8b2"
+      "sha256": "6c007d0c2061d1c48098d9c9f06eb04ad323129f9b0f783733b2a476835bf985"
     },
     {
       "file": "upgrade/allies/allies_resource_upgrade.rgd",

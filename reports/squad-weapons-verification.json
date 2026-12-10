@@ -986,7 +986,7 @@
         3
       ],
       "cells": {
-        "anti_tank": 9,
+        "anti_tank": 7,
         "machine_gun": 12
       },
       "companions": [],
@@ -2175,7 +2175,7 @@
         3
       ],
       "cells": {
-        "anti_tank": 9,
+        "anti_tank": 7,
         "machine_gun": 12
       },
       "companions": [],
@@ -2511,6 +2511,24 @@
       "written_by": "build-squad-weapons.js"
     },
     {
+      "relative": "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
       "can_pick_up": [
         true,
@@ -2587,6 +2605,24 @@
       ],
       "upgrade_count_unlimited": true,
       "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/tommy_squad_starting.rgd",
@@ -3228,7 +3264,7 @@
         3
       ],
       "cells": {
-        "anti_tank": 9,
+        "anti_tank": 7,
         "machine_gun": 12
       },
       "companions": [],
@@ -5594,11 +5630,11 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
-      "sha256": "9a94df08791f412145b8d1e4a06bc69ca8c03c79e2ddec92e2826d0b621fd2a6"
+      "sha256": "8f61882dde57d4eadd51b0c7ee3936d1e4baf3b7e54a8d67e1fa5e5054a660a2"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
-      "sha256": "605393577b4441343ddad8b7e3b97e6f842fd49db03ba41deb543ba356b2fdda"
+      "sha256": "9d6e9df6c2f83305caf18de2525bcfab959d89d961f5c4b837f1358bdd45ed85"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_starting.rgd",

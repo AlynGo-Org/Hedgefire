@@ -307,6 +307,398 @@
       "buttons": []
     },
     {
+      "building": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "submenu": true,
+      "squads": [
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
+          "cell": 2,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad.rgd",
+          "cell": 3,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.rgd",
+          "cell": 5,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/eselschreck_squad.rgd",
+          "cell": 6,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.rgd",
+          "cell": 6,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd",
+          "cell": 1,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd",
+          "cell": 2,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd",
+          "cell": 3,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd",
+          "cell": 5,
+          "page": "sub",
+          "kind": "blitzkrieg",
+          "moved_from": 4
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd",
+          "cell": 7,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        }
+      ],
+      "buttons": [
+        {
+          "file": "abilities/building_submenue_cw.rgd",
+          "cell": 11,
+          "kind": "submenu"
+        }
+      ]
+    },
+    {
+      "building": "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd",
+      "submenu": true,
+      "squads": [
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
+          "cell": 2,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad.rgd",
+          "cell": 3,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.rgd",
+          "cell": 5,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/eselschreck_squad.rgd",
+          "cell": 6,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.rgd",
+          "cell": 6,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd",
+          "cell": 1,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd",
+          "cell": 2,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd",
+          "cell": 3,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd",
+          "cell": 5,
+          "page": "sub",
+          "kind": "blitzkrieg",
+          "moved_from": 4
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd",
+          "cell": 7,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        }
+      ],
+      "buttons": [
+        {
+          "file": "abilities/building_submenue_cw.rgd",
+          "cell": 11,
+          "kind": "submenu"
+        }
+      ]
+    },
+    {
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "submenu": true,
+      "squads": [
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/captain.rgd",
+          "cell": 2,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
+          "cell": 3,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+          "cell": 4,
+          "page": "main",
+          "kind": "team"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
+          "cell": 5,
+          "page": "main",
+          "kind": "team"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
+          "cell": 6,
+          "page": "main",
+          "kind": "team"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
+          "cell": 7,
+          "page": "main",
+          "kind": "team"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/c15ta_armoured_truck_squad.rgd",
+          "cell": 1,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad_build.rgd",
+          "cell": 1,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd",
+          "cell": 2,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad.rgd",
+          "cell": 3,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/m3_halftrack_t48_squad.rgd",
+          "cell": 4,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd",
+          "cell": 5,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/autocar_75mm_squad.rgd",
+          "cell": 5,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd",
+          "cell": 5,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd",
+          "cell": 7,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/m16_halftrack_squad.rgd",
+          "cell": 8,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        }
+      ],
+      "buttons": [
+        {
+          "file": "abilities/building_submenue.rgd",
+          "cell": 11,
+          "kind": "submenu"
+        }
+      ]
+    },
+    {
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "submenu": true,
+      "squads": [
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad.rgd",
+          "cell": 1,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/crusader_aa_squad.rgd",
+          "cell": 2,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/sherman_firefly_squad.rgd",
+          "cell": 3,
+          "page": "main",
+          "kind": "own"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+          "cell": 4,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
+          "cell": 4,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/staghound_armoured_car_squad.rgd",
+          "cell": 5,
+          "page": "main",
+          "kind": "own",
+          "moved_from": 2
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/command_tank_squad.rgd",
+          "cell": 5,
+          "page": "main",
+          "kind": "own",
+          "moved_from": 2
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/sherman_v_squad.rgd",
+          "cell": 6,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/comet_squad.rgd",
+          "cell": 7,
+          "page": "main",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
+          "cell": 1,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
+          "cell": 2,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd",
+          "cell": 3,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd",
+          "cell": 4,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad.rgd",
+          "cell": 5,
+          "page": "sub",
+          "kind": "blitzkrieg"
+        }
+      ],
+      "buttons": [
+        {
+          "file": "abilities/building_submenue_cw_armoured_truck.rgd",
+          "cell": 11,
+          "kind": "submenu"
+        }
+      ]
+    },
+    {
       "building": "ebps/races/allies/buildings/support_weapons.rgd",
       "submenu": false,
       "squads": [
@@ -369,7 +761,9 @@
     }
   ],
   "toggles": [
-    "abilities/building_submenue.rgd"
+    "abilities/building_submenue.rgd",
+    "abilities/building_submenue_cw.rgd",
+    "abilities/building_submenue_cw_armoured_truck.rgd"
   ],
   "stock_prices": [
     {
@@ -1060,6 +1454,621 @@
           ]
         }
       }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "cell": 1,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/c15ta_ambulance_truck.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/jeep_squad.rgd",
+        "number_references": {
+          "cost_ext.time_cost.cost.fuel": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd"
+        },
+        "changes": {
+          "moving_ext.speed_max": [
+            6.5,
+            5.85
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            220,
+            201.6667
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "cell": 4,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/daimler_scout_car.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            220,
+            110
+          ],
+          "moving_ext.speed_max": [
+            8,
+            5.6889
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            240,
+            203.6364
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "cell": 7,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/bren_carrier_re_repair.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            215,
+            196.7021
+          ],
+          "moving_ext.speed_max": [
+            5.1,
+            7
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            250,
+            205.8824
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "cell": 2,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/bren_carrier_wasp.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            235,
+            215
+          ],
+          "moving_ext.speed_max": [
+            5.3,
+            7.2745
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            300,
+            247.0588
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "cell": 3,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            280,
+            140
+          ],
+          "moving_ext.speed_max": [
+            8,
+            5.6889
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            200,
+            169.697
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "cell": 2,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/stuart_recce_tank.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            300,
+            257.1429
+          ],
+          "moving_ext.speed_max": [
+            5.8,
+            6.5
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            300,
+            262.5
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            20,
+            30
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            45,
+            50.625
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "cell": 5,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/tetrarch_cs_light_tank.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            320,
+            300
+          ],
+          "moving_ext.speed_max": [
+            6.4,
+            8
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            360,
+            300
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/c15ta_armoured_truck_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "cell": 1,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/c15ta_armoured_truck_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/c15ta_armoured_truck.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/jeep_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6.5,
+            5.85
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            260,
+            238.3333
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m3_halftrack_t48_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "cell": 4,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/m3_halftrack_t48_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/m3_halftrack_t48.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6.44,
+            7
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            20,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m16_halftrack_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "cell": 8,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/m16_halftrack_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/m16_halftrack.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6.44,
+            7
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            35,
+            43.75
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad_build.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "cell": 1,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad_build.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/kangaroo_carrier.rgd",
+      "scale": "the entity is no copy of this build"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/autocar_75mm_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "cell": 5,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/autocar_75mm_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/autocar_75mm.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6,
+            6.5217
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            35,
+            43.75
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "cell": 5,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/tetrarch_light_tank_build.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            320,
+            300
+          ],
+          "moving_ext.speed_max": [
+            6.4,
+            8
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            360,
+            300
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "cell": 7,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/m21_mortar_halftrack.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6,
+            6.5217
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            35,
+            43.75
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "cell": 3,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/staghound_armoured_car.rgd",
+      "scale": "the entity is no copy of this build"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "cell": 3,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/churchill_mkvii_qf_75mm_tank.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/churchill_squad.rgd",
+        "number_references": {
+          "moving_ext.speed_max": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd"
+        },
+        "changes": {
+          "health_ext.hitpoints": [
+            1200,
+            1120
+          ],
+          "moving_ext.speed_max": [
+            2.5,
+            3.75
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            700,
+            600
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            75,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/crusader_aa_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "cell": 2,
+      "page": "main",
+      "copy": "sbps/races/allies_commonwealth/vehicles/crusader_aa_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/crusader_tank_aa.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            4.3,
+            3.3594
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            400,
+            410.2564
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            40,
+            70
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/sherman_v_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "cell": 6,
+      "page": "main",
+      "copy": "sbps/races/allies_commonwealth/vehicles/sherman_v_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/sherman_v.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            3.8,
+            4.8195
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            350,
+            358.5366
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            40,
+            90
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            40,
+            48.8889
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "cell": 5,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/churchill_avre.rgd",
+      "scale": "the entity is no copy of this build"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "cell": 1,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/churchill_tank_build.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/churchill_squad.rgd",
+        "number_references": {
+          "moving_ext.speed_max": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd"
+        },
+        "changes": {
+          "health_ext.hitpoints": [
+            750,
+            700
+          ],
+          "moving_ext.speed_max": [
+            2.5,
+            3.75
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            480,
+            411.4286
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            50,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/comet_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "cell": 7,
+      "page": "main",
+      "copy": "sbps/races/allies_commonwealth/vehicles/comet_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/comet_tank.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd",
+        "changes": {
+          "moving_ext.speed_max": [
+            6,
+            4.6875
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            470,
+            482.0513
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            60,
+            105
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "cell": 2,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/churchill_mkvi_tank.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/churchill_squad.rgd",
+        "number_references": {
+          "moving_ext.speed_max": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd"
+        },
+        "changes": {
+          "health_ext.hitpoints": [
+            750,
+            700
+          ],
+          "moving_ext.speed_max": [
+            2.5,
+            3.75
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            500,
+            428.5714
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            50,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "cell": 4,
+      "page": "main",
+      "copy": "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "scale": {
+        "reference": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
+        "changes": {
+          "health_ext.hitpoints": [
+            500,
+            363.6364
+          ],
+          "moving_ext.speed_max": [
+            6.8,
+            9.0667
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            430,
+            403.125
+          ],
+          "cost_ext.time_cost.cost.fuel": [
+            65,
+            102.1429
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            40,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "cell": 4,
+      "page": "sub",
+      "copy": "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/churchill_95mm.rgd",
+      "scale": {
+        "reference": "sbps/races/allies_commonwealth/vehicles/churchill_squad.rgd",
+        "number_references": {
+          "moving_ext.speed_max": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd"
+        },
+        "changes": {
+          "health_ext.hitpoints": [
+            750,
+            700
+          ],
+          "moving_ext.speed_max": [
+            2.5,
+            3.75
+          ],
+          "cost_ext.time_cost.cost.manpower": [
+            500,
+            428.5714
+          ],
+          "cost_ext.time_cost.time_seconds": [
+            50,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
+      "army": "allies_commonwealth",
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "cell": 4,
+      "page": "main",
+      "copy": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
+      "entity": "ebps/races/allies_commonwealth/vehicles/churchill_tank_build.rgd",
+      "scale": {
+        "scaled_by": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd"
+      }
     }
   ],
   "weapons": [
@@ -1124,6 +2133,447 @@
         "reload.duration.max": [
           6,
           4.2857
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/howitzer/cw_qf_95mm_churchill_gun_direct.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_close_support_tetrarch_gun.rgd",
+      "ratios": {
+        "damage": 2.6,
+        "accuracy": 0.7541,
+        "timings": {
+          "reload.duration": 3.8462
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          260,
+          169
+        ],
+        "damage.max": [
+          260,
+          169
+        ],
+        "accuracy.short": [
+          0.8,
+          0.7541
+        ],
+        "accuracy.medium": [
+          0.6,
+          0.7541
+        ],
+        "accuracy.long": [
+          0.5,
+          0.5656
+        ],
+        "accuracy.distant": [
+          0.4,
+          0.5656
+        ],
+        "reload.duration.min": [
+          25,
+          15.3846
+        ],
+        "reload.duration.max": [
+          25,
+          19.2308
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/howitzer/cw_qf_95mm_churchill_gun.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_close_support_tetrarch_gun.rgd",
+      "range_factor": 2.3333,
+      "ratios": {
+        "damage": 2.6,
+        "accuracy": 0.6557,
+        "timings": {
+          "reload.duration": 0.6923
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          30,
+          0
+        ],
+        "range.max": [
+          140,
+          93.332
+        ],
+        "range.mid.short": [
+          50,
+          23.333
+        ],
+        "range.mid.medium": [
+          70,
+          46.666
+        ],
+        "range.mid.long": [
+          90,
+          93.332
+        ],
+        "range.mid.distant": [
+          120,
+          93.332
+        ],
+        "damage.min": [
+          260,
+          169
+        ],
+        "damage.max": [
+          260,
+          169
+        ],
+        "accuracy.short": [
+          1,
+          0.6557
+        ],
+        "accuracy.medium": [
+          0.5,
+          0.6557
+        ],
+        "accuracy.long": [
+          0.25,
+          0.4918
+        ],
+        "accuracy.distant": [
+          0.25,
+          0.4918
+        ],
+        "reload.duration.min": [
+          4,
+          2.7692
+        ],
+        "reload.duration.max": [
+          5,
+          3.4615
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/rockets/rp3_rocket_l.rgd",
+      "reference": "weapon/allies/ballistic_weapon/rockets/calliope.rgd",
+      "range_factor": 0.8,
+      "ratios": {
+        "damage": 7,
+        "accuracy": 1.3714,
+        "timings": {},
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          35,
+          36
+        ],
+        "range.mid.short": [
+          30,
+          28.8
+        ],
+        "range.mid.medium": [
+          40,
+          48
+        ],
+        "range.mid.long": [
+          60,
+          200
+        ],
+        "range.mid.distant": [
+          75,
+          200
+        ],
+        "damage.min": [
+          350,
+          210
+        ],
+        "accuracy.medium": [
+          0.6,
+          0.6857
+        ],
+        "accuracy.long": [
+          0.5,
+          0.3429
+        ],
+        "accuracy.distant": [
+          0.3,
+          0.3429
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_17_pounder_achilles_gun_he.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd",
+      "ratios": {
+        "damage": 1.4667,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 0.7636
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.long": [
+          30,
+          40
+        ],
+        "damage.min": [
+          110,
+          128.3333
+        ],
+        "damage.max": [
+          110,
+          128.3333
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          4.2,
+          2.2909
+        ],
+        "reload.duration.max": [
+          4.2,
+          3.4364
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_20mm_crusader_he_aa.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_40mm_bofors_aa_gun.rgd",
+      "ratios": {
+        "damage": 0.1067,
+        "accuracy": 0.8833,
+        "timings": {
+          "burst.rate_of_fire": 11,
+          "burst.duration": 0.75,
+          "cooldown.duration": 0.8
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          60,
+          45
+        ],
+        "range.mid.short": [
+          20,
+          10
+        ],
+        "range.mid.medium": [
+          30,
+          25
+        ],
+        "range.mid.distant": [
+          55,
+          45
+        ],
+        "damage.min": [
+          3,
+          2.6667
+        ],
+        "damage.max": [
+          5,
+          3.7333
+        ],
+        "accuracy.short": [
+          0.85,
+          0.8833
+        ],
+        "accuracy.medium": [
+          0.9,
+          1
+        ],
+        "accuracy.long": [
+          0.6,
+          1
+        ],
+        "accuracy.distant": [
+          0.3,
+          1
+        ],
+        "cooldown.duration.min": [
+          3.5,
+          4
+        ],
+        "cooldown.duration.max": [
+          4.5,
+          4
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_20mm_crusader_he.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_40mm_bofors_aa_gun.rgd",
+      "ratios": {
+        "damage": 0.1067,
+        "accuracy": 0.8833,
+        "timings": {
+          "burst.rate_of_fire": 11,
+          "burst.duration": 0.75,
+          "cooldown.duration": 0.8
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          60,
+          45
+        ],
+        "range.mid.short": [
+          20,
+          10
+        ],
+        "range.mid.medium": [
+          30,
+          25
+        ],
+        "range.mid.distant": [
+          55,
+          45
+        ],
+        "damage.min": [
+          3,
+          2.6667
+        ],
+        "damage.max": [
+          5,
+          3.7333
+        ],
+        "accuracy.short": [
+          0.85,
+          0.8833
+        ],
+        "accuracy.medium": [
+          0.9,
+          1
+        ],
+        "accuracy.long": [
+          0.6,
+          1
+        ],
+        "accuracy.distant": [
+          0.3,
+          1
+        ],
+        "cooldown.duration.min": [
+          3.5,
+          4
+        ],
+        "cooldown.duration.max": [
+          4.5,
+          4
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_77mm_comet_gun_he.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd",
+      "ratios": {
+        "damage": 1.4667,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 0.6818
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.long": [
+          30,
+          40
+        ],
+        "damage.min": [
+          110,
+          128.3333
+        ],
+        "damage.max": [
+          110,
+          128.3333
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          3,
+          2.0455
+        ],
+        "reload.duration.max": [
+          4.5,
+          3.0682
         ]
       }
     },
@@ -1259,6 +2709,614 @@
       }
     },
     {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun_he/m3_75mm_m4a4_sherman_gun_he.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.1429,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 1.0909
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          35,
+          40
+        ],
+        "range.mid.distant": [
+          45,
+          40
+        ],
+        "damage.min": [
+          80,
+          100
+        ],
+        "damage.max": [
+          80,
+          100
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          6,
+          6.5455
+        ],
+        "reload.duration.max": [
+          6,
+          6.5455
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_achilles_gun_df.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.6
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          55
+        ],
+        "range.mid.medium": [
+          25,
+          35
+        ],
+        "range.mid.long": [
+          40,
+          55
+        ],
+        "damage.min": [
+          90,
+          125
+        ],
+        "damage.max": [
+          130,
+          125
+        ],
+        "reload.duration.min": [
+          4,
+          5.1
+        ],
+        "reload.duration.max": [
+          5,
+          5.1
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_achilles_gun.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.6
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          55
+        ],
+        "range.mid.medium": [
+          25,
+          35
+        ],
+        "range.mid.long": [
+          40,
+          55
+        ],
+        "damage.min": [
+          90,
+          125
+        ],
+        "damage.max": [
+          130,
+          125
+        ],
+        "reload.duration.min": [
+          4,
+          5.1
+        ],
+        "reload.duration.max": [
+          5,
+          5.1
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_daimler_gun_little_john.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_tetrarch_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.0571,
+        "timings": {
+          "reload.duration": 0.8571
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          40,
+          65
+        ],
+        "accuracy.long": [
+          0.85,
+          0.7929
+        ],
+        "accuracy.distant": [
+          0.85,
+          0.7929
+        ],
+        "reload.duration.min": [
+          3,
+          3.4286
+        ],
+        "reload.duration.max": [
+          3,
+          4.2857
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_daimler_gun.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_tetrarch_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.8571
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          40,
+          65
+        ],
+        "reload.duration.min": [
+          3,
+          3.4286
+        ],
+        "reload.duration.max": [
+          3,
+          4.2857
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_tetrarch_gun_little_john.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_tetrarch_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.0571,
+        "timings": {
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          40,
+          65
+        ],
+        "accuracy.long": [
+          0.85,
+          0.7929
+        ],
+        "accuracy.distant": [
+          0.85,
+          0.7929
+        ],
+        "reload.duration.min": [
+          3,
+          4
+        ],
+        "reload.duration.max": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_75mm_qf_churchill_gun_he.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd",
+      "ratios": {
+        "damage": 1.2,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.8409
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.long": [
+          30,
+          40
+        ],
+        "damage.min": [
+          90,
+          105
+        ],
+        "damage.max": [
+          90,
+          105
+        ],
+        "reload.duration.min": [
+          4.25,
+          2.5227
+        ],
+        "reload.duration.max": [
+          5,
+          3.7841
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_75mm_qf_churchill_gun.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_qf_6_pdr_churchill_gun.rgd",
+      "ratios": {
+        "damage": 1.0968,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.2222
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          70,
+          95.9677
+        ],
+        "damage.max": [
+          100,
+          95.9677
+        ],
+        "reload.duration.min": [
+          5,
+          5.1944
+        ],
+        "reload.duration.max": [
+          6,
+          6.1111
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun_apds.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd",
+      "ratios": {
+        "damage": 1.2667,
+        "accuracy": 1.1429,
+        "timings": {
+          "reload.duration": 1.0909
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          80,
+          110.8333
+        ],
+        "damage.max": [
+          110,
+          110.8333
+        ],
+        "accuracy.short": [
+          1.5,
+          1
+        ],
+        "accuracy.long": [
+          0.75,
+          0.8571
+        ],
+        "accuracy.distant": [
+          0.75,
+          0.8571
+        ],
+        "reload.duration.min": [
+          6,
+          3.2727
+        ],
+        "reload.duration.max": [
+          6,
+          4.9091
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun_df.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd",
+      "ratios": {
+        "damage": 1.4667,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.3636
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          90,
+          128.3333
+        ],
+        "damage.max": [
+          130,
+          128.3333
+        ],
+        "reload.duration.min": [
+          7,
+          4.0909
+        ],
+        "reload.duration.max": [
+          8,
+          6.1364
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun_fastfire.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd",
+      "ratios": {
+        "damage": 1.4667,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.4545
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          90,
+          128.3333
+        ],
+        "damage.max": [
+          130,
+          128.3333
+        ],
+        "reload.duration.min": [
+          2,
+          1.3636
+        ],
+        "reload.duration.max": [
+          3,
+          2.0455
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd",
+      "ratios": {
+        "damage": 1.4667,
+        "accuracy": 1.1429,
+        "timings": {
+          "reload.duration": 1.3636
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          90,
+          128.3333
+        ],
+        "damage.max": [
+          130,
+          128.3333
+        ],
+        "accuracy.short": [
+          1.5,
+          1
+        ],
+        "accuracy.long": [
+          0.75,
+          0.8571
+        ],
+        "accuracy.distant": [
+          0.75,
+          0.8571
+        ],
+        "reload.duration.min": [
+          7,
+          4.0909
+        ],
+        "reload.duration.max": [
+          8,
+          6.1364
+        ]
+      }
+    },
+    {
       "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m1897a4_75mm_gun_he.rgd",
       "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
       "ratios": {
@@ -1377,6 +3435,135 @@
         "reload.duration.max": [
           3.5,
           3.8182
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m3_75mm_m4a4_sherman_gun.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 1.0909
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          50,
+          87.5
+        ],
+        "damage.max": [
+          90,
+          87.5
+        ],
+        "reload.duration.min": [
+          6,
+          6.5455
+        ],
+        "reload.duration.max": [
+          6,
+          6.5455
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_dingo.rgd",
+      "reference": "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_carrier.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.short": [
+          12,
+          10
+        ],
+        "range.mid.medium": [
+          24,
+          20
+        ],
+        "range.mid.long": [
+          36,
+          35
+        ],
+        "range.mid.distant": [
+          48,
+          35
+        ],
+        "damage.min": [
+          12,
+          5
+        ],
+        "damage.max": [
+          17,
+          5
+        ],
+        "accuracy.short": [
+          0.75,
+          0.45
+        ],
+        "accuracy.long": [
+          0.19,
+          0.175
+        ],
+        "accuracy.distant": [
+          0.18,
+          0.175
+        ],
+        "burst.rate_of_fire.min": [
+          8,
+          7
+        ],
+        "burst.rate_of_fire.max": [
+          10,
+          7
+        ],
+        "burst.duration.min": [
+          2,
+          1.5
+        ],
+        "burst.duration.max": [
+          2.5,
+          2
+        ],
+        "reload.duration.min": [
+          5.5,
+          5
+        ],
+        "reload.duration.max": [
+          6,
+          5
         ]
       }
     },
@@ -3007,6 +5194,93 @@
       }
     },
     {
+      "weapon": "weapon/allies/flame_throwers/wasp_carrier_flamethrower.rgd",
+      "reference": "weapon/allies_cw/flame_throwers/commonwealth_flamethrower.rgd",
+      "range_factor": 1.5,
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 2,
+          "cooldown.duration": 1,
+          "reload.duration": 0.625
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.mid.long": [
+          18,
+          30
+        ],
+        "range.mid.distant": [
+          25,
+          30
+        ],
+        "range.mid.short": [
+          5,
+          7.5
+        ],
+        "range.mid.medium": [
+          10,
+          15
+        ],
+        "damage.min": [
+          7,
+          15
+        ],
+        "damage.max": [
+          7,
+          40
+        ],
+        "accuracy.short": [
+          1,
+          0.9
+        ],
+        "accuracy.medium": [
+          1,
+          0.9
+        ],
+        "accuracy.long": [
+          1,
+          0.9
+        ],
+        "accuracy.distant": [
+          1,
+          0.9
+        ],
+        "burst.duration.min": [
+          1,
+          8
+        ],
+        "burst.duration.max": [
+          1,
+          12
+        ],
+        "cooldown.duration.min": [
+          0.5,
+          4.5
+        ],
+        "cooldown.duration.max": [
+          0.5,
+          5
+        ],
+        "reload.duration.min": [
+          5,
+          0
+        ],
+        "reload.duration.max": [
+          5,
+          0
+        ]
+      }
+    },
+    {
       "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/dual_50_cal_m2hb_aa.rgd",
       "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb.rgd",
       "ratios": {
@@ -3501,6 +5775,76 @@
       }
     },
     {
+      "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_stuart_recce.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.3478,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          35
+        ],
+        "range.mid.medium": [
+          25,
+          22.5
+        ],
+        "range.mid.long": [
+          45,
+          35
+        ],
+        "range.mid.distant": [
+          55,
+          35
+        ],
+        "damage.min": [
+          20,
+          7
+        ],
+        "damage.max": [
+          30,
+          7
+        ],
+        "accuracy.short": [
+          0.75,
+          0.337
+        ],
+        "accuracy.medium": [
+          0.45,
+          0.337
+        ],
+        "accuracy.long": [
+          0.2,
+          0.1348
+        ],
+        "accuracy.distant": [
+          0.15,
+          0.1348
+        ],
+        "burst.rate_of_fire.min": [
+          8,
+          6
+        ],
+        "burst.rate_of_fire.max": [
+          8,
+          6
+        ]
+      }
+    },
+    {
       "weapon": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb_aa.rgd",
       "reference": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/quad_50_cal_m2hb.rgd",
       "ratios": {
@@ -3555,6 +5899,92 @@
       }
     },
     {
+      "weapon": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_hull_sherman_5.rgd",
+      "reference": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_hull.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1.05,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          45,
+          25
+        ],
+        "range.mid.short": [
+          10,
+          6.25
+        ],
+        "range.mid.medium": [
+          20,
+          12.5
+        ],
+        "range.mid.long": [
+          30,
+          25
+        ],
+        "range.mid.distant": [
+          40,
+          25
+        ],
+        "damage.min": [
+          15,
+          4
+        ],
+        "damage.max": [
+          20,
+          4
+        ],
+        "accuracy.short": [
+          0.5,
+          0.3
+        ],
+        "accuracy.medium": [
+          0.3,
+          0.1
+        ],
+        "accuracy.long": [
+          0.1,
+          0.05
+        ],
+        "burst.rate_of_fire.min": [
+          8,
+          7
+        ],
+        "burst.rate_of_fire.max": [
+          8,
+          7
+        ],
+        "burst.duration.min": [
+          2,
+          5
+        ],
+        "burst.duration.max": [
+          3,
+          5.5
+        ],
+        "cooldown.duration.min": [
+          2.25,
+          4.2
+        ],
+        "cooldown.duration.max": [
+          3,
+          4.2
+        ]
+      }
+    },
+    {
       "weapon": "weapon/ammo_explosions_small.rgd",
       "kept": "no stock weapon of its role"
     },
@@ -3565,6 +5995,33 @@
     {
       "weapon": "weapon/ammo_truck_explosion.rgd",
       "kept": "no stock weapon of its role"
+    },
+    {
+      "weapon": "weapon/axis_pe/ballistic_weapon/mortar/flammenwerfer_dot.rgd",
+      "reference": "weapon/axis_pe/ballistic_weapon/mortar/incendiary_mortar_dot.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "cooldown.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          80,
+          70
+        ],
+        "range.mid.long": [
+          75,
+          70
+        ],
+        "range.mid.distant": [
+          75,
+          70
+        ]
+      }
     },
     {
       "weapon": "weapon/axis/ballistic_weapon/anti_tank_gun/75mm_pak_40_halftrack.rgd",
@@ -3624,6 +6081,69 @@
     {
       "weapon": "weapon/fuel_burning.rgd",
       "kept": "no stock weapon of its role"
+    },
+    {
+      "weapon": "weapon/plane_weapons/stuka_bomb.rgd",
+      "reference": "weapon/plane_weapons/five_hundred_pound.rgd",
+      "ratios": {
+        "damage": 4.5455,
+        "accuracy": 0.1875,
+        "timings": {
+          "reload.duration": 333
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          0,
+          10
+        ],
+        "range.max": [
+          35,
+          20
+        ],
+        "range.mid.short": [
+          0,
+          10
+        ],
+        "range.mid.medium": [
+          35,
+          15
+        ],
+        "range.mid.long": [
+          35,
+          20
+        ],
+        "range.mid.distant": [
+          35,
+          20
+        ],
+        "accuracy.short": [
+          0.3,
+          0.1875
+        ],
+        "accuracy.medium": [
+          0.15,
+          0.1875
+        ],
+        "accuracy.long": [
+          0.15,
+          0.1875
+        ],
+        "accuracy.distant": [
+          0.15,
+          0.1875
+        ],
+        "reload.duration.min": [
+          999,
+          1332
+        ],
+        "reload.duration.max": [
+          999,
+          666
+        ]
+      }
     }
   ],
   "rewards": [
@@ -3636,10 +6156,37 @@
       "upgrade": "upgrade/upgrade_allied_m24.rgd",
       "medal": "medals/reward_us_02_m24.rgd",
       "copy": "medals/reward_us_02_m24.rgd"
+    },
+    {
+      "upgrade": "upgrade/upgrade_cw_wasp_uc.rgd",
+      "medal": "medals/reward_cw_01_wasp_carrier.rgd",
+      "copy": "medals/reward_cw_01_wasp_carrier.rgd"
+    },
+    {
+      "upgrade": "upgrade/upgrade_british_c15ta.rgd",
+      "medal": "medals/reward_cw_00_c15ta.rgd",
+      "copy": "medals/reward_cw_00_c15ta.rgd"
+    },
+    {
+      "upgrade": "upgrade/upgrade_cw_tetrarch_cs.rgd",
+      "medal": "medals/reward_cw_03_tetrarch_cs.rgd",
+      "copy": "medals/reward_cw_03_tetrarch_cs.rgd"
     }
   ],
-  "dropped_gates": [],
+  "dropped_gates": [
+    {
+      "requirement": "required_entity",
+      "names": [
+        "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_single.rgd"
+      ]
+    }
+  ],
   "tree_nodes": [
+    {
+      "file": "abilities/commonwealth_howitzer_75mm_autocar_ability.rgd",
+      "node": "upgrade/royal_canadian_artillery_11.rgd",
+      "doctrine": "upgrade/royal_canadian_artillery.rgd"
+    },
     {
       "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
       "node": "upgrade/allied_armor_00.rgd",
@@ -3674,6 +6221,52 @@
       "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
       "node": "upgrade/allied_armor_00.rgd",
       "doctrine": "upgrade/allied_armor.rgd"
+    },
+    {
+      "file": "abilities/commonwealth_hull_down_churchill.rgd",
+      "node": "upgrade/royal_engineers_02.rgd",
+      "doctrine": "upgrade/royal_engineers.rgd"
+    },
+    {
+      "file": "abilities/commonwealth_howitzer_75mm_autocar_ability_supercharge.rgd",
+      "node": "upgrade/royal_canadian_artillery_11.rgd",
+      "doctrine": "upgrade/royal_canadian_artillery.rgd"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
+      "node": "upgrade/royal_engineers_01.rgd",
+      "doctrine": "upgrade/royal_engineers.rgd"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
+      "node": "upgrade/royal_engineers_01.rgd",
+      "doctrine": "upgrade/royal_engineers.rgd"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "node": "upgrade/royal_engineers_10.rgd",
+      "doctrine": "upgrade/royal_engineers.rgd"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "node": "upgrade/royal_commandos_00.rgd",
+      "doctrine": "upgrade/royal_commandos.rgd"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd",
+      "node": "upgrade/royal_engineers_12.rgd",
+      "doctrine": "upgrade/royal_engineers.rgd"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
+      "node": "upgrade/royal_engineers_01.rgd",
+      "doctrine": "upgrade/royal_engineers.rgd"
+    }
+  ],
+  "stock_nodes": [
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad.rgd",
+      "node": "upgrade/royal_engineers_11.rgd"
     }
   ],
   "veterancy_icons": [
@@ -3928,6 +6521,106 @@
       "field": "taskbar_icon_name",
       "from": "odds/veterancy_gnrc_vehicle_lv3_4",
       "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/c15ta_armoured_truck_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/m3_halftrack_t48_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/m16_halftrack_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad_build.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/autocar_75mm_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/crusader_aa_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/sherman_v_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/comet_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
+      "ranks": "the whole table of sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
     }
   ],
   "layers": [
@@ -4157,6 +6850,181 @@
     },
     {
       "file": "abilities/building_submenue.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
+      "layers": [
+        "squad weapons",
+        "smart retreat"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/c15ta_armoured_truck_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m3_halftrack_t48_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m16_halftrack_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad_build.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/autocar_75mm_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/crusader_aa_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/sherman_v_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/comet_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd",
+      "layers": [
+        "squad weapons"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "abilities/building_submenue_cw.rgd",
+      "layers": [
+        "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "abilities/building_submenue_cw_armoured_truck.rgd",
       "layers": [
         "blitzkrieg vehicles"
       ]
@@ -4593,7 +7461,7 @@
       "file": "abilities/commonwealth_howitzer_75mm_autocar_ability.rgd",
       "from": "abilities/commonwealth_howitzer_75mm_autocar_ability.rgd",
       "gates": 0,
-      "sha256": "47edf6aa1c8d141cfb0e1f216bedd8af915a750bbcf7ea1bddce638ef9c8f7c2"
+      "sha256": "3b8c9ff8cb28d42d79677367cdf3deba3785aafb8c8ce6ecf239c9d8bac633d9"
     },
     {
       "file": "slot_item/commonwealth_fire_75mm_autocar_barrage.rgd",
@@ -5442,6 +8310,1032 @@
       "sha256": "5232bc06c97fcd2075bacd3c8204a41462fd257425bdd1f732be02960c7a709b"
     },
     {
+      "file": "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/c15ta_sanni_truck_squad.rgd",
+      "gates": 0,
+      "sha256": "1cea2933b7bf38487600708bb16565859be65efe082732c9211ddd15ca3393f2"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/c15ta_ambulance_truck.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/c15ta_ambulance_truck.rgd",
+      "gates": 0,
+      "sha256": "a4af801b26c600e6435a34d6fd5858bcd58174346b7a6fbf951d8fd5f8ecb401"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/daimler_scout_car_squad.rgd",
+      "gates": 0,
+      "sha256": "9572ae5c3ae202926f8cc5361bfe032d5360db3d7ed521a68ac44c01b653a62e"
+    },
+    {
+      "file": "upgrade/allies_cw/items/common_wealth_daimler_capture_package.rgd",
+      "from": "upgrade/allies_cw/items/common_wealth_daimler_capture_package.rgd",
+      "gates": 0,
+      "sha256": "24972c47610602da5d9bd5267f974adeda59fd918ae55582d929ff2c11c2d63c"
+    },
+    {
+      "file": "upgrade/allies_cw/items/common_wealth_daimler_camo_package.rgd",
+      "from": "upgrade/allies_cw/items/common_wealth_daimler_camo_package.rgd",
+      "gates": 0,
+      "sha256": "feeeb1e1e11587e70257db708b91f72457437503c9cdcfca7ab2da8fde1eac8d"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/daimler_scout_car.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/daimler_scout_car.rgd",
+      "gates": 0,
+      "sha256": "bb7757e1c35e9ce4b96ffcf7e6111823082a10c942d146ac8f524a488ba925b0"
+    },
+    {
+      "file": "abilities/spotting_vehicle.rgd",
+      "from": "abilities/spotting_vehicle.rgd",
+      "gates": 0,
+      "sha256": "738e221d61e6e6a2c91b1d3e98d9e051fb42d091cb2de4e0fca8ad0d9f793f4f"
+    },
+    {
+      "file": "ebps/props/almighty_spotting_cigs.rgd",
+      "from": "ebps/props/almighty_spotting_cigs.rgd",
+      "gates": 0,
+      "sha256": "32574c853cd62e2124cae0c38fcbbb6134663cac7226a5c8e894927fc52a9768"
+    },
+    {
+      "file": "weapon/plane_weapons/stuka_bomb.rgd",
+      "from": "weapon/plane_weapons/stuka_bomb.rgd",
+      "gates": 0,
+      "sha256": "703d35275e010249f19397fe3ca3af15f70e2fec50ab1e3393861ad49ec2ae29"
+    },
+    {
+      "file": "ebps/projectile/stuka_bomb.rgd",
+      "from": "ebps/projectile/stuka_bomb.rgd",
+      "gates": 0,
+      "sha256": "29afdee0d7a40043090ad8f8713f21ba935609ad1adca323926dc3769162ae23"
+    },
+    {
+      "file": "abilities/commonwealth_daimler_camo.rgd",
+      "from": "abilities/commonwealth_daimler_camo.rgd",
+      "gates": 0,
+      "sha256": "a663442ac981c76fcbdecb12294218b051be8f761078aa325860e6a76b71aedb"
+    },
+    {
+      "file": "abilities/aufklaerung_commonwealth.rgd",
+      "from": "abilities/aufklaerung_commonwealth.rgd",
+      "gates": 0,
+      "sha256": "138e2249fee07e008dc9eeda260cbecd8e3ad389c5f0d68686018933c867e991"
+    },
+    {
+      "file": "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_dingo.rgd",
+      "from": "weapon/allies_cw/small_arms/machine_gun/light_machine_gun/bren_mark_2_lmg_dingo.rgd",
+      "gates": 0,
+      "sha256": "d24d225ce1633580e64869864c9f6c46237d3c4413e33feb8aeb8f011da0d5a9"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_squad.rgd",
+      "gates": 0,
+      "sha256": "1377de9b66a5aca1e61aaa89674f377baeaf06b4ad6adbcb4f37c78851539c1d"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_bren_expert_engineer.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_bren_expert_engineer.rgd",
+      "gates": 0,
+      "sha256": "2b5f20a1c79346668290d4ff286c897a316af2e252fda79563b843ba103a490f"
+    },
+    {
+      "file": "abilities/repair_ability_bren.rgd",
+      "from": "abilities/repair_ability_bren.rgd",
+      "gates": 0,
+      "sha256": "322b4bdae3eea538b63f1d929eb2bd95801046b86924b02675165b62af860507"
+    },
+    {
+      "file": "abilities/victor_target_ability_vehicle.rgd",
+      "from": "abilities/victor_target_ability_vehicle.rgd",
+      "gates": 1,
+      "sha256": "68adddb136fdd2ab56a89b658f2e37c0509941facf1a32161df84b74f34dca05"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/bren_carrier_re_repair.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/bren_carrier_re_repair.rgd",
+      "gates": 0,
+      "sha256": "1aa8d04258100439d4e5ab594e79568f14bbcbca9632e483a4669b411937029a"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
+      "gates": 0,
+      "sha256": "a8f193ba483ea21c4bbbc671a80a47dec0dd642a3521cc657c05c2976944179a"
+    },
+    {
+      "file": "abilities/hold_ground.rgd",
+      "from": "abilities/hold_ground.rgd",
+      "gates": 0,
+      "sha256": "51c008e65653638b237fdc33035d63f9588875f0cd49cfa75de37d0ed72fb506"
+    },
+    {
+      "file": "upgrade/ability_lock_out_holdground.rgd",
+      "from": "upgrade/ability_lock_out_holdground.rgd",
+      "gates": 0,
+      "sha256": "98ccdd8aef3331629356409de1fe9030bf9549e32199778bf75432e4611324e4"
+    },
+    {
+      "file": "abilities/commonwealth_sprint_ability_vet3.rgd",
+      "from": "abilities/commonwealth_sprint_ability_vet3.rgd",
+      "gates": 0,
+      "sha256": "d8e8017a03549ea270cb1dcb5c9a9ffb4c6d275ad989b55db5faa22ab4b990dd"
+    },
+    {
+      "file": "abilities/commonwealth_sprint_ability.rgd",
+      "from": "abilities/commonwealth_sprint_ability.rgd",
+      "gates": 0,
+      "sha256": "44876654e9da503355b44006d655e607cb65f39c56d03343f6518fc4b082e21e"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/soldiers/sapper_re_bren.rgd",
+      "from": "ebps/races/allies_commonwealth/soldiers/sapper_re_bren.rgd",
+      "gates": 0,
+      "sha256": "71684a99dc235c36d372cf47b9dd18d48609b83c401e15092820f8ce7fac865c"
+    },
+    {
+      "file": "abilities/bren_re_self_repair.rgd",
+      "from": "abilities/bren_re_self_repair.rgd",
+      "gates": 0,
+      "sha256": "3f3d4c92c4a367937e9f678f608f0e72d86cf456f096555c6092a6642e49b810"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/bren_carrier_wasp_squad.rgd",
+      "gates": 0,
+      "sha256": "e5fe058edc644ea5665c0bae999e901b8a97b041e54b57cc9c0edeeae738a657"
+    },
+    {
+      "file": "upgrade/upgrade_cw_wasp_uc.rgd",
+      "from": "upgrade/upgrade_cw_wasp_uc.rgd",
+      "gates": 0,
+      "sha256": "b0aa67b4f5373a0f6b6ef905fa25e46e608b6c8b35faa7e8a1d36fca5ecfda9a"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/bren_carrier_wasp.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/bren_carrier_wasp.rgd",
+      "gates": 0,
+      "sha256": "1d5827b06d78ce1d8cf1b1ec2eb96d48b8d10191ffbc15be247b5a37dd616aaa"
+    },
+    {
+      "file": "abilities/hold_ground_transporter.rgd",
+      "from": "abilities/hold_ground_transporter.rgd",
+      "gates": 0,
+      "sha256": "6f72fe9adf6000fafd84f6195caa77fc46a9472eb5b5160609db4f9deba895f2"
+    },
+    {
+      "file": "abilities/transport_passenger_weapon_nerf.rgd",
+      "from": "abilities/transport_passenger_weapon_nerf.rgd",
+      "gates": 0,
+      "sha256": "0e8c422d9925e964527b111a0836d876a315e2ad620f959d76ee0bff6947ee8f"
+    },
+    {
+      "file": "slot_item/panzer_elite_flammenwerfer_42_item.rgd",
+      "from": "slot_item/panzer_elite_flammenwerfer_42_item.rgd",
+      "gates": 0,
+      "sha256": "7353ee01a078001a0d7d1e370c40d1050b0ba388eec52ba706246b8e049fd3c8"
+    },
+    {
+      "file": "slot_item/allies_m2_flamethrower_item_no_icon.rgd",
+      "from": "slot_item/allies_m2_flamethrower_item_no_icon.rgd",
+      "gates": 0,
+      "sha256": "62d121ba2b861e169a71c0442b360124a3d4c502abff408ca397af7c44d3b76e"
+    },
+    {
+      "file": "slot_item/panzer_elite_flammenwerfer_42_item_brandtrupp.rgd",
+      "from": "slot_item/panzer_elite_flammenwerfer_42_item_brandtrupp.rgd",
+      "gates": 0,
+      "sha256": "5c31b6eb096a30f5312bf1fa993286ef7d91fd214f0b1464684a91eea1f93706"
+    },
+    {
+      "file": "weapon/allies/flame_throwers/wasp_carrier_flamethrower.rgd",
+      "from": "weapon/allies/flame_throwers/wasp_carrier_flamethrower.rgd",
+      "gates": 0,
+      "sha256": "5934e58e04df4fe627f9cef1407d94076c5198eac673f29645b65e6f811debf7"
+    },
+    {
+      "file": "weapon/axis_pe/ballistic_weapon/mortar/flammenwerfer_dot.rgd",
+      "from": "weapon/axis_pe/ballistic_weapon/mortar/flammenwerfer_dot.rgd",
+      "gates": 0,
+      "sha256": "9d3585618c733339f116bc9299ff646b929545b082a2b22bc73d5ec69466f33e"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad.rgd",
+      "gates": 0,
+      "sha256": "df1bbf5fc36e300819b288f3c74af0278ef130fe664b360d00ae38fedb173eca"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_daimler_littlejohn_adapter.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_daimler_littlejohn_adapter.rgd",
+      "gates": 0,
+      "sha256": "8bb1f2b277d22e8b49f1bcc80f05bfda6703cf2ec14efe2130e6e394890634b7"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_daimler_gun_little_john.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_daimler_gun_little_john.rgd",
+      "gates": 0,
+      "sha256": "1b5912bf20c447541a673b0f223c17d84e42e4e3e89ea6d629b00f1b801a4a04"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/daimler_mk1_armoured_car.rgd",
+      "gates": 0,
+      "sha256": "be2ff79f2572c440484098f37ee53c7320bd1841b72fd63bd2f120f7c847375e"
+    },
+    {
+      "file": "abilities/defensive_smokecloud_daimler_ac.rgd",
+      "from": "abilities/defensive_smokecloud_daimler_ac.rgd",
+      "gates": 0,
+      "sha256": "03bed7770a6a093c500d2801676b32804ee61e25ddcf8cfebabf99060d9b2bdb"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_daimler_gun.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_daimler_gun.rgd",
+      "gates": 0,
+      "sha256": "b6cf1afd1a583c2a8814c9c3e9a74464c353888c458379810fd27f5e0bc248a4"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd",
+      "gates": 0,
+      "sha256": "3fe7a0339e421352949b02903b3d29941e95d1388a7f7716161db4f080067909"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/stuart_recce_tank.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/stuart_recce_tank.rgd",
+      "gates": 0,
+      "sha256": "b30277150b646c7b6793ecdf0964875f560d81fa200c13d9dece36a7c648bde0"
+    },
+    {
+      "file": "slot_item/allies_50cal_stuart_recce_turret_item.rgd",
+      "from": "slot_item/allies_50cal_stuart_recce_turret_item.rgd",
+      "gates": 0,
+      "sha256": "ad42d30788d65ec367e3832025ef03d35568807ee604a1f705bfa61021791569"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_stuart_recce.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_stuart_recce.rgd",
+      "gates": 0,
+      "sha256": "6f99b8f7318e651a2b375ddcb918b73acf1a3808adaaf59857e1193fe6a7cf82"
+    },
+    {
+      "file": "abilities/aufklaerung_commonwealth_recce.rgd",
+      "from": "abilities/aufklaerung_commonwealth_recce.rgd",
+      "gates": 0,
+      "sha256": "ff664d40e6fff558881f3cee64d33e42ed31e3be0458ebcd51475dc9b51721fb"
+    },
+    {
+      "file": "abilities/commonwealth_hull_down_churchill.rgd",
+      "from": "abilities/commonwealth_hull_down_churchill.rgd",
+      "gates": 0,
+      "sha256": "2d201741198f7d87500d7d78a626ee84022cd48f2e03dd0c5f39a706cdcf2dfe"
+    },
+    {
+      "file": "slot_item/treads_lost.rgd",
+      "from": "slot_item/treads_lost.rgd",
+      "gates": 0,
+      "sha256": "be9aef56ff62fad6ccc7287a223ce469e6bae217ac96af766a0ba0e6ba25fb3e"
+    },
+    {
+      "file": "slot_item/lockout_active.rgd",
+      "from": "slot_item/lockout_active.rgd",
+      "gates": 0,
+      "sha256": "3f2d34dafb6c11a930c4caa40e32a6c8a18a9f49d53bc6273c9ef003eb24d81c"
+    },
+    {
+      "file": "slot_item/hulldown_active.rgd",
+      "from": "slot_item/hulldown_active.rgd",
+      "gates": 0,
+      "sha256": "3f2d34dafb6c11a930c4caa40e32a6c8a18a9f49d53bc6273c9ef003eb24d81c"
+    },
+    {
+      "file": "abilities/mark_target_stuart_recce.rgd",
+      "from": "abilities/mark_target_stuart_recce.rgd",
+      "gates": 0,
+      "sha256": "1f5ba799259bebb2a64de0c6903c25a0bdd8f00a8505b0514af0f18995c8e32a"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd",
+      "gates": 0,
+      "sha256": "b48c5f50cdf89156e6952e9f44064648de5cafd891a9f615c382e076aab4695e"
+    },
+    {
+      "file": "upgrade/upgrade_cw_tetrarch_cs.rgd",
+      "from": "upgrade/upgrade_cw_tetrarch_cs.rgd",
+      "gates": 0,
+      "sha256": "b0aa67b4f5373a0f6b6ef905fa25e46e608b6c8b35faa7e8a1d36fca5ecfda9a"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/tetrarch_cs_light_tank.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/tetrarch_cs_light_tank.rgd",
+      "gates": 0,
+      "sha256": "f564005a55ba59d064143245cd607c37336e6c5d6d5911b78968f3b66c662eac"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/c15ta_armoured_truck_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/c15ta_armoured_truck_squad.rgd",
+      "gates": 0,
+      "sha256": "c65af5dbdf2b63e15c87fee35c0d064bf764886476e14e2f37cade4bf16c964c"
+    },
+    {
+      "file": "upgrade/upgrade_british_c15ta.rgd",
+      "from": "upgrade/upgrade_british_c15ta.rgd",
+      "gates": 0,
+      "sha256": "b0aa67b4f5373a0f6b6ef905fa25e46e608b6c8b35faa7e8a1d36fca5ecfda9a"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/c15ta_armoured_truck.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/c15ta_armoured_truck.rgd",
+      "gates": 0,
+      "sha256": "06e9aab6e4e87d765d677ccd1db36fc9c730a6d008a544c24daadca914ff25c8"
+    },
+    {
+      "file": "abilities/aufklaerung_commonwealth_artillery_spotter.rgd",
+      "from": "abilities/aufklaerung_commonwealth_artillery_spotter.rgd",
+      "gates": 0,
+      "sha256": "de7bad008f83c9e15f0df7ccb07b83f91b2d49b165d4fc78618e3c191266f34c"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m3_halftrack_t48_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/m3_halftrack_t48_squad.rgd",
+      "gates": 0,
+      "sha256": "4506e02fe5cf2171956df6f959ba292f00aeccf1ee61a29eb470495fe5de0275"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/m3_halftrack_t48.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/m3_halftrack_t48.rgd",
+      "gates": 0,
+      "sha256": "95d58e4c4c294b64741eab5d4b63720ba727c58aba211018fe016cd6fb212097"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m16_halftrack_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/m16_halftrack_squad.rgd",
+      "gates": 0,
+      "sha256": "412f307b909b64dd02619c93e93f1a70c8372967013d2d9b047d65ee6abdcddf"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/m16_halftrack.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/m16_halftrack.rgd",
+      "gates": 0,
+      "sha256": "cd31972a011dd34ed2a418d8d9eb8dd4a54de99366b5616df49f9166c70ba063"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad_build.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad_build.rgd",
+      "gates": 0,
+      "sha256": "bcb3f02c517c1b0a44ec7ab2fcfe376ce3a9897902c22029ba85541fd1db23c3"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_kangaroo_bulldozer.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_kangaroo_bulldozer.rgd",
+      "gates": 0,
+      "sha256": "dbc94e04a2ed3a4e8250cba91bf73ae1b1e6341071f6662cbec843582ec2c8a9"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/autocar_75mm_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/autocar_75mm_squad.rgd",
+      "gates": 0,
+      "sha256": "b1ea9064751bc9493039ba6f566f5b16e4e5073427779801386fcdc50acd85b3"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/autocar_75mm.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/autocar_75mm.rgd",
+      "gates": 0,
+      "sha256": "bf1335795e9cef4ad8ed3cd9bfda78b1fee3e458f881bf1269209f62bc7e085f"
+    },
+    {
+      "file": "abilities/commonwealth_howitzer_75mm_autocar_ability_supercharge.rgd",
+      "from": "abilities/commonwealth_howitzer_75mm_autocar_ability_supercharge.rgd",
+      "gates": 0,
+      "sha256": "74a09f4b021904f667b193903fda98621a32528af30d96229670b723962f5f6c"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd",
+      "gates": 0,
+      "sha256": "86496dc34e8baa1e8b03d0abdc5db061abb6915e8f5680cbbe49e337e7ed888e"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/tetrarch_light_tank_build.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/tetrarch_light_tank_build.rgd",
+      "gates": 0,
+      "sha256": "6c40939c0d73f570c39ae274ae8320d14da2f397ae924cd32387f598b104534a"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_tetrarch_gun_little_john.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_tetrarch_gun_little_john.rgd",
+      "gates": 0,
+      "sha256": "233edc6c740c89d38341a96327426c18df516a4ea2393158ff4753743291f0e4"
+    },
+    {
+      "file": "ebps/projectile/cw_little_john_shell.rgd",
+      "from": "ebps/projectile/cw_little_john_shell.rgd",
+      "gates": 0,
+      "sha256": "80f58513c20d67074a1a77af217fe816d92de713d8de8805115f7cd9b4b8d0da"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd",
+      "gates": 0,
+      "sha256": "e8e0513938a5c10cbaa4254fe519cf71542699ebc915153b5b9ec495a5183418"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/m21_mortar_halftrack.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/m21_mortar_halftrack.rgd",
+      "gates": 0,
+      "sha256": "1865e6e98870036cd5ae4c429d9e4dbfc904543ac0d80a8fe73514c3b92f62e4"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/staghound_armoured_car_squad.rgd",
+      "gates": 0,
+      "sha256": "77913e48d46b7abd0600bcfc4680090f714500b0b6206183f02f18a589999a72"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd",
+      "gates": 0,
+      "sha256": "8a23585a1290974bd94ce3309cf5794176213a6c649721645481470c29699eec"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_75mm_he_mode_slot2.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_75mm_he_mode_slot2.rgd",
+      "gates": 0,
+      "sha256": "3fcdadbb8af7ed9b741c385685937fcd661e2d32699f8878cf204e439f42a126"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/churchill_mkvii_qf_75mm_tank.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/churchill_mkvii_qf_75mm_tank.rgd",
+      "gates": 0,
+      "sha256": "5d0b6641fef096cb222035759ae32b05100307e41c7a6c433c0b4fda8e4077f0"
+    },
+    {
+      "file": "abilities/ability_passiv_reinforce.rgd",
+      "from": "abilities/ability_passiv_reinforce.rgd",
+      "gates": 0,
+      "sha256": "a3eafef950fb51af5ee098749302a17162356e569523247fd13501724cf9b0aa"
+    },
+    {
+      "file": "abilities/commonwealth_churchill_ammo_pzgr.rgd",
+      "from": "abilities/commonwealth_churchill_ammo_pzgr.rgd",
+      "gates": 0,
+      "sha256": "23b0fb68162d350c427fb591054ca6ba46abe6ab6d6ea2e257d00d8faf493fd2"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_75mm_qf_churchill_gun.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_75mm_qf_churchill_gun.rgd",
+      "gates": 0,
+      "sha256": "070db2cf05e7c87c89fc28d423041d47dd1d80be3c6d51b60d249fe6b5809607"
+    },
+    {
+      "file": "abilities/commonwealth_churchill_ammo_he.rgd",
+      "from": "abilities/commonwealth_churchill_ammo_he.rgd",
+      "gates": 0,
+      "sha256": "d2efb4898c41392823ad7ef24a1a6a2be94ebbe895e73976d23ea44744c0bdb0"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_75mm_qf_churchill_gun_he.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_75mm_qf_churchill_gun_he.rgd",
+      "gates": 0,
+      "sha256": "1be18679b3fd2e1a457528d12d3ff300c140492ec771defea9d123c8b3ee6ddf"
+    },
+    {
+      "file": "abilities/commonwealth_direct_fire.rgd",
+      "from": "abilities/commonwealth_direct_fire.rgd",
+      "gates": 0,
+      "sha256": "b53763d327cb81a84d34224ce0d0840f802307d36975df9c4995b09c58795162"
+    },
+    {
+      "file": "abilities/commonwealth_churchill_inf_healing.rgd",
+      "from": "abilities/commonwealth_churchill_inf_healing.rgd",
+      "gates": 0,
+      "sha256": "43a7587a376a2ddd8917528cb35ead235f4ed74f7358b3845c423bb904bf0121"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/crusader_aa_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/crusader_aa_squad.rgd",
+      "gates": 0,
+      "sha256": "2faf38fb1aca6dd63ce3dfc28d058a858f1d68c0ecd9db8f7f76f80c09b1a89d"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/crusader_tank_aa.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/crusader_tank_aa.rgd",
+      "gates": 0,
+      "sha256": "9c2639e15a83412ae3967892fbd3282ca3377efaad1d2b65e887543922cb3956"
+    },
+    {
+      "file": "abilities/commonwealth_crusader_aa_fire.rgd",
+      "from": "abilities/commonwealth_crusader_aa_fire.rgd",
+      "gates": 0,
+      "sha256": "96958d90dada66f7293cb818a14eb04e97211c459d3ceac140d60681e6cc79ee"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_20mm_crusader_he_aa.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_20mm_crusader_he_aa.rgd",
+      "gates": 0,
+      "sha256": "57b47a0cc927aceac5005257f1a67e2682cab95a9f36b65c18918f21067af913"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_20mm_crusader_he.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_20mm_crusader_he.rgd",
+      "gates": 0,
+      "sha256": "ca9fa463a5144da666478ede6768c24399a57cf7b1a6e7087ec6bd6317e3bd09"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/sherman_v_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/sherman_v_squad.rgd",
+      "gates": 0,
+      "sha256": "465b6fa7b62f2a04bb45be0a710aa4396c7f8cb213a528f219d581dac9a1d379"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_tulip_rockets.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_tulip_rockets.rgd",
+      "gates": 0,
+      "sha256": "3a1347f3be0f5c76421e408caba8dede963aa8029e2d9ebe1ce9156f04605350"
+    },
+    {
+      "file": "upgrade/allies_cw/items/allies_squad_item_75mm_he_mode_slot2.rgd",
+      "from": "upgrade/allies_cw/items/allies_squad_item_75mm_he_mode_slot2.rgd",
+      "gates": 0,
+      "sha256": "978c3ac20d80cbe132db89b2007e2d2ec888ce233aab86bf3c979db74b920abd"
+    },
+    {
+      "file": "upgrade/allies_cw/items/allies_squad_item_75mm_he.rgd",
+      "from": "upgrade/allies_cw/items/allies_squad_item_75mm_he.rgd",
+      "gates": 0,
+      "sha256": "a57d4c211ca54f8681d0821a3f4d063e76c0cf4bdd4f386568925efa3271d920"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_squad_item_75mm_apcbc_slot1.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_squad_item_75mm_apcbc_slot1.rgd",
+      "gates": 0,
+      "sha256": "dd277afab0b6d70762f34c36b93811c622ac299bd0e45c55fd64829e34bc59e7"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/sherman_v.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/sherman_v.rgd",
+      "gates": 0,
+      "sha256": "57768b02e5fdcba24853d3abe9be2fba66a00bf4201f889591db140af22b4a63"
+    },
+    {
+      "file": "abilities/commonwealth_sherman_v_ammo_he.rgd",
+      "from": "abilities/commonwealth_sherman_v_ammo_he.rgd",
+      "gates": 0,
+      "sha256": "bc46e4f5322cd8bba89efb01b173b997011b6f3bb593a40695070e50395c7f19"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun_he/m3_75mm_m4a4_sherman_gun_he.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun_he/m3_75mm_m4a4_sherman_gun_he.rgd",
+      "gates": 0,
+      "sha256": "243bf7a3c1256f3b6d1bf3ffe90eae93aca3a56714c0e1e5a6b61157483dcde6"
+    },
+    {
+      "file": "ebps/projectile/m3_75mm_gun_shell_he.rgd",
+      "from": "ebps/projectile/m3_75mm_gun_shell_he.rgd",
+      "gates": 0,
+      "sha256": "13c9e2672adc3d23d5b64f3241abc296578bc61aa339211eaed0d01cb111fa5f"
+    },
+    {
+      "file": "abilities/commonwealth_apcbc_shell.rgd",
+      "from": "abilities/commonwealth_apcbc_shell.rgd",
+      "gates": 0,
+      "sha256": "fdee40f95392231517219de4bc0bf56359b75b9d41494b59f546a041bc254c98"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_squad_item_75mm_apcbc.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_squad_item_75mm_apcbc.rgd",
+      "gates": 0,
+      "sha256": "b2db406d0a20631f880fc4c7e99f4e81adf1b290a8e4c915179f5aaa74822ae3"
+    },
+    {
+      "file": "abilities/commonwealth_tulip_fire_rockets.rgd",
+      "from": "abilities/commonwealth_tulip_fire_rockets.rgd",
+      "gates": 0,
+      "sha256": "2b29a0ac8eecf09ded511e904f7481217c8951e61da7e02d1c0a11e682524da0"
+    },
+    {
+      "file": "slot_item/commonwealth_tulip_rockets_l.rgd",
+      "from": "slot_item/commonwealth_tulip_rockets_l.rgd",
+      "gates": 0,
+      "sha256": "4b51b31a7a2837af026cc6c5cfb57763efc90f04ae6b1ff407a7fbcfe9acca4e"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/rockets/rp3_rocket_l.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/rockets/rp3_rocket_l.rgd",
+      "gates": 0,
+      "sha256": "95dbeb996f9c0010904d7f1a1215357c19b86485f69606299cf556049c64c465"
+    },
+    {
+      "file": "ebps/projectile/rp3_rocket_l.rgd",
+      "from": "ebps/projectile/rp3_rocket_l.rgd",
+      "gates": 0,
+      "sha256": "4e5056f7cba115985dfbf49e21e8d6a6e76d90af9b2b6ae46a3126e300b4b846"
+    },
+    {
+      "file": "abilities/commonwealth_sherman_v_ammo_pzgr.rgd",
+      "from": "abilities/commonwealth_sherman_v_ammo_pzgr.rgd",
+      "gates": 0,
+      "sha256": "6b0ae033ad425bd2d63f4814c263f8e89535376d35c823371b2ad617baefb1bf"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m3_75mm_m4a4_sherman_gun.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_m3_75mm_m4a4_sherman_gun.rgd",
+      "gates": 0,
+      "sha256": "793c3d2cd10668bb0440fced50fddddb20950477a9fd4dd218c4bdb786ff4a2e"
+    },
+    {
+      "file": "ebps/projectile/cw_m3_75mm_gun_shell.rgd",
+      "from": "ebps/projectile/cw_m3_75mm_gun_shell.rgd",
+      "gates": 0,
+      "sha256": "117326c51123a7eff33cd5b2d177b9263f58aba7c7e99d9a621445441141cded"
+    },
+    {
+      "file": "abilities/commonwealth_fire_he_sherman_v_75mm.rgd",
+      "from": "abilities/commonwealth_fire_he_sherman_v_75mm.rgd",
+      "gates": 0,
+      "sha256": "58f8f91b97fa6898e5811bd414f9e6c8e76ac46bb01a2dd5d997223056c9650b"
+    },
+    {
+      "file": "slot_item/commonwealth_fire_he_sherman_75mm.rgd",
+      "from": "slot_item/commonwealth_fire_he_sherman_75mm.rgd",
+      "gates": 0,
+      "sha256": "7eb585929dbba6aa04e229cdb3806e8b46fb8bd798cdd9b7603cc25e27efe6b4"
+    },
+    {
+      "file": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_hull_sherman_5.rgd",
+      "from": "weapon/allies/small_arms/machine_gun/light_machine_gun/m1919a4_hull_sherman_5.rgd",
+      "gates": 0,
+      "sha256": "abdedeaa38cc4e5c09951457b5d47993cbe3c5d14f97e8f705c1bcc366e924cd"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd",
+      "gates": 0,
+      "sha256": "17ea44bce6867e1a6ba60b01eb9df96d52c6ba506235094ee246556e68c4ca01"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
+      "gates": 0,
+      "sha256": "bd9b005970617c3ae0ddf5ea683d3d4093df82c39e8db4c1adb1551785dfbafe"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/churchill_tank_build.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/churchill_tank_build.rgd",
+      "gates": 0,
+      "sha256": "9194e7f45b924b023dd4b13d9b9a22f73c7f69530e6a3afbf0cbfc868b4b4406"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/comet_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/comet_squad.rgd",
+      "gates": 0,
+      "sha256": "1e4c1d683d639ee14bc527fdb0b95d5dc5d92679b9381dd1e55bd8804d54a8ba"
+    },
+    {
+      "file": "abilities/commonwealth_comet_fastfire_triple.rgd",
+      "from": "abilities/commonwealth_comet_fastfire_triple.rgd",
+      "gates": 0,
+      "sha256": "fb5898c7daab22735c760e8e58b39539cdf5dcb203fc274347728155d6684847"
+    },
+    {
+      "file": "slot_item/commonwealth_comet_fastfire.rgd",
+      "from": "slot_item/commonwealth_comet_fastfire.rgd",
+      "gates": 0,
+      "sha256": "d1f70c409053432f39e3bf13d5e8f7edc4619ebc069c50fbec2ed24f8f94e795"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun_fastfire.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun_fastfire.rgd",
+      "gates": 0,
+      "sha256": "3cf0047e4eb9f3ade05b9e1ac696538e1b623b290c83e5bb98d65f8b1b24cdff"
+    },
+    {
+      "file": "ebps/projectile/cw_77mm_hv_gun_shell.rgd",
+      "from": "ebps/projectile/cw_77mm_hv_gun_shell.rgd",
+      "gates": 0,
+      "sha256": "d7a69b06b4e1b27b71971d90582a6bbbeac94793b85edeffd0bfdcbdf628cca3"
+    },
+    {
+      "file": "abilities/commonwealth_comet_fastfire.rgd",
+      "from": "abilities/commonwealth_comet_fastfire.rgd",
+      "gates": 0,
+      "sha256": "0158215fe2d7e6c5d1989ea243415be6f05fc05748a5e903c0e91fae9f67dbca"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_squad_item_75mm_apds.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_squad_item_75mm_apds.rgd",
+      "gates": 0,
+      "sha256": "5292f90bc8fae7d08a865cf55115ce5805a9d300321dece8f9c0703b2b8aa2d3"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_squad_item_77mm_he_slot2.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_squad_item_77mm_he_slot2.rgd",
+      "gates": 0,
+      "sha256": "1e693371536ec3b26545ffa123bd0d159310b3f15032b231e92a802edecb085b"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/comet_tank.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/comet_tank.rgd",
+      "gates": 0,
+      "sha256": "20d3ed5eabe7a90354547864ab81835435721764c02b2daab7141d3a53ead089"
+    },
+    {
+      "file": "abilities/commonwealth_apds_comet.rgd",
+      "from": "abilities/commonwealth_apds_comet.rgd",
+      "gates": 0,
+      "sha256": "f5ba7810b89130c8c533c3419a31603156bb6ef317691c7e5b75b7574fd24dcc"
+    },
+    {
+      "file": "abilities/commonwealth_comet_apds.rgd",
+      "from": "abilities/commonwealth_comet_apds.rgd",
+      "gates": 0,
+      "sha256": "e186e6b4e60b8ab155892dfb57335cb5590719120861db47fbad4468264fa31f"
+    },
+    {
+      "file": "slot_item/commonwealth_comet_apds.rgd",
+      "from": "slot_item/commonwealth_comet_apds.rgd",
+      "gates": 0,
+      "sha256": "c7aae09987bcb2bfe5ae57f68b15b975dd7bd11a66c0d120c35230dafb9977c6"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun_apds.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun_apds.rgd",
+      "gates": 0,
+      "sha256": "98cb793f94a607201b19413db3ae535271052c0d6bc9783c5785a5d7c24e545e"
+    },
+    {
+      "file": "abilities/commonwealth_fire_he_77mm_comet.rgd",
+      "from": "abilities/commonwealth_fire_he_77mm_comet.rgd",
+      "gates": 0,
+      "sha256": "8d7d22f08d962c4812546349e63d7e6ccb152b8dac1785640f312589b96c5fb3"
+    },
+    {
+      "file": "slot_item/commonwealth_fire_he_77mm_comet.rgd",
+      "from": "slot_item/commonwealth_fire_he_77mm_comet.rgd",
+      "gates": 0,
+      "sha256": "b55698a3f6d521abde1553e375f7bc693e7328dbcfb01ac24f5509613df6cac1"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_77mm_comet_gun_he.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_77mm_comet_gun_he.rgd",
+      "gates": 0,
+      "sha256": "2c94a7ee64f992c3073c322b635f75d4de42fa1d33a4e80e58e0af92ac854979"
+    },
+    {
+      "file": "ebps/projectile/cw_77mm_hv_gun_shell_he.rgd",
+      "from": "ebps/projectile/cw_77mm_hv_gun_shell_he.rgd",
+      "gates": 0,
+      "sha256": "d81a736dcf1dfd1cb1ec5319b5db2acb2188f97c073d0d2f0697577fb3126b6a"
+    },
+    {
+      "file": "abilities/commonwealth_fast_tank_dodge_bonus.rgd",
+      "from": "abilities/commonwealth_fast_tank_dodge_bonus.rgd",
+      "gates": 0,
+      "sha256": "d574d47ac9b57af0e95b34736abc538ee410ef5c39a56851a64ade3ed9d3aa66"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun_df.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun_df.rgd",
+      "gates": 0,
+      "sha256": "2cebfa6d19b60550b3dfe4bef604afd14a6f968a535a8cbd8180125f280fff74"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_77mm_comet_gun.rgd",
+      "gates": 0,
+      "sha256": "e0204372b8658eac774b2a67de138eded79fb931af1839d863b23f02ae00ec23"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
+      "gates": 0,
+      "sha256": "e403f40d1a6639931b80e5776da98b2fc62e964349de599500a9cace1e557f2b"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/churchill_mkvi_tank.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/churchill_mkvi_tank.rgd",
+      "gates": 0,
+      "sha256": "fd68912e7425b7721b3fcf50145be8e7c94f9c8c3c1893c68b7eccfc8e7d7cec"
+    },
+    {
+      "file": "abilities/commonwealth_churchill_reinf_tommys.rgd",
+      "from": "abilities/commonwealth_churchill_reinf_tommys.rgd",
+      "gates": 0,
+      "sha256": "3b8fa4f6899eff90fcbd7e19dd7859e3029d338d2168a09339de2548e33a9d2a"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd",
+      "from": "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd",
+      "gates": 0,
+      "sha256": "c06459d4359b99c7b57e2951fff93ab16d554bbb733c74cb0d5c3342d72c4200"
+    },
+    {
+      "file": "abilities/squad_submenue_tommy.rgd",
+      "from": "abilities/squad_submenue_tommy.rgd",
+      "gates": 0,
+      "sha256": "aa9270282fcb5000564a7c179d3a4a2643e5fe788bf3b043c5264327fb0bb521"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sgt_bren_package_callin.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_sgt_bren_package_callin.rgd",
+      "gates": 0,
+      "sha256": "32b50c1da72103a1b82bf0131f40f13e2d68b5bce7829afa72d2e2ff78f5f3af"
+    },
+    {
+      "file": "slot_item/commonwealth_bren_mark_2_callin.rgd",
+      "from": "slot_item/commonwealth_bren_mark_2_callin.rgd",
+      "gates": 0,
+      "sha256": "ada982d1f236ad98f438613754480848a0b8f24a20869092641ec5bbcadb00b2"
+    },
+    {
+      "file": "abilities/commonwealth_throw_grenade_tommy.rgd",
+      "from": "abilities/commonwealth_throw_grenade_tommy.rgd",
+      "gates": 0,
+      "sha256": "2a3992deb06011a7b4950822856c01d01dd9a68da7965bc9e7fea4bdc1e7661f"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/soldiers/tommy_leader.rgd",
+      "from": "ebps/races/allies_commonwealth/soldiers/tommy_leader.rgd",
+      "gates": 0,
+      "sha256": "c9554cbb504fb25cabe33b5138cda5a158a6eb988f36fce57bfa46651a4a8d1a"
+    },
+    {
+      "file": "abilities/commonwealth_rifle_smoke_grenade_ability.rgd",
+      "from": "abilities/commonwealth_rifle_smoke_grenade_ability.rgd",
+      "gates": 0,
+      "sha256": "9988e4154ff13578198fef0e2a337c767f60f280474660f730a9364c0e816268"
+    },
+    {
+      "file": "slot_item/commonwealth_rifle_grenade_smoke.rgd",
+      "from": "slot_item/commonwealth_rifle_grenade_smoke.rgd",
+      "gates": 0,
+      "sha256": "ee1d50318d936db19356e5a95f1592182130855adc1b481dbee97699369a139c"
+    },
+    {
+      "file": "abilities/commonwealth_rifle_he_grenade_ability.rgd",
+      "from": "abilities/commonwealth_rifle_he_grenade_ability.rgd",
+      "gates": 0,
+      "sha256": "bfefee251c8d5b24075f648dc64281bf99c1b24a1fff1b8f17933e9be7861392"
+    },
+    {
+      "file": "slot_item/commonwealth_rifle_grenade_he.rgd",
+      "from": "slot_item/commonwealth_rifle_grenade_he.rgd",
+      "gates": 0,
+      "sha256": "61704017dac5d89b1daa4551361160acb413634bd3ccf5fe5d84c831bea3f256"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "gates": 0,
+      "sha256": "18b28016d4a07c6c6f04c28001d148ebdbb6697a240477c34fcf7738fae9d6f9"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
+      "gates": 0,
+      "sha256": "cdc08ced49f24473f783a59eab096c0420d48c7c2d70e2fb857bdb6f387786cf"
+    },
+    {
+      "file": "abilities/commonwealth_m10_dodge_bonus.rgd",
+      "from": "abilities/commonwealth_m10_dodge_bonus.rgd",
+      "gates": 0,
+      "sha256": "d574d47ac9b57af0e95b34736abc538ee410ef5c39a56851a64ade3ed9d3aa66"
+    },
+    {
+      "file": "abilities/ambush_camo_timed_m10_tankhunter_commonwealth.rgd",
+      "from": "abilities/ambush_camo_timed_m10_tankhunter_commonwealth.rgd",
+      "gates": 0,
+      "sha256": "c8c3dd5509bbba003c38d26646b855919d37ef5898f8ec8d71f42acc2c3df4ad"
+    },
+    {
+      "file": "abilities/commonwealth_fire_he_17pdr_achilles.rgd",
+      "from": "abilities/commonwealth_fire_he_17pdr_achilles.rgd",
+      "gates": 0,
+      "sha256": "0fee9d1e8bfcdc288f55a7ddd84b5fe04138da2e9440d8b5c3cb09ffef0ad16d"
+    },
+    {
+      "file": "slot_item/commonwealth_fire_he_17pdr_achilles.rgd",
+      "from": "slot_item/commonwealth_fire_he_17pdr_achilles.rgd",
+      "gates": 0,
+      "sha256": "b58f7a6ac26618be7e371061b28789fd9ce47311e4afcd865419ab214eda3ce8"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_17_pounder_achilles_gun_he.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_17_pounder_achilles_gun_he.rgd",
+      "gates": 0,
+      "sha256": "a03ae4acf4495f951cdf1e56bee801d75dca43470122a9e09f44524b4366c4b6"
+    },
+    {
+      "file": "ebps/projectile/cw_achilles_gun_shell_he.rgd",
+      "from": "ebps/projectile/cw_achilles_gun_shell_he.rgd",
+      "gates": 0,
+      "sha256": "ce7aa52bb2ec316fb88e664d3dae5ee95138b9b43cde89229bd784c282730d9a"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_achilles_gun_df.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_achilles_gun_df.rgd",
+      "gates": 0,
+      "sha256": "082bd18b884c75fa124389944e21b1f6ac62b5229dd019509ca603002e88e7e0"
+    },
+    {
+      "file": "ebps/projectile/cw_achilles_gun_shell.rgd",
+      "from": "ebps/projectile/cw_achilles_gun_shell.rgd",
+      "gates": 0,
+      "sha256": "ba0e2ad783453185ee45f34804bae891bd63b4b29e3b7b3e61f49ea99f39507d"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_achilles_gun.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_achilles_gun.rgd",
+      "gates": 0,
+      "sha256": "d2712d55f0468dbfb1050fa4b64f0c415d1a4797c01f6bacb8f1c04c46f502ac"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/churchill_95mm_squad.rgd",
+      "gates": 0,
+      "sha256": "16a3dd3af0d9f5474e7694b232f473fbd73f2d2815542702c7d291041607229d"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/churchill_95mm.rgd",
+      "from": "ebps/races/allies_commonwealth/vehicles/churchill_95mm.rgd",
+      "gates": 0,
+      "sha256": "d6ff42f6b218c708ea88ef263e0cae33c8b40fa42321f0f350d13ed24ced6c79"
+    },
+    {
+      "file": "abilities/commonwealth_churchill_95mm_barrage_ability.rgd",
+      "from": "abilities/commonwealth_churchill_95mm_barrage_ability.rgd",
+      "gates": 0,
+      "sha256": "214703bd89a9da2424150ec377f35e061c4aa675e38d40c459552b664de255af"
+    },
+    {
+      "file": "slot_item/commonwealth_fire_churchill_95mm.rgd",
+      "from": "slot_item/commonwealth_fire_churchill_95mm.rgd",
+      "gates": 0,
+      "sha256": "ac82f2a9499062fe8f4cc432fbf5c2c53c2d4892a8797921edef7077575557e0"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/howitzer/cw_qf_95mm_churchill_gun.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/howitzer/cw_qf_95mm_churchill_gun.rgd",
+      "gates": 0,
+      "sha256": "2ae782eac19b69e617c7130f6abea0030d3864d05456b6d7b876826779f61c39"
+    },
+    {
+      "file": "ebps/projectile/95mm.rgd",
+      "from": "ebps/projectile/95mm.rgd",
+      "gates": 0,
+      "sha256": "4bc7f420b7d3495f327224ab796f07dff48e14707a3afdf7ada9e4dd077787ea"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/howitzer/cw_qf_95mm_churchill_gun_direct.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/howitzer/cw_qf_95mm_churchill_gun_direct.rgd",
+      "gates": 0,
+      "sha256": "8f560a86642d8b01274c9afa29bc4e2242ff3639525aab3c3db018e47ec88f9f"
+    },
+    {
+      "file": "ebps/projectile/95mm_direct.rgd",
+      "from": "ebps/projectile/95mm_direct.rgd",
+      "gates": 0,
+      "sha256": "b7eba533b939166f67c3aee67d8b3175f6b1e2f7ef5dc93c308f75696eacf3a3"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
+      "from": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
+      "gates": 0,
+      "sha256": "d2ca07b3b934914645f8196d237bdeb710e9c2eeb8f293e20c1a1ccf1644d935"
+    },
+    {
+      "file": "medals/reward_cw_01_wasp_carrier.rgd",
+      "from": "medals/reward_cw_01_wasp_carrier.rgd",
+      "gates": 0,
+      "sha256": "42e5f8c3622de5493d17c56168032a19b18bc963ccf24430920b96a48151527e"
+    },
+    {
+      "file": "medals/reward_cw_00_c15ta.rgd",
+      "from": "medals/reward_cw_00_c15ta.rgd",
+      "gates": 0,
+      "sha256": "2a78509aa5c99471d590cb9c07c65828f12ec38b9b6ce773c45f76fefe271b2a"
+    },
+    {
+      "file": "medals/reward_cw_03_tetrarch_cs.rgd",
+      "from": "medals/reward_cw_03_tetrarch_cs.rgd",
+      "gates": 0,
+      "sha256": "3234162f609b9f60e53b50d1dfab6a7936f1ff69b6c3193b1047771c4adadfff"
+    },
+    {
+      "file": "abilities/building_submenue_cw.rgd",
+      "from": "abilities/building_submenue_cw.rgd",
+      "gates": 0,
+      "sha256": "89bbb978665770b6f95e69a89640212861cbea329761505f93a512b0736a2bdf"
+    },
+    {
+      "file": "abilities/building_submenue_cw_armoured_truck.rgd",
+      "from": "abilities/building_submenue_cw_armoured_truck.rgd",
+      "gates": 0,
+      "sha256": "b6b0164882f0cc72bb5e8e17b554bdc644f4959042a25438da291c907f5ddff0"
+    },
+    {
       "file": "ebps/races/allies/vehicles/deuce_and_half_cckw_truck.rgd",
       "from": null,
       "gates": 0,
@@ -5452,6 +9346,48 @@
       "from": null,
       "gates": 0,
       "sha256": "aea30408f0e3c7a347e9716b6bd76de455d36385b3774c7644d8fc284c95e19f"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "from": null,
+      "gates": 0,
+      "sha256": "232684d5e9204a7b548dcb1767c8d653a79447fd2cd273805dc671ed642858fb"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/command_tank_squad.rgd",
+      "from": null,
+      "gates": 0,
+      "sha256": "866f1b276ecceb107fe95f1965b1343b30cc085c17df368a261c5c671616ad4b"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd",
+      "from": null,
+      "gates": 0,
+      "sha256": "75da45cbcaa07b346c4168a2721991bba1cd3c0b2d5929efb764d23aea9c83d5"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad.rgd",
+      "from": null,
+      "gates": 0,
+      "sha256": "5da7d480eda023e67eeacfa214f923598e83a79fa2ac2d28be366e17b6666d1f"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/sherman_firefly_squad.rgd",
+      "from": null,
+      "gates": 0,
+      "sha256": "28ebc45040e17f6e5d3952ce0dbda679ddf8b624afd90639f2f311cf5401f5fc"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/staghound_armoured_car_squad.rgd",
+      "from": null,
+      "gates": 0,
+      "sha256": "fa4648c88f534adaba814cf45b91b2f1f4daf7cffd44012a9c54b2d26d51f92b"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
+      "from": null,
+      "gates": 0,
+      "sha256": "aec6b84e8a46379afcc0e1de3afbbe4d9585f1367b275b0ea43c712fadffb866"
     }
   ],
   "strings": [
@@ -6178,6 +10114,482 @@
     [
       19022180,
       "Replaces the M5 Stuart light tank. The M24 Chaffee is lighter and faster than the M5 Stuart, and thanks to its 75mm gun, also has excellent firepower for its class. The Chaffee is more expensive though."
+    ],
+    [
+      19022181,
+      "C15TA Ambulance Truck"
+    ],
+    [
+      19022182,
+      "Lightly armored car filled with medical equipment, that can quickly travel where wounded soldiers need some healing. It is unarmed and so an easy prey for any enemy unit."
+    ],
+    [
+      19022183,
+      "Heals and reinforces friendly troops nearby. Armor: 20mm, Armament: None"
+    ],
+    [
+      19022184,
+      "Daimler Mk.III \"Dingo\" Scout Car (MG)"
+    ],
+    [
+      19022185,
+      "The \"Dingo\" is a fast all-wheel drive reconnaissance vehicle equipped with a Bren machine gun. It can be upgraded to capture sectors or camouflage when in cover. It has enough armor to stop most rifle bullets. Reveals hidden units at the range of 30."
+    ],
+    [
+      19022186,
+      "Lightly armored recon and support vehicle"
+    ],
+    [
+      19022187,
+      "Capturing sectors"
+    ],
+    [
+      19022188,
+      "Allows: Dingo can capture sectors."
+    ],
+    [
+      19022189,
+      "Camo netting"
+    ],
+    [
+      19022190,
+      "Equips Dingo with a camouflage net which allows the vehicle to be concealed if in cover."
+    ],
+    [
+      19022191,
+      "Observe the Area"
+    ],
+    [
+      19022192,
+      "Spotter will check from distance the selected area for enemy presence, briefly revealing any camouflaged units in given location."
+    ],
+    [
+      19022193,
+      "Effect on enemy Squad: accuracy lowered by 5%, shoots 5% slower, easier to hit and suppress by 5%. Lasts 20 seconds. (Effects of different debuff abilities do NOT stack)"
+    ],
+    [
+      19022194,
+      "Bren Repair Vehicle"
+    ],
+    [
+      19022195,
+      "The Bren Repair Vehicle always has a Sapper repair Squad on board, that can conduct quick repairs on the battlefield. The vehicle and the Sappers themselves are unarmed and therefore depend on protection from other units."
+    ],
+    [
+      19022196,
+      "Provides repairs. Reveals and defuses mines."
+    ],
+    [
+      19022197,
+      "Sprint Improved!"
+    ],
+    [
+      19022198,
+      "Hold Position!"
+    ],
+    [
+      19022199,
+      "Order the Squad to hold their position at any cost. The Squad will not move again, until the \"Hold Position\" order is cancelled!"
+    ],
+    [
+      19022200,
+      "The movement speed of the Squad is increased, for a short period of time. Afterwards, the Squad will be exhausted and will suffer movement speed penalty for a while."
+    ],
+    [
+      19022201,
+      "Squad must not be in \"Hold Position\" mode!"
+    ],
+    [
+      19022202,
+      "Exhausted!"
+    ],
+    [
+      19022203,
+      "Fast Sprint"
+    ],
+    [
+      19022204,
+      "The crew will repair their own vehicle. "
+    ],
+    [
+      19022205,
+      "While repairing, the vehicle moves at reduced speed."
+    ],
+    [
+      19022206,
+      "Universal Carrier \"Wasp\""
+    ],
+    [
+      19022207,
+      "The \"Wasp\" is equipped with a heavy flamethrower, effective against infantry, weapon teams, buildings and emplacements."
+    ],
+    [
+      19022208,
+      "Order the transport to hold position, in order to give its occupants with special weapons, opportunity to fire. The transport will not move or turn, until the \"Hold Position\" order is cancelled!"
+    ],
+    [
+      19022209,
+      "Daimler Mk.I Armored Car (40mm)"
+    ],
+    [
+      19022210,
+      "The Daimler Mk.I armored car is a fast recon vehicle, with a 40mm Q.F. 2-Pounder cannon and a coaxial MG. The cannon can be upgraded with a \"Litte John\" adapter that allows it to penetrate enemy medium tanks. The cannon is ineffective against infantry as it cannot fire High-Explosive (HE) shells."
+    ],
+    [
+      19022211,
+      "Effective against light armor. Armor: 7-16mm, Armament: 40mm Q.F. 2-Pounder Mk.IX L/50 cannon, 1x Besa MG (Coaxial), Maximum Speed: 80km/h."
+    ],
+    [
+      19022212,
+      "M5 Stuart \"Recce\" Light Recon Tank"
+    ],
+    [
+      19022213,
+      "The M5 Stuart \"Recce\" uses the hull of the M5 Stuart tank. In order to save weight, the turret is removed and replaced with a ring mounted .50 cal. M2 HMG, making this vehicle ideal for scouting purposes. It is effective against enemy infantry. Depending on support choice (Artillery, Air Force, Engineers), this unit will have different special abilities."
+    ],
+    [
+      19022214,
+      "Tank can be set into a hulldown position in which the vehicle gets defensive bonuses."
+    ],
+    [
+      19022215,
+      "Undamaged running gear!"
+    ],
+    [
+      19022216,
+      "Tank must not be in Rapid Firing position."
+    ],
+    [
+      19022217,
+      "Light Tank Mk.VII (A17) Tetrarch (CS) (76mm)"
+    ],
+    [
+      19022218,
+      "Replaces the Tetrarch (40mm). The \"Close Support\" (CS) Tetrarch is armed with a 76mm howitzer, instead of the 40mm 2-Pounder gun. The howitzer enables the Tetrarch (CS) to provide effective fire support for advancing infantry."
+    ],
+    [
+      19022219,
+      "Very effective against infantry. Armor: 8-16mm, Armament: 76mm (3-Inch) howitzer, 1x Besa MG (Coaxial), Maximum Speed: 64km/h."
+    ],
+    [
+      19022220,
+      "C15TA Armored Truck"
+    ],
+    [
+      19022221,
+      "Armored Truck for quick troop transport. Can transport up to 8 soldiers."
+    ],
+    [
+      19022222,
+      "Light Tank Mk.VII (A17) Tetrarch (40mm)"
+    ],
+    [
+      19022223,
+      "Effective against light armor. Armor: 8-16mm, Armament: 40mm Q.F. 2-Pounder Mk.IX L/50 cannon, 1x Besa MG (Coaxial), Maximum Speed: 64km/h."
+    ],
+    [
+      19022224,
+      "This unit will automatically follow and support the selected friendly vehicle."
+    ],
+    [
+      19022225,
+      "T17E1 Staghound Mk.I Armored Car"
+    ],
+    [
+      19022226,
+      "Staghound is an armored car which was originally designed by the US army and later supplied to the British forces. It is a relatively fast and lightly armored vehicle with a 37mm gun and possibility to mount a .50cal HMG on the top for additional firepower."
+    ],
+    [
+      19022227,
+      "Infantry Tank Churchill MK VII"
+    ],
+    [
+      19022228,
+      "This version of Churchill tank carries the same 75mm QF cannon as the MK VI version but is significantly better armoured, enabling it to withstand hits even from heavy axis cannons."
+    ],
+    [
+      19022229,
+      "Effective against infantry and medium armor. Armor: 19-152mm, Cannon: 75mm Q.F. Mk V L/36.5 cannon, 1x Besa MG (Bow), 1x Besa MG (Coaxial), Maximum Speed: 20km/h."
+    ],
+    [
+      19022230,
+      "Reinforce Infantry"
+    ],
+    [
+      19022231,
+      "Passive Ability: Reinforce infantry units near this vehicle."
+    ],
+    [
+      19022232,
+      "Medical Care"
+    ],
+    [
+      19022233,
+      "Heals all friendly troops near the Churchill tank, for a short period of time."
+    ],
+    [
+      19022234,
+      "An experienced tank crew with veterancy 2"
+    ],
+    [
+      19022235,
+      "Cruiser Tank Mk.VI (A15) Crusader Mk.III, AA Mk.II"
+    ],
+    [
+      19022236,
+      "The Crusader, AA Mk.II has a twin 20mm HE-firing cannon that can be used effectively against aircraft or soft ground targets."
+    ],
+    [
+      19022237,
+      "Very good against infantry and aircraft. Armor: 7-32mm Armament: Twin 20mm Oerlikon L/70, Maximum Speed: 43km/h"
+    ],
+    [
+      19022238,
+      "The vehicle adopts a stationary anti-aircraft position, enabling it to defend much more effectively against enemy aircraft. While in this position, ground units cannot be targeted."
+    ],
+    [
+      19022239,
+      "Cruiser Tank Sherman V (M4A4)"
+    ],
+    [
+      19022240,
+      "The Sherman V is a Sherman M4A4 produced in the United States and sent to the Commonwealth as part of the Lend-Lease agreement. It is armed with the standard 75mm L/40 cannon. It is very similar to the M4 Sherman, except that it has no top-mounted .50 Cal M2 HMG, reducing its anti-infantry effectiveness. Compared to the Cromwell tank, the Sherman V is a slower, larger target, but is cheaper to produce."
+    ],
+    [
+      19022241,
+      "Effective against medium armor. Armor: 19-89mm, Armament: 75mm M3 L/40 cannon, 1x M1919 MG (Bow), 1x M1919 MG (Coaxial), Maximum Speed: 48km/h."
+    ],
+    [
+      19022242,
+      "3-inch \"Tulip\" Rocket Launcher"
+    ],
+    [
+      19022243,
+      "Equips the turret of the Sherman tank with dual 3-inch \"Tulip\" rocket launchers."
+    ],
+    [
+      19022244,
+      "Sherman tank equipped with 3-inch \"Tulip\" rocket launcher."
+    ],
+    [
+      19022245,
+      "Royal Artillery Doctrine"
+    ],
+    [
+      19022246,
+      "Load APCBC (Armor-Piercing Capped Ballistic Cap) rounds!"
+    ],
+    [
+      19022247,
+      "Some of the standard AP rounds will be replaced with APCBC (Armor-Piercing Capped Ballistic Cap) rounds. These rounds have a significantly higher armor penetration capability, compared to standard AP rounds."
+    ],
+    [
+      19022248,
+      "Enables: APCBC (Armor-Piercing Capped Ballistic Capped) rounds."
+    ],
+    [
+      19022249,
+      "APCBC (Armor-Piercing Capped Ballistic Capped) rounds"
+    ],
+    [
+      19022250,
+      "Fires APCBC (Armor-Piercing Capped Ballistic Cap) rounds, for a short period of time. These rounds have a 45% higher armor penetration capability, compared to standard AP rounds."
+    ],
+    [
+      19022251,
+      "When this ability is active, every shot will gain +45% penetration power. Lasts 20 seconds."
+    ],
+    [
+      19022252,
+      "APCBC ammunition supply. You can load APCBC rounds near a Tank Depot, Ammunition Truck or deployed Commonwealth HQ Truck."
+    ],
+    [
+      19022253,
+      "APDS Mk.I ammunition supply. You can load APDS Mk.I rounds near a Tank Depot, Ammunition Truck or deployed Commonwealth HQ Truck."
+    ],
+    [
+      19022254,
+      "Bombard the targeted area with two heavy 3-inch rockets."
+    ],
+    [
+      19022255,
+      "Maximum one Churchill AVRE is allowed on the battlefield!"
+    ],
+    [
+      19022256,
+      "Infantry Tank Mk.IV (A22) Churchill Mk.IV"
+    ],
+    [
+      19022257,
+      "The Churchill infantry support tank is heavily armored and slow. It was designed to support assaulting infantry and fight light and medium tanks. The Mk.VI has a 6-Pounder cannon, which is not very effective against infantry but performs well gainst lightly armored vehicles and can penetrate even medium tanks."
+    ],
+    [
+      19022258,
+      "Effective against light vehicles and medium armor. Armor: 20-89mm, Armament: 57 mm Q.F. 6-Pounder Mk.V L/50 cannon, 1x Besa MG (Bow), 1x Besa MG (Coaxial), Maximum Speed: 20km/h."
+    ],
+    [
+      19022259,
+      "Royal Engineers Doctrine"
+    ],
+    [
+      19022260,
+      "Cruiser Tank Comet I (A34)"
+    ],
+    [
+      19022261,
+      "The Comet Cruiser tank was developed near the end of the war, and based upon the Cromwell Cruiser tank chassis. It has an improved 77mm high-velocity (HV) cannon that was developed from the 17-Pounder, and can penetrate heavy enemy tanks. It is slower than the Cromwell but has some additional armor plating."
+    ],
+    [
+      19022262,
+      "Very effective against heavy tanks. Armor: 76-102mm, Armament: 77mm HV L/55 cannon, 1x Besa MG (Bow), 1x Besa MG (Coaxial), Maximum Speed: 50km/h."
+    ],
+    [
+      19022263,
+      "Rapid Shots"
+    ],
+    [
+      19022264,
+      "The gunner focuses on a specific target and fires two shots in rapid succession."
+    ],
+    [
+      19022265,
+      "Load APDS Mk.I (Armor-Piercing Discarding Sabot) rounds!"
+    ],
+    [
+      19022266,
+      "Some of the standard AP rounds will be replaced with APDS Mk.I (Armor-Piercing Discarding Sabot) rounds. These rounds have a significantly higher armor penetration capability, compared to standard AP rounds."
+    ],
+    [
+      19022267,
+      "Enables: APDS Mk.I (Armor-Piercing Discarding Sabot) rounds."
+    ],
+    [
+      19022268,
+      "Enables: H.E. Mk.I/T (High-Explosive) rounds."
+    ],
+    [
+      19022269,
+      "Fire APDS Mk.I (Armor-Piercing Discarding Sabot) round!"
+    ],
+    [
+      19022270,
+      "APDS Mk.I ammunition supply. You can load APDS Mk.I rounds near a Tank Depot, Ammunition Truck or deployed Commonwealth HQ Truck."
+    ],
+    [
+      19022271,
+      "Fire 77mm HE/HC/T Mk.I (High-Explosive) round, to effectively destroy infantry, buildings, defenses and emplacements."
+    ],
+    [
+      19022272,
+      "Infantry Tank Mk.IV (A22) Churchill Mk.VI"
+    ],
+    [
+      19022273,
+      "Effective against light armor and infantry. Armor: 20-89mm, Armament: 75mm cannon, 1x Besa MG (Bow), 1 x Besa MG (Coaxial), Maximum Speed: 20km/h."
+    ],
+    [
+      19022274,
+      "Infantry Tank Mk.IV (A22) Churchill Mk.VI"
+    ],
+    [
+      19022275,
+      "Infantry Section"
+    ],
+    [
+      19022276,
+      "Request an Infantry Squad equipped with Bren LMGs."
+    ],
+    [
+      19022277,
+      "A highly experienced tank crew with veterancy 3"
+    ],
+    [
+      19022278,
+      "Special Abilities"
+    ],
+    [
+      19022279,
+      "Shows all special abilities of this unit. "
+    ],
+    [
+      19022280,
+      "Left click to show/hide the special abilities of this unit."
+    ],
+    [
+      19022281,
+      "Fire a M22 smoke grenade!"
+    ],
+    [
+      19022282,
+      "The Squad will fire a M22 smoke grenade at the targeted location."
+    ],
+    [
+      19022283,
+      "Fire a Mk.II hand grenade!"
+    ],
+    [
+      19022284,
+      "The Squad will fire a Mk.II hand grenade, with projection adapter, at the targeted location."
+    ],
+    [
+      19022285,
+      "M10 Achilles I/C Tank Destroyer"
+    ],
+    [
+      19022286,
+      "The M10 Achilles I/C is a British modification of the US M10 tank destroyer. The powerful British 76mm Q.F. 17-Pounder L/55 cannon replaces the much less capable US 76mm (3-Inch) M7 L/53 cannon. Unfortunately its thin armor is still its greatest weakness. "
+    ],
+    [
+      19022287,
+      "Very effective against heavy armor. Armor: 13-51mm, Armament: 76mm Q.F. 17-Pounder Mk.II L/55 cannon, Maximum Speed: 40km/h."
+    ],
+    [
+      19022288,
+      "Fire 17-Pounder/77mm H.E. Mk.I/T (High-Explosive) round to effectively destroy infantry, buildings, defenses and emplacements!"
+    ],
+    [
+      19022289,
+      "Infantry Tank Mk.IV (A22) Churchill Mk.V (95mm Howitzer)"
+    ],
+    [
+      19022290,
+      "The Churchill Mk.V, armed with a 95mm howitzer, is effective at providing mobile medium range indirect artillery fire support."
+    ],
+    [
+      19022291,
+      "Very effective against emplacements and large, slow moving, enemy troop formations."
+    ],
+    [
+      19022292,
+      "95mm Howitzer Barrage"
+    ],
+    [
+      19022293,
+      "The Churchill Mk.V's 95mm howitzer fires an indirect artillery barrage, at the targeted location (which may be in the \"fog of war\")."
+    ],
+    [
+      19022294,
+      "Universal Carrier \"Wasp\""
+    ],
+    [
+      19022295,
+      "Replaces the Bren Carrier. (Available for all CW Doctrines)."
+    ],
+    [
+      19022296,
+      "Replaces the Bren Carrier. Wasp is a variation of the Bren Carrier that comes equiped with a flamethrower which is very effective at killing infantry, especially garrisoned in buildings or emplacement crews. The cargo area holds fuel tanks for the main weapon, so this version cannot transport troops."
+    ],
+    [
+      19022297,
+      "Replaces the Kangaroo troop transport. (Available for all CW Doctrines)."
+    ],
+    [
+      19022298,
+      "Replaces the Kangaroo troop transport. The C15TA Armored Truck is armored like the US M3 half-track and is also significantly cheaper than the Kangaroo."
+    ],
+    [
+      19022299,
+      "Replaces the Light Tank Tetrarch (40mm). (Only available for the RAF Doctrine!)."
     ]
   ],
   "failures": []

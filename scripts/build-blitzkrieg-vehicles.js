@@ -31,7 +31,7 @@ const veterancy = require('./lib/veterancy');
 const squadWeapons = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
 const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
-const {createCopier, readUcs, eachString, tables} = require('./lib/blitzkrieg-copy');
+const {createCopier, readUcs, eachString, sameUpgrade, tables} = require('./lib/blitzkrieg-copy');
 const {createSource} = require('./lib/blitzkrieg-source');
 
 const args = process.argv.slice(2);
@@ -54,10 +54,11 @@ const nodes = new Map(Object.entries(config.commander_nodes ?? {}));
 const SUBMENU = /submen/i;
 const droppedGates = [];
 // A node of Blitzkrieg's commander trees stands for its doctrine: the config's own map, else the stock
-// doctrine upgrade its name begins with (allied_armor_21 the Armor Company). Blitzkrieg gives its own nodes
-// the stock nodes' names too (its allied_armor_00 is "Research: M4A3(76)W Sherman", the stock one "Raid"),
-// so every node a copy's gate names is Blitzkrieg's, whether or not a stock file has its name.
-const TREE_NODE = /^(upgrade\/(?:allied|axis|cw|commonwealth|pe|panzer_elite)[a-z_]*?)_\d+\.rgd$/;
+// doctrine upgrade its name begins with (allied_armor_21 the Armor Company; config commander_node_pattern,
+// which the inventory reads too). Blitzkrieg gives its own nodes the stock nodes' names too (its
+// allied_armor_00 is "Research: M4A3(76)W Sherman", the stock one "Raid"), so every node a copy's gate names
+// is Blitzkrieg's, whether or not a stock file has its name.
+const TREE_NODE = new RegExp(config.commander_node_pattern);
 const doctrineOf = upgrade => {
   if (nodes.has(upgrade)) return nodes.get(upgrade);
   const match = TREE_NODE.exec(upgrade);
@@ -99,27 +100,63 @@ const copier = createCopier({bkFile, readBk, stockHas, copyPath, toRef, toRelati
   drop: [...copies.team.drop, ...config.drop].map(pattern => new RegExp(pattern))});
 const {copy, files, resolve, strings, nowhere} = copier;
 
-const squads = [];
-for (const entry of config.inventory) {
-  for (const squad of entry.squads) {
-    if (squad.stock) continue;
-    squads.push({...squad, army: entry.army, building: entry.building, copy: copy(squad.file, null), reference: config.references[squad.file]});
-  }
-}
-const rewards = Object.entries(config.rewards ?? {}).flatMap(([upgrade, medals]) => medals.map(medal => ({upgrade, medal, copy: copy(medal, null)})));
+// Army by army, in config buildings' order (the US first), so that an army added later takes string ids
+// after the earlier armies' and leaves their files as they were: its squads, the reward medals that grant an
+// upgrade its squads' gates name, its submenu toggles.
 // Blitzkrieg's submenu toggle of each building that has one (the inventory's `submenu`), with Hedgefire's
 // toggle icons (config submenu_icons; docs/blitzkrieg-architecture.md, "Rules for future features": a
-// toggle that opens a submenu shows a right arrow while off and the stock back button while on).
-const toggles = [...new Set(config.inventory.flatMap(entry => entry.submenu))].map(ability => copy(ability, null, data => {
+// toggle that opens a submenu shows a right arrow while off and the stock back button while on). A toggle
+// in a weapon shop's building (the British HQ truck) hides while a shop page is open, so that the vehicles
+// and a page's weapons never show together (the shop's page buttons hide on the submenu:
+// config/weapon-production.json shops[].page_mark).
+const shopBuildings = new Set(weaponProduction.config.shops.flatMap(shop => shop.buildings));
+const copyToggle = ability => copy(ability, null, data => {
   const bag = lib.field(data, 'ability_bag').value;
   lib.setField(lib.field(bag, 'ui_info').value, 'icon_name', config.submenu_icons.on);
   lib.setField(bag, 'ui_alternate_icon', config.submenu_icons.off);
-}));
+  if (config.inventory.some(entry => entry.submenu.includes(ability) && shopBuildings.has(entry.building))) {
+    weaponProduction.putRequirement(lib.field(bag, 'requirements').value,
+      weaponProduction.entityUpgrade(weaponProduction.OPEN_MARK, false, 'usage_and_display'), ability);
+  }
+});
+const squads = [];
+const rewards = [];
+const toggles = [];
+for (const army of Object.keys(config.buildings)) {
+  const entries = config.inventory.filter(entry => entry.army === army);
+  for (const entry of entries) {
+    for (const squad of entry.squads) {
+      if (squad.stock) continue;
+      // A stock path Blitzkrieg fields otherwise (the British Staghound and AVRE) is copied from Blitzkrieg's
+      // version (`from`) under the stock prefix, the inventory's `file`.
+      const copied = copy(squad.from ?? squad.file, null);
+      assert.equal(copied, squad.file, `${squad.from ?? squad.file}: copied to ${copied}, the inventory places ${squad.file}`);
+      // One squad in two buildings (the British HQ truck's two forms) is one copy.
+      if (squads.some(other => other.copy === copied)) continue;
+      squads.push({...squad, army, building: entry.building, copy: copied, reference: config.references[squad.file]});
+    }
+  }
+  const named = new Set(entries.flatMap(entry => entry.squads.flatMap(squad => squad.gates.map(gate => gate.upgrade))));
+  for (const [upgrade, medals] of Object.entries(config.rewards ?? {}).filter(([upgrade]) => named.has(upgrade))) {
+    for (const medal of medals) rewards.push({upgrade, medal, copy: copy(medal, null)});
+  }
+  // A toggle two armies' buildings share (the US one in the British Field Support truck) is one copy.
+  for (const ability of [...new Set(entries.flatMap(entry => entry.submenu))]) {
+    const copied = copyToggle(ability);
+    if (!toggles.includes(copied)) toggles.push(copied);
+  }
+}
+assert.deepEqual(rewards.map(reward => reward.upgrade).sort(), Object.keys(config.rewards ?? {}).sort(), 'every reward is named by its army\'s squads');
 assert.equal(nowhere.length, 0, `References to files that are nowhere (give each its file in config/blitzkrieg-copies.json team.references):\n${nowhere.join('\n')}`);
 
 // The gates on a tree node whose name a stock file also has (the gate above saw only Blitzkrieg-only state):
-// each the node's doctrine as well (the owner's decision of 2026-12-09: choosing the doctrine is enough).
+// each the node's doctrine as well (the owner's decision of 2026-12-09: choosing the doctrine is enough),
+// but a node Blitzkrieg keeps as the stock one (its version has the stock node's screen name: the British
+// royal_engineers_11), which Hedgefire's stock tree holds, stays: its state is Hedgefire's.
 const treeNodes = [];
+const stockNodes = [];
+const isStockNode = upgrade => stockHas(upgrade)
+  && sameUpgrade(lib.parse(lib.readVanilla(upgrade)).gameData, lib.parse(bkFile(upgrade) ? readBk(upgrade) : lib.readVanilla(upgrade)).gameData);
 for (const file of files.values()) {
   (function walk(table) {
     for (const entry of table.entries ?? []) {
@@ -127,7 +164,8 @@ for (const file of files.values()) {
       const node = entry.value;
       const named = node.reference === 'requirements\\required_player_upgrade.lua' ? get(node, 'upgrade_name') : null;
       const upgrade = typeof named === 'string' && named ? toRelative(named) : null;
-      if (upgrade && TREE_NODE.test(upgrade)) {
+      if (upgrade && TREE_NODE.test(upgrade) && isStockNode(upgrade)) stockNodes.push({file: file.relative, node: upgrade});
+      else if (upgrade && TREE_NODE.test(upgrade)) {
         const doctrine = doctrineOf(upgrade);
         assert(doctrine, `${file.relative}: no doctrine for the tree node ${upgrade} (config commander_nodes)`);
         lib.setField(node, 'upgrade_name', toRef(doctrine));
@@ -217,6 +255,10 @@ assert.equal(unusedPatterns.length, 0, `weapon_references entries no copy matche
 // veterancy_icon_squads), as every Hedgefire vehicle does: Blitzkrieg's own textures
 // (odds/veterancy_gnrc_vehicle_lv3_4, even the British kicker on a US tank) have no ranks 4 and 5, which the
 // veterancy layer adds from the stock family. Not the scale reference's: the British vehicles show none.
+// An army outside Hedgefire's veterancy scope (the British, whose officers alone earn ranks: docs/veterancy.md)
+// gives its copies the whole rank table of its stock vehicle instead, as every vehicle of that army in
+// Hedgefire: Blitzkrieg's British vehicles earn combat ranks 1 to 4, the stock ones none (plan
+// docs/plans/2026-12-10-blitzkrieg-vehicles-british.md, ruling 7).
 const RANK_ICONS = ['icon_name', 'taskbar_icon_name', 'kicker_icon_name'];
 const veterancyIcons = [];
 for (const squad of squads) {
@@ -225,6 +267,11 @@ for (const squad of squads) {
   const ranks = get(get(files.get(squad.copy).data, 'squad_veterancy_ext'), 'veterancy_rank_info');
   const stockRanks = get(get(stockData(iconSquad), 'squad_veterancy_ext'), 'veterancy_rank_info');
   if (!ranks || !stockRanks) continue;
+  if (!veterancy.config.scope.races.includes(squad.army)) {
+    lib.field(lib.field(files.get(squad.copy).data, 'squad_veterancy_ext').value, 'veterancy_rank_info').value = structuredClone(stockRanks);
+    veterancyIcons.push({squad: squad.copy, ranks: `the whole table of ${iconSquad}`});
+    continue;
+  }
   for (const name of ['veterancy_rank_01', 'veterancy_rank_02', 'veterancy_rank_03']) {
     const rank = get(ranks, name);
     const stock = get(stockRanks, name);
@@ -354,7 +401,7 @@ const report = {
   ok: !failures.length && !layerFailures.length, design: 'docs/blitzkrieg-vehicles.md', settings: 'config/blitzkrieg-vehicles.json',
   layouts, toggles, stock_prices: priced,
   squads: squads.map(({file, army, building, cell, page, copy: copied, entity, scale: scaled}) => ({file, army, building, cell, page, copy: copied, entity, scale: scaled})),
-  weapons, rewards, dropped_gates: droppedGates, tree_nodes: treeNodes, veterancy_icons: veterancyIcons, layers,
+  weapons, rewards, dropped_gates: droppedGates, tree_nodes: treeNodes, stock_nodes: stockNodes, veterancy_icons: veterancyIcons, layers,
   files: planned.map(file => ({file: file.relative, from: file.from, gates: file.gates, sha256: lib.sha(file.candidate)})),
   strings: localization.featureEntries('blitzkrieg-vehicles'), failures: [...failures, ...layerFailures],
 };

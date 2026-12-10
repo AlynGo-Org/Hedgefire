@@ -137,8 +137,11 @@ verify(markLayer.ENGINEERS.size === engineers.length && engineers.every(relative
   'config/smart-retreat.json lists other engineers than this build finds: run --write again');
 const previousFiles = new Map((previousReport?.files ?? []).map(item => [item.file, item.sha256]));
 // An engineer squad is this build's when the mod source holds no file for it, the stock bytes or this
-// build's earlier output; any other file belongs to the build that wrote it, which applies the layer.
+// build's earlier output; any other file belongs to the build that wrote it, which applies the layer: a
+// squad no stock file has is a copy (the Royal Engineers' sappers of Blitzkrieg's repair carrier, which
+// scripts/build-blitzkrieg-vehicles.js copies).
 function writtenHere(relative) {
+  if (!fs.existsSync(path.join(lib.vanilla, relative))) return false;
   const filename = path.join(lib.source, relative);
   if (!fs.existsSync(filename)) return true;
   const current = fs.readFileSync(filename);

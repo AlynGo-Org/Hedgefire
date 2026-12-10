@@ -2885,6 +2885,7 @@
    "squads": [
     "sbps/races/allies_commonwealth/soldiers/flamethrower_test.rgd",
     "sbps/races/allies_commonwealth/soldiers/sapper_anim_test_squad.rgd",
+    "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
     "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd"
    ],
    "added": [
@@ -2955,6 +2956,7 @@
     "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad.rgd",
     "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
     "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
+    "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd",
     "sbps/races/allies_commonwealth/soldiers/tommy_squad_starting.rgd",
     "sbps/races/allies_commonwealth/soldiers/vickers_mmg_section_mobile.rgd",
     "sbps/races/allies_commonwealth/soldiers/villers_bocage_mortar_section_mobile.rgd",
@@ -3011,6 +3013,87 @@
      "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
      "variables": [
       "m1garand_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
+    }
+   ]
+  },
+  {
+   "animator": "races\\commonwealth\\soldiers\\tommy_leader",
+   "blueprint": "art/models/races/commonwealth/soldiers/tommy_leader.abp",
+   "squads": [
+    "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd"
+   ],
+   "added": [
+    {
+     "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
+     "variables": [
+      "fg42_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Flamethrower",
+     "variables": [
+      "flamethrower_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+     "variables": [
+      "g43_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+     "variables": [
+      "hf_cal50_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+     "variables": [
+      "hf_m1919_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+     "variables": [
+      "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
      ]
     },
     {
@@ -3691,6 +3774,10 @@
   {
    "file": "art/models/races/commonwealth/soldiers/tommy.abp",
    "sha256": "06bcaae376575cdee1412830c815d246e9ca5c70f6a6a75e00494c9bc72dcc16"
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/tommy_leader.abp",
+   "sha256": "3b71b0d3a97319d74c1eaf1135dc9c270e168fe79e82bece8cb5066386ee4979"
   },
   {
    "file": "art/models/races/commonwealth/soldiers/tommy_mortar.abp",

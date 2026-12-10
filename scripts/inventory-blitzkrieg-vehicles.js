@@ -6,25 +6,35 @@
 // source's carry this feature's layer, scripts/lib/blitzkrieg-vehicles.js) and writes the `inventory`,
 // `research_elsewhere`, `rewards` and `panel_cells` (Blitzkrieg's command cell of each research and
 // submenu toggle the layout places) of config/blitzkrieg-vehicles.json; the hand-set parts of that file
-// (`buildings`, `references`, `commander_nodes`, `research_more`) are read and checked, never written.
+// (`buildings`, `commander_node_pattern`, `references`, `commander_nodes`, `research_more`) are read and
+// checked, never written.
 //
 //   node scripts/inventory-blitzkrieg-vehicles.js           write the inventory
 //   node scripts/inventory-blitzkrieg-vehicles.js --check   verify it matches the reference data
 //
 // Out: towed guns (a squad whose loadout names a team weapon: row 2 of the requests of 2026-12-07 placed
-// them), and a squad the building already makes in Hedgefire.
+// them), infantry (a squad whose first loadout entity is no vehicle: Blitzkrieg's British trucks list eight
+// infantry squads; row 5 is vehicles), and a squad the building already makes in Hedgefire. Every path is
+// lower case, as the building layer compares them (Blitzkrieg spells some in mixed case: C15TA_...).
+// A stock squad Blitzkrieg makes in a building is placed as the stock file when Blitzkrieg's version of it
+// requires what the stock file does (but for its page mark and the structure config stock_requirements
+// adds); otherwise Blitzkrieg's version is copied under the stock prefix, as Blitzkrieg's own `_build`
+// squads copy stock vehicles, so the stock squad keeps its stock role (the British Staghound its reward,
+// the AVRE its call-in): `from` is Blitzkrieg's path, `file` the copy's.
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
+const {sameUpgrade} = require('./lib/blitzkrieg-copy');
 
 const check = process.argv.includes('--check');
 const CONFIG = path.join(lib.kit, 'config/blitzkrieg-vehicles.json');
+const COPIES = JSON.parse(fs.readFileSync(path.join(lib.kit, 'config/blitzkrieg-copies.json'), 'utf8'));
 const BK_LAYERS = ['patch', 'base'].map(layer => path.join(lib.kit, 'reference/blitzkrieg', layer, 'Data/attrib'));
 const SUBMENU = /submen/i;
 const get = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
 const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entries);
-const toRelative = ref => ref.replaceAll('\\', '/').replace(/\.lua$/, '.rgd');
+const toRelative = ref => ref.replaceAll('\\', '/').replace(/\.lua$/, '.rgd').toLowerCase();
 const short = ref => path.posix.basename(toRelative(ref), '.rgd');
 
 const bkFile = relative => BK_LAYERS.map(layer => path.join(layer, relative)).find(file => fs.existsSync(file)) ?? null;
@@ -47,12 +57,36 @@ const abilitiesOf = data => (get(get(data, 'ability_ext'), 'abilities')?.entries
   .filter(entry => typeof entry.value === 'string' && entry.value.endsWith('.lua')).map(entry => toRelative(entry.value));
 
 // Whether a squad's loadout names a team weapon (a towed gun's squad).
-function towed(squad) {
-  return tables(get(get(squad, 'squad_loadout_ext'), 'unit_list')).some(row => {
-    const type = get(get(row.value, 'type'), 'type');
-    return type && get(anyData(toRelative(type)), 'team_weapon_ext');
-  });
+const loadout = squad => tables(get(get(squad, 'squad_loadout_ext'), 'unit_list'))
+  .map(row => get(get(row.value, 'type'), 'type')).filter(Boolean).map(toRelative);
+const towed = squad => loadout(squad).some(entity => get(anyData(entity), 'team_weapon_ext'));
+// Whether a squad is a vehicle: its first loadout entity's unit types name `vehicle` (no infantry entity's
+// does, read 2026-12-10).
+const isVehicle = squad => (get(get(anyData(loadout(squad)[0] ?? ''), 'type_ext'), 'unit_type_list')?.entries ?? [])
+  .some(entry => entry.value === 'vehicle');
+
+// A squad's requirement nodes as text, field by field (nested ones inside their parent), for comparing
+// Blitzkrieg's version of a stock squad with the stock file: without required_none, the page mark and the
+// structure `leave` names (config stock_requirements, which the building layer adds).
+function requirementText(table, leave) {
+  const text = node => `${node.reference}{${(node.entries ?? []).filter(entry => entry.name !== 'ui_name')
+    .map(entry => `${entry.name}=${entry.value?.entries ? text(entry.value) : typeof entry.value === 'string' ? toRelative(entry.value) : entry.value}`)
+    .sort().join(',')}}`;
+  return tables(table).map(entry => entry.value).filter(node => {
+    const kind = short(node.reference ?? '');
+    if (kind === 'required_none') return false;
+    if (kind === 'required_entity_upgrade' && SUBMENU.test(toRelative(get(node, 'upgrade_name') ?? ''))) return false;
+    return !(kind === 'required_structure' && toRelative(get(node, 'structure_name') ?? '') === leave);
+  }).map(text).sort();
 }
+const requirementsAlike = relative => {
+  const table = data => get(get(data, 'squad_requirement_ext'), 'requirement_table');
+  const leave = config.stock_requirements?.[relative]?.structure ?? null;
+  return JSON.stringify(requirementText(table(bkData(relative)), leave))
+    === JSON.stringify(requirementText(table(lib.parse(lib.readVanilla(relative)).gameData), leave));
+};
+// Where a copy of a stock path goes (scripts/lib/blitzkrieg-source.js copyPath).
+const copyPath = relative => path.posix.join(path.posix.dirname(relative), COPIES.stock_prefix + path.posix.basename(relative));
 
 // A squad's gates: every requirement but required_none, with the upgrade it names and its reason.
 function gatesOf(squad) {
@@ -71,20 +105,24 @@ const pageOf = gates => {
   return marker ? (marker.present ? 'sub' : 'main') : 'both';
 };
 
-// Every node of Blitzkrieg's commander trees a squad's requirements name, nested ones included. Blitzkrieg
-// gives its own nodes the stock nodes' names too (its allied_armor_00 is "Research: M4A3(76)W Sherman", the
-// stock one "Raid"), so a node counts whether or not a stock file has its name.
-const TREE_NODE = /^upgrade\/(allied|axis|cw|pe|commonwealth)[a-z_]*_\d+\.rgd$/;
+// Every node of Blitzkrieg's commander trees a squad's requirements name, nested ones included (config
+// commander_node_pattern, which the vehicles build reads too). Blitzkrieg gives its own nodes the stock
+// nodes' names too (its allied_armor_00 is "Research: M4A3(76)W Sherman", the stock one "Raid"), so a node
+// counts whether or not a stock file has its name.
+const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
+const TREE_NODE = new RegExp(config.commander_node_pattern);
+// A node Blitzkrieg keeps as the stock one (the same screen name: its royal_engineers_11) is Hedgefire's
+// state and needs no doctrine (scripts/lib/blitzkrieg-copy.js sameUpgrade).
+const stockNode = relative => stockHas(relative) && sameUpgrade(lib.parse(lib.readVanilla(relative)).gameData, bkData(relative) ?? lib.parse(lib.readVanilla(relative)).gameData);
 const nodes = new Set();
 function treeNodes(table) {
   for (const entry of tables(table)) {
     const named = get(entry.value, 'upgrade_name');
-    if (typeof named === 'string' && TREE_NODE.test(toRelative(named))) nodes.add(toRelative(named));
+    if (typeof named === 'string' && TREE_NODE.test(toRelative(named)) && !stockNode(toRelative(named))) nodes.add(toRelative(named));
     treeNodes(entry.value);
   }
 }
 
-const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
 const inventory = [];
 for (const [army, buildings] of Object.entries(config.buildings)) {
   for (const building of buildings) {
@@ -99,10 +137,12 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
       if (have.has(relative)) continue;
       const squad = anyData(relative);
       assert(squad, `${building.file}: ${relative} is nowhere`);
-      if (towed(squad)) continue;
+      if (towed(squad) || !isVehicle(squad)) continue;
       treeNodes(get(get(squad, 'squad_requirement_ext'), 'requirement_table'));
       const gates = gatesOf(squad);
-      squads.push({file: relative, stock: stockHas(relative), cell: get(get(squad, 'squad_ui_ext'), 'ui_group_position'), page: pageOf(gates),
+      const stock = stockHas(relative);
+      const placed = stock && !requirementsAlike(relative) ? {file: copyPath(relative), from: relative, stock: false} : {file: relative, stock};
+      squads.push({...placed, cell: get(get(squad, 'squad_ui_ext'), 'ui_group_position'), page: pageOf(gates),
         gates: gates.filter(gate => !(SUBMENU.test(gate.upgrade ?? '') && gate.kind === 'required_entity_upgrade'))});
     }
     // The research this building sells in Blitzkrieg that a gate of its squads names.

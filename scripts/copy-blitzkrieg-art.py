@@ -1,8 +1,9 @@
 """Copy the art Blitzkrieg's weapons need into the mod (docs/blitzkrieg-weapons.md, "Copies").
 
 Settings: config/blitzkrieg-copies.json (`art`). From Blitzkrieg's archives, at build time only:
-- each model (under art/models): its .rgm, .rgo and, where Blitzkrieg has them, .rga, .sua and .muax (the
-  marker file an entity names); or, where the name is an animator blueprint (.abp), the blueprint and every
+- each model (under art/models): its .rgm, .rgo (a mesh Blitzkrieg ships alone: its .rgm) and, where
+  Blitzkrieg has them, .rga, .sua and .muax (the marker file an entity names); or, where the name is an
+  animator blueprint (.abp), the blueprint and every
   model or blueprint its `model` list names from its folder, recursively, that no stock archive holds; a
   blueprint of `art.held_blueprints` itself is not copied: scripts/build-held-weapon-models.py writes it,
   with the models of the weapons its soldier may pick up;
@@ -177,6 +178,12 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         return any(base + suffix in sources.stock for suffix in ('.rgo', '.rgm', '.abp'))
 
     def model_files(base: str):
+        # A model Blitzkrieg ships as a mesh alone (the 100 kg bomb its Stuka bomb's projectile names, beside
+        # the Ju 87's own model): its .rgm, as Blitzkrieg has it.
+        if sources.read(base + '.rgo') is None and sources.read(base + '.rgm') is not None:
+            take(base + '.rgm')
+            mesh(base)
+            return
         take(base + '.rgo')
         # A motion object an animator blueprint lists has no mesh: its .rgo and .rga only (the M21's
         # mortar gunner, the motion its crewman plays in the half-track).
@@ -190,6 +197,9 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         actc = next((c for c, _ in relic_chunky.walk(rgo.chunks) if c.cid == b'ACTC'), None)
         text = set().union(*(strings(a.data) for a in actc.children)) if actc and actc.children else set()
         named(text, base)
+        # The textures its actions swap in, named under art/models (the C15TA's ambulance variant: its
+        # mesh names the truck's own textures only).
+        textures({s for s in text if re.match(r'(?i)^[a-z0-9_]+(\\[a-z0-9_]+)*\\textures\\[^\\]+$', s)}, base, 'art/models/')
 
     def mesh(base: str):
         """The textures a model's mesh names that no stock archive holds: its texture sets (TSET), the
@@ -205,8 +215,13 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
                 names.add(c.label)
             elif c.cid == MATERIAL_VARIABLE and parent is not None and parent.cid == b'MTRL':
                 names.add(material_texture(c.data))
+        textures(names, base)
+
+    def textures(names: set[str], base: str, folder: str = ''):
+        """Each texture of `names` (under `folder`, else full paths under art) that no stock archive holds;
+        one Blitzkrieg lacks too takes its stand-in or is listed under `missing`."""
         for name in sorted(names - {''}):
-            texture = name.lower().replace('\\', '/').lstrip('/')
+            texture = folder + name.lower().replace('\\', '/').lstrip('/')
             texture = texture if texture.endswith('.rgt') else texture + '.rgt'
             if texture in sources.stock:
                 continue

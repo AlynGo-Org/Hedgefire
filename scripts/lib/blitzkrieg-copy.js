@@ -9,8 +9,9 @@
 //   `context.copyPath(relative)` (its own path, or under the stock prefix where a stock file has that
 //   path), every reference to a copied file moved to the copy; returns the copy path. `edit(data)` runs
 //   first (what it replaces is neither copied nor named). A name of `context.references` is replaced by
-//   the file it means; a field naming a file of `context.drop` is emptied; Blitzkrieg's UCS ids become ids
-//   from `context.firstStringId` on, in order of first use.
+//   the file it means, and a name with the binary extension (.rgd) by its .lua name; a field naming a file
+//   of `context.drop` is emptied; Blitzkrieg's UCS ids become ids from `context.firstStringId` on, in order
+//   of first use.
 // - Gates: a requirement that names Blitzkrieg-only state is put to `context.gate(node)`: 'drop' makes it
 //   required_none (counted in the file's `gates`), 'keep' leaves it (the walk then copies what it names;
 //   the gate may first rewrite the node), 'recurse' looks inside it (a binary expression). Without
@@ -24,6 +25,8 @@ const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
 
 const REQUIRED_NONE = 'requirements\\required_none.lua';
+// An attribute path in Blitzkrieg's reference form with the binary file's extension (weapon\...\x.rgd).
+const BINARY_NAME = /^[a-z0-9_]+(\\[^\\]+)+\.rgd$/i;
 // UCS ids of Blitzkrieg's own strings: its file holds 15000052 to 18100503, the stock file 250 to
 // 11005454 (read 2026-12-06).
 const BLITZKRIEG_IDS = [15000000, 18999999];
@@ -41,6 +44,13 @@ function readUcs(file) {
   }
   return entries;
 }
+
+// Whether Blitzkrieg's version of a stock upgrade is the stock upgrade itself: the same screen name.
+// Blitzkrieg gives most of its commander tree nodes the stock nodes' names with its own content (its
+// allied_armor_00 is "Research: M4A3(76)W Sherman", the stock one "Raid"), and keeps a few as they are (its
+// royal_engineers_11): docs/blitzkrieg-architecture.md, "Copying from Blitzkrieg", rule 10.
+const screenName = data => get(get(get(data, 'upgrade_bag'), 'ui_info'), 'screen_name');
+const sameUpgrade = (stockData, bkData) => screenName(stockData) === screenName(bkData);
 
 // Every non-empty string leaf of `table` but $REF, and every number leaf.
 function eachString(table, visit) {
@@ -112,7 +122,13 @@ function createCopier(context) {
     if (files.has(target)) return target;
     const original = readBk(relative);
     const data = lib.parse(original).gameData;
-    eachString(data, leaf => { if (references.has(leaf.value.toLowerCase())) leaf.value = references.get(leaf.value.toLowerCase()); });
+    eachString(data, leaf => {
+      if (references.has(leaf.value.toLowerCase())) leaf.value = references.get(leaf.value.toLowerCase());
+      // A name with the binary extension means the attribute file of that name, as the game's names end in
+      // .lua (docs/blitzkrieg-architecture.md, "Copying from Blitzkrieg", rule 11): Blitzkrieg gives such
+      // names to entities, guns, projectiles and slot items, one leading to the next.
+      else if (BINARY_NAME.test(leaf.value)) leaf.value = leaf.value.replace(/\.rgd$/i, '.lua');
+    });
     if (edit) edit(data);
     const entry = {relative: target, from: relative, original, data, gates: applyGates(data), dropped: []};
     files.set(target, entry);  // before the walk: references may loop
@@ -137,4 +153,4 @@ function createCopier(context) {
   return {copy, files, resolve, strings, ownString, nowhere, kindOf};
 }
 
-module.exports = {createCopier, readUcs, eachString, eachNumber, REQUIRED_NONE, get, tables, isTable};
+module.exports = {createCopier, readUcs, eachString, eachNumber, sameUpgrade, REQUIRED_NONE, get, tables, isTable};

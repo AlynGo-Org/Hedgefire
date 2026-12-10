@@ -206,10 +206,10 @@ function clearActions(bag) {
 const onlyRequirements = layer.onlyRequirements;
 // An instant ability on the shop (activation timed for no time, as the stock off-map abilities of a
 // building are): no cost, no recharge, usable while a squad is inside, at `cell`; `actions` are
-// [action, mark] pairs run when pressed; `gate` the one requirement. A button hidden by a mark is gated
+// [action, mark] pairs run when pressed; `gates` its requirements. A button hidden by a mark is gated
 // usage_and_display: an ability's display-only gate did not hide it (probe run 20261202T104827Z), as
 // for every ability this project hides by a mark (docs/blitzkrieg-architecture.md, pattern 2).
-function instantButton(relative, cell, actions, gate, icon, name, help) {
+function instantButton(relative, cell, actions, gates, icon, name, help) {
   const original = lib.readVanilla(config.button_template);
   const data = structuredClone(lib.parse(original).gameData);
   const bag = lib.field(data, 'ability_bag').value;
@@ -223,7 +223,7 @@ function instantButton(relative, cell, actions, gate, icon, name, help) {
   })) lib.setField(bag, field, value);
   const cost = lib.field(bag, 'cost').value;
   for (const entry of cost.entries.filter(e => e.name !== '$REF')) lib.setField(cost, entry.name, 0);
-  onlyRequirements(lib.field(bag, 'requirements').value, [gate], relative);
+  onlyRequirements(lib.field(bag, 'requirements').value, gates, relative);
   const list = clearActions(bag);
   actions.forEach(([action, mark], i) => {
     lib.setField(lib.replaceNode(lib.field(list, 'start_self_actions').value, `action_0${i + 1}`, lib.instance(action)), 'upgrade', toRef(mark));
@@ -242,15 +242,22 @@ for (const shop of config.shops) {
     const relative = layer.pageButtonRelative(shop.list, page, shop.cells[page]);
     if (buttonFiles.some(file => file.relative === relative)) continue;
     // In the main mode only: it adds its page's mark, which shows the page's weapons, and the open
-    // mark, which hides the shop's own buttons and every page button.
+    // mark, which hides the shop's own buttons and every page button. A shop whose building has a
+    // submenu of its own (shops[].page_mark: Blitzkrieg's vehicles, scripts/lib/blitzkrieg-vehicles.js)
+    // hides its page buttons while that is open too, as the building's own buttons hide on a page; a
+    // button file another shop shares (the same list and cell) carries that gate too, harmless in a
+    // building where the mark never comes.
+    const submenus = [...new Set(config.shops.filter(other => PAGES.some(p => layer.pageButtonRelative(other.list, p, other.cells[p]) === relative))
+      .map(other => other.page_mark).filter(Boolean))].sort();
     buttonFiles.push(instantButton(relative, shop.cells[page], [[UPGRADE_ADD, layer.markRelative(page)], [UPGRADE_ADD, layer.OPEN_MARK]],
-      layer.entityUpgrade(layer.OPEN_MARK, false, 'usage_and_display'), enterIcon(shop.list, page), pageString(page, 0), pageString(page, 1)));
+      [layer.entityUpgrade(layer.OPEN_MARK, false, 'usage_and_display'), ...submenus.map(mark => layer.entityUpgrade(mark, false, 'usage_and_display'))],
+      enterIcon(shop.list, page), pageString(page, 0), pageString(page, 1)));
   }
 }
 // On every page: it removes every page's mark and the open mark, back to the main mode.
 assert(PAGES.length + 1 <= 5, 'Back removes every mark in the five action slots of the template');
 buttonFiles.push(instantButton(layer.BACK, config.back_cell, [...PAGES.map(page => [UPGRADE_REMOVE, layer.markRelative(page)]), [UPGRADE_REMOVE, layer.OPEN_MARK]],
-  layer.entityUpgrade(layer.OPEN_MARK, true, 'usage_and_display'), config.icons.back_icon, backString(0), backString(1)));
+  [layer.entityUpgrade(layer.OPEN_MARK, true, 'usage_and_display')], config.icons.back_icon, backString(0), backString(1)));
 // The page buttons share the main mode with the shop's own buttons, so each takes a cell of its own
 // that no own button, fixed control (skip_cells) or the rally point (12) uses (docs/blitzkrieg-weapons.md,
 // "Team weapons": the cells read in the data). A page button and Back are abilities, and the command
@@ -385,7 +392,8 @@ for (const shop of config.shops) {
 // The buttons a shop offers itself, from its file without this layer: its squads, its command-panel
 // upgrades and its abilities with a cell. The settings list them; this keeps the list true.
 function ownButtons(building) {
-  const data = layer.strip(sourceOrVanilla(building));
+  // Without this layer and Blitzkrieg's vehicles' (the British HQ truck's submenu and vehicles).
+  const data = blitzkriegVehicles.strip(layer.strip(sourceOrVanilla(building)));
   const refs = table => strings(table).filter(e => e.value.endsWith('.lua')).map(e => toRelative(e.value));
   const squads = refs(get(get(data, 'spawner_ext'), 'squad_table'));
   const upgrades = refs(get(get(data, 'upgrade_ext'), 'standard_upgrades')).filter(u => get(get(sourceOrVanilla(u), 'upgrade_bag'), 'ui_group') === 'command_panel');

@@ -2,13 +2,21 @@
   "ok": true,
   "design": "docs/blitzkrieg-architecture.md (Copying from Blitzkrieg, rule 12)",
   "module": "workspace/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai",
-  "module_sha256": "56314b179c5b1313976dec4793c8fa52fd90ac41df19fbd16744934cdb0b7a15",
+  "module_sha256": "f7a713f9a31cdb1440605a0739472844891fa757355dfc9d622a36eded9a79d8",
   "copied": [
     {
       "name": "PositionTargetFilter_BestClump_107mm_Mortar",
       "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
       "named_by": [
         "abilities/ally_sync_mortar_barrage_107mm.rgd"
+      ]
+    },
+    {
+      "name": "PositionTargetFilter_BestClump_Churchill_95mm_Barrage",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/commonwealth_churchill_95mm_barrage_ability.rgd",
+        "abilities/commonwealth_tulip_fire_rockets.rgd"
       ]
     },
     {
@@ -37,7 +45,8 @@
       "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
       "named_by": [
         "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
-        "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd"
+        "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
+        "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd"
       ]
     },
     {
@@ -54,6 +63,14 @@
       "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
       "named_by": [
         "abilities/ally_sync_mortar_barrage_107mm.rgd"
+      ]
+    },
+    {
+      "name": "TacticDemand_NearEnemyClump_Churchill_95mm_Barrage",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/commonwealth_churchill_95mm_barrage_ability.rgd",
+        "abilities/commonwealth_tulip_fire_rockets.rgd"
       ]
     },
     {
@@ -115,6 +132,7 @@
   "settings": [
     "s_CombatHistoryTicks_Quick",
     "s_NearClumpDistanceCap_107mm_Mortar",
+    "s_NearClumpDistanceCap_Churchill_95mm_Barrage",
     "s_NearClumpDistanceCap_M21_Mortar_HE",
     "s_NearClumpDistanceCap_M2_Mortar",
     "s_NearClumpDistanceCap_Priest"
