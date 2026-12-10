@@ -280,6 +280,7 @@ measured from 2026-11-09 to 2026-12-06, with US units unless a row names another
 | A Nebelwerfer takes no attack order on a squad, the stock 150 mm and Blitzkrieg's 300 mm alike (`Cmd_Attack`: command 3, never attacking, for 25 s, the target 64 m away): its weapon has `enable_auto_target_search` false, and it fires through its barrage ability (command 5, then firing). Blitzkrieg's 300 mm barrage costs 75 munitions (the stock one nothing), and a tester without them ordered it in vain | `probe_nebelwerfer_fire` (run `20261206T161516Z`) |
 | The British officers' upgrades (`allies_cw/commonwealth_building_lieutenant_upgrade`, `_captain_upgrade`, `_command_tank_upgrade`), which the trucks' vehicles need, come from the race's start actions while a Lieutenant, a Captain or a Command Tank lives: spawned by script for the AI, its officers gave it all three at once | `blitzkrieg_vehicles` (run `20261210T075843Z`) |
 | The skirmish AI drives its own British trucks: a Field Support truck spawned for it and ordered to set up stood unset for the 45 s a case gave it and was later set up 55 m away; its Armoured Command truck set up where it stood. The AI made the vehicles of both | `blitzkrieg_vehicles` (runs `20261210T074650Z`, `075321Z`, `075843Z`) |
+| The engine does not load a DXT texture whose width or height is no multiple of four, the block size: Blitzkrieg's 234/3 normal map (1024 x 533) was drawn with the default texture ("Using default texture for ..." in the art log), while its DXT maps of 640 x 640, 436 x 544 and 512 x 320 and its uncompressed 1024 x 533 gloss map load | `blitzkrieg_vehicles` Wehrmacht (run `20261210T115826Z`, art log; `scripts/copy-blitzkrieg-art.py` lists such a copy) |
 
 ## This project against these patterns (audit, 2026-11-07)
 
@@ -389,7 +390,11 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
    A name Blitzkrieg misspells and lacks itself gets the file it evidently meant, under that name.
    A model may be a mesh alone (the 100 kg bomb a Stuka bomb's projectile names: an `.rgm` without an `.rgo`),
    and its actions may swap in textures its mesh does not name (the C15TA's ambulance variant): the art copier
-   takes both (2026-12-10).
+   takes both (2026-12-10). An action calls others by `ActionName`, a path under `art/actions` written with or
+   without its leading backslash (`Weapons\deflect_shell_88mm_metal`, `\Terrain\physics_big_explosion`; a name
+   without a folder is one of the model's own actions); the copier follows both since 2026-12-10 (it had read the
+   first kind as sounds and listed the 75 mm HE hits and the mortar deflects as silent, which play). A DXT texture
+   whose side is no multiple of four does not load ([measured](#measured-in-game)): the copier lists such a copy.
 3. Give copied blueprints `hedgefire_` names where a stock file of the same path exists
    and must keep its stock behaviour, and update every reference to the new path. A stock squad Blitzkrieg
    fields with other requirements (the British Staghound, a reward in the stock game and a Field Support truck

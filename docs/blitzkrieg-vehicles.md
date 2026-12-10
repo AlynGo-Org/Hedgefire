@@ -194,8 +194,9 @@ Run record holds every ruling with its reason. US first.
   copier missed while it read only texture sets and strings: it now reads the textures the meshes'
   materials name). Drawn with the engine's default texture as in Blitzkrieg: the M8 HMC's mudguards
   material, which names Relic's own `\ww2\datasrc\engine\texture_white`. Silent as in their own games:
-  the half-tracks' `50_cal_ringout_test_2` (the stock M3's model names it too) and the shell hit sounds
-  Blitzkrieg's HE and HEAT actions name.
+  the half-tracks' `50_cal_ringout_test_2` (the stock M3's model names it too). The names the HE and HEAT
+  hits give after `ActionName`, listed as missing sounds until 2026-12-10, are the hit actions they call,
+  which the munitions' copies bring.
 - **Other builds that read the mod's data:** the smart retreat leaves Blitzkrieg's WC54 ambulance out of
   the retreat points with the half-tracks ([smart-retreat.md](smart-retreat.md)); the lobby's Infantry
   only option locks the new vehicles with the stock ones ([game-options.md](game-options.md)).
@@ -431,7 +432,68 @@ US and British machinery; its Measured section and Run record hold the facts thi
   with a doubled underscore and six other names nothing answers.
 - **Art.** 36 models, 125 icons, 13 actions, 2 munitions (2,600 files with the earlier armies'); the stormtrooper
   half-track's three soldier models are held-weapon blueprints; the copier also takes the textures a model's actions
-  swap in from any folder (the 251/9's shared maps, the Sturmtiger's winter maps).
+  swap in from any folder (the 251/9's shared maps, the Sturmtiger's winter maps). Seven textures the meshes name
+  and no archive holds get the file evidently meant (`art.stand_ins`; the layouts compared as images where the
+  folder differs), with the 250/9's machine gun sounds and the Flak 43's recoil sample (2,610 files): the
+  Flakpanzer 38(t)'s `marderiii_olc` (its `marderiii_ocl` beside it), the 2alftrack's `2ex_ax_halftrack_tc` (the
+  stock half-track's team colour map, whose layout its `2ex_` maps keep), the 251/9's gloss, normal and specular
+  maps under its own folder (the stock `races/shared_textures` ones), the 250/9's wreck normal map under
+  `races/axis` (the stock Panzer Elite 250's), the Hetzer add-on's `tex_pe_camo_ocl` (the Jagdpanther camouflage's
+  own occlusion map, whose diffuse and normal maps the same material names). Drawn with the default texture as in
+  Blitzkrieg: the 250/9 gun mesh's dirt and gloss maps and the 251/9 Ausf. D's wreck map (no archive holds them,
+  no other map has their layout), and the 234/3's normal map, which Blitzkrieg ships as a DXT texture of
+  1024 x 533 pixels, a size the engine does not load ([measured](blitzkrieg-architecture.md#measured-in-game)).
+
+### Verification (Wehrmacht, 2026-12-10)
+
+`blitzkrieg_vehicles` (`--race axis --enemy-race axis --game-option SLOC=1`): red on the deployment before the copies
+(all 41 squad blueprints missing, run `20261210T101638Z`), green with them (`20261210T115826Z`, 332 checks), and
+green with the art's stand-ins and the AI's own doctrine choice turned off (`20261210T125000Z`, 343 checks: in
+`123833Z` the stock AI's first doctrine request, waiting behind the case's, landed 166 s into the phase without a
+doctrine and the AI made the Panther D that phase refuses; [runtime-testing.md](runtime-testing.md)).
+
+- **Made in their buildings, by doctrine and reward.** The Wehrmacht AI, its own unit purchases off, its Quarters,
+  Krieg Barracks, Sturm Armory and Panzer Command beside its start, the three phases and the heavy tank research held,
+  made each of the 41 squads in the building the layout gives it: no doctrine 6 (the Flak 38 half-track and the
+  Panther D refused), Defense 9 (the 234 Puma and Blitzkrieg's 234 refused), Blitzkrieg 12 (the StuPa IV refused),
+  Blitzkrieg with the StuPa reward 1 (the StuG IV "upgrade" squad refused), Terror 8 (Blitzkrieg's Tiger refused),
+  Terror with the Tiger reward 1 (the late Tiger refused), with the Voss Tiger reward 1 (Blitzkrieg's Tiger ace
+  refused), the 234/3 reward 1 (the Puma refused), the 251/22 reward 1, the Schwimmwagen reward 1 (the motorcycle
+  refused), each within 30 to 401 game seconds of the request.
+- **Each vehicle**, spawned for the tester: its hit points the scaled ones (41), driven 20 m (41), and every armed
+  one firing at a target in its range within 60 s (38: the Möbelwagen in its ground mode, ordered once it stands, as
+  moving puts its gun in its anti-aircraft mode; the Sturmtiger by its targeted ability at a spot revealed 2 s
+  before, as its sight is 20 m).
+- **What the player sees** (24 captures, the four buildings' pages by doctrine, looked at against the layout): every
+  icon loads; the Krieg Barracks and the Sturm Armory open their submenus by their toggles with every doctrine, the
+  right arrow on the main page and the back arrow on the submenu; the Krieg Barracks' teams on its main page at
+  cells 5 to 8; the Sturm Armory's own squads on its submenu at cells 1 to 4; a doctrine's vehicles greyed without
+  it; the HQ's motorcycle and Opel Blitz greyed without a Quarters, as their requirements say. The Panzer Command
+  stands in the tester's territory (outside it every button shows greyed: runs `20261210T103224Z`, `111539Z`).
+- **The session's logs:** no fatal SCAR or AI error; the art log's default textures were the eleven above in
+  `115826Z` and the four Blitzkrieg lacks itself since the stand-ins (`123833Z`, `125000Z`).
+- **Regressions** on the build: `weapon_production_pages` Wehrmacht (`20261210T112326Z`, 14 checks),
+  `base_reinforcement_hq` Wehrmacht (`112500Z`, 32), `ai_weapon_production` with the Wehrmacht AI (`112640Z`, 11),
+  `game_options` Wehrmacht control and infantry only (`113044Z`, 7; `113301Z`, 22), `smart_retreat` Wehrmacht
+  (`113502Z`, 60), `blitzkrieg_vehicles` British (`113648Z`, 239) and US (`114143Z`, 226), 20 starts without a
+  crash (`114532Z`), `blitzkrieg_teams` Wehrmacht with its posted clicks (`120606Z`, 56: the Krieg Barracks' teams
+  on its main page beside the submenu).
+- **Not covered in game:** the buttons pressed by a player: the owner's [manual scene](#manual-scene).
+
+### Manual scene
+
+`tests/runtime/play/blitzkrieg_vehicles.scar`, for the owner to press the buttons a case cannot: a few seconds
+after the mission starts, plenty of resources and command points, the map revealed, the opponent's AI off, and the
+army's buildings whose panels Blitzkrieg's vehicles join placed in the player's territory (the British: the Field
+Support and Armoured Command trucks to set up, and the officers whose upgrades their vehicles need); the
+Wehrmacht's three phases given. A doctrine is chosen in the commander tree; a reward vehicle needs its reward
+chosen in the army builder before the game.
+
+```text
+python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race allies --enemy-race axis
+python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race allies_commonwealth --enemy-race axis
+python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race axis --enemy-race allies
+```
 
 ## Proposed inventory (2026-12-09, for the owner's approval)
 

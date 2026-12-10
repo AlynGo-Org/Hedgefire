@@ -189,22 +189,22 @@ not kept.
 
 **Files:** `tests/runtime/cases/blitzkrieg_vehicles.scar`.
 
-- [ ] The axis table: every vehicle (its folder where it is not the army's: the Nashorn), the phases (none,
+- [x] The axis table: every vehicle (its folder where it is not the army's: the Nashorn), the phases (none,
   Defense, Blitzkrieg, Blitzkrieg with the StuPa reward, Terror, Terror with the Tiger reward, Terror with the Voss
   Tiger reward, the 234/3 reward, the 251/22 reward, the Schwimmwagen reward), each with what it refuses; the
   research (the three phases and the heavy tank research) for the AI and the tester; the AI's Quarters, Krieg
   Barracks, Sturm Armory and Panzer Command beside its start; the tester's panels (the Krieg Barracks and the Sturm
   Armory with their submenus, the Panzer Command, the HQ) by doctrine.
-- [ ] Red on the deployment before (the Wehrmacht blueprints missing); then build, deploy, green; the captures
+- [x] Red on the deployment before (the Wehrmacht blueprints missing); then build, deploy, green; the captures
   looked at; the logs compared with the day's runs.
-- [ ] The US and British runs of `blitzkrieg_vehicles` green.
-- [ ] Regressions: `blitzkrieg_teams` Wehrmacht with its posted clicks (the Krieg Barracks' teams on its main
+- [x] The US and British runs of `blitzkrieg_vehicles` green.
+- [x] Regressions: `blitzkrieg_teams` Wehrmacht with its posted clicks (the Krieg Barracks' teams on its main
   page), `weapon_production_pages` Wehrmacht, `base_reinforcement_hq` Wehrmacht, `ai_weapon_production` with the
   Wehrmacht AI, `game_options` Wehrmacht control and infantry only, `smart_retreat` Wehrmacht, 20 starts.
 
 ### Task 5: Docs and commit
 
-- [ ] `docs/blitzkrieg-vehicles.md` (Wehrmacht as built and verified), `docs/weapon-production.md` (the Krieg
+- [x] `docs/blitzkrieg-vehicles.md` (Wehrmacht as built and verified), `docs/weapon-production.md` (the Krieg
   Barracks' page mark), `docs/changes.md`, `docs/roadmap.md` row 5, `docs/blitzkrieg-architecture.md` and
   `docs/runtime-testing.md` where a fact or rule was learned; this plan's boxes and Run record; commit.
 
@@ -269,3 +269,45 @@ Rulings and results, in the order made.
     Blitzkrieg holds `art/models/<name>.rgt`; three icons the scratch classifier had taken for derived ones (the
     Sturmangriff overlay symbol, the Feldwebel's symbol and portrait) listed. 2,600 art files; the earlier 1,573
     unchanged.
+11. The case, fixed by what the game showed (runs `20261210T104532Z` to `111539Z`): the Sturmtiger fires only by its
+    targeted ability, at a spot outside the fog (its sight is 20 m), so the case reveals the spot 2 s before the order;
+    the Möbelwagen fires on the ground only in its ground mode, which its moving undoes, so the case orders the mode
+    once it stands; the Panzer Command placed 65 m out, then 30 m out and 30 m aside, stood beyond the tester's
+    territory, where every button shows greyed: the case takes the first of its candidate spots in the territory
+    (`World_IsInSupply`). Green: `20261210T115826Z`, 332 checks (every squad made in its building and phase, 41 with
+    their scaled hit points, driven, 38 armed ones firing; the toggles; 24 captures).
+12. Regressions on the build, all green: `weapon_production_pages` Wehrmacht (`20261210T112326Z`, 14 checks),
+    `base_reinforcement_hq` Wehrmacht (`112500Z`, 32), `ai_weapon_production` with the Wehrmacht AI (`112640Z`, 11),
+    `game_options` Wehrmacht control and infantry only (`113044Z`, 7; `113301Z`, 22), `smart_retreat` Wehrmacht
+    (`113502Z`, 60), `blitzkrieg_vehicles` British (`113648Z`, 239) and US (`114143Z`, 226), 20 starts without a
+    crash (`114532Z`), `blitzkrieg_teams` Wehrmacht with its posted clicks (`120606Z`, 56).
+13. Art, found in the art log of run `115826Z` ("Using default texture for ..."): eleven textures of the copies drawn
+    with the engine's default texture. Seven are names Blitzkrieg misspells or files it keeps elsewhere, given the
+    file evidently meant (`art.stand_ins`; the layouts compared as images where the folder differed): the
+    Flakpanzer 38(t)'s `marderiii_olc`, the 2alftrack's `2ex_ax_halftrack_tc`, the 251/9's three maps under its own
+    folder, the 250/9's wreck normal map under `races/axis`, the Hetzer add-on's `tex_pe_camo_ocl`; with them the
+    250/9's two machine gun sounds and the Flak 43's recoil sample, named under folders the stock game spells
+    otherwise. Four stay as in Blitzkrieg: the 250/9 gun mesh's dirt and gloss maps and the 251/9 D's wreck map,
+    which no archive holds and no other map fits, and the 234/3's normal map, which Blitzkrieg ships as a DXT texture
+    of 1024 x 533 pixels: the engine does not load a DXT texture whose side is no multiple of four (its 640 x 640,
+    436 x 544 and 512 x 320 maps load). The copier's own list had 23 new names, of which 5 were its misreadings (four
+    Sd.Kfz. 11 maps with the next chunk's header glued on, `...dif` + `FOLDTSET`; a crewman mesh's motion model taken
+    for a texture), and it had listed 88 action calls (`ActionName`) as missing sounds since 2026-12-07: the 75 mm HE
+    and HEAT hits', the mortar deflects', the Nebelwerfer's and the 88 mm HE's, which play. Ruling: the copier reads
+    calls as calls (with or without the leading backslash; a name without a folder is the model's own action), cuts
+    a glued chunk header, leaves model paths out and lists an unreadable DXT copy; its report went from 125 entries to
+    23 with the same 2,600 files byte for byte, then 2,610 with the stand-ins (`scripts/test-copy-blitzkrieg-art.py`,
+    4 new tests, seen failing on the old copier and report). Cost if wrong: none in game (the file set is unchanged
+    but for the stand-ins).
+14. The run with the stand-ins (`20261210T123833Z`): the art log's default textures down from eleven to the four
+    above; one failure, "none: panther_squad_d is refused" (one made 165.8 s into the phase without a doctrine,
+    0.3 s after its last wanted squad). The Panther D requires the Blitzkrieg doctrine, which the case had not
+    given: the stock AI asks for a doctrine every 10 s while it holds none (`strategy_command_tree`, priority 75),
+    and that request waited behind the case's requests (priority 95) until the last was made. Ruling: the case
+    turns the AI's commander tree purchases off and drops what it asked for (`s_commandtree_enabled = false`,
+    `Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_CommandTree)`), and checks at each phase's end that the AI
+    still holds exactly the phase's doctrine and rewards. Cost if wrong: none; the earlier green runs were the AI
+    picking a doctrine no refusal of their first phase turned on.
+15. Green with both (`20261210T125000Z`, 343 checks): every phase's doctrine held to its end, every refusal held,
+    the art log's default textures the four Blitzkrieg lacks itself; the 24 captures looked at against the layout.
+    The US and British cases take the same AI switch at their next runs (the Panzer Elite plan's regressions).

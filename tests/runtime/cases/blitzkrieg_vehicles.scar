@@ -289,9 +289,10 @@ local ARMIES = {
 		panels = {
 			{name = "platoon_support_building", kind = "building", at = {30, 25}, submenu = "abilities/building_submenue.lua"},
 			{name = "company_support_building", kind = "building", at = {30, 65}, submenu = "abilities/building_submenue.lua"},
-			-- In the player's territory, as its squads require (65 m out it stood beyond it: every button greyed, run
-			-- 20261210T103224Z).
-			{name = "battalion_support_building", kind = "building", at = {30, -30}},
+			-- In the player's territory, as its squads require: the first of its spots there (65 m out and 30 m out
+			-- 30 m aside it stood beyond it, every button greyed: runs 20261210T103224Z, 111539Z).
+			{name = "battalion_support_building", kind = "building", at = {30, -30},
+				spots = {{55, 25}, {50, 0}, {55, 45}, {40, -15}}},
 			{name = "hq", kind = "start"},
 		},
 		panel_doctrines = {{name = "none", upgrades = {}}, {name = "defense", upgrades = {"upgrade/axis_defense.lua"}},
@@ -405,6 +406,12 @@ local steps = {
 		-- population, 124 of 125 at game second 660, and made nothing more (run 20261209T233434Z).
 		local off, problem = pcall(AI_DoString, enemy, "EnableComponent(false, COMPONENT_BuildUnits)")
 		TZ_Check("the AI's own unit purchases are off", off, tostring(problem))
+		-- Its own commander tree purchases off too (the stock strategy_command_tree asks for a doctrine every
+		-- 10 s while it has none), and what it asked for dropped: its first doctrine, asked for at the game's
+		-- start, waited behind the case's requests and came 166 s into the phase without a doctrine, the moment
+		-- the last of them was made, and the AI made the Panther D that phase refuses (run 20261210T123833Z).
+		local treeOff, treeProblem = pcall(AI_DoString, enemy, "s_commandtree_enabled = false; Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_CommandTree)")
+		TZ_Check("the AI's own commander tree purchases are off", treeOff, tostring(treeProblem))
 		-- The AI spends what it is given on its own army too: the tester's buildings and squads, whose panels
 		-- are captured later, stand whatever it sends.
 		pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
@@ -510,6 +517,12 @@ for _, phase in ipairs(army and army.phases or {}) do
 			return done
 		end, timeout = PHASE_SECONDS},
 		{name = phase.name .. ": checked", run = function()
+			-- A doctrine or reward the AI came to hold during the phase would make its refusals meaningless.
+			local held = {}
+			for _, upgrade in ipairs(army.doctrines) do
+				if Player_HasUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)) then table.insert(held, upgrade) end
+			end
+			TZ_Check(phase.name .. ": the AI still holds exactly the phase's doctrine and rewards", table.getn(held) == table.getn(phase.upgrades), "holds " .. table.concat(held, ", "))
 			for _, v in ipairs(wanted) do
 				TZ_Check(phase.name .. ": the AI makes " .. v.id .. " in its " .. v.building, state.made[v.id] ~= nil, state.made[v.id] and (f(state.made[v.id]) .. " s") or "not made")
 			end
@@ -537,9 +550,15 @@ TZ_Append(steps, {
 			EGroup_Clear(panels[p.name])
 			if p.kind == "building" then
 				-- Outside the tester's territory a building's every button shows greyed (docs/runtime-testing.md,
-				-- "Interactive cases"): the Wehrmacht Panzer Command placed 65 m out, run 20261210T103224Z.
-				TZ_Check("the tester's " .. p.name .. " stands in its territory", World_IsInSupply(me, TZ_NearStart(p.at[1], p.at[2])), "")
-				Util_CreateEntities(me, panels[p.name], BP_GetEntityBlueprint(army.buildings .. p.name .. ".lua"), TZ_NearStart(p.at[1], p.at[2]), 1)
+				-- "Interactive cases"): the Wehrmacht Panzer Command placed 65 m out, and 30 m out 30 m aside, runs
+				-- 20261210T103224Z and 111539Z. A building with spot candidates takes the first in the territory.
+				local spot = TZ_NearStart(p.at[1], p.at[2])
+				for _, at in ipairs(p.spots or {}) do
+					local there = TZ_NearStart(at[1], at[2])
+					if World_IsInSupply(me, there) then spot = there; break end
+				end
+				TZ_Check("the tester's " .. p.name .. " stands in its territory", World_IsInSupply(me, spot), "")
+				Util_CreateEntities(me, panels[p.name], BP_GetEntityBlueprint(army.buildings .. p.name .. ".lua"), spot, 1)
 			elseif p.kind == "start" then
 				local found = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, {BP_GetEntityBlueprint(army.start)})
 				if found ~= nil then EGroup_Add(panels[p.name], found) end

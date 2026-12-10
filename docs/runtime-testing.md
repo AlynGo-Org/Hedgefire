@@ -111,6 +111,10 @@ kind of message: the stock game's own content logs missing names of its own (`[t
 also proves nothing unless the case makes the thing happen: an ability that takes a unit
 (`tp_entity_and_squad_entity`, the 37 mm canister shot) ignores an order at a position, and the gun
 fired its main round instead, so the case checks what it can (a toggle's munitions spent).
+A texture the engine could not load, missing or in a form it does not read, shows in the art log as
+`Using default texture for <name>`: after copying art, compare those lines with the day's earlier runs. They
+are the ground truth the art copier's `missing` list only approximates (the Wehrmacht vehicles' eleven,
+2026-12-10, among them a DXT map of 1024 x 533 pixels that the copier had copied).
 
 ### Fatal errors
 
@@ -374,6 +378,11 @@ Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; th
   `AI_DoString(player, "EnableComponent(false, COMPONENT_BuildUnits)")` (the stock designers' switch,
   which Hedgefire's weapon purchases obey too), and kills its own requests that are left between
   phases (`Task_KillInactiveTasksInGroup(s_selfplayer, group)`).
+- **A case that sets the AI's doctrine** turns its commander tree purchases off first
+  (`AI_DoString(player, "s_commandtree_enabled = false; Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_CommandTree)")`):
+  the stock AI asks for a doctrine every 10 s while it holds none, and that request may wait behind the case's
+  own; in `blitzkrieg_vehicles` it came 166 s into the phase without a doctrine and the AI made a squad the
+  phase refuses (run `20261210T123833Z`). Check the doctrine at the phase's end as well as at its start.
 - **A British AI's producers are trucks.** Its HQ truck stands set up at its start; a case spawns its Field
   Support and Armoured Command trucks on a spot in its territory (`World_IsInSupply`; the eastern start's
   40 m towards the centre and 30 m aside lies outside it) and sets them up (`TZ_TruckSetupSteps`), and spawns

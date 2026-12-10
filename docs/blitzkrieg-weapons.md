@@ -430,9 +430,9 @@ and four names that Blitzkrieg itself misspells played nothing:
   sound, `2w_stuart_shotgun_blast` and `aw_stuart_shotgun_blast`, is the stock Stuart's
   `cw_stuart_shotgun_blast` from the same folder (Blitzkrieg's `cw_stuart_shotgun_blas2` plays a speech
   line). The 81 mm shell's trail, `fx_special\Xortar_trail_00`, is the stock `mortar_trail_00`.
-  The deflect sound Blitzkrieg's mortar actions name, `deflect_mortar_wood`, gets none: the stock
-  game's own grenade actions name a `deflect_grenade_wood` that it lacks as well, so a deflected
-  round is silent in both games.
+  Blitzkrieg's mortar deflect actions call the stock action `Weapons\deflect_mortar_wood` (`ActionName`),
+  which plays: the copier read the call as a missing sound until 2026-12-10
+  ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#copying-from-blitzkrieg), rule 2).
 
 `scripts/check-blitzkrieg-references.js` finds both kinds now. It reads the names under `art/actions/`
 and the action files' own strings, and it fails a mod weapon whose munition has an action that only

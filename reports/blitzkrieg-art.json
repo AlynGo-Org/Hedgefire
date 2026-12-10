@@ -5115,6 +5115,11 @@
    "bytes": 288139
   },
   {
+   "file": "art/models/races/axis/vehicles/flakpanzer_38(t)/textures/marderiii_olc.rgt",
+   "sha256": "c8c5d0be873db82016c32d6fd9de9aa81d19b728b255b02482bc37405e2a3494",
+   "bytes": 84238
+  },
+  {
    "file": "art/models/races/axis/vehicles/flakpanzer_38(t)/textures/marderiii_spc.rgt",
    "sha256": "3974cacae11c6103ac5a225ed9eaddbe0645dcf37399ff7e8f1af508bfeae3d0",
    "bytes": 333376
@@ -5198,6 +5203,11 @@
    "file": "art/models/races/axis/vehicles/halftrack/halftrack/model/2ex_ax_halftrack_spc.rgt",
    "sha256": "b735847c4805a0bd5a928ed5e4cb2ad9123f8694097c416d7a190be1cf1e19a8",
    "bytes": 377715
+  },
+  {
+   "file": "art/models/races/axis/vehicles/halftrack/halftrack/model/2ex_ax_halftrack_tc.rgt",
+   "sha256": "311b54798cc787cccf9630963f13ea0b75499c3a97620c72a7c692ab185757a4",
+   "bytes": 12369
   },
   {
    "file": "art/models/races/axis/vehicles/halftrack/halftrack/model/2recked_tex_ax_halftrack_dif.rgt",
@@ -5765,6 +5775,21 @@
    "bytes": 38976
   },
   {
+   "file": "art/models/races/axis/vehicles/sdkfz251_9/textures/ax_251halftrack_gls.rgt",
+   "sha256": "665afc030cfae280a0f05f2bb259398e43f74a571f25257b22b4b09245396720",
+   "bytes": 84427
+  },
+  {
+   "file": "art/models/races/axis/vehicles/sdkfz251_9/textures/ax_251halftrack_nrm.rgt",
+   "sha256": "82e62a925a99b91d0c2758dda97d7889111438887f26dc0b48b54b812c6647c7",
+   "bytes": 754014
+  },
+  {
+   "file": "art/models/races/axis/vehicles/sdkfz251_9/textures/ax_251halftrack_spc.rgt",
+   "sha256": "8a353b78d017580d0190676d8da75c11f1d2c59cd5390ff9b3ec2e930cbbb73d",
+   "bytes": 101043
+  },
+  {
    "file": "art/models/races/axis/vehicles/sdkfz251_9/textures/coaxial_mg42_dif.rgt",
    "sha256": "8ad7e8a058fafac8557109fe6c853cffdc5705b1f59e6395d185c416a5dfe0cc",
    "bytes": 34969
@@ -5963,6 +5988,11 @@
    "file": "art/models/races/axis/vehicles/sdkfz251_halftrack_22/sdkfz251_halftrack_22.sua",
    "sha256": "6723674bbc554bd43d8807b56e93e337d6600797de6d7f63e62409084ed0515a",
    "bytes": 181
+  },
+  {
+   "file": "art/models/races/axis/vehicles/sdkfz_250/sdkfz_250/model/tex_pe_sdkfz_nrm.rgt",
+   "sha256": "6b48c8327d01dd69ba261fe29385c6ce857a0888881ccab9134befb605c43e4b",
+   "bytes": 538534
   },
   {
    "file": "art/models/races/axis/vehicles/sdkfz_250_9/model/sdkfz250-9_sh_diffuse.rgt",
@@ -10110,6 +10140,11 @@
    "bytes": 492274
   },
   {
+   "file": "art/models/races/panzerelite/vehicles/hetzer/hetzer/model/tex_pe_camo_ocl.rgt",
+   "sha256": "4eb93f47fc0d67e26c33dcaf35acbff7dd7807141cbecae5ff8f2961681ea7c5",
+   "bytes": 214689
+  },
+  {
    "file": "art/models/races/panzerelite/vehicles/jagdpanther/jagdpanther/model/pe_jagdpanther_camo_dif.rgt",
    "sha256": "bec374af0fdbecc933ceb7301e7b9fee331af61a59e8d158bea80bdccee94aa6",
    "bytes": 29897
@@ -12845,6 +12880,11 @@
    "bytes": 32232
   },
   {
+   "file": "sound/wav/weapons/flak37mm/cw_artilary_recoils_load/sfx_37mm_stuart_recoil.smf",
+   "sha256": "7941801f34baebd902abceedc9e7ea3b078017d4afe8e85d45d53c1730072e5a",
+   "bytes": 32808
+  },
+  {
    "file": "sound/wav/weapons/flakvierling/flakvierling_loop_03.smf",
    "sha256": "6a2bfae75446ead3ff1679e9d7e8be9f4a988debe67c4a27cef386cc06f35d4e",
    "bytes": 179492
@@ -12985,6 +13025,16 @@
    "bytes": 11591
   },
   {
+   "file": "sound/weapons/pe_sdkfz_250/pe_sdkfz250_mg42_attacks.bsc",
+   "sha256": "ed800559aae3dc824b3c799f3de496d3e78c30da4677378376a1964c40026869",
+   "bytes": 10515
+  },
+  {
+   "file": "sound/weapons/pe_sdkfz_250/pe_sdkfz250_mg42_ringouts.bsc",
+   "sha256": "40c120f95b16f5827f46952126cc88301f705d21c0275024ab12e10954f65118",
+   "bytes": 5976
+  },
+  {
    "file": "sound/weapons/sherman/sherma2_30cal.bsc",
    "sha256": "d9dab103352b483e45bffab7ff8bf3e73d39aaae71a3a7ccaf9e99acea0913d1",
    "bytes": 3596
@@ -13005,7 +13055,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 358521145,
+ "bytes": 360359758,
  "missing": [
   {
    "sound": "sound/weapons/jeep/jeep_30cal_piercing.bsc",
@@ -13080,44 +13130,8 @@
    "named_by": "art/models/races/commonwealth/vehicles/halftrack_t48/halftrack_t48_tracks_wheels"
   },
   {
-   "texture": "art/models/races/axis/vehicles/flakpanzer_38(t)/textures/marderiii_olc.rgt",
-   "named_by": "art/models/races/axis/vehicles/flakpanzer_38(t)/panzer_38(t)"
-  },
-  {
-   "texture": "art/models/races/axis/vehicles/halftrack/halftrack/model/2ex_ax_halftrack_tc.rgt",
-   "named_by": "art/models/races/axis/vehicles/halftrack/2alftrack"
-  },
-  {
-   "texture": "art/models/races/axis/vehicles/sdkfz11/sdkfz11/model/sdkfz11_diffoldtset.rgt",
-   "named_by": "art/models/races/axis/vehicles/sdkfz11/sdkfz11"
-  },
-  {
-   "texture": "art/models/races/axis/vehicles/sdkfz11/sdkfz11/model/sdkfz11_glsfoldtset.rgt",
-   "named_by": "art/models/races/axis/vehicles/sdkfz11/sdkfz11"
-  },
-  {
-   "texture": "art/models/races/axis/vehicles/sdkfz11/sdkfz11/model/sdkfz11_nrmfoldtset.rgt",
-   "named_by": "art/models/races/axis/vehicles/sdkfz11/sdkfz11"
-  },
-  {
-   "texture": "art/models/races/axis/vehicles/sdkfz11/sdkfz11/model/sdkfz11_spcfoldtset.rgt",
-   "named_by": "art/models/races/axis/vehicles/sdkfz11/sdkfz11"
-  },
-  {
    "effect": "fx_explosion\\vehicles\\sherman_death_explosion_combo_00",
    "named_by": "art/models/races/axis/vehicles/sdkfz11/halftrack"
-  },
-  {
-   "texture": "art/models/races/axis/vehicles/sdkfz251_9/textures/ax_251halftrack_gls.rgt",
-   "named_by": "art/models/races/axis/vehicles/sdkfz251_9/sdkfz251"
-  },
-  {
-   "texture": "art/models/races/axis/vehicles/sdkfz251_9/textures/ax_251halftrack_nrm.rgt",
-   "named_by": "art/models/races/axis/vehicles/sdkfz251_9/sdkfz251"
-  },
-  {
-   "texture": "art/models/races/axis/vehicles/sdkfz251_9/textures/ax_251halftrack_spc.rgt",
-   "named_by": "art/models/races/axis/vehicles/sdkfz251_9/sdkfz251"
   },
   {
    "texture": "art/models/races/axis/vehicles/sdkfz_250_9/model/sdkfz250-9_sh_dirtness.rgt",
@@ -13128,384 +13142,12 @@
    "named_by": "art/models/races/axis/vehicles/sdkfz_250_9/sdkfz_250_9"
   },
   {
-   "texture": "art/models/races/axis/vehicles/sdkfz_250/sdkfz_250/model/tex_pe_sdkfz_nrm.rgt",
-   "named_by": "art/models/races/axis/vehicles/sdkfz_250_9/sdkfz_250"
-  },
-  {
-   "sound": "sound/weapons/pe_sdkfz_250/pe_sdkfz250_mg42_attacks.bsc",
-   "named_by": "art/models/races/axis/vehicles/sdkfz_250_9/sdkfz_250"
-  },
-  {
-   "sound": "sound/weapons/pe_sdkfz_250/pe_sdkfz250_mg42_ringouts.bsc",
-   "named_by": "art/models/races/axis/vehicles/sdkfz_250_9/sdkfz_250"
-  },
-  {
-   "sample": "sound/wav/weapons/flak37mm/cw_artilary_recoils_load/sfx_37mm_stuart_recoil.smf",
-   "named_by": "sound/weapons/flak43g/flak43g_cannon_fire.bsc"
-  },
-  {
-   "texture": "art/models/races/axis/soldiers/vehicles/gunner_pintle.rgt",
-   "named_by": "art/models/races/german/soldiers/vehicle_gunner_rear"
-  },
-  {
    "texture": "art/models/races/german/vehicles/sdkfz_251/textures/sdkfz_251_9_d_wrecked_dif.rgt",
    "named_by": "art/models/races/german/vehicles/sdkfz_251/sdkfz_251_9_d"
   },
   {
-   "texture": "art/models/races/panzerelite/vehicles/hetzer/hetzer/model/tex_pe_camo_ocl.rgt",
-   "named_by": "art/models/races/panzerelite/vehicles/sdkfz162_jagdpanzer_iv/hetzer_addon"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_armour.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_barbwire.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_brick.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_metal.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_shingle.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_stone.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_stucco.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_terracotta.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_building_wood.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_canvasarmour.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_dirt.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_flesh.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_foliage.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_grass.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_metal.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_mud.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_sand.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_sandbag.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_stone.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_heavy_stoneobj.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_armour.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_barbwire.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_building_brick.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_building_metal.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_building_shingle.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_building_stone.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_building_stucco.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_building_terracotta.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_building_wood.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_canvasarmour.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_dirt.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_flesh.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_foliage.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_grass.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_metal.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_mud.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_sand.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_sandbag.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_stone.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_mortar_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_mortar_light_stoneobj.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_shell_he_75mm_metal.bsc",
-   "named_by": "art/actions/weapons/deflect_shell_he_75mm_armour.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_shell_he_75mm_metal.bsc",
-   "named_by": "art/actions/weapons/deflect_shell_he_75mm_canvasarmour.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_88mm_armour.bsc",
-   "named_by": "art/actions/weapons/hit_shell_he_75mm_building_metal.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_he_75mm_armour.bsc",
-   "named_by": "art/actions/weapons/hit_shell_he_75mm_metal.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_shell_88mm_metal.bsc",
-   "named_by": "art/actions/weapons/deflect_shell_heat_armour.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_shell_88mm_metal.bsc",
-   "named_by": "art/actions/weapons/deflect_shell_heat_canvasarmour.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_88mm_armour.bsc",
-   "named_by": "art/actions/weapons/hit_shell_heat_building_metal.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_heat_armour.bsc",
-   "named_by": "art/actions/weapons/hit_shell_heat_metal.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_artillery_building_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_building_brick.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_artillery_building_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_building_metal.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_artillery_building_wood.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_building_stone.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_plane_sml_crash_building_terracotta.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_building_terracotta.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_dirt.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_flesh.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_metal.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_sand.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_sandbag.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_stone.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_stonebridge.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_stoneobj.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_stucco.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_water.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/deflect_nebelwerfer_low_angle_wood.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_armour.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_barbwire.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_artillery_building_wood.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_building_brick.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_artillery_building_wood.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_building_metal.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_artillery_building_wood.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_building_shingle.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_artillery_building_wood.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_building_stone.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_artillery_building_wood.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_building_stucco.action"
-  },
-  {
-   "sound": "sound/weapons/hit_plane_sml_crash_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_canvasarmour.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_dirt.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_flesh.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_foliage.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_metal.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_mud.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_sand.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_sandbag.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_stone.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_stonebridge.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_stoneobj.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_stucco.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_water.action"
-  },
-  {
-   "sound": "sound/weapons/hit_nebelwerfer_low_angle_grass.bsc",
-   "named_by": "art/actions/weapons/hit_nebelwerfer_low_angle_wood.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_shell_88mm_metal.bsc",
-   "named_by": "art/actions/weapons/deflect_shell_88mm_he_armour.action"
-  },
-  {
-   "sound": "sound/weapons/deflect_shell_88mm_metal.bsc",
-   "named_by": "art/actions/weapons/deflect_shell_88mm_he_canvasarmour.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_88mm_armour.bsc",
-   "named_by": "art/actions/weapons/hit_shell_88mm_he_building_metal.action"
-  },
-  {
-   "sound": "sound/weapons/hit_shell_88mm_armour.bsc",
-   "named_by": "art/actions/weapons/hit_shell_88mm_he_metal.action"
+   "texture": "art/models/races/axis/vehicles/sdkfz234_3/textures/sdkfz234_3_nrm.rgt",
+   "unreadable": "DXT, 1024 x 533 pixels: a side that is no multiple of four"
   }
  ],
  "failures": []

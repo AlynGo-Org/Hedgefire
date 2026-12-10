@@ -1,4 +1,6 @@
-"""Tests for scripts/copy-blitzkrieg-art.py: the events it retimes in a copy (config art.event_times).
+"""Tests for scripts/copy-blitzkrieg-art.py: the events it retimes in a copy (config art.event_times), and how it
+reads what a copy names: the actions an action calls, the texture names in a mesh's raw text, the DXT textures the
+engine cannot load, and the report those make.
 
     cd scripts; python -m unittest test-copy-blitzkrieg-art
 """
@@ -68,6 +70,52 @@ class EventTimesTests(unittest.TestCase):
     def test_a_repair_that_matches_no_event_is_refused(self):
         with self.assertRaises(SystemExit):
             copier.retimed(self.original, [{'animation': 'm1919_set_up', 'from': 1.5, 'to': 999}], GUN_TREE)
+
+
+@unittest.skipUnless(installed(), "Blitzkrieg's archives not installed")
+class ReadingTests(unittest.TestCase):
+    """What the copier reads in the files it copies (found 2026-12-10 against the art log of run
+    20261210T115826Z): an action calls another by its path under art/actions with or without a leading backslash;
+    a mesh may store a texture set's name without its NUL, so a chunk header follows it in the raw text; a mesh
+    names the model its motion comes from; Blitzkrieg's 234/3 normal map is a DXT texture of 1024 x 533."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = copier.Sources(json.loads(copier.CONFIG.read_text(encoding='utf-8')))
+
+    def test_an_action_call_is_read_with_or_without_its_leading_backslash(self):
+        self.assertEqual(copier.action_calls(self.sources.read_stock('art/actions/weapons/deflect_shell_88mm_armour.action')),
+                         {'Weapons\\deflect_shell_88mm_metal'})
+        self.assertEqual(copier.action_calls(self.sources.read_stock('art/actions/weapons/hit_shell_88mm_metal.action')),
+                         {'weapons\\hit_shell_88mm_armour', '\\Terrain\\physics_big_explosion'})
+        self.assertIn('art/actions/weapons/deflect_shell_88mm_metal.action', self.sources.stock)
+
+    def test_a_chunk_header_after_a_texture_name_is_not_part_of_it(self):
+        mesh = self.sources.read('art/models/races/axis/vehicles/sdkfz11/sdkfz11.rgm')
+        glued = sorted(name for name in copier.strings(mesh) if name.endswith('FOLDTSET') and name.startswith('art'))
+        self.assertEqual(len(glued), 4)
+        self.assertEqual({copier.CHUNK_HEADER_TAIL.sub('', name) for name in glued},
+                         {f'art\\models\\races\\axis\\vehicles\\sdkfz11\\sdkfz11\\model\\sdkfz11_{map_}' for map_ in ('dif', 'nrm', 'gls', 'spc')})
+
+    def test_a_dxt_textures_size_is_read(self):
+        folder = 'art/models/races/axis/vehicles/sdkfz234_3/textures/'
+        self.assertEqual(copier.dxt_size(self.sources.read(folder + 'sdkfz234_3_nrm.rgt')), (1024, 533))
+        self.assertEqual(copier.dxt_size(self.sources.read(folder + 'sdkfz234_wheels_camo_nrm.rgt')), (1024, 1024))
+        self.assertIsNone(copier.dxt_size(self.sources.read(folder + 'sdkfz234_3_gls.rgt')))  # uncompressed
+
+    def test_the_report_lists_no_action_call_model_or_glued_name_as_missing(self):
+        report = json.loads(copier.REPORT.read_text(encoding='utf-8'))
+        for entry in report['missing']:
+            with self.subTest(entry=entry):
+                if 'sound' in entry:
+                    action = 'art/actions/' + entry['sound'][len('sound/'):-len('.bsc')] + '.action'
+                    self.assertFalse(action in self.sources.stock or self.sources.read(action) is not None, 'an action call')
+                if 'texture' in entry:
+                    self.assertFalse(entry['texture'].endswith(('foldtset.rgt', 'data.rgt')), 'a chunk header glued on')
+                    base = entry['texture'][:-len('.rgt')]
+                    self.assertFalse(any(base + suffix in self.sources.stock for suffix in ('.rgm', '.rgo')), 'a model')
+        unreadable = [entry['texture'] for entry in report['missing'] if 'unreadable' in entry]
+        self.assertIn('art/models/races/axis/vehicles/sdkfz234_3/textures/sdkfz234_3_nrm.rgt', unreadable)
 
 
 if __name__ == '__main__':

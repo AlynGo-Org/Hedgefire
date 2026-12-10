@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261210T111449557240Z",
+  "deployed_at_utc": "20261210T123712988272Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -8022,6 +8022,14 @@
       "sha256": "282a496b799430ee856a587123c9bf208c5f831879e974e75f8d3acf5bcae403"
     },
     {
+      "path": "Hedgefire/Data/sound/weapons/pe_sdkfz_250/pe_sdkfz250_mg42_attacks.bsc",
+      "sha256": "ed800559aae3dc824b3c799f3de496d3e78c30da4677378376a1964c40026869"
+    },
+    {
+      "path": "Hedgefire/Data/sound/weapons/pe_sdkfz_250/pe_sdkfz250_mg42_ringouts.bsc",
+      "sha256": "40c120f95b16f5827f46952126cc88301f705d21c0275024ab12e10954f65118"
+    },
+    {
       "path": "Hedgefire/Data/sound/weapons/sherman/sherma2_30cal.bsc",
       "sha256": "d9dab103352b483e45bffab7ff8bf3e73d39aaae71a3a7ccaf9e99acea0913d1"
     },
@@ -8096,6 +8104,10 @@
     {
       "path": "Hedgefire/Data/sound/wav/weapons/flak37mm/37mm/sfx_37mm_shot_part1_09.smf",
       "sha256": "a929af20fc93d418fcda3b2bb92485f9fe182787201b8c3eaf152b0d17b652d8"
+    },
+    {
+      "path": "Hedgefire/Data/sound/wav/weapons/flak37mm/cw_artilary_recoils_load/sfx_37mm_stuart_recoil.smf",
+      "sha256": "7941801f34baebd902abceedc9e7ea3b078017d4afe8e85d45d53c1730072e5a"
     },
     {
       "path": "Hedgefire/Data/sound/wav/weapons/at_guns/axis_leig18/axis_leig18_01.smf",
@@ -10668,6 +10680,10 @@
     {
       "path": "Hedgefire/Data/art/models/races/panzerelite/vehicles/jagdpanther/jagdpanther/model/pe_jagdpanther_camo_nrm.rgt",
       "sha256": "4a1b3c8fd8d1cd18db01fc6324495721c3d58b69b1c6f98657233ae88b74cd29"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/panzerelite/vehicles/hetzer/hetzer/model/tex_pe_camo_ocl.rgt",
+      "sha256": "4eb93f47fc0d67e26c33dcaf35acbff7dd7807141cbecae5ff8f2961681ea7c5"
     },
     {
       "path": "Hedgefire/Data/art/models/races/panzerelite/soldiers/caps/crushercap.rgm",
@@ -14574,6 +14590,10 @@
       "sha256": "07895c50168ff84260273332d3eaf5d909861bb20e67dec6f6cc9a93106e4263"
     },
     {
+      "path": "Hedgefire/Data/art/models/races/axis/vehicles/sdkfz_250/sdkfz_250/model/tex_pe_sdkfz_nrm.rgt",
+      "sha256": "6b48c8327d01dd69ba261fe29385c6ce857a0888881ccab9134befb605c43e4b"
+    },
+    {
       "path": "Hedgefire/Data/art/models/races/axis/vehicles/sdkfz251_halftrack_22/model/tex_ax_251_22_dif.rgt",
       "sha256": "0d66ba10416692c23a2f78567ff36918abb6103cb4638d71fae6f63329a4e63e"
     },
@@ -14616,6 +14636,18 @@
     {
       "path": "Hedgefire/Data/art/models/races/axis/vehicles/sdkfz251_9/textures/accessories_spc.rgt",
       "sha256": "a6ba83005fbd83f63306fa6cd509dbb6af53f821bf6f3f0f059f796ca195f9eb"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/vehicles/sdkfz251_9/textures/ax_251halftrack_gls.rgt",
+      "sha256": "665afc030cfae280a0f05f2bb259398e43f74a571f25257b22b4b09245396720"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/vehicles/sdkfz251_9/textures/ax_251halftrack_nrm.rgt",
+      "sha256": "82e62a925a99b91d0c2758dda97d7889111438887f26dc0b48b54b812c6647c7"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/vehicles/sdkfz251_9/textures/ax_251halftrack_spc.rgt",
+      "sha256": "8a353b78d017580d0190676d8da75c11f1d2c59cd5390ff9b3ec2e930cbbb73d"
     },
     {
       "path": "Hedgefire/Data/art/models/races/axis/vehicles/sdkfz251_9/textures/coaxial_mg42_dif.rgt",
@@ -14842,6 +14874,10 @@
       "sha256": "b735847c4805a0bd5a928ed5e4cb2ad9123f8694097c416d7a190be1cf1e19a8"
     },
     {
+      "path": "Hedgefire/Data/art/models/races/axis/vehicles/halftrack/halftrack/model/2ex_ax_halftrack_tc.rgt",
+      "sha256": "311b54798cc787cccf9630963f13ea0b75499c3a97620c72a7c692ab185757a4"
+    },
+    {
       "path": "Hedgefire/Data/art/models/races/axis/vehicles/halftrack/halftrack/model/2recked_tex_ax_halftrack_dif.rgt",
       "sha256": "6b3453a92b276f8946890c8eb21192d60df906dcb056aa62c04132247b5d704c"
     },
@@ -14880,6 +14916,10 @@
     {
       "path": "Hedgefire/Data/art/models/races/axis/vehicles/flakpanzer_38(t)/textures/marderiii_nrm.rgt",
       "sha256": "cd754e783f1452a0936d8b2b7e5c7913ebc2763c8fe0e171df42452f7934b32c"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/axis/vehicles/flakpanzer_38(t)/textures/marderiii_olc.rgt",
+      "sha256": "c8c5d0be873db82016c32d6fd9de9aa81d19b728b255b02482bc37405e2a3494"
     },
     {
       "path": "Hedgefire/Data/art/models/races/axis/vehicles/flakpanzer_38(t)/textures/marderiii_spc.rgt",

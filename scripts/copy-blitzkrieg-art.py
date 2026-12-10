@@ -23,11 +23,14 @@ Settings: config/blitzkrieg-copies.json (`art`). From Blitzkrieg's archives, at 
   scene of 2026-12-07);
 - each action the copies name by its path under art/actions (a weapon's on_fire_actions, a projectile's
   on_detonate_actions: the M5's firing shockwave, the 2-inch mortar shell's), the same way;
-- for a sound, effect or mesh texture a copy names that Blitzkrieg lacks too (its own misspelt names: the
-  M1919A6's m1919_a6_ringout, the 37 mm canister shot's 2w_stuart_shotgun_blast, the M20's occlusion map;
-  the M4A3E8's mudguards, named under a folder Blitzkrieg never shipped),
+- for a sound, sample, effect or mesh texture a copy names that Blitzkrieg lacks too (its own misspelt
+  names: the M1919A6's m1919_a6_ringout, the 37 mm canister shot's 2w_stuart_shotgun_blast, the M20's
+  occlusion map; the M4A3E8's mudguards, named under a folder Blitzkrieg never shipped),
   the file it evidently meant, from a stock archive or Blitzkrieg's, under the name the copy uses (config
-  art.stand_ins), with the samples a sound plays; the rest are listed under `missing`;
+  art.stand_ins), with the samples a sound plays; the rest are listed under `missing`, as is a copied DXT
+  texture the engine cannot load (a side that is no multiple of four);
+- the actions an action calls (action_call ActionName, a path under art/actions with or without its leading
+  backslash), the same way;
 - in a copied motion tree, the events config art.event_times names, moved to another time (Blitzkrieg's
   gun entity showed its planted gun at 3.86 s of its 3.87 s set-up, which some set-ups did not reach: the
   stock gun's end-of-animation time, 999, instead).
@@ -77,6 +80,18 @@ def strings(data: bytes) -> set[str]:
 # value with its 32-bit length; type 9 is a texture, by its path without extension ('' for none).
 MATERIAL_VARIABLE = b'\x00VAR'
 TEXTURE_VARIABLE = 9
+# An action_call in an action (an action file, or a model's action): the key ActionName and the action it calls,
+# each with its 32-bit length; the value is a path under art/actions, written with or without its leading
+# backslash (\Terrain\physics_big_explosion, Weapons\deflect_shell_88mm_metal: the stock 88 mm deflect calls the
+# stock art/actions/weapons/deflect_shell_88mm_metal.action).
+ACTION_NAME = b'\x0a\x00\x00\x00ActionName'
+# A run of printable bytes in a mesh that a chunk header follows directly (a texture set's name stored without its
+# terminating NUL, then FOLDTSET: Blitzkrieg's Sd.Kfz. 11): the header is not part of the name.
+CHUNK_HEADER_TAIL = re.compile(r'(?:FOLD|DATA)[A-Z ]{0,4}$')
+# The DXT forms of a texture's DATATFMT; the engine does not load a DXT texture whose width or height is no
+# multiple of four, the block size (Blitzkrieg's 234/3 normal map, 1024 x 533: "Using default texture" in every
+# run's art log; its 640 x 640, 436 x 544 and 512 x 320 maps load).
+DXT_FORMATS = {13, 14, 15}
 
 
 def material_texture(body: bytes) -> str:
@@ -86,6 +101,27 @@ def material_texture(body: bytes) -> str:
     if kind != TEXTURE_VARIABLE:
         return ''
     return body[12 + length:12 + length + size].rstrip(b'\x00').decode('latin-1')
+
+
+def action_calls(data: bytes) -> set[str]:
+    """The actions an action's text calls (ActionName), as written: paths under art/actions."""
+    calls = set()
+    at = data.find(ACTION_NAME)
+    while at >= 0:
+        start = at + len(ACTION_NAME)
+        (length,) = struct.unpack_from('<I', data, start)
+        calls.add(data[start + 4:start + 4 + length].rstrip(b'\x00').decode('latin-1'))
+        at = data.find(ACTION_NAME, start)
+    return calls
+
+
+def dxt_size(data: bytes) -> tuple[int, int] | None:
+    """A DXT texture's width and height (its DATATFMT), or None for another texture."""
+    for chunk, _ in relic_chunky.walk(relic_chunky.read(data).chunks):
+        if chunk.cid == b'TFMT':
+            width, height, _, _, code = struct.unpack_from('<IIIII', chunk.data)
+            return (width, height) if code in DXT_FORMATS else None
+    return None
 
 
 class Sources:
@@ -139,12 +175,14 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         out[path] = data
 
     def samples(bsc: str):
-        """The samples a sound (sound/<name>.bsc) plays, where no stock archive holds them."""
+        """The samples a sound (sound/<name>.bsc) plays, where no stock archive holds them; one Blitzkrieg
+        lacks too takes its stand-in or is listed under `missing`."""
         for sample in strings(out[bsc]):
             if re.match(r'(?i)weapons\\', sample):
                 smf = f"sound/wav/{sample}.smf".lower().replace('\\', '/')
                 if smf not in sources.stock and sources.read(smf) is None:
-                    missing.append({'sample': smf, 'named_by': bsc})  # Blitzkrieg's own lack: silent there too
+                    if not stand_in(smf):
+                        missing.append({'sample': smf, 'named_by': bsc})  # Blitzkrieg's own lack: silent there too
                     continue
                 take(smf)
 
@@ -177,6 +215,13 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
     def stock_model(base: str) -> bool:
         return any(base + suffix in sources.stock for suffix in ('.rgo', '.rgm', '.abp'))
 
+    def any_model(name: str) -> bool:
+        """A model's path (no texture of that path anywhere, a model of it in a stock archive or Blitzkrieg's)."""
+        base = name.lower().replace('\\', '/')
+        if base + '.rgt' in sources.stock or sources.read(base + '.rgt') is not None:
+            return False
+        return stock_model(base) or any(sources.read(base + suffix) is not None for suffix in ('.rgo', '.rgm'))
+
     def model_files(base: str):
         # A model Blitzkrieg ships as a mesh alone (the 100 kg bomb its Stuka bomb's projectile names, beside
         # the Ju 87's own model): its .rgm, as Blitzkrieg has it.
@@ -196,7 +241,9 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
             mesh(base)
         actc = next((c for c, _ in relic_chunky.walk(rgo.chunks) if c.cid == b'ACTC'), None)
         text = set().union(*(strings(a.data) for a in actc.children)) if actc and actc.children else set()
-        named(text, base)
+        calls = set().union(*(action_calls(a.data) for a in actc.children)) if actc and actc.children else set()
+        named(text - calls, base)
+        called(calls, base)
         # The textures its actions swap in, named under art/models: the C15TA's ambulance variant (its mesh
         # names the truck's own textures only), the Wehrmacht 251/9's shared maps (races\shared_textures) and
         # the Sturmtiger's winter maps (in its model folder). A name is one where Blitzkrieg holds
@@ -213,7 +260,11 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         M4A3E8's mudguards, under a folder Blitzkrieg never shipped; the M8 HMC's mudguards material, Relic's
         own \\ww2\\datasrc\\engine\\texture_white), so it takes its stand-in or is listed under `missing`."""
         rgm = relic_chunky.read(out[base + '.rgm'])
-        names = {name for name in strings(out[base + '.rgm']) if name.lower().replace('\\', '/').startswith('art/')}
+        # A full path in the mesh's raw text is a texture's unless it is a model's (the motion source a
+        # crewman's mesh names: Blitzkrieg's vehicle_gunner_rear names the stock gunner_pintle model), with any
+        # chunk header that follows the name directly cut off.
+        raw = {CHUNK_HEADER_TAIL.sub('', name) for name in strings(out[base + '.rgm'])}
+        names = {name for name in raw if name.lower().replace('\\', '/').startswith('art/') and not any_model(name)}
         for c, parent in relic_chunky.walk(rgm.chunks):
             if c.cid == b'TSET':
                 names.add(c.label)
@@ -250,18 +301,32 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         for name in sorted(s for s in text if re.match(r'(?i)weapons\\', s)):
             sound(name, owner)
 
+    def called(calls: set[str], owner: str):
+        """The action files an action calls (ActionName with a path: \\Terrain\\physics_big_explosion is
+        art/actions/terrain/physics_big_explosion.action, Weapons\\hit_shell_he_75mm_armour
+        art/actions/weapons/...) that no stock archive holds, copied with what they name; one in no archive is
+        listed under `missing`. A name without a folder is one of the model's own actions (act_sfx_57mm_fire,
+        a variable such as %hit_action), no file. Read as sounds before 2026-12-10, the calls without a leading
+        backslash were listed as missing sounds: the 75 mm HE and HEAT hits' and the mortar deflect's, which
+        play."""
+        for call in sorted(call for call in calls if '\\' in call.strip('\\')):
+            path = f"art/actions/{call.lower().replace(chr(92), '/').lstrip('/')}.action"
+            if path in sources.stock:
+                continue
+            if sources.read(path) is None:
+                missing.append({'action': path, 'named_by': owner})
+                continue
+            action(path)
+
     def action(path: str):
         """An action file of Blitzkrieg's (a Relic chunky DATAACTN), with what it names and the actions it
-        calls (\\Terrain\\physics_big_explosion: art/actions/terrain/...) that no stock archive holds."""
+        calls that no stock archive holds."""
         if path in out or path in sources.stock:
             return
         take(path)
-        text = strings(out[path])
-        named(text, path)
-        for call in sorted(s for s in text if re.match(r'^\\[A-Za-z0-9_\\]+$', s)):
-            called = f"art/actions{call.lower().replace(chr(92), '/')}.action"
-            if called not in sources.stock and sources.read(called) is not None:
-                action(called)
+        calls = action_calls(out[path])
+        named(strings(out[path]) - calls, path)
+        called(calls, path)
 
     held = {f"art/models/{entry.replace(chr(92), '/')}".lower() for entry in config['art'].get('held_blueprints', [])}
     unknown = held - {f'art/models/{model}'.lower() for model in config['art']['models']}
@@ -337,6 +402,12 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         if path not in out:
             raise SystemExit(f'{path}: config art.event_times names a file no copy brings')
         out[path] = retimed(out[path], repairs, path)
+    # A copied DXT texture the engine cannot load (a side that is no multiple of four): drawn with the default
+    # texture, as in Blitzkrieg, which ships the same bytes.
+    for path, data in sorted(out.items()):
+        size = dxt_size(data) if path.endswith('.rgt') else None
+        if size and (size[0] % 4 or size[1] % 4):
+            missing.append({'texture': path, 'unreadable': f'DXT, {size[0]} x {size[1]} pixels: a side that is no multiple of four'})
     return out, missing
 
 
