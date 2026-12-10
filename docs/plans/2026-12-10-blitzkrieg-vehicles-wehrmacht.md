@@ -144,13 +144,13 @@ not kept.
 
 **Files:** `scripts/inventory-blitzkrieg-vehicles.js`, `config/blitzkrieg-vehicles.json`.
 
-- [ ] Config: `buildings.axis` (ruling 1); `name_fixes` for the PzB 41 entity (ruling 4); `added_submenus`
+- [x] Config: `buildings.axis` (ruling 1); `name_fixes` for the PzB 41 entity (ruling 4); `added_submenus`
   (ruling 3) with its note.
-- [ ] Inventory: loadouts read through `name_fixes`; ruling 2 (a stock squad another stock building lists at
+- [x] Inventory: loadouts read through `name_fixes`; ruling 2 (a stock squad another stock building lists at
   another cell is copied); ruling 3 (a building of `added_submenus` gets that toggle, its Blitzkrieg squads the main
   page).
-- [ ] `node scripts/inventory-blitzkrieg-vehicles.js`: the US and British entries unchanged (`git diff` of the
-  config), the Wehrmacht's 45 vehicles; then the hand-set parts: `references` (ruling 8), `commander_nodes` (each
+- [x] `node scripts/inventory-blitzkrieg-vehicles.js`: the US and British entries unchanged (`git diff` of the
+  config), the Wehrmacht's 41 vehicles; then the hand-set parts: `references` (ruling 8), `commander_nodes` (each
   Blitzkrieg node to its doctrine), `veterancy_icon_squads.axis`; `--check` green.
 
 ### Task 2: The Wehrmacht copies
@@ -159,29 +159,29 @@ not kept.
 `config/blitzkrieg-vehicles.json` (`weapon_references`, `number_references`, `name_fixes`, `drop`),
 `config/blitzkrieg-copies.json` (`art`), the generated mod files and strings.
 
-- [ ] The reference check refuses an attribute name without its extension (ruling 4): run it on a scratch copy of
+- [x] The reference check refuses an attribute name without its extension (ruling 4): run it on a scratch copy of
   the PzB 41 squad without the fix, see it fail, then with the fix.
-- [ ] `node scripts/build-blitzkrieg-vehicles.js --write`, then each failure in turn: a weapon without a reference
+- [x] `node scripts/build-blitzkrieg-vehicles.js --write`, then each failure in turn: a weapon without a reference
   gets a stock weapon both games hold that hits as it does; a number without a ratio its `number_references`; a
   name nothing answers its `name_fixes` or `drop`. Each a ruling in the Run record.
-- [ ] The US and British files' sha256 in `reports/blitzkrieg-vehicles-verification.json` as before.
-- [ ] Art: the Wehrmacht's models, icons and actions in `config/blitzkrieg-copies.json` `art` from the reference
+- [x] The US and British files' sha256 in `reports/blitzkrieg-vehicles-verification.json` as before.
+- [x] Art: the Wehrmacht's models, icons and actions in `config/blitzkrieg-copies.json` `art` from the reference
   check's failures; `tools/art-venv/Scripts/python.exe scripts/copy-blitzkrieg-art.py --write`; the art log's
   missing names supplied as stand-ins or listed.
-- [ ] AI: `node scripts/build-blitzkrieg-ai.js --write`; `node scripts/check-blitzkrieg-references.js` green;
+- [x] AI: `node scripts/build-blitzkrieg-ai.js --write`; `node scripts/check-blitzkrieg-references.js` green;
   `node scripts/build-blitzkrieg-weapons.js --check` green (the teams unchanged).
 
 ### Task 3: The buildings
 
 **Files:** `scripts/lib/blitzkrieg-vehicles.js`, `config/weapon-production.json`, `scripts/build-blitzkrieg-vehicles.js`.
 
-- [ ] `team_buildings.wh_krieg_barracks.page_mark` = `upgrade/ability_lock_out_submenue.rgd` (ruling 6).
-- [ ] The layer: a building of `added_submenus` holds its own squads on the submenu at their stock cells (ruling 3).
-- [ ] Rebuild every build that writes a Wehrmacht building or a squad of one (weapon production, base
+- [x] `team_buildings.wh_krieg_barracks.page_mark` = `upgrade/ability_lock_out_submenue.rgd` (ruling 6).
+- [x] The layer: a building of `added_submenus` holds its own squads on the submenu at their stock cells (ruling 3).
+- [x] Rebuild every build that writes a Wehrmacht building or a squad of one (weapon production, base
   reinforcement, garrison repair, squad weapons, veterancy, infantry behaviour, sniper spotter, smart retreat, game
   options, the vehicles build), then every headless check (scratch `run-all-checks.sh`): green; the report's
   `layouts` read against Blitzkrieg's cells.
-- [ ] Each vehicle's gates evaluated by doctrine and reward (scratch, as for the British): every vehicle buildable
+- [x] Each vehicle's gates evaluated by doctrine and reward (scratch, as for the British): every vehicle buildable
   in some phase, no two squads shown in one cell of one page for one doctrine but Blitzkrieg's own overlaps
   (`display_gates` where Blitzkrieg itself shows two).
 
@@ -211,3 +211,61 @@ not kept.
 ## Run record
 
 Rulings and results, in the order made.
+
+1. Inventory (2026-12-10): 41 vehicles (the plan's 45 was miscounted): the HQ 3, the Krieg Barracks 16, the Sturm
+   Armory 15, the Panzer Command 7; the US and British entries unchanged by a byte. Copied under the stock prefix:
+   the motorcycle and the Schwimmwagen (ruling 2, the new cell rule), the Opel Blitz, the flame and Stuka
+   half-tracks, the 234 armoured car, the Ostwind, the Panzer IV, the StuG IV "upgrade" squad, the Tiger and the Tiger
+   ace (their Blitzkrieg versions require otherwise than the stock files). All sixteen tree nodes the gates name are
+   Blitzkrieg's own (none keeps the stock screen name; config `commander_nodes_note`). Four reward medals; the
+   heavy tank research.
+2. Found: one squad file holds one cell for every building that makes it, the campaign's too: the stock
+   `_sp_noreqs` copies of the Krieg Barracks, Sturm Armory and Panzer Command (mission buildings without
+   requirements) make the same stock squads, so they show the moved squads at their new cells, and the squads the
+   submenus hold (the Krieg Barracks' mortar team and Pak 38, the Sturm Armory's five) are hidden there, having no
+   toggle. Ruling: accepted; no Tales of Valor or Company of Heroes mission gives a player a Wehrmacht base (the
+   enemy AI's production ignores display gates). Cost if wrong: those buildings in the layer.
+3. Names nothing answers (Blitzkrieg's own data errors), emptied (`drop`): fourteen criticals the StuPa's hull
+   machine gun names with a doubled underscore, a cover type, a slot item, an upgrade, a PzB 41 bleeding critical,
+   the Tiger squad's OR branch on a doctrine-tree Tiger chassis Blitzkrieg never shipped (the stock data's own
+   requirements hold empty upgrade names, 2026-12-10 scan; the other branch, the Tiger node, its doctrine
+   answers), and the Sturmtiger wreck's rebuilt squad and entity. Meant files (`name_fixes`): the PzB 41
+   half-track's entity without its extension (ruling 4), the Panther D's direct-fire gun (a handcrafted variant
+   never shipped: the Panther's), and the late Tiger's and the PzB 41 half-track's high explosive guns, which
+   Blitzkrieg names under `tank_gun` and keeps under `tank_gun_he`.
+4. Numbers without a ratio: the Sd.Kfz. 11's and the Grille's munitions kept (no stock vehicle costs munitions); the
+   reward Tiger ace's fuel and time on the Tiger's ratio (its reference, the stock Tiger ace, is called in at no
+   fuel and no time). Found: a copy whose vehicle is a stock entity takes that entity's numbers, and two stock
+   entities have no price where Blitzkrieg's do (the Opel Blitz truck, which no stock player builds; the King Tiger
+   the stock game calls in). Ruling: `stock_prices` covers such copies too, as the CCKW truck's: the Opel Blitz's
+   manpower on the motorcycle's ratio, the King Tiger's fuel and time on the Tiger's. The build writes the two stock
+   entities.
+5. Weapons: 77 references in all (config `weapon_references_note`); the Pak 40 half-track's HE round needed its own
+   entry before the armour-piercing gun's pattern, which matched it and hit otherwise.
+6. Art: 36 models, 122 icons, 13 actions, 2 munitions (`s-mine`, `shell_88mm_he`): 2,592 files in all with the
+   earlier armies'. Three names hold parentheses (`flakpanzer_38(t)`, `jagdpanzer_iv_(alkett)`,
+   `jagdpanzer4(a)`), which the scratch classifier first cut; the stormtrooper half-track's three soldier models are
+   held-weapon blueprints (`held_blueprints`, written by `build-held-weapon-models.py`).
+7. Gates evaluated by doctrine and reward (scratch): every vehicle is made in some phase. The evaluator saw the
+   Sturm Armory's cell 4 show two buttons for the Blitzkrieg doctrine (the Panzer IV J and the late StuG IV) and a
+   `display_gates` entry hid the StuG for it; the captures of run `20261210T103224Z` showed the StuG hidden with no
+   doctrine too. Found: the engine reads a binary expression by its own reason (the StuG's OR on the Terror
+   doctrine is `usage_and_display`), the evaluator had read its children by theirs. No overlap in Blitzkrieg: the
+   entry was removed. The British one stays: the Royal Artillery Churchill's OR is `usage` only, so the Royal
+   Engineers do see it beside the Achilles.
+8. Found reading the report's dropped gates: the copier made every requirement on Blitzkrieg-only state always met
+   (the US design's rule), which inside an OR lifts the limit it sets: the fire direction ability ("own a Grille, a
+   howitzer, an 88 nest or an 88") and the British Victor target ("own a 25-pounder, a Priest or a howitzer
+   emplacement", shipped on 2026-12-10) held with none; the HL grenade item without the Skirmish Phase; and a
+   Feldwebel's one-retreat-point limit was lifted although the copies bring the retreat point. Ruling: a requirement
+   on Blitzkrieg-only state reads as Blitzkrieg reads it for a player without that state (absent: always met; present:
+   never met, a NOT of an all-met table, as the stock data writes a NOT), and one on files the copies bring anyway
+   stays (a second copy pass). One British file changes (the Victor target), on purpose; the US unchanged. Cost if
+   wrong: an ability that Blitzkrieg allowed by a Blitzkrieg-only unit is unusable (none found).
+9. Red on the deployment before (`--no-deployment-check`): `20261210T101638Z`, all 41 squad blueprints missing.
+10. Art, found by the reference check after the first copy: textures a model's actions swap in under other folders
+    than `textures` (the 251/9's `races\shared_textures` maps, the Sturmtiger's winter maps in its model folder) and
+    with parentheses (the early Tiger's `tiger_e_(early)_dif`): the copier takes every name of an action for which
+    Blitzkrieg holds `art/models/<name>.rgt`; three icons the scratch classifier had taken for derived ones (the
+    Sturmangriff overlay symbol, the Feldwebel's symbol and portrait) listed. 2,600 art files; the earlier 1,573
+    unchanged.

@@ -197,9 +197,13 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         actc = next((c for c, _ in relic_chunky.walk(rgo.chunks) if c.cid == b'ACTC'), None)
         text = set().union(*(strings(a.data) for a in actc.children)) if actc and actc.children else set()
         named(text, base)
-        # The textures its actions swap in, named under art/models (the C15TA's ambulance variant: its
-        # mesh names the truck's own textures only).
-        textures({s for s in text if re.match(r'(?i)^[a-z0-9_]+(\\[a-z0-9_]+)*\\textures\\[^\\]+$', s)}, base, 'art/models/')
+        # The textures its actions swap in, named under art/models: the C15TA's ambulance variant (its mesh
+        # names the truck's own textures only), the Wehrmacht 251/9's shared maps (races\shared_textures) and
+        # the Sturmtiger's winter maps (in its model folder). A name is one where Blitzkrieg holds
+        # art/models/<name>.rgt (the early Tiger's names hold parentheses: tiger_e_(early)_dif).
+        swapped = {s for s in text if re.match(r'^[^\\\s]+(\\[^\\\s]+)+$', s)
+                   and sources.read('art/models/' + s.lower().replace('\\', '/') + '.rgt') is not None}
+        textures(swapped, base, 'art/models/')
 
     def mesh(base: str):
         """The textures a model's mesh names that no stock archive holds: its texture sets (TSET), the

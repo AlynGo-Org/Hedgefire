@@ -198,6 +198,15 @@ for (const file of modAttrib) {
       failures.push(`${from}: ${value} names an attribute file by its binary extension; the game's names end in .lua`);
       return;
     }
+    // An entity, squad, weapon, slot item or critical named without its extension where the file exists:
+    // Blitzkrieg's 251 with the Panzerbüchse 41 named its entity so, and the inventory read no entity for it
+    // (2026-12-10; config name fixes). Not abilities or upgrades, whose folder names icons share.
+    const bare = norm(value);
+    if (/^(ebps|sbps|weapon|slot_item|critical|racebps)\//.test(bare) && !/\.[a-z0-9]{2,4}$/.test(bare) && !stockNames.has(value)
+      && [modAttrib, stockAttrib, blitzkriegAttrib].some(files => files.has(`${bare}.rgd`))) {
+      failures.push(`${from}: ${value} names an attribute file without its extension; the game's names end in .lua`);
+      return;
+    }
     art(from, value, null, stockNames);
     for (const name of derived(value)) art(from, name, null, stockNames);
   });

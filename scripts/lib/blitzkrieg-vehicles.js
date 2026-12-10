@@ -11,7 +11,9 @@
 //   2. Blitzkrieg's: its submenu toggle, its research, and its squads of the inventory, at Blitzkrieg's
 //      cell and page (squads Blitzkrieg gives one cell are a doctrine's or a reward's alternatives);
 //   3. the building's own squads, at their stock cell (the cell weapon production gives the British HQ
-//      truck's command trucks, its menu_cells) on the main page.
+//      truck's command trucks, its menu_cells) on the main page, or on the submenu in a building Hedgefire
+//      gives the submenu Blitzkrieg's lacks (config added_submenus: the Wehrmacht Sturm Armory, whose own
+//      squads and Blitzkrieg's need more than one page), so that each page is one game's panel.
 // A weapon shop's building (the British HQ truck) has the shop's pages beside the submenu, and the two
 // never show together (config/weapon-production.json shops[].page_mark): its page buttons show on the main
 // page only, Back on neither (only on a shop page), and its weapon stand-ins belong to the shop's pages,
@@ -180,19 +182,22 @@ function layout(building, data = null) {
     } else displaced.push({members: group.map(squad => squad.file), pages: group.map(squad => squad.page), from: cell, kind: 'blitzkrieg'});
   }
   // 3. The building's own squads, at their stock cell (a Hedgefire squad's own; the cell weapon production
-  // gives a shop's squad out of the build menu) on the main page.
+  // gives a shop's squad out of the build menu) on the main page; on the submenu where Hedgefire adds the
+  // submenu to the building (config added_submenus: Blitzkrieg's squads keep its only page, the main one).
   const teamSquads = new Set(teams.map(team => team.squad));
   const own = strings(get(get(source, 'spawner_ext'), 'squad_table')).filter(s => !teamSquads.has(s) && !OWN.squads.has(s) && !standins.has(s));
   const ownCell = squad => production.ownerOf(squad)?.menu_cells?.[squad] ?? get(get(vanilla(squad) ?? current(squad), 'squad_ui_ext'), 'ui_group_position');
+  const ownPage = config.added_submenus?.[building] ? 'sub' : 'main';
+  assert(ownPage === 'main' || hasSubmenu, `${building}: config added_submenus names it, and the inventory gave it no submenu toggle`);
   for (const [cell, group] of byCell(own, ownCell)) {
-    if (freeOfLayer(cell, 'main')) {
+    if (freeOfLayer(cell, ownPage)) {
       for (const squad of group) {
-        take(cell, 'main', squad, 'building');
-        squads.set(squad, {cell, page: 'main', kind: 'own', moved: false});
+        take(cell, ownPage, squad, 'building');
+        squads.set(squad, {cell, page: ownPage, kind: 'own', moved: false});
       }
     } else {
       for (const squad of group) assert(vanilla(squad), `${building}: ${squad}, no stock squad, would move`);
-      displaced.push({members: group, pages: group.map(() => 'main'), from: cell, kind: 'own'});
+      displaced.push({members: group, pages: group.map(() => ownPage), from: cell, kind: 'own'});
     }
   }
 

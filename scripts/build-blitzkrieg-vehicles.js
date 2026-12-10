@@ -12,8 +12,10 @@
 // Gates (context.gate of the copier): a binary expression is looked into; a requirement on a node of
 // Blitzkrieg's commander trees (config commander_nodes) names that node's doctrine instead; one on
 // research a building of the inventory sells, research sold elsewhere (research_elsewhere), a reward's
-// upgrade (rewards) or a building's submenu marker stays, and the walk copies what it names; any other
-// requirement on Blitzkrieg-only state becomes required_none and is listed in the report.
+// upgrade (rewards) or a building's submenu marker stays, and the walk copies what it names, as does one on
+// files the copies bring anyway (a second pass); any other requirement on Blitzkrieg-only state reads as
+// Blitzkrieg reads it for a player without that state: always met where it asks the state's absence, never
+// met where it asks its presence; each is listed in the report.
 // Scale (design item 5): the copy's entity takes each number of config scale.entity as Blitzkrieg's own
 // times the stock reference's over Blitzkrieg's version of the reference (the reference squad's entity,
 // or for one number the squad config number_references gives); every weapon this build copied takes the
@@ -85,21 +87,16 @@ function gate(node) {
   if (OWN_STATE.has(kind) || (upgrade && SUBMENU.test(upgrade))) return 'keep';
   const names = [];
   eachString(node, entry => { if (/\.lua$/i.test(entry.value)) names.push(toRelative(entry.value)); });
-  droppedGates.push({requirement: kind, names});
-  return 'drop';
+  // State Hedgefire never has reads as Blitzkrieg reads it for a player without it: a requirement that it be
+  // absent (is_present false, none owned, a NOT) always holds, one that it be present never does. Made always
+  // met, the second kind lifted the limit it set inside an OR: the Wehrmacht fire direction ability, "own a
+  // Grille, a howitzer or an 88", held with none of them (found 2026-12-10).
+  const absent = kind === 'required_unary_expr' || get(node, 'is_present') === false || get(node, 'max_owned') === 0;
+  droppedGates.push({requirement: kind, names, verdict: absent ? 'always met' : 'never met'});
+  return absent ? 'drop' : 'never';
 }
 
 // --- The copies ---------------------------------------------------------------------------------------------
-const copier = createCopier({bkFile, readBk, stockHas, copyPath, toRef, toRelative, gate,
-  // A file this build wrote before is not the mod's own: the walk copies it again.
-  modHas: relative => !previousFiles.has(relative) && fs.existsSync(path.join(lib.source, relative)),
-  defaultResolve: veterancy.defaultResolve, firstStringId: localization.firstId('blitzkrieg-vehicles'),
-  ucs: readUcs(path.join(lib.kit, '..', copies.team.ucs)),
-  // The teams' fixes and drops (config/blitzkrieg-copies.json team) and the vehicles' own.
-  references: new Map(Object.entries({...copies.team.references, ...config.name_fixes}).map(([wrong, meant]) => [wrong.toLowerCase(), meant])),
-  drop: [...copies.team.drop, ...config.drop].map(pattern => new RegExp(pattern))});
-const {copy, files, resolve, strings, nowhere} = copier;
-
 // Army by army, in config buildings' order (the US first), so that an army added later takes string ids
 // after the earlier armies' and leaves their files as they were: its squads, the reward medals that grant an
 // upgrade its squads' gates name, its submenu toggles.
@@ -110,42 +107,68 @@ const {copy, files, resolve, strings, nowhere} = copier;
 // and a page's weapons never show together (the shop's page buttons hide on the submenu:
 // config/weapon-production.json shops[].page_mark).
 const shopBuildings = new Set(weaponProduction.config.shops.flatMap(shop => shop.buildings));
-const copyToggle = ability => copy(ability, null, data => {
-  const bag = lib.field(data, 'ability_bag').value;
-  lib.setField(lib.field(bag, 'ui_info').value, 'icon_name', config.submenu_icons.on);
-  lib.setField(bag, 'ui_alternate_icon', config.submenu_icons.off);
-  if (config.inventory.some(entry => entry.submenu.includes(ability) && shopBuildings.has(entry.building))) {
-    weaponProduction.putRequirement(lib.field(bag, 'requirements').value,
-      weaponProduction.entityUpgrade(weaponProduction.OPEN_MARK, false, 'usage_and_display'), ability);
-  }
-});
-const squads = [];
-const rewards = [];
-const toggles = [];
-for (const army of Object.keys(config.buildings)) {
-  const entries = config.inventory.filter(entry => entry.army === army);
-  for (const entry of entries) {
-    for (const squad of entry.squads) {
-      if (squad.stock) continue;
-      // A stock path Blitzkrieg fields otherwise (the British Staghound and AVRE) is copied from Blitzkrieg's
-      // version (`from`) under the stock prefix, the inventory's `file`.
-      const copied = copy(squad.from ?? squad.file, null);
-      assert.equal(copied, squad.file, `${squad.from ?? squad.file}: copied to ${copied}, the inventory places ${squad.file}`);
-      // One squad in two buildings (the British HQ truck's two forms) is one copy.
-      if (squads.some(other => other.copy === copied)) continue;
-      squads.push({...squad, army, building: entry.building, copy: copied, reference: config.references[squad.file]});
+function copyAll(gatePolicy) {
+  const copier = createCopier({bkFile, readBk, stockHas, copyPath, toRef, toRelative, gate: gatePolicy,
+    // A file this build wrote before is not the mod's own: the walk copies it again.
+    modHas: relative => !previousFiles.has(relative) && fs.existsSync(path.join(lib.source, relative)),
+    defaultResolve: veterancy.defaultResolve, firstStringId: localization.firstId('blitzkrieg-vehicles'),
+    ucs: readUcs(path.join(lib.kit, '..', copies.team.ucs)),
+    // The teams' fixes and drops (config/blitzkrieg-copies.json team) and the vehicles' own.
+    references: new Map(Object.entries({...copies.team.references, ...config.name_fixes}).map(([wrong, meant]) => [wrong.toLowerCase(), meant])),
+    drop: [...copies.team.drop, ...config.drop].map(pattern => new RegExp(pattern))});
+  const {copy} = copier;
+  const copyToggle = ability => copy(ability, null, data => {
+    const bag = lib.field(data, 'ability_bag').value;
+    lib.setField(lib.field(bag, 'ui_info').value, 'icon_name', config.submenu_icons.on);
+    lib.setField(bag, 'ui_alternate_icon', config.submenu_icons.off);
+    if (config.inventory.some(entry => entry.submenu.includes(ability) && shopBuildings.has(entry.building))) {
+      weaponProduction.putRequirement(lib.field(bag, 'requirements').value,
+        weaponProduction.entityUpgrade(weaponProduction.OPEN_MARK, false, 'usage_and_display'), ability);
+    }
+  });
+  const squads = [];
+  const rewards = [];
+  const toggles = [];
+  for (const army of Object.keys(config.buildings)) {
+    const entries = config.inventory.filter(entry => entry.army === army);
+    for (const entry of entries) {
+      for (const squad of entry.squads) {
+        if (squad.stock) continue;
+        // A stock path Blitzkrieg fields otherwise (the British Staghound and AVRE) is copied from Blitzkrieg's
+        // version (`from`) under the stock prefix, the inventory's `file`.
+        const copied = copy(squad.from ?? squad.file, null);
+        assert.equal(copied, squad.file, `${squad.from ?? squad.file}: copied to ${copied}, the inventory places ${squad.file}`);
+        // One squad in two buildings (the British HQ truck's two forms) is one copy.
+        if (squads.some(other => other.copy === copied)) continue;
+        squads.push({...squad, army, building: entry.building, copy: copied, reference: config.references[squad.file]});
+      }
+    }
+    const named = new Set(entries.flatMap(entry => entry.squads.flatMap(squad => squad.gates.map(gate => gate.upgrade))));
+    for (const [upgrade, medals] of Object.entries(config.rewards ?? {}).filter(([upgrade]) => named.has(upgrade))) {
+      for (const medal of medals) rewards.push({upgrade, medal, copy: copy(medal, null)});
+    }
+    // A toggle two armies' buildings share (the US one in the British Field Support truck) is one copy.
+    for (const ability of [...new Set(entries.flatMap(entry => entry.submenu))]) {
+      const copied = copyToggle(ability);
+      if (!toggles.includes(copied)) toggles.push(copied);
     }
   }
-  const named = new Set(entries.flatMap(entry => entry.squads.flatMap(squad => squad.gates.map(gate => gate.upgrade))));
-  for (const [upgrade, medals] of Object.entries(config.rewards ?? {}).filter(([upgrade]) => named.has(upgrade))) {
-    for (const medal of medals) rewards.push({upgrade, medal, copy: copy(medal, null)});
-  }
-  // A toggle two armies' buildings share (the US one in the British Field Support truck) is one copy.
-  for (const ability of [...new Set(entries.flatMap(entry => entry.submenu))]) {
-    const copied = copyToggle(ability);
-    if (!toggles.includes(copied)) toggles.push(copied);
-  }
+  return {copier, squads, rewards, toggles};
 }
+// Two passes. The gate policy sees a requirement before the walk knows what the copies bring, so a condition
+// on a Blitzkrieg file the copies bring anyway (the fire direction ability's Grille, the one retreat point a
+// Feldwebel may place) read as Blitzkrieg-only state. The first pass finds what the copies bring; in the
+// second, a requirement that names only such files is Hedgefire's state and stays (found 2026-12-10).
+const brought = new Set(copyAll(gate).copier.files.keys());
+droppedGates.length = 0;
+const namesOnlyBrought = node => {
+  const names = [];
+  eachString(node, entry => { if (/\.lua$/i.test(entry.value)) names.push(toRelative(entry.value)); });
+  const blitzkriegOnly = names.filter(name => !stockHas(name) && bkFile(name));
+  return blitzkriegOnly.length > 0 && blitzkriegOnly.every(name => brought.has(copyPath(name)));
+};
+const {copier, squads, rewards, toggles} = copyAll(node => namesOnlyBrought(node) ? 'keep' : gate(node));
+const {files, resolve, strings, nowhere} = copier;
 assert.deepEqual(rewards.map(reward => reward.upgrade).sort(), Object.keys(config.rewards ?? {}).sort(), 'every reward is named by its army\'s squads');
 assert.equal(nowhere.length, 0, `References to files that are nowhere (give each its file in config/blitzkrieg-copies.json team.references):\n${nowhere.join('\n')}`);
 
@@ -209,11 +232,12 @@ const bkData = relative => lib.parse(bkFile(relative) ? readBk(relative) : lib.r
 // (the stock CCKW truck costs no manpower) takes the reference config number_references gives it.
 const noRatio = [];
 const scaledEntities = new Map();  // copy path -> the squad that scaled it
+const NOT_COPIED = 'the entity is no copy of this build';
 for (const squad of squads) {
   const entity = entityOf(files.get(squad.copy).data);
   const file = files.get(entity);
   squad.entity = entity;
-  if (!file) { squad.scale = 'the entity is no copy of this build'; continue; }
+  if (!file) { squad.scale = NOT_COPIED; continue; }
   if (scaledEntities.has(entity)) { squad.scale = {scaled_by: scaledEntities.get(entity)}; continue; }
   scaledEntities.set(entity, squad.file);
   assert(squad.reference && stockHas(squad.reference), `${squad.file}: config references names no stock squad for it`);
@@ -315,14 +339,18 @@ for (const file of files.values()) {
 const planned = [...files.values()].map(({relative, from, original, data, gates}) => ({relative, from, candidate: lib.rebuild(original, data), gates}));
 
 // --- Stock files ----------------------------------------------------------------------------------------------
-// A stock squad Blitzkrieg makes buildable whose stock entity has no price (the CCKW truck: no player builds
-// it in the stock game) takes Blitzkrieg's on the stock scale: per number, config stock_prices names the
-// reference squad of its ratio; any other number keeps the stock entity's. The build fails on a stock squad
-// of the inventory whose entity lacks a number Blitzkrieg's has and that stock_prices does not price.
+// A stock squad Blitzkrieg makes buildable, or a copy whose vehicle is a stock entity, whose stock entity has
+// no price where Blitzkrieg's version of it has one (the CCKW truck and the Wehrmacht's Opel Blitz: no player
+// builds them in the stock game; the King Tiger of Blitzkrieg's Tiger ace: the stock game calls it in, at no
+// fuel and no time) takes Blitzkrieg's on the stock scale: per number, config stock_prices names the reference
+// squad of its ratio; any other number keeps the stock entity's. The build fails on such a squad whose entity
+// lacks a number Blitzkrieg's has and that stock_prices does not price.
 const stockSquads = config.inventory.flatMap(entry => entry.squads.filter(squad => squad.stock).map(squad => squad.file));
+const stockEntities = [...stockSquads.map(squad => ({squad, entity: entityOf(stockData(squad))})),
+  ...squads.filter(squad => squad.scale === NOT_COPIED && stockHas(squad.entity)).map(squad => ({squad: squad.file, entity: squad.entity}))];
+assert.equal(new Set(stockEntities.map(item => item.entity)).size, stockEntities.length, 'a stock entity two squads of the inventory field is priced once');
 const priced = [];
-for (const squad of stockSquads) {
-  const entity = entityOf(stockData(squad));
+for (const {squad, entity} of stockEntities) {
   const routes = config.scale.entity.filter(route => !leaf(stockData(entity), route) && leaf(bkData(entity), route));
   const prices = config.stock_prices?.[squad] ?? {};
   assert.deepEqual(Object.keys(prices).sort(), routes.sort(), `${squad}: config stock_prices must price ${routes.join(', ') || 'nothing'}`);

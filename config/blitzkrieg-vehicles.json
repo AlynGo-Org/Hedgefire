@@ -26,6 +26,20 @@
       {
         "file": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd"
       }
+    ],
+    "axis": [
+      {
+        "file": "ebps/races/axis/buildings/hq.rgd"
+      },
+      {
+        "file": "ebps/races/axis/buildings/platoon_support_building.rgd"
+      },
+      {
+        "file": "ebps/races/axis/buildings/company_support_building.rgd"
+      },
+      {
+        "file": "ebps/races/axis/buildings/battalion_support_building.rgd"
+      }
     ]
   },
   "buildings_note": "The production buildings whose Blitzkrieg version makes vehicles Hedgefire's lacks, per army, built army by army (the owner's order of 2026-12-09: the US first). The British build in trucks, vehicle squads whose entities list what they make: the HQ truck and its second form hq_reinforcement (Blitzkrieg gives both the same list), the Field Support truck (soldiers_hq) and the Armoured Command truck (armoured_hq).",
@@ -36,6 +50,10 @@
     "off": "commands\\hedgefire_vehicle_submenu"
   },
   "submenu_icons_note": "The submenu toggle's icons, Hedgefire's own for a toggle that opens a submenu (docs/blitzkrieg-architecture.md, 'Rules for future features', from the owner's request of 2026-12-02): while on, the stock back button; while off, the same plaque mirrored into a right arrow (scripts/export-vehicle-icons.py). Blitzkrieg's toggle shows its 'build more' icons.",
+  "added_submenus": {
+    "ebps/races/axis/buildings/company_support_building.rgd": "abilities/building_submenue.rgd"
+  },
+  "added_submenus_note": "Buildings whose own stock squads and Blitzkrieg's squads do not fit on one page, which Hedgefire gives Blitzkrieg's submenu toggle (the one its Krieg Barracks and the US buildings carry) though Blitzkrieg's building has none: Blitzkrieg's squads keep Blitzkrieg's cells on the main page, and the building's own squads take the submenu at their stock cells, so each page is one game's panel (plan 2026-12-10-blitzkrieg-vehicles-wehrmacht, ruling 3). The Wehrmacht Sturm Armory: its five stock squads in cells 1 to 4 and Blitzkrieg's fifteen in cells 1 to 8 need twelve cells.",
   "references": {
     "sbps/races/allies/vehicles/autocar_75mm_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
     "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
@@ -87,9 +105,50 @@
     "sbps/races/allies_commonwealth/vehicles/sherman_v_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
     "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
     "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad.rgd",
-    "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad.rgd"
+    "sbps/races/allies_commonwealth/vehicles/tetrarch_squad_build.rgd": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad.rgd",
+    "sbps/races/axis/vehicles/halftrack_squad_flak38.rgd": "sbps/races/axis/vehicles/halftrack_squad.rgd",
+    "sbps/races/axis/vehicles/halftrack_squad_pak36.rgd": "sbps/races/axis/vehicles/halftrack_squad.rgd",
+    "sbps/races/axis/vehicles/halftrack_squad_kwk37.rgd": "sbps/races/axis/vehicles/halftrack_squad.rgd",
+    "sbps/races/axis/vehicles/halftrack_squad_pak40.rgd": "sbps/races/axis/vehicles/halftrack_squad.rgd",
+    "sbps/races/axis/vehicles/halftrack_squad_pzb41.rgd": "sbps/races/axis/vehicles/halftrack_squad.rgd",
+    "sbps/races/axis/vehicles/halftrack_squad_mortar.rgd": "sbps/races/axis/vehicles/halftrack_squad.rgd",
+    "sbps/races/axis/vehicles/halftrack_blitz_squad.rgd": "sbps/races/axis/vehicles/halftrack_squad.rgd",
+    "sbps/races/axis/vehicles/halftrack_sdkfz_11_squad.rgd": "sbps/races/axis/vehicles/halftrack_squad.rgd",
+    "sbps/races/axis/vehicles/sdkfz_250_9_halftrack_squad.rgd": "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.rgd",
+    "sbps/races/axis/vehicles/sdkfz_234_3_squad.rgd": "sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.rgd",
+    "sbps/races/axis/vehicles/sdkfz_234_puma_squad.rgd": "sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.rgd",
+    "sbps/races/axis/vehicles/panzerwerfer42_squad.rgd": "sbps/races/axis/vehicles/halftrack_squad_stuka.rgd",
+    "sbps/races/axis/vehicles/flakpanzer_38_squad.rgd": "sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd",
+    "sbps/races/axis/vehicles/moebelwagen_flak_panzer_squad.rgd": "sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd",
+    "sbps/races/axis/vehicles/panzer_iii_n_squad.rgd": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
+    "sbps/races/axis/vehicles/panzer_iv_ausf_e_squad.rgd": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
+    "sbps/races/axis/vehicles/panzer_iv_ausf_h_squad.rgd": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
+    "sbps/races/axis/vehicles/panzer_iv_ausf_j_squad.rgd": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
+    "sbps/races/axis/vehicles/panzer_iv_command_squad.rgd": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
+    "sbps/races/axis/vehicles/stug_iii_squad.rgd": "sbps/races/axis/vehicles/stug_iv_squad.rgd",
+    "sbps/races/axis/vehicles/stug_iv_late_version_squad.rgd": "sbps/races/axis/vehicles/stug_iv_squad.rgd",
+    "sbps/races/axis/vehicles/jagdpanzer_iv_l48_squad.rgd": "sbps/races/axis/vehicles/stug_iv_squad.rgd",
+    "sbps/races/axis/vehicles/jagdpanzer_iv_l70_a_squad.rgd": "sbps/races/axis/vehicles/stug_iv_squad.rgd",
+    "sbps/races/axis/vehicles/stup_iv_blitz.rgd": "sbps/races/axis/vehicles/stug_iv_squad.rgd",
+    "sbps/races/axis/vehicles/grille.rgd": "sbps/races/axis_panzer_elite/vehicles/hummel_squad.rgd",
+    "sbps/races/axis/vehicles/panther_squad_d.rgd": "sbps/races/axis/vehicles/panther_squad.rgd",
+    "sbps/races/axis/vehicles/tiger_squad_late.rgd": "sbps/races/axis/vehicles/tiger_squad.rgd",
+    "sbps/races/axis/vehicles/sturmtiger_squad.rgd": "sbps/races/axis/vehicles/tiger_squad.rgd",
+    "sbps/races/axis/vehicles/tiger_ace_reward.rgd": "sbps/races/axis/vehicles/tiger_ace_squad.rgd",
+    "sbps/races/axis_panzer_elite/vehicles/nashorn_squad.rgd": "sbps/races/axis_panzer_elite/vehicles/marderiii_squad.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_axis_schwimmwagen.rgd": "sbps/races/axis/vehicles/axis_schwimmwagen.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_opel_blitz_squad.rgd": "sbps/races/axis/vehicles/opel_blitz_squad.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_motorcycle_squad.rgd": "sbps/races/axis/vehicles/motorcycle_squad.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_halftrack_squad_flammenwerfer.rgd": "sbps/races/axis/vehicles/halftrack_squad_flammenwerfer.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_sdkfz_234_armoured_car_squad.rgd": "sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_halftrack_squad_stuka.rgd": "sbps/races/axis/vehicles/halftrack_squad_stuka.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_ostwind_flak_panzer_squad.rgd": "sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_panzer_iv_squad.rgd": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_stug_iv_squad_upgrade.rgd": "sbps/races/axis/vehicles/stug_iv_squad_upgrade.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad.rgd": "sbps/races/axis/vehicles/tiger_squad.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_tiger_ace_squad.rgd": "sbps/races/axis/vehicles/tiger_ace_squad.rgd"
   },
-  "references_note": "Per squad, the stock squad whose numbers set the copy's scale (design item 5), a vehicle both games hold: the same vehicle where the stock data has it (the US Stuart and Priest: the Commonwealth's; Blitzkrieg left the Priest at its stock numbers), else one of its class: half-tracks (the Autocar 75 mm SP on its M3 chassis too) the M3, light tanks (the M24, the M8 Scott) the Stuart, armoured cars (the M20s) the M8 Greyhound, Shermans the M4, the Jacksons the M10, jeeps and the WC54 the jeep, trucks the CCKW, the Pershing and the Hellcat their stock selves (the agent's calls, 2026-12-09). The M8 Greyhound sets only its own family's scale: Blitzkrieg doubled its hit points and raised its speed by 41 %, more than any other vehicle's (the Stuart's by 17 % and -11 %), so it would have halved the light tanks' hit points. British (2026-12-10, plan 2026-12-10-blitzkrieg-vehicles-british.md ruling 8): the Bren carrier variants the Bren carrier, the Stuart recce the Stuart, the Tetrarchs the Tetrarch, the C15TA trucks the jeep (as the WC54), the Daimler scout and armoured cars the M8 Greyhound (the light armoured car, as the M20s), the British T48, Autocar, M16 and M21 the M3, the Crusader AA and the Comet the Cromwell, the Sherman V the US M4 Sherman (the 75 mm Sherman: the Firefly would price it at 286 manpower and 50 fuel), the Achilles the US M10, the gun Churchills the Churchill; the Kangaroo, Staghound and AVRE copies stand on stock entities, which no scale touches.",
+  "references_note": "Per squad, the stock squad whose numbers set the copy's scale (design item 5), a vehicle both games hold: the same vehicle where the stock data has it (the US Stuart and Priest: the Commonwealth's; Blitzkrieg left the Priest at its stock numbers), else one of its class: half-tracks (the Autocar 75 mm SP on its M3 chassis too) the M3, light tanks (the M24, the M8 Scott) the Stuart, armoured cars (the M20s) the M8 Greyhound, Shermans the M4, the Jacksons the M10, jeeps and the WC54 the jeep, trucks the CCKW, the Pershing and the Hellcat their stock selves (the agent's calls, 2026-12-09). The M8 Greyhound sets only its own family's scale: Blitzkrieg doubled its hit points and raised its speed by 41 %, more than any other vehicle's (the Stuart's by 17 % and -11 %), so it would have halved the light tanks' hit points. British (2026-12-10, plan 2026-12-10-blitzkrieg-vehicles-british.md ruling 8): the Bren carrier variants the Bren carrier, the Stuart recce the Stuart, the Tetrarchs the Tetrarch, the C15TA trucks the jeep (as the WC54), the Daimler scout and armoured cars the M8 Greyhound (the light armoured car, as the M20s), the British T48, Autocar, M16 and M21 the M3, the Crusader AA and the Comet the Cromwell, the Sherman V the US M4 Sherman (the 75 mm Sherman: the Firefly would price it at 286 manpower and 50 fuel), the Achilles the US M10, the gun Churchills the Churchill; the Kangaroo, Staghound and AVRE copies stand on stock entities, which no scale touches. Wehrmacht (2026-12-10, plan 2026-12-10-blitzkrieg-vehicles-wehrmacht ruling 8): the 251 variants and the Sd.Kfz. 11 the stock 251, the 250/9 the Panzer Elite's 250, the 234s the stock 234 armoured car, the Panzerwerfer the Stuka half-track, the Flakpanzer 38 and the Möbelwagen the Ostwind, the Panzer III and IV variants the Panzer IV, the StuGs, Jagdpanzers and the StuPa the StuG IV, the Grille the Hummel, the Nashorn the Marder III, the Panther D the Panther, the Tiger late and the Sturmtiger the Tiger, the reward Tiger ace the stock Tiger ace, every copy of a stock squad itself.",
   "number_references": {
     "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd": {
       "cost_ext.time_cost.cost.manpower": "sbps/races/allies/vehicles/jeep_squad.rgd",
@@ -124,20 +183,38 @@
     },
     "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd": {
       "moving_ext.speed_max": "sbps/races/allies_commonwealth/vehicles/churchill_avre_squad.rgd"
+    },
+    "sbps/races/axis/vehicles/halftrack_sdkfz_11_squad.rgd": {
+      "cost_ext.time_cost.cost.munition": null
+    },
+    "sbps/races/axis/vehicles/grille.rgd": {
+      "cost_ext.time_cost.cost.munition": null
+    },
+    "sbps/races/axis/vehicles/tiger_ace_reward.rgd": {
+      "cost_ext.time_cost.cost.fuel": "sbps/races/axis/vehicles/tiger_squad.rgd",
+      "cost_ext.time_cost.time_seconds": "sbps/races/axis/vehicles/tiger_squad.rgd"
     }
   },
   "veterancy_icon_squads": {
     "allies": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
-    "allies_commonwealth": "sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd"
+    "allies_commonwealth": "sbps/races/allies_commonwealth/vehicles/cromwell_squad.rgd",
+    "axis": "sbps/races/axis/vehicles/panzer_iv_squad.rgd"
   },
-  "veterancy_icon_squads_note": "Per army, the stock squad whose ranks 1 to 3 icons (icon, taskbar icon, kicker) the copies show: every stock US vehicle shows the same (odds/veterancy_gnrc_vehicle_lv1 to 3, odds/veterancy_kicker_allies_1 to 3); the scale reference may be another army's (the Commonwealth's Stuart and Priest, which show none). An army outside Hedgefire's veterancy scope (the British: officers only, docs/veterancy.md) gives its copies its stock vehicle's whole rank table instead (the Cromwell's: no combat ranks, no icons), as every British vehicle in Hedgefire; Blitzkrieg gives its British vehicles combat ranks 1 to 4 (plan 2026-12-10, ruling 7).",
-  "number_references_note": "Per squad, the numbers of config scale.entity that take another reference: one whose own reference has 0 in either game, where no ratio exists. The ammunition truck's manpower follows the jeep's (the stock CCKW truck costs none: no player builds it in the stock game); the jeeps' and the WC54's fuel the M8 Greyhound's, a wheeled vehicle both games price at 30 fuel (the stock jeep costs none); null keeps Blitzkrieg's number where no stock vehicle has one: the ammunition truck's 25 munitions (no stock vehicle costs munitions). The British C15TA ambulance's fuel follows the Greyhound's as the WC54's does (the jeep has none). The gun Churchills' speed follows the AVRE's: Blitzkrieg's call-in Churchill alone moves at 1.3 where every Churchill it builds, its AVRE too, moves at 2.5, so on the Churchill's ratio (2.88) they would run at 7.2, faster than any stock tank (plan 2026-12-10, ruling 8).",
+  "veterancy_icon_squads_note": "Per army, the stock squad whose ranks 1 to 3 icons (icon, taskbar icon, kicker) the copies show: every stock US vehicle shows the same (odds/veterancy_gnrc_vehicle_lv1 to 3, odds/veterancy_kicker_allies_1 to 3); the scale reference may be another army's (the Commonwealth's Stuart and Priest, which show none). An army outside Hedgefire's veterancy scope (the British: officers only, docs/veterancy.md) gives its copies its stock vehicle's whole rank table instead (the Cromwell's: no combat ranks, no icons), as every British vehicle in Hedgefire; Blitzkrieg gives its British vehicles combat ranks 1 to 4 (plan 2026-12-10, ruling 7). The Wehrmacht is in Hedgefire's veterancy scope, as the US: its copies show the stock Panzer IV's rank icons (plan 2026-12-10-blitzkrieg-vehicles-wehrmacht, ruling 7).",
+  "number_references_note": "Per squad, the numbers of config scale.entity that take another reference: one whose own reference has 0 in either game, where no ratio exists. The ammunition truck's manpower follows the jeep's (the stock CCKW truck costs none: no player builds it in the stock game); the jeeps' and the WC54's fuel the M8 Greyhound's, a wheeled vehicle both games price at 30 fuel (the stock jeep costs none); null keeps Blitzkrieg's number where no stock vehicle has one: the ammunition truck's 25 munitions (no stock vehicle costs munitions). The British C15TA ambulance's fuel follows the Greyhound's as the WC54's does (the jeep has none). The gun Churchills' speed follows the AVRE's: Blitzkrieg's call-in Churchill alone moves at 1.3 where every Churchill it builds, its AVRE too, moves at 2.5, so on the Churchill's ratio (2.88) they would run at 7.2, faster than any stock tank (plan 2026-12-10, ruling 8). Wehrmacht (2026-12-10): the Sd.Kfz. 11's 25 munitions and the Grille's 50 kept (no stock vehicle costs munitions); the reward Tiger ace's fuel and time on the Tiger's ratio, as its reference, the stock Tiger ace, is called in at no fuel and no time.",
   "stock_prices": {
     "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd": {
       "cost_ext.time_cost.cost.manpower": "sbps/races/allies/vehicles/jeep_squad.rgd"
+    },
+    "sbps/races/axis/vehicles/hedgefire_bk_opel_blitz_squad.rgd": {
+      "cost_ext.time_cost.cost.manpower": "sbps/races/axis/vehicles/motorcycle_squad.rgd"
+    },
+    "sbps/races/axis/vehicles/hedgefire_bk_tiger_ace_squad.rgd": {
+      "cost_ext.time_cost.cost.fuel": "sbps/races/axis/vehicles/tiger_squad.rgd",
+      "cost_ext.time_cost.time_seconds": "sbps/races/axis/vehicles/tiger_squad.rgd"
     }
   },
-  "stock_prices_note": "Per stock squad Blitzkrieg makes buildable whose stock entity lacks a number Blitzkrieg's has, the reference squad of that number's ratio: the CCKW truck, which no player builds in the stock game (no manpower), costs Blitzkrieg's 150 manpower on the jeep's scale. Its other numbers stay stock; so do the jeep's (Blitzkrieg also makes it in the HQ).",
+  "stock_prices_note": "Per stock squad Blitzkrieg makes buildable whose stock entity lacks a number Blitzkrieg's has, the reference squad of that number's ratio: the CCKW truck, which no player builds in the stock game (no manpower), costs Blitzkrieg's 150 manpower on the jeep's scale. Its other numbers stay stock; so do the jeep's (Blitzkrieg also makes it in the HQ). Also a copy whose vehicle is a stock entity Blitzkrieg prices otherwise (2026-12-10): the Wehrmacht HQ's Opel Blitz (the stock truck costs no manpower; on the motorcycle's ratio, the Wehrmacht's light utility vehicle, as the jeep's for the CCKW truck) and Blitzkrieg's Tiger ace, the stock King Tiger that the stock game calls in at no fuel and no time (on the Tiger's ratio).",
   "stock_requirements": {
     "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd": {
       "structure": "ebps/races/allies/buildings/barracks.rgd"
@@ -164,9 +241,25 @@
     "upgrade/royal_engineers_10.rgd": "upgrade/royal_engineers.rgd",
     "upgrade/royal_engineers_12.rgd": "upgrade/royal_engineers.rgd",
     "upgrade/royal_engineers_21.rgd": "upgrade/royal_engineers.rgd",
-    "upgrade/royal_engineers_30.rgd": "upgrade/royal_engineers.rgd"
+    "upgrade/royal_engineers_30.rgd": "upgrade/royal_engineers.rgd",
+    "upgrade/axis_defense_00.rgd": "upgrade/axis_defense.rgd",
+    "upgrade/axis_defense_10.rgd": "upgrade/axis_defense.rgd",
+    "upgrade/axis_defense_20.rgd": "upgrade/axis_defense.rgd",
+    "upgrade/axis_defense_23.rgd": "upgrade/axis_defense.rgd",
+    "upgrade/axis_blitzkrieg_00.rgd": "upgrade/axis_blitzkrieg.rgd",
+    "upgrade/axis_blitzkrieg_10.rgd": "upgrade/axis_blitzkrieg.rgd",
+    "upgrade/axis_blitzkrieg_11.rgd": "upgrade/axis_blitzkrieg.rgd",
+    "upgrade/axis_blitzkrieg_13.rgd": "upgrade/axis_blitzkrieg.rgd",
+    "upgrade/axis_blitzkrieg_20.rgd": "upgrade/axis_blitzkrieg.rgd",
+    "upgrade/axis_blitzkrieg_31.rgd": "upgrade/axis_blitzkrieg.rgd",
+    "upgrade/axis_blitzkrieg_32.rgd": "upgrade/axis_blitzkrieg.rgd",
+    "upgrade/axis_propaganda_00.rgd": "upgrade/axis_propaganda.rgd",
+    "upgrade/axis_propaganda_01.rgd": "upgrade/axis_propaganda.rgd",
+    "upgrade/axis_propaganda_02.rgd": "upgrade/axis_propaganda.rgd",
+    "upgrade/axis_propaganda_10.rgd": "upgrade/axis_propaganda.rgd",
+    "upgrade/axis_propaganda_30.rgd": "upgrade/axis_propaganda.rgd"
   },
-  "commander_nodes_note": "Per node of Blitzkrieg's own commander trees that a gate names, the stock doctrine upgrade whose choice stands for it (the owner's decision of 2026-12-09). Blitzkrieg gives its own nodes the stock nodes' names too, with its own content: its allied_armor_00 is 'Research: M4A3(76)W Sherman' (stock: 'Raid'), allied_armor_02 the M4A3E2 Jumbo (stock: the Pershing), allied_armor_10 'Research: M18 Hellcat' (stock: 'Fast Deployment'), allied_airborne_00 and allied_infantry_02 the M4A3(76)W again (stock: 'Paratroopers', 'Off-Map Combat Group'), allied_airborne_10 'Research: M10 and M18' (stock: 'Air Recon'), read from Blitzkrieg's strings on 2026-12-10. So every node a gate names is listed here, whether or not a stock file has its name: kept as the stock node, a gate would bind a vehicle to an unrelated stock ability (the M4A3 to the Armor Company's Raid). British (read 2026-12-10 in Blitzkrieg's strings): royal_engineers_01 'Infantry Tank Churchill Mk.IV and Mk.VI', _10 'Research: M10 Achilles', _12 the Churchill 95 mm howitzer, _21 'Churchill MK VII', _30 'Research: Cruiser Tank Comet I', royal_canadian_artillery_20 the Churchill Mk.IV and Mk.VI, royal_commandos_00 the Achilles. Not royal_engineers_11, whose Blitzkrieg version keeps the stock node's screen name (the AVRE's): a node Blitzkrieg keeps as the stock one is Hedgefire's state, its gate kept (docs/blitzkrieg-architecture.md, rule 10).",
+  "commander_nodes_note": "Per node of Blitzkrieg's own commander trees that a gate names, the stock doctrine upgrade whose choice stands for it (the owner's decision of 2026-12-09). Blitzkrieg gives its own nodes the stock nodes' names too, with its own content: its allied_armor_00 is 'Research: M4A3(76)W Sherman' (stock: 'Raid'), allied_armor_02 the M4A3E2 Jumbo (stock: the Pershing), allied_armor_10 'Research: M18 Hellcat' (stock: 'Fast Deployment'), allied_airborne_00 and allied_infantry_02 the M4A3(76)W again (stock: 'Paratroopers', 'Off-Map Combat Group'), allied_airborne_10 'Research: M10 and M18' (stock: 'Air Recon'), read from Blitzkrieg's strings on 2026-12-10. So every node a gate names is listed here, whether or not a stock file has its name: kept as the stock node, a gate would bind a vehicle to an unrelated stock ability (the M4A3 to the Armor Company's Raid). British (read 2026-12-10 in Blitzkrieg's strings): royal_engineers_01 'Infantry Tank Churchill Mk.IV and Mk.VI', _10 'Research: M10 Achilles', _12 the Churchill 95 mm howitzer, _21 'Churchill MK VII', _30 'Research: Cruiser Tank Comet I', royal_canadian_artillery_20 the Churchill Mk.IV and Mk.VI, royal_commandos_00 the Achilles. Not royal_engineers_11, whose Blitzkrieg version keeps the stock node's screen name (the AVRE's): a node Blitzkrieg keeps as the stock one is Hedgefire's state, its gate kept (docs/blitzkrieg-architecture.md, rule 10). Wehrmacht (read 2026-12-10 in Blitzkrieg's strings): all sixteen nodes the gates name are Blitzkrieg's own, none keeps the stock screen name: axis_defense_00 the Jagdpanzer IV/48 (stock: 'For the Fatherland!'), _10 the Jagdpanzer IV/70, _20 the Nashorn, _23 the Grille; axis_blitzkrieg_00 the Panzer IV H/J (stock: 'Infantry Assault Team'), _10 'Blitzkrieg Assault!' (the stock _11's name; the stock _10 is 'Assault Grenadiers'), _11 'Stormtrooper Reinforcement', _13 'Assault Howitzers', _20 the Panther, _31 'Tank Hunter StuG', _32 'Upgraded Production'; axis_propaganda_00 'Tank Hunter StuG' (stock: 'Zeal'), _01 the Walking Stuka half-track, _02 the Sturmtiger (stock: 'King Tiger'), _10 the Tiger, _30 the Koenigstiger.",
   "inventory": [
     {
       "army": "allies",
@@ -1983,6 +2076,1201 @@
       "submenu": [
         "abilities/building_submenue_cw_armoured_truck.rgd"
       ]
+    },
+    {
+      "army": "axis",
+      "building": "ebps/races/axis/buildings/hq.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_axis_schwimmwagen.rgd",
+          "from": "sbps/races/axis/vehicles/axis_schwimmwagen.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_axis_schwimmwagen.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_opel_blitz_squad.rgd",
+          "from": "sbps/races/axis/vehicles/opel_blitz_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_motorcycle_squad.rgd",
+          "from": "sbps/races/axis/vehicles/motorcycle_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_axis_schwimmwagen.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [],
+      "submenu": []
+    },
+    {
+      "army": "axis",
+      "building": "ebps/races/axis/buildings/platoon_support_building.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/axis/vehicles/halftrack_squad_flak38.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/halftrack_squad_pak36.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/sdkfz_234_3_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_3.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_axis_234_3.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/halftrack_squad_kwk37.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_2.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/halftrack_squad_pzb41.rgd",
+          "stock": false,
+          "cell": 6,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/sdkfz_250_9_halftrack_squad.rgd",
+          "stock": false,
+          "cell": 6,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/panzerwerfer42_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_entity",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_3.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/flakpanzer_38_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_halftrack_squad_flammenwerfer.rgd",
+          "from": "sbps/races/axis/vehicles/halftrack_squad_flammenwerfer.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/halftrack_squad_pak40.rgd",
+          "stock": false,
+          "cell": 9,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_3.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_axis_251_22.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_sdkfz_234_armoured_car_squad.rgd",
+          "from": "sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_2.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_halftrack_squad_stuka.rgd",
+          "from": "sbps/races/axis/vehicles/halftrack_squad_stuka.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_entity",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_4.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/sdkfz_234_puma_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "sub",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_3.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_axis_234_3.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/halftrack_blitz_squad.rgd",
+          "stock": false,
+          "cell": 6,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg_11.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/halftrack_squad_mortar.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_3.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/halftrack_sdkfz_11_squad.rgd",
+          "stock": false,
+          "cell": 5,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [],
+      "submenu": [
+        "abilities/building_submenue.rgd"
+      ]
+    },
+    {
+      "army": "axis",
+      "building": "ebps/races/axis/buildings/company_support_building.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/axis/vehicles/grille.rgd",
+          "stock": false,
+          "cell": 7,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense_23.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/jagdpanzer_iv_l48_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense_00.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/panzer_iv_command_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg_00.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg_32.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_ostwind_flak_panzer_squad.rgd",
+          "from": "sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
+          "from": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "main",
+          "gates": []
+        },
+        {
+          "file": "sbps/races/axis/vehicles/panzer_iii_n_squad.rgd",
+          "stock": false,
+          "cell": 8,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_3.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis_panzer_elite/vehicles/nashorn_squad.rgd",
+          "stock": false,
+          "cell": 6,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense_20.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_4.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/stug_iii_squad.rgd",
+          "stock": false,
+          "cell": 5,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg_31.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/panzer_iv_ausf_j_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg_00.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg_32.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/jagdpanzer_iv_l70_a_squad.rgd",
+          "stock": false,
+          "cell": 5,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense_10.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_4.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/stug_iv_late_version_squad.rgd",
+          "stock": false,
+          "cell": 4,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda_00.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/panzer_iv_ausf_e_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/moebelwagen_flak_panzer_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_stug_iv_squad_upgrade.rgd",
+          "from": "sbps/races/axis/vehicles/stug_iv_squad_upgrade.rgd",
+          "stock": false,
+          "cell": 7,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg_13.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_axis_sturmpanzer_4.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/panzer_iv_ausf_h_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg_00.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        }
+      ],
+      "research": [],
+      "submenu": [
+        "abilities/building_submenue.rgd"
+      ]
+    },
+    {
+      "army": "axis",
+      "building": "ebps/races/axis/buildings/battalion_support_building.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/axis/vehicles/sturmtiger_squad.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda_02.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad.rgd",
+          "from": "sbps/races/axis/vehicles/tiger_squad.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_axis_tiger.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/stup_iv_blitz.rgd",
+          "stock": false,
+          "cell": 3,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg_13.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/phase_4.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_axis_sturmpanzer_4.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/tiger_ace_reward.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda_30.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/gebaude_panzerfabrik_heavytank.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_voss_tiger.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/tiger_squad_late.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/gebaude_panzerfabrik_heavytank.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_axis_tiger.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/panther_squad_d.rgd",
+          "stock": false,
+          "cell": 1,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg_20.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_blitzkrieg.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_defense.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/vehicles/hedgefire_bk_tiger_ace_squad.rgd",
+          "from": "sbps/races/axis/vehicles/tiger_ace_squad.rgd",
+          "stock": false,
+          "cell": 2,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda_30.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis_propaganda.rgd",
+              "present": true,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/axis/research/gebaude_panzerfabrik_heavytank.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/upgrade_voss_tiger.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_squad",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [
+        "upgrade/axis/research/gebaude_panzerfabrik_heavytank.rgd"
+      ],
+      "submenu": []
     }
   ],
   "research_elsewhere": {
@@ -1991,11 +3279,23 @@
     ]
   },
   "rewards": {
+    "upgrade/upgrade_axis_sturmpanzer_4.rgd": [
+      "medals/reward_ax_05_sturmpanzer_4.rgd"
+    ],
+    "upgrade/upgrade_axis_tiger.rgd": [
+      "medals/reward_ax_05_tiger.rgd"
+    ],
     "upgrade/upgrade_cw_wasp_uc.rgd": [
       "medals/reward_cw_01_wasp_carrier.rgd"
     ],
     "upgrade/upgrade_allied_m36b1.rgd": [
       "medals/reward_us_04_m36.rgd"
+    ],
+    "upgrade/upgrade_axis_234_3.rgd": [
+      "medals/reward_ax_03_234_3.rgd"
+    ],
+    "upgrade/upgrade_axis_251_22.rgd": [
+      "medals/reward_ax_03_251_22_.rgd"
     ],
     "upgrade/upgrade_british_c15ta.rgd": [
       "medals/reward_cw_00_c15ta.rgd"
@@ -2084,6 +3384,10 @@
       "pattern": "/howitzer/cw_105mm_gun_(airburst|incendiary)",
       "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
       "ranges": null
+    },
+    {
+      "pattern": "/anti_tank_gun/75mm_pak_40_halftrack_he\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk37_pziv_short_barrel.rgd"
     },
     {
       "pattern": "/anti_tank_gun/75mm_pak_40_halftrack",
@@ -2189,25 +3493,188 @@
       "range_factor": 0.8
     },
     {
-      "pattern": "^weapon/(ammo_explosions|ammo_explosions_small|ammo_truck_explosion|fuel_burning)\\.rgd$",
+      "pattern": "^weapon/(ammo_explosions|ammo_explosions_small|ammo_truck_explosion|fuel_burning|fuel_burning_small|tank_explosion)\\.rgd$",
       "reference": null
+    },
+    {
+      "pattern": "/anti_tank_gun/37mm_pak_36_spg_he\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk37_pziv_short_barrel.rgd"
+    },
+    {
+      "pattern": "/anti_tank_gun/37mm_pak_36_spg\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/anti_tank_gun/37mm_pak_35_halftrack.rgd"
+    },
+    {
+      "pattern": "/anti_tank_gun/28mm_pzb41_halftrack\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/anti_tank_gun/37mm_pak_35_halftrack.rgd"
+    },
+    {
+      "pattern": "/anti_tank_gun/flak36_88mm_atg_he_feuerleit\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk36_88mm_tiger_gun.rgd",
+      "ranges": null
+    },
+    {
+      "pattern": "/howitzer/stuh42_105mm_haubitze_gun_indirektbeschuss\\.rgd$",
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "ranges": "weapon/axis/ballistic_weapon/tank_gun/stuk40_75mm_stug_gun.rgd",
+      "range_factor": 1.5833
+    },
+    {
+      "pattern": "/howitzer/stuh43_150mm_stup_iv_direct_fire\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/howitzer/150mm_sfh_18_l30.rgd",
+      "ranges": "weapon/axis/ballistic_weapon/tank_gun/stuk40_75mm_stug_gun.rgd"
+    },
+    {
+      "pattern": "/howitzer/stuh43_150mm_stup_iv\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/howitzer/150mm_sfh_18_l30.rgd",
+      "ranges": "weapon/axis/ballistic_weapon/tank_gun/stuk40_75mm_stug_gun.rgd",
+      "range_factor": 1.5833
+    },
+    {
+      "pattern": "/howitzer/150mm_sig_33_directfire\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/howitzer/150mm_sfh_18_l30.rgd",
+      "ranges": "weapon/axis/ballistic_weapon/tank_gun/kwk40_75mm_pziv_gun.rgd"
+    },
+    {
+      "pattern": "/howitzer/150mm_sig_33\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/howitzer/150mm_sfh_18_l30.rgd"
+    },
+    {
+      "pattern": "/rockets/380mm_sturmtiger\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/howitzer/150mm_sfh_18_l30.rgd"
+    },
+    {
+      "pattern": "/rockets/150mm_panzerwerfer\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/rockets/150mm_nebelwerfer.rgd",
+      "range_factor": 0.7111
+    },
+    {
+      "pattern": "/rockets/stuka_incendiary\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/rockets/stuka.rgd"
+    },
+    {
+      "pattern": "/mortar/grw34_81mm_mortar_barrage_wgr40\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar_barrage.rgd",
+      "ranges": null
+    },
+    {
+      "pattern": "/tank_gun_he/(kwk37_75mm_234_3_he|kwk37_pziv_short_barrel_he|kwk39_50mm_puma_gun_he)\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk37_pziv_short_barrel.rgd"
+    },
+    {
+      "pattern": "/tank_gun/(kwk37_75mm_234_3|kwk37_75mm_he_pziii_gun|kwk37_pziv_short_barrel_heat_b|kwk37_short_barrel_heat_b_sdkfz_234)\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk37_pziv_short_barrel.rgd"
+    },
+    {
+      "pattern": "/tank_gun/flak_43_37mm_aa_gun_he\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk37_pziv_short_barrel.rgd"
+    },
+    {
+      "pattern": "/tank_gun/flak_43_37mm_aa_gun(_aa)?\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_ostwind_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/(flak38_20mm_flakpanzer_38_gun|flak38_20mm_gun_sdkfz_251_17)(_aa)?\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/flak38_20mm_light_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/kwk38_20mm_(250_9_light_armoured_car_gun|light_armoured_car_gun_aa)\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk38_20mm_light_armoured_car_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun_he/(kwk40_75mm_pziv_gun_he|stuk40_75mm_stug_gun_he)\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk40_75mm_pziv_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/pak39_l48_75mm_jgpziv_gun_heat\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk40_75mm_pziv_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/kwk40_l48_75mm_pziv_gun(_handcrafted(_commander)?)?\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk40_75mm_pziv_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/pak39_l48_75mm_jgpziv_gun\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pak39_hetzer_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/(stuk40_75mm_stug_gun_df|stuk42_l70_75mm_jgpziv_alkett_gun)\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/stuk40_75mm_stug_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun(_he)?/kwk42_75mm_panther_gun(_handcrafted|_df|_he_handcrafted)\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk42_75mm_panther_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/kwk36_88mm_tiger_gun_longrange\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk36_88mm_tiger_gun.rgd",
+      "range_factor": 1.3846
+    },
+    {
+      "pattern": "/tank_gun(_he)?/kwk36_88mm_tiger_gun_(df|he)\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk36_88mm_tiger_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/pak43_88mm_kingtiger_henschel_gun_longrange\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pak43_88mm_kingtiger_gun.rgd",
+      "range_factor": 1.4286
+    },
+    {
+      "pattern": "/tank_gun(_he)?/pak43_88mm_kingtiger_henschel_gun(_df|_he)?\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pak43_88mm_kingtiger_gun.rgd"
+    },
+    {
+      "pattern": "/tank_gun/pak43_88mm_nashorn\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pak43_88mm_jagdpanther_gun.rgd"
+    },
+    {
+      "pattern": "/light_machine_gun/mg42_hull_stup_4\\.rgd$",
+      "reference": "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_hull.rgd"
+    },
+    {
+      "pattern": "/light_machine_gun/mg42_turret_mounted_tiger_late\\.rgd$",
+      "reference": "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted.rgd"
+    },
+    {
+      "pattern": "/light_machine_gun/(mg42_vehicle_sdkfz234_3|mg42_stug)\\.rgd$",
+      "reference": "weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_vehicle.rgd"
+    },
+    {
+      "pattern": "/rifle/kar_98k_rifle_elite\\.rgd$",
+      "reference": "weapon/axis/small_arms/single_fire/rifle/kar_98k_rifle.rgd"
+    },
+    {
+      "pattern": "/grenade/booby_trap_weapon_ap\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/grenade/booby_trap_weapon.rgd"
     }
   ],
-  "weapon_references_note": "Per weapon this build copies, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot item an ammunition or long-range ability gives, a barrage, a wreck's cook-off), the first entry whose pattern its Blitzkrieg path matches gives the stock weapon it is scaled against, one Blitzkrieg holds too, so that the ratio is Blitzkrieg's own balance (the agent's calls by role, 2026-12-09): the 75 mm and 76 mm tank guns, their HE, HEAT, HVAP and stun rounds, the Autocar's and the M8 Scott's 75 mm the M4 Sherman's 75 mm gun (Blitzkrieg holds no version of the stock upgunned 76 mm, so it cannot set a ratio); the 90 mm guns the Pershing's; the 37 mm guns the Greyhound's, but the Stuart's 37 mm HE the 75 mm gun and the Jumbo's 76 mm HEAT shot the Greyhound's 37 mm gun, each a gun that hits as it does (an area round, a direct hit: config/blitzkrieg-copies.json scale.area_radius), or its damage would stay on Blitzkrieg's scale; the Sherman 105's howitzer and the Priest's the stock 105 mm howitzer, the Sherman 105 at the Sherman's ranges, the Priest at Blitzkrieg's (its barrage reaches as its ability does); the T48's 57 mm the stock 57 mm gun; the Autocar's HE shot (Blitzkrieg's 251/22 Pak 40) the stock Geschuetzwagen's Pak 40; the jeep's recoilless rifle the stock one; the M21's 81 mm mortar the stock 60 mm mortar, as the US 81 mm team follows it (config/blitzkrieg-weapons.json); the Calliope jeep's rockets the Calliope's; the .50 cal mounts their stock mounts. `ranges`: the stock weapon whose ranges it takes, null to keep Blitzkrieg's, absent the reference's. `range_factor` multiplies them after, for a long-range mode: Blitzkrieg's own range over its reference gun's (the M8 Scott's long range 90 m and the Sherman 105's indirect fire 95 m over the 75 mm gun's 60 m, the Autocar's high-angle fire 200 m over 60 m). A null reference keeps Blitzkrieg's numbers: a destroyed vehicle's ammunition cooking off and its fuel burning, which no stock weapon does (Blitzkrieg's infantry has the stock hit points, 65 to 80). British (2026-12-10): the 17-pounder the Firefly's, the 2-pounders the Tetrarch's, the Churchill's QF 75 mm (a direct hit) the Churchill's 6-pounder; the Comet's 77 mm, whose rounds hit by an area, and every high-explosive round the Cromwell's 75 mm; the Crusader's 20 mm (an area round) the Bofors, Blitzkrieg's own area round, where the stock 20 mm guns hit directly; the Dingo's Bren the Bren carrier's; the Wasp's flamethrower the British infantry flamethrower's, reaching half as far again as it, as Blitzkrieg's does (30 m against 20; the Crocodile's flame projector hits by an area); its burning ground the incendiary mortar's (Blitzkrieg's holds the same numbers); the Stuka bomb that Blitzkrieg's Royal Engineers sappers detonate when held with hold ground on (a self-destruction) the stock 500-pound bomb. The Churchill 95 mm's howitzer the Tetrarch CS's (the stock British close-support tank howitzer), its indirect mode reaching 2.33 times as far as its direct one, as Blitzkrieg's does (140 m against 60); the Sherman V's 75 mm and its high-explosive round the M4's 75 mm (the same gun) and its hull machine gun the stock hull M1919A4. The Tulip's RP-3 rockets, fired from a tank as the Calliope's are, the Calliope's, reaching four fifths as far as it, as Blitzkrieg's do (200 m against 250).",
+  "weapon_references_note": "Per weapon this build copies, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot item an ammunition or long-range ability gives, a barrage, a wreck's cook-off), the first entry whose pattern its Blitzkrieg path matches gives the stock weapon it is scaled against, one Blitzkrieg holds too, so that the ratio is Blitzkrieg's own balance (the agent's calls by role, 2026-12-09): the 75 mm and 76 mm tank guns, their HE, HEAT, HVAP and stun rounds, the Autocar's and the M8 Scott's 75 mm the M4 Sherman's 75 mm gun (Blitzkrieg holds no version of the stock upgunned 76 mm, so it cannot set a ratio); the 90 mm guns the Pershing's; the 37 mm guns the Greyhound's, but the Stuart's 37 mm HE the 75 mm gun and the Jumbo's 76 mm HEAT shot the Greyhound's 37 mm gun, each a gun that hits as it does (an area round, a direct hit: config/blitzkrieg-copies.json scale.area_radius), or its damage would stay on Blitzkrieg's scale; the Sherman 105's howitzer and the Priest's the stock 105 mm howitzer, the Sherman 105 at the Sherman's ranges, the Priest at Blitzkrieg's (its barrage reaches as its ability does); the T48's 57 mm the stock 57 mm gun; the Autocar's HE shot (Blitzkrieg's 251/22 Pak 40) the stock Geschuetzwagen's Pak 40; the jeep's recoilless rifle the stock one; the M21's 81 mm mortar the stock 60 mm mortar, as the US 81 mm team follows it (config/blitzkrieg-weapons.json); the Calliope jeep's rockets the Calliope's; the .50 cal mounts their stock mounts. `ranges`: the stock weapon whose ranges it takes, null to keep Blitzkrieg's, absent the reference's. `range_factor` multiplies them after, for a long-range mode: Blitzkrieg's own range over its reference gun's (the M8 Scott's long range 90 m and the Sherman 105's indirect fire 95 m over the 75 mm gun's 60 m, the Autocar's high-angle fire 200 m over 60 m). A null reference keeps Blitzkrieg's numbers: a destroyed vehicle's ammunition cooking off and its fuel burning, which no stock weapon does (Blitzkrieg's infantry has the stock hit points, 65 to 80). British (2026-12-10): the 17-pounder the Firefly's, the 2-pounders the Tetrarch's, the Churchill's QF 75 mm (a direct hit) the Churchill's 6-pounder; the Comet's 77 mm, whose rounds hit by an area, and every high-explosive round the Cromwell's 75 mm; the Crusader's 20 mm (an area round) the Bofors, Blitzkrieg's own area round, where the stock 20 mm guns hit directly; the Dingo's Bren the Bren carrier's; the Wasp's flamethrower the British infantry flamethrower's, reaching half as far again as it, as Blitzkrieg's does (30 m against 20; the Crocodile's flame projector hits by an area); its burning ground the incendiary mortar's (Blitzkrieg's holds the same numbers); the Stuka bomb that Blitzkrieg's Royal Engineers sappers detonate when held with hold ground on (a self-destruction) the stock 500-pound bomb. The Churchill 95 mm's howitzer the Tetrarch CS's (the stock British close-support tank howitzer), its indirect mode reaching 2.33 times as far as its direct one, as Blitzkrieg's does (140 m against 60); the Sherman V's 75 mm and its high-explosive round the M4's 75 mm (the same gun) and its hull machine gun the stock hull M1919A4. The Tulip's RP-3 rockets, fired from a tank as the Calliope's are, the Calliope's, reaching four fifths as far as it, as Blitzkrieg's do (200 m against 250). Wehrmacht (2026-12-10, plan ruling 8 and the Run record): each weapon on a stock weapon of its role that hits as it does: the half-tracks' 37 mm and the PzB 41 on the Panzer Elite's 37 mm half-track gun; every 75 mm short gun and high explosive round (and the 37 mm and 50 mm ones) on the stock short 75 mm; the long 75 mm guns on the Panzer IV's, the Jagdpanzer IV/48's Pak 39 on the Hetzer's, the IV/70's L/70 (a direct hit, where Blitzkrieg's Panther gun hits by an area) and the StuG's direct-fire gun on the StuG's; the Panther guns on the Panther's, the 88 mm guns on the Tiger's, the Koenigstiger's and the Nashorn's on the King Tiger's and the Jagdpanther's; the StuH 42's indirect 105 mm on the US 105 mm, the 150 mm guns (the Grille's, the StuPa's, the Sturmtiger's rocket) on the Hummel's; the Panzerwerfer on the Nebelwerfer reaching 0.71 times as far, as in Blitzkrieg; the long-range modes keep Blitzkrieg's reach over their guns; the 88 mm fire direction and the Wgr 40 barrage keep Blitzkrieg's ranges.",
   "name_fixes": {
     "upgrade\\armory_advanced_self_repair.lua": "upgrade\\allies\\armory_advanced_self_repair.lua",
     "abilities\\allies_defensive_smokecloud.lua": "abilities\\defensive_smokecloud.lua",
     " abilities\\commonwealth_comet_apds.lua": "abilities\\commonwealth_comet_apds.lua",
-    "abilities\\ability_axis_round_up_armour_piercing.lua": "abilities\\ability_cmnw_at_gun_armor_piercing_rounds"
+    "abilities\\ability_axis_round_up_armour_piercing.lua": "abilities\\ability_cmnw_at_gun_armor_piercing_rounds",
+    "ebps\\races\\axis\\vehicles\\sdkfz_251_halftrack_pzb41": "ebps\\races\\axis\\vehicles\\sdkfz_251_halftrack_pzb41.lua",
+    "weapon\\axis\\ballistic_weapon\\tank_gun\\kwk42_75mm_panther_gun_handcrafted_df.lua": "weapon\\axis\\ballistic_weapon\\tank_gun\\kwk42_75mm_panther_gun_df.lua",
+    "weapon\\axis\\ballistic_weapon\\tank_gun\\kwk36_88mm_tiger_gun_he.lua": "weapon\\axis\\ballistic_weapon\\tank_gun_he\\kwk36_88mm_tiger_gun_he.lua",
+    "weapon\\axis\\ballistic_weapon\\tank_gun\\kwk37_75mm_234_3_he.lua": "weapon\\axis\\ballistic_weapon\\tank_gun_he\\kwk37_75mm_234_3_he.lua"
   },
-  "name_fixes_note": "Names Blitzkrieg's vehicles give that no file answers, and the file each evidently means (as config/blitzkrieg-copies.json team.references does for the teams): the self repair upgrade is in upgrade/allies, the smoke cloud has no allies_ prefix; the British Comet names its targeted APDS ability with a leading space, and its other APDS ability gives an ability's file name as its icon, where the stock APDS ability's icon is evidently meant (2026-12-10). A name with the binary file's extension (.rgd) is read as its .lua name by the copier itself (scripts/lib/blitzkrieg-copy.js): the .50 cal jeep's machine gun (its copy stood unarmed until scripts/check-blitzkrieg-references.js began to refuse such names, 2026-12-10), and among the British the Churchill 95 mm's and the Sherman V's own entities, the Sherman V's gun and shells, the Achilles' shells, the Tulip rockets' slot item and rocket, and the Stuka bomb's projectile (2026-12-10), one leading to the next.",
+  "name_fixes_note": "Names Blitzkrieg's vehicles give that no file answers, and the file each evidently means (as config/blitzkrieg-copies.json team.references does for the teams): the self repair upgrade is in upgrade/allies, the smoke cloud has no allies_ prefix; the British Comet names its targeted APDS ability with a leading space, and its other APDS ability gives an ability's file name as its icon, where the stock APDS ability's icon is evidently meant (2026-12-10). A name with the binary file's extension (.rgd) is read as its .lua name by the copier itself (scripts/lib/blitzkrieg-copy.js): the .50 cal jeep's machine gun (its copy stood unarmed until scripts/check-blitzkrieg-references.js began to refuse such names, 2026-12-10), and among the British the Churchill 95 mm's and the Sherman V's own entities, the Sherman V's gun and shells, the Achilles' shells, the Tulip rockets' slot item and rocket, and the Stuka bomb's projectile (2026-12-10), one leading to the next. Wehrmacht (2026-12-10): the 251 with the Panzerbüchse 41 names its entity without the extension, which the game's names never lack. The Panther D's direct-fire gun (its hardpoint's second weapon, which its direct-fire toggle switches to) is named as a handcrafted variant Blitzkrieg never shipped; the Panther's direct-fire gun, which Blitzkrieg holds, is meant. The late Tiger and the PzB 41 half-track name their high explosive guns under tank_gun, where Blitzkrieg keeps them under tank_gun_he.",
   "drop": [
     "^type_cover/tp_tankcrew\\.rgd$",
     "^upgrade/axis/items/axis_stug_top_mg42\\.rgd$",
     "^upgrade/allies_cw/sapper_re_in_bren\\.rgd$",
-    "^critical/vehicle_crew_stunned\\.rgd$"
+    "^critical/vehicle_crew_stunned\\.rgd$",
+    "^critical/critical__[a-z_]+\\.rgd$",
+    "^critical/soldier_bleed_792mauser\\.rgd$",
+    "^type_cover/tp_medium\\.rgd$",
+    "^slot_item/unlock_tank_upgrade\\.rgd$",
+    "^upgrade/ammunition_fired_lmg\\.rgd$",
+    "^upgrade/axis/doctrine_tree/blitzkrieg/tiger_ausf_e_chassis\\.rgd$",
+    "^sbps/races/axis_panzer_elite/vehicles/sturmtiger_squad\\.rgd$",
+    "^ebps/races/axis_panzer_elite/vehicles/sturmtiger_rebuilt\\.rgd$"
   ],
-  "drop_note": "Fields naming a file that exists nowhere, in Blitzkrieg, the stock data or the mod (Blitzkrieg's own data errors, which its game ignores): emptied. British (2026-12-10): the Royal Engineers' repair carrier applies an upgrade on its spawn that no file holds, and the Daimlers' 2-pounder names a vehicle crew stun critical that neither game holds (nor any file like it).",
+  "drop_note": "Fields naming a file that exists nowhere, in Blitzkrieg, the stock data or the mod (Blitzkrieg's own data errors, which its game ignores): emptied. British (2026-12-10): the Royal Engineers' repair carrier applies an upgrade on its spawn that no file holds, and the Daimlers' 2-pounder names a vehicle crew stun critical that neither game holds (nor any file like it). Wehrmacht (2026-12-10): the StuPa IV's hull machine gun names fourteen criticals with a doubled underscore (critical__internal_fire and the like), which no game holds; a cover type tp_medium, a slot item unlock_tank_upgrade, an upgrade ammunition_fired_lmg and a Panzerbüchse 41 bleeding critical that no file answers; the Tiger squad's alternative condition on a Blitzkrieg doctrine-tree Tiger chassis Blitzkrieg never shipped (an OR whose other branch, the Tiger node, its doctrine answers; empty upgrade names stand in the stock data's own requirements); and the Sturmtiger wreck's rebuilt squad and entity, which Blitzkrieg never shipped.",
   "display_gates": {
     "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd": [
       "upgrade/royal_engineers.rgd"
@@ -2228,6 +3695,7 @@
     "upgrade/allies/armory_hvss.rgd": 5,
     "upgrade/allies/research/motorpool_upgrade.rgd": 9,
     "upgrade/allies/research/tank_depot_upgrade.rgd": 9,
-    "upgrade/allies/research/tank_depot_upgrade_2.rgd": 9
+    "upgrade/allies/research/tank_depot_upgrade_2.rgd": 9,
+    "upgrade/axis/research/gebaude_panzerfabrik_heavytank.rgd": 9
   }
 }

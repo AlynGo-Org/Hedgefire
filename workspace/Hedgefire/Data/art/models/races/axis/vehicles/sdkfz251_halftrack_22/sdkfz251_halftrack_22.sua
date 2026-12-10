@@ -1,0 +1,20 @@
+simbox =  
+{
+	maintain_contour = true,
+	offset =  
+	{
+		0,
+		1.05794,
+		0.15700,
+	},
+	scale =  
+	{
+		1.20000,
+		0.89510,
+		3.33000,
+	},
+}
+simbox_states =  
+{
+}
+

@@ -503,7 +503,18 @@ and the shops' new pages) and go only to the test game's window.
   shows greyed, "Requires: Must be in territory" (the US Motor Pool placed 75 m out along x,
   `blitzkrieg_teams`, run `20261209T083716Z`). `World_IsInSupply(player, position)` tells a spot in
   the player's territory; `blitzkrieg_teams` places its buildings only there and captures each
-  building's panel before it is pressed.
+  building's panel before it is pressed. `blitzkrieg_vehicles` checks each spot so since 2026-12-10, when the
+  tester's Wehrmacht Panzer Command, placed 65 m out, showed every button greyed in its captures
+  (run `20261210T103224Z`).
+- A vehicle that fires only as a player fires it needs the player's step first. The Wehrmacht Möbelwagen's
+  37 mm turns to an anti-aircraft mode whenever it moves (its flaps ability), in which no ground target suits
+  it: ordered to attack infantry it held the target 60 s without a shot, and fired within 2.5 s once its ground
+  fire toggle was ordered (`Cmd_Ability` on the squad, while it stands). The Sturmtiger's rocket searches no target
+  and fires by its targeted ability only, at a spot, and that ability may not aim into the fog while the Sturmtiger
+  sees 20 m and fires from 35 m on: ordered at a spot in the fog the order was dropped (no munitions spent, its
+  cost and prerequisites skipped too), and at a spot revealed in the same step it fired once in five; revealed
+  (`FOW_RevealArea(position, radius, seconds)`) 2 s before the order, it fired four times of four (probe runs
+  `20261210T104532Z` to `110215Z`).
 - `TZ_SetUpTruck` (the setup upgrades alone) makes a British truck a reinforcement point
   (`base_reinforcement_hq`), but a Field Support truck set up so where it was given, beside a
   structure, took a team's price and made nothing (`blitzkrieg_teams`, run `20261209T085822Z`); which

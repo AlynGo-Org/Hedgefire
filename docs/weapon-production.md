@@ -419,8 +419,10 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 - The US Motor Pool, where weapon production puts its crewed teams, also holds Blitzkrieg's vehicles and
   their submenu: this build applies their building layer to it beside its own, and the teams' cells
   carry the main page's mark (`team_buildings[].page_mark`;
-  [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#the-buildings-us)); so does the British Field Support
-  truck since 2026-12-10.
+  [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#the-buildings-us)); so do the British Field Support
+  truck and the Wehrmacht Krieg Barracks since 2026-12-10 (the Krieg Barracks' four teams on its main page at
+  cells 5 to 8, Blitzkrieg's vehicles those cells would have taken moved to its submenu:
+  [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#as-built-wehrmacht-2026-12-10)).
 - The British HQ truck, a shop, holds Blitzkrieg's vehicles and their submenu too (2026-12-10), and the shop's
   pages and the submenu never show together: the page buttons carry the submenu's mark absent
   (`shops[].page_mark`, reason usage_and_display), as the truck's own buttons carry the open mark absent, and

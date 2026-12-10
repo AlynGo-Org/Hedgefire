@@ -400,7 +400,13 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
    and update every `screen_name`, `help_text` and `extra_text` that uses them.
 5. Remove or replace gates on Blitzkrieg-only state (for example its `ability_lock_out_*`
    marker upgrades or player upgrades that this mod does not grant), or the copy will
-   never show.
+   never show. State Hedgefire never has reads as Blitzkrieg reads it for a player without it: a
+   requirement that it be absent always holds, one that it be present never does (a NOT of an all-met table,
+   `never` in `scripts/lib/blitzkrieg-copy.js`); made always met, the second kind lifted the limit it set inside
+   an OR (the Wehrmacht fire direction ability, "own a Grille, a howitzer or an 88", and the British Victor
+   target held with none of them; found 2026-12-10). A gate on a file the copies bring anyway is not
+   Blitzkrieg-only state: `scripts/build-blitzkrieg-vehicles.js` copies twice and keeps it the second time (the
+   Grille, the one retreat point a Feldwebel may place).
 6. Verify headlessly that no reference in the mod resolves only to Blitzkrieg data
    before deploying (`scripts/check-blitzkrieg-references.js`), then test in game. Read
    Blitzkrieg's archives in the order its module mounts them, the patch archives first: some files
@@ -433,7 +439,12 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
     entity blueprint holds one), meaning the `.lua` name. Since 2026-12-10 the copier reads it so itself
     (`scripts/lib/blitzkrieg-copy.js`): the British vehicles held thirteen in one chain (the Churchill 95 mm's and
     the Sherman V's squads named their own entities so, those entities their guns, the guns their shells), one
-    leading to the next. `scripts/check-blitzkrieg-references.js` still refuses any left in the mod.
+    leading to the next. `scripts/check-blitzkrieg-references.js` still refuses any left in the mod, and since
+    2026-12-10 an entity, squad, weapon, slot item or critical named without its extension where the file
+    exists (the Wehrmacht PzB 41 half-track named its entity so, and the inventory saw no vehicle; config
+    `name_fixes`). Blitzkrieg also names files in the wrong folder (the late Tiger's high explosive gun under
+    `tank_gun` for `tank_gun_he`) and with a doubled underscore (`critical__internal_fire`): look for the file
+    meant before emptying a name nothing answers.
 12. AI functions are dependencies too. A squad or ability names its AI tactic demand and its target and
     tactic filters by name (`TacticDemand_NearEnemyClump_M21_Mortar_HE`), and the AI player calls them; one
     its scripts lack stops every script of that AI ("Fatal AI Error - Execution Paused", the AI log's

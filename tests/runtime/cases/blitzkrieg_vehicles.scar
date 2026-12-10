@@ -1,14 +1,18 @@
 -- Case: Blitzkrieg's vehicles in Hedgefire's production buildings, for the army of the run (--race: the US,
 -- docs/blitzkrieg-vehicles.md "As built" and plan docs/plans/2026-12-09-blitzkrieg-vehicles-us.md, Task 5; the
 -- British, "As built (British, 2026-12-10)" and plan docs/plans/2026-12-10-blitzkrieg-vehicles-british.md,
--- Task 4). The opponent is the AI of the same army: no script call makes a building produce a squad for the
+-- Task 4; the Wehrmacht, "As built (Wehrmacht, 2026-12-10)" and plan
+-- docs/plans/2026-12-10-blitzkrieg-vehicles-wehrmacht.md, Task 4). The opponent is the AI of the same army: no
+-- script call makes a building produce a squad for the
 -- tester and the owner's posted clicks do not cover vehicle buttons (docs/runtime-testing.md), so the AI makes
 -- each vehicle in its building, asked through its own production (AI_DoString and Request_Production, as
 -- game_options asks). Its doctrine and rewards change from phase to phase (Player_RemoveUpgrade,
 -- Cmd_InstantUpgrade); its producers stand beside its start: the US Motor Pool, Tank Depot, Supply Yard and
 -- Weapon Support Center with the vehicles' research; the British HQ truck it starts with, a Field Support and
 -- an Armoured Command truck set up beside it, and the officers whose upgrades the trucks' vehicles need (the
--- race's start actions hold each while its Lieutenant, Captain or Command Tank lives). Checks:
+-- race's start actions hold each while its Lieutenant, Captain or Command Tank lives); the Wehrmacht Quarters,
+-- Krieg Barracks, Sturm Armory and Panzer Command with the three stock phases and the heavy tank research.
+-- Checks:
 -- 0. every vehicle's squad blueprint exists (a build without the copies has none: the case ends there);
 -- 1. by phase, the AI asked for each vehicle the phase's gates allow makes it in its building, and the
 --    vehicles a phase's gates refuse are not made: US no doctrine (the lobby's Company Commanders off, the
@@ -16,7 +20,10 @@
 --    Infantry with the M36B1 reward, Airborne; British no doctrine (neither the Autocar, the Tetrarch nor the
 --    Comet), the Royal Engineers (with the stock tree's node 11, which Blitzkrieg's AVRE keeps), the Royal
 --    Commandos, the Commandos with the Tetrarch CS reward, the Royal Canadian Artillery, the Wasp reward, the
---    C15TA reward (in place of the Kangaroo, which it refuses);
+--    C15TA reward (in place of the Kangaroo, which it refuses); Wehrmacht no doctrine (neither the Flak 38
+--    half-track nor the Panther D), Defense, Blitzkrieg, Blitzkrieg with the StuPa reward, Terror, Terror with the
+--    Tiger reward and with the Voss Tiger reward, the 234/3, 251/22 and Schwimmwagen rewards (each refusing what
+--    it replaces);
 -- 2. the tester's producers' panels captured by doctrine, each submenu opened and closed by its toggle
 --    (Cmd_Ability; the mark held while open), or refused where its toggle needs a doctrine (the British
 --    Armoured Command truck's, the Royal Engineers); on the British HQ truck, a shop page and the submenu
@@ -24,12 +31,15 @@
 -- 3. every vehicle, spawned for the tester on a clear lane: its hit points are the scaled ones
 --    (reports/blitzkrieg-vehicles-verification.json), it drives 20 m, and an armed one fires at a target in
 --    its range within 60 s (an unarmed truck for the guns, an enemy line squad held up for the rest; a
---    barrage at the line squad's spot for the Calliope jeep and the Priest; behind the M15A1, whose mount
---    faces the rear): the target loses health, or the vehicle reads as attacking at two moments 1.5 s apart.
+--    barrage at the line squad's spot for the Calliope jeep and the Priest, the Grille, the Panzerwerfer, the
+--    Stuka half-track and the Sturmtiger, whose target's ground is revealed first; behind the M15A1, whose mount
+--    faces the rear; the Moebelwagen after its ground fire mode): the target loses health, or the vehicle reads
+--    as attacking at two moments 1.5 s apart.
 -- The AI's own unit purchases are off while it makes the vehicles, and its state is logged every minute.
 -- The copied actions (firing shockwaves, tracers, the rounds' hits) must load: forbidden in the logs.
 -- Run: python scripts/run-runtime-test.py blitzkrieg_vehicles --race allies --enemy-race allies --timeout 2400 --game-option SLOC=1
 --      python scripts/run-runtime-test.py blitzkrieg_vehicles --race allies_commonwealth --enemy-race allies_commonwealth --timeout 2400 --game-option SLOC=1
+--      python scripts/run-runtime-test.py blitzkrieg_vehicles --race axis --enemy-race axis --timeout 3300 --game-option SLOC=1
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 6000
@@ -43,6 +53,9 @@ local MARK = "upgrade/ability_lock_out_submenue.lua"
 local US = "sbps/races/allies/vehicles/"
 local CW = "sbps/races/allies_commonwealth/vehicles/"
 local CWS = "sbps/races/allies_commonwealth/soldiers/"
+local WH = "sbps/races/axis/vehicles/"
+local WHS = "sbps/races/axis/soldiers/"
+local WHU = "upgrade/axis/research/"
 -- Per army: each vehicle (its squad under `squads`, the producer that makes it, the phase that allows it,
 -- the target it is tested on and the target's distance, inside its main weapon's range, the hit points of
 -- its entity as the build scaled them, and the barrage ability of a rocket launcher or howitzer); the
@@ -194,7 +207,109 @@ local ARMIES = {
 		actions = {"shockwave_tank_achilles", "shockwave_tank_comet", "shockwave_tank_large"},
 		hits = {"hit_nebelwerfer_low_angle", "deflect_nebelwerfer_low_angle"},
 	},
+	axis = {
+		squads = WH,
+		vehicles = {
+			{id = "hedgefire_bk_opel_blitz_squad", building = "hq", phase = "none", target = "none", hp = 100},
+			{id = "hedgefire_bk_motorcycle_squad", building = "hq", phase = "none", target = "infantry", distance = 25, hp = 125},
+			{id = "halftrack_squad_mortar", building = "platoon_support_building", phase = "none", target = "infantry", distance = 45, hp = 315},
+			{id = "halftrack_sdkfz_11_squad", building = "platoon_support_building", phase = "none", target = "none", hp = 315},
+			{id = "sdkfz_234_puma_squad", building = "platoon_support_building", phase = "none", target = "vehicle", distance = 30, hp = 310},
+			{id = "hedgefire_bk_panzer_iv_squad", building = "company_support_building", phase = "none", target = "vehicle", distance = 30, hp = 600},
+			{id = "halftrack_squad_flak38", building = "platoon_support_building", phase = "defense", target = "infantry", distance = 30, hp = 315},
+			{id = "halftrack_squad_kwk37", building = "platoon_support_building", phase = "defense", target = "infantry", distance = 25, hp = 315},
+			{id = "halftrack_squad_pzb41", building = "platoon_support_building", phase = "defense", target = "vehicle", distance = 30, hp = 315},
+			{id = "grille", building = "company_support_building", phase = "defense", target = "barrage", distance = 60, hp = 250,
+				barrage = "abilities/axis_grille_barrage_ability.lua"},
+			{id = "jagdpanzer_iv_l48_squad", building = "company_support_building", phase = "defense", target = "vehicle", distance = 30, hp = 345.91},
+			{id = "jagdpanzer_iv_l70_a_squad", building = "company_support_building", phase = "defense", target = "vehicle", distance = 30, hp = 345.91},
+			-- Blitzkrieg's Nashorn lives in its Panzer Elite folder.
+			{id = "nashorn_squad", folder = "sbps/races/axis_panzer_elite/vehicles/", building = "company_support_building", phase = "defense",
+				target = "vehicle", distance = 35, hp = 400},
+			{id = "moebelwagen_flak_panzer_squad", building = "company_support_building", phase = "defense", target = "infantry", distance = 30, hp = 400,
+				mode = "abilities/axis_moebelwagen_ground_fire.lua"},
+			{id = "panzer_iv_ausf_e_squad", building = "company_support_building", phase = "defense", target = "infantry", distance = 25, hp = 566.04},
+			{id = "halftrack_squad_pak36", building = "platoon_support_building", phase = "blitzkrieg", target = "vehicle", distance = 35, hp = 315},
+			{id = "panzerwerfer42_squad", building = "platoon_support_building", phase = "blitzkrieg", target = "barrage", distance = 60, hp = 315,
+				barrage = "abilities/axis_fire_panzerwerfer.lua"},
+			{id = "flakpanzer_38_squad", building = "platoon_support_building", phase = "blitzkrieg", target = "infantry", distance = 30, hp = 235.85},
+			{id = "halftrack_blitz_squad", building = "platoon_support_building", phase = "blitzkrieg", target = "none", hp = 315},
+			{id = "hedgefire_bk_sdkfz_234_armoured_car_squad", building = "platoon_support_building", phase = "blitzkrieg", target = "infantry", distance = 30, hp = 310},
+			{id = "panzer_iv_command_squad", building = "company_support_building", phase = "blitzkrieg", target = "vehicle", distance = 30, hp = 613.21},
+			{id = "panzer_iii_n_squad", building = "company_support_building", phase = "blitzkrieg", target = "infantry", distance = 25, hp = 566.04},
+			{id = "stug_iii_squad", building = "company_support_building", phase = "blitzkrieg", target = "vehicle", distance = 30, hp = 364.78},
+			{id = "panzer_iv_ausf_j_squad", building = "company_support_building", phase = "blitzkrieg", target = "vehicle", distance = 30, hp = 613.21},
+			{id = "panzer_iv_ausf_h_squad", building = "company_support_building", phase = "blitzkrieg", target = "vehicle", distance = 30, hp = 600},
+			{id = "hedgefire_bk_stug_iv_squad_upgrade", building = "company_support_building", phase = "blitzkrieg", target = "infantry", distance = 30, hp = 400},
+			{id = "panther_squad_d", building = "battalion_support_building", phase = "blitzkrieg", target = "vehicle", distance = 35, hp = 742},
+			{id = "stup_iv_blitz", building = "battalion_support_building", phase = "blitzkrieg_stupa", target = "infantry", distance = 30, hp = 377.36},
+			{id = "sdkfz_250_9_halftrack_squad", building = "platoon_support_building", phase = "terror", target = "infantry", distance = 30, hp = 315},
+			-- Armed by its stock flamethrower upgrade, applied as it spawns.
+			{id = "hedgefire_bk_halftrack_squad_flammenwerfer", building = "platoon_support_building", phase = "terror", target = "infantry", distance = 12, hp = 315},
+			{id = "hedgefire_bk_halftrack_squad_stuka", building = "platoon_support_building", phase = "terror", target = "barrage", distance = 60, hp = 315,
+				barrage = "abilities/axis_stuka_zu_fuss_rocket_halftrack.lua"},
+			{id = "hedgefire_bk_ostwind_flak_panzer_squad", building = "company_support_building", phase = "terror", target = "infantry", distance = 30, hp = 400},
+			{id = "stug_iv_late_version_squad", building = "company_support_building", phase = "terror", target = "vehicle", distance = 30, hp = 400},
+			-- Its 380 mm rocket fires by its ability alone (its gun searches no target; ordered to attack, it drove up
+			-- to its target and never fired), from 35 m on, at ground another unit spots.
+			{id = "sturmtiger_squad", building = "battalion_support_building", phase = "terror", target = "barrage", distance = 60, hp = 1029.18,
+				barrage = "abilities/axis_sturmtiger_ability.lua", reveal = true},
+			{id = "tiger_squad_late", building = "battalion_support_building", phase = "terror", target = "vehicle", distance = 30, hp = 1064},
+			{id = "hedgefire_bk_tiger_ace_squad", building = "battalion_support_building", phase = "terror", target = "vehicle", distance = 35, hp = 2000},
+			{id = "hedgefire_bk_tiger_squad", building = "battalion_support_building", phase = "terror_tiger", target = "vehicle", distance = 30, hp = 1064},
+			{id = "tiger_ace_reward", building = "battalion_support_building", phase = "terror_voss", target = "vehicle", distance = 35, hp = 2083.33},
+			{id = "sdkfz_234_3_squad", building = "platoon_support_building", phase = "reward_234_3", target = "infantry", distance = 25, hp = 310},
+			{id = "halftrack_squad_pak40", building = "platoon_support_building", phase = "reward_251_22", target = "vehicle", distance = 35, hp = 315},
+			{id = "hedgefire_bk_axis_schwimmwagen", building = "hq", phase = "schwimmwagen", target = "infantry", distance = 25, hp = 175},
+		},
+		doctrines = {"upgrade/axis_defense.lua", "upgrade/axis_blitzkrieg.lua", "upgrade/axis_propaganda.lua",
+			"upgrade/upgrade_axis_sturmpanzer_4.lua", "upgrade/upgrade_axis_tiger.lua", "upgrade/upgrade_voss_tiger.lua",
+			"upgrade/upgrade_axis_234_3.lua", "upgrade/upgrade_axis_251_22.lua", "upgrade/upgrade_axis_schwimmwagen.lua"},
+		phases = {
+			{name = "none", upgrades = {}, refused = {"halftrack_squad_flak38", "panther_squad_d"}},
+			{name = "defense", upgrades = {"upgrade/axis_defense.lua"}, refused = {"sdkfz_234_puma_squad", "hedgefire_bk_sdkfz_234_armoured_car_squad"}},
+			{name = "blitzkrieg", upgrades = {"upgrade/axis_blitzkrieg.lua"}, refused = {"stup_iv_blitz"}},
+			{name = "blitzkrieg_stupa", upgrades = {"upgrade/axis_blitzkrieg.lua", "upgrade/upgrade_axis_sturmpanzer_4.lua"}, refused = {"hedgefire_bk_stug_iv_squad_upgrade"}},
+			{name = "terror", upgrades = {"upgrade/axis_propaganda.lua"}, refused = {"hedgefire_bk_tiger_squad"}},
+			{name = "terror_tiger", upgrades = {"upgrade/axis_propaganda.lua", "upgrade/upgrade_axis_tiger.lua"}, refused = {"tiger_squad_late"}},
+			{name = "terror_voss", upgrades = {"upgrade/axis_propaganda.lua", "upgrade/upgrade_voss_tiger.lua"}, refused = {"hedgefire_bk_tiger_ace_squad"}},
+			{name = "reward_234_3", upgrades = {"upgrade/upgrade_axis_234_3.lua"}, refused = {"sdkfz_234_puma_squad"}},
+			{name = "reward_251_22", upgrades = {"upgrade/upgrade_axis_251_22.lua"}},
+			{name = "schwimmwagen", upgrades = {"upgrade/upgrade_axis_schwimmwagen.lua"}, refused = {"hedgefire_bk_motorcycle_squad"}},
+		},
+		-- The stock HQ's three phases, which the Wehrmacht's buildings and Blitzkrieg's gates require, and the
+		-- heavy tank research the Panzer Command sells.
+		research = {WHU .. "phase_2.lua", WHU .. "phase_3.lua", WHU .. "phase_4.lua", WHU .. "gebaude_panzerfabrik_heavytank.lua"},
+		-- The vehicles' buildings, and the Quarters, which the HQ's motorcycle and Opel Blitz require.
+		ai_buildings = {{"basic_support", 35, -60}, {"platoon_support_building", 35, -20}, {"company_support_building", 35, 20},
+			{"battalion_support_building", 35, 60}},
+		buildings = "ebps/races/axis/buildings/",
+		ai_trucks = {},
+		officers = {},
+		panels = {
+			{name = "platoon_support_building", kind = "building", at = {30, 25}, submenu = "abilities/building_submenue.lua"},
+			{name = "company_support_building", kind = "building", at = {30, 65}, submenu = "abilities/building_submenue.lua"},
+			-- In the player's territory, as its squads require (65 m out it stood beyond it: every button greyed, run
+			-- 20261210T103224Z).
+			{name = "battalion_support_building", kind = "building", at = {30, -30}},
+			{name = "hq", kind = "start"},
+		},
+		panel_doctrines = {{name = "none", upgrades = {}}, {name = "defense", upgrades = {"upgrade/axis_defense.lua"}},
+			{name = "blitzkrieg", upgrades = {"upgrade/axis_blitzkrieg.lua"}}, {name = "terror", upgrades = {"upgrade/axis_propaganda.lua"}}},
+		start = "ebps/races/axis/buildings/hq.lua",
+		truck = WH .. "opel_blitz_squad.lua",
+		line = WHS .. "volksgrenadier_squad.lua",
+		actions = {"shockwave_artillery", "shockwave_tank_jpz4_l48", "shockwave_tank_jpz4_l70_alkett", "shockwave_tank_kingtiger_henschel",
+			"shockwave_tank_panther", "shockwave_tank_pz4", "shockwave_tank_pz4_stubby", "shockwave_tank_stug", "shockwave_tank_stupa4",
+			"shockwave_tank_tiger", "tankshock"},
+		hits = {"hit_shell_88mm_he", "deflect_shell_88mm_he"},
+	},
 }
+-- A vehicle's squad folder, where it is not its army's (the Wehrmacht's Nashorn).
+local folders = {}
+for _, a in pairs(ARMIES) do
+	for _, v in ipairs(a.vehicles) do if v.folder ~= nil then folders[v.id] = v.folder end end
+end
 
 local me = Game_GetLocalPlayer()
 local race = Player_GetRaceName(me)
@@ -213,7 +328,8 @@ end
 -- the runner ends and fails such a run (docs/runtime-testing.md, "Fatal errors").
 
 local function f(value) return string.format("%.1f", value) end
-local function bp(id) return BP_GetSquadBlueprint(army.squads .. id .. ".lua") end
+local function squadPath(id) return (folders[id] or army.squads) .. id .. ".lua" end
+local function bp(id) return BP_GetSquadBlueprint(squadPath(id)) end
 local function countOf(player, id)
 	local wanted, count = BP_GetID(bp(id)), 0
 	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
@@ -370,7 +486,7 @@ for _, phase in ipairs(army and army.phases or {}) do
 			for _, id in ipairs(refused) do table.insert(list, id) end
 			for _, id in ipairs(list) do
 				local ok, problem = pcall(AI_DoString, enemy, 'Request_Production(s_selfplayer, ' .. TZ_AI_REQUEST_GROUP
-					.. ', 95, PITEM_Spawn, BP_GetSquadBlueprint("' .. army.squads .. id .. '.lua"), 0)')
+					.. ', 95, PITEM_Spawn, BP_GetSquadBlueprint("' .. squadPath(id) .. '"), 0)')
 				if not ok then TZ_Check(phase.name .. ": the AI took the request for " .. id, false, tostring(problem)) end
 			end
 			asked = World_GetGameTime()
@@ -420,6 +536,9 @@ TZ_Append(steps, {
 			panels[p.name] = EGroup_CreateIfNotFound("tz_bv_me_" .. p.name)
 			EGroup_Clear(panels[p.name])
 			if p.kind == "building" then
+				-- Outside the tester's territory a building's every button shows greyed (docs/runtime-testing.md,
+				-- "Interactive cases"): the Wehrmacht Panzer Command placed 65 m out, run 20261210T103224Z.
+				TZ_Check("the tester's " .. p.name .. " stands in its territory", World_IsInSupply(me, TZ_NearStart(p.at[1], p.at[2])), "")
 				Util_CreateEntities(me, panels[p.name], BP_GetEntityBlueprint(army.buildings .. p.name .. ".lua"), TZ_NearStart(p.at[1], p.at[2]), 1)
 			elseif p.kind == "start" then
 				local found = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, {BP_GetEntityBlueprint(army.start)})
@@ -573,9 +692,32 @@ for _, v in ipairs(army and army.vehicles or {}) do
 		end},
 	})
 	if v.target ~= "none" then
+		local function order()
+			scene.fire = TZ_FireScene(vehicle, target, v.target ~= "vehicle")
+			if v.barrage ~= nil then
+				Cmd_Ability(vehicle, BP_GetAbilityBlueprint(v.barrage), Squad_GetPosition(squadOf(target)))
+			else
+				Cmd_Attack(vehicle, target)
+			end
+			TZ_Log("info", v.id .. ": target at " .. f(World_DistancePointToPoint(scene.spot, Squad_GetPosition(squadOf(target)))) .. " m")
+		end
+		-- A firing mode the gun needs against ground targets, ordered as a player does once it stands (the
+		-- Moebelwagen's ground fire: moving, its flaps put its 37 mm in an anti-aircraft mode that no ground
+		-- target suits; without it, it held its target for 60 s and never fired, run 20261210T103224Z).
+		if v.mode ~= nil then
+			TZ_Append(steps, {
+				-- The toggle needs the vehicle standing: ordered while it still rolled to its spot, it did not take
+				-- (run 20261210T110612Z; ordered once it stood, it did: probe run 20261210T104532Z).
+				{name = v.id .. ": stands", poll = function() return not Squad_IsMoving(squadOf(vehicle)) end, timeout = 20},
+				{name = v.id .. ": mode", wait = 1, run = function()
+					local ok, problem = pcall(Cmd_Ability, vehicle, BP_GetAbilityBlueprint(v.mode))
+					TZ_Check(v.id .. ": its firing mode is ordered", ok, tostring(problem))
+				end},
+			})
+		end
 		TZ_Append(steps, {
-			{name = v.id .. ": target", wait = 2, run = function()
-				local spot = Squad_GetPosition(squadOf(vehicle))
+			{name = v.id .. ": target", wait = v.mode ~= nil and 3 or 2, run = function()
+				scene.spot = Squad_GetPosition(squadOf(vehicle))
 				local there = TZ_NearStart(v.behind and (35 - v.distance) or (35 + v.distance), LANE)
 				if v.target == "vehicle" then
 					Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(army.truck), there)
@@ -585,14 +727,14 @@ for _, v in ipairs(army and army.vehicles or {}) do
 				pcall(Squad_SetRetaliationPlan, squadOf(target), "empty-plan")
 				pcall(Squad_SetReactionPlan, squadOf(target), "empty-plan")
 				pcall(Squad_SetInvulnerableMinCap, squadOf(target), 0.5, -1)
-				scene.fire = TZ_FireScene(vehicle, target, v.target ~= "vehicle")
-				if v.barrage ~= nil then
-					Cmd_Ability(vehicle, BP_GetAbilityBlueprint(v.barrage), Squad_GetPosition(squadOf(target)))
-				else
-					Cmd_Attack(vehicle, target)
-				end
-				TZ_Log("info", v.id .. ": target at " .. f(World_DistancePointToPoint(spot, Squad_GetPosition(squadOf(target)))) .. " m")
+				-- A gun that fires beyond its own sight at what another unit spots (the Sturmtiger sees 20 m and
+				-- fires from 35 m on, by an ability that may not aim into the fog): the target's ground revealed, and
+				-- the order 2 s later, once the reveal has taken (ordered at once, it was refused: probe_bv_modes).
+				if v.reveal then FOW_RevealArea(Squad_GetPosition(squadOf(target)), 15, FIRE_SECONDS + 30) else order() end
 			end},
+		})
+		if v.reveal then TZ_Append(steps, {{name = v.id .. ": ordered", wait = 2, run = order}}) end
+		TZ_Append(steps, {
 			-- The harness's fire scene (TZ_FireScene): the target's loss of health from the order on, or
 			-- the vehicle attacking at two moments 1.5 s apart.
 			{name = v.id .. ": fires", poll = function()

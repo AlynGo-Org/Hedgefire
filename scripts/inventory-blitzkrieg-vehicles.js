@@ -20,7 +20,11 @@
 // requires what the stock file does (but for its page mark and the structure config stock_requirements
 // adds); otherwise Blitzkrieg's version is copied under the stock prefix, as Blitzkrieg's own `_build`
 // squads copy stock vehicles, so the stock squad keeps its stock role (the British Staghound its reward,
-// the AVRE its call-in): `from` is Blitzkrieg's path, `file` the copy's.
+// the AVRE its call-in): `from` is Blitzkrieg's path, `file` the copy's. So is one another stock building
+// makes at another cell than Blitzkrieg's here, as one file holds one cell (the Wehrmacht motorcycle).
+// A building of config added_submenus gets that submenu toggle though Blitzkrieg's has none, and its
+// Blitzkrieg squads the main page (the building layer puts its own squads on the submenu). Loadouts are read
+// through config name_fixes, as the copier reads every name.
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -29,6 +33,7 @@ const {sameUpgrade} = require('./lib/blitzkrieg-copy');
 
 const check = process.argv.includes('--check');
 const CONFIG = path.join(lib.kit, 'config/blitzkrieg-vehicles.json');
+const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
 const COPIES = JSON.parse(fs.readFileSync(path.join(lib.kit, 'config/blitzkrieg-copies.json'), 'utf8'));
 const BK_LAYERS = ['patch', 'base'].map(layer => path.join(lib.kit, 'reference/blitzkrieg', layer, 'Data/attrib'));
 const SUBMENU = /submen/i;
@@ -56,9 +61,13 @@ const upgradesOf = data => tables(get(data, 'upgrade_ext')).flatMap(table => tab
 const abilitiesOf = data => (get(get(data, 'ability_ext'), 'abilities')?.entries ?? [])
   .filter(entry => typeof entry.value === 'string' && entry.value.endsWith('.lua')).map(entry => toRelative(entry.value));
 
+// Names Blitzkrieg gives that no file answers, read as the file each means (config name_fixes, which the
+// copier applies too): the 251 with the Panzerbüchse 41 names its entity without the extension.
+const NAME_FIXES = new Map(Object.entries(config.name_fixes ?? {}).map(([wrong, meant]) => [wrong.toLowerCase(), meant]));
+const fixed = ref => NAME_FIXES.get(ref.toLowerCase()) ?? ref;
 // Whether a squad's loadout names a team weapon (a towed gun's squad).
 const loadout = squad => tables(get(get(squad, 'squad_loadout_ext'), 'unit_list'))
-  .map(row => get(get(row.value, 'type'), 'type')).filter(Boolean).map(toRelative);
+  .map(row => get(get(row.value, 'type'), 'type')).filter(Boolean).map(ref => toRelative(fixed(ref)));
 const towed = squad => loadout(squad).some(entity => get(anyData(entity), 'team_weapon_ext'));
 // Whether a squad is a vehicle: its first loadout entity's unit types name `vehicle` (no infantry entity's
 // does, read 2026-12-10).
@@ -87,6 +96,26 @@ const requirementsAlike = relative => {
 };
 // Where a copy of a stock path goes (scripts/lib/blitzkrieg-source.js copyPath).
 const copyPath = relative => path.posix.join(path.posix.dirname(relative), COPIES.stock_prefix + path.posix.basename(relative));
+// The stock entities whose production lists name a squad. One squad file holds one cell
+// (squad_ui_ext.ui_group_position): a stock squad Blitzkrieg makes in a building at another cell than the one
+// another stock building makes it at is copied, so the stock squad keeps its cell there (the Wehrmacht
+// motorcycle and Schwimmwagen: the stock Quarters' at cell 1, Blitzkrieg's HQ's at 2, where they would have
+// stood on the Quarters' Volksgrenadiers).
+let stockEntities = null;
+function stockMakers(squad) {
+  if (!stockEntities) {
+    const root = path.join(lib.vanilla, 'ebps');
+    stockEntities = fs.readdirSync(root, {recursive: true}).filter(file => file.endsWith('.rgd'))
+      .map(file => ({relative: `ebps/${file.replaceAll('\\', '/')}`.toLowerCase(), buffer: fs.readFileSync(path.join(root, file))}))
+      .map(entry => ({...entry, text: entry.buffer.toString('latin1').toLowerCase()}));
+  }
+  const name = path.posix.basename(squad, '.rgd');
+  return stockEntities.filter(entry => entry.text.includes(name) && listed(lib.parse(entry.buffer).gameData).includes(squad))
+    .map(entry => entry.relative);
+}
+const cellOf = data => get(get(data, 'squad_ui_ext'), 'ui_group_position');
+const elsewhereAtAnotherCell = (relative, building, cell) =>
+  cellOf(lib.parse(lib.readVanilla(relative)).gameData) !== cell && stockMakers(relative).some(maker => maker !== building);
 
 // A squad's gates: every requirement but required_none, with the upgrade it names and its reason.
 function gatesOf(squad) {
@@ -109,7 +138,6 @@ const pageOf = gates => {
 // commander_node_pattern, which the vehicles build reads too). Blitzkrieg gives its own nodes the stock
 // nodes' names too (its allied_armor_00 is "Research: M4A3(76)W Sherman", the stock one "Raid"), so a node
 // counts whether or not a stock file has its name.
-const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
 const TREE_NODE = new RegExp(config.commander_node_pattern);
 // A node Blitzkrieg keeps as the stock one (the same screen name: its royal_engineers_11) is Hedgefire's
 // state and needs no doctrine (scripts/lib/blitzkrieg-copy.js sameUpgrade).
@@ -132,6 +160,9 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
     assert(stockHas(building.file), `${building.file}: no stock building`);
     const ours = lib.parse(lib.readVanilla(building.file)).gameData;
     const have = new Set(listed(ours));
+    // A submenu Hedgefire adds where Blitzkrieg's building has none (config added_submenus): Blitzkrieg's squads,
+    // shown on its only page, keep the main page.
+    const added = config.added_submenus?.[building.file] ?? null;
     const squads = [];
     for (const relative of listed(theirs)) {
       if (have.has(relative)) continue;
@@ -141,14 +172,21 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
       treeNodes(get(get(squad, 'squad_requirement_ext'), 'requirement_table'));
       const gates = gatesOf(squad);
       const stock = stockHas(relative);
-      const placed = stock && !requirementsAlike(relative) ? {file: copyPath(relative), from: relative, stock: false} : {file: relative, stock};
-      squads.push({...placed, cell: get(get(squad, 'squad_ui_ext'), 'ui_group_position'), page: pageOf(gates),
+      const cell = cellOf(squad);
+      const copied = stock && (!requirementsAlike(relative) || elsewhereAtAnotherCell(relative, building.file, cell));
+      const placed = copied ? {file: copyPath(relative), from: relative, stock: false} : {file: relative, stock};
+      const page = pageOf(gates);
+      squads.push({...placed, cell, page: added && page === 'both' ? 'main' : page,
         gates: gates.filter(gate => !(SUBMENU.test(gate.upgrade ?? '') && gate.kind === 'required_entity_upgrade'))});
     }
     // The research this building sells in Blitzkrieg that a gate of its squads names.
     const named = new Set(squads.flatMap(squad => squad.gates.map(gate => gate.upgrade)).filter(Boolean));
     const research = upgradesOf(theirs).filter(relative => !stockHas(relative) && named.has(relative));
     const submenu = abilitiesOf(theirs).filter(relative => SUBMENU.test(relative));
+    if (added) {
+      assert(!submenu.length, `${building.file}: Blitzkrieg's building has a submenu toggle already; config added_submenus would add a second`);
+      submenu.push(added);
+    }
     inventory.push({army, building: building.file, squads, research, submenu});
   }
 }

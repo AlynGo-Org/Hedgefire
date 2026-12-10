@@ -1,0 +1,17 @@
+model =
+{
+	-- Common Motion Tree
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	-- Panzer Elite Weapons
+	-- "..\\..\\Axis\\Soldiers\\Weapons\\Stielgranate",
+	-- "..\\..\\Axis\\Soldiers\\Weapons\\Kar98",
+	-- "..\\..\\Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+
+	-- Panzer Elite Soldier Mesh
+	"..\\..\\PanzerElite\\Soldiers\\caps\\crushercap",
+	"..\\..\\Commonwealth\\Soldiers\\headphone\\headphone",
+	"..\\..\\axis\\Soldiers\\tiger_crew\\tiger_voss",
+}
+

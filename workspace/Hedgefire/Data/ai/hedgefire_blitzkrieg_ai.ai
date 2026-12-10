@@ -9,10 +9,17 @@
 -- Settings
 s_CombatHistoryTicks_Quick = 4 * 1 -- data/ai/tactics/tactics.ai
 s_NearClumpDistanceCap_107mm_Mortar = 100 -- data/ai/tactics/tactics-positiontargetfilters.ai
+s_NearClumpDistanceCap_Calliope = 145 -- data/ai/tactics/tactics-positiontargetfilters.ai
 s_NearClumpDistanceCap_Churchill_95mm_Barrage = 120 -- data/ai/tactics/tactics-positiontargetfilters.ai
 s_NearClumpDistanceCap_M2_Mortar = 75 -- data/ai/tactics/tactics-positiontargetfilters.ai
 s_NearClumpDistanceCap_M21_Mortar_HE = 70 -- data/ai/tactics/tactics-positiontargetfilters.ai
 s_NearClumpDistanceCap_Priest = 180 -- data/ai/tactics/tactics-positiontargetfilters.ai
+
+-- From data/ai/tactics/tactics-demand.ai
+function TacticDemand_Indirect(squad,near_entities,near_squads)
+	
+	return s_demand_increment * 99999
+end
 
 -- From data/ai/tactics/tactics-demand.ai
 function TacticDemand_IsShootingVeh(squad,near_e,near_s)
@@ -108,6 +115,17 @@ end
 -- From data/ai/tactics/tactics-positiontargetfilters.ai
 function PositionTargetFilter_BestClump_107mm_Mortar(squad)
 	local i = AIPlayer_GetFowBestClumpIdx(s_selfplayer, squad, s_NearClumpDistanceCap_107mm_Mortar)
+	if i < 0 then
+		return World_Pos(COORD_INVALID, COORD_INVALID, COORD_INVALID)
+	end
+
+	return AIPlayer_GetClumpPosition(s_selfplayer,i)
+end
+
+-- From data/ai/tactics/tactics-positiontargetfilters.ai
+function PositionTargetFilter_BestClump_Calliope(squad)
+
+	local i = AIPlayer_GetBestClumpIdx(s_selfplayer, squad, s_NearClumpDistanceCap_Calliope)
 	if i < 0 then
 		return World_Pos(COORD_INVALID, COORD_INVALID, COORD_INVALID)
 	end

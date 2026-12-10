@@ -106,7 +106,12 @@ recorded before the next.
    on a node of Blitzkrieg's own commander trees becomes the choice of that node's doctrine
    (`allied_armor_20` the Armor Company); one on Blitzkrieg's research names the copied research, which
    the building sells where Blitzkrieg's does; any other requirement on Blitzkrieg-only state becomes
-   `required_none` and is listed in the report.
+   `required_none` and is listed in the report. Revised 2026-12-10 (Wehrmacht): such a requirement reads as
+   Blitzkrieg reads it for a player without that state, always met where it asks the state's absence and never
+   met where it asks its presence, and one on files the copies bring anyway stays
+   ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#copying-from-blitzkrieg), item 5); the British Victor
+   target, which any vehicle carrying it could call without a 25-pounder, a Priest or a howitzer emplacement
+   since 2026-12-10's British build, needs one again.
 4. **Placement** (`scripts/lib/blitzkrieg-vehicles.js`, a building layer, applied by every build that
    writes one of these buildings, as the squad layers are: the weapon production build its team
    buildings, the base reinforcement build the HQs, this build the rest; `--check` verifies every
@@ -386,6 +391,47 @@ missing, run `20261210T074453Z`), green with them (`20261210T075843Z`, 239 check
   known flake: a `TODO(quality)` in the case), `game_options` British control and infantry only (`081222Z`, 9;
   `081442Z`, 24), `smart_retreat` British (`081656Z`, 60), `blitzkrieg_vehicles` US on the case's new form
   (`081853Z`, 224), 20 starts without a crash (`082341Z`).
+
+## As built (Wehrmacht, 2026-12-10)
+
+Plan: [plans/2026-12-10-blitzkrieg-vehicles-wehrmacht.md](plans/2026-12-10-blitzkrieg-vehicles-wehrmacht.md), on the
+US and British machinery; its Measured section and Run record hold the facts this section rests on.
+
+- **The buildings.** Blitzkrieg reorganised the Wehrmacht (its Sturm Armory makes the Panzer IV and the Ostwind, its
+  Panzer Command neither, its Krieg Barracks neither the Grenadiers nor the mortar); Hedgefire keeps every stock squad
+  where the stock game makes it and adds Blitzkrieg's: the HQ 3 (the motorcycle, the Schwimmwagen reward and the Opel
+  Blitz, all requiring the Quarters), the Krieg Barracks 16, the Sturm Armory 15, the Panzer Command 7 with its heavy
+  tank research (`gebaude_panzerfabrik_heavytank`, cell 9). 41 vehicles. The Goliath, which Blitzkrieg's Krieg
+  Barracks also makes, stays out (its unit type is `vehicle_self_propelled`; not in the approved inventory).
+- **Phases.** Many gates name the stock phases (`upgrade/axis/research/phase_2` to `_4`, "Escalate to Skirmish,
+  Assault, Battle Phase"), which the stock HQ sells and the stock buildings require: kept, Hedgefire's own state.
+- **One file, one cell.** A squad file holds one cell for every building that makes it: a stock squad another stock
+  building makes at another cell than Blitzkrieg gives it is copied under the stock prefix (the motorcycle and the
+  Schwimmwagen: the Quarters keeps the stock ones at cell 1, the HQ makes the copies at cell 2).
+- **A second page Blitzkrieg's building lacks.** The Sturm Armory's five stock squads (cells 1 to 4) and Blitzkrieg's
+  fifteen (cells 1 to 8, one per cell per doctrine) need twelve cells: Hedgefire gives it Blitzkrieg's submenu toggle
+  (config `added_submenus`): Blitzkrieg's squads keep their cells on the main page, the stock squads take the submenu at
+  their stock cells, each page one game's panel.
+- **Gates.** All sixteen tree nodes the gates name are Blitzkrieg's own (none keeps the stock screen name) and stand
+  for their doctrines (Defense, Blitzkrieg, Terror). Four reward medals: the 234/3, the 251/22 (the Pak 40
+  half-track), the StuPa IV (in place of the StuG IV "upgrade" squad) and the Tiger (in place of the late Tiger); the
+  stock Voss Tiger reward brings Blitzkrieg's reward Tiger ace in place of its Tiger ace, the stock Schwimmwagen reward
+  the Schwimmwagen in place of the motorcycle. A doctrine's alternatives share a cell as in Blitzkrieg, one shown at
+  a time (the engine reads a binary requirement by its own reason: the late StuG IV's OR on Terror hides it for the
+  other doctrines).
+- **Scale** (config `references`): the 251 variants on the stock 251, the 250/9 on the Panzer Elite's 250, the 234s on
+  the 234 armoured car, the Panzer III and IV variants on the Panzer IV, the StuGs, Jagdpanzers and the StuPa on the
+  StuG IV, the Grille on the Hummel, the Nashorn on the Marder III, the Panther D on the Panther, the late Tiger and the
+  Sturmtiger on the Tiger. The copies whose vehicle is a stock entity take its numbers, and its price where it has none
+  (`stock_prices`: the Opel Blitz truck's manpower, the King Tiger's fuel and time). Weapons by role and hit
+  (config `weapon_references_note`).
+- **Blitzkrieg's data errors** fixed or emptied (config `name_fixes`, `drop`): the PzB 41 half-track names its entity
+  without the extension (`scripts/check-blitzkrieg-references.js` refuses such a name since 2026-12-10), two high
+  explosive guns under the wrong folder, the Panther D's direct-fire gun under a name never shipped; fourteen criticals
+  with a doubled underscore and six other names nothing answers.
+- **Art.** 36 models, 125 icons, 13 actions, 2 munitions (2,600 files with the earlier armies'); the stormtrooper
+  half-track's three soldier models are held-weapon blueprints; the copier also takes the textures a model's actions
+  swap in from any folder (the 251/9's shared maps, the Sturmtiger's winter maps).
 
 ## Proposed inventory (2026-12-09, for the owner's approval)
 

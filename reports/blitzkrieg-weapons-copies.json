@@ -4784,7 +4784,7 @@
     {
       "file": "sbps/races/axis/vehicles/37mm_pak36.rgd",
       "from": "sbps/races/axis/vehicles/37mm_pak36.rgd",
-      "sha256": "f64de829e34595950089be94d6853fbb7f88f131797b6df6fd7bdf54baa15c53"
+      "sha256": "326dac8831796c71cf6520d9dfc3ea95367eaa4eaffd6c68d19135089bd724c7"
     },
     {
       "file": "abilities/axis_at_gun_pak36_camouflage_toggled.rgd",
@@ -4834,7 +4834,7 @@
     {
       "file": "sbps/races/axis/vehicles/75mm_pak40.rgd",
       "from": "sbps/races/axis/vehicles/75mm_pak40.rgd",
-      "sha256": "5bb5763761c8339d9a16c80fa23aeeee65d38ecff86740d903ab6b92f4440a0b"
+      "sha256": "8dc9933e9370bd9505286605d40147a542f7c264db50ba0a41ba1f36390d3977"
     },
     {
       "file": "abilities/axis_at_gun_pak40_camouflage_toggled.rgd",
@@ -4879,7 +4879,7 @@
     {
       "file": "sbps/races/axis/vehicles/88mm_pak43.rgd",
       "from": "sbps/races/axis/vehicles/88mm_pak43.rgd",
-      "sha256": "483db8293ac65b9a489bd5939002cf31dbb7a9eb0ea7281b33d2d6d7de6419be"
+      "sha256": "04546f4e6e02d783cea29ba8ac653ad2adf95f91f556cbb73b4199f44bcd77a2"
     },
     {
       "file": "ebps/races/axis/vehicles/88mm_pak43.rgd",
@@ -4919,7 +4919,7 @@
     {
       "file": "sbps/races/axis/vehicles/75mm_leig18.rgd",
       "from": "sbps/races/axis/vehicles/75mm_leig18.rgd",
-      "sha256": "cf099a32b9a69c3dd729d77213233ecc19214b09f7852747c3957b7d7e3c560d"
+      "sha256": "b0d7b4374d84ea022b34bbd09e5b3307713ab18acd0f935bbd897debc316fe03"
     },
     {
       "file": "abilities/axis_leig18_camouflage_toggled.rgd",

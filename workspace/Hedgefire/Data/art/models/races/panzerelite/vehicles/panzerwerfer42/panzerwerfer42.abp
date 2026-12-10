@@ -1,0 +1,24 @@
+model =
+{
+	"panzerwerfer42",
+	"..\\..\\..\\Axis\\Soldiers\\Vehicles\\Gunner_Pintle",
+}
+
+simvis_attributes =
+{
+	vehicle_physics					= 1,
+
+	vehicle_width					= 1.3,
+	vehicle_length					= 3.3,	
+	vehicle_nr_wheels				= 3,
+	vehicle_spring_constant			= 0.4,	-- 0.0 is soft, 1.0 is max hardness
+	vehicle_damper_constant			= 0.2,
+	vehicle_wheel_travel			= 0.28,
+	vehicle_acceleration_factor		= 0.1,
+	vehicle_gravity					= 1.0,	-- normal earth gravity = 1
+	vehicle_debug_render			= 0,
+	vehicle_smoothness				= 2,	-- the higher the smoother (minimum 1)
+	vehicle_render_offsetX			= 0,	-- x offset of rendered model from wheel base center
+	vehicle_render_offsetY			= 0.04,	-- y offset
+	vehicle_render_offsetZ			= 0,	-- z offset
+}

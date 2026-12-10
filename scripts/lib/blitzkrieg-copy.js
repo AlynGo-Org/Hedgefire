@@ -13,9 +13,9 @@
 //   of `context.drop` is emptied; Blitzkrieg's UCS ids become ids from `context.firstStringId` on, in order
 //   of first use.
 // - Gates: a requirement that names Blitzkrieg-only state is put to `context.gate(node)`: 'drop' makes it
-//   required_none (counted in the file's `gates`), 'keep' leaves it (the walk then copies what it names;
-//   the gate may first rewrite the node), 'recurse' looks inside it (a binary expression). Without
-//   `context.gate` every such requirement is dropped.
+//   required_none, always met (counted in the file's `gates`), 'never' a requirement no player meets (`never`,
+//   counted too), 'keep' leaves it (the walk then copies what it names; the gate may first rewrite the node),
+//   'recurse' looks inside it (a binary expression). Without `context.gate` every such requirement is dropped.
 // - files: copy path -> {relative, from, original, data, gates, dropped}; resolve(relative): a planned
 //   copy's data, else `context.defaultResolve(relative)`.
 // - strings: the texts of the Hedgefire ids, in order; ownString(text): a text of Hedgefire's own, given
@@ -23,8 +23,18 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
-
 const REQUIRED_NONE = 'requirements\\required_none.lua';
+const UNARY = 'requirements\\required_unary_expr.lua';
+// A requirement no player meets, for a condition on state Hedgefire never has (a Blitzkrieg-only gun a fire
+// direction ability calls on): NOT of a table of required_none, which always holds, written as the stock data
+// writes a NOT (required_unary_expr with operation "not": abilities/camouflage_toggled_hetzer.rgd; the
+// template's operation is empty). `reason` is the replaced requirement's, so that what it hid it still hides.
+function never(reason) {
+  const node = lib.instance(UNARY);
+  lib.setField(node, 'operation', 'not');
+  if (typeof reason === 'string') lib.setField(node, 'reason', reason);
+  return node;
+}
 // An attribute path in Blitzkrieg's reference form with the binary file's extension (weapon\...\x.rgd).
 const BINARY_NAME = /^[a-z0-9_]+(\\[^\\]+)+\.rgd$/i;
 // UCS ids of Blitzkrieg's own strings: its file holds 15000052 to 18100503, the stock file 250 to
@@ -92,9 +102,12 @@ function createCopier(context) {
       const ref = entry.value.reference ?? '';
       if (ref.startsWith('requirements\\') && ref !== REQUIRED_NONE && namesBlitzkrieg(entry.value)) {
         const verdict = gate(entry.value);
-        assert(['drop', 'keep', 'recurse'].includes(verdict), `gate: ${verdict} is no verdict`);
+        assert(['drop', 'never', 'keep', 'recurse'].includes(verdict), `gate: ${verdict} is no verdict`);
         if (verdict === 'drop') {
           entry.value = lib.instance(REQUIRED_NONE);
+          dropped++;
+        } else if (verdict === 'never') {
+          entry.value = never(get(entry.value, 'reason'));
           dropped++;
         } else if (verdict === 'recurse') dropped += applyGates(entry.value);
       } else dropped += applyGates(entry.value);
@@ -153,4 +166,4 @@ function createCopier(context) {
   return {copy, files, resolve, strings, ownString, nowhere, kindOf};
 }
 
-module.exports = {createCopier, readUcs, eachString, eachNumber, sameUpgrade, REQUIRED_NONE, get, tables, isTable};
+module.exports = {createCopier, readUcs, eachString, eachNumber, sameUpgrade, never, REQUIRED_NONE, get, tables, isTable};

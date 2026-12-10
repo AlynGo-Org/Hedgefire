@@ -2,13 +2,20 @@
   "ok": true,
   "design": "docs/blitzkrieg-architecture.md (Copying from Blitzkrieg, rule 12)",
   "module": "workspace/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai",
-  "module_sha256": "f7a713f9a31cdb1440605a0739472844891fa757355dfc9d622a36eded9a79d8",
+  "module_sha256": "87b445e5ffe986ff955d9b9411fcafea9cdcb970a083a99acb001c9f60e18b1f",
   "copied": [
     {
       "name": "PositionTargetFilter_BestClump_107mm_Mortar",
       "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
       "named_by": [
         "abilities/ally_sync_mortar_barrage_107mm.rgd"
+      ]
+    },
+    {
+      "name": "PositionTargetFilter_BestClump_Calliope",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/axis_grille_barrage_ability.rgd"
       ]
     },
     {
@@ -47,6 +54,14 @@
         "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
         "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
         "sbps/races/allies_commonwealth/vehicles/m21_halftrack_squad.rgd"
+      ]
+    },
+    {
+      "name": "TacticDemand_Indirect",
+      "from": "data/ai/tactics/tactics-demand.ai",
+      "named_by": [
+        "abilities/axis_fire_panzerwerfer.rgd",
+        "abilities/axis_grille_barrage_ability.rgd"
       ]
     },
     {
@@ -132,6 +147,7 @@
   "settings": [
     "s_CombatHistoryTicks_Quick",
     "s_NearClumpDistanceCap_107mm_Mortar",
+    "s_NearClumpDistanceCap_Calliope",
     "s_NearClumpDistanceCap_Churchill_95mm_Barrage",
     "s_NearClumpDistanceCap_M21_Mortar_HE",
     "s_NearClumpDistanceCap_M2_Mortar",
