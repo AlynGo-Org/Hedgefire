@@ -64,9 +64,9 @@ A case run takes about 45 s before the case starts (start-up and map, [Speed](#s
 case's game time divided by the speed; a boot about 25 s. The runner prints the result and exits
 with 0 (passed), 1 (failed) or 2 (not run, with the reason). Each run leaves
 `reports/runtime/<UTC stamp>-<case or boots>/` (git-ignored): `result.json` (status, exit codes,
-attempts, start-up crashes, the speed, every check line, and the `timeline`: each line with the wall
-second after the game's start at which the runner first saw it) and, for a case, the launcher it
-used and the session's log files.
+attempts, start-up crashes, the speed, the fatal error that ended the run if one did, every check line,
+and the `timeline`: each line with the wall second after the game's start at which the runner first
+saw it) and, for a case, the launcher it used and the session's log files.
 
 The runner's own checks run without the game: `python -m unittest test-run-runtime-test` from
 `scripts`.
@@ -96,7 +96,8 @@ write. Nothing is deployed with the mod. The harness stays inert unless the game
 
 In game, the case prints result lines `Hedgefire-TEST|<token>|<kind>|<text>` (kinds `info`, `pass`,
 `fail`, `done`, `capture`, `forbid`) and calls `Game_QuitApp()`. A run passes when the game exited by
-itself, the case reached `done`, no check failed and the start did not crash.
+itself, the case reached `done`, no check failed (the runner's own checks included: [fatal
+errors](#fatal-errors) and forbidden texts) and the start did not crash.
 
 What SCAR cannot see, the game's own logs of the session may say: an action, effect or sound the
 engine could not load (the art log's `dca::ActionDatabase : unable to load action [weapons\...]`, the
@@ -110,6 +111,29 @@ kind of message: the stock game's own content logs missing names of its own (`[t
 also proves nothing unless the case makes the thing happen: an ability that takes a unit
 (`tp_entity_and_squad_entity`, the 37 mm canister shot) ignores an order at a position, and the gun
 fired its main round instead, so the case checks what it can (a toggle's munitions spent).
+
+### Fatal errors
+
+Two errors stop the game's scripts while the game itself goes on running, so that before 2026-12-10
+nothing but the timeout ended such a run:
+
+| Error | Where the runner reads it | What stops |
+| --- | --- | --- |
+| A SCAR error | the scarlog: a line starting `*FATAL SCAR ERROR` (often followed by `FATAL Scar Error while running rules - Execution has been paused.`) | every SCAR rule, the harness's too: the case logs nothing more. The four runs that met one ended by timeout (`garrison_repair` `20261111T202635Z`, `crew_flight` `20261205T194822Z`, `smart_retreat` `20261205T211923Z`, `base_reinforcement_bunker` `20261207T175413Z`) |
+| An AI error | the AI log (`ailog.<stamp>.txt`, which the game writes only from its first line): a line starting `ERROR`, such as `ERROR - Player 1001 AITactic AIPickUpTactic failed to call filter TacticFilter_TrivialReject` | that AI player, with "Fatal AI Error - Execution Paused" on screen; the case logged nothing after it (`blitzkrieg_vehicles` `20261209T224054Z`: its last line 72 s after the start, the game closed by hand at 759 s) |
+
+The AI log's other lines are notes, not errors (`Player 1000 is not an AI player`, when a case calls
+an AI function for the tester). While the game runs, the runner follows the session's scarlog and AI
+log (the AI log by the session's stamp, which every log of a session carries: a search of the log
+folder, about 14,000 files, takes 60 ms). At the first fatal line it waits 2 s, so that what the game
+writes with it (a SCAR error's stack trace) reaches the log, closes the game and ends the run with the
+status `fatal_error`; `result.json` names the line under `fatal_error` (the log, the wall second after
+the start, the line). The same AI error as above then ended its run 2.5 s after it was written
+(`blitzkrieg_vehicles`, run `20261209T230253Z`: seen at 86.4 s, the run over at 88.9 s).
+
+After every case run the runner also checks the collected scarlog and AI log for such lines ("no
+fatal SCAR or AI error", one check of every case run, failing with the lines), which also fails a run
+whose error came as its case was ending. A case therefore needs no `TZ_ForbidLog` for these errors.
 
 ### Engine facts the harness relies on
 
@@ -136,8 +160,9 @@ Found in the game's own files and confirmed in game on 2026-11-09:
 - `Misc_IsCommandLineOptionSet` and `Misc_GetCommandLineString` read custom options such as
   `-hedgefire_test <token>`.
 - A Lua error in a SCAR rule (`FATAL SCAR ERROR ... Execution has been paused` in the scarlog)
-  pauses every script of the game, the harness's too: the case stops logging and the run ends by
-  timeout. Look for the error in the run's `logs/scarlog.*.txt`. `pcall` catches such errors,
+  pauses every script of the game, the harness's too: the case stops logging, and the runner ends the
+  run at once ([Fatal errors](#fatal-errors)); the error and its stack trace are in the run's
+  `logs/scarlog.*.txt`. `pcall` catches such errors,
   including those of engine functions called with the wrong number of arguments, but not an engine
   function given a wrong argument type ("Invalid parameter 1 (type expected=int, received=nil)"),
   which pauses everything even inside `pcall` (`crew_flight`, run `20261205T194822Z`): check
@@ -297,7 +322,11 @@ Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; th
   (`--enemy-race`), against a passive tester.
 - **The AI writes no log a run collects.** Its `print` and `aitrace` lines appear in no log file, and
   its state has no `Scar_DoString` that reaches SCAR. A case judges the AI by what it does: its queues,
-  resources, squads and buildings.
+  resources, squads and buildings. Its errors do reach a log: the AI log (`ailog.*.txt`, which the runner
+  collects with the others) names a function its scripts lack, the cause of "Fatal AI Error - Execution
+  Paused" on screen, after which that AI does nothing more ("failed to call tactic demand function
+  TacticDemand_NearEnemyClump_M21_Mortar_HE", `blitzkrieg_vehicles`, run `20261209T222447Z`). The runner
+  ends a run at such an error and fails every run whose AI log holds one ([Fatal errors](#fatal-errors)).
 - **Asking the AI a question.** `AI_DoString(player, code)` runs Lua in an AI player's script state.
   The code can answer through something SCAR sees: `probe_ai_state` makes the AI ask its shop for a
   different weapon stand-in per question when the question's condition holds, and records which

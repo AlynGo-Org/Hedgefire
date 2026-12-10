@@ -109,13 +109,13 @@ class FakeGame:
     """A game process that runs until it is killed, on a clock that only time.sleep advances."""
 
     def __init__(self, clock):
-        self.clock, self.pid, self.killed = clock, 4242, False
+        self.clock, self.pid, self.killed, self.returncode = clock, 4242, False, None
 
     def poll(self):
         return -9 if self.killed else None
 
     def kill(self):
-        self.killed = True
+        self.killed, self.returncode = True, -9
 
     def wait(self, timeout=None):
         return -9
@@ -318,7 +318,7 @@ class TimelineTests(unittest.TestCase):
             clock = [100.0]
             with patch.object(runner, 'profile', return_value=profile), \
                     patch.object(runner.time, 'monotonic', side_effect=lambda: clock[0]):
-                watcher = runner.CaptureWatcher('T120000', Path(folder) / 'run')
+                watcher = runner.SessionWatcher('T120000', Path(folder) / 'run')
                 watcher.start(runner.datetime(2000, 1, 1, tzinfo=runner.timezone.utc))
                 watcher.poll(4242)
                 clock[0] = 112.5
@@ -326,6 +326,139 @@ class TimelineTests(unittest.TestCase):
                     stream.write('Hedgefire-TEST|T120000|pass|delivered|after 0 s\nHedgefire-TEST|T120000|info|still being wri')
                 watcher.poll(4242)
         self.assertEqual(watcher.timeline, [[0.0, 'info|harness loaded'], [12.5, 'pass|delivered|after 0 s']])
+
+
+# The game's own lines, from the runs that met them (docs/runtime-testing.md, "Fatal errors").
+SCAR_ERROR = '*FATAL SCAR ERROR: No Squad state Active, all entities have been despawned or destroyed'
+SCAR_PAUSED = 'FATAL Scar Error while running rules - Execution has been paused.'
+AI_ERROR = 'ERROR - Player 1001 AITactic AIPickUpTactic failed to call filter TacticFilter_TrivialReject'
+AI_NOTE = 'Player 1000 is not an AI player'
+AI_HEADER = '-- Log file for all error messages related to the AI --\n\n'
+
+
+class FatalErrorWatchTests(unittest.TestCase):
+    """While the game runs, the watcher finds the first fatal SCAR or AI error of the session's own logs."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='runtime-runner-test-')
+        self.profile = Path(self.temporary.name) / 'My Games' / 'Company of Heroes'
+        self.logs = self.profile / 'LogFiles'
+        self.logs.mkdir(parents=True)
+        self.clock = [100.0]
+        self.patches = [patch.object(runner, 'profile', return_value=self.profile),
+                        patch.object(runner.time, 'monotonic', side_effect=lambda: self.clock[0])]
+        for item in self.patches:
+            item.start()
+        self.watcher = runner.SessionWatcher('T120000', Path(self.temporary.name) / 'run')
+        self.watcher.start(runner.datetime(2000, 1, 1, tzinfo=runner.timezone.utc))
+
+    def tearDown(self):
+        for item in self.patches:
+            item.stop()
+        self.temporary.cleanup()
+
+    def write(self, name, text):
+        with (self.logs / name).open('a', encoding='utf-8') as stream:
+            stream.write(text)
+
+    def test_a_scar_error_in_the_scarlog_is_found_with_its_second(self):
+        self.write('scarlog.2026-12-10.00-40-54.txt', 'Starting SCAR...\nHedgefire-TEST|T120000|info|harness loaded\n')
+        self.watcher.poll(4242)
+        self.assertIsNone(self.watcher.fatal)
+        self.clock[0] = 171.9
+        self.write('scarlog.2026-12-10.00-40-54.txt', f'\n{SCAR_ERROR}\n  Lua  hedgefire_smart_retreat.scar  Ln  469 ((null))\n{SCAR_PAUSED}\n')
+        self.watcher.poll(4242)
+        self.assertEqual(self.watcher.fatal, {'log': 'scarlog.2026-12-10.00-40-54.txt', 'second': 71.9, 'line': SCAR_ERROR})
+        self.assertEqual(self.watcher.timeline, [[0.0, 'info|harness loaded']], 'the case lines are still followed')
+
+    def test_an_ai_error_in_the_sessions_ai_log_is_found_when_the_log_appears(self):
+        self.write('ailog.2026-12-09.10-00-00.txt', AI_HEADER + AI_ERROR + '\n')  # another session's
+        self.write('scarlog.2026-12-10.00-40-54.txt', 'Hedgefire-TEST|T120000|info|harness loaded\n')
+        self.watcher.poll(4242)
+        self.assertIsNone(self.watcher.fatal, 'the AI log of another session is not read')
+        self.write('ailog.2026-12-10.00-40-54.txt', AI_HEADER + AI_NOTE + '\n')
+        self.watcher.poll(4242)
+        self.assertIsNone(self.watcher.fatal, 'a note that is no error does not stop the run')
+        self.clock[0] = 130.0
+        self.write('ailog.2026-12-10.00-40-54.txt', AI_ERROR + '\n')
+        self.watcher.poll(4242)
+        self.assertEqual(self.watcher.fatal, {'log': 'ailog.2026-12-10.00-40-54.txt', 'second': 30.0, 'line': AI_ERROR})
+
+    def test_the_text_inside_a_case_line_is_no_error(self):
+        self.write('scarlog.2026-12-10.00-40-54.txt', 'Hedgefire-TEST|T120000|info|FATAL SCAR ERROR quoted by a case\n')
+        self.watcher.poll(4242)
+        self.assertIsNone(self.watcher.fatal)
+
+
+class StubWatcher:
+    """A watcher that sees a fatal error from a given second of the fake clock on (None: never)."""
+
+    def __init__(self, clock, fatal_at):
+        self.clock, self.fatal_at, self.fatal = clock, fatal_at, None
+
+    def start(self, started):
+        pass
+
+    def poll(self, pid):
+        if self.fatal_at is not None and self.clock[0] >= self.fatal_at:
+            self.fatal = {'log': 'ailog.2026-12-10.00-40-54.txt', 'second': self.clock[0], 'line': AI_ERROR}
+
+
+class FatalErrorLaunchTests(unittest.TestCase):
+    """A fatal error pauses the game's scripts without ending the game: the runner closes it at once instead of
+    waiting for the timeout (blitzkrieg_vehicles, run 20261209T224054Z, waited 687 s after its last line)."""
+
+    def setUp(self):
+        self.now = [0.0]
+        self.game = FakeGame(self.now)
+        self.patches = [patch.object(runner.subprocess, 'Popen', return_value=self.game),
+                        patch.object(runner.time, 'monotonic', side_effect=lambda: self.now[0]),
+                        patch.object(runner.time, 'sleep', side_effect=lambda s: self.now.__setitem__(0, self.now[0] + s))]
+        for item in self.patches:
+            item.start()
+
+    def tearDown(self):
+        for item in self.patches:
+            item.stop()
+
+    def test_a_fatal_error_closes_the_game_after_a_short_grace(self):
+        status, exit_code, attempts = runner.launch(['RelicCOH.exe'], 600, StubWatcher(self.now, 50))
+        self.assertEqual(status, 'fatal_error')
+        self.assertTrue(self.game.killed, 'the game the run started is closed')
+        self.assertGreaterEqual(self.now[0], 50 + runner.FATAL_GRACE, 'the lines written with the error reach the log first')
+        self.assertLess(self.now[0], 50 + runner.FATAL_GRACE + 1)
+        self.assertEqual(len(attempts), 1, 'a fatal error is not a start-up crash and is not retried')
+
+    def test_without_one_the_run_waits_for_its_timeout(self):
+        status, _, _ = runner.launch(['RelicCOH.exe'], 600, StubWatcher(self.now, None))
+        self.assertEqual(status, 'timeout')
+        self.assertGreaterEqual(self.now[0], 600)
+
+
+class FatalErrorCheckTests(unittest.TestCase):
+    """Every case run has the runner's check that the session's scarlog and AI log hold no fatal error."""
+
+    def test_the_check_fails_with_every_fatal_line_and_passes_without_one(self):
+        with tempfile.TemporaryDirectory(prefix='runtime-runner-test-') as folder:
+            scarlog = Path(folder) / 'scarlog.2026-12-10.00-40-54.txt'
+            scarlog.write_text('\n'.join(['Hedgefire-TEST|T120000|info|FATAL SCAR ERROR quoted by a case', '',
+                                          SCAR_ERROR, 'Could not execute rule: Hedgefire_SmartRetreat_Tick', SCAR_PAUSED]),
+                               encoding='utf-8')
+            ailog = Path(folder) / 'ailog.2026-12-10.00-40-54.txt'
+            ailog.write_text(AI_HEADER + AI_NOTE + '\n' + AI_ERROR + '\n', encoding='utf-8')
+            warnings = Path(folder) / 'warnings.2026-12-10.00-40-54.txt'
+            warnings.write_text('ERROR in a log that is not about scripts\n', encoding='utf-8')
+            failed = runner.fatal_errors([scarlog, ailog, warnings])
+            scarlog.write_text('Hedgefire-TEST|T120000|done|checks=1|failures=0|time=40\n', encoding='utf-8')
+            ailog.write_text(AI_HEADER + AI_NOTE + '\n', encoding='utf-8')
+            passed = runner.fatal_errors([scarlog, ailog, warnings])
+        self.assertEqual([(source, kind) for source, kind, _ in failed], [('runner', 'fail')])
+        name, detail = failed[0][2].split('|', 1)
+        self.assertEqual(name, 'no fatal SCAR or AI error')
+        self.assertEqual(detail.split('; '), [f'scarlog.2026-12-10.00-40-54.txt: {SCAR_ERROR}',
+                                              f'scarlog.2026-12-10.00-40-54.txt: {SCAR_PAUSED}',
+                                              f'ailog.2026-12-10.00-40-54.txt: {AI_ERROR}'])
+        self.assertEqual(passed, [('runner', 'pass', 'no fatal SCAR or AI error|none')])
 
 
 class ParseTests(unittest.TestCase):

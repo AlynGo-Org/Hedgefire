@@ -5,7 +5,8 @@ Starts Company of Heroes in a window with a scripted front end (WorldBuilder's l
 into the mod's profile data folder, and a small localexec.lua bootstrap in the game folder loads
 them at mission start. The case sets up the scene, checks the result in the simulation, prints
 Hedgefire-TEST lines (SCAR print goes to the session's scarlog) and quits the game. This script
-then reads the session logs and reports.
+then reads the session logs and reports. A fatal SCAR or AI error, which pauses the game's scripts
+without ending the game, closes the game at once and fails the run.
 
     python scripts/run-runtime-test.py smoke
     python scripts/run-runtime-test.py garrison_repair
@@ -82,6 +83,17 @@ ATTEMPTS = 3
 # (docs/runtime-testing.md, "Speed"). Screenshots are taken at real time.
 DEFAULT_SPEED = 8
 MAX_SPEED = 16
+# Lines after which the game's scripts stop while the game goes on running, so that nothing but the
+# timeout would end the run (docs/runtime-testing.md, "Fatal errors"), by the log that holds them. A SCAR
+# error pauses every rule, the harness's too: "*FATAL SCAR ERROR: ...", then often "FATAL Scar Error while
+# running rules - Execution has been paused."; the four runs that met one ended by timeout. An AI error
+# stops that AI player, with "Fatal AI Error - Execution Paused" on screen: the AI log's "ERROR - Player
+# 1001 AITactic ... failed to call ..."; the case logged nothing after it (blitzkrieg_vehicles, run
+# 20261209T224054Z). The AI log's other lines ("Player 1000 is not an AI player") are notes.
+FATAL_ERRORS = {'scarlog': re.compile(r'^\*?FATAL SCAR ERROR', re.IGNORECASE), 'ailog': re.compile(r'^ERROR\b')}
+# Seconds between a fatal line and closing the game, so that what the game writes with it (a SCAR error's
+# stack trace) reaches the log.
+FATAL_GRACE = 2
 
 
 def documents() -> Path:
@@ -194,6 +206,13 @@ def parse(run_id: str, logs: list[Path]) -> list[tuple[str, str, str]]:
     return lines
 
 
+def listed(found: list[str], shown: int = 5) -> str:
+    """The detail of a runner's check: the first lines found, how many more, or none."""
+    if not found:
+        return 'none'
+    return '; '.join(found[:shown]) + (f' (+{len(found) - shown} more)' if len(found) > shown else '')
+
+
 def forbidden(lines: list[tuple[str, str, str]], logs: list[Path]) -> list[tuple[str, str, str]]:
     """A check for every text the case forbade in the game's own logs (kind 'forbid', TZ_ForbidLog):
     it fails, with the lines that hold it, when a collected log other than a scarlog holds the text in
@@ -207,58 +226,106 @@ def forbidden(lines: list[tuple[str, str, str]], logs: list[Path]) -> list[tuple
     checks = []
     for text in texts:
         found = [f'{name}: {row.strip()}' for name, rows in contents for row in rows if text.lower() in row.lower()]
-        detail = '; '.join(found[:5]) + (f' (+{len(found) - 5} more)' if len(found) > 5 else '') if found else 'none'
-        checks.append(('runner', 'fail' if found else 'pass', f'no log holds {text}|{detail}'))
+        checks.append(('runner', 'fail' if found else 'pass', f'no log holds {text}|{listed(found)}'))
     return checks
 
 
-class CaptureWatcher:
-    """Follows the session's scarlog while the game runs: captures the game window for every
-    Hedgefire-TEST|<token>|capture|<name> line, and notes the wall-clock second (after the game's
+def fatal_errors(logs: list[Path]) -> list[tuple[str, str, str]]:
+    """The runner's check of every case run: it fails, with the lines, when the collected scarlog or AI log
+    holds a fatal error (FATAL_ERRORS), also one that came as the case was ending, and passes otherwise."""
+    found = []
+    for log in logs:
+        pattern = FATAL_ERRORS.get(log.name.split('.', 1)[0])
+        if pattern is not None:
+            found += [f'{log.name}: {row.strip()}' for row in log.read_text(encoding='utf-8', errors='replace').splitlines()
+                      if pattern.search(row)]
+    return [('runner', 'fail' if found else 'pass', f'no fatal SCAR or AI error|{listed(found)}')]
+
+
+class LogTail:
+    """One log file read as the game writes it: each read returns the complete lines added since the
+    last read, none while the file does not exist yet."""
+
+    def __init__(self, path: Path):
+        self.path, self.offset = path, 0
+
+    def read(self) -> list[str]:
+        try:
+            with self.path.open('rb') as stream:
+                stream.seek(self.offset)
+                data = stream.read()
+        except FileNotFoundError:
+            return []
+        complete = data.rfind(b'\n') + 1  # a line still being written is read next time
+        self.offset += complete
+        return data[:complete].decode('utf-8', errors='replace').splitlines()
+
+
+class SessionWatcher:
+    """Follows the session's logs while the game runs. In the scarlog it captures the game window for
+    every Hedgefire-TEST|<token>|capture|<name> line, and notes the wall-clock second (after the game's
     start, at the 0.5 s poll interval) at which each of the run's lines was first seen, which is how
-    game time is compared with real time (the scarlog has no clock)."""
+    game time is compared with real time (the scarlog has no clock). In the scarlog and the AI log it
+    notes the first fatal error (FATAL_ERRORS), on which launch closes the game."""
 
     def __init__(self, token: str, run_dir: Path):
         self.pattern = re.compile(r'Hedgefire-TEST\|' + re.escape(token) + r'\|([^\r\n]+)')
         self.run_dir = run_dir
-        self.offset = 0
-        self.log: Path | None = None
+        self.tails: dict[str, LogTail] = {}
         self.screens: list[dict] = []
         self.timeline: list[list] = []
+        self.fatal: dict | None = None
 
     def start(self, started: datetime) -> None:
-        """Called at each start of the game; the timeline describes the latest start."""
-        self.started, self.log, self.offset = started, None, 0
+        """Called at each start of the game; the timeline and the fatal error describe the latest start."""
+        self.started, self.tails, self.fatal = started, {}, None
         self.clock, self.timeline = time.monotonic(), []
 
     def poll(self, pid: int) -> None:
-        if self.log is None:
+        if not self.tails:
             logs = [path for path in (profile() / 'LogFiles').glob('scarlog.*.txt')
                     if datetime.fromtimestamp(path.stat().st_mtime, timezone.utc) >= self.started]
             if not logs:
                 return
-            self.log = max(logs, key=lambda path: path.stat().st_mtime)
-        with self.log.open('rb') as stream:
-            stream.seek(self.offset)
-            text = stream.read().decode('utf-8', errors='replace')
-        complete = text.rfind('\n') + 1  # a line still being written is read next time
-        self.offset += len(text[:complete].encode('utf-8', errors='replace'))
+            scarlog = max(logs, key=lambda path: path.stat().st_mtime)
+            # Every log of a session is named after the session's start (scarlog.2026-12-10.00-40-54.txt,
+            # ailog.2026-12-10.00-40-54.txt), and the AI log appears with its first line: it is looked for by
+            # that name, because a search of the log folder (14,000 files) takes 60 ms.
+            stamp = scarlog.name[len('scarlog'):]
+            self.tails = {kind: LogTail(scarlog.with_name(kind + stamp)) for kind in FATAL_ERRORS}
         seen = round(time.monotonic() - self.clock, 1)
-        for line in self.pattern.findall(text[:complete]):
-            self.timeline.append([seen, line])
-            if not line.startswith('capture|'):
-                continue
-            name = line.split('|')[1]
-            file = self.run_dir / 'screens' / f'{len(self.screens) + 1:02d}-{re.sub(r"[^A-Za-z0-9_-]+", "-", name)}.png'
-            try:
-                self.screens.append({'name': name, 'file': file.relative_to(self.run_dir).as_posix(), 'method': capture(pid, file)})
-            except (OSError, RuntimeError) as error:
-                self.screens.append({'name': name, 'error': str(error)})
+        for kind, tail in self.tails.items():
+            for line in tail.read():
+                if self.fatal is None and FATAL_ERRORS[kind].search(line):
+                    self.fatal = {'log': tail.path.name, 'second': seen, 'line': line.strip()}
+                if kind == 'scarlog':
+                    self.case_line(line, seen, pid)
+
+    def case_line(self, line: str, seen: float, pid: int) -> None:
+        match = self.pattern.search(line)
+        if not match:
+            return
+        self.timeline.append([seen, match[1]])
+        if not match[1].startswith('capture|'):
+            return
+        name = match[1].split('|')[1]
+        file = self.run_dir / 'screens' / f'{len(self.screens) + 1:02d}-{re.sub(r"[^A-Za-z0-9_-]+", "-", name)}.png'
+        try:
+            self.screens.append({'name': name, 'file': file.relative_to(self.run_dir).as_posix(), 'method': capture(pid, file)})
+        except (OSError, RuntimeError) as error:
+            self.screens.append({'name': name, 'error': str(error)})
 
 
-def launch(command: list[str], timeout: int, watcher: CaptureWatcher | None = None) -> tuple[str, int, list[dict]]:
+def stop(process: subprocess.Popen) -> None:
+    """Close the game this run started."""
+    process.kill()
+    process.wait(timeout=60)
+
+
+def launch(command: list[str], timeout: int, watcher: SessionWatcher | None = None) -> tuple[str, int, list[dict]]:
     """Start the game, retrying starts that crash in the first seconds. Returns the status
-    (exited or timeout), the exit code and the attempts. The watcher takes requested screenshots."""
+    (exited, timeout, or fatal_error when the watcher saw one), the exit code and the attempts. The
+    watcher takes requested screenshots and finds fatal errors."""
     attempts = []
     for _ in range(ATTEMPTS):
         started = datetime.now(timezone.utc)
@@ -269,12 +336,16 @@ def launch(command: list[str], timeout: int, watcher: CaptureWatcher | None = No
         status = 'exited'
         while process.poll() is None:
             if time.monotonic() > deadline:
-                process.kill()
-                process.wait(timeout=60)
+                stop(process)
                 status = 'timeout'
                 break
             if watcher:
                 watcher.poll(process.pid)
+                if watcher.fatal:
+                    time.sleep(FATAL_GRACE)
+                    stop(process)
+                    status = 'fatal_error'
+                    break
             time.sleep(0.5)
         seconds = (datetime.now(timezone.utc) - started).total_seconds()
         crashed = status == 'exited' and process.returncode == STARTUP_CRASH_CODE and seconds < STARTUP_SECONDS
@@ -361,7 +432,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     command = case_command(token, speed, executable, game_options, sound)
 
     started = datetime.now(timezone.utc)
-    watcher = CaptureWatcher(token, run_dir)
+    watcher = SessionWatcher(token, run_dir)
     with TestFiles(case_file, fields):
         shutil.copy2(LAUNCHER, run_dir / 'launcher.lua')  # kept for troubleshooting
         status, exit_code, attempts = launch(command, timeout, watcher)
@@ -375,6 +446,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
             collected.append(target)
     lines = parse(token, collected)
     lines += forbidden(lines, collected)
+    lines += fatal_errors(collected)
     kinds = [kind for _, kind, _ in lines]
     failures = [text for _, kind, text in lines if kind == 'fail']
     startup_crashes = sum(1 for attempt in attempts if attempt['startup_crash'])
@@ -392,6 +464,8 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
         'ally_race': ally_race, 'game_options': dict(game_options or []), 'win_condition': win_condition,
         'recording': recording, 'playback': replay,
         'speed': speed, 'deployment_checked': check_deployment, 'status': status, 'exit_code': exit_code, 'seconds': seconds,
+        # The first fatal line seen while the game ran (log, wall second after the start, line), which closed it.
+        'fatal_error': watcher.fatal,
         'attempts': attempts, 'startup_crashes': startup_crashes, 'passed': passed, 'screens': watcher.screens,
         'checks': sum(1 for kind in kinds if kind in ('pass', 'fail')), 'failures': failures,
         'command': [executable.name, *command[1:]],
