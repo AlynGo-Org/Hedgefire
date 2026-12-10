@@ -6269,6 +6269,12 @@
       "node": "upgrade/royal_engineers_11.rgd"
     }
   ],
+  "display_gates": [
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
+      "hidden_by": "upgrade/royal_engineers.rgd"
+    }
+  ],
   "veterancy_icons": [
     {
       "squad": "sbps/races/allies/vehicles/m24_chaffee_squad.rgd",
@@ -9303,7 +9309,7 @@
       "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
       "from": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
       "gates": 0,
-      "sha256": "d2ca07b3b934914645f8196d237bdeb710e9c2eeb8f293e20c1a1ccf1644d935"
+      "sha256": "0d10de4195ceac36ac151bb66958c70b8c2d2c9ef752636ecaf5fdd89b7a5751"
     },
     {
       "file": "medals/reward_cw_01_wasp_carrier.rgd",

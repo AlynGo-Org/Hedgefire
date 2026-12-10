@@ -1,119 +1,219 @@
--- Case: Blitzkrieg's US vehicles in Hedgefire's production buildings (docs/blitzkrieg-vehicles.md, "As built";
--- plan docs/plans/2026-12-09-blitzkrieg-vehicles-us.md, Task 5). The US opponent is the AI: no script call makes
--- a building produce a squad for the tester and the owner's posted clicks do not cover vehicle buttons
--- (docs/runtime-testing.md), so the AI makes each vehicle in its building, asked through its own production
--- (AI_DoString and Request_Production, as game_options asks). Its doctrine changes from phase to phase
--- (Player_RemoveUpgrade, Cmd_InstantUpgrade); its Motor Pool, Tank Depot, Supply Yard and Weapon Support Center
--- stand beside its start, with the vehicles' research and room for vehicles. Checks:
+-- Case: Blitzkrieg's vehicles in Hedgefire's production buildings, for the army of the run (--race: the US,
+-- docs/blitzkrieg-vehicles.md "As built" and plan docs/plans/2026-12-09-blitzkrieg-vehicles-us.md, Task 5; the
+-- British, "As built (British, 2026-12-10)" and plan docs/plans/2026-12-10-blitzkrieg-vehicles-british.md,
+-- Task 4). The opponent is the AI of the same army: no script call makes a building produce a squad for the
+-- tester and the owner's posted clicks do not cover vehicle buttons (docs/runtime-testing.md), so the AI makes
+-- each vehicle in its building, asked through its own production (AI_DoString and Request_Production, as
+-- game_options asks). Its doctrine and rewards change from phase to phase (Player_RemoveUpgrade,
+-- Cmd_InstantUpgrade); its producers stand beside its start: the US Motor Pool, Tank Depot, Supply Yard and
+-- Weapon Support Center with the vehicles' research; the British HQ truck it starts with, a Field Support and
+-- an Armoured Command truck set up beside it, and the officers whose upgrades the trucks' vehicles need (the
+-- race's start actions hold each while its Lieutenant, Captain or Command Tank lives). Checks:
 -- 0. every vehicle's squad blueprint exists (a build without the copies has none: the case ends there);
--- 1. by phase (no doctrine; Armor with the M24 reward; Infantry; Infantry with the M36B1 reward; Airborne),
---    the AI asked for each vehicle the phase's gates allow makes it in its building; with no doctrine (the
---    lobby's Company Commanders off, the owner's "as with no doctrine") neither the M16 nor the M15A1;
--- 2. the tester's Motor Pool, Tank Depot and HQ panels captured with no doctrine, Armor and Infantry, the
---    Motor Pool's and Tank Depot's submenu opened and closed by their toggle (Cmd_Ability; the mark held
---    while open), for the owner's eyes and the agent's;
+-- 1. by phase, the AI asked for each vehicle the phase's gates allow makes it in its building, and the
+--    vehicles a phase's gates refuse are not made: US no doctrine (the lobby's Company Commanders off, the
+--    owner's "as with no doctrine": neither the M16 nor the M15A1), Armor with the M24 reward, Infantry,
+--    Infantry with the M36B1 reward, Airborne; British no doctrine (neither the Autocar, the Tetrarch nor the
+--    Comet), the Royal Engineers (with the stock tree's node 11, which Blitzkrieg's AVRE keeps), the Royal
+--    Commandos, the Commandos with the Tetrarch CS reward, the Royal Canadian Artillery, the Wasp reward, the
+--    C15TA reward (in place of the Kangaroo, which it refuses);
+-- 2. the tester's producers' panels captured by doctrine, each submenu opened and closed by its toggle
+--    (Cmd_Ability; the mark held while open), or refused where its toggle needs a doctrine (the British
+--    Armoured Command truck's, the Royal Engineers); on the British HQ truck, a shop page and the submenu
+--    never open together (the toggle refused while a page is open, a page button refused on the submenu);
 -- 3. every vehicle, spawned for the tester on a clear lane: its hit points are the scaled ones
 --    (reports/blitzkrieg-vehicles-verification.json), it drives 20 m, and an armed one fires at a target in
---    its range within 60 s (an unarmed truck for the guns, an enemy line squad held up for the rest, the
---    Calliope jeep's and the Priest's barrages at the line squad's spot; behind the M15A1, whose mount
---    faces the rear): the
---    target loses health, or the vehicle reads as attacking at two moments 1.5 s apart.
+--    its range within 60 s (an unarmed truck for the guns, an enemy line squad held up for the rest; a
+--    barrage at the line squad's spot for the Calliope jeep and the Priest; behind the M15A1, whose mount
+--    faces the rear): the target loses health, or the vehicle reads as attacking at two moments 1.5 s apart.
 -- The AI's own unit purchases are off while it makes the vehicles, and its state is logged every minute.
--- The copied actions (firing shockwaves, tracers, the HE and HEAT rounds' hits) must load: forbidden in the logs.
+-- The copied actions (firing shockwaves, tracers, the rounds' hits) must load: forbidden in the logs.
 -- Run: python scripts/run-runtime-test.py blitzkrieg_vehicles --race allies --enemy-race allies --timeout 2400 --game-option SLOC=1
+--      python scripts/run-runtime-test.py blitzkrieg_vehicles --race allies_commonwealth --enemy-race allies_commonwealth --timeout 2400 --game-option SLOC=1
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
-TZ_WATCHDOG_SECONDS = 5000
+TZ_WATCHDOG_SECONDS = 6000
 local LANE = 100
 -- Long enough for a mortar's second round (the M21's: 25 to 38 s after the order, run 20261210T000443Z).
 local FIRE_SECONDS = 60
 local PHASE_SECONDS = 900
 local REFUSED_SECONDS = 120
-
-local V = "sbps/races/allies/vehicles/"
--- Each vehicle: its squad (under V), the building that makes it, the phase that allows it, the target it is
--- tested on and the target's distance (inside its main weapon's range), the hit points of its entity as the
--- build scaled them, and the barrage ability of a rocket launcher.
-local VEHICLES = {
-	{id = "m21_halftrack_squad", building = "motorpool", phase = "none", target = "infantry", distance = 45, hp = 315},
-	{id = "stuart_squad", building = "motorpool", phase = "none", target = "vehicle", distance = 30, hp = 300},
-	{id = "m20_recon_vehicle_squad", building = "motorpool", phase = "none", target = "infantry", distance = 25, hp = 125},
-	{id = "m3_halftrack_t48_squad", building = "motorpool", phase = "none", target = "vehicle", distance = 35, hp = 315},
-	{id = "deuce_and_a_half_cckw_squad_ammo", building = "hq", phase = "none", target = "none", hp = 100},
-	{id = "jeep_squad", building = "hq", phase = "none", target = "infantry", distance = 25, hp = 185},
-	{id = "deuce_and_a_half_cckw_squad", building = "hq", phase = "none", target = "none", hp = 100},
-	{id = "jeep_calliope_squad", building = "motorpool", phase = "armor", target = "barrage", distance = 60, hp = 185,
-		barrage = "abilities/ally_fire_jeep_calliope.lua"},
-	{id = "m24_chaffee_squad", building = "motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 342.86},
-	{id = "m20_command_vehicle_squad", building = "motorpool", phase = "armor", target = "infantry", distance = 25, hp = 125},
-	-- Its mount faces the rear and turns 145 degrees either way (Blitzkrieg's data), so the 70 degrees ahead,
-	-- behind the cab, are out of its reach and it does not turn its hull: its target stands behind it (with
-	-- the target ahead it held one for 30 s and never fired, run 20261209T234013Z).
-	{id = "m15a1_halftrack_squad", building = "motorpool", phase = "armor", target = "infantry", distance = 25, hp = 200, behind = true},
-	{id = "m26_pershing_heavy_tank_build", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 990},
-	{id = "m4a3_sherman_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 700},
-	{id = "m4a3e2_jumbo_sherman_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 750},
-	{id = "m36_jackson_tank_destroyer", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 436.36},
-	{id = "m4_sherman105_armor_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 636},
-	{id = "m18_hellcat_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 400},
-	{id = "m4a3e8_sherman_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 700},
-	{id = "jeep_recoilless_squad", building = "hq", phase = "armor", target = "vehicle", distance = 25, hp = 185},
-	{id = "wc54_dodge_squad", building = "motorpool", phase = "infantry", target = "none", hp = 200},
-	{id = "autocar_75mm_squad", building = "motorpool", phase = "infantry", target = "vehicle", distance = 30, hp = 315},
-	{id = "m16_halftrack_squad", building = "motorpool", phase = "infantry", target = "infantry", distance = 25, hp = 315},
-	{id = "m8_scott_squad", building = "motorpool", phase = "infantry", target = "infantry", distance = 30, hp = 300},
-	{id = "m4a3e2_76mm_jumbo_sherman_squad", building = "2nd_motorpool", phase = "infantry", target = "vehicle", distance = 30, hp = 750},
-	-- Ordered to attack a squad 50 m ahead, the Priest drives up to it and fires its machine gun, not its
-	-- 105 mm (run 20261210T012941Z: three times to 1.6 m in 15 s; once it did not get there in 60 s, run
-	-- 20261210T012529Z): its gun fires by its barrage, as a player fires it.
-	{id = "priest_infantry_squad", building = "2nd_motorpool", phase = "infantry", target = "barrage", distance = 50, hp = 400,
-		barrage = "abilities/allies_priest_barrage_ability.lua"},
-	{id = "jeep_50cal_squad", building = "hq", phase = "infantry", target = "infantry", distance = 25, hp = 185},
-	{id = "m36b1_jackson_tank_destroyer", building = "2nd_motorpool", phase = "infantry_m36b1", target = "vehicle", distance = 30, hp = 509.09},
-	{id = "jeep_50cal_armored_squad", building = "hq", phase = "airborne", target = "infantry", distance = 25, hp = 185},
-}
--- The player upgrades of each phase (doctrines and rewards); every other doctrine and reward is removed.
-local DOCTRINES = {"upgrade/allied_armor.lua", "upgrade/allied_infantry.lua", "upgrade/allied_airborne.lua",
-	"upgrade/upgrade_allied_m24.lua", "upgrade/upgrade_allied_m36b1.lua"}
-local PHASES = {
-	{name = "none", upgrades = {}, refused = {"m16_halftrack_squad", "m15a1_halftrack_squad"}},
-	{name = "armor", upgrades = {"upgrade/allied_armor.lua", "upgrade/upgrade_allied_m24.lua"}},
-	{name = "infantry", upgrades = {"upgrade/allied_infantry.lua"}},
-	{name = "infantry_m36b1", upgrades = {"upgrade/allied_infantry.lua", "upgrade/upgrade_allied_m36b1.lua"}},
-	{name = "airborne", upgrades = {"upgrade/allied_airborne.lua"}},
-}
-local RESEARCH = {"upgrade/allies/research/motorpool_upgrade.lua", "upgrade/allies/research/tank_depot_upgrade.lua",
-	"upgrade/allies/research/tank_depot_upgrade_2.lua", "upgrade/allies/armory_hvss.lua", "upgrade/allies/armory_advanced_self_repair.lua"}
-local B = "ebps/races/allies/buildings/"
--- The AI's buildings, each at {metres towards the centre, metres aside} from its start: the vehicles'
--- buildings, and the Barracks, which the HQ's jeep and CCKW truck require (Blitzkrieg's condition).
-local AI_BUILDINGS = {{"motorpool", 30, -45}, {"2nd_motorpool", 30, -15}, {"quarter_master", 30, 15}, {"support_weapons", 30, 45},
-	{"barracks", 60, 0}}
-local SUBMENU = "abilities/building_submenue.lua"
 local MARK = "upgrade/ability_lock_out_submenue.lua"
-local TRUCK = "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.lua"
-local LINE = "sbps/races/allies/soldiers/rifleman_squad.lua"
 
--- The copied actions and the rounds' hits the vehicles fire with (config/blitzkrieg-copies.json art).
-for _, name in ipairs({"shockwave_tank_medium", "shockwave_tank_m10", "shockwave_tank_m36", "shockwave_tank_jumbo_76",
-	"shockwave_tank_sherman_105", "shockwave_halftrack_251_22", "hvap_tracer_sherman_m4a3", "hvap_tracer_sherman_m4a3e2"}) do
-	TZ_ForbidLog("unable to load action [weapons\\splash_damage\\" .. name)
-end
-for _, name in ipairs({"hit_shell_he_75mm", "hit_shell_heat", "deflect_shell_he_75mm", "deflect_shell_heat"}) do
-	TZ_ForbidLog("unable to load action [weapons\\" .. name)
-end
--- An AI function a vehicle's tactics name and the AI lacks stops the AI ("Fatal AI Error"; the AI log:
--- "failed to call tactic demand function TacticDemand_NearEnemyClump_M21_Mortar_HE", run 20261209T222447Z):
--- the runner ends and fails such a run (docs/runtime-testing.md, "Fatal errors").
+local US = "sbps/races/allies/vehicles/"
+local CW = "sbps/races/allies_commonwealth/vehicles/"
+local CWS = "sbps/races/allies_commonwealth/soldiers/"
+-- Per army: each vehicle (its squad under `squads`, the producer that makes it, the phase that allows it,
+-- the target it is tested on and the target's distance, inside its main weapon's range, the hit points of
+-- its entity as the build scaled them, and the barrage ability of a rocket launcher or howitzer); the
+-- doctrines and rewards the phases switch; the phases (the upgrades each holds, the vehicles it refuses);
+-- the research the AI and the tester hold; the AI's producers and officers; the tester's panels.
+local ARMIES = {
+	allies = {
+		squads = US,
+		vehicles = {
+			{id = "m21_halftrack_squad", building = "motorpool", phase = "none", target = "infantry", distance = 45, hp = 315},
+			{id = "stuart_squad", building = "motorpool", phase = "none", target = "vehicle", distance = 30, hp = 300},
+			{id = "m20_recon_vehicle_squad", building = "motorpool", phase = "none", target = "infantry", distance = 25, hp = 125},
+			{id = "m3_halftrack_t48_squad", building = "motorpool", phase = "none", target = "vehicle", distance = 35, hp = 315},
+			{id = "deuce_and_a_half_cckw_squad_ammo", building = "hq", phase = "none", target = "none", hp = 100},
+			{id = "jeep_squad", building = "hq", phase = "none", target = "infantry", distance = 25, hp = 185},
+			{id = "deuce_and_a_half_cckw_squad", building = "hq", phase = "none", target = "none", hp = 100},
+			{id = "jeep_calliope_squad", building = "motorpool", phase = "armor", target = "barrage", distance = 60, hp = 185,
+				barrage = "abilities/ally_fire_jeep_calliope.lua"},
+			{id = "m24_chaffee_squad", building = "motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 342.86},
+			{id = "m20_command_vehicle_squad", building = "motorpool", phase = "armor", target = "infantry", distance = 25, hp = 125},
+			-- Its mount faces the rear and turns 145 degrees either way (Blitzkrieg's data), so the 70 degrees
+			-- ahead, behind the cab, are out of its reach and it does not turn its hull: its target stands behind
+			-- it (with the target ahead it held one for 30 s and never fired, run 20261209T234013Z).
+			{id = "m15a1_halftrack_squad", building = "motorpool", phase = "armor", target = "infantry", distance = 25, hp = 200, behind = true},
+			{id = "m26_pershing_heavy_tank_build", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 990},
+			{id = "m4a3_sherman_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 700},
+			{id = "m4a3e2_jumbo_sherman_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 750},
+			{id = "m36_jackson_tank_destroyer", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 436.36},
+			{id = "m4_sherman105_armor_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 636},
+			{id = "m18_hellcat_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 400},
+			{id = "m4a3e8_sherman_squad", building = "2nd_motorpool", phase = "armor", target = "vehicle", distance = 30, hp = 700},
+			{id = "jeep_recoilless_squad", building = "hq", phase = "armor", target = "vehicle", distance = 25, hp = 185},
+			{id = "wc54_dodge_squad", building = "motorpool", phase = "infantry", target = "none", hp = 200},
+			{id = "autocar_75mm_squad", building = "motorpool", phase = "infantry", target = "vehicle", distance = 30, hp = 315},
+			{id = "m16_halftrack_squad", building = "motorpool", phase = "infantry", target = "infantry", distance = 25, hp = 315},
+			{id = "m8_scott_squad", building = "motorpool", phase = "infantry", target = "infantry", distance = 30, hp = 300},
+			{id = "m4a3e2_76mm_jumbo_sherman_squad", building = "2nd_motorpool", phase = "infantry", target = "vehicle", distance = 30, hp = 750},
+			-- Ordered to attack a squad 50 m ahead, the Priest drives up to it and fires its machine gun, not
+			-- its 105 mm (run 20261210T012941Z: three times to 1.6 m in 15 s; once it did not get there in 60 s,
+			-- run 20261210T012529Z): its gun fires by its barrage, as a player fires it.
+			{id = "priest_infantry_squad", building = "2nd_motorpool", phase = "infantry", target = "barrage", distance = 50, hp = 400,
+				barrage = "abilities/allies_priest_barrage_ability.lua"},
+			{id = "jeep_50cal_squad", building = "hq", phase = "infantry", target = "infantry", distance = 25, hp = 185},
+			{id = "m36b1_jackson_tank_destroyer", building = "2nd_motorpool", phase = "infantry_m36b1", target = "vehicle", distance = 30, hp = 509.09},
+			{id = "jeep_50cal_armored_squad", building = "hq", phase = "airborne", target = "infantry", distance = 25, hp = 185},
+		},
+		-- The player upgrades of each phase (doctrines and rewards); every other one of these is removed.
+		doctrines = {"upgrade/allied_armor.lua", "upgrade/allied_infantry.lua", "upgrade/allied_airborne.lua",
+			"upgrade/upgrade_allied_m24.lua", "upgrade/upgrade_allied_m36b1.lua"},
+		phases = {
+			{name = "none", upgrades = {}, refused = {"m16_halftrack_squad", "m15a1_halftrack_squad"}},
+			{name = "armor", upgrades = {"upgrade/allied_armor.lua", "upgrade/upgrade_allied_m24.lua"}},
+			{name = "infantry", upgrades = {"upgrade/allied_infantry.lua"}},
+			{name = "infantry_m36b1", upgrades = {"upgrade/allied_infantry.lua", "upgrade/upgrade_allied_m36b1.lua"}},
+			{name = "airborne", upgrades = {"upgrade/allied_airborne.lua"}},
+		},
+		research = {"upgrade/allies/research/motorpool_upgrade.lua", "upgrade/allies/research/tank_depot_upgrade.lua",
+			"upgrade/allies/research/tank_depot_upgrade_2.lua", "upgrade/allies/armory_hvss.lua", "upgrade/allies/armory_advanced_self_repair.lua"},
+		-- The AI's buildings, each at {metres towards the centre, metres aside} from its start: the vehicles'
+		-- buildings, and the Barracks, which the HQ's jeep and CCKW truck require (Blitzkrieg's condition).
+		ai_buildings = {{"motorpool", 30, -45}, {"2nd_motorpool", 30, -15}, {"quarter_master", 30, 15}, {"support_weapons", 30, 45},
+			{"barracks", 60, 0}},
+		buildings = "ebps/races/allies/buildings/",
+		ai_trucks = {},
+		officers = {},
+		-- The tester's producers whose panels are captured: placed buildings, and its starting HQ.
+		panels = {
+			{name = "motorpool", kind = "building", at = {30, 20}, submenu = "abilities/building_submenue.lua"},
+			{name = "2nd_motorpool", kind = "building", at = {30, 50}, submenu = "abilities/building_submenue.lua"},
+			{name = "hq", kind = "start"},
+		},
+		panel_doctrines = {{name = "none", upgrades = {}}, {name = "armor", upgrades = {"upgrade/allied_armor.lua"}},
+			{name = "infantry", upgrades = {"upgrade/allied_infantry.lua"}}},
+		start = "ebps/races/allies/buildings/hq.lua",
+		truck = US .. "deuce_and_a_half_cckw_squad.lua",
+		line = "sbps/races/allies/soldiers/rifleman_squad.lua",
+		-- The copied actions and the rounds' hits the vehicles fire with (config/blitzkrieg-copies.json art).
+		actions = {"shockwave_tank_medium", "shockwave_tank_m10", "shockwave_tank_m36", "shockwave_tank_jumbo_76",
+			"shockwave_tank_sherman_105", "shockwave_halftrack_251_22", "hvap_tracer_sherman_m4a3", "hvap_tracer_sherman_m4a3e2"},
+		hits = {"hit_shell_he_75mm", "hit_shell_heat", "deflect_shell_he_75mm", "deflect_shell_heat"},
+	},
+	allies_commonwealth = {
+		squads = CW,
+		vehicles = {
+			{id = "c15ta_sanni_truck_squad", building = "hq", phase = "none", target = "none", hp = 100},
+			{id = "daimler_scout_car_squad", building = "hq", phase = "none", target = "infantry", distance = 25, hp = 110},
+			{id = "daimler_mk1_armoured_car_squad", building = "hq", phase = "none", target = "vehicle", distance = 30, hp = 140},
+			{id = "stuart_recce_squad", building = "field", phase = "none", target = "infantry", distance = 20, hp = 257.14},
+			{id = "m3_halftrack_t48_squad", building = "field", phase = "none", target = "vehicle", distance = 35, hp = 315},
+			{id = "m16_halftrack_squad", building = "field", phase = "none", target = "infantry", distance = 25, hp = 315},
+			{id = "m21_halftrack_squad", building = "field", phase = "none", target = "infantry", distance = 45, hp = 315},
+			{id = "kangaroo_carrier_squad_build", building = "field", phase = "none", target = "infantry", distance = 20, hp = 550},
+			{id = "hedgefire_bk_staghound_armoured_car_squad", building = "field", phase = "none", target = "vehicle", distance = 30, hp = 450},
+			{id = "crusader_aa_squad", building = "armour", phase = "none", target = "infantry", distance = 25, hp = 636},
+			{id = "sherman_v_squad", building = "armour", phase = "none", target = "vehicle", distance = 30, hp = 636},
+			{id = "bren_carrier_re_repair_squad", building = "hq", phase = "royal_engineers", target = "none", hp = 196.70},
+			{id = "m10_achilles", building = "armour", phase = "royal_engineers", target = "vehicle", distance = 35, hp = 363.64},
+			{id = "comet_squad", building = "armour", phase = "royal_engineers", target = "vehicle", distance = 30, hp = 700},
+			{id = "churchill_build_squad", building = "armour", phase = "royal_engineers", target = "vehicle", distance = 30, hp = 700},
+			{id = "churchill_build_ra_squad", building = "armour", phase = "royal_engineers", target = "vehicle", distance = 30, hp = 700},
+			{id = "churchill_mk_vi_squad", building = "armour", phase = "royal_engineers", target = "vehicle", distance = 30, hp = 700},
+			{id = "churchill_mk_vii_qf_75mm_squad", building = "armour", phase = "royal_engineers", target = "vehicle", distance = 30, hp = 1120},
+			{id = "churchill_95mm_squad", building = "armour", phase = "royal_engineers", target = "infantry", distance = 30, hp = 700},
+			{id = "hedgefire_bk_churchill_avre_squad", building = "armour", phase = "royal_engineers", target = "infantry", distance = 25, hp = 700},
+			{id = "tetrarch_squad_build", building = "field", phase = "royal_commandos", target = "vehicle", distance = 30, hp = 300},
+			{id = "tetrarch_cs_squad_build", building = "field", phase = "royal_commandos_cs", target = "infantry", distance = 30, hp = 300},
+			{id = "autocar_75mm_squad", building = "field", phase = "royal_canadian_artillery", target = "vehicle", distance = 30, hp = 315},
+			{id = "bren_carrier_wasp_squad", building = "hq", phase = "wasp", target = "infantry", distance = 20, hp = 215},
+			{id = "c15ta_armoured_truck_squad", building = "field", phase = "c15ta", target = "none", hp = 100},
+		},
+		-- The stock Royal Engineers' nodes 10 and 11: Blitzkrieg's AVRE keeps node 11 as the stock one, which
+		-- needs node 10 in the stock tree.
+		doctrines = {"upgrade/royal_engineers.lua", "upgrade/royal_commandos.lua", "upgrade/royal_canadian_artillery.lua",
+			"upgrade/royal_engineers_10.lua", "upgrade/royal_engineers_11.lua",
+			"upgrade/upgrade_cw_tetrarch_cs.lua", "upgrade/upgrade_cw_wasp_uc.lua", "upgrade/upgrade_british_c15ta.lua"},
+		phases = {
+			{name = "none", upgrades = {}, refused = {"autocar_75mm_squad", "tetrarch_squad_build", "comet_squad"}},
+			{name = "royal_engineers", upgrades = {"upgrade/royal_engineers.lua", "upgrade/royal_engineers_10.lua", "upgrade/royal_engineers_11.lua"}},
+			{name = "royal_commandos", upgrades = {"upgrade/royal_commandos.lua"}},
+			{name = "royal_commandos_cs", upgrades = {"upgrade/royal_commandos.lua", "upgrade/upgrade_cw_tetrarch_cs.lua"}},
+			{name = "royal_canadian_artillery", upgrades = {"upgrade/royal_canadian_artillery.lua"}},
+			{name = "wasp", upgrades = {"upgrade/upgrade_cw_wasp_uc.lua"}},
+			{name = "c15ta", upgrades = {"upgrade/upgrade_british_c15ta.lua"}, refused = {"kangaroo_carrier_squad_build"}},
+		},
+		research = {},
+		ai_buildings = {},
+		-- The AI's Field Support and Armoured Command trucks, each at the first of its spots {metres towards the
+		-- centre, metres aside} from its start that lies in its territory (the eastern start's 40, -30 does not:
+		-- run 20261210T074650Z), set up there as a player sets them up (the harness's TZ_TruckSetupSteps).
+		ai_trucks = {{name = "field", squad = CW .. "soldiers_hq_squad.lua", at = {{40, -30}, {30, -10}, {45, 5}}},
+			{name = "armour", squad = CW .. "armoured_hq_squad.lua", at = {{40, 30}, {50, 20}, {30, 45}}}},
+		-- The officers whose upgrades the trucks' vehicles need, given to the AI and to the tester.
+		officers = {CWS .. "lieutenant.lua", CWS .. "captain.lua", CW .. "command_tank_squad.lua"},
+		officer_upgrades = {"upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.lua", "upgrade/allies_cw/commonwealth_building_captain_upgrade.lua",
+			"upgrade/allies_cw/commonwealth_building_command_tank_upgrade.lua"},
+		-- The tester's HQ truck at its start (a weapon shop too) and its two other trucks, placed and set up.
+		panels = {
+			{name = "hq", kind = "start", submenu = "abilities/building_submenue_cw.lua", shop = true},
+			{name = "field", kind = "truck", squad = CW .. "soldiers_hq_squad.lua", at = {30, 25}, submenu = "abilities/building_submenue.lua"},
+			{name = "armour", kind = "truck", squad = CW .. "armoured_hq_squad.lua", at = {30, 55}, submenu = "abilities/building_submenue_cw_armoured_truck.lua",
+				needs = "upgrade/royal_engineers.lua"},
+		},
+		panel_doctrines = {{name = "none", upgrades = {}}, {name = "royal_engineers", upgrades = {"upgrade/royal_engineers.lua"}},
+			{name = "royal_commandos", upgrades = {"upgrade/royal_commandos.lua"}},
+			{name = "royal_canadian_artillery", upgrades = {"upgrade/royal_canadian_artillery.lua"}}},
+		start = "ebps/races/allies_commonwealth/vehicles/hq.lua",
+		truck = CW .. "c15ta_sanni_truck_squad.lua",
+		line = CWS .. "tommy_squad.lua",
+		actions = {"shockwave_tank_achilles", "shockwave_tank_comet", "shockwave_tank_large"},
+		hits = {"hit_nebelwerfer_low_angle", "deflect_nebelwerfer_low_angle"},
+	},
+}
 
 local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local army = ARMIES[race]
 local enemy = nil
 for i = 1, World_GetPlayerCount() do
 	local player = World_GetPlayerAt(i)
 	if player ~= me then enemy = player end
 end
+if army ~= nil then
+	for _, name in ipairs(army.actions) do TZ_ForbidLog("unable to load action [weapons\\splash_damage\\" .. name) end
+	for _, name in ipairs(army.hits) do TZ_ForbidLog("unable to load action [weapons\\" .. name) end
+end
+-- An AI function a vehicle's tactics name and the AI lacks stops the AI ("Fatal AI Error"; the AI log:
+-- "failed to call tactic demand function TacticDemand_NearEnemyClump_M21_Mortar_HE", run 20261209T222447Z):
+-- the runner ends and fails such a run (docs/runtime-testing.md, "Fatal errors").
+
 local function f(value) return string.format("%.1f", value) end
-local function bp(id) return BP_GetSquadBlueprint(V .. id .. ".lua") end
+local function bp(id) return BP_GetSquadBlueprint(army.squads .. id .. ".lua") end
 local function countOf(player, id)
 	local wanted, count = BP_GetID(bp(id)), 0
 	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
@@ -136,8 +236,24 @@ local function near(player, d, across)
 	if start.x > 0 then sx = -1 end
 	return World_Pos(start.x + sx * d, start.y, start.z + across)
 end
+local function holdsAll(player, upgrades)
+	for _, upgrade in ipairs(upgrades or {}) do
+		if not Player_HasUpgrade(player, BP_GetUpgradeBlueprint(upgrade)) then return false end
+	end
+	return true
+end
+-- Spawn `squads` (paths) for `player` at `position`, invulnerable: the officers.
+local function spawnOfficers(player, position, name)
+	for i, squad in ipairs(army.officers) do
+		local group = SGroup_CreateIfNotFound("tz_bv_" .. name .. "_officer_" .. i)
+		Util_CreateSquads(player, group, BP_GetSquadBlueprint(squad), position)
+		pcall(SGroup_SetInvulnerable, group, true)
+	end
+end
 local missing = {}
 local state = {made = {}}
+local aiTrucks = {}  -- name -> sgroup of the AI's truck
+local aiSpots = {}   -- name -> where it stands, in the AI's territory
 -- What the AI has to make the vehicles with: its resources, its population against its caps, its squads.
 local function aiState()
 	local squads = 0
@@ -149,55 +265,82 @@ local function aiState()
 end
 
 local steps = {
+	{name = "the army", run = function()
+		TZ_Check("the army of the run has vehicles to test", army ~= nil, tostring(race))
+	end},
+	{name = "an army", poll = function() return army ~= nil end, timeout = 1, required = true},
 	{name = "blueprints", run = function()
-		for _, v in ipairs(VEHICLES) do
+		for _, v in ipairs(army.vehicles) do
 			local ok = pcall(bp, v.id)
 			if not ok then table.insert(missing, v.id) end
 		end
 		TZ_Check("every vehicle's squad blueprint exists", table.getn(missing) == 0, table.getn(missing) .. " missing: " .. table.concat(missing, ", "))
 	end},
 	{name = "the blueprints are there", poll = function() return table.getn(missing) == 0 end, timeout = 1, required = true},
-	{name = "the AI's buildings, research and room", run = function()
-		TZ_Check("the opponent is the US AI", enemy ~= nil and Player_GetRaceName(enemy) == "allies" and AI_IsAIPlayer(enemy), tostring(enemy and Player_GetRaceName(enemy)))
+	{name = "the AI's producers, research and room", run = function()
+		TZ_Check("the opponent is the " .. race .. " AI", enemy ~= nil and Player_GetRaceName(enemy) == race and AI_IsAIPlayer(enemy), tostring(enemy and Player_GetRaceName(enemy)))
 		-- Room for vehicles (an army's vehicle cap starts at its race's base, 0: game_options); the game
 		-- holds them at 25 vehicles and 125 personnel (run 20261209T233434Z).
 		Player_SetMaxPopulation(enemy, CT_Vehicle, 200)
 		if CT_Personnel ~= nil then Player_SetMaxPopulation(enemy, CT_Personnel, 300) end
 		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(enemy, resource, 30000) end
 		-- The AI's own unit purchases off (the stock designers' switch, which Hedgefire's weapon purchases
-		-- obey too), so that its buildings make the vehicles asked for: with them on, the AI filled its
+		-- obey too), so that its producers make the vehicles asked for: with them on, the AI filled its
 		-- population, 124 of 125 at game second 660, and made nothing more (run 20261209T233434Z).
 		local off, problem = pcall(AI_DoString, enemy, "EnableComponent(false, COMPONENT_BuildUnits)")
 		TZ_Check("the AI's own unit purchases are off", off, tostring(problem))
-		-- The AI spends what it is given on its own army too: the tester's HQ, whose panel is captured
-		-- later, stands whatever it sends.
-		local hq = EGroup_CreateIfNotFound("tz_bv_me_hq")
-		EGroup_Clear(hq)
-		local found = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, {BP_GetEntityBlueprint(B .. "hq.lua")})
-		if found ~= nil then
-			EGroup_Add(hq, found)
-			local ok, problem = pcall(EGroup_SetInvulnerable, hq, true)
-			if not ok then TZ_Log("info", "the tester's HQ is not invulnerable: " .. tostring(problem)) end
-		end
-		for _, building in ipairs(AI_BUILDINGS) do
+		-- The AI spends what it is given on its own army too: the tester's buildings and squads, whose panels
+		-- are captured later, stand whatever it sends.
+		pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+		pcall(SGroup_SetInvulnerable, Player_GetSquads(me), true)
+		for _, building in ipairs(army.ai_buildings) do
 			local name = building[1]
 			local group = EGroup_CreateIfNotFound("tz_bv_ai_" .. name)
-			Util_CreateEntities(enemy, group, BP_GetEntityBlueprint(B .. name .. ".lua"), near(enemy, building[2], building[3]), 1)
+			Util_CreateEntities(enemy, group, BP_GetEntityBlueprint(army.buildings .. name .. ".lua"), near(enemy, building[2], building[3]), 1)
 			TZ_Check("the AI's " .. name .. " stands", EGroup_Count(group) == 1, "")
 		end
-		for _, upgrade in ipairs(RESEARCH) do Cmd_InstantUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)) end
+		for _, truck in ipairs(army.ai_trucks) do
+			for _, at in ipairs(truck.at) do
+				local spot = near(enemy, at[1], at[2])
+				if aiSpots[truck.name] == nil and World_IsInSupply(enemy, spot) then aiSpots[truck.name] = spot end
+			end
+			aiSpots[truck.name] = aiSpots[truck.name] or near(enemy, truck.at[1][1], truck.at[1][2])
+			local group = SGroup_CreateIfNotFound("tz_bv_ai_" .. truck.name)
+			Util_CreateSquads(enemy, group, BP_GetSquadBlueprint(truck.squad), aiSpots[truck.name])
+			pcall(SGroup_SetInvulnerable, group, true)
+			aiTrucks[truck.name] = group
+			TZ_Check("the AI's " .. truck.name .. " truck stands", SGroup_CountSpawned(group) == 1, "")
+		end
+		if table.getn(army.officers) > 0 then spawnOfficers(enemy, near(enemy, 20, 0), "ai") end
+		for _, upgrade in ipairs(army.research) do Cmd_InstantUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)) end
 	end},
 	{name = "the AI's research", wait = 2, run = function()
-		for _, upgrade in ipairs(RESEARCH) do
+		for _, upgrade in ipairs(army.research) do
 			TZ_Check("the AI holds " .. upgrade, Player_HasUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)), "")
 		end
 	end},
 }
+-- The AI's trucks set up beside its start.
+for _, truck in ipairs(army and army.ai_trucks or {}) do
+	local name = truck.name
+	TZ_Append(steps, TZ_TruckSetupSteps("the AI's " .. name .. " truck", function() return aiTrucks[name] end,
+		function() return aiSpots[name] end, 240))
+end
+if army ~= nil and table.getn(army.officers) > 0 then
+	TZ_Append(steps, {
+		{name = "the AI's officers", poll = function() return holdsAll(enemy, army.officer_upgrades) end, timeout = 20},
+		{name = "the AI's officers checked", run = function()
+			for _, upgrade in ipairs(army.officer_upgrades) do
+				TZ_Check("the AI's officers give it " .. upgrade, Player_HasUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)), "")
+			end
+		end},
+	})
+end
 
 -- 1. The AI's production, phase by phase.
-for _, phase in ipairs(PHASES) do
+for _, phase in ipairs(army and army.phases or {}) do
 	local wanted = {}
-	for _, v in ipairs(VEHICLES) do if v.phase == phase.name then table.insert(wanted, v) end end
+	for _, v in ipairs(army.vehicles) do if v.phase == phase.name then table.insert(wanted, v) end end
 	local refused = phase.refused or {}
 	local before = {}
 	local asked = nil
@@ -205,7 +348,7 @@ for _, phase in ipairs(PHASES) do
 		{name = phase.name .. ": doctrine", run = function()
 			local keep = {}
 			for _, upgrade in ipairs(phase.upgrades) do keep[upgrade] = true end
-			for _, upgrade in ipairs(DOCTRINES) do
+			for _, upgrade in ipairs(army.doctrines) do
 				local blueprint = BP_GetUpgradeBlueprint(upgrade)
 				if not keep[upgrade] and Player_HasUpgrade(enemy, blueprint) then pcall(Player_RemoveUpgrade, enemy, blueprint) end
 			end
@@ -215,7 +358,7 @@ for _, phase in ipairs(PHASES) do
 		end},
 		{name = phase.name .. ": asked", wait = 2, run = function()
 			local held = {}
-			for _, upgrade in ipairs(DOCTRINES) do
+			for _, upgrade in ipairs(army.doctrines) do
 				local has = Player_HasUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade))
 				if has then table.insert(held, upgrade) end
 			end
@@ -227,7 +370,7 @@ for _, phase in ipairs(PHASES) do
 			for _, id in ipairs(refused) do table.insert(list, id) end
 			for _, id in ipairs(list) do
 				local ok, problem = pcall(AI_DoString, enemy, 'Request_Production(s_selfplayer, ' .. TZ_AI_REQUEST_GROUP
-					.. ', 95, PITEM_Spawn, BP_GetSquadBlueprint("' .. V .. id .. '.lua"), 0)')
+					.. ', 95, PITEM_Spawn, BP_GetSquadBlueprint("' .. army.squads .. id .. '.lua"), 0)')
 				if not ok then TZ_Check(phase.name .. ": the AI took the request for " .. id, false, tostring(problem)) end
 			end
 			asked = World_GetGameTime()
@@ -265,68 +408,135 @@ for _, phase in ipairs(PHASES) do
 	})
 end
 
--- 2. The tester's panels, by doctrine, with the submenu opened and closed.
-local panels = {}
+-- 2. The tester's panels, by doctrine, with each submenu opened and closed.
+local panels = {}  -- name -> egroup of the producer's entity
+local trucks = {}  -- name -> sgroup of the tester's truck
 TZ_Append(steps, {
 	{name = "the AI stands still", run = function()
 		AI_Enable(enemy, false)
 		-- Its army leaves the field, so that nothing of it reaches the tester's lane.
 		SGroup_DestroyAllSquads(Player_GetSquads(enemy))
-		for _, name in ipairs({"motorpool", "2nd_motorpool"}) do
-			local group = EGroup_CreateIfNotFound("tz_bv_me_" .. name)
-			Util_CreateEntities(me, group, BP_GetEntityBlueprint(B .. name .. ".lua"), TZ_NearStart(30, name == "motorpool" and 20 or 50), 1)
-			panels[name] = group
+		for _, p in ipairs(army.panels) do
+			panels[p.name] = EGroup_CreateIfNotFound("tz_bv_me_" .. p.name)
+			EGroup_Clear(panels[p.name])
+			if p.kind == "building" then
+				Util_CreateEntities(me, panels[p.name], BP_GetEntityBlueprint(army.buildings .. p.name .. ".lua"), TZ_NearStart(p.at[1], p.at[2]), 1)
+			elseif p.kind == "start" then
+				local found = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, {BP_GetEntityBlueprint(army.start)})
+				if found ~= nil then EGroup_Add(panels[p.name], found) end
+			else
+				trucks[p.name] = SGroup_CreateIfNotFound("tz_bv_me_truck_" .. p.name)
+				Util_CreateSquads(me, trucks[p.name], BP_GetSquadBlueprint(p.squad), TZ_NearStart(p.at[1], p.at[2]))
+				pcall(SGroup_SetInvulnerable, trucks[p.name], true)
+				if SGroup_CountSpawned(trucks[p.name]) == 1 then EGroup_Add(panels[p.name], Squad_EntityAt(SGroup_GetSpawnedSquadAt(trucks[p.name], 1), 0)) end
+			end
+			TZ_Check("the tester's " .. p.name .. " stands", EGroup_Count(panels[p.name]) == 1, "")
 		end
-		panels.hq = EGroup_CreateIfNotFound("tz_bv_me_hq")
-		TZ_Check("the tester's Motor Pool, Tank Depot and HQ stand", EGroup_Count(panels.motorpool) == 1
-			and EGroup_Count(panels["2nd_motorpool"]) == 1 and EGroup_Count(panels.hq) == 1, "")
-		for _, upgrade in ipairs(RESEARCH) do Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(upgrade)) end
+		if table.getn(army.officers) > 0 then spawnOfficers(me, TZ_NearStart(20, 5), "me") end
+		for _, upgrade in ipairs(army.research) do Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(upgrade)) end
 		Player_SetResource(me, RT_Manpower, 5000)
 		Player_SetResource(me, RT_Fuel, 2000)
 		Player_SetResource(me, RT_Munition, 2000)
 	end},
 })
-local function show(name)
-	local entity = EGroup_GetSpawnedEntityAt(panels[name], 1)
+for _, p in ipairs(army and army.panels or {}) do
+	if p.kind == "truck" then
+		local name = p.name
+		TZ_Append(steps, TZ_TruckSetupSteps("the tester's " .. name .. " truck", function() return trucks[name] end,
+			function() return TZ_NearStart(p.at[1], p.at[2]) end))
+	end
+end
+local function entityOf(p) return EGroup_GetSpawnedEntityAt(panels[p.name], 1) end
+local function show(p)
+	local entity = entityOf(p)
 	Camera_FocusOnPosition(Entity_GetPosition(entity), false)
 	pcall(Misc_ClearSelection)
 	Misc_SelectEntity(entity)
 	return entity
 end
-local function marked(name)
-	return Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(panels[name], 1), BP_GetUpgradeBlueprint(MARK))
+local function marked(p) return Entity_HasUpgrade(entityOf(p), BP_GetUpgradeBlueprint(MARK)) end
+local shop = Hedgefire_WeaponProduction and Hedgefire_WeaponProduction.armies[race]
+-- The British HQ truck's two page systems never show together (config/weapon-production.json
+-- shops[].page_mark): with a shop page open its vehicles' toggle is refused, and with the vehicles' submenu
+-- open a page button is refused.
+local function shopSteps(p, doctrine)
+	local label = p.name .. " " .. doctrine.name
+	return {
+		{name = label .. ": a shop page", wait = 1, run = function() TZ_OpenPage(panels[p.name], shop, "anti_tank") end},
+		{name = label .. ": the page opened", wait = 2, run = function()
+			TZ_Check(label .. ": its anti-tank page opens", TZ_ShopMarks(entityOf(p)) == "anti_tank+open", TZ_ShopMarks(entityOf(p)))
+			show(p)
+			Cmd_Ability(panels[p.name], BP_GetAbilityBlueprint(p.submenu))
+		end},
+		{name = label .. ": the toggle on a page", wait = 2, run = function()
+			TZ_Check(label .. ": on a shop page the vehicles' toggle is refused", not marked(p), "")
+			TZ_Capture("panel-" .. doctrine.name .. "-" .. p.name .. "-shop-page")
+		end},
+		{name = label .. ": the page closed", wait = 2, run = function() TZ_ClosePage(panels[p.name]) end},
+		{name = label .. ": the submenu", wait = 2, run = function()
+			TZ_Check(label .. ": the page closes", TZ_ShopMarks(entityOf(p)) == "-", TZ_ShopMarks(entityOf(p)))
+			Cmd_Ability(panels[p.name], BP_GetAbilityBlueprint(p.submenu))
+		end},
+		{name = label .. ": a page button on the submenu", wait = 2, run = function()
+			TZ_Check(label .. ": the submenu opens", marked(p), "")
+			TZ_OpenPage(panels[p.name], shop, "anti_tank")
+		end},
+		{name = label .. ": the page refused", wait = 2, run = function()
+			TZ_Check(label .. ": on the submenu a page button is refused", TZ_ShopMarks(entityOf(p)) == "-", TZ_ShopMarks(entityOf(p)))
+			Cmd_Ability(panels[p.name], BP_GetAbilityBlueprint(p.submenu))
+		end},
+		{name = label .. ": the submenu closed", poll = function() return not marked(p) end, timeout = 5},
+	}
 end
-for _, doctrine in ipairs({{name = "none"}, {name = "armor", upgrade = "upgrade/allied_armor.lua"}, {name = "infantry", upgrade = "upgrade/allied_infantry.lua"}}) do
+for _, doctrine in ipairs(army and army.panel_doctrines or {}) do
 	TZ_Append(steps, {
 		{name = "panels " .. doctrine.name .. ": doctrine", run = function()
-			for _, upgrade in ipairs(DOCTRINES) do
+			local keep = {}
+			for _, upgrade in ipairs(doctrine.upgrades) do keep[upgrade] = true end
+			for _, upgrade in ipairs(army.doctrines) do
 				local blueprint = BP_GetUpgradeBlueprint(upgrade)
-				if Player_HasUpgrade(me, blueprint) and upgrade ~= doctrine.upgrade then pcall(Player_RemoveUpgrade, me, blueprint) end
+				if Player_HasUpgrade(me, blueprint) and not keep[upgrade] then pcall(Player_RemoveUpgrade, me, blueprint) end
 			end
-			if doctrine.upgrade ~= nil then Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(doctrine.upgrade)) end
+			for _, upgrade in ipairs(doctrine.upgrades) do Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint(upgrade)) end
 		end},
 	})
-	for _, name in ipairs({"motorpool", "2nd_motorpool", "hq"}) do
+	for _, p in ipairs(army.panels) do
 		TZ_Append(steps, {
-			{name = name .. " " .. doctrine.name .. ": selected", wait = 2, run = function() show(name) end},
-			{name = name .. " " .. doctrine.name .. ": main page", wait = 2, run = function() TZ_Capture("panel-" .. doctrine.name .. "-" .. name .. "-main") end},
+			{name = p.name .. " " .. doctrine.name .. ": selected", wait = 2, run = function() show(p) end},
+			{name = p.name .. " " .. doctrine.name .. ": main page", wait = 2, run = function() TZ_Capture("panel-" .. doctrine.name .. "-" .. p.name .. "-main") end},
 		})
-		if name ~= "hq" then
-			TZ_Append(steps, {
-				{name = name .. " " .. doctrine.name .. ": submenu opened", wait = 1, run = function()
-					Cmd_Ability(panels[name], BP_GetAbilityBlueprint(SUBMENU))
-				end},
-				{name = name .. " " .. doctrine.name .. ": the mark held", poll = function() return marked(name) end, timeout = 5},
-				{name = name .. " " .. doctrine.name .. ": submenu shown", wait = 1, run = function()
-					show(name)
-					TZ_Check(name .. " " .. doctrine.name .. ": its toggle opens the submenu", marked(name), "")
-				end},
-				{name = name .. " " .. doctrine.name .. ": submenu page", wait = 2, run = function() TZ_Capture("panel-" .. doctrine.name .. "-" .. name .. "-submenu") end},
-				{name = name .. " " .. doctrine.name .. ": submenu closed", wait = 1, run = function()
-					Cmd_Ability(panels[name], BP_GetAbilityBlueprint(SUBMENU))
-				end},
-				{name = name .. " " .. doctrine.name .. ": the mark gone", poll = function() return not marked(name) end, timeout = 5},
-			})
+		if p.submenu ~= nil then
+			local allowed = p.needs == nil
+			for _, upgrade in ipairs(doctrine.upgrades) do if upgrade == p.needs then allowed = true end end
+			if allowed then
+				TZ_Append(steps, {
+					{name = p.name .. " " .. doctrine.name .. ": submenu opened", wait = 1, run = function()
+						Cmd_Ability(panels[p.name], BP_GetAbilityBlueprint(p.submenu))
+					end},
+					{name = p.name .. " " .. doctrine.name .. ": the mark held", poll = function() return marked(p) end, timeout = 5},
+					{name = p.name .. " " .. doctrine.name .. ": submenu shown", wait = 1, run = function()
+						show(p)
+						TZ_Check(p.name .. " " .. doctrine.name .. ": its toggle opens the submenu", marked(p), "")
+					end},
+					{name = p.name .. " " .. doctrine.name .. ": submenu page", wait = 2, run = function() TZ_Capture("panel-" .. doctrine.name .. "-" .. p.name .. "-submenu") end},
+					{name = p.name .. " " .. doctrine.name .. ": submenu closed", wait = 1, run = function()
+						Cmd_Ability(panels[p.name], BP_GetAbilityBlueprint(p.submenu))
+					end},
+					{name = p.name .. " " .. doctrine.name .. ": the mark gone", poll = function() return not marked(p) end, timeout = 5},
+				})
+				if p.shop and doctrine.name == "none" then TZ_Append(steps, shopSteps(p, doctrine)) end
+			else
+				-- Its toggle needs a doctrine the player lacks (the British Armoured Command truck's, the Royal
+				-- Engineers, as in Blitzkrieg): refused.
+				TZ_Append(steps, {
+					{name = p.name .. " " .. doctrine.name .. ": toggle without " .. p.needs, wait = 1, run = function()
+						Cmd_Ability(panels[p.name], BP_GetAbilityBlueprint(p.submenu))
+					end},
+					{name = p.name .. " " .. doctrine.name .. ": toggle refused", wait = 3, run = function()
+						TZ_Check(p.name .. " " .. doctrine.name .. ": without " .. p.needs .. " its toggle is refused", not marked(p), "")
+					end},
+				})
+			end
 		end
 	end
 end
@@ -339,7 +549,7 @@ local function newGroup(name)
 	return group
 end
 local function squadOf(group) return SGroup_GetSpawnedSquadAt(group, 1) end
-for _, v in ipairs(VEHICLES) do
+for _, v in ipairs(army and army.vehicles or {}) do
 	local vehicle, target = nil, nil
 	local scene = {}
 	TZ_Append(steps, {
@@ -368,9 +578,9 @@ for _, v in ipairs(VEHICLES) do
 				local spot = Squad_GetPosition(squadOf(vehicle))
 				local there = TZ_NearStart(v.behind and (35 - v.distance) or (35 + v.distance), LANE)
 				if v.target == "vehicle" then
-					Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(TRUCK), there)
+					Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(army.truck), there)
 				else
-					Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(LINE), there)
+					Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(army.line), there)
 				end
 				pcall(Squad_SetRetaliationPlan, squadOf(target), "empty-plan")
 				pcall(Squad_SetReactionPlan, squadOf(target), "empty-plan")

@@ -2208,6 +2208,12 @@
     "^critical/vehicle_crew_stunned\\.rgd$"
   ],
   "drop_note": "Fields naming a file that exists nowhere, in Blitzkrieg, the stock data or the mod (Blitzkrieg's own data errors, which its game ignores): emptied. British (2026-12-10): the Royal Engineers' repair carrier applies an upgrade on its spawn that no file holds, and the Daimlers' 2-pounder names a vehicle crew stun critical that neither game holds (nor any file like it).",
+  "display_gates": {
+    "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd": [
+      "upgrade/royal_engineers.rgd"
+    ]
+  },
+  "display_gates_note": "Per copied squad, the player upgrades whose presence hides its button (a requirement on the upgrade absent, reason display), where two squads Blitzkrieg gives one cell would both show (scripts/build-blitzkrieg-vehicles.js). The Armoured Command truck's cell 4 holds the Achilles (with the Royal Engineers or the Commandos, hidden with the Royal Canadian Artillery) and the Royal Artillery's form of Blitzkrieg's buildable Churchill (with the Royal Engineers or the Royal Canadian Artillery, hidden with the Commandos): with the Royal Engineers both showed, one covering the other, Blitzkrieg's own overlap (in Blitzkrieg two of its nodes, which the Royal Engineers' doctrine stands for here). The Churchill's button hides for them: they make the same Churchill (the same entity) from the submenu's cell 1, and the Achilles is in cell 4 alone (plan 2026-12-10-blitzkrieg-vehicles-british.md, Run record).",
   "research_more": {
     "upgrade/allies/armory_advanced_self_repair.rgd": [
       "ebps/races/allies/buildings/support_weapons.rgd"

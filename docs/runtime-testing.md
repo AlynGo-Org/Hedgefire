@@ -374,6 +374,12 @@ Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; th
   `AI_DoString(player, "EnableComponent(false, COMPONENT_BuildUnits)")` (the stock designers' switch,
   which Hedgefire's weapon purchases obey too), and kills its own requests that are left between
   phases (`Task_KillInactiveTasksInGroup(s_selfplayer, group)`).
+- **A British AI's producers are trucks.** Its HQ truck stands set up at its start; a case spawns its Field
+  Support and Armoured Command trucks on a spot in its territory (`World_IsInSupply`; the eastern start's
+  40 m towards the centre and 30 m aside lies outside it) and sets them up (`TZ_TruckSetupSteps`), and spawns
+  its officers, whose upgrades the trucks' vehicles need (the race's start actions hold each while its
+  Lieutenant, Captain or Command Tank lives); the AI's production then makes a truck's squads on request
+  (`blitzkrieg_vehicles`, run `20261210T075843Z`).
 
 ### Screenshots
 
@@ -483,7 +489,12 @@ and the shops' new pages) and go only to the test game's window.
   (1290, 1385) is dark when empty): one posted click once queued the .30 cal team twice, and the second
   team, made during the next team's check, raised the population by twice that team's own
   (`blitzkrieg_teams`, run `20261210T011031Z`; the capture before the next press showed it queued). The
-  price, read as the team is queued, was taken once.
+  price, read as the team is queued, was taken once. Seen on 2026-12-10 (`blitzkrieg_teams` British, run
+  `20261210T084502Z`): a click on a team button its second unlock step still greyed queued nothing for the
+  20 s the case watched, and the team entered the queue at its price as soon as the step came, with no
+  further click (the capture showed one in the queue, so the case's next press was skipped). Whether the
+  interface keeps the refused order or the simulation does was not separated; the US lock test's .30 cal
+  team may have been queued twice so.
 - A case that needs a press at a given moment logs it as an info line starting with `ACTION`, with
   the cells' window coordinates (`weapon_production_locks`); the agent watches the newest SCAR log for
   those lines and presses them in order. A posted mouse move (`move_mouse_in_window`) shows a
@@ -499,7 +510,11 @@ and the shops' new pages) and go only to the test game's window.
   of the two, the upgrades or the spot, was not separated. A case that needs the truck to produce
   drives it to open ground and orders its own setup ability (`commonwealth_truck_setup_instant`,
   `Cmd_Ability(group, ability, its position, nil, true)`): set up in 6.5 s, a team made in its time
-  (run `20261209T095041Z`).
+  (run `20261209T095041Z`). The harness's `TZ_TruckSetupSteps(name, group, spot, patience)` returns these
+  steps (`blitzkrieg_teams`, `blitzkrieg_vehicles`); a truck that stands unset is ordered again every 15 s for
+  `patience` game seconds (30 unless given): an AI's truck is driven by its AI too, which set its Field
+  Support truck up 55 m from the spot a case gave it, after the case's first 45 s (`blitzkrieg_vehicles`, runs
+  `20261210T074650Z` to `075843Z`; the AI's trucks take 240).
 
 ## Crashes
 

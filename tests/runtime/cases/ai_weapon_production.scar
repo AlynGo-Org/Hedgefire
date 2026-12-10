@@ -291,6 +291,11 @@ for minute = 1, MINUTES do
 	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function()
 		record(minute)
 		-- The British Field Support truck given a minute ago, set up now that it has arrived packed.
+		-- TODO(quality): set up by TZ_SetUpTruck's upgrades alone, the AI's truck once left its queued team unmade
+		-- for thirteen minutes (run 20261210T080809Z; the same case passed again in 083958Z), as the tester's
+		-- did in blitzkrieg_teams (run 20261209T085822Z), and the AI drives its own trucks too — set it up the
+		-- way TZ_TruckSetupSteps does (open ground, the setup ability, again while unset) without shifting the
+		-- minute steps.
 		if side.truck ~= nil and not side.truck_set then
 			TZ_SetUpTruck(side.truck)
 			side.truck_set = true

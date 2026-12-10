@@ -8,7 +8,9 @@ the owner on 2026-12-07 ([roadmap](roadmap.md#requests-of-2026-12-07)); the copi
 
 Status: **requested and scoped on 2026-12-07**; the [inventory](#proposed-inventory-2026-12-09-for-the-owners-approval),
 its placement and the gates **approved by the owner on 2026-12-09** ([Decisions](#decisions-owner-2026-12-09));
-the [design](#design-2026-12-09) written the same day; to be built army by army, the US first. Last in the order of work (owner, 2026-12-07), after smart
+the [design](#design-2026-12-09) written the same day; built army by army: the US
+([as built](#as-built-2026-12-09)) and the British ([as built](#as-built-british-2026-12-10)) built and verified in
+game, the Wehrmacht and the Panzer Elite next. Last in the order of work (owner, 2026-12-07), after smart
 retreat's and the sniper spotter's revisions, Blitzkrieg's weapons and pick-up for every infantry
 squad.
 
@@ -345,6 +347,45 @@ US machinery; its Measured section and rulings hold the facts this section rests
 - **Other builds.** Smart retreat leaves the C15TAs and three Churchills, which have a reinforce radius, out
   of the retreat points with the half-tracks, and counts the repair carrier's Royal Engineers sappers among
   the engineers; the lobby's Infantry only option locks the new vehicles.
+
+### Verification (British, 2026-12-10)
+
+`blitzkrieg_vehicles` (`--race allies_commonwealth --enemy-race allies_commonwealth --game-option SLOC=1`), now
+one case for both armies (a table per army): red on the deployment before the copies (all 25 squad blueprints
+missing, run `20261210T074453Z`), green with them (`20261210T075843Z`, 239 checks).
+
+- **Made in their trucks, by doctrine.** The British AI, its own unit purchases off, its officers beside its
+  start (their upgrades held at once) and its Field Support and Armoured Command trucks set up there, made each
+  of the 25 squads its phase allows: no doctrine 11 (the Autocar, the Tetrarch and the Comet refused), the
+  Royal Engineers 9 (the AVRE copy with the stock tree's node 11), the Commandos 1, the Commandos with the
+  Tetrarch CS reward 1, the Royal Canadian Artillery 1, the Wasp reward 1, the C15TA reward 1 (the Kangaroo
+  refused), each within 30 to 171 game seconds of the request. The AI drives its own trucks too: it set its
+  Field Support truck up 55 m from where it was placed, later than the case's first window (runs
+  `20261210T074650Z`, `075321Z`), so the harness's truck set-up orders again every 15 s while a truck stands
+  unset.
+- **Each vehicle**, spawned for the tester: its hit points the scaled ones (25), driven 20 m, and every armed one
+  firing at a target in its range within 60 s (22).
+- **What the player sees** (22 captures, the trucks set up and the tester's officers on the field, looked at
+  against the layout): every icon loads; the HQ truck's page buttons and Back are gone on the vehicles'
+  submenu, and its toggle on a shop page (both also checked by their marks: the toggle refused on a page, a
+  page button refused on the submenu); the reward and doctrine alternatives show one at a time (the Kangaroo or
+  the C15TA armoured truck, the Autocar or a Tetrarch, the Achilles or the Royal Artillery's Churchill); the
+  Armoured Command truck's toggle only with the Royal Engineers (refused with no doctrine, the Commandos and
+  the Royal Canadian Artillery), its submenu the five Churchills, the AVRE greyed without node 11.
+- **The session's logs** against the day's 77 runs: no fatal SCAR or AI error; none of the copied actions and
+  hits; new only seven actions the copies' models name that neither archive holds (`20mm_flak_tracer`,
+  `act_sfx_metal_creek`, `act_sfx_sherman_recoil`, `mobile_overide`, `repair_default_rig_action`, `setskin1`,
+  `tank_type`: Blitzkrieg's own lack) and the engine's texture-pack notes.
+- **Regressions** on the build: `blitzkrieg_teams` British with its posted clicks (`20261210T084502Z`, 58 checks:
+  the Field Support truck's teams made from cells 4 to 7 of its main page beside the submenu),
+  `weapon_production_ui` British with posted clicks (`085519Z`, 8: the HQ truck's anti-tank and machine gun
+  pages opened, two weapons made and one cancelled, Back), `weapon_production_pages` British and US (`080324Z`,
+  16; `080459Z`, 14: the page button the US Supply Yard shares), `base_reinforcement_hq` British (`080625Z`,
+  33), `ai_weapon_production` with the British AI (`083958Z`, 11; in `080809Z` the AI's Field Support truck,
+  set up by `TZ_SetUpTruck`'s upgrades alone, left its first team queued for thirteen minutes, the method's
+  known flake: a `TODO(quality)` in the case), `game_options` British control and infantry only (`081222Z`, 9;
+  `081442Z`, 24), `smart_retreat` British (`081656Z`, 60), `blitzkrieg_vehicles` US on the case's new form
+  (`081853Z`, 224), 20 starts without a crash (`082341Z`).
 
 ## Proposed inventory (2026-12-09, for the owner's approval)
 

@@ -92,7 +92,6 @@ end
 -- Support truck's squad; and the team the lock stage presses.
 local buildings = {}
 local truck = nil
-local truckSince = nil
 local lock = nil
 local count = 0
 
@@ -450,46 +449,11 @@ local steps = {
 		for i = 1, table.getn(TEAMS[race]) do table.insert(ids, TEAMS[race][i].id) end
 		TZ_Log("info", "the first step given, " .. placed .. " buildings placed; infantry only " .. tostring(infantryOnly) .. "; teams: " .. table.concat(ids, ", "))
 	end},
-	-- The British truck arrives packed and is set up with its own setup ability, as a player sets it up,
-	-- which adds its spawning upgrade about 10 s later (probe_retreat_states). Set up by TZ_SetUpTruck's
-	-- upgrades alone, it queued the 2-inch mortar team, took its price, and made nothing in 150 s (run
-	-- 20261209T085822Z); ordered to set up where it was given, beside a structure, it stayed packed (run
-	-- 20261209T092208Z: its teams greyed, "Requires: Set Up"). So it first drives to open ground in the
-	-- tester's territory (where the US Weapon Support Center stands in the US run), then sets up there:
-	-- the instant setup ability, and the stock setup ability when that does not take within 15 s.
-	{name = "the truck to open ground", wait = 2, run = function()
-		if truck == nil then return end
-		local spot = TZ_NearStart(45, 15)
-		TZ_Check("open ground for the truck in the tester's territory", World_IsInSupply(me, spot), "")
-		Cmd_Move(truck, spot)
-	end},
-	{name = "the truck there", poll = function()
-		if truck == nil then return true end
-		return World_DistancePointToPoint(Squad_GetPosition(SGroup_GetSpawnedSquadAt(truck, 1)), TZ_NearStart(45, 15)) <= 4
-			and not Squad_IsMoving(SGroup_GetSpawnedSquadAt(truck, 1))
-	end, timeout = 60},
-	{name = "the truck set up", wait = 1, run = function()
-		if truck == nil then return end
-		local ok, problem = pcall(Cmd_Ability, truck, BP_GetAbilityBlueprint("abilities/commonwealth_truck_setup_instant.lua"), Squad_GetPosition(SGroup_GetSpawnedSquadAt(truck, 1)), nil, true)
-		TZ_Log("info", "the truck's instant setup ability " .. (ok and "ordered" or ("raised " .. tostring(problem))))
-	end},
-	{name = "the truck spawns", poll = function()
-		if truck == nil then return true end
-		truckSince = truckSince or World_GetGameTime()
-		return Entity_HasUpgrade(Squad_EntityAt(SGroup_GetSpawnedSquadAt(truck, 1), 0), BP_GetUpgradeBlueprint(TZ_TRUCK_SPAWNING))
-			or World_GetGameTime() - truckSince >= 15
-	end, timeout = 20},
-	{name = "the truck set up by the stock ability", run = function()
-		if truck == nil then return end
-		local entity = Squad_EntityAt(SGroup_GetSpawnedSquadAt(truck, 1), 0)
-		if Entity_HasUpgrade(entity, BP_GetUpgradeBlueprint(TZ_TRUCK_SPAWNING)) then return end
-		local ok, problem = pcall(Cmd_Ability, truck, BP_GetAbilityBlueprint("abilities/commonwealth_truck_setup.lua"), Squad_GetPosition(SGroup_GetSpawnedSquadAt(truck, 1)), nil, true)
-		TZ_Log("info", "the truck's stock setup ability " .. (ok and "ordered" or ("raised " .. tostring(problem))))
-	end},
-	{name = "the truck set up at last", poll = function()
-		if truck == nil then return true end
-		return Entity_HasUpgrade(Squad_EntityAt(SGroup_GetSpawnedSquadAt(truck, 1), 0), BP_GetUpgradeBlueprint(TZ_TRUCK_SPAWNING))
-	end, timeout = 30},
+}
+-- The British truck arrives packed and is set up as a player sets it up, on open ground in the tester's
+-- territory (where the US Weapon Support Center stands in the US run): the harness's TZ_TruckSetupSteps.
+TZ_Append(steps, TZ_TruckSetupSteps("the truck", function() return truck end, function() return TZ_NearStart(45, 15) end))
+TZ_Append(steps, {
 	-- 1. With the first step only, the first team stays locked: greyed in the capture, and pressing it
 	-- queues nothing in the 20 s the case waits for the click.
 	{name = "1: the first team with the first step only", wait = 2, run = function()
@@ -512,7 +476,7 @@ local steps = {
 		TZ_Log("info", "the second step given")
 	end},
 	{name = "1: unlocked shown", wait = 3, run = function() if lock ~= nil then TZ_Capture(race .. "-1-unlocked") end end},
-}
+})
 for i = 1, table.getn(TEAMS[race]) do
 	TZ_Append(steps, teamSteps(TEAMS[race][i]))
 end

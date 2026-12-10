@@ -278,6 +278,8 @@ measured from 2026-11-09 to 2026-12-06, with US units unless a row names another
 | The game derives a unit's world symbol and its portrait from its icon (`units/<name>` gives `symbols/<name>_symbol` and `portraits/<name>_portrait`); a unit whose derived textures are missing shows a "BAD UI" placeholder above it | `blitzkrieg_teams` (run `20261206T141949Z`, capture of Blitzkrieg's M3) |
 | The stock AI serves its budgets in the order of what each holds of its weighted share (`ai/util/budget.ai`). A budget that cannot pay returns the price it wants, which the budgets after it in the round may not spend, but one of low weight (8, beside the unit budget's 42 and the tech budget's 15 to 65) seldom comes first: a Panzer Elite AI whose unit purchases spent its manpower as it came (never above 263 in thirteen minutes) asked for no team. Raised to 500 while it saves, as the stock state analysis raises the unit budget to 1000 while the base is under attack, Hedgefire's heavy weapons budget got its team in seven games of seven | `ai_weapon_production` (runs `20261206T162449Z`, `171127Z`, `184005Z`; `185919Z` to `192022Z`) |
 | A Nebelwerfer takes no attack order on a squad, the stock 150 mm and Blitzkrieg's 300 mm alike (`Cmd_Attack`: command 3, never attacking, for 25 s, the target 64 m away): its weapon has `enable_auto_target_search` false, and it fires through its barrage ability (command 5, then firing). Blitzkrieg's 300 mm barrage costs 75 munitions (the stock one nothing), and a tester without them ordered it in vain | `probe_nebelwerfer_fire` (run `20261206T161516Z`) |
+| The British officers' upgrades (`allies_cw/commonwealth_building_lieutenant_upgrade`, `_captain_upgrade`, `_command_tank_upgrade`), which the trucks' vehicles need, come from the race's start actions while a Lieutenant, a Captain or a Command Tank lives: spawned by script for the AI, its officers gave it all three at once | `blitzkrieg_vehicles` (run `20261210T075843Z`) |
+| The skirmish AI drives its own British trucks: a Field Support truck spawned for it and ordered to set up stood unset for the 45 s a case gave it and was later set up 55 m away; its Armoured Command truck set up where it stood. The AI made the vehicles of both | `blitzkrieg_vehicles` (runs `20261210T074650Z`, `075321Z`, `075843Z`) |
 
 ## This project against these patterns (audit, 2026-11-07)
 
@@ -385,8 +387,15 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
    whose munition has them only in Blitzkrieg fires silent, invisible rounds
    ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-copies-effects-and-sounds-2026-12-07)).
    A name Blitzkrieg misspells and lacks itself gets the file it evidently meant, under that name.
+   A model may be a mesh alone (the 100 kg bomb a Stuka bomb's projectile names: an `.rgm` without an `.rgo`),
+   and its actions may swap in textures its mesh does not name (the C15TA's ambulance variant): the art copier
+   takes both (2026-12-10).
 3. Give copied blueprints `hedgefire_` names where a stock file of the same path exists
-   and must keep its stock behaviour, and update every reference to the new path.
+   and must keep its stock behaviour, and update every reference to the new path. A stock squad Blitzkrieg
+   fields with other requirements (the British Staghound, a reward in the stock game and a Field Support truck
+   unit in Blitzkrieg; the AVRE, a call-in and an Armoured Command truck unit) is copied from Blitzkrieg so
+   (`hedgefire_bk_`), and the stock squad keeps its role
+   ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#as-built-british-2026-12-10)).
 4. Move Blitzkrieg string IDs into a Hedgefire range in `scripts/lib/localization.js`
    and update every `screen_name`, `help_text` and `extra_text` that uses them.
 5. Remove or replace gates on Blitzkrieg-only state (for example its `ability_lock_out_*`
@@ -415,10 +424,16 @@ Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
 10. A gate on a commander tree node is on Blitzkrieg's tree even where a stock file has the node's name:
     Blitzkrieg gives its own nodes the stock nodes' names with its own content (its `allied_armor_00` is
     "Research: M4A3(76)W Sherman", the stock one "Raid"). Read the node's strings in Blitzkrieg before
-    taking it for the stock one; kept as stock state, it made three US vehicles unbuildable.
+    taking it for the stock one; kept as stock state, it made three US vehicles unbuildable. A node whose
+    Blitzkrieg version keeps the stock node's screen name is the stock node, Hedgefire's own state, and its
+    gate stays (`sameUpgrade` in `scripts/lib/blitzkrieg-copy.js`): the British `royal_engineers_11`, which the
+    AVRE copy needs as the stock AVRE call-in does. A node with another stock string is Blitzkrieg's
+    (`royal_canadian_artillery_11` carries the string of the stock tree's Supercharge, which Blitzkrieg moved).
 11. An attribute name ending in `.rgd` is Blitzkrieg's error (the game's names end in `.lua`, and no stock
-    entity blueprint holds one): give it the `.lua` name it means. The copier does not follow it and
-    `scripts/check-blitzkrieg-references.js` refuses it.
+    entity blueprint holds one), meaning the `.lua` name. Since 2026-12-10 the copier reads it so itself
+    (`scripts/lib/blitzkrieg-copy.js`): the British vehicles held thirteen in one chain (the Churchill 95 mm's and
+    the Sherman V's squads named their own entities so, those entities their guns, the guns their shells), one
+    leading to the next. `scripts/check-blitzkrieg-references.js` still refuses any left in the mod.
 12. AI functions are dependencies too. A squad or ability names its AI tactic demand and its target and
     tactic filters by name (`TacticDemand_NearEnemyClump_M21_Mortar_HE`), and the AI player calls them; one
     its scripts lack stops every script of that AI ("Fatal AI Error - Execution Paused", the AI log's

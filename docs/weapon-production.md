@@ -419,7 +419,16 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 - The US Motor Pool, where weapon production puts its crewed teams, also holds Blitzkrieg's vehicles and
   their submenu: this build applies their building layer to it beside its own, and the teams' cells
   carry the main page's mark (`team_buildings[].page_mark`;
-  [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#the-buildings-us)).
+  [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#the-buildings-us)); so does the British Field Support
+  truck since 2026-12-10.
+- The British HQ truck, a shop, holds Blitzkrieg's vehicles and their submenu too (2026-12-10), and the shop's
+  pages and the submenu never show together: the page buttons carry the submenu's mark absent
+  (`shops[].page_mark`, reason usage_and_display), as the truck's own buttons carry the open mark absent, and
+  the vehicles' toggle carries the open mark absent (the vehicles build). A page button file two shops share
+  (the machine guns' at cell 10, the US Supply Yard's too) carries the gate for both, harmless where the mark
+  never comes. The vehicles' layout counts the page buttons on the main page only and Back on neither, and
+  leaves the stand-ins to the pages ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#as-built-british-2026-12-10);
+  checked in `blitzkrieg_vehicles`: the toggle refused on a page, a page button refused on the submenu).
 
 ## Unlocks and the AI (designed 2026-12-03)
 

@@ -374,6 +374,61 @@ function TZ_SetUpTruck(sgroup)
 	Entity_RemoveUpgrade(Squad_EntityAt(squad, 0), BP_GetUpgradeBlueprint(TZ_TRUCK_MOBILE))
 end
 
+-- The steps that set up a British truck so that it makes what it lists, as a player sets it up: driven to
+-- `spot()` (open ground in its player's territory), then its instant setup ability, then the stock one when
+-- the first has not taken within 15 s; the truck makes squads once its spawning upgrade comes, about 10 s
+-- after (probe_retreat_states). Set up by TZ_SetUpTruck's upgrades alone, a Field Support truck took a team's
+-- price and made nothing; ordered to set up where it was given, beside a structure, it stayed packed
+-- (blitzkrieg_teams, runs 20261209T085822Z, 092208Z; set up so, run 20261209T095041Z made its team).
+-- `group()` returns the truck's squad group, or nil to skip; `name` labels the steps. An AI's truck is driven
+-- by its AI too, which took its Field Support truck away from the spot and set it up only later
+-- (blitzkrieg_vehicles, runs 20261210T074650Z, 075321Z): a truck standing unset is ordered again every 15 s,
+-- for `patience` game seconds (30 unless given).
+function TZ_TruckSetupSteps(name, group, spot, patience)
+	local since, ordered, tries = nil, nil, 0
+	local function squad() return SGroup_GetSpawnedSquadAt(group(), 1) end
+	local function spawning() return Entity_HasUpgrade(Squad_EntityAt(squad(), 0), BP_GetUpgradeBlueprint(TZ_TRUCK_SPAWNING)) end
+	local function setUp(ability)
+		local ok, problem = pcall(Cmd_Ability, group(), BP_GetAbilityBlueprint(ability), Squad_GetPosition(squad()), nil, true)
+		TZ_Log("info", name .. ": " .. ability .. " " .. (ok and "ordered" or ("raised " .. tostring(problem))))
+		ordered = World_GetGameTime()
+	end
+	return {
+		{name = name .. " to open ground", wait = 2, run = function()
+			if group() == nil then return end
+			TZ_Check(name .. ": open ground in its player's territory", World_IsInSupply(Squad_GetPlayerOwner(squad()), spot()), "")
+			Cmd_Move(group(), spot())
+		end},
+		{name = name .. " there", poll = function()
+			if group() == nil then return true end
+			return World_DistancePointToPoint(Squad_GetPosition(squad()), spot()) <= 4 and not Squad_IsMoving(squad())
+		end, timeout = 60},
+		{name = name .. " set up", wait = 1, run = function()
+			if group() ~= nil then setUp("abilities/commonwealth_truck_setup_instant.lua") end
+		end},
+		{name = name .. " spawns", poll = function()
+			if group() == nil then return true end
+			since = since or World_GetGameTime()
+			return spawning() or World_GetGameTime() - since >= 15
+		end, timeout = 20},
+		{name = name .. " set up by the stock ability", run = function()
+			if group() ~= nil and not spawning() then setUp("abilities/commonwealth_truck_setup.lua") end
+		end},
+		{name = name .. " set up at last", poll = function()
+			if group() == nil or spawning() then return true end
+			if not Squad_IsMoving(squad()) and World_GetGameTime() - (ordered or 0) >= 15 then
+				tries = tries + 1
+				setUp(math.mod(tries, 2) == 1 and "abilities/commonwealth_truck_setup_instant.lua" or "abilities/commonwealth_truck_setup.lua")
+			end
+			return false
+		end, timeout = patience or 30},
+		{name = name .. " checked", run = function()
+			if group() == nil then return end
+			TZ_Check(name .. ": set up", spawning(), string.format("%.1f m from its spot", World_DistancePointToPoint(Squad_GetPosition(squad()), spot())))
+		end},
+	}
+end
+
 -- True when `player` owns an entity of one of `blueprints` (paths) anywhere on the map: a building,
 -- or a vehicle squad's entity, which an entity search does not return.
 function TZ_OwnsAny(player, blueprints)

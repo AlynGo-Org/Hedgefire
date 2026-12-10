@@ -176,6 +176,26 @@ for (const file of files.values()) {
   })(file.data);
 }
 
+// --- Display gates ------------------------------------------------------------------------------------------
+// Two squads Blitzkrieg gives one cell show as alternatives, by doctrine or reward; where a doctrine shows
+// both, one button would cover the other (the Royal Engineers see the Achilles and the Royal Artillery's
+// Churchill in the Armoured Command truck's cell 4). config display_gates: per copied squad, the player
+// upgrades that hide its button (a requirement on the upgrade absent, reason display).
+const displayGates = [];
+for (const [squad, upgrades] of Object.entries(config.display_gates ?? {})) {
+  const file = files.get(squad);
+  assert(file, `config display_gates: ${squad} is no copy of this build`);
+  const requirements = lib.fieldAt(file.data, ['squad_requirement_ext', 'requirement_table']).value;
+  for (const upgrade of upgrades) {
+    const node = lib.instance('requirements\\required_player_upgrade.lua');
+    lib.setField(node, 'upgrade_name', toRef(upgrade));
+    lib.setField(node, 'is_present', false);
+    lib.setField(node, 'reason', 'display');
+    weaponProduction.putRequirement(requirements, node, squad);
+    displayGates.push({squad, hidden_by: upgrade});
+  }
+}
+
 // --- The stock scale ----------------------------------------------------------------------------------------
 // The data of a squad's vehicle: the entity of its first loadout row.
 const entityOf = (squadData, read) => {
@@ -401,7 +421,7 @@ const report = {
   ok: !failures.length && !layerFailures.length, design: 'docs/blitzkrieg-vehicles.md', settings: 'config/blitzkrieg-vehicles.json',
   layouts, toggles, stock_prices: priced,
   squads: squads.map(({file, army, building, cell, page, copy: copied, entity, scale: scaled}) => ({file, army, building, cell, page, copy: copied, entity, scale: scaled})),
-  weapons, rewards, dropped_gates: droppedGates, tree_nodes: treeNodes, stock_nodes: stockNodes, veterancy_icons: veterancyIcons, layers,
+  weapons, rewards, dropped_gates: droppedGates, tree_nodes: treeNodes, stock_nodes: stockNodes, display_gates: displayGates, veterancy_icons: veterancyIcons, layers,
   files: planned.map(file => ({file: file.relative, from: file.from, gates: file.gates, sha256: lib.sha(file.candidate)})),
   strings: localization.featureEntries('blitzkrieg-vehicles'), failures: [...failures, ...layerFailures],
 };
