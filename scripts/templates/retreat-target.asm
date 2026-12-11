@@ -93,8 +93,11 @@ add_retreat_point_done:
 ; test, 0x10379700, as 0x10377F76 calls it), stand alive (bits 4 and 3 of +0x50) and are not under
 ; construction (their extension 1 with +0x14 zero, or none), as the stock test at 0x10377D00 asks,
 ; are the candidates; the one nearest the squad on the ground (x and z)
-; becomes the target, set as the stock choice sets its own (ConstTarget::Reset, then Reset(entity,
-; 0x18)), and the routine returns 1. The stock choice stands for an empty table (a campaign mission, a
+; becomes the target as its position (ConstTarget::Reset, then Reset(const Vector3f &)), so that the
+; retreat ends at the point, well inside its reinforce radius, as the rule's ordered retreats of
+; Revision 1 did (with the entity as the target, Reset(entity, 0x18) as the stock sets its own, squads
+; stopped up to 21.6 m from a point of 20 m: owner's choice of 2026-12-11; the callers read only the
+; target's position: docs/smart-retreat.md, "Where a retreat ends"), and the routine returns 1. The stock choice stands for an empty table (a campaign mission, a
 ; game before the SCAR module published), a squad without an owner or retreat data, an engineer (its
 ; retreat_building_types hold one unit type twice, the mark scripts/build-smart-retreat.js gives the
 ; engineer squads), and when no candidate stands; the six replaced bytes run first. Players by index,
@@ -253,10 +256,11 @@ retreat_target_chosen:
     je retreat_target_stock
     mov ecx, dword ptr [esp + 64]               ; the target
     call dword ptr [ebp {target_reset_d}]
-    push 0x18
-    push edi
-    mov ecx, dword ptr [esp + 72]               ; the target (+8 for the pushes)
-    call dword ptr [ebp {target_reset_entity_d}]
+    mov ecx, edi
+    call dword ptr [ebp {entity_position_d}]    ; eax the chosen point's position
+    push eax
+    mov ecx, dword ptr [esp + 68]               ; the target (+4 for the push)
+    call dword ptr [ebp {target_reset_position_d}]  ; Reset(const Vector3f &), thiscall, ret 4
     add esp, 40
     pop ebp
     pop edi

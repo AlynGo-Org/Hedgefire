@@ -1,0 +1,66 @@
+-- Probe: where a retreat to a forward point ends, by the way the target is given (docs/smart-retreat.md,
+-- "Where a retreat ends"). US riflemen 55 m beyond a US Barracks 70 m from the start (smart_retreat's stage 1
+-- scene), the smart retreat publishing the points, every AI off. Each squad is ordered back in turn, from the
+-- same place, and the distance from the Barracks is logged 1 s after its retreat ends:
+--   E  Cmd_Retreat(group): the engine module chooses the point (engine patch version 5: its position);
+--   C  Cmd_Retreat(group, position of the Barracks): the target named in the order, as Revision 1's rule
+--      gave it.
+-- E and C alternate, three of each.
+-- Measured (run 20261211T025257Z, engine patch version 5): E 11.1, 11.5 and 9.8 m; C 5.7, 4.8 and 5.5 m. The
+-- same position as the target, a retreat whose target the engine chose ends about 10 m from it, and one whose
+-- order names it goes on to the building's edge. With the entity as the chosen target (version 4) the same
+-- scene ended 14 to 19 m away (smart_retreat): about 10 m beyond the building's edge.
+-- Run: python scripts/run-runtime-test.py probe_retreat_end --race allies --enemy-race axis --ally-race allies --game-option SLOC=1 --win-condition zannihilate
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local RETREAT_STATE = 11
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local BARRACKS = BP_GetEntityBlueprint("ebps/races/allies/buildings/barracks.lua")
+local start = Player_GetStartingPosition(me)
+local function toward(from, d)
+	local length = math.sqrt(from.x * from.x + from.z * from.z)
+	return World_Pos(from.x - from.x / length * d, from.y, from.z - from.z / length * d)
+end
+local function f(value) return string.format("%.1f", value) end
+local point = nil
+local group = SGroup_Create("tz_pre_squad")
+local results = {E = {}, C = {}}
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		local barracks = EGroup_Create("tz_pre_barracks")
+		Util_CreateEntities(me, barracks, BARRACKS, toward(start, 70), 1)
+		point = EGroup_GetSpawnedEntityAt(barracks, 1)
+	end},
+}
+for round = 1, 6 do
+	local kind = (math.mod(round, 2) == 1) and "E" or "C"
+	table.insert(steps, {name = round .. kind .. " squad", wait = 3, run = function()
+		if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+		SGroup_Clear(group)
+		Util_CreateSquads(me, group, RIFLEMEN, toward(start, 125))
+	end})
+	table.insert(steps, {name = round .. kind .. " retreat", wait = 2, run = function()
+		if kind == "E" then Cmd_Retreat(group) else Cmd_Retreat(group, Entity_GetPosition(point)) end
+	end})
+	table.insert(steps, {name = round .. kind .. " retreat ends", wait = 2, poll = function()
+		return Squad_GetActiveCommand(SGroup_GetSpawnedSquadAt(group, 1)) ~= RETREAT_STATE
+	end, timeout = 60})
+	table.insert(steps, {name = round .. kind .. " where", wait = 1, run = function()
+		local d = World_DistancePointToPoint(Squad_GetPosition(SGroup_GetSpawnedSquadAt(group, 1)), Entity_GetPosition(point))
+		table.insert(results[kind], f(d))
+		TZ_Log("info", round .. kind .. ": stopped " .. f(d) .. " m from the Barracks")
+	end})
+end
+table.insert(steps, {name = "end", run = function()
+	TZ_Log("info", "MEASURED engine choice: " .. table.concat(results.E, ", ") .. " m; named position: " .. table.concat(results.C, ", ") .. " m")
+	TZ_Check("probe ran", true, "")
+end})
+TZ_Run(steps)

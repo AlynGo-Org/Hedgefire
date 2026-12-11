@@ -30,6 +30,12 @@ first-decision checks; the owner's look at the path preview is pending.
   path preview shown when Retreat is pressed and the squad's first step already lead to the chosen
   point; no correction may follow the first decision. The engine chooses the point
   ([Revision 2](#revision-2-the-engine-chooses-the-point), approved the same day).
+- 2026-12-11, on the finding that a squad could stop beyond the chosen point's radius
+  ([Where a retreat ends](#verification)): the engine module gives the point's position as the
+  retreat's target instead of the point itself, so that the retreat ends nearer it, inside its radius
+  with room to spare (chosen from three: the position, leaving it as a limit, or a short move inside
+  after the retreat). Built the same day: squads stop 8 to 16 m from a point, not the 3 to 8 m of
+  Revision 1's ordered retreats ([Verification](#verification)).
 
 ## The stock behaviour
 
@@ -180,7 +186,9 @@ the manual scene and asked that the first decision be the right one.
 - The target choice (`0x10377E90`) branches to `retreat_target`. Of the published entities that
   belong to the squad's owner or a teammate (the stock ally test, `0x10379700`), stand alive and are
   not under construction (as the stock test at `0x10377D00` asks), the one nearest the squad on the
-  ground becomes the target, set as the stock sets its own; the first found wins a tie, players by
+  ground becomes the target, as its position since 2026-12-11 (engine patch version 5:
+  `ConstTarget::Reset(const Vector3f &)`; before, the entity, set as the stock sets its own, which ended
+  the retreat up to 21.6 m from a point of 20 m); the first found wins a tie, players by
   index and each player's entities in the engine's order, so every machine of a network game
   chooses the same. The stock choice stands for an empty table (a campaign mission), a squad without
   an owner or retreat data, an engineer, and when no candidate stands.
@@ -311,7 +319,7 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
   `smart_retreat` US 59 (`20261209T104749Z`), British 59 (`104942Z`), Wehrmacht 59 (`105132Z`),
   Panzer Elite 54 (`105319Z`); `base_reinforcement_hq` US 31 (`104320Z`) and British 32 (`104457Z`);
   `base_reinforcement_bunker` 18 (`104633Z`); `crew_flight` US 28 (`104146Z`).
-- **Where a retreat ends (open, found 2026-12-10).** Since Revision 2 the engine's own retreat to the
+- **Where a retreat ends (found 2026-12-10).** Since Revision 2 the engine's own retreat to the
   chosen point ends farther from it: US squads stopped 11.9 to 21.6 m from a US Barracks (reinforce
   radius 20 m), where the rule's ordered retreats of Revision 1 had stopped 3.3 to 7.6 m away. Of the
   108 stops at a point the case measured in 18 runs since (every army), one lay beyond the radius:
@@ -319,4 +327,21 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
   three US runs after it stopped 11.9 to 18.2 m away in that stage. A squad that stops so cannot be
   reinforced, nor refilled by the Replacement Depot, until it steps 2 m in. The runs of the full
   regression set: [roadmap.md](roadmap.md#verified-together-2026-12-10).
+- **The point's position as the target (2026-12-11, the owner's choice).** `smart_retreat` checks that
+  every retreat the module chose ends within 90 % of its point's radius (the engineers' stock retreat
+  aside); on engine patch version 4 it failed in every army (`20261211T021351Z`, US: 19.0 m of 20).
+  With version 5 the stops lay 8.3 to 16.3 m from their points in six runs of every army
+  (`20261211T021837Z` to `022833Z`), at most 81.5 % of a radius, and the check passed for every army
+  (`20261211T025659Z` US 66 checks, `025905Z` Wehrmacht 66, `030058Z` British 66, `030256Z` Panzer
+  Elite 61; 8.6 to 16.3 m), but not as near as Revision 1's:
+  `probe_retreat_end` (run `20261211T025257Z`) sent riflemen from one place to one Barracks both ways,
+  and a retreat whose target the engine chose ended 9.8 to 11.5 m from the position, one whose order
+  named the same position 4.8 to 5.7 m. So the engine approaches a target it chose itself to about
+  10 m: the entity's edge plus that (version 4), or its centre plus that (version 5). Where the approach
+  distance is set (in `SimEngine.dll`'s movement, not in the retreat state, which compares no
+  distance) is not yet read. Regressions on version 5: `crew_flight` US 28 and Panzer Elite 28
+  (`20261211T023031Z`, `023217Z`), `base_reinforcement_hq` US 31 and British 32 (`023358Z`, `023543Z`),
+  `base_reinforcement_bunker` 18 (`023733Z`), `base_reinforcement_hold` US 35 (`023901Z`),
+  `ai_crew_pickup` 3 (`024053Z`), `ai_weapon_production` with the Wehrmacht AI 10 (`024220Z`), 10 of 10
+  starts without a crash (`20261211T024631Z-boots`).
 - By hand: the manual scene (the owner's look at the path preview), LAN and campaign.

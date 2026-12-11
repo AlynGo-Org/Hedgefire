@@ -27,7 +27,9 @@
 --    short squad standing at the forward point is refilled by the Depot.
 -- Every retreat: the order's first decision heads for the expected place. For its first second (with
 -- the smart retreat rule removed, so that only the engine's own choice is read) every destination the
--- squad has lies within the place's reach (docs/smart-retreat.md, "Revision 2").
+-- squad has lies within the place's reach (docs/smart-retreat.md, "Revision 2"). Every retreat the engine
+-- module chose ends within 90 % of its point's radius, the engineers' stock retreat aside (the point's
+-- position is the target since 2026-12-11).
 -- Run: python scripts/run-runtime-test.py smart_retreat --race allies --enemy-race axis --ally-race allies --game-option SLOC=1 --win-condition zannihilate --timeout 900
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -319,6 +321,15 @@ local function retreatSteps(stage, name, target, reach, options)
 		{name = stage .. ": where it stopped", wait = 1, run = function()
 			local d = distance(Squad_GetPosition(first(groups[name])), places[target].position)
 			TZ_Check(stage .. ": stopped at " .. target, d <= reach, f(d) .. " m from it (" .. reach .. " m allowed)")
+			-- A retreat the engine module chose ends clear of the edge of its point's radius, so that a squad
+			-- arriving beside others still stands where it is reinforced: within 90 % of the radius, 2 m to
+			-- spare at a point of 20 m (owner, 2026-12-11: the point's position as the target; with the point
+			-- itself as the target squads stopped up to 21.6 m from a point of 20 m, run 20261210T173625Z, and
+			-- 19.0 m in 20261211T021351Z). The engineers' stock retreat keeps the entity target (options.stock).
+			if not options.stock then
+				local clear = places[target].radius * 0.9
+				TZ_Check(stage .. ": stopped clear of the radius's edge", d <= clear, f(d) .. " m from it (" .. f(clear) .. " m: 90 % of its radius)")
+			end
 		end},
 	})
 	return steps
@@ -500,7 +511,7 @@ if army.engineers ~= nil then
 	TZ_Append(steps, {
 		{name = "4: placed", wait = 2, run = function() nearest("4", "s4", "P", {"hq", "ally_hq", "P"}) end},
 	})
-	TZ_Append(steps, retreatSteps("4", "s4", "hq", HQ_REACH))
+	TZ_Append(steps, retreatSteps("4", "s4", "hq", HQ_REACH, {stock = true}))
 	TZ_Append(steps, {{name = "4: done", run = function() clear("s4"); removePoint("P") end}})
 end
 -- 5. British: a packed Field Support truck is passed over.

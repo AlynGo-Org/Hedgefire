@@ -252,6 +252,26 @@ class EngineBuildTests(unittest.TestCase):
         self.assertEqual(len(self.calls_to('retreat_target', 0x10379700)), 1, "the stock ally test decides a teammate's points")
         self.assertEqual(len(self.calls_to('retreat_target', 0x10012910)), 1, "the squad's retreat data, for the engineers")
 
+    def import_calls(self, name, slot):
+        """The offsets in routine `name` of a call through the import `slot`, reached relative to the
+        routine's anchor register (call dword ptr [reg + disp32])."""
+        routine = self.routines[name]
+        code = self.routine_bytes(name)
+        anchor = int(routine['va'], 16) + routine['anchor']
+        return [i for i in range(len(code) - 5)
+                if code[i] == 0xFF and code[i + 1] & 0xF8 == 0x90 and anchor + struct.unpack_from('<i', code, i + 2)[0] == slot]
+
+    def test_retreat_target_is_the_points_position(self):
+        # The chosen point becomes the target as a position (ConstTarget::Reset(const Vector3f &)), so the
+        # retreat ends at it, well inside its radius, as the rule's ordered retreats of Revision 1 did; with
+        # the entity as the target (Reset(const Entity *, unsigned)) squads stopped up to 21.6 m from a point
+        # of 20 m (owner's choice of 2026-12-11; docs/smart-retreat.md, "Where a retreat ends").
+        imports = CONFIG['imports']
+        self.assertEqual(len(self.import_calls('retreat_target', int(imports['target_reset_position'], 16))), 1)
+        self.assertEqual(self.import_calls('retreat_target', int(imports['target_reset_entity'], 16)), [])
+        self.assertEqual(len(self.import_calls('retreat_target', int(imports['entity_position'], 16))), 2,
+                         "the entity's position: once for the distance, once for the target")
+
     def test_retreat_point_functions_are_registered_with_their_names(self):
         image = self.pe.get_memory_mapped_image()
         for symbol, name in (('name_clear_retreat_points', 'Hedgefire_ClearRetreatPoints'), ('name_add_retreat_point', 'Hedgefire_AddRetreatPoint')):
