@@ -741,6 +741,19 @@ bazooka stand-in made a build-menu item) and `weapon_production_pages`; the capt
 | **The taskbar's conditions are the engine's**: the bind names of `WW2Mod.dll` hold two checks for `if_switch`, `in_hold` and `is_converted_building`, and no upgrade test; the rally point (`modal_rally`, cell 12) is drawn for every building that makes units | the module's strings, read 2026-12-07 |
 | **Back and a main-mode ability share cell 9**, each showing while the other is hidden: the US and Wehrmacht rifles page button and the British set-up in the main mode, Back on every page; a posted click on Back returned the US Supply Yard to its main mode | `weapon_production_pages` `20261207T182911Z` (US), `183027Z` (British), `183148Z` (Wehrmacht), `183301Z` (Panzer Elite); `weapon_production_ui` `20261207T183438Z` (US, two weapons made through the buttons, each page closed by a click on Back) |
 
+## Measured (2026-12-11): the Panzer Elite AI's weapons on the ground
+
+`ai_weapon_production` with the Panzer Elite AI failed two runs of three on 2026-12-10 (`20261210T142447Z`,
+`150957Z`), and once on 2026-12-06: every weapon made for that AI lay by the shop, from game minute 4 each of
+its receiving squads holding an item per man. `probe_pe_receivers` (run `20261211T020708Z`): a fresh Panzer
+Grenadier squad of the AI (3 men, no item) takes three of the shop's Panzerschrecks through the rule's
+hand-over and refuses a fourth; the MP44 package, a stock squad upgrade the AI buys, gives the same squad three
+MP44s, after which it takes none; one anti-tank package gives one item, and two of the shop's then fit. So the
+AI's own packages fill its Panzer Grenadiers between the module's request, which sees a squad with room, and
+the weapon's delivery 15 to 25 s later; the Panzer Elite have no second receiver (no engineers) and the AI
+picks nothing up. Left unexplained: in `142447Z` a squad of three men and no item stood when a Panzerschreck
+was laid. The remedy is the owner's call (asked 2026-12-11).
+
 ## Verification
 
 - Determinism (Task 15, 2026-12-06): `scripts/templates/weapon-production.scar` read against the [multiplayer rule](blitzkrieg-architecture.md#rules-for-future-features):

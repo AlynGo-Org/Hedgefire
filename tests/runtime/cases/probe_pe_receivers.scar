@@ -1,0 +1,93 @@
+-- Probe: why the Panzer Elite AI's shop weapons lie on the ground (ai_weapon_production with the Panzer Elite
+-- AI, runs 20261210T142447Z and 150957Z: every weapon laid by the shop; in 142447Z a Panzer Grenadier squad
+-- with three men and no item stood when a Panzerschreck was laid). The opponent is the Panzer Elite, its AI
+-- off; the weapon production rule's own hand-over (Hedgefire_WeaponProduction_Hand) and Squad_GiveSlotItem
+-- are called on fresh squads of the AI's first receiving kind, 30 m from its start as the case places them.
+--   A  a fresh Panzer Grenadier squad: men and items; Hand with the shop's Panzerschreck: handed, and the
+--      items after; twice more, to three.
+--   B  then a second fresh squad given the MP44 package (the stock squad upgrade the AI buys for its Panzer
+--      Grenadiers; docs/squad-weapons.md): men and items; Squad_GiveSlotItem with the Panzerschreck: taken?
+--   C  then a third fresh squad given the anti-tank package once (one Panzerschreck, the role the AI also
+--      buys): items; Squad_GiveSlotItem twice: taken?
+-- Measured (run 20261211T020708Z):
+--   A  3 men, 0 items; handed three times (1, 2, 3 Panzerschrecks), the fourth refused (full).
+--   B  the MP44 package gave 3 MP44s to the 3 men: 3 items; Squad_GiveSlotItem then took nothing (3 -> 3).
+--   C  one anti-tank package gave 1 item (the package's own Panzerschreck, not the shop's); two gives took
+--      two shop Panzerschrecks (1 -> 2 -> 3).
+--   So a fresh receiver takes the shop's weapons, and the AI's own MP44 or anti-tank packages fill its Panzer
+--   Grenadiers one item per man, after which a weapon made for it finds no soldier without an item.
+-- Run: python scripts/run-runtime-test.py probe_pe_receivers --race allies --enemy-race axis_panzer_elite
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	local player = World_GetPlayerAt(i)
+	if player ~= me then enemy = player end
+end
+local data = Hedgefire_WeaponProduction
+local army = data and data.armies.axis_panzer_elite
+local schreck = nil
+for _, weapon in ipairs(army and army.weapons or {}) do
+	if weapon.id == "panzerschreck_pe" then schreck = weapon end
+end
+local GRENADIERS = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua")
+local MP44 = BP_GetUpgradeBlueprint("upgrade/axis_pe/items/panzer_elite_squad_mp44_package.lua")
+local ANTI_TANK = BP_GetUpgradeBlueprint("upgrade/axis_pe/items/panzer_elite_squad_anti_tank_package.lua")
+local groups = {}
+local function nearEnemyStart(dx, dz)
+	local start = Player_GetStartingPosition(enemy)
+	local centre = World_Pos(0, start.y, 0)
+	local length = World_DistancePointToPoint(start, centre)
+	local fx, fz = (centre.x - start.x) / length, (centre.z - start.z) / length
+	return World_Pos(start.x + fx * dx - fz * dz, start.y, start.z + fz * dx + fx * dz)
+end
+local function squadOf(name) return SGroup_GetSpawnedSquadAt(groups[name], 1) end
+local function state(name)
+	local squad = squadOf(name)
+	return Squad_Count(squad) .. " men, " .. Squad_GetSlotItemCount(squad) .. " items, " .. Squad_GetNumSlotItem(squad, schreck.item) .. " Panzerschrecks"
+end
+local function spawn(name, dz)
+	groups[name] = SGroup_Create("tz_pr_" .. name)
+	Util_CreateSquads(enemy, groups[name], GRENADIERS, nearEnemyStart(30, dz))
+end
+local function hand(name)
+	local anchor = Squad_GetPosition(squadOf(name))
+	local ok, handed = pcall(Hedgefire_WeaponProduction_Hand, enemy, army, anchor, schreck)
+	return ok and tostring(handed) or ("raised " .. tostring(handed))
+end
+-- Squad_GiveSlotItem alone on one squad, as the hand-over calls it.
+local function give(name)
+	local squad = squadOf(name)
+	local before = Squad_GetSlotItemCount(squad)
+	local ok, problem = pcall(Squad_GiveSlotItem, squad, schreck.item)
+	return (ok and "sent" or ("raised " .. tostring(problem))) .. ", items " .. before .. " -> " .. Squad_GetSlotItemCount(squad)
+end
+
+TZ_Run({
+	{name = "rule and weapon", poll = function() return army ~= nil and schreck ~= nil and enemy ~= nil end, timeout = 2, required = true},
+	{name = "setup", run = function()
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		spawn("A", -12)
+	end},
+	{name = "A before", wait = 3, run = function() TZ_Log("info", "A fresh: " .. state("A")) end},
+	{name = "A hand 1", run = function() TZ_Log("info", "A hand 1: " .. hand("A") .. "; then " .. state("A")) end},
+	{name = "A hand 2", wait = 1, run = function() TZ_Log("info", "A hand 2: " .. hand("A") .. "; then " .. state("A")) end},
+	{name = "A hand 3", wait = 1, run = function() TZ_Log("info", "A hand 3: " .. hand("A") .. "; then " .. state("A")) end},
+	{name = "A hand 4", wait = 1, run = function() TZ_Log("info", "A hand 4 (full?): " .. hand("A") .. "; then " .. state("A")) end},
+	{name = "B spawn", run = function() spawn("B", 0) end},
+	{name = "B package", wait = 3, run = function()
+		local ok, problem = pcall(Cmd_InstantUpgrade, groups.B, MP44)
+		TZ_Log("info", "B MP44 package: " .. (ok and "applied" or ("raised " .. tostring(problem))))
+	end},
+	{name = "B after", wait = 3, run = function() TZ_Log("info", "B with the MP44 package: " .. state("B") .. "; give: " .. give("B")) end},
+	{name = "C spawn", run = function() spawn("C", 12) end},
+	{name = "C package", wait = 3, run = function()
+		local ok, problem = pcall(Cmd_InstantUpgrade, groups.C, ANTI_TANK)
+		TZ_Log("info", "C anti-tank package: " .. (ok and "applied" or ("raised " .. tostring(problem))))
+	end},
+	{name = "C after", wait = 3, run = function() TZ_Log("info", "C with one anti-tank package: " .. state("C") .. "; give: " .. give("C") .. "; again: " .. give("C")) end},
+	{name = "end", wait = 1, run = function() TZ_Check("probe ran", true, "") end},
+})
