@@ -580,7 +580,9 @@ the shop pages' fix below (`154455Z`, 362 checks).
 - **`ai_weapon_production` with the Panzer Elite AI:** green once in three (`151451Z`, 11). `142447Z` and `150957Z`
   failed its rifle-or-machine-gun and hand-over checks, every weapon laid by the shop, as `20261206T070458Z` had
   before this stage: from game minute 4 every receiving squad of that AI held an item per man. This stage touches
-  neither the module, the AI's scripts nor the Panzer Elite infantry; open (plan Run record item 17).
+  neither the module, the AI's scripts nor the Panzer Elite infantry. Cause measured on 2026-12-11 and left as it
+  is by the owner: the AI's own squad packages fill its receivers
+  ([weapon-production.md](weapon-production.md#measured-2026-12-11-the-panzer-elite-ais-weapons-on-the-ground)).
 - **The full regression set** after the four armies, on the commit of this stage: every case passing for every
   army but two failures outside row 5, and 20 clean starts ([roadmap.md](roadmap.md#verified-together-2026-12-10)).
 - **Not covered in game:** the buttons pressed by a player: the owner's [manual scene](#manual-scene).

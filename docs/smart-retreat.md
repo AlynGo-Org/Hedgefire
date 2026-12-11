@@ -35,7 +35,8 @@ first-decision checks; the owner's look at the path preview is pending.
   retreat's target instead of the point itself, so that the retreat ends nearer it, inside its radius
   with room to spare (chosen from three: the position, leaving it as a limit, or a short move inside
   after the retreat). Built the same day: squads stop 8 to 16 m from a point, not the 3 to 8 m of
-  Revision 1's ordered retreats ([Verification](#verification)).
+  Revision 1's ordered retreats ([Verification](#verification)); the owner kept that result, declining
+  the engine work that a 5 m stop would need (2026-12-11).
 
 ## The stock behaviour
 

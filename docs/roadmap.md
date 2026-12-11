@@ -190,9 +190,11 @@ Failed, none of them from row 5:
 
 - `smart_retreat` US, stage 1b (`20261210T173625Z`): sent to the right point from the first decision, the
   squad stopped 21.6 m from the Barracks, 1.6 m beyond its reinforce radius; the three US runs after it
-  passed. Open: [smart-retreat.md](smart-retreat.md#verification), "Where a retreat ends".
+  passed. Since 2026-12-11 the point's position is the target and squads stop 8 to 16 m from it
+  ([smart-retreat.md](smart-retreat.md#verification), "Where a retreat ends").
 - `infantry_behaviour` US, stage D (`20261210T174259Z`): the Engineers' approach stalled at 15.7 m, the
   known limit ([infantry-behaviour.md](infantry-behaviour.md#limits)).
 - `ai_weapon_production` with the Panzer Elite AI failed two runs of three earlier that day (`142447Z`,
-  `150957Z`), every weapon laid by the shop while the AI's squads were full, as once on 2026-12-06. Open:
-  [blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#verification-panzer-elite-2026-12-10).
+  `150957Z`), every weapon laid by the shop while the AI's squads were full, as once on 2026-12-06: the AI's
+  own MP44 and anti-tank packages fill its Panzer Grenadiers, which the owner left as it is on 2026-12-11
+  ([weapon-production.md](weapon-production.md#measured-2026-12-11-the-panzer-elite-ais-weapons-on-the-ground)).

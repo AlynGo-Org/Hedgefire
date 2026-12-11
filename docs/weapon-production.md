@@ -752,7 +752,9 @@ MP44s, after which it takes none; one anti-tank package gives one item, and two 
 AI's own packages fill its Panzer Grenadiers between the module's request, which sees a squad with room, and
 the weapon's delivery 15 to 25 s later; the Panzer Elite have no second receiver (no engineers) and the AI
 picks nothing up. Left unexplained: in `142447Z` a squad of three men and no item stood when a Panzerschreck
-was laid. The remedy is the owner's call (asked 2026-12-11).
+was laid. The owner left it as it is (2026-12-11), declining a refund of the munitions to an AI whose
+receivers have no room: the Panzer Elite AI may spend munitions on weapons that lie by its shop, and
+`ai_weapon_production` with the Panzer Elite AI may fail its hand-over and infantry weapon checks for it.
 
 ## Verification
 
