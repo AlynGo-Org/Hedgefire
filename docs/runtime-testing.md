@@ -13,7 +13,9 @@ game. The runtime harness closes that gap for everything the simulation can obse
 
 1. **Every gameplay change passes an in-game case before it is reported as working.** Write or
    extend a case in `tests/runtime/cases/` that checks each link of the behaviour, deploy, and run
-   it. Report what ran: the case, the race, the number of checks, the run id.
+   it. Report what ran: the case, the race, the number of checks, the run id. Only the change's own case, in one
+   army unless the change differs by army: the other features' cases (the regressions) run once, before a
+   release (user decision, 2026-12-16, for the speed of development).
 2. **Standing permission** (user decision, 2026-11-09): automated runs may start the game windowed
    through this harness at any time, without mouse, keyboard or clipboard. Never while the
    player's own copy runs (the runner refuses), never close the player's game, and close only the
@@ -21,7 +23,7 @@ game. The runtime harness closes that gap for everything the simulation can obse
 3. **A verdict needs the deployed source.** The runner refuses to start unless `manage.py check`
    passes. `--no-deployment-check` exists only for bisection experiments that change the deployed
    mod on purpose; such a run is never a verdict.
-4. **A start-up crash fails the run.** A change to attribute data also passes the start-up check
+4. **A start-up crash fails the run.** Before a release the mod also passes the start-up check
    (`--boots 20`, no crash): one case run sees a start-up crash only when it happens to hit it.
    See [Crashes](#crashes).
 5. **Look at what the player sees.** The checks read the simulation; for buttons, icons and

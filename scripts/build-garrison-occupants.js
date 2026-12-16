@@ -1,7 +1,8 @@
 'use strict';
 // Garrison occupants (docs/garrison-occupants.md; settings config/garrison-occupants.json; the layers
 // scripts/lib/garrison-occupants.js). A structure looks for its occupants' targets as far as their weapons reach,
-// they see and reach 10 % farther for the height, and houses hold twice the soldiers.
+// they see and reach 10 % farther for the height, and houses and headquarters
+// hold twice the soldiers.
 //
 //   node scripts/build-garrison-occupants.js --write   write the height ability, the structures and squads no other
 //                                                      build writes, and the report
@@ -127,7 +128,7 @@ const structureRows = layerFiles.map(relative => {
   if (JSON.stringify(lib.canonical(again)) !== JSON.stringify(lib.canonical(current))) {
     failures.push(`${relative} lacks the structure layer: rebuild the feature that writes it`);
   }
-  return {file: relative, house: applied.house, slots: applied.slots,
+  return {file: relative, kind: applied.kind, slots: applied.slots,
     written_by: own ? 'build-garrison-occupants.js' : 'another build (it applies scripts/lib/garrison-occupants.js)'};
 });
 // A copied structure would need the layer, which reads the stock file: none is copied today.
@@ -185,15 +186,16 @@ for (const file of planned) {
   if (!fs.existsSync(filename) || !fs.readFileSync(filename).equals(file.candidate)) failures.push(`Source differs from the plan: ${file.relative}`);
 }
 
+const count = kind => structureRows.filter(row => row.kind === kind).length;
 const report = {
   ok: failures.length === 0, design: 'docs/garrison-occupants.md', settings: 'config/garrison-occupants.json',
-  structures: structureRows.length, houses: structureRows.filter(row => row.house).length, squads: squadRows.length,
-  occupants: config.occupants, height: config.height, house_slots_times: config.houses.slots_times,
+  structures: structureRows.length, houses: count('house'), headquarters: count('headquarters'), squads: squadRows.length,
+  occupants: config.occupants, height: config.height, house_slots_times: config.houses.slots_times, headquarters_slots_times: config.headquarters.slots_times,
   files: planned.map(file => ({file: file.relative, kind: file.kind, sha256: lib.sha(file.candidate)})),
   structure_layer: structureRows, squad_layer: squadRows, failures,
 };
 if (write) fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
 for (const failure of failures) console.log(`FAIL ${failure}`);
-console.log(`${write ? 'Wrote' : 'Checked'} the height ability, ${structures.length} structures of ${structureRows.length} (${report.houses} houses) and ` +
+console.log(`${write ? 'Wrote' : 'Checked'} the height ability, ${structures.length} structures of ${structureRows.length} (${report.houses} houses, ${report.headquarters} headquarters) and ` +
   `${squads.length} squads of ${squadRows.length}; ${failures.length} failures`);
 process.exit(failures.length ? 1 : 0);

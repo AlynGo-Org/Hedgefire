@@ -94,3 +94,6 @@ Rulings and results, in the order made.
    off, as first planned. A "115 m" ground range of a sniper never in a house, noted on the way, was the same
    artefact: he shoots at 98 m and not at 105 m, with and without the height.
 5. `garrison_occupants` red against the stock house (`20261216T081149Z`), green on the mod (`20261216T081414Z`).
+6. The owner's look (2026-12-16): the three changes accepted, the headquarters' capacity asked for too and doubled
+   (`hq_capacity`, red and green for three armies). Ruling: every structure of unit type `hq`, the campaign's
+   included; bunkers, gun nests and trenches stay.

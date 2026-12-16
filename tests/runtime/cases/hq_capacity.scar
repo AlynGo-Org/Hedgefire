@@ -1,0 +1,51 @@
+-- Case: a headquarters holds twice the soldiers (docs/garrison-occupants.md; owner, 2026-12-16): the tester's HQ, of
+-- 12 soldiers and 4 squads in the stock game, takes four 6-man rifle squads ordered in, 24 soldiers; before, two. US
+-- rifle squads for every army, whose own line squads are smaller. The British HQ is a truck that takes nobody. A
+-- capture of the selected HQ shows its panel's capacity.
+-- Run: python scripts/run-runtime-test.py hq_capacity --race allies|axis|axis_panzer_elite --enemy-race <race>
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local HQ = BP_GetEntityBlueprint("ebps/races/" .. Player_GetRaceName(me) .. "/buildings/hq.lua")
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local SQUADS = 4
+local hq = EGroup_Create("tz_hqc_hq")
+local groups = {}
+local since = nil
+local function inside()
+	local squads, men = 0, 0
+	for i = 1, SQUADS do
+		local squad = SGroup_GetSpawnedSquadAt(groups[i], 1)
+		if Squad_IsInHoldEntity(squad) then squads, men = squads + 1, men + Squad_Count(squad) end
+	end
+	return squads, men
+end
+TZ_Run({
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		local entity = TZ_FindOwnEntity(Player_GetStartingPosition(me), 60, {HQ})
+		if entity == nil then error("no HQ within 60 m of the start") end
+		EGroup_Add(hq, entity)
+		for i = 1, SQUADS do
+			groups[i] = SGroup_Create("tz_hqc_" .. i)
+			Util_CreateSquads(me, groups[i], RIFLEMEN, TZ_NearStart(20 + 6 * i, 25))
+		end
+	end},
+	{name = "enter", wait = 2, run = function()
+		for i = 1, SQUADS do Cmd_Garrison(groups[i], hq, false, false, true) end
+		since = World_GetGameTime()
+	end},
+	{name = "all inside", poll = function() return inside() == SQUADS or World_GetGameTime() - since >= 30 end, timeout = 40},
+	{name = "verdict", run = function()
+		local squads, men = inside()
+		TZ_Check("the HQ takes four 6-man squads, 24 soldiers", squads == SQUADS and men == 24, squads .. " squads, " .. men .. " soldiers inside")
+		Camera_FocusOnPosition(EGroup_GetPosition(hq), false)
+		Misc_SelectEntity(EGroup_GetSpawnedEntityAt(hq, 1))
+	end},
+	{name = "panel", wait = 2, run = function() TZ_Capture("hq-panel") end},
+	{name = "end", wait = 1, run = function() end},
+})

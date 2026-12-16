@@ -71,7 +71,7 @@ engine module chooses it among the points a SCAR rule publishes, so the path lea
 first moment: `docs/smart-retreat.md`. A five-star US sniper can call a spotter, who joins his squad and lets him
 see and shoot farther and hit more often, and whose Spot shows a far point: `docs/sniper-spotter.md`.
 Infantry inside a structure fight and see with their own range and sight, 10 % more of both for the height, and
-houses hold twice the soldiers: `docs/garrison-occupants.md`.
+houses and headquarters hold twice the soldiers: `docs/garrison-occupants.md`.
 The Skirmish and LAN lobby offers Hedgefire's options, freely combined: a population cap, low or
 double income, infantry only, a limited reserve of infantry soldiers and a game without Company
 Commanders, and three more victory point values; Hedgefire's executable and engine module carry them

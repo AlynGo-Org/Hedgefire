@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261216T081324719578Z",
+  "deployed_at_utc": "20261216T101627331244Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -6391,39 +6391,39 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq.rgd",
-      "sha256": "3ddd4a8e60cc2821069cae560c21a4d987c0da89439fa3d4485697a463357c2e"
+      "sha256": "8a14a13c3806da75d7b7e605a0e918cef7a6e800e8dc100c766c4f2f961a6198"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_2.rgd",
-      "sha256": "93381a547c95ad0d90f148ebd7d04ee2bdb5f4c63ebd33230841e4ac67f2ded8"
+      "sha256": "f9a5386000352690288d745a915397e12c6a972838878579493df0a4b01e392d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_3.rgd",
-      "sha256": "37f6a18152cc0f7e8b501bb8eafd71c0ff68b5f29f62428ce5699562fc853753"
+      "sha256": "e87247f36de53552b8432900caa2347c19bd4a0156dfa56c6327814722ee0ced"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_4.rgd",
-      "sha256": "445fcfb690da6807c13e8fd0b34e03aed32c7db1a312404e799c716be3724838"
+      "sha256": "82e80d05543d1d4907a9f9bf403cb52b6b1573f1ac8f13d17c5e933ed4e17338"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_5.rgd",
-      "sha256": "9fb98951c74a4edeaf4946d66224803f917a4cfa6642bc31c8b3515733388204"
+      "sha256": "92dae9938d872b84d2d8d5f8e7086e085e2e8012f73273b7cc8bb07fc3e52043"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_6.rgd",
-      "sha256": "a0e7b4f8dd8e218e44402b32c3071d6c28850051376d6385219cdf81dc4fe0da"
+      "sha256": "26281581fecc62c7fe09e37c8e913f1dcfc1f781b44040b81eb286f0c5974774"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_7.rgd",
-      "sha256": "0fff95291a84e6fef1c385a876bc66fbef705359acdab84825470bdb2a8bce2d"
+      "sha256": "74f43d6e01f8a8f0091b56d0a3a826b5a7b230b1b81ccd6a1428f4874217a441"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_8.rgd",
-      "sha256": "0e127ce899c1d1821e96090887b0acde330a91e6373aed1a379226c4715f50f9"
+      "sha256": "69f6c8d5e97d331d3fb88faad0b7a1bb07a9212c27d2f7e3f26d6a26d0d9da82"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/hq_sp_hells_highway.rgd",
-      "sha256": "612466696962b99614257b6b3f2a774547d7044a0fceef3132ff8fa1b52f899e"
+      "sha256": "906f3a2df1d6e82fa25826c8dec3c0a86c2980ba0d98ac8a854cc22f95551414"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd",
@@ -6639,51 +6639,51 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq.rgd",
-      "sha256": "b139c98117e2bdc58d2a4c6aca94e385e50a41c73d6d574ebe10fb855cb58092"
+      "sha256": "75217a754693c4ad980ebb991ed41f20393da85d2d0dcb7a35b1f1acc57abd7f"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_2.rgd",
-      "sha256": "539dacacdf42aa3c82676239e98ad258474d9b5523af4c3eb95bfb7fa6d5d036"
+      "sha256": "1fde17e89d3394dc7494cc9b7ecd8d05e9da7887cdc5accefdcf2ad0b1312410"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_3.rgd",
-      "sha256": "a7248b614335dd86e5d9abc470b2db09861d2c27215415b5446d2d0fd6223804"
+      "sha256": "78d2f998419c36eb89bf660a3febe84b0b58ca0a3e365e5273ef65119bed7193"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_4.rgd",
-      "sha256": "7be0ff977b119de4a1566bc138b4fc2dd380ca275ba9c328d065da37c912baf6"
+      "sha256": "23ad13bdf6cc4e92f59c2fc177a5c28843359f49e23f9dd168c4a9b5d36d8237"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_5.rgd",
-      "sha256": "9cdddc5aec84bdb2a28a63a3f070932ab6f73cce6fb560af6aea86b675be1543"
+      "sha256": "c53ab41995e1705da20883bcd88526655845fc90ffb2babbd2d9629b720d5f17"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_6.rgd",
-      "sha256": "1bc1788a5a06a2db586f8b5933eacd8a7f7a2b754b2ff5de94446bcf542999bd"
+      "sha256": "8a23206f3c750965bfe7fc7ff2e797fdc6df57c0d6869d5adcf3eba464be2ab7"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_7.rgd",
-      "sha256": "bba03e2f910b8494c3838239aed5fd4f3782d73316643f4ba19364e9691114b9"
+      "sha256": "3de4efbb8075af0532a7970398a4cb4c7161b6891f2fda11061ddb2abfa3e2d8"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_8.rgd",
-      "sha256": "3d3d3b1ab18820398faf659182d78dd18d93fde68cc27d03d5dc2cd937df6dd5"
+      "sha256": "58de25d3b6a51ec362a96a9907e818201325bf15d3c97f877b288d1bacf3492e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_sp_m05.rgd",
-      "sha256": "3fe13d8eb37bbab0f52b6b92dfa63664b477765432ca9c29e59c4a09c90b51ea"
+      "sha256": "9b3a610fd31530fa11bc88a12ff84613d4e448998d35c10c5779ae086fc88dec"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_sp_m08.rgd",
-      "sha256": "c50d15e71d21b766d69bebef6dc9465788f61cb56776223fff1c1a9c77045ad6"
+      "sha256": "9789eb8714e770e61bdd44c36780c4dc110b059d9287b04080af3bf1c580ce9c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_sp_m10.rgd",
-      "sha256": "0f2cb9faba3fcce04e61665d5096276a81f5ebac65559ef75a5d14696b240b8d"
+      "sha256": "0706b5d10a1c91978afc979f5d4258ff52b8001461d21f9f79968d68bbedcc6d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/hq_sp_noterritory.rgd",
-      "sha256": "2e73791f7f5fcc3dcd19d984d6ab8ccf84e23fa3aa2d10ad0d3abaf461e78693"
+      "sha256": "5ad458e8de5081915a894de80a3675d08694db4e1d32231aa48fd0fa51c78db6"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/axis/buildings/platoon_support_building.rgd",
@@ -7191,43 +7191,43 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq.rgd",
-      "sha256": "4b2699c51b83713a2e25c12d1755a8aca86b3b8aded02f3f5b1fc8448ec1e688"
+      "sha256": "d38d98803fba400c849f85e3600671709b42a1b6d45807f5de2216770620286e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_2.rgd",
-      "sha256": "c3e6a98bca1aa18c48442cd8fda51c6a869fb8b17972d57dde25c1aa25b1fe84"
+      "sha256": "34b4e3b15f08bf8b0c4372d4be7546b02355edf4bf9877dbdd5d2998730ce0a2"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_3.rgd",
-      "sha256": "10150417b029301fbb2f3be807b44c93ecb0b766c17b096d666b3e203ccbada9"
+      "sha256": "132a2bc7173e6c55505091ddc5c8b0afdc773b1d6baab1a11b61e3f9432a5a12"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_4.rgd",
-      "sha256": "30647e0d21b96ca84183a04088267cf4db6080557d600160f0b98d0b26219503"
+      "sha256": "4e2d57aeee6df8f5aa13c2a65c1436926020d24b3bb54e039a6f152c4d444a93"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_5.rgd",
-      "sha256": "78a3ad40c65a296d86092df46f4b249cc00ebcabaff9977b17b812d6943d58cd"
+      "sha256": "d245818c5f9664d29be7fe4ac38ca08084faea0a33545555cab842a05ed747a5"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_6.rgd",
-      "sha256": "898ca682b7682fffc1cfc8a74bb7c10bc06ecf4f2565bcc3011a6027698edfb7"
+      "sha256": "d978432862ede771713c2671d467833430e548fbeeacaa37219d7783fc55f9f7"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_7.rgd",
-      "sha256": "0195c15a2b7213919d1310df8ebf2ebab2ce2b32af7f5097d16e3a03b3f31b47"
+      "sha256": "e0619ae033ef4b97aa8ee7eaa2862ae390d4d8df7777bdbad69b189dbc7af7e1"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_8.rgd",
-      "sha256": "2634597e95240b41cbf79e1b39f0f18c317a76a518b9bfa010e5370f072a879c"
+      "sha256": "16d159194d10636f9b84a0258365d94dad814ba28439b373204121f6c50881a3"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_sp_m06.rgd",
-      "sha256": "271fade154bce7bcb63222e16f2e40fea263d5d3baa981ce5fa3b46f4f3b92ac"
+      "sha256": "1e87b5a0a43f962d162c5103984ca25e263595a6896edf53818b0103d0ff7ca1"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/hq_test_for_ronel.rgd",
-      "sha256": "04704fc0d3b4fb57167b376466201cf90422cee8aadb5f3c6d4b22df83a13215"
+      "sha256": "f9a1b454d8ec4fe72099bee885e49ea7f83224ca9a032857b656b06a0c4d2b18"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/races/allies/buildings/machine_gun_nest.rgd",
@@ -7907,7 +7907,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02_hq.rgd",
-      "sha256": "16e33568a72850591f33808ac695b62144f0ab5dd0679d21cbb876c4421f734b"
+      "sha256": "6c3fee176a2ee62ebb596af9ba0db096d6307490c2053398ec447d3e32097238"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_7x3_m06_01/plaster02_7x3_m06_01.rgd",
@@ -8167,7 +8167,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_churchold_02/roughstone_3x5_churchold_02_sp_hells_highway.rgd",
-      "sha256": "d77785161de45bb39cd2f846540d6e3319ae0dcc262352789816f5c1673dab30"
+      "sha256": "b48c72c097d9e5af6c0800e1b2df9c8b988fbb8e82a5325ec109e09709472046"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01.rgd",
@@ -8175,11 +8175,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01_sp_m03.rgd",
-      "sha256": "10f91995d04d73aaba44318f1c9201fb9760e5355ecb1b53933c9e1c1c366625"
+      "sha256": "767088655feb75f157becbc4306d45425a2615589cad4947a1051e001dcb94c7"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01_trun.rgd",
-      "sha256": "27715f98efe9f5bd7541b40cdc6cfba6f1db876363fe6aa921b8c20830299ce0"
+      "sha256": "75e7461ef0de25ccb897c610c1dfd640a6a09e42b8e6e42ec5705de91dcfa485"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x1_garage_01/roughstone_4x1_garage_01.rgd",

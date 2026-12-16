@@ -1,13 +1,13 @@
 # Garrison occupants and house capacity
 
 Infantry inside a structure fight and see with their own range and sight, 10 % more of both for the height, and
-houses hold twice the soldiers. Requested by the owner on 2026-12-11 after the smart retreat scene, where a sniper in
+houses and headquarters hold twice the soldiers. Requested by the owner on 2026-12-11 after the smart retreat scene, where a sniper in
 a house reached far less than on the ground. Plan: [plans/2026-12-11-garrison-occupants.md](plans/2026-12-11-garrison-occupants.md).
 
-Status: **built and verified in game on 2026-12-16** ([Verification](#verification)); the owner's look in the
-[manual scene](#manual-scene) pending.
+Status: **built and verified in game on 2026-12-16** ([Verification](#verification)); the owner looked at
+it in the [manual scene](#manual-scene) the same day and asked for the headquarters' capacity too, built then.
 
-## Decisions (owner, 2026-12-11)
+## Decisions (owner, 2026-12-11; 5: 2026-12-16)
 
 1. Every occupant of a structure targets and sees with its own range and sight, and gets 10 % more of both inside;
    not only snipers.
@@ -15,6 +15,7 @@ Status: **built and verified in game on 2026-12-16** ([Verification](#verificati
    gun nest, the British slit trench. Not vehicles.
 3. Houses hold twice the soldiers; the number of squads stays.
 4. A production button that the structure's Unload button hides moves to a free cell.
+5. The headquarters hold twice the soldiers too.
 
 ## The stock behaviour (measured 2026-12-11 and 2026-12-16)
 
@@ -41,7 +42,9 @@ Status: **built and verified in game on 2026-12-16** ([Verification](#verificati
 
 - **The structure layer** (`scripts/lib/garrison-occupants.js`, settings `config/garrison-occupants.json`): the scan
   flag off on every stock structure infantry enter by command (297: 251 houses, the HQs, bunkers, the US machine gun
-  nest, the British slit trench), and the houses' `num_slots` doubled.
+  nest, the British slit trench), and `num_slots` doubled on the houses and on the 35 headquarters
+  (unit type `hq`: the US, Wehrmacht and Panzer Elite HQs, 12 to 24 soldiers, and the campaign's buildings that
+  serve as one). The squads (4 in an HQ) stay. The British HQ is a truck, which takes nobody.
 - **The height**: `abilities/hedgefire_garrison_height.rgd`, a hidden squad ability, always on, enabled in a hold, its
   usage requirement garrisoned, as the stock `commonwealth_bren_capture_enable` and the garrison repair crews
   ([garrison-repair.md](garrison-repair.md)). Every soldier of the squad gets sight ×1.1 and weapon range ×1.1 on
@@ -74,6 +77,10 @@ at 5, Repair at 7, the CCKW truck at 8, its ammunition truck at 10; "Capacity 3/
 `base_reinforcement_hold` (every army), `base_reinforcement_hq` (US, Panzer Elite), `held_heavy_machine_guns` (US,
 Wehrmacht), `sniper_spotter`, `smart_retreat`, `squad_weapons_capacity` (Wehrmacht), `squad_weapons_drop` (US),
 `blitzkrieg_vehicles` (US, Panzer Elite) and 20 starts of the game.
+
+The headquarters: `hq_capacity` saw two 6-man squads of four enter the HQ of each army before the change (runs
+`20261216T100838Z`, `101059Z`, `101256Z`) and all four after it, 24 soldiers, "Capacity 24/24" on the panel (US
+`20261216T101712Z`, Wehrmacht `101901Z`, Panzer Elite `102050Z`).
 
 ## Limits
 

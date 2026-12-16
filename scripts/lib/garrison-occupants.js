@@ -7,8 +7,8 @@
 // apply(relative, data): the structure layer, one entity blueprint in place, or null for a file it does not touch.
 // Such a structure (read from the stock file) gets hold_ext.use_building_target_scan_radius off, so that it looks for
 // its occupants' targets as far as their farthest weapon reaches instead of as far as it sees itself (a house 50 m);
-// a house (one under ebps/environment/ whose unit types include ambient_building) gets hold_ext.num_slots twice the
-// stock value, its squad slots kept. A hold's on-load modifiers act on the structure itself, not on its occupants
+// a house (one under ebps/environment/ whose unit types include ambient_building) and a headquarters (unit type hq)
+// get hold_ext.num_slots twice the stock value, their squad slots kept. A hold's on-load modifiers act on the structure itself, not on its occupants
 // (garrison_occupants run 20261211T091927Z), so the height's 10 % is the squad layer's.
 // strip(relative, data): the structure without the layer: the stock scan flag and soldier slots.
 //
@@ -48,6 +48,7 @@ function isStructure(data) {
   return types.some(type => config.structures.unit_types.includes(type)) && !types.some(type => config.structures.excluded_unit_types.includes(type));
 }
 const isHouse = (relative, data) => relative.startsWith('ebps/environment/') && isStructure(data) && unitTypes(data).includes('ambient_building');
+const isHeadquarters = data => isStructure(data) && unitTypes(data).includes(config.headquarters.unit_type);
 
 const stockCache = new Map();
 function stock(relative) {
@@ -63,9 +64,10 @@ function apply(relative, data) {
   if (!original || !isStructure(original)) return null;
   const hold = lib.field(data, 'hold_ext').value;
   lib.setField(hold, 'use_building_target_scan_radius', config.occupants.use_building_target_scan_radius);
-  const house = isHouse(relative, original);
-  if (house) lib.setField(hold, 'num_slots', get(get(original, 'hold_ext'), 'num_slots') * config.houses.slots_times);
-  return {relative, house, slots: get(hold, 'num_slots')};
+  const kind = isHouse(relative, original) ? 'house' : isHeadquarters(original) ? 'headquarters' : 'other';
+  const times = {house: config.houses.slots_times, headquarters: config.headquarters.slots_times, other: 1}[kind];
+  lib.setField(hold, 'num_slots', get(get(original, 'hold_ext'), 'num_slots') * times);
+  return {relative, kind, slots: get(hold, 'num_slots')};
 }
 
 function strip(relative, data) {

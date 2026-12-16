@@ -1,5 +1,5 @@
 {
-  "description": "Infantry inside a structure target and see with their own range and sight, 10 % more of both, and houses hold twice the soldiers (owner's decisions of 2026-12-11). See docs/garrison-occupants.md.",
+  "description": "Infantry inside a structure target and see with their own range and sight, 10 % more of both, and houses and headquarters hold twice the soldiers (owner's decisions of 2026-12-11 and 2026-12-16). See docs/garrison-occupants.md.",
   "structures": {
     "rule": "Every stock entity blueprint with a hold that infantry enter by command (hold_ext.num_slots above 0, disallow_load_command false) whose unit types include one of unit_types and none of excluded_unit_types: the houses, the HQs, the bunkers, the US machine gun nest and the British slit trench; not vehicles, not the crewed emplacements, which take no load command.",
     "unit_types": ["building", "defence_building", "ambient_building", "hq"],
@@ -27,5 +27,11 @@
     "rule": "The structures under ebps/environment/ whose unit types include ambient_building.",
     "slots_times": 2,
     "note": "hold_ext.num_slots, the soldiers a house takes (Capacity 0/6 on its panel), doubles; num_squad_slots, the squads, stays (owner, 2026-12-11)."
+  },
+  "headquarters": {
+    "rule": "The structures whose unit types include unit_type: the US, Wehrmacht and Panzer Elite HQs and the campaign's buildings that serve as one. The British HQ is a truck, which takes nobody.",
+    "unit_type": "hq",
+    "slots_times": 2,
+    "note": "As the houses: 12 soldiers become 24, the 4 squads stay (owner, 2026-12-16)."
   }
 }
