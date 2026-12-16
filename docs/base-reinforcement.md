@@ -126,16 +126,18 @@ Addresses are virtual addresses at the module's preferred base 0x10000000.
 
 Each of the three hold tests, and the instructions right after the spawn call, branch to a routine
 in a new code section, `.hfcave` (source: `scripts/templates/seat-held-squad.asm`, every routine
-commented there; sites and offsets: `config/engine-patch.json`). The same module carries three more
+commented there; sites and offsets: `config/engine-patch.json`). The same module carries four more
 changes: for smart retreat, the retreat state's command filter lets a new retreat order through
 ([smart-retreat.md](smart-retreat.md#the-engine-change); a vtable slot pointed at
 `scripts/templates/retreat-command.asm`), and a retreat's target is the nearest published
 reinforcement point (`scripts/templates/retreat-target.asm`, the site `0x10377E90`;
 [smart-retreat.md](smart-retreat.md#revision-2-the-engine-chooses-the-point)); Hedgefire's lobby options, with the option table moved
 into a data section and the base relocation table rewritten into a section of its own
-([game-options.md](game-options.md#the-engine-module); `scripts/templates/game-options.asm`); and a script
+([game-options.md](game-options.md#the-engine-module); `scripts/templates/game-options.asm`); a script
 function that presses one of the local player's ability buttons ([menu-reset.md](menu-reset.md);
-`scripts/templates/press-ability.asm`).
+`scripts/templates/press-ability.asm`); and a crew's picked-up weapons go to its free men, not to the gun or
+the men serving it ([squad-weapons.md](squad-weapons.md#crews-at-their-gun-found-and-fixed-2026-12-16);
+`scripts/templates/crew-weapons.asm`).
 Nothing else in the engine changes; `config/engine-patch.json` carries a version raised with every
 change to its sites.
 

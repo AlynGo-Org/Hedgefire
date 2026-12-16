@@ -13150,6 +13150,16 @@
    "bytes": 16996
   },
   {
+   "file": "art/ui/ingame/buildings/building_pnze_mortar_bunker.rgt",
+   "sha256": "75afa5301f3bef527a4ff7debab3ef8ef0ee9a93a9de2880a4dc59282a0b483a",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/buildings/building_pnze_pantherturm.rgt",
+   "sha256": "67306e9ac9cc5839871dac2503b459408f5c9fabe28ec297e25b025ca3c903c1",
+   "bytes": 3349
+  },
+  {
    "file": "art/ui/ingame/commander/cmdr_axis_blitzkieg_demolition.rgt",
    "sha256": "d2dfff8d36b4e5050ef516d33c542e959882564a72e15a5a10177328f8138751",
    "bytes": 16997
@@ -13650,6 +13660,11 @@
    "bytes": 30566
   },
   {
+   "file": "art/ui/ingame/portraits/unit_allied_officer_portrait.rgt",
+   "sha256": "dd81a832f31ea1b0e42fe2e930f5ccbe7149125769f81359a0dd6caa702b3c90",
+   "bytes": 4066
+  },
+  {
    "file": "art/ui/ingame/portraits/unit_axis_feldwebel_portrait.rgt",
    "sha256": "ed4c233b0bfee6b47492373527caf8e53623414378ba9e978ac7e5740a079406",
    "bytes": 4065
@@ -13718,6 +13733,11 @@
    "file": "art/ui/ingame/symbols/unit_allied_airborne_mg_symbol.rgt",
    "sha256": "081eef4f6ec50f94bd511dd342ba9896d489a7c64aa1de8c9587a95895d8c836",
    "bytes": 5798
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_allied_officer_symbol.rgt",
+   "sha256": "de4d75bc52f9896276030379343d55dce362b73d9979e394fda6bb3d794368b7",
+   "bytes": 1118
   },
   {
    "file": "art/ui/ingame/symbols/unit_axis_feldwebel_symbol.rgt",
@@ -14258,6 +14278,11 @@
    "file": "art/ui/ingame/units/unit_allied_airborne_mg.rgt",
    "sha256": "8977f1a0c30dcfc9dd5e0b3e85caf3eb19b72d562d5c8f765a8769adbc81d7d7",
    "bytes": 16998
+  },
+  {
+   "file": "art/ui/ingame/units/unit_allied_officer.rgt",
+   "sha256": "93e845f546200a42f09cb1921824ddbe90898c64bfea7efee231409072c4b9ed",
+   "bytes": 3097
   },
   {
    "file": "art/ui/ingame/units/unit_axis_mortar_120mm.rgt",
@@ -15215,7 +15240,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 434560976,
+ "bytes": 434589602,
  "missing": [
   {
    "sound": "sound/weapons/jeep/jeep_30cal_piercing.bsc",

@@ -5,8 +5,10 @@
 -- weapons: a six-man squad six, not seven (the owner's rule, 2026-12-01).
 -- Per race: (1) the line squad picks up weapons lying beside it, two more than its men; (2) a squad
 -- buys its weapon package again and again until refused (Cmd_Upgrade checks the requirements and
--- the fit, as the button does); (3) the race's extra rule: US Engineers and Wehrmacht Pioneers buy
--- a minesweeper and flamethrowers (a second minesweeper is refused), Panzer Grenadiers cannot buy
+-- the fit, as the button does); (3) the race's extra rule: a minesweeper takes a man's place as a weapon
+-- does (the owner, 2026-12-16: three engineers with three flamethrowers could still buy one): US Engineers
+-- and Wehrmacht Pioneers with a flamethrower per man cannot buy one, and others that bought it first get a
+-- flamethrower for each man but one and no second minesweeper; Panzer Grenadiers cannot buy
 -- MP44s after Panzerschrecks, Tommies cannot buy rifle grenades after Brens and their
 -- sharpshooter's companion leaves their sight as one purchase left it.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
@@ -153,22 +155,36 @@ if race == "allies" or race == "axis" then
 	local FLAMER = {allies = "upgrade/allies/items/allies_m2_flamethrower.lua", axis = "upgrade/axis/items/axis_flammenwerfer42_flamethrower.lua"}
 	local FLAMER_MORE = {allies = "upgrade/allies/items/hedgefire_allies_m2_flamethrower_more.lua", axis = FLAMER.axis}
 	local FLAMER_ITEM = {allies = "allies_m2_flamethrower_item", axis = "axis_flammenwerfer_42_item"}
-	local engineers = SGroup_Create("tz_swc_engineers")
-	local first = {}
-	local more = {}
+	local flames, sweepers = SGroup_Create("tz_swc_engineers"), SGroup_Create("tz_swc_sweepers")
+	local results = {{}, {}, {}, {}, {}}
+	local function gear(sg)
+		local squad = squadOf(sg)
+		return Squad_GetNumSlotItem(squad, SI("minesweeper")), Squad_GetNumSlotItem(squad, SI(FLAMER_ITEM[race]))
+	end
 	TZ_Append(steps, {
-		{name = "engineers: squad", wait = 1, run = function() spawn(engineers, ENGINEERS[race], TZ_NearStart(30, 36)) end},
-		buyUntilRefused("engineers: minesweeper", engineers, UP(SWEEPER[race]), first, 1),
-		buyUntilRefused("engineers: first flamethrower", engineers, UP(FLAMER[race]), first, 1),
-		buyUntilRefused("engineers: more flamethrowers", engineers, UP(FLAMER_MORE[race]), more, 6),
-		{name = "engineers: result", wait = 1, run = function()
-			local squad = squadOf(engineers)
-			local flamers = Squad_GetNumSlotItem(squad, SI(FLAMER_ITEM[race]))
-			TZ_Check("engineers: minesweeper and a flamethrower per man", Squad_GetNumSlotItem(squad, SI("minesweeper")) == 1 and flamers == men[engineers],
-				"minesweepers " .. Squad_GetNumSlotItem(squad, SI("minesweeper")) .. ", flamethrowers " .. flamers .. ", men " .. men[engineers])
+		{name = "engineers: squads", wait = 1, run = function()
+			spawn(flames, ENGINEERS[race], TZ_NearStart(30, 36))
+			spawn(sweepers, ENGINEERS[race], TZ_NearStart(45, 36))
+		end},
+		buyUntilRefused("engineers: first flamethrower", flames, UP(FLAMER[race]), results[1], 1),
+		buyUntilRefused("engineers: more flamethrowers", flames, UP(FLAMER_MORE[race]), results[2], 6),
+		{name = "engineers: flamethrowers", wait = 1, run = function()
+			local mines, flamers = gear(flames)
+			TZ_Check("engineers: a flamethrower per man", mines == 0 and flamers == men[flames], flamers .. " flamethrowers, men " .. men[flames])
 		end},
 	})
-	TZ_Append(steps, refusedOnce("engineers: second minesweeper refused", engineers, UP(SWEEPER[race])))
+	TZ_Append(steps, refusedOnce("engineers: no minesweeper once each man holds a flamethrower", flames, UP(SWEEPER[race])))
+	TZ_Append(steps, {
+		buyUntilRefused("sweepers: minesweeper", sweepers, UP(SWEEPER[race]), results[3], 1),
+		buyUntilRefused("sweepers: first flamethrower", sweepers, UP(FLAMER[race]), results[4], 1),
+		buyUntilRefused("sweepers: more flamethrowers", sweepers, UP(FLAMER_MORE[race]), results[5], 6),
+		{name = "sweepers: result", wait = 1, run = function()
+			local mines, flamers = gear(sweepers)
+			TZ_Check("sweepers: a minesweeper and a flamethrower for each man but one", mines == 1 and flamers == men[sweepers] - 1,
+				"minesweepers " .. mines .. ", flamethrowers " .. flamers .. ", men " .. men[sweepers])
+		end},
+	})
+	TZ_Append(steps, refusedOnce("sweepers: second minesweeper refused", sweepers, UP(SWEEPER[race])))
 elseif race == "axis_panzer_elite" then
 	TZ_Append(steps, refusedOnce("panzer grenadiers: no MP44s after Panzerschrecks", buyer, UP("upgrade/axis_pe/items/panzer_elite_squad_mp44_package.lua")))
 else

@@ -7,7 +7,8 @@ scripts/templates/retreat-command.asm), whose lobby options include Hedgefire's
 retreats go to the nearest reinforcement point that the smart retreat publishes
 (docs/smart-retreat.md, "Revision 2"; scripts/templates/retreat-target.asm), and whose scripts can
 press one of the local player's ability buttons (docs/menu-reset.md;
-scripts/templates/press-ability.asm). Sites and templates: config/engine-patch.json.
+scripts/templates/press-ability.asm); and whose crews' picked-up weapons go to their free men
+(docs/squad-weapons.md; scripts/templates/crew-weapons.asm). Sites and templates: config/engine-patch.json.
 
 The templates' routines are assembled into a new code section (.hfcave), each at its own offset;
 each code site branches to its routine, and each pointer site (a vtable slot) points at its

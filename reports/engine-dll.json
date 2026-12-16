@@ -1,9 +1,9 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "38feb8f0d5c33c636f3c674dba53614bc6b81a82dc53813aecb80e83bc63c54a",
-  "output_bytes": 7119360,
-  "version": 6,
+  "output_sha256": "ea0cd00517fb73ee2605305761a06bcb6bb02e04c38b72272a35e2b19c3dd264",
+  "output_bytes": 7119872,
+  "version": 7,
   "section_va": "0x10665000",
   "data_section_va": "0x10666000",
   "relocations": 227076,
@@ -246,6 +246,34 @@
       "bytes": 82,
       "anchor": 5,
       "register": "eax"
+    },
+    {
+      "name": "free_man",
+      "va": "0x10665B40",
+      "bytes": 72,
+      "anchor": 7,
+      "register": "ecx"
+    },
+    {
+      "name": "crew_tick",
+      "va": "0x10665BA0",
+      "bytes": 109,
+      "anchor": 5,
+      "register": "edx"
+    },
+    {
+      "name": "crew_leaves",
+      "va": "0x10665C20",
+      "bytes": 124,
+      "anchor": 5,
+      "register": "edx"
+    },
+    {
+      "name": "member_joins",
+      "va": "0x10665CC0",
+      "bytes": 52,
+      "anchor": 6,
+      "register": "edx"
     }
   ],
   "sites": [
@@ -320,6 +348,30 @@
       "branch": "jmp",
       "to": "keep_sender",
       "purpose": "the game interface's construction (0x101AAA30), as it puts the command sender it has just made (esi) in its place: noted for Hedgefire_PressAbility (docs/menu-reset.md)"
+    },
+    {
+      "va": "0x1025F771",
+      "branch": "jmp",
+      "to": "free_man",
+      "purpose": "the search for a picked-up weapon's holder (0x1025F6D0), per member of the squad: a gun and a man serving one are passed over; with no man left the weapon waits in the squad's list, as a spare one does (docs/squad-weapons.md, 'Crews at their gun')"
+    },
+    {
+      "va": "0x102EAC70",
+      "branch": "jmp",
+      "to": "crew_tick",
+      "purpose": "a crewman's update, each tick and as he takes his place: serving, he gives a weapon he holds back to the squad and his own is put away"
+    },
+    {
+      "va": "0x102EAC57",
+      "branch": "jmp",
+      "to": "crew_leaves",
+      "purpose": "the end of leaving a gun (0x102EAB60): a living man without a weapon takes a waiting one"
+    },
+    {
+      "va": "0x1025F4C0",
+      "branch": "jmp",
+      "to": "member_joins",
+      "purpose": "a member joins the squad's item list, where he takes the first waiting weapon: not a gun, which joins each time it is set up"
     }
   ],
   "pointer_sites": [

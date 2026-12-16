@@ -49,14 +49,14 @@
       "file": "slot_item/commonwealth_demo_charges.rgd",
       "slot_size": [
         2,
-        0
+        1
       ]
     },
     {
       "file": "slot_item/commonwealth_expert_wrench.rgd",
       "slot_size": [
         2,
-        0
+        1
       ]
     },
     {
@@ -84,7 +84,7 @@
       "file": "slot_item/minesweeper.rgd",
       "slot_size": [
         2,
-        0
+        1
       ]
     },
     {
@@ -5021,11 +5021,11 @@
     },
     {
       "file": "slot_item/commonwealth_demo_charges.rgd",
-      "sha256": "ae727f5c8686eda143df3b3ee72b575ea381ca56ab2a2f503f780b5bc7db174b"
+      "sha256": "43d90ca7217b10670e9a34204e9ceb4637c562b8f2f5332279d03b113a096a7d"
     },
     {
       "file": "slot_item/commonwealth_expert_wrench.rgd",
-      "sha256": "f53deb953e96e56446cfbae9cfa43960fe427ee77b72720c3054a94e405ed1f7"
+      "sha256": "643349dde7bb28d8bc8ae3ffc3c44de4ed8ecc8e170c7899e8a64a27ed14e2a7"
     },
     {
       "file": "slot_item/commonwealth_piat.rgd",
@@ -5041,7 +5041,7 @@
     },
     {
       "file": "slot_item/minesweeper.rgd",
-      "sha256": "12289244d52a73f2fe96b47063222570b3f028b2ce7ff42451c36336626e5bbd"
+      "sha256": "da68c9dba046001d80bc34436972f350f8880787576b29caef04b5e9c67e3721"
     },
     {
       "file": "slot_item/panzer_elite_g43.rgd",
@@ -5731,11 +5731,11 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_squad_weapons.scar",
-      "sha256": "adc5be91a4eb76f2272375a2f78c33dc00b4aff0a5e9139375d0cf363770182b"
+      "sha256": "1e7bcb2fed05417b39c833f337016c47cf5742e8aca67a243879372c9b8853b5"
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
+      "sha256": "b898ba600e8f02f1960f092463032ea9a70918d2c3379cc49c37213e66d256fb"
     }
   ],
   "strings": [

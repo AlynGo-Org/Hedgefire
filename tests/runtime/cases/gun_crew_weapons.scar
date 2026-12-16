@@ -1,0 +1,253 @@
+-- Case: a crew that picked weapons up still serves its gun (the owner's report in the squad_weapons scene,
+-- 2026-12-16: the US 57 mm gun's crew "hangs"; docs/squad-weapons.md, "Crews at their gun"). Run per race:
+--   python scripts/run-runtime-test.py gun_crew_weapons --race allies|allies_commonwealth --enemy-race axis --game-option SLOC=1 --timeout 900
+--   python scripts/run-runtime-test.py gun_crew_weapons --race axis|axis_panzer_elite --enemy-race allies --game-option SLOC=1 --timeout 900
+-- Each gun listed for the race stands twice in a row: as made, and with one of the race's anti-tank weapons
+-- picked up from the ground per man. Once the weapons are in, an enemy half-track comes 40 m in front of
+-- each and both are ordered to attack it for 45 s (its health set back to full after each hit), then to move
+-- 12 m back. Checks, for the crew with weapons: it holds one per man; a towed gun is under way to its own
+-- spot and then set up again after the pick-up, without an order of the player's; its gun hits the
+-- half-track; while it fires and after the move, as many men stand at the gun as at the one beside it (the
+-- two who serve it; before, they walked 4 to 17 m away); and the gun itself has moved, if the other did. Captures of both at
+-- rest, firing and after the move: the two men kneel at the breech alike, another holds a weapon.
+-- Last, the first towed gun with weapons loses a man who serves it (one of those who hold a weapon takes his
+-- place) and then the gun itself.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 880
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+-- {name, squad, weapons it may hold, towed (its gun is a gun on wheels, else carried and set up)}
+local RACES = {
+	allies = {ground = "allied_m9bazooka_item", target = "axis/vehicles/halftrack_squad", guns = {
+		{"57mm", "allies/vehicles/m1_57mm_at_squad", 3, true}, {"30cal", "allies/soldiers/heavy_machine_gun_section", 3, false}}},
+	axis = {ground = "axis_panzerschreck_item", target = "allies/vehicles/m3_halftrack_squad", guns = {
+		{"pak38", "axis/vehicles/50mm_pak38", 3, true}, {"pak40", "axis/vehicles/75mm_pak40", 5, true}, {"mg42", "axis/soldiers/heavy_machine_gun_section", 3, false}}},
+	axis_panzer_elite = {ground = "axis_panzerschreck_item", target = "allies/vehicles/m3_halftrack_squad", guns = {
+		{"pak38", "axis_panzer_elite/vehicles/50mm_pak38", 3, true}, {"mg42", "axis_panzer_elite/soldiers/heavy_machine_gun_section", 3, false}}},
+	allies_commonwealth = {ground = "commonwealth_piat_item", target = "axis/vehicles/halftrack_squad", guns = {
+		{"6pdr", "allies_commonwealth/vehicles/cw_towed_at_squad", 3, true}, {"vickers", "allies_commonwealth/soldiers/heavy_machine_gun_section", 3, false}}},
+}
+local plan = RACES[race]
+local GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/" .. plan.ground .. ".lua")
+local AT_GUN = 4
+local all = {}
+for i = 1, table.getn(plan.guns) do
+	local gun = plan.guns[i]
+	for copy = 1, 2 do
+		local n = table.getn(all) + 1
+		table.insert(all, {id = gun[1] .. (copy == 1 and "-plain" or "-armed"), path = "sbps/races/" .. gun[2] .. ".lua", slots = gun[3], towed = gun[4],
+			armed = copy == 2, beside = copy == 2 and all[n - 1] or nil, hits = 0,
+			sg = SGroup_Create("tz_gcw_" .. n), target = SGroup_Create("tz_gcw_target_" .. n), x = 15 + 20 * (n - 1)})
+	end
+end
+local function f(v) return string.format("%.1f", v) end
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function isMan(entity) return string.find(BP_GetName(Entity_GetBlueprint(entity)), "soldiers", 1, true) ~= nil end
+local function members(t)
+	local squad, men, gun = squadOf(t.sg), {}, nil
+	for k = 0, Squad_Count(squad) - 1 do
+		local e = Squad_EntityAt(squad, k)
+		if isMan(e) then table.insert(men, e) else gun = e end
+	end
+	return men, gun
+end
+-- The men within AT_GUN m of the gun, and every man's distance.
+local function atGun(t)
+	local men, gun = members(t)
+	local count, parts = 0, {}
+	if gun == nil then return 0, "no gun" end
+	for k = 1, table.getn(men) do
+		local distance = World_DistancePointToPoint(Entity_GetPosition(men[k]), Entity_GetPosition(gun))
+		if distance <= AT_GUN then count = count + 1 end
+		table.insert(parts, f(distance))
+	end
+	return count, table.concat(parts, " ") .. " m"
+end
+-- The gun's distance from the spot it was ordered back to. The British gun stays where it stands, with or
+-- without weapons (stock moving_ext speed_max 0: a vehicle tows it).
+local function fromGoal(t)
+	local _, gun = members(t)
+	return World_DistancePointToPoint(Entity_GetPosition(gun), TZ_NearStart(t.x, 48))
+end
+local function checkAtGun(t, when)
+	local count, detail = atGun(t)
+	local beside, other = atGun(t.beside)
+	local wanted = math.min(beside, 2)
+	TZ_Check(t.id .. " " .. when .. ": its men are at the gun", count >= wanted, detail .. "; " .. t.beside.id .. " " .. other)
+end
+
+local steps = {
+	{name = "setup", run = function()
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+	end},
+	{name = "made", wait = 1, run = function()
+		for i = 1, table.getn(all) do
+			Util_CreateSquads(me, all[i].sg, BP_GetSquadBlueprint(all[i].path), TZ_NearStart(all[i].x, 60))
+			SGroup_SetInvulnerable(all[i].sg, true)
+		end
+	end},
+	{name = "pick up", wait = 6, run = function()
+		for i = 1, table.getn(all) do
+			local t = all[i]
+			if t.armed then
+				local ground, men = EGroup_Create("tz_gcw_ground_" .. i), members(t)
+				for k = 1, math.min(t.slots, table.getn(men)) do
+					local p = Entity_GetPosition(men[k])
+					Util_CreateEntities(nil, ground, GROUND, World_Pos(p.x + 0.8, p.y, p.z), 1)
+				end
+				EGroup_ForEach(ground, function(gid, idx, entity)
+					local single = EGroup_CreateIfNotFound("tz_gcw_single")
+					EGroup_Clear(single)
+					EGroup_Add(single, entity)
+					Command_SquadEntity(me, t.sg, SCMD_PickUpSlotItem, single, true)
+				end)
+			end
+		end
+	end},
+	{name = "picked", poll = function()
+		local done = true
+		for i = 1, table.getn(all) do
+			local t = all[i]
+			if t.armed and t.towed then
+				if Squad_GetSlotItemCount(squadOf(t.sg)) == t.slots and Squad_GetActiveCommand(squadOf(t.sg)) == SQUADSTATEID_Move then t.setUp = true end
+				if not t.setUp then done = false end
+			end
+		end
+		return done
+	end, timeout = 25},
+	{name = "settled", wait = 8, run = function()
+		for i = 1, table.getn(all) do
+			local t = all[i]
+			if t.armed then
+				local held = Squad_GetSlotItemCount(squadOf(t.sg))
+				TZ_Check(t.id .. " holds " .. t.slots, held == t.slots, held .. " held")
+				if t.towed then TZ_Check(t.id .. ": its gun is set up again", t.setUp == true and Squad_GetActiveCommand(squadOf(t.sg)) == SQUADSTATEID_Idle, "ordered " .. tostring(t.setUp)) end
+			end
+		end
+	end},
+}
+local function look(tag)
+	for i = 1, table.getn(all) do
+		local t = all[i]
+		TZ_Append(steps, {
+			{name = t.id .. ": look " .. tag, wait = 1, run = function()
+				Camera_FocusOnPosition(Squad_GetPosition(squadOf(t.sg)), false)
+				pcall(Camera_SetOrbit, 0)
+				pcall(Camera_SetZoomDist, 10)
+				pcall(Camera_SetDeclination, 0.6)
+				pcall(Misc_ClearSelection)
+			end},
+			{name = t.id .. ": captured " .. tag, wait = 1, run = function() TZ_Capture(t.id .. "-" .. tag) end},
+		})
+	end
+end
+look("rest")
+local since = nil
+TZ_Append(steps, {
+	{name = "targets", run = function()
+		for i = 1, table.getn(all) do
+			local t = all[i]
+			Util_CreateSquads(enemy, t.target, BP_GetSquadBlueprint("sbps/races/" .. plan.target .. ".lua"), TZ_NearStart(t.x, 100))
+			pcall(Squad_SetRetaliationPlan, squadOf(t.target), "empty-plan")
+			pcall(Squad_SetReactionPlan, squadOf(t.target), "empty-plan")
+			pcall(Squad_SetInvulnerableMinCap, squadOf(t.target), 0.3, -1)
+		end
+	end},
+	{name = "attack", wait = 2, run = function()
+		for i = 1, table.getn(all) do Cmd_Attack(all[i].sg, all[i].target) end
+		since = World_GetGameTime()
+	end},
+	{name = "firing", poll = function()
+		for i = 1, table.getn(all) do
+			local t = all[i]
+			local target = squadOf(t.target)
+			if target ~= nil and Entity_GetHealthPercentage(Squad_EntityAt(target, 0)) < 0.999 then
+				t.hits = t.hits + 1
+				if t.first == nil then t.first = World_GetGameTime() - since end
+				SGroup_SetAvgHealth(t.target, 1)
+			end
+		end
+		return World_GetGameTime() - since > 45
+	end, timeout = 60},
+	{name = "fired", run = function()
+		for i = 1, table.getn(all) do
+			local t = all[i]
+			TZ_Log("info", t.id .. ": " .. t.hits .. " hits in 45 s, the first at " .. (t.first ~= nil and f(t.first) or "-") .. " s")
+			if t.armed then
+				TZ_Check(t.id .. " hits its target", t.hits > 0 or t.beside.hits == 0, t.hits .. "; " .. t.beside.id .. " " .. t.beside.hits)
+				-- A carried gun is served by its gunner alone: the captures show him.
+				if t.towed then checkAtGun(t, "firing") end
+			end
+		end
+	end},
+})
+look("firing")
+TZ_Append(steps, {
+	{name = "move", run = function()
+		for i = 1, table.getn(all) do
+			SGroup_DestroyAllSquads(all[i].target)
+			Cmd_Move(all[i].sg, TZ_NearStart(all[i].x, 48))
+		end
+	end},
+	{name = "moved", wait = 25, run = function()
+		for i = 1, table.getn(all) do
+			local t = all[i]
+			if t.armed and t.towed then
+				local off, beside = fromGoal(t), fromGoal(t.beside)
+				TZ_Check(t.id .. ": the gun came along", off < 5 or beside >= 5, f(off) .. " m from the goal; " .. t.beside.id .. " " .. f(beside))
+				checkAtGun(t, "after the move")
+			end
+		end
+	end},
+})
+look("moved")
+-- The first towed gun with weapons loses a man who serves it, then the gun itself.
+local hit = nil
+for i = 1, table.getn(all) do if hit == nil and all[i].armed and all[i].towed then hit = all[i] end end
+TZ_Append(steps, {
+	{name = "a serving man killed", run = function()
+		SGroup_SetInvulnerable(hit.sg, false)
+		local men, gun = members(hit)
+		local nearest, best = nil, nil
+		for k = 1, table.getn(men) do
+			local distance = World_DistancePointToPoint(Entity_GetPosition(men[k]), Entity_GetPosition(gun))
+			if best == nil or distance < best then nearest, best = men[k], distance end
+		end
+		hit.men, hit.items = table.getn(men), Squad_GetSlotItemCount(squadOf(hit.sg))
+		Entity_Kill(nearest)
+	end},
+	{name = "replaced", wait = 15, run = function()
+		local count, detail = atGun(hit)
+		TZ_Check(hit.id .. ": another takes the dead man's place", table.getn(members(hit)) == hit.men - 1 and count >= 2, detail)
+		TZ_Log("info", hit.id .. ": " .. Squad_GetSlotItemCount(squadOf(hit.sg)) .. " weapons after his death, " .. hit.items .. " before")
+		Camera_FocusOnPosition(Squad_GetPosition(squadOf(hit.sg)), false)
+	end},
+	{name = "replaced: captured", wait = 1, run = function() TZ_Capture(hit.id .. "-replaced") end},
+	{name = "the gun destroyed", run = function()
+		local men, gun = members(hit)
+		hit.left = men
+		Entity_Kill(gun)
+	end},
+	{name = "gun gone", wait = 3, run = function()
+		local alive = 0
+		for k = 1, table.getn(hit.left) do
+			local ok, health = pcall(Entity_GetHealth, hit.left[k])
+			if ok and health > 0 then alive = alive + 1 end
+		end
+		local squad = squadOf(hit.sg)
+		TZ_Log("info", hit.id .. ": the gun gone, " .. alive .. " men alive, " .. (squad ~= nil and Squad_GetSlotItemCount(squad) .. " weapons" or "no squad"))
+		TZ_Capture(hit.id .. "-gun-gone")
+	end},
+	{name = "played on", wait = 5, run = function() TZ_Check("the game plays on", true, "") end},
+})
+TZ_Run(steps)

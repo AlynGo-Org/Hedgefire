@@ -1,0 +1,190 @@
+-- Probe (2026-12-16; docs/squad-weapons.md, "Crews at their gun"): is a towed gun set up again once its crew
+-- has picked weapons up? A 57 mm gun as made, one moved 12 m, one whose crew picks one bazooka up, one that
+-- picks three up, and a .30 cal team that picks three up; each squad's items and order traced, then the
+-- hits on a half-track in 40 s, then a move. Answer: no (run 20261216T152850Z): after the pick-up the gun
+-- stayed folded, its crew at the trails, until its next order; an order to its own spot sets it up, but not
+-- one given at once after three pick-ups (run 20261216T153845Z); 1 s later it does (run 20261216T154009Z).
+-- Run: python scripts/run-runtime-test.py probe_gun_crew_pick --race allies --enemy-race axis --game-option SLOC=1 --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 880
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+local ITEM = BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka.lua")
+local GROUND = BP_GetEntityBlueprint("ebps/gameplay/props/allied_m9bazooka_item.lua")
+local GUN, HMG = "sbps/races/allies/vehicles/m1_57mm_at_squad.lua", "sbps/races/allies/soldiers/heavy_machine_gun_section.lua"
+local all = {
+	{id = "plain", path = GUN}, {id = "plain-moved", path = GUN, moved = true}, {id = "picked-1", path = GUN, pick = 1}, {id = "picked-3", path = GUN, pick = 3},
+	{id = "hmg-picked", path = HMG, pick = 3},
+}
+for i = 1, table.getn(all) do
+	all[i].sg = SGroup_Create("tz_pgo_" .. i)
+	all[i].target = SGroup_Create("tz_pgo_target_" .. i)
+	all[i].x = 15 + 18 * (i - 1)
+end
+local function f(v) return string.format("%.1f", v) end
+local function squadOf(sg) if SGroup_CountSpawned(sg) == 0 then return nil end return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function isMan(entity) return string.find(BP_GetName(Entity_GetBlueprint(entity)), "soldiers", 1, true) ~= nil end
+local function menOf(squad)
+	local men, gun = {}, nil
+	for k = 0, Squad_Count(squad) - 1 do
+		local e = Squad_EntityAt(squad, k)
+		if isMan(e) then table.insert(men, e) else gun = e end
+	end
+	return men, gun
+end
+local function stations(t)
+	local squad = squadOf(t.sg)
+	local men, gun = menOf(squad)
+	if gun == nil then gun = men[1] end
+	local parts = {}
+	for k = 1, table.getn(men) do table.insert(parts, f(World_DistancePointToPoint(Entity_GetPosition(men[k]), Entity_GetPosition(gun)))) end
+	return table.concat(parts, " ") .. " m, " .. Squad_GetSlotItemCount(squad) .. " items"
+end
+local function give(after)
+	for i = 1, table.getn(all) do
+		if all[i].at == after then for k = 1, 3 do Squad_GiveSlotItem(squadOf(all[i].sg), ITEM) end end
+	end
+end
+local plan = nil
+local trace = {}
+local names = {{"moving", Squad_IsMoving}, {"command", Squad_GetActiveCommand}}
+local steps = {
+	{name = "setup", run = function()
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		local ours = {}
+		SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) table.insert(ours, squad) end)
+		for i = 1, table.getn(ours) do Squad_Destroy(ours[i]) end
+	end},
+	{name = "made", run = function()
+		for i = 1, table.getn(all) do
+			Util_CreateSquads(me, all[i].sg, BP_GetSquadBlueprint(all[i].path), TZ_NearStart(all[i].x, 60))
+			SGroup_SetInvulnerable(all[i].sg, true)
+		end
+		give(0)
+	end},
+	{name = "1 s", wait = 1, run = function() give(1) end},
+	{name = "6 s", wait = 5, run = function()
+		give(6)
+		for i = 1, table.getn(all) do
+			if all[i].pick then
+				local ground, men = EGroup_Create("tz_pgo_ground"), menOf(squadOf(all[i].sg))
+				for k = 1, all[i].pick do
+					local p = Entity_GetPosition(men[k])
+					Util_CreateEntities(nil, ground, GROUND, World_Pos(p.x + 0.8, p.y, p.z), 1)
+				end
+				EGroup_ForEach(ground, function(gid, idx, entity)
+					local single = EGroup_CreateIfNotFound("tz_pgo_single")
+					EGroup_Clear(single)
+					EGroup_Add(single, entity)
+					Command_SquadEntity(me, all[i].sg, SCMD_PickUpSlotItem, single, true)
+				end)
+			end
+		end
+	end},
+	{name = "traced", poll = function()
+		local now = World_GetGameTime()
+		if trace.since == nil then trace.since = now end
+		for i = 1, table.getn(all) do
+			local squad = squadOf(all[i].sg)
+			local state = Squad_GetSlotItemCount(squad) .. " items, command " .. tostring(Squad_GetActiveCommand(squad)) .. ", moving " .. tostring(Squad_IsMoving(squad))
+			if all[i].pick ~= nil and state ~= all[i].traced then
+				TZ_Log("info", all[i].id .. " trace " .. string.format("%.2f", now - trace.since) .. ": " .. state)
+				all[i].traced = state
+			end
+		end
+		return now - trace.since > 14
+	end, timeout = 20},
+	{name = "moved", wait = 8, run = function()
+		for i = 1, table.getn(all) do if all[i].moved then Cmd_Move(all[i].sg, TZ_NearStart(all[i].x, 72)) end end
+	end},
+	{name = "watched", poll = function()
+		local now = World_GetGameTime()
+		if plan == nil then plan = {since = now, next = 0} end
+		if now - plan.since >= plan.next then
+			plan.next = plan.next + 5
+			for i = 1, table.getn(all) do
+				local squad = squadOf(all[i].sg)
+				local flags = {}
+				for n = 1, table.getn(names) do
+					local name = names[n][1]
+					local ok, value = pcall(names[n][2], squad)
+					if ok and value ~= false then table.insert(flags, name .. "=" .. tostring(value)) end
+				end
+				TZ_Log("info", all[i].id .. " at " .. f(now - plan.since) .. " s: " .. stations(all[i]) .. " " .. table.concat(flags, " "))
+			end
+		end
+		return now - plan.since > 31
+	end, timeout = 40},
+}
+local function look(t, tag)
+	TZ_Append(steps, {
+		{name = t.id .. ": look " .. tag, wait = 1, run = function()
+			Camera_FocusOnPosition(Squad_GetPosition(squadOf(t.sg)), false)
+			pcall(Camera_SetOrbit, 0)
+			pcall(Camera_SetZoomDist, 10)
+			pcall(Camera_SetDeclination, 0.6)
+			pcall(Misc_ClearSelection)
+		end},
+		{name = t.id .. ": captured " .. tag, wait = 1, run = function() TZ_Capture(t.id .. "-" .. tag) end},
+	})
+end
+for i = 1, table.getn(all) do look(all[i], "rest") end
+TZ_Append(steps, {
+	{name = "targets", run = function()
+		for i = 1, table.getn(all) do
+			local t = all[i]
+			Util_CreateSquads(enemy, t.target, BP_GetSquadBlueprint("sbps/races/axis/vehicles/halftrack_squad.lua"), TZ_NearStart(t.x, 100))
+			pcall(Squad_SetRetaliationPlan, squadOf(t.target), "empty-plan")
+			pcall(Squad_SetReactionPlan, squadOf(t.target), "empty-plan")
+			pcall(Squad_SetInvulnerableMinCap, squadOf(t.target), 0.3, -1)
+			t.hits = 0
+		end
+	end},
+	{name = "attack", wait = 2, run = function() for i = 1, table.getn(all) do Cmd_Attack(all[i].sg, all[i].target) end end},
+	{name = "firing", poll = function()
+		local now = World_GetGameTime()
+		if plan.fire == nil then plan.fire = now end
+		for i = 1, table.getn(all) do
+			local t = all[i]
+			local target = squadOf(t.target)
+			if target ~= nil then
+				local h = Entity_GetHealthPercentage(Squad_EntityAt(target, 0))
+				if h < 0.97 and h > 0 then
+					t.hits = t.hits + 1
+					if t.first == nil then t.first = now - plan.fire end
+					SGroup_SetAvgHealth(t.target, 1)
+				end
+			end
+		end
+		return now - plan.fire > 40
+	end, timeout = 50},
+	{name = "fired", run = function()
+		for i = 1, table.getn(all) do TZ_Log("info", all[i].id .. " attacking: " .. stations(all[i]) .. ", " .. all[i].hits .. " hits, first at " .. tostring(all[i].first and f(all[i].first))) end
+	end},
+})
+for i = 1, table.getn(all) do look(all[i], "firing") end
+TZ_Append(steps, {
+	{name = "move", run = function()
+		for i = 1, table.getn(all) do
+			SGroup_DestroyAllSquads(all[i].target)
+			Cmd_Move(all[i].sg, TZ_NearStart(all[i].x, 50))
+		end
+	end},
+	{name = "moved 25 s", wait = 25, run = function()
+		for i = 1, table.getn(all) do
+			local men, gun = menOf(squadOf(all[i].sg))
+			TZ_Log("info", all[i].id .. " moved: " .. stations(all[i]) .. ", gun " .. (gun == nil and "carried" or f(World_DistancePointToPoint(Entity_GetPosition(gun), TZ_NearStart(all[i].x, 50))) .. " m from the goal"))
+		end
+	end},
+})
+for i = 1, table.getn(all) do look(all[i], "after-move") end
+TZ_Append(steps, {
+	{name = "end", run = function() TZ_Check("probe ran", true, "read the log and the captures") end},
+})
+TZ_Run(steps)

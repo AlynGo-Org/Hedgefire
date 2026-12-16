@@ -9,7 +9,7 @@
 //
 // Writes:
 // - every weapon slot item of a drop type or of an in-scope squad's weapon package with slot_size 1,
-//   and every tool with 0;
+//   and every tool with capacity.tool_slot_size;
 // - every weapon package of an in-scope squad without its stock caps (local_max_limit 0; the
 //   free-slot and owned-count requirements become required_none), the tool packages one per squad,
 //   the British one-of-three groups as "the others absent" requirements, a companion upgrade for
@@ -297,13 +297,24 @@ const strings = config.types.flatMap(type => [`Drop ${type.plural}`,
   `Puts every ${type.noun} the squad holds on the ground beside it.`, 'Any squad, own or enemy, can pick it up.']);
 const offsets = config.scar.rings.flatMap(radius => [0, 1, 2, 3, 4, 5, 6, 7].map(step =>
   [Math.cos(step * Math.PI / 4), Math.sin(step * Math.PI / 4)].map(value => Number((value * radius).toFixed(4)))));
+// Every gun a crew pushes (config pick_up.towed), the stock ones and the mod's: a capture squad names none,
+// so the list is not read from the squads.
+const towedGuns = [...new Set([lib.vanilla, lib.source].flatMap(root => walk(path.join(root, 'ebps'))
+  .map(file => path.relative(root, file).replaceAll('\\', '/'))))].sort().filter(relative =>
+  get(get(layer.fileData(relative), 'team_weapon_ext'), 'team_weapon_type') === config.pick_up.towed);
+assert(towedGuns.length, 'no towed gun found');
 const scarData = [
   `\tinterval = ${config.scar.interval},`,
+  `\tset_up_after = ${config.scar.set_up_after},`,
+  `\tset_up_tries = ${config.scar.set_up_tries},`,
   `\toffsets = {${offsets.map(([x, z]) => `{${x}, ${z}}`).join(', ')}},`,
   '\ttypes = {',
   ...config.types.map(type => `\t\t{id = "${type.id}", mark = BP_GetUpgradeBlueprint("${luaPath(layer.markRelative(type.id))}"), items = {\n` +
     type.items.map(item => `\t\t\t{item = BP_GetSlotItemBlueprint("${luaPath(item)}"), ground = BP_GetEntityBlueprint("${luaPath(groundOf(item))}"), remove = BP_GetAbilityBlueprint("${luaPath(layer.removalRelative(item))}")},`).join('\n') +
     '\n\t\t}},'),
+  '\t},',
+  '\tguns = {',
+  ...towedGuns.map(gun => `\t\tBP_GetEntityBlueprint("${luaPath(gun)}"),`),
   '\t},',
 ].join('\n') + '\n';
 const DATA_MARK = '--@DATA@--\n';

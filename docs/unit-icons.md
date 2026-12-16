@@ -39,6 +39,14 @@ The vehicles came that way from Blitzkrieg, which carries an icon for each but n
 The 32 icons still shown by more than one squad each belong to one unit made in more ways than one (a second
 building, a doctrine's own, a reinforcement, by air): `same_unit` in the config lists them by name.
 
+## Icons the stock game lacks
+
+The US Command Squad names `units\unit_allied_officer`, the Panzer Elite mortar bunker and the Panther
+turret two building icons that no stock archive holds, so the game shows its pink BAD UI square (owner's
+report, 2026-12-16). Blitzkrieg holds them, in the stock style; `config/blitzkrieg-copies.json` (`art.textures`)
+copies them with the officer's portrait and world symbol. `scripts/check-blitzkrieg-references.js` now fails on
+any name of that kind instead of listing it.
+
 ## Files
 
 - `config/unit-icons.json`: `drawn` (the three icons Hedgefire draws), `squads` (the icon a squad shows instead of

@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261216T135345874499Z",
+  "deployed_at_utc": "20261216T155145266114Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -27,7 +27,7 @@
     },
     {
       "path": "Hedgefire/HedgefireMod.dll",
-      "sha256": "38feb8f0d5c33c636f3c674dba53614bc6b81a82dc53813aecb80e83bc63c54a"
+      "sha256": "ea0cd00517fb73ee2605305761a06bcb6bb02e04c38b72272a35e2b19c3dd264"
     },
     {
       "path": "Hedgefire/Branding/catalog.json",
@@ -2035,11 +2035,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/slot_item/commonwealth_demo_charges.rgd",
-      "sha256": "ae727f5c8686eda143df3b3ee72b575ea381ca56ab2a2f503f780b5bc7db174b"
+      "sha256": "43d90ca7217b10670e9a34204e9ceb4637c562b8f2f5332279d03b113a096a7d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/slot_item/commonwealth_expert_wrench.rgd",
-      "sha256": "f53deb953e96e56446cfbae9cfa43960fe427ee77b72720c3054a94e405ed1f7"
+      "sha256": "643349dde7bb28d8bc8ae3ffc3c44de4ed8ecc8e170c7899e8a64a27ed14e2a7"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/slot_item/commonwealth_fire_75mm_autocar_barrage.rgd",
@@ -2123,7 +2123,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/slot_item/minesweeper.rgd",
-      "sha256": "12289244d52a73f2fe96b47063222570b3f028b2ce7ff42451c36336626e5bbd"
+      "sha256": "da68c9dba046001d80bc34436972f350f8880787576b29caef04b5e9c67e3721"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/slot_item/panzer_elite_fire_high_explosive_jagdtiger.rgd",
@@ -8719,7 +8719,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_squad_weapons.scar",
-      "sha256": "adc5be91a4eb76f2272375a2f78c33dc00b4aff0a5e9139375d0cf363770182b"
+      "sha256": "1e7bcb2fed05417b39c833f337016c47cf5742e8aca67a243879372c9b8853b5"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_weapon_production.scar",
@@ -9638,6 +9638,14 @@
       "sha256": "59a74f441f889eeae7b788a1f20204a94ae603650028e514d5d92abc268c1e8b"
     },
     {
+      "path": "Hedgefire/Data/art/ui/ingame/buildings/building_pnze_mortar_bunker.rgt",
+      "sha256": "75afa5301f3bef527a4ff7debab3ef8ef0ee9a93a9de2880a4dc59282a0b483a"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/buildings/building_pnze_pantherturm.rgt",
+      "sha256": "67306e9ac9cc5839871dac2503b459408f5c9fabe28ec297e25b025ca3c903c1"
+    },
+    {
       "path": "Hedgefire/Data/art/ui/ingame/commander/cmdr_axis_blitzkieg_demolition.rgt",
       "sha256": "d2dfff8d36b4e5050ef516d33c542e959882564a72e15a5a10177328f8138751"
     },
@@ -10102,6 +10110,10 @@
       "sha256": "c7c9e7e93b4bfab34b82f7ba9a1c0399647a80ed30ee5801f819fc8d31238344"
     },
     {
+      "path": "Hedgefire/Data/art/ui/ingame/portraits/unit_allied_officer_portrait.rgt",
+      "sha256": "dd81a832f31ea1b0e42fe2e930f5ccbe7149125769f81359a0dd6caa702b3c90"
+    },
+    {
       "path": "Hedgefire/Data/art/ui/ingame/portraits/unit_axis_feldwebel_portrait.rgt",
       "sha256": "ed4c233b0bfee6b47492373527caf8e53623414378ba9e978ac7e5740a079406"
     },
@@ -10200,6 +10212,10 @@
     {
       "path": "Hedgefire/Data/art/ui/ingame/symbols/unit_allied_airborne_mg_symbol.rgt",
       "sha256": "081eef4f6ec50f94bd511dd342ba9896d489a7c64aa1de8c9587a95895d8c836"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/symbols/unit_allied_officer_symbol.rgt",
+      "sha256": "de4d75bc52f9896276030379343d55dce362b73d9979e394fda6bb3d794368b7"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/symbols/unit_axis_feldwebel_symbol.rgt",
@@ -10628,6 +10644,10 @@
     {
       "path": "Hedgefire/Data/art/ui/ingame/units/unit_allied_airborne_mg.rgt",
       "sha256": "8977f1a0c30dcfc9dd5e0b3e85caf3eb19b72d562d5c8f765a8769adbc81d7d7"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/units/unit_allied_officer.rgt",
+      "sha256": "93e845f546200a42f09cb1921824ddbe90898c64bfea7efee231409072c4b9ed"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/units/unit_axis_mortar_120mm.rgt",

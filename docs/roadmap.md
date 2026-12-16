@@ -225,3 +225,6 @@ rows 1 to 6 accepted the same day, row 7 raised then. The demo goes on.
 | 5 | A soldier with the Bren stands with his arms spread | [held-weapon-models.md](held-weapon-models.md#design) | A fault of the mod since 2026-12-06, the light MG42 too; built 2026-12-16 |
 | 6 | The M2 flamethrower lies as a rifle, and any case like it | [weapon-production.md](weapon-production.md#4-new-ground-versions) | With 4 |
 | 7 | The Supply Yard's weapon buttons: some alike, some without the up arrow; make them one family | [weapon-production.md](weapon-production.md#5-buttons-and-strings) | Built 2026-12-16, every army; a check refuses a button outside the family |
+| 8 | (From the `squad_weapons` scene.) The 57 mm gun hangs once its crew picks weapons up | [squad-weapons.md](squad-weapons.md#crews-at-their-gun-found-and-fixed-2026-12-16) | A fault of the mod since 2026-12-09, every army's guns and machine guns; built 2026-12-16 |
+| 9 | The US Command Squad shows BAD UI | [unit-icons.md](unit-icons.md#icons-the-stock-game-lacks) | A stock fault; built 2026-12-16 |
+| 10 | Three engineers with three flamethrowers can still buy a minesweeper: three pieces at most | [squad-weapons.md](squad-weapons.md#1-capacity) | Built 2026-12-16, every tool and army |

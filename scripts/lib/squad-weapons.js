@@ -3,7 +3,7 @@
 //
 // `apply(relative, data)` changes one squad of men (config pick_up): it can pick items up and its item
 // slots become one per man of its full strength who holds no special weapon of his own, or of a
-// capture squad's crew row (build-squad-weapons.js gives every weapon one slot and every tool none);
+// capture squad's crew row (build-squad-weapons.js gives every weapon and every tool one slot);
 // it lists the Drop ability of every weapon type in the squad's anti-tank or machine-gun cell; it
 // lists the companion of each listed package that has one; and a squad that offers a British
 // one-of-three group stops counting its upgrades (the group's requirements keep the choice). A squad

@@ -20,9 +20,9 @@
 // A name is a reference when one of those paths exists somewhere. It passes when one exists in the mod
 // (workspace/Hedgefire) or in what Hedgefire.module mounts from the stock game (its data folders and
 // archives, maps aside); it fails when its paths exist only in Blitzkrieg (reference/blitzkrieg for
-// attributes, Blitzkrieg's archives for art), unless the stock file of the same path names it too: the
+// attributes, Blitzkrieg's archives for art), also when the stock file of the same path names it too: the
 // stock game's own missing file, which Blitzkrieg happens to add (the US command platoon's icon), is
-// listed, not failed. Names that exist nowhere are not references (plan names, engine names, state
+// listed as stock_own and copied like the others. Names that exist nowhere are not references (plan names, engine names, state
 // names) and are only counted.
 // - Munition actions: the hit and deflect actions the engine plays where a mod weapon's round lands,
 //   whose names it builds from the weapon's fx_munition_name (see "Munitions" below). Each one Blitzkrieg
@@ -304,6 +304,10 @@ for (const [munition, weapons] of [...modMunitions].sort(([a], [b]) => a.localeC
     }
   }
 }
+
+// A name of the stock game's own that no stock archive holds shows BAD UI in the stock game too (the US
+// command squad's icon, owner's report, 2026-12-16): Blitzkrieg's file is copied like any other.
+for (const entry of inherited) failures.push(`${entry}: copy it (config/blitzkrieg-copies.json art)`);
 
 const result = {
   ok: failures.length === 0,

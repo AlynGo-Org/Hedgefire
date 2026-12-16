@@ -310,6 +310,25 @@ class EngineBuildTests(unittest.TestCase):
         site = next(site for site in CONFIG['sites'] if site['to'] == 'keep_sender')
         self.assertIn(bytes.fromhex(site['stock']), kept, 'the replaced instructions run')
 
+    def test_crews_weapons_go_to_free_men(self):
+        # docs/squad-weapons.md, "Crews at their gun": the search for a weapon's holder passes over a gun
+        # (TeamWeaponExt, 0x30) and a man serving one (TeamWeaponUserExt, 0x2F, its state at +0x14); a gun
+        # that joins its crew's squad takes none; a serving man hands his back; a man who leaves takes one.
+        entity_qi = int(CONFIG['imports']['entity_qi'], 16)
+        search, joins = self.routine_bytes('free_man'), self.routine_bytes('member_joins')
+        self.assertEqual(len(self.import_calls('free_man', entity_qi)), 2)
+        self.assertIn(bytes.fromhex('6A30'), search, 'the gun')
+        self.assertIn(bytes.fromhex('6A2F'), search, 'a man serving it')
+        self.assertEqual(len(self.calls_to('free_man', 0x1030FE60)), 1, 'the replaced call runs for a free man')
+        self.assertEqual(len(self.import_calls('member_joins', entity_qi)), 1)
+        self.assertIn(bytes.fromhex('6A30'), joins)
+        self.assertIn(bytes.fromhex('C20400'), joins, 'a gun: the stock return, nothing given')
+        stock = {site['to']: bytes.fromhex(site['stock']) for site in CONFIG['sites']}
+        self.assertIn(stock['member_joins'], joins, 'the replaced instructions run')
+        self.assertIn(stock['crew_leaves'][4:], self.routine_bytes('crew_leaves'), "the state's clearing runs")
+        self.assertEqual(len(self.calls_to('crew_tick', 0x10260030)), 1, 'a held weapon goes back to the squad')
+        self.assertEqual(len(self.calls_to('crew_leaves', 0x1025F4C0)), 1, 'a waiting weapon is taken')
+
     def test_deterministic(self):
         again, _ = build_engine_dll.build(self.stock, CONFIG)
         self.assertEqual(again, self.output)

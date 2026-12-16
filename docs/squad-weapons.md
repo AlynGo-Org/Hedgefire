@@ -27,7 +27,8 @@ checked by hand.
 - Drop: "one button per weapon type". A button for each weapon type the squad holds; those weapons
   fall on the ground beside the squad; any squad, own or enemy, can pick them up; one family-style
   icon per weapon type.
-- Tools: "free combination, one minesweeper". Engineers may hold a minesweeper and flamethrowers
+- Tools (replaced 2026-12-16 by one piece of gear per man, [1. Capacity](#1-capacity)): "free
+  combination, one minesweeper". Engineers may hold a minesweeper and flamethrowers
   together; a squad still has one minesweeper, as in the stock game; nothing is sold that the squad
   cannot hold.
 - Skirmish AI: "unchanged, one game watched". The AI is not changed; one AI-against-AI skirmish in
@@ -203,6 +204,40 @@ record holds the rulings.
   form: 4 checks, no AI log written). The AI drove the gun off at once (43 m away 15 s after the weapons
   were laid), so the case shows the AI playing on, not its crews' choice.
 
+### Crews at their gun (found and fixed 2026-12-16)
+
+The owner's report in the `squad_weapons` scene: the US 57 mm gun "hangs" once its crew picks weapons up.
+
+**Cause** (read in the engine, confirmed in game). The engine hands a squad's weapon to the first member of
+the squad without one, and a gun is a member of its crew's squad. So the first bazooka went to the gun itself,
+in place of its own weapon, and the next two to the gunner and the loader; the free third man got none.
+The crew's places and poses follow the gun's weapon: the two stood beside the gun with empty hands, and after
+an attack order walked up to 17 m away from it. No stock or Blitzkrieg crew can pick a weapon up, so their
+game never meets this. `probe_gun_crew_control` shows it: of six guns in a row only the two whose
+squads hold weapons break, whoever holds them; what did not matter was the weapon's kind and flags, the
+moment it was given and the men's animator states.
+
+**Fix.**
+
+- *Engine module, version 7* (`scripts/templates/crew-weapons.asm`): neither a gun nor a man serving one counts
+  as free. The weapons go to the crew's other men; what is left waits in the squad, as the engine lets a
+  squad's spare weapons wait for men who join. A man who takes a place at the gun hands his weapon back, one
+  who leaves it takes a waiting one. So a PaK 40's five men hold five: three carry them, two wait.
+- *The gun set up again* (`scripts/templates/squad-weapons.scar`, `Hedgefire_SquadWeapons_SetUp`): a crew
+  puts a towed gun on the move to pick a weapon up, and the engine's pick-up ends without setting it up, as a
+  move does. Once the squad holds more than before and has stood without an order for 1 s, its gun is ordered
+  to where it stands, facing as it does (`probe_gun_crew_pick`).
+
+**Verified** with `gun_crew_weapons`, each gun beside one whose crew picked nothing up. Red on the build before
+(US: not set up again, crew 6.1 and 4.7 m off while firing, 10.2 and 13.5 m after the move); no failure since:
+US `20261216T161130Z`, Wehrmacht `20261216T155754Z`, Panzer Elite `20261216T160036Z`, British
+`20261216T160826Z` (their 17-pounder never moves: stock `speed_max` 0). Every capture read: two men at the
+breech, the machine gunner kneeling at his gun, the others with their weapons. A man who serves the gun killed:
+one with a weapon takes his place and the squad keeps all three; the gun destroyed: no error.
+`squad_weapons_crews` US `20261216T161406Z`: no failure. Tools: `squad_weapons_capacity` red before (US: the
+minesweeper sold to three men with three flamethrowers), no failure since, US `20261216T155502Z` and the Wehrmacht.
+Not run: a saved game loaded with such a crew (the load hands the weapons out again by the same search).
+
 ## How the stock game holds weapons (measured)
 
 Probes in `tests/runtime/cases/`, stock data, 2026-12-01:
@@ -267,9 +302,11 @@ requirement, a requirement on how many of the item the squad owns).
   Veterancy's rank 5 soldier adds no slot (decision; `capacity.veterancy_soldier` false in
   `config/squad-weapons.json`).
 - Every weapon item (a squad slot item whose `slot_item_bag` has a weapon) takes one slot
-  (`slot_size` 1; stock 1, 2 or 4). Tools (minesweepers, demolition charges, the British expert
-  wrench) take none (`slot_size` 0, as garrison repair's marker item already does), so engineers hold
-  a minesweeper and flamethrowers together (decision).
+  (`slot_size` 1; stock 1, 2 or 4), and so does every tool (minesweepers, demolition charges, the
+  British expert wrench; `capacity.tool_slot_size`) since 2026-12-16: three engineers hold three pieces
+  of gear, a minesweeper among them or not (the owner; until then tools took none, his decision of
+  2026-12-01). Once every man has one, the engine takes the purchase buttons away. Garrison repair's
+  marker item keeps `slot_size` 0.
 - The squad change is a layer, `scripts/lib/squad-weapons.js`, which every build that writes a squad
   file applies, as it applies the veterancy layer; the feature's own build writes the other squads
   and the item files.
@@ -437,7 +474,8 @@ The removal and the mark were measured (above). The feature's own cases of the
   Grenadiers take four Panzerschrecks, not five); packages repeat until the squad is full, then their
   button is gone; a last purchase gives what fits; companion purchases leave the squad's modifiers as
   one purchase left them; Panzer Elite's one role and the Tommies' one package of three still hold;
-  engineers hold a minesweeper and flamethrowers together, and a second minesweeper cannot be bought.
+  engineers with a flamethrower each cannot buy a minesweeper, others with one hold a flamethrower for
+  each man but one, and a second minesweeper cannot be bought.
 - `squad_weapons_drop`, every type: the type's weapons, spares included, land on the ground as its
   ground entities; the squad keeps its other weapons; an enemy squad picks the dropped weapons up; no
   button works inside a hold.
@@ -557,8 +595,8 @@ normally) and confirmed the capacity is right.
 4. Ground weapons land on a 2 m ring around the squad.
 5. The Panzerschreck's Wehrmacht and Panzer Elite variants share one button and icon; each lands as
    its own stock ground entity. The MG42 and its campaign HMG item likewise.
-6. Tools take no slot; the stock "minesweeper or flamethrower" limit of US Engineers and Pioneers
-   goes with it (decision "free combination").
+6. The stock "minesweeper or flamethrower" limit of US Engineers and Pioneers is gone (decision "free
+   combination"); since 2026-12-16 a tool takes a man's slot like a weapon.
 7. Icons: OpenAI's moderation refused the recoilless rifle and the M1919 twice each and the house
    image server was off, so the recoilless rifle's icon is the stock upgrade render with its blue
    badge removed, and the M1919 shared the .50 cal render until 2026-12-16; since then it has its own,

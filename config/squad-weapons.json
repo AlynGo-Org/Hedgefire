@@ -4,10 +4,10 @@
   "expect": {"squads": 172},
   "expect_note": "The stock squads the layer takes: 79 that picked up before the owner's pick-up for every squad of men (2026-12-09), 172 since (scripts/lib/squad-weapons.js inScope; the squads of pick_up.never and unseen and those bound to a stationary gun excepted).",
   "capacity": {
-    "rule": "num_slots = the sum of max over the loadout rows that name a soldier (the owner's rule, 2026-12-01: a six-man squad holds six, so veterancy's rank 5 soldier adds no slot; no stock modifier changes item slots), less the men whose own weapon is special, or a capture squad's crew row (pick_up); every weapon item takes 1 slot and every tool 0",
+    "rule": "num_slots = the sum of max over the loadout rows that name a soldier (the owner's rule, 2026-12-01: a six-man squad holds six, so veterancy's rank 5 soldier adds no slot; no stock modifier changes item slots), less the men whose own weapon is special, or a capture squad's crew row (pick_up); every weapon item takes 1 slot, and every tool 1 too since 2026-12-16 (the owner: three engineers hold three pieces of gear; 0 before, his decision of 2026-12-01)",
     "veterancy_soldier": false,
     "weapon_slot_size": 1,
-    "tool_slot_size": 0
+    "tool_slot_size": 1
   },
   "pick_up": {
     "rule": "Every squad of men picks weapons up (the owner, 2026-12-07 and 2026-12-09; docs/squad-weapons.md, Design (approved 2026-12-09)): a squad whose loadout names soldiers holds one weapon per man of its soldier rows less the men whose own weapon is special; a squad that names no soldier but one crew row (a gun capture squad) holds one per man of that row; a squad left with no slot, and the squads of never, pick nothing up.",
@@ -25,6 +25,8 @@
     ],
     "never_note": "The owner's answers of 2026-12-09: the US sniper squads, with their spotter or without, and the medics pick nothing up; they keep their stock item slots.",
     "stationary": "tp_stationary",
+    "towed": "tp_mobile",
+    "towed_note": "The guns a crew pushes (team_weapon_ext team_weapon_type), which the SCAR module sets up again after its crew picked a weapon up (docs/squad-weapons.md, Crews at their gun).",
     "stationary_note": "A squad whose loadout names a team weapon of this team_weapon_type (team_weapon_ext; the British 3-inch mortar emplacements) cannot walk to a weapon on the ground: its crew stays at the gun. Measured: given can_pick_up and two slots, a British mortar section ordered to pick five PIATs up 3 m away took none in 40 s (run 20261209T180733Z), while carried (tp_carried) and towed (tp_mobile) guns' crews took one per man. Such a squad keeps its stock pick-up (none).",
     "unseen": [
       "sbps/races/allies/soldiers/la_fiere_able_company_3man.rgd",
@@ -73,5 +75,5 @@
     "badge": {"source": "abilities/ability_axis_squad_drop_weapon", "boxes": [[36, 0, 59, 30]]},
     "subject_box": [2, 6, 62, 62]
   },
-  "scar": {"template": "scripts/templates/squad-weapons.scar", "module": "Data/scar/hedgefire_squad_weapons.scar", "interval": 0.25, "rings": [2, 4]}
+  "scar": {"template": "scripts/templates/squad-weapons.scar", "module": "Data/scar/hedgefire_squad_weapons.scar", "interval": 0.25, "rings": [2, 4], "set_up_after": 4, "set_up_tries": 5}
 }
