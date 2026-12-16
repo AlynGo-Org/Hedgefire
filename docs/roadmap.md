@@ -128,7 +128,7 @@ demo, then rows 1 to 5 in order.
 | 6 | The lobby's new option rows: none of their dropdowns can be chosen, and their items show no hover | [game-options.md](game-options.md#decisions-owner-2026-12-07-after-testing-from-the-desktop-shortcut) | Fixed 2026-12-07: the lobby session's option list held only the stock three ([the lobby layouts](game-options.md#the-lobby-layouts)); the owner's check pending |
 | 7 | Hedgefire's executable patch in the game's own `RelicCOH.exe`; `HedgefireCOH.exe` goes; behaviour and file structure exactly like Blitzkrieg's | [game-options.md](game-options.md#decisions-owner-2026-12-07-after-testing-from-the-desktop-shortcut) | Built 2026-12-07: the patch first ended every skirmish started in the stock game or Blitzkrieg, so its options now depend on the loaded engine module (version 3) and both start again; then the build moved into `RelicCOH.exe`, the original kept as `RelicCOH.exe.original`, the deploy, the runner and the launcher with it ([the executable](game-options.md#the-executable)); the rest of the Blitzkrieg-like structure is discussed with the releases |
 | 8 | The launcher's Play starts the game itself, with no console window, on the development PC too | [hedgefire-design.md](hedgefire-design.md#104-development-pc) | Built 2026-12-07: the kit's preparation runs without a window and the launcher starts `RelicCOH.exe`; the owner's check from the desktop shortcut pending |
-| 9 | Squads inside a bunker are not reinforced | [base-reinforcement.md](base-reinforcement.md#the-owners-manual-test-2026-12-07) | Fixed 2026-12-07: the points the Depot and smart retreat share held no bunker, which only the unlock's modifier makes a point (`base_reinforcement_bunker`: 5 of 18 checks failing before, 18 of 18 after); the owner's check in the scene pending |
+| 9 | Squads inside a bunker are not reinforced | [base-reinforcement.md](base-reinforcement.md#the-owners-manual-test-2026-12-07) | Fixed 2026-12-07: the points the Depot and smart retreat share held no bunker, which only the unlock's modifier makes a point (`base_reinforcement_bunker`: 5 of 18 checks failing before, 18 of 18 after); accepted by the owner in the scene, 2026-12-17 |
 | 10 | Shop menus: the British truck's build menu inside the pages; Back always bottom-left; the rally flag only at the top level; the menu back to its top level on deselection; every army | [weapon-production.md](weapon-production.md#decisions-owner-2026-12-07-after-the-british-manual-scene) | Built 2026-12-07: Back at the bottom-left of every page in every army, the British build menu gone from the pages (its two command trucks are buttons of their own); the game cannot hide the rally point on a page ([why](weapon-production.md#measured-2026-12-07)); back to the top level on deselection since 2026-12-16 ([menu-reset.md](menu-reset.md)); the owner's check pending |
 
 ### Verified together (2026-12-10)
@@ -218,7 +218,8 @@ rows 1 to 6 accepted the same day, row 7 raised then. Rows 8 to 10 from the `squ
 again and accepted the same day. Row 11 from the `blitzkrieg_vehicles` scene (US), shown again and accepted with
 the US vehicles the same day; the British and the Wehrmacht vehicles accepted the same day. Rows 12 and 13 from the
 Wehrmacht scene; the Panzer Elite vehicles and the Tank Commander accepted on 2026-12-17, so row 5 of 2026-12-07 is
-accepted for every army. The demo ends with base reinforcement in the German bases.
+accepted for every army. The last scene, base reinforcement in the Wehrmacht base with the bunker of row 9 of
+2026-12-07, accepted the same day: the demo's scenes are done, the lobby and the launcher left to the owner's look.
 
 | # | Request | Design | Status |
 | --- | --- | --- | --- |
