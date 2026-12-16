@@ -45,7 +45,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | --- | --- | --- |
 | `case` | | File name in `tests/runtime/cases/` without `.scar` |
 | `--boots N` | | Instead of a case, the start-up check: start the game N times with a front end that quits at once, and count start-up crashes; a crashed start is not retried |
-| `--play SCENE` | | Instead of a case, a prepared skirmish for a person to test by hand (`tests/runtime/play/SCENE.scar`, for example `garrison_repair_us`): the player's own display and sound settings, nothing quits on its own, and the temporary files go when the game closes |
+| `--play SCENE` | | Instead of a case, a prepared skirmish for a person to test by hand (`tests/runtime/play/SCENE.scar`, for example `garrison_repair_us`): the player's own settings, but [in a window, never full screen](#the-window-of-a-scene); nothing quits on its own, and the temporary files go when the game closes |
 | `--frontend-screens SECONDS` | | Instead of a case, the front-end check: start the game's own front end (no scripted launcher), capture its window at these seconds after the start (for example `22,30`), then close the game the check started. The window is not capturable for roughly the first 20 s; the start-up loading screen shows until about 35 s; after that the installed game opens its disc prompt and the Relic Online login over the main menu, which only input dismisses (the lobby check's first posted click, `--lobby`) |
 | `--movies` | off | With `--frontend-screens`: let the intro movies play (no `-nomovies`), for intro checks |
 | `--lobby` | | Instead of a case, the lobby check: start the real front end and drive it by clicks posted into the test game's window (`scripts/window_input.py`; the disc prompt's Continue 75 s after the start, then Skirmish), capture the lobby, open every option row's dropdown with a capture of the open list, choose one of its items that is not the row's default (the win condition's list is only closed: another one hides the ticker's row), then close the game. It fails unless every chosen row's value changed: at least 50 pixels of the value's box, from the lobby's first capture to the capture after the choice, moved by more than 80 in a colour value (`changed_pixels`; stock rows 126 to 784, an unchanged row 0 to 5). The dropdowns' arrows come from the lobby screen's build (`reports/lobby-screens.json`, [game-options.md](game-options.md#the-lobby-layouts)); `result.json` lists each row under `choices`, and the captures are looked at too |
@@ -70,8 +70,24 @@ attempts, start-up crashes, the speed, the fatal error that ended the run if one
 and the `timeline`: each line with the wall second after the game's start at which the runner first
 saw it) and, for a case, the launcher it used and the session's log files.
 
-The runner's own checks run without the game: `python -m unittest test-run-runtime-test` from
-`scripts`.
+The runner's own checks run without the game: `python -m unittest test-run-runtime-test
+test-play-window` from `scripts`.
+
+### The window of a scene
+
+A scene (`--play`) never takes the whole screen or the mouse (owner, 2026-12-16): it opens in a window of
+85 % of the primary screen in the middle of the work area (2176 by 1224 on the 2560 by 1440 screen),
+`scripts/play_window.py`.
+
+- The game reads its window size from the player's `configuration.lua` only (`width`, `height`); the
+  executable has no option for it. The runner writes the size there for the one game and puts the player's
+  values back when the game has closed, leaving everything else the player changed. A resolution chosen
+  in the options menu during a scene is therefore not kept. The player's values wait in
+  `reports/runtime/display-settings.json`; if the runner was killed, its next run restores them.
+- `-window` leaves the mouse free: in a window the engine confines it only with its own `-lockMouse`
+  option (`Platform.dll`). Measured in the scene: the mouse's range is the whole desktop.
+- `-forceactive`: without it the engine draws nothing in a window that does not have the focus, and a scene
+  opened behind another window is black.
 
 ## How it works
 
@@ -79,6 +95,7 @@ The runner's own checks run without the game: `python -m unittest test-run-runti
 | --- | --- | --- |
 | Runner | `scripts/run-runtime-test.py` | Checks preconditions, writes the per-run files, starts the game, takes requested screenshots, collects the logs, writes the verdict |
 | Screenshots | `scripts/window_capture.py` | Captures the game window's client area to PNG (`PrintWindow`, so other windows may cover it; no input, no focus change) |
+| A scene's window | `scripts/play_window.py` | The size and place of the window of `--play`, and the player's own size back afterwards ([below](#the-window-of-a-scene)) |
 | Launcher | `tests/runtime/launcher.lua` | Scripted front end (`-init`): opens a skirmish on the map with the tester and one AI opponent, and quits the application when the game ends |
 | Start-up front end | `tests/runtime/boot.lua` | Quits before any game (`--boots`) |
 | Bootstrap | `tests/runtime/localexec.lua` | Loads the harness and the case at mission start |

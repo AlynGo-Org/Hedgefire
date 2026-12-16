@@ -62,3 +62,5 @@ export, and the builds that write the squad.
   team.
 - `tools\art-venv\Scripts\python.exe scripts\export-unit-icons.py --check`: every texture is the export of its
   master, byte for byte, and decodes to the same pixels.
+- In game, 2026-12-16: the Weapons Support Center's six teams show six different buttons (a capture of the
+  `blitzkrieg_weapons` scene).

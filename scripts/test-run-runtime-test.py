@@ -185,6 +185,14 @@ class ArgumentTests(unittest.TestCase):
             self.assertEqual(raised.exception.code, 2)
 
 
+class WindowTests(unittest.TestCase):
+    """The game never takes the whole screen, and with it the mouse (owner, 2026-12-16)."""
+
+    def test_every_way_of_starting_the_game_is_windowed(self):
+        for arguments in (runner.GAME_ARGS, runner.PLAY_ARGS, runner.FRONTEND_ARGS):
+            self.assertIn('-window', arguments)
+
+
 class ExecutableTests(unittest.TestCase):
     """Every run starts Hedgefire's own executable; --stock-executable starts the stock one, for comparisons."""
 

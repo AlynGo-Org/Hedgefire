@@ -31,16 +31,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from branding import GAME, KIT, game_running
+from play_window import PlayWindow, centre, restore_size
 from window_capture import capture, changed_pixels
 from window_input import post_click
 
 RUNTIME = KIT / 'tests' / 'runtime'
 CASES = RUNTIME / 'cases'
 # Prepared scenes for a person to test by hand: same front end and bootstrap, the player's own
-# display and sound settings, and nothing quits on its own.
+# settings but never full screen (play_window.py), and nothing quits on its own. -forceactive: the
+# engine draws nothing in a window without the focus, so a scene opened behind another one stays black.
 SCENES = RUNTIME / 'play'
-PLAY_ARGS = ['-mod', 'Hedgefire', '-dev', '-nomovies']
+PLAY_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-nomovies', '-forceactive']
 RUNS = KIT / 'reports' / 'runtime'
+# The player's own window size while a scene runs in its window (play_window.py).
+DISPLAY_RECORD = RUNS / 'display-settings.json'
 BOOTSTRAP = GAME / 'localexec.lua'
 BOOTSTRAP_HEADER = '-- Hedgefire runtime test bootstrap.'
 # The scripted front end for one run, also in the game folder: the command line stays short.
@@ -106,6 +110,11 @@ def documents() -> Path:
 
 def profile() -> Path:
     return documents() / 'My Games' / 'Company of Heroes'
+
+
+def configuration() -> Path:
+    """The player's graphics and sound settings, which the game writes again on exit."""
+    return profile() / 'configuration.lua'
 
 
 def deployment_ok() -> None:
@@ -702,7 +711,8 @@ def win_condition_name(text: str) -> str:
 def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment: bool = True,
          ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None,
          win_condition: str | None = None, executable: Path = EXECUTABLE) -> dict:
-    """Open a prepared skirmish for a person to play, and clean up after they close the game."""
+    """Open a prepared skirmish for a person to play, in a window in the middle of the screen, and clean
+    up after they close the game."""
     scene_file = SCENES / f'{scene}.scar'
     if not scene_file.is_file():
         raise RuntimeError(f'No such scene: {scene_file.relative_to(KIT)}')
@@ -714,8 +724,10 @@ def play(scene: str, map_name: str, race: str, enemy_race: str, check_deployment
     fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options, win_condition)
     command = [str(executable), *PLAY_ARGS, '-init', game_relative(LAUNCHER), '-hedgefire_test', token]
     started = datetime.now(timezone.utc)
-    with TestFiles(scene_file, fields):
-        exit_code = subprocess.Popen(command, cwd=GAME).wait()
+    with TestFiles(scene_file, fields), PlayWindow(configuration(), DISPLAY_RECORD) as window:
+        process = subprocess.Popen(command, cwd=GAME)
+        centre(process.pid, window.size, lambda: process.poll() is None)
+        exit_code = process.wait()
     minutes = round((datetime.now(timezone.utc) - started).total_seconds() / 60, 1)
     return {'scene': scene, 'map': map_name, 'race': race, 'exit_code': exit_code, 'minutes': minutes,
             'passed': True, 'note': 'played by hand; the temporary files are removed'}
@@ -782,6 +794,8 @@ def main() -> int:
     map_name = map_for(args)
     executable = STOCK_EXECUTABLE if args.stock_executable else EXECUTABLE
     try:
+        if not game_running():
+            restore_size(configuration(), DISPLAY_RECORD)  # left by a scene whose runner was killed
         if args.frontend_screens is not None:
             result = frontend(args.frontend_screens, args.movies, not args.no_deployment_check, executable=executable)
         elif args.lobby:

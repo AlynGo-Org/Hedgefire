@@ -218,7 +218,7 @@ goes on.
 
 | # | Request | Design | Status |
 | --- | --- | --- | --- |
-| 1 | The demo never full screen and never holding the mouse; a window large enough to see everything | [runtime-testing.md](runtime-testing.md#running-a-case) | Open |
+| 1 | The demo never full screen and never holding the mouse; a window large enough to see everything | [runtime-testing.md](runtime-testing.md#the-window-of-a-scene) | Built 2026-12-16 |
 | 2 | No two units with the same icon (two mortar or machine gun teams with different weapons), in any army | [unit-icons.md](unit-icons.md) | Built 2026-12-16, every army; a check refuses a new pair |
 | 3 | A building left with a submenu open shows its main page when it is selected again, in every army | [menu-reset.md](menu-reset.md) | Built 2026-12-16, every army, the vehicles' submenus too |
 | 4 | Weapons on the ground look alike (M3, Sten, Thompson) | [weapon-production.md](weapon-production.md#4-new-ground-versions) | A fault of the mod (stand-in models), built 2026-12-16 |
