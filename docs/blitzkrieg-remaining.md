@@ -20,7 +20,8 @@ designed yet ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
 
 Order of work, the agent's call (the owner may change it), after the demo's last scenes:
 
-1. the commander trees, with the squads, call-ins and air strikes their nodes bring (group 7, part of 3);
+1. the commander trees, with the squads, call-ins and air strikes their nodes bring (group 7, part of 3): the inventory
+   and the open questions are in [company-commanders.md](company-commanders.md) since 2026-12-17;
 2. the stock tanks' ammunition and abilities (1), which the copied tanks already have in the mod;
 3. the infantry's abilities and packages (2) and the remaining squads (3);
 4. the defensive buildings and the research (5, 6);

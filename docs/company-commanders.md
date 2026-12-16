@@ -1,0 +1,304 @@
+# Company Commander trees
+
+Blitzkrieg's twelve Company Commander trees in Hedgefire: the first group of
+[what Blitzkrieg still has](blitzkrieg-remaining.md), chosen by the owner on 2026-12-16 "especially".
+
+Status: **inventory written on 2026-12-17; the design waits for the owner's answers** to the
+[open questions](#open-questions). Nothing is built.
+
+## Measured (read 2026-12-17)
+
+- **Size.** Every Blitzkrieg tree has 16 nodes in four rows and columns, a stock one 6: 192 nodes against 72. Of the
+  192, 114 are new to Hedgefire, 47 are the gate of a vehicle Hedgefire already makes (with the doctrine alone, the
+  owner's decision of 2026-12-09), and 31 carry the name of a node of the stock tree, often with other content
+  ([Inventory](#inventory)).
+- **Names.** Blitzkrieg gives its nodes the stock nodes' file names with its own content (`allied_armor_00` is "Research:
+  M4A3(76)W Sherman", the stock one "Raid"), so its nodes cannot simply be copied beside the stock ones: the copies
+  need paths of their own, and every gate that names a node has to name the copy.
+- **The screen needs no change.** A tree names its screen group (`widget_suffix`). Blitzkrieg's twelve all name `4`, the
+  stock campaign tree's (`la_fiere_commander_tree`, 15 nodes), which the stock `taskbar.screen` holds; the two games'
+  screen files differ in eight bytes that have nothing to do with the trees.
+- **Command points.** A whole Blitzkrieg tree costs 30 points, a stock one 11 to 16. Blitzkrieg raises the race's
+  limit from 17 to 30 (`racebps`, `resource_max_cap.command`) and the experience each point costs from the stock 60, then 80,
+  to 70, then 100, 120, 140 and 160 (`tuning`, `command_point_cost_table`; the stock table stops after 17). Experience
+  is earned alike in both.
+- **A data error.** The Royal Canadian Artillery's tree names a seventeenth node (`royal_canadian_artillery_34`) that no
+  file holds: dropped.
+- **The AI.** Blitzkrieg's `ai/strategy_command_tree.ai` differs from the stock one in three places: it counts 16 nodes,
+  picks among all three trees, and gives the AI the abilities of the tree it took (`player_abilities.ai`, whose
+  tactics a called-in ability needs).
+- **The lobby's Company Commanders off** locks the stock trees' nodes by name
+  ([game-options.md](game-options.md)): it would have to lock the new ones.
+
+## Open questions
+
+For the owner, when the demo has ended:
+
+1. **The trees as they are in Blitzkrieg, in place of the stock ones**, or the stock nodes kept as well?
+2. **The pace of command points**: Blitzkrieg's (30 points, each dearer), or the stock price with the limit raised?
+3. **The vehicles that come with the doctrine alone today**: behind their own node again, as in Blitzkrieg?
+
+## Inventory
+
+Per tree, Blitzkrieg's nodes: the command points each costs, the node it needs first, and what Hedgefire has of it. Read
+from `reference/blitzkrieg` (the patch layer first); each node's content is read again when its army is built.
+
+### US
+
+**Infantry Company**: 30 points for all 16 (stock: 6 nodes, 12 points: Rapid Response, Defensive Operations, Rangers, Off-Map Artillery Support, Off-Map Combat Group, 105mm Howitzer).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| Rapid Response | 1 | - | a stock node of the name |
+| Defensive Operations | 1 | - | a stock node of the name |
+| Increased Mobilization | 2 | - | new |
+| Off-Map Artillery Support | 2 | - | a stock node of the name |
+| Research: M10 Wolverine Tank Destroyer | 2 | - | new |
+| 107mm (4.2-Inch) M2 Mortar Emplacement | 2 | Fortified Observation Post | new |
+| Close-Quarters Battle (CQB) Squad | 2 | - | new |
+| M2 105mm Howitzer | 2 | Off-Map Artillery Support | new |
+| Research: M4A3(76)W Sherman | 2 | - | its vehicle, with the doctrine alone |
+| Fortified Observation Post | 1 | - | new |
+| Ranger Truck | 2 | Close-Quarters Battle (CQB) Squad | new |
+| 155mm M1 "Long Tom" Artillery Barrage | 2 | M2 105mm Howitzer | new |
+| Specialized Armor Support | 3 | Research: M4A3(76)W Sherman | its vehicle, with the doctrine alone |
+| 76mm M5 L/50 AT Emplacement | 2 | Fortified Observation Post | new |
+| Veterancy Training | 2 | Ranger Truck | new |
+| 105mm HMC M7 "Priest" | 2 | 155mm M1 "Long Tom" Artillery Barrage | its vehicle, with the doctrine alone |
+
+**Airborne Company**: 30 points for all 16 (stock: 6 nodes, 12 points: Paratroopers, Air Recon, Paradrop AT Gun, Strafing Run, Supply Drops, Bomber Run).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| Research: M4A3(76)W Sherman | 2 | - | its vehicle, with the doctrine alone |
+| Research: M10 and M18 Tank Destroyers | 2 | - | its vehicle, with the doctrine alone |
+| 82nd Airborne Ranger Support | 2 | 101st Airborne Ranger Support | new |
+| Air Recon | 1 | - | a stock node of the name |
+| Advanced Training | 2 | - | new |
+| 60mm Mortar Barrage Support | 1 | Advanced Training | new |
+| 101st Airborne Ranger Support | 2 | - | new |
+| Strafing Run | 2 | Air Recon | a stock node of the name |
+| 57mm AT Gun Paradrop | 1 | - | new |
+| 76mm M5 L/50 Anti-Tank Gun | 2 | 57mm AT Gun Paradrop | new |
+| 101st Airborne HQ-Squad Support | 2 | 101st Airborne Ranger Support | new |
+| Bomber Run | 3 | Strafing Run | a stock node of the name |
+| Supply Drops | 2 | - | a stock node of the name |
+| Weapon Support Teams of 101st Airborne | 1 | - | new |
+| Veterancy Training | 2 | 101st Airborne HQ-Squad Support | new |
+| P-47 Fighter with Anti-Tank Rockets | 3 | Bomber Run | new |
+
+**Armor Company**: 30 points for all 16 (stock: 6 nodes, 15 points: Fast Deployment, Raid, Field Repairs, Allied War Machine, M26 Pershing Heavy Tank, Calliope Rocket Launcher).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| Research: M4A3(76)W Sherman | 1 | - | its vehicle, with the doctrine alone |
+| Research: M18 Hellcat Tank Destroyer | 1 | Research: M4A3(76)W Sherman | its vehicle, with the doctrine alone |
+| M36 "Jackson" Tank Destroyer | 2 | Research: M18 Hellcat Tank Destroyer | its vehicle, with the doctrine alone |
+| Combat Engineer Training | 1 | - | new |
+| Veterancy Bonus | 2 | Research: M4A3(76)W Sherman | new |
+| Experienced Tank Crews | 2 | Veterancy Bonus | new |
+| Artillery Support | 1 | - | new |
+| Sherman Mass Production | 2 | - | new |
+| M4A3E2 "Jumbo" Sherman | 2 | Veterancy Bonus | its vehicle, with the doctrine alone |
+| Raid | 1 | - | a stock node of the name |
+| M4(105) Sherman | 2 | Artillery Support | its vehicle, with the doctrine alone |
+| Allied War Machine | 1 | Sherman Mass Production | a stock node of the name |
+| Research: M26 Pershing | 3 | M4A3E2 "Jumbo" Sherman | its vehicle, with the doctrine alone |
+| Pershing Ace Support | 4 | Research: M26 Pershing | new |
+| Calliope Rocket Launcher | 2 | M4(105) Sherman | a stock node of the name |
+| Ammunition Reserves | 3 | - | new |
+
+### British
+
+**Royal Commandos**: 30 points for all 16 (stock: 6 nodes, 11 points: Glider-borne Commandos, Radio Triangulation Detectors, Tetrarch Tank, Ultra Decryption, Glider Headquarters, Decoy Artillery).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| Research: M10 Achilles I/C Tank Destroyer | 2 | - | its vehicle, with the doctrine alone |
+| Radio Reconnaissance | 1 | - | new |
+| Faster Rearming | 2 | Air Recon | new |
+| Air Recon | 1 | - | new |
+| Basic Training | 1 | Commando Glider Enhancement - Level 1 | new |
+| Commando Glider Enhancement - Level 1 | 2 | - | new |
+| Sabotage Training | 1 | Commando Glider Enhancement - Level 1 | new |
+| Typhoon Fighter-Bomber with fragmentation bombs | 2 | Air Recon | new |
+| Weapons Training | 2 | Commando Glider Enhancement - Level 2 | new |
+| Commando Glider Enhancement - Level 2 | 2 | Commando Glider Enhancement - Level 1 | new |
+| Cover Training | 2 | Commando Glider Enhancement - Level 2 | new |
+| Typhoon Fighter-Bomber with Armor-Piercing rockets | 3 | Typhoon Fighter-Bomber with fragmentation bombs | new |
+| Offensive Veterancy Training | 2 | Weapons Training | new |
+| SAS Paratroopers | 2 | - | new |
+| Defensive Veterancy Training | 2 | Cover Training | new |
+| Typhoon Fighter-Bomber with incendiary bombs | 3 | Typhoon Fighter-Bomber with Armor-Piercing rockets | new |
+
+**Royal Engineers**: 30 points for all 16 (stock: 6 nodes, 13 points: Improved Emplacements, Churchill Infantry Tank, Hull Down, Churchill AVRE, Improved Command Vehicles, Churchill Crocodile).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| M4A3(76)W Sherman Support | 2 | Research: M10 Achilles I/C Tank Destroyer | new |
+| Research: M10 Achilles I/C Tank Destroyer | 2 | - | its vehicle, with the doctrine alone |
+| Research: Cruiser Tank Sherman VC Firefly | 2 | Research: M10 Achilles I/C Tank Destroyer | new |
+| Research: Cruiser Tank Comet I (A34) | 2 | Research: Cruiser Tank Sherman VC Firefly | its vehicle, with the doctrine alone |
+| Infantry Tank Churchill Mk.IV and Mk.VI | 1 | - | its vehicle, with the doctrine alone |
+| Churchill AVRE | 2 | Infantry Tank Churchill Mk.IV and Mk.VI | a stock node of the name |
+| Infantry Tank Churchill MK VII | 2 | Churchill AVRE | its vehicle, with the doctrine alone |
+| Churchill Mk.VII "Crocodile" Ace Support | 2 | Infantry Tank Churchill MK VII | new |
+| Hull Down | 2 | Infantry Tank Churchill Mk.IV and Mk.VI | a stock node of the name |
+| Research: Infantry Tank Mk.IV (A22) Churchill Mk.V (95mm Howitzer) | 2 | Churchill AVRE | its vehicle, with the doctrine alone |
+| Churchill Advanced Combat Training | 2 | Infantry Tank Churchill MK VII | new |
+| Special Construction Training | 2 | - | new |
+| Improved Command Vehicles | 3 | - | a stock node of the name |
+| Emplacement Specialization | 2 | - | new |
+| Improved Emplacements | 1 | Emplacement Specialization | a stock node of the name |
+| Special Combat Training | 1 | Special Construction Training | new |
+
+**Royal Canadian Artillery**: 30 points for all 16 (stock: 6 nodes, 14 points: Forward Observation Officers, Supercharge Artillery Rounds, Creeping Barrage, Overwatch Artillery, Priest 105mm SPG, Counter Battery).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| M4A3(76)W Sherman Support | 2 | - | new |
+| Research: Cruiser Tank Sherman VC Firefly | 2 | M4A3(76)W Sherman Support | new |
+| Infantry Tank Churchill Mk.IV and Mk.VI | 3 | - | its vehicle, with the doctrine alone |
+| Forward Observation Officers | 1 | Artillery Spotter | a stock node of the name |
+| Research: 4.2-Inch (107mm) Ordnance ML Mortar Team | 2 | - | new |
+| Supercharge Artillery Rounds | 2 | - | a stock node of the name |
+| Air Recon | 1 | Artillery Spotter | new |
+| Artillery Spotter | 1 | - | new |
+| Priest 105mm SPG | 3 | Research: 4.2-Inch (107mm) Ordnance ML Mortar Team | a stock node of the name |
+| Airburst Detonation Salvo | 2 | Supercharge Artillery Rounds | new |
+| Victor-Target Ability | 2 | - | new |
+| Heavy Artillery Barrage | 3 | Victor-Target Ability | new |
+| Overwatch Artillery | 2 | Priest 105mm SPG | a stock node of the name |
+| Creeping Barrage | 1 | Airburst Detonation Salvo | a stock node of the name |
+| Canadian Infantry Special Training | 1 | - | new |
+| Conceal Deployment | 2 | - | new |
+
+### Wehrmacht
+
+**Defensive Doctrine**: 30 points for all 16 (stock: 6 nodes, 12 points: For the Fatherland!, Advanced Warning, Fortify the Perimeter, Registered Artillery, 88mm Flak 36 AT/AA, Rocket Artillery).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| Jagdpanzer IV/48 (Sd.Kfz. 162) | 2 | - | its vehicle, with the doctrine alone |
+| Research: Jagdpanzer IV/70 (Sd.Kfz.162/1) | 2 | Jagdpanzer IV/48 (Sd.Kfz. 162) | its vehicle, with the doctrine alone |
+| Research: Panzerjaeger III/IV-hybrid "Nashorn" (Sd.Kfz. 164) | 3 | Research: Jagdpanzer IV/70 (Sd.Kfz.162/1) | its vehicle, with the doctrine alone |
+| Improved Emplacements | 2 | - | new |
+| Pioneer Veterancy Training | 2 | - | new |
+| Mine Supplies | 1 | - | new |
+| Improved Observation Posts | 1 | Mine Supplies | new |
+| 88mm fire support | 2 | Improved Emplacements | new |
+| For the Fatherland! | 1 | Pioneer Veterancy Training | a stock node of the name |
+| Cover & Combat Training | 2 | For the Fatherland! | new |
+| Pantherturm | 2 | Upgraded Bunkers | new |
+| Upgraded Bunkers | 2 | 88mm fire support | new |
+| 105mm "Field Howitzer" | 2 | - | new |
+| Artillery Feuerleit Barrage | 1 | 105mm "Field Howitzer" | new |
+| Research: Sturmpanzer 38(t) "Grille" | 2 | Artillery Feuerleit Barrage | its vehicle, with the doctrine alone |
+| 150mm Hummel barrage | 3 | Research: Sturmpanzer 38(t) "Grille" | new |
+
+**Blitzkrieg Doctrine**: 30 points for all 16 (stock: 6 nodes, 15 points: Infantry Assault Team, Assault Grenadiers, Urban Assault Support, Blitzkrieg Assault!, Armored Assault Force, Resource Blitz).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| Research: Pz.Kpfw. IV Ausf. H/J (Sd.Kfz. 161/2) | 2 | - | its vehicle, with the doctrine alone |
+| Blitzkrieg Assault! | 2 | Research: Pz.Kpfw. IV Ausf. H/J (Sd.Kfz. 161/2) | a stock node of the name |
+| Research: Pz.Kpfw. V Panther (Sd.Kfz. 171) | 2 | Blitzkrieg Assault! | its vehicle, with the doctrine alone |
+| Panther Ausf. G Ace | 2 | Research: Pz.Kpfw. V Panther (Sd.Kfz. 171) | new |
+| Infantry Assault Team | 2 | - | a stock node of the name |
+| Stormtrooper Reinforcement | 2 | Infantry Assault Team | its vehicle, with the doctrine alone |
+| Resource Blitz | 2 | - | a stock node of the name |
+| Tank Hunter StuG | 1 | - | its vehicle, with the doctrine alone |
+| Suppression Stormtroopers | 1 | Infantry Assault Team | new |
+| Stormtrooper Training | 3 | Stormtrooper Reinforcement | new |
+| Fuel Supplies | 2 | Resource Blitz | new |
+| Upgraded Production | 1 | - | its vehicle, with the doctrine alone |
+| Combat Support | 3 | - | new |
+| Assault Howitzers | 1 | Combat Support | its vehicle, with the doctrine alone |
+| Stuka Airstrike | 2 | Assault Howitzers | new |
+| Pz.Kpfw. IV Mass Production | 2 | Upgraded Production | new |
+
+**Terror Doctrine**: 30 points for all 16 (stock: 6 nodes, 16 points: Zeal, Inspired Assault, Propaganda War, Firestorm, King Tiger, V1 Rocket Attack).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| Tank Hunter StuG | 2 | - | its vehicle, with the doctrine alone |
+| Research: Pz.Kpfw. VI Ausf. E Tiger (Sd.Kfz. 181) | 4 | - | its vehicle, with the doctrine alone |
+| Tigerphobia | 2 | Research: Pz.Kpfw. VI Ausf. E Tiger (Sd.Kfz. 181) | new |
+| Research: Pz.Kpfw. VI Ausf. B "Koenigstiger" (Sd.Kfz. 182) | 4 | Tigerphobia | its vehicle, with the doctrine alone |
+| Walking Stuka Half-track | 2 | - | its vehicle, with the doctrine alone |
+| Fuel Supplies | 2 | Tiger Ace Support | new |
+| Tiger Ace Support | 1 | Tigerphobia | new |
+| Sector Propaganda | 2 | Propaganda War | new |
+| 380mm Rocketlauncher RW 61 "Sturmtiger" | 2 | Walking Stuka Half-track | its vehicle, with the doctrine alone |
+| Inspired Assault | 1 | - | a stock node of the name |
+| Zeal | 2 | Inspired Assault | a stock node of the name |
+| Propaganda War | 1 | - | a stock node of the name |
+| Rocket Artillery | 2 | 380mm Rocketlauncher RW 61 "Sturmtiger" | new |
+| MP40 SMG | 1 | Experienced Officers | new |
+| Experienced Officers | 1 | - | new |
+| Panzerfaust 100 | 1 | Experienced Officers | new |
+
+### Panzer Elite
+
+**Luftwaffe**: 30 points for all 16 (stock: 6 nodes, 13 points: Fallschirmjager Infiltration, Luftwaffe Ground Forces, Butterfly Bombs, Wirblewind Flakpanzer, Henschel Combat Air Patrol, Flak 36 88mm Cannon).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| Air Recon | 1 | - | new |
+| Me.109 Straffing Run | 2 | Air Recon | its vehicle, with the doctrine alone |
+| Research: Pz.Kpfw. IV Ausf. F2 (Sd.Kfz. 161/1) | 1 | - | its vehicle, with the doctrine alone |
+| Research: Pz.Kpfw. V Panther (Sd.Kfz. 171) | 4 | Research: Pz.Kpfw. IV Ausf. F2 (Sd.Kfz. 161/1) | its vehicle, with the doctrine alone |
+| Stuka Bomber Plane | 2 | Air Recon | new |
+| Sabotage | 1 | FjR 5 Fallschirmjaegers | new |
+| FjR 5 Fallschirmjaegers | 2 | - | new |
+| Support Equipment | 2 | FjR 5 Fallschirmjaegers | new |
+| Henschel Airstrike | 3 | Stuka Bomber Plane | new |
+| Special Defensive Training | 2 | Fallshirmjäger-Lehr-Battalion Command Squad | new |
+| Fallshirmjäger-Lehr-Battalion Command Squad | 2 | - | new |
+| Veterancy Training | 3 | Fallshirmjäger-Lehr-Battalion Command Squad | new |
+| Flak 36 88mm Cannon | 2 | Butterfly Bombs | a stock node of the name |
+| Butterfly Bombs | 1 | Gebirgsjaegers | a stock node of the name |
+| Gebirgsjaegers | 1 | FPB 3 Luftlande Pioneers | new |
+| FPB 3 Luftlande Pioneers | 1 | - | new |
+
+**Scorched Earth**: 30 points for all 16 (stock: 6 nodes, 12 points: Booby Trap Building, Roadblocks, Booby Trap Strategic Point, Scorched Earth, Sector Artillery, Hummel Self-Propelled Artillery).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| M4A3 Sherman 76(W) "Beutepanzer" | 2 | Research: Pz.Kpfw. IV Ausf. F2 (Sd.Kfz. 161/1) | new |
+| Research: Pz.Kpfw. IV Ausf. F2 (Sd.Kfz. 161/1) | 1 | Research: Jagdpanzer "Hetzer" / Jagdpanzer IV/48 | its vehicle, with the doctrine alone |
+| Research: Jagdpanzer "Hetzer" / Jagdpanzer IV/48 | 1 | - | its vehicle, with the doctrine alone |
+| Elefant/Nashorn | 4 | Research: Jagdpanzer "Hetzer" / Jagdpanzer IV/48 | its vehicle, with the doctrine alone |
+| Minelayer | 1 | - | new |
+| Sd.Kfz. 253 Light Observation Half-track | 2 | - | its vehicle, with the doctrine alone |
+| Firestorm | 1 | Incendiary Weapons, Sd.Kfz. 253 Light Observation Half-track | new |
+| Booby Traps | 2 | - | new |
+| 120mm s.GrW 42 Heavy Mortar Bunker | 3 | Minelayer | new |
+| Hotchkiss Artillery Support | 2 | Sd.Kfz. 253 Light Observation Half-track | new |
+| Incendiary Weapons | 2 | - | its vehicle, with the doctrine alone |
+| Sabotage Squad | 2 | Booby Traps | new |
+| Heavy Ammunition Carrier | 1 | Hummel Self-Propelled Artillery | new |
+| Hummel Self-Propelled Artillery | 2 | Hotchkiss Artillery Support | a stock node of the name |
+| Ammunition Supply | 2 | Incendiary Weapons | new |
+| Scorched Earth | 2 | Sabotage Squad | a stock node of the name |
+
+**Tank Hunter**: 30 points for all 16 (stock: 6 nodes, 15 points: Teller Mines, Tank Awareness, Hetzer Tank, APCR Rounds, Double Infantry AT Efforts, Jagdpanther Tank Destroyer).
+
+| Node | Points | After | In Hedgefire now |
+| --- | --- | --- | --- |
+| Research: Jagdpanzer/ Panzer IV | 3 | - | its vehicle, with the doctrine alone |
+| Research: Jagdpanzer IV/70 / Tiger I | 2 | Research: Jagdpanzer/ Panzer IV | its vehicle, with the doctrine alone |
+| Research: Jagdpanther / Panther | 3 | Research: Jagdpanzer IV/70 / Tiger I | its vehicle, with the doctrine alone |
+| Research: Jagdpanzer VI Jagdtiger / Kingtiger | 4 | Research: Jagdpanther / Panther | its vehicle, with the doctrine alone |
+| Panzer Reserves | 2 | - | new |
+| Marking Targets | 1 | - | new |
+| Infantry-vehicle advance training | 1 | - | new |
+| Combined tank advance | 1 | Infantry-vehicle advance training | new |
+| Experienced Tank Crews | 2 | Panzer Reserves | new |
+| Beobachtungspanzer IV Ausf. J | 1 | Indirect Fire Support For Light Vehicles | its vehicle, with the doctrine alone |
+| Improved training | 1 | Infantry mobilization | new |
+| Infantry mobilization | 1 | - | new |
+| Logistic Kompanie Vehicle Supply | 1 | - | new |
+| Indirect Fire Support For Light Vehicles | 2 | Logistic Kompanie Vehicle Supply | new |
+| Panzerhaubitze II "Wespe" (Sd.Kfz. 124) | 2 | Indirect Fire Support For Light Vehicles | its vehicle, with the doctrine alone |
+| Double Infantry AT Efforts | 3 | - | a stock node of the name |

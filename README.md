@@ -59,7 +59,8 @@ after both steps, on the stock scale: copies of the Blitzkrieg
 Mod team's weapons, crews, models, sounds and icons, which Hedgefire carries itself, so the game needs no Blitzkrieg installed (`scripts/build-blitzkrieg-weapons.js`,
 `scripts/copy-blitzkrieg-art.py`, checked by `scripts/check-blitzkrieg-references.js`):
 `docs/blitzkrieg-weapons.md` (its vehicles: `docs/blitzkrieg-vehicles.md`; the Tank Commander who boards them and the stock tanks:
-`docs/tank-commander.md`; what else Blitzkrieg has: `docs/blitzkrieg-remaining.md`). Every weapon they sell shows in the hands of every soldier who holds
+`docs/tank-commander.md`; what else Blitzkrieg has: `docs/blitzkrieg-remaining.md`,
+its Company Commander trees first: `docs/company-commanders.md`). Every weapon they sell shows in the hands of every soldier who holds
 it, and a soldier holding a heavy machine gun is animated as a team's gunner (carried on the march,
 set up on its tripod to fire) through Hedgefire's copy of the gunners' motion tree:
 `docs/held-weapon-models.md`.
