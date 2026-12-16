@@ -137,11 +137,11 @@ function copyAll(gatePolicy) {
   const squads = [];
   const rewards = [];
   const toggles = [];
-  for (const army of Object.keys(config.buildings)) {
-    const entries = config.inventory.filter(entry => entry.army === army);
+  const armies = Object.keys(config.buildings).map(army => ({army, entries: config.inventory.filter(entry => entry.army === army)}));
+  const copySquads = ({army, entries}, crew) => {
     for (const entry of entries) {
       for (const squad of entry.squads) {
-        if (squad.stock) continue;
+        if (squad.stock || Boolean(squad.crew) !== crew) continue;
         // A stock path Blitzkrieg fields otherwise (the British Staghound and AVRE) is copied from Blitzkrieg's
         // version (`from`) under the stock prefix, the inventory's `file`.
         const copied = copy(squad.from ?? squad.file, null);
@@ -151,6 +151,9 @@ function copyAll(gatePolicy) {
         squads.push({...squad, army, building: entry.building, copy: copied, reference: config.references[squad.file]});
       }
     }
+  };
+  for (const {army, entries} of armies) {
+    copySquads({army, entries}, false);
     const named = new Set(entries.flatMap(entry => entry.squads.flatMap(squad => squad.gates.map(gate => gate.upgrade))));
     for (const [upgrade, medals] of Object.entries(config.rewards ?? {}).filter(([upgrade]) => named.has(upgrade))) {
       for (const medal of medals) rewards.push({upgrade, medal, copy: copy(medal, null)});
@@ -161,6 +164,10 @@ function copyAll(gatePolicy) {
       if (!toggles.includes(copied)) toggles.push(copied);
     }
   }
+  // The Tank Commanders (config crew_squads; docs/tank-commander.md) after every vehicle, so that the vehicles' string
+  // ids stay as they were; and the kind of experience the tanks share with them, which the copies name as a type only.
+  for (const army of armies) copySquads(army, true);
+  for (const relative of config.crew_files ?? []) copy(relative, null);
   return {copier, squads, rewards, toggles};
 }
 // Two passes. The gate policy sees a requirement before the walk knows what the copies bring, so a condition
@@ -244,6 +251,7 @@ const NOT_COPIED = 'the entity is no copy of this build';
 for (const squad of squads) {
   const entity = entityOf(files.get(squad.copy).data);
   const file = files.get(entity);
+  const routes = [...config.scale.entity, ...(squad.crew ? config.scale.crew : [])];
   squad.entity = entity;
   if (!file) { squad.scale = NOT_COPIED; continue; }
   if (scaledEntities.has(entity)) { squad.scale = {scaled_by: scaledEntities.get(entity)}; continue; }
@@ -251,7 +259,7 @@ for (const squad of squads) {
   assert(squad.reference && stockHas(squad.reference), `${squad.file}: config references names no stock squad for it`);
   const changes = {};
   const references = {};
-  for (const route of config.scale.entity) {
+  for (const route of routes) {
     const own = leaf(file.data, route);
     if (typeof own !== 'number' || own === 0) continue;
     // config number_references: another reference for this number, or null to keep Blitzkrieg's (no stock
@@ -313,7 +321,8 @@ assert.equal(unusedPatterns.length, 0, `weapon_references entries no copy matche
 // docs/plans/2026-12-10-blitzkrieg-vehicles-british.md, ruling 7).
 const RANK_ICONS = ['icon_name', 'taskbar_icon_name', 'kicker_icon_name'];
 const veterancyIcons = [];
-for (const squad of squads) {
+// A Tank Commander keeps his own ranks, an officer's (the British too): they are what his tank gains from him.
+for (const squad of squads.filter(item => !item.crew)) {
   const iconSquad = config.veterancy_icon_squads?.[squad.army];
   assert(iconSquad && stockHas(iconSquad), `${squad.army}: config veterancy_icon_squads names no stock squad`);
   const ranks = get(get(files.get(squad.copy).data, 'squad_veterancy_ext'), 'veterancy_rank_info');
@@ -392,7 +401,8 @@ function writtenHere(relative) {
   return current.equals(lib.readVanilla(relative)) || previousFiles.get(relative) === lib.sha(current);
 }
 const placedFiles = blitzkriegVehicles.layerFiles();
-for (const relative of placedFiles.filter(relative => !files.has(relative) && writtenHere(relative))) {
+const plannedAlready = new Set(planned.map(file => file.relative));
+for (const relative of placedFiles.filter(relative => !plannedAlready.has(relative) && writtenHere(relative))) {
   const original = lib.readVanilla(relative);
   const data = structuredClone(lib.parse(original).gameData);
   if (relative.startsWith('sbps/')) assert(!squadWeapons.inScope(relative, data) && !veterancy.plan(relative, data), `${relative}: a squad layer applies, so its build must write it`);
@@ -431,7 +441,7 @@ for (const relative of placedFiles) {
   const filename = path.join(lib.source, relative);
   if (!fs.existsSync(filename)) { layerFailures.push(`${relative}: not in the mod source`); continue; }
   const current = lib.parse(fs.readFileSync(filename)).gameData;
-  const again = blitzkriegVehicles.strip(structuredClone(current));
+  const again = blitzkriegVehicles.strip(structuredClone(current), relative);
   blitzkriegVehicles.apply(relative, again);
   if (JSON.stringify(lib.canonical(again)) !== JSON.stringify(lib.canonical(current))) layerFailures.push(`${relative} lacks the Blitzkrieg vehicles layer: rebuild the feature that writes it`);
 }

@@ -153,10 +153,10 @@
     },
     "callins": 29,
     "reserve_squads": {
-      "allies": 85,
-      "allies_commonwealth": 67,
-      "axis": 92,
-      "axis_panzer_elite": 49
+      "allies": 86,
+      "allies_commonwealth": 68,
+      "axis": 93,
+      "axis_panzer_elite": 50
     },
     "not_soldiers": 60,
     "commander_tree": {
@@ -655,6 +655,7 @@
         "sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
         "sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.rgd",
         "sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
+        "sbps/races/allies/soldiers/tank_commander.rgd",
         "sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.rgd",
         "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
         "sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.rgd",
@@ -717,6 +718,7 @@
         "sbps/races/allies_commonwealth/soldiers/sapper_anim_test_squad.rgd",
         "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
         "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/tank_commander.rgd",
         "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad.rgd",
         "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
         "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
@@ -779,6 +781,7 @@
         "sbps/races/axis/soldiers/medic_squad.rgd",
         "sbps/races/axis/soldiers/mortar_section.rgd",
         "sbps/races/axis/soldiers/officer_squad.rgd",
+        "sbps/races/axis/soldiers/panzerkommandant_squad_def.rgd",
         "sbps/races/axis/soldiers/pioneer_squad.rgd",
         "sbps/races/axis/soldiers/sniper.rgd",
         "sbps/races/axis/soldiers/sniper_sp_m06.rgd",
@@ -866,6 +869,7 @@
         "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
         "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd",
@@ -1045,11 +1049,11 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_game_options.scar",
-      "sha256": "a4c0decd75e6e7604dc79e88d7831b90f6f7d33bf19ca13ef7e8a12b3b221a6b"
+      "sha256": "7c2e14cc414294b69a966a47285247ef9c97e17486e369a24ffbad4bf9c957ea"
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
+      "sha256": "b898ba600e8f02f1960f092463032ea9a70918d2c3379cc49c37213e66d256fb"
     }
   ],
   "runtime_test": "python scripts/run-runtime-test.py game_options --race allies --enemy-race axis --win-condition zannihilate --game-option SLOC=1 --game-option <ID>=<value> (tests/runtime/cases/game_options.scar)"

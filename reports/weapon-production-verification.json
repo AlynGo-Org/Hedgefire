@@ -1845,7 +1845,7 @@
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
-      "sha256": "e3aae31ec30d878532f06aaa841520e7c26d43a527d746efbc755e2dec928978"
+      "sha256": "3b840168e8d4a4dde1ccbb68726e6fc521a7126e41f0549970813fba21d8f188"
     },
     {
       "file": "ebps/races/axis/buildings/platoon_support_building.rgd",
@@ -1853,7 +1853,7 @@
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd",
-      "sha256": "e3a306b3b42cbbc83490972fa4db089e90fc80367368a7590658c99f5b355db9"
+      "sha256": "e01920bf4348033a1144a062c39caaf56e3a81bbc77df069bd04131a726b2094"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd",

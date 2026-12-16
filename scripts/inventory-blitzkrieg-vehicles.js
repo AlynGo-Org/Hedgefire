@@ -14,7 +14,8 @@
 //
 // Out: towed guns (a squad whose loadout names a team weapon: row 2 of the requests of 2026-12-07 placed
 // them), infantry (a squad whose first loadout entity is no vehicle: Blitzkrieg's British trucks list eight
-// infantry squads; row 5 is vehicles), and a squad the building already makes in Hedgefire. Every path is
+// infantry squads; row 5 is vehicles) but the Tank Commanders of config crew_squads (docs/tank-commander.md), whom
+// a building of config buildings marked `crew_only` gives alone, and a squad the building already makes in Hedgefire. Every path is
 // lower case, as the building layer compares them (Blitzkrieg spells some in mixed case: C15TA_...).
 // A stock squad Blitzkrieg makes in a building is placed as the stock file when Blitzkrieg's version of it
 // requires what the stock file does (but for its page mark and the structure config stock_requirements
@@ -151,6 +152,7 @@ function treeNodes(table) {
   }
 }
 
+const CREW = new Set(config.crew_squads ?? []);
 const inventory = [];
 for (const [army, buildings] of Object.entries(config.buildings)) {
   for (const building of buildings) {
@@ -168,7 +170,8 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
       if (have.has(relative)) continue;
       const squad = anyData(relative);
       assert(squad, `${building.file}: ${relative} is nowhere`);
-      if (towed(squad) || !isVehicle(squad)) continue;
+      const crew = CREW.has(relative);
+      if (!crew && (building.crew_only || towed(squad) || !isVehicle(squad))) continue;
       treeNodes(get(get(squad, 'squad_requirement_ext'), 'requirement_table'));
       const gates = gatesOf(squad);
       const stock = stockHas(relative);
@@ -176,13 +179,13 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
       const copied = stock && (!requirementsAlike(relative) || elsewhereAtAnotherCell(relative, building.file, cell));
       const placed = copied ? {file: copyPath(relative), from: relative, stock: false} : {file: relative, stock};
       const page = pageOf(gates);
-      squads.push({...placed, cell, page: added && page === 'both' ? 'main' : page,
+      squads.push({...placed, ...(crew ? {crew} : {}), cell, page: added && page === 'both' ? 'main' : page,
         gates: gates.filter(gate => !(SUBMENU.test(gate.upgrade ?? '') && gate.kind === 'required_entity_upgrade'))});
     }
     // The research this building sells in Blitzkrieg that a gate of its squads names.
     const named = new Set(squads.flatMap(squad => squad.gates.map(gate => gate.upgrade)).filter(Boolean));
     const research = upgradesOf(theirs).filter(relative => !stockHas(relative) && named.has(relative));
-    const submenu = abilitiesOf(theirs).filter(relative => SUBMENU.test(relative));
+    const submenu = building.crew_only ? [] : abilitiesOf(theirs).filter(relative => SUBMENU.test(relative));
     if (added) {
       assert(!submenu.length, `${building.file}: Blitzkrieg's building has a submenu toggle already; config added_submenus would add a second`);
       submenu.push(added);
@@ -193,6 +196,7 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
 
 // The hand-set parts: a reference for each squad, a doctrine for each commander node the gates name.
 const problems = [];
+for (const squad of CREW) if (!inventory.some(entry => entry.squads.some(item => item.file === squad))) problems.push(`${squad}: no building of config buildings makes it (config crew_squads)`);
 for (const entry of inventory) {
   for (const squad of entry.squads) {
     if (!squad.stock && !config.references?.[squad.file]) problems.push(`${squad.file}: no reference (config references)`);

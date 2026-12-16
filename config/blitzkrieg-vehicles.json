@@ -11,6 +11,10 @@
       },
       {
         "file": "ebps/races/allies/buildings/hq.rgd"
+      },
+      {
+        "file": "ebps/races/allies/buildings/barracks.rgd",
+        "crew_only": true
       }
     ],
     "allies_commonwealth": [
@@ -53,10 +57,25 @@
       },
       {
         "file": "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd"
+      },
+      {
+        "file": "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd",
+        "crew_only": true
       }
     ]
   },
-  "buildings_note": "The production buildings whose Blitzkrieg version makes vehicles Hedgefire's lacks, per army, built army by army (the owner's order of 2026-12-09: the US first). The British build in trucks, vehicle squads whose entities list what they make: the HQ truck and its second form hq_reinforcement (Blitzkrieg gives both the same list), the Field Support truck (soldiers_hq) and the Armoured Command truck (armoured_hq). The Panzer Elite build in their HQ, the Logistik Kompanie (its weapon shop too), the Panzer Artillerie Kommand and the Panzerjäger Kommand; the Kampfgruppe Kompanie adds none.",
+  "buildings_note": "The production buildings whose Blitzkrieg version makes vehicles Hedgefire's lacks, per army, built army by army (the owner's order of 2026-12-09: the US first). The British build in trucks, vehicle squads whose entities list what they make: the HQ truck and its second form hq_reinforcement (Blitzkrieg gives both the same list), the Field Support truck (soldiers_hq) and the Armoured Command truck (armoured_hq). The Panzer Elite build in their HQ, the Logistik Kompanie (its weapon shop too), the Panzer Artillerie Kommand and the Panzerjäger Kommand; the Kampfgruppe Kompanie adds none. A building marked crew_only makes Blitzkrieg's Tank Commander and nothing else of this feature: the US Barracks and the Kampfgruppe Kompanie.",
+  "crew_squads": [
+    "sbps/races/allies/soldiers/tank_commander.rgd",
+    "sbps/races/allies_commonwealth/soldiers/tank_commander.rgd",
+    "sbps/races/axis/soldiers/panzerkommandant_squad_def.rgd",
+    "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.rgd"
+  ],
+  "crew_squads_note": "The one infantry squad of each army this feature brings: Blitzkrieg's Tank Commander, who rides in its vehicles (docs/tank-commander.md; the owner's question of 2026-12-16 where to get the man the tanks have a place for). His stock-scale reference is the Wehrmacht's officer for all four armies, as Blitzkrieg gives the four one price, one build time and one set of hit points.",
+  "crew_files": [
+    "type_veterancy/tp_panzerbesatzung.rgd"
+  ],
+  "crew_files_note": "Blitzkrieg files the copies need that no field names as a file: the kind of experience a tank shares with its commander, a type the squads hold as a $REF (scripts/lib/tank-commander.js).",
   "submenu_mark": "upgrade/ability_lock_out_submenue.rgd",
   "submenu_note": "Blitzkrieg's submenu: its toggle (each building's `submenu` of the inventory, abilities/building_submenue) adds this entity mark to the building, and a squad shows on the main page with the mark absent, on the submenu with it present (a requirement, reason display). The building layer (scripts/lib/blitzkrieg-vehicles.js) lays out each building's panel: docs/blitzkrieg-vehicles.md, 'As built'.",
   "submenu_icons": {
@@ -209,7 +228,11 @@
     "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_light_halftrack_squad.rgd": "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.rgd",
     "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_sniper_halftrack_squad.rgd": "sbps/races/axis_panzer_elite/vehicles/250_sniper_halftrack_squad.rgd",
     "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_panzer_iv_squad.rgd": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
-    "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_wirblewind_flak_panzer_squad.rgd": "sbps/races/axis_panzer_elite/vehicles/wirblewind_flak_panzer_squad.rgd"
+    "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_wirblewind_flak_panzer_squad.rgd": "sbps/races/axis_panzer_elite/vehicles/wirblewind_flak_panzer_squad.rgd",
+    "sbps/races/allies/soldiers/tank_commander.rgd": "sbps/races/axis/soldiers/officer_squad.rgd",
+    "sbps/races/allies_commonwealth/soldiers/tank_commander.rgd": "sbps/races/axis/soldiers/officer_squad.rgd",
+    "sbps/races/axis/soldiers/panzerkommandant_squad_def.rgd": "sbps/races/axis/soldiers/officer_squad.rgd",
+    "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.rgd": "sbps/races/axis/soldiers/officer_squad.rgd"
   },
   "references_note": "Per squad, the stock squad whose numbers set the copy's scale (design item 5), a vehicle both games hold: the same vehicle where the stock data has it (the US Stuart and Priest: the Commonwealth's; Blitzkrieg left the Priest at its stock numbers), else one of its class: half-tracks (the Autocar 75 mm SP on its M3 chassis too) the M3, light tanks (the M24, the M8 Scott) the Stuart, armoured cars (the M20s) the M8 Greyhound, Shermans the M4, the Jacksons the M10, jeeps and the WC54 the jeep, trucks the CCKW, the Pershing and the Hellcat their stock selves (the agent's calls, 2026-12-09). The M8 Greyhound sets only its own family's scale: Blitzkrieg doubled its hit points and raised its speed by 41 %, more than any other vehicle's (the Stuart's by 17 % and -11 %), so it would have halved the light tanks' hit points. British (2026-12-10, plan 2026-12-10-blitzkrieg-vehicles-british.md ruling 8): the Bren carrier variants the Bren carrier, the Stuart recce the Stuart, the Tetrarchs the Tetrarch, the C15TA trucks the jeep (as the WC54), the Daimler scout and armoured cars the M8 Greyhound (the light armoured car, as the M20s), the British T48, Autocar, M16 and M21 the M3, the Crusader AA and the Comet the Cromwell, the Sherman V the US M4 Sherman (the 75 mm Sherman: the Firefly would price it at 286 manpower and 50 fuel), the Achilles the US M10, the gun Churchills the Churchill; the Kangaroo, Staghound and AVRE copies stand on stock entities, which no scale touches. Wehrmacht (2026-12-10, plan 2026-12-10-blitzkrieg-vehicles-wehrmacht ruling 8): the 251 variants and the Sd.Kfz. 11 the stock 251, the 250/9 the Panzer Elite's 250, the 234s the stock 234 armoured car, the Panzerwerfer the Stuka half-track, the Flakpanzer 38 and the Möbelwagen the Ostwind, the Panzer III and IV variants the Panzer IV, the StuGs, Jagdpanzers and the StuPa the StuG IV, the Grille the Hummel, the Nashorn the Marder III, the Panther D the Panther, the Tiger late and the Sturmtiger the Tiger, the reward Tiger ace the stock Tiger ace, every copy of a stock squad itself. Panzer Elite (2026-12-10, plan 2026-12-10-blitzkrieg-vehicles-panzer-elite ruling 5): the half-tracks of the 250 family and the Flak Opel Blitz on the 250, the ambulance on the 251, the 221 with the PzB 41 on the 221, the 234/4 on the 234 armoured car, the recon motorcycle on the stock one; the Panzer III and IV variants on the Wehrmacht Panzer IV, as the Wehrmacht copies (the Panzer Elite Panzer IV squad is no vehicle a player builds: its stock entity holds no weapon and costs 300 manpower, 40 fuel and 30 s where the Panzer IV costs 410, 80 and 55; on it they took those prices, found 2026-12-10, run 20261210T133124Z), the short one on the short one, the Panthers on the Panther, the Tigers and the Tiger aces on the Wehrmacht's, the Hetzers on the Hetzer, the Wespe on the Hummel, the Marder and the Nashorn on the Marder III, the Geschützwagens on the stock Geschützwagen, the Jagdpanzer IVs on the StuG IV (as the Wehrmacht's), the Jagdpanther, Jagdtiger and Ferdinand on the Jagdpanther.",
   "number_references": {
@@ -1223,6 +1246,38 @@
       "submenu": []
     },
     {
+      "army": "allies",
+      "building": "ebps/races/allies/buildings/barracks.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/allies/soldiers/tank_commander.rgd",
+          "stock": false,
+          "crew": true,
+          "cell": 9,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [],
+      "submenu": []
+    },
+    {
       "army": "allies_commonwealth",
       "building": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
       "squads": [
@@ -1652,6 +1707,37 @@
             {
               "kind": "required_player_upgrade",
               "upgrade": "upgrade/allies_cw/commonwealth_building_captain_upgrade.rgd",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies_commonwealth/soldiers/tank_commander.rgd",
+          "stock": false,
+          "crew": true,
+          "cell": 5,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allies_cw/commonwealth_building_command_tank_upgrade.rgd",
               "present": true,
               "reason": "usage"
             }
@@ -2733,6 +2819,25 @@
               "upgrade": "upgrade/axis_defense.rgd",
               "present": true,
               "reason": "usage_and_display"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/axis/soldiers/panzerkommandant_squad_def.rgd",
+          "stock": false,
+          "crew": true,
+          "cell": 10,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
             }
           ]
         },
@@ -4473,6 +4578,38 @@
       "submenu": [
         "abilities/building_submenue.rgd"
       ]
+    },
+    {
+      "army": "axis_panzer_elite",
+      "building": "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd",
+      "squads": [
+        {
+          "file": "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.rgd",
+          "stock": false,
+          "crew": true,
+          "cell": 5,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_binary_expr",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_cap",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        }
+      ],
+      "research": [],
+      "submenu": []
     }
   ],
   "research_elsewhere": {
@@ -4545,7 +4682,11 @@
       "cost_ext.time_cost.cost.munition",
       "cost_ext.time_cost.time_seconds"
     ],
-    "entity_note": "Each number of the copy's entity: Blitzkrieg's own times the stock reference's over Blitzkrieg's version of the reference (design item 5)."
+    "entity_note": "Each number of the copy's entity: Blitzkrieg's own times the stock reference's over Blitzkrieg's version of the reference (design item 5).",
+    "crew": [
+      "population_ext.personnel_pop"
+    ],
+    "crew_note": "And of a Tank Commander's entity: Blitzkrieg gives him its officer's population, 4, where the stock officer has 2."
   },
   "weapon_references": [
     {

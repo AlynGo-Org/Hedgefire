@@ -41,7 +41,8 @@
 // - a research or submenu toggle of a layout: its cell; a research placed on the submenu alone, one
 //   requirement on the submenu mark, present, reason display (the mark hides upgrades on a building as it
 //   hides squads: docs/blitzkrieg-architecture.md, "Measured in game").
-// strip(data): the data without the layer's strings and mark requirements (cells are set by apply).
+// strip(data, building): the data without the layer's strings and mark requirements (cells are set by apply); a squad
+// the named stock building makes itself stays.
 // Every build that writes one of these files applies it before encoding (beside the weapon production
 // layer): build-weapon-production.js (the Motor Pool), build-garrison-repair.js (the HQ),
 // build-elite-mortar.js (the Weapon Support Center), build-veterancy.js and build-squad-weapons.js (the
@@ -53,6 +54,7 @@ const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
 const production = require('./weapon-production');
 const garrisonOccupants = require('./garrison-occupants');
+const tankCommander = require('./tank-commander');
 const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
 
 const config = lib.readConfig('blitzkrieg-vehicles.json');
@@ -73,6 +75,12 @@ const current = relative => fs.existsSync(path.join(lib.source, relative)) ? lib
 
 // The buildings of the layer, each with Blitzkrieg's squads (the inventory's), its research and its toggle.
 const buildings = new Map();
+// What a stock building makes itself (the US Barracks makes the jeep, which this layer places in the HQ).
+const stockLists = new Map();
+const stockMakes = (building, squad) => {
+  if (!stockLists.has(building)) stockLists.set(building, new Set(strings(get(get(vanilla(building), 'spawner_ext'), 'squad_table'))));
+  return stockLists.get(building).has(squad);
+};
 const entryOf = relative => {
   if (!buildings.has(relative)) buildings.set(relative, {building: relative, squads: [], research: [], submenu: []});
   return buildings.get(relative);
@@ -198,7 +206,10 @@ function layout(building, data = null) {
       }
     } else displaced.push({members: group, button: true, from: cell});
   }
-  for (const [cell, group] of byCell(spec.squads, squad => squad.cell)) {
+  // A Tank Commander (config crew_squads) is no vehicle's alternative: he is a group of his own (Blitzkrieg gives the
+  // British one the cell of the Tetrarchs, who stand on the Field Support truck's submenu and he on its main page).
+  const apart = group => [group.filter(squad => !squad.crew), group.filter(squad => squad.crew)].filter(part => part.length);
+  for (const [cell, group] of byCell(spec.squads, squad => squad.cell).flatMap(([cell, group]) => apart(group).map(part => [cell, part]))) {
     if (group.every(squad => free(cell, squad.page))) {
       for (const squad of group) {
         take(cell, squad.page, squad.file);
@@ -210,7 +221,8 @@ function layout(building, data = null) {
   // gives a shop's squad out of the build menu) on the main page; on the submenu where Hedgefire adds the
   // submenu to the building (config added_submenus: Blitzkrieg's squads keep its only page, the main one).
   const teamSquads = new Set(teams.map(team => team.squad));
-  const own = strings(get(get(source, 'spawner_ext'), 'squad_table')).filter(s => !teamSquads.has(s) && !OWN.squads.has(s) && !standins.has(s));
+  const own = strings(get(get(source, 'spawner_ext'), 'squad_table')).filter(s => !teamSquads.has(s) && !standins.has(s)
+    && (!OWN.squads.has(s) || (stockMakes(building, s) && !spec.squads.some(squad => squad.file === s))));
   const ownCell = squad => production.ownerOf(squad)?.menu_cells?.[squad] ?? get(get(vanilla(squad) ?? current(squad), 'squad_ui_ext'), 'ui_group_position');
   const ownPage = config.added_submenus?.[building] ? 'sub' : 'main';
   assert(ownPage === 'main' || hasSubmenu, `${building}: config added_submenus names it, and the inventory gave it no submenu toggle`);
@@ -359,9 +371,15 @@ function upgradeTable(data) {
   return lib.fieldAt(data, ['upgrade_ext', 'standard_upgrades']).value;
 }
 
+// The Tank Commander's layer (scripts/lib/tank-commander.js: his seat, the experience shared with him) comes first;
+// a file only it touches returns its entry.
 function apply(relative, data) {
+  const commander = tankCommander.apply(relative, data);
+  return place(relative, data) ?? commander;
+}
+function place(relative, data) {
   if (buildings.has(relative)) {
-    strip(data);
+    strip(data, relative);
     const placed = layout(relative, data);
     const squadTable = lib.fieldAt(data, ['spawner_ext', 'squad_table']).value;
     const listed = new Set(strings(squadTable));
@@ -370,8 +388,11 @@ function apply(relative, data) {
     const abilities = placed.submenu ? placed.added.abilities.map(ability => production.putString(production.abilityTable(data), 'ability_', toRef(ability), relative)) : [];
     return {relative, kind: 'building', squads, upgrades, abilities};
   }
-  const place = places().get(relative);
-  if (!place) return null;
+  const placed = places().get(relative);
+  if (!placed) return null;
+  return putInPlace(relative, data, placed);
+}
+function putInPlace(relative, data, place) {
   if (relative.startsWith('sbps/')) {
     const ui = lib.field(data, 'squad_ui_ext').value;
     // A squad in a production build menu shows at the menu's button (the British HQ truck's cell 5), not in
@@ -412,9 +433,12 @@ function apply(relative, data) {
   return {relative, kind: place.kind, building: place.building, cell: place.cell, ...(place.page ? {page: place.page} : {})};
 }
 
-function strip(data) {
+function strip(data, building = null) {
   for (const [ext, field, own] of [['spawner_ext', 'squad_table', OWN.squads], ['ability_ext', 'abilities', OWN.abilities]]) {
-    for (const entry of get(get(data, ext), field)?.entries ?? []) if (typeof entry.value === 'string' && own.has(toRelative(entry.value))) entry.value = '';
+    for (const entry of get(get(data, ext), field)?.entries ?? []) {
+      if (typeof entry.value !== 'string' || !own.has(toRelative(entry.value))) continue;
+      if (!(building && ext === 'spawner_ext' && stockMakes(building, toRelative(entry.value)))) entry.value = '';
+    }
   }
   for (const table of tables(get(data, 'upgrade_ext'))) {
     for (const entry of table.value.entries) if (typeof entry.value === 'string' && OWN.upgrades.has(toRelative(entry.value))) entry.value = '';
@@ -424,7 +448,8 @@ function strip(data) {
   return data;
 }
 
-// Every file the layer touches: its buildings, the squads, research and toggles they place.
-const layerFiles = () => [...new Set([...buildings.keys(), ...places().keys()])].sort();
+// Every file the layer touches: its buildings, the squads, research and toggles they place, and the stock files of
+// the Tank Commander's layer.
+const layerFiles = () => [...new Set([...buildings.keys(), ...places().keys(), ...tankCommander.files()])].sort();
 
 module.exports = {config, MARK, buildings, layout, places, apply, strip, layerFiles, markNode, structuresIn};

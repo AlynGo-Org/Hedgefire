@@ -13665,6 +13665,11 @@
    "bytes": 4066
   },
   {
+   "file": "art/ui/ingame/portraits/unit_allied_tank_commander_portrait.rgt",
+   "sha256": "179c54c9bf7cbfa8ec214cab8587a6d3e57006acde0be35a4a5581790fae401e",
+   "bytes": 5498
+  },
+  {
    "file": "art/ui/ingame/portraits/unit_axis_feldwebel_portrait.rgt",
    "sha256": "ed4c233b0bfee6b47492373527caf8e53623414378ba9e978ac7e5740a079406",
    "bytes": 4065
@@ -13673,6 +13678,11 @@
    "file": "art/ui/ingame/portraits/unit_axis_mortar_120mm_portrait.rgt",
    "sha256": "2dedb12ef8553e818523fb66534b4a3bdf19199e9343b4f90dbc1d462783e76c",
    "bytes": 4033
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_axis_panzerkommandant_portrait.rgt",
+   "sha256": "81b64d1741d52a24daf90507e5c91b4488341e2b47462faa89575f9e195d4345",
+   "bytes": 5467
   },
   {
    "file": "art/ui/ingame/portraits/unit_axis_stormtrooper_backup_portrait.rgt",
@@ -13693,6 +13703,11 @@
    "file": "art/ui/ingame/portraits/unit_cmnw_mortar_2inch_portrait.rgt",
    "sha256": "386a9a7b7fd9b41f58ab3355cbdd95c22df7a632270f8a9a8192259a81c98e69",
    "bytes": 30562
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_cmnw_tank_commander_portrait.rgt",
+   "sha256": "0b74421c837a135ec01898e2d2b228d29de0d6befb963346c98b2e1c2aaa2beb",
+   "bytes": 5364
   },
   {
    "file": "art/ui/ingame/portraits/unit_cw_mortar_capture_portrait.rgt",
@@ -13740,6 +13755,11 @@
    "bytes": 1118
   },
   {
+   "file": "art/ui/ingame/symbols/unit_allied_tank_commander_symbol.rgt",
+   "sha256": "f16d26c86c3e15ae40803583dd6993c064417b26aa21b6b3bfd9c5d3bd6132e7",
+   "bytes": 1529
+  },
+  {
    "file": "art/ui/ingame/symbols/unit_axis_feldwebel_symbol.rgt",
    "sha256": "d503dad700a3ace0e4b4c1eb1891605b8a24405eaf88a93a06f7b870554134d7",
    "bytes": 1063
@@ -13748,6 +13768,11 @@
    "file": "art/ui/ingame/symbols/unit_axis_mortar_120mm_symbol.rgt",
    "sha256": "49c6565b0f853756bd496edb330579c9f8271000b16120827200054b6ea7e601",
    "bytes": 1065
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_axis_panzerkommandant_symbol.rgt",
+   "sha256": "00dcd5eb183893f23f0ca966e7260a6dde9d13b8dc06b196aa84b495efc2e106",
+   "bytes": 1672
   },
   {
    "file": "art/ui/ingame/symbols/unit_axis_stormtrooper_backup_symbol.rgt",
@@ -13768,6 +13793,11 @@
    "file": "art/ui/ingame/symbols/unit_cmnw_mortar_2inch_symbol.rgt",
    "sha256": "d0111ce2849cefd9144e982ca76f175dfa0de2379689489a47b0e2c774c18e83",
    "bytes": 5794
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_cmnw_tank_commander_symbol.rgt",
+   "sha256": "9f42855c7eb19411d8aa72502254268c287438b4cef7860e5f309909260c6a6b",
+   "bytes": 5799
   },
   {
    "file": "art/ui/ingame/symbols/unit_cw_mortar_capture_symbol.rgt",
@@ -14285,9 +14315,19 @@
    "bytes": 3097
   },
   {
+   "file": "art/ui/ingame/units/unit_allied_tank_commander.rgt",
+   "sha256": "98a228ef589d84a807bb0292ba07fa45342690e1a6b7a3c300f072b5b64cfc98",
+   "bytes": 4367
+  },
+  {
    "file": "art/ui/ingame/units/unit_axis_mortar_120mm.rgt",
    "sha256": "e3494d7cc3616c4a2a0041dce85f4e6fc618adcc6a1848954b44eec197df2007",
    "bytes": 3074
+  },
+  {
+   "file": "art/ui/ingame/units/unit_axis_panzerkommandant.rgt",
+   "sha256": "acc50de597e93b9f05a1e9f58c815c3805afc2db1dcf9535e308a2e977d3f051",
+   "bytes": 4242
   },
   {
    "file": "art/ui/ingame/units/unit_axis_stormtrooper_backup.rgt",
@@ -14308,6 +14348,11 @@
    "file": "art/ui/ingame/units/unit_cmnw_mortar_2inch.rgt",
    "sha256": "5dbd8d59654ebebd81dd176fd52c4c41826cc956e92994d81432838e9a693c2b",
    "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/units/unit_cmnw_tank_commander.rgt",
+   "sha256": "07e5200e31e5faea62565991091de45f86cbcfd60c5093190e2aff4992f4af0e",
+   "bytes": 16999
   },
   {
    "file": "art/ui/ingame/upgrades/allies_tank_depot_upgrade.rgt",
@@ -15240,7 +15285,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 434589602,
+ "bytes": 434640539,
  "missing": [
   {
    "sound": "sound/weapons/jeep/jeep_30cal_piercing.bsc",

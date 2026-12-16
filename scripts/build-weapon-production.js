@@ -405,7 +405,7 @@ for (const shop of config.shops) {
 // upgrades and its abilities with a cell. The settings list them; this keeps the list true.
 function ownButtons(building) {
   // Without this layer and Blitzkrieg's vehicles' (the British HQ truck's submenu and vehicles).
-  const data = blitzkriegVehicles.strip(layer.strip(sourceOrVanilla(building)));
+  const data = blitzkriegVehicles.strip(layer.strip(sourceOrVanilla(building)), building);
   const refs = table => strings(table).filter(e => e.value.endsWith('.lua')).map(e => toRelative(e.value));
   const squads = refs(get(get(data, 'spawner_ext'), 'squad_table'));
   const upgrades = refs(get(get(data, 'upgrade_ext'), 'standard_upgrades')).filter(u => get(get(sourceOrVanilla(u), 'upgrade_bag'), 'ui_group') === 'command_panel');

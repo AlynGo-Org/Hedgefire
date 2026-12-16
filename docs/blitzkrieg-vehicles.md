@@ -11,7 +11,8 @@ its placement and the gates **approved by the owner on 2026-12-09** ([Decisions]
 the [design](#design-2026-12-09) written the same day; built army by army and each verified in game: the US
 ([as built](#as-built-2026-12-09)), the British ([as built](#as-built-british-2026-12-10)), the Wehrmacht
 ([as built](#as-built-wehrmacht-2026-12-10)) and the Panzer Elite ([as built](#as-built-panzer-elite-2026-12-10));
-**all four built on 2026-12-10**, the buttons pressed by a player left to the owner's
+**all four built on 2026-12-10** (the man their tanks have a place for, the Tank Commander, came on 2026-12-16:
+[tank-commander.md](tank-commander.md)), the buttons pressed by a player left to the owner's
 [manual scene](#manual-scene). Last in the order of work (owner, 2026-12-07), after smart
 retreat's and the sniper spotter's revisions, Blitzkrieg's weapons and pick-up for every infantry
 squad.

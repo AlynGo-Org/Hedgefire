@@ -186,7 +186,7 @@
       ]
     },
     "event_times_note": "Events of a copied motion tree moved to another time (scripts/copy-blitzkrieg-art.py retimed): the animation, by its name in the tree, the time its events fire at, in seconds, and the time they fire at in the copy. Blitzkrieg's gun entity tree for its M1919A4 and M2HB (heavy_machineguns, which both guns' animator blueprints name) shows the planted gun and hides its set-up tripod at 3.86 s of its 3.87 s set-up, and hides them at 3.86 s of its tear-down, 0.01 s after the gunner is attached; the stock gun entity shows its gun at the end of its set-up, an event time of 999. At 3.86 s the M2HB stood hidden on its tripod while it fired after some set-ups from carrying (probe_team_gun_set_ups, run 20261208T084326Z; probe_team_gun_visibility, runs 080615Z, 081652Z, 083316Z); at 999, after none of eight (runs 084753Z, 085048Z). Ruling of 2026-12-08 (docs/blitzkrieg-weapons.md).",
-    "textures": ["upgrades/icon_package_anti_tank_m6a3c", "upgrades/icon_upgrade_allied_m1919a6", "upgrades/icon_package_m1941", "upgrades/package_mg34",
+    "textures": ["units/unit_allied_tank_commander", "units/unit_cmnw_tank_commander", "units/unit_axis_panzerkommandant", "upgrades/icon_package_anti_tank_m6a3c", "upgrades/icon_upgrade_allied_m1919a6", "upgrades/icon_package_m1941", "upgrades/package_mg34",
                  "upgrades/icon_package_greasegun", "upgrades/icon_upgrade_axis_stg44_scope",
                  "weapons/weapon_bazooka_m6a3c", "weapons/weapon_m1919a6", "weapons/weapon_m1941", "weapons/weapon_m12_trenchgun",
                  "weapons/weapons_m3_grease_gun", "weapons/weapon_gewehr43_scoped", "weapons/weapon_sten",

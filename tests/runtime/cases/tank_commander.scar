@@ -1,0 +1,344 @@
+-- Case: Blitzkrieg's Tank Commander (docs/tank-commander.md; the owner, 2026-12-16: the tanks have a place for a man
+-- no building makes), for the army of the run. The opponent is the AI of the same army: no script call makes a
+-- building produce for the tester, so the AI is asked for him, as blitzkrieg_vehicles asks it.
+--   python scripts/run-runtime-test.py tank_commander --race allies --enemy-race allies --game-option SLOC=1 --timeout 700
+--   ... --race allies_commonwealth --enemy-race allies_commonwealth, --race axis --enemy-race axis,
+--   --race axis_panzer_elite --enemy-race axis_panzer_elite
+-- Checks:
+-- 1. his building makes him (the US Barracks with a Tank Depot, the British Field Support truck with a Command Tank
+--    alive, the Wehrmacht Sturm Armory, the Panzer Elite Kampfgruppe Kompanie with a Panzer Artillerie Kommand), and
+--    makes no third while two live;
+-- 2. he boards a stock tank, one of Blitzkrieg's and a transport, each holding him alone or beside its own soldiers;
+-- 3. a tank sees 15 m farther with him: its sight radius, and an enemy truck 7 m beyond a stock tank's sight comes into
+--    view once he is in (Blitzkrieg's Panther D, Comet and M4A3 saw one 47 m away at a radius of 40 m: not asked of them);
+-- 4. he learns from what his tank kills (the stock tank's share and the copy's);
+-- 5. his ranks reach the tank from inside: with him at rank 3 its gun fires faster (rank 1: reload x0.85; a Panther's
+--    7.4 s between shots became 6.3 s, with him beside it too and not with him away, a probe of 2026-12-16);
+-- 6. the tank with him drives; he gets out again; a tank destroyed with him inside ends nothing but the tank;
+-- 7. his building's panel, he himself and his tank are captured for a look.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1500
+local REFUSED_SECONDS = 60
+
+local CW = "sbps/races/allies_commonwealth/"
+-- Per army: his squad; his building (placed for the AI and the tester, with what it requires, or a truck to set up);
+-- the stock tank, the copied one and the transport he boards, the tanks each with an enemy truck's distance in metres
+-- (beyond a stock tank's sight of 35 m, within it and his 15 m); an unarmed truck for a target; a light squad to kill.
+local ARMIES = {
+	allies = {squad = "sbps/races/allies/soldiers/tank_commander.lua", buildings = {"ebps/races/allies/buildings/barracks.lua", "ebps/races/allies/buildings/2nd_motorpool.lua"},
+		tanks = {stock = {"sbps/races/allies/vehicles/m4_sherman_squad.lua", 42}, copied = {"sbps/races/allies/vehicles/m4a3_sherman_squad.lua", 47}},
+		transport = "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.lua",
+		prey = "sbps/races/allies/vehicles/jeep_squad.lua", item = "slot_item/tank_commander_barrage.lua"},
+	allies_commonwealth = {squad = CW .. "soldiers/tank_commander.lua", truck = CW .. "vehicles/soldiers_hq_squad.lua",
+		officers = {CW .. "vehicles/command_tank_squad.lua"},
+		tanks = {stock = {CW .. "vehicles/cromwell_squad.lua", 42}, copied = {CW .. "vehicles/comet_squad.lua", 47}},
+		prey = "sbps/races/allies/vehicles/jeep_squad.lua"},
+	axis = {squad = "sbps/races/axis/soldiers/panzerkommandant_squad_def.lua", buildings = {"ebps/races/axis/buildings/company_support_building.lua"},
+		tanks = {stock = {"sbps/races/axis/vehicles/panther_squad.lua", 42}, copied = {"sbps/races/axis/vehicles/panther_squad_d.lua", 47}},
+		transport = "sbps/races/axis/vehicles/halftrack_squad.lua", hatch = "sbps/races/axis/vehicles/tiger_squad.lua",
+		prey = "sbps/races/axis/vehicles/motorcycle_squad.lua"},
+	axis_panzer_elite = {squad = "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.lua",
+		buildings = {"ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.lua", "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.lua"},
+		tanks = {stock = {"sbps/races/axis_panzer_elite/vehicles/marderiii_squad.lua", 42}, copied = {"sbps/races/axis_panzer_elite/vehicles/panther_ausfd_squad.lua", 47}},
+		transport = "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.lua",
+		prey = "sbps/races/axis/vehicles/motorcycle_squad.lua"},
+}
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local army = ARMIES[race]
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+local function f(value) return string.format("%.1f", value) end
+local function near(player, d, across)
+	local start = Player_GetStartingPosition(player)
+	return World_Pos(start.x + (start.x > 0 and -d or d), start.y, start.z + across)
+end
+local function his() return BP_GetSquadBlueprint(army.squad) end
+local function countOf(player)
+	local wanted, count = BP_GetID(his()), 0
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
+		if BP_GetID(Squad_GetBlueprint(squad)) == wanted then count = count + 1 end
+	end)
+	return count
+end
+local function ask()
+	AI_DoString(enemy, 'Request_Production(s_selfplayer, ' .. TZ_AI_REQUEST_GROUP .. ', 95, PITEM_Spawn, BP_GetSquadBlueprint("' .. army.squad .. '"), 0)')
+end
+local function spawn(player, name, path, at)
+	local group = SGroup_CreateIfNotFound("tz_tc_" .. name)
+	Util_CreateSquads(player, group, BP_GetSquadBlueprint(path), at)
+	return group
+end
+local function squadOf(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function calm(squad)
+	pcall(Squad_SetRetaliationPlan, squad, "empty-plan")
+	pcall(Squad_SetReactionPlan, squad, "empty-plan")
+end
+local function remove(group)
+	SGroup_ForEach(group, function(gid, idx, squad) Squad_DeSpawn(squad) end)
+	SGroup_DestroyAllSquads(group)
+end
+local known = false
+local truck, spot = nil, nil
+local mine = {}
+local refusedAt = nil
+
+local steps = {
+	{name = "the squad", run = function()
+		known = army ~= nil and pcall(his)
+		TZ_Check("the army has a Tank Commander", known, tostring(race))
+	end},
+	{name = "the squad is there", poll = function() return known end, timeout = 1, required = true},
+	{name = "the AI's buildings", run = function()
+		TZ_Check("the opponent is the " .. race .. " AI", enemy ~= nil and Player_GetRaceName(enemy) == race and AI_IsAIPlayer(enemy), "")
+		Player_SetMaxPopulation(enemy, CT_Personnel, 300)
+		Player_SetMaxPopulation(enemy, CT_Vehicle, 100)
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(enemy, resource, 30000) end
+		AI_DoString(enemy, "EnableComponent(false, COMPONENT_BuildUnits)")
+		AI_DoString(enemy, "ai_budget:remove('BUDGET_Tech'); ai_budget:remove('BUDGET_AddOn'); s_buildorder_phase = false; "
+			.. "Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_Tech); Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_BuildOrder)")
+		for i, building in ipairs(army.buildings or {}) do
+			local group = EGroup_CreateIfNotFound("tz_tc_ai_building_" .. i)
+			Util_CreateEntities(enemy, group, BP_GetEntityBlueprint(building), near(enemy, 30, 40 * i - 60), 1)
+		end
+		if army.truck ~= nil then
+			for _, at in ipairs({{40, -30}, {30, -10}, {45, 5}}) do
+				if spot == nil and World_IsInSupply(enemy, near(enemy, at[1], at[2])) then spot = near(enemy, at[1], at[2]) end
+			end
+			truck = spawn(enemy, "ai_truck", army.truck, spot)
+			SGroup_SetInvulnerable(truck, true)
+		end
+		for i, officer in ipairs(army.officers or {}) do SGroup_SetInvulnerable(spawn(enemy, "ai_officer_" .. i, officer, near(enemy, 20, 5 * i)), true) end
+	end},
+}
+if army ~= nil and army.truck ~= nil then
+	TZ_Append(steps, TZ_TruckSetupSteps("the AI's truck", function() return truck end, function() return spot end, 240))
+end
+TZ_Append(steps, {
+	{name = "asked for two", wait = 2, run = function()
+		mine.before = Player_GetResource(enemy, RT_Manpower)
+		ask()
+		ask()
+	end},
+	{name = "two made", poll = function() return countOf(enemy) >= 2 end, timeout = 400},
+	{name = "a third asked for", run = function()
+		TZ_Check("his building makes him, twice", countOf(enemy) == 2, countOf(enemy) .. " made")
+		ask()
+		refusedAt = World_GetGameTime()
+	end},
+	{name = "a third waited for", poll = function() return World_GetGameTime() - refusedAt >= REFUSED_SECONDS end, timeout = REFUSED_SECONDS + 10},
+	{name = "no third", run = function()
+		TZ_Check("no third while two live", countOf(enemy) == 2, countOf(enemy) .. " live")
+		AI_DoString(enemy, "Task_KillInactiveTasksInGroup(s_selfplayer, " .. TZ_AI_REQUEST_GROUP .. ")")
+		AI_Enable(enemy, false)
+		SGroup_DestroyAllSquads(Player_GetSquads(enemy))
+	end},
+})
+
+-- A tank, first alone with an enemy truck beyond its sight, then with the commander.
+-- The copied tank first: the stock one leaves its wreck on the lane.
+for i, kind in ipairs({"copied", "stock"}) do
+	-- `him`: the squad itself, kept, as a tank takes it off the field (hold_ext despawn_on_load).
+	local tank, man, him, far, prey = nil, nil, nil, nil, nil
+	local path, distance = nil, nil
+	if army ~= nil then path, distance = army.tanks[kind][1], army.tanks[kind][2] end
+	local across = 100
+	local seen = {}
+	local experience = {}
+	TZ_Append(steps, {
+		{name = kind .. ": placed", run = function()
+			tank = spawn(me, kind .. "_tank", path, TZ_NearStart(62 - distance, across))
+			far = spawn(enemy, kind .. "_far", "sbps/races/axis/vehicles/opel_blitz_squad.lua", TZ_NearStart(62, across))
+			calm(squadOf(far))
+			SGroup_SetInvulnerable(far, true)
+		end},
+		{name = kind .. ": alone", wait = 4, run = function()
+			seen.distance = World_DistancePointToPoint(Squad_GetPosition(squadOf(tank)), Squad_GetPosition(squadOf(far)))
+			seen.alone = Player_CanSeeSquad(me, squadOf(far), false)
+			seen.sight = Entity_GetSightOuterRadius(Squad_EntityAt(squadOf(tank), 0))
+			man = spawn(me, kind .. "_man", army.squad, TZ_NearStart(52 - distance, across))
+			him = squadOf(man)
+			TZ_Check(kind .. ": he stands beside it", SGroup_CountSpawned(man) == 1 and Squad_Count(him) == 1, "")
+		end},
+		{name = kind .. ": ordered aboard", wait = 2, run = function() Cmd_Garrison(man, tank) end},
+		{name = kind .. ": aboard", poll = function() return Squad_IsInHoldSquad(him) end, timeout = 40},
+		{name = kind .. ": seen with him", wait = 4, run = function()
+			local aboard = Squad_IsInHoldSquad(him)
+			TZ_Check(kind .. ": he boards it", aboard, "")
+			local sight = Entity_GetSightOuterRadius(Squad_EntityAt(squadOf(tank), 0))
+			TZ_Check(kind .. ": its sight grows by 15 m", aboard and math.abs(sight - seen.sight - 15) < 0.1, f(seen.sight) .. " to " .. f(sight) .. " m")
+			if kind == "stock" then
+				TZ_Check(kind .. ": the tank sees " .. distance .. " m only with him", not seen.alone and Player_CanSeeSquad(me, squadOf(far), false),
+					"alone " .. tostring(seen.alone) .. ", with him " .. tostring(Player_CanSeeSquad(me, squadOf(far), false)) .. ", at " .. f(seen.distance) .. " m")
+			end
+			TZ_Log("info", kind .. ": the tank holds " .. Squad_GetSlotItemCount(squadOf(tank)) .. " items")
+			if army.item ~= nil then
+				TZ_Check(kind .. ": the tank has his howitzer strike", Squad_GetNumSlotItem(squadOf(tank), BP_GetSlotItemBlueprint(army.item)) > 0, "")
+			end
+			Camera_FocusOnPosition(Squad_GetPosition(squadOf(tank)), false)
+			pcall(Misc_ClearSelection)
+			Misc_SelectSquad(squadOf(tank), true)
+		end},
+		{name = kind .. ": captured", wait = 2, run = function() TZ_Capture(kind .. "-tank-with-him") end},
+		{name = kind .. ": drives", wait = 4, run = function()
+			remove(far)
+			seen.from = Squad_GetPosition(squadOf(tank))
+			Cmd_Move(tank, TZ_NearStart(35, across))
+		end},
+		{name = kind .. ": drove", poll = function() return World_DistancePointToPoint(seen.from, Squad_GetPosition(squadOf(tank))) >= 10 end, timeout = 30},
+		{name = kind .. ": prey", wait = 4, run = function()
+			TZ_Check(kind .. ": it drives with him", World_DistancePointToPoint(seen.from, Squad_GetPosition(squadOf(tank))) >= 10, "")
+			SGroup_SetInvulnerable(tank, true)
+			experience.man, experience.tank = Squad_GetVeterancyExperience(him), Squad_GetVeterancyExperience(squadOf(tank))
+			prey = spawn(enemy, kind .. "_prey", army.prey, TZ_NearStart(50, across))
+			calm(squadOf(prey))
+			Entity_SetHealth(Squad_EntityAt(squadOf(prey), 0), 0.1)
+			Cmd_Attack(tank, prey)
+		end},
+		{name = kind .. ": killed", poll = function() return SGroup_TotalMembersCount(prey) == 0 end, timeout = 60},
+		{name = kind .. ": learned", wait = 3, run = function()
+			local now = Squad_GetVeterancyExperience(him)
+			TZ_Check(kind .. ": he learns from what it kills", now > experience.man, "he " .. f(experience.man) .. " to " .. f(now)
+				.. ", the tank " .. f(experience.tank) .. " to " .. f(Squad_GetVeterancyExperience(squadOf(tank))) .. ", prey left " .. SGroup_TotalMembersCount(prey))
+			Cmd_UngarrisonSquad(man)
+		end},
+		{name = kind .. ": out", poll = function() return not Squad_IsInHoldSquad(him) end, timeout = 20},
+		{name = kind .. ": got out", wait = 2, run = function()
+			TZ_Check(kind .. ": he gets out", SGroup_CountSpawned(man) == 1 and not Squad_IsInHoldSquad(him), "")
+			TZ_Log("info", kind .. ": without him the tank holds " .. Squad_GetSlotItemCount(squadOf(tank)) .. " items")
+			pcall(Misc_ClearSelection)
+			Misc_SelectSquad(him, true)
+			Camera_FocusOnPosition(Squad_GetPosition(him), false)
+		end},
+		{name = kind .. ": he is captured", wait = 2, run = function() TZ_Capture(kind .. "-the-man") end},
+	})
+	if kind == "copied" then
+		TZ_Append(steps, {{name = kind .. ": cleared", wait = 4, run = function()
+			remove(man)
+			remove(tank)
+			remove(prey)
+		end}})
+	else TZ_Append(steps, {
+		{name = kind .. ": back aboard", wait = 4, run = function() Cmd_Garrison(man, tank) end},
+		{name = kind .. ": aboard again", poll = function() return Squad_IsInHoldSquad(him) end, timeout = 40},
+		{name = kind .. ": destroyed", wait = 2, run = function()
+			TZ_Check(kind .. ": he boards it again", Squad_IsInHoldSquad(him), "")
+			SGroup_SetInvulnerable(tank, false)
+			Squad_Kill(squadOf(tank))
+		end},
+		{name = kind .. ": the game goes on", wait = 5, run = function()
+			TZ_Check(kind .. ": the tank is gone and the game goes on", SGroup_TotalMembersCount(tank) == 0, "of him " .. SGroup_TotalMembersCount(man) .. " left")
+			remove(man)
+			remove(tank)
+			remove(prey)
+		end},
+	}) end
+end
+
+-- The stock tank's gun without him and with him at rank 3: the time between its shots at an enemy tank that heals.
+local duel = {shots = {}, last = nil}
+function TZ_TankCommander_Watch()
+	if duel.target == nil or SGroup_CountSpawned(duel.target) == 0 then return end
+	local entity, now = Squad_EntityAt(squadOf(duel.target), 0), World_GetGameTime()
+	if Entity_GetHealthPercentage(entity) >= 0.999 then return end
+	Entity_SetHealth(entity, 1.0)
+	if duel.last ~= nil and now - duel.last < 1.5 then return end
+	if duel.last ~= nil then table.insert(duel.shots, now - duel.last) end
+	duel.last = now
+end
+local function interval()
+	table.sort(duel.shots)
+	local n = table.getn(duel.shots)
+	local median = n > 0 and duel.shots[math.floor((n + 1) / 2)] or 0
+	duel.shots, duel.last = {}, nil
+	return median
+end
+TZ_Append(steps, {
+	{name = "duel: placed", run = function()
+		duel.tank = spawn(me, "duel_tank", army.tanks.stock[1], TZ_NearStart(20, 100))
+		duel.target = spawn(enemy, "duel_target", "sbps/races/axis/vehicles/tiger_squad.lua", TZ_NearStart(40, 100))
+		calm(squadOf(duel.target))
+		SGroup_SetInvulnerable(duel.tank, true)
+		Cmd_Attack(duel.tank, duel.target)
+		Rule_AddInterval(TZ_TankCommander_Watch, 0.125)
+	end},
+	{name = "duel: warm", wait = 10, run = function() interval() end},
+	{name = "duel: alone", wait = 60, run = function()
+		duel.alone = interval()
+		duel.man = spawn(me, "duel_man", army.squad, TZ_NearStart(12, 100))
+		duel.him = squadOf(duel.man)
+		for i = 1, 20 do
+			if Squad_GetVeterancyRank(duel.him) < 3 then Squad_IncreaseVeterancyExperience(duel.him, 25, false, true) end
+		end
+	end},
+	{name = "duel: ordered aboard", wait = 2, run = function() Cmd_Garrison(duel.man, duel.tank) end},
+	{name = "duel: aboard", poll = function() return Squad_IsInHoldSquad(duel.him) end, timeout = 40},
+	{name = "duel: attacks", wait = 3, run = function()
+		Cmd_Attack(duel.tank, duel.target)
+		interval()
+	end},
+	{name = "duel: with him", wait = 60, run = function()
+		local with, rank = interval(), Squad_GetVeterancyRank(duel.him)
+		TZ_Check("with him at rank 3 the tank fires faster", duel.alone > 0 and with > 0 and with < duel.alone * 0.95,
+			string.format("%.2f s between shots alone, %.2f s with him at rank %d", duel.alone, with, rank))
+		Rule_Remove(TZ_TankCommander_Watch)
+		remove(duel.man)
+		remove(duel.tank)
+		remove(duel.target)
+	end},
+})
+
+-- A transport with its own places, and a tank whose hatch shows him.
+for _, ride in ipairs({"transport", "hatch"}) do
+	if army ~= nil and army[ride] ~= nil then
+		local vehicle, man, him = nil, nil, nil
+		TZ_Append(steps, {
+			{name = ride .. ": placed", run = function()
+				vehicle = spawn(me, ride .. "_ride", army[ride], TZ_NearStart(25, 100))
+				man = spawn(me, ride .. "_man", army.squad, TZ_NearStart(15, 100))
+				him = squadOf(man)
+			end},
+			{name = ride .. ": ordered aboard", wait = 2, run = function() Cmd_Garrison(man, vehicle) end},
+			{name = ride .. ": aboard", poll = function() return Squad_IsInHoldSquad(him) end, timeout = 40},
+			{name = ride .. ": he rides", wait = 1, run = function()
+				TZ_Check(ride .. ": he boards it", Squad_IsInHoldSquad(him), "")
+				Camera_FocusOnPosition(Squad_GetPosition(squadOf(vehicle)), false)
+				pcall(Misc_ClearSelection)
+				Misc_SelectSquad(squadOf(vehicle), true)
+			end},
+			{name = ride .. ": captured", wait = 2, run = function() TZ_Capture(ride .. "-with-him") end},
+			{name = ride .. ": cleared", wait = 4, run = function()
+				remove(man)
+				remove(vehicle)
+			end},
+		})
+	end
+end
+
+-- His building's panel.
+if army ~= nil and army.buildings ~= nil then
+	local group = nil
+	TZ_Append(steps, {
+		{name = "his building", run = function()
+			for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 5000) end
+			for i, building in ipairs(army.buildings) do
+				local placed = EGroup_CreateIfNotFound("tz_tc_my_building_" .. i)
+				Util_CreateEntities(me, placed, BP_GetEntityBlueprint(building), TZ_NearStart(30, 30 * i - 5), 1)
+				if i == 1 then group = placed end
+			end
+		end},
+		{name = "its panel", wait = 3, run = function()
+			local entity = EGroup_GetSpawnedEntityAt(group, 1)
+			Camera_FocusOnPosition(Entity_GetPosition(entity), false)
+			pcall(Misc_ClearSelection)
+			Misc_SelectEntity(entity)
+		end},
+		{name = "its panel captured", wait = 2, run = function() TZ_Capture("his-building") end},
+	})
+end
+
+TZ_Run(steps)
