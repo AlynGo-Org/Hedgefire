@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261216T113844725248Z",
+  "deployed_at_utc": "20261216T115801023204Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -27,7 +27,7 @@
     },
     {
       "path": "Hedgefire/HedgefireMod.dll",
-      "sha256": "6676d3a82d13a2389829bcb09d73b92f3644969e0d161c54b778d5193c6ea1d5"
+      "sha256": "38feb8f0d5c33c636f3c674dba53614bc6b81a82dc53813aecb80e83bc63c54a"
     },
     {
       "path": "Hedgefire/Branding/catalog.json",
@@ -8706,6 +8706,10 @@
       "sha256": "ebffe22b5abe3132c1d342a9443ffc1f12637ca74706e0abe01a2b6ca3be1dae"
     },
     {
+      "path": "Hedgefire/Data/scar/hedgefire_menu_reset.scar",
+      "sha256": "a1fae89fdbc4f38f72882eac79b8c131d84fda69fc16006a0b3c3e3ad05f17ff"
+    },
+    {
       "path": "Hedgefire/Data/scar/hedgefire_smart_retreat.scar",
       "sha256": "37244dd5ea6d03a0b4fc214eb972ceebc72265828621e37349c98ebc4455b546"
     },
@@ -8723,7 +8727,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/scarutil.scar",
-      "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
+      "sha256": "b898ba600e8f02f1960f092463032ea9a70918d2c3379cc49c37213e66d256fb"
     },
     {
       "path": "Hedgefire/Data/squadai/cw-infantry-plan.squadai",

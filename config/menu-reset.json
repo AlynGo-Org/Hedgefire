@@ -1,0 +1,15 @@
+{
+  "design": "docs/menu-reset.md",
+  "note": "A building left with a submenu or a weapon page open goes back to its main page (owner, 2026-12-16). menus: each kind of page, the upgrade that marks it open on the building and the ability whose press closes it. The buildings are read from the mod's entities: every one that carries a closing ability (scripts/build-menu-reset.js).",
+  "interval": 0.125,
+  "grace": 5,
+  "press_wait": 2,
+  "times_note": "Seconds. interval: one simulation step, so that a quick deselect and reselect is seen. grace: how long after the deselection a page that opens is still closed (its button pressed just before it, its command on the way). press_wait: the pause between two presses on one building, longer than a command takes in a network game.",
+  "menus": [
+    {"id": "weapon_pages", "mark": "upgrade/hedgefire_weapons_open.rgd", "close": "abilities/hedgefire_weapons_back.rgd"},
+    {"id": "vehicles", "mark": "upgrade/ability_lock_out_submenue.rgd", "close": "abilities/building_submenue.rgd"},
+    {"id": "vehicles_british", "mark": "upgrade/ability_lock_out_submenue.rgd", "close": "abilities/building_submenue_cw.rgd"},
+    {"id": "vehicles_british_armoured", "mark": "upgrade/ability_lock_out_submenue.rgd", "close": "abilities/building_submenue_cw_armoured_truck.rgd"}
+  ],
+  "menus_note": "Weapon pages: docs/weapon-production.md, section 1; Back closes whichever page is open. Vehicles: Blitzkrieg's submenu toggles, docs/blitzkrieg-vehicles.md; a toggle closes what it opened."
+}

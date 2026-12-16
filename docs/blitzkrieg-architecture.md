@@ -303,6 +303,7 @@ measured from 2026-11-09 to 2026-12-06, with US units unless a row names another
 | Weapon production (`docs/weapon-production.md`) | Stand-in squads made by the shop's own spawner, on two page toggles (Blitzkrieg's building submenu) that hide the shop's own buttons by a mark; one SCAR rule in `scarutil.scar` turns each stand-in into its ground weapon, as the Drop rule and the stock Villers-Bocage drop place ground weapons | 1, 2 and 3 | Aligned; passed in game with all four armies; production through the button is checked by hand, since no script call makes a building produce |
 | Smart retreat (`docs/smart-retreat.md`) | One SCAR rule in `scarutil.scar` that sends a new retreat to the nearest active reinforcement point of the team (the lists written from the data by its build), and one change in Hedgefire's engine module: the retreat state lets a new retreat order through. The Replacement Depot refills at the same points | none for the engine part: no data or SCAR turns a retreat once begun ([measured](#measured-in-game)) | Aligned where a pattern applies; passed in game with all four armies |
 | Game options (`docs/game-options.md`) | Lobby options carried by Hedgefire's executable and engine module; one SCAR module in `scarutil.scar` applies them at the start with Blitzkrieg's calls (`Player_SetPopCapOverride`, `Modify_PlayerResourceRate`, per-army `ITEM_LOCKED` lists written from the data) and the campaign's for the commander tree, and a rule counts each army's reserve | Blitzkrieg's win conditions (SCAR scope), as lobby options instead of list entries | Aligned in its calls; the lobby rows are not a Blitzkrieg pattern |
+| Menu reset (`docs/menu-reset.md`) | One SCAR rule in `scarutil.scar` that presses the button closing a page once its building is deselected, through a function of Hedgefire's engine module that sends a click's command | none: Blitzkrieg's submenus stay open when left | Departed at the owner's request; passed in game with all four armies |
 | Deployment | Loose files, `-dev` | Same model | Aligned |
 
 No rollback is needed.
@@ -366,7 +367,8 @@ that gate, not the squad-upgrade gate, explains the visible button.
   `SGroup_ForEach` (the engine's order), key tables by game ID numbers (`Squad_GetGameID`,
   `Entity_GetGameID`), never by squads, entities or players, use no `math.random`, and let
   `Game_GetLocalPlayer` steer only what is drawn (a counter, a button binding), never an order, a
-  resource or a modifier.
+  resource or a modifier. The one way to act on what only one machine knows (its player's selection) is
+  `Hedgefire_PressAbility`, which sends a click's command to every machine ([menu-reset.md](menu-reset.md)).
 
 ## Copying from Blitzkrieg
 

@@ -5,8 +5,9 @@ retreating squads take a new retreat order (docs/smart-retreat.md;
 scripts/templates/retreat-command.asm), whose lobby options include Hedgefire's
 (docs/game-options.md; scripts/templates/game-options.asm, config/game-options.json), and whose
 retreats go to the nearest reinforcement point that the smart retreat publishes
-(docs/smart-retreat.md, "Revision 2"; scripts/templates/retreat-target.asm). Sites and templates:
-config/engine-patch.json.
+(docs/smart-retreat.md, "Revision 2"; scripts/templates/retreat-target.asm), and whose scripts can
+press one of the local player's ability buttons (docs/menu-reset.md;
+scripts/templates/press-ability.asm). Sites and templates: config/engine-patch.json.
 
 The templates' routines are assembled into a new code section (.hfcave), each at its own offset;
 each code site branches to its routine, and each pointer site (a vtable slot) points at its
@@ -113,6 +114,16 @@ def retreat_data(at: int, spec: dict) -> tuple[bytes, dict]:
     return bytes(data), symbols
 
 
+def press_data(at: int, spec: dict) -> tuple[bytes, dict]:
+    """The ability press (config press), from virtual address `at`: its SCAR name, then the interface's
+    command sender, zero until a game's interface is made. Returns its bytes and its symbols."""
+    data = bytearray(align(at, 4) - at)
+    name = at + len(data)
+    data += spec['name'].encode('ascii') + b'\0'
+    data += bytes(align(at + len(data), 4) - (at + len(data)))
+    return bytes(data + bytes(4)), {'name_press_ability': name, 'sender': at + len(data)}
+
+
 def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     """The patched module and its report. Raises ValueError on any unexpected input."""
     if sha256(stock) != config['stock']['sha256']:
@@ -136,6 +147,9 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     retreat, retreat_symbols = retreat_data(data_va + len(content), config['retreat'])
     content += retreat
     symbols.update(retreat_symbols)
+    press, press_symbols = press_data(data_va + len(content), config['press'])
+    content += press
+    symbols.update(press_symbols)
     if len(content) > data_size:
         raise ValueError(f'the data ({len(content)} bytes) does not fit its section ({data_size:#x})')
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])

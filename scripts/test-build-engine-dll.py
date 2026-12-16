@@ -293,6 +293,23 @@ class EngineBuildTests(unittest.TestCase):
         data = self.sections['.hfdata']
         self.assertLessEqual(points + capacity * 8, BASE + data.VirtualAddress + data.Misc_VirtualSize)
 
+    def test_ability_press_is_registered_and_sends_as_a_click_does(self):
+        # docs/menu-reset.md: Hedgefire_PressAbility(entity, ability, flag) builds the command the panel's
+        # click builds and hands it to the interface's sender, which keep_sender notes when it is made.
+        image = self.pe.get_memory_mapped_image()
+        name, sender = self.symbols['name_press_ability'], self.symbols['sender']
+        self.assertEqual(image[name - BASE:name - BASE + 23], b'Hedgefire_PressAbility\0')
+        self.assertEqual(image[sender - BASE:sender - BASE + 4], bytes(4), 'no sender before a game')
+        self.assertEqual(len(self.calls_to('register_getters', int(self.routines['bind_press_ability']['va'], 16))), 1)
+        self.assertEqual(len(self.import_calls('press_ability', int(CONFIG['imports']['command_entity'], 16))), 1)
+        self.assertEqual(len(self.calls_to('press_ability', 0x10048090)), 1, "the command's custom data, as the click's")
+        code = self.routine_bytes('press_ability')
+        self.assertEqual(code[-3:], bytes.fromhex('C21000'), 'stdcall: the entity, the ability by value (8 bytes), the flag')
+        self.assertEqual(code.count(bytes.fromhex('FF92D0000000')), 1, "the sender's send, slot +0xD0")
+        kept = self.routine_bytes('keep_sender')
+        site = next(site for site in CONFIG['sites'] if site['to'] == 'keep_sender')
+        self.assertIn(bytes.fromhex(site['stock']), kept, 'the replaced instructions run')
+
     def test_deterministic(self):
         again, _ = build_engine_dll.build(self.stock, CONFIG)
         self.assertEqual(again, self.output)

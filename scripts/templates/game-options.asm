@@ -126,6 +126,8 @@ get_hfcm_pc:
 ; binders the stock gives its functions of the same signature: Hedgefire_ClearRetreatPoints(player)
 ; as Player_ClearPopCapOverride (0x10028AA0, at 0x1006AA4A) and Hedgefire_AddRetreatPoint(entity) as
 ; Entity_Kill (0x1005EE40, at 0x1005DD4F); each binder builds its binding at ebx, as 0x100203A0 does.
+; The last is Hedgefire_PressAbility(entity, ability, flag), with the module's own binder
+; (bind_press_ability, press-ability.asm): the stock's of that signature holds its one function's name.
 ; At the end the replaced instructions run and the registration returns as before.
     call register_getters_pc
 register_getters_pc:
@@ -251,6 +253,25 @@ register_getters_pc:
     push esi
     lea ebx, [esp + 0x4C]
     call 0x1005EE40
+    push eax
+    push esi
+    mov ecx, edi
+    mov dword ptr [esp + 0x88], 3
+    mov eax, dword ptr [esp + 8]
+    call dword ptr [eax {scar_register_d}]
+    mov ecx, ebx
+    mov dword ptr [esp + 0x80], 0xFFFFFFFF
+    mov eax, dword ptr [esp]
+    call dword ptr [eax {binding_release_d}]
+
+    mov eax, dword ptr [esp]
+    lea ecx, [eax {press_ability_d}]
+    lea edx, [eax {name_press_ability_d}]
+    push ecx
+    push edx
+    push esi
+    lea ebx, [esp + 0x4C]
+    call {bind_press_ability}
     push eax
     push esi
     mov ecx, edi

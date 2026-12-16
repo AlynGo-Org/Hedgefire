@@ -1,0 +1,124 @@
+-- Menu reset (docs/menu-reset.md): a building left with a submenu or a weapon page open shows its main page
+-- when it is selected again. For the army of the run (--race), each of its buildings with a menu and each
+-- menu of it: the page stays open while the building is selected; it closes once another unit is selected;
+-- a page whose button was pressed just before the deselection closes too; and a building left on its main
+-- page stays on it (the vehicles' submenu button is a toggle, which one press too many would open).
+-- Captures of each building selected again, for reading its panel.
+-- The two trucks of the British are read as they stand; a page opens on a packed truck too
+-- (weapon_production_pages).
+-- Run: python scripts/run-runtime-test.py menu_reset --race <race>
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local OPEN = "upgrade/hedgefire_weapons_open.lua"
+local SUBMENU = "upgrade/ability_lock_out_submenue.lua"
+local PAGE = "page"  -- the army's anti-tank page button (Hedgefire_WeaponProduction)
+local TOGGLE = "abilities/building_submenue.lua"
+local ARMIES = {
+	allies = {squad = "sbps/races/allies/soldiers/rifleman_squad.lua", buildings = {
+		{name = "supply_yard", entity = "ebps/races/allies/buildings/quarter_master.lua", at = {45, 15}, menus = {{PAGE, OPEN}}},
+		{name = "motor_pool", entity = "ebps/races/allies/buildings/motorpool.lua", at = {20, 45}, menus = {{TOGGLE, SUBMENU}}},
+	}},
+	allies_commonwealth = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", buildings = {
+		{name = "hq_truck", start = "ebps/races/allies_commonwealth/vehicles/hq.lua", menus = {{PAGE, OPEN}, {"abilities/building_submenue_cw.lua", SUBMENU}}},
+		{name = "field_truck", truck = "sbps/races/allies_commonwealth/vehicles/soldiers_hq_squad.lua", at = {30, 25}, menus = {{TOGGLE, SUBMENU}}},
+	}},
+	axis = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", buildings = {
+		{name = "kampfkraft", entity = "ebps/races/axis/buildings/quarter_master.lua", at = {45, 15}, menus = {{PAGE, OPEN}}},
+		{name = "krieg_barracks", entity = "ebps/races/axis/buildings/platoon_support_building.lua", at = {20, 45}, menus = {{TOGGLE, SUBMENU}}},
+	}},
+	axis_panzer_elite = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", buildings = {
+		{name = "logistik", entity = "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.lua", at = {45, 15}, menus = {{PAGE, OPEN}, {TOGGLE, SUBMENU}}},
+	}},
+}
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local army = ARMIES[race]
+local shop = Hedgefire_WeaponProduction.armies[race]
+local other = SGroup_Create("tz_mr_other")
+local groups = {}
+
+local function entityOf(b) return EGroup_GetSpawnedEntityAt(groups[b.name], 1) end
+local function open(b, menu) return Entity_HasUpgrade(entityOf(b), BP_GetUpgradeBlueprint(menu[2])) end
+local function press(b, menu)
+	if menu[1] == PAGE then TZ_OpenPage(groups[b.name], shop, "anti_tank")
+	else Cmd_Ability(groups[b.name], BP_GetAbilityBlueprint(menu[1])) end
+end
+local function choose(b)
+	Camera_FocusOnPosition(Entity_GetPosition(entityOf(b)), false)
+	Misc_SelectEntity(entityOf(b))
+end
+-- Another squad selected instead. Misc_SelectSquad adds to a selection of squads, and a truck is one, so it
+-- is taken out of the selection by itself; a building leaves it when a squad comes in.
+local function leave(b)
+	local truck = Entity_GetSquad(entityOf(b))
+	if truck ~= nil then Misc_SelectSquad(truck, false) end
+	Misc_SelectSquad(SGroup_GetSpawnedSquadAt(other, 1), true)
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Util_CreateSquads(me, other, BP_GetSquadBlueprint(army.squad), TZ_NearStart(15, 5))
+		for i = 1, table.getn(army.buildings) do
+			local b = army.buildings[i]
+			groups[b.name] = EGroup_Create("tz_mr_" .. b.name)
+			if b.entity ~= nil then
+				Util_CreateEntities(me, groups[b.name], BP_GetEntityBlueprint(b.entity), TZ_NearStart(b.at[1], b.at[2]), 1)
+			elseif b.start ~= nil then
+				EGroup_Add(groups[b.name], TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, {BP_GetEntityBlueprint(b.start)}))
+			else
+				local truck = SGroup_Create("tz_mr_truck_" .. b.name)
+				Util_CreateSquads(me, truck, BP_GetSquadBlueprint(b.truck), TZ_NearStart(b.at[1], b.at[2]))
+				EGroup_Add(groups[b.name], Squad_EntityAt(SGroup_GetSpawnedSquadAt(truck, 1), 0))
+			end
+		end
+	end},
+	{name = "others stand", wait = 3, run = function() TZ_Check("another squad to select", SGroup_CountSpawned(other) == 1, "") end},
+}
+for i = 1, table.getn(army.buildings) do
+	local b = army.buildings[i]
+	for m = 1, table.getn(b.menus) do
+		local menu = b.menus[m]
+		local label = b.name .. (menu[1] == PAGE and " weapon page" or " submenu")
+		TZ_Append(steps, {
+			{name = label .. ": selected", wait = 1, run = function() choose(b) end},
+			{name = label .. ": opened", wait = 1, run = function() press(b, menu) end},
+			{name = label .. ": it opens", poll = function() return open(b, menu) end, timeout = 5},
+			{name = label .. ": while selected", wait = 6, run = function()
+				TZ_Check(label .. ": stays open while its building is selected", open(b, menu), "")
+				leave(b)
+			end},
+			{name = label .. ": left", wait = 4, run = function()
+				TZ_Check(label .. ": closed after the building was left", not open(b, menu), "")
+				choose(b)
+			end},
+			{name = label .. ": selected again", wait = 2, run = function()
+				TZ_Check(label .. ": the main page at the next selection", not open(b, menu), "")
+				TZ_Capture(race .. "-" .. b.name .. "-" .. m .. "-again")
+			end},
+			{name = label .. ": left on the main page", wait = 1, run = function() leave(b) end},
+			{name = label .. ": still the main page", wait = 8, run = function()
+				TZ_Check(label .. ": left on the main page, it stays on it", not open(b, menu), "")
+				choose(b)
+			end},
+			{name = label .. ": pressed and left at once", wait = 2, run = function()
+				press(b, menu)
+				leave(b)
+			end},
+			{name = label .. ": closed in the end", wait = 7, run = function()
+				TZ_Check(label .. ": closed when its button was pressed just before the building was left", not open(b, menu), "")
+				-- Without the rule the page is still open here: close it, so that the next menu can be tried.
+				if open(b, menu) then
+					if menu[1] == PAGE then TZ_ClosePage(groups[b.name]) else press(b, menu) end
+				end
+			end},
+			{name = label .. ": over", wait = 2, run = function() end},
+		})
+	end
+end
+TZ_Run(steps)

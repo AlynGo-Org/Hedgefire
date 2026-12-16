@@ -67,9 +67,10 @@ kind and the page went: **three pages** since
   one of these, the owner is told why.
 
 Built on 2026-12-07 ([1. Pages](#1-pages)): Back at cell 9 of every page in every army, and the
-British truck's build menu gone from its pages. The game cannot do the other two: the rally point is
-a control the engine draws on every building that makes units, and nothing acts on a deselection
-(why, measured: [Measured (2026-12-07)](#measured-2026-12-07)).
+British truck's build menu gone from its pages. The game cannot hide the rally point on a page: it is
+a control the engine draws on every building that makes units
+(measured: [Measured (2026-12-07)](#measured-2026-12-07)). The main mode after a deselection came on
+2026-12-16, through the engine module: [menu-reset.md](menu-reset.md).
 
 ## What exists (stock data and Blitzkrieg, read 2026-12-02)
 
@@ -206,16 +207,14 @@ their kind ("the shops make no people", 2026-12-07). Two before: anti-tank and i
 - **The British trucks** can make units only while set up. Their weapons carry the same requirement as
   their own squads (`commonwealth_building_enable_spawning`). Back always shows on a page, so a page
   that is open when the truck packs up can still be closed.
-- **What the game cannot do** (the owner's requests of 2026-12-07; [Measured (2026-12-07)](#measured-2026-12-07)):
-  - *The rally point only in the main mode.* The rally point is a control the engine draws on every
-    building that makes units (`entity_commands` in the stock `game/taskbar.lua`, cell 12), and a
-    button given cell 12 does not show. The taskbar's only conditions are the engine's `in_hold` and
-    `is_converted_building`; none reads an upgrade, so nothing can hide it on a page.
-  - *The main mode again after the building is deselected.* A page is game state (the marks), which in
-    a network game only a player's own command may change; no binding of the taskbar acts on a
-    deselection, and SCAR that read the local selection to close a page would close it on one PC only
-    and break the network game. The interface's own menus, which the game leaves when the selection
-    changes (a build menu), cannot be opened from a building: their buttons do not show on one.
+- **The main mode again after the building is deselected**, since 2026-12-16: [menu-reset.md](menu-reset.md).
+  The interface's own menus, which the game leaves when the selection changes (a build menu), cannot be
+  opened from a building: their buttons do not show on one.
+- **What the game cannot do**: *the rally point only in the main mode* (the owner's request of 2026-12-07;
+  [Measured (2026-12-07)](#measured-2026-12-07)). The rally point is a control the engine draws on every
+  building that makes units (`entity_commands` in the stock `game/taskbar.lua`, cell 12), and a
+  button given cell 12 does not show. The taskbar's only conditions are the engine's `in_hold` and
+  `is_converted_building`; none reads an upgrade, so nothing can hide it on a page.
 
 The US Supply Yard, as a sketch (`B` Back; the heavy weapons page, `Hvy` in cell 11 until 2026-12-07,
 went with its teams to the production buildings:

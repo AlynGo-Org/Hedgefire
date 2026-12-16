@@ -1,0 +1,98 @@
+{
+  "ok": true,
+  "design": "docs/menu-reset.md",
+  "buildings": [
+    {
+      "building": "ebps/races/allies/buildings/2nd_motorpool.rgd",
+      "menus": [
+        2
+      ]
+    },
+    {
+      "building": "ebps/races/allies/buildings/motorpool.rgd",
+      "menus": [
+        2
+      ]
+    },
+    {
+      "building": "ebps/races/allies/buildings/quarter_master.rgd",
+      "menus": [
+        1
+      ]
+    },
+    {
+      "building": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
+      "menus": [
+        4
+      ]
+    },
+    {
+      "building": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
+      "menus": [
+        1,
+        3
+      ]
+    },
+    {
+      "building": "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd",
+      "menus": [
+        1,
+        3
+      ]
+    },
+    {
+      "building": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
+      "menus": [
+        2
+      ]
+    },
+    {
+      "building": "ebps/races/axis/buildings/company_support_building.rgd",
+      "menus": [
+        2
+      ]
+    },
+    {
+      "building": "ebps/races/axis/buildings/platoon_support_building.rgd",
+      "menus": [
+        2
+      ]
+    },
+    {
+      "building": "ebps/races/axis/buildings/quarter_master.rgd",
+      "menus": [
+        1
+      ]
+    },
+    {
+      "building": "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd",
+      "menus": [
+        1,
+        2
+      ]
+    },
+    {
+      "building": "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd",
+      "menus": [
+        2
+      ]
+    },
+    {
+      "building": "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd",
+      "menus": [
+        2
+      ]
+    }
+  ],
+  "data_files": [
+    {
+      "file": "Data/scar/hedgefire_menu_reset.scar",
+      "sha256": "a1fae89fdbc4f38f72882eac79b8c131d84fda69fc16006a0b3c3e3ad05f17ff"
+    },
+    {
+      "file": "Data/scar/scarutil.scar",
+      "sha256": "b898ba600e8f02f1960f092463032ea9a70918d2c3379cc49c37213e66d256fb"
+    }
+  ],
+  "runtime_test": "python scripts/run-runtime-test.py menu_reset --race <race> (tests/runtime/cases/menu_reset.scar)"
+}
