@@ -6,8 +6,28 @@ production building makes and sells, what the stock squads can do and buy, the c
 Blitzkrieg's weapons ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)), its crewed team weapons, its vehicles
 ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md)) and its Tank Commander ([tank-commander.md](tank-commander.md)).
 
-Status: **a list to decide from**; nothing here is designed or approved. The owner's choice is recorded in the
-[roadmap](roadmap.md#requests-of-2026-12-16), row 13.
+Status: **all seven groups chosen by the owner on 2026-12-16** ([decisions](#decisions-owner-2026-12-16)); none
+designed yet ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
+
+## Decisions (owner, 2026-12-16)
+
+- Every group below is wanted: "take everything that is in Blitzkrieg into account to add, especially the abilities in
+  the Company Commander sections."
+- **The commander trees too** (group 7). This reverses the decision of 2026-12-09 that Hedgefire's doctrines do not
+  change ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md#decisions-owner-2026-12-09)), said to the owner in the question
+  itself; a vehicle's gate then names its own tree node again, not the doctrine that stands for it.
+- **Officers and retreat points** (group 4) get a design joined with smart retreat first, for the owner's approval.
+
+Order of work, the agent's call (the owner may change it), after the demo's last scenes:
+
+1. the commander trees, with the squads, call-ins and air strikes their nodes bring (group 7, part of 3);
+2. the stock tanks' ammunition and abilities (1), which the copied tanks already have in the mod;
+3. the infantry's abilities and packages (2) and the remaining squads (3);
+4. the defensive buildings and the research (5, 6);
+5. the officers and retreat points (4).
+
+Each group is inventoried, designed and shown to the owner before it is built, as the weapons and vehicles were, on the
+stock scale and self-contained.
 
 ## 1. Abilities and ammunition of the stock tanks
 
@@ -63,5 +83,5 @@ US Supply Yard, sandbags and the turret .50 cal for the Shermans, stronger mines
 
 Blitzkrieg gives its twelve trees the stock nodes' names and its own content, with its
 call-ins: the 82nd and 101st Airborne squads, gliders, air strikes, the ace tanks, mass production, propaganda. The
-owner decided on 2026-12-09 that Hedgefire's doctrines do not change, so a vehicle that needs one of these nodes needs
-only its doctrine. Taking the trees would reverse that and rebalance every army.
+owner decided on 2026-12-09 that Hedgefire's doctrines do not change, so since then a vehicle that needs one of these nodes
+needs only its doctrine; taking the trees, chosen on 2026-12-16, ends that and rebalances every army.

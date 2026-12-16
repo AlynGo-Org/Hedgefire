@@ -34,6 +34,9 @@ squad.
 
 ## Decisions (owner, 2026-12-09)
 
+"Hedgefire's doctrines do not change" below was reversed by the owner on 2026-12-16
+([blitzkrieg-remaining.md](blitzkrieg-remaining.md#decisions-owner-2026-12-16)); it holds until the trees are built.
+
 Answers to the questions below the [proposed inventory](#proposed-inventory-2026-12-09-for-the-owners-approval):
 
 - **The inventory and Blitzkrieg's placement are approved**, about 100 vehicles; they are built army
