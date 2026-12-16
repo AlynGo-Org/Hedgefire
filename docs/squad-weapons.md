@@ -225,8 +225,19 @@ moment it was given and the men's animator states.
   who leaves it takes a waiting one. So a PaK 40's five men hold five: three carry them, two wait.
 - *The gun set up again* (`scripts/templates/squad-weapons.scar`, `Hedgefire_SquadWeapons_SetUp`): a crew
   puts a towed gun on the move to pick a weapon up, and the engine's pick-up ends without setting it up, as a
-  move does. Once the squad holds more than before and has stood without an order for 1 s, its gun is ordered
-  to where it stands, facing as it does (`probe_gun_crew_pick`).
+  move does. Once the squad holds more weapons from the ground than before and has stood without an order for
+  1 s, its gun is ordered to where it stands, facing as it does (`probe_gun_crew_pick`).
+
+**The rule's own fault** (the owner's report in the `blitzkrieg_vehicles` scene the same day, fixed the same
+day): the game froze with a fatal SCAR error, "No Squad state Active", as the Motor Pool released a 57 mm gun.
+The rule counted every item a squad holds, and the US ammunition truck (`abilities/weapon_supply`,
+`slot_item/weapon_support`) gives every own infantry squad within 20 m items without a weapon, also a squad
+still inside its building. So the rule took the new gun for one whose crew had picked a weapon up and asked for
+its orders, which a squad in its building does not have; a gun on the field was ordered to set up whenever such
+a truck came by. Now only what a thing on the ground gives counts (`picked`, read by the builder from every
+`slotitem_ext`), and a squad without a state is left for a later pass. `gun_crew_production` has the AI's Motor
+Pool make the gun between three such trucks: the same error on the build before (run `20261216T181524Z`), no
+failure since (`20261216T182154Z`), and `gun_crew_weapons` again without one (US `20261216T182341Z`).
 
 **Verified** with `gun_crew_weapons`, each gun beside one whose crew picked nothing up. Red on the build before
 (US: not set up again, crew 6.1 and 4.7 m off while firing, 10.2 and 13.5 m after the move); no failure since:

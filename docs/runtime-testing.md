@@ -194,6 +194,9 @@ Found in the game's own files and confirmed in game on 2026-11-09:
   every squad of a game meets squads without an active command (all their men despawned):
   `Squad_GetActiveCommand` on one is fatal as well ("No Squad state Active", `smart_retreat`, run
   `20261205T211923Z`), so ask `Squad_HasActiveCommand` first, as the stock `Squad_IsRetreating` does.
+  A squad a building makes is such a squad for its first tick (`gun_crew_production`), one a case makes by
+  script never is: a rule that reads squads needs a case whose building makes one, through the AI's
+  production (`TZ_AI_REQUEST_GROUP`).
 - The scripted front end loads no win condition unless it calls `AddWinCondition(name)` in
   `SCRIPT_Before` (`RelicCOH.exe` 2.602 at 0x823550, a name as `SetGameSkirmishMP` takes one):
   without it `g_CheckAnnihilate`, which both stock win conditions set as they load, stayed nil; with

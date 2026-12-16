@@ -299,10 +299,17 @@ const offsets = config.scar.rings.flatMap(radius => [0, 1, 2, 3, 4, 5, 6, 7].map
   [Math.cos(step * Math.PI / 4), Math.sin(step * Math.PI / 4)].map(value => Number((value * radius).toFixed(4)))));
 // Every gun a crew pushes (config pick_up.towed), the stock ones and the mod's: a capture squad names none,
 // so the list is not read from the squads.
-const towedGuns = [...new Set([lib.vanilla, lib.source].flatMap(root => walk(path.join(root, 'ebps'))
-  .map(file => path.relative(root, file).replaceAll('\\', '/'))))].sort().filter(relative =>
+const ebpsFiles = [...new Set([lib.vanilla, lib.source].flatMap(root => walk(path.join(root, 'ebps'))
+  .map(file => path.relative(root, file).replaceAll('\\', '/'))))].sort();
+const towedGuns = ebpsFiles.filter(relative =>
   get(get(layer.fileData(relative), 'team_weapon_ext'), 'team_weapon_type') === config.pick_up.towed);
 assert(towedGuns.length, 'no towed gun found');
+// Every item a thing on the ground gives who picks it up (slotitem_ext on_pickup_actions, at any depth: a
+// supply drop's is inside another action).
+const slotItems = table => [get(table, 'slot_item'), ...tables(table).flatMap(entry => slotItems(entry.value))].filter(Boolean);
+const pickedItems = [...new Set(ebpsFiles.flatMap(relative =>
+  slotItems(get(get(layer.fileData(relative), 'slotitem_ext'), 'on_pickup_actions'))))].sort();
+assert(pickedItems.length, 'no item on the ground found');
 const scarData = [
   `\tinterval = ${config.scar.interval},`,
   `\tset_up_after = ${config.scar.set_up_after},`,
@@ -315,6 +322,9 @@ const scarData = [
   '\t},',
   '\tguns = {',
   ...towedGuns.map(gun => `\t\tBP_GetEntityBlueprint("${luaPath(gun)}"),`),
+  '\t},',
+  '\tpicked = {',
+  ...pickedItems.map(item => `\t\tBP_GetSlotItemBlueprint("${item.replaceAll('\\', '/')}"),`),
   '\t},',
 ].join('\n') + '\n';
 const DATA_MARK = '--@DATA@--\n';

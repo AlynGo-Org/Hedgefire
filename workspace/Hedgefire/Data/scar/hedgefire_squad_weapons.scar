@@ -16,8 +16,8 @@
 --
 -- A towed gun's crew puts the gun on the move to pick a weapon up, and the engine's pick-up ends without
 -- setting it up again, as a move does: it stood folded, its crew at the trails, until its next order
--- (probe_gun_crew_pick). So once its squad holds more items than before and has no order left, the gun is
--- ordered to where it stands, facing as it does.
+-- (probe_gun_crew_pick). So once its squad holds more weapons from the ground than before and has no order
+-- left, the gun is ordered to where it stands, facing as it does.
 -- An error stops this rule only and is reported in the SCAR log (Hedgefire_SquadWeapons_Tick).
 ----------------------------------------------------------------------------------------------------
 
@@ -107,6 +107,47 @@ Hedgefire_SquadWeapons = {
 		BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.lua"),
 		BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/vehicles/75mm_pak40.lua"),
 	},
+	picked = {
+		BP_GetSlotItemBlueprint("slot_item/allies_50cal_hmg_squad_item.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_demolition_charges.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m12_shotgun.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m18_recoilless_rifle.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m1918_bar.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m1919_lmg_item.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m1919a6_lmg_item.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m1941_lmg_item.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m2_60mm_mortar.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m2_flamethrower_item.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m3_grease_gun.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka_m6a3c.lua"),
+		BP_GetSlotItemBlueprint("slot_item/allies_thompson_smg.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_flammenwerfer_42_item.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_grb39.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_mg34.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_mg42.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_mg42_hmg_item.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_mp40_smg.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_mp44.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_panzerfaust.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_panzerschreck.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_pzb39.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_stg44_zf4.lua"),
+		BP_GetSlotItemBlueprint("slot_item/binoculars.lua"),
+		BP_GetSlotItemBlueprint("slot_item/commonwealth_boys_at_rifle.lua"),
+		BP_GetSlotItemBlueprint("slot_item/commonwealth_bren_mark_2.lua"),
+		BP_GetSlotItemBlueprint("slot_item/commonwealth_piat.lua"),
+		BP_GetSlotItemBlueprint("slot_item/commonwealth_rifle_grenade.lua"),
+		BP_GetSlotItemBlueprint("slot_item/commonwealth_sharpshooter_rifle.lua"),
+		BP_GetSlotItemBlueprint("slot_item/cw_sten_smg.lua"),
+		BP_GetSlotItemBlueprint("slot_item/minesweeper.lua"),
+		BP_GetSlotItemBlueprint("slot_item/panzer_elite_falschirmjager_fg42.lua"),
+		BP_GetSlotItemBlueprint("slot_item/panzer_elite_g43.lua"),
+		BP_GetSlotItemBlueprint("slot_item/panzer_elite_g43_scoped.lua"),
+		BP_GetSlotItemBlueprint("slot_item/panzer_elite_panzerschreck.lua"),
+		BP_GetSlotItemBlueprint("slot_item/panzer_elite_panzerschreck_dropped.lua"),
+		BP_GetSlotItemBlueprint("slot_item/villers_bocage_piat.lua"),
+	},
 }
 
 -- Place `count` ground weapons of `ground` around `centre`, from offset number `next` on; returns
@@ -162,39 +203,50 @@ function Hedgefire_SquadWeapons_Gun(squad)
 	return nil
 end
 
--- `before` is what the last pass knew of the squad, or nil: items; tries, the orders its gun may still be
--- given, nil when nothing is to be done; idle, the passes it has stood without an order. Returns the same
--- for the next pass. The order waits until the squad has stood idle for set_up_after passes, so that a
--- second pick-up is not cut off, and is given again while the squad ignores it: one given at once after
--- three pick-ups did nothing (probe_gun_crew_pick, run 20261216T153342Z).
-function Hedgefire_SquadWeapons_SetUp(squad, before)
-	local now = {items = Squad_GetSlotItemCount(squad), tries = nil, idle = 0}
-	if before ~= nil then now.tries, now.idle = before.tries, before.idle end
-	if now.items > (before ~= nil and before.items or 0) and Hedgefire_SquadWeapons_Gun(squad) ~= nil then
-		now.tries, now.idle = Hedgefire_SquadWeapons.set_up_tries, 0
-	end
-	if now.tries == nil then return now end
+-- The weapons a squad holds that came from the ground. Its other items say nothing about a pick-up: the US
+-- ammunition truck gives every own infantry squad within 20 m one without a weapon (gun_crew_production).
+function Hedgefire_SquadWeapons_Picked(squad)
+	local picked, count = Hedgefire_SquadWeapons.picked, 0
+	for n = 1, table.getn(picked) do count = count + Squad_GetNumSlotItem(squad, picked[n]) end
+	return count
+end
+
+-- `known` is what the last pass left of the squad, or nil: gun, whether it serves a towed gun; picked, the
+-- weapons it held from the ground; tries, the orders its gun may still be given, nil when nothing is to be
+-- done; idle, the passes it has stood without an order. Returns the same for the next pass. The order waits
+-- until the squad has stood idle for set_up_after passes, so that a second pick-up is not cut off, and is
+-- given again while the squad ignores it: one given at once after three pick-ups did nothing
+-- (probe_gun_crew_pick, run 20261216T153342Z).
+function Hedgefire_SquadWeapons_SetUp(squad, known)
+	if known == nil then known = {gun = Hedgefire_SquadWeapons_Gun(squad) ~= nil, picked = 0, tries = nil, idle = 0} end
+	-- A squad still inside its building has no state: Squad_GetActiveCommand on it is a fatal SCAR error,
+	-- also inside pcall (gun_crew_production, run 20261216T181524Z).
+	if not known.gun or not Squad_HasActiveCommand(squad) then return known end
+	local picked = Hedgefire_SquadWeapons_Picked(squad)
+	if picked > known.picked then known.tries, known.idle = Hedgefire_SquadWeapons.set_up_tries, 0 end
+	known.picked = picked
+	if known.tries == nil then return known end
 	local command = Squad_GetActiveCommand(squad)
 	if command ~= SQUADSTATEID_Idle then
-		now.idle = 0
+		known.idle = 0
 		-- Under way to any spot, by this rule's order or the player's, it is set up there.
-		if command ~= SQUADSTATEID_PickUpSlotItem then now.tries = nil end
-		return now
+		if command ~= SQUADSTATEID_PickUpSlotItem then known.tries = nil end
+		return known
 	end
-	now.idle = now.idle + 1
-	if now.idle < Hedgefire_SquadWeapons.set_up_after then return now end
+	known.idle = known.idle + 1
+	if known.idle < Hedgefire_SquadWeapons.set_up_after then return known end
 	local gun = Hedgefire_SquadWeapons_Gun(squad)
-	if gun == nil or now.tries == 0 then
-		now.tries = nil
-		return now
+	if gun == nil or known.tries == 0 then
+		known.tries = nil
+		return known
 	end
 	local group = SGroup_CreateIfNotFound("hedgefire_squad_weapons_crew")
 	SGroup_Clear(group)
 	SGroup_Add(group, squad)
 	local at, heading = Entity_GetPosition(gun), Entity_GetHeading(gun)
 	Cmd_Move(group, at, false, nil, World_Pos(at.x + 10 * heading.x, at.y, at.z + 10 * heading.z))
-	now.tries, now.idle = now.tries - 1, 0
-	return now
+	known.tries, known.idle = known.tries - 1, 0
+	return known
 end
 
 function Hedgefire_SquadWeapons_Step()

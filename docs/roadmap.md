@@ -215,7 +215,7 @@ demo goes on.
 
 Raised by the owner in the `blitzkrieg_weapons` scene of the demo (US); fixed in the same run and shown again:
 rows 1 to 6 accepted the same day, row 7 raised then. Rows 8 to 10 from the `squad_weapons` scene (US), shown
-again and accepted the same day. The demo goes on.
+again and accepted the same day. Row 11 from the `blitzkrieg_vehicles` scene (US). The demo goes on.
 
 | # | Request | Design | Status |
 | --- | --- | --- | --- |
@@ -229,3 +229,4 @@ again and accepted the same day. The demo goes on.
 | 8 | (From the `squad_weapons` scene.) The 57 mm gun hangs once its crew picks weapons up | [squad-weapons.md](squad-weapons.md#crews-at-their-gun-found-and-fixed-2026-12-16) | A fault of the mod since 2026-12-09, every army's guns and machine guns; built 2026-12-16 |
 | 9 | The US Command Squad shows BAD UI | [unit-icons.md](unit-icons.md#icons-the-stock-game-lacks) | A stock fault; built 2026-12-16 |
 | 10 | Three engineers with three flamethrowers can still buy a minesweeper: three pieces at most | [squad-weapons.md](squad-weapons.md#1-capacity) | Built 2026-12-16, every tool and army |
+| 11 | (From the `blitzkrieg_vehicles` scene.) The game froze with a fatal SCAR error as a 57 mm gun was released | [squad-weapons.md](squad-weapons.md#crews-at-their-gun-found-and-fixed-2026-12-16) | A fault of row 8's rule beside an ammunition truck, every army's towed guns; fixed 2026-12-16 |
