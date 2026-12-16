@@ -3,8 +3,8 @@
 Blitzkrieg's twelve Company Commander trees in Hedgefire: the first group of
 [what Blitzkrieg still has](blitzkrieg-remaining.md), chosen by the owner on 2026-12-16 "especially".
 
-Status: **inventory written on 2026-12-17; the design waits for the owner's answers** to the
-[open questions](#open-questions). Nothing is built.
+Status: **inventory written and decided on 2026-12-17** ([decisions](#decisions-owner-2026-12-17)); built army by
+army, the US first.
 
 ## Measured (read 2026-12-17)
 
@@ -30,13 +30,53 @@ Status: **inventory written on 2026-12-17; the design waits for the owner's answ
 - **The lobby's Company Commanders off** locks the stock trees' nodes by name
   ([game-options.md](game-options.md)): it would have to lock the new ones.
 
-## Open questions
+## Decisions (owner, 2026-12-17)
 
-For the owner, when the demo has ended:
+1. **The trees exactly as in Blitzkrieg**, in place of the stock ones: 41 stock nodes go under their present name.
+2. **Command points at Blitzkrieg's pace**: the same price per point, a limit of 30. With one wish of the owner's: the
+   experience a kill earns is shown on the map ("+10 xp"), and it shall show **always, also once the limit is reached**.
+   "If you can do that, the limit need not be raised to 100 and can stay at 30."
+3. **A vehicle opens with its own node**, as in Blitzkrieg, not with the doctrine alone.
 
-1. **The trees as they are in Blitzkrieg, in place of the stock ones**, or the stock nodes kept as well?
-2. **The pace of command points**: Blitzkrieg's (30 points, each dearer), or the stock price with the limit raised?
-3. **The vehicles that come with the doctrine alone today**: behind their own node again, as in Blitzkrieg?
+## Design (2026-12-17)
+
+On the decisions above. The calls marked *ruling* are the agent's; the owner may change them at the manual scene.
+
+1. **The files.** `scripts/build-company-commanders.js` with `config/company-commanders.json` copies, per army, the three
+   trees, their 48 nodes and what the nodes open, by the copier the vehicles and the teams use
+   (`scripts/lib/blitzkrieg-copy.js`). A tree or node whose path a stock file has is copied under the stock prefix
+   (`hedgefire_bk_`), as every such copy; the others keep Blitzkrieg's path. The stock trees and nodes stay in the game
+   files, named by no race any more.
+2. **The race blueprint** (the stock file, changed in place): the three trees; Blitzkrieg's list of army-wide abilities,
+   the stock campaign ones (`sp_*`) kept; the limit of command points. Population caps, starting resources and the
+   resource limits Blitzkrieg also changes stay Hedgefire's (*ruling*: the owner asked for the trees and the pace of the
+   points, nothing else of the race).
+3. **The gates.** A requirement that names a Blitzkrieg node names its copy. Two places change with it:
+   - the vehicles (`scripts/build-blitzkrieg-vehicles.js`): for an army whose trees are built, the node itself instead of
+     its doctrine (`commander_nodes` serves the armies that wait);
+   - the stock files that ask for a stock node (the riflemen's field defences, the M2A1 howitzer, the Rangers, the Calliope
+     upgrade: 13 for the US) take the requirement of Blitzkrieg's version of the same file.
+4. **What a node opens** comes with it, self-contained: the army-wide abilities with the squads they drop, the squads a
+   building makes (the Combat Engineers, the Rangers), the emplacements the engineers build (the defensive buildings of
+   [group 5](blitzkrieg-remaining.md#5-defensive-buildings) the trees need, so that no node opens nothing).
+5. **Numbers.** An ability's price, recharge and range stay Blitzkrieg's (*ruling*: where both games have the ability they
+   are close, 320 against 375 manpower for the paratroopers, 125 against 150 munitions for the strafing run). A new
+   squad's soldiers and weapons take the stock scale against their stock counterpart, as the teams and the vehicles did.
+6. **Command points**: Blitzkrieg's price table (`tuning`) and its limit of 30. The experience of a kill is shown past the
+   limit too: measured on the stock engine, where the number came up for five kills after the 17th and last point, also
+   past the price of an eighteenth (`experience_at_limit` keeps the check for 30).
+7. **The AI** takes Blitzkrieg's tree strategy (16 nodes, any of the three trees) and the tactics its abilities name
+   (`config/ai-scripts.json`), as it did for the vehicles.
+8. **Company Commanders off** reads the trees from the race blueprints, so that it locks the new nodes once its build runs
+   again; **Infantry only** locks what a node brings in vehicles the same way.
+
+### The US
+
+| Company | New with its tree |
+| --- | --- |
+| Infantry | the CQB squad and the Ranger truck with its Infiltration Squad, the 155 mm barrage, the 107 mm mortar, 76 mm anti-tank and 105 mm howitzer emplacements, the fortified observation post, the Rangers' ambush and grenades, riflemen who dig in, cheaper infantry |
+| Airborne | the 82nd, the 101st's HQ squad and Observation Squad (which calls the mortar barrage, the 57 mm and 76 mm guns, the weapon teams and the supplies), P-47 bombs and rockets, phosphorus grenades |
+| Armor | the Combat Engineers, the Pershing Ace and the Super Pershing, the tanks' experience, ammunition and price, light vehicles that capture territory |
 
 ## Inventory
 
