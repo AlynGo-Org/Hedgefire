@@ -215,7 +215,8 @@ demo goes on.
 
 Raised by the owner in the `blitzkrieg_weapons` scene of the demo (US); fixed in the same run and shown again:
 rows 1 to 6 accepted the same day, row 7 raised then. Rows 8 to 10 from the `squad_weapons` scene (US), shown
-again and accepted the same day. Row 11 from the `blitzkrieg_vehicles` scene (US). The demo goes on.
+again and accepted the same day. Row 11 from the `blitzkrieg_vehicles` scene (US), shown again and accepted with
+the US vehicles the same day. The demo goes on with the British vehicles.
 
 | # | Request | Design | Status |
 | --- | --- | --- | --- |
