@@ -16630,6 +16630,7 @@
     {
       "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
       "layers": [
+        "unit icon",
         "blitzkrieg vehicles"
       ]
     },
@@ -16642,6 +16643,7 @@
     {
       "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
       "layers": [
+        "unit icon",
         "blitzkrieg vehicles"
       ]
     },
@@ -16667,6 +16669,7 @@
     {
       "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
       "layers": [
+        "unit icon",
         "blitzkrieg vehicles"
       ]
     },
@@ -16879,6 +16882,7 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
+        "unit icon",
         "blitzkrieg vehicles"
       ]
     },
@@ -17223,6 +17227,7 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
+        "unit icon",
         "blitzkrieg vehicles"
       ]
     },
@@ -19280,7 +19285,7 @@
       "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
       "from": "sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
       "gates": 0,
-      "sha256": "bd9b005970617c3ae0ddf5ea683d3d4093df82c39e8db4c1adb1551785dfbafe"
+      "sha256": "3a90b99bf9f2bb758e2a24cd7c4ddea174bc7bbb64e5829ffe118edebfc70f61"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/churchill_tank_build.rgd",
@@ -19412,7 +19417,7 @@
       "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
       "from": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
       "gates": 0,
-      "sha256": "e403f40d1a6639931b80e5776da98b2fc62e964349de599500a9cace1e557f2b"
+      "sha256": "937ebb580ff85ab3c02b72e1bac9e0c82f492bab2068c38e2fc0222bb99d02e2"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/churchill_mkvi_tank.rgd",
@@ -19604,7 +19609,7 @@
       "file": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
       "from": "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
       "gates": 0,
-      "sha256": "0d10de4195ceac36ac151bb66958c70b8c2d2c9ef752636ecaf5fdd89b7a5751"
+      "sha256": "c9c9aada0fab1e0c708e44ed69d8dd01bf6214b6f51253a2bcc2567a91e663d8"
     },
     {
       "file": "medals/reward_cw_01_wasp_carrier.rgd",
@@ -20750,7 +20755,7 @@
       "file": "sbps/races/axis/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
       "from": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
       "gates": 0,
-      "sha256": "cbbecfecf5f6b1d50caeecba1f42b7f7da84bdce444872e928713fc029b3020f"
+      "sha256": "b183e2c70a507f6bf47a25c665951b3a908e872d04d067f80004dd5fac47bc98"
     },
     {
       "file": "upgrade/axis/items/axis_squad_item_pzspgr_75mm_slot2.rgd",
@@ -22208,7 +22213,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/panther_ausfd_ts_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/panther_ausfd_ts_squad.rgd",
       "gates": 0,
-      "sha256": "e6bb818fb11aec3d20f6f5c3481303a2ba254433e700556f29e5a54382db6d1a"
+      "sha256": "d4d7e493c4ca2233473e6d1cc1e3405f634c2933eb8c1994d76bc512a60a555e"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/panther_ausf_g.rgd",

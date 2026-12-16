@@ -31,7 +31,6 @@
     "impact_fx_source": "weapon/allies_cw/ballistic_weapon/howitzer/cw_25_pounder_howitzer.rgd",
     "damage_source": "weapon/allies_cw/ballistic_weapon/howitzer/cw_25_pounder_howitzer.rgd",
     "unit_icon": "units\\unit_hedgefire_elite_mortar",
-    "ui_resource_revision": 4,
     "unit_selection_group": "mortar",
     "production_building": "ebps/races/allies/buildings/support_weapons.rgd",
     "production_table_slot": "squad_04",

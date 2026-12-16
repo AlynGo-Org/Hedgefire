@@ -123,6 +123,7 @@ plans.forEach(({weapon, source, spec}, index) => {
     assert.equal(toRelative(get(pickup, 'slot_item')), source.item, `${source.ground}: its pick-up gives another item`);
     lib.setField(pickup, 'slot_item', toRef(copyPath(source.item)));
     lib.setField(lib.field(groundData, 'ui_ext').value, 'screen_name', stringOf(index, 0));
+    if (spec.ground_animator) weaponProduction.layDown(groundData, spec.ground_animator);
     assert.equal(copyPath(source.ground), weapon.ground, `${weapon.id}: the ground copy's path`);
     plan(copyPath(source.ground), lib.rebuild(groundOriginal, groundData), source.ground);
   }

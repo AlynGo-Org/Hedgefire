@@ -21,6 +21,7 @@
 // build-elite-mortar.js to theirs, build-weapon-production.js to the rest; its `--check` verifies
 // every one in the mod source.
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const lib = require('./rgd-edit');
 const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
@@ -57,6 +58,16 @@ const STANDIN = new RegExp(`\\\\${config.standin.folder}\\\\hedgefire_weapon_[a-
 // out of every layer file, and apply puts each team back in its building alone.
 const TEAM_SQUADS = new Set([...config.teams.map(team => team.squad), ...(config.retired_squads ?? [])]
   .map(squad => squad.replace(/\.rgd$/, '.lua').replaceAll('/', '\\')));
+// A ground version's model: the prop's name, and as the entity's box the prop's own (its .sua), so the mouse finds
+// it where it lies. The props are Hedgefire's (scripts/build-ground-weapon-models.py).
+function layDown(data, animator) {
+  const blueprint = lib.field(data, 'entity_blueprint_ext').value;
+  lib.setField(blueprint, 'animator', animator);
+  const box = fs.readFileSync(path.join(lib.kit, 'workspace/Hedgefire/Data/art/models', `${animator.replaceAll('\\', '/').toLowerCase()}.sua`), 'latin1');
+  const values = [...box.matchAll(/([xyz]) = (-?[\d.]+)/g)];
+  assert.equal(values.length, 6, `${animator}: a box of two vectors`);
+  values.forEach(([, axis, value], i) => lib.setField(lib.fieldAt(blueprint, ['simbox', i < 3 ? 'offset' : 'scale']).value, axis, Math.fround(Number(value))));
+}
 // The squad a weapon's button makes: its stand-in.
 const madeSquad = (shop, weapon) => standinSquad(shop.army, weapon.id);
 
@@ -289,4 +300,4 @@ function strip(data) {
 
 module.exports = {config, PAGES, STEPS, OPEN_MARK, BACK, toRef, toRelative, markRelative, pageButtonRelative, standinSquad, standinEntity, groundRelative,
   madeSquad, shopOf, ownerOf, teamsIn, layerFiles, freeCells, weaponsOf, entityUpgrade, unlockNode, unlockNodes, putRequirement, requirementsOf, gateReason,
-  weaponNodes, onlyRequirements, teamNodes, applyTeamGate, apply, strip, putString, abilityTable};
+  weaponNodes, onlyRequirements, teamNodes, applyTeamGate, apply, strip, putString, abilityTable, layDown};

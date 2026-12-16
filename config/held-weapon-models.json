@@ -42,6 +42,8 @@
     "archives": ["Blitzkrieg/Archives/BKDataPatch.sga", "Blitzkrieg/Archives/BKData.sga", "Blitzkrieg/Archives/BKArt.sga"],
     "model": "..\\Weapons\\LIGHT_MACHINEGUNS",
     "variables": ["m1919a6_visible", "m1941_lmg_visible", "mg34_visible"],
+    "layer": {"from": "mg42-light", "to": "hfbk-light",
+              "note": "Two objects of one soldier with a layer of one name: only the later one's plays. Under the stock object's name, the copy's no-weapon node stood in for a soldier holding the Bren or the stock MG42: he stood with his arms spread and the gun at his feet (owner, 2026-12-16; run 20261216T112057Z). Blitzkrieg's own copy answers the Bren too and its MG42 is on a variable of its own, so it never shows there."},
     "taken_off": ["bren_visible", "mg42_visible", "mg26(t)_visible", "mg30(t)_visible", "31m_visible"]
   },
   "flamethrower_note": "Both flamethrowers show on flamethrower_visible, so a soldier carries one of them: the Allied model for US and British soldiers (as the stock British blueprints do), the Axis one for Wehrmacht and Panzer Elite soldiers. A soldier showing a picked-up enemy flamethrower shows his own side's model.",

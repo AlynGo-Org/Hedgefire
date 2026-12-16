@@ -339,24 +339,41 @@ Two stock ground versions that nothing uses serve as they are or nearly: the MP4
 Thompson (`allied_m1_thompson_item`, copied with another model). Every other new one is a copy of a
 stock ground weapon with another model, the slot item it gives when picked up, and its name. The slot
 items do not change: soldiers who die with these weapons still drop nothing, as in the stock game.
+Hovering over one names its weapon. Every weapon the shops sell takes one item slot (the squad weapons
+rule); the build asserts it.
 
-| Weapon | Gives | Model, as it lies in game |
-| --- | --- | --- |
-| MP44 | `axis_mp44` | the stock `axis_mp44_item`, unchanged (prop `gameplay/props/axis_mp44`) |
-| FG42, MP40, Thompson | `panzer_elite_falschirmjager_fg42`, `axis_mp40_smg`, `allies_thompson_smg` | stock prop `gameplay/props/axis_mp44` (for the FG42 as Blitzkrieg did) |
-| G43, sharpshooter rifle, rifle grenade | `panzer_elite_g43`, `commonwealth_sharpshooter_rifle`, `commonwealth_rifle_grenade` | stock prop `gameplay/props/allied_bar` |
-| M2 flamethrower, Flammenwerfer 42 | `allies_m2_flamethrower_item`, `axis_flammenwerfer_42_item` | stock prop `gameplay/props/allied_bar` |
+**Every weapon lies as itself** (owner, 2026-12-16: "M3 Grease Gun", "Sten" and "Thompson" lay alike and
+the M2 Flamethrower lay as a rifle). From 2026-12-02 the weapons without a stock ground prop borrowed the
+stock MP44's or BAR's, because a soldier's own weapon model shows nothing on the ground but the pick-up
+ring (Measured): its object file (`.rgo`) shows its meshes only on a soldier's variable. A model without
+an object file shows whole, as every stock prop is: an `.rgm` and its `.sua` box. So
+`scripts/build-ground-weapon-models.py` makes `gameplay/props/hedgefire_<id>.rgm` and `.sua` from each
+weapon's own model as a soldier holds it: the parts the weapon does not have gathered into a point, its
+longest side along z and its thinnest up, the lowest vertex on the ground, a gun on a tripod standing. The
+ground version's box (`entity_blueprint_ext.simbox`) is the prop's. `config/ground-weapon-models.json` lists
+the 19: Thompson, M3, Sten, M2 flamethrower, sharpshooter rifle (scoped), rifle grenade (with the grenade),
+Boys rifle, M12 shotgun, M1941, .50 cal, heavy MG42, MP40, FG42, G43, scoped G43, StG44 with the ZF4,
+Flammenwerfer 42, PzB 39 and GrB 39. The others keep their stock or Blitzkrieg prop.
 
-A soldier's own weapon model does not show as a ground weapon: the Thompson, MP40, G43, Boys,
-flamethrower (US and Axis) and Lee-Enfield models, and the `Races\Common\Weapons` ones, showed
-nothing but the pick-up ring (Measured). Only the stock props do, so each weapon takes the stock prop
-of its shape: the MP44 for sub-machine guns, the BAR (a rifle) for rifles and flamethrowers. Hovering
-over one still names its own weapon. Every weapon the shops sell takes one item slot (the squad
-weapons rule); the build asserts it.
+- **Stock ground versions corrected for every user** (a dead soldier's drop, the Drop button, the shops;
+  `config.ground_fixes`): the Boys rifle (the stock one names `Gameplay\Props\Boys_AT_Rifle`, which no
+  archive holds: a "Missing RGM" cube), the .50 cal (the stock one shows the .30 cal) and the heavy MG42
+  (the light one on its bipod).
+- **Alike by nature**: the M9 bazooka and its M6A3C version, and the two Panzerschrecks, are one weapon
+  (`config.same_looks`); the PzB 39 and the GrB 39 show the Boys rifle in the hands and on the ground, since
+  no archive, Blitzkrieg's included, holds a model of either. Both builds refuse any other pair that looks
+  alike.
+- **Laid flat.** `Util_CreateEntities` without a direction faces an entity to its own spot; the engine moves
+  the entity to the ground first, so wherever the ground is not at the given height the weapon pointed
+  straight up or down, half of it buried, stock props too. The shops' rule and the Drop buttons'
+  ([squad-weapons.md](squad-weapons.md)) now face it to a point 100 m along x.
 
-**The Boys rifle's stock ground version** names `Gameplay\Props\Boys_AT_Rifle`, which no archive
-holds, so it showed a "Missing RGM" cube wherever it lay: from a dead soldier, the Drop button, or
-the shops. The build gives it the BAR prop (`config.ground_fixes`), for every user.
+Verified 2026-12-16 (`weapon_looks`: every sold weapon picked up from the ground by one soldier and a second
+one laid by the Drop rule, each pair captured standing and after a walk): US `20261216T112057Z` before the
+last two fixes (weapons upright, the Bren and the MG42 not held), US and Wehrmacht after them, Wehrmacht 65 checks,
+no failure; the captures looked at (runs `20261216T113119Z`, US, and `20261216T113925Z`, Wehrmacht). The US run's
+eight failures are the case's own, since mended: it looked for a laid weapon within 1 m of the spot. A first build wrote the turned normals over the vertices' weights, so
+eight weapons lay two to four times too large; the vertex layout is now read from the model's own table.
 
 ## 5. Buttons and strings
 
@@ -411,6 +428,8 @@ the shops. The build gives it the BAR prop (`config.ground_fixes`), for every us
 - `scripts/build-weapon-production.js`: the stand-ins, the new ground versions, the page buttons, Back and marks,
   the Supply Yard and the Logistik Kompanie, the strings and the SCAR module (template
   `scripts/templates/weapon-production.scar`).
+- `config/ground-weapon-models.json`, `scripts/build-ground-weapon-models.py`: the models the weapons lie on
+  the ground with (section 4); it reads the held models, so it runs after `build-held-weapon-models.py`.
 - `scripts/export-weapon-icons.py`: the page buttons, the four weapon icons from the Drop masters,
   the Boys rifle's squad-panel icon copied from the campaign archive, the heavy machine guns' drawn
   squad-panel icons, and the check that every sold item's icon can be shown.
@@ -1048,9 +1067,8 @@ Rulings made while building (2026-12-02), each with what it costs if wrong:
     stock skirmish and multiplayer scripts listens to; keeping it despawned would leave it among the
     player's squads. If wrong: the end-of-game statistics may count one lost squad per weapon (not
     checked).
-14. **Stock props for the new ground versions**: the MP44 prop for sub-machine guns, the BAR prop
-    for rifles and flamethrowers, since no soldier's weapon model shows on the ground. If wrong: a
-    better-looking prop is an art task (a new model).
+14. **Models of their own for the ground versions** (2026-12-16, section 4), in place of the stock MP44
+    and BAR props of 2026-12-02.
 15. **The Boys ground fix** reaches every user of that ground version, the Drop button and dead
     soldiers included, because the stock one shows a missing model.
 16. **The British truck's infantry page skips cell 5**, its build menu.

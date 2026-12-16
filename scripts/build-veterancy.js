@@ -36,6 +36,7 @@ const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
 const garrisonOccupants = require('./lib/garrison-occupants');
+const unitIcons = require('./lib/unit-icons');
 const pathMarks = require('./lib/path-marks');
 
 const args = process.argv.slice(2);
@@ -132,6 +133,7 @@ for (const relative of [...vanillaSquads, ...modSquads].filter(veterancy.inScope
     smartRetreat.apply(relative, data);
     // The garrison height (scripts/lib/garrison-occupants.js; build-garrison-occupants.js --check verifies it).
     garrisonOccupants.applySquad(relative, data);
+    unitIcons.apply(relative, data);
     squads.push({...entry, written_by: 'build-veterancy.js'});
     files.push({relative, candidate: lib.rebuild(original, data)});
   } else {

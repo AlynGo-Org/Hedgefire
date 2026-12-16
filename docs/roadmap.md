@@ -210,3 +210,17 @@ demo goes on.
 | 2 | An engineer's Repair on a converted house takes a cell that already did something | [garrison-occupants.md](garrison-occupants.md#the-stock-behaviour-measured-2026-12-11-and-2026-12-16) | Measured: on a converted house of every army Repair (7) and Unload (5) take free cells; on the US and Panzer Elite HQs Unload hid a production button at 5, which the owner asked to fix: moved, built 2026-12-16. The owner may report the converted house again if it recurs |
 | 3 | Every house takes twice the soldiers | [garrison-occupants.md](garrison-occupants.md) | No earlier record of the request found; the soldiers doubled, the squads kept (owner, 2026-12-11). Built 2026-12-16 |
 | 4 | The headquarters takes twice the soldiers too (owner, 2026-12-16, after the scene) | [garrison-occupants.md](garrison-occupants.md) | 24 instead of 12 for the US, the Wehrmacht and the Panzer Elite; the squads kept. Built 2026-12-16 |
+
+## Requests of 2026-12-16
+
+Raised by the owner in the `blitzkrieg_weapons` scene of the demo (US); fixed in the same run, then the demo
+goes on.
+
+| # | Request | Design | Status |
+| --- | --- | --- | --- |
+| 1 | The demo never full screen and never holding the mouse; a window large enough to see everything | [runtime-testing.md](runtime-testing.md#running-a-case) | Open |
+| 2 | No two units with the same icon (two mortar or machine gun teams with different weapons), in any army | [unit-icons.md](unit-icons.md) | Built 2026-12-16, every army; a check refuses a new pair |
+| 3 | A building left with a submenu open shows its main page when it is selected again, in every army | [weapon-production.md](weapon-production.md) | Open |
+| 4 | Weapons on the ground look alike (M3, Sten, Thompson) | [weapon-production.md](weapon-production.md#4-new-ground-versions) | A fault of the mod (stand-in models), built 2026-12-16 |
+| 5 | A soldier with the Bren stands with his arms spread | [held-weapon-models.md](held-weapon-models.md#design) | A fault of the mod since 2026-12-06, the light MG42 too; built 2026-12-16 |
+| 6 | The M2 flamethrower lies as a rifle, and any case like it | [weapon-production.md](weapon-production.md#4-new-ground-versions) | With 4 |

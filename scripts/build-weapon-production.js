@@ -307,7 +307,7 @@ for (const weapon of config.weapons.filter(w => w.new_ground)) {
   const template = weapon.new_ground.template ?? config.ground_template;
   const original = lib.readVanilla(template);
   const data = structuredClone(lib.parse(original).gameData);
-  lib.setField(lib.field(data, 'entity_blueprint_ext').value, 'animator', weapon.new_ground.animator);
+  layer.layDown(data, weapon.new_ground.animator);
   lib.setField(lib.fieldAt(data, ['slotitem_ext', 'on_pickup_actions', 'action_01']).value, 'slot_item', toRef(weapon.items[0]));
   lib.setField(lib.field(data, 'ui_ext').value, 'screen_name', weaponString(weapon, 0));
   groundFiles.push({relative: layer.groundRelative(weapon), weapon: weapon.id, candidate: lib.rebuild(original, data), data});
@@ -316,7 +316,7 @@ for (const weapon of config.weapons.filter(w => w.new_ground)) {
 for (const fix of config.ground_fixes) {
   const original = lib.readVanilla(fix.ground);
   const data = structuredClone(lib.parse(original).gameData);
-  lib.setField(lib.field(data, 'entity_blueprint_ext').value, 'animator', fix.animator);
+  layer.layDown(data, fix.animator);
   groundFiles.push({relative: fix.ground, weapon: null, candidate: lib.rebuild(original, data), data});
 }
 // A ground version this build writes, a copy another build wrote (Blitzkrieg's, scripts/build-blitzkrieg-weapons.js), or stock.
@@ -327,6 +327,14 @@ for (const weapon of items) {
   // Every weapon a shop sells takes one item slot (docs/squad-weapons.md, "Capacity").
   const size = get(lib.field(sourceOrVanilla(item), 'slot_item_bag').value, 'slot_size');
   assert.equal(size, squadWeapons.config.capacity.weapon_slot_size, `${item}: slot size ${size}; build-squad-weapons.js must give it one slot`);
+}
+// No two weapons lie on the ground alike, but for one weapon under two names (config same_looks).
+const looks = new Map();
+for (const weapon of items) {
+  const model = get(lib.field(groundData(weapon), 'entity_blueprint_ext').value, 'animator').toLowerCase();
+  const other = looks.get(model);
+  assert(!other || config.same_looks.weapons.some(group => group.includes(weapon.id) && group.includes(other)), `${weapon.id} lies on the ground as ${other} does: ${model}`);
+  if (!other) looks.set(model, weapon.id);
 }
 
 // --- Stand-ins -------------------------------------------------------------------------------------

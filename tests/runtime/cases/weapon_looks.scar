@@ -1,0 +1,94 @@
+-- Case: every weapon the four shops sell has its own look, on the ground and in a soldier's hands
+-- (owner, 2026-12-16: "M3 Grease Gun", "Sten" and "Thompson" lay alike, the M2 Flamethrower lay as a
+-- rifle, and a US rifleman stood with his arms spread, the Bren at his feet).
+-- Along the open lane from the western start, 4 m apart: for each weapon one soldier of the army's line
+-- squad (--race) who picks it up from the ground, as a player orders it, and a second one laid in front
+-- of him by the Drop buttons' rule. Each pair is captured close up: first standing (the ground version nearer the camera), then
+-- after a walk of 4 m along the lane.
+-- Checks: the weapon was picked up and the second one still lies there. The looks are read by eye in the
+-- captures (docs/weapon-production.md, section 4; docs/held-weapon-models.md).
+-- Run: python scripts/run-runtime-test.py weapon_looks --race <race> --enemy-race <race> --game-option SLOC=1 --timeout 600
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local LINE = {allies = "sbps/races/allies/soldiers/rifleman_squad.lua", axis = "sbps/races/axis/soldiers/grenadier_squad.lua",
+	axis_panzer_elite = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
+	allies_commonwealth = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua"}
+local SPACING, WALK = 4, 4
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local data = Hedgefire_WeaponProduction
+local weapons, rows = {}, {}
+
+local function spot(i, ahead) return TZ_NearStart(15 + SPACING * i, 70 + (ahead or 0)) end
+local function squadOf(i) return SGroup_GetSpawnedSquadAt(rows[i].group, 1) end
+local function look(i, tag)
+	local squad = squadOf(i)
+	if squad == nil then return end
+	local p = Squad_GetPosition(squad)
+	pcall(SGroup_SnapFacePosition, rows[i].group, World_Pos(p.x + 10, p.y, p.z - 10))
+	Camera_FocusOnPosition(World_Pos(p.x, p.y, p.z - 0.8), false)
+	pcall(Camera_SetOrbit, 0)
+	pcall(Camera_SetZoomDist, 6)
+	pcall(Camera_SetDeclination, 0.7)
+	TZ_Capture(string.format("%02d", i) .. "-" .. weapons[i].id .. "-" .. tag)
+end
+
+-- Every weapon the shops sell, once (both lists and the Panzer Elite's own Panzerschreck).
+local seen, lists = {}, {"allies", "axis", "axis_panzer_elite"}
+for a = 1, table.getn(lists) do
+	local list = data ~= nil and data.armies[lists[a]].weapons or {}
+	for w = 1, table.getn(list) do
+		if not seen[list[w].id] then seen[list[w].id] = true table.insert(weapons, list[w]) end
+	end
+end
+
+local steps = {
+	{name = "setup", run = function()
+		if not TZ_Check("the shops' weapons are known", table.getn(weapons) > 0, table.getn(weapons) .. " weapons") then TZ_Finish() return end
+		for i = 1, World_GetPlayerCount() do
+			if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end
+		end
+		FOW_RevealAll()
+		for i = 1, table.getn(weapons) do
+			rows[i] = {group = SGroup_Create("tz_wl_" .. i), taken = EGroup_Create("tz_wl_taken_" .. i), lying = EGroup_Create("tz_wl_lying_" .. i)}
+			Util_CreateSquads(me, rows[i].group, BP_GetSquadBlueprint(LINE[race]), spot(i), nil, 1, nil, nil, nil, nil, spot(i, -10))
+			Util_CreateEntities(nil, rows[i].taken, weapons[i].ground, spot(i, 1), 1)
+		end
+	end},
+	{name = "one soldier each", wait = 1, run = function()
+		for i = 1, table.getn(rows) do
+			local squad = squadOf(i)
+			for e = Squad_Count(squad) - 1, 1, -1 do Entity_Destroy(Squad_EntityAt(squad, e)) end
+			Command_SquadEntity(me, rows[i].group, SCMD_PickUpSlotItem, rows[i].taken, false)
+		end
+	end},
+	{name = "picked up", wait = 5, run = function()
+		for i = 1, table.getn(rows) do
+			local squad = squadOf(i)
+			TZ_Check(weapons[i].id .. ": picked up", squad ~= nil and Squad_GetNumSlotItem(squad, weapons[i].item) == 1,
+				squad == nil and "no squad" or Squad_GetSlotItemCount(squad) .. " items")
+			Cmd_Move(rows[i].group, spot(i))
+			-- By the Drop buttons' own rule, so how it lies is the mod's, not this case's.
+			local offset, at = Hedgefire_SquadWeapons.offsets[1], spot(i, -1.6)
+			Hedgefire_SquadWeapons_Place(World_Pos(at.x - offset[1], at.y, at.z - offset[2]), weapons[i].ground, 1, 1)
+			EGroup_AddEGroup(rows[i].lying, EGroup_FromName("hedgefire_squad_weapons_ground"))
+		end
+	end},
+}
+for i = 1, table.getn(weapons) do
+	table.insert(steps, {name = "stands " .. weapons[i].id, wait = i == 1 and 5 or 1, run = function() look(i, "stands") end})
+end
+table.insert(steps, {name = "walk", wait = 2, run = function()
+	for i = 1, table.getn(rows) do Cmd_Move(rows[i].group, spot(i, WALK)) end
+end})
+for i = 1, table.getn(weapons) do
+	table.insert(steps, {name = "walked " .. weapons[i].id, wait = i == 1 and 5 or 1, run = function() look(i, "walked") end})
+end
+table.insert(steps, {name = "end", wait = 2, run = function()
+	for i = 1, table.getn(rows) do
+		TZ_Check(weapons[i].id .. ": its ground version lies there", EGroup_CountSpawned(rows[i].lying) == 1, EGroup_CountSpawned(rows[i].lying))
+	end
+end})
+TZ_Run(steps)

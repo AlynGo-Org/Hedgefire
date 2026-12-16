@@ -1,0 +1,8 @@
+Use case: stylized-concept
+Asset type: a unit button portrait for a World War II real-time strategy game, shown in game at 64 x 64 pixels; draw it large, it is scaled down later
+Primary request: a new portrait in exactly the family of the reference portraits: the same painterly rendering, lighting from the upper left, warm olive palette, contrast, edge treatment and level of detail, so that it passes for one of them. A different man from the references, recognisably not the same face, helmet or pose.
+Input images: Images 1 to 3 are unit portraits of the same army, style references only; do not copy their faces, and leave out the white symbol in their upper left corner.
+Subject: a United States Army 81 mm mortar crewman of 1944, young, freckled, looking to the left, M1 steel helmet without net and with the chin strap hanging loose, olive field jacket, holding one finned olive mortar bomb upright against his shoulder with his gloved hand
+Composition: square, head and shoulders, seen in three-quarter view, large, filling the right and lower parts of the square, cut off by the lower and right edges. The upper left quarter of the square stays completely empty and transparent: a white badge is added there afterwards.
+Background: genuinely transparent. No frame, no backdrop, no ground, no box, no vignette.
+Constraints: no text, no letters, no numbers, no logos, no insignia, no badge; a strong, simple silhouette that stays readable at 64 x 64 pixels, with the finned mortar bomb on his shoulder clearly visible.

@@ -5,44 +5,9 @@ Tales of Valor 2.602 models, weapons and effects. It is produced at the
 **Weapons Support Center** alongside the stock sniper, HMG and mortar.
 Revision 3 (user decisions, 2026-11-26) offers it only with the **Infantry Company** doctrine
 and **one section at a time** ([Recruitment rules](#recruitment-rules)). Its English name is
-**Hedgefire Elite Mortar Section**. Its custom portrait icon keeps the original
-olive/brown style with the native mortar-shell glyph and a small helmet star. The master,
-exact generation prompt and native-size preview are in `design/elite-mortar-icon-v3/`.
-
-The user reported that icon revision 2 appeared upside down and stylistically
-different from its neighbors in the live Weapons Support Center. Revision 3 edits
-the original mortar portrait, retaining its pose, painted palette, framing and
-upper-left shell glyph, with subtle helmet netting and a small veteran star.
-Both DXTC export and preview decoding now account for CoH's bottom-up texture
-storage. The stock mortar glyph provides an independent orientation regression
-fixture. The old v2 previews remain as historical evidence. Current icon update
-status is recorded in `reports/elite-mortar-icon-update.json`.
-
-## UI resource family, revision 4
-
-The next user screenshot showed a magenta selection portrait, a magenta world
-badge and a blank squad-tracker symbol. The custom `icon_name` had only its
-production-button texture. CoH also resolves a portrait and a symbol using the
-same basename; those companion files were missing.
-
-| UI use | Custom file under `Data/art/ui/ingame/` | Native dimensions |
-| --- | --- | --- |
-| Production button | `units/unit_hedgefire_elite_mortar.rgt` | 64 x 64 |
-| Selection portrait | `portraits/unit_hedgefire_elite_mortar_portrait.rgt` | 104 x 72 |
-| World badge and squad tracker | `symbols/unit_hedgefire_elite_mortar_symbol.rgt` | 36 x 36 |
-
-The button retains the custom native-style revision 3 artwork and calibrated
-orientation. The two companion files are exact copies of the original mortar's
-portrait and symbol under the custom basename. The squad uses the original
-`mortar` selection group and `allied` badge style; v1's unnecessary custom group
-is removed. This completes the original UI resource family while keeping the
-unit's existing English name.
-
-The exporter now writes all three files. Validation resolves the family from
-the actual SBPS `icon_name`, verifies paths, native dimensions and checksums, and
-checks the native bytes for borrowed resources. This prevents the earlier
-build-icon-only validation from overlooking missing UI companions. Runtime
-confirmation of all four UI surfaces still requires a fresh match.
+**Hedgefire Elite Mortar Section**. Its icon (the button, the panel's portrait and the world symbol) is
+drawn with the other units' icons since 2026-12-16: [unit-icons.md](unit-icons.md). The earlier master is in
+`design/elite-mortar-icon-v3/`.
 
 ## Runtime feedback and fixes
 
@@ -156,7 +121,7 @@ Keep a snapshot before rebuilding. Run from `_Modding`:
 
 ```powershell
 node .\scripts\build-elite-mortar.js
-.\tools\art-venv\Scripts\python.exe .\scripts\export-elite-mortar-icon.py
+.\tools\art-venv\Scripts\python.exe .\scripts\export-unit-icons.py --check
 node .\scripts\verify-elite-mortar.js
 python .\scripts\verify-elite-mortar-art.py
 node .\scripts\set-sniper-population.js --check
@@ -168,8 +133,7 @@ The verifier checks recruitment, the doctrine and one-at-a-time requirements, a 
 the squad loadout and mortar prop, prices, hardpoints, all three ranges, the
 complete 25-pounder tables and matching FX donor, leadership, the custom icon
 path, 30 blueprint references, RGD CRCs and English string resolution. Art checks
-resolve the actual ABP graph. The icon exporter preserves native 64x64 DXT5 and
-alpha, clears invisible RGB before compression and compares decoded pixels.
+resolve the actual ABP graph.
 These are data and asset
 checks, not proof of engine behavior.
 

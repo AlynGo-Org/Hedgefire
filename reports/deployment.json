@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261216T101627331244Z",
+  "deployed_at_utc": "20261216T113844725248Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -4179,7 +4179,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panther_ausfd_ts_squad.rgd",
-      "sha256": "e6bb818fb11aec3d20f6f5c3481303a2ba254433e700556f29e5a54382db6d1a"
+      "sha256": "d4d7e493c4ca2233473e6d1cc1e3405f634c2933eb8c1994d76bc512a60a555e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panther_squad.rgd",
@@ -4751,7 +4751,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
-      "sha256": "cbbecfecf5f6b1d50caeecba1f42b7f7da84bdce444872e928713fc029b3020f"
+      "sha256": "b183e2c70a507f6bf47a25c665951b3a908e872d04d067f80004dd5fac47bc98"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_bk_sdkfz_234_armoured_car_squad.rgd",
@@ -5347,11 +5347,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd",
-      "sha256": "0d10de4195ceac36ac151bb66958c70b8c2d2c9ef752636ecaf5fdd89b7a5751"
+      "sha256": "c9c9aada0fab1e0c708e44ed69d8dd01bf6214b6f51253a2bcc2567a91e663d8"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/churchill_build_squad.rgd",
-      "sha256": "bd9b005970617c3ae0ddf5ea683d3d4093df82c39e8db4c1adb1551785dfbafe"
+      "sha256": "3a90b99bf9f2bb758e2a24cd7c4ddea174bc7bbb64e5829ffe118edebfc70f61"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad.rgd",
@@ -5359,7 +5359,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/churchill_mk_vi_squad.rgd",
-      "sha256": "e403f40d1a6639931b80e5776da98b2fc62e964349de599500a9cace1e557f2b"
+      "sha256": "937ebb580ff85ab3c02b72e1bac9e0c82f492bab2068c38e2fc0222bb99d02e2"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/comet_squad.rgd",
@@ -5619,7 +5619,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
-      "sha256": "c2d99c2ff95e305d05b491ff3f5c392f2f36d33eabda4a1c166d814523f8adc0"
+      "sha256": "6c3292d3677bd9c979f0091a21b3fc800deac22cf4eaf692ac96f9adb49cad41"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_machine_gun_section_reinforcement.rgd",
@@ -5787,7 +5787,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
-      "sha256": "af31524e6e1dd1b69a64cf33a6076e81522069ca7a84fde4dcc5b858ce0369a0"
+      "sha256": "76ef63e3847fef24fbcca88471a496db9cf10b0a51573905384313f008afa54f"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/mortar_section_reinforcement.rgd",
@@ -5859,7 +5859,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
-      "sha256": "deacadf99bab56535f594a4bbd8c271e8a408e7e80502460f5634719f8a0f5c6"
+      "sha256": "e5b704d0fca65a7d3f16f8319d91d0563d775b929624ee4527e28c4c78aec32f"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
@@ -7490,8 +7490,12 @@
       "sha256": "c19f1891e5b452a84a993035da81726e3ec4bb11f2b40215d277d72e09a85f4d"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/allied_50cal_hmg_squad_item.rgd",
+      "sha256": "93bdfae80ee9b914f3acb48751e40a32a8a8711e835ff0cc20f2d42dfd2dfa6d"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/allied_boys_at_rifle_item.rgd",
-      "sha256": "7638166d52470ee6b160f60929d68b49a972229f4f097658d23ae13cf775fe0d"
+      "sha256": "a969114552670f7f92d48e9a73b8e5fd08b1cf681d393de3ff43f60aca17c171"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/allied_m1919a6_item.rgd",
@@ -7499,7 +7503,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/allied_m1941_item.rgd",
-      "sha256": "b047117a7d9ac6e387dc59dbd00eefb39d094505e5056072038f3cb2ef304c34"
+      "sha256": "5f52ac5b616288649c7b1e7d268e70f5e78bcf2cb266aa2171183263745c6917"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/allied_m9bazooka_m6a3c_item.rgd",
@@ -7508,6 +7512,10 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/axis_mg34_item.rgd",
       "sha256": "cafbe7c2e26db4671ec3ab1a4b7e0bb2bfd036f6312667d6b7afcc45eac73df9"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/axis_mg42_hmg_item.rgd",
+      "sha256": "2a35283c59797293d946fcf9a198110d1c8448688f23c6472ed11d9ecaa2dd67"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/cw_2inch_mortar.rgd",
@@ -7527,63 +7535,63 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_fg42_item.rgd",
-      "sha256": "8517c3da5c3f2fabede380bcf7c1b0e5ef7fbbe18ff032e6c640660605c19b0d"
+      "sha256": "464b4043aaf346f2792f138360ff2dcd832ff27df62c7487e317df3936c3c72e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_flammenwerfer_item.rgd",
-      "sha256": "220212ee81d6cf0f2b9dd3542ebe2f1d3186ad2baa0c0d25669dca6cd065859b"
+      "sha256": "5660d7718e22f725af691f38d88d0122c1f5ea34b5625574732668a65c258e4e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_g43_item.rgd",
-      "sha256": "707b57a77a8e2fee58177bb81390051b2d1e12f3fcb2bc7983b364507d022507"
+      "sha256": "606664e53f0e4e4c738a5be8a81dcba22dbc4568ff29cb9ae9e9b465a8087644"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_g43_scoped_item.rgd",
-      "sha256": "4d9d8ee153f41046d19093758686ad62edbad432113ebf9156616e467226e2fd"
+      "sha256": "907ef2afd78f655ac841013f4ac1e1219a516b0bb6151bf4ff46d7754d48baf3"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_grb39_item.rgd",
-      "sha256": "cc6f568c877a7e60a1b06a21bdb551c77034aaf8b9665748b9d3571287d500fe"
+      "sha256": "b96bff33fe8399185aa4c1fccdb5ac96a08993542e0dccac517622a406056cde"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_m12_shotgun_item.rgd",
-      "sha256": "fe86dffd6d6d5c818843f8b8f394df502137c98f9081985155aef11763e169ce"
+      "sha256": "2ee4f3a8147bf4eef711a2358015ba43c2197ced00adc7ee21e5ab4548c0e3a9"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_m2_flamethrower_item.rgd",
-      "sha256": "e5030cb7a371e5e58d0357b82a8778c696b81623656a261ad883f6b609bb065f"
+      "sha256": "55ea4a40d205b3ef95c0ad86303d172545b06a92604762efefeb85cb1cfa62eb"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_m3_grease_gun_item.rgd",
-      "sha256": "7809fafeb84b82cbacda12ac1da5840511333f78fe781c6a85ef048f57264ab5"
+      "sha256": "f13bb6c14872b1f590bbe8fe5957dce4bbd7369f72a058d7e42afbeac531420a"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_mp40_item.rgd",
-      "sha256": "eb6c82cbbd1b9d517c94d7d230dd4bed1ab4ad1dda03fa4684054bf17860a579"
+      "sha256": "f68a04e235a2b6e0473bcd7a27a303244eaf27831b992d31772b386fbeb33207"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_pzb39_item.rgd",
-      "sha256": "878e54e49f752bde6bdcbaf43a3b043e78aa67a45a48afb8a32b08898708b05f"
+      "sha256": "a062b868c7c6439f2f9d57c84feec362d624ed7aab35ffbab08323dd441955d6"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_rifle_grenade_item.rgd",
-      "sha256": "8a4760b8bf88553d6ee8542f91e068765b844aef2f832b4ee3dbdaa91223e8d8"
+      "sha256": "ee8b2c5f8b669c90915f662bab06a4b4f4354a0cbd957a7f89d40ba896e2055f"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_sharpshooter_rifle_item.rgd",
-      "sha256": "0af1e9cf3929cd27d4e77b48b67ba7008fb196a90fe9c829f00a920ba453dfd0"
+      "sha256": "205025743cb03c9aaffc76699cadb5299c81f17fc8fc486dc96c6b8a5184e667"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_sten_item.rgd",
-      "sha256": "43edd1f9048839b1704728f58b7dea3e16bae4e243d8273b6c296f913d1af2e5"
+      "sha256": "34f275a8456236b3ae5d94f441270191f2aa7e4fc9a2c777b5986cea0c1456d1"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_stg44_zf4_item.rgd",
-      "sha256": "c9c541c6f9c22dbf2226f081b1df116634cafe559bfd2e688320b302af4184dc"
+      "sha256": "e1f668a339e76e424a0bcd3a06393ce757ea57c4dbef561920894387079d8314"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/hedgefire_thompson_item.rgd",
-      "sha256": "17ff7f68555bf5211e7067f2da33e9033ebabfc47aa00065d94c9c606d0e865d"
+      "sha256": "d4ecb1e7b4c893cb1cfcf4dc7d633ed8d656df6ece652a03adc5fe9c542c1188"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/gameplay/props/m1919a4_30cal_hmg.rgd",
@@ -8707,11 +8715,11 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_squad_weapons.scar",
-      "sha256": "48c9d885b38a96bd3529476e7c0c51a36be69c00a76fb04070e94bda678b47ef"
+      "sha256": "adc5be91a4eb76f2272375a2f78c33dc00b4aff0a5e9139375d0cf363770182b"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_weapon_production.scar",
-      "sha256": "1642630fd1d2653a98041f637af6e836993e3cec1bbfb9b7b6aeab95c61561be"
+      "sha256": "34140b08f975e8d501db884f4e20c818b316538dd0c6ab95db6386aeca9636fc"
     },
     {
       "path": "Hedgefire/Data/scar/scarutil.scar",
@@ -8772,6 +8780,10 @@
     {
       "path": "Hedgefire/Data/sound/weapons/cw_37mm/aw_stuart_shotgun_blast.bsc",
       "sha256": "638af87def4826802b9a5b341d9cbc7bb3f558eaa55b6e06c16961a00b4e6d04"
+    },
+    {
+      "path": "Hedgefire/Data/sound/weapons/cw_37mm/cw_stuart_shotgun_blas2.bsc",
+      "sha256": "8708d77dee49f85a3bbd63ecc951162eb305a211257e4c2c044ba9ae4b994f25"
     },
     {
       "path": "Hedgefire/Data/sound/weapons/flak43g/flak43g_cannon_fire.bsc",
@@ -10099,7 +10111,15 @@
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/portraits/unit_hedgefire_elite_mortar_portrait.rgt",
-      "sha256": "bb30f697c212fa6cad35ef32da67fb11337abc288cfda87f5a02841c9633864b"
+      "sha256": "e4e18aabead7c21c6153676cc4484472a266726225fc047a59a6c4ca40c81c63"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/portraits/unit_hedgefire_mg_m2hb_portrait.rgt",
+      "sha256": "2bd8254d30aeb5f1d1838badf7b87cdb68ab9a054399375b5c87470a3a45692d"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/portraits/unit_hedgefire_mortar_81mm_portrait.rgt",
+      "sha256": "1912b4e2a7695dcf60c16fd30136941d9d62fa0b45abf90f10515653ccebcfe4"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/portraits/vehicle_axis_lig18_portrait.rgt",
@@ -10191,7 +10211,15 @@
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/symbols/unit_hedgefire_elite_mortar_symbol.rgt",
-      "sha256": "e123db4b4f1d375a590cafcb141de45567fd0c1c89fac7a7ff65c82208178fce"
+      "sha256": "6421c4d7ce0508ef9c786eb2923a2befce536c05843f9cfb188f8d9222604ddb"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/symbols/unit_hedgefire_mg_m2hb_symbol.rgt",
+      "sha256": "6b83889a4fc0555722a2662e067ed1684d41aacde395441851cec7ca2cb75761"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/symbols/unit_hedgefire_mortar_81mm_symbol.rgt",
+      "sha256": "e2ad5238ff170ac0a1c4c36f0edfb7a8ca6b4559fa7e52e35457bf96b91ee8a4"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/symbols/vehicle_allied_37mm_towed_gun_symbol.rgt",
@@ -10203,6 +10231,10 @@
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/symbols/vehicle_allied_deuce_ammo_symbol.rgt",
+      "sha256": "f045e2a83f61bd7ddd075d4d0d25f44a9fa2a6ae0f2175ae5de82c533ec26d85"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/symbols/vehicle_allied_deuce_symbol.rgt",
       "sha256": "f045e2a83f61bd7ddd075d4d0d25f44a9fa2a6ae0f2175ae5de82c533ec26d85"
     },
     {
@@ -10406,6 +10438,10 @@
       "sha256": "b42a2b989789d86b722e704a491b4d0bf268c855fc9ac62a6a5d707990c8482d"
     },
     {
+      "path": "Hedgefire/Data/art/ui/ingame/symbols/vehicle_axis_panther_ausf_g_symbol.rgt",
+      "sha256": "b42a2b989789d86b722e704a491b4d0bf268c855fc9ac62a6a5d707990c8482d"
+    },
+    {
       "path": "Hedgefire/Data/art/ui/ingame/symbols/vehicle_axis_panzerwerfer_42_symbol.rgt",
       "sha256": "682832cc0e9cdf8c614f12501b802aa5a1a786aab09fa7d965a19a53bd99afca"
     },
@@ -10566,6 +10602,10 @@
       "sha256": "ba00e136f8095cf3651a987c5b408c1807d589ef761dc4d8d49cbe4a93c8b8e4"
     },
     {
+      "path": "Hedgefire/Data/art/ui/ingame/symbols/vehicle_pnze_panzer_iv_symbol.rgt",
+      "sha256": "ba00e136f8095cf3651a987c5b408c1807d589ef761dc4d8d49cbe4a93c8b8e4"
+    },
+    {
       "path": "Hedgefire/Data/art/ui/ingame/units/unit_allied_airborne_mg.rgt",
       "sha256": "8977f1a0c30dcfc9dd5e0b3e85caf3eb19b72d562d5c8f765a8769adbc81d7d7"
     },
@@ -10591,7 +10631,15 @@
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_elite_mortar.rgt",
-      "sha256": "339c7b5c9cfdb5b3573d94b8c0f111c678d4284b02b476c1a66c7124419d734c"
+      "sha256": "1dc43cb915f42e0b01e98edc3641666e6a8b7a7acf7ac5de689c55799733cc91"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_mg_m2hb.rgt",
+      "sha256": "677a9221739458e415511c90c1efa5c11511071ea60e46f5338539a6f576cef9"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_mortar_81mm.rgt",
+      "sha256": "dce582ec7ded267a8e66b5860aaf6ab4a85400b7ebaa5e58fcc9f20dd4796957"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/upgrades/allies_tank_depot_upgrade.rgt",
@@ -10736,6 +10784,10 @@
     {
       "path": "Hedgefire/Data/art/ui/ingame/vehicles/vehicle_allied_76mm_towed_gun.rgt",
       "sha256": "9dd9695677fb47b65a10539ea14752991c36cc6aaa2828e681b70a92392be295"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/vehicles/vehicle_allied_deuce.rgt",
+      "sha256": "ae4fa1b0b4339b8df1d2e472de04443a7e7426b7eea115f4f0cddfae7f1bfc5b"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/vehicles/vehicle_allied_deuce_ammo.rgt",
@@ -10942,6 +10994,10 @@
       "sha256": "b468c8692df10c23737d3a5c79af9cca0275b6dbf1b1f490689bae89b4f6dc22"
     },
     {
+      "path": "Hedgefire/Data/art/ui/ingame/vehicles/vehicle_axis_panther_ausf_g.rgt",
+      "sha256": "cd764cc99d4af1aa44134507b1234efb89391a817025c808fe725a5e5990c20d"
+    },
+    {
       "path": "Hedgefire/Data/art/ui/ingame/vehicles/vehicle_axis_panzerwerfer_42.rgt",
       "sha256": "a99c6c7e61ca9669a2b25cc9d621a901730d023eff607a8d755147dba0a48281"
     },
@@ -11106,6 +11162,10 @@
       "sha256": "77e834afb60a33d5d098733c444d4ba8bd4f052d74dfb830c7011ce3b01a92a9"
     },
     {
+      "path": "Hedgefire/Data/art/ui/ingame/vehicles/vehicle_pnze_panzer_iv.rgt",
+      "sha256": "7779b0295ae506e663b701a4e3ff8a683a825636ee33e85988ee32e6b159cfca"
+    },
+    {
       "path": "Hedgefire/Data/art/ui/ingame/weapons/hedgefire_weapon_50cal.rgt",
       "sha256": "8f2db3203e8d40f58433936a2be150529d3d4acadd76c8a69a704419e5178ab9"
     },
@@ -11191,7 +11251,7 @@
     },
     {
       "path": "Hedgefire/Data/art/models/weapons/light_machineguns.rgo",
-      "sha256": "ec7c216d63cd80d366ebefdf0e2a0d8df0b0a098bbb9a65da05f442a57526205"
+      "sha256": "4516ded79f3e16d0541844c70feb564c3b92c6d82d76c40d3fb7532294c5aae7"
     },
     {
       "path": "Hedgefire/Data/art/models/weapons/light_machineguns.sua",
@@ -11220,6 +11280,42 @@
     {
       "path": "Hedgefire/Data/art/models/weapons/german/small_arms/mg_34_lmg/mg_34_lmg.sua",
       "sha256": "1cd2a8e9ef6ad056f95f9efee875e4ec2ec02c02dd5f18e5bb39da36091ca3a9"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/weapons/german/small_arms/stg_44_smg/stg_44_smg.abp",
+      "sha256": "7506b7ff7952b5bc1d2af8ed819b7bf6fd184f129c8788155c6d988c070c0144"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/weapons/german/small_arms/stg_44_smg/stg_44_smg.muax",
+      "sha256": "7898268c1602abca98bdb98a06b47a54971997874d3d45a1146b24b9e8505691"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/weapons/german/small_arms/stg_44_smg/stg_44_smg.rgm",
+      "sha256": "c659c8440601fc07d643b95e7d62b997f22db35b9b8398a7ed9f726342a4256f"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/weapons/german/small_arms/stg_44_smg/stg_44_smg.rgo",
+      "sha256": "6849e839b8355b718057d70b0402a39be33ea7fae47e6dd2a8658e595128a59c"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/weapons/german/small_arms/stg_44_smg/stg_44_smg.sua",
+      "sha256": "19dcbc1c3289984bd018a792d9b2aa982fa0c1e98b5fd039ef47c8d9374509ac"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/weapons/german/small_arms/stg_44_smg/textures/stg_44_smg_dif.rgt",
+      "sha256": "4aaef627a1790ebb3ba9ed7c4e0425fa84fcf8236e87b8b52f71cb7f8e00a514"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/weapons/german/small_arms/stg_44_smg/textures/stg_44_smg_gls.rgt",
+      "sha256": "9e96a65e017eaa19c2823609794defa0b46f9abe5d6f97df1d6e92bf29efbe9c"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/weapons/german/small_arms/stg_44_smg/textures/stg_44_smg_nrm.rgt",
+      "sha256": "58c6291ca8d39db6ca798ef358fa06594d134238b4c1f91ff89f5fb6b2dde39b"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/weapons/german/small_arms/stg_44_smg/textures/stg_44_smg_spc.rgt",
+      "sha256": "950585879c9e4230e20e8490959adf27e246dd7c2dda42afa171c58a9f26df3b"
     },
     {
       "path": "Hedgefire/Data/art/models/weapons/german/small_arms/mg_34_lmg/textures/mg_34_lmg_dif.rgt",
@@ -19474,6 +19570,22 @@
       "sha256": "d2c35355c1d3c1ca20601fab441b273e8fd8d60491ee6a832f30791be6853958"
     },
     {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun.muax",
+      "sha256": "7898268c1602abca98bdb98a06b47a54971997874d3d45a1146b24b9e8505691"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun.rgm",
+      "sha256": "f94d35584d8709e0b8b1dd6cce7659463d76a5ffc8f8f6a1a467c4c26ee45d94"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun.rgo",
+      "sha256": "920fc14cb101b0dd8cba19044626f9b8c51723420bc7e863c772749f48dc2c14"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun.sua",
+      "sha256": "8a65df4e7fa8f63634c5905fb35abe2994e86be8cb6a1174a772ced45bc402c0"
+    },
+    {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/new_garand/new_garand.muax",
       "sha256": "add0a7cfac7793e705853a005cd5ee95ceab154eb5fb4283a025e6102bbf6531"
     },
@@ -19540,6 +19652,18 @@
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/m1919a6_lmg/model/m1919a6_spc.rgt",
       "sha256": "dda1f70fbf12ae22f1c0af0abe6376e42ca17990b694658d9298853d92800b1a"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun/model/m12_glossiness.rgt",
+      "sha256": "b0bc7915b93ce0489c0df0ec3653d659a97544b3f35e28ced63e99105bdbd964"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun/model/m12_sh_diffuse.rgt",
+      "sha256": "6a15d281d39a43c48ec1f41320df145066bf96f9b3addc9e0433988eed50fd91"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun/model/m12_specular.rgt",
+      "sha256": "21bcbc0daa2e00ddb893efe26df8e0de428105aec9dcf274250eb5feaa243029"
     },
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/tank_crew/helmet/model/tex_al_helmet.rgt",
@@ -19616,6 +19740,158 @@
     {
       "path": "Hedgefire/Data/art/models/races/allies/soldiers/tank_crew/body/model/tex_tank_crew_spc.rgt",
       "sha256": "68bd0c001320405a2a36faeb36fa86b6627cc924568c9543a85af6a07993d22f"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_boys_rifle.rgm",
+      "sha256": "d8b006b2904cbd1069f89a3ad598b0ed65b6244f24d83b4293e6dfae1caa85b5"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_boys_rifle.sua",
+      "sha256": "374060d0ae362dd351b736022129b3d0f185248566c10fbacf3c1f78d89260f7"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_cal50.rgm",
+      "sha256": "6bc1d89d9e65379844b18ffe8901fd75eb9db784d7b5abd67216e1e2c88efc33"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_cal50.sua",
+      "sha256": "dfe544de4b4575a1fb7db3f5d7369266925fec58f8fcc1307d4ce860e3efd2ae"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_fg42.rgm",
+      "sha256": "78a3cb8a7cc0e4a7ac7ef793ef2699cbe46245a1a208a7964f22f14215d9b594"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_fg42.sua",
+      "sha256": "70dc28d986ce05d1781c69d7fb7c6e6ba9e34262748f8c76f71d7a7eeee7c919"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_flammenwerfer.rgm",
+      "sha256": "3aa4f239db960e4a01a5640a160420dc6552a57a8d547c262cd4e32cd30e1271"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_flammenwerfer.sua",
+      "sha256": "b0ca61454401eb09bbae7f81673803127370766c11ef920b39f9a7acf525a96e"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_g43.rgm",
+      "sha256": "66a4f6db32a3d64aeb9c16747b2c361d4edc1b0b7f4cadde9675c0660e99d8f1"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_g43.sua",
+      "sha256": "eea9d32514ecd24261d1c083c55614bbd55c260319874bf2019580c695eb4172"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_g43_scoped.rgm",
+      "sha256": "231b1493ebb7862d079e33fa49540154cb0ad4a28b0343603a6a15ee95e711a0"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_g43_scoped.sua",
+      "sha256": "b0851875c8736090878a5e1e12c606cfb53824ced2b0737b62ab95f85a88bbe4"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_grb39.rgm",
+      "sha256": "d8b006b2904cbd1069f89a3ad598b0ed65b6244f24d83b4293e6dfae1caa85b5"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_grb39.sua",
+      "sha256": "374060d0ae362dd351b736022129b3d0f185248566c10fbacf3c1f78d89260f7"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_m12_shotgun.rgm",
+      "sha256": "f9b21f1a1a5aa768ed6460eb71d91c953ae706fcc7455e35a003e9edd526bf9d"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_m12_shotgun.sua",
+      "sha256": "6c6ff47389363e864c4ecbe9fe0c28bd0186925a3ccbbda124200797f219e9fa"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_m1941.rgm",
+      "sha256": "8cc03fcb0564ecfda9247923d3c58a0a75bb7e27e24dddac143ee98867471816"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_m1941.sua",
+      "sha256": "e3100f31da25dad76d5f0606f2a32ec2a31a1588dc66af80608065200f5a3c1a"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_m2_flamethrower.rgm",
+      "sha256": "657524566b1ae486f09b6081275e28b4a2a5f343c59552f039dfd6105357e4d6"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_m2_flamethrower.sua",
+      "sha256": "29502a60da3ebedfa10593f4f199c68cf9e4751e8df306c60f49b962c9ef5826"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_m3_grease_gun.rgm",
+      "sha256": "2e62a6b726335c87d4b54e5978cfe1345f8c52a307127bad02f5eb909a25c880"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_m3_grease_gun.sua",
+      "sha256": "b9add29be37575d88cbbfe185239ad67c4daadeeaf7f03ca6f60ac8c3a69a0d8"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_mg42_hmg.rgm",
+      "sha256": "aede591ccb461bacacb7cccf2abf3aeec01c3b06c36bf9cd39330e2708b55749"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_mg42_hmg.sua",
+      "sha256": "1443124425fcaa2ac576af2e34eb85484dcf5316eb04b4996ac557dde5fd8a5b"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_mp40.rgm",
+      "sha256": "9141b3cc26241cecb59caf5d0bde36bf4d374432107aaf9de8168196446bb85e"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_mp40.sua",
+      "sha256": "a37cd473b817e1d6f1804ef644b3d63db282b6fdfd5985df8822b35a75a858e2"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_pzb39.rgm",
+      "sha256": "d8b006b2904cbd1069f89a3ad598b0ed65b6244f24d83b4293e6dfae1caa85b5"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_pzb39.sua",
+      "sha256": "374060d0ae362dd351b736022129b3d0f185248566c10fbacf3c1f78d89260f7"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_rifle_grenade.rgm",
+      "sha256": "bd2ec55215eebb9a8c4000f597ec9c08822152f46da0b49534ab54c32bee98a4"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_rifle_grenade.sua",
+      "sha256": "7e8c529aa3b76ee4009e679620ec967279aee921e3bbd61626a930986123bdcb"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_sharpshooter_rifle.rgm",
+      "sha256": "c1390f86f94397696a3cf91f478399de74927678b0ad70284048ae601f57af56"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_sharpshooter_rifle.sua",
+      "sha256": "1b6e325dba31c40e44a1920e993deea6b064f41b9d9d8fb918cc6009783687dc"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_sten.rgm",
+      "sha256": "325394cf2843d6e3a44550ddd972ba59dfbb3a77d344065e1a68bb303cee6d67"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_sten.sua",
+      "sha256": "4c2f7701be11740b1cf35d133d2989bbadeef1e94de4509e94567d6e1f38f84d"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_stg44_zf4.rgm",
+      "sha256": "313e86a9274de7ff0d877069e32579769ffca56943a9bdf0ebbd302a8e6e4171"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_stg44_zf4.sua",
+      "sha256": "c9f1c3cf000763be6f0ef677dd2447c6b46bcaa70483df966f3a7c6ca26bcb58"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_thompson.rgm",
+      "sha256": "5095d7f8ef4e42da2fcf7d3386e5af588da66c1c401f990af34cecc5974219c6"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/gameplay/props/hedgefire_thompson.sua",
+      "sha256": "7e79c65ee79c4101bcad826fd6766f9db49b34f04fdc751f0d65d0f0573c118a"
     },
     {
       "path": "Hedgefire/Data/art/models/gameplay/props/m1919a6_lmg.rgm",

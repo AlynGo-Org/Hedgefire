@@ -34,6 +34,7 @@ const squadWeapons = require('./lib/squad-weapons');
 const weaponProduction = require('./lib/weapon-production');
 const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const garrisonOccupants = require('./lib/garrison-occupants');
+const unitIcons = require('./lib/unit-icons');
 const {createCopier, readUcs, eachString, sameUpgrade, tables} = require('./lib/blitzkrieg-copy');
 const {createSource} = require('./lib/blitzkrieg-source');
 
@@ -398,6 +399,7 @@ for (const relative of placedFiles.filter(relative => !files.has(relative) && wr
   weaponProduction.apply(relative, data);
   blitzkriegVehicles.apply(relative, data);
   garrisonOccupants.applySquad(relative, data);
+  unitIcons.apply(relative, data);
   planned.push({relative, from: null, candidate: lib.rebuild(original, data), gates: 0});
 }
 

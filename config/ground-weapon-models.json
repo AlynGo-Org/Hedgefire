@@ -1,0 +1,32 @@
+{
+  "design": "docs/weapon-production.md, section 4",
+  "note": "The model a weapon lies on the ground with, where no stock prop is that weapon's (owner, 2026-12-16: the stand-ins of 2026-12-02, the MP44 and the BAR, made different weapons look alike). Each is the weapon's own model as a soldier holds it, without the .rgo whose selectors hide it, laid flat (scripts/build-ground-weapon-models.py; Blitzkrieg's Thompson prop is the held model in the same way). source: under art/models, read from the mod's own copy of Blitzkrieg's art first, then the stock archives. keep or hide: parts of the mesh by name, the others gathered into a point. stand: kept upright on its tripod. mg42_hmg: the planted gun of Hedgefire's held model (scripts/build-held-weapon-models.py runs first), without its sandbags.",
+  "models": {
+    "thompson": {"source": "races/allies/soldiers/weapons/m1a1_thompson"},
+    "m3_grease_gun": {"source": "races/allies/soldiers/weapons/m3_greasegun"},
+    "sten": {"source": "races/commonwealth/soldiers/weapons/sten_sub_mg", "hide": ["CW_Sten_Sub_Silencer"]},
+    "m2_flamethrower": {"source": "races/allies/soldiers/weapons/flamethrower"},
+    "sharpshooter_rifle": {"source": "races/commonwealth/soldiers/weapons/lee_enfield_mk1", "hide": ["M9A1"]},
+    "rifle_grenade": {"source": "races/commonwealth/soldiers/weapons/lee_enfield_mk1", "hide": ["CW_Enfield_Scope"]},
+    "boys_rifle": {"source": "races/commonwealth/soldiers/weapons/boys_at_rifle"},
+    "m12_shotgun": {"source": "races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun"},
+    "m1941": {"source": "weapons/american/small_arms/m1941_lmg/m1941_lmg"},
+    "cal50": {"source": "weapons/american/small_arms/m2hb_hmg/m2hb_hmg", "stand": true,
+              "keep": ["AL_50cal_gun", "AL_50cal_gun_goblins", "AL_50cal_gun_holder", "AL_50cal_tripod", "AL_50cal_Tripod_Goblins", "AL_50cal_ammo_box", "AL_50cal_Ammobelt"]},
+    "mg42_hmg": {"source": "races/axis/soldiers/weapons/hedgefire_mg42_hmg_held", "stand": true,
+                 "keep": ["hsmg42h", "hsmg42h_Goblins", "hsmg42h_Reloading_Lid", "hsmg42h_Heavy_Tripod_Ammo_Box",
+                          "hsmg42h_Heavy_Tripod_Cradle", "hsmg42h_Heavy_Tripod_Back_Frame", "hsmg42h_Heavy_Tripod_Front_leg", "hsmg42h_Heavy_Tripod_Mid_Frame",
+                          "hsmg42h_Heavy_Tripod_UpperFrontLeg", "hsmg42h_Heavy_Tripod_Back_LegR", "hsmg42h_Heavy_Tripod_Back_LegL", "hsmg42h_Heavy_Tripod_Pin",
+                          "hsmg42h_Clips", "hsmg42h_Ammobelt"]},
+    "mp40": {"source": "races/axis/soldiers/weapons/mp40"},
+    "fg42": {"source": "races/panzerelite/soldiers/weapons/fg42"},
+    "g43": {"source": "races/axis/soldiers/weapons/g43_rifle"},
+    "g43_scoped": {"source": "races/axis/soldiers/weapons/g43 sniper rifle"},
+    "stg44_zf4": {"source": "weapons/german/small_arms/stg_44_smg/stg_44_smg", "hide": ["StG44_Zielgeraet"]},
+    "flammenwerfer": {"source": "races/axis/soldiers/weapons/flamethrower", "hide": ["Ax_Acs_flamethrower_Mask"]},
+    "pzb39": {"source": "races/commonwealth/soldiers/weapons/boys_at_rifle"},
+    "grb39": {"source": "races/commonwealth/soldiers/weapons/boys_at_rifle"}
+  },
+  "shared": [["boys_rifle", "pzb39", "grb39"]],
+  "shared_note": "The Panzerbuchse 39 and the Granatbuchse 39 show the Boys rifle, as in the soldier's hands: no archive, Blitzkrieg's included, holds a model of either. The M9 bazooka and its M6A3C rockets, and the two Panzerschrecks, are one weapon."
+}

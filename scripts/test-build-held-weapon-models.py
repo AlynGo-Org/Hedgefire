@@ -1121,6 +1121,31 @@ class LightMachineGunMotionTests(unittest.TestCase):
             self.assertIn(step.source, nodes)
             self.assertIn(step.target, nodes)
 
+    def test_no_other_motion_object_has_its_layers(self):
+        """Of two objects of one soldier with a layer of one name only the later one's plays: under the stock
+        MG42's layer name, the copy's no-weapon node left a soldier holding the Bren or the MG42 unposed."""
+        import relic_chunky as rc
+
+        def layers(data):
+            root = next(c for c in build.chunk(rc.read(data).chunks, b'MTRE').children if c.cid == b'NODE')
+            return {path for path in build.node_paths(root) if path.count('|') == 1}
+
+        blueprint = 'art/models/races/common/completemotiontree.abp'
+        own = layers(self.built['files'][self.base + '.rgo'])
+        self.assertTrue(own)
+        text = (build.DATA / blueprint).read_text(encoding='latin-1')
+        archive = build.Archive('WW2/Archives/WW2ArtHigh.sga')
+        seen = 0
+        for path in {build.resolve(blueprint, entry) for entry in build.entries(text)} - {self.base}:
+            file = build.DATA / (path + '.rgo')
+            data = file.read_bytes() if file.is_file() else archive.read(path + '.rgo')
+            if data is None or b'MTRE' not in data:
+                continue
+            seen += 1
+            with self.subTest(model=path):
+                self.assertFalse(own & layers(data))
+        self.assertGreater(seen, 10)
+
     def test_its_gun_variables_are_the_two_lists(self):
         import relic_chunky as rc
         _, variables, _ = rc.read_variables(build.chunk(self.rgo.chunks, b'DTBP').data)

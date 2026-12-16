@@ -165,7 +165,8 @@ function Hedgefire_WeaponProduction_Deliver(player, army, squad, weapon)
 		data.next[key] = slot
 		local group = EGroup_CreateIfNotFound("hedgefire_weapon_production_ground")
 		EGroup_Clear(group)
-		Util_CreateEntities(nil, group, weapon.ground, World_Pos(x, anchor.y, z), 1)
+		-- Facing a point 100 m along x, as Hedgefire_SquadWeapons_Place does: without one it can stand upright.
+		Util_CreateEntities(nil, group, weapon.ground, World_Pos(x, anchor.y, z), 1, World_Pos(x + 100, anchor.y, z))
 		tally.laid = tally.laid + 1
 	end
 	Squad_Destroy(squad)

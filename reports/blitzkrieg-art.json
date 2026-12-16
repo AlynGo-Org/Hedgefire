@@ -2655,6 +2655,41 @@
    "bytes": 160
   },
   {
+   "file": "art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun.muax",
+   "sha256": "7898268c1602abca98bdb98a06b47a54971997874d3d45a1146b24b9e8505691",
+   "bytes": 388
+  },
+  {
+   "file": "art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun.rgm",
+   "sha256": "f94d35584d8709e0b8b1dd6cce7659463d76a5ffc8f8f6a1a467c4c26ee45d94",
+   "bytes": 19401
+  },
+  {
+   "file": "art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun.rgo",
+   "sha256": "920fc14cb101b0dd8cba19044626f9b8c51723420bc7e863c772749f48dc2c14",
+   "bytes": 5861
+  },
+  {
+   "file": "art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun.sua",
+   "sha256": "8a65df4e7fa8f63634c5905fb35abe2994e86be8cb6a1174a772ced45bc402c0",
+   "bytes": 160
+  },
+  {
+   "file": "art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun/model/m12_glossiness.rgt",
+   "sha256": "b0bc7915b93ce0489c0df0ec3653d659a97544b3f35e28ced63e99105bdbd964",
+   "bytes": 45074
+  },
+  {
+   "file": "art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun/model/m12_sh_diffuse.rgt",
+   "sha256": "6a15d281d39a43c48ec1f41320df145066bf96f9b3addc9e0433988eed50fd91",
+   "bytes": 79710
+  },
+  {
+   "file": "art/models/races/allies/soldiers/weapons/m12_trenchgun/m12_trenchgun/model/m12_specular.rgt",
+   "sha256": "21bcbc0daa2e00ddb893efe26df8e0de428105aec9dcf274250eb5feaa243029",
+   "bytes": 44952
+  },
+  {
    "file": "art/models/races/allies/soldiers/weapons/m1903_springfield_grenade_launcher.muax",
    "sha256": "696e8368468d5e0c7358c8e2a56f9395b1f7b1a9a4f0c2ebb8bd1d7df3a10930",
    "bytes": 384
@@ -12500,6 +12535,51 @@
    "bytes": 84462
   },
   {
+   "file": "art/models/weapons/german/small_arms/stg_44_smg/stg_44_smg.abp",
+   "sha256": "7506b7ff7952b5bc1d2af8ed819b7bf6fd184f129c8788155c6d988c070c0144",
+   "bytes": 30
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/stg_44_smg/stg_44_smg.muax",
+   "sha256": "7898268c1602abca98bdb98a06b47a54971997874d3d45a1146b24b9e8505691",
+   "bytes": 388
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/stg_44_smg/stg_44_smg.rgm",
+   "sha256": "c659c8440601fc07d643b95e7d62b997f22db35b9b8398a7ed9f726342a4256f",
+   "bytes": 69679
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/stg_44_smg/stg_44_smg.rgo",
+   "sha256": "6849e839b8355b718057d70b0402a39be33ea7fae47e6dd2a8658e595128a59c",
+   "bytes": 4181
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/stg_44_smg/stg_44_smg.sua",
+   "sha256": "19dcbc1c3289984bd018a792d9b2aa982fa0c1e98b5fd039ef47c8d9374509ac",
+   "bytes": 160
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/stg_44_smg/textures/stg_44_smg_dif.rgt",
+   "sha256": "4aaef627a1790ebb3ba9ed7c4e0425fa84fcf8236e87b8b52f71cb7f8e00a514",
+   "bytes": 111212
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/stg_44_smg/textures/stg_44_smg_gls.rgt",
+   "sha256": "9e96a65e017eaa19c2823609794defa0b46f9abe5d6f97df1d6e92bf29efbe9c",
+   "bytes": 90182
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/stg_44_smg/textures/stg_44_smg_nrm.rgt",
+   "sha256": "58c6291ca8d39db6ca798ef358fa06594d134238b4c1f91ff89f5fb6b2dde39b",
+   "bytes": 282316
+  },
+  {
+   "file": "art/models/weapons/german/small_arms/stg_44_smg/textures/stg_44_smg_spc.rgt",
+   "sha256": "950585879c9e4230e20e8490959adf27e246dd7c2dda42afa171c58a9f26df3b",
+   "bytes": 87073
+  },
+  {
    "file": "art/models/weapons/heavy_machineguns.muax",
    "sha256": "97a1ef4e9d6881b169c34baa670a07cc7ad1ab485250b12e88a1377072ad9114",
    "bytes": 392
@@ -13690,6 +13770,11 @@
    "bytes": 1074
   },
   {
+   "file": "art/ui/ingame/symbols/vehicle_allied_deuce_symbol.rgt",
+   "sha256": "f045e2a83f61bd7ddd075d4d0d25f44a9fa2a6ae0f2175ae5de82c533ec26d85",
+   "bytes": 1074
+  },
+  {
    "file": "art/ui/ingame/symbols/vehicle_allied_jeep_50cal_armored_symbol.rgt",
    "sha256": "f6a3ade061b613abf97854f55b77719f1a524edb1753f987ea30ea3f3d74161f",
    "bytes": 1047
@@ -13940,6 +14025,11 @@
    "bytes": 1076
   },
   {
+   "file": "art/ui/ingame/symbols/vehicle_axis_panther_ausf_g_symbol.rgt",
+   "sha256": "b42a2b989789d86b722e704a491b4d0bf268c855fc9ac62a6a5d707990c8482d",
+   "bytes": 1076
+  },
+  {
    "file": "art/ui/ingame/symbols/vehicle_axis_panzer_iv_skirts_symbol.rgt",
    "sha256": "ba00e136f8095cf3651a987c5b408c1807d589ef761dc4d8d49cbe4a93c8b8e4",
    "bytes": 1031
@@ -14140,6 +14230,11 @@
    "bytes": 1031
   },
   {
+   "file": "art/ui/ingame/symbols/vehicle_pnze_panzer_iv_symbol.rgt",
+   "sha256": "ba00e136f8095cf3651a987c5b408c1807d589ef761dc4d8d49cbe4a93c8b8e4",
+   "bytes": 1031
+  },
+  {
    "file": "art/ui/ingame/tmp/commander/axis/cmdr_axis_blitzkieg_infantry_pillage.rgt",
    "sha256": "effe075e65a33131398e7ac19c8295cbcd683c3c4811a67bdc3a82779fded65a",
    "bytes": 3256
@@ -14323,6 +14418,11 @@
    "file": "art/ui/ingame/vehicles/vehicle_allied_76mm_towed_gun.rgt",
    "sha256": "9dd9695677fb47b65a10539ea14752991c36cc6aaa2828e681b70a92392be295",
    "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/vehicles/vehicle_allied_deuce.rgt",
+   "sha256": "ae4fa1b0b4339b8df1d2e472de04443a7e7426b7eea115f4f0cddfae7f1bfc5b",
+   "bytes": 16997
   },
   {
    "file": "art/ui/ingame/vehicles/vehicle_allied_deuce_ammo.rgt",
@@ -14580,6 +14680,11 @@
    "bytes": 16995
   },
   {
+   "file": "art/ui/ingame/vehicles/vehicle_axis_panther_ausf_g.rgt",
+   "sha256": "cd764cc99d4af1aa44134507b1234efb89391a817025c808fe725a5e5990c20d",
+   "bytes": 3410
+  },
+  {
    "file": "art/ui/ingame/vehicles/vehicle_axis_panzer_iv_skirts.rgt",
    "sha256": "03a5f9a96c3cf27b4040e44068a22c2a8efcfdab3a3d96c46bb8ab2ac64c165a",
    "bytes": 3172
@@ -14783,6 +14888,11 @@
    "file": "art/ui/ingame/vehicles/vehicle_pnze_panzer4_beobachtung.rgt",
    "sha256": "77e834afb60a33d5d098733c444d4ba8bd4f052d74dfb830c7011ce3b01a92a9",
    "bytes": 16995
+  },
+  {
+   "file": "art/ui/ingame/vehicles/vehicle_pnze_panzer_iv.rgt",
+   "sha256": "7779b0295ae506e663b701a4e3ff8a683a825636ee33e85988ee32e6b159cfca",
+   "bytes": 2369
   },
   {
    "file": "art/ui/ingame/weapons/weapon_bazooka_m6a3c.rgt",
@@ -15005,6 +15115,11 @@
    "bytes": 2059
   },
   {
+   "file": "sound/weapons/cw_37mm/cw_stuart_shotgun_blas2.bsc",
+   "sha256": "8708d77dee49f85a3bbd63ecc951162eb305a211257e4c2c044ba9ae4b994f25",
+   "bytes": 227
+  },
+  {
    "file": "sound/weapons/flak43g/flak43g_cannon_fire.bsc",
    "sha256": "3b15deca02205ef616af57bd078d967ea46feead93f498b81f2828abf2ce1622",
    "bytes": 10646
@@ -15100,7 +15215,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 433694025,
+ "bytes": 434560976,
  "missing": [
   {
    "sound": "sound/weapons/jeep/jeep_30cal_piercing.bsc",

@@ -8,6 +8,7 @@ const {crc32} = require('node:zlib');
 const localization = require('./lib/localization');
 const weaponProduction = require('./lib/weapon-production');
 const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
+const {config: unitIcons} = require('./lib/unit-icons');
 const kit = path.resolve(__dirname, '..');
 const game = path.dirname(kit);
 const suite = path.join(kit, 'tools/rgd-suite');
@@ -131,15 +132,6 @@ check('The new production option uses a free slot, leaves all existing building 
   requirements.requirement_table.required_3 = template.requirement_table.required_3;
   assert.deepEqual(requirements, template);
   assert.equal(squad.squad_ui_ext.icon_name, config.unit_icon);
-  const texture = path.join(kit, 'workspace/Hedgefire/Data/art/ui/ingame', config.unit_icon.replaceAll('\\', '/') + '.rgt');
-  assert(fs.existsSync(texture), 'The custom production icon must be exported');
-  const iconReport = JSON.parse(fs.readFileSync(path.join(kit, 'reports/elite-mortar-icon-verification.json'), 'utf8'));
-  assert.equal(sha(fs.readFileSync(texture)), iconReport.texture_sha256);
-  assert.deepEqual(iconReport.dimensions, [64, 64]);
-  assert.deepEqual(iconReport.alpha_extrema, [0, 255]);
-  assert.equal(iconReport.dds_rgt_decoded_pixels_identical, true);
-  assert.equal(iconReport.storage_vertical_flip_applied, true);
-  assert.equal(iconReport.native_orientation_verified, true);
 });
 check('The icon basename resolves its build, portrait and symbol resources and uses native mortar UI grouping', () => {
   const icon = squad.squad_ui_ext.icon_name;
@@ -147,22 +139,10 @@ check('The icon basename resolves its build, portrait and symbol resources and u
   assert.equal(squad.squad_ui_ext.selection_group, config.unit_selection_group);
   assert.equal(squad.squad_ui_ext.badge_texture_name, 'allied');
   const basename = icon.split('\\').at(-1);
-  const root = path.join(kit, 'workspace/Hedgefire');
-  const report = JSON.parse(fs.readFileSync(path.join(kit, 'reports/elite-mortar-icon-verification.json'), 'utf8'));
-  assert.equal(report.ui_family_complete, true);
-  assert.equal(report.ui_resource_revision, config.ui_resource_revision);
-  for (const [role, folder, suffix, dimensions] of [
-    ['production', 'units', '', [64, 64]],
-    ['portrait', 'portraits', '_portrait', [104, 72]],
-    ['symbol', 'symbols', '_symbol', [36, 36]],
-  ]) {
-    const relative = `Data/art/ui/ingame/${folder}/${basename}${suffix}.rgt`;
-    const asset = report.ui_family[role];
-    assert.equal(asset.target, 'workspace/Hedgefire/' + relative);
-    assert.deepEqual(asset.dimensions, dimensions);
-    const bytes = fs.readFileSync(path.join(root, relative));
-    assert.equal(sha(bytes), asset.sha256);
-    if (role !== 'production') assert.deepEqual(bytes, fs.readFileSync(path.join(kit, asset.source)));
+  // The textures themselves are checked by scripts/export-unit-icons.py --check (docs/unit-icons.md).
+  assert(basename in unitIcons.drawn, 'The icon must be one that Hedgefire draws');
+  for (const file of [`units/${basename}`, `portraits/${basename}_portrait`, `symbols/${basename}_symbol`]) {
+    assert(fs.existsSync(path.join(kit, 'workspace/Hedgefire/Data/art/ui/ingame', `${file}.rgt`)), `${file}.rgt must be exported`);
   }
 });
 check('Automatic fire, HE barrage and smoke resolve to custom weapons with matching triple range', () => {

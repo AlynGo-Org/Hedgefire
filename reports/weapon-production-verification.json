@@ -1261,67 +1261,75 @@
     },
     {
       "file": "ebps/gameplay/props/hedgefire_thompson_item.rgd",
-      "sha256": "17ff7f68555bf5211e7067f2da33e9033ebabfc47aa00065d94c9c606d0e865d"
+      "sha256": "d4ecb1e7b4c893cb1cfcf4dc7d633ed8d656df6ece652a03adc5fe9c542c1188"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_m2_flamethrower_item.rgd",
-      "sha256": "e5030cb7a371e5e58d0357b82a8778c696b81623656a261ad883f6b609bb065f"
+      "sha256": "55ea4a40d205b3ef95c0ad86303d172545b06a92604762efefeb85cb1cfa62eb"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_sharpshooter_rifle_item.rgd",
-      "sha256": "0af1e9cf3929cd27d4e77b48b67ba7008fb196a90fe9c829f00a920ba453dfd0"
+      "sha256": "205025743cb03c9aaffc76699cadb5299c81f17fc8fc486dc96c6b8a5184e667"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_rifle_grenade_item.rgd",
-      "sha256": "8a4760b8bf88553d6ee8542f91e068765b844aef2f832b4ee3dbdaa91223e8d8"
+      "sha256": "ee8b2c5f8b669c90915f662bab06a4b4f4354a0cbd957a7f89d40ba896e2055f"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_m12_shotgun_item.rgd",
-      "sha256": "fe86dffd6d6d5c818843f8b8f394df502137c98f9081985155aef11763e169ce"
+      "sha256": "2ee4f3a8147bf4eef711a2358015ba43c2197ced00adc7ee21e5ab4548c0e3a9"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_m3_grease_gun_item.rgd",
-      "sha256": "7809fafeb84b82cbacda12ac1da5840511333f78fe781c6a85ef048f57264ab5"
+      "sha256": "f13bb6c14872b1f590bbe8fe5957dce4bbd7369f72a058d7e42afbeac531420a"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_sten_item.rgd",
-      "sha256": "43edd1f9048839b1704728f58b7dea3e16bae4e243d8273b6c296f913d1af2e5"
+      "sha256": "34f275a8456236b3ae5d94f441270191f2aa7e4fc9a2c777b5986cea0c1456d1"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_mp40_item.rgd",
-      "sha256": "eb6c82cbbd1b9d517c94d7d230dd4bed1ab4ad1dda03fa4684054bf17860a579"
+      "sha256": "f68a04e235a2b6e0473bcd7a27a303244eaf27831b992d31772b386fbeb33207"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_g43_item.rgd",
-      "sha256": "707b57a77a8e2fee58177bb81390051b2d1e12f3fcb2bc7983b364507d022507"
+      "sha256": "606664e53f0e4e4c738a5be8a81dcba22dbc4568ff29cb9ae9e9b465a8087644"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_fg42_item.rgd",
-      "sha256": "8517c3da5c3f2fabede380bcf7c1b0e5ef7fbbe18ff032e6c640660605c19b0d"
+      "sha256": "464b4043aaf346f2792f138360ff2dcd832ff27df62c7487e317df3936c3c72e"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_flammenwerfer_item.rgd",
-      "sha256": "220212ee81d6cf0f2b9dd3542ebe2f1d3186ad2baa0c0d25669dca6cd065859b"
+      "sha256": "5660d7718e22f725af691f38d88d0122c1f5ea34b5625574732668a65c258e4e"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_grb39_item.rgd",
-      "sha256": "cc6f568c877a7e60a1b06a21bdb551c77034aaf8b9665748b9d3571287d500fe"
+      "sha256": "b96bff33fe8399185aa4c1fccdb5ac96a08993542e0dccac517622a406056cde"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_pzb39_item.rgd",
-      "sha256": "878e54e49f752bde6bdcbaf43a3b043e78aa67a45a48afb8a32b08898708b05f"
+      "sha256": "a062b868c7c6439f2f9d57c84feec362d624ed7aab35ffbab08323dd441955d6"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_stg44_zf4_item.rgd",
-      "sha256": "c9c541c6f9c22dbf2226f081b1df116634cafe559bfd2e688320b302af4184dc"
+      "sha256": "e1f668a339e76e424a0bcd3a06393ce757ea57c4dbef561920894387079d8314"
     },
     {
       "file": "ebps/gameplay/props/hedgefire_g43_scoped_item.rgd",
-      "sha256": "4d9d8ee153f41046d19093758686ad62edbad432113ebf9156616e467226e2fd"
+      "sha256": "907ef2afd78f655ac841013f4ac1e1219a516b0bb6151bf4ff46d7754d48baf3"
     },
     {
       "file": "ebps/gameplay/props/allied_boys_at_rifle_item.rgd",
-      "sha256": "7638166d52470ee6b160f60929d68b49a972229f4f097658d23ae13cf775fe0d"
+      "sha256": "a969114552670f7f92d48e9a73b8e5fd08b1cf681d393de3ff43f60aca17c171"
+    },
+    {
+      "file": "ebps/gameplay/props/allied_50cal_hmg_squad_item.rgd",
+      "sha256": "93bdfae80ee9b914f3acb48751e40a32a8a8711e835ff0cc20f2d42dfd2dfa6d"
+    },
+    {
+      "file": "ebps/gameplay/props/axis_mg42_hmg_item.rgd",
+      "sha256": "2a35283c59797293d946fcf9a198110d1c8448688f23c6472ed11d9ecaa2dd67"
     },
     {
       "file": "ebps/races/allies/hedgefire_weapons/hedgefire_weapon_bazooka.rgd",
@@ -1951,7 +1959,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_weapon_production.scar",
-      "sha256": "1642630fd1d2653a98041f637af6e836993e3cec1bbfb9b7b6aeab95c61561be"
+      "sha256": "34140b08f975e8d501db884f4e20c818b316538dd0c6ab95db6386aeca9636fc"
     },
     {
       "file": "Data/scar/scarutil.scar",

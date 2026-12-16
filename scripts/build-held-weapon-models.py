@@ -41,6 +41,7 @@ DATA = KIT / 'workspace/Hedgefire/Data'
 REPORT = KIT / 'reports/held-weapon-models.json'
 # The art scripts/copy-blitzkrieg-art.py copies into the same tree: its files, not strays of this build.
 BLITZKRIEG_ART = KIT / 'reports/blitzkrieg-art.json'
+GROUND_MODELS = KIT / 'config/ground-weapon-models.json'
 BLITZKRIEG_COPIES = KIT / 'config/blitzkrieg-copies.json'
 RACES = 'art/models/races'
 OWN = 'Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)'
@@ -1225,7 +1226,8 @@ def with_motion(text: str, blueprint: str, model: str) -> str:
 def light_machine_gun_motion(config: dict, earlier: dict) -> dict:
     """Blitzkrieg's light machine guns' motion object (config light_machine_guns): its .rgm, .rga and .sua as
     Blitzkrieg has them, and its .rgo with every gun of taken_off taken as never on (taken_off): the
-    transitions and behaviours that cannot hold then go; a node that cannot hold is refused. Without
+    transitions and behaviours that cannot hold then go; a node that cannot hold is refused. Its tree's layer
+    (layer.from) gets a name of its own (layer.to, as long), or it would stand in the stock object's. Without
     Blitzkrieg's archives, the files built before (`earlier`: path to sha256) are kept while they match.
     Returns the files by path under Data, the base path, what was removed and where they came from."""
     spec = config['light_machine_guns']
@@ -1274,7 +1276,11 @@ def light_machine_gun_motion(config: dict, earlier: dict) -> dict:
                 removed.append(f'transition {step.source} -> {step.target}')
             else:
                 removed.append(f'behaviour {gone.label}')
-    files = {base + '.rgo': relic_chunky.write(rgo), **{base + ext: read(base + ext) for ext in MOTION_EXTENSIONS[1:]}}
+    layer, own = (spec['layer'][key].encode('ascii') for key in ('from', 'to'))
+    written = relic_chunky.write(rgo)
+    if len(layer) != len(own) or layer not in written or own in written:
+        raise ValueError(f'{base}: the layer {layer!r} cannot become {own!r}')
+    files = {base + '.rgo': written.replace(layer, own), **{base + ext: read(base + ext) for ext in MOTION_EXTENSIONS[1:]}}
     return {'base': base, 'files': files, 'removed': removed, 'source': ', '.join(spec['archives'])}
 
 
@@ -1497,9 +1503,11 @@ def main(argv: list[str] | None = None) -> int:
         target = DATA / relative
         if not target.is_file() or target.read_bytes() != data:
             failures.append(f'{relative}: differs from the plan; run --write')
+    # The models weapons lie on the ground with are scripts/build-ground-weapon-models.py's.
+    lying = {f'art/models/gameplay/props/hedgefire_{weapon}{ext}' for weapon in json.loads(GROUND_MODELS.read_text(encoding='utf-8'))['models'] for ext in ('.rgm', '.sua')}
     for stray in sorted((DATA / 'art/models').rglob('*.*')) if (DATA / 'art/models').is_dir() else []:
         relative = stray.relative_to(DATA).as_posix()
-        if relative not in files and relative not in copied:
+        if relative not in files and relative not in copied and relative not in lying:
             failures.append(f'{relative}: not in the plan')
     # What this build owns: a planned file as it is on disk when it matches the plan; else the record of the
     # last run that wrote it, so that a run that failed before writing does not take over files it never

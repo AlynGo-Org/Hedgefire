@@ -192,7 +192,11 @@ twice (the stock DLC1 list dropped the MP40 that Pioneers list themselves).
    reloads, the Bren's and MG42's bipods: 11). So it moves only a soldier holding the M1919A6, the M1941
    or the MG34, and the stock MG42 and the Bren keep the stock motion alone. Both detail levels use this
    one copy (3.1 MB). Without Blitzkrieg installed, the files built before are kept while they match the
-   report. The StG44 is held as the stock MP44 (the same rifle): Blitzkrieg's scoped model needs its
+   report. Its tree's layer has a name of its own (`light_machine_guns.layer`, 2026-12-16): the copy kept the
+   stock object's, `mg42-light`, and of two objects of one soldier with a layer of one name only the later
+   one's plays, so from 2026-12-06 the copy's no-weapon node stood in for a soldier holding the Bren or the
+   stock MG42: his arms spread, the gun at his feet (owner's report; `weapon_looks`, run `20261216T112057Z`;
+   held again in the runs after). `test-build-held-weapon-models` refuses a shared layer name. The StG44 is held as the stock MP44 (the same rifle): Blitzkrieg's scoped model needs its
    submachine gun motion, whose animation file is 8.5 MB, for this one weapon.
 
 ### The gun set up in front of a held gunner

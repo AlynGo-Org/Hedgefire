@@ -27,7 +27,11 @@ function Hedgefire_SquadWeapons_Place(centre, ground, count, next)
 	for n = 1, count do
 		local offset = offsets[math.mod(next - 1, table.getn(offsets)) + 1]
 		EGroup_Clear(group)
-		Util_CreateEntities(nil, group, ground, World_Pos(centre.x + offset[1], centre.y, centre.z + offset[2]), 1)
+		-- It faces a point 100 m along x: without one, Util_CreateEntities faces it to its own spot, which the
+		-- engine moves to the ground first, so wherever the ground is not at the given height the weapon
+		-- pointed straight up or down, half of it buried (weapon_looks, run 20261216T112057Z).
+		local x, z = centre.x + offset[1], centre.z + offset[2]
+		Util_CreateEntities(nil, group, ground, World_Pos(x, centre.y, z), 1, World_Pos(x + 100, centre.y, z))
 		next = next + 1
 	end
 	return next
