@@ -18,6 +18,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
+const companyCommanders = require('./lib/company-commanders');
 const scarutil = require('./lib/scarutil');
 const layer = require('./lib/crew-flight');
 
@@ -61,6 +62,8 @@ const weaponFiles = stockWeapons.map(relative => {
   const original = lib.readVanilla(relative);
   const data = structuredClone(lib.parse(original).gameData);
   const entry = layer.apply(relative, data);
+  // A gun an engineer builds once a commander node is taken names Blitzkrieg's node (scripts/lib/company-commanders.js).
+  companyCommanders.regate(relative, data);
   return {relative, entry, candidate: lib.rebuild(original, data)};
 });
 for (const relative of modWeapons) {

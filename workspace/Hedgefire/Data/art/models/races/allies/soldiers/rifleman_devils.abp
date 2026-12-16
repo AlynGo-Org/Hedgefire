@@ -1,0 +1,20 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	-- Weapons in Use
+	--"Weapons\\M1_RIFLE",
+	"Weapons\\M1_Carbine",
+	"Weapons\\M3_GreaseGun",
+	"Weapons\\m12_trenchgun\\m12_trenchgun",
+
+	-- Accessories
+	"Weapons\\Mk2 Pineapple Grenade",
+	"Weapons\\Sticky_Bomb",
+
+	-- Main Mesh
+	"devils\\devils_body",
+
+}
+

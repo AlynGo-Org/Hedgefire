@@ -38,6 +38,9 @@ end
 function TZ_GameOption(id)
 	return TZ_GAME_OPTIONS[id]
 end
+-- The part of a case that runs in parts (--part NAME), or nil: what one game cannot hold, such as a second commander
+-- tree bought with points, which the game gives a player once (company_commanders).
+TZ_PART = Misc_IsCommandLineOptionSet("hedgefire_part") and Misc_GetCommandLineString("hedgefire_part") or nil
 
 -- The AI task group a case asks an AI player's production in (AI_DoString with Request_Production). The
 -- stock AI uses groups 0 to 12 and 100, Hedgefire's weapon purchases 13 (hedgefire_weapon_purchase.ai),

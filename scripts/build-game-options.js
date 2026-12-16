@@ -26,6 +26,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
+const companyCommanders = require('./lib/company-commanders');
 const localization = require('./lib/localization');
 const scarutil = require('./lib/scarutil');
 
@@ -181,12 +182,14 @@ verify(has(infantry.allies_commonwealth, 'sbps/races/allies_commonwealth/vehicle
 verify(!has(infantry.allies, 'sbps/races/allies/hedgefire_weapons/hedgefire_weapon_bazooka.rgd'), 'a stand-in counts');
 verify(has(noSoldiers, 'ebps/props/m2_60mm_mortar.rgd') && has(noSoldiers, 'ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd'), 'a team weapon counts as a soldier');
 verify(!has(noSoldiers, 'ebps/races/allies/soldiers/infantry_rifleman.rgd'), 'a rifleman is no soldier');
-// Three trees per army, each a choice and six upgrades, every one a blueprint of the game.
+// Three trees per army, each a choice and its nodes, every one a blueprint of the game: six in a stock tree, sixteen
+// in Blitzkrieg's, which an army has once its trees are built (scripts/lib/company-commanders.js).
 for (const race of RACES) {
-  verify(treesOf(race).length === 3 && commanderTree[race].length === 21, `${race}: ${treesOf(race).length} commander trees, ${commanderTree[race].length} upgrades`);
+  const built = companyCommanders.seeds().find(seed => seed.army === race);
+  verify(treesOf(race).length === 3 && commanderTree[race].length === 3 + (built ? built.nodes.length : 18), `${race}: ${treesOf(race).length} commander trees, ${commanderTree[race].length} upgrades`);
   for (const relative of commanderTree[race]) verify(fs.existsSync(path.join(lib.vanilla, relative)) || fs.existsSync(path.join(lib.source, relative)), `${relative}: no such upgrade`);
 }
-for (const relative of ['upgrade/allied_airborne.rgd', 'upgrade/allied_infantry_02.rgd', 'upgrade/allied_armor_12.rgd']) verify(has(commanderTree.allies, relative), `${relative}: not locked`);
+for (const relative of ['upgrade/allied_airborne.rgd', 'upgrade/hedgefire_bk_allied_infantry_02.rgd', 'upgrade/allied_armor_33.rgd']) verify(has(commanderTree.allies, relative), `${relative}: not locked`);
 for (const relative of ['upgrade/pe_luftwaffe_support.rgd', 'upgrade/pe_scorched_earth_12.rgd', 'upgrade/pe_tank_destroyer_00.rgd'])
   verify(has(commanderTree.axis_panzer_elite, relative), `${relative}: not locked`);
 

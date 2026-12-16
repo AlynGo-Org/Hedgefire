@@ -17,9 +17,8 @@ Everything else is a ruling, recorded below.
 
 ## Tasks
 
-- [ ] **1. The framework.** `config/company-commanders.json`, `scripts/build-company-commanders.js` (`--write`,
-  `--check`, report `reports/company-commanders-verification.json`), a string range in
-  `scripts/lib/localization.js`. The trees and nodes copied; the US race file; `tuning` with the points' prices. Case
+- [x] **1. The framework.** `config/company-commanders.json`, `scripts/lib/company-commanders.js`, the copies in
+  `scripts/build-blitzkrieg-vehicles.js` (ruling 1). The trees and nodes copied; the US race file; `tuning` with the points' prices. Case
   `company_commanders` (stage A): the tester's race has the trees, each of the 48 nodes is bought in its order for its
   price, a node before its parent is refused; red first.
 - [ ] **2. The vehicles' gates** name their nodes for the US (`build-blitzkrieg-vehicles.js`): `blitzkrieg_vehicles` US
@@ -34,3 +33,16 @@ Everything else is a ruling, recorded below.
 
 ## Run record
 
+1. **Ruling: one build.** The trees are copied by `scripts/build-blitzkrieg-vehicles.js`, not by a build of their own: the
+   nodes name the vehicles and the vehicles' gates name the nodes, and one walk of the copier settles both. The trees'
+   own part (what is copied, the race blueprint, the points' prices, the stock gates) is `scripts/lib/company-commanders.js`.
+2. **The trees, 2026-12-17.** `company_commanders --part allied_infantry | allied_airborne | allied_armor`: every node bought
+   in its order for its price, a node refused before its parent, 30 points in all. The game gives a player 30 points
+   once, spent or not, so that each tree needs a run of its own (`--part`, new in the runner). The tree screen looked at in
+   the game: 16 places, the arrows and prices, with no change to the screen files.
+3. **The calls, 2026-12-17.** All 15 army-wide abilities called as a player calls them and paid: the squads come, the fire
+   hurts, the recon plane shows the ground. Two findings: the 250 lb bomb on the stock bomb's range reached nothing (its
+   plane throws it from 75 m; it keeps Blitzkrieg's ranges), and the Observation Squad is refused a drop in the player's own
+   base, as in Blitzkrieg. Runs: Infantry 30 checks, Airborne 38, Armor 26, no failure.
+4. **Ruling: the M10 and the Crocodile** wait for a node now, as in Blitzkrieg; the stock Tank Depot made them for anybody
+   (config `node_squads`).

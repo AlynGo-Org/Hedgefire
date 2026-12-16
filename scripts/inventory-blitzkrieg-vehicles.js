@@ -31,6 +31,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const {sameUpgrade} = require('./lib/blitzkrieg-copy');
+const companyCommanders = require('./lib/company-commanders');
 
 const check = process.argv.includes('--check');
 const CONFIG = path.join(lib.kit, 'config/blitzkrieg-vehicles.json');
@@ -141,8 +142,9 @@ const pageOf = gates => {
 // counts whether or not a stock file has its name.
 const TREE_NODE = new RegExp(config.commander_node_pattern);
 // A node Blitzkrieg keeps as the stock one (the same screen name: its royal_engineers_11) is Hedgefire's
-// state and needs no doctrine (scripts/lib/blitzkrieg-copy.js sameUpgrade).
-const stockNode = relative => stockHas(relative) && sameUpgrade(lib.parse(lib.readVanilla(relative)).gameData, bkData(relative) ?? lib.parse(lib.readVanilla(relative)).gameData);
+// state and needs no doctrine (scripts/lib/blitzkrieg-copy.js sameUpgrade); so is every node of an army whose trees
+// are built (scripts/lib/company-commanders.js).
+const stockNode = relative => companyCommanders.nodeArmy(relative) !== null || stockHas(relative) && sameUpgrade(lib.parse(lib.readVanilla(relative)).gameData, bkData(relative) ?? lib.parse(lib.readVanilla(relative)).gameData);
 const nodes = new Set();
 function treeNodes(table) {
   for (const entry of tables(table)) {
@@ -214,7 +216,7 @@ for (const [squad, reference] of Object.entries(config.references ?? {})) {
 // building sells and no reward grants).
 const sold = new Set(inventory.flatMap(entry => entry.research));
 const gated = [...new Set(inventory.flatMap(entry => entry.squads.flatMap(squad => squad.gates.filter(gate => gate.present).map(gate => gate.upgrade))))]
-  .filter(relative => relative && !stockHas(relative) && !nodes.has(relative) && !sold.has(relative)).sort();
+  .filter(relative => relative && !stockHas(relative) && !nodes.has(relative) && companyCommanders.nodeArmy(relative) === null && !sold.has(relative)).sort();
 const sellers = {};
 if (gated.length) {
   const walk = folder => fs.readdirSync(folder, {withFileTypes: true}).flatMap(entry => entry.isDirectory() ? walk(path.join(folder, entry.name))

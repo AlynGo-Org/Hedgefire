@@ -59,9 +59,18 @@ function stock(relative) {
   return stockCache.get(relative);
 }
 
+// A structure copied from Blitzkrieg (the slit trench and the fortified observation post of the US commander trees:
+// docs/company-commanders.md), which no stock file has: its occupants fight at their own range too, its places are
+// Blitzkrieg's.
+function applyCopy(relative, data) {
+  if (stock(relative) || !isStructure(data)) return null;
+  lib.setField(lib.field(data, 'hold_ext').value, 'use_building_target_scan_radius', config.occupants.use_building_target_scan_radius);
+  return {relative, kind: 'copy', slots: get(get(data, 'hold_ext'), 'num_slots')};
+}
 function apply(relative, data) {
   const original = stock(relative);
-  if (!original || !isStructure(original)) return null;
+  if (!original) return applyCopy(relative, data);
+  if (!isStructure(original)) return null;
   const hold = lib.field(data, 'hold_ext').value;
   lib.setField(hold, 'use_building_target_scan_radius', config.occupants.use_building_target_scan_radius);
   const kind = isHouse(relative, original) ? 'house' : isHeadquarters(original) ? 'headquarters' : 'other';

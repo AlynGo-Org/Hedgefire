@@ -69,9 +69,11 @@
     "sbps/races/allies/soldiers/tank_commander.rgd",
     "sbps/races/allies_commonwealth/soldiers/tank_commander.rgd",
     "sbps/races/axis/soldiers/panzerkommandant_squad_def.rgd",
-    "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.rgd"
+    "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.rgd",
+    "sbps/races/allies/soldiers/engineer_infantry_combat.rgd",
+    "sbps/races/allies/soldiers/ranger_team_build.rgd"
   ],
-  "crew_squads_note": "The one infantry squad of each army this feature brings: Blitzkrieg's Tank Commander, who rides in its vehicles (docs/tank-commander.md; the owner's question of 2026-12-16 where to get the man the tanks have a place for). His stock-scale reference is the Wehrmacht's officer for all four armies, as Blitzkrieg gives the four one price, one build time and one set of hit points.",
+  "crew_squads_note": "The one infantry squad of each army this feature brings: Blitzkrieg's Tank Commander, who rides in its vehicles (docs/tank-commander.md; the owner's question of 2026-12-16 where to get the man the tanks have a place for). His stock-scale reference is the Wehrmacht's officer for all four armies, as Blitzkrieg gives the four one price, one build time and one set of hit points. Since 2026-12-17 also the infantry a building makes for a commander tree (docs/company-commanders.md): the US Combat Engineers and Rangers.",
   "crew_files": [
     "type_veterancy/tp_panzerbesatzung.rgd"
   ],
@@ -232,7 +234,9 @@
     "sbps/races/allies/soldiers/tank_commander.rgd": "sbps/races/axis/soldiers/officer_squad.rgd",
     "sbps/races/allies_commonwealth/soldiers/tank_commander.rgd": "sbps/races/axis/soldiers/officer_squad.rgd",
     "sbps/races/axis/soldiers/panzerkommandant_squad_def.rgd": "sbps/races/axis/soldiers/officer_squad.rgd",
-    "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.rgd": "sbps/races/axis/soldiers/officer_squad.rgd"
+    "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.rgd": "sbps/races/axis/soldiers/officer_squad.rgd",
+    "sbps/races/allies/soldiers/engineer_infantry_combat.rgd": "sbps/races/allies/soldiers/rifleman_squad.rgd",
+    "sbps/races/allies/soldiers/ranger_team_build.rgd": "sbps/races/allies/soldiers/ranger_team.rgd"
   },
   "references_note": "Per squad, the stock squad whose numbers set the copy's scale (design item 5), a vehicle both games hold: the same vehicle where the stock data has it (the US Stuart and Priest: the Commonwealth's; Blitzkrieg left the Priest at its stock numbers), else one of its class: half-tracks (the Autocar 75 mm SP on its M3 chassis too) the M3, light tanks (the M24, the M8 Scott) the Stuart, armoured cars (the M20s) the M8 Greyhound, Shermans the M4, the Jacksons the M10, jeeps and the WC54 the jeep, trucks the CCKW, the Pershing and the Hellcat their stock selves (the agent's calls, 2026-12-09). The M8 Greyhound sets only its own family's scale: Blitzkrieg doubled its hit points and raised its speed by 41 %, more than any other vehicle's (the Stuart's by 17 % and -11 %), so it would have halved the light tanks' hit points. British (2026-12-10, plan 2026-12-10-blitzkrieg-vehicles-british.md ruling 8): the Bren carrier variants the Bren carrier, the Stuart recce the Stuart, the Tetrarchs the Tetrarch, the C15TA trucks the jeep (as the WC54), the Daimler scout and armoured cars the M8 Greyhound (the light armoured car, as the M20s), the British T48, Autocar, M16 and M21 the M3, the Crusader AA and the Comet the Cromwell, the Sherman V the US M4 Sherman (the 75 mm Sherman: the Firefly would price it at 286 manpower and 50 fuel), the Achilles the US M10, the gun Churchills the Churchill; the Kangaroo, Staghound and AVRE copies stand on stock entities, which no scale touches. Wehrmacht (2026-12-10, plan 2026-12-10-blitzkrieg-vehicles-wehrmacht ruling 8): the 251 variants and the Sd.Kfz. 11 the stock 251, the 250/9 the Panzer Elite's 250, the 234s the stock 234 armoured car, the Panzerwerfer the Stuka half-track, the Flakpanzer 38 and the Möbelwagen the Ostwind, the Panzer III and IV variants the Panzer IV, the StuGs, Jagdpanzers and the StuPa the StuG IV, the Grille the Hummel, the Nashorn the Marder III, the Panther D the Panther, the Tiger late and the Sturmtiger the Tiger, the reward Tiger ace the stock Tiger ace, every copy of a stock squad itself. Panzer Elite (2026-12-10, plan 2026-12-10-blitzkrieg-vehicles-panzer-elite ruling 5): the half-tracks of the 250 family and the Flak Opel Blitz on the 250, the ambulance on the 251, the 221 with the PzB 41 on the 221, the 234/4 on the 234 armoured car, the recon motorcycle on the stock one; the Panzer III and IV variants on the Wehrmacht Panzer IV, as the Wehrmacht copies (the Panzer Elite Panzer IV squad is no vehicle a player builds: its stock entity holds no weapon and costs 300 manpower, 40 fuel and 30 s where the Panzer IV costs 410, 80 and 55; on it they took those prices, found 2026-12-10, run 20261210T133124Z), the short one on the short one, the Panthers on the Panther, the Tigers and the Tiger aces on the Wehrmacht's, the Hetzers on the Hetzer, the Wespe on the Hummel, the Marder and the Nashorn on the Marder III, the Geschützwagens on the stock Geschützwagen, the Jagdpanzer IVs on the StuG IV (as the Wehrmacht's), the Jagdpanther, Jagdtiger and Ferdinand on the Jagdpanther.",
   "number_references": {
@@ -1249,6 +1253,92 @@
       "army": "allies",
       "building": "ebps/races/allies/buildings/barracks.rgd",
       "squads": [
+        {
+          "file": "sbps/races/allies/soldiers/engineer_infantry_combat.rgd",
+          "stock": false,
+          "crew": true,
+          "cell": 11,
+          "page": "main",
+          "gates": [
+            {
+              "kind": "required_entity_upgrade",
+              "upgrade": "upgrade/convert_ambient_building_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
+        {
+          "file": "sbps/races/allies/soldiers/ranger_team_build.rgd",
+          "stock": false,
+          "crew": true,
+          "cell": 6,
+          "page": "both",
+          "gates": [
+            {
+              "kind": "required_in_territory",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_airborne.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_armor.rgd",
+              "present": false,
+              "reason": "usage_and_display"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry_21.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_player_upgrade",
+              "upgrade": "upgrade/allied_infantry.rgd",
+              "present": true,
+              "reason": "usage"
+            },
+            {
+              "kind": "required_structure",
+              "present": true,
+              "reason": "usage"
+            }
+          ]
+        },
         {
           "file": "sbps/races/allies/soldiers/tank_commander.rgd",
           "stock": false,
@@ -5088,9 +5178,65 @@
     {
       "pattern": "/mortar/grw34_81mm_mortar_airburst\\.rgd$",
       "reference": "weapon/axis/ballistic_weapon/mortar/grw34_81mm_mortar.rgd"
+    },
+    {
+      "pattern": "/anti_tank_gun/m5_76mm_gunnest_atg",
+      "reference": "weapon/allies/ballistic_weapon/anti_tank_gun/m1_57mm_atg.rgd",
+      "range_factor": 1.5
+    },
+    {
+      "pattern": "/grenade/airborne_grenade_smoke",
+      "reference": "weapon/allies/ballistic_weapon/grenade/smoke_grenade.rgd"
+    },
+    {
+      "pattern": "/grenade/mine_throw",
+      "reference": "weapon/allies/ballistic_weapon/grenade/sticky_bomb.rgd"
+    },
+    {
+      "pattern": "/grenade/(mk3_grenade|mkii_a1_grenade_building)",
+      "reference": "weapon/allies/ballistic_weapon/grenade/mkii_a1_grenade.rgd"
+    },
+    {
+      "pattern": "/mortar/m2_107mm_mortar(_barrage|_victor|_incendiary)",
+      "reference": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar_barrage.rgd",
+      "ranges": null
+    },
+    {
+      "pattern": "/mortar/m2_107mm_mortar\\.rgd$",
+      "reference": "weapon/allies/ballistic_weapon/mortar/m2_60mm_mortar.rgd",
+      "ranges": null
+    },
+    {
+      "pattern": "/tank_gun(_he)?/(m3_90mm_pershing|t15e2_90mm)",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_gun.rgd"
+    },
+    {
+      "pattern": "/barrage_weapon/offmap_allies_mortars",
+      "reference": "weapon/allies/barrage_weapon/offmap_axis_mortars.rgd"
+    },
+    {
+      "pattern": "/barrage_weapon/offmapartillery_long_tom",
+      "reference": "weapon/allies/barrage_weapon/offmapartillery.rgd"
+    },
+    {
+      "pattern": "/heavy_machine_gun/m2hb_tripod_dummy",
+      "reference": null
+    },
+    {
+      "pattern": "/rifle/m1_carbine_airborne",
+      "reference": "weapon/allies/small_arms/single_fire/rifle/m1_carbine.rgd"
+    },
+    {
+      "pattern": "/rifle/m1_garand_rifle_(rangers|weapon_crew)",
+      "reference": "weapon/allies/small_arms/single_fire/rifle/m1_garand_rifle.rgd"
+    },
+    {
+      "pattern": "^weapon/plane_weapons/plane_250lb_bombs",
+      "reference": "weapon/plane_weapons/five_hundred_pound.rgd",
+      "ranges": null
     }
   ],
-  "weapon_references_note": "Per weapon this build copies, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot item an ammunition or long-range ability gives, a barrage, a wreck's cook-off), the first entry whose pattern its Blitzkrieg path matches gives the stock weapon it is scaled against, one Blitzkrieg holds too, so that the ratio is Blitzkrieg's own balance (the agent's calls by role, 2026-12-09): the 75 mm and 76 mm tank guns, their HE, HEAT, HVAP and stun rounds, the Autocar's and the M8 Scott's 75 mm the M4 Sherman's 75 mm gun (Blitzkrieg holds no version of the stock upgunned 76 mm, so it cannot set a ratio); the 90 mm guns the Pershing's; the 37 mm guns the Greyhound's, but the Stuart's 37 mm HE the 75 mm gun and the Jumbo's 76 mm HEAT shot the Greyhound's 37 mm gun, each a gun that hits as it does (an area round, a direct hit: config/blitzkrieg-copies.json scale.area_radius), or its damage would stay on Blitzkrieg's scale; the Sherman 105's howitzer and the Priest's the stock 105 mm howitzer, the Sherman 105 at the Sherman's ranges, the Priest at Blitzkrieg's (its barrage reaches as its ability does); the T48's 57 mm the stock 57 mm gun; the Autocar's HE shot (Blitzkrieg's 251/22 Pak 40) the stock Geschuetzwagen's Pak 40; the jeep's recoilless rifle the stock one; the M21's 81 mm mortar the stock 60 mm mortar, as the US 81 mm team follows it (config/blitzkrieg-weapons.json); the Calliope jeep's rockets the Calliope's; the .50 cal mounts their stock mounts. `ranges`: the stock weapon whose ranges it takes, null to keep Blitzkrieg's, absent the reference's. `range_factor` multiplies them after, for a long-range mode: Blitzkrieg's own range over its reference gun's (the M8 Scott's long range 90 m and the Sherman 105's indirect fire 95 m over the 75 mm gun's 60 m, the Autocar's high-angle fire 200 m over 60 m). A null reference keeps Blitzkrieg's numbers: a destroyed vehicle's ammunition cooking off and its fuel burning, which no stock weapon does (Blitzkrieg's infantry has the stock hit points, 65 to 80). British (2026-12-10): the 17-pounder the Firefly's, the 2-pounders the Tetrarch's, the Churchill's QF 75 mm (a direct hit) the Churchill's 6-pounder; the Comet's 77 mm, whose rounds hit by an area, and every high-explosive round the Cromwell's 75 mm; the Crusader's 20 mm (an area round) the Bofors, Blitzkrieg's own area round, where the stock 20 mm guns hit directly; the Dingo's Bren the Bren carrier's; the Wasp's flamethrower the British infantry flamethrower's, reaching half as far again as it, as Blitzkrieg's does (30 m against 20; the Crocodile's flame projector hits by an area); its burning ground the incendiary mortar's (Blitzkrieg's holds the same numbers); the Stuka bomb that Blitzkrieg's Royal Engineers sappers detonate when held with hold ground on (a self-destruction) the stock 500-pound bomb. The Churchill 95 mm's howitzer the Tetrarch CS's (the stock British close-support tank howitzer), its indirect mode reaching 2.33 times as far as its direct one, as Blitzkrieg's does (140 m against 60); the Sherman V's 75 mm and its high-explosive round the M4's 75 mm (the same gun) and its hull machine gun the stock hull M1919A4. The Tulip's RP-3 rockets, fired from a tank as the Calliope's are, the Calliope's, reaching four fifths as far as it, as Blitzkrieg's do (200 m against 250). Wehrmacht (2026-12-10, plan ruling 8 and the Run record): each weapon on a stock weapon of its role that hits as it does: the half-tracks' 37 mm and the PzB 41 on the Panzer Elite's 37 mm half-track gun; every 75 mm short gun and high explosive round (and the 37 mm and 50 mm ones) on the stock short 75 mm; the long 75 mm guns on the Panzer IV's, the Jagdpanzer IV/48's Pak 39 on the Hetzer's, the IV/70's L/70 (a direct hit, where Blitzkrieg's Panther gun hits by an area) and the StuG's direct-fire gun on the StuG's; the Panther guns on the Panther's, the 88 mm guns on the Tiger's, the Koenigstiger's and the Nashorn's on the King Tiger's and the Jagdpanther's; the StuH 42's indirect 105 mm on the US 105 mm, the 150 mm guns (the Grille's, the StuPa's, the Sturmtiger's rocket) on the Hummel's; the Panzerwerfer on the Nebelwerfer reaching 0.71 times as far, as in Blitzkrieg; the long-range modes keep Blitzkrieg's reach over their guns; the 88 mm fire direction and the Wgr 40 barrage keep Blitzkrieg's ranges. Panzer Elite (2026-12-10): the Wespe's 105 mm on the US 105 mm, its airburst keeping Blitzkrieg's ranges; the King Tiger's and the Jagdtiger's high explosive rounds and the King Tiger's modes on the King Tiger's gun, the Jagdtiger's 128 mm, the Elefant's 88 mm and the Jagdpanther's dead shot on the Jagdpanther's, the long-range modes keeping Blitzkrieg's reach over their guns; the Hetzer Flamm's projector on the Crocodile's; the 234/4's Pak 40 (an area round in Blitzkrieg) on the Panzer IV's gun; the Flak Opel Blitz's 20 mm on the Flak 38; the 250 mortar half-track's airburst round (its WGr 39 upgrade, which Blitzkrieg names with a leading space: config name_fixes) on the stock 81 mm mortar, the same gun at the same ranges.",
+  "weapon_references_note": "Per weapon this build copies, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot item an ammunition or long-range ability gives, a barrage, a wreck's cook-off), the first entry whose pattern its Blitzkrieg path matches gives the stock weapon it is scaled against, one Blitzkrieg holds too, so that the ratio is Blitzkrieg's own balance (the agent's calls by role, 2026-12-09): the 75 mm and 76 mm tank guns, their HE, HEAT, HVAP and stun rounds, the Autocar's and the M8 Scott's 75 mm the M4 Sherman's 75 mm gun (Blitzkrieg holds no version of the stock upgunned 76 mm, so it cannot set a ratio); the 90 mm guns the Pershing's; the 37 mm guns the Greyhound's, but the Stuart's 37 mm HE the 75 mm gun and the Jumbo's 76 mm HEAT shot the Greyhound's 37 mm gun, each a gun that hits as it does (an area round, a direct hit: config/blitzkrieg-copies.json scale.area_radius), or its damage would stay on Blitzkrieg's scale; the Sherman 105's howitzer and the Priest's the stock 105 mm howitzer, the Sherman 105 at the Sherman's ranges, the Priest at Blitzkrieg's (its barrage reaches as its ability does); the T48's 57 mm the stock 57 mm gun; the Autocar's HE shot (Blitzkrieg's 251/22 Pak 40) the stock Geschuetzwagen's Pak 40; the jeep's recoilless rifle the stock one; the M21's 81 mm mortar the stock 60 mm mortar, as the US 81 mm team follows it (config/blitzkrieg-weapons.json); the Calliope jeep's rockets the Calliope's; the .50 cal mounts their stock mounts. `ranges`: the stock weapon whose ranges it takes, null to keep Blitzkrieg's, absent the reference's. `range_factor` multiplies them after, for a long-range mode: Blitzkrieg's own range over its reference gun's (the M8 Scott's long range 90 m and the Sherman 105's indirect fire 95 m over the 75 mm gun's 60 m, the Autocar's high-angle fire 200 m over 60 m). A null reference keeps Blitzkrieg's numbers: a destroyed vehicle's ammunition cooking off and its fuel burning, which no stock weapon does (Blitzkrieg's infantry has the stock hit points, 65 to 80). British (2026-12-10): the 17-pounder the Firefly's, the 2-pounders the Tetrarch's, the Churchill's QF 75 mm (a direct hit) the Churchill's 6-pounder; the Comet's 77 mm, whose rounds hit by an area, and every high-explosive round the Cromwell's 75 mm; the Crusader's 20 mm (an area round) the Bofors, Blitzkrieg's own area round, where the stock 20 mm guns hit directly; the Dingo's Bren the Bren carrier's; the Wasp's flamethrower the British infantry flamethrower's, reaching half as far again as it, as Blitzkrieg's does (30 m against 20; the Crocodile's flame projector hits by an area); its burning ground the incendiary mortar's (Blitzkrieg's holds the same numbers); the Stuka bomb that Blitzkrieg's Royal Engineers sappers detonate when held with hold ground on (a self-destruction) the stock 500-pound bomb. The Churchill 95 mm's howitzer the Tetrarch CS's (the stock British close-support tank howitzer), its indirect mode reaching 2.33 times as far as its direct one, as Blitzkrieg's does (140 m against 60); the Sherman V's 75 mm and its high-explosive round the M4's 75 mm (the same gun) and its hull machine gun the stock hull M1919A4. The Tulip's RP-3 rockets, fired from a tank as the Calliope's are, the Calliope's, reaching four fifths as far as it, as Blitzkrieg's do (200 m against 250). Wehrmacht (2026-12-10, plan ruling 8 and the Run record): each weapon on a stock weapon of its role that hits as it does: the half-tracks' 37 mm and the PzB 41 on the Panzer Elite's 37 mm half-track gun; every 75 mm short gun and high explosive round (and the 37 mm and 50 mm ones) on the stock short 75 mm; the long 75 mm guns on the Panzer IV's, the Jagdpanzer IV/48's Pak 39 on the Hetzer's, the IV/70's L/70 (a direct hit, where Blitzkrieg's Panther gun hits by an area) and the StuG's direct-fire gun on the StuG's; the Panther guns on the Panther's, the 88 mm guns on the Tiger's, the Koenigstiger's and the Nashorn's on the King Tiger's and the Jagdpanther's; the StuH 42's indirect 105 mm on the US 105 mm, the 150 mm guns (the Grille's, the StuPa's, the Sturmtiger's rocket) on the Hummel's; the Panzerwerfer on the Nebelwerfer reaching 0.71 times as far, as in Blitzkrieg; the long-range modes keep Blitzkrieg's reach over their guns; the 88 mm fire direction and the Wgr 40 barrage keep Blitzkrieg's ranges. Panzer Elite (2026-12-10): the Wespe's 105 mm on the US 105 mm, its airburst keeping Blitzkrieg's ranges; the King Tiger's and the Jagdtiger's high explosive rounds and the King Tiger's modes on the King Tiger's gun, the Jagdtiger's 128 mm, the Elefant's 88 mm and the Jagdpanther's dead shot on the Jagdpanther's, the long-range modes keeping Blitzkrieg's reach over their guns; the Hetzer Flamm's projector on the Crocodile's; the 234/4's Pak 40 (an area round in Blitzkrieg) on the Panzer IV's gun; the Flak Opel Blitz's 20 mm on the Flak 38; the 250 mortar half-track's airburst round (its WGr 39 upgrade, which Blitzkrieg names with a leading space: config name_fixes) on the stock 81 mm mortar, the same gun at the same ranges. The US commander trees (2026-12-17): the Super Pershing's and the Pershing Ace's guns on the stock Pershing's; the 76 mm emplacement on the 57 mm gun with the factor the owner gave the towed M5 (1.5); the 107 mm emplacement's rounds on the 60 mm mortar's with their own reach, the weapon of a fixed place; the Long Tom barrage on the stock howitzer barrage, the 250 lb bomb on the 500 lb one with Blitzkrieg's ranges (its plane throws it from 75 m; with the stock bomb's 20 m it fell short of every target: company_commanders, 2026-12-17); the .50 cal's dummy weapon, which fires nothing, as it is.",
   "name_fixes": {
     "upgrade\\armory_advanced_self_repair.lua": "upgrade\\allies\\armory_advanced_self_repair.lua",
     "abilities\\allies_defensive_smokecloud.lua": "abilities\\defensive_smokecloud.lua",
@@ -5103,7 +5249,8 @@
     " upgrade\\axis_pe\\items\\panzer_elite_mortar_halftrack_wgr40_grenades.lua": "upgrade\\axis_pe\\items\\panzer_elite_mortar_halftrack_wgr40_grenades.lua",
     " upgrade\\axis_pe\\items\\panzer_elite_mortar_halftrack_incendiary_grenades.lua": "upgrade\\axis_pe\\items\\panzer_elite_mortar_halftrack_incendiary_grenades.lua",
     " upgrade\\axis_pe\\items\\panzer_elite_mortar_halftrack_wgr39_grenades.lua": "upgrade\\axis_pe\\items\\panzer_elite_mortar_halftrack_wgr39_grenades.lua",
-    "weapon\\axis_pe\\ballistic_weapon\\tank_gun\\pak44_128mm_jagdtiger_gun_he.lua": "weapon\\axis_pe\\ballistic_weapon\\tank_gun_he\\pak44_128mm_jagdtiger_gun_he.lua"
+    "weapon\\axis_pe\\ballistic_weapon\\tank_gun\\pak44_128mm_jagdtiger_gun_he.lua": "weapon\\axis_pe\\ballistic_weapon\\tank_gun_he\\pak44_128mm_jagdtiger_gun_he.lua",
+    "upgrades\\icon_upgrade_pnze_pzgr40.lua": "upgrades\\icon_upgrade_pnze_pzgr40"
   },
   "name_fixes_note": "Names Blitzkrieg's vehicles give that no file answers, and the file each evidently means (as config/blitzkrieg-copies.json team.references does for the teams): the self repair upgrade is in upgrade/allies, the smoke cloud has no allies_ prefix; the British Comet names its targeted APDS ability with a leading space, and its other APDS ability gives an ability's file name as its icon, where the stock APDS ability's icon is evidently meant (2026-12-10). A name with the binary file's extension (.rgd) is read as its .lua name by the copier itself (scripts/lib/blitzkrieg-copy.js): the .50 cal jeep's machine gun (its copy stood unarmed until scripts/check-blitzkrieg-references.js began to refuse such names, 2026-12-10), and among the British the Churchill 95 mm's and the Sherman V's own entities, the Sherman V's gun and shells, the Achilles' shells, the Tulip rockets' slot item and rocket, and the Stuka bomb's projectile (2026-12-10), one leading to the next. Wehrmacht (2026-12-10): the 251 with the Panzerbüchse 41 names its entity without the extension, which the game's names never lack. The Panther D's direct-fire gun (its hardpoint's second weapon, which its direct-fire toggle switches to) is named as a handcrafted variant Blitzkrieg never shipped; the Panther's direct-fire gun, which Blitzkrieg holds, is meant. The late Tiger and the PzB 41 half-track name their high explosive guns under tank_gun, where Blitzkrieg keeps them under tank_gun_he.",
   "drop": [
@@ -5120,9 +5267,13 @@
     "^sbps/races/axis_panzer_elite/vehicles/sturmtiger_squad\\.rgd$",
     "^ebps/races/axis_panzer_elite/vehicles/sturmtiger_rebuilt\\.rgd$",
     "^sbps/races/axis/vehicles/jagdtiger_squad\\.rgd$",
-    "^ebps/races/axis/vehicles/jagdtiger_rebuilt\\.rgd$"
+    "^ebps/races/axis/vehicles/jagdtiger_rebuilt\\.rgd$",
+    "^commander_tree/[a-z]+_tree\\.rgd$",
+    "^ abilities/retreat_to_[a-z0-9_]+\\.rgd$",
+    "^ebps/races/allies/buildings/(sandbag_bunker|mortar_nest)\\.rgd$",
+    "^abilities/ally_captain_place_retreat_point\\.rgd$"
   ],
-  "drop_note": "Fields naming a file that exists nowhere, in Blitzkrieg, the stock data or the mod (Blitzkrieg's own data errors, which its game ignores): emptied. British (2026-12-10): the Royal Engineers' repair carrier applies an upgrade on its spawn that no file holds, and the Daimlers' 2-pounder names a vehicle crew stun critical that neither game holds (nor any file like it). Wehrmacht (2026-12-10): the StuPa IV's hull machine gun names fourteen criticals with a doubled underscore (critical__internal_fire and the like), which no game holds; a cover type tp_medium, a slot item unlock_tank_upgrade, an upgrade ammunition_fired_lmg and a Panzerbüchse 41 bleeding critical that no file answers; the Tiger squad's alternative condition on a Blitzkrieg doctrine-tree Tiger chassis Blitzkrieg never shipped (an OR whose other branch, the Tiger node, its doctrine answers; empty upgrade names stand in the stock data's own requirements); and the Sturmtiger wreck's rebuilt squad and entity, which Blitzkrieg never shipped.",
+  "drop_note": "Fields naming a file that exists nowhere, in Blitzkrieg, the stock data or the mod (Blitzkrieg's own data errors, which its game ignores): emptied. British (2026-12-10): the Royal Engineers' repair carrier applies an upgrade on its spawn that no file holds, and the Daimlers' 2-pounder names a vehicle crew stun critical that neither game holds (nor any file like it). Wehrmacht (2026-12-10): the StuPa IV's hull machine gun names fourteen criticals with a doubled underscore (critical__internal_fire and the like), which no game holds; a cover type tp_medium, a slot item unlock_tank_upgrade, an upgrade ammunition_fired_lmg and a Panzerbüchse 41 bleeding critical that no file answers; the Tiger squad's alternative condition on a Blitzkrieg doctrine-tree Tiger chassis Blitzkrieg never shipped (an OR whose other branch, the Tiger node, its doctrine answers; empty upgrade names stand in the stock data's own requirements); and the Sturmtiger wreck's rebuilt squad and entity, which Blitzkrieg never shipped. Every node of the commander trees names a tree no file holds (commander_tree/allied_tree), in the stock data too; the trees themselves are allied_infantry_tree and the like. The Defensive Operations node speeds the building of two emplacements Blitzkrieg never shipped (such a modifier goes whole: a type modifier without its type), and the Ranger Infiltration Squad names a retreat to a glider with a leading space. The Ranger truck's retreat point waits for the officers and retreat points (docs/blitzkrieg-remaining.md, group 4).",
   "display_gates": {
     "sbps/races/allies_commonwealth/vehicles/churchill_build_ra_squad.rgd": [
       "upgrade/royal_engineers.rgd"

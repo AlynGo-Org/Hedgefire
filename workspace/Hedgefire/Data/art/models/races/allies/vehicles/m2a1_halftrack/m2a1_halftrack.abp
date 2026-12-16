@@ -1,0 +1,33 @@
+model =
+{	
+	-- Main Mesh
+	"M2A1_Tracks_Wheels",
+	"M2A1_Halftrack",
+
+	-- Driver
+	"..\\..\\..\\Common\\Vehicles\\Driver",
+	
+	-- Gunner (M49 Ring Mount)
+	"..\\..\\Soldiers\\vehicles\\Vehicle_Gunner",
+	"..\\..\\Weapons\\M1919A4\\M1919A4_Pintle",	
+	"..\\..\\Weapons\\M1917\\M1917_Pintle",	
+}
+
+simvis_attributes =
+{
+	vehicle_physics						= 1,
+
+	vehicle_width						= 2.4,
+	vehicle_length						= 5.25,	
+	vehicle_nr_wheels					= 4,
+	vehicle_spring_constant				= 0.4,
+	vehicle_damper_constant				= 0.2,
+	vehicle_wheel_travel				= 0.2,
+	vehicle_acceleration_factor			= 0.1,
+	vehicle_gravity					= 1.0,	-- normal earth gravity
+	vehicle_debug_render				= 0,
+	vehicle_smoothness				= 2,	-- the higher the smoother (minimum 1)
+	vehicle_render_offsetX				= 0,	-- x offset of rendered model from wheel base center
+	vehicle_render_offsetY				= 0.05,	-- y offset
+	vehicle_render_offsetZ				= -0.51,	-- z offset
+}

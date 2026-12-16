@@ -131,10 +131,13 @@ const structureRows = layerFiles.map(relative => {
   return {file: relative, kind: applied.kind, slots: applied.slots,
     written_by: own ? 'build-garrison-occupants.js' : 'another build (it applies scripts/lib/garrison-occupants.js)'};
 });
-// A copied structure would need the layer, which reads the stock file: none is copied today.
+// A structure copied from Blitzkrieg carries the layer too (its build applies it).
 const modEntities = walk(path.join(lib.source, 'ebps')).map(file => relativeTo(lib.source, file)).filter(relative => !fs.existsSync(path.join(lib.vanilla, relative)));
 for (const relative of modEntities.filter(relative => layer.isStructure(sourceData(relative)))) {
-  failures.push(`${relative}: a structure infantry enter that no stock file has; the layer reads the stock file (scripts/lib/garrison-occupants.js)`);
+  const current = sourceData(relative);
+  const again = structuredClone(current);
+  layer.apply(relative, again);
+  if (JSON.stringify(lib.canonical(again)) !== JSON.stringify(lib.canonical(current))) failures.push(`${relative} lacks the structure layer: rebuild the feature that writes it`);
 }
 
 // --- Squads -----------------------------------------------------------------------------------------

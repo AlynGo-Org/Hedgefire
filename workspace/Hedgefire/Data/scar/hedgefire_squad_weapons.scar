@@ -90,6 +90,7 @@ Hedgefire_SquadWeapons = {
 		BP_GetEntityBlueprint("ebps/races/allies/vehicles/m1a1_75mm_howitzer.lua"),
 		BP_GetEntityBlueprint("ebps/races/allies/vehicles/m2a1_105mm_howitzer.lua"),
 		BP_GetEntityBlueprint("ebps/races/allies/vehicles/m3_37mm_at_gun.lua"),
+		BP_GetEntityBlueprint("ebps/races/allies/vehicles/m5_76mm_gunnest.lua"),
 		BP_GetEntityBlueprint("ebps/races/allies/vehicles/m5_76mm_towed_at_gun.lua"),
 		BP_GetEntityBlueprint("ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.lua"),
 		BP_GetEntityBlueprint("ebps/races/allies_commonwealth/vehicles/25_pounder_artillery.lua"),

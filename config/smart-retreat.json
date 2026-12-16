@@ -1399,6 +1399,16 @@
       "kind": "always"
     },
     {
+      "blueprint": "ebps/races/allies/buildings/secure_structure_nest.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/secure_structure_nest_riflemen.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
       "blueprint": "ebps/races/allies/buildings/support_weapons.rgd",
       "radius": 30,
       "kind": "always"
@@ -1617,6 +1627,8 @@
     }
   ],
   "vehicles_left_out": [
+    "ebps/races/allies/vehicles/deuce_and_half_cckw_truck_rangers.rgd",
+    "ebps/races/allies/vehicles/m2_halftrack.rgd",
     "ebps/races/allies/vehicles/m3_halftrack.rgd",
     "ebps/races/allies/vehicles/villers_bocage_m3_halftrack.rgd",
     "ebps/races/allies/vehicles/wc54_dodge.rgd",
@@ -1637,7 +1649,9 @@
     "ebps/races/axis_panzer_elite/vehicles/251_sanni_halftrack.rgd"
   ],
   "engineers": [
+    "sbps/races/allies/soldiers/airborne_engineer_reinforcement.rgd",
     "sbps/races/allies/soldiers/engineer_infantry.rgd",
+    "sbps/races/allies/soldiers/engineer_infantry_combat.rgd",
     "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
     "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
     "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",

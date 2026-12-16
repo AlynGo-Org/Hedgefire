@@ -22,6 +22,9 @@
 // shared weapon scale against its reference of config weapon_references (the first pattern its Blitzkrieg
 // path matches). A file the mod already holds (a team's copy, written by scripts/build-blitzkrieg-weapons.js,
 // which these copies layer over) is used as it is, never scaled twice.
+// The Company Commander trees of the armies built (docs/company-commanders.md, config/company-commanders.json,
+// scripts/lib/company-commanders.js) come by the same copier after the vehicles: the trees, their nodes and what the
+// nodes open, with the same gates (a node of a built army is Hedgefire's state and stays) and the same stock scale.
 // The buildings take the squads through the building layer (scripts/lib/blitzkrieg-vehicles.js); the art
 // the copies name comes from scripts/copy-blitzkrieg-art.py.
 const fs = require('node:fs');
@@ -35,6 +38,7 @@ const weaponProduction = require('./lib/weapon-production');
 const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const garrisonOccupants = require('./lib/garrison-occupants');
 const unitIcons = require('./lib/unit-icons');
+const companyCommanders = require('./lib/company-commanders');
 const {createCopier, readUcs, eachString, sameUpgrade, tables} = require('./lib/blitzkrieg-copy');
 const {createSource} = require('./lib/blitzkrieg-source');
 
@@ -53,7 +57,7 @@ const kindOf = node => path.posix.basename(toRelative(node.reference ?? ''), '.r
 // --- Gates ------------------------------------------------------------------------------------------------
 const kept = new Set([...config.inventory.flatMap(entry => entry.research), ...Object.keys(config.research_elsewhere ?? {}),
   ...Object.keys(config.research_more ?? {}),
-  ...Object.keys(config.rewards ?? {})]);
+  ...Object.keys(config.rewards ?? {}), ...Object.values(companyCommanders.config.armies).flatMap(army => Object.keys(army.rewards ?? {}))]);
 const nodes = new Map(Object.entries(config.commander_nodes ?? {}));
 const SUBMENU = /submen/i;
 const droppedGates = [];
@@ -79,6 +83,7 @@ function gate(node, inOr = false) {
   const named = get(node, 'upgrade_name');
   const upgrade = typeof named === 'string' && named ? toRelative(named) : null;
   if (kind === 'required_player_upgrade' && upgrade) {
+    if (companyCommanders.nodeArmy(upgrade)) return 'keep';
     const doctrine = doctrineOf(upgrade);
     if (doctrine) {
       lib.setField(node, 'upgrade_name', toRef(doctrine));
@@ -123,7 +128,7 @@ function copyAll(gatePolicy) {
     references: new Map(Object.entries({...copies.team.references, ...config.name_fixes}).map(([wrong, meant]) => [wrong.toLowerCase(), meant])),
     drop: [...copies.team.drop, ...config.drop].map(pattern => new RegExp(pattern)),
     // Stock files Blitzkrieg's version of which the copies take, under the stock prefix (config blitzkrieg_versions).
-    fromBlitzkrieg: new Set(Object.keys(config.blitzkrieg_versions ?? {}))});
+    fromBlitzkrieg: new Set([...Object.keys(config.blitzkrieg_versions ?? {}), ...companyCommanders.fromBlitzkrieg])});
   const {copy} = copier;
   const copyToggle = ability => copy(ability, null, data => {
     const bag = lib.field(data, 'ability_bag').value;
@@ -168,7 +173,14 @@ function copyAll(gatePolicy) {
   // ids stay as they were; and the kind of experience the tanks share with them, which the copies name as a type only.
   for (const army of armies) copySquads(army, true);
   for (const relative of config.crew_files ?? []) copy(relative, null);
-  return {copier, squads, rewards, toggles};
+  // The Company Commander trees, last: `treeFiles` is what came with them alone.
+  const before = new Set(copier.files.keys());
+  for (const seed of companyCommanders.seeds()) {
+    for (const relative of [...seed.trees, ...seed.abilities, ...seed.entities]) copy(relative, null);
+    for (const medals of Object.values(companyCommanders.config.armies[seed.army].rewards ?? {})) for (const medal of medals) copy(medal, null);
+  }
+  const treeFiles = [...copier.files.keys()].filter(relative => !before.has(relative));
+  return {copier, squads, rewards, toggles, treeFiles};
 }
 // Two passes. The gate policy sees a requirement before the walk knows what the copies bring, so a condition
 // on a Blitzkrieg file the copies bring anyway (the fire direction ability's Grille, the one retreat point a
@@ -182,10 +194,27 @@ const namesOnlyBrought = node => {
   const blitzkriegOnly = names.filter(name => !stockHas(name) && bkFile(name));
   return blitzkriegOnly.length > 0 && blitzkriegOnly.every(name => brought.has(copyPath(name)));
 };
-const {copier, squads, rewards, toggles} = copyAll((node, inOr) => namesOnlyBrought(node) ? 'keep' : gate(node, inOr));
+const {copier, squads, rewards, toggles, treeFiles} = copyAll((node, inOr) => namesOnlyBrought(node) ? 'keep' : gate(node, inOr));
 const {files, resolve, strings, nowhere} = copier;
 assert.deepEqual(rewards.map(reward => reward.upgrade).sort(), Object.keys(config.rewards ?? {}).sort(), 'every reward is named by its army\'s squads');
 assert.equal(nowhere.length, 0, `References to files that are nowhere (give each its file in config/blitzkrieg-copies.json team.references):\n${nowhere.join('\n')}`);
+
+// A modifier on a type of unit whose type was emptied (a file Blitzkrieg never shipped) goes whole, so that it does not
+// reach what it never named: the Defensive Operations node's two emplacements that are nowhere.
+const emptiedModifiers = [];
+for (const file of files.values()) {
+  if (!file.dropped.length || !companyCommanders.nodeArmy(file.relative)) continue;
+  (function walk(table) {
+    for (const entry of table.entries ?? []) {
+      if (!entry.value?.entries) continue;
+      const typed = /^apply_to_(entity|squad|weapon)_type$/.test(get(entry.value, 'application_type') ?? '');
+      if (typed && get(entry.value, 'target_type_name') === '') {
+        emptiedModifiers.push(`${file.relative}: ${entry.name}`);
+        entry.value = lib.instance('modifiers\\no_modifier.lua');
+      } else walk(entry.value);
+    }
+  })(file.data);
+}
 
 // The gates on a tree node whose name a stock file also has (the gate above saw only Blitzkrieg-only state):
 // each the node's doctrine as well (the owner's decision of 2026-12-09: choosing the doctrine is enough),
@@ -202,6 +231,7 @@ for (const file of files.values()) {
       const node = entry.value;
       const named = node.reference === 'requirements\\required_player_upgrade.lua' ? get(node, 'upgrade_name') : null;
       const upgrade = typeof named === 'string' && named ? toRelative(named) : null;
+      if (upgrade && companyCommanders.nodeArmy(upgrade)) { walk(node); continue; }
       if (upgrade && TREE_NODE.test(upgrade) && isStockNode(upgrade)) stockNodes.push({file: file.relative, node: upgrade});
       else if (upgrade && TREE_NODE.test(upgrade)) {
         const doctrine = doctrineOf(upgrade);
@@ -278,6 +308,41 @@ for (const squad of squads) {
   }
   squad.scale = {reference: squad.reference, ...(Object.keys(references).length ? {number_references: references} : {}), changes};
 }
+// What the commander trees brought, on the same scale (config company-commanders.json armies[].references): a squad's
+// entity against its stock reference squad's, the pricing of a soldier by his squad's; an emplacement's against a stock
+// emplacement. null keeps Blitzkrieg's numbers (nothing stock does that, or the squad only serves a gun).
+const treeScales = [];
+const unscaled = [];
+const treeReferences = new Map(Object.values(companyCommanders.config.armies).flatMap(army => Object.entries(army.references)));
+for (const relative of treeFiles.filter(name => /^(sbps|ebps)\//.test(name)).sort()) {
+  const isSquad = relative.startsWith('sbps/');
+  if (!isSquad && !/\/buildings\//.test(relative)) continue;
+  if (/\/heavy_weapon_capture_/.test(relative)) continue;
+  if (!treeReferences.has(relative)) { unscaled.push(relative); continue; }
+  const reference = treeReferences.get(relative);
+  if (reference === null) { treeScales.push({file: relative, kept: true}); continue; }
+  const entities = isSquad ? [...new Set(tables(get(get(files.get(relative).data, 'squad_loadout_ext'), 'unit_list'))
+    .map(entry => get(get(entry.value, 'type'), 'type')).filter(Boolean).map(toRelative))] : [relative];
+  for (const entity of entities) {
+    const file = files.get(entity);
+    if (!file || !treeFiles.includes(entity)) { treeScales.push({file: relative, entity, scale: NOT_COPIED}); continue; }
+    if (scaledEntities.has(entity)) { treeScales.push({file: relative, entity, scale: {scaled_by: scaledEntities.get(entity)}}); continue; }
+    scaledEntities.set(entity, relative);
+    const referenceEntity = isSquad ? entityOf(stockData(reference)) : reference;
+    const changes = {};
+    for (const route of [...config.scale.entity, ...config.scale.crew]) {
+      const own = leaf(file.data, route);
+      const stock = leaf(stockData(referenceEntity), route);
+      const theirs = leaf(bkData(referenceEntity), route);
+      if (typeof own !== 'number' || own === 0 || !stock || !theirs) continue;
+      const value = own * stock / theirs;
+      setLeaf(file.data, route, Math.fround(value));
+      if (round(own) !== round(value)) changes[route] = [round(own), round(value)];
+    }
+    treeScales.push({file: relative, entity, reference, changes});
+  }
+}
+assert.equal(unscaled.length, 0, `Squads and emplacements of the commander trees without a reference (config/company-commanders.json references):\n${unscaled.join('\n')}`);
 assert.equal(noRatio.length, 0, `Numbers without a ratio (give each a reference in config/blitzkrieg-vehicles.json number_references):\n${noRatio.join('\n')}`);
 
 // Every weapon this build copied, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot
@@ -322,7 +387,8 @@ assert.equal(unusedPatterns.length, 0, `weapon_references entries no copy matche
 const RANK_ICONS = ['icon_name', 'taskbar_icon_name', 'kicker_icon_name'];
 const veterancyIcons = [];
 // A Tank Commander keeps his own ranks, an officer's (the British too): they are what his tank gains from him.
-for (const squad of squads.filter(item => !item.crew)) {
+const treeVehicles = treeFiles.map(relative => ({copy: relative, army: /^sbps\/races\/([^/]+)\/vehicles\//.exec(relative)?.[1]})).filter(item => item.army);
+for (const squad of [...squads.filter(item => !item.crew), ...treeVehicles]) {
   const iconSquad = config.veterancy_icon_squads?.[squad.army];
   assert(iconSquad && stockHas(iconSquad), `${squad.army}: config veterancy_icon_squads names no stock squad`);
   const ranks = get(get(files.get(squad.copy).data, 'squad_veterancy_ext'), 'veterancy_rank_info');
@@ -343,6 +409,26 @@ for (const squad of squads.filter(item => !item.crew)) {
         veterancyIcons.push({squad: squad.copy, rank: name, field, from: get(rank, field), to: value});
         lib.setField(rank, field, value);
       }
+    }
+  }
+}
+
+// The squads of the commander trees keep their own ranks; one whose ranks show no icon (the Airborne's medic) shows its
+// army's line infantry's (config company-commanders.json rank_icon_squad).
+const LINE_SQUADS = new Map(Object.entries(companyCommanders.config.armies).map(([army, spec]) => [army, spec.rank_icon_squad]));
+for (const file of files.values()) {
+  const line = LINE_SQUADS.get(/^sbps\/races\/([^/]+)\/soldiers\//.exec(file.relative)?.[1]);
+  const ranks = line && get(get(file.data, 'squad_veterancy_ext'), 'veterancy_rank_info');
+  if (!ranks) continue;
+  const stockRanks = get(get(stockData(line), 'squad_veterancy_ext'), 'veterancy_rank_info');
+  for (const name of ['veterancy_rank_01', 'veterancy_rank_02', 'veterancy_rank_03']) {
+    const rank = get(ranks, name);
+    if (!rank || !get(rank, 'experience_value')) continue;
+    for (const field of RANK_ICONS) {
+      const value = get(get(stockRanks, name), field);
+      if (get(rank, field) !== '' || typeof value !== 'string' || !value) continue;
+      veterancyIcons.push({squad: file.relative, rank: name, field, from: '', to: value});
+      lib.setField(rank, field, value);
     }
   }
 }
@@ -389,6 +475,15 @@ for (const {squad, entity} of stockEntities) {
   applyLayers(entity, data, resolve);
   planned.push({relative: entity, from: null, candidate: lib.rebuild(original, data), gates: 0});
   priced.push({squad, entity, changes});
+}
+// The stock files around the commander trees (scripts/lib/company-commanders.js): the race blueprints and the points'
+// prices, this build's alone; the stock files that ask for a stock node, but for those another build writes, which
+// applies the same change (the howitzer: build-crew-flight.js).
+for (const {relative, data} of companyCommanders.stockFiles()) planned.push({relative, from: null, candidate: lib.rebuild(lib.readVanilla(relative), data), gates: 0});
+for (const relative of companyCommanders.regateFiles().filter(writtenHere)) {
+  const data = structuredClone(lib.parse(lib.readVanilla(relative)).gameData);
+  companyCommanders.regate(relative, data);
+  planned.push({relative, from: null, candidate: lib.rebuild(lib.readVanilla(relative), data), gates: 0});
 }
 // The building layer's files no other build writes (scripts/lib/blitzkrieg-vehicles.js): the mod source
 // lacks them or holds the stock bytes or this build's earlier output (the Tank Depot). Each the stock file
@@ -445,6 +540,12 @@ for (const relative of placedFiles) {
   blitzkriegVehicles.apply(relative, again);
   if (JSON.stringify(lib.canonical(again)) !== JSON.stringify(lib.canonical(current))) layerFailures.push(`${relative} lacks the Blitzkrieg vehicles layer: rebuild the feature that writes it`);
 }
+for (const relative of companyCommanders.regateFiles()) {
+  const current = lib.parse(fs.existsSync(path.join(lib.source, relative)) ? fs.readFileSync(path.join(lib.source, relative)) : lib.readVanilla(relative)).gameData;
+  const again = structuredClone(current);
+  companyCommanders.regate(relative, again);
+  if (JSON.stringify(lib.canonical(again)) !== JSON.stringify(lib.canonical(current))) layerFailures.push(`${relative} asks for a stock commander node: rebuild the feature that writes it`);
+}
 // Blitzkrieg's conditions on the stock squads it makes buildable (the owner's decision of 2026-12-09): each
 // one's structure requirements in the mod source are Blitzkrieg's; config stock_requirements adds what the
 // stock file lacks (the CCKW truck's Barracks, which the tester's HQ panel showed missing on 2026-12-10).
@@ -471,6 +572,7 @@ const report = {
   ok: !failures.length && !layerFailures.length, design: 'docs/blitzkrieg-vehicles.md', settings: 'config/blitzkrieg-vehicles.json',
   layouts, toggles, stock_prices: priced,
   squads: squads.map(({file, army, building, cell, page, copy: copied, entity, scale: scaled}) => ({file, army, building, cell, page, copy: copied, entity, scale: scaled})),
+  tree_scales: treeScales, emptied_modifiers: emptiedModifiers,
   weapons, rewards, dropped_gates: droppedGates, tree_nodes: treeNodes, stock_nodes: stockNodes, display_gates: displayGates, veterancy_icons: veterancyIcons, layers,
   files: planned.map(file => ({file: file.relative, from: file.from, gates: file.gates, sha256: lib.sha(file.candidate)})),
   strings: localization.featureEntries('blitzkrieg-vehicles'), failures: [...failures, ...layerFailures],

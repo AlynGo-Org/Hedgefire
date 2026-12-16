@@ -128,6 +128,7 @@ function createSource(copies) {
       if (unitIcons.apply(relative, data)) applied.push('unit icon');
     }
     if (relative.startsWith('ebps/') && crewFlight.apply(relative, data)) applied.push('crew flight');
+    if (relative.startsWith('ebps/') && garrisonOccupants.apply(relative, data)) applied.push('structure occupants');
     // A squad, research or submenu toggle a building of Blitzkrieg's vehicles places (its cell and page).
     if (blitzkriegVehicles.apply(relative, data)) applied.push('blitzkrieg vehicles');
     return applied;

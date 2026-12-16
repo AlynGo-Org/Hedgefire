@@ -1,0 +1,215 @@
+-- Case: Blitzkrieg's Company Commander trees (docs/company-commanders.md; plan
+-- docs/plans/2026-12-17-company-commanders-us.md), for the army of the run.
+--   python scripts/run-runtime-test.py company_commanders --race allies --enemy-race axis --part allied_armor
+--   (and --part allied_infantry, --part allied_airborne: one tree per run, as a player is given 30 points once)
+-- Stage A, the tree:
+-- 1. its company is chosen and each of its 16 nodes bought by the player's own order, in an order that gives every node
+--    its parent first, for the points Blitzkrieg asks; a node whose parent is not bought is refused;
+-- 2. the whole tree costs 30 points, which the player may hold at once.
+-- Stage B, what its nodes open for the army, each ability called as the player calls it, for its price:
+-- 3. a call for troops brings its squads; fire called on an enemy squad hurts it (the squad heals between two);
+--    the recon plane shows ground under the fog.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1500
+
+-- Per army and company: its nodes, each {upgrade, points, parent or nil}, parents first.
+local TREES = {
+	allies = {
+		{lock = "upgrade/allied_infantry.lua", refused = 10, nodes = {
+			{"upgrade/hedgefire_bk_allied_infantry_00.lua", 1}, {"upgrade/hedgefire_bk_allied_infantry_10.lua", 1}, {"upgrade/allied_infantry_20.lua", 2},
+			{"upgrade/allied_infantry_30.lua", 2}, {"upgrade/hedgefire_bk_allied_infantry_01.lua", 2}, {"upgrade/allied_infantry_21.lua", 2},
+			{"upgrade/hedgefire_bk_allied_infantry_02.lua", 2}, {"upgrade/hedgefire_bk_allied_infantry_12.lua", 1},
+			{"upgrade/hedgefire_bk_allied_infantry_11.lua", 2}, {"upgrade/allied_infantry_31.lua", 2}, {"upgrade/allied_infantry_22.lua", 2},
+			{"upgrade/allied_infantry_03.lua", 3}, {"upgrade/allied_infantry_13.lua", 2}, {"upgrade/allied_infantry_32.lua", 2},
+			{"upgrade/allied_infantry_23.lua", 2}, {"upgrade/allied_infantry_33.lua", 2}}},
+		{lock = "upgrade/allied_airborne.lua", refused = 10, nodes = {
+			{"upgrade/hedgefire_bk_allied_airborne_00.lua", 2}, {"upgrade/hedgefire_bk_allied_airborne_10.lua", 2}, {"upgrade/allied_airborne_21.lua", 2},
+			{"upgrade/allied_airborne_30.lua", 1}, {"upgrade/hedgefire_bk_allied_airborne_01.lua", 2}, {"upgrade/hedgefire_bk_allied_airborne_02.lua", 1},
+			{"upgrade/allied_airborne_03.lua", 2}, {"upgrade/allied_airborne_13.lua", 1}, {"upgrade/allied_airborne_20.lua", 2},
+			{"upgrade/hedgefire_bk_allied_airborne_11.lua", 1}, {"upgrade/hedgefire_bk_allied_airborne_12.lua", 2}, {"upgrade/allied_airborne_22.lua", 2},
+			{"upgrade/allied_airborne_31.lua", 2}, {"upgrade/allied_airborne_23.lua", 2}, {"upgrade/allied_airborne_32.lua", 3}, {"upgrade/allied_airborne_33.lua", 3}}},
+		{lock = "upgrade/allied_armor.lua", refused = 5, nodes = {
+			{"upgrade/hedgefire_bk_allied_armor_00.lua", 1}, {"upgrade/allied_armor_30.lua", 1}, {"upgrade/allied_armor_21.lua", 1},
+			{"upgrade/allied_armor_31.lua", 2}, {"upgrade/hedgefire_bk_allied_armor_10.lua", 1}, {"upgrade/hedgefire_bk_allied_armor_12.lua", 1},
+			{"upgrade/allied_armor_33.lua", 3}, {"upgrade/hedgefire_bk_allied_armor_01.lua", 2}, {"upgrade/allied_armor_20.lua", 2},
+			{"upgrade/allied_armor_22.lua", 2}, {"upgrade/allied_armor_32.lua", 1}, {"upgrade/hedgefire_bk_allied_armor_11.lua", 2},
+			{"upgrade/hedgefire_bk_allied_armor_02.lua", 2}, {"upgrade/allied_armor_23.lua", 2}, {"upgrade/allied_armor_03.lua", 3}, {"upgrade/allied_armor_13.lua", 4}}},
+	},
+}
+
+local A = "abilities/"
+local S = "sbps/races/allies/soldiers/"
+local V = "sbps/races/allies/vehicles/"
+-- Per company: the army-wide abilities its nodes open: {ability, kind, what it brings, infantry its target}.
+local CALLS = {
+	allied_infantry = {
+		{A .. "hedgefire_bk_ally_off_map_howitzer_shoot.lua", "fire"}, {A .. "ally_off_map_howitzer_shoot_longtom.lua", "fire"},
+		{A .. "ally_infiltration_devils_brigade_ability.lua", "squads", {S .. "rifleman_devils_squad.lua"}},
+		{A .. "ally_rangers_infiltration_truck_reinforce.lua", "squads", {V .. "deuce_and_a_half_cckw_rangers_squad.lua", S .. "ranger_infiltration_team.lua"}}},
+	allied_airborne = {
+		{A .. "hedgefire_bk_ally_paradrop_ability.lua", "squads", {S .. "airborne_infantry.lua"}},
+		{A .. "ally_paradrop_ability_82nd_improoved.lua", "squads", {S .. "airborne_infantry_82nd.lua"}},
+		{A .. "ally_paradrop_ability_hq_squad.lua", "squads", {S .. "airborne_infantry_hq_team.lua"}},
+		{A .. "ally_paradrop_ability_recon_unit.lua", "squads", {S .. "airborne_infantry_scout_team.lua"}, nil, {120, 60}},
+		{A .. "hedgefire_bk_ally_air_strike_ability_strafe.lua", "fire", nil, true}, {A .. "ally_air_strike_ability_bombs.lua", "fire", nil, true},
+		{A .. "hedgefire_bk_ally_air_strike_ability_rockets.lua", "fire"}, {A .. "hedgefire_bk_ally_air_recon_ability.lua", "sight"}},
+	allied_armor = {
+		{A .. "hedgefire_bk_calliope_reinforce.lua", "squads", {V .. "m4_sherman_squad_calliope.lua"}},
+		{A .. "allies/commander/pershing_reinforce.lua", "squads", {V .. "m26_pershing_heavy_tank_ace_build.lua"}},
+		{A .. "hedgefire_bk_attrition_ability.lua", "paid"}},
+}
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local trees = {}
+for _, tree in ipairs(TREES[race] or {}) do
+	if tree.lock == "upgrade/" .. tostring(TZ_PART) .. ".lua" then table.insert(trees, tree) end
+end
+local function bp(upgrade) return BP_GetUpgradeBlueprint(upgrade) end
+local function has(upgrade) return Player_HasUpgrade(me, bp(upgrade)) end
+local function points() return Player_GetResource(me, RT_Command) end
+local missing = {}
+
+local steps = {
+	{name = "the nodes", run = function()
+		TZ_Check("the army has the tree of the part", table.getn(trees) == 1, tostring(race) .. ", part " .. tostring(TZ_PART))
+		for _, tree in ipairs(trees or {}) do
+			for _, node in ipairs(tree.nodes) do if not pcall(bp, node[1]) then table.insert(missing, node[1]) end end
+		end
+		TZ_Check("every node exists", table.getn(missing) == 0, table.getn(missing) .. " missing")
+		for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	end},
+	{name = "every node is there", poll = function() return table.getn(trees) == 1 and table.getn(missing) == 0 end, timeout = 1, required = true},
+}
+for _, tree in ipairs(trees or {}) do
+	local label = string.gsub(string.gsub(tree.lock, "upgrade/", ""), ".lua", "")
+	local problems, spent = {}, 0
+	TZ_Append(steps, {
+		{name = label .. ": chosen", run = function()
+			Player_SetResource(me, RT_Command, 30)
+			Cmd_InstantUpgrade(me, bp(tree.lock))
+		end},
+		{name = label .. ": 30 points", wait = 2, run = function()
+			TZ_Check(label .. ": the player holds 30 points", math.abs(points() - 30) < 0.01, points() .. " held")
+			-- A node whose parent is not bought.
+			Cmd_Upgrade(me, bp(tree.nodes[tree.refused][1]), 1, false)
+		end},
+		{name = label .. ": refused", wait = 2, run = function()
+			TZ_Check(label .. ": a node is refused before its parent", not has(tree.nodes[tree.refused][1]) and math.abs(points() - 30) < 0.01, tree.nodes[tree.refused][1] .. ", " .. points() .. " points")
+		end},
+	})
+	for _, node in ipairs(tree.nodes) do
+		local before = nil
+		TZ_Append(steps, {
+			{name = node[1] .. " bought", run = function()
+				before = points()
+				Cmd_Upgrade(me, bp(node[1]), 1, false)
+			end},
+			{name = node[1] .. " held", poll = function()
+				if has(node[1]) then return true end
+				return false
+			end, timeout = 10},
+			{name = node[1] .. " paid", run = function()
+				spent = spent + node[2]
+				if not has(node[1]) then table.insert(problems, node[1] .. " not bought") end
+				if math.abs(before - points() - node[2]) > 0.01 then table.insert(problems, node[1] .. " cost " .. (before - points()) .. ", not " .. node[2]) end
+			end},
+		})
+	end
+	TZ_Append(steps, {{name = label .. ": bought whole", run = function()
+		TZ_Check(label .. ": each of its 16 nodes bought for its price", table.getn(problems) == 0, spent .. " points; " .. table.concat(problems, "; "))
+	end}})
+end
+
+-- Stage B.
+local enemy = nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local function countOf(path)
+	local wanted, count = BP_GetID(BP_GetSquadBlueprint(path)), 0
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad) if BP_GetID(Squad_GetBlueprint(squad)) == wanted then count = count + 1 end end)
+	return count
+end
+local target = SGroup_Create("tz_cc_target")
+local FIRE_AT = {70, 100}
+-- Four targets in a square of 8 m, as a plane's rockets scatter (one tank alone was missed once in three runs).
+local function hurt(state)
+	local hit = SGroup_TotalMembersCount(target) < state.men
+	SGroup_ForEach(target, function(gid, idx, squad)
+		if Entity_GetHealthPercentage(Squad_EntityAt(squad, 0)) < 0.98 then hit = true end
+	end)
+	return hit
+end
+TZ_Append(steps, {
+	{name = "rich", run = function()
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 20000) end
+		Player_SetMaxPopulation(me, CT_Personnel, 200)
+		Player_SetMaxPopulation(me, CT_Vehicle, 100)
+		-- What the Pershings ask for besides their node (Blitzkrieg's research of the Tank Depot).
+		for _, upgrade in ipairs({"upgrade/allies/research/tank_depot_upgrade.lua", "upgrade/allies/research/tank_depot_upgrade_2.lua"}) do Cmd_InstantUpgrade(me, bp(upgrade)) end
+		for i, building in ipairs({"barracks", "2nd_motorpool", "support_weapons"}) do
+			Util_CreateEntities(me, EGroup_Create("tz_cc_building_" .. i), BP_GetEntityBlueprint("ebps/races/allies/buildings/" .. building .. ".lua"), TZ_NearStart(30, 40 * i - 60), 1)
+		end
+	end},
+})
+for _, call in ipairs(CALLS[tostring(TZ_PART)] or {}) do
+	local name = string.gsub(string.gsub(call[1], "abilities/", ""), ".lua", "")
+	local before, state = {}, {}
+	local where = nil
+	TZ_Append(steps, {
+		{name = name .. ": before", wait = 2, run = function()
+			for _, squad in ipairs(call[3] or {}) do before[squad] = countOf(squad) end
+			where = call[5] and TZ_NearStart(call[5][1], call[5][2]) or TZ_NearStart(45, 5)
+			if call[2] == "fire" then
+				where = TZ_NearStart(FIRE_AT[1], FIRE_AT[2])
+				SGroup_DestroyAllSquads(target)
+				SGroup_Clear(target)
+				for _, at in ipairs({{-4, -4}, {4, -4}, {-4, 4}, {4, 4}}) do
+					Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(call[4] and "sbps/races/axis/soldiers/grenadier_squad.lua" or "sbps/races/axis/vehicles/stug_iv_squad.lua"),
+						World_Pos(where.x + at[1], where.y, where.z + at[2]))
+				end
+				SGroup_ForEach(target, function(gid, idx, squad) pcall(Squad_SetRetaliationPlan, squad, "empty-plan") end)
+				if not call[4] then SGroup_SetInvulnerable(target, 0.2) end
+				state.men = SGroup_TotalMembersCount(target)
+				FOW_RevealArea(where, 25, 120)
+			elseif call[2] == "sight" then where = TZ_NearStart(130, -30) end
+		end},
+		{name = name .. ": called", wait = 2, run = function()
+			state.manpower, state.munition = Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition)
+			state.sees = call[2] == "sight" and Player_CanSeePosition(me, where)
+			-- A plane's pass wants a direction, as the player draws it: along the map's width.
+			Cmd_Ability(me, BP_GetAbilityBlueprint(call[1]), where, World_Pos(where.x + 20, where.y, where.z), false)
+		end},
+		{name = name .. ": called again", wait = 3, run = function()
+			if call[2] == "squads" and Player_GetResource(me, RT_Manpower) > state.manpower - 10 then
+				TZ_Log("info", name .. ": not paid; its building stands: " .. tostring(TZ_OwnsAny(me, {"ebps/races/allies/buildings/support_weapons.lua"})))
+				Cmd_Ability(me, BP_GetAbilityBlueprint(call[1]), where, World_Pos(where.x + 20, where.y, where.z), true)
+			end
+		end},
+		{name = name .. ": comes", poll = function()
+			state.lowest = math.min(state.lowest or Player_GetResource(me, RT_Munition), Player_GetResource(me, RT_Munition))
+			state.cheapest = math.min(state.cheapest or Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Manpower))
+			if call[2] == "squads" then
+				for _, squad in ipairs(call[3]) do if countOf(squad) <= before[squad] then return false end end
+				return true
+			elseif call[2] == "fire" then return hurt(state)
+			elseif call[2] == "sight" then return Player_CanSeePosition(me, where) end
+			return state.lowest < state.munition - 1 or state.cheapest < state.manpower - 1
+		end, timeout = 60},
+		{name = name .. ": checked", run = function()
+			local paid = string.format("manpower %.0f, munitions %.0f", state.manpower - state.cheapest, state.munition - state.lowest)
+			if call[2] == "squads" then
+				local list, all = {}, true
+				for _, squad in ipairs(call[3]) do
+					local came = countOf(squad) - before[squad]
+					if came < 1 then all = false end
+					table.insert(list, came .. " " .. string.gsub(string.gsub(squad, "sbps/races/allies/", ""), ".lua", ""))
+				end
+				TZ_Check(name .. ": brings its squads", all, table.concat(list, ", ") .. "; paid " .. paid)
+			elseif call[2] == "fire" then TZ_Check(name .. ": hurts its target", hurt(state), "paid " .. paid)
+			elseif call[2] == "sight" then TZ_Check(name .. ": shows the ground", not state.sees and Player_CanSeePosition(me, where), "paid " .. paid)
+			else TZ_Check(name .. ": is paid", state.lowest < state.munition - 1 or state.cheapest < state.manpower - 1, "paid " .. paid) end
+		end},
+	})
+end
+TZ_Run(steps)

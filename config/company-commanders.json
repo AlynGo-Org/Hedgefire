@@ -1,0 +1,136 @@
+{
+  "design": "docs/company-commanders.md",
+  "note": "Blitzkrieg's Company Commander trees in Hedgefire, per army built (scripts/lib/company-commanders.js; the copies are written by scripts/build-blitzkrieg-vehicles.js, whose copier, gates and stock scale they share).",
+  "node_pattern": "^upgrade/(?:hedgefire_bk_)?%s_\\d\\d\\.rgd$",
+  "tuning": {
+    "file": "tuning/tuning.rgd",
+    "table": "command_point_system.command_point_cost_table"
+  },
+  "tuning_note": "The experience each command point costs: Blitzkrieg's table, for every army, as the game has one (the owner, 2026-12-17: Blitzkrieg's pace). Its 31st and 32nd points cost 9999, so that the experience of a kill still counts, and shows, once the 30 points of a whole tree are earned.",
+  "command_limit": 30,
+  "armies": {
+    "allies": {
+      "race": "racebps/allied_rifle_company.rgd",
+      "companies": [
+        "allied_infantry",
+        "allied_airborne",
+        "allied_armor"
+      ],
+      "abilities": [
+        "abilities/ally_off_map_howitzer_shoot.rgd",
+        "abilities/ally_off_map_howitzer_shoot_longtom.rgd",
+        "abilities/ally_infiltration_devils_brigade_ability.rgd",
+        "abilities/ally_rangers_infiltration_truck_reinforce.rgd",
+        "abilities/ally_paradrop_ability.rgd",
+        "abilities/ally_paradrop_ability_82nd_improoved.rgd",
+        "abilities/ally_paradrop_ability_hq_squad.rgd",
+        "abilities/ally_paradrop_ability_recon_unit.rgd",
+        "abilities/ally_air_recon_ability.rgd",
+        "abilities/ally_air_strike_ability_strafe.rgd",
+        "abilities/ally_air_strike_ability_bombs.rgd",
+        "abilities/ally_air_strike_ability_rockets.rgd",
+        "abilities/calliope_reinforce.rgd",
+        "abilities/allies/commander/pershing_reinforce.rgd",
+        "abilities/allies/commander/super_pershing_reinforce.rgd",
+        "abilities/attrition_ability.rgd"
+      ],
+      "abilities_note": "The army-wide abilities of Blitzkrieg's race blueprint that a node opens, in its order of companies; each takes the place of a stock one of the trees that went (stock_abilities), the next a free slot.",
+      "stock_abilities": [
+        "abilities/ally_off_map_howitzer_shoot.rgd",
+        "abilities/allied_armor_self_heal.rgd",
+        "abilities/reinforcements_ability_new.rgd",
+        "abilities/ally_reinforcements_ability_rangers.rgd",
+        "abilities/ally_paradrop_ability.rgd",
+        "abilities/ally_paradrop_ability_supplies.rgd",
+        "abilities/ally_paradrop_57mm_at.rgd",
+        "abilities/ally_air_recon_ability.rgd",
+        "abilities/ally_air_strike_ability_strafe.rgd",
+        "abilities/ally_air_strike_ability_rockets.rgd",
+        "abilities/calliope_reinforce.rgd",
+        "abilities/pershing_reinforce.rgd",
+        "abilities/attrition_ability.rgd"
+      ],
+      "entities": [
+        "ebps/races/allies/buildings/mortar_gun_nest.rgd",
+        "ebps/races/allies/buildings/anti_tank_gun_nest.rgd",
+        "ebps/races/allies/buildings/howitzer_gun_nest.rgd",
+        "ebps/races/allies/buildings/secure_structure_nest.rgd",
+        "ebps/races/allies/buildings/secure_structure_nest_riflemen.rgd",
+        "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd",
+        "ebps/races/allies/buildings/allies_slit_trench.rgd",
+        "ebps/races/allies/buildings/allies_slit_trench_rifleman.rgd"
+      ],
+      "entities_note": "The emplacements and field defences the nodes open. An entity names the construction menu it stands in and its place there, so that a copy is in the engineers' or the riflemen's menu by being in the mod.",
+      "from_blitzkrieg": [
+        "abilities/ally_paradrop_ability_supplies.rgd",
+        "abilities/ally_paradrop_57mm_at.rgd",
+        "abilities/ally_paradrop_ability_airborne_mortar.rgd",
+        "sbps/races/allies/soldiers/mortar_section_airborne.rgd"
+      ],
+      "from_blitzkrieg_note": "Stock files Blitzkrieg rewrote for its trees, beside the trees, the nodes and the abilities above, which the copies take in its version: the 101st's observation squad calls them in instead of the player. The 101st's mortar team, 81 mm where the stock one is 60 mm.",
+      "regates": {
+        "ebps/races/allies/buildings/barbed_wire_rifleman.rgd": {
+          "upgrade/allied_infantry_10.rgd": "upgrade/allied_infantry_10.rgd"
+        },
+        "ebps/races/allies/buildings/sand_bag_rifleman.rgd": {
+          "upgrade/allied_infantry_10.rgd": "upgrade/allied_infantry_10.rgd"
+        },
+        "ebps/races/allies/buildings/tank_traps_rifleman.rgd": {
+          "upgrade/allied_infantry_10.rgd": "upgrade/allied_infantry_10.rgd"
+        },
+        "ebps/races/allies/mines/allies_mine_rifleman.rgd": {
+          "upgrade/allied_infantry_10.rgd": "upgrade/allied_infantry_10.rgd"
+        },
+        "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd": {
+          "upgrade/allied_infantry_12.rgd": "upgrade/allied_infantry_31.rgd"
+        }
+      },
+      "regates_note": "Stock files that ask for a stock node and stay in the game: the stock node, and Blitzkrieg's node that opens the same (its Defensive Operations has the stock one's file name; its M2 105mm Howitzer is 31).",
+      "rewards": {
+        "upgrade/upgrade_allied_superpershing.rgd": [
+          "medals/reward_us_06_superpershing.rgd"
+        ]
+      },
+      "rewards_note": "Per upgrade a tree's ability asks for and no building sells, the reward medals that grant it, copied with it: the Super Pershing in place of the Pershing Ace.",
+      "rank_icon_squad": "sbps/races/allies/soldiers/rifleman_squad.rgd",
+      "references": {
+        "ebps/races/allies/buildings/allies_slit_trench.rgd": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
+        "ebps/races/allies/buildings/allies_slit_trench_rifleman.rgd": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
+        "ebps/races/allies/buildings/anti_tank_gun_nest.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
+        "ebps/races/allies/buildings/howitzer_gun_nest.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
+        "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
+        "ebps/races/allies/buildings/mortar_gun_nest.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
+        "ebps/races/allies/buildings/secure_structure_nest.rgd": "ebps/races/allies/buildings/secure_structure.rgd",
+        "ebps/races/allies/buildings/secure_structure_nest_riflemen.rgd": "ebps/races/allies/buildings/secure_structure.rgd",
+        "sbps/races/allies/soldiers/00_zero_troop.rgd": "sbps/races/allies/soldiers/airborne_infantry.rgd",
+        "sbps/races/allies/soldiers/airborne_infantry_82nd.rgd": "sbps/races/allies/soldiers/airborne_infantry.rgd",
+        "sbps/races/allies/soldiers/airborne_infantry_hq_team.rgd": "sbps/races/allies/soldiers/airborne_infantry.rgd",
+        "sbps/races/allies/soldiers/airborne_infantry_medic.rgd": "sbps/races/allies/soldiers/airborne_infantry.rgd",
+        "sbps/races/allies/soldiers/airborne_infantry_scout_team.rgd": "sbps/races/allies/soldiers/airborne_infantry.rgd",
+        "sbps/races/allies/soldiers/airborne_engineer_reinforcement.rgd": "sbps/races/allies/soldiers/engineer_infantry.rgd",
+        "sbps/races/allies/soldiers/airborne_sniper_squad.rgd": "sbps/races/allies/soldiers/sniper_squad.rgd",
+        "sbps/races/allies/soldiers/engineer_infantry_combat.rgd": "sbps/races/allies/soldiers/rifleman_squad.rgd",
+        "sbps/races/allies/soldiers/rifleman_devils_squad.rgd": "sbps/races/allies/soldiers/rifleman_squad.rgd",
+        "sbps/races/allies/soldiers/mortar_section_m2.rgd": "sbps/races/allies/soldiers/mortar_section.rgd",
+        "sbps/races/allies/soldiers/ranger_infiltration_team.rgd": "sbps/races/allies/soldiers/ranger_team.rgd",
+        "sbps/races/allies/soldiers/ranger_team_30cal.rgd": "sbps/races/allies/soldiers/ranger_team.rgd",
+        "sbps/races/allies/soldiers/ranger_team_build.rgd": "sbps/races/allies/soldiers/ranger_team.rgd",
+        "sbps/races/allies/soldiers/ranger_team_build_fhq.rgd": "sbps/races/allies/soldiers/ranger_team.rgd",
+        "sbps/races/allies/vehicles/deuce_and_a_half_cckw_rangers_squad.rgd": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
+        "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad_paradrop.rgd": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
+        "sbps/races/allies/vehicles/m5_76mm_at_squad_paradrop.rgd": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
+        "sbps/races/allies/vehicles/m5_76mm_gunnest_squad.rgd": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
+        "sbps/races/allies/vehicles/m26_pershing_heavy_tank_ace_build.rgd": "sbps/races/allies/vehicles/m26_pershing_heavy_tank.rgd",
+        "sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd": "sbps/races/allies/vehicles/m26_pershing_heavy_tank.rgd",
+        "sbps/races/allies/vehicles/m2_halftrack_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
+        "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd": "sbps/races/allies/soldiers/mortar_section.rgd"
+      },
+      "references_note": "Per squad and emplacement the trees bring, the stock one whose numbers set its scale (both games hold it). The Combat Engineers and the CQB squad, six men each, follow the Riflemen: Blitzkrieg's engineers are six cheap men where the stock three are dear, so their ratio would price the new squads out.",
+      "node_squads": [
+        "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
+        "sbps/races/allies/vehicles/m4_sherman_squad_crocodile.rgd"
+      ],
+      "node_squads_note": "Stock squads the stock Tank Depot makes for anybody and Blitzkrieg's behind a node (the owner, 2026-12-17: the trees exactly as in Blitzkrieg): the M10 with the Infantry or Airborne Company's research or the Armor Company, the Crocodile with the M4A3(76)W research of any company."
+    }
+  }
+}

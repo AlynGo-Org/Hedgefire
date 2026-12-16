@@ -367,16 +367,19 @@ def launch(command: list[str], timeout: int, watcher: SessionWatcher | None = No
 
 
 def case_command(token: str, speed: int, executable: Path = EXECUTABLE, game_options: list[tuple[str, int]] | None = None,
-                 sound: bool = False) -> list[str]:
+                 sound: bool = False, part: str | None = None) -> list[str]:
     """The command line of a case run: the game, the scripted front end, the run's token and its speed,
     and the run's lobby options as -hedgefire_options ID=VALUE,... for the case (TZ_GameOption), the
-    front end setting them being out of the mission's reach. A run is silent (-nosound) unless `sound`:
+    front end setting them being out of the mission's reach; `part` as -hedgefire_part for a case that runs in
+    parts (TZ_PART). A run is silent (-nosound) unless `sound`:
     a silent game opens no sound file, so its sound log never names one it could not open."""
     game_args = [arg for arg in GAME_ARGS if not (sound and arg == '-nosound')]
     command = [str(executable), *game_args, '-init', game_relative(LAUNCHER),
                '-hedgefire_test', token, '-hedgefire_speed', str(speed)]
     if game_options:
         command += ['-hedgefire_options', ','.join(f'{key}={value}' for key, value in game_options)]
+    if part:
+        command += ['-hedgefire_part', part]
     return command
 
 
@@ -420,7 +423,7 @@ def playback_report(logs: list[Path]) -> tuple[bool, list[str]]:
 def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True,
         speed: int = DEFAULT_SPEED, ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None,
         win_condition: str | None = None, executable: Path = EXECUTABLE, record: str | None = None,
-        playback: str | None = None, sound: bool = False) -> dict:
+        playback: str | None = None, sound: bool = False, part: str | None = None) -> dict:
     case_file = CASES / f'{case}.scar'
     if not case_file.is_file():
         raise RuntimeError(f'No such case: {case_file.relative_to(KIT)}')
@@ -438,7 +441,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     if playback is not None and not (profile() / 'playback' / f'{playback}.rec').is_file():
         raise RuntimeError(f'No recording playback/{playback}.rec in the profile; record one with --record {playback}')
     fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options, win_condition, playback)
-    command = case_command(token, speed, executable, game_options, sound)
+    command = case_command(token, speed, executable, game_options, sound, part)
 
     started = datetime.now(timezone.utc)
     watcher = SessionWatcher(token, run_dir)
@@ -470,7 +473,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
         passed = passed and began and not problems
     result = {
         'run_id': run_id, 'token': token, 'case': case, 'map': map_name, 'race': race, 'enemy_race': enemy_race,
-        'ally_race': ally_race, 'game_options': dict(game_options or []), 'win_condition': win_condition,
+        'ally_race': ally_race, 'game_options': dict(game_options or []), 'part': part, 'win_condition': win_condition,
         'recording': recording, 'playback': replay,
         'speed': speed, 'deployment_checked': check_deployment, 'status': status, 'exit_code': exit_code, 'seconds': seconds,
         # The first fatal line seen while the game ran (log, wall second after the start, line), which closed it.
@@ -751,6 +754,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='race of an AI teammate on the tester\'s team; the map then needs four starts')
     parser.add_argument('--game-option', type=game_option, action='append', default=[], metavar='ID=VALUE',
                         help='set a lobby option by its four-letter id, repeatable (SLOC=1: fixed starting locations)')
+    parser.add_argument('--part', type=recording_name, default=None, metavar='NAME',
+                        help='the part of a case that runs in parts (TZ_PART; the case names its parts)')
     parser.add_argument('--win-condition', type=win_condition_name, default=None, metavar='NAME',
                         help='load this win condition as the lobby does (AddWinCondition); default: none, as the scripted front end loads none')
     parser.add_argument('--timeout', type=int, default=300, help='wall-clock seconds before the game is closed (default: %(default)s)')
@@ -809,7 +814,7 @@ def main() -> int:
             result = run(args.case, map_name, args.race, args.enemy_race, args.timeout, not args.no_deployment_check,
                          speed=args.speed, ally_race=args.ally_race, game_options=args.game_option,
                          win_condition=args.win_condition, executable=executable, record=args.record, playback=args.playback,
-                         sound=args.sound)
+                         sound=args.sound, part=args.part)
     except (OSError, RuntimeError, ValueError) as error:
         print(f'Runtime test not run: {error}', file=sys.stderr)
         return 2

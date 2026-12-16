@@ -200,7 +200,15 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
+      "file": "ebps/props/m2_107mm_mortar.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
@@ -236,9 +244,9 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     }
   ],
-  "squads": 120,
+  "squads": 133,
   "capture_squads": 8,
-  "without_retreat": 88,
+  "without_retreat": 95,
   "scar": {
     "module": "Data/scar/hedgefire_crew_flight.scar",
     "import": "import(\"hedgefire_crew_flight.scar\")",
@@ -283,7 +291,7 @@
     },
     {
       "file": "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
-      "sha256": "324d4388a4942ee178b35fbbd2edcf8943aa1db938be4f9c2c3c856d15413d9c"
+      "sha256": "e367d2eaef9685bf8c90a8573abbcacd8dbd27b3c7d8837623e2e6aa585c0303"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery.rgd",
@@ -337,11 +345,11 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_crew_flight.scar",
-      "sha256": "4ddc52f83cb60cd854845d54ad9b2674da6c0682d1f115f4987d0dc3cc4a2c2e"
+      "sha256": "943c9ddbd93c40e65a8c90bf3c35263e68b66cbeedc4d1ba92b285e8e1f0274e"
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
+      "sha256": "b898ba600e8f02f1960f092463032ea9a70918d2c3379cc49c37213e66d256fb"
     }
   ],
   "runtime_test": "python scripts/run-runtime-test.py crew_flight --race <race> (tests/runtime/cases/crew_flight.scar)"

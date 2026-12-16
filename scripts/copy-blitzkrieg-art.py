@@ -298,7 +298,7 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
                     continue
                 for path in found:
                     take(path)
-        for name in sorted(s for s in text if re.match(r'(?i)weapons\\', s)):
+        for name in sorted(s for s in text if re.match(r'(?i)(weapons|specialfx)\\', s)):
             sound(name, owner)
 
     def called(calls: set[str], owner: str):

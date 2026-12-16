@@ -1,0 +1,59 @@
+-- Manual test scene for Blitzkrieg's Company Commander trees (docs/company-commanders.md), for the player to play
+-- with each army whose trees are built:
+--   python scripts/run-runtime-test.py --play company_commanders --race allies --enemy-race axis
+-- A few seconds after the mission starts: the 30 command points a whole tree costs, plenty of resources, the map
+-- revealed, the opponent's AI off, the army's buildings in its territory, engineers and riflemen for what a tree lets
+-- them build, and an enemy squad and tank 60 m out to call fire on. Choose a company at the star beside the minimap;
+-- the game gives a player the points once, so each company wants its own start of the scene.
+-- Nothing quits: the player closes the game, and the runner then removes its temporary files.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local US = "ebps/races/allies/buildings/"
+local ARMIES = {
+	allies = {buildings = {US .. "barracks.lua", US .. "support_weapons.lua", US .. "motorpool.lua", US .. "2nd_motorpool.lua", US .. "quarter_master.lua"},
+		squads = {"sbps/races/allies/soldiers/engineer_infantry.lua", "sbps/races/allies/soldiers/engineer_infantry.lua", "sbps/races/allies/soldiers/rifleman_squad.lua"}},
+}
+local army = ARMIES[Player_GetRaceName(me)]
+local SPOTS = {{30, 25}, {30, 65}, {55, 25}, {50, 0}, {55, 45}, {40, -15}, {30, -30}, {60, 65}, {35, -55}, {65, -20}}
+local stage = 0
+function TZ_PlayCompanyCommanders()
+	stage = stage + 1
+	if stage == 1 then
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 9000)
+		Player_SetResource(me, RT_Munition, 5000)
+		Player_SetResource(me, RT_Fuel, 4000)
+		Player_SetResource(me, RT_Command, 30)
+		Player_SetMaxPopulation(me, CT_Personnel, 125)
+	elseif stage == 2 then
+		local taken = {}
+		for i, building in ipairs(army.buildings) do
+			local spot = nil
+			for _, at in ipairs(SPOTS) do
+				local there = TZ_NearStart(at[1], at[2])
+				local clear = World_IsInSupply(me, there)
+				for _, other in ipairs(taken) do if World_DistancePointToPoint(there, other) < 25 then clear = false end end
+				if spot == nil and clear then spot = there end
+			end
+			spot = spot or TZ_NearStart(20, 0)
+			table.insert(taken, spot)
+			Util_CreateEntities(me, EGroup_Create("tz_play_cc_building_" .. i), BP_GetEntityBlueprint(building), spot, 1)
+		end
+		for i, squad in ipairs(army.squads) do Util_CreateSquads(me, SGroup_Create("tz_play_cc_squad_" .. i), BP_GetSquadBlueprint(squad), TZ_NearStart(22, 6 * i - 12)) end
+		for i, squad in ipairs({"sbps/races/axis/soldiers/volksgrenadier_squad.lua", "sbps/races/axis/vehicles/stug_iv_squad.lua"}) do
+			local group = SGroup_Create("tz_play_cc_target_" .. i)
+			Util_CreateSquads(enemy, group, BP_GetSquadBlueprint(squad), TZ_NearStart(100, 15 * i))
+			pcall(Squad_SetRetaliationPlan, SGroup_GetSpawnedSquadAt(group, 1), "empty-plan")
+			pcall(Squad_SetReactionPlan, SGroup_GetSpawnedSquadAt(group, 1), "empty-plan")
+		end
+		Camera_FocusOnPosition(TZ_NearStart(25, 10), false)
+		TZ_Log("info", "play scene ready")
+		Rule_RemoveMe()
+	end
+end
+Rule_AddInterval(TZ_PlayCompanyCommanders, 2)

@@ -8,6 +8,8 @@
   },
   "drawn_note": "Each from its Codex master in design/hedgefire/unit-icons and the white badge of its family's stock textures, with the weapon's calibre written into it as Blitzkrieg writes 120 into the Granatwerfer's (a star for the elite section).",
   "squads": {
+    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_rangers_squad.rgd": "vehicles\\vehicle_allied_deuce_50cal",
+    "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd": "units\\unit_hedgefire_mortar_81mm",
     "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd": "units\\unit_hedgefire_mg_m2hb",
     "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd": "units\\unit_hedgefire_mortar_81mm",
     "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd": "vehicles\\vehicle_allied_deuce",
@@ -19,6 +21,10 @@
   },
   "squads_note": "Blitzkrieg shows the half-track's icon on its CCKW truck, the Mk IV's on its Churchill Mk VI and the Mk VI's on its Mk IV, the stock Panzer IV's on its Ausf. F2 and the Ausf. D Panther's on its Ausf. G, though it carries an icon for each.",
   "same_unit": {
+    "allies unit_allied_ranger": ["ranger_team", "ranger_team_build"],
+    "allies vehicle_allied_m1a1_pack_howitzer": ["m1a1_75mm_howitzer_squad", "m1a1_75mm_howitzer_squad_paradrop"],
+    "allies unit_allied_airborne": ["00_zero_troop", "airborne_infantry"],
+    "allies unit_hedgefire_mortar_81mm": ["hedgefire_bk_mortar_section_airborne", "mortar_section_m1_81mm"],
     "allies unit_allied_engineer": ["engineer_infantry", "engineer_infantry_reinforcement"],
     "allies unit_allied_mg": ["heavy_machine_gun_section", "heavy_machine_gun_section_reinforcement"],
     "allies unit_allied_mortar": ["mortar_section", "mortar_section_reinforcement"],
