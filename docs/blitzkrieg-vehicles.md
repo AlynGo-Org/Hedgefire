@@ -236,7 +236,7 @@ writes, and its copies); `build-blitzkrieg-vehicles.js --check` verifies every f
   | --- | --- | --- |
   | Motor Pool | 1 M3 half-track, 2 M15A1 (Armor) or M16 (Infantry, Airborne), 3 M21, 4 to 6 the teams, 7 M20 command car (Armor) or Autocar (Infantry), 8 Calliope jeep (Armor) or WC54 (Infantry), 9 the research, 10 M8 (or the T17 reward), 11 the toggle | 1 M24 (reward) or Stuart, 2 M8 Scott, 3 57 mm gun, 4 T48, 5 M20 utility car |
   | Tank Depot | 1 M10 (or the Hellcat reward), 2 Crocodile, 3 M4A3, 4 M4A3E8 (Armor) or 76 mm Jumbo (Infantry), 5 75 mm Jumbo (Armor) or Priest (Infantry), 6 Sherman 105, 7 the two research steps, 8 M4, 9 and 10 the stock upgrades, 11 the toggle | 2 M36B1 (Infantry, reward) or Blitzkrieg's Hellcat (Armor, Airborne), 3 M36, 4 Pershing |
-  | HQ (no submenu, as Blitzkrieg's) | 1 Engineers, 2 jeep, 3 .50 cal jeep (Infantry), recoilless jeep (Armor) or armoured jeep (Airborne), 4 Replacement Depot, 5 CCKW truck, 6 Eselschreck and the Airborne engineers (stock), 7 structure repair, 8 ammunition truck, 9 satchel charges | |
+  | HQ (no submenu, as Blitzkrieg's) | 1 Engineers, 2 jeep, 3 .50 cal jeep (Infantry), recoilless jeep (Armor) or armoured jeep (Airborne), 4 Replacement Depot, 5 free for Unload ([garrison-occupants.md](garrison-occupants.md)), 6 Eselschreck and the Airborne engineers (stock), 7 structure repair, 8 CCKW truck, 9 satchel charges, 10 ammunition truck | |
   | Weapon Support Center | its squads and teams, 8 advanced self repair, 9 HVSS | |
 
 - **Pages.** A squad of a building with the submenu carries one requirement on Blitzkrieg's mark

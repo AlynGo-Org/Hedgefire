@@ -1,0 +1,31 @@
+{
+  "description": "Infantry inside a structure target and see with their own range and sight, 10 % more of both, and houses hold twice the soldiers (owner's decisions of 2026-12-11). See docs/garrison-occupants.md.",
+  "structures": {
+    "rule": "Every stock entity blueprint with a hold that infantry enter by command (hold_ext.num_slots above 0, disallow_load_command false) whose unit types include one of unit_types and none of excluded_unit_types: the houses, the HQs, the bunkers, the US machine gun nest and the British slit trench; not vehicles, not the crewed emplacements, which take no load command.",
+    "unit_types": ["building", "defence_building", "ambient_building", "hq"],
+    "excluded_unit_types": ["vehicle"]
+  },
+  "occupants": {
+    "use_building_target_scan_radius": false,
+    "note": "The engine module reads this flag in one place (0x1025C850, from the hold's search for its occupants' targets, 0x1025CCF0): on, the stock value of every structure but the British slit trench and two houses, the structure looks for targets only as far as it sees itself (a house 50 m, plus its half extent); off, as far as the farthest weapon inside reaches. A five-star sniper in a house with it on shot at once at 45 m and never at 70 m or beyond; with it off at once at every distance to 110 m (probe_garrison_flag run 20261216T080009Z)."
+  },
+  "height": {
+    "ability": "abilities/hedgefire_garrison_height.rgd",
+    "template": "abilities/sp/sp_anim_movefaster.rgd",
+    "template_note": "The stock always-on ability the sniper spotter's bonus is made from (config/sniper-spotter.json, bonus): one apply_modifiers_action in its start actions, whose modifiers end when the ability's requirement fails.",
+    "sight_times": 1.1,
+    "range_times": 1.1,
+    "hardpoints": ["hardpoint_01", "hardpoint_02", "hardpoint_03", "hardpoint_04", "hardpoint_05"],
+    "note": "The height's 10 %. A hold's on-load modifiers (hold_ext.on_loading_modifiers) act on the structure itself, not on its occupants (garrison_occupants run 20261211T091927Z: an on-load sight x1.1 left the sniper inside at 70 m), so the height is a hidden always-on squad ability, as the garrison repair crew's abilities are (config/garrison-repair.json, crew): enabled in a hold, its usage requirement garrisoned (true in a structure, not aboard a vehicle: run 20261211T103519Z), cast by every soldier of the squad, each applying sight x1.1 to himself and weapon range x1.1 on each hardpoint an infantry weapon can take (hardpoint_01 for 105 stock soldiers, hardpoint_05 for 7; picked-up weapons on their own), as the stock data always names the hardpoint of a range modifier."
+  },
+  "squads": {
+    "rule": "Every squad blueprint that can be held (squad_holdable_ext) and has squad abilities (squad_ability_ext): stock squads, Blitzkrieg's copies and Hedgefire's own. The height ability takes the first free entry of squad_ability_ext.abilities, after every other squad layer."
+  },
+  "unload_cell": 5,
+  "unload_cell_note": "While a squad is inside a structure its panel shows the stock taskbar's Unload button at cell 5 (Data/game/taskbar.lua, entity_commands), which hides a production button there: the US HQ's CCKW truck and the Panzer Elite HQ's Flak Opel Blitz, both placed there by Blitzkrieg's vehicles (owner, 2026-12-11). scripts/lib/blitzkrieg-vehicles.js keeps the cell free on such a building; the garrison repair toggle holds 7 (config/garrison-repair.json).",
+  "houses": {
+    "rule": "The structures under ebps/environment/ whose unit types include ambient_building.",
+    "slots_times": 2,
+    "note": "hold_ext.num_slots, the soldiers a house takes (Capacity 0/6 on its panel), doubles; num_squad_slots, the squads, stays (owner, 2026-12-11)."
+  }
+}

@@ -198,3 +198,14 @@ Failed, none of them from row 5:
   `150957Z`), every weapon laid by the shop while the AI's squads were full, as once on 2026-12-06: the AI's
   own MP44 and anti-tank packages fill its Panzer Grenadiers, which the owner left as it is on 2026-12-11
   ([weapon-production.md](weapon-production.md#measured-2026-12-11-the-panzer-elite-ais-weapons-on-the-ground)).
+
+## Requests of 2026-12-11
+
+Raised by the owner after the smart retreat scene of the demo, to be fixed in the same run and shown before the
+demo goes on.
+
+| # | Request | Design | Status |
+| --- | --- | --- | --- |
+| 1 | A sniper in a building reaches far less than on the ground; inside it should reach and see 10 % more than on the ground (the height) | [garrison-occupants.md](garrison-occupants.md) | Decided the same day: every occupant of every structure infantry enter, with its own range and sight and 10 % more of both. Reproduced (a five-star sniper in a stock house never shot beyond the house's own sight) and built 2026-12-16 |
+| 2 | An engineer's Repair on a converted house takes a cell that already did something | [garrison-occupants.md](garrison-occupants.md#the-stock-behaviour-measured-2026-12-11-and-2026-12-16) | Measured: on a converted house of every army Repair (7) and Unload (5) take free cells; on the US and Panzer Elite HQs Unload hid a production button at 5, which the owner asked to fix: moved, built 2026-12-16. The owner may report the converted house again if it recurs |
+| 3 | Every house takes twice the soldiers | [garrison-occupants.md](garrison-occupants.md) | No earlier record of the request found; the soldiers doubled, the squads kept (owner, 2026-12-11). Built 2026-12-16 |

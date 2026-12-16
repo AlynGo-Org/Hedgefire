@@ -20,6 +20,7 @@ const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
+const garrisonOccupants = require('./lib/garrison-occupants');
 const crewFlight = require('./lib/crew-flight');
 const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.TXT')]);
 const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
@@ -272,6 +273,8 @@ blitzkriegVehicles.apply(config.production_building, building.data);
 infantryBehaviour.apply(files.squad, squad.data);
 sniperSpotter.apply(files.squad, squad.data);
 smartRetreat.apply(files.squad, squad.data);
+// The garrison height (scripts/lib/garrison-occupants.js; build-garrison-occupants.js --check verifies it).
+garrisonOccupants.applySquad(files.squad, squad.data);
 const plan = assets.map(asset => ({asset, bytes: asset.encode()}));
 // The UCS file is shared with other features; this build owns only its ID range.
 assert.equal(config.localization_first_id, localization.firstId('elite-mortar'), 'Elite mortar strings must start at its reserved range');

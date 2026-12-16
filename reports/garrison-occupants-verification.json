@@ -1,0 +1,3005 @@
+{
+  "ok": true,
+  "design": "docs/garrison-occupants.md",
+  "settings": "config/garrison-occupants.json",
+  "structures": 297,
+  "houses": 251,
+  "squads": 257,
+  "occupants": {
+    "use_building_target_scan_radius": false,
+    "note": "The engine module reads this flag in one place (0x1025C850, from the hold's search for its occupants' targets, 0x1025CCF0): on, the stock value of every structure but the British slit trench and two houses, the structure looks for targets only as far as it sees itself (a house 50 m, plus its half extent); off, as far as the farthest weapon inside reaches. A five-star sniper in a house with it on shot at once at 45 m and never at 70 m or beyond; with it off at once at every distance to 110 m (probe_garrison_flag run 20261216T080009Z)."
+  },
+  "height": {
+    "ability": "abilities/hedgefire_garrison_height.rgd",
+    "template": "abilities/sp/sp_anim_movefaster.rgd",
+    "template_note": "The stock always-on ability the sniper spotter's bonus is made from (config/sniper-spotter.json, bonus): one apply_modifiers_action in its start actions, whose modifiers end when the ability's requirement fails.",
+    "sight_times": 1.1,
+    "range_times": 1.1,
+    "hardpoints": [
+      "hardpoint_01",
+      "hardpoint_02",
+      "hardpoint_03",
+      "hardpoint_04",
+      "hardpoint_05"
+    ],
+    "note": "The height's 10 %. A hold's on-load modifiers (hold_ext.on_loading_modifiers) act on the structure itself, not on its occupants (garrison_occupants run 20261211T091927Z: an on-load sight x1.1 left the sniper inside at 70 m), so the height is a hidden always-on squad ability, as the garrison repair crew's abilities are (config/garrison-repair.json, crew): enabled in a hold, its usage requirement garrisoned (true in a structure, not aboard a vehicle: run 20261211T103519Z), cast by every soldier of the squad, each applying sight x1.1 to himself and weapon range x1.1 on each hardpoint an infantry weapon can take (hardpoint_01 for 105 stock soldiers, hardpoint_05 for 7; picked-up weapons on their own), as the stock data always names the hardpoint of a range modifier."
+  },
+  "house_slots_times": 2,
+  "files": [
+    {
+      "file": "abilities/hedgefire_garrison_height.rgd",
+      "kind": "ability",
+      "sha256": "ca7780f0213173c40de785a3f2062e061331bb3a933bcb28d416ec0a177e2aef"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_support_slate_01/brick_2x1_support_slate_01.rgd",
+      "kind": "structure",
+      "sha256": "da60bb48bcd781cb2036969a10ded5dd2ef6e11fe8df94ab9dd04f09451cfd83"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_support_redroof_01/plaster_2x1_support_redroof_01.rgd",
+      "kind": "structure",
+      "sha256": "30e3b1f13cff2a7dc6a10f09f9eff719ed98d3c6d898c7cae8413aaf74c371d7"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_support_green_w_red_01/wood_2x1_support_green_w_red_01.rgd",
+      "kind": "structure",
+      "sha256": "db2aee2aef408d8845efdc3635ccd369b4fc0c252026b20a8ad90e16365c4534"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_1x1_01/brick01_1x1_01.rgd",
+      "kind": "structure",
+      "sha256": "cfa887cc50491df4a90516ab265750289374801e90b48e508ccca53eb9d8ca36"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_1x1_shed_01/roughstone_1x1_shed_01.rgd",
+      "kind": "structure",
+      "sha256": "0e4e9a6f83ff1edc45fb1ac07c5e58a45482767bd56e06d2eaed2387934cee7c"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01_sp_m03.rgd",
+      "kind": "structure",
+      "sha256": "10f91995d04d73aaba44318f1c9201fb9760e5355ecb1b53933c9e1c1c366625"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01_trun.rgd",
+      "kind": "structure",
+      "sha256": "27715f98efe9f5bd7541b40cdc6cfba6f1db876363fe6aa921b8c20830299ce0"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_churchold_02/roughstone_3x5_churchold_02_sp_hells_highway.rgd",
+      "kind": "structure",
+      "sha256": "d77785161de45bb39cd2f846540d6e3319ae0dcc262352789816f5c1673dab30"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_monastery_01/roughstone_4x2_monastery_01_trun.rgd",
+      "kind": "structure",
+      "sha256": "f44b5099d701e7bc0c92947eb460b58cb2b983b3ee25a57e4c29c2d41026b4c0"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood01_1x1_shed_01/wood01_1x1_shed_01.rgd",
+      "kind": "structure",
+      "sha256": "4fb8226a200043c6aa8193780f0880d6b8d9e4dafdda313562682b83fbf26410"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood01_2x1_hayloft_01/wood01_2x1_hayloft_01.rgd",
+      "kind": "structure",
+      "sha256": "13deb4a97a374e363dc66e858f68a87c6a4c30edf152c977602a8b466929317f"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_1x2_tower_01/wood_1x2_tower_01.rgd",
+      "kind": "structure",
+      "sha256": "231b101e894c254fbf1a2f5dc46dbc7a383e1d932ad5562b35666f64eb51fcba"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x1_shed_01/wood_2x1_shed_01.rgd",
+      "kind": "structure",
+      "sha256": "12ce86708d63b845bbe1087f544c8e69a1991f739d1c0dbcd229a40296a5ee8b"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02_hq.rgd",
+      "kind": "structure",
+      "sha256": "16e33568a72850591f33808ac695b62144f0ab5dd0679d21cbb876c4421f734b"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_1x1_shed_01/plaster03_1x1_shed_01.rgd",
+      "kind": "structure",
+      "sha256": "5c40f3f7f5c910250fb24b71136a63c764d1aefbecb22e7c3d017de433007fc5"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x1_trainshed_01/plaster04_2x1_trainshed_01.rgd",
+      "kind": "structure",
+      "sha256": "8d62ccde969b6702480a30eecd5307fb0a72847a248b32b82f754c26e6e51f21"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/buildings/windmill_01.rgd",
+      "kind": "structure",
+      "sha256": "7c79ce5fc06c7199cb6f2de4fbe845c48062f0521ab3d8bcc615c57d50a3fd4c"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/concrete/bunkerm01_01.rgd",
+      "kind": "structure",
+      "sha256": "d61d425a1f8df00143fbc041f2d9361b83c2a21a1f4a8820c29b8e5a8f48d0af"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/concrete/bunkerm01_02.rgd",
+      "kind": "structure",
+      "sha256": "de18098e0fc740752ad4f0ccb301606568ed9d6811acc6048e556494148fd066"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/concrete/bunkerm01_02_point_du_hoc.rgd",
+      "kind": "structure",
+      "sha256": "b75ba103901100bdc1b916d4aaa50a259521b2d4ef3756f186b02738f893b1d0"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/concrete/buried_bunker.rgd",
+      "kind": "structure",
+      "sha256": "27f3ab3511422fdc7a7967bfd24ff8544a39a250996c8981c276ca35127ea9a6"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/concrete/wooden_bunker_01.rgd",
+      "kind": "structure",
+      "sha256": "a75f8d240a8c7e1b0bac50bcae13abb7883397c8fd9e0ea7dad057730921f127"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/pantherturm.rgd",
+      "kind": "structure",
+      "sha256": "0e64d716496c294d4680719de961f727971941405ba32e25fb1ea72144bd9073"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/trenches/invisible_trench_2slot_00.rgd",
+      "kind": "structure",
+      "sha256": "76128e8a1459c7d53554b18b5c5bb5ada74737c86000f631b16644bc93391783"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/buildings/invisble_caen_sp_trench.rgd",
+      "kind": "structure",
+      "sha256": "431f6d2af3c1666d153f4ae54211fc907acf88e4ec52f3240309ab1f20870482"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
+      "kind": "structure",
+      "sha256": "4e68c3e9d8585da8533fefaedd244d0ba0a14bfbe01e88cbdd611b2619d501d6"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_able_company_3man.rgd",
+      "kind": "squad",
+      "sha256": "ce4c1b4275141408164cd5ccde8ff350cdfb9dc2aab4eaa2c1eb93d122a906d5"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_able_company_craft.rgd",
+      "kind": "squad",
+      "sha256": "cc0e2c7de0f8f20ddeba0de2a65d1db6750dab93c6a7863237aa7fec82761295"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_able_company_v0.rgd",
+      "kind": "squad",
+      "sha256": "398710e273f4a3ff2388566a56bae3c3229dec87bcf8549d6b53c176ecb1befd"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_baker_company_3man.rgd",
+      "kind": "squad",
+      "sha256": "f8b5bd8f52ae6ccca518a0af3a5c1ebc543ce597744ceed44487d269b91c3880"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_baker_company_v0.rgd",
+      "kind": "squad",
+      "sha256": "f44c01566e073353fc25a40e6804efc80dd7b1cd722f1ae94f5372704ea3263d"
+    }
+  ],
+  "structure_layer": [
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x2_01/alms_brick_2x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_02/alms_brick_2x3_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_plaster_2x2_01/alms_plaster_2x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_plaster_2x3_01/alms_plaster_2x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_garage_slate_01/brick_2x1_garage_slate_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_shed_slate_01/brick_2x1_shed_slate_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_support_slate_01/brick_2x1_support_slate_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x1_garage_01/brick_3x1_garage_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x2_slateroof_01/brick_3x2_slateroof_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x2_steppedroof_01/brick_3x2_steppedroof_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x5_church_dark_w_slate_01/brick_3x5_church_dark_w_slate_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_5x2_train_station/brick_5x2_train_station.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_6x3_dark_institution_01/brick_6x3_dark_institution_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_cross_church_01/brick_cross_church_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_factory_6x3_01/brick_factory_6x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_trolley_station_01/brick_trolley_station_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/holland_hq_01/holland_hq_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/holland_hq_02/holland_hq_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/multisub_wdg90_x3_01/multisub_wdg90_x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_1x1_shed_01/plaster_1x1_shed_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_02/plaster_2x1_02.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_garage_redroof_01/plaster_2x1_garage_redroof_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_shed_oldwood_01/plaster_2x1_shed_oldwood_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_shed_redroof_01/plaster_2x1_shed_redroof_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_support_redroof_01/plaster_2x1_support_redroof_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x2_01/plaster_2x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x1_garage_01/plaster_3x1_garage_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x1_rural_01/plaster_3x1_rural_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_01/plaster_3x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_02/plaster_3x2_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_03/plaster_3x2_03.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_04/plaster_3x2_04.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_barn_01/plaster_3x2_barn_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_redroof_01/plaster_3x2_redroof_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_steppedroof_01/plaster_3x2_steppedroof_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_tfit_01/plaster_3x2_tfit_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_wdg60_01/plaster_3x2_wdg60_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_wdg_01/plaster_3x2_wdg_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_4x2_01/plaster_4x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_4x2_02/plaster_4x2_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_5x3_manor_01/plaster_5x3_manor_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_6x3_01/plaster_6x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/roughstone_3x1_01/roughstone_3x1_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/roughstone_3x2_barn_01/roughstone_3x2_barn_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood01_1x1_shed_01/wood01_1x1_shed_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_1x1_shed_01/wood_1x1_shed_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_garage_green_w_red_01/wood_2x1_garage_green_w_red_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_shed_green_red_01/wood_2x1_shed_green_red_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_support_green_w_red_01/wood_2x1_support_green_w_red_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_3x1_garage_01/wood_3x1_garage_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_3x2_green_02/wood_3x2_green_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_3x2_green_w_red_01/wood_3x2_green_w_red_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_1x1_01/brick01_1x1_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x1_01/brick01_2x1_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x2_notchroof_01/brick01_2x2_notchroof_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x2_slant_01/brick01_2x2_slant_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x4_notchroof_01/brick01_2x4_notchroof_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x1_01/brick01_3x1_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x1_02/brick01_3x1_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_loadock_01/brick01_3x2_loadock_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_train_01/brick01_3x2_train_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_tripleroof_01/brick01_3x2_tripleroof_01.rgd",
+      "house": true,
+      "slots": 36,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x3_module_01/brick01_3x3_module_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x4_01/brick01_4x4_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x4_stepped_01/brick01_4x4_stepped_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x5_01/brick01_4x5_01.rgd",
+      "house": true,
+      "slots": 36,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_5x4_roundroof_01/brick01_5x4_roundroof_01.rgd",
+      "house": true,
+      "slots": 40,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_6x3_01/brick01_6x3_01.rgd",
+      "house": true,
+      "slots": 48,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick_01_2x3_control_tower/brick_01_2x3_control_tower.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x1_01/bricktile01_2x1_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x2_01/bricktile01_2x2_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x2_tower_01/bricktile01_2x2_tower_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x3_01/bricktile01_2x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x3_roundroof_01/bricktile01_2x3_roundroof_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x1_01/bricktile01_3x1_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_01/bricktile01_3x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_02/bricktile01_3x3_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_mine_01/bricktile01_3x3_mine_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_4x1_roundroof_01/bricktile01_4x1_roundroof_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_4x3_train_01/bricktile01_4x3_train_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_01/concrete_1x2_tower_01.rgd",
+      "house": true,
+      "slots": 16,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_01/concrete_1x2_tower_01_sp_m07.rgd",
+      "house": true,
+      "slots": 16,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_02/concrete_1x2_tower_02.rgd",
+      "house": true,
+      "slots": 16,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_02/concrete_1x2_tower_02_sp_m07.rgd",
+      "house": true,
+      "slots": 16,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_2x1_tower_01/concrete_2x1_tower_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_2x2_tower_01/concrete_2x2_tower_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/hq_01_industrial/hq_01_industrial.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/hq_02_industrial/hq_02_industrial.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_2x2_house_01/plasterstone_2x2_house_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x1_peaks_01/plasterstone_3x1_peaks_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x1_roundroof_01/plasterstone_3x1_roundroof_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x2_corner_01/plasterstone_3x2_corner_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/wood_3x1_barracks_01/wood_3x1_barracks_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/wood_3x2_barracks_01/wood_3x2_barracks_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/hq_rural_01/hq_rural_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/hq_rural_02/hq_rural_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_1x2_tower_01/roughstone2_1x2_tower_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_2x2_beams_01/roughstone2_2x2_beams_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_2x2_house_01/roughstone2_2x2_house_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x1_house_01/roughstone2_3x1_house_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_01/roughstone2_3x2_house_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_02/roughstone2_3x2_house_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_03/roughstone2_3x3_house_03.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_timbers_01/roughstone2_3x2_timbers_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_1x1_shed_01/roughstone_1x1_shed_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_1x2_tower_01/roughstone_1x2_tower_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x1_chapel_01/roughstone_2x1_chapel_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x1_chapel_02/roughstone_2x1_chapel_02.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x2_house_01/roughstone_2x2_house_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x3_tower_01/roughstone_2x3_tower_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x4_artillery_01/roughstone_2x4_artillery_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x1_house_01/roughstone_3x1_house_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x1_house_02/roughstone_3x1_house_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_01/roughstone_3x2_barn_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_02/roughstone_3x2_barn_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_03/roughstone_3x2_barn_03.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_house_01/roughstone_3x2_house_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_church_01/roughstone_3x3_church_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_church_02/roughstone_3x3_church_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_monastery_01/roughstone_3x3_monastery_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01_sp_m03.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01_trun.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_churchold_02/roughstone_3x5_churchold_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_churchold_02/roughstone_3x5_churchold_02_sp_hells_highway.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x1_garage_01/roughstone_4x1_garage_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_01/roughstone_4x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_monastery_01/roughstone_4x2_monastery_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_monastery_01/roughstone_4x2_monastery_01_trun.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x3_church_01/roughstone_4x3_church_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_6x5_church_01/roughstone_6x5_church_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x1_01/roughtimb_2x1_01.rgd",
+      "house": true,
+      "slots": 16,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x2_beams_01/roughtimb_2x2_beams_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x2_beams_02/roughtimb_2x2_beams_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_3x1_01/roughtimb_3x1_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_3x2_01/roughtimb_3x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood01_1x1_shed_01/wood01_1x1_shed_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood01_2x1_hayloft_01/wood01_2x1_hayloft_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_1x2_tower_01/wood_1x2_tower_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x1_garage_01/wood_2x1_garage_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x1_shed_01/wood_2x1_shed_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x2_tower_01/wood_2x2_tower_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x2_tower_02/wood_2x2_tower_02.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x2_barn_01/wood_3x2_barn_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x3_barn_01/wood_3x3_barn_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x4_01/wood_3x4_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/caen_tower_01/caen_tower_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/hq_urban_01/hq_urban_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/hq_urban_02/hq_urban_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x2_01/multisub_3x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_01/multisub_3x3_01.rgd",
+      "house": true,
+      "slots": 40,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_combo_01/multisub_3x3_combo_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_combo_02/multisub_3x3_combo_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_4x2_combo_01/multisub_4x2_combo_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_4x2_combo_02/multisub_4x2_combo_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x2_01/multisub_wdg90_x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x3_01/multisub_wdg90_x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x4_01/multisub_wdg90_x4_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x2_wdg_01/plaster01_1x2_wdg_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x3_01/plaster01_1x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x3_wdg_01/plaster01_1x3_wdg_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x1_booth_01/plaster01_2x1_booth_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x1_m06_01/plaster01_2x1_m06_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_01/plaster01_2x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_02/plaster01_2x2_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_3sided_06/plaster01_2x2_3sided_06.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_3sided_07/plaster01_2x2_3sided_07.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_corner_01/plaster01_2x2_corner_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_wdg_01/plaster01_2x2_wdg_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_01/plaster01_2x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_arch_01/plaster01_2x3_arch_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_cafenorm_01/plaster01_2x3_cafenorm_01.rgd",
+      "house": true,
+      "slots": 8,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_combo_01/plaster01_2x3_combo_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_corner_01/plaster01_2x3_corner_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_wdg_01/plaster01_2x3_wdg_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x1_01/plaster01_3x1_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x1_m06_01/plaster01_3x1_m06_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_01/plaster01_3x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_nis_02/plaster01_3x2_nis_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_shops_01/plaster01_3x2_shops_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_wdg60_01/plaster01_3x2_wdg60_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_wdg_01/plaster01_3x2_wdg_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_01/plaster01_3x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_combo_01/plaster01_3x3_combo_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_wdg_01/plaster01_3x3_wdg_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_01/plaster01_4x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_01/plaster01_4x2_joint_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_02/plaster01_4x2_joint_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_03/plaster01_4x2_joint_03.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_5x2_joint_01/plaster01_5x2_joint_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_5x2_joint_02/plaster01_5x2_joint_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_6x3_01/plaster01_6x3_01.rgd",
+      "house": true,
+      "slots": 36,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x3_01/plaster02_1x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x3_wdg_01/plaster02_1x3_wdg_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x5_m06tower_01/plaster02_1x5_m06tower_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x2_01/plaster02_2x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x2_3sided_01/plaster02_2x2_3sided_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_arch_01/plaster02_2x3_arch_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicleft_01/plaster02_2x3_civicleft_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicmid_01/plaster02_2x3_civicmid_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicright_01/plaster02_2x3_civicright_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_3x3_01/plaster02_3x3_01.rgd",
+      "house": true,
+      "slots": 36,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_4x2_civic/plaster02_4x2_civic.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x2_01/plaster02_5x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x2_m06_01/plaster02_5x2_m06_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x3_manor_01/plaster02_5x3_manor_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x3_manor_02/plaster02_5x3_manor_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_01/plaster02_6x3_civic_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02.rgd",
+      "house": true,
+      "slots": 40,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02_hq.rgd",
+      "house": false,
+      "slots": 20,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_7x3_m06_01/plaster02_7x3_m06_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_1x1_shed_01/plaster03_1x1_shed_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_1x3_01/plaster03_1x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x1_01/plaster03_2x1_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x1_02/plaster03_2x1_02.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_01/plaster03_2x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_arch_03/plaster03_2x2_arch_03.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_ruin_01/plaster03_2x2_ruin_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_garage_01/plaster03_3x1_garage_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_hangar_01/plaster03_3x1_hangar_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_rural_01/plaster03_3x1_rural_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_01/plaster03_3x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_02/plaster03_3x2_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_barn_01/plaster03_3x2_barn_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_01/plaster03_3x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_m10church_01/plaster03_3x3_m10church_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_4x2_01/plaster03_4x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_4x3_indu_01/plaster03_4x3_indu_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_1x2_tower_01/plaster04_1x2_tower_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_1x3_01/plaster04_1x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x1_garage_01/plaster04_2x1_garage_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x1_trainshed_01/plaster04_2x1_trainshed_01.rgd",
+      "house": true,
+      "slots": 6,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_01/plaster04_2x2_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_02/plaster04_2x2_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_3sided_01/plaster04_2x2_3sided_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x3_arch_01/plaster04_2x3_arch_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x3_fire_01/plaster04_2x3_fire_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x4_arch_01/plaster04_2x4_arch_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x2_tfit_01/plaster04_3x2_tfit_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_01/plaster04_3x3_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_balcony_01/plaster04_3x3_balcony_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_vari_01/plaster04_3x3_vari_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_4x3_tjoint_01/plaster04_4x3_tjoint_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_6x3_train_01/plaster04_6x3_train_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/windmill_prototype_01/windmill_prototype_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/buildings/windmill_01.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/concrete/bunkerm01_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/concrete/bunkerm01_02.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/concrete/bunkerm01_02_point_du_hoc.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/concrete/buried_bunker.rgd",
+      "house": true,
+      "slots": 24,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/concrete/wooden_bunker_01.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/pantherturm.rgd",
+      "house": true,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/environment/art_ambient/objects/defenses/trenches/invisible_trench_2slot_00.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_2.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_3.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_4.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_5.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_6.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_7.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_8.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_sp_m06.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hq_test_for_ronel.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/machine_gun_nest.rgd",
+      "house": false,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies/buildings/machine_gun_nest_longrange_sp.rgd",
+      "house": false,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/buildings/invisble_caen_sp_trench.rgd",
+      "house": false,
+      "slots": 7,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
+      "house": false,
+      "slots": 7,
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "ebps/races/axis/buildings/axis_bunker.rgd",
+      "house": false,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/axis_bunker_starting_position.rgd",
+      "house": false,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_2.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_3.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_4.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_5.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_6.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_7.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_8.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_sp_m05.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_sp_m08.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_sp_m10.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hq_sp_noterritory.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis/buildings/sp_caen_bunker.rgd",
+      "house": false,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/axis_bunker.rgd",
+      "house": false,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/axis_bunker_starting_position.rgd",
+      "house": false,
+      "slots": 6,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_2.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_3.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_4.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_5.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_6.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_7.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_8.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/buildings/hq_sp_hells_highway.rgd",
+      "house": false,
+      "slots": 12,
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    }
+  ],
+  "squad_layer": [
+    {
+      "file": "sbps/races/allies/soldiers/airborne_infantry.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/airborne_infantry_at_crew.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp_noupgrade.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/airborne_infantry_sp_m07.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/battle_sim_airborne_infantry_recoilless.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/battle_sim_ranger_team_bazooka.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/battle_sim_rifleman_squad_bar.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/command_platoon.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/command_platoon_sp_mckay.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/engineer_infantry.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/flamethrower_test.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_airborne_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_sp_m07.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_sp_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_88.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_25_pounder.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_bofors.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mg.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_quad_20mm_allies.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_able_company_3man.rgd",
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_able_company_craft.rgd",
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_able_company_v0.rgd",
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_baker_company_3man.rgd",
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_baker_company_v0.rgd",
+      "written_by": "build-garrison-occupants.js"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/la_fiere_heavy_machine_gun_section_airborne.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/mortar_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/mortar_section_airborne.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/mortar_section_airborne_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/mortar_section_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/mortar_section_sp_m07.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/mortar_section_sp_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/ranger_team.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/ranger_team_sp_bazooka.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/rifleman_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/rifleman_squad_deadforever_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/rifleman_squad_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/rifleman_squad_sp_m01.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/rifleman_squad_sp_medic.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/rifleman_squad_sp_tutorial.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/sniper_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m1_57mm_at_squad_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/captain.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_hmg_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_57mm_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_mg42_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_no_veterancy_bonus.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_sniper_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/flamethrower_test.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_passenger.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_88.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_bofors.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mg.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_quad_20mm_allies.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/infantry_piper_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/lieutenant_sp_m08.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/rifleman_squad_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/sapper_anim_test_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_starting.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/vehicle_crew_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/vickers_mmg_section_mobile.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/villers_bocage_mortar_section_mobile.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/25_pounder_artillery_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/commando_nebelwerfer_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/commando_pak38_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/cw_6_pounder.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/battle_sim_grenadier_mg42.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/battle_sim_grenadier_panzerschreck.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/flame_test_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/grenadier_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/grenadier_squad_2_mg42_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_autotarget.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_shingle.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_trenchmg.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m03.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_25_pounder_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_88_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_bofors.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mg_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_quad_20mm_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/knights_cross_holder.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/knights_cross_holder_single.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/luftwaffe_trun_v0_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/mortar_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/officer_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/pioneer_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/sniper.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/sniper_sp_m06.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/sp/heavy_machine_gun_section_sp_suppression_only.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/sp/sp_gen_heavy_machine_gun_section_no_suppression.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/sp/sp_gen_mg42_crew.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/sp/sp_gen_weapon_crew.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/sp_mortar_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/trun_grenadier_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/trun_heavy_machine_gun_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/trun_sniper.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/trun_stormtrooper_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/villers_bocage_crew_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/villers_bocage_voss_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/volksgrenadier_squad_2_panzerfausts_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/volksgrenadier_squad_deadforever_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/volksgrenadier_squad_no_reinforce_cost.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/volksgrenadier_squad_no_retreat.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/volksgrenadier_squad_sp_noleapfrog.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/volksgrenadier_trun_v0_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/_test_grenadier_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/howitzer_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_25_pounder_axis_pe.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_88_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_bofors.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mg_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_quad_20mm_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_trun_v0_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/officer_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_lig18.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak40.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak43.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/stormtrooper_command_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/stormtrooper_demolition_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/75mm_leig18.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/75mm_pak40.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    }
+  ],
+  "failures": []
+}

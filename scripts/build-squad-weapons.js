@@ -34,6 +34,7 @@ const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
+const garrisonOccupants = require('./lib/garrison-occupants');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -210,6 +211,8 @@ const squadEntries = squads.map(({relative}) => {
     infantryBehaviour.apply(relative, data);
     sniperSpotter.apply(relative, data);
     smartRetreat.apply(relative, data);
+    // The garrison height (scripts/lib/garrison-occupants.js; build-garrison-occupants.js --check verifies it).
+    garrisonOccupants.applySquad(relative, data);
     const candidate = lib.rebuild(original, data);
     const filename = path.join(lib.source, relative);
     const current = fs.existsSync(filename) ? fs.readFileSync(filename) : null;

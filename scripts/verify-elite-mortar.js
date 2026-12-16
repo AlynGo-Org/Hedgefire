@@ -7,6 +7,7 @@ const crypto = require('node:crypto');
 const {crc32} = require('node:zlib');
 const localization = require('./lib/localization');
 const weaponProduction = require('./lib/weapon-production');
+const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const kit = path.resolve(__dirname, '..');
 const game = path.dirname(kit);
 const suite = path.join(kit, 'tools/rgd-suite');
@@ -90,7 +91,10 @@ check('Composition is three Ranger crew, two distinct armed escorts, and exactly
   assert.equal(leadership.action_list.start_target_actions.action_01.die_with_creator, true);
 });
 check('The new production option uses a free slot, leaves all existing building data intact, and is offered only with the Infantry Company doctrine and one at a time', () => {
-  const building = read(config.production_building), original = read(config.production_building, vanilla);
+  // Without Blitzkrieg's vehicles' research in it (scripts/lib/blitzkrieg-vehicles.js; build-blitzkrieg-vehicles.js
+  // --check verifies that).
+  const building = unpack(blitzkriegVehicles.strip(parseRgd(fs.readFileSync(path.join(source, config.production_building)), dict).gameData));
+  const original = read(config.production_building, vanilla);
   assert.equal(original.spawner_ext.squad_table[config.production_table_slot], '');
   assert.equal(building.spawner_ext.squad_table[config.production_table_slot], ref(files.squad));
   const position = squad.squad_ui_ext.ui_group_position;

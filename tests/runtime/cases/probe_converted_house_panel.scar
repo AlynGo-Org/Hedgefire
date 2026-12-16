@@ -1,0 +1,55 @@
+-- Probe: what a converted house's command panel shows, before and after a repair squad enters it
+-- (docs/garrison-repair.md; the owner saw the house's Repair button take a cell that already did something,
+-- 2026-12-11). For the tester's army: a house is converted with the army's conversion, selected and captured
+-- empty; then the army's repair squad (US Engineers, Pioneers, Royal Engineers, Panzer Grenadiers) enters, is
+-- captured without its unlock, then given it (the repair kit, the Royal Engineers' Expert Engineer), and the
+-- house is captured again. The cells are read from the captures.
+-- Run: python scripts/run-runtime-test.py probe_converted_house_panel --race <race>
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local ARMY = {
+	allies = {convert = "upgrade/convert_ambient_building.lua", squad = "sbps/races/allies/soldiers/engineer_infantry.lua", unlock = "upgrade/hedgefire_structure_repair_kit.lua"},
+	axis = {convert = "upgrade/convert_ambient_building.lua", squad = "sbps/races/axis/soldiers/pioneer_squad.lua", unlock = "upgrade/hedgefire_structure_repair_kit.lua"},
+	allies_commonwealth = {convert = "upgrade/convert_ambient_building.lua", squad = "sbps/races/allies_commonwealth/soldiers/sapper_squad.lua", unlock = "upgrade/allies_cw/items/commonwealth_sgt_expert_engineer.lua"},
+	axis_panzer_elite = {convert = "upgrade/convert_ambient_building_panzer_elite.lua", squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", unlock = "upgrade/hedgefire_structure_repair_kit.lua"},
+}
+local army = ARMY[race]
+local house = EGroup_Create("tz_cp_house")
+local crew = SGroup_Create("tz_cp_crew")
+local function entity() return EGroup_GetSpawnedEntityAt(house, 1) end
+local function capture(name)
+	return {name = "capture " .. name, wait = 3, run = function()
+		Camera_FocusOnPosition(Entity_GetPosition(entity()), false)
+		pcall(Misc_ClearSelection)
+		Misc_SelectEntity(entity())
+		TZ_Capture(race .. "-" .. name)
+	end}
+end
+TZ_Run({
+	{name = "army", poll = function() return army ~= nil end, timeout = 1, required = true},
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 5000)
+		Player_SetResource(me, RT_Munition, 2000)
+		Player_SetResource(me, RT_Fuel, 2000)
+		Util_CreateEntities(me, house, HOUSE, TZ_NearStart(45, 0), 1)
+	end},
+	{name = "convert", wait = 1, run = function() Cmd_InstantUpgrade(house, BP_GetUpgradeBlueprint(army.convert)) end},
+	{name = "converted", poll = function() return Entity_HasUpgrade(entity(), BP_GetUpgradeBlueprint(army.convert)) end, timeout = 10},
+	capture("1-converted-empty"),
+	{name = "crew", run = function() Util_CreateSquads(me, crew, BP_GetSquadBlueprint(army.squad), TZ_NearStart(33, 0)) end},
+	{name = "enter", wait = 1, run = function() Cmd_Garrison(crew, house, false, false, true) end},
+	{name = "inside", poll = function() return Squad_IsInHoldEntity(SGroup_GetSpawnedSquadAt(crew, 1)) end, timeout = 20},
+	capture("2-crew-inside-no-unlock"),
+	{name = "unlock", run = function() Cmd_InstantUpgrade(crew, BP_GetUpgradeBlueprint(army.unlock)) end},
+	capture("3-crew-inside-unlocked"),
+	{name = "end", wait = 1, run = function() TZ_Check("probe ran", true, "") end},
+})

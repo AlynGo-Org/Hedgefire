@@ -32,6 +32,7 @@ const squadWeapons = require('./lib/squad-weapons');
 const veterancy = require('./lib/veterancy');
 const layer = require('./lib/weapon-production');
 const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
+const garrisonOccupants = require('./lib/garrison-occupants');
 const aiScripts = require('./lib/ai-scripts');
 
 const args = process.argv.slice(2);
@@ -428,6 +429,7 @@ const shopFiles = layerFiles.filter(writtenHere).map(relative => {
   if (relative.startsWith('sbps/')) assert(!squadWeapons.inScope(relative, data) && !veterancy.plan(relative, data), `${relative}: a squad layer applies, so its build must write it`);
   layer.apply(relative, data);
   blitzkriegVehicles.apply(relative, data);
+  garrisonOccupants.applySquad(relative, data);
   return {relative, candidate: lib.rebuild(original, data)};
 });
 

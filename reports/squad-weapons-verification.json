@@ -5569,163 +5569,163 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_hmg_squad.rgd",
-      "sha256": "c6efc8c16cb9c0bcaddb8b6b218d5bf494f47601d365660c4fef02ada0e81609"
+      "sha256": "2bdf792bcc6d37d38711ae3fbbaa3dc93ad4b5d73f36dbfc369768fc28196d82"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
-      "sha256": "ceda47430443fa5ba41ac8eb488396d1dd4b7c71ec19b7911bee67994562b2b7"
+      "sha256": "3f2b96034f1f3605eb6327d39209f9d418fbbc1fff73dd2a76e27c3f67922b93"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
-      "sha256": "29e3e4aa428964c5bf0ccc730ec1b8f60eee687dc58a8deda5694f720cd55218"
+      "sha256": "5b6c67b3cf685fb914830aae042c6de5510c05e8a3d4efa9631fd9fabcb5fe79"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd",
-      "sha256": "c01f036c5bb56fc86d6c5d8e492daf7cf0341c31bed8d3593eedaa25ef1f8901"
+      "sha256": "2933f54907146cdbcc0eb5ebb4c7edc4c2514aaf22fdd191945388259ba699a9"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
-      "sha256": "67230b8a6fc6a2c91c018a604b1a72d879a9e61507a85219868c30b85b0e529a"
+      "sha256": "2a6e945fffb1877d3afc8f1e72e1b88548ef3cd5f726eb31352f5d59d6ad7c10"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_57mm_sp.rgd",
-      "sha256": "f35a5281b0728eefaabb85cb6316dbe6cc2ca901cb190f98dad65f4dd1905b1f"
+      "sha256": "84ba5df7563fd310c778cfc8177143ff31387d4f20000fd866d6359911443d94"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_mg42_sp.rgd",
-      "sha256": "c6848e6cdf52dc99b579143671522989efc88eab9976a215c7886f06f1fe09ca"
+      "sha256": "73383ecca85288e274e59ce10eeb84d50d91326a6de247ef1d70b9ce62b8e17b"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_no_veterancy_bonus.rgd",
-      "sha256": "cb85859cb0e10499eab28206ded74a5273695956272106bb9459dd6e87d0f7bd"
+      "sha256": "445022a3ccd7cd0c100ed0e6d010625afcc1b1ddcd531531fdabd8364ca5a7a9"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_sniper_sp.rgd",
-      "sha256": "1b75372d03b5f08fa2e27ef3816e7ec4834bad84a65ccb384f4c15af6db82b9b"
+      "sha256": "859843af39959677dd3b468d8dfcc05d3fbb82acf3e2ba20dc085e71eaffa787"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/flamethrower_test.rgd",
-      "sha256": "d5f6eb2e18c7775aa3d9eca21437a8ae9ceb93ff4aabfed19f2cdea77591d68b"
+      "sha256": "8f372b20a465cb82240691822228dd483bf3ace2a4f50974c7bcf089c086e4ed"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd",
-      "sha256": "0991d97d38da4382b1b434955afe37fe7d6d008e7be6c77c56e3f21ec6e7d7c2"
+      "sha256": "6695c9a9499d282dc3a540a8334d70ebe2efdf9834f63a22ee4e8fa6d094c81d"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_passenger.rgd",
-      "sha256": "9a484f176b505c3284d5c9cc3c0266e919ebc8ca418ea15ad1e64b9078dea7c3"
+      "sha256": "737dc432b42cc50d480f45ca60a80ca00928756f25e5144e2cfb8a00c49f16f0"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_reinforcement.rgd",
-      "sha256": "0991d97d38da4382b1b434955afe37fe7d6d008e7be6c77c56e3f21ec6e7d7c2"
+      "sha256": "6695c9a9499d282dc3a540a8334d70ebe2efdf9834f63a22ee4e8fa6d094c81d"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad.rgd",
-      "sha256": "ee4f7c953d685ebd7df1355306e3519a8d8a175390af4473d8c90cf04d0f77cd"
+      "sha256": "c01a8858dfbfb92dc14338727833e91bd2b87fb4064681cf3271225349c9eeac"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_88.rgd",
-      "sha256": "dc050b08fc83095803ae1d70e47c8bf67632aa93fd0fb16030b8e5f5525cda76"
+      "sha256": "a16f276cdb1bf5b1989e9fa9f3a19d22d35889ce61c85f4449bbf9d0fb031326"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery.rgd",
-      "sha256": "d9a572d6bb5ca1863e43458d084e3f9552b9821b44c76c0ec049f6253ca4c43a"
+      "sha256": "f8730ee487a015220459b82b909d15cccfbb7a1613a000674515d78398b72a9e"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
-      "sha256": "ab6d158c3533e52fa7bd5b0f5f1b4d67643963d2bb9ef1f4d434402dbaa9f19f"
+      "sha256": "a92a87b47f5f335a2b18acfc93063a6af8354472a6b20e06f96886a6835cd5bb"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
-      "sha256": "b25c0dbc1f87e8037e3d86a6f96487ce97de52f0bdb9db7dee07f85928e5217a"
+      "sha256": "c3899eca413adcd345233c44790ff5750b42e8d26db0bca6de948e6f6b926d12"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
-      "sha256": "ec12f45c1822fef62cbdd8f1bb811d389f33ff9d3feb77c16782c191875ed248"
+      "sha256": "6f6ddcf56a74c02496ef778f7f065044dc9b1d1221afd161b6b247417dc31893"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_bofors.rgd",
-      "sha256": "bbc2569d3fbd0d207b1d17a6359f273f330a0f157255a00cf7a1c0abc6f8a6f0"
+      "sha256": "344376af09b060de391b2b8cf64defdbf4635750773d9068689f89d6f9365f1d"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mg.rgd",
-      "sha256": "700a3c6834eda662cd4ed23e56e9bbef341227118bb3101ad905ffcd886c91ab"
+      "sha256": "f02bb0b1a7fc89a84654dac12d0ee5512e1581e1046d9198248c02de47383581"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar.rgd",
-      "sha256": "eb0bf55df79ef2deca979b15c7dfac018accd5fde84a278bcf4bc8d899c8bece"
+      "sha256": "be6bd85517cfd8c25c37d15cdf44d9805be79efe41172bd30bad92dd494b13a5"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
-      "sha256": "e43d357ef1feffc49e6faec9964d62b17517e6cf04751b34065e5376edf5d537"
+      "sha256": "cf89d2dcd53b74d3e2399f29c724fef004c1290d75fb594a05580d7e8e652360"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_quad_20mm_allies.rgd",
-      "sha256": "fb567482b4c5eae3b5d28c96ef1aad0a80e5ff8a450777f7352109ad83f93aa2"
+      "sha256": "634e60c78b6920528e11fc760e7283d6d02fd53fb73a4ae1142ee4c63812295f"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/infantry_piper_squad.rgd",
-      "sha256": "d11957a32aa28214f079883dc74903683addd397913a41668c5d7d124285fde7"
+      "sha256": "05251c0692da9ecc5315a4e8c241bfac7ea3e7b1cc10f7085fb3a0fbe55c4132"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/lieutenant_sp_m08.rgd",
-      "sha256": "cc286550f9de3fddbdb64ab2dfb3d2aae0b16c6b7960830d1db0228d7ccda37a"
+      "sha256": "04f84013efae2d2c7d63be58b7ffc700e927e48d7d535998ab0651d5bc526ddb"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/rifleman_squad_reinforcement.rgd",
-      "sha256": "5a8f049455db9d1b955caa6279c681ad93a20f093ca08ef8c06475e936d3a653"
+      "sha256": "1a289dea241b30ef6fc75644189c931b5adf498eee1c0330ae66491ce37b9c3a"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/sapper_anim_test_squad.rgd",
-      "sha256": "348f6f889fdbb592cbcba7a77d61cffbe528dbe1142876901e91c9390f2174b7"
+      "sha256": "cb4ef9c14d132662920fb82d87b0823a47b1eda4892ac4389add2c787e25d5c4"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad.rgd",
-      "sha256": "b5c5d282b6f1e4925e959ccf43b3c65482912a8dd341161cf64b6fc6b1fc9069"
+      "sha256": "ca264b6d4fad9efe5dd03c86d11dfdc18d121c0b14ebe685dbc53c6c59e4919d"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
-      "sha256": "8f61882dde57d4eadd51b0c7ee3936d1e4baf3b7e54a8d67e1fa5e5054a660a2"
+      "sha256": "61bb17ebc89878428487f2752e85883e00f2798543fbfcdad14a6069dd728b99"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
-      "sha256": "9d6e9df6c2f83305caf18de2525bcfab959d89d961f5c4b837f1358bdd45ed85"
+      "sha256": "910bea64335b555cc77f3d396fca80f14f05c60194f8bad93be2b0d32514d9af"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_starting.rgd",
-      "sha256": "478ff3b2980b7447e5c69599d65f234699d4c40c3c13c2967e21d55529f8ae79"
+      "sha256": "e450676d6a19bbb446b3f266d962e46c626776b3c16c4ad3b9cad3b7d2692d0f"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/vehicle_crew_squad.rgd",
-      "sha256": "b5654c959b6ec3dba9a8066310178a4fafd66399d0fe77717cb22c3b8ff9b8b4"
+      "sha256": "6458871f144e913213ff52137f26a8ae26eef49ff31f2e4a7975ab0bd9b5259c"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/vickers_mmg_section_mobile.rgd",
-      "sha256": "95bccf2a28265e12c22876a9f54150434bd6819f27947d3a1b5fc3538add365d"
+      "sha256": "b85f02c0f748b23a32747bb04ff5c65d49e0985762042a8f8a62559d174f2688"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/villers_bocage_mortar_section_mobile.rgd",
-      "sha256": "da1fda370277164b9228c99e5b179b6a9833e6be88d9a7eebb6e3505d44abb69"
+      "sha256": "90d550c8c9cbae52f289baca610feb46c6d4039bce070613af3c8fea2b3fba05"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/25_pounder_artillery_squad.rgd",
-      "sha256": "b03fbc082e3ccf0c922170d42b320f0c71f90d41896d66c2612f12768e288a1e"
+      "sha256": "cab7d8e5948cbb751cf305628509656b874f2d7eadab4ad1115dfeff273c041e"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/commando_nebelwerfer_sp.rgd",
-      "sha256": "8e8ee03ffd847d643fee6b1ae1b15a8878cf7dff7a2dc85c6c944a27950ab80e"
+      "sha256": "57c4e85cf8834802fff0241fbc91e358b4598a441f5b7f352235f36e95b1b3fb"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/commando_pak38_sp.rgd",
-      "sha256": "ac297bac83da5f0ef59dc3b59840ce5a6ad40c07e1c0f9848695b32c9a370489"
+      "sha256": "fa2bf28cfc0148e171de4aac8419b0a6d7eeb5545c4f9332bdcf1748f64f26a3"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/cw_6_pounder.rgd",
-      "sha256": "20bfe7d40242e069e3479757124379f689e3d2d4122b17e92c7fe413ef9c33b7"
+      "sha256": "eaf305c57d3e23f0c53ded72e5ac1908f2bb3f1ec5403214fdce0baf42dbeb23"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.rgd",
-      "sha256": "1bc452da97363a90d7f79732058cab665016b25b1481c41d970aa33ba7d98601"
+      "sha256": "7499acabab69c87a9a86078867888fdc2de696eeceb292e9f36c60e17df3024e"
     }
   ],
   "data_files": [

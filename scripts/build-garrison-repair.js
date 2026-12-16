@@ -53,6 +53,7 @@ const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
+const garrisonOccupants = require('./lib/garrison-occupants');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -537,6 +538,8 @@ const squadFiles = squadList.map(([relative, unlock]) => {
   infantryBehaviour.apply(relative, squad);
   sniperSpotter.apply(relative, squad);
   smartRetreat.apply(relative, squad);
+  // The garrison height (scripts/lib/garrison-occupants.js; build-garrison-occupants.js --check verifies it).
+  garrisonOccupants.applySquad(relative, squad);
   return {relative, unlock, candidate: lib.rebuild(original, squad), added, kitSlot};
 });
 const structurePlan = selectStructures();
@@ -554,6 +557,9 @@ const structureFiles = structurePlan.selected.map(({relative, kind}) => {
   // The weapon production layer: no structure written here is a shop today; it changes nothing.
   weaponProduction.apply(relative, data);
   blitzkriegVehicles.apply(relative, data);
+  // It looks for its occupants' targets as far as their weapons reach (scripts/lib/garrison-occupants.js;
+  // build-garrison-occupants.js --check verifies it).
+  garrisonOccupants.apply(relative, data);
   return {relative, kind, slot, candidate: lib.rebuild(original, data)};
 });
 // The SCAR rule takes a converted house to own the house toggle: every convertible, garrisonable
@@ -588,6 +594,8 @@ const houseFiles = structurePlan.houses.map(relative => {
   assert.equal(get(lib.field(data, 'health_ext').value, 'can_repair'), false, `${relative}: already repairable in vanilla`);
   const panels = panelHouse(data);
   houseEdits(data);
+  // Its occupants' targets, and twice its soldiers (scripts/lib/garrison-occupants.js).
+  garrisonOccupants.apply(relative, data);
   return {relative, kind: 'house', panels, candidate: lib.rebuild(original, data)};
 });
 // Converting a house adds the house toggle to it: an ability add (replace_ability_action that
@@ -865,7 +873,9 @@ const structureChecks = structureFiles.map(({relative, kind}) => {
   // list also carries the Replacement Depot layer (scripts/lib/base-reinforcement.js), which
   // build-base-reinforcement.js --check verifies, and the US HQ's production list Blitzkrieg's vehicles
   // (scripts/lib/blitzkrieg-vehicles.js), which build-blitzkrieg-vehicles.js --check verifies.
-  const withoutAbilities = data => lib.canonical({entries: blitzkriegVehicles.strip(baseReinforcement.strip(data)).entries.filter(e => e.name !== 'ability_ext')});
+  // The garrison occupants layer (scripts/lib/garrison-occupants.js), which build-garrison-occupants.js --check
+  // verifies, goes too.
+  const withoutAbilities = data => lib.canonical({entries: garrisonOccupants.strip(relative, blitzkriegVehicles.strip(baseReinforcement.strip(data))).entries.filter(e => e.name !== 'ability_ext')});
   assert.deepEqual(withoutAbilities(builtData), withoutAbilities(vanillaData), `${relative}: only the ability list changes`);
   assert.equal(get(lib.field(builtData, 'health_ext').value, 'can_repair'), true, `${relative}: repairable, so the modifier raises its health`);
   assert(relative.startsWith('ebps/races/'), `${relative}: player structures get the structure toggle`);
@@ -882,7 +892,8 @@ const houseChecks = houseFiles.map(({relative, panels}) => {
   lib.setField(lib.field(expected, 'health_ext').value, 'can_repair', true);
   const hitpoints = get(get(vanillaData, 'health_ext'), 'hitpoints');
   lib.setField(lib.field(expected, 'health_ext').value, 'hitpoints', panels ? Math.fround(hitpoints * houseHealth.hitpoints_multiplier) : hitpoints);
-  assert.deepEqual(lib.canonical(builtData), lib.canonical(expected), `${relative}: only the HQ health settings change`);
+  // Beside the garrison occupants layer, which build-garrison-occupants.js --check verifies.
+  assert.deepEqual(lib.canonical(garrisonOccupants.strip(relative, structuredClone(builtData))), lib.canonical(expected), `${relative}: only the HQ health settings change`);
   assert.equal(get(get(builtData, 'building_destruction_ext'), 'use_panel_health_system'), false, `${relative}: no panel health system`);
   assert.equal(get(get(builtData, 'health_ext'), 'can_repair'), true, `${relative}: repairable`);
   assert(relative.startsWith('ebps/environment/') && upgradesOffered(builtData).some(ref => conversionRefs.includes(ref)), `${relative}: a convertible house`);
@@ -971,7 +982,7 @@ const simulation = [];
 for (const {relative, unlock} of squadFiles) {
   const squadRef = toRef(relative);
   const unlockRef = UNLOCK[unlock];
-  const built = squadAbilities(squadWeapons.strip(lib.parse(lib.readSource(relative)).gameData));
+  const built = squadAbilities(garrisonOccupants.stripSquad(squadWeapons.strip(lib.parse(lib.readSource(relative)).gameData)));
   const vanillaOwned = squadAbilities(lib.parse(lib.readVanilla(relative)).gameData);
   assert.deepEqual(built.filter(ref => !vanillaOwned.includes(ref)).sort(), squadPlan(relative, unlock).sort(), `${relative}: added abilities`);
   assert(vanillaOwned.every(ref => built.includes(ref)), `${relative}: a vanilla ability was removed`);

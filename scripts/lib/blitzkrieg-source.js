@@ -22,6 +22,7 @@ const veterancy = require('./veterancy');
 const infantryBehaviour = require('./infantry-behaviour');
 const sniperSpotter = require('./sniper-spotter');
 const smartRetreat = require('./smart-retreat');
+const garrisonOccupants = require('./garrison-occupants');
 const crewFlight = require('./crew-flight');
 const blitzkriegVehicles = require('./blitzkrieg-vehicles');
 
@@ -122,6 +123,7 @@ function createSource(copies) {
       if (infantryBehaviour.apply(relative, data)) applied.push('infantry behaviour');
       if (sniperSpotter.apply(relative, data)) applied.push('sniper spotter');
       if (smartRetreat.apply(relative, data)) applied.push('smart retreat');
+      if (garrisonOccupants.applySquad(relative, data)) applied.push('garrison height');
     }
     if (relative.startsWith('ebps/') && crewFlight.apply(relative, data)) applied.push('crew flight');
     // A squad, research or submenu toggle a building of Blitzkrieg's vehicles places (its cell and page).

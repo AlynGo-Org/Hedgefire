@@ -24,6 +24,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const scarutil = require('./lib/scarutil');
+const garrisonOccupants = require('./lib/garrison-occupants');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -151,6 +152,8 @@ const engineerFiles = engineers.filter(writtenHere).map(relative => {
   const original = lib.readVanilla(relative);
   const data = structuredClone(lib.parse(original).gameData);
   markLayer.apply(relative, data);
+  // The garrison height, the last squad layer (scripts/lib/garrison-occupants.js).
+  garrisonOccupants.applySquad(relative, data);
   return {relative, candidate: lib.rebuild(original, data)};
 });
 for (const relative of engineers) {

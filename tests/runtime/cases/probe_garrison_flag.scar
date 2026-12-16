@@ -1,0 +1,112 @@
+-- Probe (no verdict; docs/garrison-occupants.md): how soon and how far a five-star US sniper shoots from a house whose
+-- hold_ext.use_building_target_scan_radius is on (stock) and from the same house with it off. The engine module reads
+-- the flag in one place (0x1025C850): the hold's search for its occupants' targets (0x1025CCF0) reaches as far as the
+-- structure's own sight with it on (a house's 50 m) and as far as the farthest weapon inside with it off, each plus
+-- the structure's half extent.
+-- FLAG_OFF is a copy of the house with the flag off, put by hand into the deployed mod for this run only
+-- (--no-deployment-check), beside the deployed house with the flag on.
+-- On sniper_spotter's clear lane (fixed starts), the map revealed, the player's starting squads removed. The sniper
+-- has been in a hold before the first series. One lone enemy sniper at a time, IDLE s after the last so that no
+-- reload delays the shot, watched for WATCH s or until he falls. Each line: the first moment the sniper read as
+-- attacking (a miss shows too), and the kill.
+-- Run: python scripts/run-runtime-test.py probe_garrison_flag --race allies --enemy-race axis --game-option SLOC=1 --timeout 1500 --no-deployment-check
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 2400
+
+local me = Game_GetLocalPlayer()
+local FOLDER = "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/"
+local HOUSES = {on = BP_GetEntityBlueprint(FOLDER .. "plaster_2x1_01.lua"), off = BP_GetEntityBlueprint(FOLDER .. "plaster_2x1_01_probe_flag_off.lua")}
+local SNIPER = BP_GetSquadBlueprint("sbps/races/allies/soldiers/sniper_squad.lua")
+local LONE = BP_GetSquadBlueprint("sbps/races/axis/soldiers/sniper.lua")
+local GROUND = {60, 90, 100, 105, 110, 60, 90, 100, 105, 110}
+local INSIDE = {45, 70, 90, 105, 110, 116, 45, 70, 90, 105, 110, 116}
+local WATCH, IDLE = 45, 12
+local HOUSE_X, LANE_Z = 140, 70
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	local player = World_GetPlayerAt(i)
+	if player ~= me then enemy = player end
+end
+local function f(value) return string.format("%.1f", value) end
+local sniper = SGroup_Create("tz_pgf_sniper")
+local lone = SGroup_Create("tz_pgf_lone")
+local house = EGroup_Create("tz_pgf_house")
+local function squad() return SGroup_GetSpawnedSquadAt(sniper, 1) end
+local function soldier() return Squad_EntityAt(squad(), 0) end
+local function alive() return SGroup_CountSpawned(lone) > 0 and Squad_Count(SGroup_GetSpawnedSquadAt(lone, 1)) > 0 end
+local function distanceNow() return World_DistancePointToPoint(Entity_GetPosition(soldier()), Squad_GetPosition(SGroup_GetSpawnedSquadAt(lone, 1))) end
+local queue, current, free = {}, nil, 0
+local function series(label, distances)
+	for _, d in ipairs(distances) do table.insert(queue, {label = label, distance = d}) end
+	free = World_GetGameTime()
+end
+local function targets()
+	local now = World_GetGameTime()
+	if current ~= nil then
+		local c = current
+		if c.shot == nil and now - c.placed >= 0.25 and TZ_SquadAttacking(sniper) then c.shot = now - c.placed end
+		if not alive() or now - c.placed >= WATCH then
+			TZ_Log("info", c.label .. " | " .. f(c.at) .. " m | attacking " .. (c.shot ~= nil and (f(c.shot) .. " s") or "never")
+				.. " | " .. (alive() and "no kill" or ("kill " .. f(now - c.placed) .. " s")) .. " | walked " .. f(World_DistancePointToPoint(c.from, Entity_GetPosition(soldier()))) .. " m")
+			if SGroup_CountSpawned(lone) > 0 then SGroup_DestroyAllSquads(lone) end
+			SGroup_Clear(lone)
+			current, free = nil, now
+		else
+			c.at = distanceNow()
+		end
+		return false
+	end
+	if table.getn(queue) == 0 then return true end
+	if now - free < IDLE then return false end
+	local c = table.remove(queue, 1)
+	local from = Entity_GetPosition(soldier())
+	local a, b = TZ_NearStart(1, LANE_Z), TZ_NearStart(0, LANE_Z)
+	Util_CreateSquads(enemy, lone, LONE, World_Pos(from.x + (b.x - a.x) * c.distance, from.y, from.z + (b.z - a.z) * c.distance))
+	c.placed, c.from = now, from
+	current = c
+	c.at = distanceNow()
+	return false
+end
+local function build(flag) return function() Util_CreateEntities(me, house, HOUSES[flag], TZ_NearStart(HOUSE_X, LANE_Z + 8), 1) end end
+local function enter() Cmd_Garrison(sniper, house, false, false, true) end
+local function inside() return Squad_IsInHoldEntity(squad()) end
+local function outside() return not Squad_IsInHoldEntity(squad()) end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		SGroup_DestroyAllSquads(Player_GetSquads(me))
+		build("on")()
+		Util_CreateSquads(me, sniper, SNIPER, TZ_NearStart(HOUSE_X, LANE_Z))
+		FOW_RevealAll()
+	end},
+	{name = "ranks", wait = 1, poll = function()
+		if Squad_GetVeterancyRank(squad()) >= 5 then return true end
+		Squad_IncreaseVeterancyExperience(squad(), 4, false, true)
+		return false
+	end, timeout = 120},
+	{name = "cycle: in", run = enter},
+	{name = "cycle: inside", poll = inside, timeout = 20, required = true},
+	{name = "cycle: out", wait = 2, run = function() Cmd_UngarrisonSquad(sniper) end},
+	{name = "cycle: outside", poll = outside, timeout = 20, required = true},
+	{name = "ground", wait = 3, run = function() series("ground", GROUND) end},
+	{name = "ground: targets", poll = targets, timeout = 700},
+	{name = "on: in", run = enter},
+	{name = "on: inside", poll = inside, timeout = 20, required = true},
+	{name = "on: series", wait = 2, run = function() series("house, flag on", INSIDE) end},
+	{name = "on: targets", poll = targets, timeout = 800},
+	{name = "on: out", run = function() Cmd_UngarrisonSquad(sniper) end},
+	{name = "on: outside", poll = outside, timeout = 20, required = true},
+	{name = "swap: gone", wait = 2, run = function() EGroup_DestroyAllEntities(house) EGroup_Clear(house) end},
+	{name = "swap: new", wait = 2, run = build("off")},
+	{name = "off: in", wait = 2, run = enter},
+	{name = "off: inside", poll = inside, timeout = 20, required = true},
+	{name = "off: series", wait = 2, run = function() series("house, flag off", INSIDE) end},
+	{name = "off: targets", poll = targets, timeout = 800},
+	{name = "end", wait = 1, run = function() end},
+}
+TZ_Run(steps)

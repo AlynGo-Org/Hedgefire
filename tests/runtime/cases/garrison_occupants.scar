@@ -1,0 +1,222 @@
+-- Case: occupants of a structure and the houses' capacity (docs/garrison-occupants.md; owner's decisions of
+-- 2026-12-11). The tester is the US, every AI off, the player's starting squads removed, fixed starts: the western
+-- start of 2p_argentan_crossroads, whose lane 70 m out is clear from x 15 to 140 (sniper_spotter). Houses of 6
+-- soldiers (plaster_2x1_01): one on that lane at x 140, one by the start.
+-- A. Sight: a five-star US sniper (ground sight 70 m, range 100 m: docs/veterancy.md) reads his ground sight on the
+--    ground, 110 % of it in the house and his ground sight again out of it; from the house the player sees an enemy
+--    squad 4 % beyond the ground sight, which no other unit of the player sees.
+-- B. Range, the map revealed, against a lone enemy sniper (one man: no squad spread) on the lane toward the start,
+--    10 s after the last so that no reload delays the shot; the verdict is whether the sniper reads as attacking
+--    within 10 s (the base's machine gun nest kills what stands near the start, later): on the ground at 95 m and not at
+--    105 m; in the house at 70 m (a stock house looks for its occupants' targets only as far as it sees itself,
+--    50 m), at 95 m and at 108 m, and not at 116 m: 110 % of his range is his reach there.
+--    Then riflemen beside him in the house, an enemy 80 m away and, 3 s later, one 30 m away: the far one, which only
+--    the sniper reaches, does not keep the riflemen from the near one.
+-- C. Capacity: a house of 6 soldiers holds 12: two 6-man rifle squads ordered in both enter (before, the second
+--    stayed out); inside, a rifleman's sight is 110 % of his ground sight too (every occupant, not only snipers).
+-- D. Vehicles are no structures: a rifleman's sight aboard a US half-track stays his ground sight.
+-- Run: python scripts/run-runtime-test.py garrison_occupants --race allies --enemy-race axis --game-option SLOC=1 --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local SNIPER = BP_GetSquadBlueprint("sbps/races/allies/soldiers/sniper_squad.lua")
+local RIFLEMEN = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local SEEN = BP_GetSquadBlueprint("sbps/races/axis/soldiers/grenadier_squad.lua")
+local LONE = BP_GetSquadBlueprint("sbps/races/axis/soldiers/sniper.lua")
+local HALFTRACK = BP_GetSquadBlueprint("sbps/races/allies/vehicles/m3_halftrack_squad.lua")
+local RANGE, SIGHT = 100, 70
+local HOUSE_X, LANE_Z = 140, 70
+local start = Player_GetStartingPosition(me)
+local enemy = nil
+for i = 1, World_GetPlayerCount() do
+	local player = World_GetPlayerAt(i)
+	if player ~= me then enemy = player end
+end
+local function f(value) return string.format("%.1f", value) end
+-- The unit vector from the start toward the map's centre, and a point `d` m along it from `from` (C and D).
+local length = math.sqrt(start.x * start.x + start.z * start.z)
+local ux, uz = -start.x / length, -start.z / length
+local function along(from, d) return World_Pos(from.x + ux * d, from.y, from.z + uz * d) end
+local function aside(from, d) return World_Pos(from.x - uz * d, from.y, from.z + ux * d) end
+-- The point `d` m from `from` along the lane toward the start (A and B).
+local function westOf(from, d)
+	local a, b = TZ_NearStart(1, LANE_Z), TZ_NearStart(0, LANE_Z)
+	return World_Pos(from.x + (b.x - a.x) * d, from.y, from.z + (b.z - a.z) * d)
+end
+local groups = {}
+local function group(name)
+	groups[name] = groups[name] or SGroup_Create("tz_go_" .. name)
+	return groups[name]
+end
+local function squad(name) return SGroup_GetSpawnedSquadAt(group(name), 1) end
+local function spawn(name, owner, blueprint, position)
+	local g = group(name)
+	if SGroup_CountSpawned(g) > 0 then SGroup_DestroyAllSquads(g) end
+	SGroup_Clear(g)
+	Util_CreateSquads(owner, g, blueprint, position)
+	return g
+end
+local houses = {}
+local function house(name, position)
+	local eg = EGroup_Create("tz_go_house_" .. name)
+	Util_CreateEntities(me, eg, HOUSE, position, 1)
+	houses[name] = eg
+end
+local function sightOf(name) return Entity_GetSightOuterRadius(Squad_EntityAt(squad(name), 0)) end
+local function sniperAt() return Entity_GetPosition(Squad_EntityAt(squad("sniper"), 0)) end
+local state = {}
+
+-- A lone enemy sniper `distance` m from the sniper along the lane, 10 s after the last: whether the sniper reads as
+-- attacking within 10 s.
+local function shotSteps(label, distance, expected)
+	local scene = {}
+	return {
+		{name = label .. ": target", wait = 10, run = function()
+			local from = sniperAt()
+			spawn("lone", enemy, LONE, westOf(from, distance))
+			scene = {placed = World_GetGameTime(), at = World_DistancePointToPoint(from, Squad_GetPosition(squad("lone")))}
+			TZ_Check(label .. ": target placed", math.abs(scene.at - distance) < 3, f(scene.at) .. " m from the sniper for " .. f(distance))
+		end},
+		{name = label .. ": watch", poll = function()
+			local now = World_GetGameTime() - scene.placed
+			if scene.shot == nil and now >= 0.25 and TZ_SquadAttacking(group("sniper")) then scene.shot = now end
+			return scene.shot ~= nil or now >= 10
+		end, timeout = 15},
+		{name = label .. ": verdict", run = function()
+			TZ_Check(label, (scene.shot ~= nil) == expected, f(scene.at) .. " m: " .. (scene.shot ~= nil and ("attacking after " .. f(scene.shot) .. " s") or "no attack in 10 s"))
+			if SGroup_CountSpawned(group("lone")) > 0 then SGroup_DestroyAllSquads(group("lone")) end
+		end},
+	}
+end
+
+local steps = {
+	{name = "setup", run = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me then AI_Enable(player, false) end
+		end
+		-- No other gun of the player's reaches a target, and no other eye sees one.
+		SGroup_DestroyAllSquads(Player_GetSquads(me))
+		Player_SetResource(me, RT_Manpower, 5000)
+		house("sniper", TZ_NearStart(HOUSE_X, LANE_Z + 8))
+		house("capacity", along(aside(start, 40), 35))
+		spawn("sniper", me, SNIPER, TZ_NearStart(HOUSE_X, LANE_Z))
+	end},
+	{name = "five stars", wait = 1, run = function()
+		local tries = 0
+		while Squad_GetVeterancyRank(squad("sniper")) < 5 and tries < 2000 do
+			Squad_IncreaseVeterancyExperience(squad("sniper"), 25, false, true)
+			tries = tries + 1
+		end
+	end},
+	-- A. Sight.
+	{name = "A: ground sight", wait = 2, run = function()
+		state.ground = sightOf("sniper")
+		TZ_Log("info", "A: the sniper's sight on the ground " .. f(state.ground) .. " m (veterancy: " .. SIGHT .. ")")
+		Cmd_Garrison(group("sniper"), houses.sniper, false, false, true)
+	end},
+	{name = "A: inside", poll = function() return Squad_IsInHoldEntity(squad("sniper")) end, timeout = 20, required = true},
+	{name = "A: sight inside", wait = 2, run = function()
+		local inside = sightOf("sniper")
+		TZ_Check("A: in a house the sniper's sight is 110 percent of his ground sight", math.abs(inside - state.ground * 1.1) < 0.6,
+			f(inside) .. " m inside, " .. f(state.ground) .. " m on the ground")
+		spawn("seen", enemy, SEEN, westOf(sniperAt(), state.ground * 1.04))
+		SGroup_SetInvulnerable(group("seen"), true)
+		TZ_Log("info", "A: an enemy squad " .. f(World_DistancePointToPoint(sniperAt(), Squad_GetPosition(squad("seen")))) .. " m from the sniper")
+	end},
+	{name = "A: seen", poll = function()
+		state.seenSince = state.seenSince or World_GetGameTime()
+		return Player_CanSeeSquad(me, squad("seen"), false) or World_GetGameTime() - state.seenSince >= 8
+	end, timeout = 20},
+	{name = "A: done", run = function()
+		TZ_Check("A: from the house the player sees a squad 4 percent beyond the sniper's ground sight", Player_CanSeeSquad(me, squad("seen"), false), "")
+		SGroup_DestroyAllSquads(group("seen"))
+		Cmd_UngarrisonSquad(group("sniper"))
+	end},
+	{name = "A: out", poll = function() return not Squad_IsInHoldEntity(squad("sniper")) end, timeout = 20, required = true},
+	{name = "A: sight back", wait = 2, run = function()
+		local out = sightOf("sniper")
+		TZ_Check("A: out of the house the sniper's sight is his ground sight again", math.abs(out - state.ground) < 0.6,
+			f(out) .. " m out, " .. f(state.ground) .. " m before")
+		FOW_RevealAll()
+	end},
+}
+-- B. Range.
+TZ_Append(steps, shotSteps("B: on the ground the sniper shoots at 95 m", RANGE * 0.95, true))
+TZ_Append(steps, shotSteps("B: on the ground the sniper does not shoot at 105 m", RANGE * 1.05, false))
+TZ_Append(steps, {
+	{name = "B: into the house", run = function() Cmd_Garrison(group("sniper"), houses.sniper, false, false, true) end},
+	{name = "B: inside", poll = function() return Squad_IsInHoldEntity(squad("sniper")) end, timeout = 20, required = true},
+})
+TZ_Append(steps, shotSteps("B: in a house the sniper shoots at 70 m, beyond the house's own 50 m sight", 70, true))
+TZ_Append(steps, shotSteps("B: in a house the sniper shoots at 95 m", RANGE * 0.95, true))
+TZ_Append(steps, shotSteps("B: in a house the sniper shoots at 108 m, beyond his ground range", RANGE * 1.08, true))
+TZ_Append(steps, shotSteps("B: in a house the sniper does not shoot at 116 m", RANGE * 1.16, false))
+TZ_Append(steps, {
+	{name = "B: riflemen beside him", run = function()
+		spawn("mates", me, RIFLEMEN, TZ_NearStart(HOUSE_X, LANE_Z))
+		Cmd_Garrison(group("mates"), houses.sniper, false, false, true)
+	end},
+	{name = "B: riflemen inside", poll = function() return Squad_IsInHoldEntity(squad("mates")) end, timeout = 20, required = true},
+	{name = "B: far enemy", wait = 2, run = function() SGroup_SetInvulnerable(spawn("far", enemy, SEEN, westOf(sniperAt(), 80)), true) end},
+	{name = "B: near enemy", wait = 3, run = function()
+		SGroup_SetInvulnerable(spawn("near", enemy, SEEN, westOf(sniperAt(), 30)), true)
+		state.nearSince = World_GetGameTime()
+	end},
+	{name = "B: riflemen watched", poll = function()
+		state.matesShot = state.matesShot or TZ_SquadAttacking(group("mates"))
+		return state.matesShot or World_GetGameTime() - state.nearSince >= 10
+	end, timeout = 15},
+	{name = "B: riflemen's verdict", run = function()
+		TZ_Check("B: riflemen beside the sniper shoot at an enemy 30 m away with another 80 m away", state.matesShot == true,
+			"after " .. f(World_GetGameTime() - state.nearSince) .. " s")
+		for _, name in ipairs({"far", "near", "mates"}) do SGroup_DestroyAllSquads(group(name)) end
+	end},
+})
+-- C. Capacity.
+TZ_Append(steps, {
+	{name = "C: two squads", run = function()
+		local h = Entity_GetPosition(EGroup_GetSpawnedEntityAt(houses.capacity, 1))
+		spawn("r1", me, RIFLEMEN, along(h, -14))
+		spawn("r2", me, RIFLEMEN, aside(along(h, -14), 6))
+		TZ_Log("info", "C: squads of " .. Squad_Count(squad("r1")) .. " and " .. Squad_Count(squad("r2")) .. " men")
+	end},
+	{name = "C: enter", wait = 1, run = function()
+		state.rifleGround = sightOf("r1")
+		Cmd_Garrison(group("r1"), houses.capacity, false, false, true)
+		Cmd_Garrison(group("r2"), houses.capacity, false, false, true)
+	end},
+	{name = "C: both inside", poll = function()
+		state.enterSince = state.enterSince or World_GetGameTime()
+		return (Squad_IsInHoldEntity(squad("r1")) and Squad_IsInHoldEntity(squad("r2"))) or World_GetGameTime() - state.enterSince >= 25
+	end, timeout = 40},
+	{name = "C: verdict", run = function()
+		local inside = (Squad_IsInHoldEntity(squad("r1")) and 1 or 0) + (Squad_IsInHoldEntity(squad("r2")) and 1 or 0)
+		TZ_Check("C: a house of 6 soldiers takes two 6-man squads", inside == 2, inside .. " of 2 inside")
+	end},
+	{name = "C: rifleman's sight", wait = 2, run = function()
+		local inside = sightOf("r1")
+		TZ_Check("C: in a house a rifleman's sight is 110 percent of his ground sight", math.abs(inside - state.rifleGround * 1.1) < 0.6,
+			f(inside) .. " m inside, " .. f(state.rifleGround) .. " m on the ground")
+	end},
+	-- D. A vehicle.
+	{name = "D: riflemen and a half-track", run = function()
+		spawn("track", me, HALFTRACK, along(aside(start, 10), 25))
+		spawn("r3", me, RIFLEMEN, along(aside(start, 10), 12))
+	end},
+	{name = "D: board", wait = 2, run = function()
+		state.trackGround = sightOf("r3")
+		Cmd_Garrison(group("r3"), group("track"), false, false, true)
+	end},
+	{name = "D: aboard", poll = function() return Squad_IsInHoldSquad(squad("r3")) end, timeout = 20, required = true},
+	{name = "D: sight aboard", wait = 2, run = function()
+		local aboard = sightOf("r3")
+		TZ_Check("D: aboard a half-track a rifleman's sight stays his ground sight", math.abs(aboard - state.trackGround) < 0.6,
+			f(aboard) .. " m aboard, " .. f(state.trackGround) .. " m on the ground")
+	end},
+	{name = "end", wait = 1, run = function() end},
+})
+TZ_Run(steps)

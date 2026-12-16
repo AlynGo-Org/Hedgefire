@@ -70,13 +70,16 @@ place where it can be reinforced, its own or a teammate's, and engineers to thei
 engine module chooses it among the points a SCAR rule publishes, so the path leads there from the
 first moment: `docs/smart-retreat.md`. A five-star US sniper can call a spotter, who joins his squad and lets him
 see and shoot farther and hit more often, and whose Spot shows a far point: `docs/sniper-spotter.md`.
+Infantry inside a structure fight and see with their own range and sight, 10 % more of both for the height, and
+houses hold twice the soldiers: `docs/garrison-occupants.md`.
 The Skirmish and LAN lobby offers Hedgefire's options, freely combined: a population cap, low or
 double income, infantry only, a limited reserve of infantry soldiers and a game without Company
 Commanders, and three more victory point values; Hedgefire's executable and engine module carry them
 into the game, and a SCAR rule applies them: `docs/game-options.md`.
 Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
-veterancy squad layer, the squad weapons layer, the infantry behaviour layer and the sniper spotter
-layer, which every build that writes a squad file applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the
+veterancy squad layer, the squad weapons layer, the infantry behaviour layer, the sniper spotter
+layer and the garrison height, which every build that writes a squad file applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the
+garrison occupants' structure layer, which every build that writes a structure infantry enter applies, the
 weapon production layer, which every build that writes a shop building or one of its own buttons
 applies, and the mod's `scarutil.scar` imports, and its copies of stock AI scripts (`ai-scripts.js`));
 SCAR and AI templates that a build fills in are in `scripts/templates/`.

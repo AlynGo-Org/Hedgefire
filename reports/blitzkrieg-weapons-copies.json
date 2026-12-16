@@ -3159,7 +3159,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3167,7 +3168,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3175,7 +3177,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3187,7 +3190,8 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3195,7 +3199,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3203,7 +3208,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3211,48 +3217,55 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3264,28 +3277,32 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3304,7 +3321,8 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3312,26 +3330,30 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3339,7 +3361,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3347,7 +3370,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3355,13 +3379,15 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3373,7 +3399,8 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3381,7 +3408,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3389,7 +3417,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3397,13 +3426,15 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3415,28 +3446,32 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3461,35 +3496,40 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/vehicles/75mm_pak40.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3501,28 +3541,32 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak40.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3541,35 +3585,40 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak43.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/vehicles/75mm_leig18.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3582,21 +3631,24 @@
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_lig18.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3604,7 +3656,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3616,7 +3669,8 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3624,7 +3678,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3632,7 +3687,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3640,7 +3696,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3648,7 +3705,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3660,7 +3718,8 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3668,7 +3727,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3676,7 +3736,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3684,7 +3745,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -3723,28 +3785,32 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
       "layers": [
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     }
   ],
@@ -4249,7 +4315,7 @@
     {
       "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
       "from": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
-      "sha256": "988068d8734900ed57e8357fa24b267dc7a911007a19bffc8e87b48b6a60209d"
+      "sha256": "492652334d1767d92b2fc797ad6a1c9efd0276024b5a8cd9834b144b02d1638b"
     },
     {
       "file": "abilities/hmg_camouflage_toggled.rgd",
@@ -4294,7 +4360,7 @@
     {
       "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
       "from": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
-      "sha256": "4455fc7e46b337818a8d3652c977bc76b0b5cfa7f54bd2f52939e92d3e494f19"
+      "sha256": "c2d99c2ff95e305d05b491ff3f5c392f2f36d33eabda4a1c166d814523f8adc0"
     },
     {
       "file": "ebps/races/allies/soldiers/machine_gun_crew_50cal.rgd",
@@ -4319,7 +4385,7 @@
     {
       "file": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
       "from": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
-      "sha256": "52f09776404ed49952e20e0b438a4c7e220f4ef9049eda6c0fc7f096f65eb6df"
+      "sha256": "af31524e6e1dd1b69a64cf33a6076e81522069ca7a84fde4dcc5b858ce0369a0"
     },
     {
       "file": "abilities/building_camo.rgd",
@@ -4339,22 +4405,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
-      "sha256": "74d2e9edcd1c2a9f3bf6899c8516908392efdf5b7f62c1da451b03bb2e289048"
+      "sha256": "a1a404a9f56f0c26422e1295acddcabba3f1aaea01a641d679eb6ad5eadadfc5"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
-      "sha256": "2d58af2b525bd15b13661e335a9a1cb9d2165d4ddf5f4300a3a819f0f9afe4a9"
+      "sha256": "fb54b2fbdf38e3296f9ee1fa1c7fc1365a80c65f67cd584bb3678884b8b8eb4a"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
-      "sha256": "d7450090988898d463c3c9f6a1748aadae95ad26739a6123c252a445cacda4d7"
+      "sha256": "96212c7d7858c2b9d8ac572dad7c93f45100392610976c104b66af9ecafd12b8"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
-      "sha256": "43d526d487fa6f6a612ff7e63ef8dd6048bc3f669dc43f6d7f1d3698c2a37558"
+      "sha256": "409afd79aa09f06eafbbec6ed657690a97162432e63e6021a0591a24e20b3e94"
     },
     {
       "file": "abilities/ally_sync_mortar_barrage_81mm.rgd",
@@ -4379,7 +4445,7 @@
     {
       "file": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
       "from": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
-      "sha256": "dd15ea7e8c01ba96f12ba13225dc2303a4dffda1a7dd40a480c181105d23a313"
+      "sha256": "826b22ad507e09dbfff4b683f3e475d479f3b8ec9515944aca79ea742ec2e76c"
     },
     {
       "file": "abilities/ally_at_gun_m3_camouflage_toggled.rgd",
@@ -4394,22 +4460,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
-      "sha256": "e070e76558726d9dbf2784a9e5d0de3e64a5dee0bb60fcbaf86299e20d772b48"
+      "sha256": "da27e781d605908123612c146b9a5a38702045f2840ef8e07195b998727a408c"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
-      "sha256": "05ba409a891e437c7fa37e570c0e538003519a672149794dfbf2ad8d2b7dbc61"
+      "sha256": "4af4392b54f147641ad19fede923585ac7d10a4ec9c10c87abb06b66febb5ec4"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
-      "sha256": "142541b75a661ba1b4a88e109c87d444dc10ed7ae24543f9be914fbd33ee423b"
+      "sha256": "c677d3dcc01c4a4aae9f7582716b1c0a0d0fefc2b75c397e2ce520a146e75c59"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
-      "sha256": "7ccf062ba4d791cf83707074b1c93020364a123b1dd6e226983bf26868a99f86"
+      "sha256": "0ab2da9f8951dfbb2b197fe053345c528664a632a5577a2fdf82de88824a834d"
     },
     {
       "file": "abilities/tankmoving_penalties.rgd",
@@ -4444,7 +4510,7 @@
     {
       "file": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
       "from": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
-      "sha256": "cda08b0ff929bf9faeb3578e935fe1916b8256ac3ede682d76e02de97d8ed98a"
+      "sha256": "ec5a1cc24d0b8fa68c708b6d12b2f9a0235365437b7427b1032f4137d478e16e"
     },
     {
       "file": "abilities/ally_at_gun_m5_camouflage_toggled.rgd",
@@ -4464,22 +4530,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
-      "sha256": "bb508aaf821bbca4b999b11469cc0ea8d2ee066df3aa245f19d1771eb9f98888"
+      "sha256": "395a9eb6483b138fe4ad97ba7a1909ed5a2a6983131c97425612d57b89b5356b"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
-      "sha256": "299832a56848e4ce00b5f6aea74b716afcef04f114419f0fced0d5b0f43d243a"
+      "sha256": "0189bdc240b98acb862251019b7320aa70eb29c4a2ba292c598179683fc22e0d"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
-      "sha256": "7bcc6f87443ca2649bff5291be003ef10dce733632e072176c1893cd9942c4f0"
+      "sha256": "7b596f6b50433253941efc2818b17548be73957ab172c9cee8515438dd2c5f9a"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
-      "sha256": "ca06ce37ce723f2ab2c2f5802cc02484887e610f4503127ab925d223236db39d"
+      "sha256": "256decd7382cb943c76ca94cb63aa4d784666c684eb42ecb4c000ebc9ad8604c"
     },
     {
       "file": "abilities/allied_hvap_shell_at_gun.rgd",
@@ -4509,17 +4575,17 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
-      "sha256": "c79fd3101bb5f7228e50fa47bfedc882f2c9ef95c4ac0fa18e5144b0e5581875"
+      "sha256": "f569b4401e68002a4813ab9813747ca03808a0a9f3fb17e78e8b1558e85fd500"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
-      "sha256": "8de087a20322382a5173b92cdfb5c4bb0ddd1a394fa82b960d875626617d6534"
+      "sha256": "b163e888c69b0509f0b5e18bc8985c97852a4bd6a1a48b387f0a30c862bdbf87"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
-      "sha256": "5d6a12a9fcbbeb55106e542d181d2fa196c8851e19e7cd2401ee53d122636f6c"
+      "sha256": "cac6de862afd450fe814fe453659dbde1b8bfb4c7ac93039c5c8002ff84a1028"
     },
     {
       "file": "abilities/ally_m1a1_barrage_ability.rgd",
@@ -4539,7 +4605,7 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
-      "sha256": "1d95ff01e30cbf87f722386f3a3e6fec6f17d931fe3025d3e73867b4112ae1c3"
+      "sha256": "4d976cd277d83ab04b197b7552ec7e70fe7ddd124696e084bafdf5e1ff2723c9"
     },
     {
       "file": "abilities/mortar_camouflage_toggled.rgd",
@@ -4559,7 +4625,7 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
-      "sha256": "2fed8ce8accff71a5dff42bc25bf5d1b58d01183406825c2e044b976ced29605"
+      "sha256": "89c730b7f22f21a46b764448deda6ef6b8712ea3b74097c100770fbe9e5ace18"
     },
     {
       "file": "abilities/weapon_crew_last_man.rgd",
@@ -4569,17 +4635,17 @@
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
-      "sha256": "1ca84ed7651ddb145747068d7459c2afae204dcee823624d85fa75e340998047"
+      "sha256": "ec373a87a227588a1197eea3799dd71ac2bdc77a9f858988af4d6c0a1056975d"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
-      "sha256": "b9736fda9ef55041db4528b7694ceed5e2768071da1f9a61b1278f69125e93cc"
+      "sha256": "799bcb709467770309d6387bb67ee26ff73252da65dbf6118b93266721bc4114"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
-      "sha256": "bc4ab3fef5d8dd409a28a3dc6154422faf64b318762bf531fbb0c132ee90063c"
+      "sha256": "4233897c0cfb655772ecfe6fc5d443a753d7739c7c15132ebc53c5c30321aeee"
     },
     {
       "file": "abilities/commonwealth_sync_mortar_barrage_2inch_smoke.rgd",
@@ -4644,7 +4710,7 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
-      "sha256": "933a94dda585d8123a1ac8defced4329fa06396f794a6774f4e93ec77fb6c2d6"
+      "sha256": "ad10f43a54eec88b6e080bf29d91df5d4e152859563eb5a2ab5e8954a1929dd6"
     },
     {
       "file": "ebps/races/allies_commonwealth/soldiers/mortar_4_2_inch_gunner.rgd",
@@ -4664,22 +4730,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
-      "sha256": "d8cf5ee3d9e8e76814444ada2b83abe5268a81b9d362b88b79068304ccb43fb5"
+      "sha256": "b5fd5887b7acaed08b7d5c8450cbe0e7ab27adeaa8ba9b632d86a69e1cabbfd9"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
-      "sha256": "f65c38f8f43605a5e466cfcb04a22e841a624045be1621e31614d328d0b27a77"
+      "sha256": "ce577ce448d2d96fa373b71367ed24ec599c4cfc04d5a9a89fa71b6853113bb7"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
-      "sha256": "41c47880e9b1c14098cb771b98318e2c0bfcbd8727835170f54e44616fca168f"
+      "sha256": "397ad32b3381ae1d147f6712c98751d2c18229dc9beae85e5e75f79c4fb50ed2"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
-      "sha256": "1f6579e9c0ebd66da5267403b31233eea2d7c248dd5724ebee62f4088fcf1dd3"
+      "sha256": "3240387cbbbb050ba69f16fffd2dd42123785a07f19cb0554d2bcc8ff92c7f14"
     },
     {
       "file": "abilities/commonwealth_sync_4_2_mortar_supercharge.rgd",
@@ -4724,7 +4790,7 @@
     {
       "file": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
       "from": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
-      "sha256": "ef009d5c95757fc26f0c51b6d1cf844830e178ae436bae8ee77c17ff19b8bbd0"
+      "sha256": "944f5c85e77ce7f837c11ee90fe148ce737bbd56d4ce2e6c17978b8feb9e31c7"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
@@ -4734,22 +4800,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
-      "sha256": "7c14aa24605fea4080876ad6e0d5576f30416e3eafb02f9207c88b4f351e1d5d"
+      "sha256": "2721dc1a61652e0101d0b5bcedfd7c03b8d372f81baa0bdd56cb84ac705ff8f5"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
-      "sha256": "1d636579ca7968721327a53f6d7d81804f13c5bc3b73cae48c918eff90485a49"
+      "sha256": "96b4311017965598146e99e9b67e255f53e64c1790fb372ab6a8f586acdf9ff8"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
-      "sha256": "01f611fb6a26f25aa7a5bb28b54f92372e55201e4f8b360e8bff06efee8fdcff"
+      "sha256": "2f495d437389ffa640e58820c811e8e03ff16e69cfcbb841d8b26ea0858b742b"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
-      "sha256": "5acd004e452a295d31b6106bdca25aa98fde282cb6a1029d84834a45d66091ef"
+      "sha256": "d2df02a06a925a838f096cc604e34693a6763d31ef61cb62e942e5a975f90fa9"
     },
     {
       "file": "weapon/allies/ballistic_weapon/anti_tank_gun/he/1897_75mm_he.rgd",
@@ -4799,22 +4865,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
-      "sha256": "c1bf458eee7396c8d8fe07f9e705a08a2ff954698741264b125b60130ded4ed2"
+      "sha256": "70982019f1f490790942a242a6ce203ee1891b590948d734a25e73378492fea0"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
-      "sha256": "784b70049ea6e9bda5fea7535e749a4f064061b15081bdfb6c564462a85e9be0"
+      "sha256": "f2e4267f072703187a482b826724266169991ea86c81d4f72be55ab6ec8f353c"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
-      "sha256": "9280193eeca2837d176ba5103fc1833707a700d6cee4902d17882947ce684f76"
+      "sha256": "d771b55ad4972d306b4c9192e98b0fab06985a1c124e03d821650c9388f08423"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
-      "sha256": "3bf9dcd933f08c20b83bbf30f18ccad1fe81a3db460f248a1f5b7607e79beaf0"
+      "sha256": "04a799c0648b73cb68b2ef3d800c4f0ff04d01f9683b267ae289b2a6a6bb1bc1"
     },
     {
       "file": "abilities/axis_pak36_he_rounds.rgd",
@@ -4834,7 +4900,7 @@
     {
       "file": "sbps/races/axis/vehicles/75mm_pak40.rgd",
       "from": "sbps/races/axis/vehicles/75mm_pak40.rgd",
-      "sha256": "8dc9933e9370bd9505286605d40147a542f7c264db50ba0a41ba1f36390d3977"
+      "sha256": "3b820da987b57b33217be4d7ccbee95c7a5b6a4e42db450aa5bfbda1023f8391"
     },
     {
       "file": "abilities/axis_at_gun_pak40_camouflage_toggled.rgd",
@@ -4849,22 +4915,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
-      "sha256": "22cbfd5a612212b53366c64e14923f03f7c065b7a80132194f21c445a576a88d"
+      "sha256": "efeb2782df39ac224fd77aac47bcc6c98405e099ef82df6f7e2de1b3964128a8"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
-      "sha256": "7c2ca8b2648c27ecf5387141e9b2b1c4bfa0b28689eddb222afa03d76920d332"
+      "sha256": "d9c047bd1e2a5b1f1e5389472ba4882891fe21eed58521e2333f49dd0ce35408"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak40.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak40.rgd",
-      "sha256": "3368acea7c549303612254230e22fbe9adbec3cfc5b44d8d4d5e4a20ffa21e1d"
+      "sha256": "a58cb650142d5c3ee1cd50e3b27b04bd20efdd35fd38cd36ee456a5cd412cf10"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40.rgd",
-      "sha256": "1e0b243548af06d8e9527d487e642a6a3827446767819186cd0c1c82d218dcc7"
+      "sha256": "1344be8e875ee241b182b9bf1ef3ec603c7b40ef0ecf54876a389b1a2d8a6ac4"
     },
     {
       "file": "abilities/axis_wolfram_shell_pak.rgd",
@@ -4889,22 +4955,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
-      "sha256": "16cb605043dd2121392bd40079e0857b9f9c01b14b9557febfb21da86bd40e7f"
+      "sha256": "55a6b670d18b171466fbed9b3023606a9cad39e4d58ba9edb974f0a2a1695311"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
-      "sha256": "4135511176ba3f789773f97fc7fce4e904a9f0d3ef862192e17acf2f707d1593"
+      "sha256": "87f4888dfeab6f78b55fb175a0a15be6f2f5235d024016320444715afac7d4ab"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak43.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak43.rgd",
-      "sha256": "bab6ee0b8c46d86e2dd9ca00ba606143e69fbe669e101e1db9c15c9f62102f56"
+      "sha256": "19bdd78b529c40e695772e4d0dd0bd87f018509129ce05ed3893d5c31c4267dd"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
-      "sha256": "f8fda5a7b776e11b067a6e179566b32fa7b2816367289c4d597fc39e67906581"
+      "sha256": "01e784563c3766f87a3c62b93acfc52a7b641f08bde1691daad736f5da0fcc7c"
     },
     {
       "file": "weapon/axis/ballistic_weapon/anti_tank_gun/88mm_pak_43.rgd",
@@ -4919,7 +4985,7 @@
     {
       "file": "sbps/races/axis/vehicles/75mm_leig18.rgd",
       "from": "sbps/races/axis/vehicles/75mm_leig18.rgd",
-      "sha256": "b0d7b4374d84ea022b34bbd09e5b3307713ab18acd0f935bbd897debc316fe03"
+      "sha256": "eeb373fc812ed2c6bffab2a057a044b7e534894d5d8636d7805074d4b1696bcf"
     },
     {
       "file": "abilities/axis_leig18_camouflage_toggled.rgd",
@@ -4939,17 +5005,17 @@
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_lig18.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_lig18.rgd",
-      "sha256": "e9f009c2827dbf98136fc3bfd16e00cc69fbccbcd55a508e80a7fcbf68ab665f"
+      "sha256": "99ee063e80d3db84623453a1eb212421b00861992f921909cb24c0c177b1982e"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
-      "sha256": "c680a94da61bf505614f14874023b18635144f6d060131d3bee37abdd2f6227c"
+      "sha256": "024bfe1e22d3a4240768d4b14d7e30e40ae2a5203791fc4e469b05c183739f27"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
-      "sha256": "9627cb27195dcd8d0b32da370b4af94e0815313835f09952452c63e0501f6890"
+      "sha256": "f28c659967f173f10a969c42dd9c79558bf41b8bc9d22ec35d0d7a3500b1460e"
     },
     {
       "file": "weapon/axis/ballistic_weapon/anti_tank_gun/leig18_75mm_infantry_gun_barrage.rgd",
@@ -4974,7 +5040,7 @@
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
-      "sha256": "c6ec9c101b94b77b0ede19b3553c8a3156a0eaa4a421b2ac0919f2001dccd792"
+      "sha256": "dd7d3b61068b06250366bbcc9fcebc7bacd59702c5278f5340847679bd2100e0"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_50mm.rgd",
@@ -4994,22 +5060,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
-      "sha256": "273a042b29aa3efb702167377e9900cdbc292ece3713560a5d9e43dfdecb4025"
+      "sha256": "135728cc6f556b99d2248450640560dedc9196550566909d647cc7cd1897cc6e"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
-      "sha256": "3d94d9da7a72415e1c12b1d127a81639df45b7c42db464861621f55f1676e6ea"
+      "sha256": "e8e322e8307810730df9c2d0922cf21282dec41472c983d4d02750db17311dea"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
-      "sha256": "1e4c9e5784da9e7ed8433fc2d1cdde9e1ca067ca1e73559365eddb4d6e491afc"
+      "sha256": "1d3f8347680c2a5176937b833ea04e700c05f466da3923d2257bf13ace737728"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
-      "sha256": "6a3f7cf1736e150c68d0f713a48b94cf224c8e749291fb55da76a5a0cbbbb35e"
+      "sha256": "373b361c13149348e5ed879fbb31173ad1d1d5b55b45ef4a8efeec9b0fb1bf67"
     },
     {
       "file": "abilities/panzer_elite_50mm_mortar_barrage.rgd",
@@ -5034,7 +5100,7 @@
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
-      "sha256": "bd98c23e969d1430fff4a273f02f51cfa1f737f41940a464b7f5c79a937380cb"
+      "sha256": "a04020b2dddf4470333be186e4f72e953cc7616b75e2aa2494845e477d61a7f8"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_120mm.rgd",
@@ -5049,22 +5115,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
-      "sha256": "2cd89a9d66c8813101d75c19e99444f27e08b288e35c5497728237e65707998e"
+      "sha256": "15b8de1d0a9a021beae7b5cec2de5f2ae40468597211b5a88163da57521fc2ec"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
-      "sha256": "6609099424fc6f7617c69fd93d251a869b169528d0c49ba1f193744642823303"
+      "sha256": "218b7eb8a77f18da4c065a1fba249dca5b12d06e5bb6fbf1aac119faea155f61"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
-      "sha256": "f8f043126181f4bf3fb38a76d8663d3b1df070c14e16c9d92786bf6a97e4eb58"
+      "sha256": "63673af0db4da48fe81d411a30d8e1889b5071392d8db9ed0a69b71b6b26a651"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
-      "sha256": "3d995dc2b0d627e8768818741201aec770dd33cd861a8a07b0a7211a1f231065"
+      "sha256": "20988c7f9f882c39e408a5a91e2a4e22d494c13348e5a50a6641b6de3ac35ad8"
     },
     {
       "file": "abilities/axis_sync_mortar_barrage_120mm.rgd",
@@ -5149,7 +5215,7 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
-      "sha256": "1b34040c69398af89a75b4a7b13eb0a7258244dff58472dddedc009e2018353e"
+      "sha256": "1f3e5b1c07fc6bb52bcf8e97bdeac2659b7b99e301af1c86b5100b6942a5ec00"
     },
     {
       "file": "abilities/axis_nebelwerfer_barrage_steilfeuer.rgd",
@@ -5159,17 +5225,17 @@
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
-      "sha256": "1020736ad9c6731a4755509af8f7fcdefb8007634d6b77d63ac09242e79eaa67"
+      "sha256": "fa3d39cd6db593c3a6ea0926447f435cfd976b7449e2c96b1b6502e62079d42a"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
-      "sha256": "9ac265782c94756ac6f5ed31a77d1f0d34cb6e5c47689ed440497c2d45cd665e"
+      "sha256": "2751dfd55cf767e1da24ca0195fb2ae98c4e1e150c27d81542d50de011189db5"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
-      "sha256": "cb03c55621cb566e9417b6018a618befea6a92c315fc27ec448cee58cc1e627f"
+      "sha256": "66b2eed80c11be1c80170081fe3d0a9c6a270541094d405e9ee36894e500c660"
     },
     {
       "file": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage_steilfeuer.rgd",

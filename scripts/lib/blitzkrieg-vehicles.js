@@ -52,6 +52,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
 const production = require('./weapon-production');
+const garrisonOccupants = require('./garrison-occupants');
 const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
 
 const config = lib.readConfig('blitzkrieg-vehicles.json');
@@ -158,6 +159,9 @@ function layout(building, data = null) {
       if (ownButtonsMainOnly && !pageButtons.has(ability)) ownButtons.set(ability, {cell, page: 'main', kind: 'own-button', moved: false});
     }
   }
+  // A structure infantry enter shows the stock Unload button at its unload cell while a squad is inside, which
+  // would hide a production button there (config/garrison-occupants.json unload_cell; owner, 2026-12-11).
+  if (garrisonOccupants.isStructure(source)) take(garrisonOccupants.config.unload_cell, 'both', 'unload', 'building');
   const teams = teamsIn(building);
   for (const team of teams) {
     // A team in a building with the submenu stays on its main page by the weapon production layer's own

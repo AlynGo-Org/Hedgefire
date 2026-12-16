@@ -28,6 +28,7 @@ const scarutil = require('./lib/scarutil');
 const layer = require('./lib/base-reinforcement');
 const weaponProduction = require('./lib/weapon-production');
 const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
+const garrisonOccupants = require('./lib/garrison-occupants');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -115,6 +116,9 @@ const hqFiles = hqs.filter(relative => !writtenByGarrison.has(relative)).map(rel
   // (scripts/lib/weapon-production.js; build-weapon-production.js --check verifies it).
   weaponProduction.apply(relative, data);
   blitzkriegVehicles.apply(relative, data);
+  // The campaign Panzer Elite HQ's occupants (scripts/lib/garrison-occupants.js; build-garrison-occupants.js
+  // --check verifies it); the trucks are vehicles, which it leaves alone.
+  garrisonOccupants.apply(relative, data);
   return {relative, slot, candidate: lib.rebuild(original, data)};
 });
 

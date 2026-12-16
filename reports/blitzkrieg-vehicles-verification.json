@@ -285,20 +285,21 @@
           "kind": "blitzkrieg"
         },
         {
-          "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
-          "cell": 5,
-          "page": "main",
-          "kind": "blitzkrieg"
-        },
-        {
           "file": "sbps/races/allies/vehicles/eselschreck_squad.rgd",
           "cell": 6,
           "page": "main",
           "kind": "own"
         },
         {
-          "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+          "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
           "cell": 8,
+          "page": "main",
+          "kind": "blitzkrieg",
+          "moved_from": 5
+        },
+        {
+          "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+          "cell": 10,
           "page": "main",
           "kind": "blitzkrieg",
           "moved_from": 6
@@ -1126,7 +1127,7 @@
         },
         {
           "file": "sbps/races/axis_panzer_elite/vehicles/opel_blitz_flak_squad.rgd",
-          "cell": 5,
+          "cell": 8,
           "page": "both",
           "kind": "blitzkrieg",
           "moved_from": 4
@@ -16526,7 +16527,8 @@
       "file": "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
       "layers": [
         "squad weapons",
-        "smart retreat"
+        "smart retreat",
+        "garrison height"
       ]
     },
     {
@@ -16646,7 +16648,8 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd",
       "layers": [
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -16803,7 +16806,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -16811,7 +16815,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -16819,7 +16824,8 @@
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
-        "squad weapons"
+        "squad weapons",
+        "garrison height"
       ]
     },
     {
@@ -18434,7 +18440,7 @@
       "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
       "from": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
       "gates": 0,
-      "sha256": "5aec64f2ce5435fea01a78c3515635941a44f22192ef9c6302d7fdadfa31c961"
+      "sha256": "1d4077413c721bc25be9ff5b80e9726b9c4ae68fc0842924d0bf5e7bf33bd342"
     },
     {
       "file": "ebps/races/allies/vehicles/deuce_and_half_cckw_truck_ammo.rgd",
@@ -18716,7 +18722,7 @@
       "file": "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
       "gates": 0,
-      "sha256": "a8f193ba483ea21c4bbbc671a80a47dec0dd642a3521cc657c05c2976944179a"
+      "sha256": "d1c07001d307cf3d58af65a913c8879485b57bbde82031d80b1d44d81338dd6a"
     },
     {
       "file": "abilities/hold_ground.rgd",
@@ -19424,7 +19430,7 @@
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd",
       "gates": 0,
-      "sha256": "c06459d4359b99c7b57e2951fff93ab16d554bbb733c74cb0d5c3342d72c4200"
+      "sha256": "5274cba1ce4cfdabe5ef7eb5193104b57617500d703bdb2bebf896d80e870148"
     },
     {
       "file": "abilities/squad_submenue_tommy.rgd",
@@ -20192,7 +20198,7 @@
       "file": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
       "from": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
       "gates": 0,
-      "sha256": "c9b8accee268f1921342ab380b334546d86f4402466b21fa96137d14ac50d128"
+      "sha256": "163d1802143789f5ea9c3b7ca74944749c1a3e8d56f34936b19a0ba4b67f9e63"
     },
     {
       "file": "abilities/follow_ability_stormtroopers.rgd",
@@ -20276,7 +20282,7 @@
       "file": "sbps/races/axis/soldiers/stormtrooper_demolition_squad.rgd",
       "from": "sbps/races/axis/soldiers/stormtrooper_demolition_squad.rgd",
       "gates": 0,
-      "sha256": "4615f551051278d0cc27f7e846c8509162ca8f7dbc706e802def448361733bc7"
+      "sha256": "a2e36de46cfa9e457c1c2c90838675071b45e7fb0948b85c3b4cc05b5c7680f5"
     },
     {
       "file": "abilities/axis_hide_ability_stormtroopers_demo.rgd",
@@ -20342,7 +20348,7 @@
       "file": "sbps/races/axis/soldiers/stormtrooper_command_squad.rgd",
       "from": "sbps/races/axis/soldiers/stormtrooper_command_squad.rgd",
       "gates": 0,
-      "sha256": "da796237bd5e5e46d465f1c076334e6c9989691f3bc7ad5fa02a29cf0bbd5374"
+      "sha256": "5e56be73df2a8d2f4a6b5343da86f22a55d63652818dea0c5f1f6df188c62a87"
     },
     {
       "file": "abilities/squad_submenue.rgd",
@@ -21596,7 +21602,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/opel_blitz_flak_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/opel_blitz_flak_squad.rgd",
       "gates": 0,
-      "sha256": "b7d5c3697a66533e367888699e8d46d510722bad2b1bbaa5df805ac45771997d"
+      "sha256": "1e9400be04e45ffaa10b459122a839444cff034e8bb64de889526a013cb048bc"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/opel_blitz_flak_truck.rgd",
