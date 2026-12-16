@@ -214,7 +214,8 @@ demo goes on.
 ## Requests of 2026-12-16
 
 Raised by the owner in the `blitzkrieg_weapons` scene of the demo (US); fixed in the same run and shown again:
-rows 1 to 6 accepted the same day, row 7 raised then. The demo goes on.
+rows 1 to 6 accepted the same day, row 7 raised then. Rows 8 to 10 from the `squad_weapons` scene (US), shown
+again and accepted the same day. The demo goes on.
 
 | # | Request | Design | Status |
 | --- | --- | --- | --- |

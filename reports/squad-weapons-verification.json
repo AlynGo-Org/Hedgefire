@@ -5731,7 +5731,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_squad_weapons.scar",
-      "sha256": "1e7bcb2fed05417b39c833f337016c47cf5742e8aca67a243879372c9b8853b5"
+      "sha256": "7474a56a659e25516bc16fb0a55f3cf8256132975a81dd2e43a696b83892e415"
     },
     {
       "file": "Data/scar/scarutil.scar",

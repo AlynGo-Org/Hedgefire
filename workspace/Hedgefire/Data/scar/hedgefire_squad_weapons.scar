@@ -166,7 +166,7 @@ end
 -- given, nil when nothing is to be done; idle, the passes it has stood without an order. Returns the same
 -- for the next pass. The order waits until the squad has stood idle for set_up_after passes, so that a
 -- second pick-up is not cut off, and is given again while the squad ignores it: one given at once after
--- three pick-ups did nothing (probe_gun_crew_pick, run 20261216T153845Z).
+-- three pick-ups did nothing (probe_gun_crew_pick, run 20261216T153342Z).
 function Hedgefire_SquadWeapons_SetUp(squad, before)
 	local now = {items = Squad_GetSlotItemCount(squad), tries = nil, idle = 0}
 	if before ~= nil then now.tries, now.idle = before.tries, before.idle end

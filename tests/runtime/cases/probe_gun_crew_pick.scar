@@ -3,7 +3,7 @@
 -- picks three up, and a .30 cal team that picks three up; each squad's items and order traced, then the
 -- hits on a half-track in 40 s, then a move. Answer: no (run 20261216T152850Z): after the pick-up the gun
 -- stayed folded, its crew at the trails, until its next order; an order to its own spot sets it up, but not
--- one given at once after three pick-ups (run 20261216T153845Z); 1 s later it does (run 20261216T154009Z).
+-- one given at once after three pick-ups (run 20261216T153342Z); 1 s later it does (run 20261216T154009Z).
 -- Run: python scripts/run-runtime-test.py probe_gun_crew_pick --race allies --enemy-race axis --game-option SLOC=1 --timeout 900
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
