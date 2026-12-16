@@ -4,7 +4,8 @@ Blitzkrieg's Tank Commander in Hedgefire: one man, made in a production building
 better. Asked for by the owner on 2026-12-16 in the Wehrmacht scene of the demo: "the tanks have a place for someone
 to get in and give the tank an ability; I could not find in which building to get that person".
 
-Status: **built 2026-12-16**, every army ([verification](#verification)); the owner's look pending.
+Status: **built 2026-12-16**, every army ([verification](#verification)); accepted by the owner on 2026-12-17, in the
+Panzer Elite scene.
 
 ## What was missing
 

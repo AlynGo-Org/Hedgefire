@@ -217,7 +217,8 @@ Raised by the owner in the `blitzkrieg_weapons` scene of the demo (US); fixed in
 rows 1 to 6 accepted the same day, row 7 raised then. Rows 8 to 10 from the `squad_weapons` scene (US), shown
 again and accepted the same day. Row 11 from the `blitzkrieg_vehicles` scene (US), shown again and accepted with
 the US vehicles the same day; the British and the Wehrmacht vehicles accepted the same day. Rows 12 and 13 from the
-Wehrmacht scene. The demo goes on with the Panzer Elite's vehicles.
+Wehrmacht scene; the Panzer Elite vehicles and the Tank Commander accepted on 2026-12-17, so row 5 of 2026-12-07 is
+accepted for every army. The demo ends with base reinforcement in the German bases.
 
 | # | Request | Design | Status |
 | --- | --- | --- | --- |
@@ -232,5 +233,5 @@ Wehrmacht scene. The demo goes on with the Panzer Elite's vehicles.
 | 9 | The US Command Squad shows BAD UI | [unit-icons.md](unit-icons.md#icons-the-stock-game-lacks) | A stock fault; built 2026-12-16 |
 | 10 | Three engineers with three flamethrowers can still buy a minesweeper: three pieces at most | [squad-weapons.md](squad-weapons.md#1-capacity) | Built 2026-12-16, every tool and army |
 | 11 | (From the `blitzkrieg_vehicles` scene.) The game froze with a fatal SCAR error as a 57 mm gun was released | [squad-weapons.md](squad-weapons.md#crews-at-their-gun-found-and-fixed-2026-12-16) | A fault of row 8's rule beside an ammunition truck, every army's towed guns; fixed 2026-12-16 |
-| 12 | (From the Wehrmacht's `blitzkrieg_vehicles` scene.) The tanks have a place for a man who gives them an ability; in which building is he made? | [tank-commander.md](tank-commander.md) | In none: the vehicles came without Blitzkrieg's Tank Commander. Built 2026-12-16, every army, with a place in the stock tanks too; the owner's look pending |
+| 12 | (From the Wehrmacht's `blitzkrieg_vehicles` scene.) The tanks have a place for a man who gives them an ability; in which building is he made? | [tank-commander.md](tank-commander.md) | In none: the vehicles came without Blitzkrieg's Tank Commander. Built 2026-12-16, every army, with a place in the stock tanks too; accepted 2026-12-17 |
 | 13 | It seems there are still abilities of Blitzkrieg the mod lacks | [blitzkrieg-remaining.md](blitzkrieg-remaining.md) | Surveyed 2026-12-16; the owner chose all seven groups the same day, the Company Commander trees above all ([decisions and order](blitzkrieg-remaining.md#decisions-owner-2026-12-16)); to be designed group by group after the demo's last scenes |
