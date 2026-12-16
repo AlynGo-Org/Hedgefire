@@ -561,11 +561,12 @@ normally) and confirmed the capacity is right.
    goes with it (decision "free combination").
 7. Icons: OpenAI's moderation refused the recoilless rifle and the M1919 twice each and the house
    image server was off, so the recoilless rifle's icon is the stock upgrade render with its blue
-   badge removed, and the M1919 shares the .50 cal render (both campaign-only weapons). If wrong: a
-   new master for either, then `scripts/export-drop-icons.py`. On 2026-12-06 it refused the M6A3C
+   badge removed, and the M1919 shared the .50 cal render until 2026-12-16; since then it has its own,
+   rendered from its model (`scripts/render-weapon-master.py`). If wrong: a new master, then
+   `scripts/export-drop-icons.py`. On 2026-12-06 it refused the M6A3C
    bazooka twice and the Granatbüchse 39 three times (once as an edit of the Panzerbüchse's master),
    again with the house image server off: the M6A3C shares the bazooka's master (the same launcher),
-   the Granatbüchse the Panzerbüchse's (Blitzkrieg's own package for it shows the Panzerbüchse's icon).
+   the Granatbüchse uses Blitzkrieg's small render of it (until 2026-12-16 the Panzerbüchse's master).
    Each master's `.json` says so (`shared_with`, `why`).
 8. Five campaign squads whose buttons fill the card (`squads_without_a_drop_cell` in the report)
    have no Drop button for one role or both.

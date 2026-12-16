@@ -1,0 +1,8 @@
+{
+ "design": "docs/weapon-production.md (5. Buttons and strings)",
+ "tool": "scripts/render-weapon-master.py (2026-12-16), settings in config/weapon-production.json icon_renders",
+ "subject": "The mod's scoped Lee-Enfield (gameplay/props/hedgefire_sharpshooter_rifle)",
+ "review": "Wooden stock and sight read at 64 x 64.",
+ "export": "scripts/export-weapon-icons.py (shop button, config weapons[].master)",
+ "why": "The stock package shows a running scout, not a weapon. Codex refused the drawing (OpenAI moderation, 2026-12-16)."
+}

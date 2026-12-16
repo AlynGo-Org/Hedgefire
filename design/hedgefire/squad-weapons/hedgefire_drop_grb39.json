@@ -1,15 +1,7 @@
 {
  "design": "docs/blitzkrieg-weapons.md (Copies); docs/squad-weapons.md (Icons and strings)",
- "tool": "none: the image of hedgefire_drop_pzb39.png (Codex, 2026-12-06)",
- "prompt": "Use case: stylized-concept\nAsset type: master for a 64 x 64 game ability icon (Company of Heroes command card)\nPrimary request: Draw the Granatbuchse 39, the German grenade launcher made from the Panzerbuchse 39 anti-tank rifle: a shortened barrel ending in a cup discharger, a folding metal shoulder stock, a pistol grip and a folded bipod, dark grey steel alone in the painted 3D render finish of the reference images, lying diagonally from the upper left to the lower right.\nInput images: Image 1: the Hedgefire drop icon master of the British Boys anti-tank rifle (match its render style, lighting, colours, outline and size in the square; draw the weapon described, not this one). Image 2: the stock drop icon of the same family (match its render style and how much of the square its rifle fills; leave out its tan badge and dark plate).\nScene/backdrop: fully transparent background.\nComposition: square; the weapon large, filling the lower two thirds diagonally; the top right quarter of the square left completely empty.\nConstraints: no background, no fire, no glow, no badge, no text, no frame, no shadow plate, no hands, no soldier; only the weapon.\n",
- "references": [
-  "Hedgefire master: hedgefire_drop_boys_rifle.png",
-  "texture or master decoded and enlarged 4x: drop-icon-reference.png"
- ],
- "attempt": 3,
- "cleanup": "none (the Panzerbuchse 39 master as it is)",
- "review": "Not generated; the Panzerbuchse 39 master stands for it.",
- "export": "scripts/export-drop-icons.py (Drop buttons) and scripts/export-weapon-icons.py (shop buttons, config weapons[].master)",
- "shared_with": "hedgefire_drop_pzb39 (the same image)",
- "why": "Codex refused it three times (OpenAI moderation, output stage, 2026-12-06: this prompt twice, then an edit of the Panzerbuchse 39 master into a shortened barrel with a cup) and the house image server was off; the Granatbuchse 39 is the Panzerbuchse 39 converted, and Blitzkrieg's own package for it shows the Panzerbuchse's icon (upgrades\\icon_package_pzb39, axis_grb39_package)"
+ "tool": "none: Blitzkrieg's render of the Granatbuchse 39 (BKDataPatch, art/ui/ingame/upgrades/icon_package_pzb39, 64 x 64), its upgrade badge cut off",
+ "review": "The cup discharger at the muzzle and the bipod tell it from the Panzerbuchse 39.",
+ "export": "scripts/export-drop-icons.py (Drop button) and scripts/export-weapon-icons.py (shop button, config weapons[].master)",
+ "why": "Until 2026-12-16 the Panzerbuchse 39 master stood for it (OpenAI moderation had refused the drawing three times)."
 }

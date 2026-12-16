@@ -376,10 +376,16 @@ eight weapons lay two to four times too large; the vertex layout is now read fro
 
 ## 5. Buttons and strings
 
-- **Weapon buttons** use the weapon's stock package icon (for example `upgrades/package_panzerschrek`).
-  Four weapons have no fitting one: the M1919, .50 cal and MG42 HMG packages name textures the
-  game lacks, and the Boys rifle's package shows the recon icon. Their buttons use the Drop icon
-  masters of [`squad-weapons.md`](squad-weapons.md#4-icons-and-strings) without the badge. Name: the
+- **Weapon buttons are one family** (owner's request, 2026-12-16): the weapon itself, the stock upgrade
+  badge at its stock place, the stock icons' soft shadow, and no two weapons of one army alike.
+  19 of the 32 use their stock or Blitzkrieg package icon, which is so already (for example
+  `upgrades/package_panzerschrek`). The other 13 are exported from a master (config `weapons[].master`,
+  `icons.shop_note`): the [Drop icons' masters](squad-weapons.md#4-icons-and-strings), or a render of the
+  mod's own weapon model with its own texture, as the stock icons were made
+  (`scripts/render-weapon-master.py`, config `icon_renders`): the M1919, the heavy MG42, the StG 44 with its
+  sight, the scoped Lee-Enfield and the G43 without a sight, whose package icons showed another weapon's
+  picture, only a sight, a scout, and a G43 with a sight. The export's `--check` refuses a button without
+  the badge and a pair that looks alike. Name: the
   weapon. Help: "Makes one <weapon>. It is placed on the ground in front of the building, where any
   infantry squad with room can pick it up."
 - **Page buttons** say where they lead (owner's request, 2026-12-02: the first version's lit and
@@ -429,7 +435,9 @@ eight weapons lay two to four times too large; the vertex layout is now read fro
   `scripts/templates/weapon-production.scar`).
 - `config/ground-weapon-models.json`, `scripts/build-ground-weapon-models.py`: the models the weapons lie on
   the ground with (section 4); it reads the held models, so it runs after `build-held-weapon-models.py`.
-- `scripts/export-weapon-icons.py`: the page buttons, the four weapon icons from the Drop masters,
+- `scripts/render-weapon-master.py`: masters of weapon icons, rendered from the mod's weapon models.
+- `scripts/export-weapon-icons.py`: the page buttons, the weapon icons from their masters, the check that the
+  weapon buttons are one family,
   the Boys rifle's squad-panel icon copied from the campaign archive, the heavy machine guns' drawn
   squad-panel icons, and the check that every sold item's icon can be shown.
 - The stand-ins stay out of the other squad layers. The veterancy scope leaves out their
@@ -1001,6 +1009,15 @@ window (plan Run record 105).
   (`20261206T072836Z-boots`).
 - **Data**: every build's `--check`, `scripts/export-weapon-icons.py --check` and `manage.py check`:
   ok.
+
+## Verified (2026-12-16): one family of buttons
+
+- **Check**: on the icons as they were, the export's family check names the 11 buttons without the badge at
+  its place and the two identical pairs (M1919 and .50 cal, Panzerbüchse and Granatbüchse 39); on the new
+  ones nothing.
+- **In game** (`weapon_production_pages`, no failure; every page read from its capture): US
+  `20261216T135447Z`, British `20261216T135731Z`, Wehrmacht `20261216T140022Z`, Panzer Elite
+  `20261216T140244Z`.
 
 ## Manual test scene
 

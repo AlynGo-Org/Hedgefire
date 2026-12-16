@@ -1,0 +1,8 @@
+{
+ "design": "docs/weapon-production.md (5. Buttons and strings)",
+ "tool": "scripts/render-weapon-master.py (2026-12-16), settings in config/weapon-production.json icon_renders",
+ "subject": "The mod's StG 44 with its ZF4 sight (gameplay/props/hedgefire_stg44_zf4)",
+ "review": "The whole weapon, sight on the receiver.",
+ "export": "scripts/export-weapon-icons.py (shop button, config weapons[].master)",
+ "why": "Blitzkrieg's upgrade icon shows the sight alone, the only button without its weapon."
+}

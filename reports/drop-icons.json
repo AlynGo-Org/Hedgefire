@@ -54,10 +54,10 @@
   {
    "type": "m1919",
    "master": "design/hedgefire/squad-weapons/hedgefire_drop_m1919.png",
-   "master_sha256": "1224aaf0806afdd4c54e83199bf5845af0811c757029cefd112518ee2cc5536a",
+   "master_sha256": "f62996aafd24221126f85198682b463d1c773374bd62bd202a987a44fe2bd06a",
    "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
    "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_m1919.rgt",
-   "texture_sha256": "cdad7d8957b4f3f099c25c1ee8d50f0acd1d4ef75edecea269b6210181192c4a"
+   "texture_sha256": "3ac18075e52cebcc9d62aa63a851fa088b000fe3305abd98745f219b20c695f7"
   },
   {
    "type": "cal50",
@@ -94,10 +94,10 @@
   {
    "type": "grb39",
    "master": "design/hedgefire/squad-weapons/hedgefire_drop_grb39.png",
-   "master_sha256": "851e9cc3594c03a1b388224a794b579787090531afc50d620b37125f1f57f4d2",
+   "master_sha256": "0c13bc0f772a174fb3b4fa3d1f41e8eb70bde8abb86ccbd6adbc3202e29514d5",
    "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_squad_drop_weapon.rgt",
    "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_drop_grb39.rgt",
-   "texture_sha256": "65f8b1d8a93b8691f9b7615b9183b62fb8e0819d8818501ec8761c15e802a150"
+   "texture_sha256": "4c0658d2ed312e9f2034b26e859256bd9f76bc0fd7f1c2336a0f592a6ddfeba7"
   },
   {
    "type": "pzb39",

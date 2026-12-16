@@ -4,9 +4,12 @@
   with the stock back plaque, mirrored into a right arrow, laid over its upgrade badge with a soft
   shadow (`icons.enter_badge`); the stock icon is its own RGT template. The open page's button is the
   stock back icon itself (`icons.back_icon`), so nothing is exported for it.
-- The four weapon icons the stock game lacks: the squad weapons Drop masters (config `master`) fitted
-  into `icons.subject_box` without the badge, on the stock drop icon's template (as
-  scripts/export-drop-icons.py, without its badge).
+- The weapon icons that are not already of the shop's one family (config `icons.shop_note`): the
+  weapon's master (config `master`) fitted into `icons.subject_box`, with the stock icons' shadow
+  (`icons.shop_shadow`; not for a master cut from an icon that has its own, `master_shadowed`) under it
+  and the stock upgrade badge over it, on the stock drop icon's template.
+- A check that the weapon buttons are one family: each has the badge at its stock place, and no two
+  weapons one army can buy look alike.
 - Textures a sold item names that only a DLC archive holds (config `dlc_textures`), copied into the
   mod as they are: the Hedgefire module does not mount the DLC archives in skirmish.
 - The squad-panel icons of the M1919 and the .50 cal heavy machine guns, drawn from the side of their
@@ -30,10 +33,10 @@ from pathlib import Path
 import runpy
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 import relic_chunky
-from rgt_icons import archive_file, encode, fitted, reader, stock_texture
+from rgt_icons import STOCK, archive_file, badge_layer, encode, fitted, reader, stock_texture
 
 KIT = Path(__file__).resolve().parents[1]
 GAME = KIT.parent
@@ -50,6 +53,10 @@ Sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga']
 ITEM_REPORT = KIT / 'reports/weapon-production-verification.json'
 MOD_DATA = KIT / 'workspace/Hedgefire/Data'
 HELD = KIT / 'config/held-weapon-models.json'
+BADGE = KIT / 'config/base-reinforcement.json'
+# Where the badge's disc lies in a 64 x 64 icon, and the mean difference (of 255) under which two icons look alike.
+BADGE_DISC = (42, 2, 62, 22)
+ALIKE = 6
 
 
 def mounted_ui(config: dict) -> set[str]:
@@ -128,6 +135,59 @@ def entered(image: Image.Image, badge: dict) -> Image.Image:
     return result
 
 
+def upgrade_badge() -> Image.Image:
+    """The stock upgrade badge on a transparent 64 x 64 layer (config/base-reinforcement.json icons.badge)."""
+    spec = json.loads(BADGE.read_text(encoding='utf-8'))['icons']['badge']
+    stock_texture(spec['source'])
+    return badge_layer(STOCK, spec)
+
+
+def shop_icon(weapon: dict, icons: dict) -> Image.Image:
+    """A weapon button of the family: the master's weapon over its soft shadow, under the stock badge."""
+    subject = fitted(Image.open(KIT / weapon['master']), icons['subject_box'])
+    icon = Image.new('RGBA', subject.size, (0, 0, 0, 0))
+    if not weapon.get('master_shadowed'):
+        shadow = icons['shop_shadow']
+        mask = Image.new('L', subject.size, 0)
+        mask.paste(subject.getchannel('A').point(lambda value: value * shadow['alpha'] // 255), tuple(shadow['offset']))
+        dark = Image.new('RGBA', subject.size, (0, 0, 0, 0))
+        dark.putalpha(mask.filter(ImageFilter.GaussianBlur(shadow['blur'])))
+        icon.alpha_composite(dark)
+    icon.alpha_composite(subject)
+    icon.alpha_composite(upgrade_badge())
+    return icon
+
+
+def difference(one: Image.Image, other: Image.Image) -> float:
+    """The mean difference of two icons (0 to 255) as the panel shows them, on its plate."""
+    plates = []
+    for icon in (one, other):
+        plate = Image.new('RGBA', icon.size, (150, 145, 115, 255))
+        plate.alpha_composite(icon)
+        plates.append(plate.convert('RGB'))
+    return sum(ImageStat.Stat(ImageChops.difference(*plates)).mean) / 3
+
+
+def family_failures(config: dict) -> list[str]:
+    """Weapon buttons without the badge at its stock place, and pairs one army can buy that look alike."""
+    if not ITEM_REPORT.is_file():
+        return []
+    shown = {entry['id']: entry['icon'] for entry in json.loads(ITEM_REPORT.read_text(encoding='utf-8'))['weapons']}
+    disc, icons, failures = upgrade_badge().crop(BADGE_DISC), {}, []
+    for weapon in config['weapons']:
+        name = weapon.get('icon') or shown[weapon['id']]
+        own = TARGET / f"{name.replace(chr(92), '/')}.rgt"
+        icons[weapon['id']] = reader['decode'](own if own.is_file() else stock_texture(name)).convert('RGBA')
+        if difference(icons[weapon['id']].crop(BADGE_DISC), disc) > config['icons']['badge_tolerance']:
+            failures.append(f"{weapon['id']}: {name} does not carry the stock upgrade badge at its place")
+    for i, one in enumerate(config['weapons']):
+        for other in config['weapons'][i + 1:]:
+            apart = 'armies' in one and 'armies' in other and not set(one['armies']) & set(other['armies'])
+            if one['list'] == other['list'] and not apart and difference(icons[one['id']], icons[other['id']]) < ALIKE:
+                failures.append(f"{one['id']} and {other['id']} show the same or nearly the same button")
+    return failures
+
+
 def build(config: dict) -> list[dict]:
     icons = config['icons']
     stock_texture(icons['back_icon'])  # the open page's button shows this stock texture as it is; it must exist
@@ -141,7 +201,7 @@ def build(config: dict) -> list[dict]:
     template = stock_texture(icons['weapon_template'])
     for weapon in [w for w in config['weapons'] if w.get('master')]:
         master = KIT / weapon['master']
-        encoded, expected = encode(fitted(Image.open(master), icons['subject_box']), template)
+        encoded, expected = encode(shop_icon(weapon, icons), template)
         built.append({'name': f"weapon {weapon['id']}", 'source': master, 'target': TARGET / f"{weapon['icon'].replace(chr(92), '/')}.rgt",
                       'encoded': encoded, 'expected': expected})
     # Squad-panel icons drawn from the held heavy machine guns' models (config/held-weapon-models.json).
@@ -186,7 +246,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if item['expected'] is not None and reader['decode'](target).convert('RGBA').tobytes() != item['expected'].tobytes():
             failures.append(f"{target.relative_to(KIT)} does not decode to the exported pixels")
-    failures += unshown_item_icons(config)
+    failures += unshown_item_icons(config) + family_failures(config)
     # Page textures of this export's own prefix that it no longer builds (the lit "_on" ones before 2026-12-02).
     targets = {item['target'] for item in built}
     for stray in sorted((TARGET / 'abilities').glob('hedgefire_weapons_page_*.rgt')):

@@ -271,14 +271,16 @@ left to the stock motion: without it a soldier stood unarmed with the gun at his
 (`config/blitzkrieg-copies.json` `weapon_fields`; the M1919A6's model has no target action, so it
 names none, as the bazooka).
 
-**Icons.** Shop buttons: Blitzkrieg's upgrade icons where it has one (M6A3C, M1919A6, M1941, M3, MG34,
-StG44), else masters exported by `scripts/export-weapon-icons.py` (M12, Sten, the two anti-tank
+**Icons.** Shop buttons: Blitzkrieg's upgrade icons where it has a fitting one (M6A3C, M1919A6, M3, MG34),
+else masters exported by `scripts/export-weapon-icons.py` (M12, Sten, the two anti-tank
 rifles, G43). Squad panel: Blitzkrieg's weapon icons (the Sten's from `BKDataPatch`), the stock Boys
 rifle's for the anti-tank rifles, the MG42's for the MG34, the MP44's for the StG44. Drop buttons: six
 new types ([squad-weapons.md](squad-weapons.md)), from Codex masters; OpenAI's moderation refused the
 M6A3C bazooka twice and the Granatbüchse three times while the house image server was off, so the
-first shares the bazooka's master (the same launcher) and the second the Panzerbüchse's (as
-Blitzkrieg's own package for it shows the Panzerbüchse's icon).
+first shares the bazooka's master (the same launcher); the second uses Blitzkrieg's own small render of it
+since 2026-12-16 (`icon_package_pzb39`, the cup at its muzzle; until then the Panzerbüchse's master). Since
+that day the shop buttons are [one family](weapon-production.md#5-buttons-and-strings), and the M1941 and the
+StG 44 with its sight use a master too.
 
 **Self-contained.** `scripts/check-blitzkrieg-references.js` reads every reference of the mod's
 attribute files, scripts, blueprints, models and sounds against the mod, what `Hedgefire.module`

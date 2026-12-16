@@ -1,15 +1,8 @@
 {
- "design": "docs/squad-weapons.md (Icons and strings)",
- "tool": "Codex image generation through the codex-imagegen skill (2026-12-01)",
- "prompt": "Use case: stylized-concept\nAsset type: master for a 64 x 64 game ability icon (Company of Heroes command card)\nPrimary request: Draw a American Browning M2 .50 calibre heavy machine gun: a thick perforated barrel jacket, a square receiver with two spade grips at the back, on a low tripod, alone, in the painted 3D render finish of the weapons in Image 1 and Image 2 (the same lighting, outline and muted gunmetal and wood colours), lying diagonally from the upper left to the lower right.\nInput images: Image 1: the stock drop icon of the family (match its render style and how much of the square its rifle fills; leave out its tan badge and dark plate). Image 2: another stock weapon icon of the family, for the finish only (leave out its weapon, badge and fire).\nScene/backdrop: fully transparent background.\nComposition: square; the weapon large, filling the lower two thirds diagonally; the top right quarter of the square left completely empty.\nConstraints: no background, no fire, no glow, no badge, no text, no frame, no shadow plate, no hands, no soldier; only the weapon.\n",
- "references": [
-  "stock texture decoded and enlarged 4x: drop-icon-reference.png",
-  "stock texture decoded and enlarged 4x: piat-reference.png"
- ],
- "attempt": 1,
- "cleanup": "alpha 16 and below set to 0",
- "review": ".50 cal on a low tripod with perforated jacket; close to the M1919 in silhouette, kept.",
- "export": "scripts/export-drop-icons.py",
- "shared_with": "hedgefire_drop_cal50 (the same image)",
- "why": "Codex refused the M1919 twice (OpenAI moderation, output stage) and the house image server was off; the .50 cal render reads as an M1919 on its tripod, and both are campaign-only weapons"
+ "design": "docs/weapon-production.md (5. Buttons and strings)",
+ "tool": "scripts/render-weapon-master.py (2026-12-16), settings in config/weapon-production.json icon_renders",
+ "subject": "The mod's M1919A4 on its tripod (weapons/american/small_arms/m1919a4_hmg)",
+ "review": "Slim perforated jacket, box receiver, wide low tripod: told apart from the .50 cal at 64 x 64.",
+ "export": "scripts/export-drop-icons.py (Drop button) and scripts/export-weapon-icons.py (shop button, config weapons[].master)",
+ "why": "Until 2026-12-16 the .50 cal master stood for it (OpenAI moderation had refused the M1919 twice); the owner found the two shop buttons alike."
 }

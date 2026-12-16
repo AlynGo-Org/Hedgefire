@@ -224,3 +224,4 @@ goes on.
 | 4 | Weapons on the ground look alike (M3, Sten, Thompson) | [weapon-production.md](weapon-production.md#4-new-ground-versions) | A fault of the mod (stand-in models), built 2026-12-16 |
 | 5 | A soldier with the Bren stands with his arms spread | [held-weapon-models.md](held-weapon-models.md#design) | A fault of the mod since 2026-12-06, the light MG42 too; built 2026-12-16 |
 | 6 | The M2 flamethrower lies as a rifle, and any case like it | [weapon-production.md](weapon-production.md#4-new-ground-versions) | With 4 |
+| 7 | The Supply Yard's weapon buttons: some alike, some without the up arrow; make them one family | [weapon-production.md](weapon-production.md#5-buttons-and-strings) | Built 2026-12-16, every army; a check refuses a button outside the family |

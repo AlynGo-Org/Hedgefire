@@ -375,7 +375,7 @@
       "seconds": 15,
       "ground": "ebps/gameplay/props/hedgefire_sharpshooter_rifle_item.rgd",
       "gives": "slot_item/commonwealth_sharpshooter_rifle.rgd",
-      "icon": "upgrades\\icon_upgrade_cmnw_recon"
+      "icon": "abilities\\hedgefire_weapon_sharpshooter_rifle"
     },
     {
       "id": "rifle_grenade",
@@ -411,7 +411,7 @@
       "seconds": 20,
       "ground": "ebps/gameplay/props/allied_m1941_item.rgd",
       "gives": "slot_item/allies_m1941_lmg_item.rgd",
-      "icon": "upgrades\\icon_package_m1941"
+      "icon": "abilities\\hedgefire_weapon_m1941"
     },
     {
       "id": "m12_shotgun",
@@ -501,7 +501,7 @@
       "seconds": 15,
       "ground": "ebps/gameplay/props/hedgefire_g43_item.rgd",
       "gives": "slot_item/panzer_elite_g43.rgd",
-      "icon": "upgrades/package_gewehr43"
+      "icon": "abilities\\hedgefire_weapon_g43"
     },
     {
       "id": "fg42",
@@ -555,7 +555,7 @@
       "seconds": 15,
       "ground": "ebps/gameplay/props/hedgefire_stg44_zf4_item.rgd",
       "gives": "slot_item/axis_stg44_zf4.rgd",
-      "icon": "upgrades\\icon_upgrade_axis_stg44_scope"
+      "icon": "abilities\\hedgefire_weapon_stg44_zf4"
     },
     {
       "id": "g43_scoped",
@@ -1393,7 +1393,7 @@
     },
     {
       "file": "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_sharpshooter_rifle.rgd",
-      "sha256": "800cc54faa3d382dd321c9c6b28044f789b1a0a0c154d7ba0c7e2d902d159e23"
+      "sha256": "b8f084c6122c5a33e39d9cd3a29fa61146a9367797735b429b1b3e837396936f"
     },
     {
       "file": "ebps/races/allies/hedgefire_weapons/hedgefire_weapon_rifle_grenade.rgd",
@@ -1473,7 +1473,7 @@
     },
     {
       "file": "sbps/races/allies/hedgefire_weapons/hedgefire_weapon_m1941.rgd",
-      "sha256": "c44622e7ed9660d9ab686b7d3fb188d2cf1b7c534110d68eb0ebdf0b2d83fe2b"
+      "sha256": "82c2b03e4e0b7cf0e8173b6a850b0c0a0f8c2ff31fc0a36a4216cf4079aad8c8"
     },
     {
       "file": "ebps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_bazooka.rgd",
@@ -1537,7 +1537,7 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_sharpshooter_rifle.rgd",
-      "sha256": "9edacfdef91f7bfac237e81422e1c8e8b4dd1dcd9308a1fff7cd3f2f9a5bb4cf"
+      "sha256": "b24019a09ce038e16061e7118f11ce680fc8bdae13b26690558d2f66c26a1f7e"
     },
     {
       "file": "ebps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_rifle_grenade.rgd",
@@ -1617,7 +1617,7 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/hedgefire_weapons/hedgefire_weapon_m1941.rgd",
-      "sha256": "d58bd8b6da505c942ee4b4ff57f4241012cbd11e4f7d96961f334590f0b4bdc5"
+      "sha256": "61a83a8c455657609d9403f702af84f76f5f4817b2318b42f74dc77e75da8da9"
     },
     {
       "file": "ebps/races/axis/hedgefire_weapons/hedgefire_weapon_panzerschreck.rgd",
@@ -1665,7 +1665,7 @@
     },
     {
       "file": "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_g43.rgd",
-      "sha256": "d8ecf447b76f345ff6d4b13c3355add30e9c5bd7f9f0bfef28b0007b00c66cd3"
+      "sha256": "f3dec270667051f2906b91955d0b5092c9f697af75b567a8c0f87b3178ff50c3"
     },
     {
       "file": "ebps/races/axis/hedgefire_weapons/hedgefire_weapon_fg42.rgd",
@@ -1689,7 +1689,7 @@
     },
     {
       "file": "sbps/races/axis/hedgefire_weapons/hedgefire_weapon_stg44_zf4.rgd",
-      "sha256": "c86c57caa06ab8525a60c1429cfd5cf2b93e9af9957ab9343754ea552e449870"
+      "sha256": "4316aa1271c0a71d41efc0f07cbc9169c86c41ccee1d87e9ed7d17b00ee57f03"
     },
     {
       "file": "ebps/races/axis/hedgefire_weapons/hedgefire_weapon_g43_scoped.rgd",
@@ -1769,7 +1769,7 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_g43.rgd",
-      "sha256": "26db4e1530a783643c1503f2cc991aaaea3a5bc718a3e91686812e07f785b778"
+      "sha256": "ee4ad893a5b24c1a53085e7f06e95ba9ac54f76a37ea1696f17172fd0eee672a"
     },
     {
       "file": "ebps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_fg42.rgd",
@@ -1793,7 +1793,7 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_stg44_zf4.rgd",
-      "sha256": "490d59423c58d37b24f0ec43250ad937426648c537542a6fbd77bfa7a336efb0"
+      "sha256": "de0894a958a9e7d09f8a05dba73f6d531a70f2f0842446b5f5ba4e3486359b40"
     },
     {
       "file": "ebps/races/axis_panzer_elite/hedgefire_weapons/hedgefire_weapon_g43_scoped.rgd",
@@ -1963,7 +1963,7 @@
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "bd4b6495d83f97b90590fc70d1250e1dfdd88d8815e39c6ef7851cce782eda9b"
+      "sha256": "b898ba600e8f02f1960f092463032ea9a70918d2c3379cc49c37213e66d256fb"
     },
     {
       "file": "Data/ai/hedgefire_weapon_purchase.ai",
