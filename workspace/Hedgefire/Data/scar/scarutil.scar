@@ -43,6 +43,7 @@ import("hedgefire_smart_retreat.scar")
 import("hedgefire_sniper_spotter.scar")
 import("hedgefire_game_options.scar")
 import("hedgefire_menu_reset.scar")
+import("hedgefire_ai_orders.scar")
 -- this must be loaded after the MissionPresets.scar file
 if Misc_IsCommandLineOptionSet("dev") then
 	import("SP_Cheatscript.scar")

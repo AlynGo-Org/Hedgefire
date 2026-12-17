@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "design": "docs/ai-usage.md",
+  "settings": "config/ai-usage.json",
+  "tactics": 39,
+  "squads": 124,
+  "unreachable": [
+    {
+      "squad": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
+      "order": "abilities/follow_ability_stormtroopers.rgd"
+    }
+  ],
+  "planes": [
+    "ebps/races/allies/vehicles/p47_thunderbolt.rgd",
+    "ebps/races/allies/vehicles/p47_thunderbolt_bombs.rgd",
+    "ebps/races/allies/vehicles/p47_thunderbolt_recon.rgd",
+    "ebps/races/allies/vehicles/p47_thunderbolt_recon_direct_drive_test.rgd",
+    "ebps/races/allies/vehicles/p47_thunderbolt_rockets.rgd",
+    "ebps/races/allies/vehicles/p47_thunderbolt_rockets_villers_bocage.rgd",
+    "ebps/races/axis_panzer_elite/vehicles/henschel_attack_aircraft.rgd",
+    "ebps/races/axis_panzer_elite/vehicles/henschel_attack_aircraft_ability.rgd",
+    "ebps/races/axis_panzer_elite/vehicles/henschel_ground.rgd"
+  ],
+  "files": [
+    {
+      "file": "abilities/ally_sync_mortar_barrage.rgd",
+      "sha256": "1331a3839fd0389580747847b906df571013d68cc01b74f347869699f254f81f"
+    },
+    {
+      "file": "abilities/axis_sync_mortar_barrage.rgd",
+      "sha256": "8d8263c6c97493d46bb923ce83db53f481c4332ce2c66219c324dc71630786fa"
+    },
+    {
+      "file": "abilities/panzer_elite_sync_mortar_barrage.rgd",
+      "sha256": "d66cfae72e57b54a70a052da7ad1e0243d9ac33bfeead8186ad9f71cbef62ca5"
+    },
+    {
+      "file": "abilities/panzer_elite_incendiary_mortar_barrage.rgd",
+      "sha256": "5591fe5deff9e5b4c8ca4e14b1a897eee166a3f5f32ff009f234a7f0a3981e65"
+    },
+    {
+      "file": "abilities/victor_target_ability.rgd",
+      "sha256": "b837c1dd9cacfe6692e2a03e04567ef838ba70e59a844fc083daba7277350ca3"
+    },
+    {
+      "file": "abilities/mark_target_schwimmwagen.rgd",
+      "sha256": "50c621c3be5086f64d4e4ecbd56eb37b79db98a7a21cb75a8e3888013908576c"
+    },
+    {
+      "file": "abilities/panzer_elite_focused_firing.rgd",
+      "sha256": "2c61da3cb5353aa556ad5592c713621fc2d3380763e721b150c9c467af66a205"
+    },
+    {
+      "file": "abilities/pe_test_halftrack_sniper.rgd",
+      "sha256": "28a005db148c57f3fb60f721e22551dd2ef417714959aed0fae932d00924d996"
+    },
+    {
+      "file": "abilities/commonwealth_recon_marksmen_shot.rgd",
+      "sha256": "f8bb39f56e5e0192ec7170920b67b1419b67934c7ee5c37565afcd4056d79f70"
+    },
+    {
+      "file": "abilities/panzer_elite_warning_shot.rgd",
+      "sha256": "c3d4a8b689bdab6cfd437e98459db85bb742234d997209d16aba7880582e3df6"
+    },
+    {
+      "file": "abilities/commonwealth_smoke_rifle_grenade_ability.rgd",
+      "sha256": "64fabb82d2463696b62c62b9aa9fbd888b9d9e667da308e584e8421f14b6f602"
+    },
+    {
+      "file": "abilities/fire_smoke_canister.rgd",
+      "sha256": "db18a49bde2060196262aafb5afcc06b50973278128536c17c3a5b985d249afc"
+    },
+    {
+      "file": "abilities/commonwealth_suppression_break.rgd",
+      "sha256": "37759631cbc347406bef50be750972b960ed96d54753937a0ca3120b6a6aefde"
+    },
+    {
+      "file": "abilities/commonwealth_flank_speed_bonus.rgd",
+      "sha256": "3693a51f92280ccbbbd1e2f5462f296bd42e2633ddb8ed0d5f0bd709666d9756"
+    },
+    {
+      "file": "abilities/pe_overdrive.rgd",
+      "sha256": "c4f55c2dacb287759cd08097bf4295c2807c6e472d1f1db6390cbe4cc1f94673"
+    }
+  ],
+  "data_files": [
+    {
+      "file": "Data/scar/hedgefire_ai_orders.scar",
+      "sha256": "8bd3737986fbf72f1038698546cfca13b98e60097e0c5ee338f2fe4492245923"
+    },
+    {
+      "file": "Data/scar/scarutil.scar",
+      "sha256": "de4c60db29afeccaae5b8d5f6b39f75f280069c3673ab434582218ac8e7a35a0"
+    }
+  ],
+  "runtime_test": "python scripts/run-runtime-test.py ai_orders --race <race> --win-condition zannihilate (tests/runtime/cases/ai_orders.scar); ai_usage (tests/runtime/cases/ai_usage.scar)"
+}

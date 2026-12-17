@@ -1,0 +1,258 @@
+-- Case: the orders the AI gives through Hedgefire's own rule (docs/ai-usage.md; scripts/templates/ai-orders.scar), for the
+-- army of the opponent.
+--   python scripts/run-runtime-test.py ai_orders --race axis --enemy-race allies --win-condition zannihilate --timeout 1500
+--   (--part NAME: only the squads whose name holds it; and each other army as --enemy-race; the rule runs only in a game with a win condition)
+-- The opponent is an AI player whose own thinking is switched off, so that only the rule orders its squads.
+-- 1. Every squad of the rule's list that takes a position where it stands, a few at a time on lanes of their own: it takes
+--    it (Squad_IsDoingAbility; what it needs for that is put beside it), and sent 30 m away it leaves the position and goes: a squad that holds its ground hears no
+--    order until the rule lets it go, so the order is repeated, as the AI repeats its own. A position the engine refuses (the machine
+--    guns' needs cover) is logged; the rule then leaves it alone.
+-- 2. The rest, where the army has it: a second page shown and hidden, a support vehicle that follows, a trap on a point, a
+--    Tank Commander aboard, a Goliath that goes off.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 3000
+
+local me, ai = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then ai = World_GetPlayerAt(i) end end
+local race = Player_GetRaceName(ai)
+local rule = Hedgefire_AIOrders
+-- One at a time: a neighbour's enemy would shoot at a squad that waits for quiet.
+local LANES = 1
+local function short(squad) return (string.gsub(string.gsub(BP_GetName(squad), "^.*[/\\]", ""), "%.lua$", "")) end
+local function army(squad) return string.find(string.gsub(BP_GetName(squad), "\\", "/"), "/" .. race .. "/", 1, true) ~= nil end
+local function at(x, z) return TZ_NearStart(x, z) end
+local function spawn(player, squad, position, name)
+	local sg = SGroup_CreateIfNotFound(name)
+	SGroup_Clear(sg)
+	Util_CreateSquads(player, sg, squad, position)
+	return sg
+end
+local function first(sg) return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+local PREY = me ~= nil and (Player_GetRaceName(me) == "axis" or Player_GetRaceName(me) == "axis_panzer_elite") and "sbps/races/axis/soldiers/volksgrenadier_squad.lua" or "sbps/races/allies/soldiers/rifleman_squad.lua"
+
+local UPGRADES = {allies_commonwealth = {"royal_engineers", "royal_engineers_00", "royal_engineers_01"}, axis_panzer_elite = {"pe_tank_destroyer"}}
+local ALLIED = string.find(race, "allies", 1, true) ~= nil
+local FRIEND = ALLIED and "sbps/races/allies/soldiers/rifleman_squad.lua" or "sbps/races/axis/soldiers/volksgrenadier_squad.lua"
+local PLANE = "ebps/races/axis/buildings/sand_bag.lua"
+local TRUCK = ALLIED and "sbps/races/axis/vehicles/motorcycle_squad.lua" or "sbps/races/allies/vehicles/jeep_squad.lua"
+
+local stands = {}
+for _, entry in ipairs(rule and rule.orders or {}) do
+	if entry.stands and army(entry.squad) and (TZ_PART == nil or string.find(short(entry.squad), TZ_PART, 1, true)) then table.insert(stands, entry) end
+end
+local steps = {
+	{name = "ready", run = function()
+		TZ_Check("the rule runs", rule ~= nil and Rule_Exists(Hedgefire_AIOrders_Tick), tostring(g_CheckAnnihilate))
+		AI_Enable(ai, false)
+		FOW_RevealAll()
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(ai, resource, 30000) end
+		Player_SetMaxPopulation(ai, CT_Personnel, 300)
+		-- What opens some of the positions: the British hull down, the Panzer Elite's Combined Advance.
+		for _, upgrade in ipairs(UPGRADES[race] or {}) do Player_CompleteUpgrade(ai, BP_GetUpgradeBlueprint("upgrade/" .. upgrade .. ".lua")) end
+		-- The tester's own squads go: his HQ's anti-aircraft guns reach the lanes.
+		SGroup_DestroyAllSquads(Player_GetSquads(me))
+		TZ_Log("info", table.getn(stands) .. " squads of " .. race .. " take positions")
+	end},
+}
+local lane = 0
+while lane < table.getn(stands) do
+	local batch = {}
+	for i = 1, LANES do if stands[lane + i] then table.insert(batch, {entry = stands[lane + i], z = 0}) end end
+	local since = 0
+	local label = "squads " .. (lane + 1) .. " to " .. (lane + table.getn(batch))
+	lane = lane + LANES
+	local function doing(one)
+		local squad = first(one.sg)
+		if squad == nil then return nil end
+		for _, stand in ipairs(one.entry.stands) do if Squad_IsDoingAbility(squad, stand.ability) then return stand end end
+	end
+	TZ_Append(steps, {
+		{name = label .. ": put", run = function()
+			since = World_GetGameTime()
+			for i, one in ipairs(batch) do
+				one.sg = spawn(ai, one.entry.squad, at(95, one.z), "tz_aio_" .. i)
+				SGroup_SetInvulnerable(one.sg, true)
+				local needs = {}
+				for _, stand in ipairs(one.entry.stands) do needs[stand.when] = true end
+				if needs.cover then pcall(Squad_SetReactionPlan, first(one.sg), "empty-plan") end  -- a medic runs from fire
+				-- Its reason: nobody near for an ambush, an enemy otherwise, a wounded friend for the aid station; for the
+				-- anti-aircraft position an enemy's sandbags that the rule is told are an aircraft.
+				if needs.ambush then
+					one.prey = SGroup_CreateIfNotFound("tz_aio_prey_" .. i)
+					SGroup_Clear(one.prey)
+				elseif needs.heal or needs.together then
+					one.prey = spawn(ai, BP_GetSquadBlueprint(FRIEND), at(100, one.z + 5), "tz_aio_prey_" .. i)
+					SGroup_SetInvulnerable(one.prey, true)
+					if needs.heal then for n = 0, Squad_Count(first(one.prey)) - 1 do Entity_SetHealth(Squad_EntityAt(first(one.prey), n), 0.3) end end
+				else
+					one.prey = spawn(me, BP_GetSquadBlueprint((needs.air or needs.fire) and TRUCK or PREY), at(125, one.z), "tz_aio_prey_" .. i)
+					SGroup_SetInvulnerable(one.prey, true)
+					if needs.air then
+						Util_CreateEntities(me, EGroup_CreateIfNotFound("tz_aio_plane"), BP_GetEntityBlueprint(PLANE), at(110, one.z), 1)
+						rule.is_plane[BP_GetID(BP_GetEntityBlueprint(PLANE))] = true
+					end
+					if needs.cover then Cmd_Attack(one.prey, one.sg) else pcall(Squad_SetRetaliationPlan, first(one.prey), "empty-plan") end
+					if needs.fire then Cmd_Attack(one.sg, one.prey) end
+				end
+			end
+		end},
+		{name = label .. ": taken", poll = function()
+			local all = true
+			for _, one in ipairs(batch) do
+				one.took = one.took or doing(one)
+				if not one.took then
+					all = false
+					local squad = first(one.sg)
+					if squad ~= nil then
+						one.why = "; moving " .. tostring(Squad_IsMoving(squad)) .. ", destination " .. tostring(Squad_HasDestination(squad)) .. ", attacking " .. tostring(Squad_IsAttacking(squad, 6))
+							.. ", under attack " .. tostring(Squad_IsUnderAttack(squad, 6))
+					end
+				end
+			end
+			return all or World_GetGameTime() - since > 45
+		end, timeout = 60},
+		{name = label .. ": sent away", run = function()
+			EGroup_DestroyAllEntities(EGroup_CreateIfNotFound("tz_aio_plane"))
+			for _, one in ipairs(batch) do
+				one.from = first(one.sg) and Squad_GetPosition(first(one.sg))
+				if one.from then Cmd_Move(one.sg, at(65, one.z)) end
+			end
+		end},
+		{name = label .. ": gone", poll = function()
+			local all = true
+			for _, one in ipairs(batch) do
+				local squad = first(one.sg)
+				if squad ~= nil and one.went ~= nil and one.went < 12 then
+					one.stays = "; moving " .. tostring(Squad_IsMoving(squad)) .. ", attacking " .. tostring(Squad_IsAttacking(squad, 6)) .. ", doing it " .. tostring(doing(one) ~= nil)
+						.. ", command " .. tostring(Squad_HasActiveCommand(squad) and Squad_GetActiveCommand(squad))
+				end
+				one.went = math.max(one.went or 0, squad ~= nil and one.from and World_DistancePointToPoint(one.from, Squad_GetPosition(squad)) or 0)
+				if one.went < 12 then
+					all = false
+					if not one.again or World_GetGameTime() - one.again > 15 then
+						one.again = World_GetGameTime()
+						if squad ~= nil and one.from then Cmd_Move(one.sg, at(65, one.z)) end
+					end
+				end
+			end
+			return all or World_GetGameTime() - since > 130
+		end, timeout = 140},
+		{name = label .. ": judged", run = function()
+			for _, one in ipairs(batch) do
+				local name, squad = short(one.entry.squad), first(one.sg)
+				local wanted = {}
+				for _, stand in ipairs(one.entry.stands) do table.insert(wanted, stand.when) end
+				local state = squad ~= nil and rule.squads[Squad_GetGameID(squad)]
+				if one.took == nil and state and state.refused ~= nil then
+					for ability in pairs(state.refused) do TZ_Log("info", name .. ": asked for " .. BP_GetName(ability) .. ", refused by the engine") end
+				else
+					TZ_Check(name .. ": takes a position", one.took ~= nil, one.took and (one.took.when .. " " .. BP_GetName(one.took.ability)) or "none of " .. table.concat(wanted, ", ") .. (one.why or ""))
+				end
+				TZ_Check(name .. ": leaves it and goes when sent", one.went >= 12, string.format("%.0f m", one.went) .. (one.stays or ""))
+				SGroup_DestroyAllSquads(one.sg)
+				SGroup_DestroyAllSquads(one.prey)
+			end
+		end},
+	})
+end
+
+-- 2. The rest. Per army: what it has of each.
+local function entry_with(kind)
+	for _, entry in ipairs(rule and rule.orders or {}) do if entry[kind] and army(entry.squad) then return entry end end
+end
+-- A squad that has the order without a page to open first, if there is one.
+local function plain(kind)
+	for _, entry in ipairs(rule and rule.orders or {}) do if entry[kind] and not entry.page and army(entry.squad) then return entry end end
+	return entry_with(kind)
+end
+local paged, follower, trapper, boarder, burster = entry_with("page"), plain("follow"), plain("trap"), entry_with("board"), entry_with("burst")
+local function given(kind) return rule.given[kind] or 0 end
+if paged then
+	local sg, before = nil, 0
+	TZ_Append(steps, {
+		{name = "a page: put", run = function() before = given("page") sg = spawn(ai, paged.squad, at(40, 0), "tz_aio_page") end},
+		{name = "a page: turned twice", poll = function() return given("page") - before >= 2 end, timeout = 100},
+		{name = "a page: cleared", run = function() SGroup_DestroyAllSquads(sg) end},
+	})
+end
+if follower then
+	local sg, lead = nil, nil
+	TZ_Append(steps, {
+		{name = "a follower: put", run = function()
+			sg = spawn(ai, follower.squad, at(40, 0), "tz_aio_follow")
+			lead = spawn(ai, BP_GetSquadBlueprint(FRIEND), at(50, 5), "tz_aio_lead")
+			-- The tester's HQ guns stand near.
+			SGroup_SetInvulnerable(sg, true)
+			SGroup_SetInvulnerable(lead, true)
+		end},
+		{name = "a follower: its lead goes", wait = 3, run = function() Cmd_Move(lead, at(90, 40)) end},
+		{name = "a follower: goes after it", poll = function() return Squad_IsDoingAbility(first(sg), follower.follow.ability) end, timeout = 30},
+		{name = "a follower: near it", wait = 25, run = function()
+			local away = World_DistancePointToPoint(Squad_GetPosition(first(sg)), Squad_GetPosition(first(lead)))
+			TZ_Check(short(follower.squad) .. " follows the squad it supports", away < 25, string.format("%.0f m apart", away))
+			SGroup_DestroyAllSquads(sg)
+			SGroup_DestroyAllSquads(lead)
+		end},
+	})
+end
+if boarder then
+	local sg, ride = nil, nil
+	local RIDES = {allies = "allies/vehicles/m4_sherman_squad", allies_commonwealth = "allies_commonwealth/vehicles/cromwell_squad", axis = "axis/vehicles/panther_squad", axis_panzer_elite = "axis_panzer_elite/vehicles/marderiii_squad"}
+	TZ_Append(steps, {
+		{name = "a commander: put", run = function()
+			sg = spawn(ai, boarder.squad, at(40, 0), "tz_aio_man")
+			ride = spawn(ai, BP_GetSquadBlueprint("sbps/races/" .. RIDES[race] .. ".lua"), at(55, 10), "tz_aio_ride")
+			SGroup_SetInvulnerable(sg, true)
+			SGroup_SetInvulnerable(ride, true)
+		end},
+		{name = "a commander: boards", poll = function() return Squad_IsHoldingAny(first(ride)) end, timeout = 40},
+		{name = "a commander: cleared", run = function() SGroup_DestroyAllSquads(ride) end},
+	})
+end
+if trapper then
+	local sg, point = nil, nil
+	TZ_Append(steps, {
+		{name = "a trap: put", run = function()
+			for _, upgrade in ipairs({"upgrade/pe_scorched_earth.lua", "upgrade/pe_scorched_earth_00.lua", "upgrade/pe_scorched_earth_01.lua"}) do pcall(Player_CompleteUpgrade, ai, BP_GetUpgradeBlueprint(upgrade)) end
+			local near = 100000
+			for i = 0, World_GetNumEntities() - 1 do
+				local entity = World_GetEntity(i)
+				if entity ~= nil and Entity_IsStrategicPoint(entity) and World_OwnsEntity(entity) then
+					local away = World_DistancePointToPoint(Entity_GetPosition(entity), Player_GetStartingPosition(me))
+					if away < near then point, near = entity, away end
+				end
+			end
+			Entity_InstantCaptureStrategicPoint(point, ai)
+			local here = Entity_GetPosition(point)
+			sg = spawn(ai, trapper.squad, World_Pos(here.x + 4, here.y, here.z + 4), "tz_aio_trap")
+			SGroup_SetInvulnerable(sg, true)
+		end},
+		-- The wired charge stands on the point as an entity of its own.
+		{name = "a trap: set", poll = function()
+			for i = 0, World_GetNumEntities() - 1 do
+				local entity = World_GetEntity(i)
+				if entity ~= nil and string.find(BP_GetName(Entity_GetBlueprint(entity)), "booby_trap", 1, true) and World_DistancePointToPoint(Entity_GetPosition(entity), Entity_GetPosition(point)) < 10 then return true end
+			end
+			return false
+		end, timeout = 150},
+		{name = "a trap: cleared", wait = 8, run = function() SGroup_DestroyAllSquads(sg) end},
+	})
+end
+if burster then
+	local sg = nil
+	TZ_Append(steps, {
+		{name = "a Goliath: put", run = function()
+			sg = spawn(ai, burster.squad, at(60, 0), "tz_aio_goliath")
+			spawn(me, BP_GetSquadBlueprint(PREY), at(63, 2), "tz_aio_victim")
+		end},
+		{name = "a Goliath: goes off", poll = function() return SGroup_CountSpawned(sg) == 0 end, timeout = 30},
+	})
+end
+table.insert(steps, {name = "counted", run = function()
+	local line = ""
+	for kind, number in pairs(rule.given) do line = line .. kind .. " " .. number .. ", " end
+	TZ_Log("info", "orders given: " .. line)
+	TZ_Check("the rule still runs", Rule_Exists(Hedgefire_AIOrders_Tick), "")
+end})
+TZ_Run(steps)

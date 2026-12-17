@@ -1,0 +1,471 @@
+-- Case: what the AI players make, buy and order of everything their armies have (docs/ai-usage.md; the owner, 2026-12-17:
+-- "the AI must use all of it like a normal player").
+--   python scripts/run-runtime-test.py ai_usage --race allies --ally-race allies_commonwealth --enemy-race axis --timeout 1500
+--   (and --ally-race allies --enemy-race axis_panzer_elite, for the other two armies)
+--   --part rich: a war of attrition with full purses, so that nothing but its own choice keeps an AI from a thing: each is
+--   given resources every minute and loses the squads that are WORN seconds old. Without it an AI nobody fights fills its
+--   population with its first 25 squads and makes nothing more (run 20261217T121641Z: 6 of the Wehrmacht's 67 units).
+-- Three AI players play MINUTES game minutes (RICH_MINUTES with --part rich); the tester's base cannot be hurt. Watched for each of them, against the
+-- lists below (scripts/list-ai-content.js): every unit made, defence built, research and package bought, and every order a squad is
+-- seen carrying out (Squad_IsDoingAbility, so a thing that lasts less than the watch's step may be missed). The log
+-- names what came and what never did. Checks: each AI plays on to the end (it makes units in the last ten minutes).
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 4000
+local rich = TZ_PART == "rich"
+local RICH_MINUTES, WORN = 25, 240
+local MINUTES = rich and RICH_MINUTES or 40
+
+-- @LISTS: written by scripts/list-ai-content.js
+local CONTENT = {
+	allies = {
+		units = {"allies/soldiers/engineer_infantry", "allies/soldiers/engineer_infantry_combat", "allies/soldiers/heavy_machine_gun_section", "allies/soldiers/heavy_machine_gun_section_82nd", "allies/soldiers/heavy_machine_gun_section_m2hb", "allies/soldiers/hedgefire_elite_mortar_section", "allies/soldiers/mortar_section", "allies/soldiers/mortar_section_m1_81mm", "allies/soldiers/ranger_team_build", "allies/soldiers/rifleman_squad", "allies/soldiers/sniper_squad", "allies/soldiers/tank_commander", "allies/vehicles/autocar_75mm_squad", "allies/vehicles/deuce_and_a_half_cckw_squad", "allies/vehicles/deuce_and_a_half_cckw_squad_ammo", "allies/vehicles/eselschreck_squad", "allies/vehicles/jeep_50cal_armored_squad", "allies/vehicles/jeep_50cal_squad", "allies/vehicles/jeep_calliope_squad", "allies/vehicles/jeep_recoilless_squad", "allies/vehicles/jeep_squad", "allies/vehicles/m10_tank_destroyer", "allies/vehicles/m15a1_halftrack_squad", "allies/vehicles/m16_halftrack_squad", "allies/vehicles/m18_hellcat", "allies/vehicles/m18_hellcat_squad", "allies/vehicles/m1_57mm_at_squad", "allies/vehicles/m1a1_75mm_howitzer_squad", "allies/vehicles/m20_command_vehicle_squad", "allies/vehicles/m20_recon_vehicle_squad", "allies/vehicles/m21_halftrack_squad", "allies/vehicles/m24_chaffee_squad", "allies/vehicles/m26_pershing_heavy_tank_build", "allies/vehicles/m36_jackson_tank_destroyer", "allies/vehicles/m36b1_jackson_tank_destroyer", "allies/vehicles/m3_37mm_at_squad", "allies/vehicles/m3_halftrack_squad", "allies/vehicles/m3_halftrack_t48_squad", "allies/vehicles/m4_sherman105_armor_squad", "allies/vehicles/m4_sherman_squad", "allies/vehicles/m4_sherman_squad_crocodile", "allies/vehicles/m4a3_sherman_squad", "allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad", "allies/vehicles/m4a3e2_jumbo_sherman_squad", "allies/vehicles/m4a3e8_sherman_squad", "allies/vehicles/m5_76mm_at_squad", "allies/vehicles/m8_greyhound_squad", "allies/vehicles/m8_scott_squad", "allies/vehicles/priest_infantry_squad", "allies/vehicles/stuart_squad", "allies/vehicles/t17_armoured_car_squad", "allies/vehicles/wc54_dodge_squad"},
+		builds = {"allies/buildings/allies_slit_trench", "allies/buildings/allies_slit_trench_rifleman", "allies/buildings/anti_tank_gun_nest", "allies/buildings/barbed_wire_rifleman", "allies/buildings/howitzer_gun_nest", "allies/buildings/machine_gun_nest", "allies/buildings/machine_gun_nest_50cal", "allies/buildings/mortar_gun_nest", "allies/buildings/sand_bag_rifleman", "allies/buildings/tank_traps_rifleman", "allies/buildings/barbed_wire", "allies/buildings/checkpoint", "allies/buildings/sand_bag", "allies/buildings/secure_structure", "allies/buildings/tank_traps", "allies/buildings/triage_center"},
+		research = {"allies/allies_resource_upgrade", "allies/allies_resource_upgrade_advanced", "allies/armory_76mm_upgrade", "allies/armory_advanced_self_repair", "allies/armory_hvss", "allies/armory_satchel_charge", "allies/armory_throw_grenade", "allies/armory_upgrade_smoke_screen", "allies/armory_use_stickybomb", "allies/hedgefire_replacement_depot", "allies/research/motorpool_upgrade", "allies/research/tank_depot_upgrade", "allies/research/tank_depot_upgrade_2", "allies/weapon_package_bar", "emplacement_smoke_upgrade"},
+		packages = {"allies/hedgefire_spotter", "allies/items/allies_50cal_hellcat_turret_mount", "allies/items/allies_50cal_m8_greyhound", "allies/items/allies_50cal_sherman_turret_mount", "allies/items/allies_airborne_anti_infantry_package", "allies/items/allies_airborne_garand_package", "allies/items/allies_combat_engineers_thompson_package", "allies/items/allies_m2_flamethrower", "allies/items/allies_m8_armour_upgrade", "allies/items/allies_paratrooper_anti_tank_package", "allies/items/allies_quad_50cal_maxson_local", "allies/items/allies_rifle_squad_anti_infantry_package", "allies/items/allies_rifle_squad_anti_tank_package", "allies/items/allies_rifle_squad_m1919a6", "allies/items/allies_rifle_squad_m1919a6_82nd", "allies/items/allies_sherman_bulldozer", "allies/items/allies_sherman_crab", "allies/items/allies_squad_item_57mm_apc", "allies/items/allies_squad_item_75mm_he", "allies/items/allies_squad_item_75mm_he_mode", "allies/items/allies_squad_item_75mm_hvap", "allies/items/allies_squad_item_76mm_he_slot2", "allies/items/allies_squad_item_76mm_heat", "allies/items/allies_squad_item_90mm_apcr_slot2", "allies/items/allies_squad_item_90mm_he_slot3", "allies/items/allies_squad_item_m36_engine", "allies/items/allies_squad_item_minesweeper", "allies/items/allies_squad_item_minesweeper_airborne", "allies/items/hedgefire_allies_m2_flamethrower_more", "allies_cw/items/commonwealth_squad_item_105mm_incendiary", "hedgefire_structure_repair_kit"},
+		abilities = {
+			["allies/soldiers/00_zero_troop"] = {"ally_fireup_ability_airborne", "ally_sprint_ability", "reenable_capture_ability"},
+			["allies/soldiers/airborne_engineer_reinforcement"] = {"ally_sprint_ability", "cut_wires_ab", "hold_ground", "reenable_capture_ability_engineers", "repair_ability_ab_engineer", "salvage_wreck_ability_ab"},
+			["allies/soldiers/airborne_infantry"] = {"ally_fireup_ability", "ally_throw_grenade", "ally_throw_satchel_charge", "reenable_capture_ability"},
+			["allies/soldiers/airborne_infantry_82nd"] = {"ally_fireup_ability_airborne", "ally_suppression_ability_82nd_squad", "ally_throw_grenade_airborne", "ally_throw_satchel_charge_airborne", "ally_throw_smoke_grenade_airborne", "ally_throw_sticky_bombs_airborne", "ally_throw_white_phosphorus_grenade", "hold_ground", "reenable_capture_ability"},
+			["allies/soldiers/airborne_infantry_hq_team"] = {"ally_airborne_mortar_barrage", "ally_fireup_ability_airborne", "ally_paradrop_hq_airborne_engineers", "ally_paradrop_hq_airborne_sniper", "ally_throw_grenade_airborne_hq", "hold_ground", "reenable_capture_ability"},
+			["allies/soldiers/airborne_infantry_medic"] = {"ally_sprint_ability", "follow_ability_medic", "hold_ground"},
+			["allies/soldiers/airborne_infantry_scout_team"] = {"ally_airborne_mortar_barrage_recon", "ally_paradrop_ability_airborne_mg", "ally_paradrop_actual_57mm_at", "ally_paradrop_m1a1_howitzer", "ally_sprint_ability", "hedgefire_bk_ally_paradrop_57mm_at", "hedgefire_bk_ally_paradrop_ability_airborne_mortar", "hedgefire_bk_ally_paradrop_ability_supplies", "hold_ground_ab", "reenable_capture_ability"},
+			["allies/soldiers/airborne_sniper_squad"] = {"ally_hide_ability_sniper", "ally_sprint_ability", "hold_ground", "reenable_capture_ability"},
+			["allies/soldiers/engineer_infantry"] = {"cut_wires", "reenable_capture_ability_engineers", "repair_ability"},
+			["allies/soldiers/engineer_infantry_combat"] = {"ally_sprint_ability", "ally_throw_grenade_mk3_combat_engineer", "ally_throw_mine", "ally_throw_satchel_charge_combat_engineers", "hold_ground", "reenable_capture_ability_engineers", "repair_ability_combat_engineer"},
+			["allies/soldiers/engineer_infantry_reinforcement"] = {"cut_wires", "reenable_capture_ability_engineers", "repair_ability"},
+			["allies/soldiers/heavy_machine_gun_section"] = {"allied_hmg_armor_piercing_round", "reenable_capture_ability"},
+			["allies/soldiers/heavy_machine_gun_section_82nd"] = {"allied_hmg_armor_piercing_round", "hmg_camouflage_toggled", "hmg_mode_switch", "reenable_capture_ability"},
+			["allies/soldiers/heavy_machine_gun_section_m2hb"] = {"allied_hmg_armor_piercing_round", "hmg_camouflage_toggled", "hmg_mode_switch", "reenable_capture_ability"},
+			["allies/soldiers/hedgefire_bk_mortar_section_airborne"] = {"ally_mortar_smoke_barrage", "ally_sync_mortar_barrage_81mm", "axis_mortar_smoke_barrage", "creeping_barrage_81mm_mortar", "mortar_hold_fire", "reenable_capture_ability"},
+			["allies/soldiers/hedgefire_elite_mortar_section"] = {"hedgefire_heavy_mortar_barrage", "hedgefire_heavy_mortar_smoke", "mortar_hold_fire", "reenable_capture_ability"},
+			["allies/soldiers/mortar_section"] = {"ally_mortar_smoke_barrage", "ally_sync_mortar_barrage", "axis_mortar_smoke_barrage", "mortar_hold_fire", "reenable_capture_ability"},
+			["allies/soldiers/mortar_section_m1_81mm"] = {"ally_mortar_smoke_barrage", "ally_sync_mortar_barrage_81mm", "axis_mortar_smoke_barrage", "creeping_barrage_81mm_mortar", "mortar_hold_fire", "reenable_capture_ability"},
+			["allies/soldiers/mortar_section_m2"] = {"ally_incendiary_mortar_barrage_107mm", "ally_sync_mortar_barrage_107mm", "defensive_smokecloud_emplacement", "mortar_hold_fire", "victor_targeter_mortar_us"},
+			["allies/soldiers/ranger_infiltration_team"] = {"ally_booby_trap_ability_rangers", "ally_fireup_ability_ranger", "ally_hide_ability_infilt_rangers", "ally_throw_grenade_ranger", "ally_throw_grenade_ranger_multiple", "ally_throw_smoke_grenade_rangers", "ally_throw_sticky_bombs_rifles", "ally_throw_stun_grenade", "hold_ground", "reenable_capture_ability"},
+			["allies/soldiers/ranger_team"] = {"ally_fireup_ability", "ally_throw_grenade", "reenable_capture_ability"},
+			["allies/soldiers/ranger_team_30cal"] = {"allied_hmg_armor_piercing_round", "ally_sprint_ability", "hmg_camouflage_toggled_mg_rangers", "hmg_mode_switch", "hold_ground", "reenable_capture_ability"},
+			["allies/soldiers/ranger_team_build"] = {"ally_sprint_ability", "ally_suppression_ability_rangers_squad", "ally_throw_grenade", "ally_throw_grenade_ranger_multiple", "hold_ground", "reenable_capture_ability"},
+			["allies/soldiers/ranger_team_build_fhq"] = {"ally_sprint_ability", "ally_suppression_ability_rangers_squad", "ally_throw_grenade", "ally_throw_grenade_ranger_multiple", "hold_ground", "reenable_capture_ability"},
+			["allies/soldiers/rifleman_devils_squad"] = {"ally_booby_trap_ability", "ally_fire_bazooka", "ally_fire_bazooka_m6a3c", "ally_fireup_ability_ranger", "ally_throw_grenade_building", "hold_ground", "reenable_capture_ability"},
+			["allies/soldiers/rifleman_squad"] = {"ally_suppression_ability_rifle_squad_infantry", "ally_throw_grenade", "ally_throw_sticky_bombs", "reenable_capture_ability"},
+			["allies/soldiers/sniper_squad"] = {"camouflage_toggled_sniper_allied", "hedgefire_spotter_spot", "reenable_capture_ability"},
+			["allies/soldiers/tank_commander"] = {"ally_sprint_ability", "reenable_capture_ability"},
+			["allies/vehicles/autocar_75mm_squad"] = {"commonwealth_autocar_he_rounds", "commonwealth_howitzer_75mm_autocar_ability"},
+			["allies/vehicles/deuce_and_a_half_cckw_rangers_squad"] = {"ally_truck_place_rangers", "ally_truck_place_rangers_30cal", "truck_unload_ai"},
+			["allies/vehicles/deuce_and_a_half_cckw_squad_ammo"] = {"ally_ammo_truck_mines", "follow_ability_munitions_halftrack"},
+			["allies/vehicles/eselschreck_squad"] = {"donkey_mines", "donkey_sprint_ability", "donkey_stuka_zu_fuss_rocket", "reenable_capture_ability_pe_schwimmwagen"},
+			["allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad"] = {"allies_howitzer_fire_he_at_2", "ally_howitzer_barrage_ability", "ally_howitzer_barrage_ability_nebel", "defensive_smokecloud_emplacement", "victor_targeter_us"},
+			["allies/vehicles/jeep_calliope_squad"] = {"ally_fire_jeep_calliope"},
+			["allies/vehicles/m15a1_halftrack_squad"] = {"ally_m15a1_aa_fire"},
+			["allies/vehicles/m16_halftrack_squad"] = {"ally_m16_aa_fire"},
+			["allies/vehicles/m18_hellcat"] = {"camouflage_toggled_hellcat"},
+			["allies/vehicles/m18_hellcat_squad"] = {"camouflage_toggled_hellcat"},
+			["allies/vehicles/m1_57mm_at_squad"] = {"allied_at_apc_shell"},
+			["allies/vehicles/m1_57mm_at_squad_paradrop"] = {"allied_at_apc_shell"},
+			["allies/vehicles/m1a1_75mm_howitzer_squad"] = {"ally_m1a1_barrage_ability"},
+			["allies/vehicles/m1a1_75mm_howitzer_squad_paradrop"] = {"ally_m1a1_barrage_ability"},
+			["allies/vehicles/m20_command_vehicle_squad"] = {"axis_command_piv_smoke_barrage", "follow_ability_m20", "mark_target_m20"},
+			["allies/vehicles/m20_recon_vehicle_squad"] = {"mark_target_m20"},
+			["allies/vehicles/m21_halftrack_squad"] = {"allies_m21_halftrack_m45_mortar_barrage", "mortar_hold_fire", "panzer_elite_sync_mortar_barrage"},
+			["allies/vehicles/m24_chaffee_squad"] = {"allied_armor_self_heal", "ally_direct_fire", "ally_fire_he_chaffee_75mm", "ally_m24_stun_shot", "ally_tank_commander_artillery_strike_long", "camouflage_toggled_m24", "defensive_smokecloud"},
+			["allies/vehicles/m26_pershing_heavy_tank_ace_build"] = {"allied_apcr_shell", "allies_pershing_ace_fire_longrange", "allies_tank_self_repair", "allies_tank_self_repair_advanced", "ally_direct_fire", "ally_fire_he_pershing", "ally_tank_commander_artillery_strike_long", "pershing_ace_mg_ability"},
+			["allies/vehicles/m26_pershing_heavy_tank_build"] = {"ally_tank_commander_artillery_strike_long"},
+			["allies/vehicles/m36_jackson_tank_destroyer"] = {"allied_apcr_shell", "ally_direct_fire", "ally_tank_commander_artillery_strike_long", "ambush_camo_timed_m36_tankhunter"},
+			["allies/vehicles/m36b1_jackson_tank_destroyer"] = {"allied_apcr_shell", "allies/m36/lockdown", "allies_tank_self_repair", "ally_direct_fire"},
+			["allies/vehicles/m3_37mm_at_squad"] = {"allied_at_apc_shell", "ally_at_gun_m3_camouflage_toggled", "ally_fire_canister_m3"},
+			["allies/vehicles/m3_halftrack_t48_squad"] = {"allied_at_apc_shell_t48", "allies_m3_t48_camouflage_toggled"},
+			["allies/vehicles/m4_sherman105_armor_squad"] = {"allies_tank_self_repair", "allies_tank_self_repair_advanced", "ally_direct_fire", "ally_heavy_crush_bulldozer_ability_105mm", "ally_sherman_105_longrange", "ally_sherman_suppression_ability", "defensive_smokecloud_sherman_m4"},
+			["allies/vehicles/m4_sherman_squad"] = {"ally_fire_calliope", "defensive_smokecloud", "sherman_crab_mine_clearing"},
+			["allies/vehicles/m4_sherman_squad_calliope"] = {"ally_fire_calliope", "defensive_smokecloud"},
+			["allies/vehicles/m4_sherman_squad_crocodile"] = {"ally_heavy_crush_bulldozer_ability"},
+			["allies/vehicles/m4a3_sherman_squad"] = {"allied_hvap_shell", "allies_tank_self_repair", "allies_tank_self_repair_advanced", "ally_direct_fire", "ally_fire_he_sherman_76mm", "ally_sherman_suppression_ability", "ally_tank_commander_artillery_strike_long", "defensive_smokecloud_sherman"},
+			["allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad"] = {"allied_aphe_shell_jumbo", "allies_tank_self_repair", "allies_tank_self_repair_advanced", "ally_direct_fire", "ally_fire_he_sherman_76mm", "ally_sherman_suppression_ability", "ally_tank_commander_artillery_strike_long", "defensive_smokecloud_sherman"},
+			["allies/vehicles/m4a3e2_jumbo_sherman_squad"] = {"allies_sherman_m4a3e2_ammo_he", "allies_sherman_m4a3e2_ammo_pzgr", "allies_tank_self_repair", "allies_tank_self_repair_advanced", "ally_direct_fire", "ally_sherman_suppression_ability", "ally_tank_commander_artillery_strike_long", "defensive_smokecloud_sherman_m4"},
+			["allies/vehicles/m4a3e8_sherman_squad"] = {"allied_hvap_shell", "allies_tank_self_repair", "allies_tank_self_repair_advanced", "ally_direct_fire", "ally_fire_he_sherman_76mm", "ally_sherman_suppression_ability", "ally_tank_commander_artillery_strike_long", "defensive_smokecloud_sherman"},
+			["allies/vehicles/m5_76mm_at_squad"] = {"allied_hvap_shell_at_gun", "ally_at_gun_m5_camouflage_toggled"},
+			["allies/vehicles/m5_76mm_at_squad_paradrop"] = {"allied_hvap_shell_at_gun", "ally_at_gun_m5_camouflage_toggled"},
+			["allies/vehicles/m5_76mm_gunnest_squad"] = {"allied_hvap_shell_at_gun", "defensive_smokecloud_emplacement"},
+			["allies/vehicles/m8_greyhound_squad"] = {"greyhound_mines"},
+			["allies/vehicles/m8_scott_squad"] = {"ally_direct_fire", "ally_scott_longrange"},
+			["allies/vehicles/priest_infantry_squad"] = {"allies_priest_barrage_ability", "allies_priest_barrage_ability_incendiary"},
+			["allies/vehicles/stuart_squad"] = {"allies_stuart_ammo_he", "allies_stuart_ammo_pzgr", "ally_direct_fire", "ally_tank_commander_artillery_strike_long", "commonwealth_fire_canister_ammunition"},
+			["allies/vehicles/t17_armoured_car_squad"] = {"staghound_stun_shot"},
+			["allies/vehicles/t26_super_pershing_heavy_tank"] = {"allied_apcr_shell", "allies_tank_self_repair", "allies_tank_self_repair_advanced", "ally_direct_fire", "ally_tank_commander_artillery_strike_long"},
+			["allies/vehicles/wc54_dodge_squad"] = {"ally_wc54_toggle_medic_station"},
+		},
+	},
+	allies_commonwealth = {
+		units = {"allies_commonwealth/soldiers/captain", "allies_commonwealth/soldiers/commando_hmg_squad", "allies_commonwealth/soldiers/commando_mortar_squad", "allies_commonwealth/soldiers/commando_piat_squad", "allies_commonwealth/soldiers/commando_squad", "allies_commonwealth/soldiers/lieutenant", "allies_commonwealth/soldiers/mortar_4_2_inch", "allies_commonwealth/soldiers/mortar_section_2inch_fhq", "allies_commonwealth/soldiers/sapper_squad", "allies_commonwealth/soldiers/tank_commander", "allies_commonwealth/soldiers/tommy_squad", "allies_commonwealth/soldiers/tommy_squad_canadian", "allies_commonwealth/vehicles/1897_75mm_squad", "allies_commonwealth/vehicles/armoured_hq_squad", "allies_commonwealth/vehicles/autocar_75mm_squad", "allies_commonwealth/vehicles/bren_carrier_re_repair_squad", "allies_commonwealth/vehicles/bren_carrier_squad", "allies_commonwealth/vehicles/bren_carrier_wasp_squad", "allies_commonwealth/vehicles/c15ta_armoured_truck_squad", "allies_commonwealth/vehicles/c15ta_sanni_truck_squad", "allies_commonwealth/vehicles/churchill_95mm_squad", "allies_commonwealth/vehicles/churchill_build_ra_squad", "allies_commonwealth/vehicles/churchill_build_squad", "allies_commonwealth/vehicles/churchill_mk_vi_squad", "allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad", "allies_commonwealth/vehicles/comet_squad", "allies_commonwealth/vehicles/command_tank_squad", "allies_commonwealth/vehicles/cromwell_squad", "allies_commonwealth/vehicles/crusader_aa_squad", "allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad", "allies_commonwealth/vehicles/daimler_scout_car_squad", "allies_commonwealth/vehicles/eselschreck_squad", "allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad", "allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad", "allies_commonwealth/vehicles/kangaroo_carrier_squad", "allies_commonwealth/vehicles/kangaroo_carrier_squad_build", "allies_commonwealth/vehicles/m10_achilles", "allies_commonwealth/vehicles/m16_halftrack_squad", "allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad", "allies_commonwealth/vehicles/m21_halftrack_squad", "allies_commonwealth/vehicles/m3_halftrack_t48_squad", "allies_commonwealth/vehicles/sherman_firefly_squad", "allies_commonwealth/vehicles/sherman_v_squad", "allies_commonwealth/vehicles/soldiers_hq_squad", "allies_commonwealth/vehicles/staghound_armoured_car_squad", "allies_commonwealth/vehicles/stuart_recce_squad", "allies_commonwealth/vehicles/stuart_squad", "allies_commonwealth/vehicles/tetrarch_cs_squad_build", "allies_commonwealth/vehicles/tetrarch_squad", "allies_commonwealth/vehicles/tetrarch_squad_build"},
+		builds = {"allies_commonwealth/buildings/howitzer_gun_nest", "allies_commonwealth/buildings/slit_trench", "allies_commonwealth/buildings/anti_tank_gun_nest", "allies_commonwealth/buildings/barbed_wire", "allies_commonwealth/buildings/barbed_wire_rifleman", "allies_commonwealth/buildings/boat", "allies_commonwealth/buildings/bofors_gun_nest", "allies_commonwealth/buildings/casualty_clearing_station", "allies_commonwealth/buildings/commonwealth_mine", "allies_commonwealth/buildings/detector_radio", "allies_commonwealth/buildings/machine_gun_nest", "allies_commonwealth/buildings/mortar_gun_nest", "allies_commonwealth/buildings/quarter_master", "allies_commonwealth/buildings/sand_bag", "allies_commonwealth/buildings/sand_bag_rifleman", "allies_commonwealth/buildings/tank_traps", "allies_commonwealth/buildings/tank_traps_rifleman", "allies_commonwealth/buildings/triage_center"},
+		research = {"allies/allies_resource_upgrade", "allies/allies_resource_upgrade_advanced", "allies_cw/commonwealth_building_economy_upgrade", "allies_cw/commonwealth_building_enable_mobile", "allies_cw/commonwealth_building_enable_spawning", "allies_cw/commonwealth_building_speed_upgrade", "allies_cw/hedgefire_replacement_depot"},
+		packages = {"allies/items/allies_50cal_staghound", "allies/items/allies_sherman_crab", "allies/items/allies_squad_item_75mm_he", "allies/items/allies_squad_item_75mm_he_mode_slot2", "allies_cw/items/allies_squad_item_75mm_he", "allies_cw/items/allies_squad_item_75mm_he_mode_slot2", "allies_cw/items/common_wealth_daimler_camo_package", "allies_cw/items/common_wealth_daimler_capture_package", "allies_cw/items/commonwealth_bren_carrier_mmg_upgrade", "allies_cw/items/commonwealth_bren_expert_engineer", "allies_cw/items/commonwealth_churchill_mine_plow", "allies_cw/items/commonwealth_daimler_littlejohn_adapter", "allies_cw/items/commonwealth_kangaroo_bulldozer", "allies_cw/items/commonwealth_sgt_bren_package", "allies_cw/items/commonwealth_sgt_demolitions", "allies_cw/items/commonwealth_sgt_expert_engineer", "allies_cw/items/commonwealth_sgt_piat_package", "allies_cw/items/commonwealth_sgt_recon_team", "allies_cw/items/commonwealth_sgt_rifle_grenade", "allies_cw/items/commonwealth_squad_item_75mm_apcbc", "allies_cw/items/commonwealth_squad_item_75mm_apcbc_slot1", "allies_cw/items/commonwealth_squad_item_75mm_apds", "allies_cw/items/commonwealth_squad_item_77mm_he_slot2", "allies_cw/items/commonwealth_tank_commander", "allies_cw/items/commonwealth_tank_commander_firefly", "allies_cw/items/commonwealth_tetrarch_littlejohn_adapter", "allies_cw/items/commonwealth_tulip_rockets", "allies_cw/items/hedgefire_commonwealth_sgt_piat_package_more", "allies_cw/items/hedgefire_commonwealth_sgt_recon_team_more"},
+		abilities = {
+			["allies/soldiers/rifleman_squad"] = {"ally_suppression_ability_rifle_squad_infantry", "ally_throw_grenade", "ally_throw_sticky_bombs", "reenable_capture_ability"},
+			["allies_commonwealth/soldiers/captain"] = {"commonwealth_foo_artillery", "commonwealth_mark_strongpoint_sp", "follow_ability_captain", "reenable_capture_ability", "victor_target_ability"},
+			["allies_commonwealth/soldiers/commando_hmg_squad"] = {"commonwealth_suppression_break", "commonwealth_throw_grenade_commando", "reenable_capture_ability", "retreat_to_captain_ability"},
+			["allies_commonwealth/soldiers/commando_mortar_squad"] = {"commonwealth_suppression_break", "commonwealth_sync_mortar_barrage", "commonwealth_sync_mortar_supercharge", "commonwealth_throw_grenade_commando", "mortar_hold_fire", "reenable_capture_ability", "retreat_to_captain_ability", "victor_targeter"},
+			["allies_commonwealth/soldiers/commando_piat_squad"] = {"camouflage_commando", "commonwealth_suppression_break", "commonwealth_throw_grenade_commando", "reenable_capture_ability", "retreat_to_captain_ability"},
+			["allies_commonwealth/soldiers/commando_squad"] = {"camouflage_commando", "commonwealth_suppression_break", "commonwealth_throw_grenade_commando", "reenable_capture_ability", "retreat_to_captain_ability"},
+			["allies_commonwealth/soldiers/lieutenant"] = {"commonwealth_foo_artillery", "commonwealth_lt_heroic_charge_ability", "commonwealth_mark_strongpoint_sp", "follow_ability", "reenable_capture_ability", "retreat_to_captain_ability"},
+			["allies_commonwealth/soldiers/mortar_4_2_inch"] = {"commonwealth_sync_4_2_mortar_barrage", "commonwealth_sync_4_2_mortar_supercharge", "commonwealth_throw_grenade_commando_units", "mortar_hold_fire", "reenable_capture_ability", "victor_targeter", "victor_targeter_mortar_canadians"},
+			["allies_commonwealth/soldiers/mortar_section"] = {"commonwealth_sync_mortar_barrage", "commonwealth_sync_mortar_barrage_takeover", "commonwealth_sync_mortar_supercharge", "counterbattery_barrage_3inch_mortar", "mortar_hold_fire", "overwatch_barrage_3inch_mortar", "victor_targeter"},
+			["allies_commonwealth/soldiers/mortar_section_2inch_fhq"] = {"commonwealth_sync_mortar_barrage_2inch", "commonwealth_sync_mortar_barrage_2inch_smoke", "mortar_camouflage_toggled", "mortar_hold_fire_2inch", "victor_targeter", "victor_targeter_mortar_canadians"},
+			["allies_commonwealth/soldiers/sapper_re_bren_squad"] = {"reenable_capture_ability_engineers"},
+			["allies_commonwealth/soldiers/sapper_squad"] = {"cut_wires", "reenable_capture_ability_engineers", "repair_ability", "retreat_to_captain_ability"},
+			["allies_commonwealth/soldiers/tank_commander"] = {"commonwealth_sprint_ability", "follow_ability", "reenable_capture_ability"},
+			["allies_commonwealth/soldiers/tommy_squad"] = {"button_enemy_vehicle", "commonwealth_recon_marksmen_shot", "commonwealth_smoke_rifle_grenade_ability", "reenable_capture_ability", "retreat_to_captain_ability"},
+			["allies_commonwealth/soldiers/tommy_squad_canadian"] = {"button_enemy_vehicle", "commonwealth_recon_marksmen_shot", "commonwealth_smoke_rifle_grenade_ability", "reenable_capture_ability", "retreat_to_captain_ability"},
+			["allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement"] = {"button_enemy_vehicle", "commonwealth_recon_marksmen_shot", "commonwealth_rifle_he_grenade_ability", "commonwealth_rifle_smoke_grenade_ability", "commonwealth_smoke_rifle_grenade_ability", "commonwealth_sprint_ability", "commonwealth_throw_grenade_tommy", "hold_ground", "reenable_capture_ability"},
+			["allies_commonwealth/vehicles/25_pounder_artillery_squad"] = {"commonwealth_25pounder_barrage_ability", "commonwealth_25pounder_barrage_ability_takeover", "commonwealth_25pounder_supercharge", "counter_battery_sp", "counterbattery_barrage_25_pounder", "creeping_barrage_25_pounder", "overwatch_barrage_25_pounder", "victor_targeter"},
+			["allies_commonwealth/vehicles/autocar_75mm_squad"] = {"commonwealth_autocar_he_rounds", "commonwealth_howitzer_75mm_autocar_ability", "commonwealth_howitzer_75mm_autocar_ability_supercharge"},
+			["allies_commonwealth/vehicles/bren_carrier_re_repair_squad"] = {"bren_re_self_repair", "reenable_capture_ability", "repair_ability_bren", "victor_target_ability_vehicle"},
+			["allies_commonwealth/vehicles/bren_carrier_squad"] = {"bren_carrier_button_enemy_vehicle", "bren_carrier_hmg_apr", "bren_self_repair"},
+			["allies_commonwealth/vehicles/bren_carrier_wasp_squad"] = {"bren_carrier_hmg_apr", "bren_self_repair", "hold_ground_transporter", "victor_target_ability_vehicle"},
+			["allies_commonwealth/vehicles/c15ta_sanni_truck_squad"] = {"follow_ability_munitions_halftrack"},
+			["allies_commonwealth/vehicles/churchill_95mm_squad"] = {"commonwealth_churchill_95mm_barrage_ability", "commonwealth_hull_down_churchill"},
+			["allies_commonwealth/vehicles/churchill_avre_squad"] = {"commonwealth_fire_avre_petard", "commonwealth_hull_down"},
+			["allies_commonwealth/vehicles/churchill_build_ra_squad"] = {"ability_passiv_reinforce", "commonwealth_apcbc_shell", "commonwealth_churchill_inf_healing", "commonwealth_churchill_tank_shock", "commonwealth_direct_fire", "commonwealth_hull_down_churchill"},
+			["allies_commonwealth/vehicles/churchill_build_squad"] = {"ability_passiv_reinforce", "commonwealth_apcbc_shell", "commonwealth_churchill_inf_healing", "commonwealth_churchill_tank_shock", "commonwealth_direct_fire", "commonwealth_hull_down_churchill"},
+			["allies_commonwealth/vehicles/churchill_crocodile_squad"] = {"commonwealth_churchill_tank_shock", "commonwealth_hull_down"},
+			["allies_commonwealth/vehicles/churchill_mk_vi_squad"] = {"ability_passiv_reinforce", "commonwealth_churchill_ammo_he", "commonwealth_churchill_ammo_pzgr", "commonwealth_churchill_inf_healing", "commonwealth_churchill_reinf_tommys", "commonwealth_churchill_tank_shock", "commonwealth_direct_fire", "commonwealth_hull_down_churchill"},
+			["allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad"] = {"ability_passiv_reinforce", "commonwealth_churchill_ammo_he", "commonwealth_churchill_ammo_pzgr", "commonwealth_churchill_inf_healing", "commonwealth_churchill_tank_shock", "commonwealth_direct_fire", "commonwealth_hull_down_churchill"},
+			["allies_commonwealth/vehicles/churchill_squad"] = {"commonwealth_churchill_tank_shock", "commonwealth_hull_down"},
+			["allies_commonwealth/vehicles/comet_squad"] = {"commonwealth_apds_comet", "commonwealth_comet_apds", "commonwealth_comet_fastfire", "commonwealth_direct_fire", "commonwealth_fire_he_77mm_comet", "commonwealth_hull_down_churchill"},
+			["allies_commonwealth/vehicles/command_tank_squad"] = {"commonwealth_flank_speed_bonus", "commonwealth_hull_down", "creeping_barrage_command_tank_smoke", "follow_ability_command_tank"},
+			["allies_commonwealth/vehicles/cromwell_squad"] = {"commonwealth_flank_speed_bonus", "commonwealth_hull_down"},
+			["allies_commonwealth/vehicles/crusader_aa_squad"] = {"commonwealth_crusader_aa_fire", "commonwealth_hull_down_churchill"},
+			["allies_commonwealth/vehicles/cw_towed_at_squad"] = {"commonwealth_apds_armour_piercing"},
+			["allies_commonwealth/vehicles/daimler_mk1_armoured_car_squad"] = {"defensive_smokecloud_daimler_ac"},
+			["allies_commonwealth/vehicles/daimler_scout_car_squad"] = {"aufklaerung_commonwealth", "spotting_vehicle"},
+			["allies_commonwealth/vehicles/eselschreck_squad"] = {"donkey_mines", "donkey_sprint_ability", "donkey_stuka_zu_fuss_rocket", "reenable_capture_ability_pe_schwimmwagen"},
+			["allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad"] = {"commonwealth_fire_avre_petard", "commonwealth_hull_down"},
+			["allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad"] = {"commonwealth_hull_down"},
+			["allies_commonwealth/vehicles/kangaroo_carrier_squad"] = {"commonwealth_hull_down"},
+			["allies_commonwealth/vehicles/kangaroo_carrier_squad_build"] = {"commonwealth_hull_down"},
+			["allies_commonwealth/vehicles/m10_achilles"] = {"ambush_camo_timed_m10_tankhunter_commonwealth", "commonwealth_apds_armour_piercing", "commonwealth_direct_fire", "commonwealth_fire_he_17pdr_achilles", "commonwealth_hull_down_churchill"},
+			["allies_commonwealth/vehicles/m16_halftrack_squad"] = {"ally_m16_aa_fire"},
+			["allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad"] = {"ally_m1a1_barrage_ability"},
+			["allies_commonwealth/vehicles/m21_halftrack_squad"] = {"allies_m21_halftrack_m45_mortar_barrage", "mortar_hold_fire", "panzer_elite_sync_mortar_barrage"},
+			["allies_commonwealth/vehicles/m3_halftrack_t48_squad"] = {"allied_at_apc_shell_t48", "allies_m3_t48_camouflage_toggled"},
+			["allies_commonwealth/vehicles/priest_squad"] = {"commonwealth_priest_barrage_ability", "commonwealth_priest_barrage_ability_supercharge", "counterbattery_barrage_priest_105mm", "creeping_barrage_25_pounder", "overwatch_barrage_priest_105mm", "victor_targeter"},
+			["allies_commonwealth/vehicles/sherman_firefly_squad"] = {"commonwealth_hull_down", "villers_bocage_smoke"},
+			["allies_commonwealth/vehicles/sherman_v_squad"] = {"commonwealth_apcbc_shell", "commonwealth_direct_fire", "commonwealth_fire_he_sherman_v_75mm", "commonwealth_hull_down_churchill", "commonwealth_sherman_v_ammo_he", "commonwealth_sherman_v_ammo_pzgr", "commonwealth_tulip_fire_rockets"},
+			["allies_commonwealth/vehicles/staghound_armoured_car_squad"] = {"commonwealth_hull_down"},
+			["allies_commonwealth/vehicles/stuart_recce_squad"] = {"aufklaerung_commonwealth_recce", "commonwealth_hull_down_churchill", "mark_target_stuart_recce", "victor_target_ability_vehicle"},
+			["allies_commonwealth/vehicles/stuart_squad"] = {"commonwealth_fire_canister_ammunition", "commonwealth_hull_down"},
+			["allies_commonwealth/vehicles/tetrarch_cs_squad_build"] = {"ally_direct_fire", "fire_smoke_canister"},
+			["allies_commonwealth/vehicles/tetrarch_squad"] = {"creeping_barrage_command_tank_smoke", "fire_smoke_canister"},
+			["allies_commonwealth/vehicles/tetrarch_squad_build"] = {"ally_direct_fire", "fire_smoke_canister"},
+		},
+	},
+	axis = {
+		units = {"axis/soldiers/grenadier_squad", "axis/soldiers/heavy_machine_gun_section", "axis/soldiers/knights_cross_holder", "axis/soldiers/mortar_section", "axis/soldiers/officer_squad", "axis/soldiers/panzerkommandant_squad_def", "axis/soldiers/pioneer_squad", "axis/soldiers/sniper", "axis/soldiers/volksgrenadier_squad", "axis/vehicles/150mm_nebelwerfer", "axis/vehicles/37mm_pak36", "axis/vehicles/50mm_pak38", "axis/vehicles/75mm_leig18", "axis/vehicles/75mm_pak40", "axis/vehicles/88mm_pak43", "axis/vehicles/axis_schwimmwagen", "axis/vehicles/eselschreck_squad", "axis/vehicles/flakpanzer_38_squad", "axis/vehicles/geschutzwagen_squad", "axis/vehicles/goliath_remote_controlled_bomb_squad", "axis/vehicles/grille", "axis/vehicles/halftrack_blitz_squad", "axis/vehicles/halftrack_sdkfz_11_squad", "axis/vehicles/halftrack_squad", "axis/vehicles/halftrack_squad_flak38", "axis/vehicles/halftrack_squad_kwk37", "axis/vehicles/halftrack_squad_mortar", "axis/vehicles/halftrack_squad_pak36", "axis/vehicles/halftrack_squad_pak40", "axis/vehicles/halftrack_squad_pzb41", "axis/vehicles/hedgefire_bk_axis_schwimmwagen", "axis/vehicles/hedgefire_bk_halftrack_squad_flammenwerfer", "axis/vehicles/hedgefire_bk_halftrack_squad_stuka", "axis/vehicles/hedgefire_bk_motorcycle_squad", "axis/vehicles/hedgefire_bk_opel_blitz_squad", "axis/vehicles/hedgefire_bk_ostwind_flak_panzer_squad", "axis/vehicles/hedgefire_bk_panzer_iv_squad", "axis/vehicles/hedgefire_bk_sdkfz_234_armoured_car_squad", "axis/vehicles/hedgefire_bk_stug_iv_squad_upgrade", "axis/vehicles/hedgefire_bk_tiger_ace_squad", "axis/vehicles/hedgefire_bk_tiger_squad", "axis/vehicles/jagdpanzer_iv_l48_squad", "axis/vehicles/jagdpanzer_iv_l70_a_squad", "axis/vehicles/moebelwagen_flak_panzer_squad", "axis/vehicles/motorcycle_squad", "axis/vehicles/ostwind_flak_panzer_squad", "axis/vehicles/panther_squad", "axis/vehicles/panther_squad_d", "axis/vehicles/panzer_iii_n_squad", "axis/vehicles/panzer_iv_ausf_e_squad", "axis/vehicles/panzer_iv_ausf_h_squad", "axis/vehicles/panzer_iv_ausf_j_squad", "axis/vehicles/panzer_iv_command_squad", "axis/vehicles/panzer_iv_squad", "axis/vehicles/panzerwerfer42_squad", "axis/vehicles/sdkfz_234_3_squad", "axis/vehicles/sdkfz_234_armoured_car_squad", "axis/vehicles/sdkfz_234_puma_squad", "axis/vehicles/sdkfz_250_9_halftrack_squad", "axis/vehicles/stug_iii_squad", "axis/vehicles/stug_iv_late_version_squad", "axis/vehicles/stug_iv_squad", "axis/vehicles/stup_iv_blitz", "axis/vehicles/sturmtiger_squad", "axis/vehicles/tiger_ace_reward", "axis/vehicles/tiger_squad_late", "axis_panzer_elite/vehicles/nashorn_squad"},
+		builds = {"axis/buildings/howitzer_gun_nest", "axis/buildings/axis_bunker_lite", "axis/buildings/axis_howitzer_gun_nest", "axis/buildings/barbed_wire", "axis/buildings/sand_bag", "axis/buildings/tank_traps"},
+		research = {"allies/cp_aide_station_upgrade_axis", "axis/axis_bunker_mg42_addition", "axis/axis_bunker_to_repair_facility", "axis/hedgefire_replacement_depot", "axis/hedgefire_veteran_infantry_4", "axis/hedgefire_veteran_infantry_5", "axis/hedgefire_veteran_support_4", "axis/hedgefire_veteran_support_5", "axis/hedgefire_veteran_tank_4", "axis/hedgefire_veteran_tank_5", "axis/hedgefire_veteran_vehicle_4", "axis/hedgefire_veteran_vehicle_5", "axis/research/gebaude_panzerfabrik_heavytank", "axis/research/phase_2", "axis/research/phase_3", "axis/research/phase_4", "axis/veteran_infantry_1", "axis/veteran_infantry_2", "axis/veteran_infantry_3", "axis/veteran_support_1", "axis/veteran_support_2", "axis/veteran_support_3", "axis/veteran_tank_1", "axis/veteran_tank_2", "axis/veteran_tank_3", "axis/veteran_vehicle_1", "axis/veteran_vehicle_2", "axis/veteran_vehicle_3"},
+		packages = {"axis/items/axis_flammenwerfer42_flamethrower", "axis/items/axis_flammenwerfer42_stormtroopers", "axis/items/axis_halftrack_flammenwerfer", "axis/items/axis_halftrack_stuka", "axis/items/axis_squad_item_50mm_puma", "axis/items/axis_squad_item_hl_c_granate_slot3", "axis/items/axis_squad_item_hl_granate", "axis/items/axis_squad_item_hl_granate_slot2", "axis/items/axis_squad_item_mg42", "axis/items/axis_squad_item_minesweeper", "axis/items/axis_squad_item_mp44", "axis/items/axis_squad_item_ostwind_he_mode", "axis/items/axis_squad_item_panther_armour_skirts", "axis/items/axis_squad_item_panzer_iv_armour_skirts_ausf_j", "axis/items/axis_squad_item_panzerschreck", "axis/items/axis_squad_item_pzgr40", "axis/items/axis_squad_item_pzgr40_slot2", "axis/items/axis_squad_item_pzspgr_50mm_slot2", "axis/items/axis_squad_item_pzspgr_75mm", "axis/items/axis_squad_item_pzspgr_75mm_slot2", "axis/items/axis_squad_item_pzspgr_75mm_slot3", "axis/items/axis_squad_item_pzspgr_88mm_slot3", "axis/items/axis_squad_item_stug_armour_skirts", "axis/items/axis_squad_item_stup_iv_armour_skirts", "axis/items/axis_squad_item_tank_top_mg42", "axis/items/axis_squad_item_volksgrenadier_smg", "axis_pe/vet_vehicle_defensive_1", "axis_pe/vet_vehicle_defensive_2", "axis_pe/vet_vehicle_defensive_3", "axis_pe/vet_vehicle_offensive_1", "axis_pe/vet_vehicle_offensive_2", "axis_pe/vet_vehicle_offensive_3", "hedgefire_structure_repair_kit"},
+		abilities = {
+			["allies/vehicles/m2a1_105mm_howitzer_squad"] = {"ally_howitzer_barrage_ability"},
+			["axis/soldiers/grenadier_squad"] = {"axis_assault_ability", "axis_throw_grenade", "medical_kit", "medical_kit_field", "reenable_capture_ability"},
+			["axis/soldiers/heavy_machine_gun_section"] = {"hmg_armor_piercing_round", "medical_kit", "medical_kit_field", "reenable_capture_ability"},
+			["axis/soldiers/knights_cross_holder"] = {"axis_fire_panzerfaust_kch", "axis_kch_assault_ability", "medical_kit", "medical_kit_field", "reenable_capture_ability"},
+			["axis/soldiers/mortar_section"] = {"ally_mortar_smoke_barrage", "axis_mortar_smoke_barrage", "axis_sync_mortar_barrage", "medical_kit", "medical_kit_field", "mortar_hold_fire", "reenable_capture_ability"},
+			["axis/soldiers/officer_squad"] = {"axis_150mm_rocket_barrage", "medical_kit", "medical_kit_field", "reenable_capture_ability", "rout_officer_ability", "supervise_ability"},
+			["axis/soldiers/panzerkommandant_squad_def"] = {"panzer_elite_sprint_ability", "reenable_capture_ability"},
+			["axis/soldiers/pioneer_squad"] = {"cut_wires_axis", "medical_kit", "medical_kit_field", "reenable_capture_ability_engineers", "repair_ability", "repair_ability_pioneer_vet_3", "salvage_wreck_ability"},
+			["axis/soldiers/sniper"] = {"camouflage_toggled_sniper", "medical_kit", "medical_kit_field", "reenable_capture_ability"},
+			["axis/soldiers/stormtrooper_backup_squad"] = {"axis_hide_ability_stormtroopers", "axis_suppression_ability_stormtroopers", "axis_throw_grenade", "follow_ability_stormtroopers", "hold_ground", "panzer_elite_sprint_ability", "reenable_capture_ability"},
+			["axis/soldiers/stormtrooper_command_squad"] = {"axis_feldwebel_heroic_charge_ability", "axis_feldwebel_place_retreat_point", "axis_hide_ability_stormtroopers", "axis_stormtrooper_command_mortar_barrage", "axis_throw_grenade_grenadier", "follow_ability_stormtroopers", "hold_ground", "panzer_elite_sprint_ability", "reenable_capture_ability"},
+			["axis/soldiers/stormtrooper_demolition_squad"] = {"axis_hide_ability_stormtroopers_demo", "axis_stormtrooper_backup_squad_booby_trap", "axis_throw_grenade_improved_stormtrooper", "hold_ground", "panzer_elite_sprint_ability", "reenable_capture_ability"},
+			["axis/soldiers/stormtrooper_squad"] = {"axis_assault_ability", "axis_throw_grenade_improved", "camouflage_toggled_knights_cross", "medical_kit", "medical_kit_field", "reenable_capture_ability"},
+			["axis/soldiers/volksgrenadier_squad"] = {"axis_assault_ability", "axis_fire_panzerfaust", "medical_kit", "medical_kit_field", "reenable_capture_ability"},
+			["axis/vehicles/150mm_nebelwerfer"] = {"axis_nebelwerfer_barrage", "axis_nebelwerfer_barrage_improved", "medical_kit", "medical_kit_field"},
+			["axis/vehicles/37mm_pak36"] = {"axis_at_gun_pak36_camouflage_toggled", "axis_pak36_he_rounds"},
+			["axis/vehicles/50mm_pak38"] = {"axis_at_guns_camouflage_toggled", "medical_kit", "medical_kit_field"},
+			["axis/vehicles/75mm_leig18"] = {"axis_leig18_camouflage_toggled", "axis_lig18_barrage_ability"},
+			["axis/vehicles/75mm_pak40"] = {"axis_at_gun_pak40_camouflage_toggled", "axis_wolfram_shell_pak"},
+			["axis/vehicles/88_flak_squad"] = {"medical_kit", "medical_kit_field"},
+			["axis/vehicles/88mm_pak43"] = {"axis_at_gun_pak40_camouflage_toggled", "axis_wolfram_shell_pak"},
+			["axis/vehicles/eselschreck_squad"] = {"donkey_mines", "donkey_sprint_ability", "donkey_stuka_zu_fuss_rocket", "reenable_capture_ability_pe_schwimmwagen"},
+			["axis/vehicles/flakpanzer_38_squad"] = {"axis_flakpanzer_38_aa_fire"},
+			["axis/vehicles/geschutzwagen_squad"] = {"axis_rapid_fire_shells"},
+			["axis/vehicles/goliath_remote_controlled_bomb_squad"] = {"goliath_detonate"},
+			["axis/vehicles/grille"] = {"axis_feuerleiteinheit_grille", "axis_grille_barrage_ability", "axis_grille_directfire"},
+			["axis/vehicles/halftrack_blitz_squad"] = {"axis_halftrack_place_stormtrooper", "axis_halftrack_place_stormtrooper_backup_team", "axis_halftrack_place_stormtrooper_command_team", "axis_halftrack_place_stormtrooper_demolition_team", "medic_medical_kit_halftrack"},
+			["axis/vehicles/halftrack_sdkfz_11_squad"] = {"follow_ability_munitions_halftrack", "panzer_elite_mines_halftrack", "pe_munitionspanzer_goliath"},
+			["axis/vehicles/halftrack_squad"] = {"axis_stuka_zu_fuss_rocket_halftrack"},
+			["axis/vehicles/halftrack_squad_flak38"] = {"axis_flak38_halftrack_aa_fire"},
+			["axis/vehicles/halftrack_squad_kwk37"] = {"axis_fire_heat_b_sdkfz_234_3"},
+			["axis/vehicles/halftrack_squad_mortar"] = {"axis_feuerleiteinheit_mortar", "axis_incendiary_mortar_barrage_halftrack", "axis_sync_mortar_barrage_wgr40", "mortar_hold_fire", "panzer_elite_sync_mortar_barrage"},
+			["axis/vehicles/halftrack_squad_pak36"] = {"axis_sdkfz_251_10_ammo_he", "axis_sdkfz_251_10_ammo_pzgr"},
+			["axis/vehicles/halftrack_squad_pak40"] = {"panzer_elite_sdkfz_251_22_camouflage_toggled", "panzer_elite_sdkfz_251_22_he_rounds"},
+			["axis/vehicles/halftrack_squad_pzb41"] = {"axis_halftrack_place_pak40", "axis_halftrack_place_pak43", "axis_halftrack_pzb41_goliath", "follow_ability_pios_halftrack"},
+			["axis/vehicles/hedgefire_bk_halftrack_squad_flammenwerfer"] = {"axis_stuka_zu_fuss_rocket_halftrack"},
+			["axis/vehicles/hedgefire_bk_halftrack_squad_stuka"] = {"axis_stuka_zu_fuss_rocket_halftrack", "axis_stuka_zu_fuss_rocket_halftrack_incendiary"},
+			["axis/vehicles/howitzer_squad"] = {"ally_howitzer_barrage_ability"},
+			["axis/vehicles/jagdpanzer_iv_l48_squad"] = {"axis_jagdpanzer_iv_48_fire_heat", "axis_wolfram_shell", "camouflage_toggled_jpz4", "panzer_elite_jpz4_hull_down"},
+			["axis/vehicles/jagdpanzer_iv_l70_a_squad"] = {"axis_wolfram_shell", "camouflage_toggled_jpz4_alkett", "panzer_elite_jpz4_hull_down"},
+			["axis/vehicles/moebelwagen_flak_panzer_squad"] = {"axis_fire_ap_timed_moebelwagen", "axis_moebelwagen_aa_fire", "axis_moebelwagen_ground_fire"},
+			["axis/vehicles/panther_squad_d"] = {"axis_direct_fire", "axis_fire_he_panther_handcrafted", "axis_panther_fastfire", "axis_panther_smoke_barrage", "axis_panther_sturmangriff", "axis_wolfram_shell"},
+			["axis/vehicles/panzer_iii_n_squad"] = {"axis_direct_fire", "axis_fire_heat_b_pz4", "pe_piii_smoke_screen"},
+			["axis/vehicles/panzer_iv_ausf_e_squad"] = {"axis_direct_fire", "axis_fire_heat_b_pz4", "pe_lockdown_panzeriv_rapid_fire"},
+			["axis/vehicles/panzer_iv_ausf_h_squad"] = {"axis_direct_fire", "axis_fire_he_pz4", "axis_panzer_4_suppression_ability", "axis_wolfram_shell"},
+			["axis/vehicles/panzer_iv_ausf_j_squad"] = {"axis_direct_fire", "axis_fire_he_pz4", "axis_panzer_4_suppression_ability", "axis_wolfram_shell", "hold_facing"},
+			["axis/vehicles/panzer_iv_command_squad"] = {"axis_command_piv_smoke_barrage", "follow_ability_command_tank", "mark_target_command_piv"},
+			["axis/vehicles/panzerwerfer42_squad"] = {"axis_fire_panzerwerfer"},
+			["axis/vehicles/sdkfz_234_3_squad"] = {"axis_fire_heat_b_sdkfz_234_3", "puma_smoke_barrage"},
+			["axis/vehicles/sdkfz_234_puma_squad"] = {"axis_direct_fire_puma", "axis_fire_he_timed_puma", "axis_lockdown_puma", "axis_wolfram_shell_puma", "puma_smoke_barrage"},
+			["axis/vehicles/stug_iii_squad"] = {"axis_fire_he_timed_stug3", "axis_hull_down_stug_iii", "axis_stug_iii_smoke_barrage", "axis_stug_sturmangriff", "axis_wolfram_shell", "camouflage_toggled_stug3", "camouflage_toggled_stug3_nocamo", "mark_target_stug_iii"},
+			["axis/vehicles/stug_iv_late_version_squad"] = {"axis_direct_fire", "axis_fire_he_75mm_stug", "axis_lockdown_stug", "axis_wolfram_shell", "camouflage_toggled_stug"},
+			["axis/vehicles/stup_iv_blitz"] = {"axis_stupa_fire_longrange"},
+			["axis/vehicles/sturmtiger_squad"] = {"ability_passiv_reinforce", "axis_sturmtiger_ability"},
+			["axis/vehicles/tiger_ace_reward"] = {"axis_direct_fire", "axis_fire_high_explosive_kingtiger_henschel", "axis_kingtiger_fire_longrange_henschel", "axis_kingtiger_tank_shock", "axis_lockdown_tank", "axis_wolfram_shell", "king_tiger_tank_smoke_barrage"},
+			["axis/vehicles/tiger_squad_late"] = {"axis_direct_fire", "axis_fire_high_explosive", "axis_tiger_fire_longrange", "axis_tiger_suppression_ability", "axis_tiger_tank_shock", "axis_wolfram_shell"},
+			["axis_panzer_elite/vehicles/goliath_remote_controlled_bomb_squad"] = {"goliath_detonate"},
+			["axis_panzer_elite/vehicles/nashorn_squad"] = {"axis_wolfram_shell", "camouflage_toggled_nashorn"},
+		},
+	},
+	axis_panzer_elite = {
+		units = {"axis/vehicles/goliath_remote_controlled_bomb_squad", "axis/vehicles/sdkfz_184_ferdinand_elefant_squad", "axis_panzer_elite/soldiers/hedgefire_bk_mortar_section", "axis_panzer_elite/soldiers/mortar_120mm_pe_section", "axis_panzer_elite/soldiers/panzer_grenadier_squad", "axis_panzer_elite/soldiers/panzerkommandant_squad", "axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad", "axis_panzer_elite/soldiers/tankbuster_anti_tank_squad", "axis_panzer_elite/vehicles/210mm_nebelwerfer", "axis_panzer_elite/vehicles/221_armoured_car_pzb41_squad", "axis_panzer_elite/vehicles/221_armoured_car_squad", "axis_panzer_elite/vehicles/222_armored_car_squad", "axis_panzer_elite/vehicles/234_4_pak40_squad", "axis_panzer_elite/vehicles/250_9_light_halftrack_squad", "axis_panzer_elite/vehicles/250_kwk_36_squad", "axis_panzer_elite/vehicles/250_light_halftrack_squad", "axis_panzer_elite/vehicles/250_mortar_halftrack_squad", "axis_panzer_elite/vehicles/250_sniper_halftrack_squad", "axis_panzer_elite/vehicles/250_vampire_halftrack_squad", "axis_panzer_elite/vehicles/251_heavy_halftrack_squad", "axis_panzer_elite/vehicles/251_sanni_halftrack_squad", "axis_panzer_elite/vehicles/253_observation_halftrack_squad", "axis_panzer_elite/vehicles/37mm_pak36", "axis_panzer_elite/vehicles/75mm_pak40", "axis_panzer_elite/vehicles/bergetiger_squad", "axis_panzer_elite/vehicles/eselschreck_squad", "axis_panzer_elite/vehicles/geschutzwagen_luft_squad", "axis_panzer_elite/vehicles/geschutzwagen_squad", "axis_panzer_elite/vehicles/hedgefire_bk_222_armored_car_squad", "axis_panzer_elite/vehicles/hedgefire_bk_250_light_halftrack_squad", "axis_panzer_elite/vehicles/hedgefire_bk_250_mortar_halftrack_squad", "axis_panzer_elite/vehicles/hedgefire_bk_250_sniper_halftrack_squad", "axis_panzer_elite/vehicles/hedgefire_bk_hotchkiss_squad", "axis_panzer_elite/vehicles/hedgefire_bk_panzer_iv_squad", "axis_panzer_elite/vehicles/hedgefire_bk_wirblewind_flak_panzer_squad", "axis_panzer_elite/vehicles/hetzer_flamm_squad", "axis_panzer_elite/vehicles/hetzer_squad_build_pe", "axis_panzer_elite/vehicles/hotchkiss_squad", "axis_panzer_elite/vehicles/jagdpanther_squad_build_pe", "axis_panzer_elite/vehicles/jagdpanzer_iv_l48_squad", "axis_panzer_elite/vehicles/jagdpanzer_iv_squad", "axis_panzer_elite/vehicles/jagdtiger_squad", "axis_panzer_elite/vehicles/marderiii_luft_squad", "axis_panzer_elite/vehicles/marderiii_squad", "axis_panzer_elite/vehicles/nashorn_squad_th", "axis_panzer_elite/vehicles/opel_blitz_flak_squad", "axis_panzer_elite/vehicles/panther_ausfd_squad", "axis_panzer_elite/vehicles/panther_ausfd_ts_squad", "axis_panzer_elite/vehicles/panzer_elite_schwimmwagen", "axis_panzer_elite/vehicles/panzer_iii_n_squad", "axis_panzer_elite/vehicles/panzer_iv_ausf_g_squad", "axis_panzer_elite/vehicles/panzer_iv_ausf_j_squad", "axis_panzer_elite/vehicles/panzer_iv_beobachtung_squad", "axis_panzer_elite/vehicles/panzer_iv_squad_stubby", "axis_panzer_elite/vehicles/panzer_iv_squad_stubby_th", "axis_panzer_elite/vehicles/panzer_iv_squad_th", "axis_panzer_elite/vehicles/recon_squad", "axis_panzer_elite/vehicles/recon_squad_build", "axis_panzer_elite/vehicles/tiger_ace_reward", "axis_panzer_elite/vehicles/tiger_ace_squad", "axis_panzer_elite/vehicles/tiger_squad", "axis_panzer_elite/vehicles/tiger_squad_late", "axis_panzer_elite/vehicles/wespe_squad"},
+		builds = {"axis_panzer_elite/buildings/barbed_wire", "axis_panzer_elite/buildings/barbed_wire_scorched_earth", "axis_panzer_elite/buildings/sand_bag", "axis_panzer_elite/buildings/tank_traps"},
+		research = {"allies/cp_aide_station_upgrade_axis", "axis/axis_bunker_mg42_addition", "axis/axis_bunker_to_repair_facility", "axis_pe/axis_pe_panther_battlegroup", "axis_pe/gebaude_heavy_arms_upgrade", "axis_pe/gebaude_light_arms_upgrade", "axis_pe/hedgefire_replacement_depot", "axis_pe/research/upg_logistikkompanie", "axis_pe/struktur_armaments_upgrade", "axis_pe/upgrade_advanced_repair", "axis_pe/upgrade_at_grenade", "axis_pe/upgrade_capture_rate", "axis_pe/upgrade_incendiary_grenade", "axis_pe/upgrade_mob_bonus", "axis_pe/upgrade_regeneration", "axis_pe/upgrade_squad_size", "axis_pe/upgrade_vet_sgt"},
+		packages = {"axis/items/axis_squad_item_hl_c_granate_slot3", "axis/items/axis_squad_item_hl_granate", "axis/items/axis_squad_item_hl_granate_slot2", "axis/items/axis_squad_item_mg42", "axis/items/axis_squad_item_panther_armour_skirts", "axis/items/axis_squad_item_panzer_iv_armour_skirts_ausf_j", "axis/items/axis_squad_item_panzerschreck", "axis/items/axis_squad_item_pzgr40", "axis/items/axis_squad_item_pzgr40_slot2", "axis/items/axis_squad_item_pzspgr_75mm", "axis/items/axis_squad_item_pzspgr_75mm_slot2", "axis/items/axis_squad_item_pzspgr_75mm_slot3", "axis/items/axis_squad_item_pzspgr_88mm_slot3", "axis_pe/hedgefire_vet_infantry_defensive_4", "axis_pe/hedgefire_vet_infantry_defensive_5", "axis_pe/hedgefire_vet_infantry_offensive_4", "axis_pe/hedgefire_vet_infantry_offensive_5", "axis_pe/hedgefire_vet_vehicle_defensive_4", "axis_pe/hedgefire_vet_vehicle_defensive_5", "axis_pe/hedgefire_vet_vehicle_offensive_4", "axis_pe/hedgefire_vet_vehicle_offensive_5", "axis_pe/items/panzer_elite_221_secure_package", "axis_pe/items/panzer_elite_falschirmjager_fg42_package", "axis_pe/items/panzer_elite_hetzer_spotting_scope", "axis_pe/items/panzer_elite_hotchkiss_h35_gun", "axis_pe/items/panzer_elite_hotchkiss_stuka", "axis_pe/items/panzer_elite_jpz4_iv_armour_skirts", "axis_pe/items/panzer_elite_mortar_halftrack_incendiary_grenades", "axis_pe/items/panzer_elite_mortar_halftrack_wgr39_grenades", "axis_pe/items/panzer_elite_mortar_halftrack_wgr40_grenades", "axis_pe/items/panzer_elite_panzer_iv_armour_skirts", "axis_pe/items/panzer_elite_pnze_iv_top_mg42", "axis_pe/items/panzer_elite_squad_anti_tank_package", "axis_pe/items/panzer_elite_squad_g43_package", "axis_pe/items/panzer_elite_squad_item_wespe_fern", "axis_pe/items/panzer_elite_squad_item_wirblewind_he_mode", "axis_pe/items/panzer_elite_squad_mp44_package", "axis_pe/vet_infantry_defensive_1", "axis_pe/vet_infantry_defensive_2", "axis_pe/vet_infantry_defensive_3", "axis_pe/vet_infantry_offensive_1", "axis_pe/vet_infantry_offensive_2", "axis_pe/vet_infantry_offensive_3", "axis_pe/vet_vehicle_defensive_1", "axis_pe/vet_vehicle_defensive_2", "axis_pe/vet_vehicle_defensive_3", "axis_pe/vet_vehicle_offensive_1", "axis_pe/vet_vehicle_offensive_2", "axis_pe/vet_vehicle_offensive_3", "hedgefire_structure_repair_kit"},
+		abilities = {
+			["axis/soldiers/grenadier_squad"] = {"axis_assault_ability", "axis_throw_grenade", "medical_kit", "medical_kit_field", "reenable_capture_ability"},
+			["axis/vehicles/goliath_remote_controlled_bomb_squad"] = {"goliath_detonate"},
+			["axis/vehicles/sdkfz_184_ferdinand_elefant_squad"] = {"axis_elefant_fire_longrange", "axis_elefant_hold_fire", "axis_wolfram_shell", "camouflage_toggled_elefant"},
+			["axis_panzer_elite/soldiers/hedgefire_bk_mortar_section"] = {"commonwealth_sync_mortar_barrage_2inch_smoke", "mortar_camouflage_toggled", "mortar_hold_fire", "panzer_elite_50mm_mortar_barrage"},
+			["axis_panzer_elite/soldiers/luftwaffe_squad"] = {"panzer_elite_sprint_ability", "reenable_capture_ability", "repair_ability_pe_improved"},
+			["axis_panzer_elite/soldiers/mortar_120mm_pe_section"] = {"ally_mortar_smoke_barrage", "axis_mortar_smoke_barrage", "axis_sync_mortar_barrage_120mm", "mortar_hold_fire", "panzer_elite_toggled_120mm_mortar_airburst", "reenable_capture_ability"},
+			["axis_panzer_elite/soldiers/panzer_falschirmjager"] = {"disable_capture_ability", "panzer_elite_fallschirmjager_throw_incendiary_grenade", "panzer_elite_fire_panzerfaust_fallschirmjager", "panzer_elite_sprint_ability", "panzer_elite_warning_shot", "reenable_capture_ability_engineers"},
+			["axis_panzer_elite/soldiers/panzer_grenadier_squad"] = {"booby_trap_ability", "disable_capture_ability", "panzer_elite_building_booby_trap", "panzer_elite_fire_panzerfaust", "panzer_elite_fire_panzerfaust_improved", "panzer_elite_sprint_ability", "panzer_elite_throw_incendiary_grenade", "panzer_elite_warning_shot", "reenable_capture_ability_engineers", "repair_ability_pe"},
+			["axis_panzer_elite/soldiers/panzer_grenadier_squad_elite"] = {"booby_trap_ability", "disable_capture_ability", "panzer_elite_building_booby_trap", "panzer_elite_fire_panzerfaust", "panzer_elite_fire_panzerfaust_improved", "panzer_elite_sprint_ability", "panzer_elite_throw_incendiary_grenade", "panzer_elite_warning_shot", "reenable_capture_ability_engineers", "repair_ability_pe"},
+			["axis_panzer_elite/soldiers/panzerkommandant_squad"] = {"panzer_elite_sprint_ability", "reenable_capture_ability"},
+			["axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad"] = {"booby_trap_ability", "disable_capture_ability", "panzer_elite_building_booby_trap", "panzer_elite_fire_panzerfaust", "panzer_elite_fire_panzerfaust_improved", "panzer_elite_sprint_ability", "panzer_elite_throw_incendiary_grenade", "panzer_elite_warning_shot", "reenable_capture_ability_engineers", "repair_ability_pe"},
+			["axis_panzer_elite/soldiers/tankbuster_anti_tank_squad"] = {"booby_trap_ability", "disable_capture_ability", "panzer_elite_building_booby_trap", "panzer_elite_fire_panzerfaust", "panzer_elite_fire_panzerfaust_improved", "panzer_elite_sprint_ability", "panzer_elite_throw_incendiary_grenade", "panzer_elite_warning_shot", "reenable_capture_ability_engineers", "repair_ability_pe"},
+			["axis_panzer_elite/vehicles/210mm_nebelwerfer"] = {"axis_nebelwerfer_300mm_barrage", "axis_nebelwerfer_300mm_barrage_incendiary", "axis_nebelwerfer_300mm_barrage_steilfeuer"},
+			["axis_panzer_elite/vehicles/221_armoured_car_pzb41_squad"] = {"disable_capture_ability", "panzer_elite_focused_firing_28mm", "panzer_elite_mines_light_vehicle", "pe_vehicle_infantry_speed_buff"},
+			["axis_panzer_elite/vehicles/222_armored_car_squad"] = {"pe_overdrive"},
+			["axis_panzer_elite/vehicles/234_4_pak40_squad"] = {"axis_wolfram_shell", "panzer_elite_sdkfz_234_4_camouflage_toggled", "pe_vehicle_infantry_speed_buff"},
+			["axis_panzer_elite/vehicles/250_9_light_halftrack_squad"] = {"axis_suppression_ability_sdkfz_250_9", "disable_capture_ability", "pe_80mm_mortar_barrage_ac", "pe_smoke_barrage_ac", "pe_vehicle_infantry_speed_buff"},
+			["axis_panzer_elite/vehicles/250_kwk_36_squad"] = {"axis_fire_heat_b_sdkfz_234_3", "disable_capture_ability", "pe_vehicle_infantry_speed_buff"},
+			["axis_panzer_elite/vehicles/250_mortar_halftrack_squad"] = {"mortar_hold_fire", "panzer_elite_incendiary_mortar_barrage", "panzer_elite_sync_mortar_barrage"},
+			["axis_panzer_elite/vehicles/250_sniper_halftrack_squad"] = {"panzer_elite_focused_firing", "pe_test_halftrack_sniper"},
+			["axis_panzer_elite/vehicles/250_vampire_halftrack_squad"] = {"pe_funkwagen_goliath", "toggle_resource_stealing"},
+			["axis_panzer_elite/vehicles/251_heavy_halftrack_squad"] = {"follow_ability_munitions_halftrack", "munitionspanzer_mines", "pe_munitionspanzer_goliath"},
+			["axis_panzer_elite/vehicles/251_sanni_halftrack_squad"] = {"follow_ability_munitions_halftrack", "pe_vehicle_infantry_speed_buff"},
+			["axis_panzer_elite/vehicles/253_observation_halftrack_squad"] = {"aufklaerung_commonwealth", "disable_capture_ability", "follow_ability_munitions_halftrack", "panzer_elite_feuerleit_ability_se", "spotting_vehicle"},
+			["axis_panzer_elite/vehicles/37mm_pak36"] = {"axis_at_gun_pak36_camouflage_toggled", "axis_pak36_he_rounds"},
+			["axis_panzer_elite/vehicles/75mm_pak40"] = {"axis_at_gun_pak40_camouflage_toggled", "axis_wolfram_shell_pak"},
+			["axis_panzer_elite/vehicles/bergetiger_squad"] = {"recover_ability_bergtiger", "repair_ability_bergtiger"},
+			["axis_panzer_elite/vehicles/eselschreck_squad"] = {"donkey_mines", "donkey_sprint_ability", "donkey_stuka_zu_fuss_rocket", "reenable_capture_ability_pe_schwimmwagen"},
+			["axis_panzer_elite/vehicles/geschutzwagen_luft_squad"] = {"axis_fire_he_timed_geschuetzwagen", "axis_wolfram_shell", "camouflage_toggled_geschuetzwagen_nocamo"},
+			["axis_panzer_elite/vehicles/geschutzwagen_squad"] = {"axis_fire_he_timed_geschuetzwagen", "axis_wolfram_shell", "camouflage_toggled_geschuetzwagen_nocamo"},
+			["axis_panzer_elite/vehicles/goliath_remote_controlled_bomb_squad"] = {"goliath_detonate"},
+			["axis_panzer_elite/vehicles/hedgefire_bk_222_armored_car_squad"] = {"disable_capture_ability", "pe_overdrive"},
+			["axis_panzer_elite/vehicles/hedgefire_bk_250_light_halftrack_squad"] = {"disable_capture_ability"},
+			["axis_panzer_elite/vehicles/hedgefire_bk_250_mortar_halftrack_squad"] = {"disable_capture_ability", "mortar_hold_fire", "panzer_elite_incendiary_mortar_barrage", "panzer_elite_sync_mortar_barrage"},
+			["axis_panzer_elite/vehicles/hedgefire_bk_250_sniper_halftrack_squad"] = {"disable_capture_ability", "panzer_elite_focused_firing", "pe_test_halftrack_sniper"},
+			["axis_panzer_elite/vehicles/hedgefire_bk_hotchkiss_squad"] = {"panzer_elite_stuka_zu_fuss_rocket_halftrack"},
+			["axis_panzer_elite/vehicles/hedgefire_bk_panzer_iv_squad"] = {"axis_direct_fire", "axis_fire_he_pz4", "axis_wolfram_shell", "pe_piii_smoke_screen"},
+			["axis_panzer_elite/vehicles/hetzer_flamm_squad"] = {"camouflage_toggled_hetzer", "mark_target_pe"},
+			["axis_panzer_elite/vehicles/hetzer_squad"] = {"camouflage_toggled_hetzer"},
+			["axis_panzer_elite/vehicles/hetzer_squad_build_pe"] = {"camouflage_toggled_hetzer"},
+			["axis_panzer_elite/vehicles/hotchkiss_squad"] = {"panzer_elite_stuka_zu_fuss_rocket_halftrack"},
+			["axis_panzer_elite/vehicles/hummel_squad"] = {"panzer_elite_howitzer_barrage_ability", "panzer_elite_howitzer_barrage_ability_improved", "pe_lockdown_hummel_rapidfire"},
+			["axis_panzer_elite/vehicles/jagdpanther_squad_build_pe"] = {"axis_wolfram_shell", "camouflage_toggled_jagdpanther", "panzer_elite_jagdpanzer_suppression_ability", "panzerelite_jagdpanther_deadshot", "vernebelung_panzer"},
+			["axis_panzer_elite/vehicles/jagdpanzer_iv_l48_squad"] = {"axis_jagdpanzer_iv_48_fire_heat", "axis_wolfram_shell", "camouflage_toggled_jpz4", "panzer_elite_jagdpanzer_suppression_ability", "panzer_elite_jpz4_hull_down"},
+			["axis_panzer_elite/vehicles/jagdpanzer_iv_squad"] = {"axis_wolfram_shell", "camouflage_toggled_jpz4", "panzer_elite_jagdpanzer_suppression_ability", "panzer_elite_jpz4_hull_down"},
+			["axis_panzer_elite/vehicles/jagdtiger_squad"] = {"axis_wolfram_shell", "hold_facing", "king_tiger_tank_smoke_barrage", "panzer_elite_fire_he_jagdtiger", "panzer_elite_jagdtiger_hold_fire"},
+			["axis_panzer_elite/vehicles/marderiii_luft_squad"] = {"pe_lockdown_marder_iii_at"},
+			["axis_panzer_elite/vehicles/marderiii_squad"] = {"pe_lockdown_marder_iii_at"},
+			["axis_panzer_elite/vehicles/nashorn_squad_th"] = {"axis_wolfram_shell", "camouflage_toggled_nashorn"},
+			["axis_panzer_elite/vehicles/opel_blitz_flak_squad"] = {"panzer_elite_opel_flak_aa_fire"},
+			["axis_panzer_elite/vehicles/panther_ausfd_squad"] = {"axis_direct_fire", "axis_fire_he_panther_handcrafted", "axis_panther_fastfire", "axis_panther_smoke_barrage", "axis_wolfram_shell"},
+			["axis_panzer_elite/vehicles/panther_ausfd_ts_squad"] = {"axis_direct_fire", "axis_fire_he_panther", "axis_panther_fastfire", "axis_wolfram_shell", "defensive_smokecloud_panther"},
+			["axis_panzer_elite/vehicles/panzer_elite_schwimmwagen"] = {"mark_target_schwimmwagen", "reenable_capture_ability_pe_schwimmwagen", "schwimmwagen_mine_drop", "trap_incendiary"},
+			["axis_panzer_elite/vehicles/panzer_iii_n_squad"] = {"axis_direct_fire", "axis_fire_heat_b_pz4", "pe_piii_smoke_screen"},
+			["axis_panzer_elite/vehicles/panzer_iv_ausf_g_squad"] = {"axis_direct_fire", "axis_fire_he_pz4", "axis_panzer_4_suppression_ability", "axis_wolfram_shell"},
+			["axis_panzer_elite/vehicles/panzer_iv_ausf_j_squad"] = {"axis_direct_fire", "axis_fire_he_pz4", "axis_panzer_4_suppression_ability", "axis_wolfram_shell", "hold_facing"},
+			["axis_panzer_elite/vehicles/panzer_iv_beobachtung_squad"] = {"axis_direct_fire", "pe_piv_offmap", "pe_smoke_barrage"},
+			["axis_panzer_elite/vehicles/panzer_iv_squad_stubby"] = {"pe_lockdown_panzeriv_rapid_fire"},
+			["axis_panzer_elite/vehicles/panzer_iv_squad_stubby_th"] = {"axis_direct_fire", "axis_fire_heat_b_pz4", "pe_lockdown_panzeriv_rapid_fire"},
+			["axis_panzer_elite/vehicles/panzer_iv_squad_th"] = {"axis_direct_fire", "axis_fire_he_pz4", "axis_wolfram_shell", "pe_piii_smoke_screen"},
+			["axis_panzer_elite/vehicles/recon_squad"] = {"camouflage_toggled_pe_bike", "panzer_elite_point_booby_trap", "reenable_capture_ability_pe_schwimmwagen", "repair_ability_pe_bike"},
+			["axis_panzer_elite/vehicles/recon_squad_build"] = {"disable_capture_ability_recon_bike"},
+			["axis_panzer_elite/vehicles/tiger_ace_reward"] = {"axis_direct_fire", "axis_fire_high_explosive_kingtiger_henschel", "axis_kingtiger_fire_longrange_henschel", "axis_kingtiger_tank_shock", "axis_lockdown_tank", "axis_wolfram_shell", "king_tiger_tank_smoke_barrage"},
+			["axis_panzer_elite/vehicles/tiger_ace_squad"] = {"axis_direct_fire", "axis_fire_high_explosive_kingtiger", "axis_kingtiger_fire_longrange", "axis_kingtiger_tank_shock", "axis_lockdown_tank", "axis_wolfram_shell", "king_tiger_tank_smoke_barrage"},
+			["axis_panzer_elite/vehicles/tiger_squad"] = {"axis_direct_fire", "axis_fire_high_explosive", "axis_tiger_fire_longrange", "axis_tiger_smoke_barrage", "axis_tiger_tank_shock", "axis_wolfram_shell"},
+			["axis_panzer_elite/vehicles/tiger_squad_late"] = {"axis_direct_fire", "axis_fire_high_explosive", "axis_tiger_fire_longrange", "axis_tiger_suppression_ability", "axis_tiger_tank_shock", "axis_wolfram_shell"},
+			["axis_panzer_elite/vehicles/wespe_squad"] = {"panzer_elite_feuerleiteinheit_se", "panzer_elite_howitzer_barrage_ability_wespe", "panzer_elite_howitzer_barrage_ability_wespe_airburst", "panzer_elite_howitzer_barrage_ability_wespe_fern"},
+		},
+	},
+}
+-- @END
+
+local me = Game_GetLocalPlayer()
+local watched = {}
+for i = 1, World_GetPlayerCount() do
+	local player = World_GetPlayerAt(i)
+	if player ~= me then
+		local race = Player_GetRaceName(player)
+		table.insert(watched, {player = player, race = race, name = race .. " " .. i, list = CONTENT[race], units = {}, builds = {}, research = {}, packages = {}, abilities = {},
+			known = {}, born = {}, made = 0, last = 0})
+	end
+end
+local ids = {}
+local function id(kind, path)
+	if ids[kind .. path] == nil then
+		local maker = kind == "squad" and BP_GetSquadBlueprint or BP_GetEntityBlueprint
+		local ok, bp = pcall(maker, (kind == "squad" and "sbps/races/" or "ebps/races/") .. path .. ".lua")
+		ids[kind .. path] = ok and bp ~= nil and BP_GetID(bp) or false
+	end
+	return ids[kind .. path]
+end
+local blueprints = {}
+local function upgrade(path)
+	if blueprints["u" .. path] == nil then local ok, bp = pcall(BP_GetUpgradeBlueprint, "upgrade/" .. path .. ".lua") blueprints["u" .. path] = ok and bp or false end
+	return blueprints["u" .. path]
+end
+local function ability(path)
+	if blueprints["a" .. path] == nil then local ok, bp = pcall(BP_GetAbilityBlueprint, "abilities/" .. path .. ".lua") blueprints["a" .. path] = ok and bp or false end
+	return blueprints["a" .. path]
+end
+local function count(table_, key) table_[key] = (table_[key] or 0) + 1 end
+
+-- Squads by blueprint: path of each id of an army, for the units and for the orders.
+for _, w in ipairs(watched) do
+	w.unit_of, w.orders_of, w.build_of = {}, {}, {}
+	for _, path in ipairs(w.list.units) do if id("squad", path) then w.unit_of[id("squad", path)] = path end end
+	for path, orders in pairs(w.list.abilities) do if id("squad", path) then w.orders_of[id("squad", path)] = orders end end
+	for _, path in ipairs(w.list.builds) do if id("entity", path) then w.build_of[id("entity", path)] = path end end
+end
+
+local function lookAtSquads()
+	for _, w in ipairs(watched) do
+		SGroup_ForEach(Player_GetSquads(w.player), function(gid, idx, squad)
+			local game_id = Squad_GetGameID(squad)
+			if not w.known[game_id] then
+				w.known[game_id] = true
+				local path = w.unit_of[BP_GetID(Squad_GetBlueprint(squad))]
+				count(w.units, path or ("+" .. BP_GetName(Squad_GetBlueprint(squad))))
+				w.made = w.made + 1
+				w.born[game_id] = World_GetGameTime()
+				w.last = World_GetGameTime()
+			end
+			for _, path in ipairs(w.list.packages) do
+				if not w.packages[path] and upgrade(path) and Squad_HasUpgrade(squad, upgrade(path)) then w.packages[path] = math.floor(World_GetGameTime() / 60) end
+			end
+		end)
+		for _, path in ipairs(w.list.research) do
+			if not w.research[path] and upgrade(path) and Player_HasUpgrade(w.player, upgrade(path)) then w.research[path] = math.floor(World_GetGameTime() / 60) end
+		end
+		EGroup_ForEach(Player_GetEntities(w.player), function(gid, idx, entity)
+			local path = w.build_of[BP_GetID(Entity_GetBlueprint(entity))]
+			local game_id = "e" .. Entity_GetGameID(entity)
+			if path and not w.known[game_id] then w.known[game_id] = true count(w.builds, path) end
+		end)
+	end
+end
+local doing = {}
+local function lookAtOrders()
+	for _, w in ipairs(watched) do
+		SGroup_ForEach(Player_GetSquads(w.player), function(gid, idx, squad)
+			local orders = w.orders_of[BP_GetID(Squad_GetBlueprint(squad))]
+			if not orders or Squad_Count(squad) == 0 then return end
+			for _, path in ipairs(orders) do
+				if ability(path) then
+					local ok, now = pcall(Squad_IsDoingAbility, squad, ability(path))
+					local key = Squad_GetGameID(squad) .. path
+					now = ok and now == true
+					if now and not doing[key] then count(w.abilities, path) end
+					doing[key] = now or nil
+				end
+			end
+		end)
+	end
+end
+local function report(w, kind, wanted)
+	local came, never = {}, {}
+	for _, path in ipairs(wanted) do
+		if w[kind][path] then table.insert(came, path .. "=" .. w[kind][path]) else table.insert(never, path) end
+	end
+	for path, number in pairs(w[kind]) do if string.sub(path, 1, 1) == "+" then table.insert(came, path .. "=" .. number) end end
+	for label, list in pairs({came = came, never = never}) do
+		local line = ""
+		for _, item in ipairs(list) do
+			if string.len(line) + string.len(item) > 700 then TZ_Log("info", "usage|" .. w.name .. "|" .. kind .. "|" .. label .. "|" .. line) line = "" end
+			line = line .. (line == "" and "" or " ") .. item
+		end
+		if line ~= "" then TZ_Log("info", "usage|" .. w.name .. "|" .. kind .. "|" .. label .. "|" .. line) end
+	end
+	TZ_Log("info", "total|" .. w.name .. "|" .. kind .. "|" .. table.getn(came) .. " of " .. table.getn(wanted))
+end
+
+-- What each of a player's producers is working on, so that an AI that makes nothing shows why.
+local function queues(player)
+	local list = {}
+	EGroup_ForEach(Player_GetEntities(player), function(gid, idx, entity)
+		local ok, items = pcall(TZ_ProductionQueue, entity)
+		local producer = string.gsub(string.gsub(BP_GetName(Entity_GetBlueprint(entity)), "^.*[/\\]", ""), ".lua", "")
+		if not ok or (table.getn(items) == 0 and not Entity_HasProductionQueue(entity)) then return end
+		local names = {}
+		for _, item in ipairs(items) do
+			local known, name = pcall(BP_GetName, item)
+			local short = string.gsub(string.gsub(tostring(known and name or "?"), "^.*[/\\]", ""), ".lua", "")
+			table.insert(names, short)
+		end
+		table.insert(list, producer .. " [" .. table.concat(names, " ") .. "]")
+	end)
+	return table.concat(list, " ")
+end
+
+local steps = {
+	{name = "ready", run = function()
+		TZ_Check("three AI players play", table.getn(watched) == 3, table.getn(watched))
+		pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+		Rule_AddInterval(lookAtSquads, 5)
+		Rule_AddInterval(lookAtOrders, 0.5)
+	end},
+}
+for minute = 1, MINUTES do
+	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function()
+		local parts = {}
+		for _, w in ipairs(watched) do
+			if rich then
+				for resource, amount in pairs({[RT_Manpower] = 1500, [RT_Munition] = 500, [RT_Fuel] = 400}) do
+					Player_SetResource(w.player, resource, math.min(6000, Player_GetResource(w.player, resource) + amount))
+				end
+				if minute == 1 then Player_SetResource(w.player, RT_Command, 30) end
+				local old = {}
+				SGroup_ForEach(Player_GetSquads(w.player), function(gid, idx, squad)
+					local born = w.born[Squad_GetGameID(squad)]
+					if born and World_GetGameTime() - born > WORN and not string.find(BP_GetName(Squad_GetBlueprint(squad)), "hq") then table.insert(old, squad) end
+				end)
+				for _, squad in ipairs(old) do Squad_Kill(squad) end
+			end
+			table.insert(parts, string.format("%s: %d made, %d held, population %.0f, %.0f/%.0f/%.0f", w.name, w.made, SGroup_CountSpawned(Player_GetSquads(w.player)),
+				Player_GetCurrentPopulation(w.player, CT_Personnel), Player_GetResource(w.player, RT_Manpower), Player_GetResource(w.player, RT_Munition), Player_GetResource(w.player, RT_Fuel)))
+		end
+		TZ_Log("info", "minute " .. minute .. ": " .. table.concat(parts, "; "))
+		for _, w in ipairs(watched) do TZ_Log("info", "queues " .. minute .. " " .. w.name .. ": " .. queues(w.player)) end
+	end})
+end
+TZ_Append(steps, {{name = "reported", run = function()
+	local line = ""
+	for kind, number in pairs(Hedgefire_AIOrders and Hedgefire_AIOrders.given or {}) do line = line .. kind .. " " .. number .. ", " end
+	TZ_Log("info", "orders given by Hedgefire's rule: " .. line)
+	for _, w in ipairs(watched) do
+		report(w, "units", w.list.units)
+		report(w, "builds", w.list.builds)
+		report(w, "research", w.list.research)
+		report(w, "packages", w.list.packages)
+		local orders, seen = {}, {}
+		for _, list in pairs(w.list.abilities) do for _, path in ipairs(list) do if not seen[path] then seen[path] = true table.insert(orders, path) end end end
+		table.sort(orders)
+		report(w, "abilities", orders)
+		TZ_Check(w.name .. " plays on", w.last > (MINUTES - 10) * 60, "its last unit at second " .. math.floor(w.last))
+	end
+end}})
+TZ_Run(steps)

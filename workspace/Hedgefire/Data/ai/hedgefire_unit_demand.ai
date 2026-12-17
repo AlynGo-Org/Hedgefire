@@ -1,0 +1,65 @@
+----------------------------------------------------------------------------------------------------
+-- Which units the AI wants, beyond the stock rating (docs/ai-usage.md). Blitzkrieg wrote a rule per unit for its AI; here
+-- the stock rating still decides, and two rules are added to the stock demand of each army:
+-- - a unit the player has not had yet in this game is wanted more (`new_unit` times its demand), so that a game
+--   shows more of an army than its best-rated few;
+-- - a unit whose worth is not in its guns, which the stock rating puts at nothing, is wanted one at a time once there
+--   is somebody to help (`support`: the ambulances, the ammunition carriers, the repair carrier, the Tank Commander).
+-- Written by hand; imported by the mod's copy of default.ai (config/ai-scripts.json) after the stock unit rules.
+----------------------------------------------------------------------------------------------------
+
+hedgefire_unit_demand = {new_unit = 0.5, support = 12, had = {}}
+
+local function squad(path)
+	return BP_GetID(BP_GetSquadBlueprint("sbps/races/" .. path .. ".lua"))
+end
+local function with_infantry()
+	return cache.infantry_count ~= nil and cache.infantry_count > 3
+end
+-- The AI's own tanks: what a Tank Commander boards and a repair carrier mends.
+local heavy = AI_GetUnitClassID("aiclass_heavy_vehicle")
+local function with_tanks()
+	local count = 0
+	SGroup_ForEach(Player_GetSquads(s_self_modplayer), function(gid, idx, one)
+		if SquadStats_GetClass(Squad_GetBlueprint(one)) == heavy then count = count + 1 end
+	end)
+	return count > 0
+end
+
+hedgefire_unit_demand.supports = {
+	[squad("allies/vehicles/wc54_dodge_squad")] = with_infantry,
+	[squad("allies/vehicles/deuce_and_a_half_cckw_squad_ammo")] = with_infantry,
+	[squad("allies/soldiers/tank_commander")] = with_tanks,
+	[squad("allies_commonwealth/vehicles/c15ta_sanni_truck_squad")] = with_infantry,
+	[squad("allies_commonwealth/vehicles/bren_carrier_re_repair_squad")] = with_tanks,
+	[squad("allies_commonwealth/soldiers/tank_commander")] = with_tanks,
+	[squad("axis/vehicles/halftrack_sdkfz_11_squad")] = with_infantry,
+	[squad("axis/soldiers/panzerkommandant_squad_def")] = with_tanks,
+	[squad("axis_panzer_elite/vehicles/251_sanni_halftrack_squad")] = with_infantry,
+	[squad("axis_panzer_elite/soldiers/panzerkommandant_squad")] = with_tanks,
+}
+
+-- What is added to a unit's demand, the stock rule's answer given.
+function hedgefire_unit_demand.offset(pbg, demand, offset)
+	local data = hedgefire_unit_demand
+	local id = BP_GetID(pbg)
+	if UtilPBG_CountTotal(pbg) > 0 then data.had[id] = true end
+	local support = data.supports[id]
+	if support ~= nil then
+		if UtilPBG_CountTotal(pbg) > 0 or not support() then return DEMAND_NeverBuild end
+		return data.support
+	end
+	if not data.had[id] and demand > 0 then return offset + demand * data.new_unit end
+	return offset
+end
+
+local function wrap(name)
+	local stock = _G[name]
+	_G[name] = function(pbg, demand)
+		return hedgefire_unit_demand.offset(pbg, demand, stock(pbg, demand))
+	end
+end
+wrap("Allied_SpecialUnitDemand")
+wrap("AlliedCW_SpecialUnitDemand")
+wrap("Axis_SpecialUnitDemand")
+wrap("AxisPE_SpecialUnitDemand")

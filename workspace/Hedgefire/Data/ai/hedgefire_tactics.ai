@@ -15,3 +15,16 @@
 function TacticFilter_TrivialReject(squad)
 	return false
 end
+
+-- When a squad calls men or a gun in (docs/ai-usage.md; the 101st's Observation Squad and HQ squad): while nobody
+-- fights it, the player has room for the men and keeps `spare` manpower above the price of any of the calls.
+hedgefire_call_in = {price = 350, spare = 150, room = 6}
+function TacticDemand_HedgefireCallIn(squad, near_entities, near_squads)
+	local data = hedgefire_call_in
+	local manpower = AIResource_GetCurrentResources(s_selfplayer).manpower
+	local room = AIResource_GetMaxPopulation(s_selfplayer, CT_Personnel) - AIResource_GetCurrentPopulation(s_selfplayer, CT_Personnel)
+	if manpower < data.price + data.spare or room < data.room or TacticFilter_InCombat(squad) then
+		return -s_demand_increment
+	end
+	return s_demand_increment
+end

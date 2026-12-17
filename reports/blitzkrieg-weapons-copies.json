@@ -3242,6 +3242,12 @@
       ]
     },
     {
+      "file": "abilities/creeping_barrage_81mm_mortar.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
       "layers": [
         "veterancy",
@@ -3368,6 +3374,12 @@
         "veterancy",
         "squad weapons",
         "garrison height"
+      ]
+    },
+    {
+      "file": "abilities/ally_m1a1_barrage_ability.rgd",
+      "layers": [
+        "AI tactics"
       ]
     },
     {
@@ -3672,6 +3684,12 @@
       ]
     },
     {
+      "file": "abilities/axis_lig18_barrage_ability.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "ebps/races/axis/vehicles/75mm_leig18.rgd",
       "layers": [
         "crew flight",
@@ -3755,6 +3773,12 @@
         "veterancy",
         "squad weapons",
         "garrison height"
+      ]
+    },
+    {
+      "file": "abilities/panzer_elite_50mm_mortar_barrage.rgd",
+      "layers": [
+        "AI tactics"
       ]
     },
     {
@@ -4495,7 +4519,7 @@
     {
       "file": "abilities/creeping_barrage_81mm_mortar.rgd",
       "from": "abilities/creeping_barrage_81mm_mortar.rgd",
-      "sha256": "995fed94060a53d4913fde59de39ce528fc3a047a5106c04849f8e3738c8ce7d"
+      "sha256": "4120be7d58b90192e3ffc479b3cf64c1f7eb92a11ef5a46842dcb83814f8e0e8"
     },
     {
       "file": "weapon/allies/ballistic_weapon/mortar/m1_80mm_mortar_barrage.rgd",
@@ -4655,7 +4679,7 @@
     {
       "file": "abilities/ally_m1a1_barrage_ability.rgd",
       "from": "abilities/ally_m1a1_barrage_ability.rgd",
-      "sha256": "b8b2bc0570c20d328b03b46c1d13c9f2905b0bbfd1a4ccf99217bfc21b21ac6c"
+      "sha256": "36e8ff6c0c7ff8da72214237f7655230f6b1e8a4b26af99f73073af52a227f6d"
     },
     {
       "file": "weapon/allies/ballistic_weapon/howitzer/m1a1_75mm_gun_barrage.rgd",
@@ -5060,7 +5084,7 @@
     {
       "file": "abilities/axis_lig18_barrage_ability.rgd",
       "from": "abilities/axis_lig18_barrage_ability.rgd",
-      "sha256": "edef29f202aea2c54d0919ecf7ae2622f57ed11e860f00c44fe0d61b0a7cf4bd"
+      "sha256": "632bdfd9405b3691c26df5ce119ffbed949abac18902bf19153f308978aaefbd"
     },
     {
       "file": "ebps/races/axis/vehicles/75mm_leig18.rgd",
@@ -5145,7 +5169,7 @@
     {
       "file": "abilities/panzer_elite_50mm_mortar_barrage.rgd",
       "from": "abilities/panzer_elite_50mm_mortar_barrage.rgd",
-      "sha256": "d74cefa98290fbbbf3de465ccf51de4b8b11e336f03fb5f728baedfb31167323"
+      "sha256": "22d24b54dd42229e3e74dbe483486ce024b73a163a45bed8d099e0ad212c1fd7"
     },
     {
       "file": "weapon/axis/ballistic_weapon/mortar/grw36_50mm_mortar.rgd",

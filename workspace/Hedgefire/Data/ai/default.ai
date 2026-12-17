@@ -37,6 +37,9 @@ import( 'hedgefire_weapon_purchase.ai' )
 import( 'hedgefire_blitzkrieg_ai.ai' )
 import( 'hedgefire_tactics.ai' )
 import( 'hedgefire_company_commanders.ai' )
+import( 'hedgefire_defences.ai' )
+import( 'hedgefire_unit_demand.ai' )
+import( 'hedgefire_tech_demand.ai' )
 
 ------------------------------------------------------------
 -- globals

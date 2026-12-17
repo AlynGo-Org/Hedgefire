@@ -1,0 +1,92 @@
+# The AI uses everything
+
+Asked by the owner on 2026-12-17: "all these abilities, vehicles and new groups that were added must also be used by the AI like a
+normal player. All the abilities." It covers what is there today and every group that still comes
+([blitzkrieg-remaining.md](blitzkrieg-remaining.md)): a group is finished when the AI uses it too.
+
+Status: **built and verified in game on 2026-12-17** for what Hedgefire has today ([plan](plans/2026-12-17-ai-usage.md)).
+
+## How an AI player decides (read in the stock scripts, `WW2Data.sga`, 2026-12-17)
+
+| What | Who decides | What a new thing needs |
+| --- | --- | --- |
+| A unit | `strategy_unit_purchase.ai`: every squad its buildings can make, by the squad's class rating, what its weapons are good against, and a rule per named unit; fewer the more of it there are | a class rating above 0, and not to be beaten every time by a rating far above the others |
+| A commander node, an army-wide call | `strategy_command_tree.ai`, `player_abilities.ai`: the company's table of abilities | a line in `ai/hedgefire_company_commanders.ai` |
+| A defence, a post | `strategy_defence_purchase.ai`: **a list per army**, by name | a line in that list |
+| Research | `strategy_tech_purchase.ai`: every upgrade its buildings sell, at random within what it can pay | nothing |
+| A squad's package | `strategy_addon_purchase.ai`: every package its squads can buy, by rating | nothing |
+| An order of a squad | the engine, from the ability's own `ai_tactic`: a priority, when (`tactic_demand`, `tactic_filter`), during what (`class_list`) and at whom (the target filters) | a priority of 0 or more, with functions that answer |
+| A toggle that depends on what the squad does next (an ambush, a firing position) | nobody: the stock game and Blitzkrieg switch these off for the AI (priority -1) | Hedgefire's own rule |
+
+Blitzkrieg rewrote the first and the third for its units (a rule per unit, lists with its emplacements) and left the last to the
+player. Of the orders the four armies' squads have in Hedgefire, 265 are on for the AI and **143 are off** (2026-12-17).
+
+## Design
+
+1. **A watch first.** `ai_usage` lets three AI players play and lists, per army, every unit, defence, research, package
+   and order that came and that never came; `scripts/list-ai-content.js` writes what there is to watch. It measures before and after.
+2. **Defences**: `Data/ai/hedgefire_defences.ai` adds what Hedgefire's armies can build to the stock lists, with Blitzkrieg's
+   limits and conditions (a gun emplacement only against vehicles).
+3. **Orders the engine's tactics can give**: the ability's `ai_tactic`, set by one layer (`scripts/lib/ai-tactics.js`) on copies and
+   stock files alike, with the stock game's functions and priorities of the same kind of order (a barrage as the British mortar's, a
+   mark as the British "Button Enemy Vehicle").
+4. **Orders that need a state**: one SCAR module, `Data/scar/hedgefire_ai_orders.scar`, for AI players only and only in games with a win
+   condition (the campaign's AI squads follow their mission). The order is the player's own (`Cmd_Ability`): checked, paid and recharged
+   as a player's click.
+5. **Units** the AI never makes because the stock rating is 0 (ambulances, ammunition trucks, the Tank Commander) get a demand
+   of one at a time, with a condition; a unit not had yet in the game is wanted half as much again; a second production building is
+   built once the purse is full (`hedgefire_unit_demand.ai`, `hedgefire_tech_demand.ai`).
+
+## The orders that were off
+
+Settings and reasons: `config/ai-usage.json`.
+
+| Now | Orders |
+| --- | --- |
+| The engine gives it, by a tactic (`tactics`) | 39: mortar, gun and rocket barrages, fire on one target together, marks, aimed fire, shots at a vehicle or a squad, smoke, sprints out of fire, the paratroopers' drops |
+| The rule gives it (`orders`) | 74 buttons: 31 ambushes, 9 firing positions, 7 anti-aircraft positions, 7 of cover (hull down, hold position), 3 of watching (binoculars, the Hummel's rapid fire), the aid station, the infantry's speed beside a vehicle, the Goliath, 3 pages of orders, 8 "follow", 4 traps; a Tank Commander boards a tank |
+| Left to the player (`left_off`) | 32, with the reason of each: what only holds a player's own plan (hold fire, hold facing, the machine gun's fire mode, the turret's direct fire, the bulldozer), the retreat points, the counter-battery fire at guns heard, the sabotage of a point both sides use |
+| Nobody can give it | 1: the Stormtrooper backup squad's "follow", on a second page the squad has no button for, in Blitzkrieg too (`unreachable` in the build's report) |
+
+`scripts/build-ai-usage.js --check` refuses an order that is off and in none of the three lists, so that nothing added later is
+forgotten.
+
+The rule's times (seconds and metres) are in `orders.times`: a squad takes a position after standing 5 s, leaves it as soon as the AI
+sends it away, and holds one that hears no order to move (hold position, a firing position) 25 s at most.
+
+## Measured
+
+`ai_usage`, three AI players (Hard), 2026-12-17. The rich run (`--part rich`, 25 game minutes) gives each AI resources every minute
+and takes its squads after four minutes, so that only its own choice keeps it from a thing; in an ordinary game it has less of everything.
+
+| Army | Before (rich) | After (rich) |
+| --- | --- | --- |
+| US | | 31 and 29 of 52 units, 39 and 38 of 139 orders; the Airborne Company's eight drops, the Crocodile, the Hellcat, the Tank Commander |
+| British | 10 of 50 units, 3 of 108 orders | 26 of 50 units, 18 of 108 orders; its partner, beaten back to the first truck, 13 and 7 |
+| Wehrmacht | 13 and 14 of 67 units, 7 and 6 of 131 orders | 20 and 29 of 67 units, 12 and 14 of 131 orders; against two US AIs 22 and 15 |
+| Panzer Elite | | 12 of 63 units, 11 of 122 orders, its base lost in minute 20 |
+
+Runs: before `20261217T124403Z`; after `20261217T150228Z` (Wehrmacht), `152244Z` (British, Panzer Elite), `153359Z` (US). In an
+ordinary game before the change the Wehrmacht made 6 units of 67 in forty minutes (`121641Z`).
+
+No single game shows everything: an AI takes one company of three, loses what stands, and is dealt its units by chance among the
+eight it rates best. That an order works is not left to that chance: `ai_orders` puts every squad with such orders in an AI's
+hands and in the situation that asks for it.
+
+## Files
+
+| File | What |
+| --- | --- |
+| `config/ai-usage.json` | the orders by tactic, by rule and left off, with the reasons; the rule's times |
+| `scripts/build-ai-usage.js` | the stock abilities and the SCAR module; `--check` |
+| `scripts/lib/ai-tactics.js` | the tactics layer, applied by every build that writes an ability |
+| `scripts/templates/ai-orders.scar` | the rule |
+| `scripts/lib/ai-content.js`, `scripts/list-ai-content.js` | what there is to make, build, buy and order; the lists of the watch |
+| `Data/ai/hedgefire_*.ai` | tactics, defences, unit and building demand, the companies' calls; imported by the mod's `default.ai` (`config/ai-scripts.json`) |
+| `tests/runtime/cases/ai_usage.scar`, `ai_orders.scar` | the watch; the orders one by one |
+
+## Known limits
+
+- The 120 mm mortar's airburst fuze stays the player's: a move ordered in the same second as the toggle pins the team for good, a defect
+  a player can meet too ([blitzkrieg-weapons.md](blitzkrieg-weapons.md), [roadmap.md](roadmap.md)).
+- The campaign's AI squads get no orders from the rule: they follow their mission.

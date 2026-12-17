@@ -1,0 +1,42 @@
+----------------------------------------------------------------------------------------------------
+-- The defences and posts Hedgefire adds, for the AI (docs/ai-usage.md): the stock AI builds only what
+-- ai/strategy_defence_purchase.ai lists by name for its army, so each new one joins that list, as Blitzkrieg lists its
+-- own. The engine's Construction_CanConstruct keeps the AI to what its commander nodes and buildings allow; `limit` and the
+-- conditions follow Blitzkrieg's list, on the stock scale of demand (5 to 10, and demand_pref on top).
+-- Written by hand; imported by the mod's copy of default.ai (config/ai-scripts.json).
+----------------------------------------------------------------------------------------------------
+
+local function building(army, name)
+	return BP_GetEntityBlueprint("ebps/races/" .. army .. "/buildings/" .. name .. ".lua")
+end
+
+-- A gun against vehicles only once an enemy has some, and a nest for guns or mortars only with infantry to hold the ground.
+local function against_vehicles()
+	return hedgefire_weapon_purchase ~= nil and hedgefire_weapon_purchase.enemy_vehicles()
+end
+
+local function add(list, entries)
+	for i = 1, table.getn(entries) do
+		local entry = entries[i]
+		entry.buildstyle = entry.buildstyle or BS_Defend
+		entry.demand_type = DEMAND_Building
+		table.insert(list, entry)
+	end
+end
+
+add(s_defend_structures_allied, {
+	{pbg = building("allies", "machine_gun_nest_50cal"), demand_pref = 5, limit = 2, condition_func = HasInfantry},
+	{pbg = building("allies", "anti_tank_gun_nest"), demand_pref = 7, limit = 2, condition_func = against_vehicles},
+	{pbg = building("allies", "mortar_gun_nest"), demand_pref = 6, limit = 1, condition_func = HasInfantry},
+	{pbg = building("allies", "howitzer_gun_nest"), demand_pref = 7, limit = 1},
+	{pbg = building("allies", "allies_slit_trench"), demand_pref = 1, limit = 2, condition_func = HasInfantry},
+})
+add(s_securing_structures_allied, {
+	{pbg = building("allies", "secure_structure_nest"), buildstyle = BS_Secure},
+})
+
+add(s_defend_structures_allied_cw, {
+	{pbg = building("allies_commonwealth", "bofors_gun_nest"), demand_pref = 3, limit = 2},
+	{pbg = building("allies_commonwealth", "slit_trench"), demand_pref = 1, limit = 2, condition_func = HasInfantry},
+	{pbg = building("allies_commonwealth", "casualty_clearing_station"), buildstyle = BS_NearBase, demand_pref = 2, limit = 1, condition_func = HasInfantry},
+})

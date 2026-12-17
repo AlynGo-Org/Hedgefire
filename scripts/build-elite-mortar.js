@@ -22,6 +22,7 @@ const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
 const garrisonOccupants = require('./lib/garrison-occupants');
 const crewFlight = require('./lib/crew-flight');
+const aiTactics = require('./lib/ai-tactics');
 const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.TXT')]);
 const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
 const destination = path.join(kit, 'workspace/Hedgefire/DataAttrib/attrib');
@@ -238,6 +239,8 @@ barrage.set('ability_bag.range', barrage.get('ability_bag.range') * config.range
 barrage.set('ability_bag.action_list.start_target_actions.action_01.num_salvo', config.barrage_shells);
 barrage.set('ability_bag.cost.munition', config.barrage_munition);
 barrage.set('ability_bag.recharge_time', config.barrage_recharge_seconds);
+// The AI fires it as the other mortars' (docs/ai-usage.md).
+assert(aiTactics.apply(files.barrage, barrage.data), `${files.barrage}: the AI tactics layer must apply to the heavy mortar's barrage`);
 barrage.set('ability_bag.ui_info.screen_name', id(5)).set('ability_bag.ui_info.help_text', id(6)).set('ability_bag.ui_info.extra_text', id(7));
 const smoke = new Asset('abilities/ally_mortar_smoke_barrage.rgd', files.smoke);
 smoke.set('ability_bag.range', smoke.get('ability_bag.range') * config.range_multiplier);

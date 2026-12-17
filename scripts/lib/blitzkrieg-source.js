@@ -10,7 +10,7 @@
 // - scale(bag, statistics, ranges, rangeFactor): a weapon bag on the stock scale (`copies.scale`);
 // - referenceBags(relative): the stock and Blitzkrieg versions of a reference weapon's bag;
 // - applyLayers(relative, data, resolve): every squad layer on a copied squad, the crew flight and crew population
-//   layers on a copied entity, as each squad-writing build applies them, and the Blitzkrieg vehicles layer on any copy
+//   layers on a copied entity, the AI tactics layer on a copied ability, as each squad-writing build applies them, and the Blitzkrieg vehicles layer on any copy
 //   a building's layout places: the names of those that changed it.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -26,6 +26,7 @@ const garrisonOccupants = require('./garrison-occupants');
 const unitIcons = require('./unit-icons');
 const crewFlight = require('./crew-flight');
 const crewPopulation = require('./crew-population');
+const aiTactics = require('./ai-tactics');
 const blitzkriegVehicles = require('./blitzkrieg-vehicles');
 
 function createSource(copies) {
@@ -130,6 +131,7 @@ function createSource(copies) {
     }
     if (relative.startsWith('ebps/') && crewFlight.apply(relative, data)) applied.push('crew flight');
     if (crewPopulation.apply(relative, data)) applied.push('crew population');
+    if (aiTactics.apply(relative, data)) applied.push('AI tactics');
     if (relative.startsWith('ebps/') && garrisonOccupants.apply(relative, data)) applied.push('structure occupants');
     // A squad, research or submenu toggle a building of Blitzkrieg's vehicles places (its cell and page).
     if (blitzkriegVehicles.apply(relative, data)) applied.push('blitzkrieg vehicles');

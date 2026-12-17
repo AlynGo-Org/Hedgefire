@@ -126,8 +126,8 @@
       "file": "abilities/hedgefire_heavy_mortar_barrage.rgd",
       "template": "abilities/ally_sync_mortar_barrage.rgd",
       "template_sha256": "285d701d32b18209cd53f63f7806e7426ae2d0376ca360daf71af81892f53c9d",
-      "sha256": "a7e2d86423e7d644751eda59d222281dae284b8a661013654ac01ab612a40dbe",
-      "bytes": 8555
+      "sha256": "d648cb4cbde11a815b72f19d77ac33c0e6725d018409f0c8a71d11ee44f0f98a",
+      "bytes": 8563
     },
     {
       "file": "abilities/hedgefire_heavy_mortar_smoke.rgd",

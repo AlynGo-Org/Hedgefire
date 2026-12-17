@@ -120,8 +120,10 @@
       "name": "TacticFilter_AttackedAndLowHealthVehicle",
       "from": "data/ai/tactics/tactics-filters.ai",
       "named_by": [
+        "abilities/commonwealth_flank_speed_bonus.rgd",
         "abilities/defensive_smokecloud_sherman.rgd",
-        "abilities/defensive_smokecloud_sherman_m4.rgd"
+        "abilities/defensive_smokecloud_sherman_m4.rgd",
+        "abilities/pe_overdrive.rgd"
       ]
     },
     {

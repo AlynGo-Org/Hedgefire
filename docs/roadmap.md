@@ -236,3 +236,17 @@ accepted for every army. The last scene, base reinforcement in the Wehrmacht bas
 | 11 | (From the `blitzkrieg_vehicles` scene.) The game froze with a fatal SCAR error as a 57 mm gun was released | [squad-weapons.md](squad-weapons.md#crews-at-their-gun-found-and-fixed-2026-12-16) | A fault of row 8's rule beside an ammunition truck, every army's towed guns; fixed 2026-12-16 |
 | 12 | (From the Wehrmacht's `blitzkrieg_vehicles` scene.) The tanks have a place for a man who gives them an ability; in which building is he made? | [tank-commander.md](tank-commander.md) | In none: the vehicles came without Blitzkrieg's Tank Commander. Built 2026-12-16, every army, with a place in the stock tanks too; accepted 2026-12-17 |
 | 13 | It seems there are still abilities of Blitzkrieg the mod lacks | [blitzkrieg-remaining.md](blitzkrieg-remaining.md) | Surveyed 2026-12-16; the owner chose all seven groups the same day, the Company Commander trees above all ([decisions and order](blitzkrieg-remaining.md#decisions-owner-2026-12-16)); group by group: the US trees built and verified on 2026-12-17, waiting for the owner's look ([as built](company-commanders.md#as-built-us-2026-12-17)) |
+
+## Requests of 2026-12-17
+
+Raised by the owner in the US `company_commanders` scene, with all 30 command points spent.
+
+| # | Request | Design | Status |
+| --- | --- | --- | --- |
+| 1 | A kill still shows its experience on the map when the whole tree is bought | [company-commanders.md](company-commanders.md#design-2026-12-17) | Built and verified 2026-12-17 |
+| 2 | A weapon served by infantry takes as much of the population as it has men on the screen; find every one and fix it | [crew-population.md](crew-population.md) | Built and verified 2026-12-17, every army |
+| 3 | The AI uses every added ability, vehicle and squad, as a normal player would | [ai-usage.md](ai-usage.md) | Built and verified 2026-12-17 for what the mod has; part of every later group's definition of done |
+
+**Found while testing, open:** the Panzer Elite's 120 mm mortar. A move ordered in the same second as its airburst fuze is switched
+pins the team where it stands for good (`probe_heavy_mortar_move`: 0 m in 30 s; 12 s after the switch it moves). Blitzkrieg's own data;
+the AI does not use the fuze until it is fixed.

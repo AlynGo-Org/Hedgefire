@@ -18,6 +18,7 @@ start-up intro in place of the stock logos (`docs/intro.md`).
 US and Wehrmacht snipers now use 1 population instead of 4, including their
 campaign variants. See `docs/sniper-population.md` for scope and verification. Every weapon a crew
 serves takes as much population as it has men (`docs/crew-population.md`).
+The AI uses what the mod adds, its squads' orders included (`docs/ai-usage.md`).
 A separate six-person US elite mortar section is available from the Weapons
 Support Center with the Infantry Company doctrine, one at a time, with 25-pounder shell damage
 and triple mortar range. See `docs/elite-mortar.md` for its composition, price and verification

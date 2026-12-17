@@ -1963,7 +1963,7 @@
     },
     {
       "file": "Data/scar/scarutil.scar",
-      "sha256": "b898ba600e8f02f1960f092463032ea9a70918d2c3379cc49c37213e66d256fb"
+      "sha256": "de4c60db29afeccaae5b8d5f6b39f75f280069c3673ab434582218ac8e7a35a0"
     },
     {
       "file": "Data/ai/hedgefire_weapon_purchase.ai",
@@ -1971,7 +1971,7 @@
     },
     {
       "file": "Data/ai/default.ai",
-      "sha256": "56d29845bbddc2ad8cc9036e30ab1f8b81e69a2ec000d259d913f01827a397a1"
+      "sha256": "640e2c6fb3391e01e65bc5ba0234960ce818f2c466bef3ecf4a88b6a9bd7ff46"
     },
     {
       "file": "Data/ai/rules_tech_purchase.ai",

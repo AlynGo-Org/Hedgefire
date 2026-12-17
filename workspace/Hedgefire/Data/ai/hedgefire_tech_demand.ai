@@ -1,0 +1,49 @@
+----------------------------------------------------------------------------------------------------
+-- Which production buildings the AI puts up (docs/ai-usage.md). The stock AI stops at one building of a tier: with a
+-- Wehrmacht Quarters and fuel it never builds the Krieg Barracks, and with the Sturm Armory never the next. Hedgefire's
+-- buildings each make a dozen things, so an AI with one of them never shows most of its army. Blitzkrieg has its AI build
+-- them all, whatever it costs; here the stock order stands, and a building the stock rule refuses is wanted after all
+-- once the AI has an army in the field and the resources to spare. Easy keeps the stock rule.
+-- Written by hand; imported by the mod's copy of default.ai (config/ai-scripts.json) after the stock building rules.
+----------------------------------------------------------------------------------------------------
+
+hedgefire_tech_demand = {manpower = 700, fuel = 90, army = 5, demand = 3}
+
+local function building(path)
+	return BP_GetID(BP_GetEntityBlueprint("ebps/races/" .. path .. ".lua"))
+end
+hedgefire_tech_demand.buildings = {
+	[building("allies/buildings/barracks")] = true,
+	[building("allies/buildings/support_weapons")] = true,
+	[building("allies/buildings/motorpool")] = true,
+	[building("allies/buildings/2nd_motorpool")] = true,
+	[building("allies/buildings/quarter_master")] = true,
+	[building("axis/buildings/basic_support")] = true,
+	[building("axis/buildings/platoon_support_building")] = true,
+	[building("axis/buildings/company_support_building")] = true,
+	[building("axis/buildings/battalion_support_building")] = true,
+	[building("axis/buildings/quarter_master")] = true,
+	[building("axis_panzer_elite/buildings/kampfgruppe_kompanie")] = true,
+	[building("axis_panzer_elite/buildings/logistik_kompanie")] = true,
+	[building("axis_panzer_elite/buildings/panzerjager_kommand")] = true,
+	[building("axis_panzer_elite/buildings/panzer_artillerie_kommand")] = true,
+}
+
+-- What is added to a building's demand, the stock rule's answer given.
+function hedgefire_tech_demand.offset(pbg, offset)
+	local data = hedgefire_tech_demand
+	if pbg == nil or offset >= 0 or s_diffLevel == AD_Easy or not data.buildings[BP_GetID(pbg)] then return offset end
+	local resources = AIResource_GetCurrentResources(s_selfplayer)
+	if resources.manpower >= data.manpower and resources.fuel >= data.fuel and (cache.military_non_engineer_count or 0) >= data.army then return data.demand end
+	return offset
+end
+
+local function wrap(name)
+	local stock = _G[name]
+	if stock == nil then return end
+	_G[name] = function(pbg) return hedgefire_tech_demand.offset(pbg, stock(pbg) or 0) end
+end
+wrap("Allied_SpecialTechBuildingRules")
+wrap("AlliedCW_SpecialTechBuildingRules")
+wrap("Axis_SpecialTechBuildingRules")
+wrap("AxisPE_SpecialTechBuildingRules")

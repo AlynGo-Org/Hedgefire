@@ -18177,6 +18177,12 @@
       ]
     },
     {
+      "file": "abilities/mark_target_m20.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "sbps/races/allies/vehicles/m21_halftrack_squad.rgd",
       "layers": [
         "veterancy",
@@ -18352,6 +18358,12 @@
       ]
     },
     {
+      "file": "abilities/ally_incendiary_mortar_barrage_107mm.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "sbps/races/allies/vehicles/jeep_recoilless_squad.rgd",
       "layers": [
         "veterancy",
@@ -18397,6 +18409,12 @@
       ]
     },
     {
+      "file": "abilities/victor_target_ability_vehicle.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
       "layers": [
         "squad weapons",
@@ -18420,6 +18438,12 @@
       "file": "sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.rgd",
       "layers": [
         "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "abilities/mark_target_stuart_recce.rgd",
+      "layers": [
+        "AI tactics"
       ]
     },
     {
@@ -18712,6 +18736,18 @@
       ]
     },
     {
+      "file": "abilities/axis_incendiary_mortar_barrage_halftrack.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
+      "file": "abilities/axis_sync_mortar_barrage_wgr40.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "sbps/races/axis/vehicles/halftrack_sdkfz_11_squad.rgd",
       "layers": [
         "veterancy",
@@ -18740,6 +18776,12 @@
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
         "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "abilities/mark_target_command_piv.rgd",
+      "layers": [
+        "AI tactics"
       ]
     },
     {
@@ -18789,6 +18831,12 @@
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
         "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "abilities/mark_target_stug_iii.rgd",
+      "layers": [
+        "AI tactics"
       ]
     },
     {
@@ -18972,6 +19020,12 @@
       ]
     },
     {
+      "file": "abilities/panzer_elite_feuerleit_ability_se.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_hotchkiss_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
@@ -18998,6 +19052,12 @@
       "layers": [
         "veterancy",
         "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "abilities/panzer_elite_focused_firing_28mm.rgd",
+      "layers": [
+        "AI tactics"
       ]
     },
     {
@@ -19029,6 +19089,12 @@
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
         "blitzkrieg vehicles"
+      ]
+    },
+    {
+      "file": "abilities/mark_target_pe.rgd",
+      "layers": [
+        "AI tactics"
       ]
     },
     {
@@ -19376,6 +19442,12 @@
       ]
     },
     {
+      "file": "abilities/allies_howitzer_fire_he_at_2.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "ebps/races/allies/buildings/allies_slit_trench.rgd",
       "layers": [
         "structure occupants"
@@ -19388,11 +19460,23 @@
       ]
     },
     {
+      "file": "abilities/ally_paradrop_hq_airborne_sniper.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "sbps/races/allies/soldiers/airborne_sniper_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
         "garrison height"
+      ]
+    },
+    {
+      "file": "abilities/ally_paradrop_hq_airborne_engineers.rgd",
+      "layers": [
+        "AI tactics"
       ]
     },
     {
@@ -19413,10 +19497,34 @@
       ]
     },
     {
+      "file": "abilities/ally_paradrop_actual_57mm_at.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
+      "file": "abilities/ally_paradrop_m1a1_howitzer.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad_paradrop.rgd",
       "layers": [
         "veterancy",
         "squad weapons"
+      ]
+    },
+    {
+      "file": "abilities/hedgefire_bk_ally_paradrop_57mm_at.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
+      "file": "abilities/hedgefire_bk_ally_paradrop_ability_airborne_mortar.rgd",
+      "layers": [
+        "AI tactics"
       ]
     },
     {
@@ -19427,6 +19535,12 @@
         "squad weapons",
         "garrison height",
         "unit icon"
+      ]
+    },
+    {
+      "file": "abilities/ally_paradrop_ability_airborne_mg.rgd",
+      "layers": [
+        "AI tactics"
       ]
     },
     {
@@ -19793,7 +19907,7 @@
       "file": "abilities/mark_target_m20.rgd",
       "from": "abilities/mark_target_m20.rgd",
       "gates": 0,
-      "sha256": "bf5b16af280adc31f28bdcae4ddb14c56b3028fe9ca9371abe261ef3ae5d3ddc"
+      "sha256": "bcefeb78a0515b9f21c05c1488d2c0348ebc3335955deb24ecd0291b6414b59a"
     },
     {
       "file": "ebps/races/allies/vehicles/m20_command_vehicle.rgd",
@@ -20813,7 +20927,7 @@
       "file": "abilities/ally_incendiary_mortar_barrage_107mm.rgd",
       "from": "abilities/ally_incendiary_mortar_barrage_107mm.rgd",
       "gates": 0,
-      "sha256": "1dde3468678a62043bf527198d8715625fbdc32fed4306cbc81721a71ba7bd3f"
+      "sha256": "10e1a6fc5880448af184d38ee9ce38b3c615ab7439ac727c05c3174c6dac63db"
     },
     {
       "file": "abilities/ally_sync_mortar_barrage_107mm.rgd",
@@ -21047,7 +21161,7 @@
       "file": "abilities/victor_target_ability_vehicle.rgd",
       "from": "abilities/victor_target_ability_vehicle.rgd",
       "gates": 1,
-      "sha256": "06d769902597df7e8246c9fe4855840a85d8c2a6d1cf2c0b28d82c9d5a3e6a9d"
+      "sha256": "004f5d687e2c13b57ebce86f3fb125c877d1c8e68d484b87a395a4b6c862d2cd"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/bren_carrier_re_repair.rgd",
@@ -21251,7 +21365,7 @@
       "file": "abilities/mark_target_stuart_recce.rgd",
       "from": "abilities/mark_target_stuart_recce.rgd",
       "gates": 0,
-      "sha256": "1f5ba799259bebb2a64de0c6903c25a0bdd8f00a8505b0514af0f18995c8e32a"
+      "sha256": "35e3057a78a19b503fd92e65e922ce61936938b3e3e0b8b1ec0beab96b503ebe"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad_build.rgd",
@@ -22781,13 +22895,13 @@
       "file": "abilities/axis_incendiary_mortar_barrage_halftrack.rgd",
       "from": "abilities/axis_incendiary_mortar_barrage_halftrack.rgd",
       "gates": 0,
-      "sha256": "70ec883841b1961044b717d1de1530516a82c7c63293a8e884bfa31f0747deba"
+      "sha256": "aa4ab708df9f6b0b1025a8e7c139767016ad67fcd94c51b12ee44d5e5e12756e"
     },
     {
       "file": "abilities/axis_sync_mortar_barrage_wgr40.rgd",
       "from": "abilities/axis_sync_mortar_barrage_wgr40.rgd",
       "gates": 0,
-      "sha256": "a9f2f4cdb0170a77d5afda73a149d575a81d04c89d384fd53a36fc510a1a3990"
+      "sha256": "7fb473859769daf360349d2eff3864b9f913b789886dc440c9084a49db7f6415"
     },
     {
       "file": "abilities/axis_feuerleiteinheit_mortar.rgd",
@@ -23063,7 +23177,7 @@
       "file": "abilities/mark_target_command_piv.rgd",
       "from": "abilities/mark_target_command_piv.rgd",
       "gates": 0,
-      "sha256": "affcee0ba37d126932a0007d002ece7bbdaddc3af203541d9b3234a1d2b42411"
+      "sha256": "61d6e9cae74eb4e107d7e1f8cbdd1f37d8975ba3e2b5a94a5d7d7c97ac69eb88"
     },
     {
       "file": "weapon/axis/ballistic_weapon/tank_gun/kwk40_l48_75mm_pziv_gun_handcrafted_commander.rgd",
@@ -23267,7 +23381,7 @@
       "file": "abilities/mark_target_stug_iii.rgd",
       "from": "abilities/mark_target_stug_iii.rgd",
       "gates": 0,
-      "sha256": "e655815c7f2f50042c0d503f764338860e293dd33541248e64951abe31899f5a"
+      "sha256": "4d8b015302b4393d764d7682b3b13b94feba63c7702103a71bf74c18f99a43ae"
     },
     {
       "file": "sbps/races/axis/vehicles/panzer_iv_ausf_j_squad.rgd",
@@ -24131,7 +24245,7 @@
       "file": "abilities/panzer_elite_feuerleit_ability_se.rgd",
       "from": "abilities/panzer_elite_feuerleit_ability_se.rgd",
       "gates": 0,
-      "sha256": "8219b3e53a96ec25c167dbfd3d9779c30a6a0f513d9036c70f537852140ebe8e"
+      "sha256": "72061169199d8853b0bce33d850f77de9e8dd53ca4440101dd3a2b3b87ea50a1"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/wespe.rgd",
@@ -24227,7 +24341,7 @@
       "file": "abilities/panzer_elite_focused_firing_28mm.rgd",
       "from": "abilities/panzer_elite_focused_firing_28mm.rgd",
       "gates": 0,
-      "sha256": "effb2000957a04fa26788884e346469e577447270a5c74fa8ba12a409219420b"
+      "sha256": "1811bfd481d0a46aee765c3c0b942d18dee79c43ed74347d8784ff5faf86c02a"
     },
     {
       "file": "abilities/panzer_elite_mines_light_vehicle.rgd",
@@ -24311,7 +24425,7 @@
       "file": "abilities/mark_target_pe.rgd",
       "from": "abilities/mark_target_pe.rgd",
       "gates": 0,
-      "sha256": "24fc261076d95a59ebace1f6e5344f112bf76797a2b25f6c64d514ee54510bb6"
+      "sha256": "29db07756b2fd15aea4423bd6a66c4c70b817a57e0f70920c980a5e98d555bc3"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/hetzer_flamm.rgd",
@@ -25511,7 +25625,7 @@
       "file": "abilities/allies_howitzer_fire_he_at_2.rgd",
       "from": "abilities/allies_howitzer_fire_he_at_2.rgd",
       "gates": 0,
-      "sha256": "fd7120207945602a708ea9e5eabab39b1c9bda6d299d92d8323c596c0213bb34"
+      "sha256": "4f5f6c563504c131fe11039b4d3bcd5bae8d98d6339bd093e098515f6d74ee13"
     },
     {
       "file": "slot_item/allies_howitzer_fire_high_explosive_at.rgd",
@@ -25667,7 +25781,7 @@
       "file": "abilities/ally_paradrop_hq_airborne_sniper.rgd",
       "from": "abilities/ally_paradrop_hq_airborne_sniper.rgd",
       "gates": 0,
-      "sha256": "659148f068db269b9bc2cf9169adc58c6d21d4f1cbab5387175e132fa16ba700"
+      "sha256": "e8dbef69ebc8196c2a44debc861010f2f29e2fc89010a8bd2e0d9090d4e1bfbf"
     },
     {
       "file": "sbps/races/allies/soldiers/airborne_sniper_squad.rgd",
@@ -25703,7 +25817,7 @@
       "file": "abilities/ally_paradrop_hq_airborne_engineers.rgd",
       "from": "abilities/ally_paradrop_hq_airborne_engineers.rgd",
       "gates": 0,
-      "sha256": "82d57a7344f3b306578f517b41f91a5ee4939b81f7eca34fdafdcfc8370234b5"
+      "sha256": "9718a7b213cc6383a30591fc6090822ab3cd17f568483b18160e6fc8a2aaf868"
     },
     {
       "file": "sbps/races/allies/soldiers/airborne_engineer_reinforcement.rgd",
@@ -25829,7 +25943,7 @@
       "file": "abilities/ally_paradrop_actual_57mm_at.rgd",
       "from": "abilities/ally_paradrop_actual_57mm_at.rgd",
       "gates": 0,
-      "sha256": "23dfd726fdeba532a7808353daaec43c6d892e766302ace161e191491c573324"
+      "sha256": "7a5dca293392e9c34688782a66212253f97ef8241f225068a7297a127eb5f72f"
     },
     {
       "file": "upgrade/hedgefire_bk_allied_airborne_02.rgd",
@@ -25853,7 +25967,7 @@
       "file": "abilities/ally_paradrop_m1a1_howitzer.rgd",
       "from": "abilities/ally_paradrop_m1a1_howitzer.rgd",
       "gates": 0,
-      "sha256": "090aae209048adcf14315f11ae894600c2e495a85841dfdb7e2bca12fe303613"
+      "sha256": "b50996f9a965dffb49614f2fd674320eea4116a247d1eca90fde12a737da186a"
     },
     {
       "file": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad_paradrop.rgd",
@@ -25877,13 +25991,13 @@
       "file": "abilities/hedgefire_bk_ally_paradrop_57mm_at.rgd",
       "from": "abilities/ally_paradrop_57mm_at.rgd",
       "gates": 0,
-      "sha256": "3d0e19f87845cfe7174a598c5cd608fde6fc533d18ac81efd9543e8b9e2d96b7"
+      "sha256": "aeb28bef9ce0bf6b7937a6bbc71295b7e7f1be3c085443a4a374cbde9a4fc8e2"
     },
     {
       "file": "abilities/hedgefire_bk_ally_paradrop_ability_airborne_mortar.rgd",
       "from": "abilities/ally_paradrop_ability_airborne_mortar.rgd",
       "gates": 0,
-      "sha256": "844e4b484a9536efa22b5a9f7c1258b4a4b180c1cd9141de5c2e3d23dfc4e823"
+      "sha256": "a68d6285ccfb32a5c5f0f966802251568d1a5c14f7dc42800352ef5b281b5f75"
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
@@ -25907,7 +26021,7 @@
       "file": "abilities/ally_paradrop_ability_airborne_mg.rgd",
       "from": "abilities/ally_paradrop_ability_airborne_mg.rgd",
       "gates": 0,
-      "sha256": "99062bfd317dc5329ef3bcffce795108db29e52c700016ca5f88ff40777a2dab"
+      "sha256": "036df0861297d0db6f50d20e21b944daa9010e8c133bf78bd4bb3499d2350c94"
     },
     {
       "file": "ebps/races/allies/soldiers/airborne_engineer.rgd",

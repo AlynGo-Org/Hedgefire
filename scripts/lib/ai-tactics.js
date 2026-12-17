@@ -1,0 +1,34 @@
+'use strict';
+// The AI tactics layer (docs/ai-usage.md; config/ai-usage.json `tactics`): the orders the engine's tactic system can give
+// for an AI player, switched off in the stock game's and Blitzkrieg's files (ai_tactic.priority -1).
+// apply(relative, data): sets the listed ability's `ability_bag.ai_tactic` in place; the report entry, or null for a file
+// it leaves alone. The callers: scripts/lib/blitzkrieg-source.js for Blitzkrieg's copies, build-elite-mortar.js for its
+// barrage, build-ai-usage.js for the stock files. build-ai-usage.js --check verifies every listed ability.
+const assert = require('node:assert/strict');
+const lib = require('./rgd-edit');
+
+const config = lib.readConfig('ai-usage.json');
+const groups = new Map();
+for (const group of config.tactics) {
+  for (const name of group.abilities) {
+    const relative = `abilities/${name}.rgd`;
+    assert(!groups.has(relative), `config/ai-usage.json: ${name} stands in two tactics`);
+    groups.set(relative, group);
+  }
+}
+const CLASSES = 7;  // tables\ai_tactic_class_table.lua: class_01 to class_07
+const get = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
+
+function apply(relative, data) {
+  const group = groups.get(relative);
+  if (!group) return null;
+  const tactic = get(get(data, 'ability_bag'), 'ai_tactic');
+  assert(tactic, `${relative}: no ai_tactic`);
+  const before = JSON.stringify(lib.canonical(tactic));
+  for (const [field, value] of Object.entries(group.set)) lib.setField(tactic, field, value);
+  const classes = lib.field(tactic, 'class_list').value;
+  for (let i = 1; i <= CLASSES; i++) lib.setField(classes, `class_0${i}`, group.classes[i - 1] ? `ai_tactic_${group.classes[i - 1]}` : '');
+  return JSON.stringify(lib.canonical(tactic)) === before ? null : {relative, ...group.set};
+}
+
+module.exports = {config, groups, apply};
