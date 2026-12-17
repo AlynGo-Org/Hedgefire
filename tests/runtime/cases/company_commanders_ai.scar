@@ -1,6 +1,7 @@
 -- Case: the AI player with Blitzkrieg's Company Commander trees (docs/company-commanders.md): it chooses a company,
 -- buys its nodes and calls in what they open.
---   python scripts/run-runtime-test.py company_commanders_ai --race axis --enemy-race allies --timeout 900
+--   python scripts/run-runtime-test.py company_commanders_ai --race axis --enemy-race allies --timeout 900   (and --enemy-race allies_commonwealth;
+--   --part royal_commandos: that company instead of the AI's choice)
 -- The AI is given 30 command points and plenty of everything, and plays for SECONDS game seconds against an idle
 -- tester. Every minute its company, nodes and called squads are logged. Checks: a company chosen, at least ten of its 16
 -- nodes bought, and something called in by an ability that only a node opens (a squad of CALLED, or munitions spent
@@ -12,6 +13,7 @@ local SECONDS = 600
 
 local S = "sbps/races/allies/soldiers/"
 local V = "sbps/races/allies/vehicles/"
+local CS, CV = "sbps/races/allies_commonwealth/soldiers/", "sbps/races/allies_commonwealth/vehicles/"
 local function nodes(company, stock)
 	local list = {}
 	for column = 0, 3 do
@@ -29,6 +31,12 @@ local COMPANIES = {
 		{lock = "upgrade/allied_airborne.lua", nodes = nodes("allied_airborne", STOCK), called = {S .. "airborne_infantry.lua", S .. "airborne_infantry_82nd.lua",
 			S .. "airborne_infantry_hq_team.lua", S .. "airborne_infantry_scout_team.lua"}},
 		{lock = "upgrade/allied_armor.lua", nodes = nodes("allied_armor", STOCK), called = {V .. "m4_sherman_squad_calliope.lua", V .. "m26_pershing_heavy_tank_ace_build.lua"}},
+	},
+	allies_commonwealth = {
+		{lock = "upgrade/royal_commandos.lua", nodes = nodes("royal_commandos", STOCK), called = {CS .. "hedgefire_bk_commando_squad.lua", CV .. "hedgefire_bk_tetrarch_squad.lua",
+			CS .. "hedgefire_bk_commando_paratrooper_squad_sp.lua"}},
+		{lock = "upgrade/royal_engineers.lua", nodes = nodes("royal_engineers", STOCK), called = {CS .. "sapper_re_squad_glider.lua", CV .. "m4_sherman_can_squad.lua", CV .. "churchill_mk_vii_squad.lua"}},
+		{lock = "upgrade/royal_canadian_artillery.lua", nodes = nodes("royal_canadian_artillery", STOCK), called = {CS .. "artillery_spotter_squad.lua", CV .. "m4_sherman_can_squad.lua", CV .. "priest_squad.lua"}},
 	},
 }
 
@@ -67,6 +75,13 @@ local steps = {
 		TZ_Check("the opponent is an AI whose trees are built", table.getn(companies) == 3 and AI_IsAIPlayer(enemy), Player_GetRaceName(enemy))
 		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(enemy, resource, 20000) end
 		Player_SetResource(enemy, RT_Command, 30)
+		-- --part <company>: that company, and the officers' upgrades a British one's calls ask for, instead of the AI's own choice.
+		if TZ_PART ~= nil then
+			Cmd_InstantUpgrade(enemy, BP_GetUpgradeBlueprint("upgrade/" .. TZ_PART .. ".lua"))
+			if Player_GetRaceName(enemy) == "allies_commonwealth" then
+				for _, officer in ipairs({"lieutenant", "captain", "command_tank"}) do Player_CompleteUpgrade(enemy, BP_GetUpgradeBlueprint("upgrade/allies_cw/commonwealth_building_" .. officer .. "_upgrade.lua")) end
+			end
+		end
 		pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
 		Rule_AddInterval(look, 0.5)
 	end},

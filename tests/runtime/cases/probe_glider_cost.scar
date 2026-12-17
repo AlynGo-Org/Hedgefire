@@ -1,0 +1,44 @@
+-- Probe: when the British gliders are paid (docs/company-commanders.md, "The British"). Each glider is called as a player calls
+-- it, the stock one and Blitzkrieg's copies, and the player's manpower is written down every quarter of a second.
+--   python scripts/run-runtime-test.py probe_glider_cost --race allies_commonwealth --enemy-race axis
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+
+local me = Game_GetLocalPlayer()
+local function upgrade(path) Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. path .. ".lua")) end
+local read, seen = nil, {}
+local function look()
+	if read == nil then return end
+	local now = string.format("%.0f", Player_GetResource(me, RT_Manpower))
+	table.insert(seen, now)
+end
+local steps = {
+	{name = "ready", run = function()
+		for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+		Player_SetResource(me, RT_Manpower, 5000)
+		Player_SetMaxPopulation(me, CT_Personnel, 200)
+		Player_SetMaxPopulation(me, CT_Vehicle, 100)
+		for _, path in ipairs({"royal_commandos", "royal_commandos_00", "royal_commandos_01", "allies_cw/commonwealth_building_lieutenant_upgrade", "allies_cw/commonwealth_building_captain_upgrade"}) do upgrade(path) end
+		for _, name in ipairs({"glider_troops", "glider_tetrarch"}) do
+			local ok, problem = pcall(Player_AddAbility, me, BP_GetAbilityBlueprint("abilities/" .. name .. ".lua"))
+			TZ_Log("info", "stock " .. name .. " given: " .. tostring(ok) .. " " .. tostring(problem))
+		end
+		Rule_AddInterval(look, 0.25)
+	end},
+}
+for i, name in ipairs({"glider_troops", "hedgefire_bk_glider_troops", "glider_tetrarch", "hedgefire_bk_glider_tetrarch"}) do
+	TZ_Append(steps, {
+		{name = name .. ": called", wait = 5, run = function()
+			seen, read = {}, true
+			local at = TZ_NearStart(60 + 10 * i, 100)
+			Cmd_Ability(me, BP_GetAbilityBlueprint("abilities/" .. name .. ".lua"), at, World_Pos(at.x + 20, at.y, at.z), true)
+		end},
+		{name = name .. ": seen", wait = 30, run = function()
+			read = nil
+			TZ_Log("info", name .. ": manpower " .. table.concat(seen, " "))
+			TZ_Log("info", name .. ": the player has " .. SGroup_CountSpawned(Player_GetSquads(me)) .. " squads")
+		end},
+	})
+end
+TZ_Run(steps)

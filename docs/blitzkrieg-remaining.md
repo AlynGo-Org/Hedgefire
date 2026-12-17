@@ -6,8 +6,9 @@ production building makes and sells, what the stock squads can do and buy, the c
 Blitzkrieg's weapons ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)), its crewed team weapons, its vehicles
 ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md)) and its Tank Commander ([tank-commander.md](tank-commander.md)).
 
-Status: **all seven groups chosen by the owner on 2026-12-16** ([decisions](#decisions-owner-2026-12-16)); none
-designed yet ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
+Status: **all seven groups chosen by the owner on 2026-12-16** ([decisions](#decisions-owner-2026-12-16)); the commander
+trees of the US and the British are built ([company-commanders.md](company-commanders.md)), the Wehrmacht's and the Panzer Elite's come next, then the
+other groups ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
 
 ## Decisions (owner, 2026-12-16)
 

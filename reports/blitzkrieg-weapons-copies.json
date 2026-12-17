@@ -3430,6 +3430,12 @@
       ]
     },
     {
+      "file": "abilities/victor_target_ability_mortar_canadians.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
       "layers": [
         "squad weapons",
@@ -4759,7 +4765,7 @@
     {
       "file": "abilities/victor_target_ability_mortar_canadians.rgd",
       "from": "abilities/victor_target_ability_mortar_canadians.rgd",
-      "sha256": "79f97be52d48c345cf0a6a1eec150a912973bda933aab3464e072ab0887d6472"
+      "sha256": "f603a49b2cfbc4f82e1c4e221b8005552b78a1c70ec026e783027bfcd4531a5c"
     },
     {
       "file": "abilities/mortar_hold_fire_2inch.rgd",
@@ -4799,7 +4805,7 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
-      "sha256": "ad10f43a54eec88b6e080bf29d91df5d4e152859563eb5a2ab5e8954a1929dd6"
+      "sha256": "e13331d296ca7b2c875f40f4c241d18cf5fb2711251246be8bc466bae1152826"
     },
     {
       "file": "ebps/races/allies_commonwealth/soldiers/mortar_4_2_inch_gunner.rgd",

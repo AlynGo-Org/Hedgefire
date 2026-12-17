@@ -180,6 +180,10 @@
       "written_by": "build-crew-flight.js"
     },
     {
+      "file": "ebps/gameplay/props/cw_3inch_mortar_commando.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/props/cw_4_2_inch_mortar.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
@@ -224,6 +228,10 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
+      "file": "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun_move.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
@@ -248,9 +256,9 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     }
   ],
-  "squads": 134,
+  "squads": 136,
   "capture_squads": 8,
-  "without_retreat": 96,
+  "without_retreat": 97,
   "scar": {
     "module": "Data/scar/hedgefire_crew_flight.scar",
     "import": "import(\"hedgefire_crew_flight.scar\")",
@@ -263,7 +271,7 @@
     },
     {
       "file": "ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd",
-      "sha256": "95ae0e79c44b326395e3ec2c12f2b373888a629067887fe86cab3a32ac21f11c"
+      "sha256": "09cb0621ffbd46175d98c0ee45406e7f50532b7897c7b4bad56353fc0df1e537"
     },
     {
       "file": "ebps/gameplay/props/granatewerfer_34_81mm_pe_mortar.rgd",
@@ -299,7 +307,7 @@
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery.rgd",
-      "sha256": "d1978d4c91deeac44c6b9bd2710e60da9d24ae59cd5fd09549469a1989f5e7bd"
+      "sha256": "051ca2995b700639f225cdda6d4a382e755b5500a0838149cc25e25f3264a8d7"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun.rgd",
@@ -349,7 +357,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_crew_flight.scar",
-      "sha256": "c32e5073695908d2ee5cfc7c386d7c02d3e1ebd3255ede60526b4734eb614b54"
+      "sha256": "873e4fb4250f02ded1a3c524bb3c10063f909fc0a7c922d5899c12f1bf37d8de"
     },
     {
       "file": "Data/scar/scarutil.scar",

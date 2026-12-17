@@ -9,12 +9,16 @@
 //   doctrine until their trees come (config/blitzkrieg-vehicles.json commander_nodes).
 // fromBlitzkrieg: the stock paths whose Blitzkrieg version the copies take, under the stock prefix: the trees, the
 //   nodes, the army-wide abilities and config from_blitzkrieg.
-// seeds(): per army, what the build copies: its trees (and with them their nodes), abilities and entities.
+// seeds(): per army, what the build copies: its trees (and with them their nodes), abilities, the orders its nodes open on
+//   stock units, and entities.
 // stockFiles(resolvePath): the stock files this feature alone writes, changed: each army's race blueprint (its trees, the
-//   army-wide abilities, the limit of command points) and the tuning table of the points' prices.
-// regate(relative, data): a stock file of config regates: a requirement on a stock node names Blitzkrieg's node that
-//   opens the same; null for another file. Applied by the build that writes the file (build-crew-flight.js the
-//   howitzer, build-blitzkrieg-vehicles.js the rest).
+//   army-wide abilities, the limit of command points), the doctrine upgrades that grant something (config
+//   doctrine_grants) and the tuning table of the points' prices.
+// regate(relative, data): a stock file around the trees, null for another file. Of config regates: a requirement on a stock
+//   node names Blitzkrieg's node that opens the same. Of config node_abilities: an order the stock game gives freely and
+//   Blitzkrieg behind a node takes that requirement (shown once it holds). Of config added_orders: a unit takes the orders a
+//   node opens on it, and of added_weapons the weapon one fires. Applied twice it changes nothing more. scripts/lib/blitzkrieg-vehicles.js calls it in its apply;
+//   build-crew-flight.js (the guns) and build-ai-usage.js (the stock orders it writes) call it themselves.
 // gateSquad(relative, data): a stock squad of config node_squads, which its building makes freely in the stock game and
 //   Blitzkrieg behind a node (the M10, the Crocodile): the requirement of Blitzkrieg's version that names the nodes, in a
 //   free slot; null for another file. Applied twice it changes nothing more. scripts/lib/blitzkrieg-vehicles.js calls it
@@ -41,7 +45,9 @@ const blitzkrieg = relative => {
 const armies = Object.entries(config.armies);
 const patterns = armies.flatMap(([army, spec]) => spec.companies.map(company => ({army, pattern: new RegExp(config.node_pattern.replace('%s', company))})));
 const nodeArmy = upgrade => patterns.find(item => item.pattern.test(upgrade))?.army ?? null;
-const treeOf = company => `commander_tree/${company}_tree.rgd`;
+// A company is named by its doctrine upgrade; its tree file too, but for the two of config trees.
+const treeNames = new Map(armies.flatMap(([, spec]) => Object.entries(spec.trees ?? {})));
+const treeOf = company => `commander_tree/${treeNames.get(company) ?? company}_tree.rgd`;
 // The nodes of a tree, in its rows; a slot that names no file (the Royal Canadian Artillery's seventeenth) is none.
 function nodesOf(company) {
   const bag = get(blitzkrieg(treeOf(company)), 'commander_tree_bag');
@@ -50,7 +56,8 @@ function nodesOf(company) {
     .sort((a, b) => (a.slot < b.slot ? -1 : 1));
 }
 const seeds = () => armies.map(([army, spec]) => ({army, trees: spec.companies.map(treeOf),
-  nodes: spec.companies.flatMap(company => nodesOf(company).map(node => node.upgrade)), abilities: spec.abilities, entities: spec.entities}));
+  nodes: spec.companies.flatMap(company => nodesOf(company).map(node => node.upgrade)), abilities: spec.abilities,
+  orders: [...new Set([...Object.values(spec.added_orders ?? {}).flat(), ...Object.values(spec.added_weapons ?? {}).flatMap(Object.values)])], entities: spec.entities}));
 const fromBlitzkrieg = [...new Set(armies.flatMap(([, spec]) => [...spec.companies.map(treeOf),
   ...spec.companies.flatMap(company => nodesOf(company).map(node => node.upgrade)), ...spec.abilities, ...spec.from_blitzkrieg]))].filter(stockHas);
 
@@ -80,6 +87,18 @@ function stockFiles() {
     }
     lib.setField(lib.field(bag, 'resource_max_cap').value, 'command', config.command_limit);
     files.push({relative: spec.race, data});
+    // What choosing a company gives in Blitzkrieg (the Royal Commandos' glider lands with a Sten squad until the player says otherwise).
+    for (const [doctrine, upgrades] of Object.entries(spec.doctrine_grants ?? {})) {
+      const chosen = stockData(doctrine);
+      const actions = lib.fieldAt(chosen, ['upgrade_bag', 'actions']).value;
+      for (const upgrade of upgrades) {
+        const free = actions.entries.find(entry => entry.value?.reference === 'action\\upgrade_action\\no_action.lua');
+        assert(free, `${doctrine}: no free action slot`);
+        free.value = lib.instance('action\\ability_action\\upgrade_add.lua');
+        lib.setField(free.value, 'upgrade', toRef(upgrade));
+      }
+      files.push({relative: doctrine, data: chosen});
+    }
   }
   const data = stockData(config.tuning.file);
   const route = config.tuning.table.split('.');
@@ -91,9 +110,14 @@ function stockFiles() {
 }
 
 const regates = new Map(armies.flatMap(([, spec]) => Object.entries(spec.regates)));
+const nodeAbilities = new Set(armies.flatMap(([, spec]) => spec.node_abilities ?? []));
+const addedOrders = new Map(armies.flatMap(([, spec]) => Object.entries(spec.added_orders ?? {})));
+const addedWeapons = new Map(armies.flatMap(([, spec]) => Object.entries(spec.added_weapons ?? {})));
 function regate(relative, data) {
+  if (addedOrders.has(relative)) addOrders(relative, data);
+  if (nodeAbilities.has(relative)) gateAbility(relative, data);
   const map = regates.get(relative);
-  if (!map) return null;
+  if (!map) return addedOrders.has(relative) || nodeAbilities.has(relative) ? {relative, kind: 'commander node'} : null;
   let moved = 0;
   (function walk(table) {
     for (const entry of table.entries ?? []) {
@@ -111,6 +135,48 @@ function regate(relative, data) {
   return {relative, kind: 'commander node'};
 }
 
+function addOrders(relative, data) {
+  const table = lib.fieldAt(data, ['ability_ext', 'abilities']).value;
+  for (const order of addedOrders.get(relative)) {
+    const ref = toRef(copyPath(order));
+    if (table.entries.some(entry => entry.value === ref)) continue;
+    const free = table.entries.find(entry => /^ability_\d+$/.test(entry.name) && entry.value === '');
+    assert(free, `${relative}: no free slot for ${order}`);
+    free.value = ref;
+  }
+  // The weapon such an order fires, in the mount it names (Blitzkrieg's own mount, its weapon the copy).
+  for (const [mount, weapon] of Object.entries(addedWeapons.get(relative) ?? {})) {
+    const mounts = lib.fieldAt(data, ['combat_ext', 'hardpoints']).value;
+    const named = get(get(get(mounts, mount), 'weapon_table'), 'weapon_01');
+    const ref = toRef(copyPath(weapon));
+    assert(!get(named, 'weapon') || get(named, 'weapon') === ref, `${relative}: ${mount} holds ${get(named, 'weapon')}`);
+    const theirs = structuredClone(get(get(get(blitzkrieg(relative), 'combat_ext'), 'hardpoints'), mount));
+    lib.setField(get(get(theirs, 'weapon_table'), 'weapon_01'), 'weapon', ref);
+    lib.replaceNode(mounts, mount, theirs);
+  }
+}
+function gateAbility(relative, data) {
+  const requirements = lib.fieldAt(data, ['ability_bag', 'requirements']).value;
+  const slots = requirements.entries.filter(entry => /^required_\d+$/.test(entry.name)).sort((a, b) => (a.name < b.name ? -1 : 1));
+  if (slots.some(entry => namesNode(entry.value))) return;
+  const gates = get(get(blitzkrieg(relative), 'ability_bag'), 'requirements').entries.filter(entry => entry.value?.entries && namesNode(entry.value)).map(entry => structuredClone(entry.value));
+  assert(gates.length, `${relative}: Blitzkrieg's version asks for no node`);
+  for (const gate of gates) {
+    toCopies(gate);
+    lib.setField(gate, 'reason', 'usage_and_display');
+    const free = slots.find(entry => entry.value.reference === 'requirements\\required_none.lua');
+    assert(free, `${relative}: no free requirement slot`);
+    free.value = gate;
+  }
+}
+// The nodes a requirement of Blitzkrieg's names, as Hedgefire's copies.
+function toCopies(table) {
+  for (const entry of table.entries ?? []) {
+    if (entry.value?.entries) toCopies(entry.value);
+    else if (typeof entry.value === 'string' && /\.lua$/.test(entry.value) && nodeArmy(toRelative(entry.value))) entry.value = toRef(copyPath(toRelative(entry.value)));
+  }
+}
+
 const nodeSquads = new Set(armies.flatMap(([, spec]) => spec.node_squads));
 const namesNode = table => (table.entries ?? []).some(entry => entry.value?.entries ? namesNode(entry.value)
   : typeof entry.value === 'string' && /\.lua$/.test(entry.value) && nodeArmy(toRelative(entry.value)) !== null);
@@ -123,12 +189,7 @@ function gateSquad(relative, data) {
   const gates = theirs.entries.filter(entry => entry.value?.entries && namesNode(entry.value)).map(entry => structuredClone(entry.value));
   assert(gates.length, `${relative}: Blitzkrieg's version asks for no node`);
   for (const gate of gates) {
-    (function walk(table) {
-      for (const entry of table.entries ?? []) {
-        if (entry.value?.entries) walk(entry.value);
-        else if (typeof entry.value === 'string' && /\.lua$/.test(entry.value) && nodeArmy(toRelative(entry.value))) entry.value = toRef(copyPath(toRelative(entry.value)));
-      }
-    })(gate);
+    toCopies(gate);
     const free = slots.find(entry => entry.value.reference === 'requirements\\required_none.lua');
     assert(free, `${relative}: no free requirement slot`);
     free.value = gate;
@@ -136,4 +197,4 @@ function gateSquad(relative, data) {
   return {relative, kind: 'commander node'};
 }
 
-module.exports = {gateSquad, nodeSquadFiles: () => [...nodeSquads].sort(), config, nodeArmy, nodesOf, treeOf, seeds, fromBlitzkrieg, stockFiles, regate, regateFiles: () => [...regates.keys()].sort(), copyPath};
+module.exports = {gateSquad, nodeSquadFiles: () => [...nodeSquads].sort(), config, nodeArmy, nodesOf, treeOf, seeds, fromBlitzkrieg, stockFiles, regate, regateFiles: () => [...new Set([...regates.keys(), ...nodeAbilities, ...addedOrders.keys()])].sort(), copyPath};

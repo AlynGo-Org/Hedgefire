@@ -18,12 +18,15 @@ local PLANS = {
 			["soldiers/hedgefire_bk_mortar_section_airborne"] = 3, ["soldiers/hedgefire_elite_mortar_section"] = 6, ["soldiers/mortar_section"] = 3,
 			["soldiers/mortar_section_m1_81mm"] = 3, ["soldiers/mortar_section_m2"] = 3, ["vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad"] = 4,
 			["vehicles/m1_57mm_at_squad"] = 3, ["vehicles/m1a1_75mm_howitzer_squad"] = 3, ["vehicles/m2a1_105mm_howitzer_squad"] = 3,
-			["vehicles/m3_37mm_at_squad"] = 3, ["vehicles/m5_76mm_at_squad"] = 5, ["vehicles/m5_76mm_gunnest_squad"] = 3},
+			["vehicles/m3_37mm_at_squad"] = 3, ["vehicles/m5_76mm_at_squad"] = 5, ["vehicles/m5_76mm_gunnest_squad"] = 3,
+			["soldiers/airborne_sniper_squad"] = 1},
 		emplacements = {machine_gun_nest_50cal = 3, mortar_gun_nest = 3, anti_tank_gun_nest = 3, howitzer_gun_nest = 4}},
 	allies_commonwealth = {
 		crews = {["soldiers/heavy_machine_gun_section"] = 3, ["soldiers/mortar_4_2_inch"] = 4, ["soldiers/mortar_section"] = 2, ["soldiers/mortar_section_2inch_fhq"] = 2,
 			["soldiers/vickers_mmg_section_mobile"] = 3, ["vehicles/1897_75mm_squad"] = 3, ["vehicles/25_pounder_artillery_squad"] = 3, ["vehicles/bofors_aa_gun_squad"] = 3,
-			["vehicles/cw_6_pounder"] = 3, ["vehicles/cw_towed_at_squad"] = 3, ["vehicles/m1a1_75mm_howitzer_squad"] = 3},
+			["vehicles/cw_6_pounder"] = 3, ["vehicles/cw_towed_at_squad"] = 3, ["vehicles/m1a1_75mm_howitzer_squad"] = 3,
+			["soldiers/hedgefire_bk_commando_mortar_squad"] = 3, ["soldiers/hedgefire_bk_commando_hmg_squad"] = 3, ["soldiers/hedgefire_bk_commando_squad_sniper_sp"] = 1,
+			["vehicles/cw_6_pounder_glider"] = 3},
 		emplacements = {howitzer_gun_nest = 3, anti_tank_gun_nest = 3, bofors_gun_nest = 3, machine_gun_nest = 3, mortar_gun_nest = 2}},
 	axis = {
 		crews = {["soldiers/heavy_machine_gun_section"] = 3, ["soldiers/mortar_section"] = 3, ["vehicles/150mm_nebelwerfer"] = 3, ["vehicles/37mm_pak36"] = 3,

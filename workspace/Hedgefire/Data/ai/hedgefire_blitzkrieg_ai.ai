@@ -15,6 +15,33 @@ s_NearClumpDistanceCap_M2_Mortar = 75 -- data/ai/tactics/tactics-positiontargetf
 s_NearClumpDistanceCap_M21_Mortar_HE = 70 -- data/ai/tactics/tactics-positiontargetfilters.ai
 s_NearClumpDistanceCap_Priest = 180 -- data/ai/tactics/tactics-positiontargetfilters.ai
 
+-- From data/ai/tactics/player-tactics.ai
+function PositionTargetFilter_Glider(caster) 
+	local rangex = 65
+	local rangez = 65
+	
+	local startpos = AIPlayer_GetHomePosition( s_self_modplayer )
+	if (startpos.x > 0) then
+		rangex = -65
+	end
+	if (startpos.z > 0) then
+		rangez = -65
+	end
+	local pos1 = startpos
+	pos1.x = AI_RandRange(startpos.x,startpos.x + rangex)
+	pos1.z = AI_RandRange(startpos.z,startpos.z + rangez)
+	
+	local rand_angle = AI_RandRange(0,2*3.14159)
+	local xdir = math.sin(rand_angle)*5
+	local zdir = math.cos(rand_angle)*5
+	
+	local pos2 = World_Pos( pos1.x+xdir, pos1.y, pos1.z+zdir)
+		
+	return pos1, pos2	
+	
+		
+end
+
 -- From data/ai/tactics/tactics-demand.ai
 function TacticDemand_Indirect(squad,near_entities,near_squads)
 	

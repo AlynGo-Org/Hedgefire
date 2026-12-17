@@ -1,9 +1,10 @@
 -- Manual test scene for Blitzkrieg's Company Commander trees (docs/company-commanders.md), for the player to play
 -- with each army whose trees are built:
---   python scripts/run-runtime-test.py --play company_commanders --race allies --enemy-race axis
+--   python scripts/run-runtime-test.py --play company_commanders --race allies --enemy-race axis   (or --race allies_commonwealth)
 -- A few seconds after the mission starts: the 30 command points a whole tree costs, plenty of resources, the map
 -- revealed, the opponent's AI off, the army's buildings in its territory, engineers and riflemen for what a tree lets
--- them build, and an enemy squad and tank 60 m out to call fire on. Choose a company at the star beside the minimap;
+-- them build (British: the Field Support and Armor Command Trucks, which the player sets up as in a game, the three officers their
+-- calls ask for, Sappers, a 25-pounder and a mortar emplacement), and an enemy squad and tank 60 m out to call fire on. Choose a company at the star beside the minimap;
 -- the game gives a player the points once, so each company wants its own start of the scene.
 -- Nothing quits: the player closes the game, and the runner then removes its temporary files.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
@@ -13,9 +14,12 @@ local me = Game_GetLocalPlayer()
 local enemy = nil
 for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
 local US = "ebps/races/allies/buildings/"
+local CW, CWS, CWV = "ebps/races/allies_commonwealth/buildings/", "sbps/races/allies_commonwealth/soldiers/", "sbps/races/allies_commonwealth/vehicles/"
 local ARMIES = {
 	allies = {buildings = {US .. "barracks.lua", US .. "support_weapons.lua", US .. "motorpool.lua", US .. "2nd_motorpool.lua", US .. "quarter_master.lua"},
 		squads = {"sbps/races/allies/soldiers/engineer_infantry.lua", "sbps/races/allies/soldiers/engineer_infantry.lua", "sbps/races/allies/soldiers/rifleman_squad.lua"}},
+	allies_commonwealth = {buildings = {CW .. "howitzer_gun_nest.lua", CW .. "mortar_gun_nest.lua"}, trucks = {CWV .. "soldiers_hq_squad.lua", CWV .. "armoured_hq_squad.lua"},
+		squads = {CWS .. "lieutenant.lua", CWS .. "captain.lua", CWV .. "command_tank_squad.lua", CWS .. "sapper_squad.lua", CWS .. "sapper_squad.lua"}},
 }
 local army = ARMIES[Player_GetRaceName(me)]
 local SPOTS = {{30, 25}, {30, 65}, {55, 25}, {50, 0}, {55, 45}, {40, -15}, {30, -30}, {60, 65}, {35, -55}, {65, -20}}
@@ -32,7 +36,7 @@ function TZ_PlayCompanyCommanders()
 		Player_SetMaxPopulation(me, CT_Personnel, 125)
 	elseif stage == 2 then
 		local taken = {}
-		for i, building in ipairs(army.buildings) do
+		local function place()
 			local spot = nil
 			for _, at in ipairs(SPOTS) do
 				local there = TZ_NearStart(at[1], at[2])
@@ -42,8 +46,10 @@ function TZ_PlayCompanyCommanders()
 			end
 			spot = spot or TZ_NearStart(20, 0)
 			table.insert(taken, spot)
-			Util_CreateEntities(me, EGroup_Create("tz_play_cc_building_" .. i), BP_GetEntityBlueprint(building), spot, 1)
+			return spot
 		end
+		for i, building in ipairs(army.buildings) do Util_CreateEntities(me, EGroup_Create("tz_play_cc_building_" .. i), BP_GetEntityBlueprint(building), place(), 1) end
+		for i, truck in ipairs(army.trucks or {}) do Util_CreateSquads(me, SGroup_Create("tz_play_cc_truck_" .. i), BP_GetSquadBlueprint(truck), place()) end
 		-- The squads stand in the open, 18 m or more from every building.
 		local ground = nil
 		for _, at in ipairs({{22, 0}, {40, 10}, {42, 40}, {20, 45}, {65, 10}, {20, -25}, {45, -40}, {70, 40}}) do

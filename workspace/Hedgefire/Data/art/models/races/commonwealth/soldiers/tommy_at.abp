@@ -1,0 +1,14 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	-- Main Mesh
+	"..\\..\\Commonwealth\\Soldiers\\Tommy_At\\Tommy_At",
+	
+	
+	-- Commonwealth weapons
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\light_mg",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\boys_at_rifle",
+}

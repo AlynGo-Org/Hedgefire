@@ -291,7 +291,8 @@
     {"id": "m5_76mm_towed_at_gun", "army": "allies", "building": "us_motor_pool", "cell": 5, "team": "allies:m5_76mm_towed_at_gun", "squad": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd"},
     {"id": "us_m1a1_75mm_howitzer", "army": "allies", "building": "us_motor_pool", "cell": 6, "team": "allies:m1a1_75mm_howitzer", "squad": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd"},
     {"id": "cw_2inch_mortar", "army": "allies_commonwealth", "building": "cw_field_support_truck", "cell": 4, "team": "allies_commonwealth:cw_2inch_mortar", "squad": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd"},
-    {"id": "cw_4_2_inch_mortar", "army": "allies_commonwealth", "building": "cw_field_support_truck", "cell": 5, "team": "allies_commonwealth:cw_4_2_inch_mortar", "squad": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd"},
+    {"id": "cw_4_2_inch_mortar", "army": "allies_commonwealth", "building": "cw_field_support_truck", "cell": 5, "team": "allies_commonwealth:cw_4_2_inch_mortar", "squad": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
+     "company": "upgrade/royal_canadian_artillery.rgd", "node": "upgrade/hedgefire_bk_royal_canadian_artillery_01.rgd"},
     {"id": "1897_75mm_atg", "army": "allies_commonwealth", "building": "cw_field_support_truck", "cell": 6, "team": "allies_commonwealth:1897_75mm_atg", "squad": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd"},
     {"id": "cw_m1a1_75mm_howitzer", "army": "allies_commonwealth", "building": "cw_field_support_truck", "cell": 7, "team": "allies_commonwealth:m1a1_75mm_howitzer", "squad": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd"},
     {"id": "wh_37mm_pak36", "army": "axis", "building": "wh_krieg_barracks", "cell": 5, "team": "axis:37mm_pak36", "squad": "sbps/races/axis/vehicles/37mm_pak36.rgd"},
@@ -304,7 +305,7 @@
     {"id": "pe_75mm_pak40", "army": "axis_panzer_elite", "building": "pe_panzerjager_kommand", "cell": 5, "team": "axis_panzer_elite:75mm_pak40", "squad": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd"},
     {"id": "300mm_nebelwerfer", "army": "axis_panzer_elite", "building": "pe_panzer_artillerie_kommand", "cell": 4, "team": "axis_panzer_elite:300mm_nebelwerfer", "squad": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd"}
   ],
-  "teams_note": "Blitzkrieg's crewed teams (scripts/build-blitzkrieg-weapons.js copies them): each made by its army's production building of its kind, in its own command cell, the cells left free there by the building's own squads, upgrades and abilities (owner, 2026-12-07: the shops make no people). A team needs both unlock steps of its army (shops[].unlocks; owner, 2026-12-07) and, as every stock squad, its building in supply. team: the inventory entry (config/blitzkrieg-weapons.json, army:id).",
+  "teams_note": "Blitzkrieg's crewed teams (scripts/build-blitzkrieg-weapons.js copies them): each made by its army's production building of its kind, in its own command cell, the cells left free there by the building's own squads, upgrades and abilities (owner, 2026-12-07: the shops make no people). A team needs both unlock steps of its army (shops[].unlocks; owner, 2026-12-07) and, as every stock squad, its building in supply. team: the inventory entry (config/blitzkrieg-weapons.json, army:id). or_node: a commander node that calls the team in as well stands for both steps. company and node: the team is that company's research (the British 4.2-inch mortar, the Royal Canadian Artillery's since its tree came, 2026-12-17).",
   "scar": {
     "template": "scripts/templates/weapon-production.scar",
     "module": "Data/scar/hedgefire_weapon_production.scar",

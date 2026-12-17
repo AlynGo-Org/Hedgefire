@@ -140,6 +140,256 @@
         "sbps/races/allies/vehicles/m4_sherman_squad_crocodile.rgd"
       ],
       "node_squads_note": "Stock squads the stock Tank Depot makes for anybody and Blitzkrieg's behind a node (the owner, 2026-12-17: the trees exactly as in Blitzkrieg): the M10 with the Infantry or Airborne Company's research or the Armor Company, the Crocodile with the M4A3(76)W research of any company."
+    },
+    "allies_commonwealth": {
+      "race": "racebps/allied_commonwealth.rgd",
+      "companies": [
+        "royal_commandos",
+        "royal_engineers",
+        "royal_canadian_artillery"
+      ],
+      "trees": {
+        "royal_commandos": "royal_commando",
+        "royal_engineers": "royal_engineer"
+      },
+      "trees_note": "Per company whose tree file has not its doctrine upgrade's name, the tree's name.",
+      "abilities": [
+        "abilities/glider_troops.rgd",
+        "abilities/glider_tetrarch.rgd",
+        "abilities/commonwealtth_paradrop_ability_anywhere_sas.rgd",
+        "abilities/commonwealth_air_recon_ability.rgd",
+        "abilities/commonwealth_air_strike_ability_bombing.rgd",
+        "abilities/commonwealth_air_strike_ability_at.rgd",
+        "abilities/commonwealth_air_strike_ability_incendiary.rgd",
+        "abilities/glider_sapper_re.rgd",
+        "abilities/commonwealth_m4a3_canadian_reinforcement.rgd",
+        "abilities/commonwealth_churchill_mk_vii_reinforcement.rgd",
+        "abilities/commonwealtth_paradrop_ability_artillery_spotter.rgd",
+        "abilities/commonwealth_priest_reinforcement.rgd",
+        "abilities/commonwealth_off_map_howitzer_barrage.rgd",
+        "abilities/sector_artillery_cw_smoke.rgd"
+      ],
+      "stock_abilities": [
+        "abilities/glider_troops.rgd",
+        "abilities/glider_tetrarch.rgd",
+        "abilities/glider_hq_ability.rgd",
+        "abilities/commonwealth_churchill_tank_reinforcement.rgd",
+        "abilities/commonwealth_churchill_crocodile_reinforcement.rgd",
+        "abilities/commonwealth_churchill_avre_reinforcement.rgd",
+        "abilities/commonwealth_priest_reinforcement.rgd",
+        "abilities/commonwealth_decoy_artillery.rgd",
+        "abilities/commonwealth_decoy_artillery_real.rgd"
+      ],
+      "entities": [],
+      "from_blitzkrieg": [
+        "ebps/races/allies_commonwealth/buildings/glider.rgd",
+        "ebps/races/allies_commonwealth/buildings/glider_tetrarch.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_squad_sniper_sp.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_hmg_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
+        "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
+        "sbps/races/allies_commonwealth/vehicles/tetrarch_squad.rgd",
+        "ebps/races/allies_commonwealth/soldiers/commando.rgd",
+        "ebps/races/allies_commonwealth/soldiers/commando_sniper.rgd"
+      ],
+      "regates": {
+        "abilities/commonwealth_foo_artillery.rgd": {
+          "upgrade/royal_canadian_artillery_00.rgd": "upgrade/royal_canadian_artillery_30.rgd"
+        },
+        "abilities/commonwealth_foo_command_tank_smoke_barrage.rgd": {
+          "upgrade/royal_canadian_artillery_00.rgd": "upgrade/royal_canadian_artillery_30.rgd"
+        },
+        "abilities/creeping_barrage_command_tank_smoke.rgd": {
+          "upgrade/royal_canadian_artillery_00.rgd": "upgrade/royal_canadian_artillery_30.rgd"
+        },
+        "abilities/creeping_barrage_25_pounder.rgd": {
+          "upgrade/royal_canadian_artillery_01.rgd": "upgrade/royal_canadian_artillery_13.rgd"
+        },
+        "abilities/commonwealth_25pounder_barrage_ability.rgd": {
+          "upgrade/royal_canadian_artillery_10.rgd": "upgrade/royal_canadian_artillery_11.rgd"
+        },
+        "abilities/commonwealth_25pounder_supercharge.rgd": {
+          "upgrade/royal_canadian_artillery_10.rgd": "upgrade/royal_canadian_artillery_11.rgd"
+        },
+        "abilities/commonwealth_priest_barrage_ability.rgd": {
+          "upgrade/royal_canadian_artillery_10.rgd": "upgrade/royal_canadian_artillery_11.rgd"
+        },
+        "abilities/commonwealth_priest_barrage_ability_supercharge.rgd": {
+          "upgrade/royal_canadian_artillery_10.rgd": "upgrade/royal_canadian_artillery_11.rgd"
+        },
+        "abilities/commonwealth_sync_mortar_barrage.rgd": {
+          "upgrade/royal_canadian_artillery_10.rgd": "upgrade/royal_canadian_artillery_11.rgd"
+        },
+        "abilities/commonwealth_sync_mortar_supercharge.rgd": {
+          "upgrade/royal_canadian_artillery_10.rgd": "upgrade/royal_canadian_artillery_11.rgd"
+        },
+        "abilities/overwatch_barrage_25_pounder.rgd": {
+          "upgrade/royal_canadian_artillery_11.rgd": "upgrade/royal_canadian_artillery_03.rgd"
+        },
+        "abilities/overwatch_barrage_25_pounder_remove.rgd": {
+          "upgrade/royal_canadian_artillery_11.rgd": "upgrade/royal_canadian_artillery_03.rgd"
+        },
+        "abilities/overwatch_barrage_3inch_mortar.rgd": {
+          "upgrade/royal_canadian_artillery_11.rgd": "upgrade/royal_canadian_artillery_03.rgd"
+        },
+        "abilities/overwatch_barrage_3inch_mortar_remove.rgd": {
+          "upgrade/royal_canadian_artillery_11.rgd": "upgrade/royal_canadian_artillery_03.rgd"
+        },
+        "abilities/overwatch_barrage_priest_105mm.rgd": {
+          "upgrade/royal_canadian_artillery_11.rgd": "upgrade/royal_canadian_artillery_03.rgd"
+        },
+        "abilities/overwatch_barrage_priest_105mm_remove.rgd": {
+          "upgrade/royal_canadian_artillery_11.rgd": "upgrade/royal_canadian_artillery_03.rgd"
+        },
+        "abilities/counterbattery_barrage_25_pounder.rgd": {
+          "upgrade/royal_canadian_artillery_12.rgd": "upgrade/royal_canadian_artillery_13.rgd"
+        },
+        "abilities/counterbattery_barrage_3inch_mortar.rgd": {
+          "upgrade/royal_canadian_artillery_12.rgd": "upgrade/royal_canadian_artillery_13.rgd"
+        },
+        "abilities/counterbattery_barrage_priest_105mm.rgd": {
+          "upgrade/royal_canadian_artillery_12.rgd": "upgrade/royal_canadian_artillery_13.rgd"
+        },
+        "abilities/counterbattery_barrage_remove.rgd": {
+          "upgrade/royal_canadian_artillery_12.rgd": "upgrade/royal_canadian_artillery_13.rgd"
+        },
+        "abilities/counterbattery_barrage_remove_mortar.rgd": {
+          "upgrade/royal_canadian_artillery_12.rgd": "upgrade/royal_canadian_artillery_13.rgd"
+        },
+        "abilities/counter_battery.rgd": {
+          "upgrade/royal_canadian_artillery_12.rgd": "upgrade/royal_canadian_artillery_13.rgd"
+        },
+        "abilities/counter_battery_mortar.rgd": {
+          "upgrade/royal_canadian_artillery_12.rgd": "upgrade/royal_canadian_artillery_13.rgd"
+        },
+        "abilities/counter_battery_priest.rgd": {
+          "upgrade/royal_canadian_artillery_12.rgd": "upgrade/royal_canadian_artillery_13.rgd"
+        },
+        "ebps/races/allies_commonwealth/buildings/detector_radio.rgd": {
+          "upgrade/royal_commandos_10.rgd": "upgrade/royal_commandos_10.rgd"
+        },
+        "abilities/commonwealth_hull_down.rgd": {
+          "upgrade/royal_engineers_01.rgd": "upgrade/royal_engineers_02.rgd"
+        },
+        "abilities/commonwealth_hull_down_croc.rgd": {
+          "upgrade/royal_engineers_01.rgd": "upgrade/royal_engineers_02.rgd"
+        },
+        "abilities/commonwealth_hull_down_medium.rgd": {
+          "upgrade/royal_engineers_01.rgd": "upgrade/royal_engineers_02.rgd"
+        },
+        "abilities/commonwealth_resource_multiplier_commander_tree.rgd": {
+          "upgrade/royal_engineers_02.rgd": "upgrade/royal_engineers_03.rgd"
+        },
+        "abilities/commonwealth_resource_multiplier_commander_tree_munitions.rgd": {
+          "upgrade/royal_engineers_02.rgd": "upgrade/royal_engineers_03.rgd"
+        },
+        "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd": {
+          "upgrade/royal_engineers_02.rgd": "upgrade/royal_engineers_03.rgd"
+        },
+        "ebps/races/allies_commonwealth/vehicles/hq.rgd": {
+          "upgrade/royal_engineers_02.rgd": "upgrade/royal_engineers_03.rgd"
+        },
+        "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd": {
+          "upgrade/royal_engineers_02.rgd": "upgrade/royal_engineers_03.rgd"
+        },
+        "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd": {
+          "upgrade/royal_engineers_02.rgd": "upgrade/royal_engineers_03.rgd"
+        },
+        "sbps/races/allies_commonwealth/vehicles/priest_squad.rgd": {
+          "upgrade/royal_canadian_artillery_02.rgd": "upgrade/royal_canadian_artillery_02.rgd"
+        }
+      },
+      "regates_note": "Stock files that ask for a stock node and stay in the game: the stock node, and Blitzkrieg's node that opens the same.",
+      "doctrine_grants": {
+        "upgrade/royal_commandos.rgd": [
+          "upgrade/allies_cw/commonwealth_glider_squad_on.rgd",
+          "upgrade/allies_cw/commonwealth_glider_squad_sten.rgd"
+        ]
+      },
+      "doctrine_grants_note": "What choosing a company gives its player in Blitzkrieg: the Commando glider lands with a Sten squad until a switch of the Field Support Truck says otherwise.",
+      "node_abilities": [
+        "abilities/victor_target_ability.rgd"
+      ],
+      "node_abilities_note": "Orders the stock game gives freely and Blitzkrieg behind a node: the Captain's Victor Target.",
+      "added_orders": {
+        "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery.rgd": [
+          "abilities/commonwealth_25pounder_airburst.rgd"
+        ],
+        "ebps/races/allies_commonwealth/vehicles/priest.rgd": [
+          "abilities/commonwealth_priest_barrage_ability_airburst.rgd"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/officer_captain.rgd": [
+          "abilities/victor_target_ability_mortar.rgd"
+        ],
+        "ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd": [
+          "abilities/victor_targeter_mortar.rgd"
+        ]
+      },
+      "added_orders_note": "Orders a node opens on a stock unit, which Hedgefire's stock file lacks: the airburst salvo of the 25-pounder and the Priest, the Captain's Victor Target for the mortar emplacements and the order each of them answers it with.",
+      "added_weapons": {
+        "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery.rgd": {
+          "hardpoint_05": "weapon/allies_cw/ballistic_weapon/howitzer/cw_25_pounder_howitzer_airburst.rgd"
+        }
+      },
+      "added_weapons_note": "The weapon an added order fires, in the mount the order names: the 25-pounder's airburst shell in its free mount 5. The Priest's six mounts are taken: its airburst order names mount 3, which holds the stock airburst shell of its Overwatch.",
+      "order_changes": {
+        "abilities/commonwealth_25pounder_airburst.rgd": {
+          "ui_group_position": 8
+        },
+        "abilities/commonwealth_priest_barrage_ability_airburst.rgd": {
+          "ui_group_position": 8
+        },
+        "abilities/victor_target_ability_mortar.rgd": {
+          "ui_group_position": 8,
+          "shared_timer": "vt"
+        },
+        "abilities/mark_target_artillery_spotter.rgd": {
+          "ui_group_position": 7
+        }
+      },
+      "order_changes_note": "What an order takes to stand beside the orders of its unit here: the button cell a stock order holds in Blitzkrieg's place (the Artillery Spotter's marking: the stock Victor Target's), and for the Captain's Victor Target of the mortars a timer of its own: in Blitzkrieg the howitzers' is another unit's order, here the same Captain gives both.",
+      "rewards": {},
+      "names": {},
+      "helps": {
+        "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_squad.rgd": "A veteran Infantry Tank Churchill Mk.VII \"Crocodile\" with a 75mm cannon and a heavy flamethrower."
+      },
+      "helps_note": "Copied squads Blitzkrieg describes as another unit: its Crocodile Ace \"a veteran Jagdpanther Ace\".",
+      "rank_icon_squad": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+      "references": {
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_squad.rgd": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_squad_build.rgd": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_lee_enfield_squad.rgd": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_paratrooper_squad_sp.rgd": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_piat_squad.rgd": "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_mortar_squad.rgd": "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_hmg_squad.rgd": "sbps/races/allies_commonwealth/soldiers/commando_hmg_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_squad_sniper_sp.rgd": "sbps/races/allies/soldiers/sniper_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_captain_squad.rgd": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/artillery_spotter_squad.rgd": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_build.rgd": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_glider.rgd": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_tommy_squad_canadian.rgd": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
+        "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_glider_squad.rgd": "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad.rgd",
+        "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad_glider.rgd": "sbps/races/allies_commonwealth/vehicles/bren_carrier_squad.rgd",
+        "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_squad.rgd": "sbps/races/allies_commonwealth/vehicles/churchill_crocodile_squad.rgd",
+        "sbps/races/allies_commonwealth/vehicles/commonwealth_jeep_glider.rgd": "sbps/races/allies/vehicles/jeep_squad.rgd",
+        "sbps/races/allies_commonwealth/vehicles/cw_6_pounder_glider.rgd": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
+        "sbps/races/allies_commonwealth/vehicles/m4_sherman_can_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+        "sbps/races/allies_commonwealth/vehicles/tetrarch_cs_squad.rgd": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad.rgd",
+        "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_tetrarch_squad.rgd": "sbps/races/allies_commonwealth/vehicles/tetrarch_squad.rgd",
+        "ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider.rgd": "ebps/races/allies_commonwealth/buildings/glider.rgd",
+        "ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider_tetrarch.rgd": "ebps/races/allies_commonwealth/buildings/glider_tetrarch.rgd",
+        "ebps/races/allies_commonwealth/buildings/glider_re.rgd": "ebps/races/allies_commonwealth/buildings/glider.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_at_rifle_squad.rgd": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd"
+      },
+      "references_note": "As the US: per squad and building the trees bring, the stock one whose numbers set its scale. The Royal Engineer Sappers, six men, follow the Infantry Section and not the stock Sappers, four dear men, as the US Combat Engineers follow the Riflemen; the one-man Spotter too, and the Commando Captain the Commandos.",
+      "node_squads": [
+        "sbps/races/allies_commonwealth/vehicles/sherman_firefly_squad.rgd"
+      ],
+      "node_squads_note": "The Firefly, which the stock Armor Command Truck makes for anybody and Blitzkrieg's behind the Royal Engineers' or the Royal Canadian Artillery's research (the owner, 2026-12-17: the trees exactly as in Blitzkrieg)."
     }
   }
 }

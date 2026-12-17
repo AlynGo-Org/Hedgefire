@@ -102,7 +102,7 @@ FATAL_GRACE = 2
 # What the engine draws its default for, as the art log says: a model (a box with "Missing RGM" on it) or a picture of
 # the in-game interface ("BAD UI"). The 101st's engineers and the CQB squad's icon showed so on 2026-12-17 with every
 # check of their cases green. A picture's _hover variant is optional; the names below are the stock game's own gaps,
-# logged in every run of the 400 read that day.
+# logged in every run of the 400 read that day, and the mark the British overwatch sets on the minimap.
 MISSING_ART = re.compile(r'Using default (?:RenderModel \(rgm/rgo\) for (?P<model>.+)|texture for (?P<picture>art\\ui\\ingame\\.+?(?<!_hover)))$', re.IGNORECASE)
 STOCK_MISSING_ART = {
     r'art\models\environment\fx\coho_smokebox', r'art\models\races\axis\soldiers\borman', r'art\models\races\allies\soldiers\craft',
@@ -112,7 +112,8 @@ STOCK_MISSING_ART = {
         r'taskbar\coh_command_icon_overlay_normal', r'taskbar\coh_command_icon_overlay_disabled', r'taskbar\coh_command_icon_overlay_active',
         r'taskbar\coh_command_icon_background_normal', r'taskbar\coh_command_icon_background_active', r'odds\vehicle_hero_lv1',
         r'odds\vehicle_army_item_deco_player', r'odds\unit_hero_lv1', r'odds\unit_army_item_deco_player', r'odds\player_hero_badge_lv5',
-        r'odds\player_hero_badge_lv1', r'medals\large_medals_air_medal')),
+        r'odds\player_hero_badge_lv1', r'medals\large_medals_air_medal',
+        r'symbols_tacmap\overwatch_artillery_minimap')),
 }
 
 

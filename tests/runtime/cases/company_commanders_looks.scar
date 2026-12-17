@@ -1,17 +1,23 @@
 -- Case: the squads Blitzkrieg's Company Commander trees bring, each captured close up, standing and with its panel
 -- (docs/company-commanders.md): the weapons in their hands, their uniforms, icons, names and buttons. The looks are read by eye
 -- in the captures.
---   python scripts/run-runtime-test.py company_commanders_looks --race allies --enemy-race axis
+--   python scripts/run-runtime-test.py company_commanders_looks --race allies --enemy-race axis   (and --race allies_commonwealth)
 -- Checks: every squad stands with the men its blueprint gives.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 900
 local US = "sbps/races/allies/soldiers/"
+local CW, CWV = "sbps/races/allies_commonwealth/soldiers/", "sbps/races/allies_commonwealth/vehicles/"
 local SQUADS = {
 	allies = {{US .. "engineer_infantry_combat", 6}, {US .. "ranger_team_build", 6}, {US .. "rifleman_devils_squad", 6}, {US .. "ranger_infiltration_team", 6},
 		{US .. "ranger_team_30cal", 6}, {US .. "airborne_infantry", 6}, {US .. "airborne_infantry_82nd", 6}, {US .. "airborne_infantry_hq_team", 4},
 		{US .. "airborne_infantry_scout_team", 2}, {US .. "airborne_sniper_squad", 1}, {US .. "airborne_engineer_reinforcement", 3},
 		{US .. "hedgefire_bk_mortar_section_airborne", 3}, {US .. "heavy_machine_gun_section_82nd", 3}},
+	allies_commonwealth = {{CW .. "hedgefire_bk_commando_squad", 6}, {CW .. "commando_lee_enfield_squad", 6}, {CW .. "hedgefire_bk_commando_piat_squad", 4},
+		{CW .. "hedgefire_bk_commando_squad_sniper_sp", 1}, {CW .. "hedgefire_bk_commando_mortar_squad", 3}, {CW .. "hedgefire_bk_commando_hmg_squad", 3},
+		{CW .. "commando_captain_squad", 2}, {CW .. "hedgefire_bk_commando_paratrooper_squad_sp", 5}, {CW .. "commando_squad_build", 6},
+		{CW .. "sapper_re_squad_build", 4}, {CW .. "hedgefire_bk_tommy_squad_canadian", 5}, {CW .. "artillery_spotter_squad", 1},
+		{CWV .. "churchill_mk_vii_squad", 1}, {CWV .. "m4_sherman_can_squad", 1}, {CWV .. "commonwealth_jeep_glider", 1}, {CWV .. "cw_6_pounder_glider", 3}, {CWV .. "tetrarch_cs_squad", 1}},
 }
 local me = Game_GetLocalPlayer()
 local groups = {}

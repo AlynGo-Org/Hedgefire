@@ -45,3 +45,43 @@ s_player_ability_defs_coh[TRACE_ALLIES][BP_GetID(UPG.COMMANDER_TREE.ALLIES.ARMOR
 		ability("allies/commander/pershing_reinforce"),
 	},
 }
+
+s_player_ability_defs_coh[TRACE_ALLIES_COMMONWEALTH][BP_GetID(UPG.COMMANDER_TREE.CW.COMMANDOS)] = {
+	munition_abilities = {
+		ability("commonwealth_air_recon_ability"),
+		ability("commonwealth_air_strike_ability_bombing"),
+		ability("commonwealth_air_strike_ability_at"),
+		ability("commonwealth_air_strike_ability_incendiary"),
+	},
+	production_abilities = {
+		ability("hedgefire_bk_glider_troops"),
+		ability("hedgefire_bk_glider_tetrarch"),
+		ability("commonwealtth_paradrop_ability_anywhere_sas"),
+		ABILITY.CW.HQ_REINFORCE,
+	},
+}
+
+s_player_ability_defs_coh[TRACE_ALLIES_COMMONWEALTH][BP_GetID(UPG.COMMANDER_TREE.CW.ENGINEERS)] = {
+	munition_abilities = {
+	},
+	production_abilities = {
+		ability("glider_sapper_re"),
+		ability("commonwealth_m4a3_canadian_reinforcement"),
+		ability("commonwealth_churchill_mk_vii_reinforcement"),
+		ABILITY.CW.HQ_REINFORCE,
+	},
+}
+
+s_player_ability_defs_coh[TRACE_ALLIES_COMMONWEALTH][BP_GetID(UPG.COMMANDER_TREE.CW.CANADIAN_ARTILLERY)] = {
+	munition_abilities = {
+		ability("commonwealth_off_map_howitzer_barrage"),
+		ability("sector_artillery_cw_smoke"),
+		ability("commonwealth_air_recon_ability"),
+	},
+	production_abilities = {
+		ability("commonwealtth_paradrop_ability_artillery_spotter"),
+		ability("commonwealth_m4a3_canadian_reinforcement"),
+		ability("hedgefire_bk_commonwealth_priest_reinforcement"),
+		ABILITY.CW.HQ_REINFORCE,
+	},
+}

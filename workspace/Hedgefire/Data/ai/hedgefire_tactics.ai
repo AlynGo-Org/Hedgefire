@@ -28,3 +28,28 @@ function TacticDemand_HedgefireCallIn(squad, near_entities, near_squads)
 	end
 	return s_demand_increment
 end
+
+-- When and where a company's recon plane flies (docs/ai-usage.md; the stock game and Blitzkrieg keep theirs from the AI): while
+-- no enemy group stands in sight that a barrage could hit and the player keeps `keep` munitions, over one of the enemy's points,
+-- by lot.
+hedgefire_recon = {keep = 200}
+function AITacticDemand_HedgefireRecon(abilityPBG)
+	if AIResource_GetCurrentResources(s_selfplayer).munition < hedgefire_recon.keep then return -1 end
+	if AIPlayer_GetBestArtilleryPosition(s_selfplayer, {threat_weighting = 1.0, importance_weighting = 0.5, must_be_seen = true, min_threat = 5}) then return -1 end
+	return 10
+end
+function PositionTargetFilter_HedgefireRecon(caster)
+	local found = {}
+	for i = 0, Military_GetMilitaryPointCount(s_selfplayer, s_self_modplayer) - 1 do
+		local point = Military_GetMilitaryPointAt(s_selfplayer, s_self_modplayer, i)
+		if Military_IsMilitaryPointValid(point) then
+			local entity = Military_GetMilitaryPointEntity(point)
+			if entity ~= nil and not World_OwnsEntity(entity) and Player_GetRelationship(s_self_modplayer, Entity_GetPlayerOwner(entity)) == R_ENEMY then
+				table.insert(found, Military_GetMilitaryPointPosition(point))
+			end
+		end
+	end
+	if table.getn(found) == 0 then return World_Pos(COORD_INVALID, COORD_INVALID, COORD_INVALID) end
+	local at = found[math.min(table.getn(found), math.floor(AI_RandRange(1, table.getn(found) + 0.99)))]
+	return at, World_Pos(at.x + 5, at.y, at.z)
+end

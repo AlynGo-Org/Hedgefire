@@ -95,51 +95,8 @@ local function buyNodes()
 	end}
 end
 
--- An order of an ability, twice: before the nodes nothing happens, after them done() comes true.
---   test: name, ability, squads() the group that gets it, at() its target, [open] the squad's page to open first, before()
---   what is noted, done(state) whether it happened, [patience]; closed for a call that stands on the squad's first page.
-local PAGE, PAGE_MARK = A .. "squad_submenue.lua", "upgrade/ability_lock_out_submenue.lua"
-local function pageOf(test) return Squad_HasUpgrade(first(test.squads()), BP_GetUpgradeBlueprint(PAGE_MARK)) end
-local function refusedStep(list, test)
-	local state = {}
-	TZ_Append(list, {
-		{name = test.name .. ": refused, page", run = function()
-			if test.open and pageOf(test) ~= true then Cmd_Ability(test.squads(), BP_GetAbilityBlueprint(test.open)) end
-			if test.closed and pageOf(test) then Cmd_Ability(test.squads(), BP_GetAbilityBlueprint(PAGE)) end
-		end},
-		{name = test.name .. ": refused, order", wait = 2, run = function()
-			state = test.before and test.before() or {}
-			Cmd_Ability(test.squads(), BP_GetAbilityBlueprint(test.ability), test.at())
-		end},
-		{name = test.name .. ": refused", wait = 25, run = function()
-			TZ_Check(test.name .. ": refused before its node", not test.done(state), "")
-		end},
-	})
-end
-local function doneStep(list, test)
-	local state, resources = {}, {}
-	TZ_Append(list, {
-		{name = test.name .. ": page", run = function()
-			if test.open and pageOf(test) ~= true then Cmd_Ability(test.squads(), BP_GetAbilityBlueprint(test.open)) end
-			if test.closed and pageOf(test) then Cmd_Ability(test.squads(), BP_GetAbilityBlueprint(PAGE)) end
-		end},
-		-- Two calls within 8 s: the engine pays the first back (measured 2026-12-17; Blitzkrieg's own data).
-		{name = test.name .. ": order", wait = 8, run = function()
-			state = test.before and test.before() or {}
-			resources = {Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition), Player_GetResource(me, RT_Fuel)}
-			Cmd_Ability(test.squads(), BP_GetAbilityBlueprint(test.ability), test.at())
-		end},
-		{name = test.name .. ": comes", poll = function()
-			state.paid = state.paid or {0, 0, 0}
-			for i, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do state.paid[i] = math.max(state.paid[i], resources[i] - Player_GetResource(me, resource)) end
-			return test.done(state)
-		end, timeout = test.patience or 60},
-		{name = test.name .. ": checked", run = function()
-			TZ_Check(test.name .. ": done with its node", test.done(state),
-				string.format("paid %.0f manpower, %.0f munitions, %.0f fuel%s", state.paid[1], state.paid[2], state.paid[3], test.note and "; " .. test.note(state) or ""))
-		end},
-	})
-end
+-- An order of an ability, twice: before the nodes nothing happens, after them done() comes true (tests/runtime/harness.scar).
+local refusedStep, doneStep = TZ_OrderRefused, TZ_OrderDone
 
 if part == "allied_infantry" then
 	local builders, spots = {}, {}

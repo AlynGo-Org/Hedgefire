@@ -233,6 +233,8 @@ function onlyRequirements(requirements, nodes, relative) {
 // scripts/lib/blitzkrieg-vehicles.js); and both unlock steps of its army (shops[].unlocks), reason usage;
 // nothing else, Blitzkrieg's own gates and caps included. A team a commander tree's node calls in as well
 // (teams[].or_node) takes that node in place of each step: the engine drops no squad whose own requirements fail.
+// A team that is a node's research (teams[].node, with the company it belongs to) needs that node besides, and shows
+// only to that company, as in Blitzkrieg.
 function teamNodes(team) {
   const shop = config.shops.find(candidate => candidate.army === team.army);
   const building = config.team_buildings[team.building];
@@ -241,6 +243,11 @@ function teamNodes(team) {
   if (building.page_mark) nodes.push(entityUpgrade(building.page_mark, false, 'display'));
   const node = () => unlockNode({requirement: 'player_upgrade', upgrade: team.or_node});
   nodes.push(...STEPS.map(step => unlockNode(shop.unlocks[step])).map(step => (team.or_node ? eitherNode([step, node()]) : step)));
+  if (team.node) {
+    const company = unlockNode({requirement: 'player_upgrade', upgrade: team.company});
+    lib.setField(company, 'reason', 'usage_and_display');
+    nodes.push(company, unlockNode({requirement: 'player_upgrade', upgrade: team.node}));
+  }
   return nodes;
 }
 // A team, as the build that copies it applies this layer (`team` from config teams): the team's

@@ -1424,6 +1424,16 @@
       "kind": "always"
     },
     {
+      "blueprint": "ebps/races/allies_commonwealth/buildings/glider_re.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
       "blueprint": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",
       "radius": 30,
       "kind": "truck"
@@ -1636,6 +1646,7 @@
     "ebps/races/allies_commonwealth/vehicles/c15ta_armoured_truck.rgd",
     "ebps/races/allies_commonwealth/vehicles/churchill_mkvi_tank.rgd",
     "ebps/races/allies_commonwealth/vehicles/churchill_mkvii_qf_75mm_tank.rgd",
+    "ebps/races/allies_commonwealth/vehicles/churchill_mkvii_tank.rgd",
     "ebps/races/allies_commonwealth/vehicles/churchill_tank_build.rgd",
     "ebps/races/axis/vehicles/250_light_armoured_car.rgd",
     "ebps/races/axis/vehicles/sdkfz_251_halftrack.rgd",
@@ -1658,6 +1669,8 @@
     "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
     "sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd",
     "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
+    "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_build.rgd",
+    "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_glider.rgd",
     "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
     "sbps/races/axis/soldiers/pioneer_squad.rgd",
     "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",

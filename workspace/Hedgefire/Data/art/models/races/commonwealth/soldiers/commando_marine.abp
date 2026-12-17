@@ -1,0 +1,15 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+	
+	-- Commonwealth Soldier Mesh
+	"..\\..\\Commonwealth\\Soldiers\\Commando_marine\\Commando_marine",
+	
+	-- Allied Weapons
+	"..\\..\\Allies\\Soldiers\\Weapons\\m1_rifle",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Flamethrower",
+
+	-- Commonwealth Weapons
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+}

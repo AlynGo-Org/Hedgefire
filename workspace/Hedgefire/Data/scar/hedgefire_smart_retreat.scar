@@ -33,7 +33,7 @@
 
 Hedgefire_SmartRetreat = {
 	interval = 0.25,
-	-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: 322, of them 4 British trucks, 261 houses and 2 made by an upgrade.
+	-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: 324, of them 4 British trucks, 261 houses and 2 made by an upgrade.
 	points = {
 		{"ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x2_01/alms_brick_2x2_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.lua", 25, "house"},
@@ -317,6 +317,8 @@ Hedgefire_SmartRetreat = {
 		{"ebps/races/allies/buildings/support_weapons.lua", 30, "always"},
 		{"ebps/races/allies_commonwealth/buildings/glider_grounded.lua", 25, "always"},
 		{"ebps/races/allies_commonwealth/buildings/glider_hq.lua", 25, "always"},
+		{"ebps/races/allies_commonwealth/buildings/glider_re.lua", 20, "always"},
+		{"ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider.lua", 20, "always"},
 		{"ebps/races/allies_commonwealth/vehicles/armoured_hq.lua", 30, "truck"},
 		{"ebps/races/allies_commonwealth/vehicles/hq.lua", 25, "truck"},
 		{"ebps/races/allies_commonwealth/vehicles/hq_reinforcement.lua", 25, "truck"},

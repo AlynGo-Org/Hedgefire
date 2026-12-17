@@ -1,0 +1,30 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\..\\Environment\\Art_Ambient\\Objects\\NIS_Objects\\cxp1\\NIS_N01_01_radio",
+	"..\\..\\..\\Environment\\Art_Ambient\\Objects\\NIS_Objects\\NIS_N05_03_Binocular",
+	"..\\..\\Common\\CommonMeshes.abp",
+	
+	-- Commonwealth Soldier Mesh
+	"..\\..\\Commonwealth\\Soldiers\\Commando\\Commando",
+	
+	-- Allied Weapons
+	"..\\..\\Allies\\Soldiers\\Weapons\\m1_rifle",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Flamethrower",
+
+	-- Commonwealth Weapons
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+
+    "..\\..\\Allies\\Props\\binoculars",
+	-- Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)
+	"..\\..\\PanzerElite\\Soldiers\\Weapons\\FG42",
+	"..\\..\\Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+	"..\\..\\..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+	"..\\..\\..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+	"..\\..\\Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+	"..\\..\\..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+}

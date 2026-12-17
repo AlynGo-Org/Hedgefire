@@ -2725,6 +2725,36 @@
    "bytes": 159
   },
   {
+   "file": "art/models/races/allies/projectiles/gammon_bomb.rgm",
+   "sha256": "b49cd51283c290af82bfd3671e634ba56da58a7c4cd8d2d36094e8a2699587c6",
+   "bytes": 30908
+  },
+  {
+   "file": "art/models/races/allies/projectiles/gammon_bomb.rgo",
+   "sha256": "f851402d157e67d2245e207e9d17a60f6392849e99a5b2498a272f5775f16635",
+   "bytes": 1326
+  },
+  {
+   "file": "art/models/races/allies/projectiles/gammon_bomb.sua",
+   "sha256": "7d0828cc152c87d08236628151acf754babd69780316e73804bf42590a64139f",
+   "bytes": 160
+  },
+  {
+   "file": "art/models/races/allies/projectiles/gammon_bomb/model/gammonbomb_glossiness.rgt",
+   "sha256": "407abb898ffe49dcab07d852362a0d08eceb101c274c22d6bd28fbe53993f9f3",
+   "bytes": 2054
+  },
+  {
+   "file": "art/models/races/allies/projectiles/gammon_bomb/model/gammonbomb_sh_diffuse.rgt",
+   "sha256": "dce0aa7bf23bacffd3ec1479acd33c9a4ecc9fefe8303186754c2c76a85e0536",
+   "bytes": 230865
+  },
+  {
+   "file": "art/models/races/allies/projectiles/gammon_bomb/model/gammonbomb_specular.rgt",
+   "sha256": "10149cb81ed05f087f4b5ed1bbc4b56f8464ad2392b1a8377f37444021902662",
+   "bytes": 2050
+  },
+  {
    "file": "art/models/races/allies/projectiles/mortar.muax",
    "sha256": "1bef14b87712adbf7d8ffc2ea45754ae579d8e5fb4f6b384729f82956d8734c3",
    "bytes": 392
@@ -2797,6 +2827,26 @@
   {
    "file": "art/models/races/allies/soldiers/devils/devils_body.sua",
    "sha256": "ffceddd1f11a8a411015995db4d761b71a050a9597d3b77b91a54ce4e8a5bc9f",
+   "bytes": 161
+  },
+  {
+   "file": "art/models/races/allies/soldiers/engineer/engineer_backpack_only.rga",
+   "sha256": "ed99fd12dca35aebc7a1be0ecdb4bcd71c24b9f6125408d6cce2608f9ac917f2",
+   "bytes": 666
+  },
+  {
+   "file": "art/models/races/allies/soldiers/engineer/engineer_backpack_only.rgm",
+   "sha256": "d5890c047ba3d5dd2d3e51b56f35217795d7223fe9dae7177d9733a176a30e93",
+   "bytes": 299521
+  },
+  {
+   "file": "art/models/races/allies/soldiers/engineer/engineer_backpack_only.rgo",
+   "sha256": "0624a592f7233b8f87e87df9d39d5ebfaef391f1825b3880b387c6fa7288eb6f",
+   "bytes": 3928
+  },
+  {
+   "file": "art/models/races/allies/soldiers/engineer/engineer_backpack_only.sua",
+   "sha256": "e735c43dfedb028fad5f9375f842fbf3ee31f3a6fb5dee6ffa5ac55eba614121",
    "bytes": 161
   },
   {
@@ -3258,6 +3308,11 @@
    "file": "art/models/races/allies/soldiers/shared_textures/tex_al_devil_normalmap.rgt",
    "sha256": "a0e70cf4d9e84b83082e5938bf59a251ce856e1f966841a165ac4e8cbdc4a28d",
    "bytes": 1146617
+  },
+  {
+   "file": "art/models/races/allies/soldiers/shared_textures/tex_al_engineer_backpack_only.rgt",
+   "sha256": "476dd69be50f1b14e84e25f43a588e80ff7f49e143fcb34ae51710d1a78909ae",
+   "bytes": 408376
   },
   {
    "file": "art/models/races/allies/soldiers/shared_textures/tex_al_engineer_c.rgt",
@@ -3913,6 +3968,76 @@
    "file": "art/models/races/allies/vehicles/callie_jeep/texture/wrecked_callie_jeep_jeep_dif.rgt",
    "sha256": "815412989dd2ef961b8a42514f78b82e965bfeac7f609e6fc16a53bd0dc9326e",
    "bytes": 31930
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider/model/tex_hadrianglider_commando_dif.rgt",
+   "sha256": "f975231361fc42c23acf69f712312f8400249b517107745f3b55bc216eec0572",
+   "bytes": 483671
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider/model/tex_hadrianglider_sapper_re_dif.rgt",
+   "sha256": "d9267dc8e3c43a683d9a9c4d2a568ca5d5b9d47e76d5aa5c011a440cdec02e56",
+   "bytes": 428107
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider/model/tex_hadriangliderdamage_commando_dif.rgt",
+   "sha256": "2c7938f39abe71444381200efeb229dfd55a8e71b13849324bc807fd2412f21c",
+   "bytes": 441911
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider/model/tex_hadriangliderdamage_sapper_re_dif.rgt",
+   "sha256": "c7e07a5f8cfabfa25b61a647020921a38648d0a1de2e77202d354147dbb321ea",
+   "bytes": 458592
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_commando.muax",
+   "sha256": "c447e760f9aeef5adfe9e1a97339b10f7c2b41b90d231aff29b57a750c28cd0a",
+   "bytes": 1020
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_commando.rga",
+   "sha256": "1c90e7079f61996a2697c00c1908b3a4a4c067be24b042ed3b3e93e94da61f30",
+   "bytes": 15558
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_commando.rgm",
+   "sha256": "34ca04ef2a073fad955999bb4d7d1f8cc97876e4ebd8f1813ab06235bb7a57f5",
+   "bytes": 325545
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_commando.rgo",
+   "sha256": "c736ab4e90e3cbfec231e36e054fd3df4e4ed569c441b23e311ae50bc0e69e35",
+   "bytes": 30283
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_commando.sua",
+   "sha256": "ea1be792ccdece5cac69ee4c04fcc182d4d79fa282af0f3b930ef390be90072e",
+   "bytes": 523
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_sapper_re.muax",
+   "sha256": "c447e760f9aeef5adfe9e1a97339b10f7c2b41b90d231aff29b57a750c28cd0a",
+   "bytes": 1020
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_sapper_re.rga",
+   "sha256": "1c90e7079f61996a2697c00c1908b3a4a4c067be24b042ed3b3e93e94da61f30",
+   "bytes": 15558
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_sapper_re.rgm",
+   "sha256": "d7e64822010f74c5561f0b35adac66ee2e99039ecdee7d6f7474689cda45d84c",
+   "bytes": 325819
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_sapper_re.rgo",
+   "sha256": "c736ab4e90e3cbfec231e36e054fd3df4e4ed569c441b23e311ae50bc0e69e35",
+   "bytes": 30283
+  },
+  {
+   "file": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_sapper_re.sua",
+   "sha256": "ea1be792ccdece5cac69ee4c04fcc182d4d79fa282af0f3b930ef390be90072e",
+   "bytes": 523
   },
   {
    "file": "art/models/races/allies/vehicles/halftrack_t48/halftrack_t48.abp",
@@ -5020,6 +5145,11 @@
    "bytes": 470163
   },
   {
+   "file": "art/models/races/allies/vehicles/shared_textures/tex_al_sherman_76_dif.rgt",
+   "sha256": "c3f7c50a51600879f53a9ee6acbd0e5f545b8e85c6b8efb154b05e901d2fb1e3",
+   "bytes": 608948
+  },
+  {
    "file": "art/models/races/allies/vehicles/shared_textures/tex_al_sherman_76_gls.rgt",
    "sha256": "11c06f1df39b99c81935bc6ffd0921c8cf4e501d08fc41ca0e0a64fe65e83f99",
    "bytes": 416157
@@ -5028,6 +5158,11 @@
    "file": "art/models/races/allies/vehicles/shared_textures/tex_al_sherman_76_nrm.rgt",
    "sha256": "571fcff5da021a0527a42f71b48248cdaa473dca932be4ae37057a3fd6665a78",
    "bytes": 951419
+  },
+  {
+   "file": "art/models/races/allies/vehicles/shared_textures/tex_al_sherman_76_occ.rgt",
+   "sha256": "80c5b026ef5396f6148a7da9fb557ad9c9354bd0d2fb59a5f039d45e943e3177",
+   "bytes": 82602
   },
   {
    "file": "art/models/races/allies/vehicles/shared_textures/tex_al_sherman_76_ocl.rgt",
@@ -5043,6 +5178,11 @@
    "file": "art/models/races/allies/vehicles/shared_textures/tex_al_sherman_76_wrecked.rgt",
    "sha256": "2146d9f8f8f07708292e466fff1551cfe34d35853247eb48217fe18f10f41302",
    "bytes": 164336
+  },
+  {
+   "file": "art/models/races/allies/vehicles/shared_textures/tex_al_sherman_canadian_76_dif.rgt",
+   "sha256": "0920e8240da2638a2a1d7f9b980d9e704fcc7a49fde8cfb4db69718618308fe2",
+   "bytes": 617788
   },
   {
    "file": "art/models/races/allies/vehicles/shared_textures/tex_al_sherman_dif_76.rgt",
@@ -5290,6 +5430,31 @@
    "bytes": 159
   },
   {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_cw.abp",
+   "sha256": "aab761c7bb1ce138a5802527d28f8bb45d37cd6593c795ab0add3049a2454d5d",
+   "bytes": 1197
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_cw.rga",
+   "sha256": "ad767fa5d41e03194dd501c8718cda282d124ae2e186d4f5e2a00006c24efe3e",
+   "bytes": 1008
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_cw.rgm",
+   "sha256": "01b1d3e6c84aa368d0db4454c174c11ed07b6c03d7529ad17b29889eccb22c3c",
+   "bytes": 94767
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_cw.rgo",
+   "sha256": "50da1d47b044469a310b63d6273fa12d7a3380c68e77c9e80f4a3ce63ad8c515",
+   "bytes": 7031
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_cw.sua",
+   "sha256": "96f0b6214645cafe375b71b7ea5a13c9646f4e6bd151e23bbf7f03c15b2fc873",
+   "bytes": 159
+  },
+  {
    "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_hull.muax",
    "sha256": "f02fbed1b3ae1310cf0011367ddc2d659970e5189112073638f775884960de36",
    "bytes": 4884
@@ -5311,6 +5476,31 @@
   },
   {
    "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_hull.sua",
+   "sha256": "a9d6b142f3a950f4cce0e1d2b788cf5fccf299de3c6b7423cbc83bf850fdde79",
+   "bytes": 187
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_hull_cw.muax",
+   "sha256": "f02fbed1b3ae1310cf0011367ddc2d659970e5189112073638f775884960de36",
+   "bytes": 4884
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_hull_cw.rga",
+   "sha256": "00ffbd4728964410a627725cd7f1a53e8bdc4e43fd4de899b99d01fbb9e2001b",
+   "bytes": 72934
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_hull_cw.rgm",
+   "sha256": "c797dd44932f7951ed2b0bb9b5167be9a518c2cb21c0c4530bc85d81b77afaa3",
+   "bytes": 640641
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_hull_cw.rgo",
+   "sha256": "90f964c920475577f813f9f825dd9b91def22890cef266c9a3a45f4853e04451",
+   "bytes": 99723
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w_hull_cw.sua",
    "sha256": "a9d6b142f3a950f4cce0e1d2b788cf5fccf299de3c6b7423cbc83bf850fdde79",
    "bytes": 187
   },
@@ -6968,6 +7158,11 @@
    "file": "art/models/races/axis/vehicles/ju87_stuka/100kg.rgm",
    "sha256": "147ab91aaccc89ccf6f290051c9848761ae5e2c8629dfe57e4113ee679d9a942",
    "bytes": 4752
+  },
+  {
+   "file": "art/models/races/axis/vehicles/ju87_stuka/25kg.rgm",
+   "sha256": "d6218b7bb302ad08f0ebb7c49afb8a88d33fd44c7710bf2695d01d056fa17567",
+   "bytes": 4747
   },
   {
    "file": "art/models/races/axis/vehicles/ju87_stuka/ju87_stuka/model/tex_ax_stukaalt_dif.rgt",
@@ -8890,6 +9085,31 @@
    "bytes": 160
   },
   {
+   "file": "art/models/races/commonwealth/soldiers/canadian.rgm",
+   "sha256": "ef2ebae00533795c401b2ef3edc6702e5d85a43ef3dda5a2e7c0c7b0bd59a520",
+   "bytes": 613138
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/canadian.rgo",
+   "sha256": "64b0de2886208aa9c3a95dec37ac1d5a0cf4b7546f6c3189a22d498d09971e36",
+   "bytes": 10352
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/canadian.sua",
+   "sha256": "325b0e376c3163c111786be0fb7b0809070172ca8f1f8a3a7973ad2c0eaf7c98",
+   "bytes": 154
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/canadian_soldier_1/textures/canadian_diff.rgt",
+   "sha256": "f4056f5273fb4009daa826c1cebd3169660a226937af19ec448a788c29a0a213",
+   "bytes": 600598
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/canadian_soldier_1/textures/canadian_nrm.rgt",
+   "sha256": "16ae7d78401f7f563aaf3ca10da5d0b43195f6f0ae09bb618d2340d0957d2b9d",
+   "bytes": 1077584
+  },
+  {
    "file": "art/models/races/commonwealth/soldiers/captain_tommy_leader/captain_tommy_leader.rgm",
    "sha256": "e1c468424d30762c7deb33e78a335ea39400bfc4e58614491d9f5445e20d3b50",
    "bytes": 310648
@@ -8903,6 +9123,76 @@
    "file": "art/models/races/commonwealth/soldiers/captain_tommy_leader/captain_tommy_leader.sua",
    "sha256": "8ed1625075f107306d76ef80df117c89e128788012704c42f769d1ea80e0ca3a",
    "bytes": 153
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando/commando_captain.rgm",
+   "sha256": "7370ef6216130f9e4bf3f83b86c96c05d2b223838f16ff0e2debe7ccfacd6d37",
+   "bytes": 663051
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando/commando_captain.rgo",
+   "sha256": "b5db5b2059cf7b528304797dd82b0e249a5de382035e6325e72dfdc2eccb02bf",
+   "bytes": 5789
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando/commando_captain.sua",
+   "sha256": "75928418592f5e5242c858d10cd28ed878f08b0289e085ffc047809d8439c320",
+   "bytes": 159
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_marine.abp",
+   "sha256": "f9673f5f95604196728297e457ebeaa8951a9f92afb60ea48ce1cc54923404ed",
+   "bytes": 412
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_marine/commando_marine.muax",
+   "sha256": "f163a6bb0e4c5a97ac84654b10479dd5c9be5ccd794bafe8c904e3c3fb2af451",
+   "bytes": 400
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_marine/commando_marine.rga",
+   "sha256": "946847bee447e897303f458e66cbeb3eadde8e6d17163b9458f5fa7cddea638d",
+   "bytes": 9741
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_marine/commando_marine.rgm",
+   "sha256": "d4cf786e269047bf33e2bcb5f7f4c69b1d88c2205668193624ad56c759b25e66",
+   "bytes": 663047
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_marine/commando_marine.rgo",
+   "sha256": "b5db5b2059cf7b528304797dd82b0e249a5de382035e6325e72dfdc2eccb02bf",
+   "bytes": 5789
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_marine/commando_marine.sua",
+   "sha256": "75928418592f5e5242c858d10cd28ed878f08b0289e085ffc047809d8439c320",
+   "bytes": 159
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_sas/commando_sas.muax",
+   "sha256": "f163a6bb0e4c5a97ac84654b10479dd5c9be5ccd794bafe8c904e3c3fb2af451",
+   "bytes": 400
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_sas/commando_sas.rga",
+   "sha256": "946847bee447e897303f458e66cbeb3eadde8e6d17163b9458f5fa7cddea638d",
+   "bytes": 9741
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_sas/commando_sas.rgm",
+   "sha256": "83d4f378606d6825e78f8aad8f6755e07642be9cc95fb6a3c874455b54bac564",
+   "bytes": 663035
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_sas/commando_sas.rgo",
+   "sha256": "b5db5b2059cf7b528304797dd82b0e249a5de382035e6325e72dfdc2eccb02bf",
+   "bytes": 5789
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/commando_sas/commando_sas.sua",
+   "sha256": "75928418592f5e5242c858d10cd28ed878f08b0289e085ffc047809d8439c320",
+   "bytes": 159
   },
   {
    "file": "art/models/races/commonwealth/soldiers/headphone/headphone.rgm",
@@ -8925,14 +9215,79 @@
    "bytes": 65053
   },
   {
+   "file": "art/models/races/commonwealth/soldiers/sapper/sapper_re.rgm",
+   "sha256": "6331d863e784731ed9729a1fb2fc221dfd9e8efdf47e48c41db9df02bee0ba20",
+   "bytes": 614554
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/sapper/sapper_re.rgo",
+   "sha256": "686df73817aeb872b07c86f2156efc8fd06f89760ac57c4c6f4a703cc2e0aaa6",
+   "bytes": 6212
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/sapper/sapper_re.sua",
+   "sha256": "2ba791fb3d4784df602a80f1805628eb0aa2bc27dc4fbf1cd7b3a330f44b060d",
+   "bytes": 154
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/shared_textures/commando_captain_diff.rgt",
+   "sha256": "538c48768bb558bf055157c83af26390df01e411676dfd101f9bcbfb0ad25649",
+   "bytes": 635972
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/shared_textures/commando_marine_diff.rgt",
+   "sha256": "7e7d8aa5b397c0a68e2886bd311a1a590aa1e60b1ea41815271ababd46a2f6d3",
+   "bytes": 600593
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/shared_textures/commando_sas_diff.rgt",
+   "sha256": "b83c076e24180092f8c1ea4252b551f969146a089ce3cca00a8edab0ab35adbd",
+   "bytes": 638755
+  },
+  {
    "file": "art/models/races/commonwealth/soldiers/shared_textures/tex_cw_captain_tommy_leader_dif.rgt",
    "sha256": "6c2b43399257ded013ea6eab79ac46ef89bce2b09156f04fbb0981f6167666d1",
    "bytes": 543175
   },
   {
+   "file": "art/models/races/commonwealth/soldiers/shared_textures/tex_cw_sapper_re_dif.rgt",
+   "sha256": "e9822853f8ef45274347c7c9e56ec966ea4f854ee310994d168e19ca94e192f1",
+   "bytes": 395751
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/shared_textures/tex_cw_sapper_re_gls.rgt",
+   "sha256": "81e1679c11d33b104a07ef1b8f2987b97f9c43760f35e1efd3d5e36de026a76f",
+   "bytes": 13095
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/shared_textures/tex_cw_sapper_re_nrm.rgt",
+   "sha256": "86cf8fc5117d3d2480002c6a3ec95e6ba6c21b87617878108f89ea448fb44f63",
+   "bytes": 281470
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/shared_textures/tex_cw_sapper_re_ocl.rgt",
+   "sha256": "0c3d2ca2bae4e1ef99174375a14122b9c1ce3602ed1caf1a9222d1dd4930f6bd",
+   "bytes": 68095
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/shared_textures/tex_cw_sapper_re_spc.rgt",
+   "sha256": "6d9fab9941d3b03d8ba6ee136afefa19f8d2ade7c525e6fddd5061eae65395e6",
+   "bytes": 88875
+  },
+  {
    "file": "art/models/races/commonwealth/soldiers/shared_textures/tommy_artillery_diff.rgt",
    "sha256": "eef8259b956330a45a13f592eb39eb9a631600daab99866aa3b650887e241936",
    "bytes": 657772
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/shared_textures/tommy_at_diff.rgt",
+   "sha256": "de4aabfab674edf113fed01e5d597781c53c682cb21b34cb247916a5bbe3a383",
+   "bytes": 657663
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/shared_textures/tommy_boys_diff.rgt",
+   "sha256": "5d9acc742aa324c796b99fb123f51698adb3fa22527dd3fc5d752a05d757bd5c",
+   "bytes": 657663
   },
   {
    "file": "art/models/races/commonwealth/soldiers/shared_textures/tommy_leader_diff.rgt",
@@ -8943,6 +9298,46 @@
    "file": "art/models/races/commonwealth/soldiers/shared_textures/tommy_mortar_diff.rgt",
    "sha256": "f51fa451865109dad600277cb3513e7744edb3581e081b15dff39d9183f887c1",
    "bytes": 657666
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/tommy_at.abp",
+   "sha256": "b4f065e9c8d3c1f23dcede1ea2fe0d0732b6e930c284c02be69d4545afd497be",
+   "bytes": 379
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/tommy_at/tommy_at.rgm",
+   "sha256": "9a75b8d3d50ddd2488bc4d2347ec232fb1869b9f2352ebc40b63c883280ad4aa",
+   "bytes": 613161
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/tommy_at/tommy_at.rgo",
+   "sha256": "64b0de2886208aa9c3a95dec37ac1d5a0cf4b7546f6c3189a22d498d09971e36",
+   "bytes": 10352
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/tommy_at/tommy_at.sua",
+   "sha256": "325b0e376c3163c111786be0fb7b0809070172ca8f1f8a3a7973ad2c0eaf7c98",
+   "bytes": 154
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/tommy_boys.abp",
+   "sha256": "b64937cd243a7c784df444bc326eeeb3e452c8b8233c8ffe5b0a4bac412665e8",
+   "bytes": 383
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/tommy_boys/tommy_boys.rgm",
+   "sha256": "0e3de1466d36de0c9a95cb5d5a774e50d87438a5315ee22e3235f3e4e4455783",
+   "bytes": 612983
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/tommy_boys/tommy_boys.rgo",
+   "sha256": "64b0de2886208aa9c3a95dec37ac1d5a0cf4b7546f6c3189a22d498d09971e36",
+   "bytes": 10352
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/tommy_boys/tommy_boys.sua",
+   "sha256": "325b0e376c3163c111786be0fb7b0809070172ca8f1f8a3a7973ad2c0eaf7c98",
+   "bytes": 154
   },
   {
    "file": "art/models/races/commonwealth/soldiers/tommy_leader/tommy_leader.rgm",
@@ -9013,6 +9408,46 @@
    "file": "art/models/races/commonwealth/soldiers/weapon_crew/weapon_crew.sua",
    "sha256": "325b0e376c3163c111786be0fb7b0809070172ca8f1f8a3a7973ad2c0eaf7c98",
    "bytes": 154
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/weapons/sten_mk5.muax",
+   "sha256": "d14f479983a6ece4adba8cb2f8fd6732e04564c888b9029831d47651727a0044",
+   "bytes": 1372
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/weapons/sten_mk5.rgm",
+   "sha256": "d2de0eed2c90c0074841b26b01d5be91e0b6a59812b697d1c98d83d3a34c68fb",
+   "bytes": 18015
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/weapons/sten_mk5.rgo",
+   "sha256": "02bdf478e766ea72a9f6be869446b3aeba04442a90f7cc2413c8694b16c0f9ee",
+   "bytes": 4532
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/weapons/sten_mk5.sua",
+   "sha256": "421eef1cb8be734d6fba6bc92d82baec1de68eda2ffef0f0bbc332d1c069e10a",
+   "bytes": 160
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/weapons/sten_mk5/model/sten_mk5_dif.rgt",
+   "sha256": "b573880ed71dc57c3293ef3c840d7e553136be568498d7c7ff2f56adfd03b76d",
+   "bytes": 26073
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/weapons/sten_mk5/model/sten_mk5_gls.rgt",
+   "sha256": "2a53b817340ec90cf237cb8240492574e6a2c5f3bca4445ceb9d400eb4d3d6e6",
+   "bytes": 20976
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/weapons/sten_mk5/model/sten_mk5_nrm.rgt",
+   "sha256": "e893648c11f694e2a0fd346894348f04216b4ef5ea0c1ee4339060436187b880",
+   "bytes": 1284
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/weapons/sten_mk5/model/sten_mk5_spc.rgt",
+   "sha256": "c35a7bbe3afb86e1949c9200e9e0db1b210486fb6c933041baf8213df540e048",
+   "bytes": 23331
   },
   {
    "file": "art/models/races/commonwealth/structures/antitankpit/antitankpit_us.muax",
@@ -9798,6 +10233,101 @@
    "file": "art/models/races/commonwealth/vehicles/halftrack_t48/textures/halftrack_t48_spc.rgt",
    "sha256": "4353f5b4ebd0da279b1b386d938e01580286ed9268374008c575f60ad6d4f993",
    "bytes": 395616
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep.abp",
+   "sha256": "852f174d076496ad4c8cdd6fd0e3cd0e4752f8d11557026cb889f8aace861bc6",
+   "bytes": 759
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep.muax",
+   "sha256": "18e830c45555328915276d78696b86ce1a81b8f2a46897d9f29a3ebc03b11844",
+   "bytes": 15636
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep.rga",
+   "sha256": "faca3685579a5c9ff9f8de185f70f9c60b62d8620dc3ce4eb195c9102f06c0ee",
+   "bytes": 1215353
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep.rgm",
+   "sha256": "950b41dd416b57a3f616d15dbba74bb25c1bd3839872a7957433b19253a0df8c",
+   "bytes": 277996
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep.rgo",
+   "sha256": "bc6d942b99eb717210fa14f823d683447a729ae79821a868fb2c189645f97aed",
+   "bytes": 88064
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep.sua",
+   "sha256": "2176415658a169be717151b357b23af2d70bbbfc3ecc0344a935da887d875cdf",
+   "bytes": 187
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep/model/stowage_dif.rgt",
+   "sha256": "4d8013e647e2be321186d4c0df2541e24a202f691fc52347f81c43fa22848c90",
+   "bytes": 136315
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep/model/stowage_gls.rgt",
+   "sha256": "e2f054b41b4cf18a129fff70afd64ea69bc0a45ab46b27f675ada4ca2983c995",
+   "bytes": 102511
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep/model/stowage_nrm.rgt",
+   "sha256": "ce00cc8e971a021901441aaa5018587b6d2aeb6ce1255d3a5ad6470f92ebe51e",
+   "bytes": 292029
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep/model/stowage_spc.rgt",
+   "sha256": "b11b3e85d18e72f36540d7744dda562a985d1f06174b9b10d2416a479ebdf626",
+   "bytes": 100877
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep/model/tex_al_jeep_dif.rgt",
+   "sha256": "2a15af5278424572b060e46e41d17bf0ff748897dfe9f7c5be13b9970c7b85a0",
+   "bytes": 229867
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep/model/vickers_dif.rgt",
+   "sha256": "40ccd2acc290073bb2e7eaef31f158410ccb214acf73ca1e85eb825b4f32cdea",
+   "bytes": 32592
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep/model/vickers_gls.rgt",
+   "sha256": "d548ea562b40d0244c8c85c8c3a2c2f7d5c8b52b22de37a09afaa2007a8804f6",
+   "bytes": 24495
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep/model/vickers_nrm.rgt",
+   "sha256": "1211194191ccb64a3e77a34402c8a22b647bbf71bdac7800f9bbfe2e35ab1d52",
+   "bytes": 72447
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/jeep/model/vickers_spc.rgt",
+   "sha256": "5c20b7bb9bd48020323246058a31660b7690452717e9486d7f3434e423943528",
+   "bytes": 24234
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/vickers.muax",
+   "sha256": "0c6b391ffc43aa461392ec71cc530b69c1fc1e0b0f315071298054739e650923",
+   "bytes": 708
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/vickers.rgm",
+   "sha256": "b2246e6e37fc1542c92dacbae5c5c54f3e7d824ec141029473670cbcf15538cb",
+   "bytes": 130855
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/vickers.rgo",
+   "sha256": "550b1cb80f999b7e53f052d9d11a0784944955b616b9cd639d2ee7ff9bba04d3",
+   "bytes": 4402
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/jeep/vickers.sua",
+   "sha256": "376f884e75fd19a771c55efca6b6ccf9b3eb52f6164fc547227ab17a9a44d1cc",
+   "bytes": 161
   },
   {
    "file": "art/models/races/commonwealth/vehicles/m5a1_stuart/25a1_stuart.abp",
@@ -14115,6 +14645,11 @@
    "bytes": 3392
   },
   {
+   "file": "art/ui/ingame/_coho/upgrades/icon_upgrade_cmnw_rifle_grenadier.rgt",
+   "sha256": "68dc61e087104c40065268f669faa2e79f300387bfe92eac5b097789e0e58cb1",
+   "bytes": 3153
+  },
+  {
    "file": "art/ui/ingame/abilities/57mm_at_drop.rgt",
    "sha256": "21945ec99f0a37cbf97b11fccc0927828f8d54b92669f9b6cb4ea87e95674ba0",
    "bytes": 16998
@@ -14595,6 +15130,16 @@
    "bytes": 16994
   },
   {
+   "file": "art/ui/ingame/abilities/ability_cmnw_commandos_camo_off.rgt",
+   "sha256": "194688742bef8f2f44a0a52586e0980896a34ca914bf90734c9617631fda61e3",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_cmnw_commandos_camo_on.rgt",
+   "sha256": "1377b2f0875c65c2d38ba355b01ca8cece1cc0f33867e661d70385127b0c5ea0",
+   "bytes": 16994
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_cmnw_mk_vii_ap.rgt",
    "sha256": "7b0326c8b85e50177842f235c41370f40d970543e0096b33067e718f5269a991",
    "bytes": 16999
@@ -14605,9 +15150,59 @@
    "bytes": 16999
   },
   {
+   "file": "art/ui/ingame/abilities/ability_cmnw_paradrop_artillery_spotter.rgt",
+   "sha256": "38f15c8b7244db442b36e3312a76ce3b84f07d92fc89caf959f40d1d522e0762",
+   "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_cmnw_rifle_boys_firing_position.rgt",
+   "sha256": "7fc43b5d6b60a2d51ab585ddd34e3bce9b333d0374e80951f43fc65740dd0745",
+   "bytes": 4011
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_cmnw_rifle_boys_firing_position_off.rgt",
+   "sha256": "91b411c1d3072980ee426ed6d3839e410663d796adbe3d0549dcc9782568acd1",
+   "bytes": 3999
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_cmnw_smoke_canister_daimler_ac.rgt",
    "sha256": "bdbaab6e20386b3baaa21dd54f249d3e1d4e00525534736a7acb88360446b67b",
    "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_cmnw_sperrfeuer_artillery.rgt",
+   "sha256": "bf702b65f11302260fe9cd1d2478635a5bbacfac46577e2a0426a84d553f264e",
+   "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_cmnw_throw_gammon_bomb.rgt",
+   "sha256": "56554fa52ca4fb0def18a17b3cf3d8cbf19e51a7abd930a16d09d056b5814954",
+   "bytes": 3174
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_cmnw_throw_gammon_bomb_double.rgt",
+   "sha256": "ab80e876a0aa17d41bcc67c554f4d4d4f5d4252289bad75a581e286a7b3194b7",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_cmw_scorched_earth.rgt",
+   "sha256": "6ec221a6e7b135f0d67a38e4b2b5eb09d5ad7c5b5b68eb30f899bd20d0921168",
+   "bytes": 3075
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_commonwealth_bombing_run.rgt",
+   "sha256": "e0d0b0f9e78e89a1f4cc7918235bcf947d18bc42f32b8e573797cae946e918e7",
+   "bytes": 3557
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_commonwealth_bombing_run_antitank.rgt",
+   "sha256": "07d1da86b5e20e797fb9663851a95e52630b5707f6f072911d06728c9b129133",
+   "bytes": 3671
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_commonwealth_bombing_run_incendiary.rgt",
+   "sha256": "acc672233d207b494ecac02b57e6d05aa6d6ab004f2ad25af1a31734bdbc8fe9",
+   "bytes": 3746
   },
   {
    "file": "art/ui/ingame/abilities/ability_commonwealth_fire_tulip_rockets.rgt",
@@ -14618,6 +15213,11 @@
    "file": "art/ui/ingame/abilities/ability_concealing_smoke_push_emplacement.rgt",
    "sha256": "00df076ee35c56a05ff2be88b7e787016fa6b9cbb2cdaebf65382e5a43cced32",
    "bytes": 4117
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_cw_paradrop_sas_anywhere.rgt",
+   "sha256": "28a79f63d3923045a55dbc0b3b2e17e6519e16e95ad7ee638269bdae15ee4dfe",
+   "bytes": 3360
   },
   {
    "file": "art/ui/ingame/abilities/ability_elefant_camouflage.rgt",
@@ -14740,6 +15340,16 @@
    "bytes": 2988
   },
   {
+   "file": "art/ui/ingame/abilities/crawl_ability_activated.rgt",
+   "sha256": "7ac243445a10dad7b0a1fbc94d06be16d67af49a0c673ea85186b3e1e4d59365",
+   "bytes": 16995
+  },
+  {
+   "file": "art/ui/ingame/abilities/crawl_ability_off.rgt",
+   "sha256": "fe995c84ffc40412aefc480501d9d1080eba93ea264c2c0933590ef64647821b",
+   "bytes": 16995
+  },
+  {
    "file": "art/ui/ingame/abilities/icon_sprint_off.rgt",
    "sha256": "9fc190f5facee93ca585b4af40d356b8b1a37ccbb1a5a0b36c3579e41a8f943a",
    "bytes": 3107
@@ -14825,6 +15435,11 @@
    "bytes": 16995
   },
   {
+   "file": "art/ui/ingame/buildings/building_allied_mine_m2.rgt",
+   "sha256": "272cbd8711c21c9d20e8b3591e7254588e513c9b69ecadb27a54bfbabcae35fe",
+   "bytes": 16995
+  },
+  {
    "file": "art/ui/ingame/buildings/building_allied_secure_nest.rgt",
    "sha256": "7447cae02ec5c648ba5e793c5ed42333554a45efdb7e2f0de1e9ccd8554f6f3b",
    "bytes": 16996
@@ -14843,6 +15458,11 @@
    "file": "art/ui/ingame/buildings/building_axis_retreat_point.rgt",
    "sha256": "59a74f441f889eeae7b788a1f20204a94ae603650028e514d5d92abc268c1e8b",
    "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/buildings/building_cmnw_heavy_mines.rgt",
+   "sha256": "5adc6dae0177cb993223a2a2b4cea12f884d15503e76c5dc60ef32c764e6b280",
+   "bytes": 16995
   },
   {
    "file": "art/ui/ingame/buildings/building_pnze_mortar_bunker.rgt",
@@ -14883,6 +15503,26 @@
    "file": "art/ui/ingame/commander/cmdr_axis_blitzkieg_stormtroopers_backup.rgt",
    "sha256": "fbe712d75e134b158c4b4c1d941fc703dae17db6c2909dfe1a8f0f43ae11b9e9",
    "bytes": 16997
+  },
+  {
+   "file": "art/ui/ingame/commander/cmdr_cmnw_churchill_mk_vii_croc.rgt",
+   "sha256": "705f243877ccaef4338f2917c4c09b29b5a24620ff653b21b1a21ab3139a9f6b",
+   "bytes": 15990
+  },
+  {
+   "file": "art/ui/ingame/commander/cmdr_cmnw_glider_borne_sappers_re.rgt",
+   "sha256": "4378869abba1377552800eecd8d26f54e23d6fd63113b5e2c3f28e7c7e5898cc",
+   "bytes": 16998
+  },
+  {
+   "file": "art/ui/ingame/commander/cmdr_cmnw_sector_smoke.rgt",
+   "sha256": "07845b3fb6bad450e3b8539d8ff25c8fa61aaded39833d9f7d555cc84e090c51",
+   "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/commander/cmdr_cmnw_sherman_reinforcement.rgt",
+   "sha256": "5eff3f77afad2b8fd67ef47cb67951ad301c51789f09c825171be886d5f3b64c",
+   "bytes": 15986
   },
   {
    "file": "art/ui/ingame/commander/cmdr_cmnw_victor_target_mortar.rgt",
@@ -15008,6 +15648,11 @@
    "file": "art/ui/ingame/criticals/jagdtiger.rgt",
    "sha256": "6ade8326016e5fe00d5dd91a517bb100f8b16e1bd786c27e691746fd537378a0",
    "bytes": 4194
+  },
+  {
+   "file": "art/ui/ingame/criticals/jeep_sas.rgt",
+   "sha256": "84b5e69b4e60f7f9e25671541dbb26447e3a7853d222d9632850691dae451e0f",
+   "bytes": 33379
   },
   {
    "file": "art/ui/ingame/criticals/jpiv.rgt",
@@ -15157,6 +15802,11 @@
   {
    "file": "art/ui/ingame/kickers/beobachtung.rgt",
    "sha256": "33212da4ae5f67bc9460ad23e0af210680b0ce208eb754985a1a5880e87aac55",
+   "bytes": 15015
+  },
+  {
+   "file": "art/ui/ingame/kickers/feuerstellung.rgt",
+   "sha256": "5c9f5934924802b57ac2934c8e25d14fa9f01dcfa511d4cf667ca519a4079858",
    "bytes": 15015
   },
   {
@@ -15355,6 +16005,11 @@
    "bytes": 61542
   },
   {
+   "file": "art/ui/ingame/minimap/allied_unique_entity_point.rgt",
+   "sha256": "75f5d67fcc8cca56e47ca22a75deb8b84a1f461260f253ae001c0c8174f5cf3a",
+   "bytes": 859
+  },
+  {
    "file": "art/ui/ingame/minimap/allied_unique_entity_point3.rgt",
    "sha256": "47b0634ce7cf29dc9ebb61c9d1b53a4e52bfbc8b4fd4d0a9beca4284d94e5493",
    "bytes": 814
@@ -15385,6 +16040,11 @@
    "bytes": 1636
   },
   {
+   "file": "art/ui/ingame/minimap/tellermine.rgt",
+   "sha256": "d37fd36b0d5b596342d9b079964287592b18676a5bf7bcb5dab35618380ae49b",
+   "bytes": 1635
+  },
+  {
    "file": "art/ui/ingame/odds/leutnant_rank_1.rgt",
    "sha256": "61be1424211549eff6070e1880f48a9ddfd1f2110630c1eee76aa3682827392d",
    "bytes": 16995
@@ -15403,6 +16063,21 @@
    "file": "art/ui/ingame/odds/veterancy_allies_2_b.rgt",
    "sha256": "1336499c28dbc2a0c43c194dccad99a394da61b084c7dd0b2b870138e2d87485",
    "bytes": 1222
+  },
+  {
+   "file": "art/ui/ingame/odds/veterancy_cw1.rgt",
+   "sha256": "4b3954b7318a7ee346497a873c088bb4146e855cbfe52c4c2867308b6922c637",
+   "bytes": 859
+  },
+  {
+   "file": "art/ui/ingame/odds/veterancy_cw2.rgt",
+   "sha256": "3b060b88808b7c6e711e7e4f680ab5ea14ef3719d64d1abbebbc8ce023c4fa44",
+   "bytes": 926
+  },
+  {
+   "file": "art/ui/ingame/odds/veterancy_cw3.rgt",
+   "sha256": "f5c033525d13f2d70b1d594d3b80283f3983b467ade2ff9de21028be4e39f3b9",
+   "bytes": 949
   },
   {
    "file": "art/ui/ingame/portraits/unit_allied_airborne_82nd_portrait.rgt",
@@ -15500,9 +16175,49 @@
    "bytes": 3883
   },
   {
+   "file": "art/ui/ingame/portraits/unit_cmnw_artillery_recon_portrait.rgt",
+   "sha256": "a1e8e20e8075050f5c51f2b3ac5b300383cdb9eb039cb355b91322d8de617203",
+   "bytes": 30567
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_cmnw_canada_portrait.rgt",
+   "sha256": "adacf9699bfd3108218aad5ceb7220a50fa781235033f1f3f4d0d409606b28ee",
+   "bytes": 5368
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_cmnw_commando_at_rifle_portrait.rgt",
+   "sha256": "46168105fb92af47e47ef6df6be239e769ffe9a6fbb147dc52d81bbb43e4f27a",
+   "bytes": 30562
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_cmnw_commando_captain_portrait.rgt",
+   "sha256": "7e4b59fbe5305ff9af389ea8bd43cf544689e8e0c2e34614cc05664a48de29e1",
+   "bytes": 30562
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_cmnw_commando_lee_enfield_portrait.rgt",
+   "sha256": "d838a5ff679d7831ef35d72b2d8640179e7a209ced90c085c12d5df083797a0a",
+   "bytes": 30562
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_cmnw_commando_sniper_portrait.rgt",
+   "sha256": "7519610a65cc77674fdb74b5eca0bb1db0e9aa2fe4f9e07c7c6d56c06c98193b",
+   "bytes": 3861
+  },
+  {
    "file": "art/ui/ingame/portraits/unit_cmnw_mortar_2inch_portrait.rgt",
    "sha256": "386a9a7b7fd9b41f58ab3355cbdd95c22df7a632270f8a9a8192259a81c98e69",
    "bytes": 30562
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_cmnw_sapper_re_portrait.rgt",
+   "sha256": "89de09d72c8e04f91bba5b1f0e82f31b1b84c7153d1fe84d0105b8d744b05812",
+   "bytes": 30567
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_cmnw_sas_portrait.rgt",
+   "sha256": "d1baa3749f56e1312ca962c9507fb0a26e3e1a7fd2360902ff6a994ae8caa154",
+   "bytes": 4041
   },
   {
    "file": "art/ui/ingame/portraits/unit_cmnw_tank_commander_portrait.rgt",
@@ -15645,9 +16360,49 @@
    "bytes": 5798
   },
   {
+   "file": "art/ui/ingame/symbols/unit_cmnw_artillery_recon_symbol.rgt",
+   "sha256": "d8fecb32a6b4553274ea331f9c60285dc1d54eea881895f2ca748b9812ff21d3",
+   "bytes": 5798
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_cmnw_canada_symbol.rgt",
+   "sha256": "c4f94ef70121e112b8fe73fd6a9692ede0fc76f63614b8b5808548c37ebd2879",
+   "bytes": 4131
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_cmnw_commando_at_rifle_symbol.rgt",
+   "sha256": "25308cea490d603d9663559db25f6024d746ff822a4e45714a1c36fe1f8a650a",
+   "bytes": 5794
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_cmnw_commando_captain_symbol.rgt",
+   "sha256": "3289afdbdae6b93809c6a09d4e8c2c341165d870265ff657a14f1ea0b3dd214e",
+   "bytes": 5794
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_cmnw_commando_lee_enfield_symbol.rgt",
+   "sha256": "c6485263c9e8fd38c00c5932357644877d1acf519a32e881aae192bed23c7a04",
+   "bytes": 5794
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_cmnw_commando_sniper_symbol.rgt",
+   "sha256": "9feb68409734e321b86cb06e175eccd61fbc73ef9508947989c458b7bcb6c348",
+   "bytes": 5794
+  },
+  {
    "file": "art/ui/ingame/symbols/unit_cmnw_mortar_2inch_symbol.rgt",
    "sha256": "d0111ce2849cefd9144e982ca76f175dfa0de2379689489a47b0e2c774c18e83",
    "bytes": 5794
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_cmnw_sapper_re_symbol.rgt",
+   "sha256": "95a45d4d0be49f6ddf486b8f10727e5da4aa24a523a05ddb38ef57dab23f3290",
+   "bytes": 5799
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_cmnw_sas_symbol.rgt",
+   "sha256": "cbc2302fc3129949e438bdfcfa550533aff87c8da0f4a05ff0607cdaea245e58",
+   "bytes": 1753
   },
   {
    "file": "art/ui/ingame/symbols/unit_cmnw_tank_commander_symbol.rgt",
@@ -16080,6 +16835,11 @@
    "bytes": 5799
   },
   {
+   "file": "art/ui/ingame/symbols/vehicle_cmnw_jeep_sas_symbol.rgt",
+   "sha256": "cd0f56388abfaa01c2c30e97399c5ec17a1239211f58f73281438c25f2eb45a9",
+   "bytes": 5795
+  },
+  {
    "file": "art/ui/ingame/symbols/vehicle_cmnw_m10_achilles_symbol.rgt",
    "sha256": "2bfaf48f9a3bb726b53efd959b28eaa480894fb5842fc945455b378c320a5d66",
    "bytes": 1138
@@ -16165,6 +16925,21 @@
    "bytes": 1031
   },
   {
+   "file": "art/ui/ingame/tmp/abilities/ability_allied_long_range_shell.rgt",
+   "sha256": "ed67463cc4bba1b0463b7e2f4a826ab83c360c31f985ccce37670b741c24364b",
+   "bytes": 3553
+  },
+  {
+   "file": "art/ui/ingame/tmp/abilities/ability_mark_target.rgt",
+   "sha256": "5206583cd548ac0d165ec1b8947a1cdb155091574d3627b63d1b0c9bc7a01a35",
+   "bytes": 2851
+  },
+  {
+   "file": "art/ui/ingame/tmp/buildings/building_traps.rgt",
+   "sha256": "db383fb6b34bb3b84797dcd014eafa9e72837e9766db4878da185c448e1623f5",
+   "bytes": 3125
+  },
+  {
    "file": "art/ui/ingame/tmp/commander/axis/cmdr_axis_blitzkieg_infantry_pillage.rgt",
    "sha256": "effe075e65a33131398e7ac19c8295cbcd683c3c4811a67bdc3a82779fded65a",
    "bytes": 3256
@@ -16178,6 +16953,11 @@
    "file": "art/ui/ingame/tmp/imprv_airborne_decoys_health_increase.rgt",
    "sha256": "0960cc930541d8b8a0467d973e6f32a355376f5db5a0b355ef5a1e6b2bd67f7f",
    "bytes": 3654
+  },
+  {
+   "file": "art/ui/ingame/tmp/imprv_terror_terror_officer_execution_ability.rgt",
+   "sha256": "d723c4280ce593f6b55567c81e08d384cc8b1bc57f79d8c8364190aedb8b03ae",
+   "bytes": 2743
   },
   {
    "file": "art/ui/ingame/tmp/overlay/overlay_ll_construction_speed.rgt",
@@ -16270,9 +17050,44 @@
    "bytes": 16998
   },
   {
+   "file": "art/ui/ingame/units/unit_cmnw_canada.rgt",
+   "sha256": "1533fe2ccf000e9448e882ada20e189ed690c6537aec1bb543efc1ce0284929f",
+   "bytes": 2962
+  },
+  {
+   "file": "art/ui/ingame/units/unit_cmnw_commando_at_rifle.rgt",
+   "sha256": "9ddb3c27bc1560c0547f7ae7d90d2b91cd37e5414ddbc5e2647f9bd1b68663ed",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/units/unit_cmnw_commando_captain.rgt",
+   "sha256": "febdf49f2a1e411de09f69ac4ba52ec51abc28c817def5300bc466a2aaad870d",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/units/unit_cmnw_commando_lee_enfield.rgt",
+   "sha256": "b84481c37e7ee57296c84fe91b203181b04a05f090e62d9d2d07fcf8c58c0387",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/units/unit_cmnw_commando_sniper.rgt",
+   "sha256": "50a62a5d444de1134686002f7244b68a520ddac3bace277e4305816363e57347",
+   "bytes": 4128
+  },
+  {
    "file": "art/ui/ingame/units/unit_cmnw_mortar_2inch.rgt",
    "sha256": "5dbd8d59654ebebd81dd176fd52c4c41826cc956e92994d81432838e9a693c2b",
    "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/units/unit_cmnw_sapper_re.rgt",
+   "sha256": "7a69136097d3894d3ef2efd12c2e1402617f4acfbc6a351c13aaaed715d9ae33",
+   "bytes": 16998
+  },
+  {
+   "file": "art/ui/ingame/units/unit_cmnw_sas.rgt",
+   "sha256": "b7f85c34577415747a77284ec6d3c2d4dbafc1c274717dafd40c4eba69882e19",
+   "bytes": 2940
   },
   {
    "file": "art/ui/ingame/units/unit_cmnw_tank_commander.rgt",
@@ -16295,6 +17110,11 @@
    "bytes": 16998
   },
   {
+   "file": "art/ui/ingame/upgrades/ability_canadian.rgt",
+   "sha256": "b57cf9768f62d8a7c887bff57cc3dac29f73c1c2493b488d90611e21e4021c79",
+   "bytes": 4693
+  },
+  {
    "file": "art/ui/ingame/upgrades/allies_combat_engineers_upgrade.rgt",
    "sha256": "2a9e5b1625c858ee6cc6198dff4a3f349a14c92ff28a33653d470bb874852058",
    "bytes": 3292
@@ -16308,6 +17128,41 @@
    "file": "art/ui/ingame/upgrades/axis_panzerfabrik_upgrade.rgt",
    "sha256": "5da5290b5a8ee3cf2de6978352c2c4983968dde4c466a6300f7e64ff560c0c84",
    "bytes": 4258
+  },
+  {
+   "file": "art/ui/ingame/upgrades/churchill_avre_upgrade.rgt",
+   "sha256": "43cd46ca98cecb582d10982b1933b8a73c7d9c5f0f92790d892c30bb7ca480dd",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/churchill_iv_upgrade.rgt",
+   "sha256": "d851730ed6f316ed2312b14d43d65559bf3ae3c120df20b4b1fa8f355e549889",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/churchill_v_upgrade.rgt",
+   "sha256": "ed5991ae5ebca698e5fa62e2b1dc886b9d25df2cafec3968cbdfe93b7ee921b6",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/churchill_vet_upgrade.rgt",
+   "sha256": "4ad0d40e484b83b88b885b928569c57e31cb6a1ab114948363a63aaf060b362f",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/churchill_vi_croc_upgrade.rgt",
+   "sha256": "078690e4ad8d65b9763a67b6157785e5f5ef1ac40619b69fde805b8e1db6b56a",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/churchill_vi_upgrade.rgt",
+   "sha256": "b1986ae312685353039b5046f655ee67794d0c42a6f67f3a9ef261d786a9b89d",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/cmdr_cmnw_victor_target_all.rgt",
+   "sha256": "7ab5c22532cddc2f488e21642cbc61a6e836a3b4f22536bae0ee009deaefd7b2",
+   "bytes": 16996
   },
   {
    "file": "art/ui/ingame/upgrades/daimler_camouflage_abilty_ui.rgt",
@@ -16460,6 +17315,56 @@
    "bytes": 16999
   },
   {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_achilles.rgt",
+   "sha256": "f90d7b47d995b40b9f676292b46eb59b1775fab086adc0e9a932ebb8337a5660",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_churchill.rgt",
+   "sha256": "213b9dbe69e8c29ea964d9056ab50977ae7d83b23ca69aa101173a4b0d56fdb5",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_comet.rgt",
+   "sha256": "de8438844637756380ad13a27a7fa009a58b61294df6e51d6e700131ad441ad7",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_commando_glider_upgrade.rgt",
+   "sha256": "164de638db70909b0030e16732203cf0b185d62e6501a049fc9c25e2a40bca2d",
+   "bytes": 3088
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_commando_glider_upgrade_02.rgt",
+   "sha256": "489079e1f9f177cf14b282af3ad25776a5ebb39706708459e29a27b0bee52964",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_commando_training.rgt",
+   "sha256": "7a773519ba8f4dfd1d1527f62148322999e9a8d694b20c091aab014c69a21e3d",
+   "bytes": 3027
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_commando_training_02.rgt",
+   "sha256": "485589a3572fdc0eddf37f71529f305ab213e172f678c668999a47aeeb61b8c0",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_firefly.rgt",
+   "sha256": "83c20fc66274d418b8873feef4882d77d74aff9224c2fadf547c38d5b31b0aae",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_sapper_re_combat_training.rgt",
+   "sha256": "39d80db6671fcca45e800f7b35d5b98810ac6322071d917a94207c7182a3e1f3",
+   "bytes": 16998
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_sapper_re_construction_training.rgt",
+   "sha256": "1ed598a13ccd5ec2298af3e20393c11626859aaf1e05f2c3db6f831c3e56bc01",
+   "bytes": 16998
+  },
+  {
    "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_tulip_rockets.rgt",
    "sha256": "3af7d8caad177c6716957965326622c5e97f6c2fe4d6dd2fb0eb12002ce63bbc",
    "bytes": 16999
@@ -16468,6 +17373,11 @@
    "file": "art/ui/ingame/upgrades/icon_upgrade_convert_ambient_building_airborne.rgt",
    "sha256": "6102d153de53b15e966f6d3aa8b41c1db01b04ad8b63c7e30b3028ac288ea975",
    "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cw_costreduce.rgt",
+   "sha256": "9c4a93f8488caa50dc74a64da52e37dbdd8ca1e2a1fd17291f5f6a35eb889855",
+   "bytes": 2861
   },
   {
    "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_150mm_fes.rgt",
@@ -16493,6 +17403,16 @@
    "file": "art/ui/ingame/upgrades/pe_fallsh_gerbs_upgrade.rgt",
    "sha256": "7616cb3f25c7d3eafd7389811a28e1a6c057051c1fe17ac1706d96c5bedbcd63",
    "bytes": 4125
+  },
+  {
+   "file": "art/ui/ingame/upgrades/raf_cooldown_ability.rgt",
+   "sha256": "57737d064c6d8f3543622d9ae2d30fa52cbe4f97b13d14837024a865c5c745c6",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/sten_weapon_upgrade.rgt",
+   "sha256": "7587de840c20b5f95a0f73e59ec00744321aacc9d5ec74ebbc891c52140e69d1",
+   "bytes": 2961
   },
   {
    "file": "art/ui/ingame/vehicles/beopanzer4_icon.rgt",
@@ -16915,6 +17835,11 @@
    "bytes": 16999
   },
   {
+   "file": "art/ui/ingame/vehicles/vehicle_cmnw_jeep_sas.rgt",
+   "sha256": "9b08c14f64e9e1fd73db6d12afe032f9cba1036dfed611d5f0f1162a109be166",
+   "bytes": 16995
+  },
+  {
    "file": "art/ui/ingame/vehicles/vehicle_cmnw_m10_achilles.rgt",
    "sha256": "68b2b5f0d11a1f65c98329f0ad593362c1cf87acae60ee46ee8e0986bbe25c6e",
    "bytes": 15986
@@ -17285,6 +18210,11 @@
    "bytes": 227
   },
   {
+   "file": "sound/weapons/cw_mg_sten/sten_mk5_fire.bsc",
+   "sha256": "6fe55bf3a523c64a614c62c9924e60ad648cbbe102bb106aaa1183ff595805b4",
+   "bytes": 21662
+  },
+  {
    "file": "sound/weapons/flak43g/flak43g_cannon_fire.bsc",
    "sha256": "3b15deca02205ef616af57bd078d967ea46feead93f498b81f2828abf2ce1622",
    "bytes": 10646
@@ -17380,8 +18310,16 @@
    "bytes": 16685
   }
  ],
- "bytes": 468278612,
+ "bytes": 488069494,
  "missing": [
+  {
+   "texture": "art/models/races/allies/vehicles/hadrianglider/hadrianglider/model/tex_hadrianglider__tc.rgt",
+   "named_by": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_commando"
+  },
+  {
+   "texture": "art/models/races/allies/vehicles/hadrianglider/hadrianglider/model/tex_hadrianglider__tc.rgt",
+   "named_by": "art/models/races/allies/vehicles/hadrianglider/hadrianglider_sapper_re"
+  },
   {
    "texture": "tex_al_mk2_grenade_diffuse.rgt",
    "named_by": "art/models/races/allies/projectiles/eihandgranate"

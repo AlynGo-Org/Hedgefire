@@ -1,0 +1,52 @@
+simbox =  
+{
+	maintain_contour = true,
+	offset =  
+	{
+		0.11645,
+		1.80000,
+		0.53859,
+	},
+	scale =  
+	{
+		2,
+		2,
+		8,
+	},
+}
+simbox_states =  
+{
+	glider_wing_left =  
+	{
+		maintain_contour = false,
+		offset =  
+		{
+			-7,
+			2.50000,
+			3.50000,
+		},
+		scale =  
+		{
+			6,
+			0.50000,
+			1.50000,
+		},
+	},
+	glider_wing_right =  
+	{
+		maintain_contour = false,
+		offset =  
+		{
+			7,
+			2.50000,
+			3.50000,
+		},
+		scale =  
+		{
+			6,
+			0.50000,
+			1.50000,
+		},
+	},
+}
+

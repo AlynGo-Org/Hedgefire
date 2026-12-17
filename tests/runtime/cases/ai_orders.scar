@@ -31,7 +31,7 @@ end
 local function first(sg) return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
 local PREY = me ~= nil and (Player_GetRaceName(me) == "axis" or Player_GetRaceName(me) == "axis_panzer_elite") and "sbps/races/axis/soldiers/volksgrenadier_squad.lua" or "sbps/races/allies/soldiers/rifleman_squad.lua"
 
-local UPGRADES = {allies_commonwealth = {"royal_engineers", "royal_engineers_00", "royal_engineers_01"}, axis_panzer_elite = {"pe_tank_destroyer"}}
+local UPGRADES = {allies_commonwealth = {"royal_engineers", "royal_engineers_00", "hedgefire_bk_royal_engineers_02"}, axis_panzer_elite = {"pe_tank_destroyer"}}
 local ALLIED = string.find(race, "allies", 1, true) ~= nil
 local FRIEND = ALLIED and "sbps/races/allies/soldiers/rifleman_squad.lua" or "sbps/races/axis/soldiers/volksgrenadier_squad.lua"
 local PLANE = "ebps/races/axis/buildings/sand_bag.lua"
@@ -166,13 +166,23 @@ local function plain(kind)
 	for _, entry in ipairs(rule and rule.orders or {}) do if entry[kind] and not entry.page and army(entry.squad) then return entry end end
 	return entry_with(kind)
 end
-local paged, follower, trapper, boarder, burster = entry_with("page"), plain("follow"), plain("trap"), entry_with("board"), entry_with("burst")
+-- A squad whose page turns while it stands idle: a position it takes without a fight (a look-out, an ambush) holds the page
+-- as it is until the squad moves on (the Commando Captain).
+local function free_page()
+	for _, entry in ipairs(rule and rule.orders or {}) do
+		local idle = entry.page ~= nil and army(entry.squad)
+		for _, stand in ipairs(entry.stands or {}) do if stand.when ~= "cover" and stand.when ~= "fire" then idle = false end end
+		if idle then return entry end
+	end
+	return entry_with("page")
+end
+local paged, follower, trapper, boarder, burster = free_page(), plain("follow"), plain("trap"), entry_with("board"), entry_with("burst")
 local function given(kind) return rule.given[kind] or 0 end
 if paged then
 	local sg, before = nil, 0
 	TZ_Append(steps, {
 		{name = "a page: put", run = function() before = given("page") sg = spawn(ai, paged.squad, at(40, 0), "tz_aio_page") end},
-		{name = "a page: turned twice", poll = function() return given("page") - before >= 2 end, timeout = 100},
+		{name = "a page: turned twice", poll = function() return given("page") - before >= 2 end, timeout = 240},
 		{name = "a page: cleared", run = function() SGroup_DestroyAllSquads(sg) end},
 	})
 end

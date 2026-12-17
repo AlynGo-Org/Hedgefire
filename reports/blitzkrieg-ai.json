@@ -2,7 +2,7 @@
   "ok": true,
   "design": "docs/blitzkrieg-architecture.md (Copying from Blitzkrieg, rule 12)",
   "module": "workspace/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai",
-  "module_sha256": "87b445e5ffe986ff955d9b9411fcafea9cdcb970a083a99acb001c9f60e18b1f",
+  "module_sha256": "d8f735438fd891f7591c03d0df21b8a6d6a2f7f37dde8150ef974a4d0351282a",
   "copied": [
     {
       "name": "PositionTargetFilter_BestClump_107mm_Mortar",
@@ -45,6 +45,15 @@
       "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
       "named_by": [
         "abilities/allies_priest_barrage_ability.rgd"
+      ]
+    },
+    {
+      "name": "PositionTargetFilter_Glider",
+      "from": "data/ai/tactics/player-tactics.ai",
+      "named_by": [
+        "abilities/glider_sapper_re.rgd",
+        "abilities/hedgefire_bk_glider_tetrarch.rgd",
+        "abilities/hedgefire_bk_glider_troops.rgd"
       ]
     },
     {

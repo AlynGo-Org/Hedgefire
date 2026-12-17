@@ -17,6 +17,7 @@ const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const scarutil = require('./lib/scarutil');
 const aiTactics = require('./lib/ai-tactics');
+const companyCommanders = require('./lib/company-commanders');
 const {RACES, read, at, inventory, isMark} = require('./lib/ai-content');
 
 const args = process.argv.slice(2);
@@ -42,6 +43,7 @@ for (const relative of aiTactics.groups.keys()) {
   const original = lib.readVanilla(relative);
   const data = structuredClone(lib.parse(original).gameData);
   if (!aiTactics.apply(relative, data)) continue;
+  companyCommanders.regate(relative, data);  // a stock order a commander node opens (the Victor Target)
   const candidate = lib.rebuild(original, data);
   const current = inSource(relative) ? lib.readSource(relative) : null;
   if (current && !current.equals(original) && !current.equals(candidate) && lib.sha(current) !== previousFiles.get(relative)) continue;  // another build's

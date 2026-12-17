@@ -1,7 +1,8 @@
 -- Case: Blitzkrieg's Company Commander trees (docs/company-commanders.md; plan
 -- docs/plans/2026-12-17-company-commanders-us.md), for the army of the run.
 --   python scripts/run-runtime-test.py company_commanders --race allies --enemy-race axis --part allied_armor
---   (and --part allied_infantry, --part allied_airborne: one tree per run, as a player is given 30 points once)
+--   (and --part allied_infantry, --part allied_airborne; --race allies_commonwealth --part royal_commandos, royal_engineers,
+--   royal_canadian_artillery: one tree per run, as a player is given 30 points once)
 -- Stage A, the tree:
 -- 1. its company is chosen and each of its 16 nodes bought by the player's own order, in an order that gives every node
 --    its parent first, for the points Blitzkrieg asks; a node whose parent is not bought is refused;
@@ -36,11 +37,42 @@ local TREES = {
 			{"upgrade/allied_armor_22.lua", 2}, {"upgrade/allied_armor_32.lua", 1}, {"upgrade/hedgefire_bk_allied_armor_11.lua", 2},
 			{"upgrade/hedgefire_bk_allied_armor_02.lua", 2}, {"upgrade/allied_armor_23.lua", 2}, {"upgrade/allied_armor_03.lua", 3}, {"upgrade/allied_armor_13.lua", 4}}},
 	},
+	allies_commonwealth = {
+		{lock = "upgrade/royal_commandos.lua", refused = 4, nodes = {
+			{"upgrade/hedgefire_bk_royal_commandos_00.lua", 2}, {"upgrade/hedgefire_bk_royal_commandos_10.lua", 1},
+			{"upgrade/hedgefire_bk_royal_commandos_11.lua", 2}, {"upgrade/hedgefire_bk_royal_commandos_01.lua", 1},
+			{"upgrade/hedgefire_bk_royal_commandos_12.lua", 2}, {"upgrade/hedgefire_bk_royal_commandos_02.lua", 2},
+			{"upgrade/royal_commandos_03.lua", 2}, {"upgrade/royal_commandos_13.lua", 2},
+			{"upgrade/royal_commandos_21.lua", 1}, {"upgrade/royal_commandos_22.lua", 2},
+			{"upgrade/royal_commandos_23.lua", 2}, {"upgrade/royal_commandos_30.lua", 1},
+			{"upgrade/royal_commandos_20.lua", 2}, {"upgrade/royal_commandos_31.lua", 2},
+			{"upgrade/royal_commandos_32.lua", 3}, {"upgrade/royal_commandos_33.lua", 3}}},
+		{lock = "upgrade/royal_engineers.lua", refused = 2, nodes = {
+			{"upgrade/hedgefire_bk_royal_engineers_01.lua", 1}, {"upgrade/hedgefire_bk_royal_engineers_02.lua", 2},
+			{"upgrade/royal_engineers_03.lua", 3}, {"upgrade/hedgefire_bk_royal_engineers_10.lua", 2},
+			{"upgrade/hedgefire_bk_royal_engineers_00.lua", 2}, {"upgrade/hedgefire_bk_royal_engineers_11.lua", 2},
+			{"upgrade/hedgefire_bk_royal_engineers_12.lua", 2}, {"upgrade/royal_engineers_13.lua", 2},
+			{"upgrade/royal_engineers_20.lua", 2}, {"upgrade/royal_engineers_21.lua", 2},
+			{"upgrade/royal_engineers_22.lua", 2}, {"upgrade/royal_engineers_23.lua", 1},
+			{"upgrade/royal_engineers_30.lua", 2}, {"upgrade/royal_engineers_31.lua", 2},
+			{"upgrade/royal_engineers_32.lua", 2}, {"upgrade/royal_engineers_33.lua", 1}}},
+		{lock = "upgrade/royal_canadian_artillery.lua", refused = 3, nodes = {
+			{"upgrade/hedgefire_bk_royal_canadian_artillery_00.lua", 2}, {"upgrade/hedgefire_bk_royal_canadian_artillery_01.lua", 2},
+			{"upgrade/hedgefire_bk_royal_canadian_artillery_02.lua", 3}, {"upgrade/royal_canadian_artillery_03.lua", 2},
+			{"upgrade/hedgefire_bk_royal_canadian_artillery_10.lua", 2}, {"upgrade/hedgefire_bk_royal_canadian_artillery_11.lua", 2},
+			{"upgrade/hedgefire_bk_royal_canadian_artillery_12.lua", 2}, {"upgrade/royal_canadian_artillery_13.lua", 1},
+			{"upgrade/royal_canadian_artillery_20.lua", 3}, {"upgrade/royal_canadian_artillery_22.lua", 2},
+			{"upgrade/royal_canadian_artillery_23.lua", 1}, {"upgrade/royal_canadian_artillery_31.lua", 1},
+			{"upgrade/royal_canadian_artillery_21.lua", 1}, {"upgrade/royal_canadian_artillery_30.lua", 1},
+			{"upgrade/royal_canadian_artillery_32.lua", 3}, {"upgrade/royal_canadian_artillery_33.lua", 2}}},
+	},
 }
 
 local A = "abilities/"
 local S = "sbps/races/allies/soldiers/"
 local V = "sbps/races/allies/vehicles/"
+local CS = "sbps/races/allies_commonwealth/soldiers/"
+local CV = "sbps/races/allies_commonwealth/vehicles/"
 -- Per company: the army-wide abilities its nodes open: {ability, kind, what it brings, infantry its target}.
 local CALLS = {
 	allied_infantry = {
@@ -58,6 +90,29 @@ local CALLS = {
 		{A .. "hedgefire_bk_calliope_reinforce.lua", "squads", {V .. "m4_sherman_squad_calliope.lua"}},
 		{A .. "allies/commander/pershing_reinforce.lua", "squads", {V .. "m26_pershing_heavy_tank_ace_build.lua"}},
 		{A .. "hedgefire_bk_attrition_ability.lua", "paid"}},
+	royal_commandos = {
+		{A .. "hedgefire_bk_glider_troops.lua", "squads", {CS .. "hedgefire_bk_commando_squad.lua"}, nil, {70, 100}},
+		{A .. "hedgefire_bk_glider_tetrarch.lua", "squads", {CV .. "hedgefire_bk_tetrarch_squad.lua"}, nil, {70, 100}},
+		{A .. "commonwealtth_paradrop_ability_anywhere_sas.lua", "squads", {CS .. "hedgefire_bk_commando_paratrooper_squad_sp.lua"}},
+		{A .. "commonwealth_air_strike_ability_bombing.lua", "fire", nil, true}, {A .. "commonwealth_air_strike_ability_at.lua", "fire"},
+		{A .. "commonwealth_air_strike_ability_incendiary.lua", "fire", nil, true}, {A .. "commonwealth_air_recon_ability.lua", "sight"}},
+	royal_engineers = {
+		{A .. "glider_sapper_re.lua", "squads", {CS .. "sapper_re_squad_glider.lua"}, nil, {70, 100}},
+		{A .. "commonwealth_m4a3_canadian_reinforcement.lua", "squads", {CV .. "m4_sherman_can_squad.lua"}},
+		{A .. "commonwealth_churchill_mk_vii_reinforcement.lua", "squads", {CV .. "churchill_mk_vii_squad.lua"}}},
+	royal_canadian_artillery = {
+		{A .. "commonwealtth_paradrop_ability_artillery_spotter.lua", "squads", {CS .. "artillery_spotter_squad.lua"}},
+		{A .. "commonwealth_m4a3_canadian_reinforcement.lua", "squads", {CV .. "m4_sherman_can_squad.lua"}},
+		{A .. "hedgefire_bk_commonwealth_priest_reinforcement.lua", "squads", {CV .. "priest_squad.lua"}},
+		{A .. "commonwealth_off_map_howitzer_barrage.lua", "fire", nil, true}, {A .. "commonwealth_air_recon_ability.lua", "sight"},
+		{A .. "sector_artillery_cw_smoke.lua", "paid"}},
+}
+
+-- What the calls ask for besides their node: the US Pershings Blitzkrieg's research of the Tank Depot, the British an officer's
+-- upgrade.
+local ASKED = {
+	allies = {upgrades = {"upgrade/allies/research/tank_depot_upgrade.lua", "upgrade/allies/research/tank_depot_upgrade_2.lua"}, buildings = {"barracks", "2nd_motorpool", "support_weapons"}},
+	allies_commonwealth = {upgrades = {"upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.lua", "upgrade/allies_cw/commonwealth_building_captain_upgrade.lua", "upgrade/allies_cw/commonwealth_building_command_tank_upgrade.lua"}, buildings = {}},
 }
 
 local me = Game_GetLocalPlayer()
@@ -145,9 +200,8 @@ TZ_Append(steps, {
 		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 20000) end
 		Player_SetMaxPopulation(me, CT_Personnel, 200)
 		Player_SetMaxPopulation(me, CT_Vehicle, 100)
-		-- What the Pershings ask for besides their node (Blitzkrieg's research of the Tank Depot).
-		for _, upgrade in ipairs({"upgrade/allies/research/tank_depot_upgrade.lua", "upgrade/allies/research/tank_depot_upgrade_2.lua"}) do Cmd_InstantUpgrade(me, bp(upgrade)) end
-		for i, building in ipairs({"barracks", "2nd_motorpool", "support_weapons"}) do
+		for _, upgrade in ipairs(ASKED[race].upgrades) do Cmd_InstantUpgrade(me, bp(upgrade)) end
+		for i, building in ipairs(ASKED[race].buildings) do
 			Util_CreateEntities(me, EGroup_Create("tz_cc_building_" .. i), BP_GetEntityBlueprint("ebps/races/allies/buildings/" .. building .. ".lua"), TZ_NearStart(30, 40 * i - 60), 1)
 		end
 	end},

@@ -3,9 +3,9 @@
 Blitzkrieg's twelve Company Commander trees in Hedgefire: the first group of
 [what Blitzkrieg still has](blitzkrieg-remaining.md), chosen by the owner on 2026-12-16 "especially".
 
-Status: **decided on 2026-12-17** ([decisions](#decisions-owner-2026-12-17)); built army by army. The US is built and
-verified in game ([as built](#as-built-us-2026-12-17)) and waits for the owner's look; the British, the Wehrmacht and the
-Panzer Elite follow.
+Status: **decided on 2026-12-17** ([decisions](#decisions-owner-2026-12-17)); built army by army. The US ([as built](#as-built-us-2026-12-17)) and the
+British ([as built](#as-built-british-2026-12-17)) are built and verified in game and wait for the owner's look; the Wehrmacht and the Panzer
+Elite follow.
 
 ## Measured (read 2026-12-17)
 
@@ -83,6 +83,25 @@ On the decisions above. The calls marked *ruling* are the agent's; the owner may
 | Airborne | the 82nd, the 101st's HQ squad and Observation Squad (which calls the mortar barrage, the 57 mm and 76 mm guns, the weapon teams and the supplies), P-47 bombs and rockets, phosphorus grenades |
 | Armor | the Combat Engineers, the Pershing Ace and the Super Pershing, the tanks' experience, ammunition and price, light vehicles that capture territory |
 
+### The British
+
+| Company | New with its tree |
+| --- | --- |
+| Royal Commandos | the Commando glider that makes squads where it lands (Sten and Lee-Enfield from the start, the sniper and the PIATs with Level 1, the mortar, the Vickers and the Captain with Level 2) and lands with the squad the truck's switches say, the HQ glider with the Tetrarchs, the SAS jeep, the 6-pounder, the 75 mm guns and the Bren Carrier, the SAS Paratroopers, the recon Typhoon and its three attacks, Gammon bombs in pairs and grenade volleys, booby traps, the SAS's sabotage, the Commandos' training |
+| Royal Engineers | the Royal Engineer Sappers and their glider, two Canadian M4A3(76)W, the Crocodile Ace, the Churchills' training, cheaper, faster built and stronger emplacements |
+| Royal Canadian Artillery | the Canadian Infantry, the Artillery Spotter, the heavy 4.5-inch barrage, Conceal Deployment, the airburst salvo of the 25-pounder and the Priest |
+
+*Rulings* (the owner may change them at the manual scene):
+
+- **The three companies' infantry shares one button**, cell 10 of the Field Support Truck's main page, as it shares one in
+  Blitzkrieg (its cell 1 is the stock Sappers' here). The two switches of the glider stand on the truck's submenu (cells 6 and 10): its main page
+  is full.
+- **What the stock game gave freely and Blitzkrieg puts behind a node waits for it**: the Firefly, the Captain's Victor Target, and the
+  4.2-inch mortar team, which needs both unlock steps as well and shows to its company only.
+- **The stock guns and orders keep their stock numbers**; only the node they wait for changes ([the table](plans/2026-12-17-company-commanders-british.md#what-the-trees-bring-read-2026-12-17)).
+  The Captain gives the mortars' Victor Target too (cell 8), with a timer of its own.
+- **Prices.** The Royal Engineer Sappers, six men, are priced against the Infantry Section, not against the stock Sappers, four dear men.
+
 ## As built: US, 2026-12-17
 
 Plan and run record: [2026-12-17-company-commanders-us.md](plans/2026-12-17-company-commanders-us.md).
@@ -102,6 +121,25 @@ Cases: `company_commanders` (the nodes, their prices, the army's calls), `compan
 each with `--part allied_infantry | allied_airborne | allied_armor`, as the game gives a player 30 points once;
 `company_commanders_looks` (each new squad close up), `company_commanders_ai`, `blitzkrieg_vehicles` (the vehicles by their
 nodes). The owner's scene: `--play company_commanders --race allies --enemy-race axis`.
+
+## As built: British, 2026-12-17
+
+Plan and run record: [2026-12-17-company-commanders-british.md](plans/2026-12-17-company-commanders-british.md). What it adds to the US's way:
+
+- **What choosing a company gives** (`doctrine_grants`): the Royal Commandos start with both glider switches set, as in Blitzkrieg.
+- **Orders on stock units** (`added_orders`, `added_weapons`, `order_changes`): the 25-pounder's and the Priest's airburst, the Captain's Victor Target
+  for the mortars. An order names the weapon mount it fires from: the mount must hold its weapon, or the engine refuses it in silence.
+- **Stock orders and squads that wait for a node** (`node_abilities`, `node_squads`; a team of the shops by `company` and `node` in
+  `config/weapon-production.json`).
+- **Officers' orders and overwatch need a spot in sight**, the 25-pounder's barrages do not (measured 2026-12-17).
+- **British tanks earn no ranks** ([veterancy.md](veterancy.md)), so the experience the Churchills' training gives does nothing; its health and
+  reload do. The new infantry keeps Blitzkrieg's ranks, which its training nodes work on.
+- **The AI** wants the gliders and drops by `ai/hedgefire_unit_demand.ai` `calls`, as the stock rating sees no squad in them, and flies the recon
+  planes of both armies over the enemy's points (`hedgefire_tactics.ai`).
+
+Cases: `company_commanders` and `company_commanders_british`, each with `--part royal_commandos | royal_engineers | royal_canadian_artillery`;
+`company_commanders_looks`, `company_commanders_ai`, `blitzkrieg_vehicles`. The owner's scene: `--play company_commanders --race
+allies_commonwealth --enemy-race axis`.
 
 ## Inventory
 

@@ -529,6 +529,18 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_hmg_squad.rgd",
+      "weapon": "ebps/gameplay/props/cw_vickers_303_mg_commando.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_mortar_squad.rgd",
+      "weapon": "ebps/gameplay/props/cw_3inch_mortar_commando.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
       "squad": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
       "weapon": "ebps/props/cw_4_2_inch_mortar.rgd",
       "men": 4,
@@ -611,6 +623,12 @@
     },
     {
       "squad": "sbps/races/allies_commonwealth/vehicles/cw_6_pounder.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/cw_6pounder_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/cw_6_pounder_glider.rgd",
       "weapon": "ebps/races/allies_commonwealth/vehicles/cw_6pounder_at_gun.rgd",
       "men": 3,
       "population": 3

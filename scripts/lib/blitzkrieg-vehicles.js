@@ -199,8 +199,11 @@ function layout(building, data = null) {
   };
   // Research Blitzkrieg gives one cell (the Tank Depot's two steps, the second shown once the first is
   // bought) shares it, as in Blitzkrieg, and moves together.
+  // Research config submenu_research names stands on the submenu alone (the British Commando glider's two switches).
+  const onSubmenu = new Set(config.submenu_research ?? []);
   for (const [cell, group] of byCell([...new Set(spec.research)], cellOf)) {
-    if (free(cell, 'both')) {
+    if (group.every(upgrade => onSubmenu.has(upgrade))) displaced.push({members: group, button: true, submenu: true, from: cell});
+    else if (free(cell, 'both')) {
       for (const upgrade of group) {
         take(cell, 'both', upgrade);
         buttons.set(upgrade, {cell, kind: 'research', moved: false});
@@ -246,7 +249,7 @@ function layout(building, data = null) {
   const submenuOnly = [];
   for (const item of displaced.sort((a, b) => rank(a) - rank(b) || a.from - b.from)) {
     if (item.button) {
-      const cell = CELLS.find(c => free(c, 'both'));
+      const cell = item.submenu ? undefined : CELLS.find(c => free(c, 'both'));
       if (!cell && hasSubmenu) {
         submenuOnly.push(item);
         continue;
@@ -378,7 +381,8 @@ function upgradeTable(data) {
 function apply(relative, data) {
   const commander = tankCommander.apply(relative, data) ?? companyCommanders.gateSquad(relative, data);
   if (commander) companyCommanders.gateSquad(relative, data);
-  return place(relative, data) ?? commander;
+  const placed = place(relative, data);
+  return companyCommanders.regate(relative, data) ?? placed ?? commander;
 }
 function place(relative, data) {
   if (buildings.has(relative)) {
@@ -453,6 +457,7 @@ function strip(data, building = null) {
 
 // Every file the layer touches: its buildings, the squads, research and toggles they place, and the stock files of
 // the Tank Commander's layer.
-const layerFiles = () => [...new Set([...buildings.keys(), ...places().keys(), ...tankCommander.files(), ...companyCommanders.nodeSquadFiles()])].sort();
+const layerFiles = () => [...new Set([...buildings.keys(), ...places().keys(), ...tankCommander.files(), ...companyCommanders.nodeSquadFiles(),
+  ...companyCommanders.regateFiles()])].sort();
 
 module.exports = {config, MARK, buildings, layout, places, apply, strip, layerFiles, markNode, structuresIn};

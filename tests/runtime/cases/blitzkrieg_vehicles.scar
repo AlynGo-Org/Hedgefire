@@ -20,9 +20,9 @@
 --    vehicles a phase's gates refuse are not made: US no doctrine (the lobby's Company Commanders off, the
 --    owner's "as with no doctrine": neither the M16 nor the M15A1), Armor with the M24 reward, Infantry,
 --    Infantry with the M36B1 reward, Airborne; British no doctrine (neither the Autocar, the Tetrarch nor the
---    Comet), the Royal Engineers (with the stock tree's node 11, which Blitzkrieg's AVRE keeps), the Royal
+--    Comet), the Royal Engineers alone (none of their tanks) and with their nodes, the Royal
 --    Commandos, the Commandos with the Tetrarch CS reward, the Royal Canadian Artillery, the Wasp reward, the
---    C15TA reward (in place of the Kangaroo, which it refuses); Wehrmacht no doctrine (neither the Flak 38
+--    C15TA reward (in place of the Kangaroo, which it refuses), a second AVRE (Blitzkrieg allows one); Wehrmacht no doctrine (neither the Flak 38
 --    half-track nor the Panther D), Defense, Blitzkrieg, Blitzkrieg with the StuPa reward, Terror, Terror with the
 --    Tiger reward and with the Voss Tiger reward, the 234/3, 251/22 and Schwimmwagen rewards (each refusing what
 --    it replaces); Panzer Elite no doctrine, Scorched Earth (with the light arms upgrade, which the Ferdinand
@@ -181,17 +181,20 @@ local ARMIES = {
 			{id = "bren_carrier_wasp_squad", building = "hq", phase = "wasp", target = "infantry", distance = 20, hp = 215},
 			{id = "c15ta_armoured_truck_squad", building = "field", phase = "c15ta", target = "none", hp = 100},
 		},
-		-- The stock Royal Engineers' nodes 10 and 11: Blitzkrieg's AVRE keeps node 11 as the stock one, which
-		-- needs node 10 in the stock tree.
+		-- The nodes of the commander trees the British vehicles wait for (docs/company-commanders.md).
 		doctrines = {"upgrade/royal_engineers.lua", "upgrade/royal_commandos.lua", "upgrade/royal_canadian_artillery.lua",
-			"upgrade/royal_engineers_10.lua", "upgrade/royal_engineers_11.lua",
+			"upgrade/hedgefire_bk_royal_engineers_01.lua", "upgrade/hedgefire_bk_royal_engineers_10.lua", "upgrade/hedgefire_bk_royal_engineers_11.lua", "upgrade/hedgefire_bk_royal_engineers_12.lua", "upgrade/royal_engineers_20.lua", "upgrade/royal_engineers_21.lua", "upgrade/royal_engineers_30.lua",
+			"upgrade/hedgefire_bk_royal_commandos_00.lua", "upgrade/hedgefire_bk_royal_canadian_artillery_00.lua", "upgrade/hedgefire_bk_royal_canadian_artillery_10.lua", "upgrade/royal_canadian_artillery_20.lua",
 			"upgrade/upgrade_cw_tetrarch_cs.lua", "upgrade/upgrade_cw_wasp_uc.lua", "upgrade/upgrade_british_c15ta.lua"},
 		phases = {
-			{name = "none", upgrades = {}, refused = {"autocar_75mm_squad", "tetrarch_squad_build", "comet_squad"}},
-			{name = "royal_engineers", upgrades = {"upgrade/royal_engineers.lua", "upgrade/royal_engineers_10.lua", "upgrade/royal_engineers_11.lua"}},
-			{name = "royal_commandos", upgrades = {"upgrade/royal_commandos.lua"}},
+			{name = "none", upgrades = {}, refused = {"autocar_75mm_squad", "tetrarch_squad_build", "comet_squad", "sherman_firefly_squad"}},
+			{name = "engineers_alone", upgrades = {"upgrade/royal_engineers.lua"}, refused = {"m10_achilles", "comet_squad", "churchill_build_squad",
+				"churchill_mk_vi_squad", "churchill_mk_vii_qf_75mm_squad", "churchill_95mm_squad", "hedgefire_bk_churchill_avre_squad", "sherman_firefly_squad"}},
+			{name = "royal_engineers", upgrades = {"upgrade/royal_engineers.lua", "upgrade/hedgefire_bk_royal_engineers_01.lua", "upgrade/hedgefire_bk_royal_engineers_10.lua", "upgrade/hedgefire_bk_royal_engineers_11.lua", "upgrade/hedgefire_bk_royal_engineers_12.lua", "upgrade/royal_engineers_20.lua", "upgrade/royal_engineers_21.lua", "upgrade/royal_engineers_30.lua"}},
+			{name = "at_the_limit", upgrades = {"upgrade/royal_engineers.lua", "upgrade/hedgefire_bk_royal_engineers_01.lua", "upgrade/hedgefire_bk_royal_engineers_10.lua", "upgrade/hedgefire_bk_royal_engineers_11.lua", "upgrade/hedgefire_bk_royal_engineers_12.lua", "upgrade/royal_engineers_20.lua", "upgrade/royal_engineers_21.lua", "upgrade/royal_engineers_30.lua"}, holds = {"hedgefire_bk_churchill_avre_squad"}, refused = {"hedgefire_bk_churchill_avre_squad"}},
+			{name = "royal_commandos", upgrades = {"upgrade/royal_commandos.lua", "upgrade/hedgefire_bk_royal_commandos_00.lua"}},
 			{name = "royal_commandos_cs", upgrades = {"upgrade/royal_commandos.lua", "upgrade/upgrade_cw_tetrarch_cs.lua"}},
-			{name = "royal_canadian_artillery", upgrades = {"upgrade/royal_canadian_artillery.lua"}},
+			{name = "royal_canadian_artillery", upgrades = {"upgrade/royal_canadian_artillery.lua", "upgrade/hedgefire_bk_royal_canadian_artillery_00.lua", "upgrade/hedgefire_bk_royal_canadian_artillery_10.lua", "upgrade/royal_canadian_artillery_20.lua"}},
 			{name = "wasp", upgrades = {"upgrade/upgrade_cw_wasp_uc.lua"}},
 			{name = "c15ta", upgrades = {"upgrade/upgrade_british_c15ta.lua"}, refused = {"kangaroo_carrier_squad_build"}},
 		},
@@ -213,9 +216,9 @@ local ARMIES = {
 			{name = "armour", kind = "truck", squad = CW .. "armoured_hq_squad.lua", at = {30, 55}, submenu = "abilities/building_submenue_cw_armoured_truck.lua",
 				needs = "upgrade/royal_engineers.lua"},
 		},
-		panel_doctrines = {{name = "none", upgrades = {}}, {name = "royal_engineers", upgrades = {"upgrade/royal_engineers.lua"}},
-			{name = "royal_commandos", upgrades = {"upgrade/royal_commandos.lua"}},
-			{name = "royal_canadian_artillery", upgrades = {"upgrade/royal_canadian_artillery.lua"}}},
+		panel_doctrines = {{name = "none", upgrades = {}}, {name = "royal_engineers", upgrades = {"upgrade/royal_engineers.lua", "upgrade/hedgefire_bk_royal_engineers_01.lua", "upgrade/hedgefire_bk_royal_engineers_10.lua", "upgrade/hedgefire_bk_royal_engineers_11.lua", "upgrade/hedgefire_bk_royal_engineers_12.lua", "upgrade/royal_engineers_20.lua", "upgrade/royal_engineers_21.lua", "upgrade/royal_engineers_30.lua"}},
+			{name = "royal_commandos", upgrades = {"upgrade/royal_commandos.lua", "upgrade/hedgefire_bk_royal_commandos_00.lua"}},
+			{name = "royal_canadian_artillery", upgrades = {"upgrade/royal_canadian_artillery.lua", "upgrade/hedgefire_bk_royal_canadian_artillery_00.lua", "upgrade/hedgefire_bk_royal_canadian_artillery_10.lua", "upgrade/royal_canadian_artillery_20.lua"}}},
 		start = "ebps/races/allies_commonwealth/vehicles/hq.lua",
 		truck = CW .. "c15ta_sanni_truck_squad.lua",
 		line = CWS .. "tommy_squad.lua",
@@ -447,6 +450,12 @@ end
 -- the runner ends and fails such a run (docs/runtime-testing.md, "Fatal errors").
 
 local function f(value) return string.format("%.1f", value) end
+-- --part <phase>: that phase alone, without the panels and the fire after it.
+if TZ_PART ~= nil and army ~= nil then
+	local phases = {}
+	for _, phase in ipairs(army.phases) do if phase.name == TZ_PART then table.insert(phases, phase) end end
+	army.phases, army.panels, army.panel_doctrines, army.vehicles = phases, {}, {}, {}
+end
 local function squadPath(id) return (folders[id] or army.squads) .. id .. ".lua" end
 local function bp(id) return BP_GetSquadBlueprint(squadPath(id)) end
 local function countOf(player, id)
@@ -603,6 +612,10 @@ for _, phase in ipairs(army and army.phases or {}) do
 			for _, upgrade in ipairs(phase.upgrades) do
 				if not Player_HasUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)) then Cmd_InstantUpgrade(enemy, BP_GetUpgradeBlueprint(upgrade)) end
 			end
+			-- What the AI owns already when it is asked: a vehicle whose limit that fills is refused.
+			for i, id in ipairs(phase.holds or {}) do
+				Util_CreateSquads(enemy, SGroup_CreateIfNotFound("tz_bv_holds"), BP_GetSquadBlueprint(squadPath(id)), near(enemy, 25, 10 * i))
+			end
 		end},
 		{name = phase.name .. ": asked", wait = 2, run = function()
 			local held = {}
@@ -656,6 +669,7 @@ for _, phase in ipairs(army and army.phases or {}) do
 				TZ_Check(phase.name .. ": " .. id .. " is refused", got == 0, got .. " made in " .. f(World_GetGameTime() - asked) .. " s")
 				if got > 0 then destroyAll(enemy, id) end
 			end
+			for _, id in ipairs(phase.holds or {}) do destroyAll(enemy, id) end
 			-- A request the phase's gates refused waits in the group: it goes, so that no later phase makes it.
 			pcall(AI_DoString, enemy, "Task_KillInactiveTasksInGroup(s_selfplayer, " .. TZ_AI_REQUEST_GROUP .. ")")
 		end},

@@ -5,6 +5,8 @@
 --   shows more of an army than its best-rated few;
 -- - a unit whose worth is not in its guns, which the stock rating puts at nothing, is wanted one at a time once there
 --   is somebody to help (`support`: the ambulances, the ammunition carriers, the repair carrier, the Tank Commander).
+-- - a company's call that brings no squad of its own to rate (a glider, a drop) is wanted as the stock game wants its own
+--   gliders, until as many of its men stand as `calls` says.
 -- Written by hand; imported by the mod's copy of default.ai (config/ai-scripts.json) after the stock unit rules.
 ----------------------------------------------------------------------------------------------------
 
@@ -63,3 +65,22 @@ wrap("Allied_SpecialUnitDemand")
 wrap("AlliedCW_SpecialUnitDemand")
 wrap("Axis_SpecialUnitDemand")
 wrap("AxisPE_SpecialUnitDemand")
+
+-- The calls of the British companies (docs/company-commanders.md): {what the stock rules add for a glider, the squad it brings, how many
+-- of them are enough}.
+local function call(name) return BP_GetID(BP_GetAbilityBlueprint("abilities/" .. name .. ".lua")) end
+local function brings(path) return BP_GetSquadBlueprint("sbps/races/allies_commonwealth/" .. path .. ".lua") end
+hedgefire_unit_demand.calls = {
+	[call("hedgefire_bk_glider_troops")] = {50, brings("soldiers/hedgefire_bk_commando_squad"), 2},
+	[call("hedgefire_bk_glider_tetrarch")] = {50, brings("vehicles/hedgefire_bk_tetrarch_squad"), 1},
+	[call("commonwealtth_paradrop_ability_anywhere_sas")] = {50, brings("soldiers/hedgefire_bk_commando_paratrooper_squad_sp"), 2},
+	[call("glider_sapper_re")] = {50, brings("soldiers/sapper_re_squad_glider"), 1},
+	[call("commonwealtth_paradrop_ability_artillery_spotter")] = {30, brings("soldiers/artillery_spotter_squad"), 1},
+}
+local stock_call = AlliedCW_SpecialUnitAbilityDemand
+function AlliedCW_SpecialUnitAbilityDemand(abilityPBG, demand)
+	local entry = hedgefire_unit_demand.calls[BP_GetID(abilityPBG)]
+	if entry == nil then return stock_call(abilityPBG, demand) end
+	if UtilPBG_CountTotal(entry[2]) >= entry[3] then return DEMAND_NeverBuild end
+	return entry[1]
+end

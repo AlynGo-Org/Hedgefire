@@ -177,7 +177,7 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
       treeNodes(get(get(squad, 'squad_requirement_ext'), 'requirement_table'));
       const gates = gatesOf(squad);
       const stock = stockHas(relative);
-      const cell = cellOf(squad);
+      const cell = config.squad_cells?.[relative] ?? cellOf(squad);
       const copied = stock && (!requirementsAlike(relative) || elsewhereAtAnotherCell(relative, building.file, cell));
       const placed = copied ? {file: copyPath(relative), from: relative, stock: false} : {file: relative, stock};
       const page = pageOf(gates);
@@ -198,7 +198,7 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
 
 // The hand-set parts: a reference for each squad, a doctrine for each commander node the gates name.
 const problems = [];
-for (const squad of CREW) if (!inventory.some(entry => entry.squads.some(item => item.file === squad))) problems.push(`${squad}: no building of config buildings makes it (config crew_squads)`);
+for (const squad of CREW) if (!inventory.some(entry => entry.squads.some(item => (item.from ?? item.file) === squad))) problems.push(`${squad}: no building of config buildings makes it (config crew_squads)`);
 for (const entry of inventory) {
   for (const squad of entry.squads) {
     if (!squad.stock && !config.references?.[squad.file]) problems.push(`${squad.file}: no reference (config references)`);

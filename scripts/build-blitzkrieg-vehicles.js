@@ -176,7 +176,7 @@ function copyAll(gatePolicy) {
   // The Company Commander trees, last: `treeFiles` is what came with them alone.
   const before = new Set(copier.files.keys());
   for (const seed of companyCommanders.seeds()) {
-    for (const relative of [...seed.trees, ...seed.abilities, ...seed.entities]) copy(relative, null);
+    for (const relative of [...seed.trees, ...seed.abilities, ...seed.orders, ...seed.entities]) copy(relative, null);
     for (const medals of Object.values(companyCommanders.config.armies[seed.army].rewards ?? {})) for (const medal of medals) copy(medal, null);
   }
   const treeFiles = [...copier.files.keys()].filter(relative => !before.has(relative));
@@ -220,6 +220,41 @@ for (const file of files.values()) {
 for (const spec of Object.values(companyCommanders.config.armies)) for (const [relative, text] of Object.entries(spec.names ?? {})) {
   assert(files.has(relative), `config company-commanders.json names: ${relative} is no copy`);
   lib.setField(lib.field(files.get(relative).data, 'squad_ui_ext').value, 'screen_name', copier.ownString(text));
+}
+// And those it describes as another unit (config helps).
+for (const spec of Object.values(companyCommanders.config.armies)) for (const [relative, text] of Object.entries(spec.helps ?? {})) {
+  assert(files.has(relative), `config company-commanders.json helps: ${relative} is no copy`);
+  lib.setField(lib.field(files.get(relative).data, 'squad_ui_ext').value, 'help_text', copier.ownString(text));
+}
+
+// What an order takes to stand beside the orders of its unit in Hedgefire: a cell the unit has free, a timer of its own (config
+// company-commanders.json order_changes).
+for (const spec of Object.values(companyCommanders.config.armies)) for (const [order, changes] of Object.entries(spec.order_changes ?? {})) {
+  const file = files.get(companyCommanders.copyPath(order));
+  assert(file, `config company-commanders.json order_changes: ${order} is no copy`);
+  for (const [field, value] of Object.entries(changes)) lib.setField(lib.field(file.data, 'ability_bag').value, field, value);
+}
+// Blitzkrieg shows some of them on a second page of the unit's orders, which the stock unit has no button for (the
+// Captain's Victor Target for the mortars): that condition goes, and they stand on its one page.
+const SQUAD_PAGE = 'upgrade\\ability_lock_out_submenue.lua';
+for (const spec of Object.values(companyCommanders.config.armies)) for (const order of new Set(Object.values(spec.added_orders ?? {}).flat())) {
+  const requirements = lib.fieldAt(files.get(companyCommanders.copyPath(order)).data, ['ability_bag', 'requirements']).value;
+  for (const entry of tables(requirements)) {
+    if (entry.value.reference === 'requirements\\required_squad_upgrade.lua' && get(entry.value, 'upgrade_name') === SQUAD_PAGE) entry.value = lib.instance('requirements\\required_none.lua');
+  }
+}
+
+// A limit on how many a player owns names the squad itself: a copy under the stock prefix names its stock twin, which nobody
+// makes there, so that the limit never held (found 2026-12-17: the AVRE, the Staghound, the Tiger aces).
+for (const file of files.values()) {
+  if (!file.relative.startsWith('sbps/') || !path.posix.basename(file.relative).startsWith(copies.stock_prefix)) continue;
+  const twin = toRef(path.posix.join(path.posix.dirname(file.relative), path.posix.basename(file.relative).slice(copies.stock_prefix.length)));
+  (function walk(table) {
+    for (const entry of table.entries ?? []) {
+      if (entry.value?.entries) walk(entry.value);
+      else if (entry.name === 'squad_name' && typeof entry.value === 'string' && entry.value.toLowerCase() === twin.toLowerCase()) entry.value = toRef(file.relative);
+    }
+  })(get(file.data, 'squad_requirement_ext') ?? {});
 }
 
 // The gates on a tree node whose name a stock file also has (the gate above saw only Blitzkrieg-only state):
@@ -331,7 +366,8 @@ for (const relative of treeFiles.filter(name => /^(sbps|ebps)\//.test(name)).sor
     .map(entry => get(get(entry.value, 'type'), 'type')).filter(Boolean).map(toRelative))] : [relative];
   for (const entity of entities) {
     const file = files.get(entity);
-    if (!file || !treeFiles.includes(entity)) { treeScales.push({file: relative, entity, scale: NOT_COPIED}); continue; }
+    // A soldier the production buildings' squads brought first (the Commandos', by the Field Support Truck's) counts too.
+    if (!file) { treeScales.push({file: relative, entity, scale: NOT_COPIED}); continue; }
     if (scaledEntities.has(entity)) { treeScales.push({file: relative, entity, scale: {scaled_by: scaledEntities.get(entity)}}); continue; }
     scaledEntities.set(entity, relative);
     const referenceEntity = isSquad ? entityOf(stockData(reference)) : reference;
@@ -483,14 +519,8 @@ for (const {squad, entity} of stockEntities) {
   priced.push({squad, entity, changes});
 }
 // The stock files around the commander trees (scripts/lib/company-commanders.js): the race blueprints and the points'
-// prices, this build's alone; the stock files that ask for a stock node, but for those another build writes, which
-// applies the same change (the howitzer: build-crew-flight.js).
+// prices, this build's alone. The stock files that ask for a stock node come with the building layer's below.
 for (const {relative, data} of companyCommanders.stockFiles()) planned.push({relative, from: null, candidate: lib.rebuild(lib.readVanilla(relative), data), gates: 0});
-for (const relative of companyCommanders.regateFiles().filter(writtenHere)) {
-  const data = structuredClone(lib.parse(lib.readVanilla(relative)).gameData);
-  companyCommanders.regate(relative, data);
-  planned.push({relative, from: null, candidate: lib.rebuild(lib.readVanilla(relative), data), gates: 0});
-}
 // The building layer's files no other build writes (scripts/lib/blitzkrieg-vehicles.js): the mod source
 // lacks them or holds the stock bytes or this build's earlier output (the Tank Depot). Each the stock file
 // with every layer that reaches it.
@@ -545,12 +575,6 @@ for (const relative of placedFiles) {
   const again = blitzkriegVehicles.strip(structuredClone(current), relative);
   blitzkriegVehicles.apply(relative, again);
   if (JSON.stringify(lib.canonical(again)) !== JSON.stringify(lib.canonical(current))) layerFailures.push(`${relative} lacks the Blitzkrieg vehicles layer: rebuild the feature that writes it`);
-}
-for (const relative of companyCommanders.regateFiles()) {
-  const current = lib.parse(fs.existsSync(path.join(lib.source, relative)) ? fs.readFileSync(path.join(lib.source, relative)) : lib.readVanilla(relative)).gameData;
-  const again = structuredClone(current);
-  companyCommanders.regate(relative, again);
-  if (JSON.stringify(lib.canonical(again)) !== JSON.stringify(lib.canonical(current))) layerFailures.push(`${relative} asks for a stock commander node: rebuild the feature that writes it`);
 }
 // Blitzkrieg's conditions on the stock squads it makes buildable (the owner's decision of 2026-12-09): each
 // one's structure requirements in the mod source are Blitzkrieg's; config stock_requirements adds what the
