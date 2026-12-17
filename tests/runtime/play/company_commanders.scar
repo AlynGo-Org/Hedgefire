@@ -44,14 +44,25 @@ function TZ_PlayCompanyCommanders()
 			table.insert(taken, spot)
 			Util_CreateEntities(me, EGroup_Create("tz_play_cc_building_" .. i), BP_GetEntityBlueprint(building), spot, 1)
 		end
-		for i, squad in ipairs(army.squads) do Util_CreateSquads(me, SGroup_Create("tz_play_cc_squad_" .. i), BP_GetSquadBlueprint(squad), TZ_NearStart(22, 6 * i - 12)) end
+		-- The squads stand in the open, 18 m or more from every building.
+		local ground = nil
+		for _, at in ipairs({{22, 0}, {40, 10}, {42, 40}, {20, 45}, {65, 10}, {20, -25}, {45, -40}, {70, 40}}) do
+			local there = TZ_NearStart(at[1], at[2])
+			local clear = true
+			for _, other in ipairs(taken) do if World_DistancePointToPoint(there, other) < 18 then clear = false end end
+			if ground == nil and clear then ground = there end
+		end
+		ground = ground or TZ_NearStart(65, 10)
+		for i, squad in ipairs(army.squads) do
+			Util_CreateSquads(me, SGroup_Create("tz_play_cc_squad_" .. i), BP_GetSquadBlueprint(squad), World_Pos(ground.x, ground.y, ground.z + 5 * i - 10))
+		end
 		for i, squad in ipairs({"sbps/races/axis/soldiers/volksgrenadier_squad.lua", "sbps/races/axis/vehicles/stug_iv_squad.lua"}) do
 			local group = SGroup_Create("tz_play_cc_target_" .. i)
 			Util_CreateSquads(enemy, group, BP_GetSquadBlueprint(squad), TZ_NearStart(100, 15 * i))
 			pcall(Squad_SetRetaliationPlan, SGroup_GetSpawnedSquadAt(group, 1), "empty-plan")
 			pcall(Squad_SetReactionPlan, SGroup_GetSpawnedSquadAt(group, 1), "empty-plan")
 		end
-		Camera_FocusOnPosition(TZ_NearStart(25, 10), false)
+		Camera_FocusOnPosition(ground, false)
 		TZ_Log("info", "play scene ready")
 		Rule_RemoveMe()
 	end

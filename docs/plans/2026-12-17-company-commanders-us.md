@@ -70,3 +70,7 @@ Everything else is a ruling, recorded below.
    [blitzkrieg-remaining.md](../blitzkrieg-remaining.md#1-abilities-and-ammunition-of-the-stock-tanks), next after the trees.
 10. **Left as Blitzkrieg's.** The howitzer's emplacement asks for the Tank Depot too; a slit trench is refused in the base's own
    sector; the engine pays a call back when the same squad calls again within 8 s (its ability is still running).
+11. **The rest of task 6, 2026-12-17.** `experience_at_limit` for the US: at 30 held points a kill still shows "+10 xp". The
+   lobby's Company Commanders off locks the new trees and Infantry only their vehicle calls and emplacements (`game_options` with
+   `HFCM=1` and `HFIO=1`). Looked at in the scene: the choice of a company, the tree, the engineers' two menus (the defences fill their
+   twelve cells, the arrow back among them). Waiting for the checkpoint: the owner's scene, one start per company.

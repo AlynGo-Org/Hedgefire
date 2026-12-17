@@ -1,6 +1,6 @@
 -- Case: the experience a kill earns is shown on the map ("+10 xp") also once the player holds every command point
 -- (the owner, 2026-12-17; docs/company-commanders.md, "Command points").
---   python scripts/run-runtime-test.py experience_at_limit --race axis --enemy-race axis
+--   python scripts/run-runtime-test.py experience_at_limit --race allies --enemy-race allies   (the army whose limit is 30)
 -- The tester is given command points up to the game's limit for them, then its tank kills a weakened motorcycle, and
 -- another one. Checks: the player's experience (RT_Action) grows by each kill, without which the game shows nothing;
 -- both kills captured a moment after, for a look at the green number.
