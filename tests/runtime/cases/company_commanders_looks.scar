@@ -1,0 +1,46 @@
+-- Case: the squads Blitzkrieg's Company Commander trees bring, each captured close up, standing and with its panel
+-- (docs/company-commanders.md): the weapons in their hands, their uniforms, icons, names and buttons. The looks are read by eye
+-- in the captures.
+--   python scripts/run-runtime-test.py company_commanders_looks --race allies --enemy-race axis
+-- Checks: every squad stands with the men its blueprint gives.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+local US = "sbps/races/allies/soldiers/"
+local SQUADS = {
+	allies = {{US .. "engineer_infantry_combat", 6}, {US .. "ranger_team_build", 6}, {US .. "rifleman_devils_squad", 6}, {US .. "ranger_infiltration_team", 6},
+		{US .. "ranger_team_30cal", 6}, {US .. "airborne_infantry", 6}, {US .. "airborne_infantry_82nd", 6}, {US .. "airborne_infantry_hq_team", 4},
+		{US .. "airborne_infantry_scout_team", 2}, {US .. "airborne_sniper_squad", 1}, {US .. "airborne_engineer_reinforcement", 3},
+		{US .. "hedgefire_bk_mortar_section_airborne", 3}, {US .. "heavy_machine_gun_section_82nd", 3}},
+}
+local me = Game_GetLocalPlayer()
+local groups = {}
+local steps = {{name = "ready", run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	Player_SetMaxPopulation(me, CT_Personnel, 200)
+end}}
+for i, row in ipairs(SQUADS[Player_GetRaceName(me)] or {}) do
+	local name = string.gsub(row[1], "^.*/", "")
+	TZ_Append(steps, {
+		{name = name .. ": stands", wait = 1, run = function()
+			if groups[i - 1] then SGroup_DestroyAllSquads(groups[i - 1]) end
+			groups[i] = SGroup_Create("tz_ccl_" .. i)
+			Util_CreateSquads(me, groups[i], BP_GetSquadBlueprint(row[1] .. ".lua"), TZ_NearStart(45, 0))
+		end},
+		{name = name .. ": looked at", wait = 5, run = function()
+			local squad = SGroup_GetSpawnedSquadAt(groups[i], 1)
+			local count = squad and Squad_Count(squad) or 0
+			TZ_Check(name .. ": its men", count >= row[2], count .. " of " .. row[2])
+			local p = Squad_GetPosition(squad)
+			pcall(SGroup_SnapFacePosition, groups[i], World_Pos(p.x + 10, p.y, p.z - 10))
+			Camera_FocusOnPosition(p, false)
+			pcall(Camera_SetOrbit, 0)
+			pcall(Camera_SetZoomDist, 13)
+			pcall(Camera_SetDeclination, 0.7)
+			pcall(Misc_ClearSelection)
+			Misc_SelectSquad(squad, true)
+		end},
+		{name = name .. ": captured", wait = 3, run = function() TZ_Capture(name) end},
+	})
+end
+TZ_Run(steps)

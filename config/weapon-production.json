@@ -284,7 +284,7 @@
   },
   "team_buildings_note": "The production buildings that make Blitzkrieg's crewed teams (owner's placement table of 2026-12-07; docs/blitzkrieg-weapons.md): for each, its entity blueprints, whose spawner lists the teams (scripts/lib/weapon-production.js), and the requirement every squad it makes carries beside the unlock steps: the British truck set up (the stock Sappers' entity upgrade). page_mark: the building has Blitzkrieg's vehicle submenu (docs/blitzkrieg-vehicles.md; scripts/lib/blitzkrieg-vehicles.js checks it): its teams stay on the main page, the mark absent, reason display, as Blitzkrieg gates the squads of its main page.",
   "teams": [
-    {"id": "m1919a4_30cal_hmg", "army": "allies", "building": "us_weapon_support_center", "cell": 5, "team": "allies:m1919a4_30cal_hmg", "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd"},
+    {"id": "m1919a4_30cal_hmg", "army": "allies", "building": "us_weapon_support_center", "cell": 5, "team": "allies:m1919a4_30cal_hmg", "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd", "or_node": "upgrade/allied_airborne_13.rgd"},
     {"id": "m2hb_50cal_hmg", "army": "allies", "building": "us_weapon_support_center", "cell": 6, "team": "allies:m2hb_50cal_hmg", "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd"},
     {"id": "m1_80mm_mortar", "army": "allies", "building": "us_weapon_support_center", "cell": 7, "team": "allies:m1_80mm_mortar", "squad": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd"},
     {"id": "m3_37mm_at_gun", "army": "allies", "building": "us_motor_pool", "cell": 4, "team": "allies:m3_37mm_at_gun", "squad": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd"},

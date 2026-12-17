@@ -5103,8 +5103,22 @@
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
-      "entity": "ebps/races/allies/soldiers/mortar_gunner_airborne_sp.rgd",
-      "scale": "the entity is no copy of this build"
+      "entity": "ebps/races/allies/soldiers/hedgefire_bk_mortar_gunner_airborne_sp.rgd",
+      "reference": "sbps/races/allies/soldiers/mortar_section.rgd",
+      "changes": {
+        "cost_ext.time_cost.cost.manpower": [
+          93.3333,
+          91.6959
+        ],
+        "cost_ext.time_cost.time_seconds": [
+          12,
+          28.8
+        ],
+        "population_ext.personnel_pop": [
+          2,
+          1
+        ]
+      }
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
@@ -5143,6 +5157,22 @@
         "cost_ext.time_cost.time_seconds": [
           25,
           20
+        ]
+      }
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "entity": "ebps/races/allies/soldiers/weapon_crew.rgd",
+      "scale": "the entity is no copy of this build"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "entity": "ebps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer.rgd",
+      "reference": "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.rgd",
+      "changes": {
+        "cost_ext.time_cost.time_seconds": [
+          60.1,
+          601
         ]
       }
     },
@@ -7141,6 +7171,74 @@
         "reload.duration.max": [
           15,
           10.7143
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_he_at.rgd",
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "ranges": null,
+      "ratios": {
+        "damage": 0.5373,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.7143
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "damage.min": [
+          160,
+          107.4627
+        ],
+        "damage.max": [
+          200,
+          107.4627
+        ],
+        "reload.duration.min": [
+          2.5,
+          1.7857
+        ],
+        "reload.duration.max": [
+          2.5,
+          1.7857
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_nebel.rgd",
+      "kept": "no stock weapon of its role"
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_victor_target.rgd",
+      "reference": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun.rgd",
+      "ranges": null,
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.7143
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "damage.min": [
+          335,
+          200
+        ],
+        "damage.max": [
+          335,
+          200
+        ],
+        "reload.duration.min": [
+          2.5,
+          1.7857
+        ],
+        "reload.duration.max": [
+          2.5,
+          1.7857
         ]
       }
     },
@@ -15227,6 +15325,13 @@
       "verdict": "always met"
     },
     {
+      "requirement": "required_entity",
+      "names": [
+        "ebps/races/allies/vehicles/m2a1_105mm_howitzer_single.rgd"
+      ],
+      "verdict": "never met (a branch of an OR)"
+    },
+    {
       "requirement": "required_player_upgrade",
       "names": [
         "upgrade/upgrade_allied_m2_halftrack.rgd"
@@ -17916,6 +18021,48 @@
       "to": "odds/veterancy_axis_taskbar_03"
     },
     {
+      "squad": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "icon_name",
+      "from": "odds/veterancy_generic_lv1",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "rank": "veterancy_rank_01",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_generic_lv1",
+      "to": "odds/veterancy_gnrc_vehicle_lv1"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "icon_name",
+      "from": "odds/veterancy_generic_lv2",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "rank": "veterancy_rank_02",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_generic_lv2",
+      "to": "odds/veterancy_gnrc_vehicle_lv2"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "icon_name",
+      "from": "odds/veterancy_generic_lv3",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "rank": "veterancy_rank_03",
+      "field": "taskbar_icon_name",
+      "from": "odds/veterancy_generic_lv3",
+      "to": "odds/veterancy_gnrc_vehicle_lv3"
+    },
+    {
       "squad": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_ace_build.rgd",
       "rank": "veterancy_rank_01",
       "field": "taskbar_icon_name",
@@ -19198,6 +19345,21 @@
         "veterancy",
         "squad weapons",
         "garrison height"
+      ]
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "layers": [
+        "Blitzkrieg ranks 4 and 5 removed",
+        "veterancy",
+        "squad weapons",
+        "garrison height"
+      ]
+    },
+    {
+      "file": "ebps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer.rgd",
+      "layers": [
+        "crew flight"
       ]
     },
     {
@@ -25258,7 +25420,7 @@
       "file": "sbps/races/allies/vehicles/m5_76mm_gunnest_squad.rgd",
       "from": "sbps/races/allies/vehicles/m5_76mm_gunnest_squad.rgd",
       "gates": 0,
-      "sha256": "16162b4c704acd2dd937a9ed9d4b234f4e07ec13050ed1d99cf80cfee840838f"
+      "sha256": "72b834a3b7ff15fb8cf6910ec75a2e5a19e1a9d7836cda8898923ccabbbcb0e7"
     },
     {
       "file": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
@@ -25306,7 +25468,85 @@
       "file": "ebps/races/allies/buildings/howitzer_gun_nest.rgd",
       "from": "ebps/races/allies/buildings/howitzer_gun_nest.rgd",
       "gates": 0,
-      "sha256": "c36e8d3a49adf0f50189be4bfc45029c31afec621a1a2cb5b5fc51137397d1b0"
+      "sha256": "1cc33089a42628073e7cb24ab2aeed867fce4062d6e9c53cbe5ba8e6ab726779"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "from": "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.rgd",
+      "gates": 0,
+      "sha256": "93835bcc3fc33a7a7105f29affd1c90be6beeea454487255e181245e24784582"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer.rgd",
+      "from": "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
+      "gates": 0,
+      "sha256": "93d7df030534de5a773b847b0efeda335b12341d85793fa9db5defeae2a3f4d9"
+    },
+    {
+      "file": "abilities/allies_howitzer_fire_he_at_2.rgd",
+      "from": "abilities/allies_howitzer_fire_he_at_2.rgd",
+      "gates": 0,
+      "sha256": "fd7120207945602a708ea9e5eabab39b1c9bda6d299d92d8323c596c0213bb34"
+    },
+    {
+      "file": "slot_item/allies_howitzer_fire_high_explosive_at.rgd",
+      "from": "slot_item/allies_howitzer_fire_high_explosive_at.rgd",
+      "gates": 0,
+      "sha256": "00fe7b88181d2d67562ed53228a90122e89cf939433991d77898ad82b6ff6038"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_he_at.rgd",
+      "from": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_he_at.rgd",
+      "gates": 0,
+      "sha256": "4d4f7f96f68acad50948fde7acdbdfe3b07fc434c9439798ff5dac691e3bbf91"
+    },
+    {
+      "file": "abilities/ally_105_howitzer_vt_cost.rgd",
+      "from": "abilities/ally_105_howitzer_vt_cost.rgd",
+      "gates": 0,
+      "sha256": "8bf3a94238da54b89434542f891e43b40ac0525805ef48fb1fbd0bf6588e3dad"
+    },
+    {
+      "file": "abilities/victor_target_ability_us.rgd",
+      "from": "abilities/victor_target_ability_us.rgd",
+      "gates": 1,
+      "sha256": "c6d93a7d8bde3232087bac5b78770175f97e5b4d72238afeba0329b17d3bdda7"
+    },
+    {
+      "file": "abilities/victor_targeter_us.rgd",
+      "from": "abilities/victor_targeter_us.rgd",
+      "gates": 0,
+      "sha256": "f4f7481f5dbc570d77cbe3b7a343120436c3cf28cf020d5245d0d1121c71db28"
+    },
+    {
+      "file": "abilities/ally_howitzer_barrage_ability_nebel.rgd",
+      "from": "abilities/ally_howitzer_barrage_ability_nebel.rgd",
+      "gates": 0,
+      "sha256": "82900727ef5712a762566c06729091f9747ddd4ac19645bcaefb2e1bafb1d150"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_nebel.rgd",
+      "from": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_nebel.rgd",
+      "gates": 0,
+      "sha256": "6c29593e4c06d4b35e4702cd9868c228ee303116645e0c4b20f49b3f369b6689"
+    },
+    {
+      "file": "ebps/projectile/m2a1_howitzer_gun_shell_smoke.rgd",
+      "from": "ebps/projectile/m2a1_howitzer_gun_shell_smoke.rgd",
+      "gates": 0,
+      "sha256": "6b37717faca178869f81bbb229b1502f8b683dc475cf8531db0ced8d1f347733"
+    },
+    {
+      "file": "ebps/gameplay/smoke_cloud_artillery.rgd",
+      "from": "ebps/gameplay/smoke_cloud_artillery.rgd",
+      "gates": 0,
+      "sha256": "6a86a448e2aeeac6bd25e27b0bf2c92c90d00fc61d63bd72cb1e396db8d4d49b"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_victor_target.rgd",
+      "from": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_victor_target.rgd",
+      "gates": 0,
+      "sha256": "1503bcc1b6942b43c6ad62a93d934a67983e61bb22e2465f4c2dfee2f793adf8"
     },
     {
       "file": "ebps/races/allies/buildings/allies_slit_trench.rgd",
@@ -25318,7 +25558,7 @@
       "file": "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd",
       "from": "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd",
       "gates": 0,
-      "sha256": "8fb30795fbceac549b3727bb36bd8dcbfc147ff1c32e5e88ce30e9259dff358a"
+      "sha256": "2f803067e4fb9868e7cf2d82ba24382cbdaba22b0e864b6b744df39b152c0456"
     },
     {
       "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_tripod_dummy.rgd",
@@ -25330,13 +25570,13 @@
       "file": "commander_tree/hedgefire_bk_allied_airborne_tree.rgd",
       "from": "commander_tree/allied_airborne_tree.rgd",
       "gates": 0,
-      "sha256": "d9f4f942ef336707c6895b5731a3ad5bceedaefca0eed2768a4417bc058a407d"
+      "sha256": "410201d6189d093b20d2ec3b401a32639ddfa01268e391f21eeb37b22bde84b9"
     },
     {
       "file": "upgrade/allied_airborne_33.rgd",
       "from": "upgrade/allied_airborne_33.rgd",
       "gates": 0,
-      "sha256": "e0c7d9aea98d94cc0cc563aedd2e36d0ef955fe51562e09fba22cb0fc4b79f39"
+      "sha256": "2596e4e6562662bfca42b3b1965cb042b6df89a5eeebf127d0e013057328cc79"
     },
     {
       "file": "upgrade/allied_airborne_32.rgd",
@@ -25360,31 +25600,31 @@
       "file": "upgrade/allied_airborne_03.rgd",
       "from": "upgrade/allied_airborne_03.rgd",
       "gates": 0,
-      "sha256": "1d560f61ce781bc7ec27b36ab32f5fb198effdf67865eedb21379924f66d9b8e"
+      "sha256": "4f1687ecc9882d1f97c05227ffe7260e6787a4249ba1178940d9d2ca3231049f"
     },
     {
       "file": "upgrade/hedgefire_bk_allied_airborne_01.rgd",
       "from": "upgrade/allied_airborne_01.rgd",
       "gates": 0,
-      "sha256": "186dd11e66d3c550c15438ea5ac71adae8c499361f23fae54ff3bf29826e6e84"
+      "sha256": "516db2ea76fedd5f54a4003c13be6b99b7f5b47d0b92630373209924ecca7d14"
     },
     {
       "file": "ebps/races/allies/soldiers/airborne_recon.rgd",
       "from": "ebps/races/allies/soldiers/airborne_recon.rgd",
       "gates": 0,
-      "sha256": "62a7970a38d84ca2de663bf4486d13658c28a021f9700923abc1a1875c3a5f6f"
+      "sha256": "9a8cc6e52cf4eb07261dde0ce9fc7898f41d54c2e43e333055039f2f68b9387c"
     },
     {
       "file": "abilities/ally_airborne_mortar_barrage.rgd",
       "from": "abilities/ally_airborne_mortar_barrage.rgd",
       "gates": 0,
-      "sha256": "31a66177de7a3a75537b8531ba86edc35dc4be01eec10b6ec818bdd687688e73"
+      "sha256": "15d26f53574100a9a681ec28eb82568f8184fb898f5c9713b147a841859cf112"
     },
     {
       "file": "upgrade/hedgefire_bk_allied_airborne_11.rgd",
       "from": "upgrade/allied_airborne_11.rgd",
       "gates": 0,
-      "sha256": "ddc890ce61fada05b9766e0c4deb51f672eeeb0fbee388c73281b7ceaf8e0efd"
+      "sha256": "557b31b9797af9f8a03f7535895a54932d50f2fb0e5bb483cb5ac31bb07ba4c8"
     },
     {
       "file": "weapon/allies/barrage_weapon/offmap_allies_mortars.rgd",
@@ -25402,19 +25642,19 @@
       "file": "abilities/ally_paradrop_hq_airborne_sniper.rgd",
       "from": "abilities/ally_paradrop_hq_airborne_sniper.rgd",
       "gates": 0,
-      "sha256": "b0d7e05d0545fd55d96041a0ce356049e1da6fe121ad1dea1615c4c90a41d56d"
+      "sha256": "659148f068db269b9bc2cf9169adc58c6d21d4f1cbab5387175e132fa16ba700"
     },
     {
       "file": "sbps/races/allies/soldiers/airborne_sniper_squad.rgd",
       "from": "sbps/races/allies/soldiers/airborne_sniper_squad.rgd",
       "gates": 0,
-      "sha256": "613c5c4462704b03396ef246e19961714f12ee4a54f0d962eabaa2d2c9aeba0f"
+      "sha256": "51b3a2cc2f231c8c42034db4b348df93dccdb86e562d0b8b6dbd0b87d6ed70da"
     },
     {
       "file": "abilities/medical_kit_sniper.rgd",
       "from": "abilities/medical_kit_sniper.rgd",
       "gates": 0,
-      "sha256": "898b1be42ecce73563471b2f9b5a6dac93d13f140d378044a78cdd9afe466088"
+      "sha256": "46850e73f39c6c96a4811cb7eabf73f0770dcbcc73ee180abb41d281518b4b97"
     },
     {
       "file": "abilities/ally_hide_ability_sniper.rgd",
@@ -25438,13 +25678,13 @@
       "file": "abilities/ally_paradrop_hq_airborne_engineers.rgd",
       "from": "abilities/ally_paradrop_hq_airborne_engineers.rgd",
       "gates": 0,
-      "sha256": "ce15ed481f9728b127731625fa8576d4f9cefe7b648053a1f4c57d3cf07278a7"
+      "sha256": "82d57a7344f3b306578f517b41f91a5ee4939b81f7eca34fdafdcfc8370234b5"
     },
     {
       "file": "sbps/races/allies/soldiers/airborne_engineer_reinforcement.rgd",
       "from": "sbps/races/allies/soldiers/airborne_engineer_reinforcement.rgd",
       "gates": 0,
-      "sha256": "119dee23f186690bbe63e25a549aacec4f47f56f227eb72280df66a885d091aa"
+      "sha256": "939da25af898b4701e4899ef65a35641f0434b703cd4cfac9b6f84564df64b8d"
     },
     {
       "file": "abilities/salvage_wreck_ability_ab.rgd",
@@ -25468,7 +25708,7 @@
       "file": "ebps/races/allies/soldiers/airborne_engineer_reinforcement.rgd",
       "from": "ebps/races/allies/soldiers/airborne_engineer_reinforcement.rgd",
       "gates": 0,
-      "sha256": "8223a7b13607e248e00a763a7bd50c0ceec25aa351b59dadc9a9ab9b60d94898"
+      "sha256": "aa1c66e99a727610f8c84497f26f829785b54ce3f25ea0f5d6218fe55252ef42"
     },
     {
       "file": "abilities/cut_wires_ab.rgd",
@@ -25480,13 +25720,13 @@
       "file": "ebps/races/allies/soldiers/airborne_infantry_hq_squad.rgd",
       "from": "ebps/races/allies/soldiers/airborne_infantry_hq_squad.rgd",
       "gates": 0,
-      "sha256": "efa0c5d927f88cfa6678ce04cfd0b0a3a76392251ca7760039d48f5b0e221cd9"
+      "sha256": "3915df11dfe58a3aac325554bc2aea7bae00fb0e079ac908716a2717ed11b4f7"
     },
     {
       "file": "ebps/races/allies/soldiers/airborne_captain.rgd",
       "from": "ebps/races/allies/soldiers/airborne_captain.rgd",
       "gates": 0,
-      "sha256": "c18297506feb3e2b6d673bde8ee886c2ce1acbcf7f3b24dcb937ce8529d10ebe"
+      "sha256": "2a739305c55d0e01ff8cef00194ef91d8a5f5e37e6276ef771ca41fec785ef8f"
     },
     {
       "file": "abilities/ally_leadership_airborne_captain_vet4.rgd",
@@ -25516,7 +25756,7 @@
       "file": "ebps/races/allies/soldiers/airborne_medic.rgd",
       "from": "ebps/races/allies/soldiers/airborne_medic.rgd",
       "gates": 0,
-      "sha256": "970d6505105180b7887952f03b6cdd2f7b3c800565951ea5cdda5d5650694205"
+      "sha256": "473b5923d7908e1bab1cdeea9c78c0ca57ceb9fee6bdb888e039a51002c5c015"
     },
     {
       "file": "weapon/allies/small_arms/single_fire/rifle/m1_carbine_airborne.rgd",
@@ -25528,55 +25768,55 @@
       "file": "upgrade/allied_airborne_21.rgd",
       "from": "upgrade/allied_airborne_21.rgd",
       "gates": 0,
-      "sha256": "2f56ac3b99605d400e3abb1bbd49d1e388cf85fcca4d81b96d12a4d17565b0ad"
+      "sha256": "fea1cf01bb3c6e468a2e1b3cc1a207f57a008abd17db456ff0770369e08be171"
     },
     {
       "file": "upgrade/allied_airborne_20.rgd",
       "from": "upgrade/allied_airborne_20.rgd",
       "gates": 0,
-      "sha256": "211185d2bb2aeb2429f8b3ee7deba20ecd52d71e6903c1a7ddc435d102407230"
+      "sha256": "732820c9df7926c9833ed894ba0553a0813afdb740c74bfb3cc44e6859da874d"
     },
     {
       "file": "upgrade/allied_airborne_23.rgd",
       "from": "upgrade/allied_airborne_23.rgd",
       "gates": 0,
-      "sha256": "2776414f0d06bd5ce36536e7f9f56d1d36d2d1093e17c3a9d9adb0b0e0b167f1"
+      "sha256": "7b2e3949680fe05e640602b1c8e3904377cc7d5971a3d6c35937c3c5f2a94504"
     },
     {
       "file": "sbps/races/allies/vehicles/m5_76mm_at_squad_paradrop.rgd",
       "from": "sbps/races/allies/vehicles/m5_76mm_at_squad_paradrop.rgd",
       "gates": 0,
-      "sha256": "f1833c7a2cdd03b27c1973c53d3559904ffe6255cfd05285fcca896b202b134e"
+      "sha256": "b75fcc7ef83f074bceeb93a5c5513d13af39efa27d00fc547c20b7993e257ed8"
     },
     {
       "file": "ebps/races/allies/soldiers/airborne_recon_unit.rgd",
       "from": "ebps/races/allies/soldiers/airborne_recon_unit.rgd",
       "gates": 0,
-      "sha256": "75bdaceeda59e491e2fa462e6b0c2191286df54a4eb36ff8f7eea940210026e3"
+      "sha256": "ed092aa8953618d489115a765734e698dd0343590d235ef8ffa01ac17f21c0d9"
     },
     {
       "file": "abilities/ally_airborne_mortar_barrage_recon.rgd",
       "from": "abilities/ally_airborne_mortar_barrage_recon.rgd",
       "gates": 0,
-      "sha256": "33954a386620d42dc1d114d15a6dd2f6f62a4d7d55b955b21b785bbdda12c63c"
+      "sha256": "6d6cb56104cd2b2d5d0496daa556c87ceeb74db55ef0fad6c61800949d6240b9"
     },
     {
       "file": "abilities/ally_paradrop_actual_57mm_at.rgd",
       "from": "abilities/ally_paradrop_actual_57mm_at.rgd",
       "gates": 0,
-      "sha256": "3991cbadb1fc7f2c95aa57f72a790d39c2474b18085cd975e51f4571058e817f"
+      "sha256": "23dfd726fdeba532a7808353daaec43c6d892e766302ace161e191491c573324"
     },
     {
       "file": "upgrade/hedgefire_bk_allied_airborne_02.rgd",
       "from": "upgrade/allied_airborne_02.rgd",
       "gates": 0,
-      "sha256": "3049f1a8bfc32d932f65b0f40ad8b2518dcb411b74c230b674519878bcad4515"
+      "sha256": "00b5f97cbbd7ef9dfb6e5a8d892493bbd6355f107527a090216c0430c9dc119a"
     },
     {
       "file": "abilities/hedgefire_bk_ally_paradrop_ability_supplies.rgd",
       "from": "abilities/ally_paradrop_ability_supplies.rgd",
       "gates": 0,
-      "sha256": "708d19baeb6c360869a01694a1d2b8f6cb7a7e5b70f469c60da1743777059e28"
+      "sha256": "fddc8a701fcd28fb41615988d4596699f726d3ba563c7cd56fd14610c0e64412"
     },
     {
       "file": "ebps/props/supply_drop_ammunition_resource_2.rgd",
@@ -25588,19 +25828,19 @@
       "file": "abilities/ally_paradrop_m1a1_howitzer.rgd",
       "from": "abilities/ally_paradrop_m1a1_howitzer.rgd",
       "gates": 0,
-      "sha256": "9e861bf3385c9c4c8ee1c7cbdc2df7619e2ccc26abc06e3e5b71d87eedbb2ef0"
+      "sha256": "090aae209048adcf14315f11ae894600c2e495a85841dfdb7e2bca12fe303613"
     },
     {
       "file": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad_paradrop.rgd",
       "from": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad_paradrop.rgd",
       "gates": 0,
-      "sha256": "f17d74098ef802234366a16be370538a3969fd73283ef4b19ca1df76916a4793"
+      "sha256": "ea130b87db4e7b752a0e628c2891c89e5e5346f9e99d6a2215e7f30be63bafb2"
     },
     {
       "file": "upgrade/hedgefire_bk_allied_airborne_12.rgd",
       "from": "upgrade/allied_airborne_12.rgd",
       "gates": 0,
-      "sha256": "6d2e0f3fd4ee7a210baf280b47aa8aa20b1a4d82653d159b548617b45fee2765"
+      "sha256": "2c4ac6e4cae47c471359b414999891816cc2f9f2e82bf7001e073f578ee9ba3e"
     },
     {
       "file": "ebps/races/allies/soldiers/weapon_crew_howitzer_airborne.rgd",
@@ -25618,31 +25858,37 @@
       "file": "abilities/hedgefire_bk_ally_paradrop_ability_airborne_mortar.rgd",
       "from": "abilities/ally_paradrop_ability_airborne_mortar.rgd",
       "gates": 0,
-      "sha256": "0b965822728bde06c88ba407bd4c3fdac394fbeb9d4bebf9be9f365632e075dc"
+      "sha256": "844e4b484a9536efa22b5a9f7c1258b4a4b180c1cd9141de5c2e3d23dfc4e823"
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
       "from": "sbps/races/allies/soldiers/mortar_section_airborne.rgd",
       "gates": 0,
-      "sha256": "e2bd896d0a2958adb320135942557c65413cf16f6a8f7d5dee0004b0164ab643"
+      "sha256": "8eaddb2b80660110ee0cd28b2cb48bc878e73439a349b0dddaeff46d056c9fed"
+    },
+    {
+      "file": "ebps/races/allies/soldiers/hedgefire_bk_mortar_gunner_airborne_sp.rgd",
+      "from": "ebps/races/allies/soldiers/mortar_gunner_airborne_sp.rgd",
+      "gates": 0,
+      "sha256": "a2100721ee576a8df2e46a51027dd82b5a74cf72936c6935a000ccc2e87a2b05"
     },
     {
       "file": "upgrade/allied_airborne_13.rgd",
       "from": "upgrade/allied_airborne_13.rgd",
       "gates": 0,
-      "sha256": "ab4251895ccd8754625ac1254f09f1316984ca849f3f33dc81df610f0258b2ad"
+      "sha256": "3a16eda1b2bc1bd325177a2051d7b8129ac534ee70f7ecffa16a425336e07866"
     },
     {
       "file": "abilities/ally_paradrop_ability_airborne_mg.rgd",
       "from": "abilities/ally_paradrop_ability_airborne_mg.rgd",
       "gates": 0,
-      "sha256": "0dbc0db0e3e4f4675215a3e2325aaf811e8e3885ac3d87f9a5794456668fa0f9"
+      "sha256": "99062bfd317dc5329ef3bcffce795108db29e52c700016ca5f88ff40777a2dab"
     },
     {
       "file": "ebps/races/allies/soldiers/airborne_engineer.rgd",
       "from": "ebps/races/allies/soldiers/airborne_engineer.rgd",
       "gates": 0,
-      "sha256": "ea83675dd55a7e90fb7b6ab713cb218b7f645fd7b1a9cbb646ac974b0fd33dee"
+      "sha256": "ffb749622eaa0bb4074e35ded0ae5c497a8d1f917a86295996c5f53aa3432d05"
     },
     {
       "file": "abilities/ally_throw_satchel_charge_airborne_hq.rgd",
@@ -25660,7 +25906,7 @@
       "file": "abilities/medic_medical_kit_global_airborne_hq.rgd",
       "from": "abilities/medic_medical_kit_global_airborne_hq.rgd",
       "gates": 0,
-      "sha256": "232b582cb5aed3402ab978b593c540f164bd1289ce4f5d472a4c5644c63be229"
+      "sha256": "872df1919f94091c06bf16d8d4ee7e456e018260485a070ccdb085b26d124779"
     },
     {
       "file": "ebps/races/allies/soldiers/airborne_infantry2.rgd",
@@ -25684,7 +25930,7 @@
       "file": "ebps/races/allies/soldiers/airborne_sniper.rgd",
       "from": "ebps/races/allies/soldiers/airborne_sniper.rgd",
       "gates": 0,
-      "sha256": "ad6d4f3686b8709f6d6c9f3cb4c9bb990bf6779cc253dd6c6f8544455ad305e5"
+      "sha256": "d0e3cc5794f6b5e6e437747823643acb296ffed8cc0c0a65bfd748e69a33efb5"
     },
     {
       "file": "ebps/races/allies/soldiers/airborne_medic_alone.rgd",
@@ -25696,13 +25942,13 @@
       "file": "ebps/races/allies/soldiers/airborne_infantry_recon_2nd_man.rgd",
       "from": "ebps/races/allies/soldiers/airborne_infantry_recon_2nd_man.rgd",
       "gates": 0,
-      "sha256": "3abe78afbc89e34e572fcf14aa7df2ea4c492bff7c1381590a48f30a5d356ac9"
+      "sha256": "97bee2c92b240b64d447d26cf9f748c1e858b0780420de38dad05c836d3dabe3"
     },
     {
       "file": "ebps/races/allies/soldiers/airborne_infantry_82nd.rgd",
       "from": "ebps/races/allies/soldiers/airborne_infantry_82nd.rgd",
       "gates": 0,
-      "sha256": "279be5d7cdab04a9a4108ebda0c3f31548ea67e77209672c10b57be57f455579"
+      "sha256": "78660c8cc0f297d716041e313a435f7e65b79a86801049364a45e2d09bc71569"
     },
     {
       "file": "abilities/ally_throw_satchel_charge_airborne.rgd",
@@ -25732,7 +25978,7 @@
       "file": "sbps/races/allies/soldiers/airborne_infantry_82nd.rgd",
       "from": "sbps/races/allies/soldiers/airborne_infantry_82nd.rgd",
       "gates": 0,
-      "sha256": "64e0f1bf55e74061db4aa21d77b9f21c7df709828efc8cb6b46dccee21b97ba3"
+      "sha256": "9afb733616fa665836679e55dadd8c1c8531d42802b4b35ae37ef769d2706129"
     },
     {
       "file": "abilities/ally_suppression_ability_82nd_squad.rgd",
@@ -25750,7 +25996,7 @@
       "file": "upgrade/allies/items/allies_airborne_garand_package.rgd",
       "from": "upgrade/allies/items/allies_airborne_garand_package.rgd",
       "gates": 0,
-      "sha256": "e3f543d3f517eb2665c99bfae923b0256430570af8c376b3a16a21ec73fe9d57"
+      "sha256": "80d9b7e22999e8ae057e2a3a7615b417be4bc7745837618aa239f7ae3796c651"
     },
     {
       "file": "slot_item/allies_airborne_m1_garand.rgd",
@@ -25768,7 +26014,7 @@
       "file": "sbps/races/allies/soldiers/airborne_infantry_scout_team.rgd",
       "from": "sbps/races/allies/soldiers/airborne_infantry_scout_team.rgd",
       "gates": 0,
-      "sha256": "2cf890518682660880fdc1371ab1c1c8f96aecada80f5193ade0827ae3ce2d32"
+      "sha256": "1b23002b0068c076e09990465c317e71864caa9eddbb034dae97a440989e63c8"
     },
     {
       "file": "abilities/hold_ground_ab.rgd",
@@ -25780,7 +26026,7 @@
       "file": "sbps/races/allies/soldiers/airborne_infantry_medic.rgd",
       "from": "sbps/races/allies/soldiers/airborne_infantry_medic.rgd",
       "gates": 0,
-      "sha256": "78077c35659ee86c65b21c04a0c669b5748edc6631d1494ca90c7c2926008c61"
+      "sha256": "f4d27c8e1285fb286e4677298a617d0e4e8275cbe123cfb022af4ceba7b995f0"
     },
     {
       "file": "abilities/follow_ability_medic.rgd",
@@ -25792,31 +26038,31 @@
       "file": "upgrade/allied_airborne_22.rgd",
       "from": "upgrade/allied_airborne_22.rgd",
       "gates": 0,
-      "sha256": "82d83807890d81430cd69c7e9eece4d91a4d7409fb1262eae670be492a514e14"
+      "sha256": "132050e7bbdcf5374a3fed455df119620a5162535ca385bc9a991f2f849960f0"
     },
     {
       "file": "commander_tree/hedgefire_bk_allied_armor_tree.rgd",
       "from": "commander_tree/allied_armor_tree.rgd",
       "gates": 0,
-      "sha256": "23004e0ce0589334f364b23f9a81b1e59033db29cc8b40e2b8dd2d7d3363e40b"
+      "sha256": "b66b292328b3d848c4c36be07b7275fb6004e683a4680630f102e53d1e6eea4d"
     },
     {
       "file": "upgrade/allied_armor_33.rgd",
       "from": "upgrade/allied_armor_33.rgd",
       "gates": 0,
-      "sha256": "431423dd7125492017106631c6d6cf0e95a7ccf82fa42df6407495c24d6f5dba"
+      "sha256": "a3d1541d9c4b22c867394fc823f6a6762b9efbcb646be530d7a8b7e298d4d3b6"
     },
     {
       "file": "upgrade/allied_armor_31.rgd",
       "from": "upgrade/allied_armor_31.rgd",
       "gates": 0,
-      "sha256": "de0128d0e6b6c073379863c2f9cf042be7f0cb3f8708385bf27c36f8ac4c6b4a"
+      "sha256": "70ccdd167c5ba70ac8f951ff147920f586e834e923817182204cce69ef5d8ffe"
     },
     {
       "file": "upgrade/hedgefire_bk_allied_armor_11.rgd",
       "from": "upgrade/allied_armor_11.rgd",
       "gates": 0,
-      "sha256": "e49831daf6caefabd4480c53f51e56bfa35fa68ad12ffe6b517a8ff3d2a47094"
+      "sha256": "7d379e96c26dd7eff61d2dca99451f9859a14dfea2ae88e8e89eecd9bcd0cf35"
     },
     {
       "file": "upgrade/allied_armor_23.rgd",
@@ -25828,7 +26074,7 @@
       "file": "upgrade/allied_armor_13.rgd",
       "from": "upgrade/allied_armor_13.rgd",
       "gates": 0,
-      "sha256": "7e792d0774e9eeda021c379607540761a94ba1ace6d64b04b4b91f809ab8ac1b"
+      "sha256": "7a32a175176eddc01ee2471a0188680fcf6d73d9da73a3ff0fc0622fbf812de6"
     },
     {
       "file": "upgrade/hedgefire_bk_allied_armor_12.rgd",
@@ -25840,7 +26086,7 @@
       "file": "sbps/races/allies/vehicles/m2_halftrack_squad.rgd",
       "from": "sbps/races/allies/vehicles/m2_halftrack_squad.rgd",
       "gates": 1,
-      "sha256": "976f6264dd21030d464ee8bf13f4e077ce2314c848a8221d067789bc78328f6e"
+      "sha256": "a772f87aa96c3944651391cfc3cd2fefa8601ee371701ba93c0577022a7d80ba"
     },
     {
       "file": "upgrade/allies/items/allies_50cal_halftrack.rgd",
@@ -25852,13 +26098,13 @@
       "file": "ebps/races/allies/vehicles/m2_halftrack.rgd",
       "from": "ebps/races/allies/vehicles/m2_halftrack.rgd",
       "gates": 0,
-      "sha256": "cfce9dc59a82add1af499be7dde76ba2e87b348371fb6fe99bb5bcf4fa3f540e"
+      "sha256": "d10c85aaa90eb10669fef1025fb9153632fae04124bab22bb5801794a23de5e5"
     },
     {
       "file": "upgrade/allied_armor_32.rgd",
       "from": "upgrade/allied_armor_32.rgd",
       "gates": 0,
-      "sha256": "2899bfa7a5b164ecdf238268ae1236c4e6c2fd88e6a8fcc75c06d457f59fdb74"
+      "sha256": "b1928a3802ddaf7063646c5861602e6dc24fc4b06e55479d04750113df37deca"
     },
     {
       "file": "abilities/hedgefire_bk_ally_off_map_howitzer_shoot.rgd",
@@ -25870,7 +26116,7 @@
       "file": "abilities/ally_off_map_howitzer_shoot_longtom.rgd",
       "from": "abilities/ally_off_map_howitzer_shoot_longtom.rgd",
       "gates": 0,
-      "sha256": "71a5842c9f28e8dbfb2c88b8c4b42dc55c43d69572ba76717dd89c553888825f"
+      "sha256": "d725c46d1004f3547dc932c66fef0cb2fd052de675cfdc49b0b998c92beb0251"
     },
     {
       "file": "weapon/allies/barrage_weapon/offmapartillery_long_tom_155mm.rgd",
@@ -25882,13 +26128,13 @@
       "file": "abilities/ally_infiltration_devils_brigade_ability.rgd",
       "from": "abilities/ally_infiltration_devils_brigade_ability.rgd",
       "gates": 0,
-      "sha256": "91c415922fd9be6e5751933a2962e18c5c70c821c6c1f62d654dd0c9791550b7"
+      "sha256": "a6b916dad83f0ba0df8b7ec1d87fd2229cc2b11bbfa74f9fb0b6e140142b162f"
     },
     {
       "file": "abilities/ally_rangers_infiltration_truck_reinforce.rgd",
       "from": "abilities/ally_rangers_infiltration_truck_reinforce.rgd",
       "gates": 0,
-      "sha256": "db8fa90fd5a5aaf5caa808600eea01b537e59de5ed7133e68eaf8ffe77974672"
+      "sha256": "74a050e4777eb60128f8ec01eb337fcaa10af77736c1be5c4708182c7115609d"
     },
     {
       "file": "sbps/races/allies/vehicles/deuce_and_a_half_cckw_rangers_squad.rgd",
@@ -25912,13 +26158,13 @@
       "file": "abilities/ally_truck_place_rangers_30cal.rgd",
       "from": "abilities/ally_truck_place_rangers_30cal.rgd",
       "gates": 0,
-      "sha256": "0a65646c7cb8157f1e447b75556bb5b622c66d9097bde2ce3eb4edee09e290b2"
+      "sha256": "ec527ed1f8c9559c83ee0348abb2712f29751b1f3462ee362d8e0b1e28964aa3"
     },
     {
       "file": "abilities/ally_truck_place_rangers.rgd",
       "from": "abilities/ally_truck_place_rangers.rgd",
       "gates": 0,
-      "sha256": "04e259ab11523f6842252ed451f0ef4ccc9ed85cbec89ff7861d6733392ebc70"
+      "sha256": "9b3ac18c910632d14e020b9a1d880ed46fb8b26c6d74b99c1685475132612241"
     },
     {
       "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_turret_mount_cckw.rgd",
@@ -25930,13 +26176,13 @@
       "file": "abilities/hedgefire_bk_ally_paradrop_ability.rgd",
       "from": "abilities/ally_paradrop_ability.rgd",
       "gates": 0,
-      "sha256": "f80615ec6870cb83557efe00371550b55159c8bfa655664580cc18c643bc92eb"
+      "sha256": "f227e1b09f4caab0a138c9a78bff5d10431d837865d735d1b400403ed8b60029"
     },
     {
       "file": "ebps/props/supply_drop_airborne.rgd",
       "from": "ebps/props/supply_drop_airborne.rgd",
       "gates": 0,
-      "sha256": "411e6c5e351de4c49de6cdb9d1e90ea3791d3c82234fd472f9349a1d8c8e918c"
+      "sha256": "3ca8e41f3e630df23696661473cc4c4b653c4a50e58ae30803855312bbbe1435"
     },
     {
       "file": "ebps/gameplay/props/allied_recoiless_rifle_item.rgd",
@@ -25960,37 +26206,37 @@
       "file": "abilities/ally_paradrop_ability_82nd_improoved.rgd",
       "from": "abilities/ally_paradrop_ability_82nd_improoved.rgd",
       "gates": 0,
-      "sha256": "4039a4f0e99bf42aad94f508ea1ef49451afa06bd4db513b754133be5016c7a6"
+      "sha256": "a716b41fb126334288d2bc9862aa4700f4ac59f69c8fabcb01eb67864229b4ba"
     },
     {
       "file": "ebps/props/supply_drop_82nd_m6a3c.rgd",
       "from": "ebps/props/supply_drop_82nd_m6a3c.rgd",
       "gates": 0,
-      "sha256": "cdde4edb7bd3d7e78961c462a0165ba51fd75de3eb3733d6a989e862194d1228"
+      "sha256": "34b839009f2547527f916afcd1737d5105b9ad036bf9c0cea1d408bd3f55a621"
     },
     {
       "file": "abilities/ally_paradrop_ability_hq_squad.rgd",
       "from": "abilities/ally_paradrop_ability_hq_squad.rgd",
       "gates": 0,
-      "sha256": "e491765761bf415ed96c7368eaee777a6064b574c885c65ddaa6388aa18b6622"
+      "sha256": "d8293a4c003424ad4ad4417012f42e37fa13ac62687c44e9daceb49d5fd84f0b"
     },
     {
       "file": "sbps/races/allies/soldiers/airborne_infantry_hq_team.rgd",
       "from": "sbps/races/allies/soldiers/airborne_infantry_hq_team.rgd",
       "gates": 0,
-      "sha256": "c59e0ae0aecd37c305ed581354137de45fc0f63a9afbab2344d90511d8c07cb5"
+      "sha256": "33e03827e590510e18408e7d0d509dd4d25ce79234c8bd3bb3cd3cbd58854bb7"
     },
     {
       "file": "abilities/ally_airborne_105_barrage.rgd",
       "from": "abilities/ally_airborne_105_barrage.rgd",
       "gates": 0,
-      "sha256": "3487dfeeed97e242ee913d5a8901bcc2b8eb6c96bfb1c5ef5a74fd26ab902908"
+      "sha256": "99cf51ffd8860a546803a65d463fb854788ad41ee796539ea14567dc4106af37"
     },
     {
       "file": "abilities/ally_paradrop_ability_recon_unit.rgd",
       "from": "abilities/ally_paradrop_ability_recon_unit.rgd",
       "gates": 0,
-      "sha256": "9b48c4386e85f076de9783de834616bb6d89a1a8104a1913bc2d970c083e6d6c"
+      "sha256": "40f3339252564c277a21ec87fc408c0d5fd98d9f58469218128de4c04eab3ff4"
     },
     {
       "file": "abilities/hedgefire_bk_ally_air_recon_ability.rgd",
@@ -26008,7 +26254,7 @@
       "file": "abilities/ally_air_strike_ability_bombs.rgd",
       "from": "abilities/ally_air_strike_ability_bombs.rgd",
       "gates": 0,
-      "sha256": "f2614b66b9ff85b3f47f0fa0b13c960156d4ac9a047d423bafb53cdb75eb0587"
+      "sha256": "5af30ee66134ef6388f4905e20b5d69915a3892684b2ae4256c31408948ad4b6"
     },
     {
       "file": "ebps/races/allies/vehicles/p47_thunderbolt_bombs.rgd",
@@ -26032,7 +26278,7 @@
       "file": "abilities/hedgefire_bk_ally_air_strike_ability_rockets.rgd",
       "from": "abilities/ally_air_strike_ability_rockets.rgd",
       "gates": 0,
-      "sha256": "2ee635868ac1ff950a904be258cfe5f2f0db75914474e5e3bc7bc5a8179f234d"
+      "sha256": "263f11a24a437c6325c0d06b9551a7d61de5e168da245af524d67341ab14ffd2"
     },
     {
       "file": "abilities/hedgefire_bk_calliope_reinforce.rgd",
@@ -26056,25 +26302,25 @@
       "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_ace_build.rgd",
       "from": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_ace_build.rgd",
       "gates": 0,
-      "sha256": "c70ae696dc0e7cfc9ad3b459ba408e2845270039e09b365e3cbc1cc697bcd330"
+      "sha256": "ea6ceefd1103c7046baceaefdc32b7d56a0699f684a94e726d6b30d88bd48020"
     },
     {
       "file": "ebps/races/allies/vehicles/m26_pershing_ace.rgd",
       "from": "ebps/races/allies/vehicles/m26_pershing_ace.rgd",
       "gates": 0,
-      "sha256": "af94eadff20caacad18b15c950cb3c9ac0820acf16a5fc0477e19defeada4bf8"
+      "sha256": "2ed4ad28a2c157682de2f63f6d59b8fdca01cbffb5068078aa7ce4c5a5bdba30"
     },
     {
       "file": "abilities/pershing_ace_mg_ability.rgd",
       "from": "abilities/pershing_ace_mg_ability.rgd",
       "gates": 0,
-      "sha256": "62fa5bc1624c00613e999ec79ecf51024175640e5ef1a4b5a1912d0699588ae1"
+      "sha256": "551f372a820f9b8a5aa066ff36ab884d96ce3efa0dde8d23d553d39d12590b92"
     },
     {
       "file": "abilities/ally_fire_he_pershing.rgd",
       "from": "abilities/ally_fire_he_pershing.rgd",
       "gates": 0,
-      "sha256": "3f66eb32b3e3bbbf7fa8ee8a9d9c7077179b7af3c98dfc7c3003abae49ab927c"
+      "sha256": "8c39af418a6633a3245b21e923761fcbec61206ca630c1e14ca7f74d9dacbd35"
     },
     {
       "file": "slot_item/allies_fire_he_m26.rgd",
@@ -26128,7 +26374,7 @@
       "file": "abilities/allies/commander/super_pershing_reinforce.rgd",
       "from": "abilities/allies/commander/super_pershing_reinforce.rgd",
       "gates": 0,
-      "sha256": "e082e4c05a464bccf46e9e38e0fa302fec152216a278f82ad58c64164e1ef5d0"
+      "sha256": "d67cb4d942ce7bec50db2e5ac7f61625ddb292de56d167535a17de7d310e705a"
     },
     {
       "file": "upgrade/allies/superpershing_lockout.rgd",
@@ -26140,13 +26386,13 @@
       "file": "sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd",
       "from": "sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd",
       "gates": 0,
-      "sha256": "45998bf8ecd1926666ecc1d0f501b5074a2cc0e02840225c9918564eed285261"
+      "sha256": "0da47d2172e509e88899915e0f69ef43a0487a172e68cb4773f5ac314ea8322e"
     },
     {
       "file": "ebps/races/allies/vehicles/t26_super_pershing.rgd",
       "from": "ebps/races/allies/vehicles/t26_super_pershing.rgd",
       "gates": 0,
-      "sha256": "25c073ead2ed884d2434901f7795026f132adbf1a3af594d68fc71eeee550534"
+      "sha256": "b9662afeca12ade86ec5d4c38bfc5d94c9eccff38900b8d1ffcad634cf782060"
     },
     {
       "file": "weapon/allies/ballistic_weapon/tank_gun/t15e2_90mm_super_pershing_df.rgd",
@@ -26170,25 +26416,25 @@
       "file": "abilities/hedgefire_bk_attrition_ability.rgd",
       "from": "abilities/attrition_ability.rgd",
       "gates": 0,
-      "sha256": "0ba0b55a4169a35f0ee4cb0ba496c84f7baf5693039c72ecb38458a3839cf162"
+      "sha256": "6625ff41dc69f4286d104e2b76de756d67accbf2c709e8f5c6a86c345e9ab180"
     },
     {
       "file": "ebps/races/allies/buildings/mortar_gun_nest.rgd",
       "from": "ebps/races/allies/buildings/mortar_gun_nest.rgd",
       "gates": 0,
-      "sha256": "af9416171500faec5b9bf2602d662e9eeda52ec6e87d600bac00cb81af29441b"
+      "sha256": "066ab83abecd3993081b860e68187af2c3c50d4b7055ec84ea9025d4512c1fed"
     },
     {
       "file": "upgrade/emplacement_smoke_upgrade.rgd",
       "from": "upgrade/emplacement_smoke_upgrade.rgd",
       "gates": 0,
-      "sha256": "db8bb7cc05129e622301b505ac553f91dab581794f4c7674083ec9d3ed0a34f5"
+      "sha256": "e52ddb2c19df9da384d1e857f573d2b79c0e9d9bc666b617dfa29c4590f28f06"
     },
     {
       "file": "sbps/races/allies/soldiers/mortar_section_m2.rgd",
       "from": "sbps/races/allies/soldiers/mortar_section_m2.rgd",
       "gates": 0,
-      "sha256": "fbc61c702a408c5f820b591cf10cb6ac6c685b38239cd71ac0a9c649dcbe1458"
+      "sha256": "8d8d47d4bddabfae477c06eb3d67116d31515dad7393c0da43a96858f4594f25"
     },
     {
       "file": "ebps/props/m2_107mm_mortar.rgd",
@@ -26230,7 +26476,7 @@
       "file": "abilities/victor_target_ability_mortar_us.rgd",
       "from": "abilities/victor_target_ability_mortar_us.rgd",
       "gates": 0,
-      "sha256": "104dda1b9258ce13a83985e928a9da5ea6838e5ac83b739cda56aaa9b1322e76"
+      "sha256": "9bd658af53dcd33f7bbf5d1ec4634b20028959aeb45c801f8083a59c0a88200a"
     },
     {
       "file": "abilities/victor_targeter_mortar_us.rgd",
@@ -26278,7 +26524,7 @@
       "file": "abilities/medical_kit_building_checkpoint.rgd",
       "from": "abilities/medical_kit_building_checkpoint.rgd",
       "gates": 0,
-      "sha256": "29a384b77f5757d6537667b0049676db568fb06b84abea4868edfed552ab05a0"
+      "sha256": "2878c0dc2256db219a48ce049e7ee1cddb23b399d18bffa65bde3b7fb82f1b14"
     },
     {
       "file": "ebps/races/allies/buildings/secure_structure_nest_riflemen.rgd",
@@ -26296,7 +26542,7 @@
       "file": "medals/reward_us_06_superpershing.rgd",
       "from": "medals/reward_us_06_superpershing.rgd",
       "gates": 0,
-      "sha256": "1c9cf65f868fbe6b8df13e1519a1c981b2138866394400bb5aa8a26215114930"
+      "sha256": "6c4f5dcb6807f4d130778b4d9cf542c5cbc55c0bafa0d719ba0bfa048fbb0b9b"
     },
     {
       "file": "ebps/races/allies/vehicles/deuce_and_half_cckw_truck.rgd",
@@ -29416,367 +29662,391 @@
     ],
     [
       19022699,
-      ".50 cal. M2 HMG Emplacement"
+      "Fire HEAT (High-Explosive Anti-Tank) hollow charge round!"
     ],
     [
       19022700,
-      "An emplaced position with a forward-facing .50 cal. HMG. Compared to the standard .30 cal. MG nest, the .50 cal. has more power and thus is able to penetrate armor of light vehicles."
+      "The howitzer fires HEAT (High-Explosive Anti-Tank) hollow charge rounds, at targeted enemy vehicles, within direct fire range."
     ],
     [
       19022701,
-      "A company focused on paradrop operations and air support. You will be able to drop various types of versatile infantry Squads and weapon teams anywhere on the map and quickly replace losses without the need to retreat to base. Your units can be supported by light artillery or a variety of powerful airstrikes - enemy fortified positions can be turned into smoking craters by bombing runs and heavy tanks will be an easy target for your P-47 planes armed with AT rockets."
+      "Very effective against armored targets."
     ],
     [
       19022702,
-      "P-47 Fighter with Anti-Tank Rockets"
+      "105mm M2A1 L/22.5 Howitzer Emplacement"
     ],
     [
       19022703,
-      "Request a P-47 Thunderbolt Fighter to make a pass over the targeted area and fire its AT rockets."
+      ".50 cal. M2 HMG Emplacement"
     ],
     [
       19022704,
-      "The Airborne Observation Squad may now request paradrops of supplies and heavy weapons, within their sight range."
+      "An emplaced position with a forward-facing .50 cal. HMG. Compared to the standard .30 cal. MG nest, the .50 cal. has more power and thus is able to penetrate armor of light vehicles."
     ],
     [
       19022705,
-      "Advanced Training"
+      "A company focused on paradrop operations and air support. You will be able to drop various types of versatile infantry Squads and weapon teams anywhere on the map and quickly replace losses without the need to retreat to base. Your units can be supported by light artillery or a variety of powerful airstrikes - enemy fortified positions can be turned into smoking craters by bombing runs and heavy tanks will be an easy target for your P-47 planes armed with AT rockets."
     ],
     [
       19022706,
-      "Your airborne units will receive further training. 82nd Rangers will be able to camouflage in cover and use flame grenades. 101st and HQ squads will be a bit more resistant in combat."
+      "P-47 Fighter with Anti-Tank Rockets"
     ],
     [
       19022707,
-      "101st Airborne Ranger Observation Squad"
+      "Request a P-47 Thunderbolt Fighter to make a pass over the targeted area and fire its AT rockets."
     ],
     [
       19022708,
-      "60mm Mortar Barrage Support"
+      "The Airborne Observation Squad may now request paradrops of supplies and heavy weapons, within their sight range."
     ],
     [
       19022709,
-      "Airborne Squads can request 60mm mortar barrage support."
+      "Advanced Training"
     ],
     [
       19022710,
-      "Request a paradrop of a 101st Airborne Sniper."
+      "Your airborne units will receive further training. 82nd Rangers will be able to camouflage in cover and use flame grenades. 101st and HQ squads will be a bit more resistant in combat."
     ],
     [
       19022711,
-      "Paradrops a 101st Airborne Sniper at the selected location."
-    ],
-    [
-      19022712,
-      "The Radio Operator of the HQ-Squad must be alive."
-    ],
-    [
-      19022713,
-      "Sniper"
-    ],
-    [
-      19022714,
-      "Must be wounded"
-    ],
-    [
-      19022715,
-      "Request a paradrop of 101st Airborne Engineers."
-    ],
-    [
-      19022716,
-      "Paradrops a 101st Airborne Engineer Squad at the selected location. They can construct defenses and destroy enemy obstacles with demolitions."
-    ],
-    [
-      19022717,
-      "101st Airborne Engineers"
-    ],
-    [
-      19022718,
-      "101st Airborne Ranger HQ-Squad"
-    ],
-    [
-      19022719,
-      "101st Airborne Ranger Support"
-    ],
-    [
-      19022720,
-      "Request a paradrop of elite 101st Airborne Rangers, with their equipment, at the selected location."
-    ],
-    [
-      19022721,
-      "82nd Airborne Ranger Support"
-    ],
-    [
-      19022722,
-      "Request a paradrop of elite 82nd Airborne Rangers, with their equipment, at the selected location. The 82nd are trained for close combat, and are equipped entirely with Thompson SMGs. A pair of M9 Bazookas will be paradropped with them, for anti-tank use."
-    ],
-    [
-      19022723,
-      "Airborne Squads receive special training, increasing their survivablity."
-    ],
-    [
-      19022724,
-      "Very effective against medium armor. The gun crew may camouflage their position. This enables them to remain hidden from view and fire several shots at unsuspecting enemy vehicles, before temporarily revealing their position. The first shot, fired from this ambush position, will receive powerful damage boost."
-    ],
-    [
-      19022725,
-      "57mm AT Gun Paradrop"
-    ],
-    [
-      19022726,
-      "The Airborne Observation Squad may now request paradrops of 57mm M1 anti-tank guns, within their sight range."
-    ],
-    [
-      19022727,
-      "75mm M1A1 L/16 Pack Howitzer"
-    ],
-    [
-      19022728,
-      "Support Airborne Operations by paradropping a 75mm M1A1 Pack Howitzer. Effective against vehicles and infantry."
-    ],
-    [
-      19022729,
-      "The M1A1 Pack Howitzer is a mobile 75mm field gun that can be transported by a Glider or dropped via parachute."
-    ],
-    [
-      19022730,
-      "The Airborne Observation Squad may now request paradrops of 76mm M5 L/50 anti-tank guns, within their sight range."
-    ],
-    [
-      19022731,
-      "Paradrop Mortar Team"
-    ],
-    [
-      19022732,
-      "Request a paradrop of 101st Airborne 81mm M1 mortar team."
-    ],
-    [
-      19022733,
-      "101st Airborne 81mm M1 Mortar Team"
-    ],
-    [
-      19022734,
-      "Weapon Support Teams of 101st Airborne"
-    ],
-    [
-      19022735,
-      "The Airborne Observation Squad may now request paradrops of 101st Airborne 81mm M1 mortar and .30 Cal. M1919 HMG teams, within their sight range."
-    ],
-    [
-      19022736,
-      "101st Airborne HMG Team Support"
-    ],
-    [
-      19022737,
-      "The Airborne Observation Squad may now request paradrops of 101st Airborne .30 cal. M1917 HMG Teams, within their sight range."
-    ],
-    [
-      19022738,
-      "The Medic of the HQ-Squad must be alive."
-    ],
-    [
-      19022739,
-      "82nd Airborne Rangers"
-    ],
-    [
-      19022740,
-      "M1 Garand rifles"
-    ],
-    [
-      19022741,
-      "Squad will receive M1 Garand rifles for more accurate fire. Paratroopers with M1 Garands will shoot more slowly but also more accurately than with their stock M1 Carbines."
-    ],
-    [
-      19022742,
-      "More accurate at longer ranges."
-    ],
-    [
-      19022743,
-      "Reinforce Medic team"
-    ],
-    [
-      19022744,
-      "Replaces losses in the Medic team."
-    ],
-    [
-      19022745,
-      "101st Airborne HQ-Squad Support"
-    ],
-    [
-      19022746,
-      "Request a paradrop of a 101st Airborne HQ-Squad at the selected location. This HQ-Squad, made up of veteran elite soldiers, will be able to call in paradrops of support squads, heal paratroopers nearby, boost morale and become the rally point for all airborne operations. "
-    ],
-    [
-      19022747,
-      "Use Sherman mass production to cut through enemy lines with overwhelming numbers of tanks. Improve the training of your tank crews and support your forces with Calliope rocket barrages."
-    ],
-    [
-      19022748,
-      "Ammunition Reserves"
-    ],
-    [
-      19022749,
-      "All your current Shermans M4, M4A3(76)W and M4A3E8 will be equipped with AP and HE ammunition. Any of these Shermans produced in the future will be built with the upgrades already installed."
-    ],
-    [
-      19022750,
-      "Sherman Mass Production"
-    ],
-    [
-      19022751,
-      "Decreases the production cost of all Sherman tanks by 25%."
-    ],
-    [
-      19022752,
-      "Experienced Tank Crews"
-    ],
-    [
-      19022753,
-      "All tanks receive experienced tank crews!"
-    ],
-    [
-      19022754,
-      "Pershing Ace Support"
-    ],
-    [
-      19022755,
-      "Request a veteran M26 Pershing Ace."
-    ],
-    [
-      19022756,
-      "M2(A1) Light Half-track"
-    ],
-    [
-      19022757,
-      "Transports infantry. A member of the transported Squad will man the .50 cal HMG."
-    ],
-    [
-      19022758,
-      "Enables: For a short period of time the lost tanks can be immediately replaced with new ones. Production speed of units in the Motorpool will be increased by 50% and production speed of units from Tank Depot will be increased by 75%."
-    ],
-    [
-      19022759,
-      "Call in a barrage of 155mm Log Tom guns from an offmap area. The area is marked with red smoke shells first, after a few moments the area will be hit by 10 shells in a quick succession."
-    ],
-    [
-      19022760,
-      "Request a Close-Quarters Battle (CQB) Squad"
-    ],
-    [
-      19022761,
-      "This unit specializes in urban warfare and infiltration behind enemy lines. They will either appear from a selected building or enter from the edge of the map, if no building was selected."
-    ],
-    [
-      19022762,
-      "Maximum two Close-Quarters Battle (CQB) Squads of the \"Devil's Brigade\" are allowed on the battlefield!"
-    ],
-    [
-      19022763,
-      "Maximum two Ranger Infiltration Squads are allowed on the battlefield!"
-    ],
-    [
-      19022764,
-      "Deploys a special Ranger Squad that has a tripod mounted .30 cal. M1919 LMG."
-    ],
-    [
-      19022765,
-      "Equipment"
-    ],
-    [
-      19022766,
-      "Maximum two elite 82nd Airborne Ranger Squads are allowed on the battlefield!"
-    ],
-    [
-      19022767,
-      "82nd Airborne Ranger Support of the \"Airborne\" Doctrine"
-    ],
-    [
-      19022768,
-      "Maximum one 101st Airborne Ranger HQ-Squad is allowed on the battlefield!"
-    ],
-    [
-      19022769,
-      "Marksman Rifle"
-    ],
-    [
-      19022770,
       "101st Airborne Ranger Observation Squad"
     ],
     [
+      19022712,
+      "60mm Mortar Barrage Support"
+    ],
+    [
+      19022713,
+      "Airborne Squads can request 60mm mortar barrage support."
+    ],
+    [
+      19022714,
+      "Request a paradrop of a 101st Airborne Sniper."
+    ],
+    [
+      19022715,
+      "Paradrops a 101st Airborne Sniper at the selected location."
+    ],
+    [
+      19022716,
+      "The Radio Operator of the HQ-Squad must be alive."
+    ],
+    [
+      19022717,
+      "Sniper"
+    ],
+    [
+      19022718,
+      "Must be wounded"
+    ],
+    [
+      19022719,
+      "Request a paradrop of 101st Airborne Engineers."
+    ],
+    [
+      19022720,
+      "Paradrops a 101st Airborne Engineer Squad at the selected location. They can construct defenses and destroy enemy obstacles with demolitions."
+    ],
+    [
+      19022721,
+      "101st Airborne Engineers"
+    ],
+    [
+      19022722,
+      "101st Airborne Ranger HQ-Squad"
+    ],
+    [
+      19022723,
+      "101st Airborne Ranger Support"
+    ],
+    [
+      19022724,
+      "Request a paradrop of elite 101st Airborne Rangers, with their equipment, at the selected location."
+    ],
+    [
+      19022725,
+      "82nd Airborne Ranger Support"
+    ],
+    [
+      19022726,
+      "Request a paradrop of elite 82nd Airborne Rangers, with their equipment, at the selected location. The 82nd are trained for close combat, and are equipped entirely with Thompson SMGs. A pair of M9 Bazookas will be paradropped with them, for anti-tank use."
+    ],
+    [
+      19022727,
+      "Airborne Squads receive special training, increasing their survivablity."
+    ],
+    [
+      19022728,
+      "Very effective against medium armor. The gun crew may camouflage their position. This enables them to remain hidden from view and fire several shots at unsuspecting enemy vehicles, before temporarily revealing their position. The first shot, fired from this ambush position, will receive powerful damage boost."
+    ],
+    [
+      19022729,
+      "57mm AT Gun Paradrop"
+    ],
+    [
+      19022730,
+      "The Airborne Observation Squad may now request paradrops of 57mm M1 anti-tank guns, within their sight range."
+    ],
+    [
+      19022731,
+      "75mm M1A1 L/16 Pack Howitzer"
+    ],
+    [
+      19022732,
+      "Support Airborne Operations by paradropping a 75mm M1A1 Pack Howitzer. Effective against vehicles and infantry."
+    ],
+    [
+      19022733,
+      "The M1A1 Pack Howitzer is a mobile 75mm field gun that can be transported by a Glider or dropped via parachute."
+    ],
+    [
+      19022734,
+      "The Airborne Observation Squad may now request paradrops of 76mm M5 L/50 anti-tank guns, within their sight range."
+    ],
+    [
+      19022735,
+      "Paradrop Mortar Team"
+    ],
+    [
+      19022736,
+      "Request a paradrop of 101st Airborne 81mm M1 mortar team."
+    ],
+    [
+      19022737,
+      "101st Airborne 81mm M1 Mortar Team"
+    ],
+    [
+      19022738,
+      "Weapon Support Teams of 101st Airborne"
+    ],
+    [
+      19022739,
+      "The Airborne Observation Squad may now request paradrops of 101st Airborne 81mm M1 mortar and .30 Cal. M1919 HMG teams, within their sight range."
+    ],
+    [
+      19022740,
+      "101st Airborne HMG Team Support"
+    ],
+    [
+      19022741,
+      "The Airborne Observation Squad may now request paradrops of 101st Airborne .30 cal. M1917 HMG Teams, within their sight range."
+    ],
+    [
+      19022742,
+      "The Medic of the HQ-Squad must be alive."
+    ],
+    [
+      19022743,
+      "82nd Airborne Rangers"
+    ],
+    [
+      19022744,
+      "M1 Garand rifles"
+    ],
+    [
+      19022745,
+      "Squad will receive M1 Garand rifles for more accurate fire. Paratroopers with M1 Garands will shoot more slowly but also more accurately than with their stock M1 Carbines."
+    ],
+    [
+      19022746,
+      "More accurate at longer ranges."
+    ],
+    [
+      19022747,
+      "Reinforce Medic team"
+    ],
+    [
+      19022748,
+      "Replaces losses in the Medic team."
+    ],
+    [
+      19022749,
+      "101st Airborne HQ-Squad Support"
+    ],
+    [
+      19022750,
+      "Request a paradrop of a 101st Airborne HQ-Squad at the selected location. This HQ-Squad, made up of veteran elite soldiers, will be able to call in paradrops of support squads, heal paratroopers nearby, boost morale and become the rally point for all airborne operations. "
+    ],
+    [
+      19022751,
+      "Use Sherman mass production to cut through enemy lines with overwhelming numbers of tanks. Improve the training of your tank crews and support your forces with Calliope rocket barrages."
+    ],
+    [
+      19022752,
+      "Ammunition Reserves"
+    ],
+    [
+      19022753,
+      "All your current Shermans M4, M4A3(76)W and M4A3E8 will be equipped with AP and HE ammunition. Any of these Shermans produced in the future will be built with the upgrades already installed."
+    ],
+    [
+      19022754,
+      "Sherman Mass Production"
+    ],
+    [
+      19022755,
+      "Decreases the production cost of all Sherman tanks by 25%."
+    ],
+    [
+      19022756,
+      "Experienced Tank Crews"
+    ],
+    [
+      19022757,
+      "All tanks receive experienced tank crews!"
+    ],
+    [
+      19022758,
+      "Pershing Ace Support"
+    ],
+    [
+      19022759,
+      "Request a veteran M26 Pershing Ace."
+    ],
+    [
+      19022760,
+      "M2(A1) Light Half-track"
+    ],
+    [
+      19022761,
+      "Transports infantry. A member of the transported Squad will man the .50 cal HMG."
+    ],
+    [
+      19022762,
+      "Enables: For a short period of time the lost tanks can be immediately replaced with new ones. Production speed of units in the Motorpool will be increased by 50% and production speed of units from Tank Depot will be increased by 75%."
+    ],
+    [
+      19022763,
+      "Call in a barrage of 155mm Log Tom guns from an offmap area. The area is marked with red smoke shells first, after a few moments the area will be hit by 10 shells in a quick succession."
+    ],
+    [
+      19022764,
+      "Request a Close-Quarters Battle (CQB) Squad"
+    ],
+    [
+      19022765,
+      "This unit specializes in urban warfare and infiltration behind enemy lines. They will either appear from a selected building or enter from the edge of the map, if no building was selected."
+    ],
+    [
+      19022766,
+      "Maximum two Close-Quarters Battle (CQB) Squads of the \"Devil's Brigade\" are allowed on the battlefield!"
+    ],
+    [
+      19022767,
+      "Maximum two Ranger Infiltration Squads are allowed on the battlefield!"
+    ],
+    [
+      19022768,
+      "Deploys a special Ranger Squad that has a tripod mounted .30 cal. M1919 LMG."
+    ],
+    [
+      19022769,
+      "Equipment"
+    ],
+    [
+      19022770,
+      "Maximum two elite 82nd Airborne Ranger Squads are allowed on the battlefield!"
+    ],
+    [
       19022771,
-      "Request a paradrop of a 101st Airborne Ranger Observation Squad at the selected location. This 2-man Squad plays an important role in all Airborne Operations. In addition to regular Paratroopers, HMGs, mortars, AT guns and supplies can also be paradropped in the area being overwatched by the Observation Squad. "
+      "82nd Airborne Ranger Support of the \"Airborne\" Doctrine"
     ],
     [
       19022772,
-      "Request paradrops of HMGs, mortars, AT guns and supplies. "
+      "Maximum one 101st Airborne Ranger HQ-Squad is allowed on the battlefield!"
     ],
     [
       19022773,
-      "P-47 Fighter-Bomber with fragmentation bombs"
+      "Marksman Rifle"
     ],
     [
       19022774,
-      "Request a P-47 Thunderbolt Fighter-Bomber to bomb the targeted area with 2 x 250 lbs fragmentation bombs."
+      "101st Airborne Ranger Observation Squad"
     ],
     [
       19022775,
-      "Maximum one M26 Pershing Ace available as reinforcement!"
+      "Request a paradrop of a 101st Airborne Ranger Observation Squad at the selected location. This 2-man Squad plays an important role in all Airborne Operations. In addition to regular Paratroopers, HMGs, mortars, AT guns and supplies can also be paradropped in the area being overwatched by the Observation Squad. "
     ],
     [
       19022776,
-      "M26 Pershing Ace"
+      "Request paradrops of HMGs, mortars, AT guns and supplies. "
     ],
     [
       19022777,
-      "Focused MG fire"
+      "P-47 Fighter-Bomber with fragmentation bombs"
     ],
     [
       19022778,
-      "Tank commander gives order to gunners to focus on enemy infantry surrounding the tank. Crew will use tanks hull and coaxial MGs to repel enemy infantry around. However, since the main gunner focuses on shooting with coaxial MG reloading the main cannon takes him more time."
+      "Request a P-47 Thunderbolt Fighter-Bomber to bomb the targeted area with 2 x 250 lbs fragmentation bombs."
     ],
     [
       19022779,
-      "Fire H.E. M71 High-Explosive round, to effectively destroy infantry, buildings, defenses and emplacements!"
+      "Maximum one M26 Pershing Ace available as reinforcement!"
     ],
     [
       19022780,
-      "T26E1-1 \"Super\" Pershing"
+      "M26 Pershing Ace"
     ],
     [
       19022781,
-      "Call-in an experimental \"Super\" Pershing to the battlefield. This M26 has a 90mm gun that was lengthened to 73 cal.s, giving it tremendous penetration power. It was also modified by engineers who welded additional armor taken from a Panther tank to the front, and added a long-range periscope and .50 cal. MG to the top of the turret. It can only be called in once, so if it is destroyed, it is gone forever!"
+      "Focused MG fire"
     ],
     [
       19022782,
-      "For the following 30 seconds all destroyed Shermans M4,76(W), E8, Crocodile, Calliope, M10's, M18's, Stuarts, Scotts and Chaffees will be immediately replaced with new ones. All replacements will arrive to your HQ."
+      "Tank commander gives order to gunners to focus on enemy infantry surrounding the tank. Crew will use tanks hull and coaxial MGs to repel enemy infantry around. However, since the main gunner focuses on shooting with coaxial MG reloading the main cannon takes him more time."
     ],
     [
       19022783,
-      "The 107mm M2 mortar can effectively bombard infantry, weapon crews, enemy occupied buildings and emplacements, at medium range."
+      "Fire H.E. M71 High-Explosive round, to effectively destroy infantry, buildings, defenses and emplacements!"
     ],
     [
       19022784,
-      "88mm FlaK 36 L/56 AT/AA Emplacement"
+      "T26E1-1 \"Super\" Pershing"
     ],
     [
       19022785,
-      "With the Victor-Target ability, all mortar emplacements are ordered to fire at the targeted location, even if it is further than their normal effective combat range."
+      "Call-in an experimental \"Super\" Pershing to the battlefield. This M26 has a 90mm gun that was lengthened to 73 cal.s, giving it tremendous penetration power. It was also modified by engineers who welded additional armor taken from a Panther tank to the front, and added a long-range periscope and .50 cal. MG to the top of the turret. It can only be called in once, so if it is destroyed, it is gone forever!"
     ],
     [
       19022786,
-      "Wounded units inside this emplacement will be healed when this ability is activated."
+      "For the following 30 seconds all destroyed Shermans M4,76(W), E8, Crocodile, Calliope, M10's, M18's, Stuarts, Scotts and Chaffees will be immediately replaced with new ones. All replacements will arrive to your HQ."
     ],
     [
       19022787,
-      "Wounded units inside the emplacement."
+      "The 107mm M2 mortar can effectively bombard infantry, weapon crews, enemy occupied buildings and emplacements, at medium range."
     ],
     [
       19022788,
-      "Replaces the M26 Pershing Ace. (Only available when selecting the U.S. Armor doctrine!)."
+      "88mm FlaK 36 L/56 AT/AA Emplacement"
     ],
     [
       19022789,
+      "With the Victor-Target ability, all mortar emplacements are ordered to fire at the targeted location, even if it is further than their normal effective combat range."
+    ],
+    [
+      19022790,
+      "Wounded units inside this emplacement will be healed when this ability is activated."
+    ],
+    [
+      19022791,
+      "Wounded units inside the emplacement."
+    ],
+    [
+      19022792,
+      "Replaces the M26 Pershing Ace. (Only available when selecting the U.S. Armor doctrine!)."
+    ],
+    [
+      19022793,
       "Replaces the M26 Pershing Ace. The Super Pershing has increased frontal armor and its 90mm gun is lengthened to 73 cal. lengths. However, it can only be called once onto the battlefield!"
+    ],
+    [
+      19022794,
+      "76mm M5 Anti-Tank Gun"
+    ],
+    [
+      19022795,
+      "107mm M2 Mortar Team"
     ]
   ],
   "failures": []

@@ -170,15 +170,16 @@ class Models:
 
     @lru_cache(maxsize=None)
     def text(self, blueprint: str) -> str | None:
-        """A blueprint's text: the stock archive's; else, for a Blitzkrieg blueprint this build extends
-        itself (config/blitzkrieg-copies.json art.held_blueprints), Blitzkrieg's own (`bases`), never the
-        mod's file, which is this build's output; else the mod's copy of a blueprint such a one includes
-        (copied by scripts/copy-blitzkrieg-art.py)."""
+        """A blueprint's text: for a Blitzkrieg blueprint this build extends itself
+        (config/blitzkrieg-copies.json art.held_blueprints), Blitzkrieg's own (`bases`), also where a stock
+        one has its path (the paratrooper engineer, whose stock blueprint shows no model in skirmish), never the
+        mod's file, which is this build's output; else the stock archive's; else the mod's copy of a blueprint
+        such a one includes (copied by scripts/copy-blitzkrieg-art.py)."""
+        if blueprint in self.bases:
+            return self.bases[blueprint]
         data = self.blueprints.read(blueprint)
         if data is not None:
             return data.decode('latin-1')
-        if blueprint in self.bases:
-            return self.bases[blueprint]
         copied = self.data / blueprint
         return copied.read_bytes().decode('latin-1') if copied.is_file() else None
 

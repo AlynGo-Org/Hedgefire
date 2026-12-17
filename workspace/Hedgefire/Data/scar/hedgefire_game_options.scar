@@ -72,6 +72,7 @@ Hedgefire_GameOptions = {
 				"sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.lua",
 				"sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.lua",
 				"sbps/races/allies/vehicles/eselschreck_squad.lua",
+				"sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.lua",
 				"sbps/races/allies/vehicles/jeep_50cal_armored_squad.lua",
 				"sbps/races/allies/vehicles/jeep_50cal_squad.lua",
 				"sbps/races/allies/vehicles/jeep_calliope_squad.lua",
@@ -581,6 +582,7 @@ Hedgefire_GameOptions = {
 			"sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.lua",
 			"sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.lua",
 			"sbps/races/allies/soldiers/tank_commander.lua",
+			"sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.lua",
 			"sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.lua",
 			"sbps/races/allies/vehicles/m1_57mm_at_squad.lua",
 			"sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.lua",
@@ -818,7 +820,7 @@ Hedgefire_GameOptions = {
 			"sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.lua",
 		},
 	},
-	-- The entities in those squads that are no soldiers: team weapons (62).
+	-- The entities in those squads that are no soldiers: team weapons (63).
 	no_soldiers = {
 		"ebps/gameplay/props/cw_2inch_mortar.lua",
 		"ebps/gameplay/props/cw_3inch_mortar.lua",
@@ -848,6 +850,7 @@ Hedgefire_GameOptions = {
 		"ebps/props/m2_60mm_mortar.lua",
 		"ebps/props/mg42_hmg.lua",
 		"ebps/props/sp_gen_mg42_hmg_no_suppression.lua",
+		"ebps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer.lua",
 		"ebps/races/allies/vehicles/la_fiere_m1_57mm_towed_at_gun.lua",
 		"ebps/races/allies/vehicles/m1_57mm_towed_at_gun.lua",
 		"ebps/races/allies/vehicles/m1a1_75mm_howitzer.lua",

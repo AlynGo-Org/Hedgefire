@@ -356,7 +356,9 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
 
     for model in config['art']['models']:
         base = f'art/models/{model}'.lower()
-        if stock_model(base):
+        # A blueprint of art.held_blueprints may stand on a stock one's path: the build that writes it extends
+        # stock blueprints in place as well.
+        if stock_model(base) and base not in held:
             raise SystemExit(f'{base}: a stock model has this path; copy it elsewhere')
         abp = sources.read(base + '.abp')
         if abp is None:

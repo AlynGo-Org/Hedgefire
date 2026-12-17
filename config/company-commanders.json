@@ -65,9 +65,12 @@
         "abilities/ally_paradrop_ability_supplies.rgd",
         "abilities/ally_paradrop_57mm_at.rgd",
         "abilities/ally_paradrop_ability_airborne_mortar.rgd",
-        "sbps/races/allies/soldiers/mortar_section_airborne.rgd"
+        "sbps/races/allies/soldiers/mortar_section_airborne.rgd",
+        "ebps/races/allies/soldiers/mortar_gunner_airborne_sp.rgd",
+        "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.rgd",
+        "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd"
       ],
-      "from_blitzkrieg_note": "Stock files Blitzkrieg rewrote for its trees, beside the trees, the nodes and the abilities above, which the copies take in its version: the 101st's observation squad calls them in instead of the player. The 101st's mortar team, 81 mm where the stock one is 60 mm.",
+      "from_blitzkrieg_note": "Stock files Blitzkrieg rewrote for its trees, beside the trees, the nodes and the abilities above, which the copies take in its version: the 101st's observation squad calls them in instead of the player. The 101st's mortar team, 81 mm where the stock one is 60 mm, with Blitzkrieg's crewman: the stock one has no parachute, and the engine drops no squad with such a man (2026-12-17). The howitzer of its emplacement with its crew: the stock squad has no hold type and the stock gun is itself a thing engineers build, so that it stood beside the empty emplacement (2026-12-17).",
       "regates": {
         "ebps/races/allies/buildings/barbed_wire_rifleman.rgd": {
           "upgrade/allied_infantry_10.rgd": "upgrade/allied_infantry_10.rgd"
@@ -92,6 +95,11 @@
         ]
       },
       "rewards_note": "Per upgrade a tree's ability asks for and no building sells, the reward medals that grant it, copied with it: the Super Pershing in place of the Pershing Ace.",
+      "names": {
+        "sbps/races/allies/vehicles/m5_76mm_gunnest_squad.rgd": "76mm M5 Anti-Tank Gun",
+        "sbps/races/allies/soldiers/mortar_section_m2.rgd": "107mm M2 Mortar Team"
+      },
+      "names_note": "Copied squads Blitzkrieg shows under another unit's name: its 76 mm emplacement's crew is called M2 105mm Howitzer, the 107 mm mortar's plain Mortar Team.",
       "rank_icon_squad": "sbps/races/allies/soldiers/rifleman_squad.rgd",
       "references": {
         "ebps/races/allies/buildings/allies_slit_trench.rgd": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
@@ -123,7 +131,8 @@
         "sbps/races/allies/vehicles/m26_pershing_heavy_tank_ace_build.rgd": "sbps/races/allies/vehicles/m26_pershing_heavy_tank.rgd",
         "sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd": "sbps/races/allies/vehicles/m26_pershing_heavy_tank.rgd",
         "sbps/races/allies/vehicles/m2_halftrack_squad.rgd": "sbps/races/allies/vehicles/m3_halftrack_squad.rgd",
-        "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd": "sbps/races/allies/soldiers/mortar_section.rgd"
+        "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd": "sbps/races/allies/soldiers/mortar_section.rgd",
+        "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd": "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.rgd"
       },
       "references_note": "Per squad and emplacement the trees bring, the stock one whose numbers set its scale (both games hold it). The Combat Engineers and the CQB squad, six men each, follow the Riflemen: Blitzkrieg's engineers are six cheap men where the stock three are dear, so their ratio would price the new squads out.",
       "node_squads": [

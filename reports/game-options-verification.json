@@ -135,7 +135,7 @@
   "counts": {
     "infantry_only": {
       "allies": {
-        "squads": 82,
+        "squads": 83,
         "emplacements": 10
       },
       "allies_commonwealth": {
@@ -153,12 +153,12 @@
     },
     "callins": 37,
     "reserve_squads": {
-      "allies": 106,
+      "allies": 107,
       "allies_commonwealth": 70,
       "axis": 95,
       "axis_panzer_elite": 52
     },
-    "not_soldiers": 62,
+    "not_soldiers": 63,
     "commander_tree": {
       "allies": 51,
       "allies_commonwealth": 21,
@@ -193,6 +193,7 @@
           "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.rgd",
           "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
           "sbps/races/allies/vehicles/eselschreck_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
           "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
           "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
           "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
@@ -700,6 +701,7 @@
         "sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.rgd",
         "sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
         "sbps/races/allies/soldiers/tank_commander.rgd",
+        "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
         "sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.rgd",
         "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
         "sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.rgd",
@@ -966,6 +968,7 @@
       "ebps/props/m2_60mm_mortar.rgd",
       "ebps/props/mg42_hmg.rgd",
       "ebps/props/sp_gen_mg42_hmg_no_suppression.rgd",
+      "ebps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer.rgd",
       "ebps/races/allies/vehicles/la_fiere_m1_57mm_towed_at_gun.rgd",
       "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
       "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
@@ -1134,7 +1137,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_game_options.scar",
-      "sha256": "ac4bc4770d5d74139a8eab99a0098bcd33b80f98efd0d5133c2e7168e242078f"
+      "sha256": "72adce64ab185b65fcd23d17e337819d563b77f53b999ccc6f5a9b7cbbb17d23"
     },
     {
       "file": "Data/scar/scarutil.scar",

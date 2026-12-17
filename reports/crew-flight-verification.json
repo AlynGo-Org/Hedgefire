@@ -204,6 +204,10 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
+      "file": "ebps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
@@ -244,9 +248,9 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     }
   ],
-  "squads": 133,
+  "squads": 134,
   "capture_squads": 8,
-  "without_retreat": 95,
+  "without_retreat": 96,
   "scar": {
     "module": "Data/scar/hedgefire_crew_flight.scar",
     "import": "import(\"hedgefire_crew_flight.scar\")",
@@ -345,7 +349,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_crew_flight.scar",
-      "sha256": "943c9ddbd93c40e65a8c90bf3c35263e68b66cbeedc4d1ba92b285e8e1f0274e"
+      "sha256": "c32e5073695908d2ee5cfc7c386d7c02d3e1ebd3255ede60526b4734eb614b54"
     },
     {
       "file": "Data/scar/scarutil.scar",

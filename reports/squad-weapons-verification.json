@@ -1781,6 +1781,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.rgd",
       "can_pick_up": [
         true,
@@ -6163,7 +6181,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_squad_weapons.scar",
-      "sha256": "df7e74f4e357dfcb86681a6d2279005432f27e149b099547285b0e54d2508c2c"
+      "sha256": "560949d01958d36a6eba07b94411b2eac6a455eca00ac484813700eec6a4c9b3"
     },
     {
       "file": "Data/scar/scarutil.scar",

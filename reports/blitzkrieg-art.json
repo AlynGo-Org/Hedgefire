@@ -2835,11 +2835,6 @@
    "bytes": 160
   },
   {
-   "file": "art/models/races/allies/soldiers/engineer_combat.abp",
-   "sha256": "2388ce3c2e4142490f0a3c5f8c1ca177a29f14ad4998b49ddb2d43c6d6b1c2ea",
-   "bytes": 403
-  },
-  {
    "file": "art/models/races/allies/soldiers/googles/googles.rga",
    "sha256": "ed99fd12dca35aebc7a1be0ecdb4bcd71c24b9f6125408d6cce2608f9ac917f2",
    "bytes": 666
@@ -2970,11 +2965,6 @@
    "bytes": 254
   },
   {
-   "file": "art/models/races/allies/soldiers/paratrooper_captain.abp",
-   "sha256": "091570d13001018cb59a25cf2997735a872956db1cafa3ad9496ab161c8a2a18",
-   "bytes": 68
-  },
-  {
    "file": "art/models/races/allies/soldiers/paratrooper_captain/paratrooper_captain2.rgm",
    "sha256": "622460fe1041768ff18b3bd83c405f6a3ca98d4b6cf6565acf4c5f4a4bb123dd",
    "bytes": 150646
@@ -2990,9 +2980,39 @@
    "bytes": 154
   },
   {
-   "file": "art/models/races/allies/soldiers/paratrooper_medic.abp",
-   "sha256": "7efee5b679757fc5cbf5fd4a9ea6f99dd9d3e2d450a2e4118f2416a0e067b38c",
-   "bytes": 85
+   "file": "art/models/races/allies/soldiers/paratrooper_engineer/para_engineer_equip.rga",
+   "sha256": "ed99fd12dca35aebc7a1be0ecdb4bcd71c24b9f6125408d6cce2608f9ac917f2",
+   "bytes": 666
+  },
+  {
+   "file": "art/models/races/allies/soldiers/paratrooper_engineer/para_engineer_equip.rgm",
+   "sha256": "55ac5585a4de97ead8175fcb320c3b66016bfc4eedae9141c9c9901ca1ffd193",
+   "bytes": 299553
+  },
+  {
+   "file": "art/models/races/allies/soldiers/paratrooper_engineer/para_engineer_equip.rgo",
+   "sha256": "0624a592f7233b8f87e87df9d39d5ebfaef391f1825b3880b387c6fa7288eb6f",
+   "bytes": 3928
+  },
+  {
+   "file": "art/models/races/allies/soldiers/paratrooper_engineer/para_engineer_equip.sua",
+   "sha256": "e735c43dfedb028fad5f9375f842fbf3ee31f3a6fb5dee6ffa5ac55eba614121",
+   "bytes": 161
+  },
+  {
+   "file": "art/models/races/allies/soldiers/paratrooper_engineer/paratrooper_engineer2.rgm",
+   "sha256": "df1b4fa9bdd3dfec562aba018a6cd2dd523f17272906d1f389dcb97ada16b4ea",
+   "bytes": 150618
+  },
+  {
+   "file": "art/models/races/allies/soldiers/paratrooper_engineer/paratrooper_engineer2.rgo",
+   "sha256": "1ddaf36bde482e266bf441859b84b8eeeb149791c4fb0ae55a9763af96446b39",
+   "bytes": 794
+  },
+  {
+   "file": "art/models/races/allies/soldiers/paratrooper_engineer/paratrooper_engineer2.sua",
+   "sha256": "721fa6bb4e0b89e8a7fb7563c98a219c17a1f13b70dcd2d5d9977e73d424a291",
+   "bytes": 154
   },
   {
    "file": "art/models/races/allies/soldiers/paratrooper_medic/paratrooper_medic.muax",
@@ -3033,11 +3053,6 @@
    "file": "art/models/races/allies/soldiers/paratrooper_medic/randomacs_medic.sua",
    "sha256": "f89c406612f8defa0ef03bd91936e797d83b3d1220ce8bb6ccfe836baf0b04f6",
    "bytes": 123
-  },
-  {
-   "file": "art/models/races/allies/soldiers/paratrooper_scout.abp",
-   "sha256": "ebeb380a00a75990e19c4cf00c4d801357698786e41f6769812a611df709f2d1",
-   "bytes": 259
   },
   {
    "file": "art/models/races/allies/soldiers/paratrooper_scout/paratrooper_scout.muax",
@@ -3165,11 +3180,6 @@
    "bytes": 185
   },
   {
-   "file": "art/models/races/allies/soldiers/ranger_leader.abp",
-   "sha256": "4f8332552d491556458485258e77ba92bf604c97276d99704323d71d15fd9395",
-   "bytes": 331
-  },
-  {
    "file": "art/models/races/allies/soldiers/rifleman/helmet_ser.rga",
    "sha256": "ed99fd12dca35aebc7a1be0ecdb4bcd71c24b9f6125408d6cce2608f9ac917f2",
    "bytes": 666
@@ -3238,16 +3248,6 @@
    "file": "art/models/races/allies/soldiers/rifleman/sergeant.sua",
    "sha256": "55f5683c609d123a56a1060f6c5c8bad5b0bab4539120f89009629866689d5bd",
    "bytes": 160
-  },
-  {
-   "file": "art/models/races/allies/soldiers/rifleman_devils.abp",
-   "sha256": "4748b1d3de044698d2db01b576120f251fbcfc710ae45810e9ebb6c260b76d21",
-   "bytes": 366
-  },
-  {
-   "file": "art/models/races/allies/soldiers/rifleman_leader.abp",
-   "sha256": "7bb37819dec2cd881f0a73446daa547f194dc112d5d69e4e543f12868d200573",
-   "bytes": 349
   },
   {
    "file": "art/models/races/allies/soldiers/shared_textures/tex_al_devil_body.rgt",
@@ -3348,6 +3348,16 @@
    "file": "art/models/races/allies/soldiers/shared_textures/tex_al_paraprooper_captain.rgt",
    "sha256": "7d0b0e55d146500150be6c99afbb786fcccbbec6e8403d9465fd0291aa6857f4",
    "bytes": 565207
+  },
+  {
+   "file": "art/models/races/allies/soldiers/shared_textures/tex_al_paraprooper_engineer.rgt",
+   "sha256": "9e3738a8e6c0dd5eed56cc8d5aa0e653c13a6eab1f3b81c577e9f9134ed26ac5",
+   "bytes": 566974
+  },
+  {
+   "file": "art/models/races/allies/soldiers/shared_textures/tex_al_paraprooper_engineer_equipment.rgt",
+   "sha256": "ed6bcc08f4cd7a6cfdc068f11a642152a4c24664305fb8e5c84a827387cd2127",
+   "bytes": 176345
   },
   {
    "file": "art/models/races/allies/soldiers/shared_textures/tex_al_paraprooper_medic.rgt",
@@ -3613,11 +3623,6 @@
    "file": "art/models/races/allies/soldiers/tank_crew_panther/rifleman_panther.sua",
    "sha256": "ffceddd1f11a8a411015995db4d761b71a050a9597d3b77b91a54ce4e8a5bc9f",
    "bytes": 161
-  },
-  {
-   "file": "art/models/races/allies/soldiers/tankcrew.abp",
-   "sha256": "8c8b7b5cbb9a1c0b82964e881884741b1e798fcda5fda009b710a8f56065f226",
-   "bytes": 240
   },
   {
    "file": "art/models/races/allies/soldiers/tankcrew_1.abp",
@@ -6528,11 +6533,6 @@
    "file": "art/models/races/axis/soldiers/wehrmacht/wehrmacht_ss_tarn.sua",
    "sha256": "01443cc32b5eae54e91edc88bf23b2ba98fdb74eaf5ccac338cfccfbcae785d7",
    "bytes": 160
-  },
-  {
-   "file": "art/models/races/axis/soldiers/wm_pzace.abp",
-   "sha256": "2c307cada148452f84efffb38c66636204df060dc80ed27a619f53ac6d92f210",
-   "bytes": 105
   },
   {
    "file": "art/models/races/axis/vehicles/flak38/textures/flak38_gls.rgt",
@@ -15440,6 +15440,11 @@
    "bytes": 3988
   },
   {
+   "file": "art/ui/ingame/portraits/unit_allied_devils_brigade_portrait.rgt",
+   "sha256": "9c50f863ebd1e03d880d989146e5dd8837f634dedab91784557ee76882e7b13b",
+   "bytes": 3941
+  },
+  {
    "file": "art/ui/ingame/portraits/unit_allied_engineer_combat_portrait.rgt",
    "sha256": "2f8a6600dc6a703354c3d11578a592d4b84034b4010971b1ed562f66b0fb3551",
    "bytes": 30562
@@ -15578,6 +15583,11 @@
    "file": "art/ui/ingame/symbols/unit_allied_airborne_sniper_symbol.rgt",
    "sha256": "d007709bf9cf5e60ef734c4c8f8b37e29039aa5ee4ff7100c24f94aebc39a1ca",
    "bytes": 1238
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_allied_devils_brigade_symbol.rgt",
+   "sha256": "869e084412408af40c964f20f9340f065b4481a5d735ce1bdbedd4cf66bb456a",
+   "bytes": 1228
   },
   {
    "file": "art/ui/ingame/symbols/unit_allied_engineer_combat_symbol.rgt",
@@ -17370,7 +17380,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 467076456,
+ "bytes": 468278612,
  "missing": [
   {
    "texture": "tex_al_mk2_grenade_diffuse.rgt",
@@ -17399,6 +17409,10 @@
   {
    "texture": "art/models/environment/art_ambient/objects/nis_objects/shared_textures/nis_n05_03_binocular_occlusion.rgt",
    "named_by": "art/models/races/allies/soldiers/mackay/mackay2"
+  },
+  {
+   "texture": "art/models/races/allies/soldiers/shared_textures/dirt01_dirt.rgt",
+   "named_by": "art/models/races/allies/soldiers/paratrooper_engineer/paratrooper_engineer2"
   },
   {
    "texture": "art/models/races/allies/soldiers/soldiers/shared_textures/tex_al_officerr.rgt",

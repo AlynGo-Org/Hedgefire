@@ -151,9 +151,13 @@ function unlockNode(step) {
   if (step.entities.length === 1) return entity(step.entities[0]);
   // Either of two, as the stock Panzer Elite Kommands need either company.
   assert.equal(step.entities.length, 2, 'an entity unlock names one entity, or two for either');
-  const either = node(EITHER);
+  return eitherNode(step.entities.map(entity));
+}
+function eitherNode(nodes) {
+  const either = lib.instance(EITHER);
+  lib.setField(either, 'reason', 'usage');
   lib.setField(either, 'operation', 'or');
-  step.entities.forEach((relative, i) => lib.replaceNode(lib.field(either, `requirement_table_${i + 1}`).value, 'required_1', entity(relative)));
+  nodes.forEach((node, i) => lib.replaceNode(lib.field(either, `requirement_table_${i + 1}`).value, 'required_1', node));
   return either;
 }
 
@@ -227,14 +231,16 @@ function onlyRequirements(requirements, nodes, relative) {
 // (team_buildings[].requirement: the British truck set up, as its Sappers); in a building with
 // Blitzkrieg's vehicle submenu, its main page (team_buildings[].page_mark absent, reason display:
 // scripts/lib/blitzkrieg-vehicles.js); and both unlock steps of its army (shops[].unlocks), reason usage;
-// nothing else, Blitzkrieg's own gates and caps included.
+// nothing else, Blitzkrieg's own gates and caps included. A team a commander tree's node calls in as well
+// (teams[].or_node) takes that node in place of each step: the engine drops no squad whose own requirements fail.
 function teamNodes(team) {
   const shop = config.shops.find(candidate => candidate.army === team.army);
   const building = config.team_buildings[team.building];
   const nodes = [lib.instance('requirements\\required_in_territory.lua')];
   if (building.requirement) nodes.push(entityUpgrade(building.requirement, true, 'usage'));
   if (building.page_mark) nodes.push(entityUpgrade(building.page_mark, false, 'display'));
-  nodes.push(...STEPS.map(step => unlockNode(shop.unlocks[step])));
+  const node = () => unlockNode({requirement: 'player_upgrade', upgrade: team.or_node});
+  nodes.push(...STEPS.map(step => unlockNode(shop.unlocks[step])).map(step => (team.or_node ? eitherNode([step, node()]) : step)));
   return nodes;
 }
 // A team, as the build that copies it applies this layer (`team` from config teams): the team's

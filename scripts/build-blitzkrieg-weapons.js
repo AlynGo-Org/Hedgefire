@@ -136,8 +136,9 @@ const VEHICLE_REPORT = path.join(lib.kit, 'reports/blitzkrieg-vehicles-verificat
 const vehicleCopies = new Set(fs.existsSync(VEHICLE_REPORT) ? JSON.parse(fs.readFileSync(VEHICLE_REPORT, 'utf8')).files.map(item => item.file) : []);
 // But for the marks the weapon production layer itself names (config/weapon-production.json
 // team_buildings[].page_mark: Blitzkrieg's submenu mark, which the vehicles build copies): a team in a
-// building with the vehicles' submenu keeps its main-page requirement on it, as Hedgefire's state.
-const productionMarks = new Set(Object.values(production.team_buildings).map(building => building.page_mark).filter(Boolean));
+// building with the vehicles' submenu keeps its main-page requirement on it, as Hedgefire's state; and the commander
+// tree's node that calls a team in (teams[].or_node), which the vehicles build copies too.
+const productionMarks = new Set([...Object.values(production.team_buildings).map(building => building.page_mark), ...production.teams.map(team => team.or_node)].filter(Boolean));
 const crewed = production.teams;
 const teamPlan = planTeams({
   copies, inventory, crewed, kit: lib.kit, bkFile, readBk, stockHas, copyPath, toRef, toRelative,

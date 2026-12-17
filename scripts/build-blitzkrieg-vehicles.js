@@ -216,6 +216,12 @@ for (const file of files.values()) {
   })(file.data);
 }
 
+// Squads Blitzkrieg shows under another unit's name get their own (config company-commanders.json names).
+for (const spec of Object.values(companyCommanders.config.armies)) for (const [relative, text] of Object.entries(spec.names ?? {})) {
+  assert(files.has(relative), `config company-commanders.json names: ${relative} is no copy`);
+  lib.setField(lib.field(files.get(relative).data, 'squad_ui_ext').value, 'screen_name', copier.ownString(text));
+}
+
 // The gates on a tree node whose name a stock file also has (the gate above saw only Blitzkrieg-only state):
 // each the node's doctrine as well (the owner's decision of 2026-12-09: choosing the doctrine is enough),
 // but a node Blitzkrieg keeps as the stock one (its version has the stock node's screen name: the British

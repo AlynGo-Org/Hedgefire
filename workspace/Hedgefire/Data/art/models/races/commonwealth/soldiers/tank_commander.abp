@@ -1,0 +1,22 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	"..\\..\\Commonwealth\\Soldiers\\Tank_Commander\\Tank_Commander",
+
+	-- Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)
+	"..\\..\\PanzerElite\\Soldiers\\Weapons\\FG42",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Flamethrower",
+	"..\\..\\Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+	"..\\..\\Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+	"..\\..\\Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+	"..\\..\\..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+	"..\\..\\..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+	"..\\..\\Allies\\Soldiers\\Weapons\\M1_Rifle",
+	"..\\..\\Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+	"..\\..\\..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+	"..\\..\\Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+}

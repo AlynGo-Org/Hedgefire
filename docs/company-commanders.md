@@ -3,8 +3,9 @@
 Blitzkrieg's twelve Company Commander trees in Hedgefire: the first group of
 [what Blitzkrieg still has](blitzkrieg-remaining.md), chosen by the owner on 2026-12-16 "especially".
 
-Status: **inventory written and decided on 2026-12-17** ([decisions](#decisions-owner-2026-12-17)); built army by
-army, the US first.
+Status: **decided on 2026-12-17** ([decisions](#decisions-owner-2026-12-17)); built army by army. The US is built and
+verified in game ([as built](#as-built-us-2026-12-17)) and waits for the owner's look; the British, the Wehrmacht and the
+Panzer Elite follow.
 
 ## Measured (read 2026-12-17)
 
@@ -77,6 +78,26 @@ On the decisions above. The calls marked *ruling* are the agent's; the owner may
 | Infantry | the CQB squad and the Ranger truck with its Infiltration Squad, the 155 mm barrage, the 107 mm mortar, 76 mm anti-tank and 105 mm howitzer emplacements, the fortified observation post, the Rangers' ambush and grenades, riflemen who dig in, cheaper infantry |
 | Airborne | the 82nd, the 101st's HQ squad and Observation Squad (which calls the mortar barrage, the 57 mm and 76 mm guns, the weapon teams and the supplies), P-47 bombs and rockets, phosphorus grenades |
 | Armor | the Combat Engineers, the Pershing Ace and the Super Pershing, the tanks' experience, ammunition and price, light vehicles that capture territory |
+
+## As built: US, 2026-12-17
+
+Plan and run record: [2026-12-17-company-commanders-us.md](plans/2026-12-17-company-commanders-us.md).
+
+- **Where.** `config/company-commanders.json` names everything; `scripts/lib/company-commanders.js` changes the stock
+  files around the trees; `scripts/build-blitzkrieg-vehicles.js` copies them (one build with the vehicles, whose gates name the
+  nodes). A Blitzkrieg file on a stock path that the trees need in Blitzkrieg's version is listed in `from_blitzkrieg`.
+- **A squad's own requirements hold for a call too.** The engine drops no squad whose requirements fail, and says nothing. A
+  team a shop sells and a node calls names the node in `config/weapon-production.json` (`teams[].or_node`).
+- **Every man dropped needs a parachute** (`paradrop_ext` on his entity), or nobody comes.
+- **An emplacement's crew needs a hold type** the emplacement takes, and a gun that is not itself constructible.
+- **The M10 and the Crocodile wait for a node**, as in Blitzkrieg; the stock Tank Depot made them for anybody.
+- **The AI** takes a company within the first minute, buys what its points allow and calls in what its nodes open
+  (`ai/hedgefire_company_commanders.ai` names the abilities it uses per company).
+
+Cases: `company_commanders` (the nodes, their prices, the army's calls), `company_commanders_effects` (what the nodes change),
+each with `--part allied_infantry | allied_airborne | allied_armor`, as the game gives a player 30 points once;
+`company_commanders_looks` (each new squad close up), `company_commanders_ai`, `blitzkrieg_vehicles` (the vehicles by their
+nodes). The owner's scene: `--play company_commanders --race allies --enemy-race axis`.
 
 ## Inventory
 

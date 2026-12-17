@@ -99,6 +99,22 @@ FATAL_ERRORS = {'scarlog': re.compile(r'^\*?FATAL SCAR ERROR', re.IGNORECASE), '
 # stack trace) reaches the log.
 FATAL_GRACE = 2
 
+# What the engine draws its default for, as the art log says: a model (a box with "Missing RGM" on it) or a picture of
+# the in-game interface ("BAD UI"). The 101st's engineers and the CQB squad's icon showed so on 2026-12-17 with every
+# check of their cases green. A picture's _hover variant is optional; the names below are the stock game's own gaps,
+# logged in every run of the 400 read that day.
+MISSING_ART = re.compile(r'Using default (?:RenderModel \(rgm/rgo\) for (?P<model>.+)|texture for (?P<picture>art\\ui\\ingame\\.+?(?<!_hover)))$', re.IGNORECASE)
+STOCK_MISSING_ART = {
+    r'art\models\environment\fx\coho_smokebox', r'art\models\races\axis\soldiers\borman', r'art\models\races\allies\soldiers\craft',
+    r'art\models\races\allies\soldiers\dlc2_paratroop', r'art\models\races\allies\soldiers\dlc2_paratroop_02',
+    *(rf'art\ui\ingame\{name}' for name in (
+        r'units\icon_unit_allied_infantry_commander', r'units\allied_squad_badge_player', r'taskbar\coh_taskbar_01_com_btn_01',
+        r'taskbar\coh_command_icon_overlay_normal', r'taskbar\coh_command_icon_overlay_disabled', r'taskbar\coh_command_icon_overlay_active',
+        r'taskbar\coh_command_icon_background_normal', r'taskbar\coh_command_icon_background_active', r'odds\vehicle_hero_lv1',
+        r'odds\vehicle_army_item_deco_player', r'odds\unit_hero_lv1', r'odds\unit_army_item_deco_player', r'odds\player_hero_badge_lv5',
+        r'odds\player_hero_badge_lv1', r'medals\large_medals_air_medal')),
+}
+
 
 def documents() -> Path:
     """The user's Documents folder as Windows resolves it (it may be redirected, e.g. to OneDrive)."""
@@ -249,6 +265,21 @@ def fatal_errors(logs: list[Path]) -> list[tuple[str, str, str]]:
             found += [f'{log.name}: {row.strip()}' for row in log.read_text(encoding='utf-8', errors='replace').splitlines()
                       if pattern.search(row)]
     return [('runner', 'fail' if found else 'pass', f'no fatal SCAR or AI error|{listed(found)}')]
+
+
+def missing_art(logs: list[Path]) -> list[tuple[str, str, str]]:
+    """The runner's check of every case run: it fails, with the names, when the art log says the engine drew its
+    default for a model or an interface picture that is none of the stock game's own gaps (MISSING_ART)."""
+    found = set()
+    for log in logs:
+        if log.name.split('.', 1)[0] != 'artmessages':
+            continue
+        for row in log.read_text(encoding='utf-8', errors='replace').splitlines():
+            match = MISSING_ART.search(row.strip())
+            name = match and (match['model'] or match['picture']).lower()
+            if name and name not in STOCK_MISSING_ART:
+                found.add(name)
+    return [('runner', 'fail' if found else 'pass', f'no model or picture missing|{listed(sorted(found))}')]
 
 
 class LogTail:
@@ -459,6 +490,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     lines = parse(token, collected)
     lines += forbidden(lines, collected)
     lines += fatal_errors(collected)
+    lines += missing_art(collected)
     kinds = [kind for _, kind, _ in lines]
     failures = [text for _, kind, text in lines if kind == 'fail']
     startup_crashes = sum(1 for attempt in attempts if attempt['startup_crash'])

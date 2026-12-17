@@ -443,6 +443,25 @@ class FatalErrorLaunchTests(unittest.TestCase):
         self.assertGreaterEqual(self.now[0], 600)
 
 
+class MissingArtCheckTests(unittest.TestCase):
+    """Every case run has the runner's check that the engine drew no default for a model or an interface picture."""
+
+    def test_a_missing_model_or_picture_fails_and_the_stock_gaps_pass(self):
+        stock = ['05:12:01.10   Using default RenderModel (rgm/rgo) for art\\models\\environment\\fx\\coho_smokebox',
+                 'Using default texture for art\\ui\\ingame\\odds\\unit_hero_lv1',
+                 'Using default texture for art\\ui\\ingame\\abilities\\ability_he_shell_hover',
+                 'Using default texture for art\\models\\races\\axis\\vehicles\\sdkfz234_3\\textures\\sdkfz234_3_nrm']
+        with tempfile.TemporaryDirectory(prefix='runtime-runner-test-') as folder:
+            log = Path(folder) / 'artmessages.2026-12-17.04-12-45.txt'
+            log.write_text('\n'.join(stock), encoding='utf-8')
+            self.assertEqual(runner.missing_art([log]), [('runner', 'pass', 'no model or picture missing|none')])
+            log.write_text('\n'.join(stock + [
+                'Using default RenderModel (rgm/rgo) for Art\\Models\\races\\allies\\soldiers\\paratrooper_engineer',
+                'Using default texture for art\\ui\\ingame\\symbols\\unit_allied_devils_brigade_symbol']), encoding='utf-8')
+            self.assertEqual(runner.missing_art([log]), [('runner', 'fail', 'no model or picture missing|'
+                             'art\\models\\races\\allies\\soldiers\\paratrooper_engineer; art\\ui\\ingame\\symbols\\unit_allied_devils_brigade_symbol')])
+
+
 class FatalErrorCheckTests(unittest.TestCase):
     """Every case run has the runner's check that the session's scarlog and AI log hold no fatal error."""
 

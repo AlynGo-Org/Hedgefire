@@ -23,10 +23,10 @@ Everything else is a ruling, recorded below.
   price, a node before its parent is refused; red first.
 - [x] **2. The vehicles' gates** name their nodes for the US (`build-blitzkrieg-vehicles.js`): `blitzkrieg_vehicles` US
   with the nodes of each phase instead of the doctrine.
-- [ ] **3. The Armor Company**: Combat Engineers in the Barracks, the Pershing Ace and the Super Pershing, the node actions
+- [x] **3. The Armor Company**: Combat Engineers in the Barracks, the Pershing Ace and the Super Pershing, the node actions
   on Hedgefire's squads and entities (stage B of the case).
-- [ ] **4. The Airborne Company**: the drops, the observation squad's calls, the planes (stage C).
-- [ ] **5. The Infantry Company**: the CQB squad, the Ranger truck, the barrages, the emplacements and the riflemen's
+- [x] **4. The Airborne Company**: the drops, the observation squad's calls, the planes (stage C).
+- [x] **5. The Infantry Company**: the CQB squad, the Ranger truck, the barrages, the emplacements and the riflemen's
   defences (stage D).
 - [ ] **6. The rest**: the AI's strategy and tactics, the lobby's two options, `experience_at_limit` at 30, icons looked at
   in game, docs, `changes.md`, the manual scene `company_commanders`.
@@ -52,3 +52,21 @@ Everything else is a ruling, recorded below.
    Company within the first minute, bought all 16 nodes by the third, called in 7 squads and spent munitions on its abilities
    13 times. Blitzkrieg's strategy file was not needed: the stock one already walks whatever the tree holds; only the
    abilities' use per company had to be told (`ai/hedgefire_company_commanders.ai`).
+7. **What the nodes change, 2026-12-17.** A case of its own, `company_commanders_effects --part <company>`: each thing is
+   refused with the company alone and done with the nodes. It found four defects the calls had not shown, each seen failing
+   first: the 101st's mortar team could not be called (the stock crewman has no parachute, and the engine then drops nobody
+   and takes nothing), nor its machine gun team without the Supply Yard's upgrades (the gate of the Weapon Support Center
+   stands on the squad; the node now stands for both steps), and the 105 mm howitzer stood beside its empty emplacement (the
+   stock squad has no hold type, the stock gun is itself something engineers build: Blitzkrieg's gun and crew are copied).
+   Infantry 55 checks, Airborne 36, Armor 26, no failure.
+8. **The looks, 2026-12-17.** `company_commanders_looks` captures each new squad close up. Two defects every check had passed:
+   the 101st's engineers were the engine's "Missing RGM" boxes (a stock blueprint of that path shows no model in skirmish) and the CQB
+   squad's icon "BAD UI". The runner now fails any case whose art log says the engine drew its default for a model or an interface
+   picture ("no model or picture missing"). The new soldiers and the Tank Commanders show the weapons they pick up
+   (`art.held_blueprints`).
+9. **Ruling: what waits for the tanks' group.** Two nodes promise something to the stock tanks too, the ammunition of the
+   M4 (Ammunition Reserves) and the commander's howitzers on the stock M4, the Pershing and the Calliope (Artillery Support).
+   Blitzkrieg's own tanks have both; the stock ones get them with group 1 of
+   [blitzkrieg-remaining.md](../blitzkrieg-remaining.md#1-abilities-and-ammunition-of-the-stock-tanks), next after the trees.
+10. **Left as Blitzkrieg's.** The howitzer's emplacement asks for the Tank Depot too; a slit trench is refused in the base's own
+   sector; the engine pays a call back when the same squad calls again within 8 s (its ability is still running).

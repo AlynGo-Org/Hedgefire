@@ -117,7 +117,8 @@ write. Nothing is deployed with the mod. The harness stays inert unless the game
 In game, the case prints result lines `Hedgefire-TEST|<token>|<kind>|<text>` (kinds `info`, `pass`,
 `fail`, `done`, `capture`, `forbid`) and calls `Game_QuitApp()`. A run passes when the game exited by
 itself, the case reached `done`, no check failed (the runner's own checks included: [fatal
-errors](#fatal-errors) and forbidden texts) and the start did not crash.
+errors](#fatal-errors), forbidden texts, and "no model or picture missing": the engine drew its default, a "Missing
+RGM" box or a "BAD UI" picture, for nothing but the stock game's own gaps) and the start did not crash.
 
 What SCAR cannot see, the game's own logs of the session may say: an action, effect or sound the
 engine could not load (the art log's `dca::ActionDatabase : unable to load action [weapons\...]`, the
