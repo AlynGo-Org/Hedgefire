@@ -1,0 +1,47 @@
+----------------------------------------------------------------------------------------------------
+-- What the AI player calls in from Blitzkrieg's Company Commander trees (docs/company-commanders.md), for the
+-- armies whose trees are built. The stock AI buys the nodes of any tree by itself (strategy_command_tree.ai walks the
+-- tree the game gives it, whatever its size); the army-wide abilities it may use it reads from one table per company
+-- (personality/player_ability_defs_coh.ai), which names the stock trees' abilities. These are Blitzkrieg's tables with
+-- Hedgefire's copies. Written by hand; imported by the mod's copy of default.ai (config/ai-scripts.json).
+----------------------------------------------------------------------------------------------------
+
+local function ability(name)
+	return BP_GetAbilityBlueprint("abilities/" .. name .. ".lua")
+end
+
+s_player_ability_defs_coh[TRACE_ALLIES][BP_GetID(UPG.COMMANDER_TREE.ALLIES.INFANTRY)] = {
+	munition_abilities = {
+		ability("hedgefire_bk_ally_off_map_howitzer_shoot"),
+		ability("ally_off_map_howitzer_shoot_longtom"),
+	},
+	production_abilities = {
+		ability("ally_infiltration_devils_brigade_ability"),
+		ability("ally_rangers_infiltration_truck_reinforce"),
+	},
+}
+
+s_player_ability_defs_coh[TRACE_ALLIES][BP_GetID(UPG.COMMANDER_TREE.ALLIES.AIRBORNE)] = {
+	munition_abilities = {
+		ability("hedgefire_bk_ally_air_recon_ability"),
+		ability("hedgefire_bk_ally_air_strike_ability_strafe"),
+		ability("ally_air_strike_ability_bombs"),
+		ability("hedgefire_bk_ally_air_strike_ability_rockets"),
+	},
+	production_abilities = {
+		ability("hedgefire_bk_ally_paradrop_ability"),
+		ability("ally_paradrop_ability_recon_unit"),
+		ability("ally_paradrop_ability_82nd_improoved"),
+		ability("ally_paradrop_ability_hq_squad"),
+	},
+}
+
+s_player_ability_defs_coh[TRACE_ALLIES][BP_GetID(UPG.COMMANDER_TREE.ALLIES.ARMOR)] = {
+	munition_abilities = {
+		ability("hedgefire_bk_attrition_ability"),
+	},
+	production_abilities = {
+		ability("hedgefire_bk_calliope_reinforce"),
+		ability("allies/commander/pershing_reinforce"),
+	},
+}

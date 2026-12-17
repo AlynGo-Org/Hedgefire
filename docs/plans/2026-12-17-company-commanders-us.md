@@ -21,7 +21,7 @@ Everything else is a ruling, recorded below.
   `scripts/build-blitzkrieg-vehicles.js` (ruling 1). The trees and nodes copied; the US race file; `tuning` with the points' prices. Case
   `company_commanders` (stage A): the tester's race has the trees, each of the 48 nodes is bought in its order for its
   price, a node before its parent is refused; red first.
-- [ ] **2. The vehicles' gates** name their nodes for the US (`build-blitzkrieg-vehicles.js`): `blitzkrieg_vehicles` US
+- [x] **2. The vehicles' gates** name their nodes for the US (`build-blitzkrieg-vehicles.js`): `blitzkrieg_vehicles` US
   with the nodes of each phase instead of the doctrine.
 - [ ] **3. The Armor Company**: Combat Engineers in the Barracks, the Pershing Ace and the Super Pershing, the node actions
   on Hedgefire's squads and entities (stage B of the case).
@@ -46,3 +46,9 @@ Everything else is a ruling, recorded below.
    base, as in Blitzkrieg. Runs: Infantry 30 checks, Airborne 38, Armor 26, no failure.
 4. **Ruling: the M10 and the Crocodile** wait for a node now, as in Blitzkrieg; the stock Tank Depot made them for anybody
    (config `node_squads`).
+5. **The vehicles, 2026-12-17.** `blitzkrieg_vehicles` US with the nodes of each phase: 231 checks, no failure; 28 vehicles
+   made, the six gated ones refused with the doctrine alone.
+6. **The AI, 2026-12-17.** `company_commanders_ai`, an AI given 30 points and left to play ten minutes: it took the Airborne
+   Company within the first minute, bought all 16 nodes by the third, called in 7 squads and spent munitions on its abilities
+   13 times. Blitzkrieg's strategy file was not needed: the stock one already walks whatever the tree holds; only the
+   abilities' use per company had to be told (`ai/hedgefire_company_commanders.ai`).

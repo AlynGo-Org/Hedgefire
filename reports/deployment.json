@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261216T235057028270Z",
+  "deployed_at_utc": "20261217T001607909973Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -6663,7 +6663,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/ranger_team_30cal.rgd",
-      "sha256": "6b3db5cd9ff0da940d8f22db8dd3d7d4f7116b989915ed040f20c5cd9c57e436"
+      "sha256": "ccda4a740e7dc19a1799f3a40e802ebd5242bf91fcf8bbbd3710fbef99cb54f3"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/ranger_team_build.rgd",
@@ -6971,7 +6971,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd",
-      "sha256": "b64566587c9ba64d21cf1312000451995c02d22cbabd2bf28bbb2ae5f276a46f"
+      "sha256": "45998bf8ecd1926666ecc1d0f501b5074a2cc0e02840225c9918564eed285261"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/villers_bocage_deuce_and_a_half_cckw_squad.rgd",
@@ -9931,11 +9931,15 @@
     },
     {
       "path": "Hedgefire/Data/ai/default.ai",
-      "sha256": "ae140eb02b4c2c1f404fe534d3e6b270ef5b85262f3e8193b56f0aaddd457164"
+      "sha256": "56d29845bbddc2ad8cc9036e30ab1f8b81e69a2ec000d259d913f01827a397a1"
     },
     {
       "path": "Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai",
       "sha256": "87b445e5ffe986ff955d9b9411fcafea9cdcb970a083a99acb001c9f60e18b1f"
+    },
+    {
+      "path": "Hedgefire/Data/ai/hedgefire_company_commanders.ai",
+      "sha256": "b71b85a3a5989c28f45bdf7eacc780d12c702245f1d15d9272f2fb8cd0accf33"
     },
     {
       "path": "Hedgefire/Data/ai/hedgefire_tactics.ai",
@@ -11698,6 +11702,10 @@
       "sha256": "1912b4e2a7695dcf60c16fd30136941d9d62fa0b45abf90f10515653ccebcfe4"
     },
     {
+      "path": "Hedgefire/Data/art/ui/ingame/portraits/unit_hedgefire_ranger_30cal_portrait.rgt",
+      "sha256": "c5f4fc22746a764cdce358b7d9646557857ff217b11e8e92315d01c06ec967d4"
+    },
+    {
       "path": "Hedgefire/Data/art/ui/ingame/portraits/unit_pe_mortar_portrait.rgt",
       "sha256": "bdec16eee347a1264c992d286cc1bb9f6842252919e60965ae4e654c0311b551"
     },
@@ -11852,6 +11860,10 @@
     {
       "path": "Hedgefire/Data/art/ui/ingame/symbols/unit_hedgefire_mortar_81mm_symbol.rgt",
       "sha256": "e2ad5238ff170ac0a1c4c36f0edfb7a8ca6b4559fa7e52e35457bf96b91ee8a4"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/symbols/unit_hedgefire_ranger_30cal_symbol.rgt",
+      "sha256": "ffe8b61fa5559054e231c2958cca3cadaf2b2d879c8a77fdb77fa55e50e8bb32"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/symbols/unit_pe_mortar_symbol.rgt",
@@ -12344,6 +12356,10 @@
     {
       "path": "Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_mortar_81mm.rgt",
       "sha256": "dce582ec7ded267a8e66b5860aaf6ab4a85400b7ebaa5e58fcc9f20dd4796957"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_ranger_30cal.rgt",
+      "sha256": "062540c6ac932160e201c5bf56537b85396ee56b754eb1456b3896b6de29a578"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/units/unit_pe_mortar.rgt",

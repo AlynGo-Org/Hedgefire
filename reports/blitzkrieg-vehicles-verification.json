@@ -19098,7 +19098,8 @@
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
         "squad weapons",
-        "garrison height"
+        "garrison height",
+        "unit icon"
       ]
     },
     {
@@ -19317,7 +19318,8 @@
       "file": "sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
-        "veterancy"
+        "veterancy",
+        "unit icon"
       ]
     },
     {
@@ -24956,7 +24958,7 @@
       "file": "sbps/races/allies/soldiers/ranger_team_30cal.rgd",
       "from": "sbps/races/allies/soldiers/ranger_team_30cal.rgd",
       "gates": 0,
-      "sha256": "6b3db5cd9ff0da940d8f22db8dd3d7d4f7116b989915ed040f20c5cd9c57e436"
+      "sha256": "ccda4a740e7dc19a1799f3a40e802ebd5242bf91fcf8bbbd3710fbef99cb54f3"
     },
     {
       "file": "abilities/hmg_camouflage_toggled_mg_rangers.rgd",
@@ -26138,7 +26140,7 @@
       "file": "sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd",
       "from": "sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd",
       "gates": 0,
-      "sha256": "b64566587c9ba64d21cf1312000451995c02d22cbabd2bf28bbb2ae5f276a46f"
+      "sha256": "45998bf8ecd1926666ecc1d0f501b5074a2cc0e02840225c9918564eed285261"
     },
     {
       "file": "ebps/races/allies/vehicles/t26_super_pershing.rgd",

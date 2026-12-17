@@ -1,0 +1,84 @@
+-- Case: the AI player with Blitzkrieg's Company Commander trees (docs/company-commanders.md): it chooses a company,
+-- buys its nodes and calls in what they open.
+--   python scripts/run-runtime-test.py company_commanders_ai --race axis --enemy-race allies --timeout 900
+-- The AI is given 30 command points and plenty of everything, and plays for SECONDS game seconds against an idle
+-- tester. Every minute its company, nodes and called squads are logged. Checks: a company chosen, at least ten of its 16
+-- nodes bought, and something called in by an ability that only a node opens (a squad of CALLED, or munitions spent
+-- at once by the price of a barrage or a plane); no fatal AI error (the runner's own check).
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1500
+local SECONDS = 600
+
+local S = "sbps/races/allies/soldiers/"
+local V = "sbps/races/allies/vehicles/"
+local function nodes(company, stock)
+	local list = {}
+	for column = 0, 3 do
+		for row = 0, 3 do
+			local name = company .. "_" .. column .. row
+			table.insert(list, "upgrade/" .. (stock[column .. row] and "hedgefire_bk_" or "") .. name .. ".lua")
+		end
+	end
+	return list
+end
+local STOCK = {["00"] = true, ["01"] = true, ["02"] = true, ["10"] = true, ["11"] = true, ["12"] = true}
+local COMPANIES = {
+	allies = {
+		{lock = "upgrade/allied_infantry.lua", nodes = nodes("allied_infantry", STOCK), called = {S .. "rifleman_devils_squad.lua", S .. "ranger_infiltration_team.lua"}},
+		{lock = "upgrade/allied_airborne.lua", nodes = nodes("allied_airborne", STOCK), called = {S .. "airborne_infantry.lua", S .. "airborne_infantry_82nd.lua",
+			S .. "airborne_infantry_hq_team.lua", S .. "airborne_infantry_scout_team.lua"}},
+		{lock = "upgrade/allied_armor.lua", nodes = nodes("allied_armor", STOCK), called = {V .. "m4_sherman_squad_calliope.lua", V .. "m26_pershing_heavy_tank_ace_build.lua"}},
+	},
+}
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local companies = COMPANIES[Player_GetRaceName(enemy)] or {}
+local seen = {company = nil, nodes = 0, squads = {}, calls = 0, munition = nil, spent = 0}
+local function look()
+	for _, company in ipairs(companies) do
+		if Player_HasUpgrade(enemy, BP_GetUpgradeBlueprint(company.lock)) then
+			seen.company = company
+			local count = 0
+			for _, node in ipairs(company.nodes) do if Player_HasUpgrade(enemy, BP_GetUpgradeBlueprint(node)) then count = count + 1 end end
+			seen.nodes = count
+			SGroup_ForEach(Player_GetSquads(enemy), function(gid, idx, squad)
+				for _, path in ipairs(company.called) do
+					if BP_GetID(Squad_GetBlueprint(squad)) == BP_GetID(BP_GetSquadBlueprint(path)) and not seen.squads[Squad_GetGameID(squad)] then
+						seen.squads[Squad_GetGameID(squad)] = true
+						seen.calls = seen.calls + 1
+						TZ_Log("info", string.format("at %.0f s the AI called in ", World_GetGameTime()) .. path)
+					end
+				end
+			end)
+		end
+	end
+	local munition = Player_GetResource(enemy, RT_Munition)
+	if seen.munition ~= nil and seen.munition - munition > 120 then
+		seen.spent = seen.spent + 1
+		TZ_Log("info", string.format("at %.0f s the AI spent %.0f munitions at once", World_GetGameTime(), seen.munition - munition))
+	end
+	seen.munition = munition
+end
+local steps = {
+	{name = "rich", run = function()
+		TZ_Check("the opponent is an AI whose trees are built", table.getn(companies) == 3 and AI_IsAIPlayer(enemy), Player_GetRaceName(enemy))
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(enemy, resource, 20000) end
+		Player_SetResource(enemy, RT_Command, 30)
+		pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+		Rule_AddInterval(look, 0.5)
+	end},
+}
+for minute = 1, SECONDS / 60 do
+	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function()
+		TZ_Log("info", "minute " .. minute .. ": " .. (seen.company and seen.company.lock or "no company") .. ", " .. seen.nodes .. " nodes, " .. Player_GetResource(enemy, RT_Command) .. " points left, " .. seen.calls .. " squads called")
+	end})
+end
+TZ_Append(steps, {{name = "judged", run = function()
+	TZ_Check("the AI chooses a company", seen.company ~= nil, seen.company and seen.company.lock or "")
+	TZ_Check("the AI buys its nodes", seen.nodes >= 10, seen.nodes .. " of 16")
+	TZ_Check("the AI calls in what a node opens", seen.calls + seen.spent > 0, seen.calls .. " squads, " .. seen.spent .. " fires")
+end}})
+TZ_Run(steps)
