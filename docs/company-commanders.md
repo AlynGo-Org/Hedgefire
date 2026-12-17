@@ -65,7 +65,11 @@ On the decisions above. The calls marked *ruling* are the agent's; the owner may
    squad's soldiers and weapons take the stock scale against their stock counterpart, as the teams and the vehicles did.
 6. **Command points**: Blitzkrieg's price table (`tuning`) and its limit of 30. The experience of a kill is shown past the
    limit too: measured on the stock engine, where the number came up for five kills after the 17th and last point, also
-   past the price of an eighteenth (`experience_at_limit` keeps the check for 30).
+   past the price of an eighteenth. **Once every node is bought** the stock game stops it (found by the owner,
+   2026-12-17): the function that draws the number (`WW2Mod.dll` 0x10187F10) skips the experience of a player who owns every upgrade
+   of his tree (0x10242730, which also sets his experience and points to 0). Hedgefire's engine module drops that test
+   (`config/engine-patch.json`, `byte_sites`, version 8): two bytes, drawing only, the simulation untouched.
+   `experience_at_limit` keeps the check for all three: few points, 30 held, the whole tree bought.
 7. **The AI** takes Blitzkrieg's tree strategy (16 nodes, any of the three trees) and the tactics its abilities name
    (`config/ai-scripts.json`), as it did for the vehicles.
 8. **Company Commanders off** reads the trees from the race blueprints, so that it locks the new nodes once its build runs

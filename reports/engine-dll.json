@@ -1,9 +1,9 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "ea0cd00517fb73ee2605305761a06bcb6bb02e04c38b72272a35e2b19c3dd264",
+  "output_sha256": "b24774544d11e34d6f99a1cadeb3c98c0b526f481b4fca077f84dccc8d0875a4",
   "output_bytes": 7119872,
-  "version": 7,
+  "version": 8,
   "section_va": "0x10665000",
   "data_section_va": "0x10666000",
   "relocations": 227076,
@@ -483,6 +483,13 @@
     {
       "va": "0x103568CF",
       "value": "table_bytes"
+    }
+  ],
+  "byte_sites": [
+    {
+      "va": "0x10187FD3",
+      "bytes": "9090",
+      "purpose": "the number over a kill (0x10187F10): the stock game skips the experience once the player owns every upgrade of his commander tree (0x10242730)"
     }
   ]
 }

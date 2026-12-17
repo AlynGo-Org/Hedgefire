@@ -7,14 +7,16 @@ scripts/templates/retreat-command.asm), whose lobby options include Hedgefire's
 retreats go to the nearest reinforcement point that the smart retreat publishes
 (docs/smart-retreat.md, "Revision 2"; scripts/templates/retreat-target.asm), and whose scripts can
 press one of the local player's ability buttons (docs/menu-reset.md;
-scripts/templates/press-ability.asm); and whose crews' picked-up weapons go to their free men
-(docs/squad-weapons.md; scripts/templates/crew-weapons.asm). Sites and templates: config/engine-patch.json.
+scripts/templates/press-ability.asm); whose crews' picked-up weapons go to their free men
+(docs/squad-weapons.md; scripts/templates/crew-weapons.asm); and whose map shows the experience a kill
+earns also once the commander tree is complete (docs/company-commanders.md). Sites and templates: config/engine-patch.json.
 
 The templates' routines are assembled into a new code section (.hfcave), each at its own offset;
 each code site branches to its routine, and each pointer site (a vtable slot) points at its
 routine. The option table, its value lists and the new options' values are written into a new data
 section (.hfdata); each table reference in the stock code (a displacement site) is pointed at it,
-and each loop bound or count (an immediate site) follows the larger table. The module has a
+and each loop bound or count (an immediate site) follows the larger table. A byte site replaces an
+instruction in place, with as many bytes. The module has a
 dynamic base, so no patched code byte may carry a relocation, a pointer or displacement site must
 carry one (the loader rebases the new address), the data section's own pointers get relocations of
 their own (the relocation table is rewritten into a third new section, .hfreloc), and the routines
@@ -196,6 +198,13 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
         struct.pack_into('<I', new, site['at'], summary['numbers'][site['value']])
         image.put(va, old, bytes(new))
 
+    # Each byte site replaces its instruction in place.
+    for site in config.get('byte_sites', []):
+        old, new = bytes.fromhex(site['stock']), bytes.fromhex(site['bytes'])
+        if len(new) != len(old):
+            raise ValueError(f"{site['va']}: {len(new)} bytes in place of {len(old)}")
+        image.put(int(site['va'], 16), old, new)
+
     output = image.finish()
     report = {
         'stock_sha256': config['stock']['sha256'], 'output': config['output'], 'output_sha256': sha256(output),
@@ -207,6 +216,7 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
         'pointer_sites': [{'va': s['va'], 'to': s['to'], 'purpose': s['purpose']} for s in config.get('pointer_sites', [])],
         'disp_sites': [{'va': s['va'], 'field': s['field']} for s in config.get('disp_sites', [])],
         'imm_sites': [{'va': s['va'], 'value': s['value']} for s in config.get('imm_sites', [])],
+        'byte_sites': [{'va': s['va'], 'bytes': s['bytes'], 'purpose': s['purpose']} for s in config.get('byte_sites', [])],
     }
     return output, report
 

@@ -21,6 +21,7 @@ const lib = require('./lib/rgd-edit');
 const companyCommanders = require('./lib/company-commanders');
 const scarutil = require('./lib/scarutil');
 const layer = require('./lib/crew-flight');
+const crewPopulation = require('./lib/crew-population');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -64,6 +65,8 @@ const weaponFiles = stockWeapons.map(relative => {
   const entry = layer.apply(relative, data);
   // A gun an engineer builds once a commander node is taken names Blitzkrieg's node (scripts/lib/company-commanders.js).
   companyCommanders.regate(relative, data);
+  // The weapon itself takes no population (docs/crew-population.md).
+  crewPopulation.apply(relative, data);
   return {relative, entry, candidate: lib.rebuild(original, data)};
 });
 for (const relative of modWeapons) {

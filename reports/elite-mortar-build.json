@@ -11,7 +11,7 @@
     "manpower": 600,
     "munition": 60,
     "fuel": 0,
-    "population": 12,
+    "population": 6,
     "production_seconds": 75,
     "reinforcement_cost_fraction": 0.5,
     "range_multiplier": 3,
@@ -70,28 +70,28 @@
       "file": "ebps/races/allies/soldiers/hedgefire_mortar_ranger.rgd",
       "template": "ebps/races/allies/soldiers/ranger.rgd",
       "template_sha256": "744eb9349aa3deb86b3f9f0fb591e93623946f6890a8c1909b4cc1c3e71ad453",
-      "sha256": "c0b02c39e7b0d62e970f992d0da98e6f7637a6a4d7a44bba4e9cdc00a122f0ae",
+      "sha256": "43cbdc3f0990949b997e41c35352483f328fc88dc9f2527a49065d9703f86a0b",
       "bytes": 44581
     },
     {
       "file": "ebps/races/allies/soldiers/hedgefire_mortar_bar_ranger.rgd",
       "template": "ebps/races/allies/soldiers/ranger.rgd",
       "template_sha256": "744eb9349aa3deb86b3f9f0fb591e93623946f6890a8c1909b4cc1c3e71ad453",
-      "sha256": "d910b6851cec17fbcb49a6e50a90ba00c182fafd3f4b254ac693ff77dd5a58b4",
+      "sha256": "9f731f4067727d0b25402d07c294dd5adbbc1b443b64caea12f2f98c122b8aee",
       "bytes": 44601
     },
     {
       "file": "ebps/races/allies/soldiers/hedgefire_mortar_assault_ranger.rgd",
       "template": "ebps/races/allies/soldiers/ranger.rgd",
       "template_sha256": "744eb9349aa3deb86b3f9f0fb591e93623946f6890a8c1909b4cc1c3e71ad453",
-      "sha256": "a42b6e9d6b2ff6128bcb02d6cfbc31eb77b56a6c1daa981ba051ce859f18b08e",
+      "sha256": "9c9fa9b94f788d00c97423d0beef6260bec500da7d7d69b4f6c8e0f77b6b7b9c",
       "bytes": 44585
     },
     {
       "file": "ebps/races/allies/soldiers/hedgefire_mortar_officer.rgd",
       "template": "ebps/races/allies/soldiers/ranger.rgd",
       "template_sha256": "744eb9349aa3deb86b3f9f0fb591e93623946f6890a8c1909b4cc1c3e71ad453",
-      "sha256": "2067545c4efb3c2fc105d06392d1a3aee4121f6f0b6039f3be787daaf51827df",
+      "sha256": "d3f961be5789d165beadafcfb4ec847b266808775721d6cb3e422591e5d461db",
       "bytes": 44637
     },
     {

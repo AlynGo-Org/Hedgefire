@@ -37,6 +37,7 @@ const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
 const garrisonOccupants = require('./lib/garrison-occupants');
 const unitIcons = require('./lib/unit-icons');
+const crewPopulation = require('./lib/crew-population');
 const pathMarks = require('./lib/path-marks');
 
 const args = process.argv.slice(2);
@@ -134,6 +135,8 @@ for (const relative of [...vanillaSquads, ...modSquads].filter(veterancy.inScope
     // The garrison height (scripts/lib/garrison-occupants.js; build-garrison-occupants.js --check verifies it).
     garrisonOccupants.applySquad(relative, data);
     unitIcons.apply(relative, data);
+    // An HQ's starting guns keep a crew that takes no population (docs/crew-population.md).
+    crewPopulation.apply(relative, data);
     squads.push({...entry, written_by: 'build-veterancy.js'});
     files.push({relative, candidate: lib.rebuild(original, data)});
   } else {

@@ -289,6 +289,7 @@ measured from 2026-11-09 to 2026-12-06, with US units unless a row names another
 | --- | --- | --- | --- |
 | Range and sight (withdrawn 2026-11-26, `docs/changes.md`) | Weapon and sight values in attribute data | Same kind of data edits; for cannons, extended sight against vehicles (9) | Aligned while it existed |
 | Sniper population (`docs/sniper-population.md`) | Squad population values | Same | Aligned |
+| Crew population (`docs/crew-population.md`) | Population values of the crewed weapons and their men | Same, with other numbers: in Blitzkrieg the gun counts too | Aligned in form, the numbers are the owner's |
 | Elite mortar (`docs/elite-mortar.md`) | New blueprints, art and strings | 6 | Aligned. Not registered for AI or SCAR; the AI does not build it |
 | Camera zoom (`docs/camera-zoom.md`) | `Data\camera.lua` | 7 | Identical |
 | Branding | Data art overrides and a launcher | Launcher and art archives | Aligned |

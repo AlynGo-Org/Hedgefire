@@ -1,0 +1,1241 @@
+{
+  "ok": true,
+  "design": "docs/crew-population.md",
+  "settings": "config/crew-population.json",
+  "squads": [
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
+      "weapon": "ebps/gameplay/props/m1917_30cal_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
+      "weapon": "ebps/gameplay/props/m1919a4_30cal_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_airborne_sp.rgd",
+      "weapon": "ebps/gameplay/props/m1917_30cal_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+      "weapon": "ebps/gameplay/props/m2hb_50cal_hmg.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_reinforcement.rgd",
+      "weapon": "ebps/gameplay/props/m1917_30cal_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_sp_m07.rgd",
+      "weapon": "ebps/gameplay/props/m1917_30cal_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_sp_reinforcement.rgd",
+      "weapon": "ebps/gameplay/props/m1917_30cal_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_88.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "weapon": "ebps/races/allies/vehicles/m3_37mm_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "weapon": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_lig18.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_bofors.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mg.rgd",
+      "weapon": "ebps/gameplay/props/m1917_30cal_hmg.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar.rgd",
+      "weapon": "ebps/props/m2_60mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_107mm.rgd",
+      "weapon": "ebps/props/m2_107mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "weapon": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "weapon": "ebps/gameplay/props/cw_2inch_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "weapon": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "weapon": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "weapon": "ebps/props/m1_80mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
+      "weapon": "ebps/races/axis/vehicles/150mm_nebelwerfer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_quad_20mm_allies.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
+      "weapon": "ebps/props/m1_80mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
+      "weapon": "ebps/props/hedgefire_heavy_mortar.rgd",
+      "men": 6,
+      "population": 6
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/la_fiere_heavy_machine_gun_section_airborne.rgd",
+      "weapon": "ebps/gameplay/props/la_fiere_m1917_30cal_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/mortar_section.rgd",
+      "weapon": "ebps/props/m2_60mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/mortar_section_airborne.rgd",
+      "weapon": "ebps/props/m2_60mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/mortar_section_airborne_sp.rgd",
+      "weapon": "ebps/props/m2_60mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+      "weapon": "ebps/props/m1_80mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/mortar_section_m2.rgd",
+      "weapon": "ebps/props/m2_107mm_mortar.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/allies/buildings/mortar_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/mortar_section_reinforcement.rgd",
+      "weapon": "ebps/props/m2_60mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/mortar_section_sp_m07.rgd",
+      "weapon": "ebps/props/m2_60mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/mortar_section_sp_reinforcement.rgd",
+      "weapon": "ebps/props/m2_60mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/ranger_team_30cal.rgd",
+      "weapon": "ebps/gameplay/props/m1919a4_30cal_hmg.rgd",
+      "men": 6,
+      "population": 6
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer.rgd",
+      "men": 4,
+      "population": 4,
+      "emplacements": [
+        "ebps/races/allies/buildings/howitzer_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.rgd",
+      "weapon": "ebps/races/allies/vehicles/la_fiere_m1_57mm_towed_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m1_57mm_at_squad_reinforcement.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad_paradrop.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad_airborne_sp.rgd",
+      "weapon": "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m3_37mm_at_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m3_37mm_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "men": 5,
+      "population": 5
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m5_76mm_at_squad_paradrop.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "men": 5,
+      "population": 5
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m5_76mm_gunnest_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/allies/buildings/anti_tank_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/commando_hmg_squad.rgd",
+      "weapon": "ebps/gameplay/props/cw_vickers_303_mg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
+      "weapon": "ebps/gameplay/props/cw_3inch_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/commando_squad_57mm_sp.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/commando_squad_mg42_sp.rgd",
+      "weapon": "ebps/props/mg42_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd",
+      "weapon": "ebps/gameplay/props/cw_vickers_303_mg_emplacement.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/allies_commonwealth/buildings/machine_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_passenger.rgd",
+      "weapon": "ebps/gameplay/props/cw_vickers_303_mg_emplacement.rgd",
+      "men": 1,
+      "population": 1
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_reinforcement.rgd",
+      "weapon": "ebps/gameplay/props/cw_vickers_303_mg_emplacement.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "weapon": "ebps/races/allies/vehicles/m3_37mm_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "weapon": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mg.rgd",
+      "weapon": "ebps/gameplay/props/m1917_30cal_hmg.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar.rgd",
+      "weapon": "ebps/props/m2_60mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_107mm.rgd",
+      "weapon": "ebps/props/m2_107mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
+      "weapon": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "weapon": "ebps/gameplay/props/cw_2inch_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
+      "weapon": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
+      "weapon": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
+      "weapon": "ebps/props/m1_80mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
+      "weapon": "ebps/races/axis/vehicles/150mm_nebelwerfer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
+      "weapon": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "men": 4,
+      "population": 4
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/mortar_section.rgd",
+      "weapon": "ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd",
+      "men": 2,
+      "population": 2,
+      "emplacements": [
+        "ebps/races/allies_commonwealth/buildings/mortar_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+      "weapon": "ebps/gameplay/props/cw_2inch_mortar.rgd",
+      "men": 2,
+      "population": 2
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/mortar_section_airborne.rgd",
+      "weapon": "ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/mortar_section_reinforcement.rgd",
+      "weapon": "ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/vickers_mmg_section_mobile.rgd",
+      "weapon": "ebps/gameplay/props/cw_vickers_303_mg_mobile_sp.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/villers_bocage_mortar_section_mobile.rgd",
+      "weapon": "ebps/gameplay/props/villers_bocage_cw_3inch_mortar.rgd",
+      "men": 2,
+      "population": 2
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/1897_75mm_squad.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/25_pounder_artillery_squad.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/bofors_aa_gun_squad.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/allies_commonwealth/buildings/bofors_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/commando_nebelwerfer_sp.rgd",
+      "weapon": "ebps/races/axis/vehicles/150mm_nebelwerfer.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/commando_pak38_sp.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/cw_6_pounder.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/cw_6pounder_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/allies_commonwealth/buildings/anti_tank_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd",
+      "weapon": "ebps/props/mg42_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01.rgd",
+      "weapon": "ebps/gameplay/props/mg42_hmg_sp_m01.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_autotarget.rgd",
+      "weapon": "ebps/gameplay/props/mg42_hmg_sp_m01_autotarget.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_shingle.rgd",
+      "weapon": "ebps/gameplay/props/mg42_hmg_sp_m01_shingle.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01_trenchmg.rgd",
+      "weapon": "ebps/gameplay/props/mg42_hmg_sp_m01_trenchmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m03.rgd",
+      "weapon": "ebps/gameplay/props/mg42_hmg_sp_m03.rgd",
+      "men": 1,
+      "population": 1
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_25_pounder_axis.rgd",
+      "weapon": "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_88_axis.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis.rgd",
+      "weapon": "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "weapon": "ebps/races/allies/vehicles/m3_37mm_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak40.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_pak43.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_axis.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "weapon": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_bofors.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m1a1_howitzer.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mg_axis.rgd",
+      "weapon": "ebps/props/mg42_hmg.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "weapon": "ebps/gameplay/props/cw_2inch_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "weapon": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_allies_107mm.rgd",
+      "weapon": "ebps/props/m2_107mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
+      "weapon": "ebps/props/granatewerfer_34_81mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "weapon": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "weapon": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "weapon": "ebps/props/m1_80mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
+      "weapon": "ebps/races/axis/vehicles/150mm_nebelwerfer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_quad_20mm_axis.rgd",
+      "weapon": "ebps/props/flakvierling38_quad20mm_aagun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/mortar_section.rgd",
+      "weapon": "ebps/props/granatewerfer_34_81mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/sp/sp_gen_heavy_machine_gun_section_no_suppression.rgd",
+      "weapon": "ebps/props/sp_gen_mg42_hmg_no_suppression.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/sp_mortar_section.rgd",
+      "weapon": "ebps/gameplay/props/sp_granatewerfer_34_81mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/trun_heavy_machine_gun_section.rgd",
+      "weapon": "ebps/props/mg42_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/150mm_nebelwerfer.rgd",
+      "weapon": "ebps/races/axis/vehicles/150mm_nebelwerfer.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/37mm_pak36.rgd",
+      "weapon": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/50mm_pak38.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/50mm_pak38_sp_nocamo.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38_sp_nocamo.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/75mm_leig18.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/75mm_pak40.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "men": 5,
+      "population": 5
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/88_flak_squad.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/88_flak_squad_sp_caen.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_flak_36_at_sp_caen.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/88_flak_squad_sp_m01.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_flak_36_at_sp_m01.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/88_flak_squad_sp_m07.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_flak_36_at_sp_m07.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/88_flak_squad_trun_v0.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_flak_36_at_trun_v0.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/88mm_pak43.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "men": 6,
+      "population": 6
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/flak38_quad20mm_aagun_squad.rgd",
+      "weapon": "ebps/props/flakvierling38_quad20mm_aagun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/flak38_quad20mm_aagun_squad_sp_m07.rgd",
+      "weapon": "ebps/gameplay/props/flakvierling38_quad20mm_aagun_sp_m07.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/flak38_quad20mm_aagun_squad_starting_position.rgd",
+      "weapon": "ebps/props/flakvierling38_quad20mm_aagun.rgd",
+      "men": 3,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/howitzer_squad.rgd",
+      "weapon": "ebps/races/axis/vehicles/howitzer.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/axis/buildings/howitzer_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/trun_50mm_pak38.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_section.rgd",
+      "weapon": "ebps/props/mg42_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_88_axis.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
+      "weapon": "ebps/races/allies/vehicles/m3_37mm_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_axis.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak36.rgd",
+      "weapon": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_bofors.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_m2a24_atg.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/1897_75mm_atg.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mg_axis.rgd",
+      "weapon": "ebps/props/mg42_hmg.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
+      "weapon": "ebps/gameplay/props/cw_2inch_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
+      "weapon": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_allies_107mm.rgd",
+      "weapon": "ebps/props/m2_107mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
+      "weapon": "ebps/props/granatewerfer_34_81mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
+      "weapon": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
+      "weapon": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+      "weapon": "ebps/props/m1_80mm_mortar.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_quad_20mm_axis.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
+      "weapon": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
+      "weapon": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "men": 5,
+      "population": 5
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
+      "weapon": "ebps/gameplay/props/granatewerfer_34_81mm_pe_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "men": 4,
+      "population": 4
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
+      "weapon": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+      "men": 5,
+      "population": 5
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/88_flak_squad.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad_caen_sp.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_caen_sp.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad_starting_position.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_starting.rgd",
+      "men": 3,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/villers_bocage_flakvierling_build_anywhere.rgd",
+      "men": 3,
+      "population": 3
+    }
+  ],
+  "files": [
+    {
+      "file": "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
+      "from": 7,
+      "to": 0,
+      "sha256": "5ca1d490b11d49317039ccde89d685c9817e01cb204c6bd553d32d7a5b90d253"
+    },
+    {
+      "file": "ebps/races/axis/buildings/howitzer_gun_nest.rgd",
+      "from": 7,
+      "to": 0,
+      "sha256": "3b569d3429323ee65944d33477260a8ce42e9b37f88a3aba5a7b52dc8f994a73"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/88mm_flak_36_at_sp_carpiquet.rgd",
+      "from": 8,
+      "to": 0,
+      "sha256": "cbfda914a301dbb6d9afc61364be40836f7cdc137265ff096351cf608e6a04b0"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/88mm_flak_36_at_sp_m01.rgd",
+      "from": 8,
+      "to": 0,
+      "sha256": "2dc7a0f0655aa85a741c271b23b844dc1278fd598313e42022454cbde375ad25"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/88mm_flak_36_at_sp_m07.rgd",
+      "from": 8,
+      "to": 0,
+      "sha256": "a8ee5ef143abb32d7161640f30332a59d9b4ec33d6e6adc917f821aff80462fd"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/soldiers/weapon_flak_crew.rgd",
+      "from": 0,
+      "to": 1,
+      "sha256": "9b8342ddbaea2fb48518b218d8d303072c42c74b40c3e2d49556b9828aa35a57"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
+      "from": 3,
+      "to": 0,
+      "sha256": "e69c78f392c97bf31573b34c376cd2c1046301b6d1d18cfbc5d5a9c57f1a7d6b"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_caen_sp.rgd",
+      "from": 3,
+      "to": 0,
+      "sha256": "70d7565582cd7ab0503a015a8025502f478c9bc9e40f20838e642d46241e63fe"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/vehicles/villers_bocage_flakvierling_build_anywhere.rgd",
+      "from": 3,
+      "to": 0,
+      "sha256": "932ce1578d4a79c28088f5e1980107830887e030aeeb1bcf40f3080e9d65b5a3"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/soldiers/hedgefire_weapon_flak_crew_starting.rgd",
+      "from": 0,
+      "to": 0,
+      "copy_of": "ebps/races/axis_panzer_elite/soldiers/weapon_flak_crew.rgd",
+      "sha256": "640d6dcaa21335cd77e38e466e6161f3d001e9431f86dab95575ccf1a8e35c11"
+    }
+  ],
+  "runtime_test": "python scripts/run-runtime-test.py crew_population --race <race> (tests/runtime/cases/crew_population.scar)"
+}

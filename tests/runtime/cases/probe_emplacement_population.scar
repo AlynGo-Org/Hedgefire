@@ -1,0 +1,52 @@
+-- Probe (docs/crew-population.md): what an emplacement and its crew do to the player's population, second by second, and a
+-- squad that enters a house. Run: python scripts/run-runtime-test.py probe_emplacement_population --race allies
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local function population() return Player_GetCurrentPopulation(me, CT_Personnel) end
+local function roll()
+	local names = {}
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+		local spawned, dead = 0, 0
+		for i = 0, Squad_Count(squad) - 1 do if Entity_IsSpawned(Squad_EntityAt(squad, i)) then spawned = spawned + 1 end end
+		table.insert(names, (string.gsub(BP_GetName(Squad_GetBlueprint(squad)), "^.*[/\\]", "")) .. " " .. Squad_Count(squad) .. " (spawned " .. spawned .. ")")
+	end)
+	return table.concat(names, ", ")
+end
+local nest, at, builders = "ebps/races/allies/buildings/howitzer_gun_nest.lua", nil, nil
+local crew = nil
+local steps = {
+	{name = "ready", run = function()
+		AI_Enable(enemy, false)
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 30000) end
+		Player_SetMaxPopulation(me, CT_Personnel, 300)
+		for _, upgrade in ipairs({"allied_infantry", "allied_infantry_31"}) do Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. upgrade .. ".lua")) end
+		Util_CreateEntities(me, EGroup_Create("tz_pep_depot"), BP_GetEntityBlueprint("ebps/races/allies/buildings/2nd_motorpool.lua"), TZ_NearStart(12, 70), 1)
+		TZ_Log("info", "population at the start " .. population() .. "; " .. roll())
+	end},
+	{name = "a nest ordered", wait = 4, run = function()
+		TZ_Log("info", "after it: " .. population() .. "; " .. roll())
+		at = TZ_NearStart(40, 12)
+		builders = SGroup_Create("tz_pep_builders")
+		for i = 1, 2 do Util_CreateSquads(me, builders, BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua"), World_Pos(at.x + 5, at.y, at.z + 4 * i)) end
+	end},
+	{name = "ordered", wait = 3, run = function()
+		local toward = TZ_NearStart(1, 0).x > TZ_NearStart(0, 0).x and 10 or -10
+		Command_PlayerSquadConstructBuilding(me, builders, BP_GetEntityBlueprint(nest), at, World_Pos(at.x + toward, at.y, at.z), false)
+	end},
+}
+for i = 14, 18 do table.insert(steps, {name = "t" .. i, wait = i == 14 and 56 or 4, run = function() TZ_Log("info", "t" .. i * 4 .. ": " .. population() .. "; " .. roll()) end}) end
+local function soldiers(squad)
+	local men = {}
+	for i = 0, Squad_Count(squad) - 1 do if Entity_IsSoldier(Squad_EntityAt(squad, i)) then table.insert(men, Squad_EntityAt(squad, i)) end end
+	return men
+end
+for i = 1, 5 do table.insert(steps, {name = "kill " .. i, wait = 4, run = function()
+	TZ_Log("info", "before killing the " .. i .. "th of the built crew: " .. population() .. "; " .. roll())
+	local wanted, squad = BP_GetID(BP_GetSquadBlueprint("sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.lua")), nil
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, s) if BP_GetID(Squad_GetBlueprint(s)) == wanted then squad = s end end)
+	if squad and soldiers(squad)[1] then Entity_Kill(soldiers(squad)[1]) end
+end}) end
+table.insert(steps, {name = "end", wait = 6, run = function() TZ_Log("info", "at the end: " .. population() .. "; " .. roll()) end})
+TZ_Run(steps)

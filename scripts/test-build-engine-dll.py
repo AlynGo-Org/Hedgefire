@@ -73,6 +73,17 @@ class EngineBuildTests(unittest.TestCase):
                 length = 5
             self.assertEqual(self.output[at + length:at + size], b'\x90' * (size - length), site['va'])
 
+    def test_byte_sites_replace_their_instruction(self):
+        for site in CONFIG['byte_sites']:
+            at, new = self.offset(int(site['va'], 16)), bytes.fromhex(site['bytes'])
+            self.assertEqual(self.output[at:at + len(new)], new, site['va'])
+
+    def test_refuses_a_byte_site_of_another_length(self):
+        config = json.loads(json.dumps(CONFIG))
+        config['byte_sites'][0]['bytes'] = '90'
+        with self.assertRaisesRegex(ValueError, '0x10187FD3'):
+            build_engine_dll.build(self.stock, config)
+
     def test_routines_stand_at_their_offsets_in_the_new_section(self):
         self.assertEqual(int(self.routines['seat']['va'], 16), self.cave)
         for name, routine in self.routines.items():
@@ -108,7 +119,7 @@ class EngineBuildTests(unittest.TestCase):
         self.assertTrue(self.pe.verify_checksum())
 
     def test_no_relocation_in_changed_bytes(self):
-        changed = [(int(s['va'], 16), len(bytes.fromhex(s['stock']))) for s in CONFIG['sites'] + CONFIG['imm_sites']]
+        changed = [(int(s['va'], 16), len(bytes.fromhex(s['stock']))) for s in CONFIG['sites'] + CONFIG['imm_sites'] + CONFIG['byte_sites']]
         for block in self.pe.DIRECTORY_ENTRY_BASERELOC:
             for entry in block.entries:
                 if not entry.type:

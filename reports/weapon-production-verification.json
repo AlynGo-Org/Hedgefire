@@ -579,7 +579,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 36,
-      "population": 6
+      "population": 3
     },
     {
       "id": "m2hb_50cal_hmg",
@@ -592,7 +592,7 @@
       "munition": 20,
       "fuel": 0,
       "seconds": 36,
-      "population": 6
+      "population": 3
     },
     {
       "id": "m1_80mm_mortar",
@@ -605,7 +605,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 66,
-      "population": 6
+      "population": 3
     },
     {
       "id": "m3_37mm_at_gun",
@@ -618,7 +618,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 50,
-      "population": 4
+      "population": 3
     },
     {
       "id": "m5_76mm_towed_at_gun",
@@ -631,7 +631,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 90,
-      "population": 10
+      "population": 5
     },
     {
       "id": "us_m1a1_75mm_howitzer",
@@ -644,7 +644,7 @@
       "munition": 25,
       "fuel": 0,
       "seconds": 67,
-      "population": 10
+      "population": 3
     },
     {
       "id": "cw_2inch_mortar",
@@ -657,7 +657,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 30,
-      "population": 4
+      "population": 2
     },
     {
       "id": "cw_4_2_inch_mortar",
@@ -670,7 +670,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 60,
-      "population": 8
+      "population": 4
     },
     {
       "id": "1897_75mm_atg",
@@ -683,7 +683,7 @@
       "munition": 25,
       "fuel": 0,
       "seconds": 55,
-      "population": 6
+      "population": 3
     },
     {
       "id": "cw_m1a1_75mm_howitzer",
@@ -696,7 +696,7 @@
       "munition": 25,
       "fuel": 0,
       "seconds": 55,
-      "population": 10
+      "population": 3
     },
     {
       "id": "wh_37mm_pak36",
@@ -709,7 +709,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 26,
-      "population": 4
+      "population": 3
     },
     {
       "id": "wh_75mm_pak40",
@@ -722,7 +722,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 40,
-      "population": 8
+      "population": 5
     },
     {
       "id": "88mm_pak43",
@@ -735,7 +735,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 52,
-      "population": 14
+      "population": 6
     },
     {
       "id": "75mm_leig18",
@@ -748,7 +748,7 @@
       "munition": 25,
       "fuel": 0,
       "seconds": 36,
-      "population": 8
+      "population": 3
     },
     {
       "id": "granatewerfer_36_50mm_mortar",
@@ -761,7 +761,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 39,
-      "population": 6
+      "population": 3
     },
     {
       "id": "granatewerfer_42_120mm_mortar",
@@ -774,7 +774,7 @@
       "munition": 70,
       "fuel": 0,
       "seconds": 55,
-      "population": 10
+      "population": 5
     },
     {
       "id": "pe_37mm_pak36",
@@ -787,7 +787,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 26,
-      "population": 4
+      "population": 3
     },
     {
       "id": "pe_75mm_pak40",
@@ -800,7 +800,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 40,
-      "population": 10
+      "population": 5
     },
     {
       "id": "300mm_nebelwerfer",
@@ -813,7 +813,7 @@
       "munition": 0,
       "fuel": 0,
       "seconds": 48,
-      "population": 12
+      "population": 4
     }
   ],
   "item_icons": [
@@ -1959,7 +1959,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_weapon_production.scar",
-      "sha256": "34140b08f975e8d501db884f4e20c818b316538dd0c6ab95db6386aeca9636fc"
+      "sha256": "428f9bdec31f98d6d28a7ee6335b465320a81ff2a35deb1a01615ccb01fb431f"
     },
     {
       "file": "Data/scar/scarutil.scar",

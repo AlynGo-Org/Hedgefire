@@ -1,0 +1,114 @@
+-- Case: a weapon its crew serves takes as much of the population cap as it has men (the owner, 2026-12-17;
+-- docs/crew-population.md), for the army of the run.
+--   python scripts/run-runtime-test.py crew_population --race allies --enemy-race axis   (and each other army)
+-- 1. Every crewed squad the army can own (PLANS) is put on the field alone: its soldiers are as many as listed, and the
+--    player's population rises by that number; it falls back when the squad is gone.
+-- 2. Each emplacement that comes with a crew, put on the field finished: the population rises by the crew's men, and by
+--    nothing for the building. (Not built by engineers: a scripted order, Command_PlayerSquadConstructBuilding, does not pay
+--    and so does not reserve the population either, while the engine frees at the end what a player's order reserved, the
+--    crew's men: after a scripted building the crew seems to take nothing. probe_emplacement_population, 2026-12-17.)
+-- 3. An Axis army's free starting guns take none.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1200
+
+local PLANS = {
+	allies = {
+		crews = {["soldiers/heavy_machine_gun_section"] = 3, ["soldiers/heavy_machine_gun_section_82nd"] = 3, ["soldiers/heavy_machine_gun_section_m2hb"] = 3,
+			["soldiers/hedgefire_bk_mortar_section_airborne"] = 3, ["soldiers/hedgefire_elite_mortar_section"] = 6, ["soldiers/mortar_section"] = 3,
+			["soldiers/mortar_section_m1_81mm"] = 3, ["soldiers/mortar_section_m2"] = 3, ["vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad"] = 4,
+			["vehicles/m1_57mm_at_squad"] = 3, ["vehicles/m1a1_75mm_howitzer_squad"] = 3, ["vehicles/m2a1_105mm_howitzer_squad"] = 3,
+			["vehicles/m3_37mm_at_squad"] = 3, ["vehicles/m5_76mm_at_squad"] = 5, ["vehicles/m5_76mm_gunnest_squad"] = 3},
+		emplacements = {machine_gun_nest_50cal = 3, mortar_gun_nest = 3, anti_tank_gun_nest = 3, howitzer_gun_nest = 4}},
+	allies_commonwealth = {
+		crews = {["soldiers/heavy_machine_gun_section"] = 3, ["soldiers/mortar_4_2_inch"] = 4, ["soldiers/mortar_section"] = 2, ["soldiers/mortar_section_2inch_fhq"] = 2,
+			["soldiers/vickers_mmg_section_mobile"] = 3, ["vehicles/1897_75mm_squad"] = 3, ["vehicles/25_pounder_artillery_squad"] = 3, ["vehicles/bofors_aa_gun_squad"] = 3,
+			["vehicles/cw_6_pounder"] = 3, ["vehicles/cw_towed_at_squad"] = 3, ["vehicles/m1a1_75mm_howitzer_squad"] = 3},
+		emplacements = {howitzer_gun_nest = 3, anti_tank_gun_nest = 3, bofors_gun_nest = 3, machine_gun_nest = 3, mortar_gun_nest = 2}},
+	axis = {
+		crews = {["soldiers/heavy_machine_gun_section"] = 3, ["soldiers/mortar_section"] = 3, ["vehicles/150mm_nebelwerfer"] = 3, ["vehicles/37mm_pak36"] = 3,
+			["vehicles/50mm_pak38"] = 3, ["vehicles/75mm_leig18"] = 3, ["vehicles/75mm_pak40"] = 5, ["vehicles/88_flak_squad"] = 3, ["vehicles/88mm_pak43"] = 6,
+			["vehicles/flak38_quad20mm_aagun_squad"] = 3, ["vehicles/howitzer_squad"] = 3},
+		emplacements = {howitzer_gun_nest = 3},
+		free = {["vehicles/flak38_quad20mm_aagun_squad_starting_position"] = 3}},
+	axis_panzer_elite = {
+		crews = {["soldiers/heavy_machine_gun_section"] = 3, ["soldiers/hedgefire_bk_mortar_section"] = 3, ["soldiers/mortar_120mm_pe_section"] = 5, ["soldiers/mortar_section"] = 3,
+			["vehicles/210mm_nebelwerfer"] = 4, ["vehicles/37mm_pak36"] = 3, ["vehicles/50mm_pak38"] = 3, ["vehicles/75mm_pak40"] = 5, ["vehicles/88_flak_squad"] = 3,
+			["vehicles/flak38_quad20mm_aagun_squad"] = 3},
+		free = {["vehicles/flak38_quad20mm_aagun_squad_starting_position"] = 3}},
+}
+
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local race = Player_GetRaceName(me)
+local plan = PLANS[race]
+local function population() return Player_GetCurrentPopulation(me, CT_Personnel) end
+-- The men of a squad: its entities that are soldiers, which the weapon itself is not.
+local function menOf(squad)
+	local men = 0
+	for i = 0, Squad_Count(squad) - 1 do
+		if Entity_IsSoldier(Squad_EntityAt(squad, i)) then men = men + 1 end
+	end
+	return men
+end
+-- The player's squads by name with their men, for the log.
+local function roll()
+	local names = {}
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, squad)
+		table.insert(names, Squad_GetBlueprint(squad) and (string.gsub(tostring(BP_GetName(Squad_GetBlueprint(squad))), "^.*[/\\]", "")) .. " " .. menOf(squad))
+	end)
+	return table.concat(names, ", ")
+end
+local function sorted(list)
+	local names = {}
+	for name in pairs(list or {}) do table.insert(names, name) end
+	table.sort(names)
+	return names
+end
+
+local steps = {
+	{name = "ready", run = function()
+		TZ_Check("the army has a plan", plan ~= nil, race)
+		AI_Enable(enemy, false)
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 30000) end
+		Player_SetMaxPopulation(me, CT_Personnel, 300)
+	end},
+}
+local function alone(name, men, takes)
+	local path = "sbps/races/" .. race .. "/" .. name .. ".lua"
+	local sg, before = nil, nil
+	TZ_Append(steps, {
+		{name = name .. ": put", wait = 1, run = function()
+			before = population()
+			sg = SGroup_CreateIfNotFound("tz_cp_squad")
+			SGroup_Clear(sg)
+			Util_CreateSquads(me, sg, BP_GetSquadBlueprint(path), TZ_NearStart(30, 10))
+		end},
+		{name = name .. ": counted", wait = 2, run = function()
+			local here = SGroup_CountSpawned(sg) > 0 and menOf(SGroup_GetSpawnedSquadAt(sg, 1)) or 0
+			TZ_Check(name .. ": " .. men .. " men take " .. takes .. " of the population", here == men and population() - before == takes,
+				here .. " men, population " .. before .. " -> " .. population())
+			SGroup_DestroyAllSquads(sg)
+		end},
+		{name = name .. ": gone", wait = 1, run = function()
+			if population() ~= before then TZ_Check(name .. ": the population falls back", false, before .. " -> " .. population()) end
+		end},
+	})
+end
+for _, name in ipairs(sorted(plan and plan.crews)) do alone(name, plan.crews[name], plan.crews[name]) end
+for _, name in ipairs(sorted(plan and plan.free)) do alone(name, plan.free[name], 0) end
+
+-- 2. The emplacements, one after the other.
+for index, name in ipairs(sorted(plan and plan.emplacements)) do
+	local men, before = plan.emplacements[name], nil
+	TZ_Append(steps, {
+		{name = name .. ": put", wait = 1, run = function()
+			before = population()
+			Util_CreateEntities(me, EGroup_Create("tz_cp_nest_" .. index), BP_GetEntityBlueprint("ebps/races/" .. race .. "/buildings/" .. name .. ".lua"), TZ_NearStart(40, 22 * index - 52), 1)
+		end},
+		{name = name .. ": counted", wait = 4, run = function()
+			TZ_Check(name .. ": its " .. men .. " men take " .. men .. " of the population", population() - before == men, "population " .. before .. " -> " .. population() .. "; " .. roll())
+		end},
+	})
+end
+TZ_Run(steps)

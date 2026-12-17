@@ -10,7 +10,7 @@
   "manpower": 600,
   "munition": 60,
   "fuel": 0,
-  "population": 12,
+  "population": 6,
   "production_seconds": 75,
   "reinforcement_cost_fraction": 0.5,
   "range_multiplier": 3,

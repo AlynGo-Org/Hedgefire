@@ -3,7 +3,7 @@
  "design": "docs/veterancy.md",
  "revision": 2,
  "summary": {
-  "squads": 446,
+  "squads": 447,
   "written_here": 239,
   "written_by_other_builds": [
    "sbps/races/allies/soldiers/engineer_infantry.rgd",
@@ -55,6 +55,7 @@
    "sbps/races/allies/vehicles/autocar_75mm_squad.rgd",
    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_rangers_squad.rgd",
    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
+   "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
    "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
    "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
    "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
@@ -218,14 +219,14 @@
    "line_infantry": 93,
    "machine_gun": 21,
    "anti_tank_gun": 57,
-   "artillery": 66,
+   "artillery": 67,
    "light_vehicle": 115,
    "sniper": 7,
    "tank": 85,
    "officer": 2
   },
   "earning": {
-   "combat": 218,
+   "combat": 219,
    "panzer_elite_paths": 116,
    "purchase": 112
   },
@@ -1133,7 +1134,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad_starting_position.rgd",
-   "sha256": "5b6dd16690e833994f746847e53a4b900ab2e25cf27de6cb0d534c5e09d42e6e"
+   "sha256": "4963cc7e37636c77abc66301bed36cd6e618a7139af9a9cf899fe3670127d560"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/henschel_ground_squad.rgd",
@@ -9098,6 +9099,34 @@
     "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
     "received_damage_modifier x0.85 (received_damage times 0.85)",
     "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+   "kind": "artillery",
+   "earning": "combat",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "range_weapon_modifier x1.5 @hardpoint_02 (range x1.5 stock (hardpoint_02))",
+    "range_weapon_modifier x1.5 @hardpoint_05 (range x1.5 stock (hardpoint_05))",
+    "ability_max_range_modifier +125 @ally_howitzer_barrage_ability (range 250 -> 375 ally_howitzer_barrage_ability)",
+    "ability_max_range_modifier +112.5 @ally_howitzer_barrage_ability_nebel (range 225 -> 337.5 ally_howitzer_barrage_ability_nebel)",
+    "ability_recharge_time_modifier x0.7 @ally_howitzer_barrage_ability (recharge x0.7 ally_howitzer_barrage_ability)",
+    "ability_recharge_time_modifier x0.7 @ally_howitzer_barrage_ability_nebel (recharge x0.7 ally_howitzer_barrage_ability_nebel)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },

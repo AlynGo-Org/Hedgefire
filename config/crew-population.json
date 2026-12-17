@@ -1,0 +1,33 @@
+{
+  "design": "docs/crew-population.md",
+  "note": "A weapon its crew serves takes as much of the population cap as it has men (the owner, 2026-12-17). Every team weapon entity takes none; `crews` are the soldiers that counted for another number than one; `emplacements` the buildings that counted beside the crew they come with.",
+  "crews": [
+    "ebps/races/allies/soldiers/machine_gun_crew_50cal.rgd",
+    "ebps/races/allies/soldiers/machine_gun_crew_82nd.rgd",
+    "ebps/races/allies/soldiers/mortar_gunner_m1_81mm.rgd",
+    "ebps/races/allies_commonwealth/soldiers/mortar_2inch_gunner.rgd",
+    "ebps/races/allies_commonwealth/soldiers/mortar_4_2_inch_gunner.rgd",
+    "ebps/races/axis_panzer_elite/soldiers/weapon_crew_120mm.rgd",
+    "ebps/races/axis_panzer_elite/soldiers/weapon_crew_50mm.rgd",
+    "ebps/races/axis_panzer_elite/soldiers/weapon_flak_crew.rgd"
+  ],
+  "emplacements": [
+    "ebps/races/allies/buildings/anti_tank_gun_nest.rgd",
+    "ebps/races/allies/buildings/howitzer_gun_nest.rgd",
+    "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd",
+    "ebps/races/allies/buildings/mortar_gun_nest.rgd",
+    "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
+    "ebps/races/axis/buildings/howitzer_gun_nest.rgd"
+  ],
+  "free_crews_note": "The anti-aircraft guns an Axis HQ starts with cost no population, men and gun, as in the stock game. The Panzer Elite's share their crewman with the guns a player makes, so they take a copy of him that stays free.",
+  "free_crews": {
+    "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad_starting_position.rgd": {
+      "from": "ebps/races/axis_panzer_elite/soldiers/weapon_flak_crew.rgd",
+      "to": "ebps/races/axis_panzer_elite/soldiers/hedgefire_weapon_flak_crew_starting.rgd"
+    }
+  },
+  "free_squads": [
+    "sbps/races/axis/vehicles/flak38_quad20mm_aagun_squad_starting_position.rgd",
+    "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad_starting_position.rgd"
+  ]
+}

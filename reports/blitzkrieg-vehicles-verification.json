@@ -19303,6 +19303,12 @@
       ]
     },
     {
+      "file": "ebps/races/allies/buildings/anti_tank_gun_nest.rgd",
+      "layers": [
+        "crew population"
+      ]
+    },
+    {
       "file": "sbps/races/allies/vehicles/m5_76mm_gunnest_squad.rgd",
       "layers": [
         "veterancy",
@@ -19313,7 +19319,8 @@
     {
       "file": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
       "layers": [
-        "crew flight"
+        "crew flight",
+        "crew population"
       ]
     },
     {
@@ -19348,6 +19355,12 @@
       ]
     },
     {
+      "file": "ebps/races/allies/buildings/howitzer_gun_nest.rgd",
+      "layers": [
+        "crew population"
+      ]
+    },
+    {
       "file": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
       "layers": [
         "Blitzkrieg ranks 4 and 5 removed",
@@ -19366,6 +19379,12 @@
       "file": "ebps/races/allies/buildings/allies_slit_trench.rgd",
       "layers": [
         "structure occupants"
+      ]
+    },
+    {
+      "file": "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd",
+      "layers": [
+        "crew population"
       ]
     },
     {
@@ -19482,6 +19501,12 @@
         "Blitzkrieg ranks 4 and 5 removed",
         "veterancy",
         "unit icon"
+      ]
+    },
+    {
+      "file": "ebps/races/allies/buildings/mortar_gun_nest.rgd",
+      "layers": [
+        "crew population"
       ]
     },
     {
@@ -25414,7 +25439,7 @@
       "file": "ebps/races/allies/buildings/anti_tank_gun_nest.rgd",
       "from": "ebps/races/allies/buildings/anti_tank_gun_nest.rgd",
       "gates": 0,
-      "sha256": "f7d890342ab1cec47a78635ed3c93655a647be1baa3785c7377a58d35712023e"
+      "sha256": "14364ceb32db7ea88ff1c4dfd952ee1d5c447d146404f103b3195e05e86b91e0"
     },
     {
       "file": "sbps/races/allies/vehicles/m5_76mm_gunnest_squad.rgd",
@@ -25426,7 +25451,7 @@
       "file": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
       "from": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
       "gates": 0,
-      "sha256": "6792cf7d77aa94c57b34b6e171746f3158f78372151ecaac27be3d7167381a37"
+      "sha256": "5247ae91ff42514dc42e7ac605f1bede09ae11702384df626d177c025e13dfef"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.rgd",
@@ -25468,7 +25493,7 @@
       "file": "ebps/races/allies/buildings/howitzer_gun_nest.rgd",
       "from": "ebps/races/allies/buildings/howitzer_gun_nest.rgd",
       "gates": 0,
-      "sha256": "1cc33089a42628073e7cb24ab2aeed867fce4062d6e9c53cbe5ba8e6ab726779"
+      "sha256": "9af82ed545d3f0a614172bb96cec334c38edd55b08325ee9124f1f4f43a9394f"
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
@@ -25558,7 +25583,7 @@
       "file": "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd",
       "from": "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd",
       "gates": 0,
-      "sha256": "2f803067e4fb9868e7cf2d82ba24382cbdaba22b0e864b6b744df39b152c0456"
+      "sha256": "5265b7b033a33ff5c92f09b869ef59424028bac41dff6063236997c92d586cf5"
     },
     {
       "file": "weapon/allies/small_arms/machine_gun/heavy_machine_gun/m2hb_tripod_dummy.rgd",
@@ -26422,7 +26447,7 @@
       "file": "ebps/races/allies/buildings/mortar_gun_nest.rgd",
       "from": "ebps/races/allies/buildings/mortar_gun_nest.rgd",
       "gates": 0,
-      "sha256": "066ab83abecd3993081b860e68187af2c3c50d4b7055ec84ea9025d4512c1fed"
+      "sha256": "7dabd90c0b003e8909db30dbc7d8931bf4f6c3e25e8d726b83f2d847fdebe785"
     },
     {
       "file": "upgrade/emplacement_smoke_upgrade.rgd",

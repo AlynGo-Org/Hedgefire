@@ -1,7 +1,7 @@
 {
-  "note": "Hedgefire's engine module: the stock WW2Mod.dll 2.602 whose reinforcement code lets a held squad reinforce wherever it could outside, while its hold has room for one soldier more, and seats the new soldier inside (docs/base-reinforcement.md); whose retreating squads take a new retreat order (docs/smart-retreat.md); whose lobby options include Hedgefire's (docs/game-options.md); whose scripts can press one of the local player's ability buttons (docs/menu-reset.md); and whose crews' picked-up weapons go to their free men, not to the gun or the men serving it (docs/squad-weapons.md). Addresses are virtual addresses at the preferred base 0x10000000.",
-  "version": 7,
-  "version_note": "Raised with every change to the sites: 1, held squads reinforce (2026-11-30); 2, a retreating squad takes a new retreat order (2026-12-05); 3, Hedgefire's lobby options (2026-12-06); 4, a retreat's target is the nearest reinforcement point the smart retreat publishes (2026-12-07); 5, that point's position is the target, so the retreat ends well inside its radius (2026-12-11); 6, a script presses one of the local player's ability buttons, sent to every machine as a click is (2026-12-16); 7, a crew's picked-up weapons go to its free men, not to the gun or the men serving it (2026-12-16).",
+  "note": "Hedgefire's engine module: the stock WW2Mod.dll 2.602 whose reinforcement code lets a held squad reinforce wherever it could outside, while its hold has room for one soldier more, and seats the new soldier inside (docs/base-reinforcement.md); whose retreating squads take a new retreat order (docs/smart-retreat.md); whose lobby options include Hedgefire's (docs/game-options.md); whose scripts can press one of the local player's ability buttons (docs/menu-reset.md); and whose crews' picked-up weapons go to their free men, not to the gun or the men serving it (docs/squad-weapons.md); and whose map shows the experience a kill earns also once the whole commander tree is bought (docs/company-commanders.md). Addresses are virtual addresses at the preferred base 0x10000000.",
+  "version": 8,
+  "version_note": "Raised with every change to the sites: 1, held squads reinforce (2026-11-30); 2, a retreating squad takes a new retreat order (2026-12-05); 3, Hedgefire's lobby options (2026-12-06); 4, a retreat's target is the nearest reinforcement point the smart retreat publishes (2026-12-07); 5, that point's position is the target, so the retreat ends well inside its radius (2026-12-11); 6, a script presses one of the local player's ability buttons, sent to every machine as a click is (2026-12-16); 7, a crew's picked-up weapons go to its free men, not to the gun or the men serving it (2026-12-16); 8, the experience of a kill is shown also once the whole commander tree is bought (2026-12-17).",
   "stock": {"file": "WW2Mod.dll", "sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436"},
   "output": "Hedgefire/HedgefireMod.dll",
   "sites": [
@@ -70,6 +70,9 @@
     "ticker": "VPTK",
     "note": "ModDllSetup's option table: per option its id, label, help, default value, value count, a flag for numeric values (0: string ids) and its value list. Moved into .hfdata with Hedgefire's five options after the stock seven, and the ticker's list extended (docs/game-options.md, 'What exists')."
   },
+  "byte_sites": [
+    {"va": "0x10187FD3", "stock": "751F", "bytes": "9090", "purpose": "the number over a kill (0x10187F10): the stock game skips the experience once the player owns every upgrade of his commander tree (0x10242730)"}
+  ],
   "disp_sites": [
     {"va": "0x1035490D", "stock": "8B048DE0974910", "at": 3, "field": 0, "purpose": "slot +0xC4: an option's id by index"},
     {"va": "0x10356354", "stock": "3990E0974910", "at": 2, "field": 0, "purpose": "the id lookup at 0x10356350"},

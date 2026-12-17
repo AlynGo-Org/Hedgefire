@@ -1,9 +1,12 @@
--- Case: the experience a kill earns is shown on the map ("+10 xp") also once the player holds every command point
--- (the owner, 2026-12-17; docs/company-commanders.md, "Command points").
+-- Case: the experience a kill earns is shown on the map ("+10 xp") also once the player holds every command point, and
+-- once every point is spent and the commander tree is complete (the owner, 2026-12-17; docs/company-commanders.md,
+-- "Command points").
 --   python scripts/run-runtime-test.py experience_at_limit --race allies --enemy-race allies   (the army whose limit is 30)
--- The tester is given command points up to the game's limit for them, then its tank kills a weakened motorcycle, and
--- another one. Checks: the player's experience (RT_Action) grows by each kill, without which the game shows nothing;
--- both kills captured a moment after, for a look at the green number.
+-- The tester is given command points up to the game's limit for them, then its tank kills a weakened infantry squad, and
+-- another one, and a third after its Infantry tree is bought whole. Checks: the player's experience (RT_Action) grows by
+-- each of the first two kills, without which the game shows nothing; with the tree complete the game keeps no experience
+-- any more (it sets it to 0), so there only the number tells. The first and the last man's death are captured a moment after, for a look at the
+-- green number: without the engine module's byte site 0x10187FD3 the third capture has none.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 
@@ -13,8 +16,13 @@ local enemy = nil
 for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
 local tank = SGroup_Create("tz_eal_tank")
 local prey = nil
-local before = nil
+local before, men = nil, 0
 local function experience() return Player_GetResource(me, RT_Action) end
+-- The US Infantry tree's nodes, the company's own upgrade first.
+local TREE = {"allied_infantry", "hedgefire_bk_allied_infantry_00", "hedgefire_bk_allied_infantry_10", "allied_infantry_20", "allied_infantry_30",
+	"hedgefire_bk_allied_infantry_01", "allied_infantry_21", "hedgefire_bk_allied_infantry_02", "hedgefire_bk_allied_infantry_12",
+	"hedgefire_bk_allied_infantry_11", "allied_infantry_31", "allied_infantry_22", "allied_infantry_03", "allied_infantry_13", "allied_infantry_32",
+	"allied_infantry_23", "allied_infantry_33"}
 local steps = {
 	{name = "placed", run = function()
 		AI_Enable(enemy, false)
@@ -23,22 +31,38 @@ local steps = {
 		TZ_Log("info", "command points at the start " .. Player_GetResource(me, RT_Command) .. ", experience " .. experience())
 	end},
 }
-for _, stage in ipairs({{name = "few points", points = 0}, {name = "every point", points = LIMIT}}) do
+for _, stage in ipairs({{name = "few points", points = 0}, {name = "every point", points = LIMIT}, {name = "whole tree", points = 0, tree = true}}) do
 	TZ_Append(steps, {
-		{name = stage.name .. ": given", wait = 2, run = function() Player_SetResource(me, RT_Command, stage.points) end},
+		{name = stage.name .. ": given", wait = 2, run = function()
+			Player_SetResource(me, RT_Command, stage.points)
+			if not stage.tree then return end
+			local missing = {}
+			for _, node in ipairs(TREE) do Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. node .. ".lua")) end
+			for _, node in ipairs(TREE) do if not Player_HasUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. node .. ".lua")) then table.insert(missing, node) end end
+			TZ_Check("every node of the tree is bought", table.getn(missing) == 0, table.concat(missing, ", "))
+		end},
 		{name = stage.name .. ": prey", wait = 2, run = function()
 			TZ_Log("info", stage.name .. ": holds " .. Player_GetResource(me, RT_Command) .. " points")
 			before = experience()
-			prey = SGroup_CreateIfNotFound("tz_eal_prey_" .. stage.points)
-			Util_CreateSquads(enemy, prey, BP_GetSquadBlueprint("sbps/races/axis/vehicles/motorcycle_squad.lua"), TZ_NearStart(38, 100))
-			pcall(Squad_SetRetaliationPlan, SGroup_GetSpawnedSquadAt(prey, 1), "empty-plan")
-			Entity_SetHealth(Squad_EntityAt(SGroup_GetSpawnedSquadAt(prey, 1), 0), 0.05)
+			prey = SGroup_CreateIfNotFound("tz_eal_prey_" .. (string.gsub(stage.name, " ", "_")))
+			Util_CreateSquads(enemy, prey, BP_GetSquadBlueprint("sbps/races/axis/soldiers/volksgrenadier_squad.lua"), TZ_NearStart(38, 100))
+			local squad = SGroup_GetSpawnedSquadAt(prey, 1)
+			pcall(Squad_SetRetaliationPlan, squad, "empty-plan")
+			pcall(Squad_SetReactionPlan, squad, "empty-plan")
+			men = Squad_Count(squad)
+			for i = 0, men - 1 do Entity_SetHealth(Squad_EntityAt(squad, i), 0.05) end
 			Camera_FocusOnPosition(TZ_NearStart(38, 100), false)
 			Cmd_Attack(tank, prey)
 		end},
-		{name = stage.name .. ": killed", poll = function() return SGroup_TotalMembersCount(prey) == 0 end, timeout = 60},
+		{name = stage.name .. ": a man killed", poll = function() return SGroup_TotalMembersCount(prey) < men end, timeout = 60},
 		{name = stage.name .. ": captured", run = function() TZ_Capture((string.gsub(stage.name, " ", "-"))) end},
+		{name = stage.name .. ": killed", poll = function() return SGroup_TotalMembersCount(prey) == 0 end, timeout = 60},
+		{name = stage.name .. ": captured again", run = function() TZ_Capture((string.gsub(stage.name, " ", "-")) .. "-last") end},
 		{name = stage.name .. ": earned", wait = 5, run = function()
+			if stage.tree then
+				TZ_Log("info", "the tree complete: " .. before .. " to " .. experience() .. " experience, " .. Player_GetResource(me, RT_Command) .. " points; look at the capture")
+				return
+			end
 			TZ_Check(stage.name .. ": the kill earns experience, which the map shows", experience() > before,
 				before .. " to " .. experience() .. ", " .. Player_GetResource(me, RT_Command) .. " points")
 		end},

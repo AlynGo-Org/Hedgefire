@@ -77,8 +77,9 @@ friendly spotting or the native ground-targeted barrage.
 
 ## Price and production
 
-Initial loadout totals are **600 manpower, 60 munitions, no fuel, 12 population**
-and **75 seconds**. Each human contributes 100 manpower, 10 munitions, 2 population
+Initial loadout totals are **600 manpower, 60 munitions, no fuel, 6 population**
+and **75 seconds** (12 population until 2026-12-17: [crew-population.md](crew-population.md)).
+Each human contributes 100 manpower, 10 munitions, 1 population
 and 12.5 seconds. The mortar prop has no separate resource/population cost.
 Reinforcement costs 50% of a member's price: 50 manpower and 5 munitions, taking
 12.5 seconds before external modifiers.
