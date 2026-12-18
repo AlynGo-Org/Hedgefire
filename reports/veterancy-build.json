@@ -478,7 +478,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
-   "sha256": "4a03b58c5d09f075f1bbbd8c2402e2e07ea2245003bc10b87056c2c2352d0d93"
+   "sha256": "8efec3e41244d7d971f627efe36c3a09fa68c68694e9af895a1745499d72776a"
   },
   {
    "file": "sbps/races/allies/vehicles/m10_tank_destroyer_reinforcement.rgd",
@@ -486,7 +486,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m18_hellcat.rgd",
-   "sha256": "fd6b3347e1b66fb8c1dae7f20dee64d1dd98a618dea08054c3f1f76f886e4bdb"
+   "sha256": "21a385d35ef0f9c2e6f31afa2d478d6735da52f3d8a7d47fc4a182cd81dda0de"
   },
   {
    "file": "sbps/races/allies/vehicles/m18_hellcat_reinforcement.rgd",
@@ -526,7 +526,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
-   "sha256": "0a93342177a6b93ac76a81af5a0195d9b53f8c874cdcfe4cfa58fd3cbf752da7"
+   "sha256": "5ba51fed2b821cc64310b578f069144872193576be212871b5972808226ae346"
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad_calliope.rgd",
@@ -898,7 +898,7 @@
   },
   {
    "file": "sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd",
-   "sha256": "2a41099523d6e2287e7d4961da00c6e45425a32b565bd69bb3e831d0497bf473"
+   "sha256": "8bc8d35c711046f676a1f51043405eda529ee17c601c7324ca8040e43cdea89a"
   },
   {
    "file": "sbps/races/axis/vehicles/panther_sp_m12_squad.rgd",
@@ -906,11 +906,11 @@
   },
   {
    "file": "sbps/races/axis/vehicles/panther_squad.rgd",
-   "sha256": "f0bce43247a8cd6e5b08cd368bbcc56a8d205be1fc16efae212673573537c317"
+   "sha256": "afbcd9f831c030c6ecb5233c2f4d480da5bfcf19a671e7424e15b2fe3449ea8b"
   },
   {
    "file": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
-   "sha256": "e6fb7f05f6cfae45875f8ada4b55e88a576c69dec9040c6d64da3fe48a77fd88"
+   "sha256": "d9f1f4c80988f4d48bcd77517d26b54868a5200d22d50d4d5c7789281db47dc0"
   },
   {
    "file": "sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.rgd",
@@ -942,7 +942,7 @@
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad.rgd",
-   "sha256": "bf7638c352a886ff241df26fefa04a3d3c187eafad997103d40b3ca908ec3048"
+   "sha256": "3e6e65d2561c300095070fc3dc6bed21844d5b7422c4fa5e37950a36951939a0"
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad_sp_heavycrush.rgd",
@@ -962,7 +962,7 @@
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_squad.rgd",
-   "sha256": "df9b89616cc263c6112ecd06f1ab28a1e5fb4a74a495fbaebd93f48f9d2f5ddf"
+   "sha256": "898d04094656b37f718b575a3af40b8ab3177c0f48c8fd792146c86bdae74fe9"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_squad_reinforcement.rgd",
@@ -1170,7 +1170,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hetzer_squad.rgd",
-   "sha256": "86b38aa76fc4288d560ef0ade4ca0f96892c851e8d59c98b6bad0ee3385df76c"
+   "sha256": "da5309087b85e9ea1daa78b6849b123b325c4afd26e42c11ed6473b3b2b7726d"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hotchkiss_squad.rgd",
@@ -1178,7 +1178,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hummel_squad.rgd",
-   "sha256": "3e76a9a687d81fcc19bdb2d7f3d59a36b25a4f5e7f48e97988d40614a7bfb914"
+   "sha256": "c90df704ef90c58432ede72101e3b8b60cf4e8075451b6bde23d848c6026a114"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad.rgd",
@@ -1186,7 +1186,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/marderiii_squad.rgd",
-   "sha256": "2f693cb28356ae6a9e247f244cee6e62b7a54f5a5f031993078dcf0deb897f84"
+   "sha256": "fc8167d6792c28534b9e3a3f8ac7859f3132c64b973bc65ac5621ebf0c3bf67c"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panther_squad.rgd",
@@ -1218,7 +1218,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/wirblewind_flak_panzer_squad.rgd",
-   "sha256": "e4223dba95ef4f5e2fd13d2e3ef1988512f596b37065a7b0047d666c3f5e03e5"
+   "sha256": "da39ce90e5e3aecfcf1b03b37bcd97edf628aa2d2566b4726ab82304bed069c5"
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_infantry_4.rgd",
@@ -7869,6 +7869,7 @@
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
     "ability_max_range_modifier +57.5 @panzer_elite_howitzer_barrage_ability (range 115 -> 172.5 panzer_elite_howitzer_barrage_ability)",
+    "ability_max_range_modifier +105 @panzer_elite_howitzer_barrage_ability_fes (range 210 -> 315 panzer_elite_howitzer_barrage_ability_fes)",
     "ability_max_range_modifier +100 @panzer_elite_howitzer_barrage_ability_improved (range 200 -> 300 panzer_elite_howitzer_barrage_ability_improved)"
    ],
    "written_by": "build-veterancy.js"

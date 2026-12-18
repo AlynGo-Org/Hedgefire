@@ -2495,6 +2495,11 @@
    "bytes": 1508
   },
   {
+   "file": "art/actions/weapons/splash_damage/shockwave_tank_hetzer.action",
+   "sha256": "5a5c7804017e6dec0ffec43702bbd0db57646cd053b6622df6ddb5ea69c84bf2",
+   "bytes": 1529
+  },
+  {
    "file": "art/actions/weapons/splash_damage/shockwave_tank_jagdpanther.action",
    "sha256": "064c8955d94b8d37ace107302e39d5863d12069d6da7efbcae8a7ce2e5024385",
    "bytes": 1221
@@ -2543,6 +2548,11 @@
    "file": "art/actions/weapons/splash_damage/shockwave_tank_m10.action",
    "sha256": "f3bc7e185975c2575da012da20043468c47ec16e97b6f83be144325cf94baaed",
    "bytes": 1514
+  },
+  {
+   "file": "art/actions/weapons/splash_damage/shockwave_tank_m18.action",
+   "sha256": "7bbe075b7b91970b0050b4da461c4ee1c6c5b6967725a3a73be48291766c4691",
+   "bytes": 1499
   },
   {
    "file": "art/actions/weapons/splash_damage/shockwave_tank_m26.action",
@@ -16085,6 +16095,11 @@
    "bytes": 16999
   },
   {
+   "file": "art/ui/ingame/abilities/ability_aphe_shell.rgt",
+   "sha256": "74a3a7ce1441c86b75d4178b8ac51a76d5b0d60b869c26aa67d18df4c9b55a7e",
+   "bytes": 3433
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_assault_fallshirmjager_lehr.rgt",
    "sha256": "e8f3424b7eec3253706c02193d4199c3e5bfff4dafd18f288a23904f670f264b",
    "bytes": 16999
@@ -16708,6 +16723,11 @@
    "file": "art/ui/ingame/abilities/icon_vehicle_nerfed_mode.rgt",
    "sha256": "031c45f95222bfbc915ffc4af67c04fcec5e8fb74dd8b9175c6f194b25bd4e55",
    "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/abilities/infantry_reinforcement-tanks.rgt",
+   "sha256": "708de4206174257c906ad3c0caae258b31992939fbbdfe740fcae98eaf4bd33c",
+   "bytes": 3788
   },
   {
    "file": "art/ui/ingame/abilities/panzergrenadier_light_armor_buff_unlock.rgt",
@@ -19070,6 +19090,11 @@
    "bytes": 16998
   },
   {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_sherman_firefly_treads_armor.rgt",
+   "sha256": "1df57cabec9eb04ed0cee0d17245b619451b9d1497c7051fa6a09336b9a0b9dd",
+   "bytes": 16999
+  },
+  {
    "file": "art/ui/ingame/upgrades/icon_upgrade_cmnw_tulip_rockets.rgt",
    "sha256": "3af7d8caad177c6716957965326622c5e97f6c2fe4d6dd2fb0eb12002ce63bbc",
    "bytes": 16999
@@ -20125,7 +20150,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 541559617,
+ "bytes": 541586865,
  "missing": [
   {
    "texture": "art/models/environment/art_ambient/objects/defenses/pantherturm_new/model/tex_pantherturm_ocl.rgt",

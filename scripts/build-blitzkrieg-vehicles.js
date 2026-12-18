@@ -176,7 +176,13 @@ function copyAll(gatePolicy) {
   for (const relative of config.crew_files ?? []) copy(relative, null);
   // The Company Commander trees, last.
   for (const seed of companyCommanders.seeds()) {
-    for (const relative of [...seed.trees, ...seed.abilities, ...seed.orders, ...seed.entities]) copy(relative, null);
+    // A Blitzkrieg file another build already wrote (the teams' tankmoving_penalties, which the stock tanks' orders name too) is theirs.
+    for (const relative of [...seed.trees, ...seed.abilities, ...seed.orders, ...seed.entities]) {
+      if (!stockHas(relative) && copier.kindOf(relative) === 'known') continue;
+      // A stock file Blitzkrieg leaves as it is (the smoke launcher a stock tank's order names) is the stock game's.
+      if (stockHas(relative) && !bkFile(relative)) continue;
+      copy(relative, null);
+    }
     for (const medals of Object.values(companyCommanders.config.armies[seed.army].rewards ?? {})) for (const medal of medals) copy(medal, null);
   }
   return {copier, squads, rewards, toggles};
@@ -308,6 +314,8 @@ for (const spec of Object.values(companyCommanders.config.armies)) for (const [o
 const SQUAD_PAGE = 'upgrade\\ability_lock_out_submenue.lua';
 const namesUpgrade = (node, wanted) => node.reference === 'requirements\\required_player_upgrade.lua' && Boolean(get(node, 'upgrade_name')) && wanted(toRelative(get(node, 'upgrade_name')));
 for (const spec of Object.values(companyCommanders.config.armies)) for (const order of new Set(Object.values(spec.added_orders ?? {}).flat())) {
+  // An order another build wrote (the teams' tankmoving_penalties) keeps its own requirements.
+  if (!files.has(companyCommanders.copyPath(order))) continue;
   const requirements = lib.fieldAt(files.get(companyCommanders.copyPath(order)).data, ['ability_bag', 'requirements']).value;
   for (const entry of tables(requirements)) {
     if (entry.value.reference === 'requirements\\required_squad_upgrade.lua' && get(entry.value, 'upgrade_name') === SQUAD_PAGE) entry.value = lib.instance('requirements\\required_none.lua');
@@ -321,7 +329,7 @@ for (const spec of Object.values(companyCommanders.config.armies)) for (const or
 for (const spec of Object.values(companyCommanders.config.armies)) for (const [unit, upgrades] of Object.entries(spec.added_upgrades ?? {})) {
   if (!unit.startsWith('sbps/')) continue;
   const men = tables(get(get(lib.parse(lib.readVanilla(unit)).gameData, 'squad_loadout_ext'), 'unit_list')).filter(row => get(get(row.value, 'type'), 'type')).reduce((sum, row) => sum + (get(row.value, 'num') ?? 1), 0);
-  for (const upgrade of upgrades) for (const entry of tables(lib.fieldAt(files.get(companyCommanders.copyPath(upgrade)).data, ['upgrade_bag', 'requirements']).value)) {
+  for (const upgrade of upgrades.filter(one => files.has(companyCommanders.copyPath(one)))) for (const entry of tables(lib.fieldAt(files.get(companyCommanders.copyPath(upgrade)).data, ['upgrade_bag', 'requirements']).value)) {
     if (entry.value.reference === 'requirements\\required_number_of_squad_members.lua' && get(entry.value, 'number_of_members') > men) lib.setField(entry.value, 'number_of_members', men);
   }
 }

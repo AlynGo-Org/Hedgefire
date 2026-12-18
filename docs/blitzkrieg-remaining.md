@@ -7,8 +7,8 @@ Blitzkrieg's weapons ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)), its crewe
 ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md)) and its Tank Commander ([tank-commander.md](tank-commander.md)).
 
 Status: **all seven groups chosen by the owner on 2026-12-16** ([decisions](#decisions-owner-2026-12-16)); the commander
-trees of all four armies are built ([company-commanders.md](company-commanders.md)); the
-other groups come next ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
+trees of all four armies are built ([company-commanders.md](company-commanders.md)), and the stock tanks' orders and
+rounds ([group 1](#as-built-2026-12-18)); the other groups come next ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
 
 ## Decisions (owner, 2026-12-16)
 
@@ -41,6 +41,44 @@ Blitzkrieg's copied tanks brought theirs; the stock tanks beside them lack them.
 | Firefly, Stuart, Cromwell, Churchill | APDS and high explosive rounds, the Firefly's long-range shot and track-link armour, the Cromwell's counter-fire, direct fire |
 | Panther, Tiger, Panzer IV, StuG IV, Ostwind | PzGr. 40 and high explosive rounds, smoke, rapid shots, the Tiger's long-range shot and tank shock, the StuG's ambush, armour skirts, the Ostwind's anti-aircraft position |
 | Hetzer, Marder III | PzGr. 40, hollow charge and high explosive rounds, the Marder's ambush, machine gun suppression |
+
+**Decided (owner, 2026-12-18), after the inventory of each tank's orders, rounds and upgrades:** Blitzkrieg's orders, rounds and
+upgrades go onto the stock tanks, whose own numbers (armour, gun, price, speed) stay Hedgefire's; Blitzkrieg's always-on tank
+mechanics come with them (the accuracy penalty on the move, infantry taking cover behind a tank, the auras), so that the stock tanks
+match the copied vehicles beside them.
+
+### As built (2026-12-18)
+
+Per stock tank, what it takes is listed in [config/stock-tank-orders.json](../config/stock-tank-orders.json), which
+`scripts/lib/company-commanders.js` joins to the commander trees' additions, so that the vehicles build writes and checks them: the
+orders (Blitzkrieg's always-on ones among them), the weapons the orders fire beside the main gun, the round and armour upgrades the
+squad sells, the rounds it holds as it comes, Blitzkrieg's unit types it lacks (which Blitzkrieg's abilities pick their targets by)
+and the Tiger's reinforcing of infantry (15 m, as its passive order says). The stock
+numbers (armour, gun, price, speed) stay Hedgefire's.
+
+- **Where the rounds are bought.** A round's upgrade asks for the ammunition support item, which Blitzkrieg's vehicle buildings give
+  every vehicle within 25 m: the US motor pools, the Wehrmacht support buildings, the Panzer Elite kommands, and for the British the
+  Royal Commandos' Tetrarch glider alone, as in Blitzkrieg. Hedgefire's stock buildings did not give it, so that the copied vehicles'
+  round upgrades could not be bought either; they give it now.
+- **Rulings** (each in the config's `rulings`): the stock Hellcat and Hetzer sell or hold the rounds their orders ask for, as
+  Blitzkrieg's own squads of them do (its stock squads do not, so the orders were dead in Blitzkrieg too); the Tiger's high explosive
+  round is taken from where the file is; the unit types are added, never swapped, so that nothing a stock order picks by them is
+  lost; the Churchills take nothing (no call brings them); speeds, crew animations and death effects stay Hedgefire's.
+- **Suspected, not settled: Blitzkrieg's ability price changes do nothing.** The Scorched Earth's munitions half-track (its 150 mm
+  resupply running, run `20261218T170417Z`) did not make a stock Hummel's FES barrage cheaper: 100 munitions paid, not 85, though the
+  Hummel had Blitzkrieg's unit type the resupply picks. Blitzkrieg changes ability prices with `ability_cost_munition_multiplier`
+  (also its VT rounds' surcharges and the US and Wehrmacht resupply trucks), a modifier the stock game never uses; the engine may
+  not apply it. A probe of that modifier alone would settle it.
+- **Not checked in game:** orders that need a rank or a wound (the Pershing's rapid shots, field repairs, the Firefly's and Tiger's
+  long-range shots, the Tiger's smoke and tank shock), cover (ambushes, the StuG's camouflage) or another tree's node (hull down).
+- **The AI** gives the new orders through the engine's tactics (classified in `config/ai-usage.json`, direct fire left off as a
+  player's own plan): in two watched games (`ai_usage --part rich`, `174431Z`, `175015Z`) the US used 7 of them (the Sherman's rounds and
+  suppression, the Pershing's and Hellcat's high explosive rounds, HVAP, field repairs), the Wehrmacht 6 (high explosive and PzGr. 40
+  shots, the Panther's rapid fire and smoke), the Panzer Elite 3 (the Hetzer's suppression, the Marder's shots), the British 1 (the
+  Stuart's rounds), counted per order, so that one another vehicle carries too (HVAP, field repairs, PzGr. 40) may have come
+  from it; the rest were on tanks the AI did not make in those games.
+- **Case:** `stock_tank_orders`, one part per army ([plan](plans/2026-12-18-stock-tank-orders.md#run-record)); manual scene
+  `--play stock_tank_orders --race <army>`.
 
 ## 2. Abilities and packages of the infantry
 

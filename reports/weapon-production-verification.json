@@ -1837,7 +1837,7 @@
     },
     {
       "file": "ebps/races/allies/buildings/motorpool.rgd",
-      "sha256": "3dc3f4bfd8bea13370a88bd3b299cc6f1a51f0a1616eff5d27aff9a56f1e612b"
+      "sha256": "63b6c09e8059cc3ab44ba8660d1cbeb6a0f245b8cc4291bbf05b81ccd240d6c1"
     },
     {
       "file": "ebps/races/allies/buildings/quarter_master.rgd",
@@ -1849,7 +1849,7 @@
     },
     {
       "file": "ebps/races/axis/buildings/platoon_support_building.rgd",
-      "sha256": "d70859eefb57f05aa3620de4879c5b0ac555e880e62f81e29b548103da3adbe3"
+      "sha256": "c2a14ee5a749b64436bb1ca977e2a4856b3b5afbd59440b640ae46684bc3dfd6"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd",
@@ -1857,15 +1857,15 @@
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd",
-      "sha256": "6983bad0680c7ff8ff4a94bb2b84eaa5e7ae6238eb66bd85010b25748eba0a81"
+      "sha256": "7664f3013a665bd8562c31fbc15490b1eb9bb042e577fbccbbce90435b5d523f"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd",
-      "sha256": "4a959b77f9b4ca4ffe957803865d5f2f9f3e1dfc9e3b0bcf45668780e7c98682"
+      "sha256": "f7eb5f42b0e6b366fca2f62a98128f99c6b838c93a90fa66fc976662d7d854fa"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd",
-      "sha256": "802180661dcc96c3bc23f0c0838c62e0d2bbb049875882066b8a47c40d9dae7c"
+      "sha256": "41645ef4c8cf44a97b70baeb30c545d1a0109475e0f906001ea05a5638f5862d"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/armoured_hq_squad.rgd",

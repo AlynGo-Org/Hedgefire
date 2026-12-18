@@ -9,7 +9,7 @@
     "houses": 261,
     "upgrades": 2
   },
-  "vehicles_left_out": 21,
+  "vehicles_left_out": 22,
   "engineers": 16,
   "scar": {
     "module": "Data/scar/hedgefire_smart_retreat.scar",

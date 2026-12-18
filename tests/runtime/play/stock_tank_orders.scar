@@ -1,0 +1,70 @@
+-- Manual test scene for Blitzkrieg's orders on the stock tanks (docs/blitzkrieg-remaining.md, group 1), for the player to play with
+-- each army:
+--   python scripts/run-runtime-test.py --play stock_tank_orders --race allies --enemy-race axis   (or --race allies_commonwealth;
+--   --race axis --enemy-race allies; --race axis_panzer_elite --enemy-race allies)
+-- A few seconds after the mission starts: plenty of resources, the map revealed, the opponent's AI off, the army's vehicle building
+-- whose support the rounds' upgrades ask for within 25 m (British: the Royal Commandos' Tetrarch glider, as in Blitzkrieg), every stock
+-- tank of the army beside it, the research their orders wait for (US: the Tank Depot and the smoke; Panzer Elite: the Tank Hunter
+-- nodes of the Hetzer's suppression), Grenadiers or riflemen two men short for the Tiger to reinforce, and enemy tanks and infantry
+-- 80 m out to shoot at. Select a tank: its orders and the rounds it can buy are on its card.
+-- Nothing quits: the player closes the game, and the runner then removes its temporary files.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local AV, CV = "sbps/races/allies/vehicles/", "sbps/races/allies_commonwealth/vehicles/"
+local GV, PV = "sbps/races/axis/vehicles/", "sbps/races/axis_panzer_elite/vehicles/"
+local ARMIES = {
+	allies = {support = "ebps/races/allies/buildings/2nd_motorpool.lua",
+		tanks = {AV .. "m4_sherman_squad", AV .. "m10_tank_destroyer", AV .. "m26_pershing_heavy_tank_build", AV .. "m18_hellcat", AV .. "m8_greyhound_squad"},
+		upgrades = {"upgrade/allies/research/tank_depot_upgrade", "upgrade/allies/armory_upgrade_smoke_screen"},
+		infantry = "sbps/races/allies/soldiers/rifleman_squad"},
+	allies_commonwealth = {support = "ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider_tetrarch.lua",
+		tanks = {CV .. "sherman_firefly_squad", CV .. "stuart_squad", CV .. "cromwell_squad", CV .. "tetrarch_squad"},
+		infantry = "sbps/races/allies_commonwealth/soldiers/tommy_squad"},
+	axis = {support = "ebps/races/axis/buildings/company_support_building.lua",
+		tanks = {GV .. "panther_squad", GV .. "tiger_squad", GV .. "panzer_iv_squad", GV .. "stug_iv_squad", GV .. "ostwind_flak_panzer_squad"},
+		infantry = "sbps/races/axis/soldiers/grenadier_squad"},
+	axis_panzer_elite = {support = "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.lua",
+		tanks = {PV .. "hetzer_squad", PV .. "marderiii_squad", PV .. "wirblewind_flak_panzer_squad", PV .. "hummel_squad"},
+		upgrades = {"upgrade/pe_tank_destroyer", "upgrade/hedgefire_bk_pe_tank_destroyer_02"},
+		infantry = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad"},
+}
+local army = ARMIES[Player_GetRaceName(me)]
+local stage = 0
+function TZ_PlayStockTankOrders()
+	stage = stage + 1
+	if stage == 1 then
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 9000)
+		Player_SetResource(me, RT_Munition, 5000)
+		Player_SetResource(me, RT_Fuel, 4000)
+		Player_SetMaxPopulation(me, CT_Personnel, 200)
+		Player_SetMaxPopulation(me, CT_Vehicle, 200)
+		for _, upgrade in ipairs(army.upgrades or {}) do Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint(upgrade .. ".lua")) end
+	elseif stage == 2 then
+		Util_CreateEntities(me, EGroup_Create("tz_play_sto_support"), BP_GetEntityBlueprint(army.support), TZ_NearStart(25, 16), 1)
+		-- The tanks in a row 10 m apart, all within the building's 25 m.
+		for i, tank in ipairs(army.tanks) do
+			Util_CreateSquads(me, SGroup_Create("tz_play_sto_tank_" .. i), BP_GetSquadBlueprint(tank .. ".lua"), TZ_NearStart(35, 10 * i - 20))
+		end
+		local short = SGroup_Create("tz_play_sto_infantry")
+		Util_CreateSquads(me, short, BP_GetSquadBlueprint(army.infantry .. ".lua"), TZ_NearStart(45, 30))
+		for i = 1, 2 do Entity_Kill(Squad_EntityAt(SGroup_GetSpawnedSquadAt(short, 1), 0)) end
+		local TARGETS = (Player_GetRaceName(enemy) == "axis") and {"sbps/races/axis/vehicles/panzer_iv_squad.lua", "sbps/races/axis/soldiers/volksgrenadier_squad.lua"}
+			or {"sbps/races/allies/vehicles/m4_sherman_squad.lua", "sbps/races/allies/soldiers/rifleman_squad.lua"}
+		for i, squad in ipairs(TARGETS) do
+			local group = SGroup_Create("tz_play_sto_target_" .. i)
+			Util_CreateSquads(enemy, group, BP_GetSquadBlueprint(squad), TZ_NearStart(115, 15 * i - 10))
+			pcall(Squad_SetRetaliationPlan, SGroup_GetSpawnedSquadAt(group, 1), "empty-plan")
+			pcall(Squad_SetReactionPlan, SGroup_GetSpawnedSquadAt(group, 1), "empty-plan")
+		end
+		Camera_FocusOnPosition(TZ_NearStart(35, 0), false)
+		TZ_Log("info", "play scene ready")
+		Rule_RemoveMe()
+	end
+end
+Rule_AddInterval(TZ_PlayStockTankOrders, 2)

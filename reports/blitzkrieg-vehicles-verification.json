@@ -7658,6 +7658,65 @@
       }
     },
     {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_oqf_75mm_cromwell_gun_he.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_oqf_75mm_cromwell_gun.rgd",
+      "ratios": {
+        "damage": 0.7333,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 0.3636
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.long": [
+          30,
+          40
+        ],
+        "damage.min": [
+          50,
+          64.1667
+        ],
+        "damage.max": [
+          60,
+          64.1667
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          2,
+          1.0909
+        ],
+        "reload.duration.max": [
+          2,
+          1.6364
+        ]
+      }
+    },
+    {
       "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun_he/m3_75mm_m4a4_sherman_gun_he.rgd",
       "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
       "ratios": {
@@ -7862,6 +7921,54 @@
         "reload.duration.max": [
           8,
           8.5
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun_longrange.rgd",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun.rgd",
+      "ranges": null,
+      "ratios": {
+        "damage": 1,
+        "accuracy": 2.1622,
+        "timings": {
+          "reload.duration": 0.4
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "damage.min": [
+          90,
+          125
+        ],
+        "damage.max": [
+          130,
+          125
+        ],
+        "accuracy.short": [
+          2,
+          1
+        ],
+        "accuracy.medium": [
+          2,
+          1
+        ],
+        "accuracy.long": [
+          2,
+          1
+        ],
+        "accuracy.distant": [
+          2,
+          1
+        ],
+        "reload.duration.min": [
+          3,
+          3.4
+        ],
+        "reload.duration.max": [
+          3,
+          3.4
         ]
       }
     },
@@ -9971,6 +10078,69 @@
       }
     },
     {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun_he/76mm_hellcat_gun_he.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.5714,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 0.7636
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          110,
+          137.5
+        ],
+        "damage.max": [
+          110,
+          137.5
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          4.2,
+          4.5818
+        ],
+        "reload.duration.max": [
+          4.2,
+          4.5818
+        ]
+      }
+    },
+    {
       "weapon": "weapon/allies/ballistic_weapon/tank_gun_he/m1a1c_76mm_sherman_gun_he.rgd",
       "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
       "ratios": {
@@ -10101,6 +10271,73 @@
         "reload.duration.max": [
           7,
           7.6364
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun_he/m3_75mm_m4_sherman_gun_he.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m3_75mm_m4_sherman_gun.rgd",
+      "ratios": {
+        "damage": 1.1429,
+        "accuracy": 0.9429,
+        "timings": {
+          "reload.duration": 1.0909
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          50,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          35,
+          40
+        ],
+        "range.mid.distant": [
+          45,
+          40
+        ],
+        "damage.min": [
+          80,
+          100
+        ],
+        "damage.max": [
+          80,
+          100
+        ],
+        "accuracy.short": [
+          1,
+          0.9429
+        ],
+        "accuracy.medium": [
+          0.9,
+          0.9429
+        ],
+        "accuracy.long": [
+          0.75,
+          0.7071
+        ],
+        "accuracy.distant": [
+          0.65,
+          0.7071
+        ],
+        "reload.duration.min": [
+          6,
+          6.5455
+        ],
+        "reload.duration.max": [
+          6,
+          6.5455
         ]
       }
     },
@@ -10363,6 +10600,65 @@
           6.5455
         ]
       }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/76mm_hellcat_gun_stun.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m6_37mm_greyhound_gun_staghound_stun.rgd",
+      "ratios": {
+        "damage": null,
+        "accuracy": 0.95,
+        "timings": {
+          "reload.duration": 4.2
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "accuracy.short": [
+          1,
+          0.95
+        ],
+        "accuracy.medium": [
+          1,
+          0.95
+        ],
+        "accuracy.long": [
+          0.9,
+          0.95
+        ],
+        "accuracy.distant": [
+          0.9,
+          0.95
+        ],
+        "reload.duration.min": [
+          4.2,
+          14.7
+        ],
+        "reload.duration.max": [
+          4.2,
+          14.7
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m10_smoke_launcher.rgd",
+      "kept": "no stock weapon of its role"
     },
     {
       "weapon": "weapon/allies/ballistic_weapon/tank_gun/m1a1c_76mm_gun_heat_jumbo.rgd",
@@ -11354,6 +11650,69 @@
         "reload.duration.max": [
           5,
           4.9091
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/allies/ballistic_weapon/tank_gun/m7_3in_m10_gun_heat.rgd",
+      "reference": "weapon/allies/ballistic_weapon/tank_gun/m7_3in_m10_gun.rgd",
+      "ratios": {
+        "damage": 1.1,
+        "accuracy": 2.1622,
+        "timings": {
+          "reload.duration": 0.9333
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          5,
+          0
+        ],
+        "range.max": [
+          60,
+          45
+        ],
+        "range.mid.long": [
+          40,
+          45
+        ],
+        "range.mid.distant": [
+          55,
+          45
+        ],
+        "damage.min": [
+          90,
+          123.75
+        ],
+        "damage.max": [
+          130,
+          123.75
+        ],
+        "accuracy.short": [
+          2,
+          1
+        ],
+        "accuracy.medium": [
+          2,
+          1
+        ],
+        "accuracy.long": [
+          2,
+          1
+        ],
+        "accuracy.distant": [
+          2,
+          1
+        ],
+        "reload.duration.min": [
+          4.2,
+          3.92
+        ],
+        "reload.duration.max": [
+          4.2,
+          3.92
         ]
       }
     },
@@ -13159,6 +13518,61 @@
         "reload.duration.max": [
           12,
           7.1176
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/axis_pe/ballistic_weapon/tank_gun/pak39_hetzer_gun_heat_c.rgd",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk37_pziv_short_barrel.rgd",
+      "ratios": {
+        "damage": 1.4,
+        "accuracy": 1,
+        "timings": {
+          "reload.duration": 0.5
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          60,
+          30
+        ],
+        "range.mid.short": [
+          15,
+          10
+        ],
+        "range.mid.medium": [
+          30,
+          20
+        ],
+        "range.mid.long": [
+          45,
+          30
+        ],
+        "range.mid.distant": [
+          55,
+          30
+        ],
+        "damage.min": [
+          90,
+          122.5
+        ],
+        "damage.max": [
+          120,
+          122.5
+        ],
+        "reload.duration.min": [
+          2.5,
+          2.25
+        ],
+        "reload.duration.max": [
+          3,
+          2.75
         ]
       }
     },
@@ -15796,6 +16210,141 @@
       }
     },
     {
+      "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_ostwind_gun_aa.rgd",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_ostwind_gun.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1,
+        "timings": {
+          "burst.rate_of_fire": 1.3333,
+          "burst.duration": 1.5,
+          "cooldown.duration": 0.125,
+          "reload.duration": 0.8333
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.short": [
+          15,
+          10
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          45,
+          40
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          25,
+          40
+        ],
+        "damage.max": [
+          35,
+          40
+        ],
+        "burst.rate_of_fire.min": [
+          4,
+          1.3333
+        ],
+        "burst.rate_of_fire.max": [
+          4,
+          1.3333
+        ],
+        "burst.duration.min": [
+          3,
+          4.5
+        ],
+        "burst.duration.max": [
+          3,
+          4.5
+        ],
+        "cooldown.duration.min": [
+          0.5,
+          0.0625
+        ],
+        "cooldown.duration.max": [
+          0.5,
+          0.0625
+        ],
+        "reload.duration.min": [
+          4,
+          3.3333
+        ],
+        "reload.duration.max": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_ostwind_gun_he.rgd",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk37_pziv_short_barrel.rgd",
+      "ratios": {
+        "damage": 0.4,
+        "accuracy": 0.6714,
+        "timings": {},
+        "fire_alike": false,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          60,
+          30
+        ],
+        "range.mid.short": [
+          20,
+          10
+        ],
+        "range.mid.medium": [
+          30,
+          20
+        ],
+        "range.mid.long": [
+          45,
+          30
+        ],
+        "range.mid.distant": [
+          55,
+          30
+        ],
+        "damage.min": [
+          25,
+          35
+        ],
+        "accuracy.short": [
+          0.9,
+          0.6714
+        ],
+        "accuracy.medium": [
+          0.75,
+          0.6714
+        ],
+        "accuracy.long": [
+          0.35,
+          0.5036
+        ],
+        "accuracy.distant": [
+          0.35,
+          0.5036
+        ]
+      }
+    },
+    {
       "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak38_20mm_flakpanzer_38_gun_aa.rgd",
       "reference": "weapon/axis/ballistic_weapon/tank_gun/flak38_20mm_light_gun.rgd",
       "ratios": {
@@ -16124,6 +16673,145 @@
         "cooldown.duration.max": [
           4.5,
           3.9375
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak38_wirblewind_aa.rgd",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/flak38_wirblewind.rgd",
+      "ratios": {
+        "damage": 1,
+        "accuracy": 1.14,
+        "timings": {
+          "burst.rate_of_fire": 1,
+          "burst.duration": 1,
+          "cooldown.duration": 1,
+          "reload.duration": 1
+        },
+        "fire_alike": true,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.max": [
+          60,
+          40
+        ],
+        "range.mid.short": [
+          15,
+          10
+        ],
+        "range.mid.medium": [
+          25,
+          20
+        ],
+        "range.mid.long": [
+          45,
+          40
+        ],
+        "range.mid.distant": [
+          55,
+          40
+        ],
+        "damage.min": [
+          25,
+          12
+        ],
+        "damage.max": [
+          30,
+          20
+        ],
+        "accuracy.short": [
+          1,
+          0.57
+        ],
+        "accuracy.medium": [
+          0.75,
+          0.57
+        ],
+        "accuracy.long": [
+          0.6,
+          0.399
+        ],
+        "accuracy.distant": [
+          0.5,
+          0.399
+        ],
+        "burst.rate_of_fire.min": [
+          4,
+          6
+        ],
+        "burst.rate_of_fire.max": [
+          4,
+          6
+        ],
+        "burst.duration.min": [
+          3,
+          2
+        ],
+        "burst.duration.max": [
+          3,
+          2.5
+        ]
+      }
+    },
+    {
+      "weapon": "weapon/axis/ballistic_weapon/tank_gun/flak38_wirblewind_he.rgd",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/kwk37_pziv_short_barrel.rgd",
+      "ratios": {
+        "damage": 0.3667,
+        "accuracy": 0.7143,
+        "timings": {},
+        "fire_alike": false,
+        "hit_alike": true
+      },
+      "changes": {
+        "range.min": [
+          10,
+          0
+        ],
+        "range.max": [
+          60,
+          30
+        ],
+        "range.mid.short": [
+          20,
+          10
+        ],
+        "range.mid.medium": [
+          30,
+          20
+        ],
+        "range.mid.long": [
+          45,
+          30
+        ],
+        "range.mid.distant": [
+          55,
+          30
+        ],
+        "damage.min": [
+          25,
+          32.0833
+        ],
+        "damage.max": [
+          30,
+          32.0833
+        ],
+        "accuracy.short": [
+          0.85,
+          0.7143
+        ],
+        "accuracy.medium": [
+          0.7,
+          0.7143
+        ],
+        "accuracy.long": [
+          0.55,
+          0.5357
+        ],
+        "accuracy.distant": [
+          0.4,
+          0.5357
         ]
       }
     },
@@ -23885,6 +24573,12 @@
       ]
     },
     {
+      "file": "abilities/commonwealth_cromwell_anti_infanterie_he.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "ebps/races/axis/buildings/axis_bunker_medic.rgd",
       "layers": [
         "structure occupants"
@@ -27364,7 +28058,7 @@
       "file": "upgrade/axis_propaganda_21.rgd",
       "from": "upgrade/axis_propaganda_21.rgd",
       "gates": 0,
-      "sha256": "d5002986f001c959e513f6f567c3b9a7a10af24f00ed1a8f6672e824514af017"
+      "sha256": "e68a11956d64c4aaeacc156de3c377b4eaff751a1fd1538d83b89012347121cd"
     },
     {
       "file": "upgrade/axis_propaganda_20.rgd",
@@ -27922,7 +28616,7 @@
       "file": "abilities/periscope_bonus.rgd",
       "from": "abilities/periscope_bonus.rgd",
       "gates": 0,
-      "sha256": "b7c77146cbfa788db249f51e0eccdc417171533006c7079caad2796fe65a084d"
+      "sha256": "691e6e728c59a3daa69b9dbd43a83b443bf41161df28c86bfb2119bdc0698b40"
     },
     {
       "file": "upgrade/pe_tank_destroyer_21.rgd",
@@ -29464,7 +30158,7 @@
       "file": "abilities/pe_tank_aura.rgd",
       "from": "abilities/pe_tank_aura.rgd",
       "gates": 0,
-      "sha256": "46056121b3bc6759df7f574a67b65255d0520dea0beb65fc8800b8324d0a9af3"
+      "sha256": "52cb7af735a300210022e16f302386877c48bacd43c8af98e9b7add6478a7b9d"
     },
     {
       "file": "upgrade/pe_tank_destroyer_31.rgd",
@@ -31354,7 +32048,7 @@
       "file": "sbps/races/allies/vehicles/m5_76mm_gunnest_squad.rgd",
       "from": "sbps/races/allies/vehicles/m5_76mm_gunnest_squad.rgd",
       "gates": 0,
-      "sha256": "c2126cf7e43742f993db83d8928002b39da86d344f6cbdb5e7b43bbdbe93381c"
+      "sha256": "1e479ebcfa8f69c18733e6c44251f8ad530ed18b3b90e3a8846ecec525715bee"
     },
     {
       "file": "ebps/races/allies/vehicles/m5_76mm_gunnest.rgd",
@@ -32317,10 +33011,160 @@
       "sha256": "21f97d28d271f0bbad26eadffab017493ff75a21afb3597f9d6df108a8bcf4b5"
     },
     {
+      "file": "abilities/allies_sherman_m4_ammo_he.rgd",
+      "from": "abilities/allies_sherman_m4_ammo_he.rgd",
+      "gates": 0,
+      "sha256": "46b062ab5ef8b0805c60b495e84a79c60c08bd895f57844e003f06f5ef2e609c"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun_he/m3_75mm_m4_sherman_gun_he.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun_he/m3_75mm_m4_sherman_gun_he.rgd",
+      "gates": 0,
+      "sha256": "478d244214ff427c3488a2164b955db4397989040eec647425e68677029c423d"
+    },
+    {
+      "file": "abilities/allies_sherman_m4_ammo_pzgr.rgd",
+      "from": "abilities/allies_sherman_m4_ammo_pzgr.rgd",
+      "gates": 0,
+      "sha256": "409a77908730707d22b26c82a1432b6152cffbeab6fa1db24001471fe03c918f"
+    },
+    {
+      "file": "abilities/allies_m10_dodge_bonus.rgd",
+      "from": "abilities/allies_m10_dodge_bonus.rgd",
+      "gates": 0,
+      "sha256": "adae6ba8dde7f24eb79185de3e041264465d8245968d19a8bdbb312e133b8f59"
+    },
+    {
+      "file": "abilities/ambush_camo_timed_m10_tankhunter.rgd",
+      "from": "abilities/ambush_camo_timed_m10_tankhunter.rgd",
+      "gates": 0,
+      "sha256": "a5be3e8cc675fb9c61dba8d66206aea6a73fb09e4e9703ab23d65a0c178a9f15"
+    },
+    {
+      "file": "abilities/fire_smoke_shell_m10.rgd",
+      "from": "abilities/fire_smoke_shell_m10.rgd",
+      "gates": 0,
+      "sha256": "1299cbb88604cdbc0d0ec799145520a2eeb1f3686bd15d55fe6640c6f8ed1bae"
+    },
+    {
+      "file": "slot_item/allies_m10_smoke.rgd",
+      "from": "slot_item/allies_m10_smoke.rgd",
+      "gates": 0,
+      "sha256": "3a37bd4139494d005dfb92b946a32ffcc9fcbdc993aae8881f3a3eb4283ad878"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m10_smoke_launcher.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m10_smoke_launcher.rgd",
+      "gates": 0,
+      "sha256": "983b50bb0f10a42170f433d85261859a1eda3bf3cec4362d98deb5a4b908ac67"
+    },
+    {
+      "file": "ebps/projectile/smoke_tank_shell_m10.rgd",
+      "from": "ebps/projectile/smoke_tank_shell_m10.rgd",
+      "gates": 0,
+      "sha256": "1bef01b53604cb23b3be67c5cef5a499347e287728e5eace99048327b098c759"
+    },
+    {
+      "file": "abilities/ally_heavy_crush_bulldozer_ability_m10.rgd",
+      "from": "abilities/ally_heavy_crush_bulldozer_ability_m10.rgd",
+      "gates": 0,
+      "sha256": "74b10495eb3133040d41a6e717e003ef1e75fe755b475026ab7a909a1a0e71eb"
+    },
+    {
+      "file": "abilities/allied_aphe_shell.rgd",
+      "from": "abilities/allied_aphe_shell.rgd",
+      "gates": 0,
+      "sha256": "23d0ce6566a6aacbef1c1fafbdcd0d2c74282f89a0befc9ed263d1a4df9cc1b4"
+    },
+    {
+      "file": "upgrade/allies/items/allies_squad_item_76mm_heat_slot2.rgd",
+      "from": "upgrade/allies/items/allies_squad_item_76mm_heat_slot2.rgd",
+      "gates": 0,
+      "sha256": "0648ca0b4285ba7f9aec6df244c1702834a9de836f15cc977164afbfbcc0ea32"
+    },
+    {
+      "file": "slot_item/allies_fire_76mm_heat.rgd",
+      "from": "slot_item/allies_fire_76mm_heat.rgd",
+      "gates": 0,
+      "sha256": "1c02ab7373280b5a2640d2945f36057b2837f5640e565afb26ae887a726c0b5a"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/m7_3in_m10_gun_heat.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/m7_3in_m10_gun_heat.rgd",
+      "gates": 0,
+      "sha256": "c5d2683d89de93f21b738cc1134732ed2c52d4edb79db3cdf2c11906eed86b96"
+    },
+    {
+      "file": "abilities/allies_pershing_doubleshot.rgd",
+      "from": "abilities/allies_pershing_doubleshot.rgd",
+      "gates": 0,
+      "sha256": "9d4f832e4e2a44b458defc593afd5695769c627fe7c7a2de6ec4c7aa3619867e"
+    },
+    {
+      "file": "abilities/ambush_camo_timed_m18_tankhunter.rgd",
+      "from": "abilities/ambush_camo_timed_m18_tankhunter.rgd",
+      "gates": 0,
+      "sha256": "fd6bbe69a61d00e0d55c1783a154e845a35822fa40f8841c3377ca6fcbfd1fe2"
+    },
+    {
+      "file": "abilities/ally_m18_stun_shot.rgd",
+      "from": "abilities/ally_m18_stun_shot.rgd",
+      "gates": 0,
+      "sha256": "c6fd9b41f75a2ce84036879eab31e7663f5ce62ee2d7c6a43f3f14f3a300be2d"
+    },
+    {
+      "file": "slot_item/allies_m18_stun_shot.rgd",
+      "from": "slot_item/allies_m18_stun_shot.rgd",
+      "gates": 0,
+      "sha256": "16e3f4e27c8eec0a4a9419387202fe9e785defc4a74277192751a794e84564d5"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun/76mm_hellcat_gun_stun.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun/76mm_hellcat_gun_stun.rgd",
+      "gates": 0,
+      "sha256": "b647e69539cae5000a7f18bb2f2c4abe0d69b63c02e4c1c03847e1b260ea32c9"
+    },
+    {
+      "file": "ebps/projectile/m7_3in_gun_shell_hellcat_stun.rgd",
+      "from": "ebps/projectile/m7_3in_gun_shell_hellcat_stun.rgd",
+      "gates": 0,
+      "sha256": "79be0ff966894440a8c80a8d1c1a03ce5f6d355d5071090597f9c56bf28f5fc8"
+    },
+    {
+      "file": "abilities/ally_fire_he_m18.rgd",
+      "from": "abilities/ally_fire_he_m18.rgd",
+      "gates": 0,
+      "sha256": "d0890e8e505b21db93afe9d7e0a3352e99588bfedca8779bde50b60fa9415515"
+    },
+    {
+      "file": "slot_item/allies_fire_he_m18_76mm.rgd",
+      "from": "slot_item/allies_fire_he_m18_76mm.rgd",
+      "gates": 0,
+      "sha256": "75fc2eaeedb2547965d9cde008a54cbbb99ef884dbfd7e1f7686923904635073"
+    },
+    {
+      "file": "weapon/allies/ballistic_weapon/tank_gun_he/76mm_hellcat_gun_he.rgd",
+      "from": "weapon/allies/ballistic_weapon/tank_gun_he/76mm_hellcat_gun_he.rgd",
+      "gates": 0,
+      "sha256": "3fc3e7c47d0aad77191de57d6623dec409641f995f7d8abce89b7f636d79c7c0"
+    },
+    {
+      "file": "ebps/projectile/m7_3in_gun_shell_hellcat_he.rgd",
+      "from": "ebps/projectile/m7_3in_gun_shell_hellcat_he.rgd",
+      "gates": 0,
+      "sha256": "2a19199f1c3322dd42a7ff5831b23c77c8f24a9f58c82410476cc4251948ce66"
+    },
+    {
+      "file": "upgrade/allies/items/allies_m10_bulldozer.rgd",
+      "from": "upgrade/allies/items/allies_m10_bulldozer.rgd",
+      "gates": 0,
+      "sha256": "0e06422fd527b5cd26d17347f6627ad94052bc0486c02dd10781f7d86abc49b4"
+    },
+    {
       "file": "ebps/races/allies/buildings/mortar_gun_nest.rgd",
       "from": "ebps/races/allies/buildings/mortar_gun_nest.rgd",
       "gates": 0,
-      "sha256": "465cf49d93531b4e1a3ae607a1015b9418e825d051b3cbee13552e9b35b8888e"
+      "sha256": "9844cb0e1e42258947554027f98b5ab4984db921be2a59ffa1eaa2b519e1dc08"
     },
     {
       "file": "upgrade/emplacement_smoke_upgrade.rgd",
@@ -32332,7 +33176,7 @@
       "file": "sbps/races/allies/soldiers/mortar_section_m2.rgd",
       "from": "sbps/races/allies/soldiers/mortar_section_m2.rgd",
       "gates": 0,
-      "sha256": "19f2c92bf912ddc24a2f486e9772fb60984c95597ff0478ccc539b62d8910970"
+      "sha256": "8fa53c44de489af5809b567dc35bcf4ba55e8f86b2f506c60a1a19a761be90f8"
     },
     {
       "file": "ebps/props/m2_107mm_mortar.rgd",
@@ -32374,7 +33218,7 @@
       "file": "abilities/victor_target_ability_mortar_us.rgd",
       "from": "abilities/victor_target_ability_mortar_us.rgd",
       "gates": 0,
-      "sha256": "c5796b69d2763f063136e23790a4f2d086ceb5e32dfcf47d5600dbd8ccc2cc8d"
+      "sha256": "b777535b2059d56306662b5e32e51d6ebf076191928a1a1a1003a42d2a309ea5"
     },
     {
       "file": "abilities/victor_targeter_mortar_us.rgd",
@@ -32422,7 +33266,7 @@
       "file": "abilities/medical_kit_building_checkpoint.rgd",
       "from": "abilities/medical_kit_building_checkpoint.rgd",
       "gates": 0,
-      "sha256": "a46793d7210ce98eb0b0b453a5fa904e6425559f5835d5be49ed865c594911b7"
+      "sha256": "f9b051be0cacae1ace9c63992a46158a27af1441c637a3ab3d2e25d0a3afabd6"
     },
     {
       "file": "ebps/races/allies/buildings/secure_structure_nest_riflemen.rgd",
@@ -32440,31 +33284,31 @@
       "file": "medals/reward_us_06_superpershing.rgd",
       "from": "medals/reward_us_06_superpershing.rgd",
       "gates": 0,
-      "sha256": "e6bab24f20169692f007877518088ccc36c2e7e90107e0351555323f23428388"
+      "sha256": "96446711bd50d654524e6e760951fb4dbd3c95b5259c054af095bf1c65390cab"
     },
     {
       "file": "commander_tree/hedgefire_bk_royal_commando_tree.rgd",
       "from": "commander_tree/royal_commando_tree.rgd",
       "gates": 0,
-      "sha256": "e407104f0044d9611b45e49f1b2dcca65373804e18c49bcebacfd72350160794"
+      "sha256": "ded0e36d137d0c20b3953589f4484da4e42d4696088f46c54a5799e15f52a05f"
     },
     {
       "file": "upgrade/royal_commandos_33.rgd",
       "from": "upgrade/royal_commandos_33.rgd",
       "gates": 0,
-      "sha256": "c05e97f7e187c262b9eb60abcaa059153d87d8a3ed9d78c65e04a7e6a9f5cbcb"
+      "sha256": "4f8bfd9ca33f1bc05d0dcbfa0aec667289b6c753f9b6948c2218c96ad096fad4"
     },
     {
       "file": "upgrade/royal_commandos_03.rgd",
       "from": "upgrade/royal_commandos_03.rgd",
       "gates": 0,
-      "sha256": "746a7ed29f6c55714bc1e646334258ce9af3a97110d147fe3f813fa04576dd60"
+      "sha256": "e66f631f6fba328f721344ea501217608c84f1cd666ef95b1ac0ea6f7e35ca97"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_piat_squad.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd",
       "gates": 0,
-      "sha256": "1e07ff528ca3c3a6834467b4cd42ab810d8ec48fdf4c20d05f11f723f076bd44"
+      "sha256": "d5953c993765580a145c00f11bbc183789c13ce7c7da1e302b7c36d5e5b4eeaf"
     },
     {
       "file": "upgrade/allies_cw/items/commonwealth_commando_piat_single.rgd",
@@ -32476,7 +33320,7 @@
       "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_mortar_squad.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
       "gates": 0,
-      "sha256": "4561379b4eab50d7e861254403858c93a8083a4a9e90275d84f81a790f7d4456"
+      "sha256": "30429adb806abdf88a89d30b596c8197d13c960e1778d845aa16752317a9c104"
     },
     {
       "file": "abilities/commonwealth_sprint_commando_weapon_teams_ability.rgd",
@@ -32500,7 +33344,7 @@
       "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_paratrooper_squad_sp.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
       "gates": 0,
-      "sha256": "265baf74256e1922ec37ea57d9b29ebf126444b7061c2027b1d9ebaac62a647f"
+      "sha256": "283075a1c8ef46c1585cc7059b1b5f46f1b027a4abf394f730431e6ce18257b7"
     },
     {
       "file": "abilities/commonwealth_hide_ability_marines.rgd",
@@ -32512,13 +33356,13 @@
       "file": "abilities/disable_capture_ability_sas.rgd",
       "from": "abilities/disable_capture_ability_sas.rgd",
       "gates": 0,
-      "sha256": "64843371ba7b5160091a660c9995765a397139f17c682d4659de8de6750d8390"
+      "sha256": "c8b628ebb98519df433995603cddb97e46fbefdcf8ffb2dace2220edcfdfcaf2"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_squad_sniper_sp.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/commando_squad_sniper_sp.rgd",
       "gates": 0,
-      "sha256": "3614d192a35da294e90fb426c6a47be6467d795e4366e527626ac30f1c670b6e"
+      "sha256": "5a280cb3fa314a50ad6536982e2f1075f32d8a4c84008b0b665ae391c5d56cb9"
     },
     {
       "file": "abilities/commonwealth_hide_ability_sniper.rgd",
@@ -32530,7 +33374,7 @@
       "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_hmg_squad.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/commando_hmg_squad.rgd",
       "gates": 0,
-      "sha256": "5ca06097ba8045256d3c0aa0afb42b262dce120bdd1f22e41be7200fdcf886d6"
+      "sha256": "fb618a8a33a7cb0cc2efdc4c23d8511420d82a08440ecfabc4a610b2f9c3f84f"
     },
     {
       "file": "ebps/gameplay/props/cw_vickers_303_mg_commando.rgd",
@@ -32542,19 +33386,19 @@
       "file": "abilities/commonwealth_hmg_armor_piercing_round.rgd",
       "from": "abilities/commonwealth_hmg_armor_piercing_round.rgd",
       "gates": 0,
-      "sha256": "65ca50d69a9e5558ef3bba493bff35fec51dd171c0bbdcd2da01e53a3bbec35f"
+      "sha256": "916cfacf4c62603b6ec8285f0d34b581992df7ecb1a1bdadd46ff6b83bf25e7f"
     },
     {
       "file": "abilities/hmg_mode_switch_commandos.rgd",
       "from": "abilities/hmg_mode_switch_commandos.rgd",
       "gates": 0,
-      "sha256": "2683603551edae47d8987eb46446ef1d26ac953df0ceaa22337d5f0cc0b531aa"
+      "sha256": "c8f169ffa9304ba85317eb13752d97891a5e82155029042cc31df7a558dc896d"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_lee_enfield_squad.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/commando_lee_enfield_squad.rgd",
       "gates": 0,
-      "sha256": "d1441366697af979c9e7167f71739972274d4efa4f0f685538438d74ff4be443"
+      "sha256": "f0c9a252ea68ae06f08e1ddecb288be59180f32fda4ebe411b2dfcc245add8bd"
     },
     {
       "file": "upgrade/allies_cw/items/commonwealth_commando_bren_package.rgd",
@@ -32566,13 +33410,13 @@
       "file": "upgrade/royal_commandos_20.rgd",
       "from": "upgrade/royal_commandos_20.rgd",
       "gates": 0,
-      "sha256": "649943a8425a3a8f06873b2466af4288a1844f6c2ca6d7d49833566bf8a3d51b"
+      "sha256": "ae008efc5ecbada96e5a462d800572a51b9696d8af0157a618af3dc7dc606cb1"
     },
     {
       "file": "abilities/commonwealth_air_strike_ability_bombing.rgd",
       "from": "abilities/commonwealth_air_strike_ability_bombing.rgd",
       "gates": 0,
-      "sha256": "89fef8c58044284036e5eaa803bb6b0aced169d88e3c2643a1a2c7beb10b517f"
+      "sha256": "b97dbab4110c869322056ed73e2f776416ae8dbad010fc80c19818a448f4e85a"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/hawker_typhoon_bombing.rgd",
@@ -32602,7 +33446,7 @@
       "file": "abilities/commonwealth_air_recon_ability.rgd",
       "from": "abilities/commonwealth_air_recon_ability.rgd",
       "gates": 0,
-      "sha256": "d8026e72ace7a5ef5fcf07d51c1435b9be6dbe4f78273b0c40a0adedfc4a756f"
+      "sha256": "84e475e20f058316445c9a654184f82cb9e501b560124a1a939e0ce74122e84c"
     },
     {
       "file": "upgrade/royal_canadian_artillery_21.rgd",
@@ -32614,7 +33458,7 @@
       "file": "upgrade/royal_canadian_artillery_31.rgd",
       "from": "upgrade/royal_canadian_artillery_31.rgd",
       "gates": 0,
-      "sha256": "8e222f48fd931df01c1a9b407ef8a803f6119830d83dded7028748f2ebc62b55"
+      "sha256": "bcb19a2ee4bf3a76d26706196610056d4ed25dee7772cea7c8160562badeff78"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/hawker_typhoon_recon.rgd",
@@ -32626,7 +33470,7 @@
       "file": "abilities/commonwealth_air_strike_ability_incendiary.rgd",
       "from": "abilities/commonwealth_air_strike_ability_incendiary.rgd",
       "gates": 0,
-      "sha256": "e7b0de9195c70671360fa95ca8cb307b05c7d21678f4096f84f7076d0f223bdd"
+      "sha256": "7eb1165fd5887b07f00d352f9dc5beeada5c59049448a41ae57dfe099e37524c"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/hawker_typhoon_bombing_incendiary.rgd",
@@ -32644,13 +33488,13 @@
       "file": "upgrade/royal_commandos_23.rgd",
       "from": "upgrade/royal_commandos_23.rgd",
       "gates": 0,
-      "sha256": "e329e9032c5397d0f12f2297f19894f52eb7b046853db77ffdba0a89d8c1d806"
+      "sha256": "8502d4c4d1f596271849e17c562b88687c168623b15c6f4141cee234d107e45f"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_at_rifle_squad.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/commando_at_rifle_squad.rgd",
       "gates": 0,
-      "sha256": "ee6c99cfc5032f0efa10b2ab16d3a40422922cc17bc91c7e1854f1c4b10dadda"
+      "sha256": "aae96751cbc1434992bff0ee9d988181c4efc5e9c4ea609ef180db3fbb1d885e"
     },
     {
       "file": "upgrade/allies_cw/items/commonwealth_boys_at_rifle_commandos.rgd",
@@ -32686,25 +33530,25 @@
       "file": "upgrade/royal_commandos_13.rgd",
       "from": "upgrade/royal_commandos_13.rgd",
       "gates": 0,
-      "sha256": "b9c28850601a80fa9944f895e53d5d246a27797286d28077493493b97e655e2e"
+      "sha256": "da793aa79628c7f9711f856113ccdbb98273519b360876a83e43256facee6983"
     },
     {
       "file": "upgrade/hedgefire_bk_royal_commandos_10.rgd",
       "from": "upgrade/royal_commandos_10.rgd",
       "gates": 0,
-      "sha256": "d68e8a7b8229db4ebe9181da8dfba466858eee99395f37c3daf34a26247b91d2"
+      "sha256": "09b66247547546a6e45584a8d8772c9377bcfcd49b732d37bf280737f7554c55"
     },
     {
       "file": "commander_tree/hedgefire_bk_royal_engineer_tree.rgd",
       "from": "commander_tree/royal_engineer_tree.rgd",
       "gates": 0,
-      "sha256": "f5da5133595bfa1b3f96ecf0322430088f9aeff6f4395d1452f9b72b3cfdb1b6"
+      "sha256": "83b5f080b739968d6aca960a9ff66e45bff3d4d454a2b84ccc7d1ed7fa7b4980"
     },
     {
       "file": "upgrade/royal_engineers_33.rgd",
       "from": "upgrade/royal_engineers_33.rgd",
       "gates": 0,
-      "sha256": "a3fa7f3d9ceff1de6d5b58c9f9281725ea67e6982e7cdb4542ababeae8bd1aac"
+      "sha256": "a20685e4519303553d7eaddced3114f9ae355e9c4a795863eb16685aab669a5c"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_glider.rgd",
@@ -32716,7 +33560,7 @@
       "file": "upgrade/royal_engineers_32.rgd",
       "from": "upgrade/royal_engineers_32.rgd",
       "gates": 0,
-      "sha256": "709d6e62852c4686f366e048c2edf9528bc013b0d32221be1355c6fd61a4e9b3"
+      "sha256": "3b856fbe4fdfd628582a5dca5776206a1f89bc083a316c133dc224123979fab4"
     },
     {
       "file": "abilities/repair_ability_over_repair_re.rgd",
@@ -32734,7 +33578,7 @@
       "file": "ebps/races/allies_commonwealth/mines/heavy_mine.rgd",
       "from": "ebps/races/allies_commonwealth/mines/heavy_mine.rgd",
       "gates": 0,
-      "sha256": "11cea592763eabb6f4c41d3a3f8afdae2692a47195b1e1c94f150de3340e6169"
+      "sha256": "806f847e2949896119e648574b70f2764cd818f64fa02624a5419d67362add76"
     },
     {
       "file": "weapon/allies_cw/ballistic_weapon/grenade/heavy_mine.rgd",
@@ -32752,7 +33596,7 @@
       "file": "upgrade/royal_engineers_03.rgd",
       "from": "upgrade/royal_engineers_03.rgd",
       "gates": 0,
-      "sha256": "b520e799a27c8392d1fbd4ccc5047007c7da83258574896f1ffbaad8fec301be"
+      "sha256": "cc954719f08fb64398c09f7d96c04272d9337609694aa38711d36af17b91568f"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun_move.rgd",
@@ -32764,7 +33608,7 @@
       "file": "abilities/commonwealth_apds_armour_piercing_6pounder.rgd",
       "from": "abilities/commonwealth_apds_armour_piercing_6pounder.rgd",
       "gates": 0,
-      "sha256": "33fe65a42bcb24db5322663c1a6171e07f3f39e514993c3f6b12e9e8659b91cb"
+      "sha256": "337c1314803bd100e709da23e973ba3a372f99f6c270f08f345e2c9268fe2349"
     },
     {
       "file": "ebps/races/allies_commonwealth/soldiers/tommy_at.rgd",
@@ -32800,13 +33644,13 @@
       "file": "upgrade/royal_engineers_31.rgd",
       "from": "upgrade/royal_engineers_31.rgd",
       "gates": 0,
-      "sha256": "db232a28f36fc667426074a0e32e976b4f14bfe189b6dc32ef09f92d5e6044ce"
+      "sha256": "44270732f02115019cb61278035faad8cf0855e79025379f4ecd1e9971d0b07b"
     },
     {
       "file": "upgrade/hedgefire_bk_royal_engineers_00.rgd",
       "from": "upgrade/royal_engineers_00.rgd",
       "gates": 0,
-      "sha256": "7f16b2df026956c641cf708af54e2aabe699a43282b7df3a96cb58df97dce1e2"
+      "sha256": "76e0ab8952a34efbb707349d8323135e068322b9b718b4f3119e91ee24dd082f"
     },
     {
       "file": "upgrade/royal_engineers_23.rgd",
@@ -32818,31 +33662,31 @@
       "file": "upgrade/royal_engineers_13.rgd",
       "from": "upgrade/royal_engineers_13.rgd",
       "gates": 0,
-      "sha256": "c87d72245babc44ed24d81efcf13ad2d1f447a66dda238b0a547582ddf93dde8"
+      "sha256": "139f10a9caec271edcd5e6285644b779e0a648309908da9ea5a19e9cce2083c7"
     },
     {
       "file": "upgrade/royal_engineers_22.rgd",
       "from": "upgrade/royal_engineers_22.rgd",
       "gates": 0,
-      "sha256": "d236234784070d81708061f49baf82d18e5b017b7612466e50ac3a87f3685e13"
+      "sha256": "d0cfdfc52b34f807c25879fd681128e002a19b06feba7f32060f0fe656dd2e9c"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/churchill_mkvii_tank.rgd",
       "from": "ebps/races/allies_commonwealth/vehicles/churchill_mkvii_tank.rgd",
       "gates": 0,
-      "sha256": "af75ef7732ba3ec8585bb28d6ed9e8e743f28edc12cafb3f9f40bf534e5b32b0"
+      "sha256": "46a78a72fad20f57b9202db0c64ee54e3b6c8d63a0a27cd7cfd15ca7b890e3e3"
     },
     {
       "file": "commander_tree/hedgefire_bk_royal_canadian_artillery_tree.rgd",
       "from": "commander_tree/royal_canadian_artillery_tree.rgd",
       "gates": 0,
-      "sha256": "086d3fce9822cf42507f3e0b6ac672d9a780bfce9293c49107e37608e0b49800"
+      "sha256": "7755208df948b6afcaf71ca1f8991174c607a458a3fb262763acc9779576f804"
     },
     {
       "file": "upgrade/royal_canadian_artillery_33.rgd",
       "from": "upgrade/royal_canadian_artillery_33.rgd",
       "gates": 0,
-      "sha256": "4d9360b804511c4dcb2e2dc484b4d6463df4af7dc952dfd357e594bcbbc7d63e"
+      "sha256": "fcadf6239cacf9f84244d299af751233896a6d56cb9fc3b613283476ee74ee32"
     },
     {
       "file": "upgrade/royal_canadian_artillery_03.rgd",
@@ -32860,19 +33704,19 @@
       "file": "upgrade/hedgefire_bk_royal_canadian_artillery_01.rgd",
       "from": "upgrade/royal_canadian_artillery_01.rgd",
       "gates": 0,
-      "sha256": "61e4eb07d68c5e42aa405b6f591a0ecec820a65dc61531a887b87099fb034429"
+      "sha256": "56beb0cd18769baf3184419cab74ad074e258f230289d3ea24e9f9d631ba8a9e"
     },
     {
       "file": "upgrade/hedgefire_bk_royal_canadian_artillery_00.rgd",
       "from": "upgrade/royal_canadian_artillery_00.rgd",
       "gates": 0,
-      "sha256": "5709b365b86b48735ef045f311ccba5ea68992d47b97820dd321943172b47fbf"
+      "sha256": "0e0ae3c9bdabeebb14250570bde5f8c70044bbe6dd4e30482b63eccdad5b8b8c"
     },
     {
       "file": "upgrade/royal_canadian_artillery_23.rgd",
       "from": "upgrade/royal_canadian_artillery_23.rgd",
       "gates": 0,
-      "sha256": "551336485f4a10b4681d3970ab25e5ca0dda1278666abb114a2224db1c19ffc5"
+      "sha256": "9d563618164516b077af73ffc8abdfae44f4c26267226d1805f360f430f0cfc5"
     },
     {
       "file": "upgrade/royal_canadian_artillery_13.rgd",
@@ -32896,31 +33740,31 @@
       "file": "upgrade/royal_canadian_artillery_30.rgd",
       "from": "upgrade/royal_canadian_artillery_30.rgd",
       "gates": 0,
-      "sha256": "21328f317d53b1470442058183a89664be9e29bf073c04813fe7c6ae2853c008"
+      "sha256": "64519af8216d19b3b476f686f5d2c1d000dc3d4c3d53b7456ac44e0e8e022f56"
     },
     {
       "file": "upgrade/royal_canadian_artillery_32.rgd",
       "from": "upgrade/royal_canadian_artillery_32.rgd",
       "gates": 0,
-      "sha256": "c64bbac792fdea84b288b503de9721e7862eb4db1dc068907e75e2f23ad64182"
+      "sha256": "ddef902f38b19a74827ea4eba69dff47572b0d88690de3c383c71423733b3007"
     },
     {
       "file": "abilities/hedgefire_bk_glider_troops.rgd",
       "from": "abilities/glider_troops.rgd",
       "gates": 1,
-      "sha256": "a62cdae82d9524d4b593546f25a9e1ee3875cdf02c7e5ec91b9939e32fcf040f"
+      "sha256": "c9ce67389eba99748d0551f2a65f0f1ef904d4915c4c3c50cf1c386baa7eed7e"
     },
     {
       "file": "ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider.rgd",
       "from": "ebps/races/allies_commonwealth/buildings/glider.rgd",
       "gates": 0,
-      "sha256": "18eda9168bd4dd9b5a8251ef6508102e9cac73ce9b8332ebaffdf5e96bfa13c3"
+      "sha256": "8a24889f3bef5080e77a0ebfc5c0be011c9a4b4c802105483498c5514289da8c"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_captain_squad.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/commando_captain_squad.rgd",
       "gates": 0,
-      "sha256": "6987806e5d1c1c3bb78bf74dbdd48a4de5bf80a27af8e7ffbbfdff15e3234f69"
+      "sha256": "29c3bc2da4e91f2bbee519b2e404fa004bab0a5daa168657461c82e5fa5fca5e"
     },
     {
       "file": "abilities/follow_ability_cw_commando_captain.rgd",
@@ -32938,25 +33782,25 @@
       "file": "upgrade/allies_cw/commonwealth_glider_squad_enfield.rgd",
       "from": "upgrade/allies_cw/commonwealth_glider_squad_enfield.rgd",
       "gates": 1,
-      "sha256": "d0ea12f17a12306ea756a864510ca49c25c81897003ed1338f3d98bb9ac03a52"
+      "sha256": "dc798e896fa7c3c4ca5e2bbc1b31cf5f14f943b79563c5be6e6a53690075e19b"
     },
     {
       "file": "upgrade/allies_cw/commonwealth_glider_squad_sten.rgd",
       "from": "upgrade/allies_cw/commonwealth_glider_squad_sten.rgd",
       "gates": 1,
-      "sha256": "203ba8032969d3ebd3ec9be962820e6d1d49b4c331fe55c411550cc5cf04bbef"
+      "sha256": "d356fd41780de11df0529c7eb8b7ecab4b932f9d18c9caa30c2a482f0a20fb00"
     },
     {
       "file": "upgrade/allies_cw/commonwealth_glider_squad_on.rgd",
       "from": "upgrade/allies_cw/commonwealth_glider_squad_on.rgd",
       "gates": 1,
-      "sha256": "7af268af7043d63fb8877116dd299e97c9f6bf635e1045312e2107690ac5e12e"
+      "sha256": "63b65a260bdd7afa804631f42846cbd3e9d126e34c2e68748bd060b477db5417"
     },
     {
       "file": "upgrade/allies_cw/commonwealth_glider_squad_off.rgd",
       "from": "upgrade/allies_cw/commonwealth_glider_squad_off.rgd",
       "gates": 1,
-      "sha256": "4e5d03c705fc279a018dc957f084ee91d93bc579bf8abc6469a241624854be4a"
+      "sha256": "c6219368189594e857e73b288c41174089b5fd16d6a0f0002867bfe07b8cda03"
     },
     {
       "file": "abilities/commonwealth_medical_aura.rgd",
@@ -32980,7 +33824,7 @@
       "file": "abilities/hedgefire_bk_glider_tetrarch.rgd",
       "from": "abilities/glider_tetrarch.rgd",
       "gates": 1,
-      "sha256": "015ea78f549406e530c863ef20a8fe67c17b6a82a92d11ad89b50b69a5cd6755"
+      "sha256": "fe9c8649707d355cfcdaa66cfd8c1e7e999b8adfbfa097aedae343de4f52e473"
     },
     {
       "file": "ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider_tetrarch.rgd",
@@ -33016,7 +33860,7 @@
       "file": "sbps/races/allies_commonwealth/vehicles/commonwealth_jeep_glider.rgd",
       "from": "sbps/races/allies_commonwealth/vehicles/commonwealth_jeep_glider.rgd",
       "gates": 0,
-      "sha256": "e4d40c084e6321a8675f2def4138d1c3c3304855337bcfe8d0620a883924be75"
+      "sha256": "4c1637f30f89cf3fdd998ade0f7f40372448d28d3195d2492d268d61b2929cdc"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/jeep_sas.rgd",
@@ -33046,19 +33890,19 @@
       "file": "abilities/commonwealtth_paradrop_ability_anywhere_sas.rgd",
       "from": "abilities/commonwealtth_paradrop_ability_anywhere_sas.rgd",
       "gates": 0,
-      "sha256": "ebe6c962c0f41d58c5add6b5122d8d79b0de7adfaaab064423d5054c862e6930"
+      "sha256": "868317552fb08b0bab6fd6fe796e29f05a18abd8710671a52bd412d14cbfc050"
     },
     {
       "file": "abilities/glider_sapper_re.rgd",
       "from": "abilities/glider_sapper_re.rgd",
       "gates": 0,
-      "sha256": "fc0cf10fe511a64a2a1e9acac4cf14ef17e20548899062f5311c3e073578c2cb"
+      "sha256": "d1b0e11c78c53fb26614d9320effbb7e26bb940dfbca506fae54ac3d388cf730"
     },
     {
       "file": "ebps/races/allies_commonwealth/buildings/glider_re.rgd",
       "from": "ebps/races/allies_commonwealth/buildings/glider_re.rgd",
       "gates": 0,
-      "sha256": "2ae63d50f76411ff23f7859059220980ba548108b6bbd9270fb912b9cef1d479"
+      "sha256": "977acc2680980d13242bc1770e5a1a6cef0d8f5ab8ba6bc5c2a8eb22941a0ab8"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/bren_carrier_re_repair_glider_squad.rgd",
@@ -33082,7 +33926,7 @@
       "file": "abilities/commonwealth_m4a3_canadian_reinforcement.rgd",
       "from": "abilities/commonwealth_m4a3_canadian_reinforcement.rgd",
       "gates": 0,
-      "sha256": "bc27d9a920bb10e6647c2177c8134abab19bedeb967323295905bfc1c6a84ac6"
+      "sha256": "73bb7539121e8139a24ceb8f6868d9ae2a0c49d6d3aaff05dd0e2873993722c0"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/m4_sherman_can_squad.rgd",
@@ -33094,43 +33938,43 @@
       "file": "ebps/races/allies_commonwealth/vehicles/m4_sherman_can_reinforce.rgd",
       "from": "ebps/races/allies_commonwealth/vehicles/m4_sherman_can_reinforce.rgd",
       "gates": 0,
-      "sha256": "436df3fb17ffc4d83bb6f2857809c637f47d0592b6146e5725a56d367cd70b63"
+      "sha256": "6062d0dc766726bce371e9940eb4c705cf1a217946b437b340444dfcf24b9ae8"
     },
     {
       "file": "abilities/commonwealth_churchill_mk_vii_reinforcement.rgd",
       "from": "abilities/commonwealth_churchill_mk_vii_reinforcement.rgd",
       "gates": 0,
-      "sha256": "8e0cd1971350d1d2730dbe15c67bbb0d2e854ae460ad0003df51f6b1272e47e0"
+      "sha256": "661e6ad29fb0b7eb2d75116815bea0fa51960daaa163484621618e3ed5f5841a"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_squad.rgd",
       "from": "sbps/races/allies_commonwealth/vehicles/churchill_mk_vii_squad.rgd",
       "gates": 0,
-      "sha256": "f8ca85c9ae8978b961b85c28713cce3a463b4693b606df6d9f0112c2d5e16ec9"
+      "sha256": "a72bf131eaf66a6a0309cf99bfaf8584b04e49a2594997360b582d38718c31c5"
     },
     {
       "file": "abilities/commonwealtth_paradrop_ability_artillery_spotter.rgd",
       "from": "abilities/commonwealtth_paradrop_ability_artillery_spotter.rgd",
       "gates": 0,
-      "sha256": "507488a1455a8de822103de712c80515cf9732549934febcec35deffed4472bf"
+      "sha256": "c99d8d805d67fbfbeafa8a253e5d99745a52050cc324672da7ed953f9e73995e"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/artillery_spotter_squad.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/artillery_spotter_squad.rgd",
       "gates": 0,
-      "sha256": "2da8ad0d4ee9dff5ab6c1d666c4fdf20e46b97cd219e6dd1094e90139e4dc9b3"
+      "sha256": "9a7ec147a8fd9fd01220f8ccf589691633195cf6bf5012f5772e476ef3052b97"
     },
     {
       "file": "abilities/mark_target_artillery_spotter.rgd",
       "from": "abilities/mark_target_artillery_spotter.rgd",
       "gates": 0,
-      "sha256": "b92520f7844fdd17e9e2f130c80c6ac1cd28969ebaa60d686eda397cb2c5f067"
+      "sha256": "eeb74e58a0ffbd8e53592062f5113dac37ed5f2f4406d6bc677ceca27690ddab"
     },
     {
       "file": "ebps/races/allies_commonwealth/soldiers/artillery_spotter.rgd",
       "from": "ebps/races/allies_commonwealth/soldiers/artillery_spotter.rgd",
       "gates": 0,
-      "sha256": "5c45c874c8c5afa43e248e2e49d22708d321e38761801950bc1646e901a305d2"
+      "sha256": "32d5e81590a2604d9ba880ef1ae57d5bb9ad91b20855a5c3c3c6b9f7a8660712"
     },
     {
       "file": "abilities/hedgefire_bk_commonwealth_priest_reinforcement.rgd",
@@ -33142,7 +33986,7 @@
       "file": "abilities/commonwealth_off_map_howitzer_barrage.rgd",
       "from": "abilities/commonwealth_off_map_howitzer_barrage.rgd",
       "gates": 0,
-      "sha256": "a065895ec92fe7658aa05a05bf29057c07db1449f1f09caa5dc02759c90fc19b"
+      "sha256": "530dc7d276f755b35eefc52f85fed1e3cb0861752175400bf61fae47b1bfe9d4"
     },
     {
       "file": "weapon/cw_smoke_offmap_barrage.rgd",
@@ -33160,7 +34004,7 @@
       "file": "abilities/sector_artillery_cw_smoke.rgd",
       "from": "abilities/sector_artillery_cw_smoke.rgd",
       "gates": 0,
-      "sha256": "183eebee5d9755d6c39691cffe1555e99b6bc397eface5ae3a5f75da02f0f4c9"
+      "sha256": "2eb33476a325dae8b6b84f557c7281c0a5765d239512fbdb5168ebce85887e70"
     },
     {
       "file": "abilities/commonwealth_25pounder_airburst.rgd",
@@ -33178,7 +34022,7 @@
       "file": "abilities/victor_target_ability_mortar.rgd",
       "from": "abilities/victor_target_ability_mortar.rgd",
       "gates": 0,
-      "sha256": "37e3e884942f2d169ad4d0d27861cb2d8292e0b595ef4b18badb21793c911205"
+      "sha256": "943938cea5af0faee104f4b1a8da7eb60ebc85431bdb6073859ef79659217ef9"
     },
     {
       "file": "abilities/victor_targeter_mortar.rgd",
@@ -33187,34 +34031,100 @@
       "sha256": "4e411ceb1f1a993bca9fe205efab844354bf2ce20077fdac95526f9a238fcf2c"
     },
     {
+      "file": "abilities/commonwealth_firefly_fire_longrange.rgd",
+      "from": "abilities/commonwealth_firefly_fire_longrange.rgd",
+      "gates": 0,
+      "sha256": "e5655fd1df311de5aa0c1683e41b1e3ec9ecee2e6f40fc0842ce3e94ef53fbef"
+    },
+    {
+      "file": "slot_item/commonwealth_firefly_longrange.rgd",
+      "from": "slot_item/commonwealth_firefly_longrange.rgd",
+      "gates": 0,
+      "sha256": "e992373fa880672e3c58538a770e979c03446dc7806e6285d6425165ad1942d7"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun_longrange.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun_longrange.rgd",
+      "gates": 0,
+      "sha256": "68f6552f3e683b512c5af33ac6d94b176bd22c47806afb1b7dc497da76f26dc8"
+    },
+    {
+      "file": "abilities/hedgefire_bk_commonwealth_apds_armour_piercing.rgd",
+      "from": "abilities/commonwealth_apds_armour_piercing.rgd",
+      "gates": 0,
+      "sha256": "a623ec533021ad403bd50e0d9258f7b373e1865f80c864c5b0ba9657546ca02f"
+    },
+    {
+      "file": "abilities/commonwealth_fire_he_17pdr.rgd",
+      "from": "abilities/commonwealth_fire_he_17pdr.rgd",
+      "gates": 0,
+      "sha256": "02f954d3c0eedbde2eb6be94e6368370abb1c44f24391afbf9c96527521c63c8"
+    },
+    {
+      "file": "slot_item/commonwealth_fire_high_explosive_17pdr.rgd",
+      "from": "slot_item/commonwealth_fire_high_explosive_17pdr.rgd",
+      "gates": 0,
+      "sha256": "4c75e3524f5a8d9489122b9f596ccc7aecbb0ff140d9b3be3b41e1ce2e880e9a"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_17_pounder_firefly_gun_he.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_17_pounder_firefly_gun_he.rgd",
+      "gates": 0,
+      "sha256": "b31032a48c512061b52df25dd22ccce354b53db6a2307dfdb99853d7105e2512"
+    },
+    {
+      "file": "abilities/commonwealth_cromwell_anti_infanterie_he.rgd",
+      "from": "abilities/commonwealth_cromwell_anti_infanterie_he.rgd",
+      "gates": 0,
+      "sha256": "c5fc7952a2167e036455ac090f81608e41a48ad32c396079f0c05634b3f7528e"
+    },
+    {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_oqf_75mm_cromwell_gun_he.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_oqf_75mm_cromwell_gun_he.rgd",
+      "gates": 0,
+      "sha256": "39e9349d414d6327ec0c22ca5b9ffb4be49ade956f1ee0e984f0a839ba5f7964"
+    },
+    {
       "file": "weapon/allies_cw/ballistic_weapon/howitzer/cw_25_pounder_howitzer_airburst.rgd",
       "from": "weapon/allies_cw/ballistic_weapon/howitzer/cw_25_pounder_howitzer_airburst.rgd",
       "gates": 0,
       "sha256": "4e24ebaa4394872844edcb505f235f072efd17603430fd7d27463964040972d2"
     },
     {
+      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun_df.rgd",
+      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun_df.rgd",
+      "gates": 0,
+      "sha256": "f71c9be606ba81ccd3073416a008970e81c9579062effb2f1c69be3c07bd9ff4"
+    },
+    {
+      "file": "upgrade/allies_cw/items/commonwealth_sherman_firefly_armor.rgd",
+      "from": "upgrade/allies_cw/items/commonwealth_sherman_firefly_armor.rgd",
+      "gates": 0,
+      "sha256": "a752897fb8015e2ad77cabdea315e4161d992d805c696120456c2830e349ef61"
+    },
+    {
       "file": "commander_tree/hedgefire_bk_axis_defense_tree.rgd",
       "from": "commander_tree/axis_defense_tree.rgd",
       "gates": 0,
-      "sha256": "30c7f5fed2e98b6014e07648a7e2ed00a76a8cbf436ae8ab30dd110f64d49a1c"
+      "sha256": "264c51ee4d409887f69344efbc1373a7c9e654ef9c8bdf7d35f3848416d55516"
     },
     {
       "file": "upgrade/axis_defense_33.rgd",
       "from": "upgrade/axis_defense_33.rgd",
       "gates": 0,
-      "sha256": "e63b475d35c7e267515628c88a09eff3e2e0c96cde6c791fc031e7b3111f6030"
+      "sha256": "0bc77dd45c20b28aad2375d914a921094eaa04ea70a6f7afece875c87a8f14b7"
     },
     {
       "file": "upgrade/axis_defense_21.rgd",
       "from": "upgrade/axis_defense_21.rgd",
       "gates": 0,
-      "sha256": "229a6d14f6e7d993f16b739079c98efb99dd1bf74500decaccf27d17123bca48"
+      "sha256": "22e4295cca3fc8b0a2c43bf2c27377567daa61ad7cfb6c6e43dd8c0daff5e1d3"
     },
     {
       "file": "upgrade/hedgefire_bk_axis_defense_11.rgd",
       "from": "upgrade/axis_defense_11.rgd",
       "gates": 0,
-      "sha256": "b3bf2bd4dab56a5b312da1472f4ddfb23fb2d306ca6213480e677542b019046b"
+      "sha256": "f15183b28eb8b6cca2f56fd3a3eb2816f98260e4aff7c7056e27f6e14af139f9"
     },
     {
       "file": "ebps/races/axis/axis_s-mine.rgd",
@@ -33226,25 +34136,25 @@
       "file": "upgrade/axis_defense_22.rgd",
       "from": "upgrade/axis_defense_22.rgd",
       "gates": 0,
-      "sha256": "b8b74b1a36abcbc14859b829190c048f6334f5515cea40e892abbd9475606a2b"
+      "sha256": "d55cd3800501e4ef78f4d2e48fc6679772718ce4e9a247335439a5a6f7199244"
     },
     {
       "file": "upgrade/axis_defense_32.rgd",
       "from": "upgrade/axis_defense_32.rgd",
       "gates": 0,
-      "sha256": "d278d2daa7dc40a254a11641691b1e5ecdc87e81099bf0d769a06e604b7d9e75"
+      "sha256": "2728d6a6eb3ad837135c701de9b69348b3cb66260408849780f09764dc06959a"
     },
     {
       "file": "ebps/races/axis/buildings/axis_bunker_medic.rgd",
       "from": "ebps/races/axis/buildings/axis_bunker_medic.rgd",
       "gates": 0,
-      "sha256": "f9230b1861af670e427dba32e6e3a276506559ee403b7a891b8d3b1177ccb948"
+      "sha256": "58fe6f01f8c015dbdc68aaa034747666ec30f9af55697ee916df5f1908ce94b0"
     },
     {
       "file": "sbps/races/axis/soldiers/feldarzt_squad_triage.rgd",
       "from": "sbps/races/axis/soldiers/feldarzt_squad_triage.rgd",
       "gates": 0,
-      "sha256": "9aee0d2ecfa9f782790200681e6378c60b65ffc8c7ee1c530d7c53d3a0cef5c5"
+      "sha256": "a4b636583a097a0fc4fef93eff3fe2c18fe072cb1a62222c79e186a96dba5666"
     },
     {
       "file": "ebps/races/axis/soldiers/feldarzt.rgd",
@@ -33256,19 +34166,19 @@
       "file": "ebps/races/axis/buildings/axis_bunker_repairs_def.rgd",
       "from": "ebps/races/axis/buildings/axis_bunker_repairs_def.rgd",
       "gates": 0,
-      "sha256": "964612577ffc6664a2941fd8d4771ac6d75df89a0e2244eee6d5b2d2b27283a2"
+      "sha256": "0575dda345736a0d5429270e73f37f3d13a98d3365c350ea1d8c22c56384b4e5"
     },
     {
       "file": "commander_tree/hedgefire_bk_axis_blitzkrieg_tree.rgd",
       "from": "commander_tree/axis_blitzkrieg_tree.rgd",
       "gates": 0,
-      "sha256": "6a7f7336220b2cb95ec14e96e07e704495eebde14a957c7f8db423d26e6b6b9d"
+      "sha256": "4b14bfe937c62aa1a602a3c7bbb7aea5315e86c8cffaa904dbaa0985ad840dae"
     },
     {
       "file": "upgrade/axis_blitzkrieg_33.rgd",
       "from": "upgrade/axis_blitzkrieg_33.rgd",
       "gates": 0,
-      "sha256": "4bc843ecf3d9c32dfc213f448a6134a4e08c21df8994e4a91d7c7382f45ce7e6"
+      "sha256": "e10422241e1c666d4d3956c9d67e8568ce47507abb1ed16d34bdef12b8d035fc"
     },
     {
       "file": "upgrade/axis_blitzkrieg_21.rgd",
@@ -33280,25 +34190,25 @@
       "file": "upgrade/axis_blitzkrieg_23.rgd",
       "from": "upgrade/axis_blitzkrieg_23.rgd",
       "gates": 0,
-      "sha256": "fdede943c545066c4774fe3ccb8661c8ebdfc92192fa8a0af51877d20ee6d680"
+      "sha256": "e63debc203743d05dd2bf915bd26f8eac8c93b3b4c96d109e5d51ae1793cb4bc"
     },
     {
       "file": "upgrade/axis_blitzkrieg_30.rgd",
       "from": "upgrade/axis_blitzkrieg_30.rgd",
       "gates": 0,
-      "sha256": "fbf682e6c11d1cf8daa7ff17caab59ba28f28f9f9fe2a3a5c9afa28ea338096d"
+      "sha256": "1aa1df844bfcdecfa336a998416ad7ea3403329e2cc46be44564aa3ebff26cdc"
     },
     {
       "file": "upgrade/axis_blitzkrieg_22.rgd",
       "from": "upgrade/axis_blitzkrieg_22.rgd",
       "gates": 0,
-      "sha256": "abec702854a17edb622c8bf4d38be4181aeafdc5253aabb12164b6e1a5aaeaf8"
+      "sha256": "3e6bc97fa2a32615cb3b7457fe60088b0abc4eb61d1e144e211b319132dd415f"
     },
     {
       "file": "commander_tree/hedgefire_bk_axis_propaganda_tree.rgd",
       "from": "commander_tree/axis_propaganda_tree.rgd",
       "gates": 0,
-      "sha256": "818bc857cb858c65f4d3abd278b6ea10334055f96f253a7e4843ca181828bb0b"
+      "sha256": "ab687753f50f3a7bcad4ef69223e591b56854f5a2464d4e2c8ae613bc97d43de"
     },
     {
       "file": "upgrade/axis_propaganda_03.rgd",
@@ -33310,25 +34220,25 @@
       "file": "upgrade/axis_propaganda_31.rgd",
       "from": "upgrade/axis_propaganda_31.rgd",
       "gates": 0,
-      "sha256": "6191f614434400aa0b7eabda5a52d7f0be7aa99c3925c37ccbe89229181fd977"
+      "sha256": "d18c2a40f9389a0b7dbba49886501a2b8e782df8d8623141a67bcc753a8f4e2f"
     },
     {
       "file": "upgrade/axis_propaganda_32.rgd",
       "from": "upgrade/axis_propaganda_32.rgd",
       "gates": 0,
-      "sha256": "e07c48d54308226205c4cce8cd8200a6c5cd7354eb2dedca8c1b9986d5582629"
+      "sha256": "ea053941d73d4176741b5302ebf2e4082fc6c50ff5575b928f96f30d63546ac3"
     },
     {
       "file": "upgrade/hedgefire_bk_axis_propaganda_11.rgd",
       "from": "upgrade/axis_propaganda_11.rgd",
       "gates": 0,
-      "sha256": "1f4cd266c2f48ae3b115a9143dfa6d28773f0191752da9c3390acffb76814727"
+      "sha256": "2b02a055e2c96b328cadcb0d0becb1fa71558e631208725c2888713888ecdc0c"
     },
     {
       "file": "abilities/axis_150mm_offmap_barrage.rgd",
       "from": "abilities/axis_150mm_offmap_barrage.rgd",
       "gates": 0,
-      "sha256": "b453adeac5ce9a850db89204a9910d7aaaee0768dc2864b021671092e77bbf0e"
+      "sha256": "b517dde0f81d4c052c6966926ed7ffcf671f16c699f7d48e536309c036f8726a"
     },
     {
       "file": "abilities/hedgefire_bk_axis_off_map_defensive_bombardment_player_level.rgd",
@@ -33340,13 +34250,13 @@
       "file": "abilities/hedgefire_bk_for_the_fatherland.rgd",
       "from": "abilities/for_the_fatherland.rgd",
       "gates": 0,
-      "sha256": "6efe0df85af9dc50b3dc3219666a7a777dd6b32b426c1111f4997cf608095194"
+      "sha256": "da7c9e3a5e19cc140016df9e0ef53b246448600feeb9bc62254f3cbc7754df68"
     },
     {
       "file": "abilities/hedgefire_bk_axis_stormtrooper_ability.rgd",
       "from": "abilities/axis_stormtrooper_ability.rgd",
       "gates": 0,
-      "sha256": "fb84b107dc7dac0513b7b773a37816265091f882910fa290b98da74693017ca4"
+      "sha256": "83d0d752bd73f39120d250d0e8690b386f55bb40a51c19f416d4b7add43391e3"
     },
     {
       "file": "abilities/axis_stormtrooper_backup_ability.rgd",
@@ -33364,19 +34274,19 @@
       "file": "abilities/hedgefire_bk_axis_stormtrooper_ability_with_stug.rgd",
       "from": "abilities/axis_stormtrooper_ability_with_stug.rgd",
       "gates": 0,
-      "sha256": "bdc93e54850d6cbcbec4ae8f1cfa20a2edb0f22fc1b4c80cfb271cf74ae467db"
+      "sha256": "9f1c8befc88c3e62e7458de96ed7e00d209dfcc54a4449382af75855ed231391"
     },
     {
       "file": "abilities/axis_stormtrooper_ability_with_panther.rgd",
       "from": "abilities/axis_stormtrooper_ability_with_panther.rgd",
       "gates": 0,
-      "sha256": "6bdd69f756c0865c78f13094903c8ce0fc010f2035a446c942c8282d933616de"
+      "sha256": "0af744fbdb83040d2a7dc640d983497286433d8160a5707f81aa7ffb14b062f7"
     },
     {
       "file": "abilities/axis_air_strike_ability_bombing_stuka.rgd",
       "from": "abilities/axis_air_strike_ability_bombing_stuka.rgd",
       "gates": 0,
-      "sha256": "d2e70d22b2cc0f642b335fd45d0aaaac3688eb665706871b61d8e3c99033eeaf"
+      "sha256": "3a77dbbe1a8d6fa28be54f24f67725f029ffac15486cac631b2712f1e748821f"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/ju87_stuka_bombs.rgd",
@@ -33388,13 +34298,13 @@
       "file": "abilities/hedgefire_bk_blitzkrieg_tactics.rgd",
       "from": "abilities/blitzkrieg_tactics.rgd",
       "gates": 0,
-      "sha256": "a4e4a86d12750e1d6c9a4ef256a978ce571221a7443ae7dae371d144f322a5e3"
+      "sha256": "5b7d8b0727918c38f4941d20d244c6e143c54e24e5df190c1624cf4fcb7395da"
     },
     {
       "file": "abilities/hedgefire_bk_axis_stormtrooper_ability_with_tiger.rgd",
       "from": "abilities/axis_stormtrooper_ability_with_tiger.rgd",
       "gates": 0,
-      "sha256": "4627e6819eb3485a830498787b588733b22a4ef32d83809d0c4206ca6ecaeb09"
+      "sha256": "9f853761170d7a1f5bb3f59ba40d010e04b773606f7fb0db093cacef96e01a13"
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad_spg_ace.rgd",
@@ -33424,67 +34334,67 @@
       "file": "abilities/hedgefire_bk_axis_280mm_rocket_barrage.rgd",
       "from": "abilities/axis_280mm_rocket_barrage.rgd",
       "gates": 0,
-      "sha256": "22100dd96f13736056bf996fe77dba0629331c3c797df02b8d69208093a09a32"
+      "sha256": "6c80a0a9a1ebc146c10cf462120f65d0d55758f2b275403d98f27c0c97c20e87"
     },
     {
       "file": "abilities/hedgefire_bk_axis_for_the_fuhrer.rgd",
       "from": "abilities/axis_for_the_fuhrer.rgd",
       "gates": 0,
-      "sha256": "01660c29c38ca14bb0da86fe1ee1c26d8e62709c64bc84c832fa115cedcbce3c"
+      "sha256": "41695844debd0987775eb27114ac153519d7c14e2c033ad85e798b647a6835ca"
     },
     {
       "file": "abilities/sector_propaganda.rgd",
       "from": "abilities/sector_propaganda.rgd",
       "gates": 0,
-      "sha256": "a41a2d1ffc95ebbd39c9b2fd3e7fb2daee2a211037bf5eaad4ada36cdd172dc7"
+      "sha256": "d34caaf6b3705b522141c11a8532914b0574f378458d8b44073a14435e42bc5f"
     },
     {
       "file": "abilities/sector_propaganda_lvl2.rgd",
       "from": "abilities/sector_propaganda_lvl2.rgd",
       "gates": 0,
-      "sha256": "33b0758580493d13b27a868efb85ffe8be8e5365e62194c643421f1b3fdd9513"
+      "sha256": "612255fce7037413fb6d5e3878cc4fc262210c4294b515d674a4bdd246298328"
     },
     {
       "file": "abilities/sector_propaganda_lvl3.rgd",
       "from": "abilities/sector_propaganda_lvl3.rgd",
       "gates": 0,
-      "sha256": "7395d350dc653229272f0b2d5fe3d95d2f1f326e415b0e404060358fc299d5a0"
+      "sha256": "6010bc3aab21fbbabdba86033bdaa16cc8d5c1289b2d7abac4ff93abc90064ea"
     },
     {
       "file": "abilities/sector_propaganda_lvl4.rgd",
       "from": "abilities/sector_propaganda_lvl4.rgd",
       "gates": 0,
-      "sha256": "3d261d9c768806ba559006dcf7e8477113eefe3da722f87569996db771bf6b72"
+      "sha256": "65d46a8a7917b8768ca505a7e702276ad5f6a2c8ac644dcad6b20e22bf90823b"
     },
     {
       "file": "abilities/hedgefire_bk_rout_ability.rgd",
       "from": "abilities/rout_ability.rgd",
       "gates": 0,
-      "sha256": "c5a009d2f7f7e1ed7fb381a71b1dce3fe3ce5223c42c3d6404140b5f432603f4"
+      "sha256": "af2655ea7fb802d42687761dad75b19c72242797d0d2457752cd59a1e1f31e77"
     },
     {
       "file": "abilities/rout_ability_lvl2.rgd",
       "from": "abilities/rout_ability_lvl2.rgd",
       "gates": 0,
-      "sha256": "8d0e223ffa51da8f6ca3ee4dc0b5b8c699d36839a91e9614c819a3194ce3d217"
+      "sha256": "3f82322b3dab05cc70faed7809321a22789eaa236585172ac68e3ab24d4525e9"
     },
     {
       "file": "abilities/rout_ability_lvl3.rgd",
       "from": "abilities/rout_ability_lvl3.rgd",
       "gates": 0,
-      "sha256": "d82f171696541beb0d1009e91bad48555418e872ac8aa5057788589f19327dba"
+      "sha256": "0acfb7b4b123b63d907136b0c015adaf3ac12bb29d1fdba032f60513eea12fa8"
     },
     {
       "file": "abilities/rout_ability_lvl4.rgd",
       "from": "abilities/rout_ability_lvl4.rgd",
       "gates": 0,
-      "sha256": "717e2087402ff0f5337f9a29f20ae80ac7c2908fab4aa3089fd7db8c082a7235"
+      "sha256": "ea89594d583dd4ffac0d98ee2364891e6ca188173b1bf2cbb2673661acd6a186"
     },
     {
       "file": "abilities/axis_conscription_phase_1.rgd",
       "from": "abilities/axis_conscription_phase_1.rgd",
       "gates": 0,
-      "sha256": "75d52799fba393cda0879c780c8b81cb963d4e8b0a2d8a3a0432550384057c1f"
+      "sha256": "88adcb482dd763a3e00f27ccb2a15ee434afb6e402d0973c8b3017f3ff93b3f6"
     },
     {
       "file": "upgrade/axis/axis_conscription_lockout.rgd",
@@ -33496,19 +34406,19 @@
       "file": "abilities/axis_conscription_phase_2.rgd",
       "from": "abilities/axis_conscription_phase_2.rgd",
       "gates": 0,
-      "sha256": "44a52dd787ea34c0d24bed53bee6f473063e4991267d6d44ad7277ad8b894fc3"
+      "sha256": "37f8238df1c165ab3c21b9b0355be1cde834167fa3d08d776ddf467ef1df285a"
     },
     {
       "file": "abilities/axis_conscription_phase_3.rgd",
       "from": "abilities/axis_conscription_phase_3.rgd",
       "gates": 0,
-      "sha256": "944ce131947166d07bd3dea45275eb8014b295a2162b318832e2b46a8aff9ba6"
+      "sha256": "dd7f660bb1f322a76a8b3bc9aa665f69b2148d45b1936612f735dc0a427f046e"
     },
     {
       "file": "sbps/races/axis/soldiers/panzerabwehr_squad.rgd",
       "from": "sbps/races/axis/soldiers/panzerabwehr_squad.rgd",
       "gates": 0,
-      "sha256": "bd93e3a80c03cf29d5ceee225863ce0f6587e8b99dc5d9db3b805a0fead8854f"
+      "sha256": "7b4d959f0803d38d5906963f96a22e75156e850c2cccf7bd742ac5a2f23bfec5"
     },
     {
       "file": "upgrade/axis/items/axis_squad_item_panzerschreck_at_team.rgd",
@@ -33520,25 +34430,25 @@
       "file": "ebps/races/axis/soldiers/panzerabwehr.rgd",
       "from": "ebps/races/axis/soldiers/panzerabwehr.rgd",
       "gates": 0,
-      "sha256": "31b3a1d4616a0058700ccbb9de43d754482fe222a1773138cb0d8b52396c6ae9"
+      "sha256": "b235d9a94417e3cc762059e1de636dd48890cb4a549130293e350db3314ed95c"
     },
     {
       "file": "abilities/ambush_camo_timed_axis_panzerabwehr.rgd",
       "from": "abilities/ambush_camo_timed_axis_panzerabwehr.rgd",
       "gates": 0,
-      "sha256": "75ce895e3662f32da46b39c9e2475bf22bb0bb2ceba0bdf3896dc3c3242645fb"
+      "sha256": "965b327e91b236dc678724ec54f17dc195d1ea6edcedbc76d247bd90d0c21d36"
     },
     {
       "file": "ebps/races/axis/soldiers/panzerabwehr_loader.rgd",
       "from": "ebps/races/axis/soldiers/panzerabwehr_loader.rgd",
       "gates": 0,
-      "sha256": "3a44360af425a028841b60811c811eafc514b891c17f9c9e8ab9bfd6ea34bd5d"
+      "sha256": "f3ca660d5a2017d83abaac9977830eb4774404a29cf9e4797a8b17ed00f93f10"
     },
     {
       "file": "abilities/axis_conscription_phase_4.rgd",
       "from": "abilities/axis_conscription_phase_4.rgd",
       "gates": 0,
-      "sha256": "59f8f87865e1c9a2cda2d58b287ef7705d9cc2cff74ed7c3753fd0a58c1052a3"
+      "sha256": "50feea965c2a778cc87ffa5de6c612f62088816ce43e80d1a86edb1851318926"
     },
     {
       "file": "abilities/hedgefire_bk_axis_manpower_resource_push.rgd",
@@ -33550,7 +34460,7 @@
       "file": "abilities/axis_fuel_resource_push.rgd",
       "from": "abilities/axis_fuel_resource_push.rgd",
       "gates": 0,
-      "sha256": "8d79845d85358ef362dc796f17f6958b6fb47608b9a3bf1a8dacd45c2f4dc153"
+      "sha256": "fa82ee1dbb4dd0a773f9b95b9a07475ef53a299e1df5c1eb33e81b326c814ffc"
     },
     {
       "file": "abilities/axis_leadership_propaganda_officer_xp_boost.rgd",
@@ -33574,7 +34484,7 @@
       "file": "abilities/axis_suppression_cancel.rgd",
       "from": "abilities/axis_suppression_cancel.rgd",
       "gates": 0,
-      "sha256": "dc0c19842ebc7e2b32b56d021c4e73d2ddf2f3b3500eb0be364e56cd9573ec72"
+      "sha256": "53d1385e120dbe14e082e390263523877756e736db6b7725a0f84075bcffa48c"
     },
     {
       "file": "abilities/aufklaerung_officer_prop.rgd",
@@ -33601,16 +34511,52 @@
       "sha256": "a93a5c3a748900bb47e221950ccbf01e4889db7bd39489475dc759d3e3330871"
     },
     {
+      "file": "abilities/axis_tiger_passive_reinforce.rgd",
+      "from": "abilities/axis_tiger_passive_reinforce.rgd",
+      "gates": 0,
+      "sha256": "de39a06efe1de0be3abca7ba93939b2e475328d882cba4d5be618e318ec32218"
+    },
+    {
+      "file": "abilities/axis_ostwind_ammo_he.rgd",
+      "from": "abilities/axis_ostwind_ammo_he.rgd",
+      "gates": 0,
+      "sha256": "badb6389a36b442dfa64f905dba1d1957367c0645c97b2608fc98018a3af2f15"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_ostwind_gun_he.rgd",
+      "from": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_ostwind_gun_he.rgd",
+      "gates": 0,
+      "sha256": "dc25f40c32b64572f1dc1ec79435a22cc95ee0a65c93ebdd8447f2be35253477"
+    },
+    {
+      "file": "abilities/axis_ostwind_ammo_pzgr.rgd",
+      "from": "abilities/axis_ostwind_ammo_pzgr.rgd",
+      "gates": 0,
+      "sha256": "097c0c30d517fd0f05b19571da3e2235eb1a78500e7562ad60f5297cdbba05d4"
+    },
+    {
+      "file": "abilities/axis_ostwind_aa_fire.rgd",
+      "from": "abilities/axis_ostwind_aa_fire.rgd",
+      "gates": 0,
+      "sha256": "2b0704e3bfda38e2c2a2f32544ee412459089a88ad6939605e522efd2e8aa40d"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_ostwind_gun_aa.rgd",
+      "from": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_ostwind_gun_aa.rgd",
+      "gates": 0,
+      "sha256": "c58a1bcd0fe3a4f06fa29ae0f5f1fa7b231cac4b4eb9007728f4cc50f6c6467a"
+    },
+    {
       "file": "upgrade/axis/axis_bunker_recon.rgd",
       "from": "upgrade/axis/axis_bunker_recon.rgd",
       "gates": 0,
-      "sha256": "9d283452963c2e110b3f0af2e131deb2583db0b4752b1fdb4aef0c9093479eb0"
+      "sha256": "87e8493dacfb917ed30b880fa63ba7115745948d3eebcc822aa2bc0767710826"
     },
     {
       "file": "upgrade/axis/axis_bunker_feuerleit.rgd",
       "from": "upgrade/axis/axis_bunker_feuerleit.rgd",
       "gates": 0,
-      "sha256": "7c1285a1d746c080a3cc9b280391f0139b7e45f504f0b28d0eb14e9f76685632"
+      "sha256": "a7e151112a95300a9e78a155951fe7b8e9264bdc573cf0827c9f570855094ad1"
     },
     {
       "file": "upgrade/axis/items/axis_squad_item_mp40_pioneers.rgd",
@@ -33619,10 +34565,16 @@
       "sha256": "8f9331d2982510eaa185ba81e12d3233e7d9ceb3e12a266072d862fac6ef3089"
     },
     {
+      "file": "upgrade/axis/items/hedgefire_bk_axis_squad_item_panther_armour_skirts.rgd",
+      "from": "upgrade/axis/items/axis_squad_item_panther_armour_skirts.rgd",
+      "gates": 0,
+      "sha256": "49b9ad8a799d89613fc161c471151d84fe513ddd28db4972f637d1a29b551150"
+    },
+    {
       "file": "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd",
       "from": "ebps/races/axis/buildings/axis_howitzer_gun_nest.rgd",
       "gates": 0,
-      "sha256": "5022a31f8870edf84d7dabc70c93d37f8b310e26a94a97aa5d843a45fe638732"
+      "sha256": "cc229533089c11aa9d3db913b19dbaddcc2c57490ccf1e849f91a16f95000491"
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.rgd",
@@ -33646,7 +34598,7 @@
       "file": "ebps/races/axis/buildings/pantherturm.rgd",
       "from": "ebps/races/axis/buildings/pantherturm.rgd",
       "gates": 0,
-      "sha256": "a3a91a56034c2d7ba72aaeabce7286f12776e5b98b0cae34c10e3d5280251465"
+      "sha256": "94697235cde2f84cdc7329fbc8037b1463c25672e3744a3fd15d81cc4c21e3fc"
     },
     {
       "file": "ebps/races/axis/buildings/pantherturm_wreck.rgd",
@@ -33688,13 +34640,13 @@
       "file": "commander_tree/hedgefire_bk_pe_luftwaffe_support_tree.rgd",
       "from": "commander_tree/pe_luftwaffe_support_tree.rgd",
       "gates": 0,
-      "sha256": "37e0b4104ebb93e0ed77d842b030a77e394a44ce8efeb6953cd756aedff2a403"
+      "sha256": "79232bf9bc0b4c5437b5223bbb3d272c79869e66d96c2c56adc0d170175daee1"
     },
     {
       "file": "upgrade/pe_luftwaffe_support_33.rgd",
       "from": "upgrade/pe_luftwaffe_support_33.rgd",
       "gates": 0,
-      "sha256": "fd30a08e50c0ecb62a538d55b90551ef1f46d04de41953a2d3464f12008ecd95"
+      "sha256": "ff0bd24c59c6899ffa79aababd31dadfa9fb77a7b679414b8e8cd75639142bd8"
     },
     {
       "file": "upgrade/pe_luftwaffe_support_03.rgd",
@@ -33706,43 +34658,43 @@
       "file": "upgrade/pe_luftwaffe_support_13.rgd",
       "from": "upgrade/pe_luftwaffe_support_13.rgd",
       "gates": 0,
-      "sha256": "a247d0eaf9df8411dc14a096969136397fe6a9188e7e9a95d09e201b82a63afa"
+      "sha256": "e7570718a4321c9774e2856f16acf1f176a4181d16a6e0df1520230ad78f8519"
     },
     {
       "file": "upgrade/pe_luftwaffe_support_23.rgd",
       "from": "upgrade/pe_luftwaffe_support_23.rgd",
       "gates": 0,
-      "sha256": "adb5e62c11cde937389bc34339509846e1ad4433fe6a21f12fc2d7e98c8d15b2"
+      "sha256": "5008a3b5557b5cb5cb7d090f777cb2742a58604c814cee9be4601d9e2637aa14"
     },
     {
       "file": "upgrade/hedgefire_bk_pe_luftwaffe_support_01.rgd",
       "from": "upgrade/pe_luftwaffe_support_01.rgd",
       "gates": 0,
-      "sha256": "788119131e0116b91799e1a15b5ae4eb4f7de30fb0a540148c15fc18decead11"
+      "sha256": "7f50a59864614a3594e0e3fb67e2531cd748e1db003e4faec82ec31ad052a461"
     },
     {
       "file": "upgrade/pe_luftwaffe_support_21.rgd",
       "from": "upgrade/pe_luftwaffe_support_21.rgd",
       "gates": 0,
-      "sha256": "cce2d5c45cd16f8d6f6c01ccf26b4da5b48d0b2dd33d5c045725a57e8312f5e9"
+      "sha256": "b0f737e95f50b6c5959221346bc0e31858306295724d8faa74fb9b5e05e6ecba"
     },
     {
       "file": "upgrade/pe_luftwaffe_support_31.rgd",
       "from": "upgrade/pe_luftwaffe_support_31.rgd",
       "gates": 0,
-      "sha256": "5fff4774960827d05571a67a41cacf57fa3d0f9c7caa0558ac6ed88d2c918431"
+      "sha256": "915a6cfbca26f592ff3e3484d87d040fdccdaaf624579a09db345312f9bbcec2"
     },
     {
       "file": "upgrade/axis_pe/items/panzer_elite_squad_g43_package_fallschirmjaeger.rgd",
       "from": "upgrade/axis_pe/items/panzer_elite_squad_g43_package_fallschirmjaeger.rgd",
       "gates": 0,
-      "sha256": "a36adad4f44a19a1a2459b550963bc6f19aa51656b038952f5449205edbb3a58"
+      "sha256": "3b16914b1ec86c063384e7f761df36ac244d5dab7420a62fbf62e876963520ef"
     },
     {
       "file": "upgrade/axis_pe/items/panzer_elite_squad_item_mg34.rgd",
       "from": "upgrade/axis_pe/items/panzer_elite_squad_item_mg34.rgd",
       "gates": 0,
-      "sha256": "db1d1e62a0c36aa63250495d26399491362bc55dca9befae21630bc00b3cae6d"
+      "sha256": "56c2af12b02ccee42d6d4320472f3d8d6abd2d2b4f1049fd4ebaac7b07c47af2"
     },
     {
       "file": "slot_item/axis_mg34_gebirgs.rgd",
@@ -33754,25 +34706,25 @@
       "file": "upgrade/axis_pe/items/panzer_elite_squad_item_fg42.rgd",
       "from": "upgrade/axis_pe/items/panzer_elite_squad_item_fg42.rgd",
       "gates": 0,
-      "sha256": "13fcf5fb84d94a512856ad28427def117abfc9cc76d4cb8693f53b11b9f592ca"
+      "sha256": "983753547ca1ca6f916284af78c9050f27b78e18b8f3b1f1af8494e32ab2db3a"
     },
     {
       "file": "upgrade/axis_pe/items/panzer_elite_squad_g43_scoped.rgd",
       "from": "upgrade/axis_pe/items/panzer_elite_squad_g43_scoped.rgd",
       "gates": 0,
-      "sha256": "901e11fc46d7d9ac1994f7ff9ae1873e59d889b5486d7bef48b7a0673fa4b225"
+      "sha256": "9420d240dbbe87dac9cb515956effd1f5bc21770b3441a434eecb26a8afac79e"
     },
     {
       "file": "upgrade/hedgefire_bk_pe_luftwaffe_support_11.rgd",
       "from": "upgrade/pe_luftwaffe_support_11.rgd",
       "gates": 0,
-      "sha256": "c0da26ba86d9a1192f2f482d026e4e7e1eae9a797ec2aca39cc8e155e9fd6d57"
+      "sha256": "966bdbf775b6a543716107bc6aae8e0be8236f8584a06578ea737eef1d678679"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_absprung.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_absprung.rgd",
       "gates": 0,
-      "sha256": "9bafee2289107b3a58e2642dd956af3cc4907cf33179e00522769498f207b23e"
+      "sha256": "76fcd065d6c4923e4101eafd847b5945f5cea0673e014ccba851ea3a2815b153"
     },
     {
       "file": "abilities/medical_kit_fallschirmjaeger.rgd",
@@ -33784,13 +34736,13 @@
       "file": "abilities/disable_capture_ability_fallschirmjaeger.rgd",
       "from": "abilities/disable_capture_ability_fallschirmjaeger.rgd",
       "gates": 0,
-      "sha256": "86d33d1c1d77ab40f5eebab80811c35da3eb0ff2056401aa65a7ae54c0c4f060"
+      "sha256": "0f985d2d2099a291ba65c575ffd27c046e95c0942f25c2db68f520ee4aa495a5"
     },
     {
       "file": "abilities/panzer_elite_fallschirmjaeger_assault_ability.rgd",
       "from": "abilities/panzer_elite_fallschirmjaeger_assault_ability.rgd",
       "gates": 0,
-      "sha256": "4c84cf1a0ab0ceecc6a2aa214c1a0789024b9c8803b4f0ad15cf11eaa9ae215e"
+      "sha256": "3504b0c3aaeca05f79a4f3ac58e5882ffea0582b0a32210435de93d07c44eed8"
     },
     {
       "file": "abilities/panzer_elite_throw_grenade_grenadiers.rgd",
@@ -33814,7 +34766,7 @@
       "file": "ebps/races/axis_panzer_elite/soldiers/fallshirmjager_absprung.rgd",
       "from": "ebps/races/axis_panzer_elite/soldiers/fallshirmjager_absprung.rgd",
       "gates": 0,
-      "sha256": "6e3b6cd31534f2b8c734c482a48fd4abd4b9cba15211ef25485a91a25a8478ad"
+      "sha256": "d93ca5f5ce63fc12fbacecf4912daede616f5086bbac0d085a3fc31fd7fc10b1"
     },
     {
       "file": "abilities/booby_trap_ability_fallshirmjagers.rgd",
@@ -33826,7 +34778,7 @@
       "file": "abilities/panzer_elite_paradrop_heavy_weapons.rgd",
       "from": "abilities/panzer_elite_paradrop_heavy_weapons.rgd",
       "gates": 0,
-      "sha256": "cb24deae8adad23ad66c213c036746faac14b1b74c2156c1d9b4e5dbf05bf2f0"
+      "sha256": "e92deba0f06c8d92886f81124c2cea9405c8ed600e969cf6c53fba6eb1d99711"
     },
     {
       "file": "type_unit_class/fallschirmjaeger.rgd",
@@ -33868,31 +34820,31 @@
       "file": "ebps/races/axis_panzer_elite/soldiers/fallshirmjager_absprung_leader.rgd",
       "from": "ebps/races/axis_panzer_elite/soldiers/fallshirmjager_absprung_leader.rgd",
       "gates": 0,
-      "sha256": "35ea8f247adbc83dd2c274a555ae1a00b404d3658e430a0d0ccb3fd129b8394d"
+      "sha256": "e96501aaa84f21b83938c1befd498c460a4b5ef59b865a9d74671350121b207d"
     },
     {
       "file": "upgrade/pe_luftwaffe_support_22.rgd",
       "from": "upgrade/pe_luftwaffe_support_22.rgd",
       "gates": 0,
-      "sha256": "cdaf011bc876d80366e790adf725b4d975151d2e9da4e0cca751deaf95316f12"
+      "sha256": "34c22120eb81fc1f26b463c554a7d1f06ec5d471292168799a7611b61b0766a6"
     },
     {
       "file": "upgrade/hedgefire_bk_pe_luftwaffe_support_12.rgd",
       "from": "upgrade/pe_luftwaffe_support_12.rgd",
       "gates": 0,
-      "sha256": "af2107a8429e28a217780dd5d71c6fe25a21e579606505a7907a0eabe02ef41b"
+      "sha256": "b4255dedd445d302d3c7949cef4ffe7bf5784ab6c1cc7c33bfab3b817aa1204c"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/fallshirmjager_cmd.rgd",
       "from": "ebps/races/axis_panzer_elite/soldiers/fallshirmjager_cmd.rgd",
       "gates": 0,
-      "sha256": "b7a94db4d155f583e4cc016b97ba42305b0a95fa2bcc254b2c94577c4906f740"
+      "sha256": "935b7f17855dc73d5ee6311f7783dbacd667497c88629d220cf4dccb5595f9a6"
     },
     {
       "file": "abilities/panzer_elite_place_retreat_point_luft.rgd",
       "from": "abilities/panzer_elite_place_retreat_point_luft.rgd",
       "gates": 1,
-      "sha256": "9b67e0ddcf0c84b159a579135c4352bfcb7ea010b7bc03c30f3ab958ece67cbd"
+      "sha256": "5a1d9250738558cf52accda4db1cc09c570e82a93592a42444327349a8346500"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_retreat_point_luft.rgd",
@@ -33910,31 +34862,31 @@
       "file": "abilities/panzer_elite_heroic_attack.rgd",
       "from": "abilities/panzer_elite_heroic_attack.rgd",
       "gates": 1,
-      "sha256": "ba5bafd7b6dee8030d54554cd889056f56b65fe9e4371cbef8fa3cae31a2a9c8"
+      "sha256": "831385919717869a45522c8ce00702e7205081be1826100c19aff3c7fb7829f0"
     },
     {
       "file": "abilities/panzer_elite_air_strike_ability_bombing_stuka_cmd.rgd",
       "from": "abilities/panzer_elite_air_strike_ability_bombing_stuka_cmd.rgd",
       "gates": 1,
-      "sha256": "6ddc34fe846b3c2b1365d3021b825837e63d0f7bd6521da447f26cf8e153dabe"
+      "sha256": "00a2a9f3cad1b2b15201ae40941bf95c00b45b26e43079cf88183e14e2830a0d"
     },
     {
       "file": "abilities/panzer_elite_paradrop_smoke.rgd",
       "from": "abilities/panzer_elite_paradrop_smoke.rgd",
       "gates": 0,
-      "sha256": "739422246ad8ba622ef3b930b72bafd6677b5ad078c88ba200a57029796c021c"
+      "sha256": "ba6fe463cbcc9eba346ddfdb006baabb473d3f235c5984eb2f75689407b991af"
     },
     {
       "file": "abilities/panzer_elite_paradrop_luftwaffe_sniper.rgd",
       "from": "abilities/panzer_elite_paradrop_luftwaffe_sniper.rgd",
       "gates": 0,
-      "sha256": "6e4278cca33bb8cd8179265d6ac4ad2e7900be01f8a803c1fad74dfe9155ce73"
+      "sha256": "6dac9e27fe9868220a7ff0bfd390d6a330d12805108ef78ac994e999fda4e013"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd",
       "gates": 0,
-      "sha256": "57aebbd091a74a098e8b3ed49d93f6f13ef0ae09a6be47eddd0d0417adfdc410"
+      "sha256": "98317ce7653847402280139f7db4b10dac46332ce1bf105851a37d223254f47a"
     },
     {
       "file": "abilities/axis_hide_ability_sniper.rgd",
@@ -33982,19 +34934,19 @@
       "file": "abilities/panzer_elite_paradrop_leig18.rgd",
       "from": "abilities/panzer_elite_paradrop_leig18.rgd",
       "gates": 0,
-      "sha256": "cf018a150a251a02009358c8352a23df87512c0808df628bfd67135d2fb2bef5"
+      "sha256": "c8a44759b93722a56a5da569dbf18404129c24307653bdfa15647df3930143fe"
     },
     {
       "file": "ebps/props/supply_drop_pe_leig18.rgd",
       "from": "ebps/props/supply_drop_pe_leig18.rgd",
       "gates": 0,
-      "sha256": "2bceaa949518d43eaac82f321533ab3d3a363c3108f255269397164e72739210"
+      "sha256": "c07d32ad163df98dc9f18bc6b35fa5976ac4935ece894986cef87a0d47f08ed8"
     },
     {
       "file": "abilities/panzer_elite_booby_trap_anywhere.rgd",
       "from": "abilities/panzer_elite_booby_trap_anywhere.rgd",
       "gates": 0,
-      "sha256": "31136ce972c1f878eba36a9af6bcbc4f761971063e4e9f49ff18b710e42fc2a0"
+      "sha256": "22ca66b15dbda02e33db6cc4e5cdd006326bf62f4f12cb27493681646445efb3"
     },
     {
       "file": "ebps/races/axis/axis_ap_mine.rgd",
@@ -34012,19 +34964,19 @@
       "file": "upgrade/hedgefire_bk_pe_luftwaffe_support_02.rgd",
       "from": "upgrade/pe_luftwaffe_support_02.rgd",
       "gates": 0,
-      "sha256": "8ee82fcc1b56b7b43e3b2cad477b2d481d67d194cd3e8bb7d64afa963fa14651"
+      "sha256": "9f06d9ced9996c11574dd3370b006f153350e79c50e8621e4e5777ea401a775f"
     },
     {
       "file": "upgrade/pe_luftwaffe_support_32.rgd",
       "from": "upgrade/pe_luftwaffe_support_32.rgd",
       "gates": 0,
-      "sha256": "0de8ab6fada5b27cb986817e79efc3b31db67936f936ab3def3f01eae0f6d519"
+      "sha256": "54f321d23c62f617b97b0e65a71f728d7a96e2c5bf07759a7f3da6a75ee267eb"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/gebirgsjaeger_absprung_leader.rgd",
       "from": "ebps/races/axis_panzer_elite/soldiers/gebirgsjaeger_absprung_leader.rgd",
       "gates": 0,
-      "sha256": "3b222d68639aa4f368301dbc482c2db48bd859619df5df638bcc1e85ed9b356d"
+      "sha256": "cb8d765976244432ad83c64cb0b3cf8c462e698a61a256824a16c7f62b5790f1"
     },
     {
       "file": "abilities/panzer_elite_warning_shot_gebirgs.rgd",
@@ -34060,7 +35012,7 @@
       "file": "ebps/races/axis_panzer_elite/soldiers/gebirgsjaeger_absprung.rgd",
       "from": "ebps/races/axis_panzer_elite/soldiers/gebirgsjaeger_absprung.rgd",
       "gates": 0,
-      "sha256": "06cb3ab28e952e1a0814ff76f5d0972ae2e8f10d72d67d9be9e803635c37485a"
+      "sha256": "51a6c6d261691ce6a01dab455e6ef9d5aa07b7c35c1dfee91dd5531c02ea7269"
     },
     {
       "file": "weapon/axis_pe/small_arms/single_fire/rifle/pe_kar_98k_rifle_assaultgrens.rgd",
@@ -34072,7 +35024,7 @@
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_gebirgsjaeger_absprung.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/panzer_gebirgsjaeger_absprung.rgd",
       "gates": 0,
-      "sha256": "8c0905c531ccfb5ff7adcf36fb8bd49dda06a6c6826c8920872b416b52b88729"
+      "sha256": "0cd5bc1ae02139ede66562f1ff8cc502cfbe4aa89e411a4e5894ecbc295d3ab8"
     },
     {
       "file": "abilities/panzer_elite_suppression_ability_gebirgs_squad.rgd",
@@ -34084,13 +35036,13 @@
       "file": "commander_tree/hedgefire_bk_pe_scorched_earth_tree.rgd",
       "from": "commander_tree/pe_scorched_earth_tree.rgd",
       "gates": 0,
-      "sha256": "6fd6f0e5731403427cbf425e52eb5ecb70bbf3b25f91b15fd068a50bd75e6384"
+      "sha256": "bf1586f82404d9ea73bc13a420f5d49261e322dc4b357fc2868f12ff5d60ddb7"
     },
     {
       "file": "upgrade/pe_scorched_earth_03.rgd",
       "from": "upgrade/pe_scorched_earth_03.rgd",
       "gates": 0,
-      "sha256": "4a32b865742b27c943f436923156e96fb530b5ed55327f8adc3a7e57e554278e"
+      "sha256": "6139e0475994aec27c74b74bcf11477c527dda5b9f9c4f9e712193e215a5bda1"
     },
     {
       "file": "upgrade/pe_scorched_earth_13.rgd",
@@ -34102,7 +35054,7 @@
       "file": "upgrade/hedgefire_bk_pe_scorched_earth_12.rgd",
       "from": "upgrade/pe_scorched_earth_12.rgd",
       "gates": 0,
-      "sha256": "9734977878f9e75bf451110f4d4e728cd0dab84e28b2f5878c6e8d206cc2b4b7"
+      "sha256": "3e0d2ddd4cc1319a80cbe8504dbc213e79aca2d23841890394c7e4ac62dc801a"
     },
     {
       "file": "upgrade/pe_scorched_earth_21.rgd",
@@ -34114,55 +35066,55 @@
       "file": "upgrade/hedgefire_bk_pe_scorched_earth_00.rgd",
       "from": "upgrade/pe_scorched_earth_00.rgd",
       "gates": 0,
-      "sha256": "0016ae13f133c4d1541663ae02000ff20923444f6c72c89b06d34d74d11c81b7"
+      "sha256": "48151b52148be6d73c2f7b4f0badbebeb4ea6a96e30f1a6dca218d68238815e5"
     },
     {
       "file": "upgrade/pe_scorched_earth_23.rgd",
       "from": "upgrade/pe_scorched_earth_23.rgd",
       "gates": 0,
-      "sha256": "c779a9e19d7aeb6c94f11bb44237f6bdcf4c0dd26cd46381ab633b4839a739e2"
+      "sha256": "0416c051d1e19e6edaf97b455959b6eb326cb2284748d78a63efcba47c660df7"
     },
     {
       "file": "upgrade/hedgefire_bk_pe_scorched_earth_02.rgd",
       "from": "upgrade/pe_scorched_earth_02.rgd",
       "gates": 0,
-      "sha256": "f20f91b9f28b84e112d8a9d9a4c5e7b5b08f8abacc67c6c207fa6e08f3c891d2"
+      "sha256": "90b62097015c28a80806aad333dd287df8c13ff1d733129f97b7714cd85564a3"
     },
     {
       "file": "commander_tree/hedgefire_bk_pe_tank_destroyer_tree.rgd",
       "from": "commander_tree/pe_tank_destroyer_tree.rgd",
       "gates": 0,
-      "sha256": "c63da8e28c30e61eebb259ecd4b9077f9bd30f153bdb417e0a426a6ef8274d1c"
+      "sha256": "c8f8000a24a5a2f43b432b734cc3a2ff84015589e0da8646191c4c0600244b19"
     },
     {
       "file": "upgrade/pe_tank_destroyer_33.rgd",
       "from": "upgrade/pe_tank_destroyer_33.rgd",
       "gates": 0,
-      "sha256": "aaeebaf7759c25aa2375d9696ec3207f1f4534984a5cde3504aab58fa93e86dc"
+      "sha256": "d47027280b95a9db9bc8b6044e6786561b87d0babc2df603f928179321107095"
     },
     {
       "file": "upgrade/hedgefire_bk_pe_tank_destroyer_11.rgd",
       "from": "upgrade/pe_tank_destroyer_11.rgd",
       "gates": 0,
-      "sha256": "94b6207ec9975b45a33bdbceca7beb04738741ab96c8c0a04d04c4cdda21225f"
+      "sha256": "8de9825465cba97a58c15062516a2229d85b03e947736e24d1775c1a46d92b04"
     },
     {
       "file": "upgrade/pe_tank_destroyer_22.rgd",
       "from": "upgrade/pe_tank_destroyer_22.rgd",
       "gates": 0,
-      "sha256": "731b1db417e19823c27fb61848e09872f46dc677705337ea688a067ba92782aa"
+      "sha256": "aa9668418207fcb855ef883bd45a262d68841b451a027fe34a38507f522e8972"
     },
     {
       "file": "upgrade/pe_tank_destroyer_32.rgd",
       "from": "upgrade/pe_tank_destroyer_32.rgd",
       "gates": 0,
-      "sha256": "ab01bb4cfdaf2bf3d8056ca195e5491d9535b3a193e86b7ddfbe09339d05357e"
+      "sha256": "f3f0dae75afc7f5d37738d9b9a599bd4a3eb3f1221d0540372e5f768d8bbb83f"
     },
     {
       "file": "abilities/panzer_elite_air_recon_ability.rgd",
       "from": "abilities/panzer_elite_air_recon_ability.rgd",
       "gates": 0,
-      "sha256": "8875d11f57e71e3a1ee4ea8df899e2fae352423e41363f7c216f1b2572ff44cb"
+      "sha256": "36edd5fa2ef60dfa847de94278eaa0f116299ed79781110e94e454a613775c98"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/me109.rgd",
@@ -34174,7 +35126,7 @@
       "file": "abilities/panzer_elite_air_strike_ability_straffing_me109.rgd",
       "from": "abilities/panzer_elite_air_strike_ability_straffing_me109.rgd",
       "gates": 0,
-      "sha256": "17b023ea4131cf782e40e25494d4ccbfb3cb8669248387f1102f6a24dc62560e"
+      "sha256": "7109831844180c9d7d7835d8772c3d683e46d4e6c5a33b1c6fb6cd93ffe90d90"
     },
     {
       "file": "ebps/races/axis/vehicles/me109_2.rgd",
@@ -34198,7 +35150,7 @@
       "file": "abilities/panzer_elite_air_strike_ability_bombing_stuka.rgd",
       "from": "abilities/panzer_elite_air_strike_ability_bombing_stuka.rgd",
       "gates": 1,
-      "sha256": "a53f284577547d9c740ab07fd23463d804497e5f1128a7fed5dd1f55f51a000c"
+      "sha256": "9a6ecf45e3c979ed63d9f9ded7d038e240a5708be7db33261a0e7a23618bbd72"
     },
     {
       "file": "abilities/hedgefire_bk_panzer_elite_henschel_at_strike.rgd",
@@ -34210,7 +35162,7 @@
       "file": "abilities/panzer_elite_paradrop_fallshirmjager_ability.rgd",
       "from": "abilities/panzer_elite_paradrop_fallshirmjager_ability.rgd",
       "gates": 0,
-      "sha256": "3bb86c62ce24a285af115e707894de7305667c18319cdbbfe86bf5dc778c5afb"
+      "sha256": "9424634bafbdeb40ed873d1fe3d4975cc736a839e328987e632ff0c2c4b45ec2"
     },
     {
       "file": "ebps/props/supply_drop_pe_2.rgd",
@@ -34234,13 +35186,13 @@
       "file": "abilities/panzer_elite_paradrop_commander_ability.rgd",
       "from": "abilities/panzer_elite_paradrop_commander_ability.rgd",
       "gates": 0,
-      "sha256": "46a4170a45b9de7014674a5c7ae6a3dbfbe0e4c0cc227c665f22439bbbda03ad"
+      "sha256": "9dbb21f092299cf9495d3468f0c560960d76de9587eeab4ffbea66639b3b6635"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_cmd_team.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_cmd_team.rgd",
       "gates": 0,
-      "sha256": "ae91326c1fbe178805dd80f64529636e0ef9da620c2a6feea170823955b97721"
+      "sha256": "30a09f0e36e3371b1842da41b31098bb902649c313762f940cb78c77ec4366e2"
     },
     {
       "file": "abilities/panzer_elite_fireup_ability_luft.rgd",
@@ -34258,19 +35210,19 @@
       "file": "abilities/panzer_elite_paradrop_gebirgsjaeger_ability.rgd",
       "from": "abilities/panzer_elite_paradrop_gebirgsjaeger_ability.rgd",
       "gates": 0,
-      "sha256": "655b9ded4a06ab37a53c5584e4a5a406ae030e1e53f1fc6aa7634f0df2ea8a98"
+      "sha256": "59f7c83e58c1ea01f36d032b53a9bcd64a510dcc4535fdaa15641ce3993d07cb"
     },
     {
       "file": "abilities/panzer_elite_luftwaffe_paradrop_ability.rgd",
       "from": "abilities/panzer_elite_luftwaffe_paradrop_ability.rgd",
       "gates": 0,
-      "sha256": "bed4eebc04a963a0e50957d897e9254bb67dcf1ff7c90040f67f680c546b17aa"
+      "sha256": "25bb28bce5001f7e3ed30804dab209101c79577995dc5ad4a8658582a70a2699"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
       "gates": 0,
-      "sha256": "f29da7daaf35a17f082c4e526c59b112be9b9623a741247e6cb5c748171f8fc8"
+      "sha256": "12463d3433a27109f27589c105fe9977fbe1f3e2c8fa9d6967009104f9b9b859"
     },
     {
       "file": "abilities/repair_ability_pe_luftwaffe_improved.rgd",
@@ -34294,7 +35246,7 @@
       "file": "upgrade/axis_pe/items/panzer_elite_squad_item_brandbombe.rgd",
       "from": "upgrade/axis_pe/items/panzer_elite_squad_item_brandbombe.rgd",
       "gates": 0,
-      "sha256": "b4daf0a0b4ed3314e072e883a5b07615882279d9bffe99ac7f2117772493d0c0"
+      "sha256": "67cac7b0e26ec565e3fa10a3e1c716445d3673fc8a07cc95cd8b14d075e1c289"
     },
     {
       "file": "upgrade/axis/items/axis_squad_item_luftwaffe_smg.rgd",
@@ -34306,7 +35258,7 @@
       "file": "ebps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe.rgd",
       "from": "ebps/races/axis_panzer_elite/soldiers/luftwaffe.rgd",
       "gates": 0,
-      "sha256": "ecddb9aa8268e4cc9706da36c48d2c92354ebdc3005b000d66b859de1c184400"
+      "sha256": "d7f556e0e18ef951540709ae87947892920b671dde9ffcd38e3c32cb722b7961"
     },
     {
       "file": "abilities/axis_pe_air_dropped_mines_pios.rgd",
@@ -34318,25 +35270,25 @@
       "file": "ebps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_leader.rgd",
       "from": "ebps/races/axis_panzer_elite/soldiers/luftwaffe_leader.rgd",
       "gates": 0,
-      "sha256": "af86f3af3accbc4c182a19c559e87d3c15772939d4675ecfedb003dd4c4835fe"
+      "sha256": "1d244589a20b7acc4d19c5df025256d9f1090aa2648bc85be57f1981982f1ab1"
     },
     {
       "file": "abilities/panzer_elite_geschuetzwagen.rgd",
       "from": "abilities/panzer_elite_geschuetzwagen.rgd",
       "gates": 0,
-      "sha256": "5bcec1d8a6a3fdc87398175622098815b20879c0f5c0d8eebaa086e5d540f579"
+      "sha256": "04279c849b00b5359688d5d74731874a32d7883eb068132c1a795c192ac4a28b"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer_squad.rgd",
       "gates": 0,
-      "sha256": "f24f366b9daffae9e4e98214560673ab2048e1055cfd02e26bff0aa6292f2960"
+      "sha256": "39517ab4c1df78f6a41b4ea5e952626b0adf8f20a56cf8c12c8b3849a208b3f2"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer.rgd",
       "from": "ebps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer.rgd",
       "gates": 0,
-      "sha256": "6f20df856f9a26fe2cee02ff94e09c61ca520ca144600e8b29de85656085cae6"
+      "sha256": "fa757d68a08137c4068e064d604bb37ddb4ad725ba1898a6e4bf7efe11496423"
     },
     {
       "file": "abilities/commonwealth_lockdown_firefly.rgd",
@@ -34345,52 +35297,28 @@
       "sha256": "f8d5a182ae68bf6dd51eafcd840c972204f4d4914426f21178730f3aadc6a643"
     },
     {
-      "file": "abilities/commonwealth_fire_he_17pdr.rgd",
-      "from": "abilities/commonwealth_fire_he_17pdr.rgd",
-      "gates": 0,
-      "sha256": "02f954d3c0eedbde2eb6be94e6368370abb1c44f24391afbf9c96527521c63c8"
-    },
-    {
-      "file": "slot_item/commonwealth_fire_high_explosive_17pdr.rgd",
-      "from": "slot_item/commonwealth_fire_high_explosive_17pdr.rgd",
-      "gates": 0,
-      "sha256": "4c75e3524f5a8d9489122b9f596ccc7aecbb0ff140d9b3be3b41e1ce2e880e9a"
-    },
-    {
-      "file": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_17_pounder_firefly_gun_he.rgd",
-      "from": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_17_pounder_firefly_gun_he.rgd",
-      "gates": 0,
-      "sha256": "b31032a48c512061b52df25dd22ccce354b53db6a2307dfdb99853d7105e2512"
-    },
-    {
-      "file": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun_df.rgd",
-      "from": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun_df.rgd",
-      "gates": 0,
-      "sha256": "f71c9be606ba81ccd3073416a008970e81c9579062effb2f1c69be3c07bd9ff4"
-    },
-    {
       "file": "abilities/panzer_elite_geschuetzwagen_2.rgd",
       "from": "abilities/panzer_elite_geschuetzwagen_2.rgd",
       "gates": 0,
-      "sha256": "fadffcbe4b55eb219cb57bc153591c1c716c5b072d3735c7a48a7bb48131f665"
+      "sha256": "c89554d72264a1518a975a2a6a959f33d80a3b335b49a63ae745e90f7c8c8970"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/sherman_m4a3_beutepanzer_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/sherman_m4a3_beutepanzer_squad.rgd",
       "gates": 0,
-      "sha256": "ee2b60d3dcb21639bc25570cf99d7b389655db39bc9f8803a42a7374d51bf9c3"
+      "sha256": "c7f8fe7198e808322e59cb51ca4c601b67c2d80043518e570d5a48984bcb407d"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/sherman_m4a3_beutepanzer.rgd",
       "from": "ebps/races/axis_panzer_elite/vehicles/sherman_m4a3_beutepanzer.rgd",
       "gates": 0,
-      "sha256": "3802964a4e5ccc91ace2e2bb7c2f87e56e28c6cfa46f922fd302c4bd6559f90a"
+      "sha256": "c2316f6a42ff64a5d79f8b071d61f5de78edf98a873199c5162afa5e27d8dba1"
     },
     {
       "file": "abilities/hedgefire_bk_axis_terror_bombardment.rgd",
       "from": "abilities/axis_terror_bombardment.rgd",
       "gates": 0,
-      "sha256": "e262fe988ebed4150e5eb4a8c2fb7a705c149a5be8192eab1788d464a0b66636"
+      "sha256": "e37bc997e1468f3b182ceaf74d2f10fa06daa413d377e3bb345e8b055340c323"
     },
     {
       "file": "abilities/panzer_elite_infiltration_sabotage_ability.rgd",
@@ -34408,7 +35336,7 @@
       "file": "abilities/panzer_elite_hide_ability.rgd",
       "from": "abilities/panzer_elite_hide_ability.rgd",
       "gates": 0,
-      "sha256": "facca78c2ce8edd05067377859bc060b1ece079f0d09281f1d15e089fd4e4149"
+      "sha256": "25cbd50758b403f0037bd05f6c7b410a510aed20cfa8342823b1040d12ecd075"
     },
     {
       "file": "abilities/disable_capture_ability_sabotagetrupp.rgd",
@@ -34438,7 +35366,7 @@
       "file": "abilities/panzer_elite_booby_trap_incendiary.rgd",
       "from": "abilities/panzer_elite_booby_trap_incendiary.rgd",
       "gates": 0,
-      "sha256": "2585fcdd355eb2f31b187ac0c44a57ad1dfc1bdba49d25a1a2330336bda8fdcd"
+      "sha256": "d0f1f0d757d21277905e5faa2aaa1499d47ef9ae7e3adb6f7d57c9099ef9b02c"
     },
     {
       "file": "abilities/booby_trap_ability_sabotagetrupp.rgd",
@@ -34450,7 +35378,7 @@
       "file": "abilities/booby_trap_ability_house.rgd",
       "from": "abilities/booby_trap_ability_house.rgd",
       "gates": 0,
-      "sha256": "bb4f49a80c1724610c10f47cbc36b341efbc2c4487d18d9e0e2aa84e3cf01805"
+      "sha256": "44944be3300726dc1892f0747940a8975e0dbce8efc162a1e224f95802550ccf"
     },
     {
       "file": "ebps/props/demo_charge_house.rgd",
@@ -34480,7 +35408,7 @@
       "file": "abilities/panzer_elite_amunition_resource_push.rgd",
       "from": "abilities/panzer_elite_amunition_resource_push.rgd",
       "gates": 0,
-      "sha256": "46751ef14159bdef1afd0c4c85bdde483b5a3cdab43f989cf25ddb3200a36ac2"
+      "sha256": "d9855940f6824fcd99f7ebe44f5bbaa2c0c6e29576b8fb5bbf1cb0efb83559ad"
     },
     {
       "file": "abilities/axis_pe_air_dropped_mines_hq.rgd",
@@ -34510,7 +35438,7 @@
       "file": "abilities/mark_target_pzgr.rgd",
       "from": "abilities/mark_target_pzgr.rgd",
       "gates": 0,
-      "sha256": "bafeaaebea3adcc33529592b2ce7e8492e2aef39a4958262e4ec8de2a7dadc0f"
+      "sha256": "5185f327f081b9dd3b2226149f3293f0ee4b61574d0eeb6b720f773a272bf381"
     },
     {
       "file": "abilities/camouflage_toggled_marder_3.rgd",
@@ -34519,10 +35447,22 @@
       "sha256": "a68cc7445fbb1b118cd22a62378e1f2245c867fc6b449314e80cd9ce50bc3b9a"
     },
     {
+      "file": "abilities/axis_fire_he_75mm_marder.rgd",
+      "from": "abilities/axis_fire_he_75mm_marder.rgd",
+      "gates": 0,
+      "sha256": "b29945dd6b412afb62abbdc3eeb30ba522754401bcd1d878ca620c5080e1098a"
+    },
+    {
+      "file": "slot_item/axis_fire_high_explosive_75mm.rgd",
+      "from": "slot_item/axis_fire_high_explosive_75mm.rgd",
+      "gates": 0,
+      "sha256": "c4d35b53028a4d1994a105a3cce023706db4f60f23d2e1e08d4f3517682ebfae"
+    },
+    {
       "file": "abilities/disable_capture_ability_schwimmwagen_luftwaffe.rgd",
       "from": "abilities/disable_capture_ability_schwimmwagen_luftwaffe.rgd",
       "gates": 0,
-      "sha256": "9d7fc0db4be0ba7655d6714e912978706d8c8ec3d35033007451eead8bb0ce63"
+      "sha256": "ef245f40fee96377d8e6bc3ff7d0a35394fa8c3f5163ab114405a33a08631dea"
     },
     {
       "file": "abilities/panzer_elite_munitions_resupply_150mm.rgd",
@@ -34534,13 +35474,13 @@
       "file": "abilities/panzer_elite_howitzer_barrage_ability_fes.rgd",
       "from": "abilities/panzer_elite_howitzer_barrage_ability_fes.rgd",
       "gates": 0,
-      "sha256": "7f5e6b0b39e3ca3d37a88c7d5143ed2791bfb0127acb549e0796875ca12dd619"
+      "sha256": "8aa34dcc9ea5c4aaf89ead94524f6a3def40ce9779d0dd757b2c85fb8d45c08d"
     },
     {
       "file": "upgrade/axis_pe/items/panzer_elite_squad_item_hummel_fes.rgd",
       "from": "upgrade/axis_pe/items/panzer_elite_squad_item_hummel_fes.rgd",
       "gates": 0,
-      "sha256": "e80860b84eba8bd2dcd738a7ae1fdf9e5ac12544a892b0125f0cf664da8acc9a"
+      "sha256": "d030bf48919e7fd62b93e980f00076417d461d2503031ae9bf26edf0fc2882ce"
     },
     {
       "file": "weapon/axis_pe/ballistic_weapon/howitzer/150mm_sfh_18_l30_fes.rgd",
@@ -34558,7 +35498,61 @@
       "file": "abilities/panzer_elite_stuka_zu_fuss_rocket_incendiary.rgd",
       "from": "abilities/panzer_elite_stuka_zu_fuss_rocket_incendiary.rgd",
       "gates": 0,
-      "sha256": "d4bc2d99507f23d6b6fed2c400b309c898b04e28c9064e1acb2fc54e49e99911"
+      "sha256": "c8eb5b59755b0ec51287c671c30024284326cde85237b456fa8597c426f5572a"
+    },
+    {
+      "file": "abilities/panzer_elite_hetzer_fire_heat.rgd",
+      "from": "abilities/panzer_elite_hetzer_fire_heat.rgd",
+      "gates": 0,
+      "sha256": "bff60f56bf9577286bb707df11f85f114624823e791a463030d04e1e368ffdc4"
+    },
+    {
+      "file": "slot_item/panzer_elite_hetzer_heat.rgd",
+      "from": "slot_item/panzer_elite_hetzer_heat.rgd",
+      "gates": 0,
+      "sha256": "059947f011bc9ec0537a2cac748968150a35442c8b6995ceb7a8976f3d720745"
+    },
+    {
+      "file": "weapon/axis_pe/ballistic_weapon/tank_gun/pak39_hetzer_gun_heat_c.rgd",
+      "from": "weapon/axis_pe/ballistic_weapon/tank_gun/pak39_hetzer_gun_heat_c.rgd",
+      "gates": 0,
+      "sha256": "2896aedd1b2de2c6ee3d16fb8138ef8da3b0e89a97c4612f79c61d0a18754534"
+    },
+    {
+      "file": "abilities/panzer_elite_wirbelwind_ammo_he.rgd",
+      "from": "abilities/panzer_elite_wirbelwind_ammo_he.rgd",
+      "gates": 0,
+      "sha256": "852c9a0c5828496d15793422f5dae07119450e83c322fc55b53c2cad8bb3a44f"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/tank_gun/flak38_wirblewind_he.rgd",
+      "from": "weapon/axis/ballistic_weapon/tank_gun/flak38_wirblewind_he.rgd",
+      "gates": 0,
+      "sha256": "c28c5a0134410fc219b3dbd1db34c234a395e89edecc06e2a647be0dbd464b08"
+    },
+    {
+      "file": "abilities/panzer_elite_wirbelwind_ammo_pzgr.rgd",
+      "from": "abilities/panzer_elite_wirbelwind_ammo_pzgr.rgd",
+      "gates": 0,
+      "sha256": "fb1947f421ace8ecaf4d38d0ff94fbc522f3b7e9a889a1897d51c8fb39fb07e8"
+    },
+    {
+      "file": "abilities/panzer_elite_wirbelwind_aa_fire.rgd",
+      "from": "abilities/panzer_elite_wirbelwind_aa_fire.rgd",
+      "gates": 0,
+      "sha256": "eb5868a9b523242d364e9e9f0aef44e6590f999599da6249b07c580c68e8ee9b"
+    },
+    {
+      "file": "weapon/axis/ballistic_weapon/tank_gun/flak38_wirblewind_aa.rgd",
+      "from": "weapon/axis/ballistic_weapon/tank_gun/flak38_wirblewind_aa.rgd",
+      "gates": 0,
+      "sha256": "ac21066d9fc67274db079a7bd39a5d39f3723ecfa0bcab3070255099160a622f"
+    },
+    {
+      "file": "abilities/panzer_elite_hummel_vt_cost.rgd",
+      "from": "abilities/panzer_elite_hummel_vt_cost.rgd",
+      "gates": 0,
+      "sha256": "874c9298d1f992fc255d555ffba0bf09717c239d9a5889e5150df8238b09db30"
     },
     {
       "file": "upgrade/axis_pe/items/panzer_elite_flammenwerfer42_pgrens.rgd",
@@ -34567,10 +35561,16 @@
       "sha256": "3c404fdb06052fa82127236c0117c4dce2f07211e81adafd04734987036cf4d0"
     },
     {
+      "file": "upgrade/axis_pe/items/hedgefire_bk_panzer_elite_hetzer_top_mg.rgd",
+      "from": "upgrade/axis_pe/items/panzer_elite_hetzer_top_mg.rgd",
+      "gates": 0,
+      "sha256": "19f9fc7430ed117985933f390843d28a353711b4ce01aa1c156afbce3dc0bb51"
+    },
+    {
       "file": "ebps/races/axis_panzer_elite/buildings/88_gun_nest.rgd",
       "from": "ebps/races/axis_panzer_elite/buildings/88_gun_nest.rgd",
       "gates": 0,
-      "sha256": "f053eb8ecd8a2b834624d41838c98b73ac1ea6554a8b02ee71c1fec2c4fb19a0"
+      "sha256": "012a65db1aa50820876dbe1d2d98c1285350a1dfb17e014285ccfcf09fd16897"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_88_flak_squad.rgd",
@@ -34588,7 +35588,7 @@
       "file": "ebps/races/axis_panzer_elite/buildings/defense_bunker.rgd",
       "from": "ebps/races/axis_panzer_elite/buildings/defense_bunker.rgd",
       "gates": 0,
-      "sha256": "4338347687c7a6c1da81c3feb870d908762e51444ba631f27e6e6ef879542ace"
+      "sha256": "84d70e4620897a4ad4681a9288571bd7d6c72b3b0234c8cf633ab7d9b077b2f0"
     },
     {
       "file": "upgrade/axis/pe_bunker_to_repair_facility.rgd",
@@ -34600,7 +35600,7 @@
       "file": "upgrade/axis_pe/pe_bunker_recon.rgd",
       "from": "upgrade/axis_pe/pe_bunker_recon.rgd",
       "gates": 0,
-      "sha256": "5f054ae080fbaa4f7c322000fbe00fba45d50063b29ad1a193ff00cf12a927a3"
+      "sha256": "de6c5655b48da7a4bfdfa900617583dd013c960811ee813591fe9851c2389c2a"
     },
     {
       "file": "ebps/environment/art_ambient/objects/defenses/concrete/mortar_bunker_wreck.rgd",
@@ -34612,7 +35612,7 @@
       "file": "abilities/wehr_sync_mortar_bunker_barrage.rgd",
       "from": "abilities/wehr_sync_mortar_bunker_barrage.rgd",
       "gates": 0,
-      "sha256": "4d8e8464c17c6775b21cd808eaf422dd495271e4c649afe98eab4ac061b74f59"
+      "sha256": "690da67aa7f2ebda2e51683b88d27ff223f564eb647582c6fcf1f968add7b485"
     },
     {
       "file": "abilities/mortar_hold_fire_bunker.rgd",
@@ -34636,13 +35636,13 @@
       "file": "ebps/races/axis_panzer_elite/mines/pe_luftwaffe_mine.rgd",
       "from": "ebps/races/axis_panzer_elite/mines/pe_luftwaffe_mine.rgd",
       "gates": 0,
-      "sha256": "1c293cc54d5c3bd486aa01682ea5b557b934068b0790771c8a6493da1bc19ee4"
+      "sha256": "96f7c312aeff17d6928063476fe2d6722047e9437b5130306c526211c9a334c1"
     },
     {
       "file": "ebps/races/axis_panzer_elite/mines/pe_gebirgs_mine.rgd",
       "from": "ebps/races/axis_panzer_elite/mines/pe_gebirgs_mine.rgd",
       "gates": 0,
-      "sha256": "8cf23591c4252667e5a314c5cd7f5f1615c3afdd392858d5df57e383af26cf3b"
+      "sha256": "1537cd850856b87b789ec383542795d579960a6e563ae0585e8eea06b436da3b"
     },
     {
       "file": "ebps/races/axis_panzer_elite/mines/pe_teller_mine_sabo.rgd",
@@ -35038,7 +36038,7 @@
       "file": "ebps/races/allies/buildings/2nd_motorpool.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "aea30408f0e3c7a347e9716b6bd76de455d36385b3774c7644d8fc284c95e19f"
+      "sha256": "56656decd4506c7863a8d5a72073b1498628a0d551453eaa5be1fe6d8a0f6199"
     },
     {
       "file": "ebps/races/allies/buildings/barbed_wire_rifleman.rgd",
@@ -35080,19 +36080,19 @@
       "file": "ebps/races/allies/vehicles/m10_tank_destroyer.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "7629ec9a9523dc0133d79fa966786943c4a07092eac006e023f37d998abc1bdd"
+      "sha256": "d24aa78085c2304f86bdb5dab4e0799c6de1d22f1de99b3c397975d2dcf7c67f"
     },
     {
       "file": "ebps/races/allies/vehicles/m18_hellcat.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "289c147a59a56983e7ea6ba755bf507714f437af95fc29128770db05ad663c6f"
+      "sha256": "b88087928b1602e2b6501003b6f418e0e7207b4ed26f5bd596aad94c47355a7e"
     },
     {
       "file": "ebps/races/allies/vehicles/m26_pershing.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "ecfec90c5c66364fb18a37610fab979633a59586cd43b4fab5921cffe45842ab"
+      "sha256": "4012abe564e9d50c3ba9770b2ebd7c7e5aa030d8ff36f5eb52a555b9bda4c74c"
     },
     {
       "file": "ebps/races/allies/vehicles/m4_crocodile.rgd",
@@ -35104,13 +36104,19 @@
       "file": "ebps/races/allies/vehicles/m4_sherman.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "d056c744d432bd7036acdc93529d7d84b07e28930f40791689a4453403239720"
+      "sha256": "377354bd54509f6256d66db04a18b0f2d6d0fc843792ca2ca2b64e98d1f4b87d"
     },
     {
       "file": "ebps/races/allies/vehicles/m4_sherman_calliope.rgd",
       "from": null,
       "gates": 0,
       "sha256": "4c53e293726b1850ebf96fcfd90dcfed8177f8cfe77f37b3d178ce97f1d4c936"
+    },
+    {
+      "file": "ebps/races/allies/vehicles/m8_greyhound.rgd",
+      "from": null,
+      "gates": 0,
+      "sha256": "ab828291d45f54b69ac3d43d9467ecc3a41a1682874dfa34672a0f665471884f"
     },
     {
       "file": "ebps/races/allies_commonwealth/buildings/detector_radio.rgd",
@@ -35158,7 +36164,7 @@
       "file": "ebps/races/allies_commonwealth/vehicles/cromwell_tank.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "ea6b0b431bf828cb35e1dedefe5d421eb26674f65b3cf63461c6bd2483f93360"
+      "sha256": "a3df9057c9f80fe1889156d66eedb78672d4155119ae84e45ca8ee18dff09d59"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/priest.rgd",
@@ -35170,19 +36176,19 @@
       "file": "ebps/races/allies_commonwealth/vehicles/sherman_firefly_tank.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "5c83a9fdb54dba000811f6c7aac73d3e73fc1891638a44c40063beb458fc1db3"
+      "sha256": "23789409a90de8af9b61c7970ac27ca188ff23347ceed124a1b6e21bb27b6709"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/stuart_light_tank.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "a8a12a87075ae8e1e280fbeb855abf3ae3114779049dc14eaacec5708fd5ba87"
+      "sha256": "16272f4cae3f57123a3c064c38d2d9d55a4443987199bb41a1ea6003a90dbf1a"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/tetrarch_light_tank.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "4166f0e48aca1310a08eff425186fc2916d73088726d4651acf4f5aa3302ac3e"
+      "sha256": "30a524ee02b85bf6c65a9340dccf2c97cc72b009cef38b6b0c06984d034d798a"
     },
     {
       "file": "ebps/races/axis/buildings/basic_support.rgd",
@@ -35194,13 +36200,13 @@
       "file": "ebps/races/axis/buildings/battalion_support_building.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "0ec7e9ebefabda393cb87acfb45b0b11d3dc9d426f7f199759315bf7a6a599f8"
+      "sha256": "ff0481844c05252efd28959aae7324097f76ae6cd417ce57d2b6f74386de6136"
     },
     {
       "file": "ebps/races/axis/buildings/company_support_building.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "033dac3db38b9ae49b52d86e7f61a231806ba0afa1c6a9c69ff96c5225d984a4"
+      "sha256": "3005172aced87c0ed992ba189c7efe4aef214de3762f12831841f22c1b394ffb"
     },
     {
       "file": "ebps/races/axis/soldiers/grenadier.rgd",
@@ -35296,19 +36302,19 @@
       "file": "ebps/races/axis/vehicles/ostwind_flak_panzer.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "773102c70add16626c5c05e08da26426eec91ec5329f21478df2810420d08e14"
+      "sha256": "e33a955ab6759792ec7aa179acb4bc04b9573598c0f109ce6438c3e713100f8f"
     },
     {
       "file": "ebps/races/axis/vehicles/panther.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "2dd304e31bc1529e6bc5efb340aa40ecd1f41f807efbb7b44145b02e58eefa30"
+      "sha256": "4bcb0c8e87e6f02b65d041774d864e8af6fce5f1a78acb8e528381e78bb3c769"
     },
     {
       "file": "ebps/races/axis/vehicles/panzer_iv.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "a7691211a1d0943a7319f9aad16c49f486774d88be14472dfda2145e3b2aefed"
+      "sha256": "ac8e5c798525b947f57b15f989439e6725c80f1f41ef2eb7b3a812d1fd851258"
     },
     {
       "file": "ebps/races/axis/vehicles/sdkfz_251_halftrack.rgd",
@@ -35320,7 +36326,7 @@
       "file": "ebps/races/axis/vehicles/stug_iv.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "60c97a9a3cb470ac0366a6c83580b1c903743caf597011d1b3debea9ee091d78"
+      "sha256": "a341d8c7bb544b340c230603464462a7adc86027a88f6867039f6f064d5ed4ea"
     },
     {
       "file": "ebps/races/axis/vehicles/stug_iv_upgrade.rgd",
@@ -35332,7 +36338,7 @@
       "file": "ebps/races/axis/vehicles/tiger.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "5d254c024a36259f5dff3d14ff022063ec536389795071af0b664d666ecf53ff"
+      "sha256": "76db4d9bea3601798ae9e2243e88ea0003dcd47856cb83a1ea446851c37ed708"
     },
     {
       "file": "ebps/races/axis/vehicles/tiger_spg_ace.rgd",
@@ -35404,7 +36410,7 @@
       "file": "ebps/races/axis_panzer_elite/vehicles/hetzer.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "05100ef8fbefe1f691722eb0153854f9eb6bfb30dd7526255133db6e72dc1bc4"
+      "sha256": "4f7e20a42bc4607037b93152aa431f8d642ef0fa63c3d4477b2991944e3db3de"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/hotchkiss.rgd",
@@ -35416,13 +36422,13 @@
       "file": "ebps/races/axis_panzer_elite/vehicles/hummel.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "8ed9a92515d85665e931e2dbaca319a5b49906eeff3944c283e8199f2436eead"
+      "sha256": "7e43f6e13f847902566407eb1519f29db3b0946756680d1fb71de2441f9516fc"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/marderiii.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "0a737346349fc442b3b2c39d12a7b914132c87580bd890fc700aedbb894e5fff"
+      "sha256": "d6fd91f3cddc09263f2208bcb31af4c9cc13460239fc8b3c757aebf9a2ae4928"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/panzer_iv.rgd",
@@ -35440,7 +36446,7 @@
       "file": "ebps/races/axis_panzer_elite/vehicles/wirblewind.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "93c916f7053fd42a4a759c9f6fdb7acd1b81a04db3bbecea38c705511f254a82"
+      "sha256": "9164406c906f263979cc60fd5f3b4562594875e291b071fba64d191fa9cd899a"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/command_tank_squad.rgd",
@@ -35476,7 +36482,7 @@
       "file": "sbps/races/allies_commonwealth/vehicles/sherman_firefly_squad.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "18f42575e063c4fb795a86e9cd433e2e6ca2dbd14824481cde957cb55276d276"
+      "sha256": "68fd910bd1d1d8281ade4faff2236ae843136aaed918e5ee61133e801b50e3b8"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/staghound_armoured_car_squad.rgd",
@@ -35488,7 +36494,7 @@
       "file": "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "aec6b84e8a46379afcc0e1de3afbbe4d9585f1367b275b0ea43c712fadffb866"
+      "sha256": "2fe94e4f455b701d6d000cce112ce8555fb22dd00eb132f76707ae12321d8489"
     },
     {
       "file": "upgrade/axis_pe/items/panzer_elite_hotchkiss_stuka.rgd",
@@ -39280,1146 +40286,1206 @@
     ],
     [
       19022945,
-      "The 107mm M2 mortar can effectively bombard infantry, weapon crews, enemy occupied buildings and emplacements, at medium range."
+      "Fires a APHE (Armor-Piercing High-Explosive) round, at an enemy vehicle. This round can penetrate up to 188mm of steel, but its range is shorter than that of standard AP rounds."
     ],
     [
       19022946,
-      "With the Victor-Target ability, all mortar emplacements are ordered to fire at the targeted location, even if it is further than their normal effective combat range."
+      "Load APHE (Armor-Piercing High-Explosive) rounds!"
     ],
     [
       19022947,
-      "Wounded units inside this emplacement will be healed when this ability is activated."
+      "Some of the standard AP rounds will be replaced with APHE (Armor-Piercing High-Explosive) rounds. These rounds have a significantly higher armor penetration capability, compared to standard AP rounds."
     ],
     [
       19022948,
-      "Wounded units inside the emplacement."
+      "Enables: APHE (Armor-Piercing High-Explosive) rounds."
     ],
     [
       19022949,
-      "Replaces the M26 Pershing Ace. (Only available when selecting the U.S. Armor doctrine!)."
+      "The gunner focuses on a specific target and fires several shots in rapid succession."
     ],
     [
       19022950,
-      "Replaces the M26 Pershing Ace. The Super Pershing has increased frontal armor and its 90mm gun is lengthened to 73 cal. lengths. However, it can only be called once onto the battlefield!"
+      "M88 Smoke Round"
     ],
     [
       19022951,
-      "Royal Air Force Support"
+      "Load the main gun with a M88 smoke round. The cloud of smoke created on impact, will confuse the enemy and block their view."
     ],
     [
       19022952,
-      "Utilize the punch of the Royal Air Force! Use elite glider-borne Commandos and SAS Paratroopers to infiltrate enemy territory and sabotage their supply income. Request Typhoon fighter-bombers to smash German defensive positions and attack formations."
+      "Fire H.E. M42A1 High-Explosive round to effectively destroy infantry, buildings, defenses and emplacements!"
     ],
     [
       19022953,
-      "Typhoon Fighter-Bomber with incendiary bombs"
+      "The 107mm M2 mortar can effectively bombard infantry, weapon crews, enemy occupied buildings and emplacements, at medium range."
     ],
     [
       19022954,
-      "Request a Hawker Typhoon Fighter-Bomber to bomb the targeted area with incendiary bombs."
+      "With the Victor-Target ability, all mortar emplacements are ordered to fire at the targeted location, even if it is further than their normal effective combat range."
     ],
     [
       19022955,
-      "Offensive Veterancy Training"
+      "Wounded units inside this emplacement will be healed when this ability is activated."
     ],
     [
       19022956,
-      "Commandos and SAS squads receive a special attack training, they will gain experience 25% faster and gain permanent 5% increase to accuracy and damage with all weapons."
+      "Wounded units inside the emplacement."
     ],
     [
       19022957,
-      "Commando Anti-Tank Squad"
+      "Replaces the M26 Pershing Ace. (Only available when selecting the U.S. Armor doctrine!)."
     ],
     [
       19022958,
-      "A small Commandos team trained to deal with armored threaths. This team comes equipped with one M9 bazooka and one PIAT. Can be upgraded with an additional Bazooka."
+      "Replaces the M26 Pershing Ace. The Super Pershing has increased frontal armor and its 90mm gun is lengthened to 73 cal. lengths. However, it can only be called once onto the battlefield!"
     ],
     [
       19022959,
-      "Effective against armored vehicles."
+      "Royal Air Force Support"
     ],
     [
       19022960,
-      "Commando 3-Inch (76mm) Ordnance ML Mortar Team"
+      "Utilize the punch of the Royal Air Force! Use elite glider-borne Commandos and SAS Paratroopers to infiltrate enemy territory and sabotage their supply income. Request Typhoon fighter-bombers to smash German defensive positions and attack formations."
     ],
     [
       19022961,
-      "SAS Paratroopers"
+      "Typhoon Fighter-Bomber with incendiary bombs"
     ],
     [
       19022962,
-      "Sabotage"
+      "Request a Hawker Typhoon Fighter-Bomber to bomb the targeted area with incendiary bombs."
     ],
     [
       19022963,
-      "Commando Sniper"
+      "Offensive Veterancy Training"
     ],
     [
       19022964,
-      "Commando unit armed with a Lee Enfield sniper rifle, with long effective combat range!"
+      "Commandos and SAS squads receive a special attack training, they will gain experience 25% faster and gain permanent 5% increase to accuracy and damage with all weapons."
     ],
     [
       19022965,
-      "Commando .303 cal. Vickers HMG Team"
+      "Commando Anti-Tank Squad"
     ],
     [
       19022966,
-      "High-Explosive rounds loaded!"
+      "A small Commandos team trained to deal with armored threaths. This team comes equipped with one M9 bazooka and one PIAT. Can be upgraded with an additional Bazooka."
     ],
     [
       19022967,
-      "Change the Fire Mode"
+      "Effective against armored vehicles."
     ],
     [
       19022968,
-      "The HMG can switch between shooting in long bursts which suppress very fast but are also very inaccurate and short bursts which are a lot more accurate and thus deadly to infantry but their suppressive power is very low."
+      "Commando 3-Inch (76mm) Ordnance ML Mortar Team"
     ],
     [
       19022969,
-      "Good for suppressing (question mark on icon) OR eliminating infantry (crosshair on icon)"
+      "SAS Paratroopers"
     ],
     [
       19022970,
-      "Click to change fire modes. Once deployed the HMG is always in Suppression (long burst) mode."
+      "Sabotage"
     ],
     [
       19022971,
-      "Commando Lee Enfield Rifle Squad"
+      "Commando Sniper"
     ],
     [
       19022972,
-      "British Commandos are tough, elite troops. This squad comes equipped with 6 Lee-Enfield rifles that make them a good mid-to-long range fire squad and a variety of abilities that allow them to blow up tanks and structures."
+      "Commando unit armed with a Lee Enfield sniper rifle, with long effective combat range!"
     ],
     [
       19022973,
-      "Strong vs Infantry at mid-to-long range"
+      "Commando .303 cal. Vickers HMG Team"
     ],
     [
       19022974,
-      "Faster Rearming"
+      "High-Explosive rounds loaded!"
     ],
     [
       19022975,
-      "Increases rearming and refueling speeds of your planes, cutting in half the cooldown of all your recon and attack planes."
+      "Change the Fire Mode"
     ],
     [
       19022976,
-      "A Hawker Typhoon fighter-bomber bombs the targeted area with fragmentation bombs. Highly effective against infantry!"
+      "The HMG can switch between shooting in long bursts which suppress very fast but are also very inaccurate and short bursts which are a lot more accurate and thus deadly to infantry but their suppressive power is very low."
     ],
     [
       19022977,
-      "A recon flight reveals an area of the map, as well as all units inside the area."
+      "Good for suppressing (question mark on icon) OR eliminating infantry (crosshair on icon)"
     ],
     [
       19022978,
-      "Artillery Spotter"
+      "Click to change fire modes. Once deployed the HMG is always in Suppression (long burst) mode."
     ],
     [
       19022979,
-      "Request a paradrop of an Artillery Observer Squad, capable of coordinating artillery strikes behind enemy lines."
+      "Commando Lee Enfield Rifle Squad"
     ],
     [
       19022980,
-      "A Hawker Typhoon fighter-bomber bombs the targeted area with incendiary bombs, causing a violent firestorm. Highly effective against infantry and defensive positions!"
+      "British Commandos are tough, elite troops. This squad comes equipped with 6 Lee-Enfield rifles that make them a good mid-to-long range fire squad and a variety of abilities that allow them to blow up tanks and structures."
     ],
     [
       19022981,
-      "Effective against infantry, light armor, buildings, defenses and emplacements."
+      "Strong vs Infantry at mid-to-long range"
     ],
     [
       19022982,
-      "Defensive Veterancy Training"
+      "Faster Rearming"
     ],
     [
       19022983,
-      "Commandos and SAS squads receive a special defensive training, making them 15% harder to suppress and they will take 25% less damage from all sources."
+      "Increases rearming and refueling speeds of your planes, cutting in half the cooldown of all your recon and attack planes."
     ],
     [
       19022984,
-      "Commando .55 cal. Boys AT Rifle Squad"
+      "A Hawker Typhoon fighter-bomber bombs the targeted area with fragmentation bombs. Highly effective against infantry!"
     ],
     [
       19022985,
-      "Request a paradrop of elite SAS Paratroopers, with their equipment, at the selected location."
+      "A recon flight reveals an area of the map, as well as all units inside the area."
     ],
     [
       19022986,
-      "Radio Reconnaissance"
+      "Artillery Spotter"
     ],
     [
       19022987,
-      "Enemy movement can be monitored with radio tracking devices. Decrypted enemy radio transmissions enable them to intercept enemy orders."
+      "Request a paradrop of an Artillery Observer Squad, capable of coordinating artillery strikes behind enemy lines."
     ],
     [
       19022988,
-      "Use Churchill infantry tanks, led by a heavy Churchill \"Crocodile\" tank, to slowly but surely, push your advance into enemy territory. Order your Royal Engineers to emplace your tanks into defensive firing positions and to improve your weapon emplacements. Lay heavy anti-tank mines to stop the advance of German heavy armor."
+      "A Hawker Typhoon fighter-bomber bombs the targeted area with incendiary bombs, causing a violent firestorm. Highly effective against infantry and defensive positions!"
     ],
     [
       19022989,
-      "Special Combat Training"
+      "Effective against infantry, light armor, buildings, defenses and emplacements."
     ],
     [
       19022990,
-      "Royal Engineer Sappers obtain special combat training, increasing their survivability. The Squad is now deployed with an already equipped flamethrower. A second flamethrower may also be equipped."
+      "Defensive Veterancy Training"
     ],
     [
       19022991,
-      "Special Construction Training"
+      "Commandos and SAS squads receive a special defensive training, making them 15% harder to suppress and they will take 25% less damage from all sources."
     ],
     [
       19022992,
-      "With this training, Royal Engineer Sappers become experts in making repairs. They can also construct defenses and emplacements faster."
+      "Commando .55 cal. Boys AT Rifle Squad"
     ],
     [
       19022993,
-      "GS Mk V Anti-Tank Mine"
+      "Request a paradrop of elite SAS Paratroopers, with their equipment, at the selected location."
     ],
     [
       19022994,
-      "The heavy GS Mk.V anti-tank mine contains up to 3.75 kg of TNT and can therefore damage even the most heavily armored tanks."
+      "Radio Reconnaissance"
     ],
     [
       19022995,
-      "All Command trucks will receive a slight movement speed bonus, generate more resources in their sectors, take less damage and produce units slightly faster."
+      "Enemy movement can be monitored with radio tracking devices. Decrypted enemy radio transmissions enable them to intercept enemy orders."
     ],
     [
       19022996,
-      "When this ability is active, every shot will gain +57% penetration power. Lasts 20 seconds."
+      "Use Churchill infantry tanks, led by a heavy Churchill \"Crocodile\" tank, to slowly but surely, push your advance into enemy territory. Order your Royal Engineers to emplace your tanks into defensive firing positions and to improve your weapon emplacements. Lay heavy anti-tank mines to stop the advance of German heavy armor."
     ],
     [
       19022997,
-      "Churchill Mk.VII \"Crocodile\" Ace Support"
+      "Special Combat Training"
     ],
     [
       19022998,
-      "Enables: Requests for a veteran Infantry Tank Mk.IV (A22F) Churchill Mk.VII \"Crocodile\" Ace, armed with a 75mm cannon and heavy flamethrower."
+      "Royal Engineer Sappers obtain special combat training, increasing their survivability. The Squad is now deployed with an already equipped flamethrower. A second flamethrower may also be equipped."
     ],
     [
       19022999,
-      "M4A3(76)W Sherman Support"
+      "Special Construction Training"
     ],
     [
       19023000,
-      "Request an armored group, consisting of two M4A3(76)W Shermans of the 5th Canadian Armored Division."
+      "With this training, Royal Engineer Sappers become experts in making repairs. They can also construct defenses and emplacements faster."
     ],
     [
       19023001,
-      "Emplacement Specialization"
+      "GS Mk V Anti-Tank Mine"
     ],
     [
       19023002,
-      "The Royal Engineers can construct emplacements at reduced cost."
+      "The heavy GS Mk.V anti-tank mine contains up to 3.75 kg of TNT and can therefore damage even the most heavily armored tanks."
     ],
     [
       19023003,
-      "Churchill Advanced Combat Training"
+      "All Command trucks will receive a slight movement speed bonus, generate more resources in their sectors, take less damage and produce units slightly faster."
     ],
     [
       19023004,
-      "The crews of Churchill tanks will undergo a special training that will allow them to squeeze maximum out of their tanks in both offense and defense. All Churchill tanks receive additional 100HP and their main guns will reload 25% faster."
+      "When this ability is active, every shot will gain +57% penetration power. Lasts 20 seconds."
     ],
     [
       19023005,
-      "Churchill Mk.VII \"Crocodile\" Ace"
+      "Churchill Mk.VII \"Crocodile\" Ace Support"
     ],
     [
       19023006,
-      "Canadian Army Support"
+      "Enables: Requests for a veteran Infantry Tank Mk.IV (A22F) Churchill Mk.VII \"Crocodile\" Ace, armed with a 75mm cannon and heavy flamethrower."
     ],
     [
       19023007,
-      "The Canadian Army can use a combination of Churchill and Sherman tanks to slowly push forward while being supported by versatile Canadian infantry squads and unique vehicles. One of the strongest sides of Canadian Army is their ability to field a superior number of artillery pieces and subdue enemy opposition through indirect fire support that comes from both on-map and off-map locations."
+      "M4A3(76)W Sherman Support"
     ],
     [
       19023008,
-      "Conceal Deployment"
+      "Request an armored group, consisting of two M4A3(76)W Shermans of the 5th Canadian Armored Division."
     ],
     [
       19023009,
-      "Off-map artillery will fire smoke rounds around friendly vehicles and infantry in the sector, in order to conceal them from the enemy."
+      "Emplacement Specialization"
     ],
     [
       19023010,
-      "Research: 4.2-Inch (107mm) Ordnance ML Mortar Team."
+      "The Royal Engineers can construct emplacements at reduced cost."
     ],
     [
       19023011,
-      "Enables: Deployment of British 4.2-Inch (107 mm) Ordnance ML Mortar Teams."
+      "Churchill Advanced Combat Training"
     ],
     [
       19023012,
-      "Canadian Infantry Special Training"
+      "The crews of Churchill tanks will undergo a special training that will allow them to squeeze maximum out of their tanks in both offense and defense. All Churchill tanks receive additional 100HP and their main guns will reload 25% faster."
     ],
     [
       19023013,
-      "Canadian infantry units will receive additional training in spotting enemy vehicles. Canadian infantry units will receive a promotion and will be able to reveal enemy vehicles over large distance even if they are in Fog of War."
+      "Churchill Mk.VII \"Crocodile\" Ace"
     ],
     [
       19023014,
-      "Enables: Lieutenants, Captains and Artillery Spotters can request off-map artillery barrages."
+      "Canadian Army Support"
     ],
     [
       19023015,
-      "Heavy Artillery Barrage"
+      "The Canadian Army can use a combination of Churchill and Sherman tanks to slowly push forward while being supported by versatile Canadian infantry squads and unique vehicles. One of the strongest sides of Canadian Army is their ability to field a superior number of artillery pieces and subdue enemy opposition through indirect fire support that comes from both on-map and off-map locations."
     ],
     [
       19023016,
-      "A heavy 4.5-Inch (114mm) artillery barrage will devastate a wide area around the targeted location."
+      "Conceal Deployment"
     ],
     [
       19023017,
-      "Widespread area barrage. Good for slowing down an enemy assault."
+      "Off-map artillery will fire smoke rounds around friendly vehicles and infantry in the sector, in order to conceal them from the enemy."
     ],
     [
       19023018,
-      "Commando Glider"
+      "Research: 4.2-Inch (107mm) Ordnance ML Mortar Team."
     ],
     [
       19023019,
-      "Request a Glider transporting a Royal Marine Commando Squad. The Glider can deploy additional Commandos and also reinforce them, even in enemy territory. The Glider will become the main base of operations for Commando units and also a point to which battered up Commando Squads may retreat."
+      "Enables: Deployment of British 4.2-Inch (107 mm) Ordnance ML Mortar Teams."
     ],
     [
       19023020,
-      "The Commando Captain is a veteran, who has proven his leadership and tactical skills in various Commando operations. His presence improves the combat abilities of nearby Commandos."
+      "Canadian Infantry Special Training"
     ],
     [
       19023021,
-      "Provides Offensive and Mobility bonuses to Commandos"
+      "Canadian infantry units will receive additional training in spotting enemy vehicles. Canadian infantry units will receive a promotion and will be able to reveal enemy vehicles over large distance even if they are in Fog of War."
     ],
     [
       19023022,
-      "Glider squad type selection"
+      "Enables: Lieutenants, Captains and Artillery Spotters can request off-map artillery barrages."
     ],
     [
       19023023,
-      "If the glider is set to deploy with a squad, it will deploy a Commandos unit with Sten guns (close range squad)."
+      "Heavy Artillery Barrage"
     ],
     [
       19023024,
-      "What squad will be deployed with Commandos Glider?"
+      "A heavy 4.5-Inch (114mm) artillery barrage will devastate a wide area around the targeted location."
     ],
     [
       19023025,
-      "If the glider is set to deploy with a squad, it will deploy a Commandos unit with Enfield rifles (mid-long range squad)."
+      "Widespread area barrage. Good for slowing down an enemy assault."
     ],
     [
       19023026,
-      "Commandos Glider Deployment"
+      "Commando Glider"
     ],
     [
       19023027,
-      "Decide if the Commandos glider will be deployed with a squad inside or without a squad."
+      "Request a Glider transporting a Royal Marine Commando Squad. The Glider can deploy additional Commandos and also reinforce them, even in enemy territory. The Glider will become the main base of operations for Commando units and also a point to which battered up Commando Squads may retreat."
     ],
     [
       19023028,
-      "The glider will be deployed WITHOUT a Commandos squad at a lower cost. CLICK to SWITCH"
+      "The Commando Captain is a veteran, who has proven his leadership and tactical skills in various Commando operations. His presence improves the combat abilities of nearby Commandos."
     ],
     [
       19023029,
-      "The next glider will be deployed WITH a Commandos squad at a standard cost. CLICK to SWITCH"
+      "Provides Offensive and Mobility bonuses to Commandos"
     ],
     [
       19023030,
-      "Heavy Glider"
+      "Glider squad type selection"
     ],
     [
       19023031,
-      "Request a Heavy Glider, transporting a Tetrarch light tank. After the glider has landed and unloaded, it will be able to deploy additional Tetrarchs, 6-Pounder anti-tank guns, special SAS Jeeps, Bren Carriers and 75mm Field Guns."
+      "If the glider is set to deploy with a squad, it will deploy a Commandos unit with Sten guns (close range squad)."
     ],
     [
       19023032,
-      "SAS Commando Jeep with 3 x .303 cal. MGs"
+      "What squad will be deployed with Commandos Glider?"
     ],
     [
       19023033,
-      "The SAS Jeep has been specifically tailored to the missions of the Middle East commandos. Without the windshield to avoid glare from the sun, it is equipped with a spare wheel, water reserves and extra fuel, an auxiliary battery and a water cooling system strengthened. It is also heavily armed with two twin Vickers MG's and a Bren gun. It is extremely effective against infantry."
+      "If the glider is set to deploy with a squad, it will deploy a Commandos unit with Enfield rifles (mid-long range squad)."
     ],
     [
       19023034,
-      "Effective against infantry. Armament: Twin .303 cal. Vickers MGs, 1x .303 cal. Bren LMG, Maximum Speed: 72km/h."
+      "Commandos Glider Deployment"
     ],
     [
       19023035,
-      "Royal Engineer Glider"
+      "Decide if the Commandos glider will be deployed with a squad inside or without a squad."
     ],
     [
       19023036,
-      "A Glider, transporting a Squad of Royal Engineer Sappers, can be requested to land in enemy territory. The Glider can also be used to reinforce troops in its vicinity."
+      "The glider will be deployed WITHOUT a Commandos squad at a lower cost. CLICK to SWITCH"
     ],
     [
       19023037,
-      "Cruiser Tank Sherman IVA (M4A3)"
+      "The next glider will be deployed WITH a Commandos squad at a standard cost. CLICK to SWITCH"
     ],
     [
       19023038,
-      "Request a veteran Churchill Mk.VII \"Crocodile\" Ace as reinforcement. Additional armor plating, a good 75mm cannon and a heavy flamethrower makes this heavily armored Churchill perfectly suited to break through enemy defensive positions."
+      "Heavy Glider"
     ],
     [
       19023039,
-      "Effective against infantry and medium armor. Armor: 19-152mm, Cannon: 75mm Q.F. Mk.V L/36.5 cannon, 1x Flame Projector (Bow), 1x Besa MG (Coaxial), Maximum Speed: 20km/h."
+      "Request a Heavy Glider, transporting a Tetrarch light tank. After the glider has landed and unloaded, it will be able to deploy additional Tetrarchs, 6-Pounder anti-tank guns, special SAS Jeeps, Bren Carriers and 75mm Field Guns."
     ],
     [
       19023040,
-      "Request a veteran Jagdpanther Ace."
+      "SAS Commando Jeep with 3 x .303 cal. MGs"
     ],
     [
       19023041,
-      "Maximum one Tank Ace is allowed on the battlefield!"
+      "The SAS Jeep has been specifically tailored to the missions of the Middle East commandos. Without the windshield to avoid glare from the sun, it is equipped with a spare wheel, water reserves and extra fuel, an auxiliary battery and a water cooling system strengthened. It is also heavily armed with two twin Vickers MG's and a Bren gun. It is extremely effective against infantry."
     ],
     [
       19023042,
-      "Artillery Spotters are scouts that can be paradropped within own territory to coordinate artillery fire. From concealed cover, they can submit the coordinates of enemy targets to on-map artillery, which will then be able to hit these targets with pin-point accuracy, even at maximum range."
+      "Effective against infantry. Armament: Twin .303 cal. Vickers MGs, 1x .303 cal. Bren LMG, Maximum Speed: 72km/h."
     ],
     [
       19023043,
-      "Provide Target Coordinates "
+      "Royal Engineer Glider"
     ],
     [
       19023044,
-      "Marks a target for 25-Pounder and M7 Priest \"Aimed Salvo\" artillery barrages. Only vehicles and infantry can be marked. Selected targets will also be visible in the \"fog of war\", for a short period of time."
+      "A Glider, transporting a Squad of Royal Engineer Sappers, can be requested to land in enemy territory. The Glider can also be used to reinforce troops in its vicinity."
     ],
     [
       19023045,
-      "The main focus is on defensive warfare. Secure the frontline with heavy defensive bunkers and emplacements and bombard enemy positions with artillery fire. Lay ambushes with the Jagdpanzer IV and use fearsome \"88\" and PaK 40 AT emplacements, to halt the enemy advance once and for all!"
+      "Cruiser Tank Sherman IVA (M4A3)"
     ],
     [
       19023046,
-      "150mm Hummel barrage"
+      "Request a veteran Churchill Mk.VII \"Crocodile\" Ace as reinforcement. Additional armor plating, a good 75mm cannon and a heavy flamethrower makes this heavily armored Churchill perfectly suited to break through enemy defensive positions."
     ],
     [
       19023047,
-      "Allows: Call-in a 150mm Hummel battery barrage at targetted location and 105mm howitzer defensive barrage to clear surroundings of your building of enemy units."
+      "Effective against infantry and medium armor. Armor: 19-152mm, Cannon: 75mm Q.F. Mk.V L/36.5 cannon, 1x Flame Projector (Bow), 1x Besa MG (Coaxial), Maximum Speed: 20km/h."
     ],
     [
       19023048,
-      "Improved Observation Posts"
+      "Request a veteran Jagdpanther Ace."
     ],
     [
       19023049,
-      "Fortifies Observation posts and adds to them listening equipment and detectors. Your Observation posts will be become more sturdy, will take less damage and detect enemy vehicles in the Fog of War in considerable radius."
+      "Maximum one Tank Ace is allowed on the battlefield!"
     ],
     [
       19023050,
-      "Mine Supplies"
+      "Artillery Spotters are scouts that can be paradropped within own territory to coordinate artillery fire. From concealed cover, they can submit the coordinates of enemy targets to on-map artillery, which will then be able to hit these targets with pin-point accuracy, even at maximum range."
     ],
     [
       19023051,
-      "The cost of land mines is reduced and the dreaded Teller mine can be placed."
+      "Provide Target Coordinates "
     ],
     [
       19023052,
-      "Pantherturm"
+      "Marks a target for 25-Pounder and M7 Priest \"Aimed Salvo\" artillery barrages. Only vehicles and infantry can be marked. Selected targets will also be visible in the \"fog of war\", for a short period of time."
     ],
     [
       19023053,
-      "A bunker with a deadly 75mm KwK 42 L/70 cannon on top, capable of rotating in full 360°. Provides same degree of protection as normal bunkers with the same dangers for the garrisoned soldiers."
+      "Heavy Infantry Counter-Fire"
     ],
     [
       19023054,
-      "Upgraded Bunkers"
+      "The gun loader is directed to load High-Explosive rounds, instead of anti-tank rounds. High-Explosive rounds are very effective against infantry, buildings, defenses and emplacements."
     ],
     [
       19023055,
-      "Your pioneers will be able to build bunkers (even Repair and Medic versions) for lower costs and MG squads built in bunkers will become cheaper as well. Bunkers will also get the option to be upgraded into observation bunkers and infantry will be able to reinforce near them."
+      "Armor-Piercing rounds loaded!"
     ],
     [
       19023056,
-      "Heavy Medic Bunker"
+      "High-Explosive rounds loaded!"
     ],
     [
       19023057,
-      "A bunker that functions as a durable field hospital. Compared to Triage Centers, this bunker is a lot more durable, dispatches more medics and they can save soldiers from farther away. After they collect 18 soldiers you will receive a new Squad. You will also be able to train field medics here."
+      "Complements armor with track links."
     ],
     [
       19023058,
-      "Medics"
+      "Extra track links are attached to the vulnerable areas of the armor, in order to increase protection!"
     ],
     [
       19023059,
-      "Dispatch a team of two field medics. When they are not moving they automatically heal friendly soldiers nearby. These medics are unarmed."
+      "Tank has been reinforced with track links!"
     ],
     [
       19023060,
-      "Can heal wounded infantry nearby."
+      "The main focus is on defensive warfare. Secure the frontline with heavy defensive bunkers and emplacements and bombard enemy positions with artillery fire. Lay ambushes with the Jagdpanzer IV and use fearsome \"88\" and PaK 40 AT emplacements, to halt the enemy advance once and for all!"
     ],
     [
       19023061,
-      "Heavy Repair Bunker"
+      "150mm Hummel barrage"
     ],
     [
       19023062,
-      "A heavy bunker filled with engineering equipment and spare parts for all sorts of vehicles. Compared to the light bunker of other doctrines, this one is a lot more resistant to enemy fire, deploys more engineers to repair damaged vehicles and deploys the engineers at larger distance from the bunker."
+      "Allows: Call-in a 150mm Hummel battery barrage at targetted location and 105mm howitzer defensive barrage to clear surroundings of your building of enemy units."
     ],
     [
       19023063,
-      "This doctrine relies on mobility and combined pushes of infantry and tanks. You can use Panzer IV mass production to overwhelm and crush enemy tank formations. Capture enemy territory sectors with rapid tank advances. Support your armored assaults, led by the feared Panther tanks, with elite Stormtrooper infantry."
+      "Improved Observation Posts"
     ],
     [
       19023064,
-      "Pz.Kpfw. IV Mass Production"
+      "Fortifies Observation posts and adds to them listening equipment and detectors. Your Observation posts will be become more sturdy, will take less damage and detect enemy vehicles in the Fog of War in considerable radius."
     ],
     [
       19023065,
-      "Through mass production, the cost of the Pz.Kpfw. IV is reduced."
+      "Mine Supplies"
     ],
     [
       19023066,
-      "Stuka Airstrike"
+      "The cost of land mines is reduced and the dreaded Teller mine can be placed."
     ],
     [
       19023067,
-      "Enables: Call-in of a Stuka bomber to commence a bombing mission in order to clear heavy enemy defenses. "
+      "Pantherturm"
     ],
     [
       19023068,
-      "Panther Ausf. G Ace"
+      "A bunker with a deadly 75mm KwK 42 L/70 cannon on top, capable of rotating in full 360°. Provides same degree of protection as normal bunkers with the same dangers for the garrisoned soldiers."
     ],
     [
       19023069,
-      "Call-in a Panther Ausf. G with experienced crew to the field. It is armed with standard 75mm L70 gun which is strong enough to penetrate frontally almost every enemy tank and also a top MG for increased protection from infantry attacks."
+      "Upgraded Bunkers"
     ],
     [
       19023070,
-      "Fuel Supplies"
+      "Your pioneers will be able to build bunkers (even Repair and Medic versions) for lower costs and MG squads built in bunkers will become cheaper as well. Bunkers will also get the option to be upgraded into observation bunkers and infantry will be able to reinforce near them."
     ],
     [
       19023071,
-      "Obtain 75 Fuel from the Oberkommando, in exchange for 125 Ammo. "
+      "Heavy Medic Bunker"
     ],
     [
       19023072,
-      "Unleash the Wehrmacht propaganda upon the enemy. Some of the most devastating tanks and abilities of the Wehrmacht arsenal will be at your disposal. Crush enemy defenses with various rocket artillery. Support your Tiger tanks with overwhelming numbers of Volkssturm Squads. Demoralize enemy units to make them less effective in combat. Annihilate even the strongest enemy opposition with the supremacy of the mighty Kingtiger."
+      "A bunker that functions as a durable field hospital. Compared to Triage Centers, this bunker is a lot more durable, dispatches more medics and they can save soldiers from farther away. After they collect 18 soldiers you will receive a new Squad. You will also be able to train field medics here."
     ],
     [
       19023073,
-      "Sector Propaganda"
+      "Medics"
     ],
     [
       19023074,
-      "For a period of time, the selected sector will be monitored for enemy activity. When enemy units enter the sector, their morale will be crushed and they will be forced to retreat."
+      "Dispatch a team of two field medics. When they are not moving they automatically heal friendly soldiers nearby. These medics are unarmed."
     ],
     [
       19023075,
-      "War propaganda will demoralize the enemy, making them less effective in combat for a certain period of time. The higher Phase you are in, the stronger the propaganda effect."
+      "Can heal wounded infantry nearby."
     ],
     [
       19023076,
-      "A Hummel battery will commence a barrage at targetted location. The location is first marked with red smoke shells, a few moments later the area will be hit by 10 shells in a quick succession."
+      "Heavy Repair Bunker"
     ],
     [
       19023077,
-      "Effect on infantry in own territory: removes suppression, units get suppressed 75% slower, take 30% less damage and are 20% harder to hit."
+      "A heavy bunker filled with engineering equipment and spare parts for all sorts of vehicles. Compared to the light bunker of other doctrines, this one is a lot more resistant to enemy fire, deploys more engineers to repair damaged vehicles and deploys the engineers at larger distance from the bunker."
     ],
     [
       19023078,
-      "Call-in a Squad of Stormtroopers for reinforcement. This Squad can either be called in from an off-map location or it can infiltrate the battlefield through any empty building."
+      "This doctrine relies on mobility and combined pushes of infantry and tanks. You can use Panzer IV mass production to overwhelm and crush enemy tank formations. Capture enemy territory sectors with rapid tank advances. Support your armored assaults, led by the feared Panther tanks, with elite Stormtrooper infantry."
     ],
     [
       19023079,
-      "Units gained: Panzer III ausf. N and Urban Stormtroopers"
+      "Pz.Kpfw. IV Mass Production"
     ],
     [
       19023080,
-      "Maximum one Tiger Ace may be requested at a time!"
+      "Through mass production, the cost of the Pz.Kpfw. IV is reduced."
     ],
     [
       19023081,
-      "Junkers Ju.87 Stuka Dive Bomber"
+      "Stuka Airstrike"
     ],
     [
       19023082,
-      "A Ju.87 Stuka will fly over the targeted area and drop accurately its single 1000kg bomb."
+      "Enables: Call-in of a Stuka bomber to commence a bombing mission in order to clear heavy enemy defenses. "
     ],
     [
       19023083,
-      "Effective against tanks, defensive structures and clustered infantry."
+      "Panther Ausf. G Ace"
     ],
     [
       19023084,
-      "Launches a Blitzkrieg offensive! All your units will move and shoot faster, tanks will be able to crush most obstacles and their capturing speed will temporarily increase!"
+      "Call-in a Panther Ausf. G with experienced crew to the field. It is armed with standard 75mm L70 gun which is strong enough to penetrate frontally almost every enemy tank and also a top MG for increased protection from infantry attacks."
     ],
     [
       19023085,
-      "Effects on Infantry: move faster, harder to suppress by 50%, fire 25% faster. Effects on Light Vehicles: shoot 50% faster, reload 50% faster, maximum speed +50%. Effects on Tanks: Can crush most obstacles, capture points 100% faster, shoot 50% faster, maximum speed +50%, reload +25% faster, accuracy -25%."
+      "Fuel Supplies"
     ],
     [
       19023086,
-      "Request a veteran Pz.Kpfw. VI Ausf. E Tiger Ace (Sd.Kfz. 181)"
+      "Obtain 75 Fuel from the Oberkommando, in exchange for 125 Ammo. "
     ],
     [
       19023087,
-      "Call in a salvo of 280mm rockets from an offmap area. The area is marked with red smoke shells first, after a few moments the area will be hit by 12 rockets in a quick succession."
+      "Unleash the Wehrmacht propaganda upon the enemy. Some of the most devastating tanks and abilities of the Wehrmacht arsenal will be at your disposal. Crush enemy defenses with various rocket artillery. Support your Tiger tanks with overwhelming numbers of Volkssturm Squads. Demoralize enemy units to make them less effective in combat. Annihilate even the strongest enemy opposition with the supremacy of the mighty Kingtiger."
     ],
     [
       19023088,
-      "All your infantry will fire 40% faster and reload 50% faster but they will be easier to hit by 50% and they will take 20% more damage. Lasts 20 seconds."
+      "Sector Propaganda"
     ],
     [
       19023089,
-      "Effect on enemy Squads in sector: accuracy lowered by 5%, shoot 5% slower, easier to hit and suppress by 5%. Lasts 130 seconds. (Effects of different debuff abilities do NOT stack)"
+      "For a period of time, the selected sector will be monitored for enemy activity. When enemy units enter the sector, their morale will be crushed and they will be forced to retreat."
     ],
     [
       19023090,
-      "Improved Sector Propaganda"
+      "War propaganda will demoralize the enemy, making them less effective in combat for a certain period of time. The higher Phase you are in, the stronger the propaganda effect."
     ],
     [
       19023091,
-      "Improved propaganda aimed to demoralize the enemies of the Reich! Affected enemy infantry in selected sector loses will to fight, making them even easier to suppress, hit and their accuracy is lowered even more!"
+      "A Hummel battery will commence a barrage at targetted location. The location is first marked with red smoke shells, a few moments later the area will be hit by 10 shells in a quick succession."
     ],
     [
       19023092,
-      "Effect on enemy Squads in sector: accuracy lowered by 10%, shoots 10% slower, easier to hit and suppress by 10%. Lasts 130 seconds. (Effects of different debuff abilities do NOT stack)"
+      "Effect on infantry in own territory: removes suppression, units get suppressed 75% slower, take 30% less damage and are 20% harder to hit."
     ],
     [
       19023093,
-      "Demoralizing Sector Propaganda"
+      "Call-in a Squad of Stormtroopers for reinforcement. This Squad can either be called in from an off-map location or it can infiltrate the battlefield through any empty building."
     ],
     [
       19023094,
-      "Propaganda now highlights superior German technology that is entering the field in the entire sector, further impacting infantry and also vehicle crews!"
+      "Units gained: Panzer III ausf. N and Urban Stormtroopers"
     ],
     [
       19023095,
-      "Effect on enemy Squads in sector: accuracy lowered by 15%, shoots 15% slower, easier to hit and suppress by 15%, maximum health lowered by 5%. Effect on enemy vehicles in sector: accuracy and reload speed lowered by 5%, moves 10% slower. Lasts 130 seconds. (Effects of different debuff abilities do NOT stack)"
+      "Maximum one Tiger Ace may be requested at a time!"
     ],
     [
       19023096,
-      "Morale-crushing Sector Propaganda"
+      "Junkers Ju.87 Stuka Dive Bomber"
     ],
     [
       19023097,
-      "With the Axis heavy units being present on the field, sector propaganda keeps its effect on infantry and has now even stronger morale-lowering effect on vehicle crews!"
+      "A Ju.87 Stuka will fly over the targeted area and drop accurately its single 1000kg bomb."
     ],
     [
       19023098,
-      "Effect on enemy Squads in sector: accuracy lowered by 15%, shoots 15% slower, easier to hit and suppress by 15%, maximum health lowered by 5%. Effect on enemy vehicles in sector: accuracy and reload speed lowered by 15%, moves 15% slower. Lasts 130 seconds. (Effects of different debuff abilities do NOT stack)"
+      "Effective against tanks, defensive structures and clustered infantry."
     ],
     [
       19023099,
-      "War Propaganda Campaign"
+      "Launches a Blitzkrieg offensive! All your units will move and shoot faster, tanks will be able to crush most obstacles and their capturing speed will temporarily increase!"
     ],
     [
       19023100,
-      "Propaganda will make infantry in the targetted area doubt about their chances to win, soldiers will make mistakes during combat which will make them easier to suppress, hit and their accuracy will be lowered too!"
+      "Effects on Infantry: move faster, harder to suppress by 50%, fire 25% faster. Effects on Light Vehicles: shoot 50% faster, reload 50% faster, maximum speed +50%. Effects on Tanks: Can crush most obstacles, capture points 100% faster, shoot 50% faster, maximum speed +50%, reload +25% faster, accuracy -25%."
     ],
     [
       19023101,
-      "Effect on enemy Squads in area: accuracy lowered by 5%, shoot 5% slower, easier to hit and suppress by 5%. Lasts 30 seconds. (Effects of different debuff abilities do NOT stack)"
+      "Request a veteran Pz.Kpfw. VI Ausf. E Tiger Ace (Sd.Kfz. 181)"
     ],
     [
       19023102,
-      "Improved Propaganda Campaign"
+      "Call in a salvo of 280mm rockets from an offmap area. The area is marked with red smoke shells first, after a few moments the area will be hit by 12 rockets in a quick succession."
     ],
     [
       19023103,
-      "Improved propaganda aimed at demoralizing opponents. Affected enemy infantry loses will to fight, making them even easier to suppress, hit and their accuracy is lowered even more!"
+      "All your infantry will fire 40% faster and reload 50% faster but they will be easier to hit by 50% and they will take 20% more damage. Lasts 20 seconds."
     ],
     [
       19023104,
-      "Effect on enemy Squads in area: accuracy lowered by 10%, shoots 10% slower, easier to hit and suppress by 10%. Lasts 30 seconds. (Effects of different debuff abilities do NOT stack)"
+      "Effect on enemy Squads in sector: accuracy lowered by 5%, shoot 5% slower, easier to hit and suppress by 5%. Lasts 130 seconds. (Effects of different debuff abilities do NOT stack)"
     ],
     [
       19023105,
-      "Demoralizing Propaganda Campaign"
+      "Improved Sector Propaganda"
     ],
     [
       19023106,
-      "Propaganda now highlights superior German technology that is entering the field, further impacting infantry and also vehicle crews!"
+      "Improved propaganda aimed to demoralize the enemies of the Reich! Affected enemy infantry in selected sector loses will to fight, making them even easier to suppress, hit and their accuracy is lowered even more!"
     ],
     [
       19023107,
-      "Effect on enemy Squads in area: accuracy lowered by 15%, shoots 15% slower, easier to hit and suppress by 15%, maximum health lowered by 5%. Effect on enemy vehicles in area: accuracy and reload speed lowered by 5%, moves 10% slower. Lasts 30 seconds. (Effects of different debuff abilities do NOT stack)"
+      "Effect on enemy Squads in sector: accuracy lowered by 10%, shoots 10% slower, easier to hit and suppress by 10%. Lasts 130 seconds. (Effects of different debuff abilities do NOT stack)"
     ],
     [
       19023108,
-      "Morale-crushing Propaganda Campaign"
+      "Demoralizing Sector Propaganda"
     ],
     [
       19023109,
-      "With the heaviest of Axis units being present in the field, propaganda now has even stronger morale-lowering effect on vehicle crews!"
+      "Propaganda now highlights superior German technology that is entering the field in the entire sector, further impacting infantry and also vehicle crews!"
     ],
     [
       19023110,
-      "Effect on enemy Squads in area: accuracy lowered by 15%, shoots 15% slower, easier to hit and suppress by 15%, maximum health lowered by 5%. Effect on enemy vehicles in area: accuracy and reload speed lowered by 15%, moves 15% slower. Lasts 30 seconds. (Effects of different debuff abilities do NOT stack)"
+      "Effect on enemy Squads in sector: accuracy lowered by 15%, shoots 15% slower, easier to hit and suppress by 15%, maximum health lowered by 5%. Effect on enemy vehicles in sector: accuracy and reload speed lowered by 5%, moves 10% slower. Lasts 130 seconds. (Effects of different debuff abilities do NOT stack)"
     ],
     [
       19023111,
-      "Conscription"
+      "Morale-crushing Sector Propaganda"
     ],
     [
       19023112,
-      "Immediately call 2 conscripted Volksturm squads to the selected location. You can use this ability only once per game. The later phase of the game you are in, the more squads this ability provides."
+      "With the Axis heavy units being present on the field, sector propaganda keeps its effect on infantry and has now even stronger morale-lowering effect on vehicle crews!"
     ],
     [
       19023113,
-      "Immediately call one conscripted Volksturm squad and one Volksgrenadiers squad to the selected location. You can use this ability only once per game. The later phase of the game you are in, the more squads this ability provides."
+      "Effect on enemy Squads in sector: accuracy lowered by 15%, shoots 15% slower, easier to hit and suppress by 15%, maximum health lowered by 5%. Effect on enemy vehicles in sector: accuracy and reload speed lowered by 15%, moves 15% slower. Lasts 130 seconds. (Effects of different debuff abilities do NOT stack)"
     ],
     [
       19023114,
-      "Immediately call 2 conscripted Volksturm squads and a random weapon support squad to the selected location. You can use this ability only once per game. The later phase of the game you are in, the more squads this ability provides."
+      "War Propaganda Campaign"
     ],
     [
       19023115,
-      "Maximum two Panzerjaeger Squads allowed on the battlefield!"
+      "Propaganda will make infantry in the targetted area doubt about their chances to win, soldiers will make mistakes during combat which will make them easier to suppress, hit and their accuracy will be lowered too!"
     ],
     [
       19023116,
-      "Panzerjaegers"
+      "Effect on enemy Squads in area: accuracy lowered by 5%, shoot 5% slower, easier to hit and suppress by 5%. Lasts 30 seconds. (Effects of different debuff abilities do NOT stack)"
     ],
     [
       19023117,
-      "Panzerschreck Ambush"
+      "Improved Propaganda Campaign"
     ],
     [
       19023118,
-      "Panzerschreck Ambush enables your Panzerjaeger Squad to camouflage, when in cover, in order to ambush enemy vehicles. This allows the Squad to fire several Panzerschreck salvos, before revealing their position to the enemy."
+      "Improved propaganda aimed at demoralizing opponents. Affected enemy infantry loses will to fight, making them even easier to suppress, hit and their accuracy is lowered even more!"
     ],
     [
       19023119,
-      "Immediately call 3 conscripted Volksturm squads and 2 random weapon support squads to the selected location. You can use this ability only once per game. The later phase of the game you are in, the more squads this ability provides."
+      "Effect on enemy Squads in area: accuracy lowered by 10%, shoots 10% slower, easier to hit and suppress by 10%. Lasts 30 seconds. (Effects of different debuff abilities do NOT stack)"
     ],
     [
       19023120,
-      "Get up and fight, cowards!"
+      "Demoralizing Propaganda Campaign"
     ],
     [
       19023121,
-      "The Officer will lead by example, standing up in the heat of combat, shaking off suppression from nearby Volkssturm and making them significantly harder to re-suppress. For the duration of the ability he cannot move and is easier to hit."
+      "Propaganda now highlights superior German technology that is entering the field, further impacting infantry and also vehicle crews!"
     ],
     [
       19023122,
-      "Observation Bunker"
+      "Effect on enemy Squads in area: accuracy lowered by 15%, shoots 15% slower, easier to hit and suppress by 15%, maximum health lowered by 5%. Effect on enemy vehicles in area: accuracy and reload speed lowered by 5%, moves 10% slower. Lasts 30 seconds. (Effects of different debuff abilities do NOT stack)"
     ],
     [
       19023123,
-      "Bunker will be equiped with binoculars and periscopes which increase sight range of garrisoned soldiers."
+      "Morale-crushing Propaganda Campaign"
     ],
     [
       19023124,
-      "Feuerleit Bunker with MG42 HMG"
+      "With the heaviest of Axis units being present in the field, propaganda now has even stronger morale-lowering effect on vehicle crews!"
     ],
     [
       19023125,
-      "Artillery observation bunker with MG42 HMG. Can call-in 81mm mortar barrages as well as coordinated Feuerleit artillery barrages from all nearby 105mm howitzers in the surrounding area."
+      "Effect on enemy Squads in area: accuracy lowered by 15%, shoots 15% slower, easier to hit and suppress by 15%, maximum health lowered by 5%. Effect on enemy vehicles in area: accuracy and reload speed lowered by 15%, moves 15% slower. Lasts 30 seconds. (Effects of different debuff abilities do NOT stack)"
     ],
     [
       19023126,
-      "Panzer Factory"
+      "Conscription"
     ],
     [
       19023127,
-      "Even in times of Allied air supremacy, this doctrine can mobilize the last reserves of the Luftwaffe. Scout enemy positions with recon planes and then destroy them with Focke-Wulf 190 fighter-bombers, or Henschel Hs-129 ground attack planes. Drop Fallschirmjaegers behind enemy lines and secure conquered sectors with 88s and Flakvierlings."
+      "Immediately call 2 conscripted Volksturm squads to the selected location. You can use this ability only once per game. The later phase of the game you are in, the more squads this ability provides."
     ],
     [
       19023128,
-      "FPB 3 Luftlande Pioneers"
+      "Immediately call one conscripted Volksturm squad and one Volksgrenadiers squad to the selected location. You can use this ability only once per game. The later phase of the game you are in, the more squads this ability provides."
     ],
     [
       19023129,
-      "Request a paradrop of FPB 3 Luftlande Pioneers. Luftwaffe ground pioneers, of the Fallschirm-Pionier-Bataillon 3 (FPB 3), can construct light field defenses, anti-aircraft guns and anti-aircraft emplacements, such as the deadly 20mm Flakvierling 38 and 88mm Flak 36."
+      "Immediately call 2 conscripted Volksturm squads and a random weapon support squad to the selected location. You can use this ability only once per game. The later phase of the game you are in, the more squads this ability provides."
     ],
     [
       19023130,
-      "Your HQ and some units will be able to designate an area for deployment of SD2 butterfly bombs which will be air-dropped to the selected area and will created a mine filed, effective against infantry and light vehicles. This upgrade also enables your Luftwaffe pioneers to lay mines."
+      "Maximum two Panzerjaeger Squads allowed on the battlefield!"
     ],
     [
       19023131,
-      "Gebirgsjaegers"
+      "Panzerjaegers"
     ],
     [
       19023132,
-      "Enables: Usage of elite Gebirgsjägers. These Squads are specially trained for combat in rough terrain and can infiltrate the field from any empty building. They excel in defense but can provide valuable support in offense too."
+      "Panzerschreck Ambush"
     ],
     [
       19023133,
-      "Stuka Bomber Plane"
+      "Panzerschreck Ambush enables your Panzerjaeger Squad to camouflage, when in cover, in order to ambush enemy vehicles. This allows the Squad to fire several Panzerschreck salvos, before revealing their position to the enemy."
     ],
     [
       19023134,
-      "Enables: Request of the bombardment by Stuka dive-bombers of selected area."
+      "Immediately call 3 conscripted Volksturm squads and 2 random weapon support squads to the selected location. You can use this ability only once per game. The later phase of the game you are in, the more squads this ability provides."
     ],
     [
       19023135,
-      "FjR 5 Fallschirmjaegers"
+      "Get up and fight, cowards!"
     ],
     [
       19023136,
-      "Request a paradrop of elite FjR 5 Fallschirmjaegers at the selected location. They are effective at close range against infantry with their MP40 SMGs. With weapon upgrades they can gain FG42 rifles which significantly improve their effective combat range."
+      "The Officer will lead by example, standing up in the heat of combat, shaking off suppression from nearby Volkssturm and making them significantly harder to re-suppress. For the duration of the ability he cannot move and is easier to hit."
     ],
     [
       19023137,
-      "Support Equipment"
+      "Observation Bunker"
     ],
     [
       19023138,
-      "Allows paradrops of equipment such as HMG42, 81mm Mortars or LeiG18. Gebirgsjägers will be able to lay anti-personel mines."
+      "Bunker will be equiped with binoculars and periscopes which increase sight range of garrisoned soldiers."
     ],
     [
       19023139,
-      "This German semi-automatic rifle is relatively good at long range but its rate of fire makes it really shine at short and middle range."
+      "Feuerleit Bunker with MG42 HMG"
     ],
     [
       19023140,
-      "Better against infantry especially at short and middle range"
+      "Artillery observation bunker with MG42 HMG. Can call-in 81mm mortar barrages as well as coordinated Feuerleit artillery barrages from all nearby 105mm howitzers in the surrounding area."
     ],
     [
       19023141,
-      "7,92mm MG34 LMG"
+      "Panzer Factory"
     ],
     [
       19023142,
-      "Equips the Squad with a MG34 LMG. Every Squad that is equipped with a MG34 LMG, will have significantly increased firepower."
+      "Even in times of Allied air supremacy, this doctrine can mobilize the last reserves of the Luftwaffe. Scout enemy positions with recon planes and then destroy them with Focke-Wulf 190 fighter-bombers, or Henschel Hs-129 ground attack planes. Drop Fallschirmjaegers behind enemy lines and secure conquered sectors with 88s and Flakvierlings."
     ],
     [
       19023143,
-      "Better against infantry at all ranges."
-    ],
-    [
-      19023144,
-      "Scoped G43"
-    ],
-    [
-      19023145,
-      "Squad will receive two G43 rifles equipped with a scoped sights. Greatly improves accuracy at mid-to-long ranges."
-    ],
-    [
-      19023146,
-      "Better against infantry at medium to long range."
-    ],
-    [
-      19023147,
-      "Fallschirmjaegers can sabotage strategic points, in order to disrupt enemy supply income. They will also capture points significantly faster. Fallshirmjägers and Gebirgsjägers will also gain an option to boobytrap neutral buildings and strategic points."
-    ],
-    [
-      19023148,
-      "Reinforce Fallschirmjaegers!"
-    ],
-    [
-      19023149,
-      "FjR 5 Fallschirmjaegers"
-    ],
-    [
-      19023150,
-      "Fallschirmjaegers can throw a deadly hail of grenades at the enemy, before entering into close-quarters combat with them."
-    ],
-    [
-      19023151,
-      "Heavy Weapons Equipment"
-    ],
-    [
-      19023152,
-      "Request a paradrop of heavy weapons equipment (MG42 HMGs and 81mm s.GrW 34 mortars). Gebirgsjaegers can also request a paradrop of a 75mm le.IG 18 (Light Infantry Gun 18)."
-    ],
-    [
-      19023153,
-      "Choose the Fallschirmjaeger unit that you want to supply."
-    ],
-    [
-      19023154,
-      "Fallshirmjäger-Lehr-Battalion Command Squad"
-    ],
-    [
-      19023155,
-      "Drops into the targeted area a Command Squad from the Fallshirmjäger-Lehr-Battalion. These elite soldiers that can make the paratroopers around them even more effective in combat situations."
-    ],
-    [
-      19023156,
-      "Special Defensive Training"
-    ],
-    [
-      19023157,
-      "Your special infantry will receive an additional survival training and training in defense tactics. Fallshirmjäger Squads will receive extra health which will make them harder to kill while Gebirgsjägers will receive defensive bonuses when they are in light or heavy cover."
-    ],
-    [
-      19023158,
-      "Set paratrooper retreat point"
-    ],
-    [
-      19023159,
-      "Command Squad will set up an alternative retreat point for your paratrooper units."
-    ],
-    [
-      19023160,
-      "Start an Assault!"
-    ],
-    [
-      19023161,
-      "Call-in Air Support"
-    ],
-    [
-      19023162,
-      "An experienced commander can call-in for an airstrike to clear obstacles that hold up the assault."
-    ],
-    [
-      19023163,
-      "Unlocked Stuka Airstrikes"
-    ],
-    [
-      19023164,
-      "Smoke drop"
-    ],
-    [
-      19023165,
-      "Targeted area will be on request covered in smoke."
-    ],
-    [
-      19023166,
-      "Sniper Paradrop"
-    ],
-    [
-      19023167,
-      "An elite Luftwaffe Sniper will be paradropped into the selected area."
-    ],
-    [
-      19023168,
-      "Luftwaffe Doctrine"
-    ],
-    [
-      19023169,
-      "75mm le.IG 18 L/11.2 Light Infantry Gun"
-    ],
-    [
-      19023170,
-      "Paradrops a le.IG 18 infantry gun at the selected location. The le.IG 18 fires High-Explosive rounds, which are very effective against infantry, buildings and emplacements. This gun is also capable of providing medium range indirect artillery fire support."
-    ],
-    [
-      19023171,
-      "Schu-mine 42"
-    ],
-    [
-      19023172,
-      "Orders Squad to place Schu-mine 42, very effective anti-personnel mine."
-    ],
-    [
-      19023173,
-      "Henschel Airstrike"
-    ],
-    [
-      19023174,
-      "Henschel Hs.129 ground attack aircraft will provide tactical air-cover with its powerful 75mm cannons. The plane has a limited capability for aiming so it can hit a target even if it moves as long as it doesn't move too far from the target area."
-    ],
-    [
-      19023175,
-      "Fallschirmjägers will receive a special training, which will give them a promotion and make them take 25% less damage."
-    ],
-    [
-      19023176,
-      "This doctrine uses tactical withdrawal to achieve victory. Let your infantry erect road blockades and booby traps and sabotage stratetic points with light vehicles. When the enemy's advance is sufficiently slowed, bombard him with heavy howitzer barrages until his casualties force him to retreat."
-    ],
-    [
-      19023177,
-      "Heavy Ammunition Carrier"
-    ],
-    [
-      19023178,
-      "Enables the Ammunition Halftrack to carry 150mm artillery rounds. When the vehicle is close to a Hummel self-propelled howitzer, the cost of its salvos will be decreased."
-    ],
-    [
-      19023179,
-      "Hotchkiss Artillery Support"
-    ],
-    [
-      19023180,
-      "Allows: Hotchkiss tanks can be upgraded with Stuka rocket launchers which can provide powerful mobile indirect fire support."
-    ],
-    [
-      19023181,
-      "M4A3 Sherman 76(W) \"Beutepanzer\""
-    ],
-    [
-      19023182,
-      "Request a captured M4A3 Sherman 76(W) \"Beutepanzer\" for support."
-    ],
-    [
-      19023183,
-      "Ammunition Supply"
-    ],
-    [
-      19023184,
-      "Request ammunition from the Oberkommando, in exchange for fuel."
-    ],
-    [
-      19023185,
-      "120mm s.GrW 42 Heavy Mortar Bunker"
-    ],
-    [
-      19023186,
-      "Enables: Sturmpioniere can construct the 120mm s.GrW 42 Heavy Mortar Bunker that automatically targets enemy units within range. The Mortar Bunker can also be be upgraded to a repair station and can deploy Panzer Grenadiers."
-    ],
-    [
-      19023187,
-      "This doctrine utilizes the supremacy of German armor in combination with mechanized infantry. Some of the best tanks the German industry has to offer will be at your disposal along with ways to gain additional fuel supplies to field these units. Your Panzergrenadiers will receive training which will make them more effective when operating near vehicles and tanks. Specialized vehicles capable of calling in offmap artillery support ensure that no defenses will last too long."
-    ],
-    [
-      19023188,
-      "Tankbusters will receive the first Veterancy level, one additional Panzerschreck and the upgraded Panzerfaust 100, which has greater range. Infantry squads capable of using AT grenades will throw two grenades instead of only one."
-    ],
-    [
-      19023189,
-      "Marking Targets"
-    ],
-    [
-      19023190,
-      "Allows: Panzergrenadiers can mark enemy vehicles to make them easier to hit with incoming fire and to see them within the fog of war."
-    ],
-    [
-      19023191,
-      "Improved training"
-    ],
-    [
-      19023192,
-      "Panzergrenadiers will gain an additional training which will give them enough experience to gain one Veterancy level."
-    ],
-    [
-      19023193,
-      "Infantry mobilization"
-    ],
-    [
-      19023194,
-      "Mobilize Panzergrenadier reserves which will allow you to reduce the cost of Panzergrenadier Squads."
-    ],
-    [
-      19023195,
-      "Messerschmitt BF.109-F4 Strafing Run"
-    ],
-    [
-      19023196,
-      "The BF.109 will commence a strafing run over selected area, using its MGs and 20mm anti-tank cannon."
-    ],
-    [
-      19023197,
-      "Limited efficiency against vehicles and very effective against clustered infantry."
-    ],
-    [
-      19023198,
-      "A versatile close combat Squad, equipped with demolition charges."
-    ],
-    [
-      19023199,
-      "A Squad of elite Gebirgsjaegers will be called at selected location. Gebirgsjaegers (\"Mountain Hunters\") will enter the field from an off-map area or can directly infiltrate the field through neutral buildings. This Squad is specially trained for combat in rough terrain and can be trained to utilize available cover to maxium. Can receive various upgrades to improve firepower at different ranges."
-    ],
-    [
-      19023200,
-      "A unit that is specially trained, to fight enemy infantry and vehicles, in rough terrain."
-    ],
-    [
-      19023201,
-      "Luftwaffe ground pioneers, of the Fallschirm-Pionier-Bataillon 3 (FPB 3), are light combat units that can construct light field defenses, anti-aircraft guns and anti-aircraft emplacements, such as the deadly 20mm Flakvierling 38 and 88mm Flak 36."
-    ],
-    [
-      19023202,
       "FPB 3 Luftlande Pioneers"
     ],
     [
+      19023144,
+      "Request a paradrop of FPB 3 Luftlande Pioneers. Luftwaffe ground pioneers, of the Fallschirm-Pionier-Bataillon 3 (FPB 3), can construct light field defenses, anti-aircraft guns and anti-aircraft emplacements, such as the deadly 20mm Flakvierling 38 and 88mm Flak 36."
+    ],
+    [
+      19023145,
+      "Your HQ and some units will be able to designate an area for deployment of SD2 butterfly bombs which will be air-dropped to the selected area and will created a mine filed, effective against infantry and light vehicles. This upgrade also enables your Luftwaffe pioneers to lay mines."
+    ],
+    [
+      19023146,
+      "Gebirgsjaegers"
+    ],
+    [
+      19023147,
+      "Enables: Usage of elite Gebirgsjägers. These Squads are specially trained for combat in rough terrain and can infiltrate the field from any empty building. They excel in defense but can provide valuable support in offense too."
+    ],
+    [
+      19023148,
+      "Stuka Bomber Plane"
+    ],
+    [
+      19023149,
+      "Enables: Request of the bombardment by Stuka dive-bombers of selected area."
+    ],
+    [
+      19023150,
+      "FjR 5 Fallschirmjaegers"
+    ],
+    [
+      19023151,
+      "Request a paradrop of elite FjR 5 Fallschirmjaegers at the selected location. They are effective at close range against infantry with their MP40 SMGs. With weapon upgrades they can gain FG42 rifles which significantly improve their effective combat range."
+    ],
+    [
+      19023152,
+      "Support Equipment"
+    ],
+    [
+      19023153,
+      "Allows paradrops of equipment such as HMG42, 81mm Mortars or LeiG18. Gebirgsjägers will be able to lay anti-personel mines."
+    ],
+    [
+      19023154,
+      "This German semi-automatic rifle is relatively good at long range but its rate of fire makes it really shine at short and middle range."
+    ],
+    [
+      19023155,
+      "Better against infantry especially at short and middle range"
+    ],
+    [
+      19023156,
+      "7,92mm MG34 LMG"
+    ],
+    [
+      19023157,
+      "Equips the Squad with a MG34 LMG. Every Squad that is equipped with a MG34 LMG, will have significantly increased firepower."
+    ],
+    [
+      19023158,
+      "Better against infantry at all ranges."
+    ],
+    [
+      19023159,
+      "Scoped G43"
+    ],
+    [
+      19023160,
+      "Squad will receive two G43 rifles equipped with a scoped sights. Greatly improves accuracy at mid-to-long ranges."
+    ],
+    [
+      19023161,
+      "Better against infantry at medium to long range."
+    ],
+    [
+      19023162,
+      "Fallschirmjaegers can sabotage strategic points, in order to disrupt enemy supply income. They will also capture points significantly faster. Fallshirmjägers and Gebirgsjägers will also gain an option to boobytrap neutral buildings and strategic points."
+    ],
+    [
+      19023163,
+      "Reinforce Fallschirmjaegers!"
+    ],
+    [
+      19023164,
+      "FjR 5 Fallschirmjaegers"
+    ],
+    [
+      19023165,
+      "Fallschirmjaegers can throw a deadly hail of grenades at the enemy, before entering into close-quarters combat with them."
+    ],
+    [
+      19023166,
+      "Heavy Weapons Equipment"
+    ],
+    [
+      19023167,
+      "Request a paradrop of heavy weapons equipment (MG42 HMGs and 81mm s.GrW 34 mortars). Gebirgsjaegers can also request a paradrop of a 75mm le.IG 18 (Light Infantry Gun 18)."
+    ],
+    [
+      19023168,
+      "Choose the Fallschirmjaeger unit that you want to supply."
+    ],
+    [
+      19023169,
+      "Fallshirmjäger-Lehr-Battalion Command Squad"
+    ],
+    [
+      19023170,
+      "Drops into the targeted area a Command Squad from the Fallshirmjäger-Lehr-Battalion. These elite soldiers that can make the paratroopers around them even more effective in combat situations."
+    ],
+    [
+      19023171,
+      "Special Defensive Training"
+    ],
+    [
+      19023172,
+      "Your special infantry will receive an additional survival training and training in defense tactics. Fallshirmjäger Squads will receive extra health which will make them harder to kill while Gebirgsjägers will receive defensive bonuses when they are in light or heavy cover."
+    ],
+    [
+      19023173,
+      "Set paratrooper retreat point"
+    ],
+    [
+      19023174,
+      "Command Squad will set up an alternative retreat point for your paratrooper units."
+    ],
+    [
+      19023175,
+      "Start an Assault!"
+    ],
+    [
+      19023176,
+      "Call-in Air Support"
+    ],
+    [
+      19023177,
+      "An experienced commander can call-in for an airstrike to clear obstacles that hold up the assault."
+    ],
+    [
+      19023178,
+      "Unlocked Stuka Airstrikes"
+    ],
+    [
+      19023179,
+      "Smoke drop"
+    ],
+    [
+      19023180,
+      "Targeted area will be on request covered in smoke."
+    ],
+    [
+      19023181,
+      "Sniper Paradrop"
+    ],
+    [
+      19023182,
+      "An elite Luftwaffe Sniper will be paradropped into the selected area."
+    ],
+    [
+      19023183,
+      "Luftwaffe Doctrine"
+    ],
+    [
+      19023184,
+      "75mm le.IG 18 L/11.2 Light Infantry Gun"
+    ],
+    [
+      19023185,
+      "Paradrops a le.IG 18 infantry gun at the selected location. The le.IG 18 fires High-Explosive rounds, which are very effective against infantry, buildings and emplacements. This gun is also capable of providing medium range indirect artillery fire support."
+    ],
+    [
+      19023186,
+      "Schu-mine 42"
+    ],
+    [
+      19023187,
+      "Orders Squad to place Schu-mine 42, very effective anti-personnel mine."
+    ],
+    [
+      19023188,
+      "Henschel Airstrike"
+    ],
+    [
+      19023189,
+      "Henschel Hs.129 ground attack aircraft will provide tactical air-cover with its powerful 75mm cannons. The plane has a limited capability for aiming so it can hit a target even if it moves as long as it doesn't move too far from the target area."
+    ],
+    [
+      19023190,
+      "Fallschirmjägers will receive a special training, which will give them a promotion and make them take 25% less damage."
+    ],
+    [
+      19023191,
+      "This doctrine uses tactical withdrawal to achieve victory. Let your infantry erect road blockades and booby traps and sabotage stratetic points with light vehicles. When the enemy's advance is sufficiently slowed, bombard him with heavy howitzer barrages until his casualties force him to retreat."
+    ],
+    [
+      19023192,
+      "Heavy Ammunition Carrier"
+    ],
+    [
+      19023193,
+      "Enables the Ammunition Halftrack to carry 150mm artillery rounds. When the vehicle is close to a Hummel self-propelled howitzer, the cost of its salvos will be decreased."
+    ],
+    [
+      19023194,
+      "Hotchkiss Artillery Support"
+    ],
+    [
+      19023195,
+      "Allows: Hotchkiss tanks can be upgraded with Stuka rocket launchers which can provide powerful mobile indirect fire support."
+    ],
+    [
+      19023196,
+      "M4A3 Sherman 76(W) \"Beutepanzer\""
+    ],
+    [
+      19023197,
+      "Request a captured M4A3 Sherman 76(W) \"Beutepanzer\" for support."
+    ],
+    [
+      19023198,
+      "Ammunition Supply"
+    ],
+    [
+      19023199,
+      "Request ammunition from the Oberkommando, in exchange for fuel."
+    ],
+    [
+      19023200,
+      "120mm s.GrW 42 Heavy Mortar Bunker"
+    ],
+    [
+      19023201,
+      "Enables: Sturmpioniere can construct the 120mm s.GrW 42 Heavy Mortar Bunker that automatically targets enemy units within range. The Mortar Bunker can also be be upgraded to a repair station and can deploy Panzer Grenadiers."
+    ],
+    [
+      19023202,
+      "This doctrine utilizes the supremacy of German armor in combination with mechanized infantry. Some of the best tanks the German industry has to offer will be at your disposal along with ways to gain additional fuel supplies to field these units. Your Panzergrenadiers will receive training which will make them more effective when operating near vehicles and tanks. Specialized vehicles capable of calling in offmap artillery support ensure that no defenses will last too long."
+    ],
+    [
       19023203,
-      "Incendiary Bomb"
+      "Tankbusters will receive the first Veterancy level, one additional Panzerschreck and the upgraded Panzerfaust 100, which has greater range. Infantry squads capable of using AT grenades will throw two grenades instead of only one."
     ],
     [
       19023204,
-      "Instead of demolition charges, the Sturmpioniere will receive incendiary bombs."
+      "Marking Targets"
     ],
     [
       19023205,
-      "Sherman Firefly \"Beutepanzer\""
+      "Allows: Panzergrenadiers can mark enemy vehicles to make them easier to hit with incoming fire and to see them within the fog of war."
     ],
     [
       19023206,
-      "Request a captured Sherman Firefly \"Beutepanzer\" for support. This version has stronger gun than the M4A3 Sherman but has no .50cal machine gun on top."
+      "Improved training"
     ],
     [
       19023207,
-      "Sherman VC Firefly \"Beutepanzer\""
+      "Panzergrenadiers will gain an additional training which will give them enough experience to gain one Veterancy level."
     ],
     [
       19023208,
-      "Call in a salvo of incendiary rockets from an offmap area. The area is marked with red smoke shells first, after a few moments the area will be hit by 18 rockets in a quick succession. Rockets keep the impact area burning for some time, quickly burning infantry and buildings in the target area."
+      "Infantry mobilization"
     ],
     [
       19023209,
-      "Take Cover!"
+      "Mobilize Panzergrenadier reserves which will allow you to reduce the cost of Panzergrenadier Squads."
     ],
     [
       19023210,
-      "Places a specially prepared fuel can, equipped with remote detonator. The incendiary bomb creates an inferno of fire upon detonation."
+      "Messerschmitt BF.109-F4 Strafing Run"
     ],
     [
       19023211,
-      "Building Implosion"
+      "The BF.109 will commence a strafing run over selected area, using its MGs and 20mm anti-tank cannon."
     ],
     [
       19023212,
-      "Prepares a building for implosion, by placing a massive amount of explosives inside the building, which can then be detonated remotely."
+      "Limited efficiency against vehicles and very effective against clustered infantry."
     ],
     [
       19023213,
-      "The HQ will obtain 100 Ammo from the Oberkommando, in exchange for 100 Fuel."
+      "A versatile close combat Squad, equipped with demolition charges."
     ],
     [
       19023214,
-      "Makes targetted unit 20% easier to hit. Marking the target multiple times at once does NOT increase the bonus."
+      "A Squad of elite Gebirgsjaegers will be called at selected location. Gebirgsjaegers (\"Mountain Hunters\") will enter the field from an off-map area or can directly infiltrate the field through neutral buildings. This Squad is specially trained for combat in rough terrain and can be trained to utilize available cover to maxium. Can receive various upgrades to improve firepower at different ranges."
     ],
     [
       19023215,
-      "150mm R.Gr. 19 FES Howitzer Salvo"
+      "A unit that is specially trained, to fight enemy infantry and vehicles, in rough terrain."
     ],
     [
       19023216,
-      "150mm R.Gr. 19 FES Rocket Assisted rounds"
+      "Luftwaffe ground pioneers, of the Fallschirm-Pionier-Bataillon 3 (FPB 3), are light combat units that can construct light field defenses, anti-aircraft guns and anti-aircraft emplacements, such as the deadly 20mm Flakvierling 38 and 88mm Flak 36."
     ],
     [
       19023217,
-      "The newly developed 150mm R.Gr. 19 FES rocket assisted rounds have a drastically increased range, compared to the regular High-Explosive rounds."
+      "FPB 3 Luftlande Pioneers"
     ],
     [
       19023218,
-      "Increased Range for the Hummel!"
+      "Incendiary Bomb"
     ],
     [
       19023219,
-      "Bombard the targeted area with four 300mm Wurfkoerper rockets."
+      "Instead of demolition charges, the Sturmpioniere will receive incendiary bombs."
     ],
     [
       19023220,
-      "88mm FlaK 36 L/56 AT/AA Gun of the \"Luftwaffe\" Doctrine"
+      "Sherman Firefly \"Beutepanzer\""
     ],
     [
       19023221,
-      "Heavy defensive fortification with a 120mm s.GrW 42 heavy mortar."
+      "Request a captured Sherman Firefly \"Beutepanzer\" for support. This version has stronger gun than the M4A3 Sherman but has no .50cal machine gun on top."
     ],
     [
       19023222,
-      "120mm Heavy Mortar Barrage"
+      "Sherman VC Firefly \"Beutepanzer\""
     ],
     [
       19023223,
-      "Several 120mm heavy mortar rounds will be fired at the targeted location."
+      "Call in a salvo of incendiary rockets from an offmap area. The area is marked with red smoke shells first, after a few moments the area will be hit by 18 rockets in a quick succession. Rockets keep the impact area burning for some time, quickly burning infantry and buildings in the target area."
     ],
     [
       19023224,
-      "Tellermine 29"
+      "Take Cover!"
     ],
     [
       19023225,
-      "This anti-tank mine is normally set to activation pressure of 125kg, but can also be set to function with a pressure of just 45kg thanks to which this mine can be triggered by both infantry and tanks."
+      "Places a specially prepared fuel can, equipped with remote detonator. The incendiary bomb creates an inferno of fire upon detonation."
     ],
     [
       19023226,
-      "76mm M5 Anti-Tank Gun"
+      "Building Implosion"
     ],
     [
       19023227,
-      "107mm M2 Mortar Team"
+      "Prepares a building for implosion, by placing a massive amount of explosives inside the building, which can then be detonated remotely."
     ],
     [
       19023228,
-      "A veteran Infantry Tank Churchill Mk.VII \"Crocodile\" with a 75mm cannon and a heavy flamethrower."
+      "The HQ will obtain 100 Ammo from the Oberkommando, in exchange for 100 Fuel."
     ],
     [
       19023229,
-      "Enables: Requests for a veteran Pz.Kpfw. VI Tiger Ace, perfectly suited to lead armored breakthrough assaults."
+      "Makes targetted unit 20% easier to hit. Marking the target multiple times at once does NOT increase the bonus."
     ],
     [
       19023230,
+      "150mm R.Gr. 19 FES Howitzer Salvo"
+    ],
+    [
+      19023231,
+      "150mm R.Gr. 19 FES Rocket Assisted rounds"
+    ],
+    [
+      19023232,
+      "The newly developed 150mm R.Gr. 19 FES rocket assisted rounds have a drastically increased range, compared to the regular High-Explosive rounds."
+    ],
+    [
+      19023233,
+      "Increased Range for the Hummel!"
+    ],
+    [
+      19023234,
+      "Bombard the targeted area with four 300mm Wurfkoerper rockets."
+    ],
+    [
+      19023235,
+      "88mm FlaK 36 L/56 AT/AA Gun of the \"Luftwaffe\" Doctrine"
+    ],
+    [
+      19023236,
+      "Heavy defensive fortification with a 120mm s.GrW 42 heavy mortar."
+    ],
+    [
+      19023237,
+      "120mm Heavy Mortar Barrage"
+    ],
+    [
+      19023238,
+      "Several 120mm heavy mortar rounds will be fired at the targeted location."
+    ],
+    [
+      19023239,
+      "Tellermine 29"
+    ],
+    [
+      19023240,
+      "This anti-tank mine is normally set to activation pressure of 125kg, but can also be set to function with a pressure of just 45kg thanks to which this mine can be triggered by both infantry and tanks."
+    ],
+    [
+      19023241,
+      "76mm M5 Anti-Tank Gun"
+    ],
+    [
+      19023242,
+      "107mm M2 Mortar Team"
+    ],
+    [
+      19023243,
+      "A veteran Infantry Tank Churchill Mk.VII \"Crocodile\" with a 75mm cannon and a heavy flamethrower."
+    ],
+    [
+      19023244,
+      "Enables: Requests for a veteran Pz.Kpfw. VI Tiger Ace, perfectly suited to lead armored breakthrough assaults."
+    ],
+    [
+      19023245,
       "Call in a veteran Pz.Kpfw. VI Tiger Ace to lead an armored breakthrough."
     ]
   ],

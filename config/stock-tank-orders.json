@@ -1,0 +1,417 @@
+{
+  "design": "docs/blitzkrieg-remaining.md#1-abilities-and-ammunition-of-the-stock-tanks",
+  "note": "Blitzkrieg's orders, rounds, upgrades and always-on mechanics on the stock tanks Hedgefire fields (the owner's decision of 2026-12-18: onto the stock tanks, whose own numbers stay Hedgefire's). Per army, as the commander trees' config: added_orders (an entity's ability_ext or a squad's squad_ability_ext), added_upgrades (an entity's upgrade_ext.standard_upgrades or a squad's squad_upgrade_ext.upgrades) applied_upgrades (a squad's squad_upgrade_apply_ext: held as it comes) added_actions (a building's action Blitzkrieg holds in that slot) added_weapons (a mount and the weapon an order fires from it), added_types (the unit types Blitzkrieg's version has and the stock one lacks, which Blitzkrieg's abilities pick their targets by) and added_extensions (an extension Blitzkrieg's version has and the stock one lacks), merged into config/company-commanders.json's by scripts/lib/company-commanders.js, so that the same build writes and checks them.",
+  "armies": {
+    "allies": {
+      "added_orders": {
+        "ebps/races/allies/vehicles/m4_sherman.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/ally_direct_fire.rgd",
+          "abilities/defensive_smokecloud_sherman_m4.rgd",
+          "abilities/allies_sherman_m4_ammo_he.rgd",
+          "abilities/allies_sherman_m4_ammo_pzgr.rgd",
+          "abilities/ally_sherman_suppression_ability.rgd",
+          "abilities/allies_tank_self_repair.rgd",
+          "abilities/allies_tank_self_repair_advanced.rgd",
+          "abilities/ally_tank_commander_artillery_strike_long.rgd"
+        ],
+        "ebps/races/allies/vehicles/m10_tank_destroyer.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/allies_m10_dodge_bonus.rgd",
+          "abilities/ally_direct_fire.rgd",
+          "abilities/ambush_camo_timed_m10_tankhunter.rgd",
+          "abilities/fire_smoke_shell_m10.rgd",
+          "abilities/ally_heavy_crush_bulldozer_ability_m10.rgd",
+          "abilities/allied_hvap_shell.rgd",
+          "abilities/allied_aphe_shell.rgd"
+        ],
+        "ebps/races/allies/vehicles/m26_pershing.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/periscope_bonus.rgd",
+          "abilities/ally_direct_fire.rgd",
+          "abilities/allied_apcr_shell.rgd",
+          "abilities/ally_fire_he_pershing.rgd",
+          "abilities/allies_pershing_doubleshot.rgd",
+          "abilities/allies_tank_self_repair.rgd",
+          "abilities/allies_tank_self_repair_advanced.rgd",
+          "abilities/ally_tank_commander_artillery_strike_long.rgd"
+        ],
+        "ebps/races/allies/vehicles/m18_hellcat.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/ally_direct_fire.rgd",
+          "abilities/ambush_camo_timed_m18_tankhunter.rgd",
+          "abilities/ally_m18_stun_shot.rgd",
+          "abilities/allied_hvap_shell.rgd",
+          "abilities/ally_fire_he_m18.rgd",
+          "abilities/ally_tank_commander_artillery_strike_long.rgd"
+        ],
+        "ebps/races/allies/vehicles/m8_greyhound.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/ally_direct_fire.rgd"
+        ]
+      },
+      "added_upgrades": {
+        "sbps/races/allies/vehicles/m4_sherman_squad.rgd": [
+          "upgrade/allies/items/allies_squad_item_75mm_he_mode_slot2.rgd"
+        ],
+        "sbps/races/allies/vehicles/m10_tank_destroyer.rgd": [
+          "upgrade/allies/items/allies_m10_bulldozer.rgd",
+          "upgrade/allies/items/allies_squad_item_76mm_heat_slot2.rgd"
+        ],
+        "sbps/races/allies/vehicles/m18_hellcat.rgd": [
+          "upgrade/allies/items/allies_squad_item_76mm_he_slot2.rgd"
+        ]
+      },
+      "added_weapons": {
+        "ebps/races/allies/vehicles/m4_sherman.rgd": {
+          "hardpoint_01.weapon_02": "weapon/allies/ballistic_weapon/tank_gun_he/m3_75mm_m4_sherman_gun_he.rgd"
+        },
+        "ebps/races/allies/vehicles/m10_tank_destroyer.rgd": {
+          "hardpoint_03.weapon_01": "weapon/allies/ballistic_weapon/tank_gun/m10_smoke_launcher.rgd"
+        },
+        "ebps/races/allies/vehicles/m26_pershing.rgd": {
+          "hardpoint_01.weapon_02": "weapon/allies/ballistic_weapon/tank_gun/m3_90mm_pershing_gun_df.rgd",
+          "hardpoint_01.weapon_03": "weapon/allies/ballistic_weapon/tank_gun_he/m3_90mm_pershing_gun_he.rgd"
+        }
+      },
+      "applied_upgrades": {
+        "sbps/races/allies/vehicles/m10_tank_destroyer.rgd": [
+          "upgrade/allies/items/allies_squad_item_75mm_hvap.rgd"
+        ]
+      },
+      "added_actions": {
+        "ebps/races/allies/buildings/motorpool.rgd": {
+          "ability_actions": [
+            "action_01"
+          ]
+        },
+        "ebps/races/allies/buildings/2nd_motorpool.rgd": {
+          "ability_actions": [
+            "action_01"
+          ]
+        }
+      },
+      "added_types": {
+        "ebps/races/allies/vehicles/m4_sherman.rgd": [
+          "armour"
+        ],
+        "ebps/races/allies/vehicles/m10_tank_destroyer.rgd": [
+          "armour",
+          "tank_destroyer"
+        ],
+        "ebps/races/allies/vehicles/m26_pershing.rgd": [
+          "armour",
+          "allies_heavy_tank"
+        ],
+        "ebps/races/allies/vehicles/m18_hellcat.rgd": [
+          "armour",
+          "tank_destroyer"
+        ],
+        "ebps/races/allies/vehicles/m8_greyhound.rgd": [
+          "armour"
+        ]
+      }
+    },
+    "allies_commonwealth": {
+      "added_orders": {
+        "ebps/races/allies_commonwealth/vehicles/sherman_firefly_tank.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/commonwealth_hull_down_churchill.rgd",
+          "abilities/commonwealth_direct_fire.rgd",
+          "abilities/commonwealth_firefly_fire_longrange.rgd",
+          "abilities/commonwealth_apds_armour_piercing.rgd",
+          "abilities/commonwealth_fire_he_17pdr.rgd"
+        ],
+        "ebps/races/allies_commonwealth/vehicles/stuart_light_tank.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/commonwealth_hull_down_churchill.rgd",
+          "abilities/ally_direct_fire.rgd",
+          "abilities/allies_stuart_ammo_he.rgd",
+          "abilities/allies_stuart_ammo_pzgr.rgd"
+        ],
+        "ebps/races/allies_commonwealth/vehicles/cromwell_tank.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/commonwealth_hull_down_churchill.rgd",
+          "abilities/commonwealth_direct_fire.rgd",
+          "abilities/commonwealth_cromwell_anti_infanterie_he.rgd",
+          "abilities/commonwealth_fast_tank_dodge_bonus.rgd"
+        ],
+        "ebps/races/allies_commonwealth/vehicles/tetrarch_light_tank.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/ally_direct_fire.rgd"
+        ]
+      },
+      "added_upgrades": {
+        "sbps/races/allies_commonwealth/vehicles/sherman_firefly_squad.rgd": [
+          "upgrade/allies_cw/items/commonwealth_sherman_firefly_armor.rgd",
+          "upgrade/allies_cw/items/commonwealth_squad_item_75mm_apds.rgd",
+          "upgrade/allies_cw/items/commonwealth_squad_item_77mm_he_slot2.rgd"
+        ]
+      },
+      "applied_upgrades": {
+        "sbps/races/allies_commonwealth/vehicles/stuart_squad.rgd": [
+          "upgrade/allies/items/allies_squad_item_75mm_he_mode_stuart.rgd"
+        ]
+      },
+      "added_weapons": {
+        "ebps/races/allies_commonwealth/vehicles/sherman_firefly_tank.rgd": {
+          "hardpoint_01.weapon_02": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_17_pounder_firefly_gun_df.rgd"
+        },
+        "ebps/races/allies_commonwealth/vehicles/stuart_light_tank.rgd": {
+          "hardpoint_01.weapon_03": "weapon/allies_cw/ballistic_weapon/tank_gun_he/cw_m6_37mm_stuart_gun_he.rgd"
+        },
+        "ebps/races/allies_commonwealth/vehicles/tetrarch_light_tank.rgd": {
+          "hardpoint_01.weapon_02": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_2_pounder_tetrarch_gun_little_john.rgd"
+        }
+      }
+    },
+    "axis": {
+      "added_actions": {
+        "ebps/races/axis/buildings/platoon_support_building.rgd": {
+          "ability_actions": [
+            "action_01"
+          ]
+        },
+        "ebps/races/axis/buildings/company_support_building.rgd": {
+          "ability_actions": [
+            "action_01"
+          ]
+        },
+        "ebps/races/axis/buildings/battalion_support_building.rgd": {
+          "ability_actions": [
+            "action_01"
+          ]
+        }
+      },
+      "added_orders": {
+        "ebps/races/axis/vehicles/panther.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/axis_direct_fire.rgd",
+          "abilities/axis_fire_he_panther.rgd",
+          "abilities/axis_wolfram_shell.rgd",
+          "abilities/axis_panther_fastfire.rgd",
+          "abilities/defensive_smokecloud_panther.rgd"
+        ],
+        "ebps/races/axis/vehicles/tiger.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/periscope_bonus.rgd",
+          "abilities/axis_ace_tank_force_multiplier.rgd",
+          "abilities/axis_tiger_turrent_speed.rgd",
+          "abilities/axis_direct_fire.rgd",
+          "abilities/axis_tiger_smoke_barrage.rgd",
+          "abilities/axis_tiger_fire_longrange.rgd",
+          "abilities/axis_wolfram_shell.rgd",
+          "abilities/axis_tiger_tank_shock.rgd",
+          "abilities/axis_tiger_passive_reinforce.rgd",
+          "abilities/axis_fire_high_explosive.rgd"
+        ],
+        "ebps/races/axis/vehicles/panzer_iv.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/axis_direct_fire.rgd",
+          "abilities/axis_fire_he_pz4.rgd",
+          "abilities/axis_wolfram_shell.rgd",
+          "abilities/pe_piii_smoke_screen.rgd"
+        ],
+        "ebps/races/axis/vehicles/stug_iv.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/axis_direct_fire.rgd",
+          "abilities/axis_fire_he_75mm_stug.rgd",
+          "abilities/axis_wolfram_shell.rgd",
+          "abilities/camouflage_toggled_stug.rgd",
+          "abilities/axis_lockdown_stug.rgd"
+        ],
+        "ebps/races/axis/vehicles/ostwind_flak_panzer.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/axis_ostwind_ammo_he.rgd",
+          "abilities/axis_ostwind_ammo_pzgr.rgd",
+          "abilities/axis_ostwind_aa_fire.rgd"
+        ]
+      },
+      "added_upgrades": {
+        "sbps/races/axis/vehicles/panther_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_pzspgr_75mm_slot3.rgd",
+          "upgrade/axis/items/axis_squad_item_panther_armour_skirts.rgd",
+          "upgrade/axis/items/axis_squad_item_pzgr40_slot2.rgd"
+        ],
+        "sbps/races/axis/vehicles/tiger_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_pzspgr_88mm_slot3.rgd",
+          "upgrade/axis/items/axis_squad_item_pzgr40_slot2.rgd"
+        ],
+        "sbps/races/axis/vehicles/panzer_iv_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_pzgr40.rgd",
+          "upgrade/axis/items/axis_squad_item_pzspgr_75mm_slot2.rgd"
+        ],
+        "sbps/races/axis/vehicles/stug_iv_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_pzspgr_75mm_slot3.rgd",
+          "upgrade/axis/items/axis_squad_item_stug_armour_skirts.rgd"
+        ],
+        "sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_ostwind_he_mode.rgd"
+        ]
+      },
+      "applied_upgrades": {
+        "sbps/races/axis/vehicles/stug_iv_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_pzgr40_slot2.rgd"
+        ]
+      },
+      "added_weapons": {
+        "ebps/races/axis/vehicles/panther.rgd": {
+          "hardpoint_01.weapon_02": "weapon/axis/ballistic_weapon/tank_gun/kwk42_75mm_panther_gun_df.rgd"
+        },
+        "ebps/races/axis/vehicles/tiger.rgd": {
+          "hardpoint_01.weapon_02": "weapon/axis/ballistic_weapon/tank_gun/kwk36_88mm_tiger_gun_df.rgd",
+          "hardpoint_01.weapon_03": "weapon/axis/ballistic_weapon/tank_gun_he/kwk36_88mm_tiger_gun_he.rgd",
+          "hardpoint_01.weapon_04": "weapon/axis/ballistic_weapon/tank_gun/kwk36_88mm_tiger_gun_longrange.rgd",
+          "hardpoint_04.weapon_01": "weapon/axis/ballistic_weapon/tank_gun/villers_bocage_smoke_launcher_weapon.rgd"
+        },
+        "ebps/races/axis/vehicles/panzer_iv.rgd": {
+          "hardpoint_04.weapon_01": "weapon/axis/ballistic_weapon/tank_gun/villers_bocage_smoke_launcher_weapon.rgd"
+        },
+        "ebps/races/axis/vehicles/ostwind_flak_panzer.rgd": {
+          "hardpoint_01.weapon_02": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_ostwind_gun_he.rgd",
+          "hardpoint_01.weapon_03": "weapon/axis/ballistic_weapon/tank_gun/flak_43_37mm_aa_ostwind_gun_aa.rgd"
+        }
+      },
+      "added_types": {
+        "ebps/races/axis/vehicles/panther.rgd": [
+          "vehicle_self_propelled"
+        ],
+        "ebps/races/axis/vehicles/tiger.rgd": [
+          "vehicle_self_propelled"
+        ],
+        "ebps/races/axis/vehicles/panzer_iv.rgd": [
+          "vehicle_self_propelled"
+        ],
+        "ebps/races/axis/vehicles/stug_iv.rgd": [
+          "vehicle_self_propelled"
+        ],
+        "ebps/races/axis/vehicles/ostwind_flak_panzer.rgd": [
+          "vehicle_self_propelled"
+        ]
+      },
+      "added_extensions": {
+        "ebps/races/axis/vehicles/tiger.rgd": [
+          "spawner_ext"
+        ]
+      }
+    },
+    "axis_panzer_elite": {
+      "added_actions": {
+        "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd": {
+          "ability_actions": [
+            "action_01"
+          ]
+        },
+        "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd": {
+          "ability_actions": [
+            "action_01"
+          ]
+        },
+        "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd": {
+          "ability_actions": [
+            "action_01"
+          ]
+        }
+      },
+      "added_orders": {
+        "ebps/races/axis_panzer_elite/vehicles/hetzer.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/periscope_bonus.rgd",
+          "abilities/pe_tank_aura.rgd",
+          "abilities/panzer_elite_jagdpanzer_suppression_ability.rgd",
+          "abilities/panzer_elite_hetzer_fire_heat.rgd",
+          "abilities/axis_wolfram_shell.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/vehicles/marderiii.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/pe_tank_aura.rgd",
+          "abilities/axis_wolfram_shell.rgd",
+          "abilities/axis_fire_he_75mm_marder.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/vehicles/wirblewind.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd",
+          "abilities/panzer_elite_wirbelwind_ammo_he.rgd",
+          "abilities/panzer_elite_wirbelwind_ammo_pzgr.rgd",
+          "abilities/panzer_elite_wirbelwind_aa_fire.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/vehicles/hummel.rgd": [
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/panzer_elite_howitzer_barrage_ability_fes.rgd",
+          "abilities/panzer_elite_feuerleiteinheit_se.rgd",
+          "abilities/panzer_elite_hummel_vt_cost.rgd"
+        ]
+      },
+      "added_upgrades": {
+        "sbps/races/axis_panzer_elite/vehicles/hetzer_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_hl_c_granate_slot3.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/vehicles/marderiii_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_pzspgr_75mm_slot2.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/vehicles/wirblewind_flak_panzer_squad.rgd": [
+          "upgrade/axis_pe/items/panzer_elite_squad_item_wirblewind_he_mode.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/vehicles/hummel_squad.rgd": [
+          "upgrade/axis_pe/items/panzer_elite_squad_item_hummel_fes.rgd"
+        ]
+      },
+      "applied_upgrades": {
+        "sbps/races/axis_panzer_elite/vehicles/hetzer_squad.rgd": [
+          "upgrade/axis_pe/items/panzer_elite_hetzer_top_mg.rgd",
+          "upgrade/axis/items/axis_squad_item_pzgr40_slot2.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/vehicles/marderiii_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_pzgr40.rgd"
+        ]
+      },
+      "added_weapons": {
+        "ebps/races/axis_panzer_elite/vehicles/hetzer.rgd": {
+          "hardpoint_01.weapon_02": "weapon/axis_pe/ballistic_weapon/tank_gun/pak39_hetzer_gun_heat_c.rgd"
+        },
+        "ebps/races/axis_panzer_elite/vehicles/wirblewind.rgd": {
+          "hardpoint_01.weapon_02": "weapon/axis/ballistic_weapon/tank_gun/flak38_wirblewind_he.rgd",
+          "hardpoint_01.weapon_03": "weapon/axis/ballistic_weapon/tank_gun/flak38_wirblewind_aa.rgd"
+        },
+        "ebps/races/axis_panzer_elite/vehicles/hummel.rgd": {
+          "hardpoint_01.weapon_02": "weapon/axis_pe/ballistic_weapon/howitzer/150mm_sfh_18_l30_fes.rgd"
+        }
+      },
+      "added_types": {
+        "ebps/races/axis_panzer_elite/vehicles/hetzer.rgd": [
+          "armour",
+          "tankhunter"
+        ],
+        "ebps/races/axis_panzer_elite/vehicles/marderiii.rgd": [
+          "armour"
+        ],
+        "ebps/races/axis_panzer_elite/vehicles/hummel.rgd": [
+          "pe_munitions_recharge_hummel"
+        ]
+      }
+    }
+  },
+  "added_actions_note": "The vehicle buildings' support: Blitzkrieg's motor pools, Wehrmacht support buildings and Panzer Elite kommands give every vehicle within 25 m the ammunition and technical support items, which its rounds' upgrades ask for (found 2026-12-18: none of Hedgefire's stock buildings gave them, so that those upgrades were never bought).",
+  "rulings": [
+    "The stock Hellcat's high explosive round (2026-12-18): its order asks for a round the stock squad cannot buy, in Blitzkrieg too (Blitzkrieg's own Hellcat squad sells it); the stock squad sells it here, as that one does, so that the order is not dead.",
+    "The stock Hetzer's hollow charge and PzGr. 40 shots (2026-12-18): they ask for rounds the stock squad neither holds nor sells, in Blitzkrieg too (Blitzkrieg's own Hetzer squad holds the PzGr. 40 rounds and sells the hollow charge rounds); the stock squad holds and sells them here, as that one does, so that the orders are not dead.",
+    "The stock Churchills, AVRE and Crocodile (2026-12-18): no call of Hedgefire's brings them any more (Blitzkrieg's trees replaced the stock calls), so that they take nothing.",
+    "Blitzkrieg's Tiger names its high explosive round in the tank_gun folder, where no file is (it is in tank_gun_he): the stock Tiger takes the round from where it is.",
+    "The unit types (2026-12-18): Blitzkrieg's abilities pick their targets by them (the Panzer Elite's 150 mm resupply its Hummels, the Blitzkrieg Tactics and Attrition orders armour, the Tiger's fear aura heavy tanks, the follow and assault orders self-propelled vehicles); each stock tank takes the types Blitzkrieg's version has and keeps its own, where Blitzkrieg swapped one (the US and British tanks' tank_awareness, the Ostwind's armour), so that nothing a stock or Hedgefire order picks by them is lost.",
+    "The Tiger's reinforcing of infantry (2026-12-18): its passive order says it reinforces infantry near it, which Blitzkrieg's Tiger does by its spawner extension (15 m); the stock Tiger takes that extension with the order. Smart retreat leaves vehicles out of its points.",
+    "Not taken (2026-12-18): Blitzkrieg's speeds (the M8's), crew animations and death effects (the M8's ammunition explosion) are numbers and art of its own models, which the owner's decision keeps Hedgefire's."
+  ]
+}
