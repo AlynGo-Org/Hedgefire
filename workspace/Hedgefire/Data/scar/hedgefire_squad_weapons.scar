@@ -136,6 +136,7 @@ Hedgefire_SquadWeapons = {
 		BP_GetSlotItemBlueprint("slot_item/axis_mp44.lua"),
 		BP_GetSlotItemBlueprint("slot_item/axis_panzerfaust.lua"),
 		BP_GetSlotItemBlueprint("slot_item/axis_panzerschreck.lua"),
+		BP_GetSlotItemBlueprint("slot_item/axis_panzerschreck_fallshirms.lua"),
 		BP_GetSlotItemBlueprint("slot_item/axis_pzb39.lua"),
 		BP_GetSlotItemBlueprint("slot_item/axis_stg44_zf4.lua"),
 		BP_GetSlotItemBlueprint("slot_item/binoculars.lua"),

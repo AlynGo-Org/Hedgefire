@@ -5517,6 +5517,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_fsj.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
       "can_pick_up": [
         true,
@@ -5547,6 +5565,24 @@
       "cells": {
         "anti_tank": 7,
         "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -5673,6 +5709,78 @@
       "cells": {
         "anti_tank": 7,
         "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_absprung.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_cmd_team.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_gebirgsjaeger_absprung.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_sabotage_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -6729,7 +6837,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_squad_weapons.scar",
-      "sha256": "065550dfee8e050b8ba115883a2814931e653c6b667702357ffc1dfdc36ddb98"
+      "sha256": "1d031d52fd2bf0f15f477d42c39bf8bdd7200d4d38ed4b58521585953cb1ef1a"
     },
     {
       "file": "Data/scar/scarutil.scar",

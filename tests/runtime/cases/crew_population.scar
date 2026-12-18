@@ -38,7 +38,8 @@ local PLANS = {
 	axis_panzer_elite = {
 		crews = {["soldiers/heavy_machine_gun_section"] = 3, ["soldiers/hedgefire_bk_mortar_section"] = 3, ["soldiers/mortar_120mm_pe_section"] = 5, ["soldiers/mortar_section"] = 3,
 			["vehicles/210mm_nebelwerfer"] = 4, ["vehicles/37mm_pak36"] = 3, ["vehicles/50mm_pak38"] = 3, ["vehicles/75mm_pak40"] = 5, ["vehicles/88_flak_squad"] = 3,
-			["vehicles/flak38_quad20mm_aagun_squad"] = 3},
+			["vehicles/flak38_quad20mm_aagun_squad"] = 3, ["vehicles/hedgefire_bk_88_flak_squad"] = 3, ["soldiers/fallshirmjager_sniper_squad"] = 1},
+		emplacements = {["88_gun_nest"] = 3},
 		free = {["vehicles/flak38_quad20mm_aagun_squad_starting_position"] = 3}},
 }
 

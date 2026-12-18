@@ -2,8 +2,15 @@
   "ok": true,
   "design": "docs/blitzkrieg-architecture.md (Copying from Blitzkrieg, rule 12)",
   "module": "workspace/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai",
-  "module_sha256": "3bbd0612d6e1e774a3a900c461f9ce9a8444bc4e7bec85fdbb3b704683313878",
+  "module_sha256": "6e049c8d5d70415dfbf48aa1bd5e30a0bd0764e48d9e0fb711df7c46b219c56d",
   "copied": [
+    {
+      "name": "PositionTargetFilter_AirStrikeSquad",
+      "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
+      "named_by": [
+        "abilities/panzer_elite_air_strike_ability_straffing_me109.rgd"
+      ]
+    },
     {
       "name": "PositionTargetFilter_BestClump_107mm_Mortar",
       "from": "data/ai/tactics/tactics-positiontargetfilters.ai",

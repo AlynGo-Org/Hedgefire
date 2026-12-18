@@ -164,7 +164,8 @@ Run record holds every ruling with its reason. US first.
 - **Gates.** Kept: the doctrine upgrades, the research (`motorpool_upgrade`, `tank_depot_upgrade`,
   `_2`, `armory_hvss`, `armory_advanced_self_repair`), the reward upgrades, the submenu marker, and
   the vehicles' own state (their squad and entity upgrades, slot items, the one-of-a-kind limits); none
-  dropped. Every node of a commander tree a gate names becomes its doctrine (config `commander_nodes`),
+  dropped. Every node of a commander tree a gate names became its doctrine (the config's `commander_nodes`, until the trees of all four
+  armies were built on 2026-12-18: since then each gate names its node, [company-commanders.md](company-commanders.md)),
   the nodes named as the stock trees' too ([Measured](#measured)): kept as stock nodes, they bound the
   M4A3 to the Armor Company's Raid and left the M4A3, the M4A3E8 and Blitzkrieg's Hellcat unbuildable
   until such a node was bought (found 2026-12-10 by reading each vehicle's gates under each doctrine). A condition on state Hedgefire never has stays and is false, with what it names copied so it

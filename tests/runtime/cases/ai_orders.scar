@@ -9,6 +9,7 @@
 --    guns' needs cover) is logged; the rule then leaves it alone.
 -- 2. The rest, where the army has it: a second page shown and hidden, a support vehicle that follows, a trap on a point, a
 --    Tank Commander aboard, a Goliath that goes off.
+-- 3. A building's supply order (the Wehrmacht HQ); 4. a building's order aimed at the enemy (the Panzer Elite HQ's butterfly bombs).
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 3000
@@ -224,7 +225,8 @@ if trapper then
 	local sg, point = nil, nil
 	TZ_Append(steps, {
 		{name = "a trap: put", run = function()
-			for _, upgrade in ipairs({"upgrade/pe_scorched_earth.lua", "upgrade/pe_scorched_earth_00.lua", "upgrade/pe_scorched_earth_01.lua"}) do pcall(Player_CompleteUpgrade, ai, BP_GetUpgradeBlueprint(upgrade)) end
+			-- The booby trap's node: the stock Scorched Earth tree's, Blitzkrieg's since its trees (2026-12-18).
+			for _, upgrade in ipairs({"upgrade/pe_scorched_earth.lua", "upgrade/pe_scorched_earth_00.lua", "upgrade/pe_scorched_earth_01.lua", "upgrade/pe_scorched_earth_31.lua"}) do pcall(Player_CompleteUpgrade, ai, BP_GetUpgradeBlueprint(upgrade)) end
 			local near = 100000
 			for i = 0, World_GetNumEntities() - 1 do
 				local entity = World_GetEntity(i)
@@ -285,6 +287,30 @@ if rule and table.getn(rule.supplies or {}) > 0 and race == "axis" then
 		{name = "supplies: checked", run = function()
 			TZ_Check("the AI's HQ gives its Manpower Blitz and Fuel Supplies", gained.manpower and gained.fuel and given("supply") - before >= 2,
 				string.format("%d orders; manpower %.0f, fuel %.0f", given("supply") - before, Player_GetResource(ai, RT_Manpower), Player_GetResource(ai, RT_Fuel)))
+		end},
+	})
+end
+-- 4. A building's order aimed at the enemy (the Panzer Elite HQ's butterfly bombs): given at an enemy squad the AI sees near its HQ.
+if rule and race == "axis_panzer_elite" then
+	local before, munition, spent = 0, 0, 0
+	TZ_Append(steps, {
+		{name = "strikes: an enemy near", run = function()
+			before = given("strike")
+			Player_SetResource(ai, RT_Munition, 2000)
+			munition = 2000
+			for _, node in ipairs({"pe_luftwaffe_support", "pe_luftwaffe_support_13"}) do Player_CompleteUpgrade(ai, BP_GetUpgradeBlueprint("upgrade/" .. node .. ".lua")) end
+			local start = Player_GetStartingPosition(ai)
+			local side = start.x > 0 and -1 or 1
+			local prey = spawn(me, BP_GetSquadBlueprint(PREY), World_Pos(start.x + side * 60, start.y, start.z), "tz_aio_strike_prey")
+			SGroup_SetInvulnerable(prey, true)
+		end},
+		{name = "strikes: given", poll = function()
+			spent = math.max(spent, munition - Player_GetResource(ai, RT_Munition))
+			return given("strike") > before and spent >= 50
+		end, timeout = 60},
+		{name = "strikes: checked", run = function()
+			TZ_Check("the AI's HQ drops its butterfly bombs on an enemy it sees", given("strike") > before and spent >= 50,
+				string.format("%d orders; %.0f munitions spent", given("strike") - before, spent))
 		end},
 	})
 end

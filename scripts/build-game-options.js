@@ -190,7 +190,7 @@ for (const race of RACES) {
   for (const relative of commanderTree[race]) verify(fs.existsSync(path.join(lib.vanilla, relative)) || fs.existsSync(path.join(lib.source, relative)), `${relative}: no such upgrade`);
 }
 for (const relative of ['upgrade/allied_airborne.rgd', 'upgrade/hedgefire_bk_allied_infantry_02.rgd', 'upgrade/allied_armor_33.rgd']) verify(has(commanderTree.allies, relative), `${relative}: not locked`);
-for (const relative of ['upgrade/pe_luftwaffe_support.rgd', 'upgrade/pe_scorched_earth_12.rgd', 'upgrade/pe_tank_destroyer_00.rgd'])
+for (const relative of ['upgrade/pe_luftwaffe_support.rgd', 'upgrade/hedgefire_bk_pe_scorched_earth_12.rgd', 'upgrade/pe_tank_destroyer_33.rgd'])
   verify(has(commanderTree.axis_panzer_elite, relative), `${relative}: not locked`);
 
 // --- SCAR -----------------------------------------------------------------------------------------

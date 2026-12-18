@@ -64,6 +64,7 @@
     "axis vehicle_axis_puma": ["hedgefire_bk_sdkfz_234_armoured_car_squad", "sdkfz_234_armoured_car_squad"],
     "axis vehicle_axis_stug_iv": ["stug_iv_squad", "stug_iv_squad_upgrade"],
     "axis vehicle_axis_tiger": ["hedgefire_bk_tiger_squad", "tiger_squad", "tiger_voss_squad"],
+    "axis_panzer_elite unit_pnze_luftwaffe": ["hedgefire_bk_luftwaffe_squad", "luftwaffe_squad"],
     "axis_panzer_elite vehicle_axis_geschutzwagen": ["geschutzwagen_luft_squad", "geschutzwagen_squad"],
     "axis_panzer_elite vehicle_axis_panzer_iv": ["hedgefire_bk_panzer_iv_squad", "panzer_iv_squad_th"],
     "axis_panzer_elite vehicle_pnze_armoured_car": ["222_armored_car_squad", "hedgefire_bk_222_armored_car_squad"],

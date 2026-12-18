@@ -512,6 +512,8 @@ TZ_Log("info", "harness loaded")
 local ORDER_PAGE, ORDER_PAGE_MARK = "abilities/squad_submenue.lua", "upgrade/ability_lock_out_submenue.lua"
 local function order_page(test)
 	local squads = test.squads()
+	-- A building's order (an EGroup) has no page.
+	if scartype(squads) ~= ST_SGROUP then return end
 	local on = SGroup_CountSpawned(squads) > 0 and Squad_HasUpgrade(SGroup_GetSpawnedSquadAt(squads, 1), BP_GetUpgradeBlueprint(ORDER_PAGE_MARK))
 	if test.open and on ~= true then Cmd_Ability(squads, BP_GetAbilityBlueprint(test.open)) end
 	if test.closed and on then Cmd_Ability(squads, BP_GetAbilityBlueprint(ORDER_PAGE)) end

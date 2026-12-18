@@ -55,6 +55,10 @@ A building's supply order (`orders.supplies`): the Wehrmacht HQ's Manpower Blitz
 bar to the HQ, where the stock AI never looks. The rule gives one while the AI has less of what it gives than `below` and more munitions
 than `keep`, every `supply_again` seconds at most (`ai_orders`, 2026-12-18: two orders, manpower 50 to 954 and fuel 10 to 85).
 
+A building's order aimed at the enemy (`orders.strikes`): the Panzer Elite HQ's butterfly bombs, which Blitzkrieg's Luftwaffe tree puts
+on the HQ. The rule gives it at the enemy squad the AI sees nearest to the building within `range` metres, while it has more munitions
+than `keep`, every `strike_again` seconds at most. The same bombs of the Luftlande Pioneers and the command squad are given by a tactic.
+
 The rule's times (seconds and metres) are in `orders.times`: a squad takes a position after standing 5 s, leaves it as soon as the AI
 sends it away, and holds one that hears no order to move (hold position, a firing position) 25 s at most.
 

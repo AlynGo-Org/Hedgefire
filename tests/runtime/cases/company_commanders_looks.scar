@@ -1,7 +1,8 @@
 -- Case: the squads Blitzkrieg's Company Commander trees bring, each captured close up, standing and with its panel
 -- (docs/company-commanders.md): the weapons in their hands, their uniforms, icons, names and buttons. The looks are read by eye
 -- in the captures.
---   python scripts/run-runtime-test.py company_commanders_looks --race allies --enemy-race axis   (and --race allies_commonwealth, --race axis --enemy-race allies)
+--   python scripts/run-runtime-test.py company_commanders_looks --race allies --enemy-race axis   (and --race allies_commonwealth, --race axis --enemy-race allies,
+--   --race axis_panzer_elite --enemy-race allies)
 -- Checks: every squad stands with the men its blueprint gives.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -9,6 +10,7 @@ TZ_WATCHDOG_SECONDS = 900
 local US = "sbps/races/allies/soldiers/"
 local CW, CWV = "sbps/races/allies_commonwealth/soldiers/", "sbps/races/allies_commonwealth/vehicles/"
 local WS, WV = "sbps/races/axis/soldiers/", "sbps/races/axis/vehicles/"
+local PS, PV = "sbps/races/axis_panzer_elite/soldiers/", "sbps/races/axis_panzer_elite/vehicles/"
 local SQUADS = {
 	allies = {{US .. "engineer_infantry_combat", 6}, {US .. "ranger_team_build", 6}, {US .. "rifleman_devils_squad", 6}, {US .. "ranger_infiltration_team", 6},
 		{US .. "ranger_team_30cal", 6}, {US .. "airborne_infantry", 6}, {US .. "airborne_infantry_82nd", 6}, {US .. "airborne_infantry_hq_team", 4},
@@ -22,6 +24,9 @@ local SQUADS = {
 	axis = {{WS .. "stormtrooper_squad_barracks", 6}, {WS .. "stormtrooper_urban_squad", 6}, {WS .. "hedgefire_bk_stormtrooper_squad", 6}, {WS .. "stormtrooper_reinforcement_blitz_squad", 6},
 		{WS .. "volksstrum_squad", 5}, {WS .. "volksstrum_squad_hq", 5}, {WS .. "panzerabwehr_squad", 2}, {WS .. "feldarzt_squad_triage", 1},
 		{WV .. "panther_squad_g_ace", 1}, {WV .. "hedgefire_bk_tiger_squad_spg_ace", 1}, {WV .. "panzer_iii_n_callin_squad", 1}, {WV .. "howitzer_single_squad", 3}, {WV .. "hedgefire_bk_howitzer_squad", 3}},
+	axis_panzer_elite = {{PS .. "hedgefire_bk_luftwaffe_squad", 6}, {PS .. "panzer_falschirmjager_absprung", 6}, {PS .. "panzer_falschirmjager_cmd_team", 3},
+		{PS .. "panzer_gebirgsjaeger_absprung", 6}, {PS .. "panzer_grenadier_sabotage_squad", 4}, {PS .. "fallshirmjager_sniper_squad", 1},
+		{PV .. "sherman_firefly_beutepanzer_squad", 1}, {PV .. "sherman_m4a3_beutepanzer_squad", 1}},
 }
 local me = Game_GetLocalPlayer()
 local groups = {}

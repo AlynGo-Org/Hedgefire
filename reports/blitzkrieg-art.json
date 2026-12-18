@@ -2485,6 +2485,11 @@
    "bytes": 1242
   },
   {
+   "file": "art/actions/weapons/splash_damage/shockwave_tank_firefly.action",
+   "sha256": "5b8e9aaf4ebdc04b5881cad2ee4286fa27f62f0b7166cd68d5f76f46647a9d29",
+   "bytes": 1221
+  },
+  {
    "file": "art/actions/weapons/splash_damage/shockwave_tank_geschuetzwagen.action",
    "sha256": "df15124546cf397bc95d437b405849475dc2faecc1cf92caaa13315969cd3434",
    "bytes": 1508
@@ -2648,6 +2653,51 @@
    "file": "art/fx/fx_weapons/big_guns/tank_70mm_muzzle_combo_09.bfx",
    "sha256": "4a4a4ed52917d92d8d064780974020c5a29e7751058bd259f2e5fae4ccfb2186",
    "bytes": 278
+  },
+  {
+   "file": "art/models/environment/art_ambient/objects/defenses/concrete/mortar_bunker_120mm.muax",
+   "sha256": "cd3583b5f69fe62b17a16516f5cf5105b89801f4cb062c9fbbe45506cca8b7d5",
+   "bytes": 9048
+  },
+  {
+   "file": "art/models/environment/art_ambient/objects/defenses/concrete/mortar_bunker_120mm.rga",
+   "sha256": "37c01448618d1b4f04d4dbfc90f2a0af814697c7572c24bfed575e1977d10266",
+   "bytes": 8661
+  },
+  {
+   "file": "art/models/environment/art_ambient/objects/defenses/concrete/mortar_bunker_120mm.rgm",
+   "sha256": "4d0f4f393b2219a7be7c0bb57118264984f612f9ddbb002770152d22d432b6a7",
+   "bytes": 335601
+  },
+  {
+   "file": "art/models/environment/art_ambient/objects/defenses/concrete/mortar_bunker_120mm.rgo",
+   "sha256": "a400d3754f31866ddff738c1cff57210c3a6be6b941ca71c7644aaea8c044338",
+   "bytes": 18297
+  },
+  {
+   "file": "art/models/environment/art_ambient/objects/defenses/concrete/mortar_bunker_120mm.sua",
+   "sha256": "d934ad823529a1e243bedee612be5768c876648f2e9cc9c6e502b4dda6a6ede7",
+   "bytes": 159
+  },
+  {
+   "file": "art/models/environment/art_ambient/objects/defenses/concrete/ums_mortar_bunker/model/tex_ums_mortar_dif.rgt",
+   "sha256": "d7f481257bb7d9db1e0cfcf2aab91d37f7ad2d8fb2fee36c1b0ec2db1af8a52e",
+   "bytes": 590800
+  },
+  {
+   "file": "art/models/environment/art_ambient/objects/defenses/concrete/ums_mortar_bunker/model/tex_ums_mortar_nrm.rgt",
+   "sha256": "b5bdb688737c7023c73963787b78fe72a2f0ffce2f0db2272662ade35490833b",
+   "bytes": 1167166
+  },
+  {
+   "file": "art/models/environment/art_ambient/objects/defenses/concrete/ums_mortar_bunker/model/tex_ums_mortar_occ.rgt",
+   "sha256": "7f7345d001e274610dff392fe225da0a68e185a21e0d13059af26cecb996ec37",
+   "bytes": 322698
+  },
+  {
+   "file": "art/models/environment/art_ambient/objects/defenses/concrete/ums_mortar_bunker/model/tex_ums_mortar_spc.rgt",
+   "sha256": "26a99a45eb8d995683e98b32109c65ca4edbc0304d4bb1bd8845f1c554bca079",
+   "bytes": 348703
   },
   {
    "file": "art/models/environment/art_ambient/objects/defenses/pantherturm_new.muax",
@@ -5465,6 +5515,56 @@
    "bytes": 187
   },
   {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/beutepanzer.abp",
+   "sha256": "f560f13e65449cbb86fe9097c1013206f8fe20c886258205a7a783af45e16e32",
+   "bytes": 1128
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/beutepanzer.rga",
+   "sha256": "ad767fa5d41e03194dd501c8718cda282d124ae2e186d4f5e2a00006c24efe3e",
+   "bytes": 1008
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/beutepanzer.rgm",
+   "sha256": "8abaec62d4ac844505dcf473796ab597cbec809d01a9ea1ebf16c4c4143bdd75",
+   "bytes": 94324
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/beutepanzer.rgo",
+   "sha256": "50da1d47b044469a310b63d6273fa12d7a3380c68e77c9e80f4a3ce63ad8c515",
+   "bytes": 7031
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/beutepanzer.sua",
+   "sha256": "96f0b6214645cafe375b71b7ea5a13c9646f4e6bd151e23bbf7f03c15b2fc873",
+   "bytes": 159
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/beutepanzer_hull.muax",
+   "sha256": "f02fbed1b3ae1310cf0011367ddc2d659970e5189112073638f775884960de36",
+   "bytes": 4884
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/beutepanzer_hull.rga",
+   "sha256": "00ffbd4728964410a627725cd7f1a53e8bdc4e43fd4de899b99d01fbb9e2001b",
+   "bytes": 72934
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/beutepanzer_hull.rgm",
+   "sha256": "cf4e4873b73c90c9e5df4f89e44d0a8a2f5cf5944c3135c08d0ff330e477e9d2",
+   "bytes": 640406
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/beutepanzer_hull.rgo",
+   "sha256": "90f964c920475577f813f9f825dd9b91def22890cef266c9a3a45f4853e04451",
+   "bytes": 99723
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/beutepanzer_hull.sua",
+   "sha256": "a9d6b142f3a950f4cce0e1d2b788cf5fccf299de3c6b7423cbc83bf850fdde79",
+   "bytes": 187
+  },
+  {
    "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/m4a3(76)w.abp",
    "sha256": "18fe79e06288711694b6ecb57a002e17a400900a58c030c87a0fc070da32fceb",
    "bytes": 1209
@@ -5583,6 +5683,11 @@
    "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/medium_tank_mudguards.sua",
    "sha256": "84f3ac197d7c8c56250fb5fb33c0625b41f21920b88800efd939ce16b82f8402",
    "bytes": 160
+  },
+  {
+   "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/textures/beutepanzer_dif.rgt",
+   "sha256": "7527992e76a36a2b7c87e6d9f94f19378c54caf614d5b7319d4a271ac8161abc",
+   "bytes": 587239
   },
   {
    "file": "art/models/races/allies/vehicles/sherman_m4a3(76)w/textures/m4a3(76)w_dif.rgt",
@@ -6505,6 +6610,41 @@
    "bytes": 580886
   },
   {
+   "file": "art/models/races/axis/soldiers/equipment/model/tex_ax_equip.rgt",
+   "sha256": "6ab891153c140f89c120e3bd0ee55a7e2e4151b6c9f6ce35db1b297100464b39",
+   "bytes": 34309
+  },
+  {
+   "file": "art/models/races/axis/soldiers/equipment/model/tex_ax_equip_normal.rgt",
+   "sha256": "e069db601333d9f7eb07b4089d97c6a2393508e01a363a07743f8d570ed5a294",
+   "bytes": 233170
+  },
+  {
+   "file": "art/models/races/axis/soldiers/equipment/model/tex_ax_equip_occlusion.rgt",
+   "sha256": "a56af9d58e8dc4c352d55c9b8b700e22b695085e1973b5c28a20b1c0a1a8a12c",
+   "bytes": 24312
+  },
+  {
+   "file": "art/models/races/axis/soldiers/equipment/model/tex_ax_equip_specular.rgt",
+   "sha256": "c1eaa404c678d0ca94e5c194086abaa3e9b1ce58c37db31fb37ce9561cb61456",
+   "bytes": 24962
+  },
+  {
+   "file": "art/models/races/axis/soldiers/equipment/panzerfaust.rgm",
+   "sha256": "6cc261c40951931da1678186ba0fa520aa5fe69f81807edb29c0e9ecc34bd707",
+   "bytes": 9037
+  },
+  {
+   "file": "art/models/races/axis/soldiers/equipment/panzerfaust.rgo",
+   "sha256": "dadd668b87fd9893d28ea84a9b3a1283400871fa67c94ca26273305b2e823600",
+   "bytes": 1319
+  },
+  {
+   "file": "art/models/races/axis/soldiers/equipment/panzerfaust.sua",
+   "sha256": "1c016da540a7b5830063e3ff727adc7a2e649055fee42fd283408c9d07beb13e",
+   "bytes": 160
+  },
+  {
    "file": "art/models/races/axis/soldiers/officer/officer_pzace.rgm",
    "sha256": "3c004e44426ca765e6e1e5aaa23a199f15879b593d76d52af6b2d634700bcd66",
    "bytes": 416214
@@ -6675,6 +6815,11 @@
    "bytes": 496919
   },
   {
+   "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_wehrmacht_wss_plantanen.rgt",
+   "sha256": "941b8ff753f0ce62e2f1eea7c2365bff6a3b5b24a8b84449adb0600b29781c1b",
+   "bytes": 519267
+  },
+  {
    "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_wehrmacht_wss_tarn.rgt",
    "sha256": "f01febbfbeb802ebeec9955c4c4f134e90814fc2ef856d8754b54e8689d6f4c7",
    "bytes": 516102
@@ -6825,6 +6970,46 @@
    "bytes": 159
   },
   {
+   "file": "art/models/races/axis/soldiers/weapons/kar98k_sniper.muax",
+   "sha256": "292138fd7a3276f956b2f5b3d0f37a5e63b960acb67c9773a00db43c66fccaed",
+   "bytes": 396
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/kar98k_sniper.rgm",
+   "sha256": "def47251245a87eb1bf74f2cf616ebbb313b077541af8d7c0cda08bf05cb5138",
+   "bytes": 24539
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/kar98k_sniper.rgo",
+   "sha256": "5fa4e229ea5f444bfe954d2515cddd26ec70259f810a4d499112ba1aa8f32379",
+   "bytes": 2756
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/kar98k_sniper.sua",
+   "sha256": "ec22792177583ed60dc744ac20cc4c7ea3c49111b03822d2b63adb194f0d0e15",
+   "bytes": 160
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/kar98k_sniper/model/kar98k_diffuse.rgt",
+   "sha256": "75bb6dde9810c9643628548161acf9d7dab880e6b1a8b12dcc16ae912760c748",
+   "bytes": 26505
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/kar98k_sniper/model/kar98k_glossiness.rgt",
+   "sha256": "c5d0ed5c73bd0542a372069b1cc1ad527df6ebbd11702b0fdfc7b1b208385c19",
+   "bytes": 14905
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/kar98k_sniper/model/kar98k_normal.rgt",
+   "sha256": "56d94859d5a0e517560ed19b8f40d4585d544e63d4e4520d154b2c9b332b7045",
+   "bytes": 56675
+  },
+  {
+   "file": "art/models/races/axis/soldiers/weapons/kar98k_sniper/model/kar98k_specular.rgt",
+   "sha256": "da61944e74de9076b22b070fda1d742018f73702dc3dab1daf2f16e1efa9716a",
+   "bytes": 14901
+  },
+  {
    "file": "art/models/races/axis/soldiers/weapons/mg34/model/mg_34_dif.rgt",
    "sha256": "748aa14381c368d0fac91b61b2d9ef927d1af5a0ff93a53274f60611c8846852",
    "bytes": 28101
@@ -6935,6 +7120,26 @@
    "bytes": 160
   },
   {
+   "file": "art/models/races/axis/soldiers/wehrmacht/wehrmacht_ss_plantanen.rga",
+   "sha256": "e050770c93c8354539580345be4152452c1ce3f5b7d30c54f54956955fbeb43e",
+   "bytes": 4591
+  },
+  {
+   "file": "art/models/races/axis/soldiers/wehrmacht/wehrmacht_ss_plantanen.rgm",
+   "sha256": "f8f93fdcbb6b60bddbe2dbec959d4f8936465884ca504d4b81198f710c2c1f46",
+   "bytes": 622540
+  },
+  {
+   "file": "art/models/races/axis/soldiers/wehrmacht/wehrmacht_ss_plantanen.rgo",
+   "sha256": "e1061a3f434e7d173a6ff4b1db40386fbfd802ea96347cbed6962ee20a861175",
+   "bytes": 6309
+  },
+  {
+   "file": "art/models/races/axis/soldiers/wehrmacht/wehrmacht_ss_plantanen.sua",
+   "sha256": "01443cc32b5eae54e91edc88bf23b2ba98fdb74eaf5ccac338cfccfbcae785d7",
+   "bytes": 160
+  },
+  {
    "file": "art/models/races/axis/soldiers/wehrmacht/wehrmacht_ss_tarn.rga",
    "sha256": "e050770c93c8354539580345be4152452c1ce3f5b7d30c54f54956955fbeb43e",
    "bytes": 4591
@@ -6953,6 +7158,31 @@
    "file": "art/models/races/axis/soldiers/wehrmacht/wehrmacht_ss_tarn.sua",
    "sha256": "01443cc32b5eae54e91edc88bf23b2ba98fdb74eaf5ccac338cfccfbcae785d7",
    "bytes": 160
+  },
+  {
+   "file": "art/models/races/axis/vehicles/88mmflakcannon/flak36.muax",
+   "sha256": "2c07d5066385e53944a96c299fe3a21eafff09ba89ec5f5d0f9c607bac314d7a",
+   "bytes": 1892
+  },
+  {
+   "file": "art/models/races/axis/vehicles/88mmflakcannon/flak36.rga",
+   "sha256": "3c9ad7e9d73edcf977b5c70fb3a0673dc4838b34526a7ae2efe770878bdb8377",
+   "bytes": 1424403
+  },
+  {
+   "file": "art/models/races/axis/vehicles/88mmflakcannon/flak36.rgm",
+   "sha256": "8570a52fa94c8cbdd74463b451a11530876ef232ba7d47e2400601c7a15a4aa5",
+   "bytes": 284932
+  },
+  {
+   "file": "art/models/races/axis/vehicles/88mmflakcannon/flak36.rgo",
+   "sha256": "8e7d327cc6a518b7d8bad22df288d8324b4161b5ef3eaf4f419f7d1346ac71ce",
+   "bytes": 58433
+  },
+  {
+   "file": "art/models/races/axis/vehicles/88mmflakcannon/flak36.sua",
+   "sha256": "7edb8bbd8cdac6307675aa3bf751c03a0599ca16e23c6f0c30a0f8242b241f60",
+   "bytes": 181
   },
   {
    "file": "art/models/races/axis/vehicles/flak38/textures/flak38_gls.rgt",
@@ -7573,6 +7803,126 @@
    "file": "art/models/races/axis/vehicles/leig18_75mm/leig18_75mm/model/wreck_diff.rgt",
    "sha256": "cdb790549e2d1e0b2b08416cbede5cdc2c1ee8badddd2965adfaf3533d1f23e3",
    "bytes": 128722
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109.abp",
+   "sha256": "8a6242c4846f867fbfa5c6dbb0abe05749f576050c8b7326f03b8be73d4fb2ae",
+   "bytes": 26
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109.rga",
+   "sha256": "ceb53a2833aae0a69023252b90b1f983f9bbef63475708839b76118fca96b07e",
+   "bytes": 1231
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109.rgm",
+   "sha256": "67cc763ab4016da5db01c7a1edea74b41039aac809a3c373127f22c004ec8ce7",
+   "bytes": 171213
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109.rgo",
+   "sha256": "1c03cde96c06cd2e13ae497663b9df4ee737eed9d287228e6ba945a12dcc67c5",
+   "bytes": 19426
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109.sua",
+   "sha256": "f79b9d3d9f691b4da1c1b4246c55b0888668b41fb3fba60ce6b5cf0905fe8adf",
+   "bytes": 161
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109/model/me109_f4_diffuse.rgt",
+   "sha256": "d4c42f5ea8ef3145d26cec1b8ccc5a4ecebd15f52e45a9bb86d48a32bae935e9",
+   "bytes": 453659
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109/model/me109_f4_europe.rgt",
+   "sha256": "b1b123714bdd908799e15c16a3fad1ca7a5e07890779027bdd9a50d964de617d",
+   "bytes": 466968
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109/model/me109_f4_glossiness.rgt",
+   "sha256": "c09c7ddffcae4f7eb0ef442d99c7b599a6d4a4a2517e8a4f7cad4f393f56d995",
+   "bytes": 197239
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109/model/me109_f4_normal.rgt",
+   "sha256": "37b10cd5d40370a3ad9d60f0383df4796413d9306ef1d33a825173546d99b460",
+   "bytes": 719434
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109/model/me109_f4_occlusion.rgt",
+   "sha256": "9fff23cfbf35b2b4b2c05e88fd18eb657a755c91b1da97b6d911f0c36b04b29e",
+   "bytes": 187632
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109/model/me109_f4_specular.rgt",
+   "sha256": "6d821acadaca8f898748e0f766efedd95005428feeb32f6e90a1247fb0fbe502",
+   "bytes": 173748
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109/model/me109_f4_wreck_europe.rgt",
+   "sha256": "1ef7777b3b4273cd86a052cb8241819034116b23381e1f7acb47e95bfc92f017",
+   "bytes": 565142
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109/me109/model/wreck_sh_diffuse.rgt",
+   "sha256": "7ae271f32ae98aa5ad1a8f04881fc418ed8854b2150d9ecb5fdaa885819634bc",
+   "bytes": 468384
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2.abp",
+   "sha256": "c24d4450c59f8b79a4a1979075e1514bb9d7553d0dc8b6aea1585afa4b1bd526",
+   "bytes": 28
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2.rga",
+   "sha256": "ceb53a2833aae0a69023252b90b1f983f9bbef63475708839b76118fca96b07e",
+   "bytes": 1231
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2.rgm",
+   "sha256": "cd328ce8cb52be046bea81e8d8e195c9ead366fe938b864268e858cd3f89ea98",
+   "bytes": 171865
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2.rgo",
+   "sha256": "1c03cde96c06cd2e13ae497663b9df4ee737eed9d287228e6ba945a12dcc67c5",
+   "bytes": 19426
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2.sua",
+   "sha256": "f79b9d3d9f691b4da1c1b4246c55b0888668b41fb3fba60ce6b5cf0905fe8adf",
+   "bytes": 161
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2/model_2/me109_f4_europe.rgt",
+   "sha256": "1a82f2332254f449a51ab75a0dcf191ff2e9bc777e0c7d74307fd3ddcb8b66e1",
+   "bytes": 485574
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2/model_2/me109_f4_glossiness.rgt",
+   "sha256": "c09c7ddffcae4f7eb0ef442d99c7b599a6d4a4a2517e8a4f7cad4f393f56d995",
+   "bytes": 197239
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2/model_2/me109_f4_normal.rgt",
+   "sha256": "37b10cd5d40370a3ad9d60f0383df4796413d9306ef1d33a825173546d99b460",
+   "bytes": 719434
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2/model_2/me109_f4_occlusion.rgt",
+   "sha256": "9fff23cfbf35b2b4b2c05e88fd18eb657a755c91b1da97b6d911f0c36b04b29e",
+   "bytes": 187632
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2/model_2/me109_f4_specular.rgt",
+   "sha256": "6d821acadaca8f898748e0f766efedd95005428feeb32f6e90a1247fb0fbe502",
+   "bytes": 173748
+  },
+  {
+   "file": "art/models/races/axis/vehicles/me109_2/me109_2/model_2/me109_f4b_wreck_europe.rgt",
+   "sha256": "2f9838ba673855d434feae90ff18432391eae0a8e74561e26bde216d22a3d91e",
+   "bytes": 467823
   },
   {
    "file": "art/models/races/axis/vehicles/pak36_37mm/pak36_37mm.abp",
@@ -9470,6 +9820,21 @@
    "bytes": 91010
   },
   {
+   "file": "art/models/races/common/soldiers/helmet_leaf/natural_addon.rgm",
+   "sha256": "0b735fc865f72c5244347da198aae4db1bb6b6d96be34609a6f0d09787719700",
+   "bytes": 13265
+  },
+  {
+   "file": "art/models/races/common/soldiers/helmet_leaf/natural_addon.rgo",
+   "sha256": "6577915228d906af4752f706e323030a13a3c3165c88ed5e0912827c0aeae585",
+   "bytes": 1252
+  },
+  {
+   "file": "art/models/races/common/soldiers/helmet_leaf/natural_addon.sua",
+   "sha256": "9e3069e63c6536d8b17c2fd828dc2cb10a007e490d1889a6dbbb68ce2dee5cad",
+   "bytes": 159
+  },
+  {
    "file": "art/models/races/common/soldiers/vehicle_gunner.rga",
    "sha256": "62613a8ffb465ab9184ac3f03c95e689652c5c5e1f7884f37baf9b2837068daf",
    "bytes": 717682
@@ -11020,6 +11385,31 @@
    "bytes": 974
   },
   {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/firefly_addons.muax",
+   "sha256": "abd24e68ae515a518309866f955bc3c8db0516dfb6a98862b4f0324eb990afb6",
+   "bytes": 5500
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/firefly_addons.rgm",
+   "sha256": "65b95bf0edb06b08c69e3f8981f737df92964c7eff504a09d55e4e6d6157a23f",
+   "bytes": 276403
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/firefly_addons.rgo",
+   "sha256": "69a721712aee045f50e84223d6a846e85349bc03c8fdd4265b7cee579b996339",
+   "bytes": 5628
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/firefly_addons.sua",
+   "sha256": "1cb292a44ed49abb7189659e41eaf6e19abc7bedff43acfa95c5f87c45c727cd",
+   "bytes": 153
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/model/cw_firefly_beutepanzer_dif.rgt",
+   "sha256": "405cf9c1ca8b6ed4c3c13a0c335034957fd9e3a13ada3d2f3963b8914804c3e1",
+   "bytes": 580923
+  },
+  {
    "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/model/new_tread_dif.rgt",
    "sha256": "5e3e9739650617eb58d8a5b7cc1c21090df1c1ba97c84b3f1d7e86afbe39274a",
    "bytes": 68341
@@ -11038,6 +11428,36 @@
    "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/model/new_tread_spc.rgt",
    "sha256": "350b5019c4357e72d37cc3ecd1730d497b3013dddf70da4e808361a4304b8b4f",
    "bytes": 48409
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/sherman_firefly_beutepanzer.abp",
+   "sha256": "c4c6d05cadcd6bde6e4f31c0e57a3915d3111caa0d5e40444db5febdc7600517",
+   "bytes": 946
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/sherman_firefly_beutepanzer.muax",
+   "sha256": "be657725699113a9cba27df92b4b8fc6baa6d0e380da52eb9d3ad455bef84f85",
+   "bytes": 2188
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/sherman_firefly_beutepanzer.rga",
+   "sha256": "1f70c924a770be04e7017104baeeaa196c723ea2d9e93230f72f369df11cf9b4",
+   "bytes": 45450
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/sherman_firefly_beutepanzer.rgm",
+   "sha256": "e9a71882ef5da11c3384caf4b119572b92b6d82a2fff5d9d3c7ae358f7de5122",
+   "bytes": 555865
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/sherman_firefly_beutepanzer.rgo",
+   "sha256": "ef5939fda46102939fa279ffee5dd5195196fe45e43c915ffc573a0f8a092032",
+   "bytes": 84417
+  },
+  {
+   "file": "art/models/races/commonwealth/vehicles/sherman_firefly_new/sherman_firefly_beutepanzer.sua",
+   "sha256": "0cc29cec4e222ff65969c79eec87b627ee395a367bcf0308d535071042a9e8a7",
+   "bytes": 188
   },
   {
    "file": "art/models/races/commonwealth/vehicles/sherman_v/addons.muax",
@@ -14010,14 +14430,214 @@
    "bytes": 159
   },
   {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager/fallshirmjager2.rgm",
+   "sha256": "09dde4b0fe6ac2a26bccd585b8429d35f8fb644a8431f5651cb42608ecd0f804",
+   "bytes": 591045
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager/fallshirmjager2.rgo",
+   "sha256": "c19acfd344567fe0b4d698a45187761791d6163e3dfeb127ec8cc2260c8f18ab",
+   "bytes": 11784
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager/fallshirmjager2.sua",
+   "sha256": "5f4d48091b5f69595bca23a42cb50a4bf56a1eb69771ee2b9331eb18007f639d",
+   "bytes": 154
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager/fallshirmjager_ammo_belt.rgm",
+   "sha256": "2824852de4d868aea54e15e86f0f4291b41cc530a826f5668208256a4c7649d3",
+   "bytes": 72806
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager/fallshirmjager_helm.rgm",
+   "sha256": "7ab011fd585fa6646e8c39b8b7cc5b1ad15f63da90aeeeb741457c35e4cef60e",
+   "bytes": 403252
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager/fallshirmjager_helm.rgo",
+   "sha256": "e940f2709a1f80f0c4b3fac965a4a209998d051dafeb1644ccdf64ee3436c123",
+   "bytes": 3781
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager/fallshirmjager_helm.sua",
+   "sha256": "5f4d48091b5f69595bca23a42cb50a4bf56a1eb69771ee2b9331eb18007f639d",
+   "bytes": 154
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager/fallshirmjager_sniper_helm.rgm",
+   "sha256": "152165be8234c0e42bb584c3e11f376aa0589ff427ca321824abcb550bed1db1",
+   "bytes": 403210
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager/fallshirmjager_sniper_helm.rgo",
+   "sha256": "e940f2709a1f80f0c4b3fac965a4a209998d051dafeb1644ccdf64ee3436c123",
+   "bytes": 3781
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager/fallshirmjager_sniper_helm.sua",
+   "sha256": "5f4d48091b5f69595bca23a42cb50a4bf56a1eb69771ee2b9331eb18007f639d",
+   "bytes": 154
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager_lehr/fallshirmjager_helm_lehr.rgm",
+   "sha256": "b9832e5bdce85c47c6080071e8a41f183a434215e7b06f3f2a14e14834583551",
+   "bytes": 403178
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager_lehr/fallshirmjager_helm_lehr.rgo",
+   "sha256": "e940f2709a1f80f0c4b3fac965a4a209998d051dafeb1644ccdf64ee3436c123",
+   "bytes": 3781
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager_lehr/fallshirmjager_helm_lehr.sua",
+   "sha256": "5f4d48091b5f69595bca23a42cb50a4bf56a1eb69771ee2b9331eb18007f639d",
+   "bytes": 154
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager_lehr/fallshirmjager_lehr.rgm",
+   "sha256": "325d50d5b41f5c2d74095f76475ae49ebb0d91d20c75cb388a153188581f297b",
+   "bytes": 403697
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager_lehr/fallshirmjager_lehr.rgo",
+   "sha256": "e940f2709a1f80f0c4b3fac965a4a209998d051dafeb1644ccdf64ee3436c123",
+   "bytes": 3781
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager_lehr/fallshirmjager_lehr.sua",
+   "sha256": "5f4d48091b5f69595bca23a42cb50a4bf56a1eb69771ee2b9331eb18007f639d",
+   "bytes": 154
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/fallshirmjager_sniper.abp",
+   "sha256": "c82201ccfd5197e2b74f75773dde95ab6a8f336c4d8b55e9c951b8ed8f02c501",
+   "bytes": 489
+  },
+  {
    "file": "art/models/races/panzerelite/soldiers/maximillian_voss_tank.abp",
    "sha256": "5f406989679e88abdc6d4976b89ff4f0d4e603619b1b38ed1689056d51325214",
    "bytes": 506
   },
   {
+   "file": "art/models/races/panzerelite/soldiers/paratrooper/luftwaffe_visor_cap.rgm",
+   "sha256": "ff915976c0d9071899c22b086f0badb21490b500ecaaea0d3b1b62b454ec5aed",
+   "bytes": 184017
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/paratrooper/luftwaffe_visor_cap.rgo",
+   "sha256": "6c8776e74ec927a33600691edc5cb1ef765d5a8860426e9494ad88941dba76d9",
+   "bytes": 1805
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/paratrooper/luftwaffe_visor_cap.sua",
+   "sha256": "2836fde480a95015feed9cfdb3d4dd0c4ab5d7dff5799ba7882ef61bef4b1365",
+   "bytes": 159
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/paratrooper/paratrooper_sniper.rgm",
+   "sha256": "c4377c43d6cdfd872bb73c79e1177af3147f29496ff3c92aaa2b40714916e924",
+   "bytes": 166380
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/paratrooper/paratrooper_sniper.rgo",
+   "sha256": "f03b41607faf032bcb9320d52613ec801db625abe60e12a2618671cfe52cc1d9",
+   "bytes": 2542
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/paratrooper/paratrooper_sniper.sua",
+   "sha256": "55ae62d34445c76192e05bc0146a73f716590964a2fdcab96df0e351d67993d3",
+   "bytes": 161
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/paratrooper/paratroopero.rgm",
+   "sha256": "c0431a048657cf55987552d970bcec43f55ece0262a6ece3a565c9801a412fb9",
+   "bytes": 166356
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/paratrooper/paratroopero.rgo",
+   "sha256": "f03b41607faf032bcb9320d52613ec801db625abe60e12a2618671cfe52cc1d9",
+   "bytes": 2542
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/paratrooper/paratroopero.sua",
+   "sha256": "55ae62d34445c76192e05bc0146a73f716590964a2fdcab96df0e351d67993d3",
+   "bytes": 161
+  },
+  {
    "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_crushercap_dif.rgt",
    "sha256": "938777c2416af2125ec11457e1ecc3849497cce4cc4bfba089265903c7e0d92d",
    "bytes": 492274
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_fallshirmjager_cloth_dif.rgt",
+   "sha256": "4c4db9016618703cf65a3b8b0cca5f3fc7e82d6ca02b917d9cd3caa0e72a1934",
+   "bytes": 36879
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_fallshirmjager_cloth_gls.rgt",
+   "sha256": "80aecc59b0c338cbb40a52a7283722b08a5fa11da726159370f6ab184218719e",
+   "bytes": 211410
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_fallshirmjager_cloth_nrm.rgt",
+   "sha256": "dc47df50674abe4518f1a4bb3ffbbcd6de4df0eb4309c304dfff1b923d1f27ec",
+   "bytes": 1050057
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_fallshirmjager_cloth_spc.rgt",
+   "sha256": "8d32c86ca608b9fa519cbeb1afa4608f8c4acd1fb8fe050ffb747cd535088748",
+   "bytes": 77766
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_fallshirmjager_dif_a.rgt",
+   "sha256": "991edebd6508a0cea5f0f0e987e78d494ea174bbd6131acc2f2f9f48a8ee1bbf",
+   "bytes": 576130
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_fallshirmjager_dif_b.rgt",
+   "sha256": "2efcf4f9fe5d21a5640ef9f25fa46b2271ebe38003b0329a3fb1c01a33a85034",
+   "bytes": 572649
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_fallshirmjager_dif_c.rgt",
+   "sha256": "cc51077b3f96d9759907b34a3a47e97d6167728d7a7050ebf814487848e141b2",
+   "bytes": 561639
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_fallshirmjager_helm.rgt",
+   "sha256": "e6f06d545d855d9c862595c6778013355629c253a50e91ee74d7c83bf841413c",
+   "bytes": 90874
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_fallshirmjager_lehr_dif.rgt",
+   "sha256": "571179d3a34650c0dab78dc1048156ac50d2d9c7ad7990dfefea0dec61cb440d",
+   "bytes": 508730
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_maxamillionbodyfj_dif.rgt",
+   "sha256": "3c0877a656602b80be459fb4af307f8d59bb08210885f4cf25ad0fd3a468bed1",
+   "bytes": 472138
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_maxamillionbodyfj_nrm.rgt",
+   "sha256": "c5a6e8ef2318caee4ee0a92fd07a27d2aa40577848c97d171e5da4816ef8ce87",
+   "bytes": 49195
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_paratrooper_sniper_dif.rgt",
+   "sha256": "b94326596eb82b2b404e850cf911141388ef8aea8779d45844b2b5e30d9d6e2f",
+   "bytes": 499151
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_paratrooper_sniper_helm_dif.rgt",
+   "sha256": "1a9e68c68edab319db13cb320612e09dd000b47fc410bab08e667d97817eacd4",
+   "bytes": 130213
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_pe_paratroopero_dif.rgt",
+   "sha256": "8fbf1e3ccc901e2d74e08de84906b3d4428e45fa391fe7f303d725deffd0795d",
+   "bytes": 446172
   },
   {
    "file": "art/models/races/panzerelite/soldiers/shared_textures/tex_wm_tankbuster_diff.rgt",
@@ -15465,6 +16085,11 @@
    "bytes": 16999
   },
   {
+   "file": "art/ui/ingame/abilities/ability_assault_fallshirmjager_lehr.rgt",
+   "sha256": "e8f3424b7eec3253706c02193d4199c3e5bfff4dafd18f288a23904f670f264b",
+   "bytes": 16999
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_axis_aa_shooting.rgt",
    "sha256": "b43c6675ab2db1ccdc093a359b8867887f4e91de40b5e1d21b92a2b019e10ed6",
    "bytes": 2673
@@ -15548,6 +16173,11 @@
    "file": "art/ui/ingame/abilities/ability_axis_halftrack_place_pak43.rgt",
    "sha256": "5eb3f0c1529512a3b349637167aab28ed6d653f66c46317609da1ed751801c8a",
    "bytes": 17000
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_axis_hhl3.rgt",
+   "sha256": "022d2d08ac11f632aefa97eac93e8855b31d635b603775efb997d5781683bfac",
+   "bytes": 3563
   },
   {
    "file": "art/ui/ingame/abilities/ability_axis_hull_down_stug_iii.rgt",
@@ -15685,6 +16315,16 @@
    "bytes": 2831
   },
   {
+   "file": "art/ui/ingame/abilities/ability_beutepanzer.rgt",
+   "sha256": "1b39588b1f2553b8c8b489daae2a5305bd66e218497e85563dfc939505c1bab6",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_bf109_straffing.rgt",
+   "sha256": "63e29a1d24aed3eab55ea4597a7ba03d75dd8fc020775285baa7756dc4fd1471",
+   "bytes": 16996
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_cmnw_apds_targeted.rgt",
    "sha256": "fce5304a38877d7593c9141c0dd5580309d1065f757d11a2bcc48cc5cf778429",
    "bytes": 16995
@@ -15750,6 +16390,16 @@
    "bytes": 16994
   },
   {
+   "file": "art/ui/ingame/abilities/ability_cmw_firefly_rapid_fire_off.rgt",
+   "sha256": "e035d335b219da81b07d797aca03139bdbf6b49d3a82b548168c93adb6b8fca4",
+   "bytes": 2642
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_cmw_firefly_rapid_fire_on.rgt",
+   "sha256": "a38302475b95bfe2a7b542de4fbd9ab1fd67b15ffdd57d5a42d09aa865f05724",
+   "bytes": 2849
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_cmw_scorched_earth.rgt",
    "sha256": "6ec221a6e7b135f0d67a38e4b2b5eb09d5ad7c5b5b68eb30f899bd20d0921168",
    "bytes": 3075
@@ -15795,6 +16445,11 @@
    "bytes": 16999
   },
   {
+   "file": "art/ui/ingame/abilities/ability_fallschirmjager_call_in.rgt",
+   "sha256": "d6f00ad9c3d9a8d9a3cec7bb52de8ce5ee7963424d1f7da7c470ff80eb2d040a",
+   "bytes": 16999
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_general_mortar_airburst_disabled.rgt",
    "sha256": "8758f8d7ea43c82964625c33b667aeee281e107fc8e13d965956341ec932aeb0",
    "bytes": 16996
@@ -15830,6 +16485,36 @@
    "bytes": 16996
   },
   {
+   "file": "art/ui/ingame/abilities/ability_pnze_bombing.rgt",
+   "sha256": "cc4e37b615bcfcd7cb3ee8186751bbd4c5c209bcb526f1ba70d9d4fc1deb5469",
+   "bytes": 16995
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_pnze_drop_fallschirmjaeger.rgt",
+   "sha256": "719dd81f9c77fffca0e2c04e71abaebde81dd7067475d80427841a17fe5f23f7",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_pnze_drop_gebirgsjaeger.rgt",
+   "sha256": "2e1e0e52e9b900ee8bf29f02ef291738a6efb2a1f9ecc261040c019e9e2f92ae",
+   "bytes": 4529
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_pnze_hotchkiss_h35_barrage_stuka_incendiary.rgt",
+   "sha256": "5aa8c0a8ac5b2a38978b33584fd219cc5b54be0b6ddc55d39bfa7247c0d67ea8",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_pnze_hummel_feh.rgt",
+   "sha256": "1d1f7aebebf672f027831f006600419eaa2334857560f439e8b31eb5aaf391f4",
+   "bytes": 3557
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_pnze_incendiary_charge.rgt",
+   "sha256": "9336e8eda1de8b31c13f82ffb0e4198634738d04436f04f22eb2b306c37e3008",
+   "bytes": 16999
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_pnze_jagdpanther_camouflage_disabled.rgt",
    "sha256": "eb8d30a5d8caff69415b8c75f4d11e9c97744438ad8415d09154c8545ec048f2",
    "bytes": 16999
@@ -15860,6 +16545,16 @@
    "bytes": 2380
   },
   {
+   "file": "art/ui/ingame/abilities/ability_pnze_marder3_camouflage_disabled.rgt",
+   "sha256": "a476c37efc94e83a78d0d0c8bcd2156243fa0eea6fc24dafce9e14dceb74d80e",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_pnze_marder3_camouflage_enabled.rgt",
+   "sha256": "8fd8d52f0c9489947c35dbec6ba4e2c0225a9d4f4be81ef479876dd0147e8f1e",
+   "bytes": 16996
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_pnze_nashorn_camouflage_disabled.rgt",
    "sha256": "3c679861a9cd79d2da218455f469262b5c9d7792c23e6715452612070d7b71ab",
    "bytes": 16996
@@ -15867,6 +16562,21 @@
   {
    "file": "art/ui/ingame/abilities/ability_pnze_nashorn_camouflage_enabled.rgt",
    "sha256": "21b64b83792e519f3e1c611dee3cd0c2487a12abf22d4d39acf51827d66139de",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_pnze_paradrop_heavy_weapons.rgt",
+   "sha256": "56548cbdb355efd32234f7edebe5e4aaa528dd84c1e244c316f542519930c249",
+   "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_pnze_paradrop_lig18_gun.rgt",
+   "sha256": "36296825344077b05a05123cf521f4b17fcea282e08eb87acf067ce8ef56688c",
+   "bytes": 16995
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_pnze_reinforcements_beutepanzer.rgt",
+   "sha256": "1b39588b1f2553b8c8b489daae2a5305bd66e218497e85563dfc939505c1bab6",
    "bytes": 16996
   },
   {
@@ -15903,6 +16613,11 @@
    "file": "art/ui/ingame/abilities/building_jagdtiger.rgt",
    "sha256": "190aa1bf99d0475199b1fd2e8d350c4dd54b65812de7862f38fe75f0c988bbea",
    "bytes": 2988
+  },
+  {
+   "file": "art/ui/ingame/abilities/building_pnze_logistik_lower_cost.rgt",
+   "sha256": "ee9796861634a5778a83630b12facc2f26281c2ce3690625ac162fd6c82c34ad",
+   "bytes": 3034
   },
   {
    "file": "art/ui/ingame/abilities/call_in_panther_g.rgt",
@@ -15995,6 +16710,26 @@
    "bytes": 16999
   },
   {
+   "file": "art/ui/ingame/abilities/panzergrenadier_light_armor_buff_unlock.rgt",
+   "sha256": "2d1fbcf78aab043f21dedf252a01789c6774d8f8c1e5d088a51f2335810bd107",
+   "bytes": 2982
+  },
+  {
+   "file": "art/ui/ingame/abilities/panzergrenadier_lower_cost_unlock.rgt",
+   "sha256": "a96de4603a91aa19f78039d3c00fbfb64fb9a087e5b2d49d18ed1424ff06f8bc",
+   "bytes": 3124
+  },
+  {
+   "file": "art/ui/ingame/abilities/panzergrenadier_tank_buff_unlock.rgt",
+   "sha256": "f4240c79aa2c59882a8cb4be974e8d1b97bd4eeb783c204e8930a0816b042be3",
+   "bytes": 2929
+  },
+  {
+   "file": "art/ui/ingame/abilities/panzergrenadier_xp_unlock.rgt",
+   "sha256": "3c4b1f013328eaceab41b8e78a4ff8bef65f401794f59e7e4c7ed17192c570a6",
+   "bytes": 2981
+  },
+  {
    "file": "art/ui/ingame/abilities/scope.rgt",
    "sha256": "587db27351a93589e05b41edcd98c2d305055c0dc5303f18a3ee5ffd141d73bc",
    "bytes": 3160
@@ -16003,6 +16738,11 @@
    "file": "art/ui/ingame/abilities/scope_off.rgt",
    "sha256": "caa9fdaacef399f728129ed462459a334c27dd7ba8da9377e816efd76728643f",
    "bytes": 4046
+  },
+  {
+   "file": "art/ui/ingame/abilities/sdkfz_mortar_barrage_unlock.rgt",
+   "sha256": "0abb41e94685647bf73493387b440255cd32c226f3e31d951a40444b1e2a6b38",
+   "bytes": 4104
   },
   {
    "file": "art/ui/ingame/abilities/stuh_ability.rgt",
@@ -16095,6 +16835,11 @@
    "bytes": 16995
   },
   {
+   "file": "art/ui/ingame/buildings/building_pnze_88_flak_stellung.rgt",
+   "sha256": "757f520d72bb28ea65fb652bce7fdf7caeaa28772b7348b5d1be0b297c710b7a",
+   "bytes": 16995
+  },
+  {
    "file": "art/ui/ingame/buildings/building_pnze_mortar_bunker.rgt",
    "sha256": "75afa5301f3bef527a4ff7debab3ef8ef0ee9a93a9de2880a4dc59282a0b483a",
    "bytes": 16996
@@ -16135,6 +16880,11 @@
    "bytes": 16997
   },
   {
+   "file": "art/ui/ingame/commander/cmdr_axis_elefant_reinforcement.rgt",
+   "sha256": "e17f8349bfe99363c34e63e0e0c0fb245e2dfc8b0aff9b9e5177dde3365c140f",
+   "bytes": 16999
+  },
+  {
    "file": "art/ui/ingame/commander/cmdr_axis_fortified_emplacements.rgt",
    "sha256": "ec7289cacf37ed172580e4270f4507aaa93ff5b380a245df8d29f9691d093df8",
    "bytes": 16996
@@ -16173,6 +16923,26 @@
    "file": "art/ui/ingame/commander/cmdr_pnze_booby_trap_all.rgt",
    "sha256": "4a8d3053d4a0262dad42abb8d07126f34656a399909731fb5db004f5547f0500",
    "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/commander/cmdr_pnze_detonate_building.rgt",
+   "sha256": "92e190cea4808959fd28244121483c59c107980ff3d8e038c0aeeffce6ae3cf5",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/commander/cmdr_pnze_hummel.rgt",
+   "sha256": "1f8e1cade0a83942cf3873494605706f2e92dc33d5411edef110e03d2fa458ff",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/commander/cmdr_pnze_mun_resource.rgt",
+   "sha256": "7ed944ee336590d6f6e512552364379ced6497ba0e9a01ca10ecf5eba13aadcd",
+   "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/commander/cmdr_pnze_sabotage_infiltration.rgt",
+   "sha256": "b93dbc119820ed782ceb46a938d84beaaa380a5e6f9db3b5151b32dd78fba1c6",
+   "bytes": 16996
   },
   {
    "file": "art/ui/ingame/commands/icon_command_build_more.rgt",
@@ -16890,9 +17660,34 @@
    "bytes": 3883
   },
   {
+   "file": "art/ui/ingame/portraits/unit_fallsh_command_squad_portrait.rgt",
+   "sha256": "301754814567a9ac06f8351a56b5fc4b03760027359c7643b26723b6bd2df992",
+   "bytes": 3994
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_fallsh_sniper_portrait.rgt",
+   "sha256": "7191bd33f076a3593e23ba8b89f002dac5e50bc2a276fc62ffbac4cfb731290a",
+   "bytes": 5428
+  },
+  {
    "file": "art/ui/ingame/portraits/unit_pe_mortar_portrait.rgt",
    "sha256": "bdec16eee347a1264c992d286cc1bb9f6842252919e60965ae4e654c0311b551",
    "bytes": 4043
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_pnze_fallschirmjager_absprung_portrait.rgt",
+   "sha256": "9b8289bf6d8a2d4f5e6eb9e988e54d359b78541fb55d76537ec46d7338bb61bb",
+   "bytes": 30562
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_pnze_gebirgsjaeger_absprung_portrait.rgt",
+   "sha256": "ec8100a1bb9547bb97f58204f0a6d6195ff452714e85b25e169816a697332c03",
+   "bytes": 30564
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_pnze_sabotagetrupp_portrait.rgt",
+   "sha256": "e50bdeb0a28c845f80386f50ad31c9c1f48c38d734dad6546900ea620e3331d8",
+   "bytes": 30564
   },
   {
    "file": "art/ui/ingame/portraits/vehicle_axis_lfh18_portrait.rgt",
@@ -17100,9 +17895,34 @@
    "bytes": 1005
   },
   {
+   "file": "art/ui/ingame/symbols/unit_fallsh_command_squad_symbol.rgt",
+   "sha256": "8cd7bc7abec6dc6c841e1c8f4defa0d7a8bb60a6ebc8fe1ebf4c3365a6f7ebc9",
+   "bytes": 1394
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_fallsh_sniper_symbol.rgt",
+   "sha256": "cee998f4831e90cd7cc54b2b23a5a3a31fab2226f69523a450c517f40233ee2a",
+   "bytes": 1311
+  },
+  {
    "file": "art/ui/ingame/symbols/unit_pe_mortar_symbol.rgt",
    "sha256": "a37bf70bebe6cc7c40c7b66c5c8441c705a5e854e8f88edc5784f5ce3155e9f5",
    "bytes": 1004
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_pnze_fallschirmjager_absprung_symbol.rgt",
+   "sha256": "a8dfab1725e8e886b2546d50b31196dbf44125d3661e7a8514e7a2d5999d7853",
+   "bytes": 5794
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_pnze_gebirgsjaeger_absprung_symbol.rgt",
+   "sha256": "aaee7305db642d70195a36f276833be992ea16540950fbf76ae3a5ade60d6a92",
+   "bytes": 5796
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_pnze_sabotagetrupp_symbol.rgt",
+   "sha256": "b488f51356b3eb1f27cfb878605bb5b015981c14911cf799c73819986302fb43",
+   "bytes": 5796
   },
   {
    "file": "art/ui/ingame/symbols/vehicle_allied_37mm_towed_gun_symbol.rgt",
@@ -17655,6 +18475,11 @@
    "bytes": 3125
   },
   {
+   "file": "art/ui/ingame/tmp/commander/allied/cmdr_allied_airborne_air_dropped_smoke.rgt",
+   "sha256": "1d3a0dcc1e3555f55d4199cc2bf38dca29fc6e2bb5f816c10822264c935f9683",
+   "bytes": 4254
+  },
+  {
    "file": "art/ui/ingame/tmp/commander/axis/cmdr_axis_blitzkieg_infantry_pillage.rgt",
    "sha256": "effe075e65a33131398e7ac19c8295cbcd683c3c4811a67bdc3a82779fded65a",
    "bytes": 3256
@@ -17688,6 +18513,11 @@
    "file": "art/ui/ingame/tmp/imprv_blitzkrieg_stormtroopers_tougher.rgt",
    "sha256": "e387ce821f123a834d58d392ff253962514d70e1592ed89ac610328694545bbb",
    "bytes": 3437
+  },
+  {
+   "file": "art/ui/ingame/tmp/imprv_terror_point_dest.rgt",
+   "sha256": "7f5eb1cd64b3c80095ccd6c46b13079a15c529fa33541082497439c9942e0084",
+   "bytes": 4043
   },
   {
    "file": "art/ui/ingame/tmp/imprv_terror_terror_officer_execution_ability.rgt",
@@ -17845,9 +18675,34 @@
    "bytes": 16999
   },
   {
+   "file": "art/ui/ingame/units/unit_fallsh_command_squad.rgt",
+   "sha256": "5a87b779b7ec7b0bfbe5c25cb298137be3ec8147b26b0921655f5bd406aa8efe",
+   "bytes": 2870
+  },
+  {
+   "file": "art/ui/ingame/units/unit_fallsh_sniper.rgt",
+   "sha256": "5d70337c62b447cd5a817e07177a83fc62b00b77786ba6c040355d157782a119",
+   "bytes": 16995
+  },
+  {
    "file": "art/ui/ingame/units/unit_pe_mortar.rgt",
    "sha256": "ff5faa792218b42a02e139cca11e40d7c43134a472df5f34b73bb3bf7db30460",
    "bytes": 3102
+  },
+  {
+   "file": "art/ui/ingame/units/unit_pnze_fallschirmjager_absprung.rgt",
+   "sha256": "1fc0a3fa71afc72a287e882fdcce5fd4e566176ed9d5c4afd7b82919ae00ba16",
+   "bytes": 3899
+  },
+  {
+   "file": "art/ui/ingame/units/unit_pnze_gebirgsjaeger_absprung.rgt",
+   "sha256": "2e1e0e52e9b900ee8bf29f02ef291738a6efb2a1f9ecc261040c019e9e2f92ae",
+   "bytes": 4529
+  },
+  {
+   "file": "art/ui/ingame/units/unit_pnze_sabotagetrupp.rgt",
+   "sha256": "ddae5a108ae228ba905e62ac395f285540ebcb0ddad69e019aaccc50e9f392e4",
+   "bytes": 2794
   },
   {
    "file": "art/ui/ingame/units/volkssturm.rgt",
@@ -18075,6 +18930,11 @@
    "bytes": 16999
   },
   {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_axis_bundled_grenade_incendiary.rgt",
+   "sha256": "17e976eecd6fb84833ad6bc9677fad6294c2a7ca07879ab2ad7d244c89b7a3e7",
+   "bytes": 16996
+  },
+  {
    "file": "art/ui/ingame/upgrades/icon_upgrade_axis_bunker_feuerleit.rgt",
    "sha256": "26bb09678c21c758aff825cfbebeb3d241530dc4da0b8c197242b7bc672736d9",
    "bytes": 3304
@@ -18102,6 +18962,11 @@
   {
    "file": "art/ui/ingame/upgrades/icon_upgrade_axis_panther_chasis.rgt",
    "sha256": "ad72dcb957ea7284796e82afa98e3ad990471cec371ad5a1d6c10057a0d73bb1",
+   "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_axis_pz4_chasis.rgt",
+   "sha256": "c139bd4f6e43e1e92810e52ca6a3fdc57a9b9d3aebb7e5ae88890cb3d09c5431",
    "bytes": 16994
   },
   {
@@ -18225,6 +19090,31 @@
    "bytes": 16994
   },
   {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_brandbombe.rgt",
+   "sha256": "1362d01659f923ab237b75356a6f521e405d76aa938633c4f9953fb4d1d89f42",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_brandmittel.rgt",
+   "sha256": "de1fcae9b14635600bf994301fd051ea71a7a2673994eae327d14268e2a0f0cb",
+   "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_fallschirmjaeger_vet.rgt",
+   "sha256": "afc18e5660c6ad0ceb1baf06eb4c96550aabcc38da2d3e1700f0720fa570f27b",
+   "bytes": 2969
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_jagdpanzer_chasis.rgt",
+   "sha256": "241250a88f2c87e4d3ea86009c8bc135bf4cd9a29f3a653bbaed27862366ba82",
+   "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_jagdpanzer_cost_reduction.rgt",
+   "sha256": "0863c51ff2ef94fa819c1fc3608fa0a57c10804e96157edfa95799c0e8e32a05",
+   "bytes": 16996
+  },
+  {
    "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_jpz4(a)_chasis.rgt",
    "sha256": "d2d120908a0a04424a29a98135d0562fa018c22602a94f3925569944f0e13b71",
    "bytes": 16995
@@ -18235,13 +19125,53 @@
    "bytes": 4150
   },
   {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_mun_halftrack.rgt",
+   "sha256": "943390b433fe97a5f7e17afb98800295443fad4750243da884e538f99c2e0aea",
+   "bytes": 16999
+  },
+  {
    "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_nashorn_chasis.rgt",
    "sha256": "f66038187e4533ff86cb7daf19ecef0d6fd45c742e1e7de8530155d9d679239b",
    "bytes": 16996
   },
   {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_panther_d_chasis.rgt",
+   "sha256": "b12a199008aae5561f986067ec32ce66184cd698b7dfb845007bd396f3bd22fa",
+   "bytes": 16995
+  },
+  {
    "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_pzgr40.rgt",
    "sha256": "4e5470ccf79f1215d836f02e2705b02c626fe5415c83f2a36c55a32348d97df3",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_tankcrews.rgt",
+   "sha256": "7261ebcddc040942d830ae969b54857451df27c4110dc5df139ee9e47972fd2e",
+   "bytes": 3115
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_pnze_wespe_chasis.rgt",
+   "sha256": "ccfe4b4a2176ec5817dbff7598534fc6560ec684f30b8d4d7d809d3fa304019e",
+   "bytes": 16995
+  },
+  {
+   "file": "art/ui/ingame/upgrades/jadgpanther-panther.rgt",
+   "sha256": "c7dc359d027d238cff1c77d2923fe1145324cd417aff08ec64f5788903985d3a",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/jagdpanzer-panzer4h.rgt",
+   "sha256": "c7c33a065ccf01a5e9cb3368d49d88e5d9c4b6c6609b4e427ecd1f3db0340924",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/jagdpanzerl70-tiger.rgt",
+   "sha256": "8caa8ad5cf4918e5bda497c6ef31dbfeb3aa72d634ffba509083b137b13308f4",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/upgrades/jagdtiger_kingtiger.rgt",
+   "sha256": "5d53d9e36249670208909bccd51cc041af2630b3961e09345ac3008d13c00ef6",
    "bytes": 16996
   },
   {
@@ -18273,6 +19203,11 @@
    "file": "art/ui/ingame/upgrades/tigerphobia_upgrade.rgt",
    "sha256": "a0b04ca96c9a9ef617fa7787ab132f6d3768a362543f0a0ba801feddab746a65",
    "bytes": 3073
+  },
+  {
+   "file": "art/ui/ingame/upgrades/upgrade_fallschirmjager_call_in.rgt",
+   "sha256": "7028ac179292d2b28952c2e67c15b08a4e7591fc4f75a7231c636549557e3098",
+   "bytes": 2846
   },
   {
    "file": "art/ui/ingame/upgrades/upgrade_observator_post_resources.rgt",
@@ -19190,7 +20125,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 517574483,
+ "bytes": 541559617,
  "missing": [
   {
    "texture": "art/models/environment/art_ambient/objects/defenses/pantherturm_new/model/tex_pantherturm_ocl.rgt",
@@ -19363,6 +20298,14 @@
   {
    "texture": "art/models/races/panzerelite/vehicles/sdkfz_222/sdkfz_222/model/sdkfz_221_gls.rgt",
    "named_by": "art/models/races/german/vehicles/sdkfz_250/sdkfz_250_9_a"
+  },
+  {
+   "texture": "art/models/races/axis/vehicles/me109_2/me109_2/model_2/me109_f4_europe_diffuse.rgt",
+   "named_by": "art/models/races/axis/vehicles/me109_2/me109_2"
+  },
+  {
+   "texture": "art/models/races/axis/vehicles/me109_2/me109_2/model_2/me109_f4c_wreck_europe_diffuse.rgt",
+   "named_by": "art/models/races/axis/vehicles/me109_2/me109_2"
   },
   {
    "texture": "art/models/races/axis/vehicles/sdkfz234_3/textures/sdkfz234_3_nrm.rgt",

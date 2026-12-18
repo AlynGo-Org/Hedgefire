@@ -33,7 +33,7 @@
 
 Hedgefire_SmartRetreat = {
 	interval = 0.25,
-	-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: 325, of them 4 British trucks, 261 houses and 2 made by an upgrade.
+	-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: 326, of them 4 British trucks, 261 houses and 2 made by an upgrade.
 	points = {
 		{"ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x2_01/alms_brick_2x2_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.lua", 25, "house"},
@@ -347,6 +347,7 @@ Hedgefire_SmartRetreat = {
 		{"ebps/races/axis/buildings/platoon_support_building.lua", 20, "always"},
 		{"ebps/races/axis/buildings/platoon_support_building_sp_noreqs.lua", 20, "always"},
 		{"ebps/races/axis/buildings/quarter_master.lua", 20, "always"},
+		{"ebps/races/axis_panzer_elite/buildings/defense_bunker.lua", 50, "always"},
 		{"ebps/races/axis_panzer_elite/buildings/hq.lua", 25, "always"},
 		{"ebps/races/axis_panzer_elite/buildings/hq_2.lua", 25, "always"},
 		{"ebps/races/axis_panzer_elite/buildings/hq_3.lua", 25, "always"},

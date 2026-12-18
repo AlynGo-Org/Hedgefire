@@ -10,7 +10,8 @@
 //   node scripts/build-blitzkrieg-vehicles.js --check   verify the mod source matches the plan
 //
 // Gates (context.gate of the copier): a binary expression is looked into; a requirement on a node of
-// Blitzkrieg's commander trees (config commander_nodes) names that node's doctrine instead; one on
+// Blitzkrieg's commander trees stays: every army's trees are built (scripts/lib/company-commanders.js), and the
+// pattern of the nodes of none names its doctrine instead (config commander_node_pattern); one on
 // research a building of the inventory sells, research sold elsewhere (research_elsewhere), a reward's
 // upgrade (rewards) or a building's submenu marker stays, and the walk copies what it names, as does one on
 // files the copies bring anyway (a second pass); any other requirement on Blitzkrieg-only state goes, as one of
@@ -41,6 +42,7 @@ const unitIcons = require('./lib/unit-icons');
 const companyCommanders = require('./lib/company-commanders');
 const {createCopier, readUcs, eachString, sameUpgrade, tables} = require('./lib/blitzkrieg-copy');
 const {createSource} = require('./lib/blitzkrieg-source');
+const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -58,17 +60,15 @@ const kindOf = node => path.posix.basename(toRelative(node.reference ?? ''), '.r
 const kept = new Set([...config.inventory.flatMap(entry => entry.research), ...Object.keys(config.research_elsewhere ?? {}),
   ...Object.keys(config.research_more ?? {}),
   ...Object.keys(config.rewards ?? {}), ...Object.values(companyCommanders.config.armies).flatMap(army => Object.keys(army.rewards ?? {}))]);
-const nodes = new Map(Object.entries(config.commander_nodes ?? {}));
 const SUBMENU = /submen/i;
 const droppedGates = [];
-// A node of Blitzkrieg's commander trees stands for its doctrine: the config's own map, else the stock
+// A node of Blitzkrieg's commander trees of an army whose trees are not built stands for its doctrine: the stock
 // doctrine upgrade its name begins with (allied_armor_21 the Armor Company; config commander_node_pattern,
 // which the inventory reads too). Blitzkrieg gives its own nodes the stock nodes' names too (its
 // allied_armor_00 is "Research: M4A3(76)W Sherman", the stock one "Raid"), so every node a copy's gate names
 // is Blitzkrieg's, whether or not a stock file has its name.
 const TREE_NODE = new RegExp(config.commander_node_pattern);
 const doctrineOf = upgrade => {
-  if (nodes.has(upgrade)) return nodes.get(upgrade);
   const match = TREE_NODE.exec(upgrade);
   return match && stockHas(`${match[1]}.rgd`) ? `${match[1]}.rgd` : null;
 };
@@ -226,7 +226,19 @@ const likeAction = (entries, action) => {
 
 // What a node changes on a type of unit it changes on Hedgefire's copy of that unit too, where a building makes the copy beside
 // the stock one (the Panzer IV and the Ostwind of the Sturm Armory, the British Staghound): the same modifier or action again, in
-// a free slot of its table; where the modifiers fill theirs (the Blitzkrieg Assault's sixteen vehicles), in a like action beside theirs.
+// a free slot of its table; where the modifiers fill theirs (the Blitzkrieg Assault's sixteen vehicles), in a like action beside theirs;
+// where a node's own actions fill its table (the Panzer Elite's Experienced Tank Crews, sixteen vehicles), in a new entry after the last.
+const appended = (table, entry) => {
+  const prefix = entry.name.match(/^(.*?)\d+$/)?.[1];
+  if (!prefix || prefix.startsWith('0x')) return null;
+  const taken = new Set(table.entries.map(other => other.hash));
+  let number = 1;
+  while (taken.has(hash(`${prefix}${String(number).padStart(2, '0')}`))) number += 1;
+  const name = `${prefix}${String(number).padStart(2, '0')}`;
+  const added = {name, hash: hash(name), type: entry.type, value: null};
+  table.entries.push(added);
+  return added;
+};
 const twinTargets = [];
 for (const file of files.values()) {
   if (!companyCommanders.nodeArmy(file.relative)) continue;
@@ -245,7 +257,7 @@ for (const file of files.values()) {
       const twin = [path.posix.join(path.posix.dirname(unit), copies.stock_prefix + path.posix.basename(unit)), ...(also[unit] ?? [])]
         .find(other => (files.has(other) || also[unit]?.includes(other)) && !named.has(other));
       if (!twin || (also[unit]?.includes(twin) && !/reinforce_radius/.test(entry.value.reference))) continue;
-      const free = freeIn(entries, entry.name) ?? (action ? likeAction(actions, action) : null);
+      const free = freeIn(entries, entry.name) ?? (action ? likeAction(actions, action) : null) ?? appended(table, entry);
       assert(free, `${file.relative}: no free slot to change ${twin} as well`);
       free.value = structuredClone(entry.value);
       lib.setField(free.value, aim[0], toRef(twin));
@@ -346,7 +358,7 @@ for (const file of files.values()) {
       if (upgrade && TREE_NODE.test(upgrade) && isStockNode(upgrade)) stockNodes.push({file: file.relative, node: upgrade});
       else if (upgrade && TREE_NODE.test(upgrade)) {
         const doctrine = doctrineOf(upgrade);
-        assert(doctrine, `${file.relative}: no doctrine for the tree node ${upgrade} (config commander_nodes)`);
+        assert(doctrine, `${file.relative}: no doctrine for the tree node ${upgrade} (config commander_node_pattern)`);
         lib.setField(node, 'upgrade_name', toRef(doctrine));
         treeNodes.push({file: file.relative, node: upgrade, doctrine});
       }
@@ -461,17 +473,17 @@ for (const relative of [...files.keys()].filter(name => /^(sbps|ebps)\//.test(na
   }
 }
 // A node that changes a price by so many points changes it by Blitzkrieg's share of it (config node_changes scaled_costs): 100
-// manpower off a bunker of 550 is 27 off the stock bunker of 150.
+// manpower off a bunker of 550 is 27 off the stock bunker of 150; an upgrade's price likewise (the Panzer Elite's cheaper weapons).
 const scaledCosts = [];
 for (const spec of Object.values(companyCommanders.config.armies)) for (const [node, change] of Object.entries(spec.node_changes ?? {})) {
   if (!change.scaled_costs) continue;
   (function walk(table) {
     for (const entry of table.entries ?? []) {
       if (!entry.value?.entries) continue;
-      const cost = /^modifiers\\cost_(manpower|fuel|munition)_modifier\.lua$/.exec(entry.value.reference ?? '')?.[1];
+      const [, upgrade, cost] = /^modifiers\\(upgrade_)?cost_(manpower|fuel|munition)_modifier\.lua$/.exec(entry.value.reference ?? '') ?? [];
       const target = cost && get(entry.value, 'target_type_name');
       if (!target || get(entry.value, 'usage_type') !== 'addition' || !get(entry.value, 'value')) { walk(entry.value); continue; }
-      const route = `cost_ext.time_cost.cost.${cost}`;
+      const route = `${upgrade ? 'upgrade_bag' : 'cost_ext'}.time_cost.cost.${cost}`;
       const relative = toRelative(target);
       const modFile = path.join(lib.source, relative);
       const mine = leaf(files.get(relative)?.data ?? (stockHas(relative) ? stockData(relative) : lib.parse(fs.readFileSync(modFile)).gameData), route);
@@ -609,6 +621,24 @@ for (const file of files.values()) {
   if (applied.length) layers.push({file: file.relative, layers: applied});
 }
 const planned = [...files.values()].map(({relative, from, original, data, gates}) => ({relative, from, candidate: lib.rebuild(original, data), gates}));
+// The construction types the copies name that only Blitzkrieg defines (type_construction: an empty file whose name is the type): without
+// one, a builder's menu of that type and what it holds are not there (the 101st's engineers' M2 mine, the Gebirgsjaeger's S-mine, the
+// sabotage squad's Teller mine; found 2026-12-18, company_commanders_panzer_elite).
+const constructionTypes = new Set();
+for (const file of files.values()) {
+  (function walk(table) {
+    for (const entry of table.entries ?? []) {
+      if (entry.value?.entries) walk(entry.value);
+      else if (entry.name === 'construction_type' && typeof entry.value === 'string' && entry.value) constructionTypes.add(entry.value.toLowerCase());
+    }
+  })(file.data);
+}
+for (const type of [...constructionTypes].sort()) {
+  const relative = `type_construction/${type}.rgd`;
+  if (stockHas(relative)) continue;
+  assert(bkFile(relative), `${relative}: a copy names a construction type neither the stock game nor Blitzkrieg defines`);
+  planned.push({relative, from: relative, candidate: readBk(relative), gates: 0});
+}
 
 // --- Stock files ----------------------------------------------------------------------------------------------
 // A stock squad Blitzkrieg makes buildable, or a copy whose vehicle is a stock entity, whose stock entity has

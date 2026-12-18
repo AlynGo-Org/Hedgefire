@@ -1,0 +1,416 @@
+-- Case: what the nodes of Blitzkrieg's three Panzer Elite Company Commander trees change (docs/company-commanders.md; plan
+-- docs/plans/2026-12-18-company-commanders-panzer-elite.md, tasks 3 and 4). The nodes, their prices and the army-wide calls are
+-- company_commanders.scar's, the vehicles blitzkrieg_vehicles.scar's.
+--   python scripts/run-runtime-test.py company_commanders_panzer_elite --race axis_panzer_elite --enemy-race axis_panzer_elite --part pe_luftwaffe_support
+--     (and --part pe_scorched_earth, --part pe_tank_destroyer)
+-- Each part looks twice, with the doctrine alone and with all its nodes. A price is asked of the Panzer Elite AI, as no script call makes
+-- a building produce for the tester and a scripted construction is free.
+-- Luftwaffe: 1. the Luftlande Pioneers build the 88 mm emplacement (its crew inside), the stock 88 and the Flakvierling and the
+--    Tellermine 29, each refused before its node, the barbed wire and the sandbags with the doctrine; the Gebirgsjaeger their S-mine;
+--    2. the HQ's and the Pioneers' butterfly bombs; 3. the Schwimmwagen's sabotage of a point.
+-- Scorched Earth: 4. the Panzergrenadiers build the 120 mm heavy mortar bunker and the Teller mine, each refused before its node,
+--    the tank traps and the roadblock's barbed wire with the doctrine; 5. their booby trap on a point, incendiary grenade and Scorched
+--    Earth; the Hotchkiss's incendiary rockets; 6. the Panzergrenadiers' flamethrower and the Hotchkiss's Walking Stuka.
+-- Tank Hunter: 7. the Panzergrenadiers mark a target, throw a mine and two anti-tank grenades; the Schwimmwagen drops its mines;
+--    8. Panzergrenadiers and tanks arrive with experience, the copy of a stock tank too; a Panzergrenadier squad costs less.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 2400
+
+local A = "abilities/"
+local S, V = "sbps/races/axis_panzer_elite/soldiers/", "sbps/races/axis_panzer_elite/vehicles/"
+local B, G, M = "ebps/races/axis_panzer_elite/buildings/", "ebps/races/axis_panzer_elite/vehicles/", "ebps/races/axis_panzer_elite/mines/"
+-- Every node of a tree, by the sixteen places a tree has; the stock names carry the copies' prefix.
+local function nodes(company)
+	local found = {}
+	for row = 0, 3 do
+		for column = 0, 3 do
+			for _, name in ipairs({"hedgefire_bk_" .. company .. "_" .. row .. column, company .. "_" .. row .. column}) do
+				local ok = pcall(BP_GetUpgradeBlueprint, "upgrade/" .. name .. ".lua")
+				if ok then table.insert(found, name) break end
+			end
+		end
+	end
+	return found
+end
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local part = tostring(TZ_PART)
+local groups = 0
+local function spawn(player, squad, at)
+	groups = groups + 1
+	local sg = SGroup_Create("tz_ccp_" .. groups)
+	Util_CreateSquads(player, sg, BP_GetSquadBlueprint(squad), at)
+	return sg
+end
+local function raise(player, building, at)
+	groups = groups + 1
+	local eg = EGroup_Create("tz_ccp_" .. groups)
+	Util_CreateEntities(player, eg, BP_GetEntityBlueprint(building), at, 1)
+	return eg
+end
+local function first(sg) return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+local function short(path) return (string.gsub(string.gsub(path, "^.*/", ""), ".lua", "")) end
+local function has(player, upgrade) return Player_HasUpgrade(player, BP_GetUpgradeBlueprint(upgrade)) end
+local function countOf(player, path)
+	local wanted, count = BP_GetID(BP_GetSquadBlueprint(path)), 0
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad) if BP_GetID(Squad_GetBlueprint(squad)) == wanted then count = count + 1 end end)
+	return count
+end
+local function nearAI(towards, aside)
+	local start = Player_GetStartingPosition(enemy)
+	local side = start.x > 0 and -1 or 1
+	return World_Pos(start.x + side * towards, start.y, start.z + aside)
+end
+local function target(at, squad)
+	local sg = spawn(enemy, squad or "sbps/races/allies/soldiers/rifleman_squad.lua", at)
+	pcall(Squad_SetRetaliationPlan, first(sg), "empty-plan")
+	pcall(Squad_SetReactionPlan, first(sg), "empty-plan")
+	FOW_RevealArea(at, 25, 4000)
+	return sg
+end
+local function worldEntities(fits)
+	local found = {}
+	for i = 0, World_GetNumEntities() - 1 do
+		local ok, entity = pcall(World_GetEntity, i)
+		if ok and entity ~= nil and fits(entity) then table.insert(found, entity) end
+	end
+	return found
+end
+local function buildingAt(path, at)
+	local wanted = BP_GetID(BP_GetEntityBlueprint(path))
+	return worldEntities(function(entity) return BP_GetID(Entity_GetBlueprint(entity)) == wanted and World_DistancePointToPoint(Entity_GetPosition(entity), at) < 12 end)[1]
+end
+-- A strategic point of nobody's, as a group (the orders aimed at a point).
+local POINT = EGroup_Create("tz_ccp_point")
+local function point()
+	if EGroup_CountSpawned(POINT) == 0 then
+		local here, best, best_distance = TZ_NearStart(0, 0), nil, 10000
+		for _, entity in ipairs(worldEntities(function(entity) return Entity_IsStrategicPoint(entity) end)) do
+			local away = World_DistancePointToPoint(here, Entity_GetPosition(entity))
+			if away < best_distance and away > 25 then best, best_distance = entity, away end
+		end
+		if best ~= nil then EGroup_Add(POINT, best) end
+	end
+	return POINT
+end
+
+-- A point of the tester's own, with the squad that mines it beside it (the booby trap is set on one's own point: config/ai-usage.json traps).
+local OWN = EGroup_Create("tz_ccp_own")
+local function ownPoint()
+	if EGroup_CountSpawned(OWN) == 0 then
+		local here, best, best_distance = TZ_NearStart(0, 0), nil, 10000
+		for _, entity in ipairs(worldEntities(function(entity) return Entity_IsStrategicPoint(entity) and World_OwnsEntity(entity) end)) do
+			local away = World_DistancePointToPoint(here, Entity_GetPosition(entity))
+			if away < best_distance then best, best_distance = entity, away end
+		end
+		Entity_InstantCaptureStrategicPoint(best, me)
+		EGroup_Add(OWN, best)
+	end
+	return OWN
+end
+local prey, kept = nil, {}
+local steps = {
+	{name = "ready", run = function()
+		TZ_Check("the part names a company", part == "pe_luftwaffe_support" or part == "pe_scorched_earth" or part == "pe_tank_destroyer", part)
+		TZ_Check("the opponent is the Panzer Elite AI", enemy ~= nil and Player_GetRaceName(enemy) == "axis_panzer_elite" and AI_IsAIPlayer(enemy), "")
+		for _, player in ipairs({me, enemy}) do
+			for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(player, resource, 30000) end
+			Player_SetMaxPopulation(player, CT_Personnel, 300)
+			Player_SetMaxPopulation(player, CT_Vehicle, 200)
+			-- The researches the orders ask for besides their node.
+			for _, upgrade in ipairs({"upgrade/axis_pe/upgrade_incendiary_grenade.lua", "upgrade/axis_pe/upgrade_at_grenade.lua", "upgrade/axis_pe/gebaude_heavy_arms_upgrade.lua"}) do
+				pcall(Player_CompleteUpgrade, player, BP_GetUpgradeBlueprint(upgrade))
+			end
+			Cmd_InstantUpgrade(player, BP_GetUpgradeBlueprint("upgrade/" .. part .. ".lua"))
+		end
+		-- The AI makes what it is asked for and nothing else (blitzkrieg_vehicles.scar).
+		for _, text in ipairs({"EnableComponent(false, COMPONENT_BuildUnits)", "s_commandtree_enabled = false; Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_CommandTree)",
+			"ai_budget:remove('BUDGET_Tech'); ai_budget:remove('BUDGET_AddOn'); s_buildorder_phase = false; Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_Tech); "
+				.. "Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_AddOns); Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_BuildOrder)"}) do
+			local ok, problem = pcall(AI_DoString, enemy, text)
+			TZ_Check("the AI keeps to its orders", ok, tostring(problem))
+		end
+		for i, building in ipairs({"kampfgruppe_kompanie", "logistik_kompanie", "panzerjager_kommand", "panzer_artillerie_kommand"}) do
+			EGroup_SetInvulnerable(raise(enemy, B .. building .. ".lua", nearAI(15 + 18 * math.mod(i, 2), 28 * i - 70)), true)
+			EGroup_SetInvulnerable(raise(me, B .. building .. ".lua", TZ_NearStart(-20 + 5 * i, 24 * i - 60)), true)
+		end
+		pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+		Rule_AddInterval(CompanyPanzerElite_Clear, 5)
+	end},
+}
+function CompanyPanzerElite_Clear() if clearMen then clearMen() end end
+local function buyNodes()
+	return {name = "all the nodes", wait = 3, run = function()
+		local missing, list = {}, nodes(part)
+		for _, player in ipairs({me, enemy}) do
+			for _, node in ipairs(list) do
+				Player_CompleteUpgrade(player, BP_GetUpgradeBlueprint("upgrade/" .. node .. ".lua"))
+				if not has(player, "upgrade/" .. node .. ".lua") then table.insert(missing, node) end
+			end
+		end
+		TZ_Check("both players hold every node", table.getn(list) == 16 and table.getn(missing) == 0, table.getn(list) .. " nodes; " .. table.concat(missing, ", "))
+	end}
+end
+-- Between two askings the AI's men go: they came for the tester's squads.
+local producing = false
+clearMen = function()
+	if producing then return end
+	local men = {}
+	SGroup_ForEach(Player_GetSquads(enemy), function(gid, idx, one)
+		local stays = false
+		for _, sg in ipairs(kept) do if first(sg) ~= nil and Squad_GetGameID(first(sg)) == Squad_GetGameID(one) then stays = true end end
+		if not stays then table.insert(men, one) end
+	end)
+	for _, one in ipairs(men) do Squad_Destroy(one) end
+end
+-- The AI asked for a squad: the manpower it fell by, as its price.
+local prices = {}
+local function price(label, squad)
+	local before, asked, last = nil, nil, nil
+	TZ_Append(steps, {
+		{name = label .. ": asked", run = function()
+			producing = true
+			asked, last, before = World_GetGameTime(), Player_GetResource(enemy, RT_Manpower), countOf(enemy, squad)
+			pcall(AI_DoString, enemy, "Request_Production(s_selfplayer, " .. TZ_AI_REQUEST_GROUP .. ', 95, PITEM_Spawn, BP_GetSquadBlueprint("' .. squad .. '"), 0)')
+		end},
+		{name = label .. ": paid", poll = function()
+			local now = Player_GetResource(enemy, RT_Manpower)
+			if last - now > 60 then prices[label] = last - now end
+			last = now
+			return prices[label] ~= nil
+		end, timeout = 240},
+		{name = label .. ": done", run = function()
+			TZ_Log("info", label .. ": " .. tostring(prices[label]) .. " manpower")
+			producing = false
+			pcall(AI_DoString, enemy, "Task_KillInactiveTasksInGroup(s_selfplayer, " .. TZ_AI_REQUEST_GROUP .. ")")
+		end},
+	})
+end
+local function munitions(amount)
+	return function() return {munition = Player_GetResource(me, RT_Munition)} end, function(state) return Player_GetResource(me, RT_Munition) < state.munition - amount end
+end
+-- An order of one of the tester's units: refused before its node, done after. `price` its munitions, or nil: then it is done when the
+-- squad carries it out.
+local function order(name, ability, squads, at, price, extra)
+	local test = {name = name, ability = A .. ability .. ".lua", squads = squads, at = at, patience = 40, refused_wait = 12}
+	if price then
+		test.before, test.done = munitions(price / 2)
+	else
+		test.before = function() return {} end
+		test.done = function(state)
+			local squad = first(squads())
+			if squad ~= nil and Squad_IsDoingAbility(squad, BP_GetAbilityBlueprint(test.ability)) then state.did = true end
+			return state.did == true
+		end
+	end
+	for key, value in pairs(extra or {}) do test[key] = value end
+	return test
+end
+-- An upgrade a squad buys: refused before its node, held after.
+local function buys(label, holder, upgrade, wanted)
+	local path = "upgrade/axis_pe/items/" .. upgrade .. ".lua"
+	local munition = 0
+	TZ_Append(steps, {
+		{name = label .. ": ordered", wait = 1, run = function()
+			munition = Player_GetResource(me, RT_Munition)
+			Cmd_Upgrade(holder(), BP_GetUpgradeBlueprint(path), 1, false)
+		end},
+		{name = label .. ": looked at", wait = 40, run = function()
+			local squad = first(holder())
+			local held = squad ~= nil and Squad_HasUpgrade(squad, BP_GetUpgradeBlueprint(path))
+			TZ_Check(label .. (wanted and ": bought with its node" or ": refused before its node"), held == wanted,
+				string.format("%.0f munitions paid, %d items held", munition - Player_GetResource(me, RT_Munition), squad and Squad_GetSlotItemCount(squad) or -1))
+		end},
+	})
+end
+
+-- Builds: {building, its crew or nil, with the doctrine alone}. Spots in the player's supply territory, 16 m and more from each other and
+-- from his buildings; one builder squad builds one thing at a time, where nothing begins in 25 s at the next spot, and what it built
+-- is taken down again (company_commanders_wehrmacht.scar).
+local SPOTS, used, builders = {}, {}, {}
+local function findSpots()
+	local buildings = {}
+	EGroup_ForEach(Player_GetEntities(me), function(gid, idx, entity) table.insert(buildings, Entity_GetPosition(entity)) end)
+	for dx = 30, 100, 10 do
+		for dz = -90, 90, 10 do
+			local at = TZ_NearStart(dx, dz)
+			local clear = World_IsInSupply(me, at)
+			for _, other in ipairs(buildings) do if World_DistancePointToPoint(at, other) < 16 then clear = false end end
+			for _, other in ipairs(SPOTS) do if World_DistancePointToPoint(at, other) < 14 then clear = false end end
+			if clear then table.insert(SPOTS, at) end
+		end
+	end
+	TZ_Log("info", table.getn(SPOTS) .. " free spots in supply")
+end
+local function attempt(build, expect)
+	local state = {}
+	local name = short(build[1]) .. (expect and ": built" or ": refused before its node")
+	TZ_Append(steps, {
+		{name = name .. ", ordered", poll = function()
+			local now = World_GetGameTime()
+			local builder = builders[build.by]
+			if state.k == nil or (not state.entity and now - state.at > 25) then
+				state.k = (state.k or 0) + 1
+				while used[state.k] do state.k = state.k + 1 end
+				state.tries = (state.tries or 0) + 1
+				local at = SPOTS[state.k]
+				-- Refused: it begins at none of two spots.
+				if at == nil or (not expect and state.tries > 2) then return true end
+				state.crew = build[2] and countOf(me, build[2]) or 0
+				SGroup_WarpToPos(builder, World_Pos(at.x + 6, at.y, at.z + 2))
+				pcall(Command_PlayerSquadConstructBuilding, me, builder, BP_GetEntityBlueprint(build[1]), at, World_Pos(at.x + (TZ_NearStart(1, 0).x > TZ_NearStart(0, 0).x and 10 or -10), at.y, at.z), false)
+				state.at = now
+			end
+			-- Looked up afresh: a foundation the builder leaves goes, and its old handle with it.
+			state.entity = buildingAt(build[1], SPOTS[state.k]) or (state.entity ~= nil and state.built and state.entity or nil)
+			if state.entity ~= nil and Entity_GetBuildingProgress(state.entity) >= 1 then state.built = true end
+			return state.entity ~= nil and (not expect or (state.built and (build[2] == nil or countOf(me, build[2]) > state.crew)))
+		end, timeout = 240},
+		{name = name, wait = 2, run = function()
+			local stands = state.entity ~= nil
+			-- The crew inside its emplacement, not beside it (the Wehrmacht's stood beside it once: company_commanders_wehrmacht).
+			local manned = build[2] == nil
+			if build[2] and stands then
+				SGroup_ForEach(Player_GetSquads(me), function(gid, idx, one)
+					if BP_GetID(Squad_GetBlueprint(one)) == BP_GetID(BP_GetSquadBlueprint(build[2])) and Squad_IsInHoldEntity(one) then manned = true end
+				end)
+			end
+			local progress = stands and string.format(", %.2f built", Entity_GetBuildingProgress(state.entity)) or ""
+			TZ_Check(name, expect and stands and manned and Entity_GetBuildingProgress(state.entity) >= 1 or (not expect and not stands), string.format("spot %s%s%s", tostring(state.k), build[2] and (", crew " .. tostring(manned)) or "", progress))
+			if state.entity ~= nil then
+				used[state.k] = true
+				Entity_Destroy(state.entity)
+			end
+			if build[2] then
+				local gone = {}
+				SGroup_ForEach(Player_GetSquads(me), function(gid, idx, one) if BP_GetID(Squad_GetBlueprint(one)) == BP_GetID(BP_GetSquadBlueprint(build[2])) then table.insert(gone, one) end end)
+				for _, one in ipairs(gone) do Squad_Destroy(one) end
+			end
+		end},
+	})
+end
+local function builds(list, who)
+	TZ_Append(steps, {{name = "the builders", wait = 2, run = function()
+		findSpots()
+		for key, squad in pairs(who) do
+			builders[key] = spawn(me, squad, TZ_NearStart(30, 0))
+			SGroup_SetInvulnerable(builders[key], true)
+		end
+	end}})
+	for _, build in ipairs(list) do attempt(build, build[3]) end
+end
+local function buildsAgain(list) for _, build in ipairs(list) do if not build[3] then attempt(build, true) end end end
+local hq = EGroup_Create("tz_ccp_hq")
+local function theHQ()
+	if EGroup_CountSpawned(hq) == 0 then
+		local wanted = BP_GetID(BP_GetEntityBlueprint(B .. "hq.lua"))
+		EGroup_ForEach(Player_GetEntities(me), function(gid, idx, entity) if BP_GetID(Entity_GetBlueprint(entity)) == wanted then EGroup_Add(hq, entity) end end)
+	end
+	return hq
+end
+
+if part == "pe_luftwaffe_support" then
+	local BUILDS = {
+		{B .. "88_gun_nest.lua", V .. "hedgefire_bk_88_flak_squad.lua", false, by = "pioneers"}, {G .. "88mm_flak_36_at.lua", nil, false, by = "pioneers"},
+		{G .. "flakvierling38_quad20mm_aagun.lua", nil, false, by = "pioneers"}, {M .. "pe_luftwaffe_mine.lua", nil, false, by = "pioneers"},
+		{B .. "barbed_wire.lua", nil, true, by = "pioneers"}, {B .. "sand_bag.lua", nil, true, by = "pioneers"},
+		{M .. "pe_gebirgs_mine.lua", nil, false, by = "gebirgs"},
+	}
+	builds(BUILDS, {pioneers = S .. "hedgefire_bk_luftwaffe_squad.lua", gebirgs = S .. "panzer_gebirgsjaeger_absprung.lua"})
+	local schwimmwagen = nil
+	TZ_Append(steps, {{name = "the Schwimmwagen", wait = 2, run = function()
+		schwimmwagen = spawn(me, V .. "panzer_elite_schwimmwagen.lua", TZ_NearStart(40, 30))
+		SGroup_SetInvulnerable(schwimmwagen, true)
+		FOW_RevealArea(TZ_NearStart(110, 0), 40, 4000)
+	end}})
+	local ORDERS = {
+		order("the HQ's butterfly bombs", "axis_pe_air_dropped_mines_hq", theHQ, function() return TZ_NearStart(110, 0) end, 100),
+		order("the Pioneers' butterfly bombs", "axis_pe_air_dropped_mines_pios", function() return builders.pioneers end, function() return TZ_NearStart(70, -40) end, 100),
+		order("the Schwimmwagen's sabotage", "disable_capture_ability_schwimmwagen_luftwaffe", function() return schwimmwagen end, point, nil, {patience = 60}),
+	}
+	for _, test in ipairs(ORDERS) do TZ_OrderRefused(steps, test) end
+	TZ_Append(steps, {buyNodes()})
+	buildsAgain(BUILDS)
+	for _, test in ipairs(ORDERS) do TZ_OrderDone(steps, test) end
+elseif part == "pe_scorched_earth" then
+	local BUILDS = {
+		{B .. "defense_bunker.lua", nil, false, by = "grenadiers"}, {M .. "pe_teller_mine.lua", nil, false, by = "grenadiers"},
+		{B .. "tank_traps.lua", nil, true, by = "grenadiers"}, {B .. "barbed_wire_scorched_earth.lua", nil, true, by = "grenadiers"},
+	}
+	builds(BUILDS, {grenadiers = S .. "panzer_grenadier_squad.lua"})
+	local grenadiers, hotchkiss = nil, nil
+	TZ_Append(steps, {{name = "the squads", wait = 3, run = function()
+		grenadiers = spawn(me, S .. "panzer_grenadier_squad.lua", TZ_NearStart(40, 20))
+		hotchkiss = spawn(me, V .. "hotchkiss_squad.lua", TZ_NearStart(40, -20))
+		SGroup_SetInvulnerable(grenadiers, 0.5)
+		SGroup_SetInvulnerable(hotchkiss, true)
+		prey = target(TZ_NearStart(55, 20))
+		table.insert(kept, prey)
+		SGroup_SetInvulnerable(prey, 0.5)
+		FOW_RevealArea(TZ_NearStart(110, 0), 40, 4000)
+	end}})
+	local ORDERS = {
+		order("the Panzergrenadiers' booby trap", "booby_trap_ability", function() return grenadiers end, ownPoint, nil, {patience = 60, before = function()
+			local at = Entity_GetPosition(EGroup_GetSpawnedEntityAt(ownPoint(), 1))
+			SGroup_WarpToPos(grenadiers, World_Pos(at.x + 4, at.y, at.z + 4))
+			return {}
+		end}),
+		-- Back beside the prey from the point the booby trap took them to.
+		order("the incendiary grenade", "panzer_elite_throw_incendiary_grenade", function() return grenadiers end, function() return prey end, 10, {before = function()
+			SGroup_WarpToPos(grenadiers, TZ_NearStart(40, 20))
+			return {munition = Player_GetResource(me, RT_Munition)}
+		end}),
+		order("the Hotchkiss's incendiary rockets", "panzer_elite_stuka_zu_fuss_rocket_incendiary", function() return hotchkiss end, function() return TZ_NearStart(110, 0) end, 30),
+	}
+	for _, test in ipairs(ORDERS) do TZ_OrderRefused(steps, test) end
+	buys("the Panzergrenadiers' flamethrower", function() return grenadiers end, "panzer_elite_flammenwerfer42_pgrens", false)
+	buys("the Hotchkiss's Walking Stuka", function() return hotchkiss end, "panzer_elite_hotchkiss_stuka", false)
+	TZ_Append(steps, {buyNodes()})
+	buildsAgain(BUILDS)
+	-- The incendiary rockets fire from the Walking Stuka's rails (their order asks for its slot item), so it is bought first.
+	buys("the Panzergrenadiers' flamethrower", function() return grenadiers end, "panzer_elite_flammenwerfer42_pgrens", true)
+	buys("the Hotchkiss's Walking Stuka", function() return hotchkiss end, "panzer_elite_hotchkiss_stuka", true)
+	for _, test in ipairs(ORDERS) do TZ_OrderDone(steps, test) end
+elseif part == "pe_tank_destroyer" then
+	local grenadiers, schwimmwagen = nil, nil
+	local FRESH = {S .. "panzer_grenadier_squad.lua", V .. "hetzer_squad_build_pe.lua", V .. "wirblewind_flak_panzer_squad.lua", V .. "hedgefire_bk_wirblewind_flak_panzer_squad.lua"}
+	local function fresh(label, wanted)
+		local made = {}
+		TZ_Append(steps, {{name = label .. ": made", wait = 3, run = function()
+			for i, squad in ipairs(FRESH) do made[squad] = spawn(me, squad, TZ_NearStart(25, 12 * i - 30)) end
+		end}, {name = label .. ": their experience", wait = 3, run = function()
+			for _, squad in ipairs(FRESH) do
+				local points = Squad_GetVeterancyExperience(first(made[squad]))
+				TZ_Check(short(squad) .. (wanted and ": arrives with experience" or ": arrives without experience before its node"), (points > 0) == wanted, string.format("%.0f points", points))
+				Squad_Destroy(first(made[squad]))
+			end
+		end}})
+	end
+	TZ_Append(steps, {{name = "the squads", wait = 3, run = function()
+		grenadiers = spawn(me, S .. "panzer_grenadier_squad.lua", TZ_NearStart(40, 20))
+		schwimmwagen = spawn(me, V .. "panzer_elite_schwimmwagen.lua", TZ_NearStart(40, -20))
+		SGroup_SetInvulnerable(grenadiers, 0.5)
+		SGroup_SetInvulnerable(schwimmwagen, true)
+		prey = target(TZ_NearStart(55, 20), "sbps/races/allies/vehicles/m4_sherman_squad.lua")
+		table.insert(kept, prey)
+		SGroup_SetInvulnerable(prey, 0.5)
+	end}})
+	fresh("before", false)
+	price("a Panzergrenadier squad before", S .. "panzer_grenadier_squad.lua")
+	local ORDERS = {
+		order("the Panzergrenadiers' marked target", "mark_target_pzgr", function() return grenadiers end, function() return prey end, nil),
+		order("the Panzergrenadiers' two anti-tank grenades", "panzer_elite_fire_panzerfaust_improved_elite", function() return grenadiers end, function() return prey end, 10),
+		order("the Schwimmwagen's mines", "schwimmwagen_mine_drop", function() return schwimmwagen end, function() return TZ_NearStart(45, -24) end, 15),
+	}
+	for _, test in ipairs(ORDERS) do TZ_OrderRefused(steps, test) end
+	TZ_Append(steps, {buyNodes()})
+	fresh("after", true)
+	price("a Panzergrenadier squad after", S .. "panzer_grenadier_squad.lua")
+	TZ_Append(steps, {{name = "the Panzergrenadiers' price", run = function()
+		local b, a = prices["a Panzergrenadier squad before"], prices["a Panzergrenadier squad after"]
+		TZ_Check("a Panzergrenadier squad costs less", b ~= nil and a ~= nil and a < b - 5, string.format("%s to %s manpower", tostring(b), tostring(a)))
+	end}})
+	for _, test in ipairs(ORDERS) do TZ_OrderDone(steps, test) end
+end
+TZ_Run(steps)

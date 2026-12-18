@@ -595,7 +595,7 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
-      "sha256": "a4e3bacac4dde49d5a4dcf29c70c7f6a2ed97f0e7cc32942416d1d86cd17c420"
+      "sha256": "2c76413d39435d45bb295ae95b0a62df908607cf8efd69c6819b7480b6320552"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
@@ -731,35 +731,35 @@
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/hq.rgd",
-      "sha256": "8a14a13c3806da75d7b7e605a0e918cef7a6e800e8dc100c766c4f2f961a6198"
+      "sha256": "d4e4f2b31ca05922953ed779fb68555ce79de4b2882977ec0c1ef8cf0e4edcc8"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/hq_2.rgd",
-      "sha256": "f9a5386000352690288d745a915397e12c6a972838878579493df0a4b01e392d"
+      "sha256": "2595b64484ae6cca1b11ca2850eda2a0dd8f0886b548d6ebf25b6245ef14b8c3"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/hq_3.rgd",
-      "sha256": "e87247f36de53552b8432900caa2347c19bd4a0156dfa56c6327814722ee0ced"
+      "sha256": "530e3af1e81efc8dd6a8a7db31e2e9bdeaa851b66839abbfcb4c9254c3158b10"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/hq_4.rgd",
-      "sha256": "82e80d05543d1d4907a9f9bf403cb52b6b1573f1ac8f13d17c5e933ed4e17338"
+      "sha256": "f45bbc82e3db13de036f4428d3f8eff7a179cbd4e445bdd9a561ae78acf4b6e8"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/hq_5.rgd",
-      "sha256": "92dae9938d872b84d2d8d5f8e7086e085e2e8012f73273b7cc8bb07fc3e52043"
+      "sha256": "7f2baf00d8aebc94afec46c705c8c3faf40ff6ca4dbb7cf304f74c9403eaf03d"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/hq_6.rgd",
-      "sha256": "26281581fecc62c7fe09e37c8e913f1dcfc1f781b44040b81eb286f0c5974774"
+      "sha256": "a83301ea7c66e558c8fd097c04cf9a589e8c5f62c1585443c0e29c5a21d69736"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/hq_7.rgd",
-      "sha256": "74f43d6e01f8a8f0091b56d0a3a826b5a7b230b1b81ccd6a1428f4874217a441"
+      "sha256": "d1a494f2ef21432bc17e6a00108f5a96b1e577b15a4c379d11f1be393ffda184"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/hq_8.rgd",
-      "sha256": "69f6c8d5e97d331d3fb88faad0b7a1bb07a9212c27d2f7e3f26d6a26d0d9da82"
+      "sha256": "c36aae488735c3ba109c64a8f9ddb08833b33498f32352c5dcf91f01587c15bc"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x2_01/alms_brick_2x2_01.rgd",

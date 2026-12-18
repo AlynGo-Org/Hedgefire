@@ -4,8 +4,8 @@ Blitzkrieg's twelve Company Commander trees in Hedgefire: the first group of
 [what Blitzkrieg still has](blitzkrieg-remaining.md), chosen by the owner on 2026-12-16 "especially".
 
 Status: **decided on 2026-12-17** ([decisions](#decisions-owner-2026-12-17)); built army by army. The US ([as built](#as-built-us-2026-12-17)), the
-British ([as built](#as-built-british-2026-12-17)) and the Wehrmacht ([as built](#as-built-wehrmacht-2026-12-18)) are built and verified in
-game and wait for the owner's look; the Panzer Elite follows.
+British ([as built](#as-built-british-2026-12-17)), the Wehrmacht ([as built](#as-built-wehrmacht-2026-12-18)) and the Panzer Elite
+([as built](#as-built-panzer-elite-2026-12-18)) are built and verified in game and wait for the owner's look.
 
 ## Measured (read 2026-12-17)
 
@@ -54,7 +54,7 @@ On the decisions above. The calls marked *ruling* are the agent's; the owner may
    points, nothing else of the race).
 3. **The gates.** A requirement that names a Blitzkrieg node names its copy. Two places change with it:
    - the vehicles (`scripts/build-blitzkrieg-vehicles.js`): for an army whose trees are built, the node itself instead of
-     its doctrine (`commander_nodes` serves the armies that wait);
+     its doctrine (all four armies since 2026-12-18);
    - the stock files that ask for a stock node (the riflemen's field defences, the M2A1 howitzer, the Rangers, the Calliope
      upgrade: 13 for the US) take the requirement of Blitzkrieg's version of the same file.
 4. **What a node opens** comes with it, self-contained: the army-wide abilities with the squads they drop, the squads a
@@ -127,6 +127,29 @@ On the decisions above. The calls marked *ruling* are the agent's; the owner may
 - **Fortify the Perimeter goes with the stock tree**: the machine guns it gave the five buildings are Blitzkrieg's HQ research, which comes
   with the building research ([group 6](blitzkrieg-remaining.md#6-building-research)).
 
+### The Panzer Elite
+
+| Company | New with its tree |
+| --- | --- |
+| Luftwaffe | Air Reconnaissance, the Me 109 strafing run, the Stuka, the Henschel's anti-tank strike; the FjR 5 Fallschirmjaeger with their heavy weapons drop, the Lehr command squad (its sniper, smoke and retreat point), the Gebirgsjaeger with their le.IG 18 drop, the FPB 3 Luftlande Pioneers, who build the 88 mm emplacement, the Flakvierling and the Tellermine 29; the HQ's butterfly bombs; defensive and veterancy training |
+| Scorched Earth | the two captured Shermans, Firestorm, the Sabotage Squad, the 120 mm heavy mortar bunker, the Hummel barrage and its heavy ammunition carrier, Ammunition Supply; the Panzergrenadiers' booby traps, incendiary weapons and mines; Scorched Earth on points |
+| Tank Hunter | the tank destroyers and tanks by node (the Jagdpanzer IV/48 to the Jagdtiger and King Tiger, the Beobachtungspanzer, the Wespe); experienced crews and cheaper tank reserves; Panzergrenadiers that mark targets, throw mines and two anti-tank grenades, cost less and arrive trained; combined advance, the light vehicles' indirect fire, the Marder's ambush, the Schwimmwagen's mines |
+
+*Rulings*:
+
+- **Blitzkrieg's own squads come with their calls**: the Luftlande Pioneers the call brings are Blitzkrieg's (`from_blitzkrieg`), who build the
+  88 mm emplacement and drop butterfly bombs; the stock Luftwaffe Ground Forces call goes, as in Blitzkrieg. The command squad's leader is
+  Blitzkrieg's too.
+- **The stock Flakvierling and 88 mm gun stand for Blitzkrieg's** (its Flakvierling 38 and single 88), and wait for their nodes.
+- **What a node gives a unit Hedgefire does not field waits for that unit**: the Bergetiger's mines and trench (Blitzkrieg made it a builder),
+  the Sturmpioniere's and the Hauptsturmfuehrer's orders, the assault Panzergrenadiers' training and the AT grenadiers' Panzerfaust 100
+  and HHL3 (Blitzkrieg's Kampfgruppe and forward HQ squads, which come with the infantry squads: `node_changes.without`).
+- **A discount keeps Blitzkrieg's share of the price** (`scaled_costs`, as the Wehrmacht's): Panzer Reserves, the Logistik supply,
+  Infantry mobilization (5 manpower off a Panzergrenadier of 56 is 8 off the stock one of 85).
+- **The HQ's butterfly bombs** are given by the AI orders rule (`strikes`, [ai-usage.md](ai-usage.md)), as the stock AI reads only the bar.
+- **What the stock game gave freely and Blitzkrieg puts behind a node waits for it** ([the table](plans/2026-12-18-company-commanders-panzer-elite.md#what-the-trees-bring-read-2026-12-18)),
+  the stock research it asked for kept (the incendiary grenade's).
+
 ## As built: US, 2026-12-17
 
 Plan and run record: [2026-12-17-company-commanders-us.md](plans/2026-12-17-company-commanders-us.md).
@@ -184,6 +207,23 @@ British way:
 Cases: `company_commanders` and `company_commanders_wehrmacht` (`--race axis --enemy-race axis`), each with `--part axis_defense |
 axis_blitzkrieg | axis_propaganda`; `company_commanders_ai` (`--race allies --enemy-race axis --part <company>`), `ai_orders` (the HQ's
 supplies), `company_commanders_looks`, `blitzkrieg_vehicles`. The owner's scene: `--play company_commanders --race axis --enemy-race allies`.
+
+## As built: Panzer Elite, 2026-12-18
+
+Plan and run record: [2026-12-18-company-commanders-panzer-elite.md](plans/2026-12-18-company-commanders-panzer-elite.md). What it adds to the
+Wehrmacht way:
+
+- **A stock requirement Blitzkrieg drops or turns into its doctrine** (`regates` with null or a company): the Luftlande Pioneers' barbed wire
+  and sandbags, the roadblock's barbed wire, the tank traps.
+- **Construction types**: a copy that names one only Blitzkrieg defines takes its file (`type_construction`), or its builders build nothing of
+  it ([the fact](blitzkrieg-architecture.md#measured-in-game)); this also gives the 101st's engineers their M2 mine (not run in game).
+- **A building's order the AI gives by the rule** (`strikes`, [ai-usage.md](ai-usage.md)): the HQ's butterfly bombs.
+- **A node's change on sixteen vehicles** reaches the copies too, in new entries of its list.
+
+Cases: `company_commanders` and `company_commanders_panzer_elite` (`--race axis_panzer_elite --enemy-race axis_panzer_elite`, the trees' case
+`--enemy-race allies`), each with `--part pe_luftwaffe_support | pe_scorched_earth | pe_tank_destroyer`; `company_commanders_ai` (`--race allies
+--enemy-race axis_panzer_elite --part <company>`), `ai_orders` (the HQ's strikes), `company_commanders_looks`, `blitzkrieg_vehicles`. The owner's
+scene: `--play company_commanders --race axis_panzer_elite --enemy-race allies`.
 
 ## Inventory
 

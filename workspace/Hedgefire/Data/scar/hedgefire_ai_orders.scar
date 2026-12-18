@@ -34,6 +34,8 @@
 -- - bursts (data.bursts): a Goliath goes off among enemies.
 -- - supplies (data.supplies): a building's order that turns munitions into what the player lacks, given while he has less of it
 --   than `below` and more munitions than `keep`, every `supply_again` seconds at most.
+-- - strikes (data.strikes): a building's order aimed at the enemy (the Panzer Elite HQ's butterfly bombs), at the enemy squad its
+--   player sees nearest to the building within `range` m, while he has more munitions than `keep`, every `strike_again` seconds at most.
 -- An error stops this rule only and is reported in the SCAR log (Hedgefire_AIOrders_Tick).
 ----------------------------------------------------------------------------------------------------
 
@@ -65,11 +67,15 @@ Hedgefire_AIOrders = {
 	board_again = 20,
 	burst_range = 7,
 	supply_again = 20,
+	strike_again = 20,
 	supplies = {
 		{building = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq.lua"), ability = BP_GetAbilityBlueprint("abilities/hedgefire_bk_axis_manpower_resource_push.lua"), resource = "RT_Manpower", below = 250, keep = 300},
 		{building = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq.lua"), ability = BP_GetAbilityBlueprint("abilities/axis_fuel_resource_push.lua"), resource = "RT_Fuel", below = 60, keep = 250},
 	},
-	orders = {  -- 145 squads
+	strikes = {
+		{buildings = {BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq.lua"), BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_2.lua"), BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_3.lua"), BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_4.lua"), BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_5.lua"), BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_6.lua"), BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_7.lua"), BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/hq_8.lua")}, ability = BP_GetAbilityBlueprint("abilities/axis_pe_air_dropped_mines_hq.lua"), keep = 150, range = 250},
+	},
+	orders = {  -- 151 squads
 		{squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/airborne_engineer_reinforcement.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}, page = {ability = BP_GetAbilityBlueprint("abilities/squad_submenue.lua")}},
 		{squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/airborne_infantry_82nd.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}, page = {ability = BP_GetAbilityBlueprint("abilities/squad_submenue.lua")}},
 		{squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/airborne_infantry_hq_team.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}, page = {ability = BP_GetAbilityBlueprint("abilities/squad_submenue.lua")}},
@@ -180,7 +186,13 @@ Hedgefire_AIOrders = {
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/stug_iii_squad.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_stug3_nocamo.lua")}, {when = "cover", ability = BP_GetAbilityBlueprint("abilities/axis_hull_down_stug_iii.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_stug3.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/stug_iv_late_version_squad.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/axis_lockdown_stug.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_stug.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/tiger_ace_reward.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/axis_lockdown_tank.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_hide_ability_sniper.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/mortar_camouflage_toggled.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_absprung.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}, page = {ability = BP_GetAbilityBlueprint("abilities/squad_submenue.lua")}, trap = {ability = BP_GetAbilityBlueprint("abilities/booby_trap_ability_fallshirmjagers.lua")}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_cmd_team.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}, page = {ability = BP_GetAbilityBlueprint("abilities/squad_submenue.lua")}, follow = {ability = BP_GetAbilityBlueprint("abilities/follow_ability_cmd_squad.lua")}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_gebirgsjaeger_absprung.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}, page = {ability = BP_GetAbilityBlueprint("abilities/squad_submenue.lua")}, trap = {ability = BP_GetAbilityBlueprint("abilities/booby_trap_ability_fallshirmjagers.lua")}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_sabotage_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/panzer_elite_hide_ability.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua"), trap = {ability = BP_GetAbilityBlueprint("abilities/booby_trap_ability.lua")}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.lua"), trap = {ability = BP_GetAbilityBlueprint("abilities/booby_trap_ability.lua")}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.lua"), board = true},
@@ -199,20 +211,20 @@ Hedgefire_AIOrders = {
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/geschutzwagen_squad.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_geschuetzwagen_nocamo.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/goliath_remote_controlled_bomb_squad.lua"), burst = {ability = BP_GetAbilityBlueprint("abilities/goliath_detonate.lua")}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/hetzer_flamm_squad.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_hetzer.lua")}}},
-		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/hetzer_squad.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_hetzer.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/hetzer_squad_build_pe.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_hetzer.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/hummel_squad.lua"), stands = {{when = "watch", ability = BP_GetAbilityBlueprint("abilities/pe_lockdown_hummel_rapidfire.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad_build_pe.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_jagdpanther.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_l48_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/panzer_elite_jpz4_hull_down.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_jpz4.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/panzer_elite_jpz4_hull_down.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_jpz4.lua")}}},
-		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/marderiii_luft_squad.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/pe_lockdown_marder_iii_at.lua")}}},
-		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/marderiii_squad.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/pe_lockdown_marder_iii_at.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/marderiii_luft_squad.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/pe_lockdown_marder_iii_at.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_marder_3.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/marderiii_squad.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/pe_lockdown_marder_iii_at.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_marder_3.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/nashorn_squad.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_nashorn.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/nashorn_squad_th.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_nashorn.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/opel_blitz_flak_squad.lua"), stands = {{when = "air", ability = BP_GetAbilityBlueprint("abilities/panzer_elite_opel_flak_aa_fire.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/pe_lockdown_panzeriv_rapid_fire.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby_th.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/pe_lockdown_panzeriv_rapid_fire.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/recon_squad.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_pe_bike.lua")}}, trap = {ability = BP_GetAbilityBlueprint("abilities/panzer_elite_point_booby_trap.lua")}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer_squad.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/commonwealth_lockdown_firefly.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/tiger_ace_reward.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/axis_lockdown_tank.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/vehicles/tiger_ace_squad.lua"), stands = {{when = "fire", ability = BP_GetAbilityBlueprint("abilities/axis_lockdown_tank.lua")}}},
 	},
@@ -481,16 +493,50 @@ local function look_at_supplies(data, now, player)
 	end
 end
 
+-- A building's order aimed at the enemy squad its player sees nearest to it.
+local function look_at_strikes(data, now, player)
+	if Player_GetResource(player, RT_Munition) <= 0 then return end
+	for i = 1, table.getn(data.strikes) do
+		local strike = data.strikes[i]
+		if Player_GetResource(player, RT_Munition) > strike.keep then
+			local done = false
+			EGroup_ForEach(Player_GetEntities(player), function(gid, idx, entity)
+				if done or not strike.from[BP_GetID(Entity_GetBlueprint(entity))] or Entity_GetBuildingProgress(entity) < 1 then return end
+				local here, best, best_distance = Entity_GetPosition(entity), nil, strike.range
+				for p = 1, World_GetPlayerCount() do
+					local other = World_GetPlayerAt(p)
+					if Player_GetRelationship(player, other) == R_ENEMY then
+						SGroup_ForEach(Player_GetSquads(other), function(gid2, idx2, squad)
+							if Squad_Count(squad) > 0 and Player_CanSeeSquad(player, squad, false) then
+								local away = distance(here, Squad_GetPosition(squad))
+								if away < best_distance then best, best_distance = squad, away end
+							end
+						end)
+					end
+				end
+				if best ~= nil then
+					done = true
+					Cmd_Ability(target_entity(entity), strike.ability, target_squad(best))
+					count("strike")
+				end
+			end)
+		end
+	end
+end
+
 function Hedgefire_AIOrders_Step()
 	local data = Hedgefire_AIOrders
 	local now = World_GetGameTime()
 	local supplying = now - (data.supplied or -1000) >= data.supply_again
 	if supplying then data.supplied = now end
+	local striking = now - (data.struck or -1000) >= data.strike_again
+	if striking then data.struck = now end
 	data.turn = math.mod(data.turn + 1, data.parts)
 	for p = 1, World_GetPlayerCount() do
 		local player = World_GetPlayerAt(p)
 		if AI_IsAIPlayer(player) then
 			if supplying then look_at_supplies(data, now, player) end
+			if striking then look_at_strikes(data, now, player) end
 			SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
 				if math.mod(Squad_GetGameID(squad), data.parts) == data.turn then look(data, now, player, squad) end
 			end)
@@ -517,6 +563,11 @@ function Hedgefire_AIOrders_Init()
 	for i, command in ipairs({SQUADSTATEID_Move, SQUADSTATEID_Capture, SQUADSTATEID_CaptureTeamWeapon, SQUADSTATEID_Construction, SQUADSTATEID_DefuseMine,
 		SQUADSTATEID_Load, SQUADSTATEID_Patrol, SQUADSTATEID_PickUpSlotItem, SQUADSTATEID_PlaceCharges, SQUADSTATEID_Retreat, SQUADSTATEID_Unload}) do
 		data.away[command] = true
+	end
+	for i = 1, table.getn(data.strikes) do
+		local strike = data.strikes[i]
+		strike.from = {}
+		for j = 1, table.getn(strike.buildings) do strike.from[BP_GetID(strike.buildings[j])] = true end
 	end
 	data.is_plane = {}
 	for i = 1, table.getn(data.planes) do data.is_plane[BP_GetID(data.planes[i])] = true end

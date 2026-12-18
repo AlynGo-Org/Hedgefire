@@ -713,6 +713,234 @@
         "sbps/races/axis/vehicles/panther_squad.rgd"
       ],
       "node_squads_note": "Stock squads the stock Sturm Armory and Panzer Command make for anybody and Blitzkrieg's for the Blitzkrieg Doctrine behind a node: the StuG IV and the Panther (the owner, 2026-12-17: the trees exactly as in Blitzkrieg)."
+    },
+    "axis_panzer_elite": {
+      "race": "racebps/axis_panzer_elite.rgd",
+      "companies": [
+        "pe_luftwaffe_support",
+        "pe_scorched_earth",
+        "pe_tank_destroyer"
+      ],
+      "abilities": [
+        "abilities/panzer_elite_air_recon_ability.rgd",
+        "abilities/panzer_elite_air_strike_ability_straffing_me109.rgd",
+        "abilities/panzer_elite_air_strike_ability_bombing_stuka.rgd",
+        "abilities/panzer_elite_henschel_at_strike.rgd",
+        "abilities/panzer_elite_paradrop_fallshirmjager_ability.rgd",
+        "abilities/panzer_elite_paradrop_commander_ability.rgd",
+        "abilities/panzer_elite_paradrop_gebirgsjaeger_ability.rgd",
+        "abilities/panzer_elite_luftwaffe_paradrop_ability.rgd",
+        "abilities/panzer_elite_geschuetzwagen.rgd",
+        "abilities/panzer_elite_geschuetzwagen_2.rgd",
+        "abilities/axis_terror_bombardment.rgd",
+        "abilities/panzer_elite_infiltration_sabotage_ability.rgd",
+        "abilities/panzer_elite_hummel_artillery.rgd",
+        "abilities/panzer_elite_amunition_resource_push.rgd"
+      ],
+      "stock_abilities": [
+        "abilities/panzer_elite_reinforcements_hetzer.rgd",
+        "abilities/panzer_elite_hummel_artillery.rgd",
+        "abilities/sector_artillery.rgd",
+        "abilities/panzer_elite_henschel_at_strike.rgd",
+        "abilities/panzer_elite_luftwaffe_ability.rgd",
+        "abilities/panzer_elite_reinforcements_panther_battlegroup.rgd",
+        "abilities/panzer_elite_reinforcements_jagdpanther.rgd",
+        "abilities/panzer_elite_infiltration_fallshirmjager_ability.rgd",
+        "abilities/axis_pe_air_dropped_mines.rgd",
+        "abilities/panzer_elite_henschel_all_targets.rgd",
+        "abilities/panzer_elite_wirblewind_ability.rgd"
+      ],
+      "entities": [
+        "ebps/races/axis_panzer_elite/buildings/88_gun_nest.rgd",
+        "ebps/races/axis_panzer_elite/buildings/defense_bunker.rgd",
+        "ebps/races/axis_panzer_elite/mines/pe_luftwaffe_mine.rgd",
+        "ebps/races/axis_panzer_elite/mines/pe_gebirgs_mine.rgd",
+        "ebps/races/axis_panzer_elite/mines/pe_teller_mine_sabo.rgd"
+      ],
+      "entities_note": "What the nodes let a builder build: the 88 mm emplacement (the Luftlande Pioneers), the 120 mm heavy mortar bunker (the Panzergrenadiers), the mines of the Luftlande Pioneers, the Gebirgsjaeger and the sabotage squad. The stock Flakvierling and 88 mm gun serve as Blitzkrieg's Flakvierling 38 and single 88.",
+      "from_blitzkrieg": [
+        "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
+        "ebps/races/axis_panzer_elite/soldiers/luftwaffe.rgd",
+        "ebps/races/axis_panzer_elite/soldiers/luftwaffe_leader.rgd",
+        "ebps/races/axis_panzer_elite/soldiers/fallshirmjager_leader.rgd",
+        "sbps/races/axis_panzer_elite/vehicles/88_flak_squad.rgd",
+        "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd"
+      ],
+      "from_blitzkrieg_note": "Stock files Blitzkrieg rewrote for its trees: the Luftwaffe Pioneers its FPB 3 call drops, who build the 88 mm emplacement and drop butterfly bombs; the leader of the Lehr command squad, who calls the Stuka and the butterfly bombs. The 88 mm emplacement's gun and crew, as the Wehrmacht's: the stock crew stood beside the emplacement, the stock gun being one the Luftlande Pioneers build (company_commanders_panzer_elite, 2026-12-18).",
+      "regates": {
+        "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd": {
+          "upgrade/pe_luftwaffe_support_10.rgd": "upgrade/pe_luftwaffe_support_10.rgd"
+        },
+        "ebps/races/axis_panzer_elite/buildings/barbed_wire.rgd": {
+          "upgrade/pe_luftwaffe_support_10.rgd": null
+        },
+        "ebps/races/axis_panzer_elite/buildings/sand_bag.rgd": {
+          "upgrade/pe_luftwaffe_support_10.rgd": null
+        },
+        "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd": {
+          "upgrade/pe_luftwaffe_support_12.rgd": "upgrade/pe_luftwaffe_support_03.rgd"
+        },
+        "abilities/panzer_elite_building_booby_trap.rgd": {
+          "upgrade/pe_scorched_earth_00.rgd": "upgrade/pe_scorched_earth_11.rgd",
+          "upgrade/pe_scorched_earth_01.rgd": "upgrade/pe_scorched_earth_21.rgd"
+        },
+        "abilities/booby_trap_ability.rgd": {
+          "upgrade/pe_scorched_earth_01.rgd": "upgrade/pe_scorched_earth_31.rgd"
+        },
+        "ebps/races/axis_panzer_elite/buildings/barbed_wire_scorched_earth.rgd": {
+          "upgrade/pe_scorched_earth_10.rgd": null
+        },
+        "ebps/races/axis_panzer_elite/buildings/tank_traps.rgd": {
+          "upgrade/pe_scorched_earth_10.rgd": "upgrade/pe_scorched_earth.rgd"
+        },
+        "abilities/disable_capture_ability.rgd": {
+          "upgrade/pe_scorched_earth_11.rgd": "upgrade/pe_scorched_earth_33.rgd"
+        },
+        "abilities/disable_capture_ability_pe_schwimmwagen.rgd": {
+          "upgrade/pe_scorched_earth_11.rgd": "upgrade/pe_scorched_earth_33.rgd"
+        },
+        "abilities/disable_capture_ability_pe_schwimmwagen_improved.rgd": {
+          "upgrade/pe_scorched_earth_11.rgd": "upgrade/pe_scorched_earth_11.rgd"
+        },
+        "abilities/schwimmwagen_teller_mine_drop.rgd": {
+          "upgrade/pe_tank_destroyer_00.rgd": "upgrade/pe_tank_destroyer_00.rgd"
+        },
+        "ebps/races/axis_panzer_elite/mines/pe_teller_mine.rgd": {
+          "upgrade/pe_tank_destroyer_00.rgd": "upgrade/pe_scorched_earth_01.rgd"
+        },
+        "abilities/panzer_elite_fire_panzerfaust.rgd": {
+          "upgrade/pe_tank_destroyer_02.rgd": "upgrade/pe_tank_destroyer_33.rgd"
+        },
+        "abilities/panzer_elite_fire_panzerfaust_improved.rgd": {
+          "upgrade/pe_tank_destroyer_02.rgd": "upgrade/pe_tank_destroyer_03.rgd"
+        }
+      },
+      "regates_note": "As the Wehrmacht; null where Blitzkrieg asks for no node (the Luftwaffe Pioneers' barbed wire and sandbags, whose builder comes with a node; the roadblock's barbed wire), a company where it asks for the doctrine alone (the tank traps).",
+      "node_abilities": [
+        "abilities/schwimmwagen_mine_drop.rgd",
+        "abilities/panzer_elite_point_booby_trap.rgd",
+        "abilities/panzer_elite_point_booby_trap_improved.rgd",
+        "abilities/panzer_elite_throw_incendiary_grenade.rgd",
+        "upgrade/axis_pe/items/panzer_elite_hotchkiss_stuka.rgd"
+      ],
+      "node_abilities_note": "Stock orders and upgrades the stock game gives freely and Blitzkrieg behind a node: the Schwimmwagen's mine drop, the points' booby traps, the incendiary grenade (its stock research kept), the Hotchkiss's Walking Stuka.",
+      "added_orders": {
+        "ebps/races/axis_panzer_elite/buildings/hq.rgd": [
+          "abilities/axis_pe_air_dropped_mines_hq.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/buildings/hq_2.rgd": [
+          "abilities/axis_pe_air_dropped_mines_hq.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/buildings/hq_3.rgd": [
+          "abilities/axis_pe_air_dropped_mines_hq.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/buildings/hq_4.rgd": [
+          "abilities/axis_pe_air_dropped_mines_hq.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/buildings/hq_5.rgd": [
+          "abilities/axis_pe_air_dropped_mines_hq.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/buildings/hq_6.rgd": [
+          "abilities/axis_pe_air_dropped_mines_hq.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/buildings/hq_7.rgd": [
+          "abilities/axis_pe_air_dropped_mines_hq.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/buildings/hq_8.rgd": [
+          "abilities/axis_pe_air_dropped_mines_hq.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier.rgd": [
+          "abilities/booby_trap_ability_grenadiers.rgd",
+          "abilities/panzer_elite_fire_panzerfaust_improved_elite.rgd",
+          "abilities/panzer_elite_throw_mine.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_leader.rgd": [
+          "abilities/booby_trap_ability_grenadiers.rgd",
+          "abilities/panzer_elite_fire_panzerfaust_improved_elite.rgd",
+          "abilities/panzer_elite_throw_mine.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_elite.rgd": [
+          "abilities/booby_trap_ability_grenadiers.rgd",
+          "abilities/panzer_elite_fire_panzerfaust_improved_elite.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd": [
+          "abilities/mark_target_pzgr.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/vehicles/marderiii.rgd": [
+          "abilities/camouflage_toggled_marder_3.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/vehicles/panzer_elite_schwimmwagen.rgd": [
+          "abilities/disable_capture_ability_schwimmwagen_luftwaffe.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/vehicles/251_munitions_halftrack.rgd": [
+          "abilities/panzer_elite_munitions_resupply_150mm.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/vehicles/hotchkiss.rgd": [
+          "abilities/panzer_elite_stuka_zu_fuss_rocket_incendiary.rgd"
+        ]
+      },
+      "added_orders_note": "What a node gives a stock unit, which Hedgefire's stock file lacks: the HQ's butterfly bombs; the Panzergrenadiers' booby traps, two anti-tank grenades, thrown mines and marked targets; the Marder's ambush; the Schwimmwagen's sabotage; the munitions half-track's 150 mm supply; the Hotchkiss's incendiary rockets.",
+      "added_weapons": {
+        "ebps/races/axis_panzer_elite/vehicles/hotchkiss.rgd": {
+          "hardpoint_05": "weapon/axis/ballistic_weapon/rockets/stuka_incendiary.rgd"
+        }
+      },
+      "added_weapons_note": "The weapon an added order fires, in the mount the order names: the Hotchkiss's incendiary rockets (Incendiary Weapons) fire from its mount 5, which Blitzkrieg leaves empty, so that its order did nothing there either (company_commanders_panzer_elite, 2026-12-18); mended with the incendiary rockets the Stuka half-track fires (stuka_incendiary), as the British airburst shells.",
+      "added_upgrades": {
+        "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd": [
+          "upgrade/axis_pe/items/panzer_elite_flammenwerfer42_pgrens.rgd"
+        ]
+      },
+      "added_upgrades_note": "What a node lets a stock unit buy: the Panzergrenadiers' flamethrower.",
+      "node_changes": {
+        "upgrade/pe_luftwaffe_support_31.rgd": {
+          "scaled_costs": true
+        },
+        "upgrade/pe_scorched_earth_22.rgd": {
+          "scaled_costs": true
+        },
+        "upgrade/pe_tank_destroyer_01.rgd": {
+          "scaled_costs": true
+        },
+        "upgrade/pe_tank_destroyer_03.rgd": {
+          "scaled_costs": true
+        },
+        "upgrade/pe_tank_destroyer_22.rgd": {
+          "without": [
+            "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_ts_squad.rgd"
+          ]
+        },
+        "upgrade/pe_tank_destroyer_32.rgd": {
+          "scaled_costs": true
+        },
+        "upgrade/pe_tank_destroyer_33.rgd": {
+          "without": [
+            "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad_fhq.rgd"
+          ]
+        }
+      },
+      "node_changes_note": "Units a node changes that no building or call fields in Hedgefire: Blitzkrieg's Kampfgruppe and forward HQ squads (the assault Panzergrenadiers, the AT grenadiers of the forward HQ), which come with the infantry squads (docs/blitzkrieg-remaining.md). scaled_costs: the nodes whose discounts keep Blitzkrieg's share of the price, as the Wehrmacht's: cheaper tanks and vehicles (Panzer Reserves, the Logistik supply), Panzergrenadiers (Infantry mobilization) and the weapons of the Fallschirmjaeger and the incendiary grenade bundle.",
+      "references": {
+        "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_retreat_point_luft.rgd": null,
+        "sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd": "sbps/races/axis/soldiers/sniper.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_absprung.rgd": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_cmd_team.rgd": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/panzer_gebirgsjaeger_absprung.rgd": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_sabotage_squad.rgd": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
+        "sbps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer_squad.rgd": "sbps/races/allies_commonwealth/vehicles/sherman_firefly_squad.rgd",
+        "sbps/races/axis_panzer_elite/vehicles/sherman_m4a3_beutepanzer_squad.rgd": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.rgd": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
+        "ebps/races/axis_panzer_elite/buildings/88_gun_nest.rgd": "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
+        "ebps/races/axis_panzer_elite/buildings/defense_bunker.rgd": {
+          "reference": "ebps/races/axis/buildings/axis_bunker.rgd",
+          "numbers": {
+            "cost_ext.time_cost.time_seconds": "ebps/races/allies/buildings/machine_gun_nest.rgd"
+          }
+        },
+        "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_88_flak_squad.rgd": null,
+        "ebps/races/axis_panzer_elite/vehicles/hedgefire_bk_88mm_flak_36_at.rgd": "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd"
+      },
+      "node_squads": []
     }
   }
 }

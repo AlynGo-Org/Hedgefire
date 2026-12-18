@@ -147,23 +147,23 @@
         "emplacements": 9
       },
       "axis_panzer_elite": {
-        "squads": 88,
-        "emplacements": 2
+        "squads": 91,
+        "emplacements": 3
       }
     },
-    "callins": 43,
+    "callins": 46,
     "reserve_squads": {
       "allies": 108,
       "allies_commonwealth": 87,
       "axis": 108,
-      "axis_panzer_elite": 53
+      "axis_panzer_elite": 61
     },
-    "not_soldiers": 68,
+    "not_soldiers": 70,
     "commander_tree": {
       "allies": 51,
       "allies_commonwealth": 51,
       "axis": 51,
-      "axis_panzer_elite": 21
+      "axis_panzer_elite": 51
     }
   },
   "lists": {
@@ -541,6 +541,7 @@
           "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_light_halftrack_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_mortar_halftrack_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_sniper_halftrack_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_88_flak_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_hotchkiss_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_wirblewind_flak_panzer_squad.rgd",
@@ -574,6 +575,8 @@
           "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_th.rgd",
           "sbps/races/axis_panzer_elite/vehicles/recon_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/recon_squad_build.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/sherman_m4a3_beutepanzer_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/sp_camo_panther_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/tiger_ace_reward.rgd",
           "sbps/races/axis_panzer_elite/vehicles/tiger_ace_squad.rgd",
@@ -584,6 +587,7 @@
           "sbps/races/axis_panzer_elite/vehicles/wirblewind_flak_panzer_squad.rgd"
         ],
         "entities": [
+          "ebps/races/axis_panzer_elite/buildings/88_gun_nest.rgd",
           "ebps/races/axis_panzer_elite/buildings/axis_bunker.rgd",
           "ebps/races/axis_panzer_elite/buildings/axis_bunker_starting_position.rgd"
         ]
@@ -619,7 +623,10 @@
       "abilities/hedgefire_bk_axis_stormtrooper_ability_with_tiger.rgd",
       "abilities/hedgefire_bk_calliope_reinforce.rgd",
       "abilities/hedgefire_bk_commonwealth_priest_reinforcement.rgd",
+      "abilities/hedgefire_bk_panzer_elite_hummel_artillery.rgd",
       "abilities/panzer_elite_bergetiger_ability.rgd",
+      "abilities/panzer_elite_geschuetzwagen.rgd",
+      "abilities/panzer_elite_geschuetzwagen_2.rgd",
       "abilities/panzer_elite_hummel_artillery.rgd",
       "abilities/panzer_elite_reinforcements_hetzer.rgd",
       "abilities/panzer_elite_reinforcements_jagdpanther.rgd",
@@ -945,6 +952,7 @@
         "sbps/races/axis/vehicles/trun_goliath_squad.rgd"
       ],
       "axis_panzer_elite": [
+        "sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_section.rgd",
         "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_25_pounder_axis_pe.rgd",
@@ -971,9 +979,11 @@
         "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
         "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
         "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_fsj.rgd",
         "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
         "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
         "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_quad_20mm_axis.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
         "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/luftwaffe_trun_v0_squad.rgd",
@@ -982,6 +992,10 @@
         "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
         "sbps/races/axis_panzer_elite/soldiers/officer_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_absprung.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_cmd_team.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/panzer_gebirgsjaeger_absprung.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_sabotage_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
         "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
@@ -997,6 +1011,7 @@
         "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad.rgd",
         "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad_caen_sp.rgd",
         "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad_starting_position.rgd",
+        "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_88_flak_squad.rgd",
         "sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.rgd"
       ]
     },
@@ -1023,6 +1038,7 @@
       "ebps/gameplay/props/villers_bocage_cw_3inch_mortar.rgd",
       "ebps/props/cw_4_2_inch_mortar.rgd",
       "ebps/props/granatewerfer_34_81mm_mortar.rgd",
+      "ebps/props/granatewerfer_34_81mm_mortar_fsj.rgd",
       "ebps/props/granatewerfer_36_50mm_mortar.rgd",
       "ebps/props/granatewerfer_42_120mm_mortar.rgd",
       "ebps/props/hedgefire_heavy_mortar.rgd",
@@ -1068,6 +1084,7 @@
       "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
       "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_caen_sp.rgd",
       "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_starting.rgd",
+      "ebps/races/axis_panzer_elite/vehicles/hedgefire_bk_88mm_flak_36_at.rgd",
       "ebps/races/axis_panzer_elite/vehicles/villers_bocage_flakvierling_build_anywhere.rgd"
     ],
     "commander_tree": {
@@ -1231,27 +1248,57 @@
         "upgrade/hedgefire_bk_axis_propaganda_12.rgd"
       ],
       "axis_panzer_elite": [
+        "upgrade/hedgefire_bk_pe_luftwaffe_support_00.rgd",
+        "upgrade/hedgefire_bk_pe_luftwaffe_support_01.rgd",
+        "upgrade/hedgefire_bk_pe_luftwaffe_support_02.rgd",
+        "upgrade/hedgefire_bk_pe_luftwaffe_support_10.rgd",
+        "upgrade/hedgefire_bk_pe_luftwaffe_support_11.rgd",
+        "upgrade/hedgefire_bk_pe_luftwaffe_support_12.rgd",
+        "upgrade/hedgefire_bk_pe_scorched_earth_00.rgd",
+        "upgrade/hedgefire_bk_pe_scorched_earth_01.rgd",
+        "upgrade/hedgefire_bk_pe_scorched_earth_02.rgd",
+        "upgrade/hedgefire_bk_pe_scorched_earth_10.rgd",
+        "upgrade/hedgefire_bk_pe_scorched_earth_11.rgd",
+        "upgrade/hedgefire_bk_pe_scorched_earth_12.rgd",
+        "upgrade/hedgefire_bk_pe_tank_destroyer_00.rgd",
+        "upgrade/hedgefire_bk_pe_tank_destroyer_01.rgd",
+        "upgrade/hedgefire_bk_pe_tank_destroyer_02.rgd",
+        "upgrade/hedgefire_bk_pe_tank_destroyer_10.rgd",
+        "upgrade/hedgefire_bk_pe_tank_destroyer_11.rgd",
+        "upgrade/hedgefire_bk_pe_tank_destroyer_12.rgd",
         "upgrade/pe_luftwaffe_support.rgd",
-        "upgrade/pe_luftwaffe_support_00.rgd",
-        "upgrade/pe_luftwaffe_support_01.rgd",
-        "upgrade/pe_luftwaffe_support_02.rgd",
-        "upgrade/pe_luftwaffe_support_10.rgd",
-        "upgrade/pe_luftwaffe_support_11.rgd",
-        "upgrade/pe_luftwaffe_support_12.rgd",
+        "upgrade/pe_luftwaffe_support_03.rgd",
+        "upgrade/pe_luftwaffe_support_13.rgd",
+        "upgrade/pe_luftwaffe_support_20.rgd",
+        "upgrade/pe_luftwaffe_support_21.rgd",
+        "upgrade/pe_luftwaffe_support_22.rgd",
+        "upgrade/pe_luftwaffe_support_23.rgd",
+        "upgrade/pe_luftwaffe_support_30.rgd",
+        "upgrade/pe_luftwaffe_support_31.rgd",
+        "upgrade/pe_luftwaffe_support_32.rgd",
+        "upgrade/pe_luftwaffe_support_33.rgd",
         "upgrade/pe_scorched_earth.rgd",
-        "upgrade/pe_scorched_earth_00.rgd",
-        "upgrade/pe_scorched_earth_01.rgd",
-        "upgrade/pe_scorched_earth_02.rgd",
-        "upgrade/pe_scorched_earth_10.rgd",
-        "upgrade/pe_scorched_earth_11.rgd",
-        "upgrade/pe_scorched_earth_12.rgd",
+        "upgrade/pe_scorched_earth_03.rgd",
+        "upgrade/pe_scorched_earth_13.rgd",
+        "upgrade/pe_scorched_earth_20.rgd",
+        "upgrade/pe_scorched_earth_21.rgd",
+        "upgrade/pe_scorched_earth_22.rgd",
+        "upgrade/pe_scorched_earth_23.rgd",
+        "upgrade/pe_scorched_earth_30.rgd",
+        "upgrade/pe_scorched_earth_31.rgd",
+        "upgrade/pe_scorched_earth_32.rgd",
+        "upgrade/pe_scorched_earth_33.rgd",
         "upgrade/pe_tank_destroyer.rgd",
-        "upgrade/pe_tank_destroyer_00.rgd",
-        "upgrade/pe_tank_destroyer_01.rgd",
-        "upgrade/pe_tank_destroyer_02.rgd",
-        "upgrade/pe_tank_destroyer_10.rgd",
-        "upgrade/pe_tank_destroyer_11.rgd",
-        "upgrade/pe_tank_destroyer_12.rgd"
+        "upgrade/pe_tank_destroyer_03.rgd",
+        "upgrade/pe_tank_destroyer_13.rgd",
+        "upgrade/pe_tank_destroyer_20.rgd",
+        "upgrade/pe_tank_destroyer_21.rgd",
+        "upgrade/pe_tank_destroyer_22.rgd",
+        "upgrade/pe_tank_destroyer_23.rgd",
+        "upgrade/pe_tank_destroyer_30.rgd",
+        "upgrade/pe_tank_destroyer_31.rgd",
+        "upgrade/pe_tank_destroyer_32.rgd",
+        "upgrade/pe_tank_destroyer_33.rgd"
       ]
     }
   },
@@ -1263,7 +1310,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_game_options.scar",
-      "sha256": "70e576a4b6ceb23f80ed339ba456f8cdab2d86e86c1ed5716a5d0f9b92f2ee82"
+      "sha256": "78eef66c8eafbd5b88dd62cec51e32807d9fa617aa0ff333cecef41c3966aa36"
     },
     {
       "file": "Data/scar/scarutil.scar",

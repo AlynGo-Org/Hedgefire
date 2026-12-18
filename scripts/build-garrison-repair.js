@@ -987,7 +987,11 @@ for (const {relative, unlock} of squadFiles) {
   const squadRef = toRef(relative);
   const unlockRef = UNLOCK[unlock];
   const built = squadAbilities(garrisonOccupants.stripSquad(squadWeapons.strip(lib.parse(lib.readSource(relative)).gameData)));
-  const vanillaOwned = squadAbilities(lib.parse(lib.readVanilla(relative)).gameData);
+  // The orders a commander node gives the squad (scripts/lib/company-commanders.js: the Panzergrenadiers' Mark Target) are no change of
+  // this feature: build-blitzkrieg-vehicles.js --check verifies them.
+  const vanillaData = lib.parse(lib.readVanilla(relative)).gameData;
+  companyCommanders.regate(relative, vanillaData);
+  const vanillaOwned = squadAbilities(vanillaData);
   assert.deepEqual(built.filter(ref => !vanillaOwned.includes(ref)).sort(), squadPlan(relative, unlock).sort(), `${relative}: added abilities`);
   assert(vanillaOwned.every(ref => built.includes(ref)), `${relative}: a vanilla ability was removed`);
   const initial = built.filter(ref => repairRefs.has(ref) || crewAbilities.has(ref));

@@ -1576,6 +1576,11 @@
       "kind": "always"
     },
     {
+      "blueprint": "ebps/races/axis_panzer_elite/buildings/defense_bunker.rgd",
+      "radius": 50,
+      "kind": "always"
+    },
+    {
       "blueprint": "ebps/races/axis_panzer_elite/buildings/hq.rgd",
       "radius": 25,
       "kind": "always"

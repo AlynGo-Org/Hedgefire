@@ -2,7 +2,8 @@
 -- docs/plans/2026-12-17-company-commanders-us.md), for the army of the run.
 --   python scripts/run-runtime-test.py company_commanders --race allies --enemy-race axis --part allied_armor
 --   (and --part allied_infantry, --part allied_airborne; --race allies_commonwealth --part royal_commandos, royal_engineers,
---   royal_canadian_artillery; --race axis --enemy-race allies --part axis_defense, axis_blitzkrieg, axis_propaganda: one tree per run, as a player is given 30 points once)
+--   royal_canadian_artillery; --race axis --enemy-race allies --part axis_defense, axis_blitzkrieg, axis_propaganda; --race axis_panzer_elite
+--   --enemy-race allies --part pe_luftwaffe_support, pe_scorched_earth, pe_tank_destroyer: one tree per run, as a player is given 30 points once)
 -- Stage A, the tree:
 -- 1. its company is chosen and each of its 16 nodes bought by the player's own order, in an order that gives every node
 --    its parent first, for the points Blitzkrieg asks; a node whose parent is not bought is refused;
@@ -95,6 +96,35 @@ local TREES = {
 			{"upgrade/axis_propaganda_30.lua", 4}, {"upgrade/axis_propaganda_32.lua", 1},
 			{"upgrade/axis_propaganda_31.lua", 2}, {"upgrade/axis_propaganda_33.lua", 1}}},
 	},
+	axis_panzer_elite = {
+		{lock = "upgrade/pe_luftwaffe_support.lua", refused = 2, nodes = {
+			{"upgrade/hedgefire_bk_pe_luftwaffe_support_00.lua", 1}, {"upgrade/hedgefire_bk_pe_luftwaffe_support_01.lua", 2},
+			{"upgrade/hedgefire_bk_pe_luftwaffe_support_02.lua", 3}, {"upgrade/hedgefire_bk_pe_luftwaffe_support_10.lua", 2},
+			{"upgrade/pe_luftwaffe_support_20.lua", 1}, {"upgrade/pe_luftwaffe_support_21.lua", 2},
+			{"upgrade/hedgefire_bk_pe_luftwaffe_support_11.lua", 1}, {"upgrade/pe_luftwaffe_support_30.lua", 4},
+			{"upgrade/pe_luftwaffe_support_31.lua", 2}, {"upgrade/pe_luftwaffe_support_33.lua", 1},
+			{"upgrade/pe_luftwaffe_support_23.lua", 1}, {"upgrade/pe_luftwaffe_support_13.lua", 1},
+			{"upgrade/pe_luftwaffe_support_03.lua", 2}, {"upgrade/pe_luftwaffe_support_22.lua", 2},
+			{"upgrade/hedgefire_bk_pe_luftwaffe_support_12.lua", 2}, {"upgrade/pe_luftwaffe_support_32.lua", 3}}},
+		{lock = "upgrade/pe_scorched_earth.lua", refused = 2, nodes = {
+			{"upgrade/hedgefire_bk_pe_scorched_earth_01.lua", 1}, {"upgrade/hedgefire_bk_pe_scorched_earth_02.lua", 3},
+			{"upgrade/hedgefire_bk_pe_scorched_earth_11.lua", 2}, {"upgrade/hedgefire_bk_pe_scorched_earth_12.lua", 2},
+			{"upgrade/pe_scorched_earth_13.lua", 2}, {"upgrade/pe_scorched_earth_03.lua", 1},
+			{"upgrade/pe_scorched_earth_20.lua", 1}, {"upgrade/hedgefire_bk_pe_scorched_earth_10.lua", 1},
+			{"upgrade/hedgefire_bk_pe_scorched_earth_00.lua", 2}, {"upgrade/pe_scorched_earth_22.lua", 2},
+			{"upgrade/pe_scorched_earth_21.lua", 1}, {"upgrade/pe_scorched_earth_23.lua", 2},
+			{"upgrade/pe_scorched_earth_30.lua", 4}, {"upgrade/pe_scorched_earth_31.lua", 2},
+			{"upgrade/pe_scorched_earth_32.lua", 2}, {"upgrade/pe_scorched_earth_33.lua", 2}}},
+		{lock = "upgrade/pe_tank_destroyer.lua", refused = 3, nodes = {
+			{"upgrade/hedgefire_bk_pe_tank_destroyer_00.lua", 3}, {"upgrade/hedgefire_bk_pe_tank_destroyer_01.lua", 2},
+			{"upgrade/hedgefire_bk_pe_tank_destroyer_02.lua", 2}, {"upgrade/pe_tank_destroyer_03.lua", 1},
+			{"upgrade/hedgefire_bk_pe_tank_destroyer_10.lua", 2}, {"upgrade/hedgefire_bk_pe_tank_destroyer_11.lua", 1},
+			{"upgrade/pe_tank_destroyer_13.lua", 2}, {"upgrade/hedgefire_bk_pe_tank_destroyer_12.lua", 1},
+			{"upgrade/pe_tank_destroyer_20.lua", 3}, {"upgrade/pe_tank_destroyer_21.lua", 1},
+			{"upgrade/pe_tank_destroyer_23.lua", 2}, {"upgrade/pe_tank_destroyer_30.lua", 4},
+			{"upgrade/pe_tank_destroyer_31.lua", 1}, {"upgrade/pe_tank_destroyer_32.lua", 1},
+			{"upgrade/pe_tank_destroyer_22.lua", 1}, {"upgrade/pe_tank_destroyer_33.lua", 3}}},
+	},
 }
 
 local A = "abilities/"
@@ -105,6 +135,8 @@ local CV = "sbps/races/allies_commonwealth/vehicles/"
 local WS = "sbps/races/axis/soldiers/"
 local WV = "sbps/races/axis/vehicles/"
 local PHASE = "upgrade/axis/research/phase_"
+local PS = "sbps/races/axis_panzer_elite/soldiers/"
+local PV = "sbps/races/axis_panzer_elite/vehicles/"
 -- Per company: the army-wide abilities its nodes open: {ability, kind, what it brings, infantry its target, where it is called}; `first`:
 -- what the player has bought before he calls it (the Wehrmacht's phases, each with calls of its own).
 -- Not among them: the Wehrmacht's Registered Artillery, called on one of his own buildings, which no script command of the player's can name
@@ -157,6 +189,21 @@ local CALLS = {
 		{A .. "sector_propaganda_lvl2.lua", "paid", first = PHASE .. "2.lua"}, {A .. "rout_ability_lvl2.lua", "paid"}, {A .. "axis_conscription_phase_2.lua", "squads", {WS .. "volksstrum_squad.lua"}},
 		{A .. "sector_propaganda_lvl3.lua", "paid", first = PHASE .. "3.lua"}, {A .. "rout_ability_lvl3.lua", "paid"}, {A .. "axis_conscription_phase_3.lua", "squads", {WS .. "volksstrum_squad.lua"}},
 		{A .. "sector_propaganda_lvl4.lua", "paid", first = PHASE .. "4.lua"}, {A .. "rout_ability_lvl4.lua", "paid"}, {A .. "axis_conscription_phase_4.lua", "squads", {WS .. "volksstrum_squad.lua"}}},
+	pe_luftwaffe_support = {
+		{A .. "panzer_elite_air_recon_ability.lua", "sight"},
+		{A .. "panzer_elite_air_strike_ability_straffing_me109.lua", "fire", nil, true}, {A .. "panzer_elite_air_strike_ability_bombing_stuka.lua", "fire", nil, true},
+		{A .. "hedgefire_bk_panzer_elite_henschel_at_strike.lua", "fire"},
+		{A .. "panzer_elite_paradrop_fallshirmjager_ability.lua", "squads", {PS .. "panzer_falschirmjager_absprung.lua"}},
+		{A .. "panzer_elite_paradrop_commander_ability.lua", "squads", {PS .. "panzer_falschirmjager_cmd_team.lua"}},
+		{A .. "panzer_elite_paradrop_gebirgsjaeger_ability.lua", "squads", {PS .. "panzer_gebirgsjaeger_absprung.lua"}},
+		{A .. "panzer_elite_luftwaffe_paradrop_ability.lua", "squads", {PS .. "hedgefire_bk_luftwaffe_squad.lua"}}},
+	pe_scorched_earth = {
+		{A .. "panzer_elite_geschuetzwagen.lua", "squads", {PV .. "sherman_firefly_beutepanzer_squad.lua"}},
+		{A .. "panzer_elite_geschuetzwagen_2.lua", "squads", {PV .. "sherman_m4a3_beutepanzer_squad.lua"}},
+		{A .. "hedgefire_bk_axis_terror_bombardment.lua", "fire", nil, true},
+		{A .. "panzer_elite_infiltration_sabotage_ability.lua", "squads", {PS .. "panzer_grenadier_sabotage_squad.lua"}},
+		{A .. "hedgefire_bk_panzer_elite_hummel_artillery.lua", "squads", {PV .. "hummel_squad.lua"}},
+		{A .. "panzer_elite_amunition_resource_push.lua", "paid"}},
 }
 -- The conscription is called once a game (Blitzkrieg's lock, which nothing lifts); the case lifts it between the phases.
 local LOCKED = "upgrade/axis/axis_conscription_lockout.lua"
@@ -167,11 +214,13 @@ local AXIS = {squads = {"sbps/races/allies/soldiers/rifleman_squad.lua", "sbps/r
 local ASKED = {
 	allies = {upgrades = {"upgrade/allies/research/tank_depot_upgrade.lua", "upgrade/allies/research/tank_depot_upgrade_2.lua"}, buildings = {"barracks", "2nd_motorpool", "support_weapons"}},
 	axis = {upgrades = {"upgrade/axis/research/gebaude_panzerfabrik_heavytank.lua"}, buildings = {"company_support_building", "battalion_support_building"}},
+	axis_panzer_elite = {upgrades = {}, buildings = {"panzer_artillerie_kommand"}},
 	allies_commonwealth = {upgrades = {"upgrade/allies_cw/commonwealth_building_lieutenant_upgrade.lua", "upgrade/allies_cw/commonwealth_building_captain_upgrade.lua", "upgrade/allies_cw/commonwealth_building_command_tank_upgrade.lua"}, buildings = {}},
 }
 
 local me = Game_GetLocalPlayer()
 local race = Player_GetRaceName(me)
+local axisSide = race == "axis" or race == "axis_panzer_elite"
 local trees = {}
 for _, tree in ipairs(TREES[race] or {}) do
 	if tree.lock == "upgrade/" .. tostring(TZ_PART) .. ".lua" then table.insert(trees, tree) end
@@ -257,7 +306,7 @@ TZ_Append(steps, {
 		Player_SetMaxPopulation(me, CT_Vehicle, 100)
 		for _, upgrade in ipairs(ASKED[race].upgrades) do Cmd_InstantUpgrade(me, bp(upgrade)) end
 		for i, building in ipairs(ASKED[race].buildings) do
-			Util_CreateEntities(me, EGroup_Create("tz_cc_building_" .. i), BP_GetEntityBlueprint("ebps/races/" .. (race == "axis" and "axis" or "allies") .. "/buildings/" .. building .. ".lua"), TZ_NearStart(30, 40 * i - 60), 1)
+			Util_CreateEntities(me, EGroup_Create("tz_cc_building_" .. i), BP_GetEntityBlueprint("ebps/races/" .. (axisSide and race or "allies") .. "/buildings/" .. building .. ".lua"), TZ_NearStart(30, 40 * i - 60), 1)
 		end
 	end},
 })
@@ -276,7 +325,7 @@ for _, call in ipairs(CALLS[tostring(TZ_PART)] or {}) do
 				SGroup_DestroyAllSquads(target)
 				SGroup_Clear(target)
 				for _, at in ipairs({{-4, -4}, {4, -4}, {-4, 4}, {4, 4}}) do
-					Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(race == "axis" and AXIS.squads[call[4] and 1 or 2] or call[4] and "sbps/races/axis/soldiers/grenadier_squad.lua" or "sbps/races/axis/vehicles/stug_iv_squad.lua"),
+					Util_CreateSquads(enemy, target, BP_GetSquadBlueprint(axisSide and AXIS.squads[call[4] and 1 or 2] or call[4] and "sbps/races/axis/soldiers/grenadier_squad.lua" or "sbps/races/axis/vehicles/stug_iv_squad.lua"),
 						World_Pos(where.x + at[1], where.y, where.z + at[2]))
 				end
 				SGroup_ForEach(target, function(gid, idx, squad) pcall(Squad_SetRetaliationPlan, squad, "empty-plan") end)
@@ -286,7 +335,7 @@ for _, call in ipairs(CALLS[tostring(TZ_PART)] or {}) do
 			elseif call[2] == "sight" then where = TZ_NearStart(130, -30) end
 		end},
 		{name = name .. ": called", wait = 2, run = function()
-			state.manpower, state.munition = Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition)
+			state.manpower, state.munition, state.fuel = Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition), Player_GetResource(me, RT_Fuel)
 			state.sees = call[2] == "sight" and Player_CanSeePosition(me, where)
 			-- A plane's pass wants a direction, as the player draws it: along the map's width.
 			Cmd_Ability(me, BP_GetAbilityBlueprint(call[1]), where, World_Pos(where.x + 20, where.y, where.z), false)
@@ -300,15 +349,16 @@ for _, call in ipairs(CALLS[tostring(TZ_PART)] or {}) do
 		{name = name .. ": comes", poll = function()
 			state.lowest = math.min(state.lowest or Player_GetResource(me, RT_Munition), Player_GetResource(me, RT_Munition))
 			state.cheapest = math.min(state.cheapest or Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Manpower))
+			state.driest = math.min(state.driest or Player_GetResource(me, RT_Fuel), Player_GetResource(me, RT_Fuel))
 			if call[2] == "squads" then
 				for _, squad in ipairs(call[3]) do if countOf(squad) <= before[squad] then return false end end
 				return true
 			elseif call[2] == "fire" then return hurt(state)
 			elseif call[2] == "sight" then return Player_CanSeePosition(me, where) end
-			return state.lowest < state.munition - 1 or state.cheapest < state.manpower - 1
+			return state.lowest < state.munition - 1 or state.cheapest < state.manpower - 1 or state.driest < state.fuel - 1
 		end, timeout = 60},
 		{name = name .. ": checked", run = function()
-			local paid = string.format("manpower %.0f, munitions %.0f", state.manpower - state.cheapest, state.munition - state.lowest)
+			local paid = string.format("manpower %.0f, munitions %.0f, fuel %.0f", state.manpower - state.cheapest, state.munition - state.lowest, state.fuel - state.driest)
 			if call[2] == "squads" then
 				local list, all = {}, true
 				for _, squad in ipairs(call[3]) do
@@ -319,7 +369,7 @@ for _, call in ipairs(CALLS[tostring(TZ_PART)] or {}) do
 				TZ_Check(name .. ": brings its squads", all, table.concat(list, ", ") .. "; paid " .. paid)
 			elseif call[2] == "fire" then TZ_Check(name .. ": hurts its target", hurt(state), "paid " .. paid)
 			elseif call[2] == "sight" then TZ_Check(name .. ": shows the ground", not state.sees and Player_CanSeePosition(me, where), "paid " .. paid)
-			else TZ_Check(name .. ": is paid", state.lowest < state.munition - 1 or state.cheapest < state.manpower - 1, "paid " .. paid) end
+			else TZ_Check(name .. ": is paid", state.lowest < state.munition - 1 or state.cheapest < state.manpower - 1 or state.driest < state.fuel - 1, "paid " .. paid) end
 		end},
 	})
 end

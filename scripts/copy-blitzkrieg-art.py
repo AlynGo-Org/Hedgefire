@@ -169,6 +169,9 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
             return
         data = sources.read(path)
         if data is None:
+            # A listed file Blitzkrieg lacks too (the M4A3(76)W Beutepanzer call's button) takes its stand-in.
+            if stand_in(path):
+                return
             if required:
                 raise SystemExit(f'{path}: in neither a stock archive nor Blitzkrieg\'s')
             return

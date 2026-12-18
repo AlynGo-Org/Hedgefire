@@ -130,9 +130,14 @@ for (const supply of orders.supplies ?? []) {
   assert(read(file(supply.ability)), `config/ai-usage.json supplies: no ability ${supply.ability}`);
   assert(read(supply.building) && RESOURCES[supply.resource], `config/ai-usage.json supplies: ${supply.building}, ${supply.resource}`);
 }
+for (const strike of orders.strikes ?? []) {
+  assert(read(file(strike.ability)), `config/ai-usage.json strikes: no ability ${strike.ability}`);
+  for (const building of strike.buildings) assert(read(building), `config/ai-usage.json strikes: no building ${building}`);
+}
 const scarData = [
   ...Object.entries(orders.times).map(([name, value]) => `\t${name} = ${value},`),
   `\tsupplies = {`, ...(orders.supplies ?? []).map(supply => `\t\t{building = BP_GetEntityBlueprint("${lua(supply.building)}"), ability = ${ability(file(supply.ability))}, resource = "${RESOURCES[supply.resource]}", below = ${supply.below}, keep = ${supply.keep}},`), '\t},',
+  `\tstrikes = {`, ...(orders.strikes ?? []).map(strike => `\t\t{buildings = {${strike.buildings.map(building => `BP_GetEntityBlueprint("${lua(building)}")`).join(', ')}}, ability = ${ability(file(strike.ability))}, keep = ${strike.keep}, range = ${strike.range}},`), '\t},',
   `\torders = {  -- ${entries.length} squads`, ...entries, '\t},',
   `\tplanes = {`, ...[...planes].sort().map(relative => `\t\tBP_GetEntityBlueprint("${lua(relative)}"),`), '\t},',
 ].join('\n') + '\n';

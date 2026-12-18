@@ -1156,6 +1156,12 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_fsj.rgd",
+      "weapon": "ebps/props/granatewerfer_34_81mm_mortar_fsj.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
       "weapon": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
       "men": 0,
@@ -1234,6 +1240,15 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_88_flak_squad.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/hedgefire_bk_88mm_flak_36_at.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/axis_panzer_elite/buildings/88_gun_nest.rgd"
+      ]
+    },
+    {
       "squad": "sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.rgd",
       "weapon": "ebps/races/axis_panzer_elite/vehicles/villers_bocage_flakvierling_build_anywhere.rgd",
       "men": 3,
@@ -1281,7 +1296,7 @@
       "file": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
       "from": 3,
       "to": 0,
-      "sha256": "e69c78f392c97bf31573b34c376cd2c1046301b6d1d18cfbc5d5a9c57f1a7d6b"
+      "sha256": "e45dc8e8c0eba7ce733aef8697346b084e2c4b0d626c5acc3b305767d54b4d40"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_caen_sp.rgd",

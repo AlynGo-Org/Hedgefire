@@ -1,0 +1,20 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	-- Soldier Mesh
+	"..\\..\\PanzerElite\\Soldiers\\Fallshirmjager\\Fallshirmjager_sniper_helm",
+	"..\\..\\PanzerElite\\Soldiers\\paratrooper\\paratrooper_sniper",
+
+	-- Panzerelite Weapons
+    --"..\\..\\PanzerElite\\Soldiers\\Weapons\pe_sniper_rifle",
+	
+
+	-- Axis Weapons
+	"..\\..\\Axis\\Soldiers\\Weapons\\Stielgranate",
+	"..\\..\\Axis\\Soldiers\\Weapons\\kar98k_sniper",
+	
+
+}
+

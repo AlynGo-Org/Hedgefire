@@ -6,7 +6,8 @@
 //
 // nodeArmy(upgrade): the army of a tree node (Blitzkrieg's path or its copy's) whose trees are built, else null: such a
 //   node is Hedgefire's state, and a gate that names it stays; the nodes of the other armies' trees stand for their
-//   doctrine until their trees come (config/blitzkrieg-vehicles.json commander_nodes).
+//   doctrine until their trees come (config/blitzkrieg-vehicles.json commander_node_pattern; all four armies' trees are built since
+//   2026-12-18).
 // fromBlitzkrieg: the stock paths whose Blitzkrieg version the copies take, under the stock prefix: the trees, the
 //   nodes, the army-wide abilities and config from_blitzkrieg.
 // seeds(): per army, what the build copies: its trees (and with them their nodes), abilities, the orders its nodes open on
@@ -15,8 +16,9 @@
 //   army-wide abilities, the limit of command points), the doctrine upgrades that grant something (config
 //   doctrine_grants) and the tuning table of the points' prices.
 // regate(relative, data): a stock file around the trees, null for another file. Of config regates: a requirement on a stock
-//   node names Blitzkrieg's node that opens the same. Of config node_abilities: an order the stock game gives freely and
-//   Blitzkrieg behind a node takes that requirement (shown once it holds). Of config added_orders: a unit takes the orders a
+//   node names Blitzkrieg's node that opens the same, or its company where Blitzkrieg asks for the doctrine alone; with null, where
+//   Blitzkrieg asks for nothing, the requirement goes (a slot of the table itself). Of config node_abilities: an order (or an upgrade) the stock game gives
+//   freely and Blitzkrieg behind a node takes that requirement (shown once it holds). Of config added_orders: a unit takes the orders a
 //   node opens on it (a soldier, a building or a squad), of added_weapons the weapon one fires, of added_upgrades the upgrades a node opens, and of
 //   added_actions what such an upgrade does where the unit itself holds it; a stock squad a node lets take points gets Blitzkrieg's extension
 //   for it. Applied twice it changes nothing more. scripts/lib/blitzkrieg-vehicles.js calls it in its apply;
@@ -133,6 +135,7 @@ function stockFiles() {
 }
 
 const regates = new Map(armies.flatMap(([, spec]) => Object.entries(spec.regates)));
+const doctrines = new Set(armies.flatMap(([, spec]) => spec.companies.map(company => `upgrade/${company}.rgd`)));
 const nodeAbilities = new Set(armies.flatMap(([, spec]) => spec.node_abilities ?? []));
 const addedOrders = new Map(armies.flatMap(([, spec]) => Object.entries(spec.added_orders ?? {})));
 const addedUpgrades = new Map(armies.flatMap(([, spec]) => Object.entries(spec.added_upgrades ?? {})));
@@ -187,19 +190,26 @@ function regate(relative, data) {
   const map = regates.get(relative);
   if (!map) return added(relative) || nodeAbilities.has(relative) ? {relative, kind: 'commander node'} : null;
   let moved = 0;
-  (function walk(table) {
+  const named = node => toRelative(get(node, 'upgrade_name') ?? '');
+  const targetOf = node => (doctrines.has(map[node]) ? map[node] : copyPath(map[node]));
+  const placed = new Set(Object.keys(map).filter(node => map[node] !== null).map(targetOf));
+  const dropped = Object.keys(map).filter(node => map[node] === null);
+  (function walk(table, inExpression) {
     for (const entry of table.entries ?? []) {
-      if (entry.value?.entries) walk(entry.value);
-      else if (entry.name === 'upgrade_name' && typeof entry.value === 'string' && entry.value) {
-        const named = toRelative(entry.value);
-        const target = map[named] ?? (Object.values(map).map(copyPath).includes(named) ? named : null);
-        if (!target) continue;
-        entry.value = toRef(map[named] ? copyPath(target) : named);
+      if (!entry.value?.entries) continue;
+      const node = named(entry.value);
+      if (map[node] === null) {
+        assert(!inExpression && /^required_\d+$/.test(entry.name), `${relative}: asks for ${node}, which config regates drops, inside an expression`);
+        entry.value = lib.instance('requirements\\required_none.lua');
         moved++;
-      }
+      } else if (map[node]) {
+        lib.setField(entry.value, 'upgrade_name', toRef(targetOf(node)));
+        moved++;
+      } else if (placed.has(node)) moved++;
+      else walk(entry.value, inExpression || /^required_/.test(entry.name));
     }
-  })(data);
-  assert(moved, `${relative}: asks for no stock node of config regates`);
+  })(data, false);
+  assert(moved || dropped.length === Object.keys(map).length, `${relative}: asks for no stock node of config regates`);
   return {relative, kind: 'commander node'};
 }
 
@@ -248,10 +258,11 @@ function addActions(relative, data) {
   }
 }
 function gateAbility(relative, data) {
-  const requirements = lib.fieldAt(data, ['ability_bag', 'requirements']).value;
+  const bag = relative.startsWith('upgrade/') ? 'upgrade_bag' : 'ability_bag';
+  const requirements = lib.fieldAt(data, [bag, 'requirements']).value;
   const slots = requirements.entries.filter(entry => /^required_\d+$/.test(entry.name)).sort((a, b) => (a.name < b.name ? -1 : 1));
   if (slots.some(entry => namesNode(entry.value))) return;
-  const gates = get(get(blitzkrieg(relative), 'ability_bag'), 'requirements').entries.filter(entry => entry.value?.entries && namesNode(entry.value)).map(entry => structuredClone(entry.value));
+  const gates = get(get(blitzkrieg(relative), bag), 'requirements').entries.filter(entry => entry.value?.entries && namesNode(entry.value)).map(entry => structuredClone(entry.value));
   assert(gates.length, `${relative}: Blitzkrieg's version asks for no node`);
   for (const gate of gates) {
     toCopies(gate);

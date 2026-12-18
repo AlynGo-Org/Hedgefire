@@ -188,6 +188,10 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
+      "file": "ebps/props/granatewerfer_34_81mm_mortar_fsj.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
@@ -266,11 +270,15 @@
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/axis_panzer_elite/vehicles/hedgefire_bk_88mm_flak_36_at.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     }
   ],
-  "squads": 143,
+  "squads": 145,
   "capture_squads": 8,
-  "without_retreat": 104,
+  "without_retreat": 105,
   "scar": {
     "module": "Data/scar/hedgefire_crew_flight.scar",
     "import": "import(\"hedgefire_crew_flight.scar\")",
@@ -363,13 +371,13 @@
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
-      "sha256": "1bb30a0dddd6dd2f502ca2e3f894f1e7d369fe9a74e542c0deae49a01e31ec0f"
+      "sha256": "7526285318928ef3d93264c68775c74638840616bece9fbe4403b4aa45a25c87"
     }
   ],
   "data_files": [
     {
       "file": "Data/scar/hedgefire_crew_flight.scar",
-      "sha256": "a19d95eda49f6ca5513dac8b58f20402bfed9af2b2181865fb56ae7eb14c132e"
+      "sha256": "7862357c4f6743573962c382d669929efd54a3ed94e9cd7a227888b903d23598"
     },
     {
       "file": "Data/scar/scarutil.scar",

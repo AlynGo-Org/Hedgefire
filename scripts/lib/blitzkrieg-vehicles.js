@@ -321,7 +321,8 @@ const askedOf = node => JSON.stringify([node.reference, (node.entries ?? []).fil
   .map(entry => [entry.name, entry.value?.entries ? askedOf(entry.value) : entry.value]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))]);
 // The mark requirement in the first free slot. A table without one (the stock table holds seven slots) first
 // empties a requirement that another of the table repeats, keeping the first: the Panzer Elite Jagdpanther's and
-// Jagdtiger's tree node, which commander_nodes rewrites to the doctrine the table already requires (2026-12-10).
+// Jagdtiger's tree node, which stood for the doctrine the table already requires until the Panzer Elite's trees came
+// (2026-12-10 to 2026-12-18).
 function putMark(requirements, node, relative) {
   const slots = tables(requirements);
   if (!slots.some(entry => entry.value.reference === REQUIRED_NONE)) {
@@ -331,6 +332,17 @@ function putMark(requirements, node, relative) {
       if (seen.has(asked)) lib.replaceNode(requirements, entry.name, lib.instance(REQUIRED_NONE));
       seen.add(asked);
     }
+  }
+  // Still none (the Panzer Elite Jagdpanther's, whose node stays a node once its army's trees are built, 2026-12-18): a requirement
+  // that the player lack another company of the army goes where the table requires one of its companies, which excludes the others.
+  if (!tables(requirements).some(entry => entry.value.reference === REQUIRED_NONE)) {
+    const named = entry => toRelative(get(entry.value, 'upgrade_name') ?? '');
+    const asked = entry => tables(get(entry.value, 'requirement_table')).filter(inner => inner.value.reference !== REQUIRED_NONE);
+    const army = Object.values(companyCommanders.config.armies).map(spec => new Set(spec.companies.map(company => `upgrade/${company}.rgd`)))
+      .find(companies => tables(requirements).some(entry => get(entry.value, 'is_present') === true && companies.has(named(entry))));
+    const excluded = army && tables(requirements).find(entry => entry.value.reference === 'requirements\\required_unary_expr.lua'
+      && get(entry.value, 'operation') === 'not' && asked(entry).length === 1 && army.has(named(asked(entry)[0])));
+    if (excluded) lib.replaceNode(requirements, excluded.name, lib.instance(REQUIRED_NONE));
   }
   production.putRequirement(requirements, node, relative);
 }

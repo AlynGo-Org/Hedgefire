@@ -6,7 +6,8 @@
 //   node scripts/build-crew-population.js --check   verify the mod source
 //
 // Writes the stock team weapons, crewmen and emplacements that no other build writes (those take the layer in their
-// own build), the free copy of a crewman that an Axis HQ's starting guns keep, and
+// own build; a gun a commander node opens also takes its node, scripts/lib/company-commanders.js), the free copy of a
+// crewman that an Axis HQ's starting guns keep, and
 // reports/crew-population-verification.json. --check also walks every squad of the stock data and the mod source whose
 // loadout holds a team weapon: its population is the number of its men, with the emplacement it comes with; the
 // listed free squads take none.
@@ -15,6 +16,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const layer = require('./lib/crew-population');
+const companyCommanders = require('./lib/company-commanders');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -45,9 +47,13 @@ const files = [];
 for (const relative of walk(path.join(lib.vanilla, 'ebps')).map(file => path.relative(lib.vanilla, file).replaceAll('\\', '/')).sort()) {
   const original = lib.readVanilla(relative);
   if (!listed.has(relative) && !original.includes(MARK)) continue;
-  const change = layer.apply(relative, structuredClone(lib.parse(original).gameData));
+  const data = structuredClone(lib.parse(original).gameData);
+  const change = layer.apply(relative, data);
   if (!change) continue;
-  const candidate = lib.patchFloats(original, [{route: ['population_ext', 'personnel_pop'], from: change.from, to: change.to}]);
+  // A gun a builder makes once a commander node is taken names Blitzkrieg's node (scripts/lib/company-commanders.js): the Panzer
+  // Elite's Flakvierling, which no other build writes.
+  const candidate = companyCommanders.regate(relative, data) ? lib.rebuild(original, data)
+    : lib.patchFloats(original, [{route: ['population_ext', 'personnel_pop'], from: change.from, to: change.to}]);
   if (mine(relative, candidate)) files.push({...change, candidate});
 }
 // The free crewman: the stock one as he is.

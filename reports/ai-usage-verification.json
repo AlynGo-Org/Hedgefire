@@ -2,12 +2,16 @@
   "ok": true,
   "design": "docs/ai-usage.md",
   "settings": "config/ai-usage.json",
-  "tactics": 47,
-  "squads": 145,
+  "tactics": 58,
+  "squads": 151,
   "unreachable": [
     {
       "squad": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
       "order": "abilities/follow_ability_stormtroopers.rgd"
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_sabotage_squad.rgd",
+      "order": "abilities/booby_trap_ability_sabotagetrupp.rgd"
     }
   ],
   "planes": [
@@ -87,7 +91,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_ai_orders.scar",
-      "sha256": "afa5237f9c027672504627f53626dfd2fd826d50772dda470dce899369b8289e"
+      "sha256": "9a1f2fe243c8f72bc9dd8f8d1890f6cb024a675ed9354cfc2c1c53ebc9d2f158"
     },
     {
       "file": "Data/scar/scarutil.scar",

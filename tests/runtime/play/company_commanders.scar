@@ -1,12 +1,13 @@
 -- Manual test scene for Blitzkrieg's Company Commander trees (docs/company-commanders.md), for the player to play
 -- with each army whose trees are built:
 --   python scripts/run-runtime-test.py --play company_commanders --race allies --enemy-race axis   (or --race allies_commonwealth;
---   --race axis --enemy-race allies)
+--   --race axis --enemy-race allies; --race axis_panzer_elite --enemy-race allies)
 -- A few seconds after the mission starts: the 30 command points a whole tree costs, plenty of resources, the map
 -- revealed, the opponent's AI off, the army's buildings in its territory, engineers and riflemen for what a tree lets
 -- them build (British: the Field Support and Armor Command Trucks, which the player sets up as in a game, the three officers their
 -- calls ask for, Sappers, a 25-pounder and a mortar emplacement; Wehrmacht: the Quarters, the Sturm Armory and the Panzer Command with its heavy
--- tank research and the three phases, Pioneers, an officer, Grenadiers and a bunker), and an enemy squad and tank 60 m out to call fire on. Choose a company at the star beside the minimap;
+-- tank research and the three phases, Pioneers, an officer, Grenadiers and a bunker; Panzer Elite: its four buildings with the light arms
+-- research, Panzergrenadiers, a Hotchkiss, a Schwimmwagen and a munitions half-track), and an enemy squad and tank 60 m out to call fire on. Choose a company at the star beside the minimap;
 -- the game gives a player the points once, so each company wants its own start of the scene.
 -- Nothing quits: the player closes the game, and the runner then removes its temporary files.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
@@ -18,6 +19,7 @@ for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = 
 local US = "ebps/races/allies/buildings/"
 local CW, CWS, CWV = "ebps/races/allies_commonwealth/buildings/", "sbps/races/allies_commonwealth/soldiers/", "sbps/races/allies_commonwealth/vehicles/"
 local WB, WS = "ebps/races/axis/buildings/", "sbps/races/axis/soldiers/"
+local PB, PS, PV = "ebps/races/axis_panzer_elite/buildings/", "sbps/races/axis_panzer_elite/soldiers/", "sbps/races/axis_panzer_elite/vehicles/"
 local ARMIES = {
 	allies = {buildings = {US .. "barracks.lua", US .. "support_weapons.lua", US .. "motorpool.lua", US .. "2nd_motorpool.lua", US .. "quarter_master.lua"},
 		squads = {"sbps/races/allies/soldiers/engineer_infantry.lua", "sbps/races/allies/soldiers/engineer_infantry.lua", "sbps/races/allies/soldiers/rifleman_squad.lua"}},
@@ -26,6 +28,9 @@ local ARMIES = {
 	axis = {buildings = {WB .. "basic_support.lua", WB .. "company_support_building.lua", WB .. "battalion_support_building.lua", WB .. "axis_bunker.lua"},
 		squads = {WS .. "pioneer_squad.lua", WS .. "pioneer_squad.lua", WS .. "officer_squad.lua", WS .. "grenadier_squad.lua"},
 		upgrades = {"upgrade/axis/research/phase_2.lua", "upgrade/axis/research/phase_3.lua", "upgrade/axis/research/phase_4.lua", "upgrade/axis/research/gebaude_panzerfabrik_heavytank.lua"}},
+	axis_panzer_elite = {buildings = {PB .. "kampfgruppe_kompanie.lua", PB .. "logistik_kompanie.lua", PB .. "panzerjager_kommand.lua", PB .. "panzer_artillerie_kommand.lua"},
+		squads = {PS .. "panzer_grenadier_squad.lua", PS .. "panzer_grenadier_squad.lua", PV .. "hotchkiss_squad.lua", PV .. "panzer_elite_schwimmwagen.lua", PV .. "251_heavy_halftrack_squad.lua"},
+		upgrades = {"upgrade/axis_pe/gebaude_light_arms_upgrade.lua", "upgrade/axis_pe/upgrade_incendiary_grenade.lua", "upgrade/axis_pe/upgrade_at_grenade.lua"}},
 }
 local army = ARMIES[Player_GetRaceName(me)]
 local SPOTS = {{30, 25}, {30, 65}, {55, 25}, {50, 0}, {55, 45}, {40, -15}, {30, -30}, {60, 65}, {35, -55}, {65, -20}}

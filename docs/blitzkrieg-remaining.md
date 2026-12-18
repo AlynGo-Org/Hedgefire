@@ -7,8 +7,8 @@ Blitzkrieg's weapons ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)), its crewe
 ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md)) and its Tank Commander ([tank-commander.md](tank-commander.md)).
 
 Status: **all seven groups chosen by the owner on 2026-12-16** ([decisions](#decisions-owner-2026-12-16)); the commander
-trees of the US, the British and the Wehrmacht are built ([company-commanders.md](company-commanders.md)), the Panzer Elite's comes next, then the
-other groups ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
+trees of all four armies are built ([company-commanders.md](company-commanders.md)); the
+other groups come next ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
 
 ## Decisions (owner, 2026-12-16)
 

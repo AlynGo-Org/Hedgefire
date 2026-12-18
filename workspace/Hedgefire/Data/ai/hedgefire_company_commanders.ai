@@ -134,3 +134,48 @@ s_player_ability_defs_coh[TRACE_AXIS][BP_GetID(UPG.COMMANDER_TREE.AXIS.PROPAGAND
 		ability("axis_conscription_phase_4"),
 	},
 }
+
+-- The Panzer Elite (2026-12-18). Blitzkrieg's tables, with its abilities by Hedgefire's names: every call of the race's bar its trees
+-- open, and the Panzergrenadiers' reinforcement drops Blitzkrieg names in all three (the large one once the squads are bigger). The
+-- butterfly bombs are the HQ's order and the Luftlande Pioneers' and command squad's, which the AI gives by tactic
+-- (config/ai-usage.json); the Tank Hunter opens no call of the bar.
+local PZG_REINFORCE_BIG = ability("panzer_grenadier_reinforcements_ability_large_squads")
+local PZG_REINFORCE_SMALL = ability("panzer_grenadier_reinforcements_ability_small_squads")
+s_player_ability_defs_coh[TRACE_AXIS_PANZER_ELITE][BP_GetID(UPG.COMMANDER_TREE.ELITE.LUFTWAFFE)] = {
+	munition_abilities = {
+		ability("panzer_elite_air_recon_ability"),
+		ability("panzer_elite_air_strike_ability_straffing_me109"),
+		ability("panzer_elite_air_strike_ability_bombing_stuka"),
+		ability("hedgefire_bk_panzer_elite_henschel_at_strike"),
+	},
+	production_abilities = {
+		ability("panzer_elite_paradrop_fallshirmjager_ability"),
+		ability("panzer_elite_paradrop_commander_ability"),
+		ability("panzer_elite_paradrop_gebirgsjaeger_ability"),
+		ability("panzer_elite_luftwaffe_paradrop_ability"),
+		PZG_REINFORCE_BIG,
+		PZG_REINFORCE_SMALL,
+	},
+}
+s_player_ability_defs_coh[TRACE_AXIS_PANZER_ELITE][BP_GetID(UPG.COMMANDER_TREE.ELITE.SCORCHED_EARTH)] = {
+	munition_abilities = {
+		ability("hedgefire_bk_axis_terror_bombardment"),
+		ability("panzer_elite_amunition_resource_push"),
+	},
+	production_abilities = {
+		ability("panzer_elite_geschuetzwagen"),
+		ability("panzer_elite_geschuetzwagen_2"),
+		ability("panzer_elite_infiltration_sabotage_ability"),
+		ability("hedgefire_bk_panzer_elite_hummel_artillery"),
+		PZG_REINFORCE_BIG,
+		PZG_REINFORCE_SMALL,
+	},
+}
+s_player_ability_defs_coh[TRACE_AXIS_PANZER_ELITE][BP_GetID(UPG.COMMANDER_TREE.ELITE.TANK_DESTROYER)] = {
+	munition_abilities = {
+	},
+	production_abilities = {
+		PZG_REINFORCE_BIG,
+		PZG_REINFORCE_SMALL,
+	},
+}

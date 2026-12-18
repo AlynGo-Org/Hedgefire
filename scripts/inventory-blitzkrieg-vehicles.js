@@ -6,7 +6,7 @@
 // source's carry this feature's layer, scripts/lib/blitzkrieg-vehicles.js) and writes the `inventory`,
 // `research_elsewhere`, `rewards` and `panel_cells` (Blitzkrieg's command cell of each research and
 // submenu toggle the layout places) of config/blitzkrieg-vehicles.json; the hand-set parts of that file
-// (`buildings`, `commander_node_pattern`, `references`, `commander_nodes`, `research_more`) are read and
+// (`buildings`, `commander_node_pattern`, `references`, `research_more`) are read and
 // checked, never written.
 //
 //   node scripts/inventory-blitzkrieg-vehicles.js           write the inventory
@@ -204,7 +204,7 @@ for (const entry of inventory) {
     if (!squad.stock && !config.references?.[squad.file]) problems.push(`${squad.file}: no reference (config references)`);
   }
 }
-for (const node of nodes) if (!config.commander_nodes?.[node]) problems.push(`${node}: no doctrine (config commander_nodes)`);
+for (const node of nodes) problems.push(`${node}: a node of no army whose trees are built (config/company-commanders.json armies)`);
 for (const [squad, reference] of Object.entries(config.references ?? {})) {
   // Blitzkrieg's game is its layers over the stock data, so a stock squad is in both.
   if (!stockHas(reference)) problems.push(`${squad}: its reference ${reference} is no stock squad`);

@@ -1,7 +1,7 @@
 -- Case: the AI player with Blitzkrieg's Company Commander trees (docs/company-commanders.md): it chooses a company,
 -- buys its nodes and calls in what they open.
 --   python scripts/run-runtime-test.py company_commanders_ai --race axis --enemy-race allies --timeout 900   (and --enemy-race allies_commonwealth, axis with --race allies;
---   --part royal_commandos: that company instead of the AI's choice)
+--   --race allies --enemy-race axis_panzer_elite; --part royal_commandos: that company instead of the AI's choice)
 -- The AI is given 30 command points and plenty of everything, and plays for SECONDS game seconds against an idle
 -- tester, three of whose squads stand within its sight (invulnerable). Every minute its company, nodes and called squads are logged. Checks: a company chosen, at least ten of its 16
 -- nodes bought, and something called in by an ability that only a node opens (a squad of CALLED, or munitions spent
@@ -15,6 +15,7 @@ local S = "sbps/races/allies/soldiers/"
 local V = "sbps/races/allies/vehicles/"
 local CS, CV = "sbps/races/allies_commonwealth/soldiers/", "sbps/races/allies_commonwealth/vehicles/"
 local WS, WV = "sbps/races/axis/soldiers/", "sbps/races/axis/vehicles/"
+local PS, PV = "sbps/races/axis_panzer_elite/soldiers/", "sbps/races/axis_panzer_elite/vehicles/"
 local function nodes(company, stock)
 	local list = {}
 	for column = 0, 3 do
@@ -38,6 +39,15 @@ local COMPANIES = {
 		{lock = "upgrade/axis_blitzkrieg.lua", nodes = nodes("axis_blitzkrieg", STOCK), called = {WS .. "stormtrooper_urban_squad.lua", WS .. "stormtrooper_backup_squad.lua",
 			WS .. "stormtrooper_demolition_squad.lua", WV .. "panzer_iii_n_callin_squad.lua", WV .. "panther_squad_g_ace.lua"}},
 		{lock = "upgrade/axis_propaganda.lua", nodes = nodes("axis_propaganda", STOCK), called = {WV .. "hedgefire_bk_tiger_squad_spg_ace.lua", WS .. "volksstrum_squad.lua"}},
+	},
+	-- The Tank Hunter opens no call: its nodes open vehicles, which count instead.
+	axis_panzer_elite = {
+		{lock = "upgrade/pe_luftwaffe_support.lua", nodes = nodes("pe_luftwaffe_support", STOCK), called = {PS .. "panzer_falschirmjager_absprung.lua", PS .. "panzer_falschirmjager_cmd_team.lua",
+			PS .. "panzer_gebirgsjaeger_absprung.lua", PS .. "hedgefire_bk_luftwaffe_squad.lua"}},
+		{lock = "upgrade/pe_scorched_earth.lua", nodes = nodes("pe_scorched_earth", STOCK), called = {PV .. "sherman_firefly_beutepanzer_squad.lua", PV .. "sherman_m4a3_beutepanzer_squad.lua",
+			PS .. "panzer_grenadier_sabotage_squad.lua", PV .. "hummel_squad.lua"}},
+		{lock = "upgrade/pe_tank_destroyer.lua", nodes = nodes("pe_tank_destroyer", STOCK), called = {PV .. "jagdpanzer_iv_l48_squad.lua", PV .. "hetzer_squad_build_pe.lua", PV .. "jagdpanzer_iv_squad.lua",
+			PV .. "tiger_squad.lua", PV .. "jagdpanther_squad_build_pe.lua", PV .. "jagdtiger_squad.lua", PV .. "wespe_squad.lua", PV .. "panzer_iv_beobachtung_squad.lua"}},
 	},
 	allies_commonwealth = {
 		{lock = "upgrade/royal_commandos.lua", nodes = nodes("royal_commandos", STOCK), called = {CS .. "hedgefire_bk_commando_squad.lua", CV .. "hedgefire_bk_tetrarch_squad.lua",
@@ -103,10 +113,20 @@ local steps = {
 }
 for minute = 1, SECONDS / 60 do
 	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function()
-		TZ_Log("info", "minute " .. minute .. ": " .. (seen.company and seen.company.lock or "no company") .. ", " .. seen.nodes .. " nodes, " .. Player_GetResource(enemy, RT_Command) .. " points left, " .. seen.calls .. " squads called")
+		local sighted = 0
+		local bait = SGroup_CreateIfNotFound("tz_cca_bait")
+		SGroup_ForEach(bait, function(gid, idx, squad) if Player_CanSeeSquad(enemy, squad, false) then sighted = sighted + 1 end end)
+		TZ_Log("info", "minute " .. minute .. ": " .. (seen.company and seen.company.lock or "no company") .. ", " .. seen.nodes .. " nodes, " .. Player_GetResource(enemy, RT_Command) .. " points left, " .. seen.calls .. " squads called, " .. sighted .. " of the bait in its sight")
 	end})
 end
 TZ_Append(steps, {{name = "judged", run = function()
+	-- What the AI has at the end: its squads and buildings by blueprint (to tell an AI that never got so far from one that refused).
+	local have = {}
+	SGroup_ForEach(Player_GetSquads(enemy), function(gid, idx, squad) local name = string.gsub(BP_GetName(Squad_GetBlueprint(squad)), "^.*[/\\]", "") have[name] = (have[name] or 0) + 1 end)
+	EGroup_ForEach(Player_GetEntities(enemy), function(gid, idx, entity) if Entity_IsBuilding(entity) then local name = string.gsub(BP_GetName(Entity_GetBlueprint(entity)), "^.*[/\\]", "") have[name] = (have[name] or 0) + 1 end end)
+	local line = ""
+	for name, count in pairs(have) do line = line .. count .. " " .. name .. ", " end
+	TZ_Log("info", "the AI has: " .. line)
 	TZ_Check("the AI chooses a company", seen.company ~= nil, seen.company and seen.company.lock or "")
 	TZ_Check("the AI buys its nodes", seen.nodes >= 10, seen.nodes .. " of 16")
 	TZ_Check("the AI calls in what a node opens", seen.calls + seen.spent > 0, seen.calls .. " squads, " .. seen.spent .. " fires")

@@ -66,6 +66,19 @@ local PE = "sbps/races/axis_panzer_elite/vehicles/"
 local PEU = "upgrade/"
 local LIGHT_ARMS = "upgrade/axis_pe/gebaude_light_arms_upgrade.lua"
 local HEAVY_ARMS = "upgrade/axis_pe/gebaude_heavy_arms_upgrade.lua"
+-- The Panzer Elite's tree nodes the vehicles wait for (docs/company-commanders.md); the stock names carry the copies' prefix.
+local LW = {PEU .. "hedgefire_bk_pe_luftwaffe_support_10.lua", PEU .. "pe_luftwaffe_support_20.lua", PEU .. "pe_luftwaffe_support_30.lua"}
+local SE = {PEU .. "hedgefire_bk_pe_scorched_earth_10.lua", PEU .. "hedgefire_bk_pe_scorched_earth_11.lua", PEU .. "pe_scorched_earth_20.lua", PEU .. "pe_scorched_earth_22.lua",
+	PEU .. "pe_scorched_earth_30.lua"}
+local TD = {PEU .. "hedgefire_bk_pe_tank_destroyer_00.lua", PEU .. "hedgefire_bk_pe_tank_destroyer_10.lua", PEU .. "hedgefire_bk_pe_tank_destroyer_12.lua",
+	PEU .. "pe_tank_destroyer_20.lua", PEU .. "pe_tank_destroyer_23.lua", PEU .. "pe_tank_destroyer_30.lua"}
+local function with(...)
+	local all = {}
+	for _, list in ipairs(arg) do
+		if type(list) == "table" then for _, one in ipairs(list) do table.insert(all, one) end else table.insert(all, list) end
+	end
+	return all
+end
 -- Per army: each vehicle (its squad under `squads`, the producer that makes it, the phase that allows it,
 -- the target it is tested on and the target's distance, inside its main weapon's range, the hit points of
 -- its entity as the build scaled them, and the barrage ability of a rocket launcher or howitzer); the
@@ -385,26 +398,33 @@ local ARMIES = {
 			LIGHT_ARMS, HEAVY_ARMS,
 			PEU .. "upgrade_panzer_elite_250_8.lua", PEU .. "upgrade_panzer_elite_250_9.lua", PEU .. "upgrade_panzer_elite_234_4.lua",
 			PEU .. "upgrade_panzer_elite_geschuetzwagen.lua", PEU .. "upgrade_panzer_elite_jpz4_l48.lua", PEU .. "upgrade_panzer_elite_panzer4_ausf_j.lua",
-			PEU .. "upgrade_pe_tiger.lua", PEU .. "upgrade_pe_kingtiger.lua", PEU .. "upgrade_pe_nashorn.lua"},
+			PEU .. "upgrade_pe_tiger.lua", PEU .. "upgrade_pe_kingtiger.lua", PEU .. "upgrade_pe_nashorn.lua",
+			LW[1], LW[2], LW[3], SE[1], SE[2], SE[3], SE[4], SE[5], TD[1], TD[2], TD[3], TD[4], TD[5], TD[6]},
 		phases = {
 			{name = "none", upgrades = {}, refused = {"253_observation_halftrack_squad", "hedgefire_bk_hotchkiss_squad", "hetzer_squad_build_pe"}},
-			{name = "scorched", upgrades = {PEU .. "pe_scorched_earth.lua", LIGHT_ARMS}, refused = {"panzer_iv_squad_th", "panther_ausfd_squad"}},
-			{name = "tankhunter_light", upgrades = {PEU .. "pe_tank_destroyer.lua", LIGHT_ARMS},
+			-- Each doctrine alone refuses what its nodes open (company_commanders: a vehicle opens with its own node).
+			{name = "scorched_alone", upgrades = {PEU .. "pe_scorched_earth.lua", LIGHT_ARMS}, refused = {"253_observation_halftrack_squad", "hetzer_flamm_squad",
+				"hedgefire_bk_panzer_iv_squad", "hetzer_squad_build_pe", "nashorn_squad_th"}},
+			{name = "scorched", upgrades = with(PEU .. "pe_scorched_earth.lua", LIGHT_ARMS, SE), refused = {"panzer_iv_squad_th", "panther_ausfd_squad"}},
+			{name = "tankhunter_alone", upgrades = {PEU .. "pe_tank_destroyer.lua", LIGHT_ARMS}, refused = {"hetzer_squad_build_pe", "panzer_iv_ausf_g_squad",
+				"panzer_iv_beobachtung_squad", "wespe_squad", "jagdpanther_squad_build_pe", "jagdpanzer_iv_squad", "jagdtiger_squad"}},
+			{name = "tankhunter_light", upgrades = with(PEU .. "pe_tank_destroyer.lua", LIGHT_ARMS, TD),
 				refused = {"tiger_ace_squad", "tiger_squad_late", "panther_ausfd_ts_squad", "hedgefire_bk_panzer_iv_squad"}},
-			{name = "tankhunter_heavy", upgrades = {PEU .. "pe_tank_destroyer.lua", HEAVY_ARMS}, refused = {"jagdpanther_squad_build_pe", "jagdtiger_squad"}},
-			{name = "luftwaffe", upgrades = {PEU .. "pe_luftwaffe_support.lua"}, refused = {"geschutzwagen_luft_squad"}},
+			{name = "tankhunter_heavy", upgrades = with(PEU .. "pe_tank_destroyer.lua", HEAVY_ARMS, TD), refused = {"jagdpanther_squad_build_pe", "jagdtiger_squad"}},
+			{name = "luftwaffe_alone", upgrades = {PEU .. "pe_luftwaffe_support.lua"}, refused = {"panther_ausfd_squad", "hedgefire_bk_panzer_iv_squad"}},
+			{name = "luftwaffe", upgrades = with(PEU .. "pe_luftwaffe_support.lua", LW), refused = {"geschutzwagen_luft_squad"}},
 			{name = "reward_250_8", upgrades = {PEU .. "upgrade_panzer_elite_250_8.lua"}, refused = {"hedgefire_bk_250_sniper_halftrack_squad"}},
 			{name = "reward_250_9", upgrades = {PEU .. "upgrade_panzer_elite_250_9.lua"}, refused = {"hedgefire_bk_222_armored_car_squad"}},
 			{name = "reward_234_4", upgrades = {PEU .. "upgrade_panzer_elite_234_4.lua"}},
 			{name = "reward_geschuetzwagen", upgrades = {PEU .. "upgrade_panzer_elite_geschuetzwagen.lua"}},
-			{name = "luftwaffe_geschuetzwagen", upgrades = {PEU .. "pe_luftwaffe_support.lua", PEU .. "upgrade_panzer_elite_geschuetzwagen.lua"},
+			{name = "luftwaffe_geschuetzwagen", upgrades = with(PEU .. "pe_luftwaffe_support.lua", PEU .. "upgrade_panzer_elite_geschuetzwagen.lua", LW),
 				refused = {"marderiii_luft_squad"}},
-			{name = "tankhunter_jpz4_l48", upgrades = {PEU .. "pe_tank_destroyer.lua", PEU .. "upgrade_panzer_elite_jpz4_l48.lua"}, refused = {"hetzer_squad_build_pe"}},
-			{name = "tankhunter_panzer4_j", upgrades = {PEU .. "pe_tank_destroyer.lua", PEU .. "upgrade_panzer_elite_panzer4_ausf_j.lua"},
+			{name = "tankhunter_jpz4_l48", upgrades = with(PEU .. "pe_tank_destroyer.lua", PEU .. "upgrade_panzer_elite_jpz4_l48.lua", TD), refused = {"hetzer_squad_build_pe"}},
+			{name = "tankhunter_panzer4_j", upgrades = with(PEU .. "pe_tank_destroyer.lua", PEU .. "upgrade_panzer_elite_panzer4_ausf_j.lua", TD),
 				refused = {"panzer_iv_ausf_g_squad"}},
-			{name = "tankhunter_tiger", upgrades = {PEU .. "pe_tank_destroyer.lua", HEAVY_ARMS, PEU .. "upgrade_pe_tiger.lua"}, refused = {"tiger_squad_late"}},
-			{name = "tankhunter_kingtiger", upgrades = {PEU .. "pe_tank_destroyer.lua", HEAVY_ARMS, PEU .. "upgrade_pe_kingtiger.lua"}, refused = {"tiger_ace_squad"}},
-			{name = "scorched_nashorn", upgrades = {PEU .. "pe_scorched_earth.lua", LIGHT_ARMS, PEU .. "upgrade_pe_nashorn.lua"},
+			{name = "tankhunter_tiger", upgrades = with(PEU .. "pe_tank_destroyer.lua", HEAVY_ARMS, PEU .. "upgrade_pe_tiger.lua", TD), refused = {"tiger_squad_late"}},
+			{name = "tankhunter_kingtiger", upgrades = with(PEU .. "pe_tank_destroyer.lua", HEAVY_ARMS, PEU .. "upgrade_pe_kingtiger.lua", TD), refused = {"tiger_ace_squad"}},
+			{name = "scorched_nashorn", upgrades = with(PEU .. "pe_scorched_earth.lua", LIGHT_ARMS, PEU .. "upgrade_pe_nashorn.lua", SE),
 				refused = {"sdkfz_184_ferdinand_elefant_squad"}},
 		},
 		-- The research Blitzkrieg sells in the Logistik Kompanie, which five of its vehicles require: held by the AI;

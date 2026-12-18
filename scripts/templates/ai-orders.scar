@@ -34,6 +34,8 @@
 -- - bursts (data.bursts): a Goliath goes off among enemies.
 -- - supplies (data.supplies): a building's order that turns munitions into what the player lacks, given while he has less of it
 --   than `below` and more munitions than `keep`, every `supply_again` seconds at most.
+-- - strikes (data.strikes): a building's order aimed at the enemy (the Panzer Elite HQ's butterfly bombs), at the enemy squad its
+--   player sees nearest to the building within `range` m, while he has more munitions than `keep`, every `strike_again` seconds at most.
 -- An error stops this rule only and is reported in the SCAR log (Hedgefire_AIOrders_Tick).
 ----------------------------------------------------------------------------------------------------
 
@@ -292,16 +294,50 @@ local function look_at_supplies(data, now, player)
 	end
 end
 
+-- A building's order aimed at the enemy squad its player sees nearest to it.
+local function look_at_strikes(data, now, player)
+	if Player_GetResource(player, RT_Munition) <= 0 then return end
+	for i = 1, table.getn(data.strikes) do
+		local strike = data.strikes[i]
+		if Player_GetResource(player, RT_Munition) > strike.keep then
+			local done = false
+			EGroup_ForEach(Player_GetEntities(player), function(gid, idx, entity)
+				if done or not strike.from[BP_GetID(Entity_GetBlueprint(entity))] or Entity_GetBuildingProgress(entity) < 1 then return end
+				local here, best, best_distance = Entity_GetPosition(entity), nil, strike.range
+				for p = 1, World_GetPlayerCount() do
+					local other = World_GetPlayerAt(p)
+					if Player_GetRelationship(player, other) == R_ENEMY then
+						SGroup_ForEach(Player_GetSquads(other), function(gid2, idx2, squad)
+							if Squad_Count(squad) > 0 and Player_CanSeeSquad(player, squad, false) then
+								local away = distance(here, Squad_GetPosition(squad))
+								if away < best_distance then best, best_distance = squad, away end
+							end
+						end)
+					end
+				end
+				if best ~= nil then
+					done = true
+					Cmd_Ability(target_entity(entity), strike.ability, target_squad(best))
+					count("strike")
+				end
+			end)
+		end
+	end
+end
+
 function Hedgefire_AIOrders_Step()
 	local data = Hedgefire_AIOrders
 	local now = World_GetGameTime()
 	local supplying = now - (data.supplied or -1000) >= data.supply_again
 	if supplying then data.supplied = now end
+	local striking = now - (data.struck or -1000) >= data.strike_again
+	if striking then data.struck = now end
 	data.turn = math.mod(data.turn + 1, data.parts)
 	for p = 1, World_GetPlayerCount() do
 		local player = World_GetPlayerAt(p)
 		if AI_IsAIPlayer(player) then
 			if supplying then look_at_supplies(data, now, player) end
+			if striking then look_at_strikes(data, now, player) end
 			SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
 				if math.mod(Squad_GetGameID(squad), data.parts) == data.turn then look(data, now, player, squad) end
 			end)
@@ -328,6 +364,11 @@ function Hedgefire_AIOrders_Init()
 	for i, command in ipairs({SQUADSTATEID_Move, SQUADSTATEID_Capture, SQUADSTATEID_CaptureTeamWeapon, SQUADSTATEID_Construction, SQUADSTATEID_DefuseMine,
 		SQUADSTATEID_Load, SQUADSTATEID_Patrol, SQUADSTATEID_PickUpSlotItem, SQUADSTATEID_PlaceCharges, SQUADSTATEID_Retreat, SQUADSTATEID_Unload}) do
 		data.away[command] = true
+	end
+	for i = 1, table.getn(data.strikes) do
+		local strike = data.strikes[i]
+		strike.from = {}
+		for j = 1, table.getn(strike.buildings) do strike.from[BP_GetID(strike.buildings[j])] = true end
 	end
 	data.is_plane = {}
 	for i = 1, table.getn(data.planes) do data.is_plane[BP_GetID(data.planes[i])] = true end
