@@ -3,7 +3,7 @@
  "design": "docs/veterancy.md",
  "revision": 2,
  "summary": {
-  "squads": 447,
+  "squads": 465,
   "written_here": 239,
   "written_by_other_builds": [
    "sbps/races/allies/soldiers/engineer_infantry.rgd",
@@ -26,6 +26,7 @@
    "sbps/races/allies/soldiers/engineer_infantry_combat.rgd",
    "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
    "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
+   "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
    "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
    "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.rgd",
    "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.rgd",
@@ -89,6 +90,8 @@
    "sbps/races/allies/vehicles/stuart_squad.rgd",
    "sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd",
    "sbps/races/allies/vehicles/wc54_dodge_squad.rgd",
+   "sbps/races/axis/soldiers/feldarzt_squad_triage.rgd",
+   "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.rgd",
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
@@ -105,10 +108,18 @@
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
+   "sbps/races/axis/soldiers/hedgefire_bk_stormtrooper_squad.rgd",
+   "sbps/races/axis/soldiers/panzerabwehr_squad.rgd",
+   "sbps/races/axis/soldiers/panzerkommandant_squad.rgd",
    "sbps/races/axis/soldiers/panzerkommandant_squad_def.rgd",
    "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
    "sbps/races/axis/soldiers/stormtrooper_command_squad.rgd",
    "sbps/races/axis/soldiers/stormtrooper_demolition_squad.rgd",
+   "sbps/races/axis/soldiers/stormtrooper_reinforcement_blitz_squad.rgd",
+   "sbps/races/axis/soldiers/stormtrooper_squad_barracks.rgd",
+   "sbps/races/axis/soldiers/stormtrooper_urban_squad.rgd",
+   "sbps/races/axis/soldiers/volksstrum_squad.rgd",
+   "sbps/races/axis/soldiers/volksstrum_squad_hq.rgd",
    "sbps/races/axis/vehicles/37mm_pak36.rgd",
    "sbps/races/axis/vehicles/75mm_leig18.rgd",
    "sbps/races/axis/vehicles/75mm_pak40.rgd",
@@ -123,9 +134,11 @@
    "sbps/races/axis/vehicles/halftrack_squad_pak36.rgd",
    "sbps/races/axis/vehicles/halftrack_squad_pak40.rgd",
    "sbps/races/axis/vehicles/halftrack_squad_pzb41.rgd",
+   "sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.rgd",
    "sbps/races/axis/vehicles/hedgefire_bk_axis_schwimmwagen.rgd",
    "sbps/races/axis/vehicles/hedgefire_bk_halftrack_squad_flammenwerfer.rgd",
    "sbps/races/axis/vehicles/hedgefire_bk_halftrack_squad_stuka.rgd",
+   "sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.rgd",
    "sbps/races/axis/vehicles/hedgefire_bk_motorcycle_squad.rgd",
    "sbps/races/axis/vehicles/hedgefire_bk_opel_blitz_squad.rgd",
    "sbps/races/axis/vehicles/hedgefire_bk_ostwind_flak_panzer_squad.rgd",
@@ -134,11 +147,15 @@
    "sbps/races/axis/vehicles/hedgefire_bk_stug_iv_squad_upgrade.rgd",
    "sbps/races/axis/vehicles/hedgefire_bk_tiger_ace_squad.rgd",
    "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad.rgd",
+   "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad_spg_ace.rgd",
+   "sbps/races/axis/vehicles/howitzer_single_squad.rgd",
    "sbps/races/axis/vehicles/jagdpanzer_iv_l48_squad.rgd",
    "sbps/races/axis/vehicles/jagdpanzer_iv_l70_a_squad.rgd",
    "sbps/races/axis/vehicles/moebelwagen_flak_panzer_squad.rgd",
    "sbps/races/axis/vehicles/panther_squad_d.rgd",
+   "sbps/races/axis/vehicles/panther_squad_g_ace.rgd",
    "sbps/races/axis/vehicles/panzerwerfer42_squad.rgd",
+   "sbps/races/axis/vehicles/panzer_iii_n_callin_squad.rgd",
    "sbps/races/axis/vehicles/panzer_iii_n_squad.rgd",
    "sbps/races/axis/vehicles/panzer_iv_ausf_e_squad.rgd",
    "sbps/races/axis/vehicles/panzer_iv_ausf_h_squad.rgd",
@@ -154,6 +171,7 @@
    "sbps/races/axis/vehicles/sturmtiger_squad.rgd",
    "sbps/races/axis/vehicles/tiger_ace_reward.rgd",
    "sbps/races/axis/vehicles/tiger_squad_late.rgd",
+   "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
    "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
    "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.rgd",
    "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis_76mm.rgd",
@@ -216,18 +234,18 @@
    "sbps/races/axis_panzer_elite/vehicles/wespe_squad.rgd"
   ],
   "kinds": {
-   "line_infantry": 93,
+   "line_infantry": 102,
    "machine_gun": 21,
-   "anti_tank_gun": 57,
-   "artillery": 67,
-   "light_vehicle": 115,
+   "anti_tank_gun": 58,
+   "artillery": 72,
+   "light_vehicle": 116,
    "sniper": 7,
-   "tank": 85,
+   "tank": 87,
    "officer": 2
   },
   "earning": {
-   "combat": 219,
-   "panzer_elite_paths": 116,
+   "combat": 236,
+   "panzer_elite_paths": 117,
    "purchase": 112
   },
   "purchases": 8,
@@ -666,7 +684,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/officer_squad.rgd",
-   "sha256": "0d75222e0a9270f496107a7f66728c956267a092d6487bc3ab3fda01d6ed04e3"
+   "sha256": "e908e9e7deb2ce86870c1f1102e73019d801efc0656af0a9bbf772edb53560d7"
   },
   {
    "file": "sbps/races/axis/soldiers/sniper.rgd",
@@ -870,7 +888,7 @@
   },
   {
    "file": "sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd",
-   "sha256": "cf9372fb7907d6cc81d00c2a3f0f80a13e754925ef14c4ba0c5b47d0e7da14a9"
+   "sha256": "2a41099523d6e2287e7d4961da00c6e45425a32b565bd69bb3e831d0497bf473"
   },
   {
    "file": "sbps/races/axis/vehicles/panther_sp_m12_squad.rgd",
@@ -878,11 +896,11 @@
   },
   {
    "file": "sbps/races/axis/vehicles/panther_squad.rgd",
-   "sha256": "f5ba683b06ecfb2c1f5a1a81221d26804d5cc1ce7afac3d4784c777b1623e2be"
+   "sha256": "f0bce43247a8cd6e5b08cd368bbcc56a8d205be1fc16efae212673573537c317"
   },
   {
    "file": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
-   "sha256": "5a80d85afe35f329077864d7b9e4fc01a33bf2a6daca184ff7b04cae6ab84d91"
+   "sha256": "e6fb7f05f6cfae45875f8ada4b55e88a576c69dec9040c6d64da3fe48a77fd88"
   },
   {
    "file": "sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.rgd",
@@ -914,7 +932,7 @@
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad.rgd",
-   "sha256": "3533c109773d686f34c1ef37cea472d01329b209486802a8785cec19c015bac1"
+   "sha256": "bf7638c352a886ff241df26fefa04a3d3c187eafad997103d40b3ca908ec3048"
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad_sp_heavycrush.rgd",
@@ -922,7 +940,7 @@
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad_upgrade.rgd",
-   "sha256": "4b76d2169f664c6b2e076168a712004b2cb5bd69410f9a27f99b0e129930bc46"
+   "sha256": "a15dbd7d5439a0351d3621e9e46ca0212177d383479897634ee6e4c16c641052"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_ace_squad.rgd",
@@ -1058,7 +1076,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/officer_squad.rgd",
-   "sha256": "ba6ef119836602b887b952ef620240bf31b7913915be7287df6415e53e2e13d1"
+   "sha256": "140a0e5f885b1a57a42d1890494b53dec4597ce5f6fa34cdbf055e4b2b912072"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
@@ -8341,6 +8359,36 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
+   "kind": "artillery",
+   "earning": "combat",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "range_weapon_modifier x1.5 @hardpoint_02 (range x1.5 stock (hardpoint_02))",
+    "range_weapon_modifier x1.5 @hardpoint_03 (range x1.5 stock (hardpoint_03))",
+    "ability_max_range_modifier +112.5 @axis_howitzer_barrage_ability (range 225 -> 337.5 axis_howitzer_barrage_ability)",
+    "ability_max_range_modifier +125 @axis_howitzer_barrage_ability_fern (range 250 -> 375 axis_howitzer_barrage_ability_fern)",
+    "ability_max_range_modifier +112.5 @axis_howitzer_barrage_ability_nebel (range 225 -> 337.5 axis_howitzer_barrage_ability_nebel)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability (recharge x0.7 axis_howitzer_barrage_ability)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability_fern (recharge x0.7 axis_howitzer_barrage_ability_fern)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability_nebel (recharge x0.7 axis_howitzer_barrage_ability_nebel)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
    "kind": "anti_tank_gun",
    "earning": "combat",
@@ -9938,6 +9986,61 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis/soldiers/feldarzt_squad_triage.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    10,
+    20,
+    35,
+    65,
+    125
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "max_squad_size_modifier x1.625 (one more soldier (2 -> 3, total 2 -> 3))",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
+   "kind": "artillery",
+   "earning": "combat",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "range_weapon_modifier x1.5 @hardpoint_02 (range x1.5 stock (hardpoint_02))",
+    "range_weapon_modifier x1.5 @hardpoint_03 (range x1.5 stock (hardpoint_03))",
+    "ability_max_range_modifier +112.5 @axis_howitzer_barrage_ability (range 225 -> 337.5 axis_howitzer_barrage_ability)",
+    "ability_max_range_modifier +125 @axis_howitzer_barrage_ability_fern (range 250 -> 375 axis_howitzer_barrage_ability_fern)",
+    "ability_max_range_modifier +112.5 @axis_howitzer_barrage_ability_nebel (range 225 -> 337.5 axis_howitzer_barrage_ability_nebel)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability (recharge x0.7 axis_howitzer_barrage_ability)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability_fern (recharge x0.7 axis_howitzer_barrage_ability_fern)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability_nebel (recharge x0.7 axis_howitzer_barrage_ability_nebel)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
    "kind": "anti_tank_gun",
    "earning": "combat",
@@ -10358,6 +10461,83 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis/soldiers/hedgefire_bk_stormtrooper_squad.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "max_squad_size_modifier x1.225 (one more soldier (5 -> 6, total 6 -> 7))",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/soldiers/panzerabwehr_squad.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    10,
+    20,
+    40,
+    80,
+    160
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "health_maximum_modifier x1.25 (health times 1.25)",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)",
+    "note: one more soldier impossible (rows 2+2: no factor raises only the largest row); fallback health times 1.25"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/soldiers/panzerkommandant_squad.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "health_maximum_modifier x1.25 (health times 1.25)",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)",
+    "note: one more soldier impossible (a squad of one soldier); fallback health times 1.25"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis/soldiers/panzerkommandant_squad_def.rgd",
    "kind": "line_infantry",
    "earning": "combat",
@@ -10454,6 +10634,131 @@
    ],
    "rank5": [
     "max_squad_size_modifier x1.3125 (one more soldier (4 -> 5, total 4 -> 5))",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/soldiers/stormtrooper_reinforcement_blitz_squad.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "max_squad_size_modifier x1.225 (one more soldier (5 -> 6, total 6 -> 7))",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/soldiers/stormtrooper_squad_barracks.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "max_squad_size_modifier x1.225 (one more soldier (5 -> 6, total 6 -> 7))",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/soldiers/stormtrooper_urban_squad.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "max_squad_size_modifier x1.225 (one more soldier (5 -> 6, total 6 -> 7))",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/soldiers/volksstrum_squad.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    6,
+    12,
+    24,
+    48,
+    96
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "max_squad_size_modifier x1.275 (one more soldier (4 -> 5, total 5 -> 6))",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/soldiers/volksstrum_squad_hq.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    6,
+    12,
+    24,
+    48,
+    96
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "max_squad_size_modifier x1.275 (one more soldier (4 -> 5, total 5 -> 6))",
     "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
@@ -10798,6 +11103,29 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.rgd",
+   "kind": "anti_tank_gun",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "weapon_penetration_modifier x1.25 @hardpoint_01 (penetration times 1.25)",
+    "received_damage_modifier x0.85 (received_damage times 0.85)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis/vehicles/hedgefire_bk_axis_schwimmwagen.rgd",
    "kind": "light_vehicle",
    "earning": "combat",
@@ -10869,6 +11197,36 @@
     "ability_max_range_modifier +67.5 @axis_stuka_zu_fuss_rocket_halftrack_incendiary (range 135 -> 202.5 axis_stuka_zu_fuss_rocket_halftrack_incendiary)",
     "ability_recharge_time_modifier x0.7 @axis_stuka_zu_fuss_rocket_halftrack (recharge x0.7 axis_stuka_zu_fuss_rocket_halftrack)",
     "ability_recharge_time_modifier x0.7 @axis_stuka_zu_fuss_rocket_halftrack_incendiary (recharge x0.7 axis_stuka_zu_fuss_rocket_halftrack_incendiary)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.rgd",
+   "kind": "artillery",
+   "earning": "combat",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "range_weapon_modifier x1.5 @hardpoint_02 (range x1.5 stock (hardpoint_02))",
+    "range_weapon_modifier x1.5 @hardpoint_03 (range x1.5 stock (hardpoint_03))",
+    "ability_max_range_modifier +112.5 @axis_howitzer_barrage_ability (range 225 -> 337.5 axis_howitzer_barrage_ability)",
+    "ability_max_range_modifier +125 @axis_howitzer_barrage_ability_fern (range 250 -> 375 axis_howitzer_barrage_ability_fern)",
+    "ability_max_range_modifier +112.5 @axis_howitzer_barrage_ability_nebel (range 225 -> 337.5 axis_howitzer_barrage_ability_nebel)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability (recharge x0.7 axis_howitzer_barrage_ability)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability_fern (recharge x0.7 axis_howitzer_barrage_ability_fern)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability_nebel (recharge x0.7 axis_howitzer_barrage_ability_nebel)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -11070,6 +11428,61 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad_spg_ace.rgd",
+   "kind": "tank",
+   "earning": "combat",
+   "thresholds": [
+    25,
+    55,
+    90,
+    160,
+    300
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "reload_weapon_modifier x0.8696 @hardpoint_01 (reload_rate times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "received_penetration_modifier x0.9 (received_penetration times 0.9)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "health_maximum_modifier x1.2 (health times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/vehicles/howitzer_single_squad.rgd",
+   "kind": "artillery",
+   "earning": "combat",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "range_weapon_modifier x1.5 @hardpoint_02 (range x1.5 stock (hardpoint_02))",
+    "range_weapon_modifier x1.5 @hardpoint_03 (range x1.5 stock (hardpoint_03))",
+    "ability_max_range_modifier +112.5 @axis_howitzer_barrage_ability (range 225 -> 337.5 axis_howitzer_barrage_ability)",
+    "ability_max_range_modifier +125 @axis_howitzer_barrage_ability_fern (range 250 -> 375 axis_howitzer_barrage_ability_fern)",
+    "ability_max_range_modifier +112.5 @axis_howitzer_barrage_ability_nebel (range 225 -> 337.5 axis_howitzer_barrage_ability_nebel)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability (recharge x0.7 axis_howitzer_barrage_ability)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability_fern (recharge x0.7 axis_howitzer_barrage_ability_fern)",
+    "ability_recharge_time_modifier x0.7 @axis_howitzer_barrage_ability_nebel (recharge x0.7 axis_howitzer_barrage_ability_nebel)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis/vehicles/jagdpanzer_iv_l48_squad.rgd",
    "kind": "tank",
    "earning": "combat",
@@ -11169,6 +11582,31 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis/vehicles/panther_squad_g_ace.rgd",
+   "kind": "tank",
+   "earning": "combat",
+   "thresholds": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "reload_weapon_modifier x0.8696 @hardpoint_01 (reload_rate times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "received_penetration_modifier x0.9 (received_penetration times 0.9)"
+   ],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "health_maximum_modifier x1.2 (health times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis/vehicles/panzerwerfer42_squad.rgd",
    "kind": "light_vehicle",
    "earning": "combat",
@@ -11187,6 +11625,30 @@
    ],
    "rank5": [
     "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/vehicles/panzer_iii_n_callin_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
     "received_damage_modifier x0.85 (received_damage times 0.85)",
     "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
    ],
@@ -11558,6 +12020,30 @@
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
     "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
+   "kind": "artillery",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    15,
+    30,
+    60,
+    120,
+    240
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
+    "range_weapon_modifier x1.5 @hardpoint_02 (range x1.5 stock (hardpoint_02))",
+    "range_weapon_modifier x1.5 @hardpoint_03 (range x1.5 stock (hardpoint_03))",
+    "ability_max_range_modifier +112.5 @axis_howitzer_barrage_ability (range 225 -> 337.5 axis_howitzer_barrage_ability)",
+    "ability_max_range_modifier +125 @axis_howitzer_barrage_ability_fern (range 250 -> 375 axis_howitzer_barrage_ability_fern)",
+    "ability_max_range_modifier +112.5 @axis_howitzer_barrage_ability_nebel (range 225 -> 337.5 axis_howitzer_barrage_ability_nebel)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },

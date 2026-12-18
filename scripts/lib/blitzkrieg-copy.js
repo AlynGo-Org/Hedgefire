@@ -9,7 +9,8 @@
 //   stock paths of `context.fromBlitzkrieg`, whose Blitzkrieg version is copied), each at
 //   `context.copyPath(relative)` (its own path, or under the stock prefix where a stock file has that
 //   path), every reference to a copied file moved to the copy; returns the copy path. `edit(data)` runs
-//   first (what it replaces is neither copied nor named). A name of `context.references` is replaced by
+//   first (what it replaces is neither copied nor named); `context.edit(relative, data)` before it, for every file wherever the walk
+//   meets it. A name of `context.references` is replaced by
 //   the file it means, and a name with the binary extension (.rgd) by its .lua name; a field naming a file
 //   of `context.drop` is emptied; Blitzkrieg's UCS ids become ids from `context.firstStringId` on, in order
 //   of first use.
@@ -150,6 +151,7 @@ function createCopier(context) {
       // names to entities, guns, projectiles and slot items, one leading to the next.
       else if (BINARY_NAME.test(leaf.value)) leaf.value = leaf.value.replace(/\.rgd$/i, '.lua');
     });
+    context.edit?.(relative, data);
     if (edit) edit(data);
     const entry = {relative: target, from: relative, original, data, gates: applyGates(data), dropped: []};
     files.set(target, entry);  // before the walk: references may loop

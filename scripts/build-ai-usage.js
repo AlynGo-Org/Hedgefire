@@ -125,8 +125,14 @@ const entries = [...squads].sort(([a], [b]) => (a < b ? -1 : 1)).map(([squad, ow
   if (own.board) parts.push('board = true');
   return `\t\t{${parts.join(', ')}},`;
 });
+const RESOURCES = {manpower: 'RT_Manpower', munition: 'RT_Munition', fuel: 'RT_Fuel'};
+for (const supply of orders.supplies ?? []) {
+  assert(read(file(supply.ability)), `config/ai-usage.json supplies: no ability ${supply.ability}`);
+  assert(read(supply.building) && RESOURCES[supply.resource], `config/ai-usage.json supplies: ${supply.building}, ${supply.resource}`);
+}
 const scarData = [
   ...Object.entries(orders.times).map(([name, value]) => `\t${name} = ${value},`),
+  `\tsupplies = {`, ...(orders.supplies ?? []).map(supply => `\t\t{building = BP_GetEntityBlueprint("${lua(supply.building)}"), ability = ${ability(file(supply.ability))}, resource = "${RESOURCES[supply.resource]}", below = ${supply.below}, keep = ${supply.keep}},`), '\t},',
   `\torders = {  -- ${entries.length} squads`, ...entries, '\t},',
   `\tplanes = {`, ...[...planes].sort().map(relative => `\t\tBP_GetEntityBlueprint("${lua(relative)}"),`), '\t},',
 ].join('\n') + '\n';

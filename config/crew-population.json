@@ -21,6 +21,8 @@
     "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd",
     "ebps/races/allies/buildings/mortar_gun_nest.rgd",
     "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
+    "ebps/races/axis/buildings/88_gun_nest.rgd",
+    "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd",
     "ebps/races/axis/buildings/howitzer_gun_nest.rgd"
   ],
   "free_crews_note": "The anti-aircraft guns an Axis HQ starts with cost no population, men and gun, as in the stock game. The Panzer Elite's share their crewman with the guns a player makes, so they take a copy of him that stays free.",

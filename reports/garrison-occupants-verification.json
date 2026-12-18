@@ -5,7 +5,7 @@
   "structures": 297,
   "houses": 251,
   "headquarters": 35,
-  "squads": 303,
+  "squads": 319,
   "occupants": {
     "use_building_target_scan_radius": false,
     "note": "The engine module reads this flag in one place (0x1025C850, from the hold's search for its occupants' targets, 0x1025CCF0): on, the stock value of every structure but the British slit trench and two houses, the structure looks for targets only as far as it sees itself (a house 50 m, plus its half extent); off, as far as the farthest weapon inside reaches. A five-star sniper in a house with it on shot at once at 45 m and never at 70 m or beyond; with it off at once at every distance to 110 m (probe_garrison_flag run 20261216T080009Z)."
@@ -2755,6 +2755,10 @@
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
+      "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
@@ -2903,6 +2907,10 @@
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
+      "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
@@ -3027,6 +3035,14 @@
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
+      "file": "sbps/races/axis/soldiers/feldarzt_squad_triage.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
@@ -3091,6 +3107,18 @@
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
+      "file": "sbps/races/axis/soldiers/hedgefire_bk_stormtrooper_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/panzerabwehr_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/panzerkommandant_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
       "file": "sbps/races/axis/soldiers/panzerkommandant_squad_def.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
@@ -3107,11 +3135,47 @@
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
+      "file": "sbps/races/axis/soldiers/stormtrooper_reinforcement_blitz_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/stormtrooper_squad_barracks.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/stormtrooper_urban_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/volksstrum_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/volksstrum_squad_hq.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
       "file": "sbps/races/axis/vehicles/75mm_leig18.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
       "file": "sbps/races/axis/vehicles/75mm_pak40.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/howitzer_single_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {

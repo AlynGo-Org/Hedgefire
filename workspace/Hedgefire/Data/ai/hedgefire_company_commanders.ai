@@ -85,3 +85,52 @@ s_player_ability_defs_coh[TRACE_ALLIES_COMMONWEALTH][BP_GetID(UPG.COMMANDER_TREE
 		ABILITY.CW.HQ_REINFORCE,
 	},
 }
+
+-- The Wehrmacht (2026-12-18). Blitzkrieg's tables name its own constants; these are Hedgefire's copies. The Manpower Blitz and the Fuel
+-- Supplies are orders of the HQ in Blitzkrieg, which this table cannot give: the AI orders rule does (Data/scar/hedgefire_ai_orders.scar,
+-- supplies). The Registered Artillery and the Propaganda War the stock rules aim at a point being taken from the AI
+-- (ai/player_abilities.ai): they name Hedgefire's copies below, and the node that opens them.
+ABILITY.COMMANDER_TREE.AXIS.DEFENSIVE_ARTILLERY = ability("hedgefire_bk_axis_off_map_defensive_bombardment_player_level")
+ABILITY.COMMANDER_TREE.AXIS.PROPAGANDA_WAR = ability("hedgefire_bk_rout_ability")
+CT_AXIS.DEFENSE_11 = BP_GetUpgradeBlueprint("upgrade/axis_defense_33.lua")
+s_player_ability_defs_coh[TRACE_AXIS][BP_GetID(UPG.COMMANDER_TREE.AXIS.DEFENSE)] = {
+	munition_abilities = {
+		ability("hedgefire_bk_for_the_fatherland"),
+		ability("axis_150mm_offmap_barrage"),
+	},
+	production_abilities = {
+	},
+}
+s_player_ability_defs_coh[TRACE_AXIS][BP_GetID(UPG.COMMANDER_TREE.AXIS.BLITZKRIEG)] = {
+	munition_abilities = {
+		ability("hedgefire_bk_blitzkrieg_tactics"),
+		ability("axis_air_strike_ability_bombing_stuka"),
+	},
+	production_abilities = {
+		ability("hedgefire_bk_axis_stormtrooper_ability"),
+		ability("axis_stormtrooper_backup_ability"),
+		ability("axis_stormtrooper_demolition_ability"),
+		ability("hedgefire_bk_axis_stormtrooper_ability_with_stug"),
+		ability("axis_stormtrooper_ability_with_panther"),
+	},
+}
+s_player_ability_defs_coh[TRACE_AXIS][BP_GetID(UPG.COMMANDER_TREE.AXIS.PROPAGANDA)] = {
+	munition_abilities = {
+		ability("hedgefire_bk_axis_for_the_fuhrer"),
+		ability("hedgefire_bk_axis_280mm_rocket_barrage"),
+		ability("sector_propaganda"),
+		ability("sector_propaganda_lvl2"),
+		ability("sector_propaganda_lvl3"),
+		ability("sector_propaganda_lvl4"),
+		ability("rout_ability_lvl2"),
+		ability("rout_ability_lvl3"),
+		ability("rout_ability_lvl4"),
+	},
+	production_abilities = {
+		ability("hedgefire_bk_axis_stormtrooper_ability_with_tiger"),
+		ability("axis_conscription_phase_1"),
+		ability("axis_conscription_phase_2"),
+		ability("axis_conscription_phase_3"),
+		ability("axis_conscription_phase_4"),
+	},
+}

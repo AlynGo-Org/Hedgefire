@@ -252,7 +252,7 @@
       "gives": [
         "slot_item/axis_panzerschreck.rgd"
       ],
-      "squads": 10,
+      "squads": 15,
       "written": true,
       "companion": null
     },
@@ -283,7 +283,7 @@
         "slot_item/axis_mp44.rgd",
         "slot_item/axis_mp44.rgd"
       ],
-      "squads": 3,
+      "squads": 5,
       "written": true,
       "companion": null
     },
@@ -929,6 +929,24 @@
       "cells": {
         "anti_tank": 9,
         "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": null
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -2025,7 +2043,7 @@
         1
       ],
       "cells": {
-        "anti_tank": 7,
+        "anti_tank": 11,
         "machine_gun": 12
       },
       "companions": [],
@@ -2446,6 +2464,24 @@
       "companions": [],
       "upgrade_count_unlimited": false,
       "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": null
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
@@ -3522,6 +3558,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/soldiers/feldarzt_squad_triage.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        2,
+        2
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/soldiers/flame_test_squad.rgd",
       "can_pick_up": [
         false,
@@ -3729,6 +3783,24 @@
       "cells": {
         "anti_tank": 7,
         "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": null
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4113,6 +4185,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/soldiers/hedgefire_bk_stormtrooper_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/soldiers/knights_cross_holder.rgd",
       "can_pick_up": [
         true,
@@ -4197,6 +4287,42 @@
       "cells": {
         "anti_tank": 7,
         "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/panzerabwehr_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 11,
+        "machine_gun": 10
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/panzerkommandant_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        1,
+        1
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4401,6 +4527,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/soldiers/stormtrooper_reinforcement_blitz_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
       "can_pick_up": [
         true,
@@ -4413,6 +4557,42 @@
       "cells": {
         "anti_tank": 7,
         "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/stormtrooper_squad_barracks.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/stormtrooper_urban_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        6,
+        6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4689,6 +4869,42 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/soldiers/volksstrum_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/volksstrum_squad_hq.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/vehicles/150mm_nebelwerfer.rgd",
       "can_pick_up": [
         true,
@@ -4815,6 +5031,42 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": null
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/howitzer_single_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": null
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/vehicles/howitzer_squad.rgd",
       "can_pick_up": [
         true,
@@ -4917,6 +5169,24 @@
       "cells": {
         "anti_tank": 9,
         "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": null
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -5383,8 +5653,8 @@
         1
       ],
       "cells": {
-        "anti_tank": 7,
-        "machine_gun": 12
+        "anti_tank": 12,
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -5609,13 +5879,19 @@
   ],
   "squads_without_a_drop_cell": [
     "sbps/races/allies/soldiers/engineer_infantry_combat.rgd",
+    "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
+    "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
     "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_mortar_squad.rgd",
     "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_piat_squad.rgd",
+    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
     "sbps/races/axis/soldiers/stormtrooper_demolition_squad.rgd",
     "sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
     "sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
     "sbps/races/axis/soldiers/villers_bocage_crew_squad.rgd",
-    "sbps/races/axis/soldiers/villers_bocage_voss_squad.rgd"
+    "sbps/races/axis/soldiers/villers_bocage_voss_squad.rgd",
+    "sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.rgd",
+    "sbps/races/axis/vehicles/howitzer_single_squad.rgd",
+    "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd"
   ],
   "abilities": [
     "abilities/hedgefire_drop_bazooka_7.rgd",
@@ -6453,7 +6729,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_squad_weapons.scar",
-      "sha256": "b371b59ad04437d977d8f6870acf2f0856902bc7defb32602fdd4e44f82f843e"
+      "sha256": "065550dfee8e050b8ba115883a2814931e653c6b667702357ffc1dfdc36ddb98"
     },
     {
       "file": "Data/scar/scarutil.scar",

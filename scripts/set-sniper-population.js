@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
+const companyCommanders = require('./lib/company-commanders');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -16,11 +17,15 @@ const POPULATION = ['population_ext', 'personnel_pop'];
 
 const results = config.entities.map(relative => {
   const original = lib.readVanilla(relative);
-  const candidate = lib.buildFloatFile(relative, plan);
+  let candidate = lib.buildFloatFile(relative, plan);
+  // What a commander node gives him (scripts/lib/company-commanders.js: the Wehrmacht's Cover & Combat Training).
+  const data = lib.parse(candidate).gameData;
+  const trained = companyCommanders.regate(relative, data) !== null;
+  if (trained) candidate = lib.rebuild(candidate, data);
   assert.equal(lib.fieldAt(lib.parse(candidate).gameData, POPULATION).value, config.to);
   // Population-only builds from before the shared plan are a known earlier state.
   const populationOnly = lib.patchFloats(original, plan.get(relative).filter(edit => edit.feature === 'sniper-population'));
-  return {relative, original, candidate, previous: [populationOnly],
+  return {relative, original, candidate, previous: [populationOnly, lib.buildFloatFile(relative, plan)], trained,
     other_edits: plan.get(relative).filter(edit => edit.feature !== 'sniper-population').map(edit => edit.route.join('.'))};
 });
 
@@ -54,9 +59,9 @@ for (const item of results) {
 }
 
 const report = {ok: true, base: 'Original Tales of Valor 2.602', field: 'population_ext.personnel_pop',
-  changed_entities: results.map(({relative, original, candidate, other_edits}) => ({file: relative, before: config.from, after: config.to,
-    original_sha256: lib.sha(original), modified_sha256: lib.sha(candidate), native_bytes_preserved: true, checksum_valid: true,
-    semantic_changes: ['population_ext.personnel_pop', ...other_edits]})),
+  changed_entities: results.map(({relative, original, candidate, other_edits, trained}) => ({file: relative, before: config.from, after: config.to,
+    original_sha256: lib.sha(original), modified_sha256: lib.sha(candidate), native_bytes_preserved: !trained, checksum_valid: true,
+    semantic_changes: ['population_ext.personnel_pop', ...other_edits, ...(trained ? ['ability_ext.abilities (a commander node)'] : [])]})),
   verified_single_sniper_loadouts: loadouts,
   british_commando_sniper: 'Already 1; inherited unchanged', game_started: false,
   runtime_validation: {Campaign: 'Pending fresh mission test', Skirmish: 'User confirmed on 2026-11-07', LAN: 'Pending identical-mod peer test'}};

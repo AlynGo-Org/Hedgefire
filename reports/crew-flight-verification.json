@@ -248,6 +248,18 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
+      "file": "ebps/races/axis/vehicles/hedgefire_bk_88mm_flak_36_at.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/hedgefire_bk_howitzer.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/howitzer_single.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
@@ -256,9 +268,9 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     }
   ],
-  "squads": 136,
+  "squads": 143,
   "capture_squads": 8,
-  "without_retreat": 97,
+  "without_retreat": 104,
   "scar": {
     "module": "Data/scar/hedgefire_crew_flight.scar",
     "import": "import(\"hedgefire_crew_flight.scar\")",
@@ -335,7 +347,7 @@
     },
     {
       "file": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
-      "sha256": "f795c7a2280f5789a8bc93ddb65dc45bb7702651a2cb682815142f3ad0dda0c3"
+      "sha256": "bfeeffff7199143b18630cc651908ed8a93f3f6e3da37037c6a377a7843e62c0"
     },
     {
       "file": "ebps/races/axis/vehicles/88mm_flak_36_at_sp_caen.rgd",
@@ -357,7 +369,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_crew_flight.scar",
-      "sha256": "873e4fb4250f02ded1a3c524bb3c10063f909fc0a7c922d5899c12f1bf37d8de"
+      "sha256": "a19d95eda49f6ca5513dac8b58f20402bfed9af2b2181865fb56ae7eb14c132e"
     },
     {
       "file": "Data/scar/scarutil.scar",

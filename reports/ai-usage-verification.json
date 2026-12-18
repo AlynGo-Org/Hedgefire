@@ -2,8 +2,8 @@
   "ok": true,
   "design": "docs/ai-usage.md",
   "settings": "config/ai-usage.json",
-  "tactics": 44,
-  "squads": 136,
+  "tactics": 47,
+  "squads": 145,
   "unreachable": [
     {
       "squad": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
@@ -19,7 +19,8 @@
     "ebps/races/allies/vehicles/p47_thunderbolt_rockets_villers_bocage.rgd",
     "ebps/races/axis_panzer_elite/vehicles/henschel_attack_aircraft.rgd",
     "ebps/races/axis_panzer_elite/vehicles/henschel_attack_aircraft_ability.rgd",
-    "ebps/races/axis_panzer_elite/vehicles/henschel_ground.rgd"
+    "ebps/races/axis_panzer_elite/vehicles/henschel_ground.rgd",
+    "ebps/races/axis_panzer_elite/vehicles/ju87_stuka_bombs.rgd"
   ],
   "files": [
     {
@@ -86,7 +87,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_ai_orders.scar",
-      "sha256": "86193189c92877b45f855f8c21e534341c9c313cee85e45909bf2654f80629ba"
+      "sha256": "afa5237f9c027672504627f53626dfd2fd826d50772dda470dce899369b8289e"
     },
     {
       "file": "Data/scar/scarutil.scar",

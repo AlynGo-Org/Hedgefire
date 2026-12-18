@@ -23,6 +23,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
+const companyCommanders = require('./lib/company-commanders');
 const scarutil = require('./lib/scarutil');
 const garrisonOccupants = require('./lib/garrison-occupants');
 
@@ -82,9 +83,9 @@ const vehicles = withRadius.filter(point => VEHICLE.test(point.relative) && kind
 const points = withRadius.filter(({relative}) => !vehicles.includes(relative))
   .map(point => ({blueprint: point.relative, radius: point.radius, kind: kindOf(point)}));
 // Points a player upgrade makes: a reinforce_radius_modifier that adds a radius to every entity of a
-// blueprint, from the moment the upgrade's player owns it. The Defensive doctrine's first unlock gives
-// every Wehrmacht bunker 25 m (upgrade/axis_defense_01; the owner's manual test of 2026-12-07,
-// tests/runtime/cases/base_reinforcement_bunker.scar).
+// blueprint, from the moment the upgrade's player owns it. The Defensive doctrine's Upgraded Bunkers give
+// every Wehrmacht bunker 25 m (upgrade/axis_defense_32, the stock tree's axis_defense_01 until 2026-12-17; the owner's
+// manual test of 2026-12-07, tests/runtime/cases/base_reinforcement_bunker.scar).
 const radiusModifiers = (table, found = []) => {
   for (const entry of table?.entries ?? []) {
     if (!entry.value?.entries) continue;
@@ -94,6 +95,7 @@ const radiusModifiers = (table, found = []) => {
   return found;
 };
 for (const upgrade of blueprints('upgrade')) {
+  if (companyCommanders.replacedNode(upgrade)) continue;  // a node of a stock tree that went
   const data = readData(upgrade);
   for (const modifier of radiusModifiers(data)) {
     const value = optional(modifier, 'value') ?? 0;
@@ -119,7 +121,7 @@ for (const [relative, kind] of [
   ['ebps/races/axis/buildings/axis_bunker.rgd', 'upgrade'],
 ]) verify(points.some(point => point.blueprint === relative && point.kind === kind), `${relative}: not a point of kind ${kind}`);
 verify(points.some(point => point.blueprint === 'ebps/races/axis/buildings/axis_bunker.rgd' && point.radius === 25
-  && point.upgrade === 'upgrade/axis_defense_01.rgd'), 'The bunker: 25 m after upgrade/axis_defense_01');
+  && point.upgrade === 'upgrade/axis_defense_32.rgd'), 'The bunker: 25 m after upgrade/axis_defense_32');
 for (const relative of ['ebps/races/allies/vehicles/m3_halftrack.rgd', 'ebps/races/axis/vehicles/sdkfz_251_halftrack.rgd',
   'ebps/races/axis/vehicles/sdkfz_251_halftrack_rebuilt.rgd', 'ebps/races/axis_panzer_elite/vehicles/250_light_halftrack.rgd',
   'ebps/races/axis_panzer_elite/vehicles/250_light_halftrack_rebuilt.rgd']) verify(vehicles.includes(relative), `${relative}: not left out`);

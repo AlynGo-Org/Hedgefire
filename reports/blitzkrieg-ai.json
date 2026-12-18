@@ -2,7 +2,7 @@
   "ok": true,
   "design": "docs/blitzkrieg-architecture.md (Copying from Blitzkrieg, rule 12)",
   "module": "workspace/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai",
-  "module_sha256": "d8f735438fd891f7591c03d0df21b8a6d6a2f7f37dde8150ef974a4d0351282a",
+  "module_sha256": "3bbd0612d6e1e774a3a900c461f9ce9a8444bc4e7bec85fdbb3b704683313878",
   "copied": [
     {
       "name": "PositionTargetFilter_BestClump_107mm_Mortar",
@@ -80,6 +80,13 @@
         "abilities/allied_apcr_shell.rgd",
         "abilities/allied_hvap_shell.rgd",
         "abilities/allied_hvap_shell_at_gun.rgd"
+      ]
+    },
+    {
+      "name": "TacticDemand_NearEnemyAntiTank",
+      "from": "data/ai/tactics/tactics-demand.ai",
+      "named_by": [
+        "abilities/axis_fire_panzerfaust_volks.rgd"
       ]
     },
     {

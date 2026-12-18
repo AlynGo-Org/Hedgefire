@@ -50,6 +50,7 @@ const scarutilLib = require('./lib/scarutil');
 const baseReinforcement = require('./lib/base-reinforcement');
 const weaponProduction = require('./lib/weapon-production');
 const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
+const companyCommanders = require('./lib/company-commanders');
 const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
@@ -865,10 +866,13 @@ for (const [name, value] of Object.entries(config.order.fields)) assert.equal(ge
 const structureChecks = structureFiles.map(({relative, kind}) => {
   const builtData = lib.parse(lib.readSource(relative)).gameData;
   const built = strings(lib.fieldAt(builtData, ['ability_ext', 'abilities']).value).map(e => e.value);
-  const before = strings(lib.fieldAt(lib.parse(lib.readVanilla(relative)).gameData, ['ability_ext', 'abilities']).value).map(e => e.value);
+  // What a commander node gives the structure (scripts/lib/company-commanders.js: the HQ's resource orders, the bunker's
+  // Observation Bunker) is no change of this feature: build-blitzkrieg-vehicles.js --check verifies it.
+  const vanillaData = lib.parse(lib.readVanilla(relative)).gameData;
+  companyCommanders.regate(relative, vanillaData);
+  const before = strings(lib.fieldAt(vanillaData, ['ability_ext', 'abilities']).value).map(e => e.value);
   assert.deepEqual(built.filter(ref => ref !== toggleRef).sort(), before.sort(), `${relative}: vanilla abilities kept`);
   assert.equal(built.filter(ref => ref === toggleRef).length, 1, `${relative}: one Repair toggle`);
-  const vanillaData = lib.parse(lib.readVanilla(relative)).gameData;
   // Everything but the ability list stays vanilla, the health extension included; an HQ's upgrade
   // list also carries the Replacement Depot layer (scripts/lib/base-reinforcement.js), which
   // build-base-reinforcement.js --check verifies, and the US HQ's production list Blitzkrieg's vehicles

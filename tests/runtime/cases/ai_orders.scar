@@ -265,4 +265,27 @@ table.insert(steps, {name = "counted", run = function()
 	TZ_Log("info", "orders given: " .. line)
 	TZ_Check("the rule still runs", Rule_Exists(Hedgefire_AIOrders_Tick), "")
 end})
+-- 3. A building's supply order (the Wehrmacht HQ's Manpower Blitz and Fuel Supplies): given while the AI lacks what it gives.
+if rule and table.getn(rule.supplies or {}) > 0 and race == "axis" then
+	local before, gained = 0, {}
+	TZ_Append(steps, {
+		{name = "supplies: short", run = function()
+			before = given("supply")
+			Player_SetResource(ai, RT_Manpower, 50)
+			Player_SetResource(ai, RT_Fuel, 10)
+			Player_SetResource(ai, RT_Munition, 2000)
+			Player_CompleteUpgrade(ai, BP_GetUpgradeBlueprint("upgrade/axis_blitzkrieg.lua"))
+			for _, node in ipairs({"hedgefire_bk_axis_blitzkrieg_00", "hedgefire_bk_axis_blitzkrieg_10", "axis_blitzkrieg_21", "axis_blitzkrieg_22"}) do Player_CompleteUpgrade(ai, BP_GetUpgradeBlueprint("upgrade/" .. node .. ".lua")) end
+		end},
+		{name = "supplies: given", poll = function()
+			if Player_GetResource(ai, RT_Manpower) > 300 then gained.manpower = true end
+			if Player_GetResource(ai, RT_Fuel) > 60 then gained.fuel = true end
+			return gained.manpower and gained.fuel
+		end, timeout = 60},
+		{name = "supplies: checked", run = function()
+			TZ_Check("the AI's HQ gives its Manpower Blitz and Fuel Supplies", gained.manpower and gained.fuel and given("supply") - before >= 2,
+				string.format("%d orders; manpower %.0f, fuel %.0f", given("supply") - before, Player_GetResource(ai, RT_Manpower), Player_GetResource(ai, RT_Fuel)))
+		end},
+	})
+end
 TZ_Run(steps)

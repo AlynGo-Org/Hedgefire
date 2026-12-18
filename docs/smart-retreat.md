@@ -129,7 +129,7 @@ Until 2026-12-07 (Revision 1) the rule turned each retreat after the engine had 
    blueprint that a player upgrade gives a radius: 320 points, of them 4
    British trucks, 261 houses and the 2 Wehrmacht bunkers. A British truck counts only while it has
    `commonwealth_building_enable_spawning` and not `_enable_mobile`, a house only while it has one of
-   the three stock conversion upgrades, a bunker only while its player owns `axis_defense_01`
+   the three stock conversion upgrades, a bunker only while its player owns Upgraded Bunkers (`axis_defense_32`; the stock tree's `axis_defense_01` until 2026-12-17)
    (measured above; the bunkers were added on 2026-12-07 after the owner's manual test,
    [base-reinforcement.md](base-reinforcement.md#the-owners-manual-test-2026-12-07)).
 3. **Engineers.** Squads of the 11 engineer blueprints listed there (US Engineers, Pioneers, Royal

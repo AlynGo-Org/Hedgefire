@@ -55,6 +55,12 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
+      "weapon": "ebps/races/axis/vehicles/howitzer_single.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
       "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
       "men": 0,
@@ -403,6 +409,12 @@
       "population": 3
     },
     {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
+      "weapon": "ebps/races/axis/vehicles/howitzer_single.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun.rgd",
       "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
       "men": 0,
@@ -703,6 +715,12 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
+      "weapon": "ebps/races/axis/vehicles/howitzer_single.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.rgd",
       "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
       "men": 0,
@@ -961,6 +979,30 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.rgd",
+      "weapon": "ebps/races/axis/vehicles/hedgefire_bk_88mm_flak_36_at.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/axis/buildings/88_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.rgd",
+      "weapon": "ebps/races/axis/vehicles/hedgefire_bk_howitzer.rgd",
+      "men": 4,
+      "population": 4,
+      "emplacements": [
+        "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/howitzer_single_squad.rgd",
+      "weapon": "ebps/races/axis/vehicles/howitzer_single.rgd",
+      "men": 4,
+      "population": 4
+    },
+    {
       "squad": "sbps/races/axis/vehicles/howitzer_squad.rgd",
       "weapon": "ebps/races/axis/vehicles/howitzer.rgd",
       "men": 3,
@@ -984,6 +1026,12 @@
     {
       "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_88_axis.rgd",
       "weapon": "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
+      "weapon": "ebps/races/axis/vehicles/howitzer_single.rgd",
       "men": 0,
       "population": 0
     },

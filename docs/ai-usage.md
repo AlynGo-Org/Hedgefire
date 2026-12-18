@@ -51,6 +51,10 @@ Settings and reasons: `config/ai-usage.json`.
 `scripts/build-ai-usage.js --check` refuses an order that is off and in none of the three lists, so that nothing added later is
 forgotten.
 
+A building's supply order (`orders.supplies`): the Wehrmacht HQ's Manpower Blitz and Fuel Supplies, which Blitzkrieg moved from the army's
+bar to the HQ, where the stock AI never looks. The rule gives one while the AI has less of what it gives than `below` and more munitions
+than `keep`, every `supply_again` seconds at most (`ai_orders`, 2026-12-18: two orders, manpower 50 to 954 and fuel 10 to 85).
+
 The rule's times (seconds and metres) are in `orders.times`: a squad takes a position after standing 5 s, leaves it as soon as the AI
 sends it away, and holds one that hears no order to move (hold position, a firing position) 25 s at most.
 

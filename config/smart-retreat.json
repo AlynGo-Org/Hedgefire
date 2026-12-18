@@ -1457,13 +1457,18 @@
       "blueprint": "ebps/races/axis/buildings/axis_bunker.rgd",
       "radius": 25,
       "kind": "upgrade",
-      "upgrade": "upgrade/axis_defense_01.rgd"
+      "upgrade": "upgrade/axis_defense_32.rgd"
+    },
+    {
+      "blueprint": "ebps/races/axis/buildings/axis_bunker_medic.rgd",
+      "radius": 15,
+      "kind": "always"
     },
     {
       "blueprint": "ebps/races/axis/buildings/axis_bunker_starting_position.rgd",
       "radius": 25,
       "kind": "upgrade",
-      "upgrade": "upgrade/axis_defense_01.rgd"
+      "upgrade": "upgrade/axis_defense_32.rgd"
     },
     {
       "blueprint": "ebps/races/axis/buildings/basic_support.rgd",

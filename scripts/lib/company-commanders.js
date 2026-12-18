@@ -17,7 +17,9 @@
 // regate(relative, data): a stock file around the trees, null for another file. Of config regates: a requirement on a stock
 //   node names Blitzkrieg's node that opens the same. Of config node_abilities: an order the stock game gives freely and
 //   Blitzkrieg behind a node takes that requirement (shown once it holds). Of config added_orders: a unit takes the orders a
-//   node opens on it, and of added_weapons the weapon one fires. Applied twice it changes nothing more. scripts/lib/blitzkrieg-vehicles.js calls it in its apply;
+//   node opens on it (a soldier, a building or a squad), of added_weapons the weapon one fires, of added_upgrades the upgrades a node opens, and of
+//   added_actions what such an upgrade does where the unit itself holds it; a stock squad a node lets take points gets Blitzkrieg's extension
+//   for it. Applied twice it changes nothing more. scripts/lib/blitzkrieg-vehicles.js calls it in its apply;
 //   build-crew-flight.js (the guns) and build-ai-usage.js (the stock orders it writes) call it themselves.
 // gateSquad(relative, data): a stock squad of config node_squads, which its building makes freely in the stock game and
 //   Blitzkrieg behind a node (the M10, the Crocodile): the requirement of Blitzkrieg's version that names the nodes, in a
@@ -57,11 +59,32 @@ function nodesOf(company) {
 }
 const seeds = () => armies.map(([army, spec]) => ({army, trees: spec.companies.map(treeOf),
   nodes: spec.companies.flatMap(company => nodesOf(company).map(node => node.upgrade)), abilities: spec.abilities,
-  orders: [...new Set([...Object.values(spec.added_orders ?? {}).flat(), ...Object.values(spec.added_weapons ?? {}).flatMap(Object.values)])], entities: spec.entities}));
+  orders: [...new Set([...Object.values(spec.added_orders ?? {}).flat(), ...Object.values(spec.added_weapons ?? {}).flatMap(Object.values),
+    ...Object.values(spec.added_upgrades ?? {}).flat()])], entities: spec.entities}));
+// Whether a stock node's tree went, replaced by Blitzkrieg's: nobody can buy it any more.
+const replacedNode = upgrade => nodeArmy(upgrade) !== null && copyPath(upgrade) !== upgrade;
+// What config node_changes takes out of a node before the copier walks it, so that nothing is copied for it: the types of units
+// named in `without`, which Hedgefire fields nowhere. A modifier on one goes, and so does a whole action on one.
+function changeNode(node, data) {
+  const without = new Set(armies.flatMap(([, spec]) => spec.node_changes?.[node]?.without ?? []));
+  if (!without.size) return;
+  const left = new Set(without);
+  (function walk(table) {
+    for (const entry of table.entries ?? []) {
+      if (!entry.value?.entries) continue;
+      const named = ['target_type_name', 'entity_type', 'squad_type'].map(name => get(entry.value, name)).find(value => typeof value === 'string' && value && without.has(toRelative(value)));
+      if (!named) { walk(entry.value); continue; }
+      left.delete(toRelative(named));
+      entry.value = lib.instance(get(entry.value, 'target_type_name') === named ? 'modifiers\\no_modifier.lua' : 'action\\upgrade_action\\no_action.lua');
+    }
+  })(data);
+  assert.equal(left.size, 0, `${node}: config node_changes names units it does not: ${[...left].join(', ')}`);
+}
 const fromBlitzkrieg = [...new Set(armies.flatMap(([, spec]) => [...spec.companies.map(treeOf),
   ...spec.companies.flatMap(company => nodesOf(company).map(node => node.upgrade)), ...spec.abilities, ...spec.from_blitzkrieg]))].filter(stockHas);
 
 const stockData = relative => structuredClone(lib.parse(lib.readVanilla(relative)).gameData);
+const CAPTURE = 'squad_capture_strategic_point_ext';
 function stockFiles() {
   const files = [];
   for (const [army, spec] of armies) {
@@ -112,12 +135,57 @@ function stockFiles() {
 const regates = new Map(armies.flatMap(([, spec]) => Object.entries(spec.regates)));
 const nodeAbilities = new Set(armies.flatMap(([, spec]) => spec.node_abilities ?? []));
 const addedOrders = new Map(armies.flatMap(([, spec]) => Object.entries(spec.added_orders ?? {})));
+const addedUpgrades = new Map(armies.flatMap(([, spec]) => Object.entries(spec.added_upgrades ?? {})));
+const addedActions = new Map(armies.flatMap(([, spec]) => Object.entries(spec.added_actions ?? {})));
+const added = relative => addedOrders.has(relative) || addedUpgrades.has(relative) || addedActions.has(relative) || capturers.has(relative);
 const addedWeapons = new Map(armies.flatMap(([, spec]) => Object.entries(spec.added_weapons ?? {})));
+// The stock squads a node lets take points (Blitzkrieg Assault! names the stock Panzer IV, StuG IV, Panther and Ostwind), and which lack
+// the extension that lets a squad take one: Blitzkrieg gives its version of each the extension and the action that switches it off as
+// the squad comes, which the node switches on again.
+const capturers = new Map();
+const switchesCapture = table => (table?.entries ?? []).some(entry => entry.value?.reference === 'modifiers\\capture_enable_squad_modifier.lua' || switchesCapture(entry.value));
+for (const [army, spec] of armies) for (const company of spec.companies) for (const node of nodesOf(company)) {
+  (function walk(table) {
+    for (const entry of table?.entries ?? []) {
+      if (!entry.value?.entries) continue;
+      const target = entry.value.reference === 'modifiers\\capture_enable_squad_modifier.lua' ? get(entry.value, 'target_type_name') : null;
+      if (!target) { walk(entry.value); continue; }
+      const squad = toRelative(target);
+      if (!stockHas(squad) || get(stockData(squad), CAPTURE)) continue;
+      const theirs = blitzkrieg(squad)?.entries.find(item => item.name === CAPTURE);
+      const off = get(get(get(blitzkrieg(squad), 'squad_action_apply_ext'), 'actions'), 'ability_actions')?.entries.find(item => switchesCapture(item.value));
+      assert(!theirs || off, `${squad}: Blitzkrieg's version takes points from the start`);
+      // A stock squad without actions on its coming (the Staghound) takes Blitzkrieg's list with that action alone.
+      const list = blitzkrieg(squad).entries.find(item => item.name === 'squad_action_apply_ext');
+      if (theirs) capturers.set(squad, {extension: theirs, off: off.value, list});
+    }
+  })(blitzkrieg(node.upgrade));
+}
 function regate(relative, data) {
+  if (capturers.has(relative) && !get(data, CAPTURE)) {
+    data.entries.push(structuredClone(capturers.get(relative).extension));
+    if (!get(data, 'squad_action_apply_ext')) {
+      const list = structuredClone(capturers.get(relative).list);
+      (function empty(table) {
+        for (const entry of table.entries ?? []) {
+          if (!entry.value?.entries) continue;
+          if (/^action\\/.test(entry.value.reference ?? '')) entry.value = lib.instance('action\\ability_action\\no_action.lua');
+          else empty(entry.value);
+        }
+      })(list.value);
+      data.entries.push(list);
+    }
+    const actions = lib.fieldAt(data, ['squad_action_apply_ext', 'actions', 'ability_actions']).value;
+    const free = actions.entries.find(entry => /no_action\.lua$/.test(entry.value?.reference ?? ''));
+    assert(free, `${relative}: no free action for the capture switch`);
+    free.value = structuredClone(capturers.get(relative).off);
+  }
   if (addedOrders.has(relative)) addOrders(relative, data);
+  if (addedUpgrades.has(relative)) addUpgrades(relative, data);
+  if (addedActions.has(relative)) addActions(relative, data);
   if (nodeAbilities.has(relative)) gateAbility(relative, data);
   const map = regates.get(relative);
-  if (!map) return addedOrders.has(relative) || nodeAbilities.has(relative) ? {relative, kind: 'commander node'} : null;
+  if (!map) return added(relative) || nodeAbilities.has(relative) ? {relative, kind: 'commander node'} : null;
   let moved = 0;
   (function walk(table) {
     for (const entry of table.entries ?? []) {
@@ -136,7 +204,7 @@ function regate(relative, data) {
 }
 
 function addOrders(relative, data) {
-  const table = lib.fieldAt(data, ['ability_ext', 'abilities']).value;
+  const table = lib.fieldAt(data, [relative.startsWith('sbps/') ? 'squad_ability_ext' : 'ability_ext', 'abilities']).value;
   for (const order of addedOrders.get(relative)) {
     const ref = toRef(copyPath(order));
     if (table.entries.some(entry => entry.value === ref)) continue;
@@ -153,6 +221,30 @@ function addOrders(relative, data) {
     const theirs = structuredClone(get(get(get(blitzkrieg(relative), 'combat_ext'), 'hardpoints'), mount));
     lib.setField(get(get(theirs, 'weapon_table'), 'weapon_01'), 'weapon', ref);
     lib.replaceNode(mounts, mount, theirs);
+  }
+}
+// An upgrade a node opens on a stock unit or building, in a free slot of its list.
+function addUpgrades(relative, data) {
+  const table = lib.fieldAt(data, relative.startsWith('sbps/') ? ['squad_upgrade_ext', 'upgrades'] : ['upgrade_ext', 'standard_upgrades']).value;
+  for (const upgrade of addedUpgrades.get(relative)) {
+    const ref = toRef(copyPath(upgrade));
+    if (table.entries.some(entry => entry.value === ref)) continue;
+    const free = table.entries.find(entry => /^upgrade_\d+$/.test(entry.name) && entry.value === '');
+    assert(free, `${relative}: no free slot for ${upgrade}`);
+    free.value = ref;
+  }
+}
+// What such an upgrade does, where the unit itself holds it: Blitzkrieg's action of that slot, the slot empty in the stock file.
+function addActions(relative, data) {
+  for (const [kind, slots] of Object.entries(addedActions.get(relative))) for (const slot of slots) {
+    const route = ['action_apply_ext', 'actions', kind];
+    const table = lib.fieldAt(data, route).value;
+    const theirs = structuredClone(get(route.reduce(get, blitzkrieg(relative)), slot));
+    assert(theirs, `${relative}: Blitzkrieg's version has no ${kind} ${slot}`);
+    toCopies(theirs);
+    const held = get(table, slot);
+    assert(/no_action\.lua$/.test(held?.reference ?? '') || JSON.stringify(lib.canonical(held)) === JSON.stringify(lib.canonical(theirs)), `${relative}: ${kind} ${slot} is taken`);
+    lib.replaceNode(table, slot, theirs);
   }
 }
 function gateAbility(relative, data) {
@@ -178,6 +270,9 @@ function toCopies(table) {
 }
 
 const nodeSquads = new Set(armies.flatMap(([, spec]) => spec.node_squads));
+// Of config doctrine_gates, such a squad takes Blitzkrieg's requirements on the army's doctrines too, so that its button shows to
+// the one that can ever make it.
+const doctrineGated = new Map(armies.flatMap(([, spec]) => (spec.doctrine_gates ?? []).map(squad => [squad, new Set(spec.companies.map(company => `upgrade/${company}.rgd`))])));
 const namesNode = table => (table.entries ?? []).some(entry => entry.value?.entries ? namesNode(entry.value)
   : typeof entry.value === 'string' && /\.lua$/.test(entry.value) && nodeArmy(toRelative(entry.value)) !== null);
 function gateSquad(relative, data) {
@@ -186,8 +281,10 @@ function gateSquad(relative, data) {
   const slots = requirements.entries.filter(entry => /^required_\d+$/.test(entry.name)).sort((a, b) => (a.name < b.name ? -1 : 1));
   if (slots.some(entry => namesNode(entry.value))) return {relative, kind: 'commander node'};
   const theirs = get(get(blitzkrieg(relative), 'squad_requirement_ext'), 'requirement_table');
-  const gates = theirs.entries.filter(entry => entry.value?.entries && namesNode(entry.value)).map(entry => structuredClone(entry.value));
-  assert(gates.length, `${relative}: Blitzkrieg's version asks for no node`);
+  const doctrines = doctrineGated.get(relative);
+  const asksDoctrine = table => typeof get(table, 'upgrade_name') === 'string' && get(table, 'upgrade_name') !== '' && Boolean(doctrines?.has(toRelative(get(table, 'upgrade_name'))));
+  assert(theirs.entries.some(entry => entry.value?.entries && namesNode(entry.value)), `${relative}: Blitzkrieg's version asks for no node`);
+  const gates = theirs.entries.filter(entry => entry.value?.entries && (namesNode(entry.value) || asksDoctrine(entry.value))).map(entry => structuredClone(entry.value));
   for (const gate of gates) {
     toCopies(gate);
     const free = slots.find(entry => entry.value.reference === 'requirements\\required_none.lua');
@@ -197,4 +294,4 @@ function gateSquad(relative, data) {
   return {relative, kind: 'commander node'};
 }
 
-module.exports = {gateSquad, nodeSquadFiles: () => [...nodeSquads].sort(), config, nodeArmy, nodesOf, treeOf, seeds, fromBlitzkrieg, stockFiles, regate, regateFiles: () => [...new Set([...regates.keys(), ...nodeAbilities, ...addedOrders.keys()])].sort(), copyPath};
+module.exports = {gateSquad, changeNode, replacedNode, nodeSquadFiles: () => [...nodeSquads].sort(), config, nodeArmy, nodesOf, treeOf, seeds, fromBlitzkrieg, stockFiles, regate, regateFiles: () => [...new Set([...regates.keys(), ...nodeAbilities, ...addedOrders.keys(), ...addedUpgrades.keys(), ...addedActions.keys(), ...capturers.keys()])].sort(), copyPath};

@@ -352,7 +352,8 @@ order of work ([roadmap](roadmap.md#requests-of-2026-12-07)).
 
 **Cause and fix (2026-12-07).** The unlock (`upgrade/axis_defense_01`) gives every bunker of its
 player (`axis_bunker`, `axis_bunker_starting_position`) a 25 m reinforce radius through a
-`reinforce_radius_modifier`; the bunker's blueprint itself has none. The list of reinforcement points
+`reinforce_radius_modifier`; the bunker's blueprint itself has none. Since 2026-12-18 Blitzkrieg's Upgraded Bunkers
+(`upgrade/axis_defense_32`, [company-commanders.md](company-commanders.md#the-wehrmacht)) does it in the stock node's place. The list of reinforcement points
 that the Replacement Depot and smart retreat share was built only from blueprints with a radius of
 their own, so it never held a bunker: the Depot refilled no one at a bunker, and a squad retreating
 near one ran to the HQ. The list now also takes every blueprint a player upgrade gives a radius,

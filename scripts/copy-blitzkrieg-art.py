@@ -178,7 +178,7 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         """The samples a sound (sound/<name>.bsc) plays, where no stock archive holds them; one Blitzkrieg
         lacks too takes its stand-in or is listed under `missing`."""
         for sample in strings(out[bsc]):
-            if re.match(r'(?i)weapons\\', sample):
+            if re.match(r'(?i)(weapons|vehicles)\\', sample):
                 smf = f"sound/wav/{sample}.smf".lower().replace('\\', '/')
                 if smf not in sources.stock and sources.read(smf) is None:
                     if not stand_in(smf):
@@ -300,6 +300,11 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
                     take(path)
         for name in sorted(s for s in text if re.match(r'(?i)(weapons|specialfx)\\', s)):
             sound(name, owner)
+        # A vehicle's own sound (the Stuka's siren): copied where Blitzkrieg has one of the name, as other names
+        # under vehicles are no sounds.
+        for name in sorted(s for s in text if re.match(r'(?i)vehicles\\', s)):
+            if sources.read(f"sound/{name.lower().replace(chr(92), '/')}.bsc") is not None:
+                sound(name, owner)
 
     def called(calls: set[str], owner: str):
         """The action files an action calls (ActionName with a path: \\Terrain\\physics_big_explosion is

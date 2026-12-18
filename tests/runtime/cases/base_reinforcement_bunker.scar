@@ -1,5 +1,5 @@
 -- Base reinforcement and smart retreat at a Wehrmacht bunker (docs/base-reinforcement.md, "The
--- owner's manual test (2026-12-07)"). The Defensive doctrine's first unlock (upgrade/axis_defense_01)
+-- owner's manual test (2026-12-07)"). The Defensive doctrine's Upgraded Bunkers (upgrade/axis_defense_32; the stock tree's axis_defense_01 until 2026-12-17)
 -- gives every bunker of its player a 25 m reinforce radius through a reinforce_radius_modifier; the
 -- bunker's blueprint itself has none. Wehrmacht only. Checks, in order:
 --   the Replacement Depot is bought, and a bunker stands 70 m and more from the HQ;
@@ -18,7 +18,7 @@ TZ_CASE_LOADED = true
 local me = Game_GetLocalPlayer()
 local GRENADIERS = "sbps/races/axis/soldiers/grenadier_squad.lua"
 local BUNKER = "ebps/races/axis/buildings/axis_bunker.lua"
-local UNLOCK = "upgrade/axis_defense_01.lua"
+local UNLOCK = "upgrade/axis_defense_32.lua"
 local DEPOT = "upgrade/axis/hedgefire_replacement_depot.lua"
 local RETREAT_STATE = 11
 local BUNKER_RADIUS = 25

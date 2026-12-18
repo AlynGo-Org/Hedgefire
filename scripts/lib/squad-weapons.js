@@ -16,6 +16,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
 const veterancy = require('./veterancy');
+const companyCommanders = require('./company-commanders');
 
 const config = lib.readConfig('squad-weapons.json');
 const toRef = relative => relative.replace(/\.rgd$/, '.lua').replaceAll('/', '\\');
@@ -175,6 +176,8 @@ function firstFree(table, prefix, relative) {
 // The layer, in place. Returns the report entry, or null for a squad out of scope.
 function apply(relative, data) {
   if (!inScope(relative, data)) return null;
+  // The orders a commander node gives the squad stand on its card before the Drop buttons choose their cells.
+  companyCommanders.regate(relative, data);
   const slotsExt = optional(data, 'squad_item_slot_ext');
   assert(slotsExt, `${relative}: no squad_item_slot_ext`);
   const before = {can_pick_up: optional(slotsExt, 'can_pick_up'), num_slots: optional(slotsExt, 'num_slots')};

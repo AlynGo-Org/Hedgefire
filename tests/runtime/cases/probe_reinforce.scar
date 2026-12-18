@@ -3,7 +3,7 @@
 --   A  near the HQ (inside its 25 m reinforce radius): accepted? manpower spent, time per soldier;
 --   B  far from every reinforcement point: refused?
 --   C  inside a structure that is a reinforcement point (a converted house; Wehrmacht: also its
---      bunker after the Defensive doctrine's first unlock, axis_defense_01): accepted?
+--      bunker after the Defensive doctrine's Upgraded Bunkers, axis_defense_32): accepted?
 --   D  loaded in a transport halftrack that is a reinforcement point: accepted?
 --   E  near the HQ with too little manpower: refused, or queued?
 -- and captures the garrisoned squad's command card (does the stock Reinforce button show inside?).
@@ -17,7 +17,7 @@ local ARMY = {
 	allies = {infantry = "sbps/races/allies/soldiers/rifleman_squad.lua", halftrack = "sbps/races/allies/vehicles/m3_halftrack_squad.lua",
 		convert = "upgrade/convert_ambient_building.lua"},
 	axis = {infantry = "sbps/races/axis/soldiers/grenadier_squad.lua", halftrack = "sbps/races/axis/vehicles/halftrack_squad.lua",
-		convert = "upgrade/convert_ambient_building.lua", bunker = "ebps/races/axis/buildings/axis_bunker.lua", doctrine = "upgrade/axis_defense_01.lua"},
+		convert = "upgrade/convert_ambient_building.lua", bunker = "ebps/races/axis/buildings/axis_bunker.lua", doctrine = "upgrade/axis_defense_32.lua"},
 	axis_panzer_elite = {infantry = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua",
 		halftrack = "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.lua", convert = "upgrade/convert_ambient_building_panzer_elite.lua"},
 }

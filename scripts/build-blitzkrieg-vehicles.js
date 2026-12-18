@@ -128,6 +128,7 @@ function copyAll(gatePolicy) {
     references: new Map(Object.entries({...copies.team.references, ...config.name_fixes}).map(([wrong, meant]) => [wrong.toLowerCase(), meant])),
     drop: [...copies.team.drop, ...config.drop].map(pattern => new RegExp(pattern)),
     // Stock files Blitzkrieg's version of which the copies take, under the stock prefix (config blitzkrieg_versions).
+    edit: companyCommanders.changeNode,
     fromBlitzkrieg: new Set([...Object.keys(config.blitzkrieg_versions ?? {}), ...companyCommanders.fromBlitzkrieg])});
   const {copy} = copier;
   const copyToggle = ability => copy(ability, null, data => {
@@ -173,14 +174,12 @@ function copyAll(gatePolicy) {
   // ids stay as they were; and the kind of experience the tanks share with them, which the copies name as a type only.
   for (const army of armies) copySquads(army, true);
   for (const relative of config.crew_files ?? []) copy(relative, null);
-  // The Company Commander trees, last: `treeFiles` is what came with them alone.
-  const before = new Set(copier.files.keys());
+  // The Company Commander trees, last.
   for (const seed of companyCommanders.seeds()) {
     for (const relative of [...seed.trees, ...seed.abilities, ...seed.orders, ...seed.entities]) copy(relative, null);
     for (const medals of Object.values(companyCommanders.config.armies[seed.army].rewards ?? {})) for (const medal of medals) copy(medal, null);
   }
-  const treeFiles = [...copier.files.keys()].filter(relative => !before.has(relative));
-  return {copier, squads, rewards, toggles, treeFiles};
+  return {copier, squads, rewards, toggles};
 }
 // Two passes. The gate policy sees a requirement before the walk knows what the copies bring, so a condition
 // on a Blitzkrieg file the copies bring anyway (the fire direction ability's Grille, the one retreat point a
@@ -194,7 +193,7 @@ const namesOnlyBrought = node => {
   const blitzkriegOnly = names.filter(name => !stockHas(name) && bkFile(name));
   return blitzkriegOnly.length > 0 && blitzkriegOnly.every(name => brought.has(copyPath(name)));
 };
-const {copier, squads, rewards, toggles, treeFiles} = copyAll((node, inOr) => namesOnlyBrought(node) ? 'keep' : gate(node, inOr));
+const {copier, squads, rewards, toggles} = copyAll((node, inOr) => namesOnlyBrought(node) ? 'keep' : gate(node, inOr));
 const {files, resolve, strings, nowhere} = copier;
 assert.deepEqual(rewards.map(reward => reward.upgrade).sort(), Object.keys(config.rewards ?? {}).sort(), 'every reward is named by its army\'s squads');
 assert.equal(nowhere.length, 0, `References to files that are nowhere (give each its file in config/blitzkrieg-copies.json team.references):\n${nowhere.join('\n')}`);
@@ -216,15 +215,71 @@ for (const file of files.values()) {
   })(file.data);
 }
 
+const likeAction = (entries, action) => {
+  const beside = entries.find(other => /no_action\.lua$/.test(other.value?.reference ?? ''));
+  if (!beside) return null;
+  beside.value = structuredClone(action.value);
+  const modifiers = get(beside.value, 'modifiers').entries.filter(other => other.value?.entries);
+  for (const other of modifiers) other.value = lib.instance('modifiers\\no_modifier.lua');
+  return modifiers[0];
+};
+
+// What a node changes on a type of unit it changes on Hedgefire's copy of that unit too, where a building makes the copy beside
+// the stock one (the Panzer IV and the Ostwind of the Sturm Armory, the British Staghound): the same modifier or action again, in
+// a free slot of its table; where the modifiers fill theirs (the Blitzkrieg Assault's sixteen vehicles), in a like action beside theirs.
+const twinTargets = [];
+for (const file of files.values()) {
+  if (!companyCommanders.nodeArmy(file.relative)) continue;
+  const aimed = value => ['target_type_name', 'entity_type', 'squad_type'].map(name => [name, get(value, name)]).find(([, named]) => typeof named === 'string' && named);
+  // Units config node_changes `reaches` adds to what a node's reinforcement reaches: the bunker a Wehrmacht player starts with.
+  const also = Object.assign({}, ...Object.values(companyCommanders.config.armies).map(spec => spec.node_changes?.[file.from]?.reaches ?? {}));
+  const freeIn = (entries, name) => entries.find(other => other.name.startsWith(name.replace(/\d+$/, '')) && /(no_modifier|no_action)\.lua$/.test(other.value?.reference ?? ''));
+  (function walk(table, action = null, actions = null) {
+    const entries = table.entries ?? [];
+    const named = new Set(entries.filter(entry => entry.value?.entries && aimed(entry.value)).map(entry => toRelative(aimed(entry.value)[1])));
+    for (const entry of [...entries]) {
+      if (!entry.value?.entries) continue;
+      const aim = aimed(entry.value);
+      if (!aim) { walk(entry.value, ...(entry.name === 'modifiers' ? [action, actions] : [entry, entries])); continue; }
+      const unit = toRelative(aim[1]);
+      const twin = [path.posix.join(path.posix.dirname(unit), copies.stock_prefix + path.posix.basename(unit)), ...(also[unit] ?? [])]
+        .find(other => (files.has(other) || also[unit]?.includes(other)) && !named.has(other));
+      if (!twin || (also[unit]?.includes(twin) && !/reinforce_radius/.test(entry.value.reference))) continue;
+      const free = freeIn(entries, entry.name) ?? (action ? likeAction(actions, action) : null);
+      assert(free, `${file.relative}: no free slot to change ${twin} as well`);
+      free.value = structuredClone(entry.value);
+      lib.setField(free.value, aim[0], toRef(twin));
+      twinTargets.push({node: file.relative, unit, twin});
+    }
+  })(file.data);
+}
+
+// An order refused to a squad that holds an item Hedgefire left out (config drop: Blitzkrieg's retreat item) is refused to none: asked of no
+// item at all, the engine refuses it to every squad (the officer's binoculars, 2026-12-18).
+for (const file of files.values()) {
+  if (!file.dropped.some(name => name.startsWith('slot_item/'))) continue;
+  (function walk(table) {
+    for (const entry of table.entries ?? []) {
+      if (!entry.value?.entries) continue;
+      if (entry.value.reference === 'requirements\\required_slot_item.lua' && get(entry.value, 'slot_item') === '' && get(entry.value, 'max_owned') === 0) entry.value = lib.instance('requirements\\required_none.lua');
+      else walk(entry.value);
+    }
+  })(file.data);
+}
+
 // Squads Blitzkrieg shows under another unit's name get their own (config company-commanders.json names).
 for (const spec of Object.values(companyCommanders.config.armies)) for (const [relative, text] of Object.entries(spec.names ?? {})) {
   assert(files.has(relative), `config company-commanders.json names: ${relative} is no copy`);
   lib.setField(lib.field(files.get(relative).data, 'squad_ui_ext').value, 'screen_name', copier.ownString(text));
 }
-// And those it describes as another unit (config helps).
+// And those it describes as another unit or with what it does not bring (config helps): a squad's, an order's or a node's help.
+const HELP_AT = [['squad_ui_ext'], ['ability_bag', 'ui_info'], ['upgrade_bag', 'ui_info']];
 for (const spec of Object.values(companyCommanders.config.armies)) for (const [relative, text] of Object.entries(spec.helps ?? {})) {
-  assert(files.has(relative), `config company-commanders.json helps: ${relative} is no copy`);
-  lib.setField(lib.field(files.get(relative).data, 'squad_ui_ext').value, 'help_text', copier.ownString(text));
+  const copied = files.get(companyCommanders.copyPath(relative)) ?? files.get(relative);
+  assert(copied, `config company-commanders.json helps: ${relative} is no copy`);
+  const route = HELP_AT.find(at => at.reduce((table, name) => get(table, name), copied.data));
+  assert(route, `config company-commanders.json helps: ${relative} has no help text`);
+  lib.setField(lib.fieldAt(copied.data, route).value, 'help_text', copier.ownString(text));
 }
 
 // What an order takes to stand beside the orders of its unit in Hedgefire: a cell the unit has free, a timer of its own (config
@@ -236,11 +291,26 @@ for (const spec of Object.values(companyCommanders.config.armies)) for (const [o
 }
 // Blitzkrieg shows some of them on a second page of the unit's orders, which the stock unit has no button for (the
 // Captain's Victor Target for the mortars): that condition goes, and they stand on its one page.
+// And an order that names its node alone, not the doctrine, shows once the node is bought: Blitzkrieg has an officer of his own per
+// doctrine, where Hedgefire's stands in all three.
 const SQUAD_PAGE = 'upgrade\\ability_lock_out_submenue.lua';
+const namesUpgrade = (node, wanted) => node.reference === 'requirements\\required_player_upgrade.lua' && Boolean(get(node, 'upgrade_name')) && wanted(toRelative(get(node, 'upgrade_name')));
 for (const spec of Object.values(companyCommanders.config.armies)) for (const order of new Set(Object.values(spec.added_orders ?? {}).flat())) {
   const requirements = lib.fieldAt(files.get(companyCommanders.copyPath(order)).data, ['ability_bag', 'requirements']).value;
   for (const entry of tables(requirements)) {
     if (entry.value.reference === 'requirements\\required_squad_upgrade.lua' && get(entry.value, 'upgrade_name') === SQUAD_PAGE) entry.value = lib.instance('requirements\\required_none.lua');
+  }
+  const doctrines = new Set(spec.companies.map(company => `upgrade/${company}.rgd`));
+  if (tables(requirements).some(entry => namesUpgrade(entry.value, upgrade => doctrines.has(upgrade)) && /display/.test(get(entry.value, 'reason')))) continue;
+  for (const entry of tables(requirements)) if (namesUpgrade(entry.value, upgrade => companyCommanders.nodeArmy(upgrade) !== null)) lib.setField(entry.value, 'reason', 'usage_and_display');
+}
+
+// An upgrade a node opens asks for no more men than its stock squad has (the Pioneers' MP40s: Blitzkrieg's four, the stock two).
+for (const spec of Object.values(companyCommanders.config.armies)) for (const [unit, upgrades] of Object.entries(spec.added_upgrades ?? {})) {
+  if (!unit.startsWith('sbps/')) continue;
+  const men = tables(get(get(lib.parse(lib.readVanilla(unit)).gameData, 'squad_loadout_ext'), 'unit_list')).filter(row => get(get(row.value, 'type'), 'type')).reduce((sum, row) => sum + (get(row.value, 'num') ?? 1), 0);
+  for (const upgrade of upgrades) for (const entry of tables(lib.fieldAt(files.get(companyCommanders.copyPath(upgrade)).data, ['upgrade_bag', 'requirements']).value)) {
+    if (entry.value.reference === 'requirements\\required_number_of_squad_members.lua' && get(entry.value, 'number_of_members') > men) lib.setField(entry.value, 'number_of_members', men);
   }
 }
 
@@ -355,12 +425,16 @@ for (const squad of squads) {
 const treeScales = [];
 const unscaled = [];
 const treeReferences = new Map(Object.values(companyCommanders.config.armies).flatMap(army => Object.entries(army.references)));
-for (const relative of treeFiles.filter(name => /^(sbps|ebps)\//.test(name)).sort()) {
+// Whoever the walk met them by: a vehicle's gate names a node, and the node the squads it changes (found 2026-12-17).
+const placedSquads = new Set(squads.map(squad => squad.copy));
+for (const relative of [...files.keys()].filter(name => /^(sbps|ebps)\//.test(name) && !placedSquads.has(name)).sort()) {
   const isSquad = relative.startsWith('sbps/');
-  if (!isSquad && !/\/buildings\//.test(relative)) continue;
+  if (!isSquad && !/\/buildings\//.test(relative) && !treeReferences.has(relative)) continue;
   if (/\/heavy_weapon_capture_/.test(relative)) continue;
   if (!treeReferences.has(relative)) { unscaled.push(relative); continue; }
-  const reference = treeReferences.get(relative);
+  // {reference, numbers}: another reference for single numbers (the Pantherturm: a bunker's health, an emplacement's price).
+  const named = treeReferences.get(relative);
+  const reference = named?.reference ?? named;
   if (reference === null) { treeScales.push({file: relative, kept: true}); continue; }
   const entities = isSquad ? [...new Set(tables(get(get(files.get(relative).data, 'squad_loadout_ext'), 'unit_list'))
     .map(entry => get(get(entry.value, 'type'), 'type')).filter(Boolean).map(toRelative))] : [relative];
@@ -370,9 +444,11 @@ for (const relative of treeFiles.filter(name => /^(sbps|ebps)\//.test(name)).sor
     if (!file) { treeScales.push({file: relative, entity, scale: NOT_COPIED}); continue; }
     if (scaledEntities.has(entity)) { treeScales.push({file: relative, entity, scale: {scaled_by: scaledEntities.get(entity)}}); continue; }
     scaledEntities.set(entity, relative);
-    const referenceEntity = isSquad ? entityOf(stockData(reference)) : reference;
     const changes = {};
     for (const route of [...config.scale.entity, ...config.scale.crew]) {
+      const from = named?.numbers && route in named.numbers ? named.numbers[route] : reference;
+      if (from === null) continue;
+      const referenceEntity = isSquad ? entityOf(stockData(from)) : from;
       const own = leaf(file.data, route);
       const stock = leaf(stockData(referenceEntity), route);
       const theirs = leaf(bkData(referenceEntity), route);
@@ -384,8 +460,59 @@ for (const relative of treeFiles.filter(name => /^(sbps|ebps)\//.test(name)).sor
     treeScales.push({file: relative, entity, reference, changes});
   }
 }
+// A node that changes a price by so many points changes it by Blitzkrieg's share of it (config node_changes scaled_costs): 100
+// manpower off a bunker of 550 is 27 off the stock bunker of 150.
+const scaledCosts = [];
+for (const spec of Object.values(companyCommanders.config.armies)) for (const [node, change] of Object.entries(spec.node_changes ?? {})) {
+  if (!change.scaled_costs) continue;
+  (function walk(table) {
+    for (const entry of table.entries ?? []) {
+      if (!entry.value?.entries) continue;
+      const cost = /^modifiers\\cost_(manpower|fuel|munition)_modifier\.lua$/.exec(entry.value.reference ?? '')?.[1];
+      const target = cost && get(entry.value, 'target_type_name');
+      if (!target || get(entry.value, 'usage_type') !== 'addition' || !get(entry.value, 'value')) { walk(entry.value); continue; }
+      const route = `cost_ext.time_cost.cost.${cost}`;
+      const relative = toRelative(target);
+      const modFile = path.join(lib.source, relative);
+      const mine = leaf(files.get(relative)?.data ?? (stockHas(relative) ? stockData(relative) : lib.parse(fs.readFileSync(modFile)).gameData), route);
+      const theirs = leaf(bkData(files.get(relative)?.from ?? relative), route);
+      const own = get(entry.value, 'value');
+      const value = theirs ? Math.round(own * mine / theirs) : own;
+      lib.setField(entry.value, 'value', value);
+      if (value !== own) scaledCosts.push({node, target: relative, cost, change: [round(own), value]});
+    }
+  })(files.get(companyCommanders.copyPath(node)).data);
+}
 assert.equal(unscaled.length, 0, `Squads and emplacements of the commander trees without a reference (config/company-commanders.json references):\n${unscaled.join('\n')}`);
 assert.equal(noRatio.length, 0, `Numbers without a ratio (give each a reference in config/blitzkrieg-vehicles.json number_references):\n${noRatio.join('\n')}`);
+
+// A call for troops brings no squad dearer than its budget (points_total), and says nothing: the Combat Support's 500 for an Urban
+// Assault Squad of 360 in Blitzkrieg, 510 on the stock scale (found 2026-12-17). Its budget grows by the same share.
+const squadPrice = (squadData, read) => tables(get(get(squadData, 'squad_loadout_ext'), 'unit_list')).reduce((sum, row) => {
+  const entity = get(get(row.value, 'type'), 'type');
+  return entity ? sum + (get(row.value, 'num') ?? 1) * (leaf(read(toRelative(entity)), 'cost_ext.time_cost.cost.manpower') ?? 0) : sum;
+}, 0);
+const here = relative => files.get(relative)?.data ?? (fs.existsSync(path.join(lib.source, relative)) ? lib.parse(fs.readFileSync(path.join(lib.source, relative))).gameData : stockData(relative));
+const budgets = [];
+for (const file of files.values()) {
+  if (!file.relative.startsWith('abilities/')) continue;
+  (function walk(table) {
+    for (const entry of table.entries ?? []) {
+      if (!entry.value?.entries) continue;
+      if (entry.value.reference !== 'action\\ability_action\\reinforcements_action.lua') { walk(entry.value); continue; }
+      const budget = get(entry.value, 'points_total');
+      const called = (get(entry.value, 'squad_table')?.entries ?? []).filter(slot => /^squad_\d+$/.test(slot.name) && slot.value).map(slot => toRelative(slot.value));
+      const share = Math.max(1, ...called.map(squad => {
+        const mine = squadPrice(here(squad), here);
+        const theirs = squadPrice(bkData(files.get(squad)?.from ?? squad), bkData);
+        return mine > budget && theirs > 0 && theirs <= budget ? mine / theirs : 1;
+      }));
+      if (share === 1) continue;
+      lib.setField(entry.value, 'points_total', Math.ceil(budget * share));
+      budgets.push({ability: file.relative, squads: called, budget: [budget, Math.ceil(budget * share)]});
+    }
+  })(file.data);
+}
 
 // Every weapon this build copied, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot
 // item an ammunition ability gives, a barrage, a wreck's cook-off): the shared weapon scale against the
@@ -429,7 +556,7 @@ assert.equal(unusedPatterns.length, 0, `weapon_references entries no copy matche
 const RANK_ICONS = ['icon_name', 'taskbar_icon_name', 'kicker_icon_name'];
 const veterancyIcons = [];
 // A Tank Commander keeps his own ranks, an officer's (the British too): they are what his tank gains from him.
-const treeVehicles = treeFiles.map(relative => ({copy: relative, army: /^sbps\/races\/([^/]+)\/vehicles\//.exec(relative)?.[1]})).filter(item => item.army);
+const treeVehicles = [...files.keys()].filter(relative => !placedSquads.has(relative)).map(relative => ({copy: relative, army: /^sbps\/races\/([^/]+)\/vehicles\//.exec(relative)?.[1]})).filter(item => item.army);
 for (const squad of [...squads.filter(item => !item.crew), ...treeVehicles]) {
   const iconSquad = config.veterancy_icon_squads?.[squad.army];
   assert(iconSquad && stockHas(iconSquad), `${squad.army}: config veterancy_icon_squads names no stock squad`);
@@ -602,7 +729,7 @@ const report = {
   ok: !failures.length && !layerFailures.length, design: 'docs/blitzkrieg-vehicles.md', settings: 'config/blitzkrieg-vehicles.json',
   layouts, toggles, stock_prices: priced,
   squads: squads.map(({file, army, building, cell, page, copy: copied, entity, scale: scaled}) => ({file, army, building, cell, page, copy: copied, entity, scale: scaled})),
-  tree_scales: treeScales, emptied_modifiers: emptiedModifiers,
+  tree_scales: treeScales, scaled_costs: scaledCosts, budgets, emptied_modifiers: emptiedModifiers, twin_targets: twinTargets,
   weapons, rewards, dropped_gates: droppedGates, tree_nodes: treeNodes, stock_nodes: stockNodes, display_gates: displayGates, veterancy_icons: veterancyIcons, layers,
   files: planned.map(file => ({file: file.relative, from: file.from, gates: file.gates, sha256: lib.sha(file.candidate)})),
   strings: localization.featureEntries('blitzkrieg-vehicles'), failures: [...failures, ...layerFailures],

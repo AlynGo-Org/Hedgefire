@@ -44,11 +44,12 @@
       "before": 4,
       "after": 1,
       "original_sha256": "b95f1df80e324d5d44caf644be37fe4e18988e76dce045cdb10f03180dd683ce",
-      "modified_sha256": "f17f1590c2975f2232c4b3180bd5b46c307d6e973a1b95158b8dbb9fb3961789",
-      "native_bytes_preserved": true,
+      "modified_sha256": "2dee0b99f079c32f8242f8d0dd80d0ef3770cbce0af473b352c2e7f844d021a9",
+      "native_bytes_preserved": false,
       "checksum_valid": true,
       "semantic_changes": [
-        "population_ext.personnel_pop"
+        "population_ext.personnel_pop",
+        "ability_ext.abilities (a commander node)"
       ]
     },
     {

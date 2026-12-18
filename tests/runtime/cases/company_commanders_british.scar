@@ -8,7 +8,8 @@
 -- Commandos: 1. the glider makes its Sten and Lee-Enfield squads for the company, the sniper and the PIATs with Level 1, the mortar, the
 --    Vickers and the Captain with Level 2; the Field Support Truck the Commandos; 2. the first squad a glider lands with is the one the
 --    truck's switch says, or none; 3. the volley of grenades, the booby trap and the SAS's sabotage, refused before their
---    training.
+--    training; 3a. the Staghounds, the stock one and the copy, and the SAS jeep take points after Sabotage Training (the stock squads
+--    lacked the extension for it before 2026-12-18).
 -- Engineers: 4. the truck makes the Sappers; 5. an emplacement costs less and is stronger; a Churchill has 100 more health and
 --    digs in (no British tank earns ranks, docs/veterancy.md, so that the node's experience for them does nothing); Sappers arrive with their flamethrower.
 -- Artillery: 6. the truck makes the Canadian Infantry, and the 4.2-inch team with its research; 7. the 25-pounder's and the
@@ -257,7 +258,20 @@ if part == "royal_commandos" then
 		order("the SAS's sabotage", "disable_capture_ability_sas", function() return sas end, function() return own end, 15, {open = PAGE, patience = 60}),
 	}
 	for _, test in ipairs(ORDERS) do TZ_OrderRefused(steps, test) end
-	TZ_Append(steps, {buyNodes()})
+	local RAIDERS, raiders, neutral = {"staghound_armoured_car_squad", "hedgefire_bk_staghound_armoured_car_squad", "commonwealth_jeep_sp"}, {}, nil
+	local function takes(name) return neutral ~= nil and first(raiders[name]) ~= nil and Squad_CanCaptureStrategicPoint(first(raiders[name]), neutral) end
+	TZ_Append(steps, {{name = "the raiders", wait = 2, run = function()
+		for i, name in ipairs(RAIDERS) do raiders[name] = spawn(me, V .. name .. ".lua", TZ_NearStart(35, 16 * i - 30)) end
+		for i = 0, World_GetNumEntities() - 1 do
+			local entity = World_GetEntity(i)
+			if neutral == nil and entity ~= nil and Entity_IsStrategicPoint(entity) and World_OwnsEntity(entity) then neutral = entity end
+		end
+	end}, {name = "the raiders before", wait = 2, run = function()
+		for _, name in ipairs(RAIDERS) do TZ_Check(name .. ": takes no point before Sabotage Training", neutral ~= nil and not takes(name), "") end
+	end}})
+	TZ_Append(steps, {buyNodes(), {name = "the raiders after", wait = 2, run = function()
+		for _, name in ipairs(RAIDERS) do TZ_Check(name .. ": takes a point after Sabotage Training", takes(name), "") end
+	end}})
 	produce("with the nodes", {LEVELS[2][1], LEVELS[2][2], LEVELS[3][1], LEVELS[3][2], LEVELS[3][3]}, {})
 	for _, test in ipairs(ORDERS) do TZ_OrderDone(steps, test) end
 	-- The switches of the Field Support Truck: what the next glider lands with.

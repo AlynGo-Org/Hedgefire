@@ -1,9 +1,9 @@
 -- Case: the AI player with Blitzkrieg's Company Commander trees (docs/company-commanders.md): it chooses a company,
 -- buys its nodes and calls in what they open.
---   python scripts/run-runtime-test.py company_commanders_ai --race axis --enemy-race allies --timeout 900   (and --enemy-race allies_commonwealth;
+--   python scripts/run-runtime-test.py company_commanders_ai --race axis --enemy-race allies --timeout 900   (and --enemy-race allies_commonwealth, axis with --race allies;
 --   --part royal_commandos: that company instead of the AI's choice)
 -- The AI is given 30 command points and plenty of everything, and plays for SECONDS game seconds against an idle
--- tester. Every minute its company, nodes and called squads are logged. Checks: a company chosen, at least ten of its 16
+-- tester, three of whose squads stand within its sight (invulnerable). Every minute its company, nodes and called squads are logged. Checks: a company chosen, at least ten of its 16
 -- nodes bought, and something called in by an ability that only a node opens (a squad of CALLED, or munitions spent
 -- at once by the price of a barrage or a plane); no fatal AI error (the runner's own check).
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
@@ -14,6 +14,7 @@ local SECONDS = 600
 local S = "sbps/races/allies/soldiers/"
 local V = "sbps/races/allies/vehicles/"
 local CS, CV = "sbps/races/allies_commonwealth/soldiers/", "sbps/races/allies_commonwealth/vehicles/"
+local WS, WV = "sbps/races/axis/soldiers/", "sbps/races/axis/vehicles/"
 local function nodes(company, stock)
 	local list = {}
 	for column = 0, 3 do
@@ -31,6 +32,12 @@ local COMPANIES = {
 		{lock = "upgrade/allied_airborne.lua", nodes = nodes("allied_airborne", STOCK), called = {S .. "airborne_infantry.lua", S .. "airborne_infantry_82nd.lua",
 			S .. "airborne_infantry_hq_team.lua", S .. "airborne_infantry_scout_team.lua"}},
 		{lock = "upgrade/allied_armor.lua", nodes = nodes("allied_armor", STOCK), called = {V .. "m4_sherman_squad_calliope.lua", V .. "m26_pershing_heavy_tank_ace_build.lua"}},
+	},
+	axis = {
+		{lock = "upgrade/axis_defense.lua", nodes = nodes("axis_defense", STOCK), called = {}},
+		{lock = "upgrade/axis_blitzkrieg.lua", nodes = nodes("axis_blitzkrieg", STOCK), called = {WS .. "stormtrooper_urban_squad.lua", WS .. "stormtrooper_backup_squad.lua",
+			WS .. "stormtrooper_demolition_squad.lua", WV .. "panzer_iii_n_callin_squad.lua", WV .. "panther_squad_g_ace.lua"}},
+		{lock = "upgrade/axis_propaganda.lua", nodes = nodes("axis_propaganda", STOCK), called = {WV .. "hedgefire_bk_tiger_squad_spg_ace.lua", WS .. "volksstrum_squad.lua"}},
 	},
 	allies_commonwealth = {
 		{lock = "upgrade/royal_commandos.lua", nodes = nodes("royal_commandos", STOCK), called = {CS .. "hedgefire_bk_commando_squad.lua", CV .. "hedgefire_bk_tetrarch_squad.lua",
@@ -83,6 +90,14 @@ local steps = {
 			end
 		end
 		pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+		-- Something to fire at: a few of the tester's men stand within the AI's sight, out of reach of its base's guns.
+		local start = Player_GetStartingPosition(enemy)
+		local side = start.x > 0 and -1 or 1
+		local line = ({allies = "sbps/races/allies/soldiers/rifleman_squad.lua", allies_commonwealth = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua",
+			axis = "sbps/races/axis/soldiers/volksgrenadier_squad.lua", axis_panzer_elite = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua"})[Player_GetRaceName(me)]
+		local bait = SGroup_Create("tz_cca_bait")
+		for i = 1, 3 do Util_CreateSquads(me, bait, BP_GetSquadBlueprint(line), World_Pos(start.x + side * 70, start.y, start.z + 6 * i - 12)) end
+		SGroup_SetInvulnerable(bait, true)
 		Rule_AddInterval(look, 0.5)
 	end},
 }

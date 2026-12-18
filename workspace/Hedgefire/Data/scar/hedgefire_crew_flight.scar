@@ -13,9 +13,10 @@
 
 Hedgefire_CrewFlight = {
 	interval = 0.5,
-	-- The squads that serve a listed weapon (136) and the squads that crew one captured (8).
+	-- The squads that serve a listed weapon (143) and the squads that crew one captured (8).
 	squads = {
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_88.lua",
+		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.lua",
@@ -59,6 +60,7 @@ Hedgefire_CrewFlight = {
 		"sbps/races/allies/vehicles/m5_76mm_gunnest_squad.lua",
 		"sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.lua",
 		"sbps/races/allies_commonwealth/soldiers/commando_squad_57mm_sp.lua",
+		"sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_lfh18.lua",
 		"sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun.lua",
 		"sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.lua",
 		"sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm.lua",
@@ -94,6 +96,7 @@ Hedgefire_CrewFlight = {
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_25_pounder_axis.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_88_axis.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis.lua",
+		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis.lua",
@@ -124,9 +127,13 @@ Hedgefire_CrewFlight = {
 		"sbps/races/axis/vehicles/88_flak_squad_sp_caen.lua",
 		"sbps/races/axis/vehicles/88_flak_squad_trun_v0.lua",
 		"sbps/races/axis/vehicles/88mm_pak43.lua",
+		"sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.lua",
+		"sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.lua",
+		"sbps/races/axis/vehicles/howitzer_single_squad.lua",
 		"sbps/races/axis/vehicles/howitzer_squad.lua",
 		"sbps/races/axis/vehicles/trun_50mm_pak38.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_88_axis.lua",
+		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis.lua",
@@ -160,11 +167,12 @@ Hedgefire_CrewFlight = {
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.lua",
 	},
-	-- Of those, the squads that cannot retreat (no squad_retreat_ext: the crews of towed guns) (97).
+	-- Of those, the squads that cannot retreat (no squad_retreat_ext: the crews of towed guns) (104).
 	walkers = {
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_88.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_25_pounder.lua",
+		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_76mm.lua",
@@ -192,6 +200,7 @@ Hedgefire_CrewFlight = {
 		"sbps/races/allies/vehicles/m5_76mm_gunnest_squad.lua",
 		"sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_88.lua",
 		"sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery.lua",
+		"sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_lfh18.lua",
 		"sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun.lua",
 		"sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.lua",
 		"sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_at_gun_76mm.lua",
@@ -216,6 +225,7 @@ Hedgefire_CrewFlight = {
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_25_pounder_axis.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_88_axis.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis.lua",
+		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_axis.lua",
@@ -238,11 +248,15 @@ Hedgefire_CrewFlight = {
 		"sbps/races/axis/vehicles/88_flak_squad_sp_caen.lua",
 		"sbps/races/axis/vehicles/88_flak_squad_trun_v0.lua",
 		"sbps/races/axis/vehicles/88mm_pak43.lua",
+		"sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.lua",
+		"sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.lua",
+		"sbps/races/axis/vehicles/howitzer_single_squad.lua",
 		"sbps/races/axis/vehicles/howitzer_squad.lua",
 		"sbps/races/axis/vehicles/trun_50mm_pak38.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_25_pounder_axis_pe.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_88_axis.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis.lua",
+		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_17_pounder.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_76mm_emplacement.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_axis.lua",
@@ -260,7 +274,7 @@ Hedgefire_CrewFlight = {
 		"sbps/races/axis_panzer_elite/vehicles/75mm_pak40.lua",
 		"sbps/races/axis_panzer_elite/vehicles/88_flak_squad.lua",
 	},
-	-- The team weapons that keep their last man (41).
+	-- The team weapons that keep their last man (44).
 	weapons = {
 		"ebps/gameplay/props/cw_3inch_mortar.lua",
 		"ebps/gameplay/props/cw_3inch_mortar_commando.lua",
@@ -299,7 +313,10 @@ Hedgefire_CrewFlight = {
 		"ebps/races/axis/vehicles/88mm_flak_36_at_sp_caen.lua",
 		"ebps/races/axis/vehicles/88mm_flak_36_at_trun_v0.lua",
 		"ebps/races/axis/vehicles/88mm_pak43.lua",
+		"ebps/races/axis/vehicles/hedgefire_bk_88mm_flak_36_at.lua",
+		"ebps/races/axis/vehicles/hedgefire_bk_howitzer.lua",
 		"ebps/races/axis/vehicles/howitzer.lua",
+		"ebps/races/axis/vehicles/howitzer_single.lua",
 		"ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.lua",
 		"ebps/races/axis_panzer_elite/vehicles/75mm_pak40.lua",
 		"ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.lua",

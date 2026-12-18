@@ -59,6 +59,11 @@ function TacticDemand_IsShootingVeh(squad,near_e,near_s)
 end
 
 -- From data/ai/tactics/tactics-demand.ai
+function TacticDemand_NearEnemyAntiTank(squad,near_entities,near_squads)
+	return s_demand_increment * 99999
+end
+
+-- From data/ai/tactics/tactics-demand.ai
 function TacticDemand_NearEnemySquads(squad, near_entities,near_squads)
 	local non_veh
 	local veh

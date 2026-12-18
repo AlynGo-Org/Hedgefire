@@ -23,7 +23,7 @@
 --    Comet), the Royal Engineers alone (none of their tanks) and with their nodes, the Royal
 --    Commandos, the Commandos with the Tetrarch CS reward, the Royal Canadian Artillery, the Wasp reward, the
 --    C15TA reward (in place of the Kangaroo, which it refuses), a second AVRE (Blitzkrieg allows one); Wehrmacht no doctrine (neither the Flak 38
---    half-track nor the Panther D), Defense, Blitzkrieg, Blitzkrieg with the StuPa reward, Terror, Terror with the
+--    half-track nor the Panther D), each doctrine alone (none of the vehicles its nodes open) and with its nodes: Defense, Blitzkrieg, Blitzkrieg with the StuPa reward, Terror, Terror with the
 --    Tiger reward and with the Voss Tiger reward, the 234/3, 251/22 and Schwimmwagen rewards (each refusing what
 --    it replaces); Panzer Elite no doctrine, Scorched Earth (with the light arms upgrade, which the Ferdinand
 --    needs), Tank Hunter with the light arms (the Panzerjaeger Kommand's heavy vehicles) and with the heavy arms
@@ -280,17 +280,24 @@ local ARMIES = {
 			{id = "halftrack_squad_pak40", building = "platoon_support_building", phase = "reward_251_22", target = "vehicle", distance = 35, hp = 315},
 			{id = "hedgefire_bk_axis_schwimmwagen", building = "hq", phase = "schwimmwagen", target = "infantry", distance = 25, hp = 175},
 		},
+		-- The nodes of the commander trees the Wehrmacht's vehicles wait for (docs/company-commanders.md).
 		doctrines = {"upgrade/axis_defense.lua", "upgrade/axis_blitzkrieg.lua", "upgrade/axis_propaganda.lua",
+			"upgrade/hedgefire_bk_axis_defense_00.lua", "upgrade/hedgefire_bk_axis_defense_10.lua", "upgrade/axis_defense_20.lua", "upgrade/axis_defense_23.lua", "upgrade/hedgefire_bk_axis_blitzkrieg_00.lua", "upgrade/hedgefire_bk_axis_blitzkrieg_11.lua", "upgrade/axis_blitzkrieg_13.lua", "upgrade/axis_blitzkrieg_20.lua", "upgrade/axis_blitzkrieg_31.lua", "upgrade/axis_blitzkrieg_32.lua", "upgrade/hedgefire_bk_axis_propaganda_00.lua", "upgrade/hedgefire_bk_axis_propaganda_01.lua", "upgrade/hedgefire_bk_axis_propaganda_02.lua", "upgrade/hedgefire_bk_axis_propaganda_10.lua", "upgrade/axis_propaganda_30.lua",
 			"upgrade/upgrade_axis_sturmpanzer_4.lua", "upgrade/upgrade_axis_tiger.lua", "upgrade/upgrade_voss_tiger.lua",
 			"upgrade/upgrade_axis_234_3.lua", "upgrade/upgrade_axis_251_22.lua", "upgrade/upgrade_axis_schwimmwagen.lua"},
 		phases = {
 			{name = "none", upgrades = {}, refused = {"halftrack_squad_flak38", "panther_squad_d"}},
-			{name = "defense", upgrades = {"upgrade/axis_defense.lua"}, refused = {"sdkfz_234_puma_squad", "hedgefire_bk_sdkfz_234_armoured_car_squad"}},
-			{name = "blitzkrieg", upgrades = {"upgrade/axis_blitzkrieg.lua"}, refused = {"stup_iv_blitz"}},
-			{name = "blitzkrieg_stupa", upgrades = {"upgrade/axis_blitzkrieg.lua", "upgrade/upgrade_axis_sturmpanzer_4.lua"}, refused = {"hedgefire_bk_stug_iv_squad_upgrade"}},
-			{name = "terror", upgrades = {"upgrade/axis_propaganda.lua"}, refused = {"hedgefire_bk_tiger_squad"}},
-			{name = "terror_tiger", upgrades = {"upgrade/axis_propaganda.lua", "upgrade/upgrade_axis_tiger.lua"}, refused = {"tiger_squad_late"}},
-			{name = "terror_voss", upgrades = {"upgrade/axis_propaganda.lua", "upgrade/upgrade_voss_tiger.lua"}, refused = {"hedgefire_bk_tiger_ace_squad"}},
+			{name = "defense_alone", upgrades = {"upgrade/axis_defense.lua"}, refused = {"grille", "jagdpanzer_iv_l48_squad", "jagdpanzer_iv_l70_a_squad", "nashorn_squad"}},
+			{name = "defense", upgrades = {"upgrade/axis_defense.lua", "upgrade/hedgefire_bk_axis_defense_00.lua", "upgrade/hedgefire_bk_axis_defense_10.lua", "upgrade/axis_defense_20.lua", "upgrade/axis_defense_23.lua"}, refused = {"sdkfz_234_puma_squad", "hedgefire_bk_sdkfz_234_armoured_car_squad"}},
+			{name = "blitzkrieg_alone", upgrades = {"upgrade/axis_blitzkrieg.lua"}, refused = {"halftrack_blitz_squad", "panzer_iv_command_squad", "stug_iii_squad", "panzer_iv_ausf_j_squad",
+				"panzer_iv_ausf_h_squad", "hedgefire_bk_stug_iv_squad_upgrade", "panther_squad_d"}},
+			{name = "blitzkrieg", upgrades = {"upgrade/axis_blitzkrieg.lua", "upgrade/hedgefire_bk_axis_blitzkrieg_00.lua", "upgrade/hedgefire_bk_axis_blitzkrieg_11.lua", "upgrade/axis_blitzkrieg_13.lua", "upgrade/axis_blitzkrieg_20.lua", "upgrade/axis_blitzkrieg_31.lua", "upgrade/axis_blitzkrieg_32.lua"}, refused = {"stup_iv_blitz"}},
+			{name = "blitzkrieg_stupa", upgrades = {"upgrade/axis_blitzkrieg.lua", "upgrade/upgrade_axis_sturmpanzer_4.lua", "upgrade/hedgefire_bk_axis_blitzkrieg_00.lua", "upgrade/hedgefire_bk_axis_blitzkrieg_11.lua", "upgrade/axis_blitzkrieg_13.lua", "upgrade/axis_blitzkrieg_20.lua", "upgrade/axis_blitzkrieg_31.lua", "upgrade/axis_blitzkrieg_32.lua"}, refused = {"hedgefire_bk_stug_iv_squad_upgrade"}},
+			{name = "terror_alone", upgrades = {"upgrade/axis_propaganda.lua"}, refused = {"hedgefire_bk_halftrack_squad_stuka", "stug_iv_late_version_squad", "sturmtiger_squad",
+				"tiger_squad_late", "hedgefire_bk_tiger_ace_squad", "hedgefire_bk_tiger_squad"}},
+			{name = "terror", upgrades = {"upgrade/axis_propaganda.lua", "upgrade/hedgefire_bk_axis_propaganda_00.lua", "upgrade/hedgefire_bk_axis_propaganda_01.lua", "upgrade/hedgefire_bk_axis_propaganda_02.lua", "upgrade/hedgefire_bk_axis_propaganda_10.lua", "upgrade/axis_propaganda_30.lua"}, refused = {"hedgefire_bk_tiger_squad"}},
+			{name = "terror_tiger", upgrades = {"upgrade/axis_propaganda.lua", "upgrade/upgrade_axis_tiger.lua", "upgrade/hedgefire_bk_axis_propaganda_00.lua", "upgrade/hedgefire_bk_axis_propaganda_01.lua", "upgrade/hedgefire_bk_axis_propaganda_02.lua", "upgrade/hedgefire_bk_axis_propaganda_10.lua", "upgrade/axis_propaganda_30.lua"}, refused = {"tiger_squad_late"}},
+			{name = "terror_voss", upgrades = {"upgrade/axis_propaganda.lua", "upgrade/upgrade_voss_tiger.lua", "upgrade/hedgefire_bk_axis_propaganda_00.lua", "upgrade/hedgefire_bk_axis_propaganda_01.lua", "upgrade/hedgefire_bk_axis_propaganda_02.lua", "upgrade/hedgefire_bk_axis_propaganda_10.lua", "upgrade/axis_propaganda_30.lua"}, refused = {"hedgefire_bk_tiger_ace_squad"}},
 			{name = "reward_234_3", upgrades = {"upgrade/upgrade_axis_234_3.lua"}, refused = {"sdkfz_234_puma_squad"}},
 			{name = "reward_251_22", upgrades = {"upgrade/upgrade_axis_251_22.lua"}},
 			{name = "schwimmwagen", upgrades = {"upgrade/upgrade_axis_schwimmwagen.lua"}, refused = {"hedgefire_bk_motorcycle_squad"}},

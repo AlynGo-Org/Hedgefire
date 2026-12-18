@@ -3,9 +3,9 @@
 Blitzkrieg's twelve Company Commander trees in Hedgefire: the first group of
 [what Blitzkrieg still has](blitzkrieg-remaining.md), chosen by the owner on 2026-12-16 "especially".
 
-Status: **decided on 2026-12-17** ([decisions](#decisions-owner-2026-12-17)); built army by army. The US ([as built](#as-built-us-2026-12-17)) and the
-British ([as built](#as-built-british-2026-12-17)) are built and verified in game and wait for the owner's look; the Wehrmacht and the Panzer
-Elite follow.
+Status: **decided on 2026-12-17** ([decisions](#decisions-owner-2026-12-17)); built army by army. The US ([as built](#as-built-us-2026-12-17)), the
+British ([as built](#as-built-british-2026-12-17)) and the Wehrmacht ([as built](#as-built-wehrmacht-2026-12-18)) are built and verified in
+game and wait for the owner's look; the Panzer Elite follows.
 
 ## Measured (read 2026-12-17)
 
@@ -102,6 +102,31 @@ On the decisions above. The calls marked *ruling* are the agent's; the owner may
   The Captain gives the mortars' Victor Target too (cell 8), with a timer of its own.
 - **Prices.** The Royal Engineer Sappers, six men, are priced against the Infantry Section, not against the stock Sappers, four dear men.
 
+### The Wehrmacht
+
+| Company | New with its tree |
+| --- | --- |
+| Defensive Doctrine | the 88 mm and 105 mm emplacements, the 105 mm howitzer, the Pantherturm, the Teller mine and the S-mine, the heavy medic and repair bunkers; Pioneers with more health, experience and MP40s; stronger emplacements and observation posts; cheaper bunkers that reinforce and become observation bunkers; the officer's Artillery Feuerleit Barrage, the 150 mm Hummel barrage, the Registered Artillery; cover training for the infantry |
+| Blitzkrieg Doctrine | the Infantry Assault Team, Suppression and Demolition Stormtroopers, Combat Support (a Panzer III N with an Urban Assault Squad), the Panther Ausf. G Ace, the Stuka; the Quarters' two Stormtrooper squads; tanks that take points; Stormtrooper training; the HQ's Manpower Blitz and Fuel Supplies; faster tank buildings and cheaper Panzer IVs |
+| Terror Doctrine | the Tiger Ace group, the 280 mm rockets, Inspired Assault, Sector Propaganda and the Propaganda War at four strengths, conscription by phase; the Volkssturm of the HQ and the Quarters with their MP40s and Panzerfaust; Tigerphobia; zeal for the weapon crews and Pioneers; the officer's binoculars and his shout |
+
+*Rulings*:
+
+- **One officer for three doctrines.** Blitzkrieg has a Terror officer of its own; here the stock officer takes the orders a node gives
+  (`added_orders`): the Defensive Doctrine's Feuerleit Barrage and the Terror Doctrine's binoculars, shout and experience aura, each shown
+  once its node is bought.
+- **The HQ's orders.** Blitzkrieg moved the Manpower Blitz and the Fuel Supplies from the army's bar to the HQ (cells 8 and 10 here, beside
+  the phases and the repair); the AI gives them by the orders rule (`supplies`, [ai-usage.md](ai-usage.md)), as the stock AI reads only the bar.
+- **What the stock game gave freely and Blitzkrieg puts behind a node waits for it**: the StuG IV and the Panther, made for the Blitzkrieg
+  Doctrine alone (hidden to the other two), as in Blitzkrieg.
+- **The stock 88 mm gun stands for Blitzkrieg's single 88**, and waits for 88mm fire support; the 105 mm howitzer, its emplacement and the
+  88 mm emplacement are Blitzkrieg's copies.
+- **Prices.** A Stormtrooper of the new squads counts one of the population, as a Grenadier (a stock Stormtrooper counts two); the Pantherturm
+  has a bunker's health and an emplacement's price; a node that takes so many points off a price takes Blitzkrieg's share of it
+  (`scaled_costs`: 100 manpower off a bunker of 550 is 27 off the stock one of 150).
+- **Fortify the Perimeter goes with the stock tree**: the machine guns it gave the five buildings are Blitzkrieg's HQ research, which comes
+  with the building research ([group 6](blitzkrieg-remaining.md#6-building-research)).
+
 ## As built: US, 2026-12-17
 
 Plan and run record: [2026-12-17-company-commanders-us.md](plans/2026-12-17-company-commanders-us.md).
@@ -140,6 +165,25 @@ Plan and run record: [2026-12-17-company-commanders-british.md](plans/2026-12-17
 Cases: `company_commanders` and `company_commanders_british`, each with `--part royal_commandos | royal_engineers | royal_canadian_artillery`;
 `company_commanders_looks`, `company_commanders_ai`, `blitzkrieg_vehicles`. The owner's scene: `--play company_commanders --race
 allies_commonwealth --enemy-race axis`.
+
+## As built: Wehrmacht, 2026-12-18
+
+Plan and run record: [2026-12-17-company-commanders-wehrmacht.md](plans/2026-12-17-company-commanders-wehrmacht.md). What it adds to the
+British way:
+
+- **Upgrades and actions a node opens on stock units** (`added_upgrades`, `added_actions`): the bunker's Observation Bunker and what it does,
+  the Pioneers' MP40s (asked of two men, the stock squad's, where Blitzkrieg's had four).
+- **A node's change reaches the copy beside the stock unit** (the Panzer IV and Ostwind of the Sturm Armory, the British Staghound), and a
+  stock squad a node lets take points gets Blitzkrieg's extension for it, off until the node: the stock Panzer IV, StuG IV, Panther and
+  Ostwind, the British Staghound and SAS jeep (found 2026-12-18; the stock squads had no such extension, so that the node did nothing for them).
+- **A call brings no squad dearer than its budget** (`points_total`), and says nothing: the budget grows by the share of the stock scale
+  (Combat Support: 500 to 709 for an Urban Assault Squad of 510).
+- **A node's changes on units Hedgefire fields nowhere go** (`node_changes.without`), so that nothing is copied for them.
+- **The Stuka keeps its bomb's own reach**: scaled to the 500-pound bomb's, it never came within range of what it flew over (found 2026-12-17).
+
+Cases: `company_commanders` and `company_commanders_wehrmacht` (`--race axis --enemy-race axis`), each with `--part axis_defense |
+axis_blitzkrieg | axis_propaganda`; `company_commanders_ai` (`--race allies --enemy-race axis --part <company>`), `ai_orders` (the HQ's
+supplies), `company_commanders_looks`, `blitzkrieg_vehicles`. The owner's scene: `--play company_commanders --race axis --enemy-race allies`.
 
 ## Inventory
 

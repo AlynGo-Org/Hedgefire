@@ -383,13 +383,336 @@
         "ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider.rgd": "ebps/races/allies_commonwealth/buildings/glider.rgd",
         "ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider_tetrarch.rgd": "ebps/races/allies_commonwealth/buildings/glider_tetrarch.rgd",
         "ebps/races/allies_commonwealth/buildings/glider_re.rgd": "ebps/races/allies_commonwealth/buildings/glider.rgd",
-        "sbps/races/allies_commonwealth/soldiers/commando_at_rifle_squad.rgd": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd"
+        "sbps/races/allies_commonwealth/soldiers/commando_at_rifle_squad.rgd": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/commando_squad_build_fhq.rgd": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd"
       },
       "references_note": "As the US: per squad and building the trees bring, the stock one whose numbers set its scale. The Royal Engineer Sappers, six men, follow the Infantry Section and not the stock Sappers, four dear men, as the US Combat Engineers follow the Riflemen; the one-man Spotter too, and the Commando Captain the Commandos.",
       "node_squads": [
         "sbps/races/allies_commonwealth/vehicles/sherman_firefly_squad.rgd"
       ],
       "node_squads_note": "The Firefly, which the stock Armor Command Truck makes for anybody and Blitzkrieg's behind the Royal Engineers' or the Royal Canadian Artillery's research (the owner, 2026-12-17: the trees exactly as in Blitzkrieg)."
+    },
+    "axis": {
+      "race": "racebps/axis_infantry_company.rgd",
+      "companies": [
+        "axis_defense",
+        "axis_blitzkrieg",
+        "axis_propaganda"
+      ],
+      "abilities": [
+        "abilities/axis_150mm_offmap_barrage.rgd",
+        "abilities/axis_off_map_defensive_bombardment_player_level.rgd",
+        "abilities/for_the_fatherland.rgd",
+        "abilities/axis_stormtrooper_ability.rgd",
+        "abilities/axis_stormtrooper_backup_ability.rgd",
+        "abilities/axis_stormtrooper_demolition_ability.rgd",
+        "abilities/axis_stormtrooper_ability_with_stug.rgd",
+        "abilities/axis_stormtrooper_ability_with_panther.rgd",
+        "abilities/axis_air_strike_ability_bombing_stuka.rgd",
+        "abilities/blitzkrieg_tactics.rgd",
+        "abilities/axis_stormtrooper_ability_with_tiger.rgd",
+        "abilities/axis_280mm_rocket_barrage.rgd",
+        "abilities/axis_for_the_fuhrer.rgd",
+        "abilities/sector_propaganda.rgd",
+        "abilities/sector_propaganda_lvl2.rgd",
+        "abilities/sector_propaganda_lvl3.rgd",
+        "abilities/sector_propaganda_lvl4.rgd",
+        "abilities/rout_ability.rgd",
+        "abilities/rout_ability_lvl2.rgd",
+        "abilities/rout_ability_lvl3.rgd",
+        "abilities/rout_ability_lvl4.rgd",
+        "abilities/axis_conscription_phase_1.rgd",
+        "abilities/axis_conscription_phase_2.rgd",
+        "abilities/axis_conscription_phase_3.rgd",
+        "abilities/axis_conscription_phase_4.rgd"
+      ],
+      "stock_abilities": [
+        "abilities/for_the_fatherland.rgd",
+        "abilities/rout_ability.rgd",
+        "abilities/axis_stormtrooper_ability_with_tiger.rgd",
+        "abilities/axis_stormtrooper_ability.rgd",
+        "abilities/axis_terror_bombardment.rgd",
+        "abilities/v1_target_ability.rgd",
+        "abilities/axis_voss_tiger_ability.rgd",
+        "abilities/axis_280mm_rocket_barrage.rgd",
+        "abilities/axis_for_the_fuhrer.rgd",
+        "abilities/axis_reinforcements_ability_tiger_ace.rgd",
+        "abilities/axis_stormtrooper_ability_with_stug.rgd",
+        "abilities/axis_manpower_resource_push.rgd",
+        "abilities/blitzkrieg_tactics.rgd",
+        "abilities/axis_off_map_defensive_bombardment_player_level.rgd"
+      ],
+      "entities": [
+        "ebps/races/axis/buildings/88_gun_nest.rgd",
+        "ebps/races/axis/buildings/axis_howitzer_gun_nest.rgd",
+        "ebps/races/axis/vehicles/howitzer_single.rgd",
+        "ebps/races/axis/buildings/pantherturm.rgd",
+        "ebps/races/axis/axis_mine.rgd"
+      ],
+      "entities_note": "What the nodes let the Pioneers build: the 88 mm and 105 mm emplacements, the 105 mm howitzer, the Pantherturm, the Teller mine (the S-mine, which the Mine Supplies make cheaper, comes by that node). The stock 88 mm gun serves as Blitzkrieg's single one.",
+      "from_blitzkrieg": [
+        "abilities/axis_manpower_resource_push.rgd",
+        "ebps/races/axis/buildings/axis_howitzer_gun_nest.rgd",
+        "ebps/races/axis/axis_mine.rgd",
+        "ebps/races/axis/vehicles/howitzer.rgd",
+        "sbps/races/axis/vehicles/howitzer_squad.rgd",
+        "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
+        "ebps/races/axis/soldiers/stormtrooper_grenadier.rgd",
+        "ebps/races/axis/soldiers/stormtrooper_grenadier_leader.rgd",
+        "sbps/races/axis/vehicles/tiger_squad_spg_ace.rgd",
+        "ebps/races/axis/vehicles/tiger_spg_ace.rgd",
+        "sbps/races/axis/vehicles/88_flak_squad.rgd",
+        "ebps/races/axis/vehicles/88mm_flak_36_at.rgd"
+      ],
+      "from_blitzkrieg_note": "Stock files Blitzkrieg rewrote for its trees: the Manpower Blitz as an order of the HQ; the howitzer emplacement, its gun and its crew; the Teller mine, which Blitzkrieg keeps in the stock mine's file; the Stormtrooper squad of six its call brings, with its men, who count one of the population each where a stock Stormtrooper counts two; the Tiger Ace; the 88 mm emplacement's gun and crew, as the US 105 mm emplacement's: the stock crew has no hold type the emplacement takes, and the stock gun is one the Pioneers build, so that the crew stood beside the empty emplacement (2026-12-18).",
+      "regates": {
+        "abilities/axis_territory_los_bonus.rgd": {
+          "upgrade/axis_defense_10.rgd": "upgrade/axis_defense_21.rgd"
+        },
+        "ebps/races/axis/buildings/axis_bunker.rgd": {
+          "upgrade/axis_defense_01.rgd": "upgrade/axis_defense_32.rgd"
+        },
+        "ebps/races/axis/buildings/axis_bunker_starting_position.rgd": {
+          "upgrade/axis_defense_01.rgd": "upgrade/axis_defense_32.rgd"
+        },
+        "ebps/races/axis/vehicles/88mm_flak_36_at.rgd": {
+          "upgrade/axis_defense_02.rgd": "upgrade/axis_defense_31.rgd"
+        },
+        "abilities/axis_assault_ability.rgd": {
+          "upgrade/axis_blitzkrieg_10.rgd": "upgrade/axis_blitzkrieg_12.rgd"
+        },
+        "abilities/stormtrooper_zeal.rgd": {
+          "upgrade/axis_propaganda_00.rgd": "upgrade/axis_propaganda_22.rgd"
+        },
+        "abilities/kch_zeal.rgd": {
+          "upgrade/axis_propaganda_00.rgd": "upgrade/axis_propaganda_22.rgd"
+        }
+      },
+      "regates_note": "Stock files that ask for a stock node and stay in the game: the stock node, and Blitzkrieg's node that opens the same.",
+      "node_abilities": [],
+      "added_orders": {
+        "ebps/races/axis/buildings/hq.rgd": [
+          "abilities/axis_manpower_resource_push.rgd",
+          "abilities/axis_fuel_resource_push.rgd"
+        ],
+        "ebps/races/axis/soldiers/officer_leutnant.rgd": [
+          "abilities/axis_feuerleit_ability.rgd",
+          "abilities/axis_leadership_propaganda_officer_xp_boost.rgd",
+          "abilities/axis_suppression_cancel.rgd",
+          "abilities/axis_cover_enhancement.rgd"
+        ],
+        "sbps/races/axis/soldiers/officer_squad.rgd": [
+          "abilities/aufklaerung_officer_prop.rgd"
+        ],
+        "ebps/races/axis/soldiers/grenadier.rgd": [
+          "abilities/axis_cover_enhancement.rgd"
+        ],
+        "ebps/races/axis/soldiers/grenadier_leader.rgd": [
+          "abilities/axis_cover_enhancement.rgd"
+        ],
+        "ebps/races/axis/soldiers/machine_gunner.rgd": [
+          "abilities/axis_cover_enhancement.rgd",
+          "abilities/weaponteam_zeal.rgd"
+        ],
+        "ebps/races/axis/soldiers/mortar_gunner.rgd": [
+          "abilities/axis_cover_enhancement.rgd",
+          "abilities/weaponteam_zeal.rgd"
+        ],
+        "ebps/races/axis/soldiers/sniper.rgd": [
+          "abilities/axis_cover_enhancement.rgd"
+        ],
+        "ebps/races/axis/soldiers/stormtrooper_grenadier.rgd": [
+          "abilities/axis_cover_enhancement.rgd"
+        ],
+        "ebps/races/axis/soldiers/stormtrooper_grenadier_leader.rgd": [
+          "abilities/axis_cover_enhancement.rgd"
+        ],
+        "ebps/races/axis/soldiers/weapon_crew.rgd": [
+          "abilities/axis_cover_enhancement.rgd",
+          "abilities/weaponteam_zeal.rgd"
+        ],
+        "ebps/races/axis/soldiers/weapon_crew_88.rgd": [
+          "abilities/axis_cover_enhancement.rgd",
+          "abilities/weaponteam_zeal.rgd"
+        ],
+        "ebps/races/axis/soldiers/knights_cross_holder.rgd": [
+          "abilities/axis_cover_enhancement.rgd"
+        ],
+        "ebps/races/axis/soldiers/volksgrenadier.rgd": [
+          "abilities/axis_cover_enhancement_weaker.rgd"
+        ],
+        "ebps/races/axis/soldiers/volksgrenadier_leader.rgd": [
+          "abilities/axis_cover_enhancement_weaker.rgd"
+        ],
+        "ebps/races/axis/soldiers/pioneer.rgd": [
+          "abilities/axis_cover_enhancement_weaker.rgd",
+          "abilities/stormtrooper_zeal_weaker.rgd"
+        ],
+        "ebps/races/axis/vehicles/tiger.rgd": [
+          "abilities/axis_tiger_fear_aura.rgd"
+        ],
+        "ebps/races/axis/vehicles/88mm_flak_36_at.rgd": [
+          "abilities/panzer_elite_feuerleiteinheit.rgd"
+        ],
+        "ebps/races/axis/vehicles/stug_iv_upgrade.rgd": [
+          "abilities/axis_feuerleiteinheit.rgd"
+        ]
+      },
+      "added_orders_note": "What a node gives a stock unit, which Hedgefire's stock file lacks: the two resource orders of the HQ; the officer's Artillery Feuerleit Barrage (Defensive) and what the Experienced Officers node gives him (Terror), with the orders by which the 88 and the StuH answer the Feuerleit; the soldiers' Cover & Combat Training; the Zeal of the weapon crews and the Pioneers; the Tiger's fear.",
+      "added_upgrades": {
+        "ebps/races/axis/buildings/axis_bunker.rgd": [
+          "upgrade/axis/axis_bunker_recon.rgd"
+        ],
+        "sbps/races/axis/soldiers/pioneer_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_mp40_pioneers.rgd"
+        ]
+      },
+      "added_upgrades_note": "What a node lets a stock unit buy: the bunker's Observation Bunker, the Pioneers' MP40s.",
+      "added_actions": {
+        "ebps/races/axis/buildings/axis_bunker.rgd": {
+          "critical_actions": [
+            "action_02"
+          ]
+        }
+      },
+      "added_actions_note": "What the Observation Bunker does: the bunker itself asks for the upgrade and gives the men in it 20 m of sight, in Blitzkrieg as here.",
+      "node_changes": {
+        "upgrade/axis_defense_32.rgd": {
+          "without": [
+            "ebps/races/axis/soldiers/machine_gunner_bunker.rgd"
+          ],
+          "scaled_costs": true,
+          "reaches": {
+            "ebps/races/axis/buildings/axis_bunker.rgd": [
+              "ebps/races/axis/buildings/axis_bunker_starting_position.rgd"
+            ]
+          }
+        },
+        "upgrade/axis_blitzkrieg_10.rgd": {
+          "without": [
+            "sbps/races/axis/vehicles/panzer_iv_ausf_d_squad.rgd",
+            "sbps/races/axis/vehicles/panzer_iv_ausf_h_reinforcements_squad.rgd"
+          ]
+        },
+        "upgrade/axis_blitzkrieg_12.rgd": {
+          "without": [
+            "sbps/races/axis/soldiers/stormtrooper_reinforcement_squad.rgd",
+            "ebps/races/axis/soldiers/stormtrooper_grenadier2.rgd",
+            "ebps/races/axis/soldiers/stormtrooper_grenadier3.rgd",
+            "ebps/races/axis/soldiers/stormtrooper_grenadier_reinforcement.rgd"
+          ]
+        },
+        "upgrade/axis_blitzkrieg_33.rgd": {
+          "without": [
+            "ebps/races/axis/vehicles/panzer_iv_ausf_d.rgd"
+          ],
+          "scaled_costs": true
+        }
+      },
+      "node_changes_note": "Units a node changes that no building or call fields in Hedgefire, and the nodes whose discounts keep Blitzkrieg's share of the price: 100 manpower off a bunker of 550 is 27 off the stock one of 150. reaches: a unit whose reinforcement radius the stock node raised beside the bunker's.",
+      "order_changes": {
+        "abilities/axis_manpower_resource_push.rgd": {
+          "ui_group_position": 8
+        },
+        "abilities/axis_fuel_resource_push.rgd": {
+          "ui_group_position": 10
+        },
+        "abilities/axis_feuerleit_ability.rgd": {
+          "ui_group_position": 7
+        },
+        "abilities/axis_suppression_cancel.rgd": {
+          "ui_group_position": 7
+        },
+        "abilities/aufklaerung_officer_prop.rgd": {
+          "ui_group_position": 12
+        }
+      },
+      "order_changes_note": "Cells free beside the stock orders: the HQ's phases and repair, the officer's Supervision, Force Retreat and Observed Fire.",
+      "rewards": {},
+      "names": {},
+      "helps": {
+        "upgrade/axis_propaganda_21.rgd": "Enables: Requests for a veteran Pz.Kpfw. VI Tiger Ace, perfectly suited to lead armored breakthrough assaults.",
+        "abilities/axis_stormtrooper_ability_with_tiger.rgd": "Call in a veteran Pz.Kpfw. VI Tiger Ace to lead an armored breakthrough."
+      },
+      "helps_note": "Texts that promise what the data does not bring: Blitzkrieg's Tiger Ace Support says a Stormtrooper squad comes with the Tiger; its call brings the Tiger alone.",
+      "rank_icon_squad": "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
+      "references": {
+        "sbps/races/axis/soldiers/hedgefire_bk_stormtrooper_squad.rgd": {
+          "reference": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
+          "numbers": {
+            "population_ext.personnel_pop": "sbps/races/axis/soldiers/grenadier_squad.rgd"
+          }
+        },
+        "sbps/races/axis/soldiers/stormtrooper_reinforcement_blitz_squad.rgd": {
+          "reference": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
+          "numbers": {
+            "population_ext.personnel_pop": "sbps/races/axis/soldiers/grenadier_squad.rgd"
+          }
+        },
+        "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd": null,
+        "sbps/races/axis/soldiers/stormtrooper_command_squad.rgd": null,
+        "sbps/races/axis/soldiers/stormtrooper_demolition_squad.rgd": null,
+        "sbps/races/axis/soldiers/feldarzt_squad_triage.rgd": null,
+        "sbps/races/axis/soldiers/panzerkommandant_squad.rgd": null,
+        "sbps/races/axis/soldiers/panzerabwehr_squad.rgd": "sbps/races/axis/soldiers/grenadier_squad.rgd",
+        "sbps/races/axis/vehicles/panzer_iii_n_callin_squad.rgd": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
+        "sbps/races/axis/vehicles/panther_squad_g_ace.rgd": "sbps/races/axis/vehicles/panther_squad.rgd",
+        "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad_spg_ace.rgd": "sbps/races/axis/vehicles/tiger_squad.rgd",
+        "sbps/races/axis/vehicles/howitzer_single_squad.rgd": null,
+        "sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.rgd": null,
+        "ebps/races/axis/buildings/88_gun_nest.rgd": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+        "sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.rgd": null,
+        "ebps/races/axis/vehicles/hedgefire_bk_88mm_flak_36_at.rgd": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+        "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
+        "ebps/races/axis/vehicles/howitzer_single.rgd": "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
+        "ebps/races/axis/buildings/pantherturm.rgd": {
+          "reference": "ebps/races/axis/buildings/axis_bunker.rgd",
+          "numbers": {
+            "cost_ext.time_cost.cost.manpower": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+            "cost_ext.time_cost.cost.fuel": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd"
+          }
+        },
+        "ebps/races/axis/buildings/axis_bunker_medic.rgd": {
+          "reference": "ebps/races/axis/buildings/axis_bunker.rgd",
+          "numbers": {
+            "cost_ext.time_cost.time_seconds": "ebps/races/allies/buildings/machine_gun_nest.rgd"
+          }
+        },
+        "ebps/races/axis/buildings/axis_bunker_repairs_def.rgd": {
+          "reference": "ebps/races/axis/buildings/axis_bunker.rgd",
+          "numbers": {
+            "cost_ext.time_cost.time_seconds": "ebps/races/allies/buildings/machine_gun_nest.rgd"
+          }
+        },
+        "ebps/races/axis/buildings/pantherturm_wreck.rgd": null,
+        "ebps/races/axis/buildings/axis_retreat_point.rgd": null,
+        "ebps/races/axis/hedgefire_bk_axis_mine.rgd": {
+          "reference": "ebps/races/axis/axis_mine.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null,
+            "cost_ext.time_cost.cost.munition": null
+          }
+        },
+        "ebps/races/axis/axis_s-mine.rgd": {
+          "reference": "ebps/races/axis/axis_mine.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null,
+            "cost_ext.time_cost.cost.munition": null
+          }
+        }
+      },
+      "references_note": "As the US; {reference, numbers} takes single numbers from another unit, or with null keeps Blitzkrieg's: a Stormtrooper of the new squads counts one of the population, as a Grenadier; the Pantherturm has a bunker's health and an emplacement's price; the mines keep their own price and take the stock mine's time. null for a squad: its soldiers already cost what a stock Stormtrooper does (the machine gun and demolition squads the Stormtrooper half-track has put down since 2026-12-10), or it only serves a building or a gun.",
+      "node_squads": [
+        "sbps/races/axis/vehicles/stug_iv_squad.rgd",
+        "sbps/races/axis/vehicles/panther_squad.rgd"
+      ],
+      "doctrine_gates": [
+        "sbps/races/axis/vehicles/stug_iv_squad.rgd",
+        "sbps/races/axis/vehicles/panther_squad.rgd"
+      ],
+      "node_squads_note": "Stock squads the stock Sturm Armory and Panzer Command make for anybody and Blitzkrieg's for the Blitzkrieg Doctrine behind a node: the StuG IV and the Panther (the owner, 2026-12-17: the trees exactly as in Blitzkrieg)."
     }
   }
 }

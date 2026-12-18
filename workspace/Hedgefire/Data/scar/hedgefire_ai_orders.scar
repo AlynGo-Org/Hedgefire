@@ -32,6 +32,8 @@
 -- - traps (data.traps): a squad that stands beside a point of its player's mines it, once per point.
 -- - boarders (data.boarders): a Tank Commander boards the nearest vehicle that can take him.
 -- - bursts (data.bursts): a Goliath goes off among enemies.
+-- - supplies (data.supplies): a building's order that turns munitions into what the player lacks, given while he has less of it
+--   than `below` and more munitions than `keep`, every `supply_again` seconds at most.
 -- An error stops this rule only and is reported in the SCAR log (Hedgefire_AIOrders_Tick).
 ----------------------------------------------------------------------------------------------------
 
@@ -62,7 +64,12 @@ Hedgefire_AIOrders = {
 	board_range = 60,
 	board_again = 20,
 	burst_range = 7,
-	orders = {  -- 136 squads
+	supply_again = 20,
+	supplies = {
+		{building = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq.lua"), ability = BP_GetAbilityBlueprint("abilities/hedgefire_bk_axis_manpower_resource_push.lua"), resource = "RT_Manpower", below = 250, keep = 300},
+		{building = BP_GetEntityBlueprint("ebps/races/axis/buildings/hq.lua"), ability = BP_GetAbilityBlueprint("abilities/axis_fuel_resource_push.lua"), resource = "RT_Fuel", below = 60, keep = 250},
+	},
+	orders = {  -- 145 squads
 		{squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/airborne_engineer_reinforcement.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}, page = {ability = BP_GetAbilityBlueprint("abilities/squad_submenue.lua")}},
 		{squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/airborne_infantry_82nd.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}, page = {ability = BP_GetAbilityBlueprint("abilities/squad_submenue.lua")}},
 		{squad = BP_GetSquadBlueprint("sbps/races/allies/soldiers/airborne_infantry_hq_team.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}, page = {ability = BP_GetAbilityBlueprint("abilities/squad_submenue.lua")}},
@@ -138,11 +145,20 @@ Hedgefire_AIOrders = {
 		{squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/vehicles/staghound_armoured_car_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/commonwealth_hull_down.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/vehicles/stuart_recce_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/commonwealth_hull_down_churchill.lua")}, {when = "watch", ability = BP_GetAbilityBlueprint("abilities/aufklaerung_commonwealth_recce.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/allies_commonwealth/vehicles/stuart_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/commonwealth_hull_down.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/feldarzt_squad_triage.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}, follow = {ability = BP_GetAbilityBlueprint("abilities/follow_ability_medic.lua")}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/hedgefire_bk_stormtrooper_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_hide_ability_stormtroopers.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/officer_squad.lua"), stands = {{when = "watch", ability = BP_GetAbilityBlueprint("abilities/aufklaerung_officer_prop.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/panzerabwehr_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/ambush_camo_timed_axis_panzerabwehr.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/panzerkommandant_squad_def.lua"), board = true},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/stormtrooper_backup_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_hide_ability_stormtroopers.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/stormtrooper_command_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_hide_ability_stormtroopers.lua")}}, page = {ability = BP_GetAbilityBlueprint("abilities/squad_submenue.lua")}, follow = {ability = BP_GetAbilityBlueprint("abilities/follow_ability_stormtroopers.lua")}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/stormtrooper_demolition_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_hide_ability_stormtroopers_demo.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/stormtrooper_reinforcement_blitz_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_hide_ability_stormtroopers.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/stormtrooper_squad.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/camouflage_toggled_knights_cross.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/stormtrooper_squad_barracks.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_hide_ability_stormtroopers.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/stormtrooper_urban_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}, {when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_hide_ability_stormtroopers.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/volksstrum_squad.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}},
+		{squad = BP_GetSquadBlueprint("sbps/races/axis/soldiers/volksstrum_squad_hq.lua"), stands = {{when = "cover", ability = BP_GetAbilityBlueprint("abilities/hold_ground.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/37mm_pak36.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_at_gun_pak36_camouflage_toggled.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/50mm_pak38.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_at_guns_camouflage_toggled.lua")}}},
 		{squad = BP_GetSquadBlueprint("sbps/races/axis/vehicles/75mm_leig18.lua"), stands = {{when = "ambush", ability = BP_GetAbilityBlueprint("abilities/axis_leig18_camouflage_toggled.lua")}}},
@@ -210,6 +226,7 @@ Hedgefire_AIOrders = {
 		BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/vehicles/henschel_attack_aircraft.lua"),
 		BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/vehicles/henschel_attack_aircraft_ability.lua"),
 		BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/vehicles/henschel_ground.lua"),
+		BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/vehicles/ju87_stuka_bombs.lua"),
 	},
 }
 Hedgefire_AIOrders.of = {}        -- [BP_GetID of a squad] = its orders {stands, page, follow, trap, board, burst}
@@ -446,13 +463,34 @@ local function look(data, now, player, squad)
 	if orders.burst ~= nil then look_at_burst(data, player, squad, orders) end
 end
 
+-- A building's supply order, for a player short of what it gives.
+local function look_at_supplies(data, now, player)
+	for i = 1, table.getn(data.supplies) do
+		local supply = data.supplies[i]
+		-- The resource by its name: the module is read before the engine's constants are there.
+		if Player_GetResource(player, _G[supply.resource]) < supply.below and Player_GetResource(player, RT_Munition) > supply.keep then
+			local found = false
+			EGroup_ForEach(Player_GetEntities(player), function(gid, idx, entity)
+				if not found and BP_GetID(Entity_GetBlueprint(entity)) == BP_GetID(supply.building) and Entity_GetBuildingProgress(entity) >= 1 then
+					found = true
+					Cmd_Ability(target_entity(entity), supply.ability)
+					count("supply")
+				end
+			end)
+		end
+	end
+end
+
 function Hedgefire_AIOrders_Step()
 	local data = Hedgefire_AIOrders
 	local now = World_GetGameTime()
+	local supplying = now - (data.supplied or -1000) >= data.supply_again
+	if supplying then data.supplied = now end
 	data.turn = math.mod(data.turn + 1, data.parts)
 	for p = 1, World_GetPlayerCount() do
 		local player = World_GetPlayerAt(p)
 		if AI_IsAIPlayer(player) then
+			if supplying then look_at_supplies(data, now, player) end
 			SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
 				if math.mod(Squad_GetGameID(squad), data.parts) == data.turn then look(data, now, player, squad) end
 			end)

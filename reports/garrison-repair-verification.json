@@ -583,7 +583,7 @@
     },
     {
       "file": "sbps/races/axis/soldiers/pioneer_squad.rgd",
-      "sha256": "4b8370be95549b04f653b48c9686967bb19df246eecc1ed8240ecb102619604a"
+      "sha256": "854b2395638ec830832f0bb8a4fa2eeefee3a4987743d3d024aa56797f16b407"
     },
     {
       "file": "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
@@ -663,15 +663,15 @@
     },
     {
       "file": "ebps/races/axis/buildings/axis_bunker.rgd",
-      "sha256": "a648f8b2eb484fe573f6a84c83106887c2258a1f629dd1756878a2e4d0357ee1"
+      "sha256": "470d99040b60219e41b8f7d859ddd5d1849f48a0135af576b86d3fe80457d542"
     },
     {
       "file": "ebps/races/axis/buildings/axis_bunker_starting_position.rgd",
-      "sha256": "5d95bd5aa3ce15669e9a9b70fee7918b5c1ea6593e7e59ff2f344ecd375ba267"
+      "sha256": "88978eff6f0129496c53a8f12ddb3f0d467da67fd43905caf4a63cb11b50abd8"
     },
     {
       "file": "ebps/races/axis/buildings/hq.rgd",
-      "sha256": "75217a754693c4ad980ebb991ed41f20393da85d2d0dcb7a35b1f1acc57abd7f"
+      "sha256": "bac67b78f84b1e5fc724d70a73dba0414e72631363f91352d60d8cb4a6418eca"
     },
     {
       "file": "ebps/races/axis/buildings/hq_2.rgd",

@@ -32,6 +32,8 @@
 -- - traps (data.traps): a squad that stands beside a point of its player's mines it, once per point.
 -- - boarders (data.boarders): a Tank Commander boards the nearest vehicle that can take him.
 -- - bursts (data.bursts): a Goliath goes off among enemies.
+-- - supplies (data.supplies): a building's order that turns munitions into what the player lacks, given while he has less of it
+--   than `below` and more munitions than `keep`, every `supply_again` seconds at most.
 -- An error stops this rule only and is reported in the SCAR log (Hedgefire_AIOrders_Tick).
 ----------------------------------------------------------------------------------------------------
 
@@ -272,13 +274,34 @@ local function look(data, now, player, squad)
 	if orders.burst ~= nil then look_at_burst(data, player, squad, orders) end
 end
 
+-- A building's supply order, for a player short of what it gives.
+local function look_at_supplies(data, now, player)
+	for i = 1, table.getn(data.supplies) do
+		local supply = data.supplies[i]
+		-- The resource by its name: the module is read before the engine's constants are there.
+		if Player_GetResource(player, _G[supply.resource]) < supply.below and Player_GetResource(player, RT_Munition) > supply.keep then
+			local found = false
+			EGroup_ForEach(Player_GetEntities(player), function(gid, idx, entity)
+				if not found and BP_GetID(Entity_GetBlueprint(entity)) == BP_GetID(supply.building) and Entity_GetBuildingProgress(entity) >= 1 then
+					found = true
+					Cmd_Ability(target_entity(entity), supply.ability)
+					count("supply")
+				end
+			end)
+		end
+	end
+end
+
 function Hedgefire_AIOrders_Step()
 	local data = Hedgefire_AIOrders
 	local now = World_GetGameTime()
+	local supplying = now - (data.supplied or -1000) >= data.supply_again
+	if supplying then data.supplied = now end
 	data.turn = math.mod(data.turn + 1, data.parts)
 	for p = 1, World_GetPlayerCount() do
 		local player = World_GetPlayerAt(p)
 		if AI_IsAIPlayer(player) then
+			if supplying then look_at_supplies(data, now, player) end
 			SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad)
 				if math.mod(Squad_GetGameID(squad), data.parts) == data.turn then look(data, now, player, squad) end
 			end)

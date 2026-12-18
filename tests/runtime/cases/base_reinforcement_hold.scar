@@ -48,7 +48,7 @@ local ARMIES = {
 		{name = "Wehrmacht converted house", kind = "house", blueprint = HOUSE, convert = "upgrade/convert_ambient_building.lua", at = {70, -30},
 			squad = GRENADIERS, lose = 2},
 		{name = "Wehrmacht bunker", kind = "structure", blueprint = "ebps/races/axis/buildings/axis_bunker.lua", at = {25, 100},
-			before = "upgrade/axis_defense_01.lua", squad = GRENADIERS, lose = 2},
+			before = "upgrade/axis_defense_32.lua", squad = GRENADIERS, lose = 2},
 		{name = "Wehrmacht 251 halftrack", kind = "vehicle", blueprint = "sbps/races/axis/vehicles/halftrack_squad.lua", at = {40, 75},
 			squad = GRENADIERS, lose = 2, other = GRENADIERS},
 		{name = "Wehrmacht big house, HMG team", kind = "house", blueprint = BIG_HOUSE, convert = "upgrade/convert_ambient_building.lua", at = {70, 20},
