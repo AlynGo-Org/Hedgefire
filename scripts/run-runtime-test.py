@@ -352,7 +352,7 @@ class SessionWatcher:
         name = match[1].split('|')[1]
         file = self.run_dir / 'screens' / f'{len(self.screens) + 1:02d}-{re.sub(r"[^A-Za-z0-9_-]+", "-", name)}.png'
         try:
-            self.screens.append({'name': name, 'file': file.relative_to(self.run_dir).as_posix(), 'method': capture(pid, file)})
+            self.screens.append({'name': name, 'file': file.relative_to(self.run_dir).as_posix(), 'method': capture(pid, file, whole=True)})
         except (OSError, RuntimeError) as error:
             self.screens.append({'name': name, 'error': str(error)})
 

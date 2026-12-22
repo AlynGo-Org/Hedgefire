@@ -51,6 +51,11 @@ Settings and reasons: `config/ai-usage.json`.
 `scripts/build-ai-usage.js --check` refuses an order that is off and in none of the three lists, so that nothing added later is
 forgotten.
 
+**Aimed orders need a filter that finds the target.** Blitzkrieg turned the squads' pinning bursts (BAR, Johnson gun, MG34, MG42) and the scoped StG44's
+shot into orders with a target and left their tactic without one, so that its AI never fires them; nor did Hedgefire's (`ai_infantry_orders`,
+420 s without one, 2026-12-22). They take the grenade's filter, and `build-ai-usage.js --check` refuses an aimed order the AI is told to give with
+no filter at all. On a squad with two pages the rule turns the page every 40 s, so that the second page's orders come too.
+
 A building's supply order (`orders.supplies`): the Wehrmacht HQ's Manpower Blitz and Fuel Supplies, which Blitzkrieg moved from the army's
 bar to the HQ, where the stock AI never looks. The rule gives one while the AI has less of what it gives than `below` and more munitions
 than `keep`, every `supply_again` seconds at most (`ai_orders`, 2026-12-18: two orders, manpower 50 to 954 and fuel 10 to 85).

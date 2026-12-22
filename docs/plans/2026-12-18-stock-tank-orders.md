@@ -61,4 +61,5 @@ All runs of `stock_tank_orders` (`reports/runtime/20261218T*-stock_tank_orders`)
 8. The AI, two watched games (`ai_usage --part rich`, `174431Z` British and Wehrmacht, `175015Z` US and Panzer Elite): 17 of the
    new orders used ([as built](../blitzkrieg-remaining.md#as-built-2026-12-18)); the AI content lists of the case refreshed.
 9. The manual scene (`--play stock_tank_orders`), Wehrmacht: ready without error, the tanks beside the support building, looked at
-   and closed. The checkpoint: the owner plays it.
+   and closed.
+10. The checkpoint: the owner played the scene with all four armies (2026-12-19) and accepted it (2026-12-22).

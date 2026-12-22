@@ -146,7 +146,7 @@ plan's Run record holds the rulings.
   Spotter shows in the purchase box's first place; away from every point it is greyed, its tooltip
   says "Requires: Only at a reinforcement point" (captured on the hover), and a click takes
   nothing; beside the HQ it is bright, one click took 200 manpower once and the spotter joined 9.3 s
-  later; with him in the squad the box is empty and Spot shows at cell 9. The panel still reads
+  later; with him in the squad the box is empty and Spot showed at cell 9 (6 since 2026-12-22). The panel still reads
   "Sniper (1/1)", as with the first build.
 - The binoculars, looked at: the spotter standing still holds them at his face, the carbine in his
   other hand (run `20261209T101905Z`). The campaign's McKay, on the same animator and never given a
@@ -306,7 +306,7 @@ in the plan's Run record):
   Codex drew the spotter and the export lays the stock white plus over him
   (`design/hedgefire/sniper-spotter`, `scripts/export-spotter-icon.py`).
 - **Spot** is built from the stock campaign flare (`sp_m02_flare`), targeted: range 110 m, a 10 m
-  circle shown for 10 s, recharge 30 s, at cell 9, with the stock binoculars-and-eye icon of the
+  circle shown for 10 s, recharge 30 s, at cell 6 (9 until 2026-12-22, which Rapid Shots took), with the stock binoculars-and-eye icon of the
   Wehrmacht's Observational Status (never on screen with the button: the button shows while no
   spotter is in the squad, Spot only while one is). Unlike the flare it can target the fog and its
   reveal outlives the ability, as every stock targeted reveal's does. It plays no binocular

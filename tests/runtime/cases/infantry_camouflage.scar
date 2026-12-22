@@ -1,0 +1,78 @@
+-- Case: camouflage as Blitzkrieg gives it to the stock infantry (docs/blitzkrieg-remaining.md, group 2; the owner, 2026-12-22: the snipers
+-- exactly as Blitzkrieg's): a sniper who stands in cover for five seconds is camouflaged without an order, one in the open is not, and he
+-- shows himself when he walks; US riflemen five seconds in a house are camouflaged, outside it not; the machine guns' ambush and the
+-- Tank Busters' camouflage them, by their orders.
+--   python scripts/run-runtime-test.py infantry_camouflage --race allies --enemy-race axis
+--   (and --race axis --enemy-race allies, --race axis_panzer_elite --enemy-race allies)
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local race = Player_GetRaceName(me)
+local SNIPER = race == "allies" and "sbps/races/allies/soldiers/sniper_squad.lua" or "sbps/races/axis/soldiers/sniper.lua"
+local BAGS = "ebps/races/axis/buildings/sand_bag.lua"
+local HOUSE = "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua"
+local AMBUSH = BP_GetAbilityBlueprint("abilities/hmg_camouflage_toggled.lua")
+local sg, house = {}, EGroup_Create("tz_ic_house")
+local function spawn(name, squad, at) sg[name] = SGroup_Create("tz_ic_" .. name) Util_CreateSquads(me, sg[name], BP_GetSquadBlueprint(squad), at) end
+local function man(name) return Squad_EntityAt(SGroup_GetSpawnedSquadAt(sg[name], 1), 0) end
+local function hidden(name) return Entity_IsCamouflaged(man(name)) end
+
+local function order(name, ability) Cmd_Ability(sg[name], BP_GetAbilityBlueprint("abilities/" .. ability .. ".lua")) end
+
+local steps = {{name = "ready", wait = 2, run = function()
+	AI_Enable(enemy, false)
+	FOW_RevealAll()
+	Player_SetResource(me, RT_Munition, 5000)
+	Player_SetMaxPopulation(me, CT_Personnel, 300)
+	Util_CreateEntities(me, EGroup_Create("tz_ic_bags"), BP_GetEntityBlueprint(BAGS), TZ_NearStart(35, 0), 3)
+end}}
+if race ~= "axis_panzer_elite" then TZ_Append(steps, {
+	{name = "snipers", wait = 2, run = function()
+		spawn("covered", SNIPER, TZ_NearStart(37, 0))
+		spawn("open", SNIPER, TZ_NearStart(30, 40))
+	end},
+	{name = "into cover", wait = 2, run = function() Cmd_Move(sg.covered, TZ_NearStart(36, 0)) end},
+	{name = "sniper in cover: camouflaged by himself", poll = function() return hidden("covered") end, timeout = 25},
+	{name = "sniper in the open", run = function()
+		TZ_Log("info", "cover type of the hidden one: " .. tostring(Squad_GetCoverType and Squad_GetCoverType(SGroup_GetSpawnedSquadAt(sg.covered, 1))))
+		TZ_Check("a sniper in the open is not camouflaged", not hidden("open"), "")
+		Cmd_Move(sg.covered, TZ_NearStart(60, 25))
+	end},
+	{name = "sniper walking: seen again", poll = function() return not hidden("covered") end, timeout = 10},
+	{name = "machine gun", wait = 8, run = function() spawn("gun", "sbps/races/" .. race .. "/soldiers/heavy_machine_gun_section.lua", TZ_NearStart(20, -25)) end},
+	{name = "machine gun: waits for the order", run = function()
+		TZ_Check("a machine gun without the order is not camouflaged", not hidden("gun"), "")
+		order("gun", "hmg_camouflage_toggled")
+	end},
+	{name = "machine gun in ambush: camouflaged", poll = function() return hidden("gun") end, timeout = 30},
+	{name = "machine gun retreats", run = function() Cmd_Retreat(sg.gun) end},
+	{name = "machine gun retreating: seen again", poll = function() return not hidden("gun") and not Squad_IsDoingAbility(SGroup_GetSpawnedSquadAt(sg.gun, 1), AMBUSH) end, timeout = 10},
+}) else TZ_Append(steps, {
+	-- In a house, where the whole squad is in cover (behind three sandbags one man of three was, and the order refused).
+	{name = "tank busters", wait = 2, run = function()
+		Util_CreateEntities(nil, house, BP_GetEntityBlueprint(HOUSE), TZ_NearStart(45, 45), 1)
+		spawn("covered", "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.lua", TZ_NearStart(38, 36))
+	end},
+	{name = "tank busters go in", run = function() Cmd_Garrison(sg.covered, house, false, false, true) end},
+	{name = "tank busters inside", poll = function() return Squad_IsInHoldEntity(SGroup_GetSpawnedSquadAt(sg.covered, 1)) end, timeout = 40, required = true},
+	{name = "tank busters: page", wait = 1, run = function()
+		TZ_Check("tank busters without the order are not camouflaged", not hidden("covered"), "")
+		order("covered", "squad_submenue")
+	end},
+	{name = "tank busters: ambush", run = function() order("covered", "ambush_camo_timed_pe_panzerabwehr") end},
+	{name = "tank busters in ambush: camouflaged", poll = function() return hidden("covered") end, timeout = 30},
+}) end
+if race == "allies" then TZ_Append(steps, {
+	{name = "house", wait = 2, run = function()
+		Util_CreateEntities(nil, house, BP_GetEntityBlueprint(HOUSE), TZ_NearStart(45, 45), 1)
+		spawn("inside", "sbps/races/allies/soldiers/rifleman_squad.lua", TZ_NearStart(38, 36))
+		spawn("outside", "sbps/races/allies/soldiers/rifleman_squad.lua", TZ_NearStart(20, 20))
+	end},
+	{name = "riflemen go in", run = function() Cmd_Garrison(sg.inside, house, false, false, true) end},
+	{name = "riflemen inside", poll = function() return Squad_IsInHoldEntity(SGroup_GetSpawnedSquadAt(sg.inside, 1)) end, timeout = 40, required = true},
+	{name = "riflemen in a house: camouflaged", poll = function() return hidden("inside") end, timeout = 25},
+	{name = "riflemen outside", run = function() TZ_Check("riflemen outside are not camouflaged", not hidden("outside"), "") end},
+}) end
+TZ_Run(steps)

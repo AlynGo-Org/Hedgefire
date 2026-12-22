@@ -1,0 +1,544 @@
+{
+  "design": "docs/blitzkrieg-remaining.md#2-abilities-and-packages-of-the-infantry",
+  "note": "Blitzkrieg's orders, packages and always-on mechanics on the infantry Hedgefire fields (the owner's decisions of 2026-12-22), kept as config/stock-tank-orders.json keeps the tanks': per army, added_orders, added_upgrades, applied_upgrades, added_types, added_extensions and stopped_orders (the orders Blitzkrieg ends as the squad retreats, or as a squad boards the carrier) by stock file, joined to the commander trees' by scripts/lib/company-commanders.js. from_blitzkrieg: stock orders and packages whose Blitzkrieg version the copies name. by_stock_path: additions that are the stock file itself, though Blitzkrieg changed it. Where each stands on its card, what goes and what moves: config/command-cards.json.",
+  "armies": {
+    "allies": {
+      "added_orders": {
+        "sbps/races/allies/soldiers/rifleman_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/ally_sprint_ability.rgd",
+          "abilities/squad_submenue.rgd",
+          "abilities/ally_suppression_ability_rifle_squad_infantry.rgd"
+        ],
+        "ebps/races/allies/soldiers/infantry_rifleman.rgd": [
+          "abilities/allies_rifle_he_grenade_ability.rgd",
+          "abilities/allies_rifle_smoke_grenade_ability.rgd",
+          "abilities/allies_rifle_heat_grenade_ability.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd",
+          "abilities/building_camo.rgd"
+        ],
+        "ebps/races/allies/soldiers/infantry_rifleman_sergeant.rgd": [
+          "abilities/allies_rifle_he_grenade_ability.rgd",
+          "abilities/allies_rifle_smoke_grenade_ability.rgd",
+          "abilities/allies_rifle_heat_grenade_ability.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd",
+          "abilities/building_camo.rgd"
+        ],
+        "sbps/races/allies/soldiers/engineer_infantry.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/ally_sprint_ability.rgd"
+        ],
+        "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd": [
+          "abilities/ally_sprint_ability.rgd"
+        ],
+        "ebps/races/allies/soldiers/engineer.rgd": [
+          "abilities/ally_throw_mine.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "ebps/races/allies/soldiers/engineer_reinforcement.rgd": [
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "sbps/races/allies/soldiers/airborne_infantry.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/ally_sprint_ability.rgd",
+          "abilities/squad_submenue.rgd",
+          "abilities/building_camo.rgd",
+          "abilities/ally_suppression_ability_airborne.rgd"
+        ],
+        "ebps/races/allies/soldiers/airborne_infantry.rgd": [
+          "abilities/ally_throw_sticky_bombs_airborne.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "ebps/races/allies/soldiers/ranger.rgd": [
+          "abilities/ally_throw_sticky_bombs_rifles.rgd",
+          "abilities/ally_throw_stun_grenade.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "ebps/races/allies/soldiers/ranger_leader.rgd": [
+          "abilities/ally_throw_sticky_bombs_rifles.rgd",
+          "abilities/ally_throw_stun_grenade.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "sbps/races/allies/soldiers/sniper_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/ally_sprint_ability.rgd",
+          "abilities/ally_hide_ability_sniper.rgd",
+          "abilities/sniper_passive_camo.rgd",
+          "abilities/building_camo.rgd"
+        ],
+        "ebps/races/allies/soldiers/sniper.rgd": [
+          "abilities/sniper_hold_fire.rgd",
+          "abilities/axis_g43_scoped_rapidfire.rgd",
+          "abilities/medical_kit_sniper.rgd",
+          "abilities/sniper_sight_bonus.rgd",
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd": [
+          "abilities/hmg_camouflage_toggled.rgd"
+        ],
+        "ebps/gameplay/props/m1917_30cal_hmg.rgd": [
+          "abilities/facing_ability_mg.rgd",
+          "abilities/hmg_mode_switch.rgd"
+        ],
+        "ebps/races/allies/soldiers/machine_gun_crew.rgd": [
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "ebps/props/m2_60mm_mortar.rgd": [
+          "abilities/creeping_barrage_81mm_mortar.rgd"
+        ],
+        "ebps/races/allies/soldiers/mortar_gunner.rgd": [
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "sbps/races/allies/soldiers/mortar_section.rgd": [
+          "abilities/building_camo.rgd"
+        ]
+      },
+      "added_upgrades": {
+        "sbps/races/allies/soldiers/rifleman_squad.rgd": [
+          "upgrade/allies/items/allies_rifle_squad_suppression_package.rgd",
+          "upgrade/allies/items/allies_rifleman_m3_grease_gun_package.rgd",
+          "upgrade/allies/items/allies_squad_item_m1903_rifle_grenade.rgd"
+        ],
+        "sbps/races/allies/soldiers/airborne_infantry.rgd": [
+          "upgrade/allies/items/allies_airborne_82nd_anti_infantry_package.rgd",
+          "upgrade/allies/items/allies_airborne_m1941_lmg_package.rgd",
+          "upgrade/allies/items/allies_airborne_garand_package.rgd"
+        ]
+      },
+      "added_extensions": {
+        "ebps/races/allies/soldiers/infantry_rifleman.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/allies/soldiers/infantry_rifleman_sergeant.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/allies/soldiers/engineer.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/allies/soldiers/engineer_reinforcement.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/allies/soldiers/airborne_infantry.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/allies/soldiers/ranger.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/allies/soldiers/ranger_leader.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/gameplay/props/m1917_30cal_hmg.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/allies/soldiers/machine_gun_crew.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/allies/soldiers/mortar_gunner.rgd": [
+          "camouflage_ext"
+        ]
+      },
+      "added_types": {
+        "ebps/races/allies/soldiers/ranger.rgd": [
+          "ranger"
+        ],
+        "ebps/races/allies/soldiers/ranger_leader.rgd": [
+          "ranger"
+        ],
+        "ebps/props/m2_60mm_mortar.rgd": [
+          "mortar"
+        ]
+      },
+      "stopped_orders": {
+        "sbps/races/allies/soldiers/rifleman_squad.rgd": [
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/allies/soldiers/engineer_infantry.rgd": [
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/allies/soldiers/airborne_infantry.rgd": [
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/allies/soldiers/sniper_squad.rgd": [
+          "abilities/medical_kit_sniper.rgd",
+          "abilities/ally_hide_ability_sniper.rgd",
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd": [
+          "abilities/hmg_camouflage_toggled.rgd"
+        ]
+      },
+      "from_blitzkrieg": [
+        "upgrade/allies/items/allies_rifle_squad_suppression_package.rgd"
+      ]
+    },
+    "allies_commonwealth": {
+      "added_orders": {
+        "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/commonwealth_sprint_ability.rgd",
+          "abilities/squad_submenue_tommy.rgd"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/tommy.rgd": [
+          "abilities/commonwealth_throw_grenade_tommy.rgd",
+          "abilities/commonwealth_rifle_he_grenade_ability.rgd",
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/tommy_leader.rgd": [
+          "abilities/commonwealth_throw_grenade_tommy.rgd",
+          "abilities/commonwealth_rifle_he_grenade_ability.rgd",
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/commonwealth_sprint_ability.rgd",
+          "abilities/squad_submenue.rgd"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/sapper.rgd": [
+          "abilities/ally_throw_mine.rgd",
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/commonwealth_sprint_ability.rgd",
+          "abilities/aufklaerung_commonwealth_lt.rgd"
+        ],
+        "sbps/races/allies_commonwealth/soldiers/captain.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/commonwealth_sprint_ability.rgd"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/officer_captain.rgd": [
+          "abilities/aufklaerung_commonwealth.rgd",
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd": [
+          "abilities/hmg_camouflage_toggled.rgd"
+        ],
+        "ebps/gameplay/props/cw_vickers_303_mg_emplacement.rgd": [
+          "abilities/commonwealth_hmg_armor_piercing_round.rgd",
+          "abilities/hmg_mode_switch.rgd"
+        ],
+        "ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd": [
+          "abilities/defensive_smokecloud_emplacement.rgd"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/officer_lieutenant.rgd": [
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/machine_gun_crew.rgd": [
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/mortar_gunner.rgd": [
+          "abilities/infmoving_penalties.rgd"
+        ]
+      },
+      "added_upgrades": {
+        "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd": [
+          "upgrade/allies_cw/items/commonwealth_m2_flamethrower.rgd"
+        ]
+      },
+      "added_extensions": {
+        "ebps/races/allies_commonwealth/soldiers/tommy.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/mortar_gunner.rgd": [
+          "camouflage_ext"
+        ]
+      },
+      "stopped_orders": {
+        "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd": [
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd": [
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd": [
+          "abilities/follow_ability.rgd",
+          "abilities/hold_ground.rgd",
+          "abilities/aufklaerung_commonwealth_lt.rgd"
+        ],
+        "sbps/races/allies_commonwealth/soldiers/captain.rgd": [
+          "abilities/follow_ability_captain.rgd",
+          "abilities/hold_ground.rgd",
+          "abilities/aufklaerung_commonwealth.rgd"
+        ],
+        "ebps/races/allies_commonwealth/vehicles/bren_carrier.rgd": [
+          "abilities/aufklaerung_commonwealth.rgd",
+          "abilities/aufklaerung_commonwealth_artillery_spotter.rgd"
+        ],
+        "ebps/races/allies_commonwealth/vehicles/bren_carrier_mg.rgd": [
+          "abilities/aufklaerung_commonwealth.rgd",
+          "abilities/aufklaerung_commonwealth_artillery_spotter.rgd"
+        ],
+        "ebps/races/allies_commonwealth/vehicles/kangaroo_carrier.rgd": [
+          "abilities/aufklaerung_commonwealth.rgd",
+          "abilities/aufklaerung_commonwealth_artillery_spotter.rgd"
+        ]
+      }
+    },
+    "axis": {
+      "added_orders": {
+        "sbps/races/axis/soldiers/grenadier_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/panzer_elite_sprint_ability.rgd",
+          "abilities/squad_submenue.rgd",
+          "abilities/axis_suppression_ability_grenadiers_squad.rgd"
+        ],
+        "ebps/races/axis/soldiers/grenadier.rgd": [
+          "abilities/axis_plant_hhl3.rgd",
+          "abilities/axis_throw_incendiary_grenade.rgd",
+          "abilities/axis_throw_grenade_splitter.rgd",
+          "abilities/axis_nebelwerfer_battery_fire_ability_grenadier.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "ebps/races/axis/soldiers/grenadier_leader.rgd": [
+          "abilities/axis_plant_hhl3.rgd",
+          "abilities/axis_throw_incendiary_grenade.rgd",
+          "abilities/axis_nebelwerfer_battery_fire_ability_grenadier.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "sbps/races/axis/soldiers/volksgrenadier_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/panzer_elite_sprint_ability.rgd",
+          "abilities/squad_submenue.rgd",
+          "abilities/axis_suppression_ability_volksgrenadier_squad.rgd"
+        ],
+        "ebps/races/axis/soldiers/volksgrenadier.rgd": [
+          "abilities/axis_throw_grenade39.rgd",
+          "abilities/axis_throw_brandflasche.rgd",
+          "abilities/stormtrooper_zeal_weaker.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "ebps/races/axis/soldiers/volksgrenadier_leader.rgd": [
+          "abilities/axis_throw_grenade39.rgd",
+          "abilities/axis_throw_brandflasche.rgd",
+          "abilities/stormtrooper_zeal_weaker.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "sbps/races/axis/soldiers/pioneer_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/panzer_elite_sprint_ability_wh.rgd",
+          "abilities/squad_submenue.rgd"
+        ],
+        "ebps/races/axis/soldiers/pioneer.rgd": [
+          "abilities/ally_throw_mine.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "sbps/races/axis/soldiers/knights_cross_holder.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/panzer_elite_sprint_ability.rgd",
+          "abilities/squad_submenue.rgd",
+          "abilities/axis_suppression_break_ability_grens.rgd",
+          "abilities/axis_leadership_kch.rgd"
+        ],
+        "ebps/races/axis/soldiers/knights_cross_holder.rgd": [
+          "abilities/axis_throw_grenade.rgd",
+          "abilities/axis_stg44_scoped_shot.rgd",
+          "abilities/axis_nebelwerfer_battery_fire_ability.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "sbps/races/axis/soldiers/sniper.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/panzer_elite_sprint_ability.rgd",
+          "abilities/axis_hide_ability_sniper.rgd",
+          "abilities/sniper_passive_camo.rgd"
+        ],
+        "ebps/races/axis/soldiers/sniper.rgd": [
+          "abilities/sniper_hold_fire.rgd",
+          "abilities/axis_g43_scoped_rapidfire.rgd",
+          "abilities/medical_kit_sniper.rgd",
+          "abilities/sniper_sight_bonus.rgd",
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd": [
+          "abilities/hmg_camouflage_toggled.rgd"
+        ],
+        "ebps/props/mg42_hmg.rgd": [
+          "abilities/axis_hmg_armor_piercing_round.rgd",
+          "abilities/facing_ability_mg.rgd",
+          "abilities/hmg_mode_switch.rgd"
+        ],
+        "ebps/races/axis/soldiers/machine_gunner.rgd": [
+          "abilities/infmoving_penalties.rgd"
+        ],
+        "ebps/props/granatewerfer_34_81mm_mortar.rgd": [
+          "abilities/creeping_barrage_81mm_mortar.rgd"
+        ],
+        "ebps/races/axis/soldiers/mortar_gunner.rgd": [
+          "abilities/infmoving_penalties.rgd"
+        ]
+      },
+      "added_upgrades": {
+        "sbps/races/axis/soldiers/grenadier_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_mp44_grenadiers.rgd",
+          "upgrade/axis/items/axis_squad_g43_package_grenadiers.rgd",
+          "upgrade/axis/items/axis_squad_item_mp40_grenadiers.rgd"
+        ],
+        "sbps/races/axis/soldiers/volksgrenadier_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_mg34.rgd"
+        ],
+        "sbps/races/axis/soldiers/pioneer_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_mp40_pioneers_bk.rgd"
+        ],
+        "sbps/races/axis/soldiers/knights_cross_holder.rgd": [
+          "upgrade/axis/items/axis_squad_item_panzerschreck.rgd",
+          "upgrade/axis/items/axis_squad_item_mp44_scope.rgd"
+        ]
+      },
+      "applied_upgrades": {
+        "sbps/races/axis/soldiers/grenadier_squad.rgd": [
+          "upgrade/axis/items/axis_squad_item_stielgranate_splitterring.rgd"
+        ]
+      },
+      "added_types": {
+        "ebps/races/axis/soldiers/grenadier.rgd": [
+          "grenadier"
+        ],
+        "ebps/props/granatewerfer_34_81mm_mortar.rgd": [
+          "mortar"
+        ],
+        "ebps/races/axis/soldiers/stormtrooper_grenadier.rgd": [
+          "grenadier"
+        ],
+        "ebps/races/axis/soldiers/stormtrooper_grenadier_leader.rgd": [
+          "grenadier"
+        ]
+      },
+      "added_extensions": {
+        "ebps/props/mg42_hmg.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/axis/soldiers/machine_gunner.rgd": [
+          "camouflage_ext"
+        ]
+      },
+      "stopped_orders": {
+        "sbps/races/axis/soldiers/grenadier_squad.rgd": [
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/axis/soldiers/volksgrenadier_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/panzer_elite_sprint_ability.rgd"
+        ],
+        "sbps/races/axis/soldiers/pioneer_squad.rgd": [
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/axis/soldiers/knights_cross_holder.rgd": [
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/axis/soldiers/sniper.rgd": [
+          "abilities/medical_kit_sniper.rgd",
+          "abilities/axis_hide_ability_sniper.rgd",
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd": [
+          "abilities/hmg_camouflage_toggled.rgd"
+        ]
+      },
+      "by_stock_path": [
+        "abilities/axis_throw_grenade.rgd",
+        "upgrade/axis/items/axis_squad_item_panzerschreck.rgd"
+      ],
+      "from_blitzkrieg": [
+        "abilities/panzer_elite_sprint_ability.rgd",
+        "abilities/axis_throw_grenade_improved.rgd"
+      ]
+    },
+    "axis_panzer_elite": {
+      "added_orders": {
+        "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/squad_submenue_pe_se.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier.rgd": [
+          "abilities/panzer_elite_throw_grenade_grenadiers.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_leader.rgd": [
+          "abilities/panzer_elite_throw_grenade_grenadiers.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/squad_submenue.rgd",
+          "abilities/at_squad_hold_fire.rgd",
+          "abilities/ambush_camo_timed_pe_panzerabwehr.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_elite.rgd": [
+          "abilities/panzer_elite_throw_grenade.rgd",
+          "abilities/panzer_elite_plant_hhl3.rgd",
+          "abilities/panzer_elite_fire_panzerfaust_100_at.rgd",
+          "abilities/infmoving_penalties.rgd",
+          "abilities/infantry_antispam.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd": [
+          "abilities/hold_ground.rgd",
+          "abilities/squad_submenue_pe_se.rgd"
+        ]
+      },
+      "added_upgrades": {},
+      "applied_upgrades": {
+        "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd": [
+          "upgrade/hedgefire_card_tankbuster.rgd"
+        ]
+      },
+      "added_extensions": {
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_leader.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_elite.rgd": [
+          "camouflage_ext",
+          "upgrade_ext from ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_at.rgd"
+        ]
+      },
+      "added_types": {
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier.rgd": [
+          "pgren_th"
+        ],
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_leader.rgd": [
+          "pgren_th"
+        ],
+        "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_elite.rgd": [
+          "pgren_th"
+        ]
+      },
+      "stopped_orders": {
+        "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd": [
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd": [
+          "abilities/hold_ground.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd": [
+          "abilities/hold_ground.rgd"
+        ]
+      }
+    }
+  },
+  "rulings": [
+    "A stock order Blitzkrieg replaced by its own version (the grenades, the sticky bomb, repair, wire cutting, the Panzerfausts) stays the stock one, with its price and research, and takes the version's cell (the owner's inventory, 2026-12-22).",
+    "Not taken because the stock squad has the thing already: the Volksgrenadiers' Panzerfaust package (they fire one from phase 2 on), the Tank Busters' Panzerfaust 60 (their research gives the stock shot), the Panzer Elite's advanced repair order (the stock research improves the stock order).",
+    "The Riflemen's BAR package beside the stock research that arms every squad: a squad that bought it has Blitzkrieg's burst (20 munitions), one armed by the research the stock one, never both.",
+    "An order Blitzkrieg holds on the soldier stays on the soldier, for on the squad's list the engine does not ask its conditions; where two Panzer Elite squads share one soldier, a mark on the Tank Busters tells whose it is (config/command-cards.json marks).",
+    "Camouflage in buildings only where Blitzkrieg has it, on the US infantry and snipers.",
+    "The Wehrmacht's medical kits stay, behind the page button of the squads that sprint; the sniper's give way to Blitzkrieg's own kit, as his camouflage button gives way to camouflage in cover (the owner: the snipers exactly as Blitzkrieg's).",
+    "The Panzer Elite's stock point trap goes: the tree's Booby Traps, behind the same node, wires points and houses alike.",
+    "The Assault Grenadiers' packages (G43, MP44, MG42) and the orders that need them (volley fire, pinning a tank's crew): Blitzkrieg's squad comes with empty hands, the stock one with an MP44 for each man and no place for more (in game the package was never sold, run 20261222T104413Z), so that they are not taken.",
+    "The camouflage extension goes to every soldier and gun here whose Blitzkrieg version has it and whose stock version lacks it: without it the orders run and hide nobody (seen 2026-12-22). The Tank Busters' ambush marks each man too, which the game refuses for men without an upgrade extension: their soldier takes that of Blitzkrieg's own Tank Buster. Of the unit types only those something asks for: grenadier (Sturmangriff of the Panther and the StuG), pgren_th (the auras of the Panzer Elite's vehicles), mortar (the munitions trucks), ranger (the light machine guns' weight). A stock camouflage extension stays as it is.",
+    "The Wehrmacht officer and the auras of the British officers wait for group 4."
+  ]
+}

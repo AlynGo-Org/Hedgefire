@@ -343,7 +343,7 @@
           "ui_group_position": 8
         },
         "abilities/victor_target_ability_mortar.rgd": {
-          "ui_group_position": 8,
+          "ui_group_position": 11,
           "shared_timer": "vt"
         },
         "abilities/mark_target_artillery_spotter.rgd": {

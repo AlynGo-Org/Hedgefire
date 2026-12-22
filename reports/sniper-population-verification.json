@@ -8,11 +8,12 @@
       "before": 4,
       "after": 1,
       "original_sha256": "f04786dfd2a36d76450f40f8add11b75c026b4143724e66341e31e986ba8d5df",
-      "modified_sha256": "f8158283091bcef4785aae31cda67ac1d153d6896271b450cffd9e84860f5efa",
-      "native_bytes_preserved": true,
+      "modified_sha256": "729e3cba19993bdb6b8abf968c223a5b5f892bdc76d2b32404e4543cf600b253",
+      "native_bytes_preserved": false,
       "checksum_valid": true,
       "semantic_changes": [
-        "population_ext.personnel_pop"
+        "population_ext.personnel_pop",
+        "ability_ext.abilities (a commander node)"
       ]
     },
     {
@@ -44,7 +45,7 @@
       "before": 4,
       "after": 1,
       "original_sha256": "b95f1df80e324d5d44caf644be37fe4e18988e76dce045cdb10f03180dd683ce",
-      "modified_sha256": "2dee0b99f079c32f8242f8d0dd80d0ef3770cbce0af473b352c2e7f844d021a9",
+      "modified_sha256": "b00bf0c9943c6556da3f4d89a8449ed46276ef0250020945f53ab6688d599797",
       "native_bytes_preserved": false,
       "checksum_valid": true,
       "semantic_changes": [

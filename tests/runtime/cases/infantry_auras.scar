@@ -1,0 +1,92 @@
+-- Case: names the engine knows only by a file in a registry folder (config/blitzkrieg-copies.json registered_names; found 2026-12-22):
+-- the unit types by which Blitzkrieg's orders pick whom they help, and the timers several orders share.
+--   python scripts/run-runtime-test.py infantry_auras --race axis --enemy-race allies   (and --race axis_panzer_elite --enemy-race allies)
+-- Wehrmacht: Grenadiers beside a StuG that calls Sturmangriff are pinned slower by a machine gun than Grenadiers alone (a quarter).
+-- Panzer Elite: Panzer Grenadiers beside a Sanitary half-track with its speed order on carry its sprint, those 70 m away not; a Hummel's
+-- anti-tank barrage beside the Scorched Earth's munitions half-track costs 85 munitions, not 100; a 300 mm Nebelwerfer that fired its
+-- barrage cannot fire the incendiary one at once (one timer).
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local race = Player_GetRaceName(me)
+local sg = {}
+local function spawn(player, name, squad, at, facing) sg[name] = SGroup_Create("tz_ia_" .. name) Util_CreateSquads(player, sg[name], BP_GetSquadBlueprint("sbps/races/" .. squad .. ".lua"), at, facing) end
+local function squad(name) return SGroup_GetSpawnedSquadAt(sg[name], 1) end
+local function order(name, ability) Cmd_Ability(sg[name], BP_GetAbilityBlueprint("abilities/" .. ability .. ".lua")) end
+
+local steps = {{name = "ready", wait = 1, run = function()
+	AI_Enable(enemy, false)
+	FOW_RevealAll()
+	Player_SetResource(me, RT_Munition, 5000)
+	Player_SetMaxPopulation(me, CT_Personnel, 300)
+	Player_SetMaxPopulation(me, CT_Vehicle, 300)
+end}}
+if race == "axis" then
+	local most = {helped = 0, alone = 0}
+	TZ_Append(steps, {
+		{name = "two lanes", wait = 6, run = function()
+			for lane, at in pairs({helped = -30, alone = 30}) do
+				spawn(me, lane, "axis/soldiers/grenadier_squad", TZ_NearStart(20, at))
+				spawn(enemy, "gun_" .. lane, "allies/soldiers/heavy_machine_gun_section", TZ_NearStart(45, at), TZ_NearStart(20, at))
+				SGroup_SetInvulnerable(sg[lane], true)
+				SGroup_SetInvulnerable(sg["gun_" .. lane], true)
+			end
+			spawn(me, "tank", "axis/vehicles/stug_iii_squad", TZ_NearStart(8, -30))
+		end},
+		{name = "Sturmangriff", wait = 2, run = function() order("tank", "axis_stug_sturmangriff") end},
+		{name = "both guns fire", run = function()
+			TZ_Check("the StuG calls Sturmangriff", Squad_IsDoingAbility(squad("tank"), BP_GetAbilityBlueprint("abilities/axis_stug_sturmangriff.lua")), "")
+			for lane in pairs(most) do
+				Cmd_Attack(sg["gun_" .. lane], sg[lane])
+			end
+		end},
+		{name = "the squad alone is suppressed", poll = function()
+			for lane in pairs(most) do most[lane] = math.max(most[lane], Squad_GetSuppression(squad(lane))) end
+			return most.alone > 0.3
+		end, timeout = 15},
+		{name = "the squad beside the StuG less", run = function()
+			TZ_Check("Grenadiers beside the StuG are pinned slower", most.helped < most.alone * 0.6, string.format("%.2f beside it, %.2f alone", most.helped, most.alone))
+		end},
+	})
+else
+	local SPRINT = BP_GetSlotItemBlueprint("slot_item/pgren_sprint.lua")
+	TZ_Append(steps, {
+		{name = "half-track", wait = 3, run = function()
+			for _, upgrade in ipairs({"pe_tank_destroyer", "pe_tank_destroyer_21"}) do Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. upgrade .. ".lua")) end
+			spawn(me, "car", "axis_panzer_elite/vehicles/251_sanni_halftrack_squad", TZ_NearStart(30, -30))
+			spawn(me, "near", "axis_panzer_elite/soldiers/panzer_grenadier_squad", TZ_NearStart(38, -30))
+			spawn(me, "far", "axis_panzer_elite/soldiers/panzer_grenadier_squad", TZ_NearStart(30, 40))
+		end},
+		{name = "speed order", run = function() order("car", "pe_vehicle_infantry_speed_buff") end},
+		{name = "the squad beside it sprints", poll = function() return Squad_GetNumSlotItem(squad("near"), SPRINT) > 0 end, timeout = 15},
+		{name = "the squad far off", run = function() TZ_Check("Panzer Grenadiers 70 m off do not", Squad_GetNumSlotItem(squad("far"), SPRINT) == 0, "") end},
+	})
+	-- The munitions an order takes at once: munitions before it, and the lowest after.
+	local held, lowest = 0, 0
+	local function fire(name, ability, at) return function()
+		held = Player_GetResource(me, RT_Munition)
+		lowest = held
+		Cmd_Ability(sg[name], BP_GetAbilityBlueprint("abilities/" .. ability .. ".lua"), at)
+	end end
+	local function paid() lowest = math.min(lowest, Player_GetResource(me, RT_Munition)) return held - lowest end
+	TZ_Append(steps, {
+		{name = "guns", wait = 10, run = function()
+			for _, upgrade in ipairs({"pe_scorched_earth", "pe_scorched_earth_03"}) do Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. upgrade .. ".lua")) end
+			spawn(me, "hummel", "axis_panzer_elite/vehicles/hummel_squad", TZ_NearStart(20, 20))
+			spawn(me, "munitions", "axis_panzer_elite/vehicles/251_heavy_halftrack_squad", TZ_NearStart(28, 28))
+			spawn(me, "launcher", "axis_panzer_elite/vehicles/210mm_nebelwerfer", TZ_NearStart(0, -35), TZ_NearStart(110, -35))
+			Squad_IncreaseVeterancyRank(squad("hummel"), 0, true)
+		end},
+		{name = "Hummel's shells", wait = 25, run = function() Cmd_InstantUpgrade(sg.hummel, BP_GetUpgradeBlueprint("upgrade/axis_pe/items/panzer_elite_squad_item_hummel_fes.lua")) end},
+		{name = "Hummel fires", run = fire("hummel", "panzer_elite_howitzer_barrage_ability_fes", TZ_NearStart(110, 20))},
+		{name = "Hummel paid", poll = function() return paid() > 50 end, timeout = 25},
+		{name = "Hummel's price", run = function() TZ_Check("a Hummel's barrage is cheaper beside the munitions half-track", math.abs(paid() - 85) < 4, string.format("%.0f munitions", paid())) end},
+		{name = "launcher fires", run = fire("launcher", "axis_nebelwerfer_300mm_barrage", TZ_NearStart(110, -35))},
+		{name = "launcher paid", poll = function() return paid() > 60 end, timeout = 40},
+		{name = "launcher: its other barrage", wait = 12, run = fire("launcher", "axis_nebelwerfer_300mm_barrage_incendiary", TZ_NearStart(110, -35))},
+		{name = "launcher: refused", run = function() TZ_Check("a second barrage of the same timer waits", paid() < 40, string.format("%.0f munitions paid", paid())) end},
+	})
+end
+TZ_Run(steps)

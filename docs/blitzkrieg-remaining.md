@@ -49,6 +49,9 @@ match the copied vehicles beside them.
 
 ### As built (2026-12-18)
 
+Accepted by the owner, who played the scene with each of the four armies (Wehrmacht, US and British on 2026-12-19, the Panzer Elite's
+answer on 2026-12-22).
+
 Per stock tank, what it takes is listed in [config/stock-tank-orders.json](../config/stock-tank-orders.json), which
 `scripts/lib/company-commanders.js` joins to the commander trees' additions, so that the vehicles build writes and checks them: the
 orders (Blitzkrieg's always-on ones among them), the weapons the orders fire beside the main gun, the round and armour upgrades the
@@ -64,11 +67,12 @@ numbers (armour, gun, price, speed) stay Hedgefire's.
   Blitzkrieg's own squads of them do (its stock squads do not, so the orders were dead in Blitzkrieg too); the Tiger's high explosive
   round is taken from where the file is; the unit types are added, never swapped, so that nothing a stock order picks by them is
   lost; the Churchills take nothing (no call brings them); speeds, crew animations and death effects stay Hedgefire's.
-- **Suspected, not settled: Blitzkrieg's ability price changes do nothing.** The Scorched Earth's munitions half-track (its 150 mm
-  resupply running, run `20261218T170417Z`) did not make a stock Hummel's FES barrage cheaper: 100 munitions paid, not 85, though the
-  Hummel had Blitzkrieg's unit type the resupply picks. Blitzkrieg changes ability prices with `ability_cost_munition_multiplier`
-  (also its VT rounds' surcharges and the US and Wehrmacht resupply trucks), a modifier the stock game never uses; the engine may
-  not apply it. A probe of that modifier alone would settle it.
+- **Settled 2026-12-22: the orders that pick their targets by one of Blitzkrieg's unit types reached nobody.** The Scorched Earth's munitions
+  half-track did not make a Hummel's FES barrage cheaper (100 munitions, not 85, runs `20261218T170417Z`, `20261222T130504Z`), Sturmangriff and
+  the Panzer Elite's vehicle auras helped no infantry: the engine knows a unit type only by a file of its name in `type_unit_class`, which
+  had not been copied; neither had the timers several orders share (`shared_timers`). Both are now
+  ([blitzkrieg-architecture.md](blitzkrieg-architecture.md#measured-in-game), case `infantry_auras`): 85 munitions, and Blitzkrieg's price
+  modifier works.
 - **Not checked in game:** orders that need a rank or a wound (the Pershing's rapid shots, field repairs, the Firefly's and Tiger's
   long-range shots, the Tiger's smoke and tank shock), cover (ambushes, the StuG's camouflage) or another tree's node (hull down).
 - **The AI** gives the new orders through the engine's tactics (classified in `config/ai-usage.json`, direct fire left off as a
@@ -89,6 +93,47 @@ numbers (armour, gun, price, speed) stay Hedgefire's.
 | British | the Commandos' Gammon bombs, grenade volley and booby traps, the sappers' flamethrower, the officers' binoculars |
 | Wehrmacht | the Grenadiers' magnetic mine (HHL3), incendiary and fragmentation grenades, G43, MP44 and MP40 packages; the Volksgrenadiers' Panzerfaust, MG34 and Brandflasche; suppression fire |
 | Panzer Elite | the Panzer Grenadiers' flamethrower and target marking, the Tank Busters' magnetic mine, Panzerfaust 100 and Panzerschreck ambush |
+
+**Decided (owner, 2026-12-22), after the inventory of each squad's orders and packages:** they go onto the stock squads, as with the tanks,
+whose health, weapons and prices stay Hedgefire's; an order Blitzkrieg only replaced by its own version stays the stock one. Blitzkrieg's three
+always-on mechanics come with them (a man standing still sees 20 m farther; squads bunched within 2 m of each other in the open are hit more and
+harder and shoot worse; US infantry five seconds in a building is camouflaged). The snipers are Blitzkrieg's exactly: no camouflage button, camouflaged
+by themselves after five seconds in cover. This group first, then the new squads (3). The officers, retreat points, forward headquarters
+and the HQ glider wait for group 4.
+
+### As built (2026-12-22)
+
+Per stock squad and soldier, what it takes is listed in [config/stock-infantry-orders.json](../config/stock-infantry-orders.json), joined to the
+commander trees' additions as the tanks' is; where each order stands on its squad's card in
+[config/command-cards.json](../config/command-cards.json) (`scripts/lib/command-cards.js`).
+
+- **The card.** Cells 5 to 12 hold orders. As in Blitzkrieg, Hold Position takes 5, the build menu moves to 6 (a second menu to 7;
+  `scripts/build-command-card.py` writes the stock `game/taskbar.lua` with Blitzkrieg's two changes), Sprint takes 8, and what does not fit stands on
+  a second page behind "Special Abilities". The Drop buttons for picked-up weapons stand on the first page; where a card has one cell for
+  both, the second shows once the first is dropped. A stock order moves everywhere (`cells`) or for one unit (`variants`, a copy).
+- **Two defects of the copied squads went with it** (seen in the captures before): Hold Position covered their build menu, so that the Combat
+  Engineers could build nothing; and the copied Wehrmacht squads' Sprint was the stock Panzer Elite order, which waits for six Panzer Elite
+  researches (they take Blitzkrieg's now).
+- **A retreat ends what holds a squad.** Blitzkrieg's squads end Hold Position (and the snipers' kit, the officers' binoculars, the machine
+  guns' ambush) as they retreat; without that a squad holding its position did not retreat at all (run `20261222T121435Z`). The config's
+  `stopped_orders` carry it over.
+- **Unit types and extensions.** The soldiers take the types Blitzkrieg's vehicles and light machine guns ask for (Grenadiers, Panzer Grenadiers,
+  Rangers, mortars) and the camouflage extension, without which the building camouflage and the ambushes ran and hid nobody.
+- **Rulings** are in the config's `rulings`. The one that takes something away: the Assault Grenadiers get no weapon packages, for each man
+  has an MP44 from the start and no place for a second weapon.
+- **Learned:** an order Blitzkrieg holds on the soldier must stay on the soldier (on the squad's list the engine asks none of its conditions);
+  `Cmd_Ability` gives a squad an order it has not on its card, so that only a capture shows what a card holds; a package sold without limit
+  leaves no upgrade on the squad, so that an order for its weapon asks for the weapon; a man who fights on the move keeps the sight of one who
+  stands (`probe_standing_sight`), which is the engine's own reading of Blitzkrieg's condition.
+- **Not checked in game:** what needs a rank (the mortars' creeping barrage, Determination), a trench (thrown mines) or a Nebelwerfer
+  (the Grenadiers' and Knight's Cross Holders' calls), the bunching penalty's numbers.
+- **The AI** (`ai_usage --part rich --win-condition zannihilate`, `145108Z`, `150338Z`) used 19 of the new orders and nine of the packages in two games:
+  Hold Position, Sprint, the rifle grenades, the Panzer Elite's and Volksgrenadiers' grenades, the Panzerfaust 100, the officers' binoculars, the machine
+  guns' ambush and the sniper's Evasive Action among them. The pinning bursts and the scoped StG44's shot came only after their tactic got a target
+  ([ai-usage.md](ai-usage.md)), seen in `ai_infantry_orders`. Without `--win-condition` the page and position rule does not run: the two AI games of
+  group 1 and the first two here were played so.
+- **Cases:** `infantry_orders`, one part per army; `infantry_camouflage` (US, Wehrmacht, Panzer Elite); `infantry_auras` (Wehrmacht, Panzer Elite); `ai_infantry_orders`, one per army as the opponent; the cards for the eye, `ui_infantry_cards`
+  ([plan](plans/2026-12-22-infantry-orders.md#run-record)); manual scene `--play infantry_orders --race <army>`.
 
 ## 3. New infantry squads
 

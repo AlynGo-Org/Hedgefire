@@ -40,6 +40,7 @@ const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const garrisonOccupants = require('./lib/garrison-occupants');
 const unitIcons = require('./lib/unit-icons');
 const companyCommanders = require('./lib/company-commanders');
+const commandCards = require('./lib/command-cards');
 const {createCopier, readUcs, eachString, sameUpgrade, tables} = require('./lib/blitzkrieg-copy');
 const {createSource} = require('./lib/blitzkrieg-source');
 const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
@@ -314,6 +315,7 @@ for (const spec of Object.values(companyCommanders.config.armies)) for (const [o
 const SQUAD_PAGE = 'upgrade\\ability_lock_out_submenue.lua';
 const namesUpgrade = (node, wanted) => node.reference === 'requirements\\required_player_upgrade.lua' && Boolean(get(node, 'upgrade_name')) && wanted(toRelative(get(node, 'upgrade_name')));
 for (const spec of Object.values(companyCommanders.config.armies)) for (const order of new Set(Object.values(spec.added_orders ?? {}).flat())) {
+  if (companyCommanders.paged(order)) continue;
   // An order another build wrote (the teams' tankmoving_penalties) keeps its own requirements.
   if (!files.has(companyCommanders.copyPath(order))) continue;
   const requirements = lib.fieldAt(files.get(companyCommanders.copyPath(order)).data, ['ability_bag', 'requirements']).value;
@@ -333,6 +335,22 @@ for (const spec of Object.values(companyCommanders.config.armies)) for (const [u
     if (entry.value.reference === 'requirements\\required_number_of_squad_members.lua' && get(entry.value, 'number_of_members') > men) lib.setField(entry.value, 'number_of_members', men);
   }
 }
+
+// The infantry's cards (scripts/lib/command-cards.js): where Blitzkrieg's orders and packages stand, and the variants of an order one unit
+// shows elsewhere than the others.
+for (const [order, card] of Object.entries(commandCards.config.copies)) {
+  const file = files.get(companyCommanders.copyPath(order));
+  assert(file, `config command-cards.json copies: ${order} is no copy of this build`);
+  commandCards.setCard(commandCards.bagOf(file.data), card, order);
+}
+const cardVariants = commandCards.variantFiles(order => {
+  const copied = files.get(companyCommanders.copyPath(order)) ?? files.get(order);
+  if (copied && !stockHas(copied.relative)) return {source: copied.from, original: copied.original, data: structuredClone(copied.data)};
+  if (!stockHas(order)) return {source: order, original: lib.readSource(order), data: structuredClone(lib.parse(lib.readSource(order)).gameData)};
+  return {source: null, original: lib.readVanilla(order), data: companyCommanders.stockOrder(order)};
+});
+// The copied squads and soldiers whose card the settings change (the stock ones': scripts/lib/company-commanders.js).
+for (const file of files.values()) if (!stockHas(file.relative)) commandCards.applyUnit(file.relative, file.data);
 
 // A limit on how many a player owns names the squad itself: a copy under the stock prefix names its stock twin, which nobody
 // makes there, so that the limit never held (found 2026-12-17: the AVRE, the Staghound, the Tiger aces).
@@ -648,6 +666,13 @@ for (const type of [...constructionTypes].sort()) {
   planned.push({relative, from: relative, candidate: readBk(relative), gates: 0});
 }
 
+// The unit types and shared timers the mod's files name that only Blitzkrieg registers (config blitzkrieg-copies.json registered_names).
+for (const folder of ['type_unit_class', 'shared_timers']) for (const name of copies.registered_names[folder]) {
+  const relative = `${folder}/${name}.rgd`;
+  assert(!stockHas(relative) && bkFile(relative), `${relative}: config registered_names: the stock game has it, or Blitzkrieg has not`);
+  if (!files.has(relative)) planned.push({relative, from: relative, candidate: readBk(relative), gates: 0});
+}
+
 // --- Stock files ----------------------------------------------------------------------------------------------
 // A stock squad Blitzkrieg makes buildable, or a copy whose vehicle is a stock entity, whose stock entity has
 // no price where Blitzkrieg's version of it has one (the CCKW truck and the Wehrmacht's Opel Blitz: no player
@@ -685,6 +710,8 @@ for (const {squad, entity} of stockEntities) {
 }
 // The stock files around the commander trees (scripts/lib/company-commanders.js): the race blueprints and the points'
 // prices, this build's alone. The stock files that ask for a stock node come with the building layer's below.
+for (const relative of commandCards.config.marks.files) planned.push({relative, from: null, candidate: lib.readVanilla(commandCards.config.marks.template), gates: 0});
+for (const {relative, from, original, data} of cardVariants) planned.push({relative, from, candidate: lib.rebuild(original, data), gates: 0});
 for (const {relative, data} of companyCommanders.stockFiles()) planned.push({relative, from: null, candidate: lib.rebuild(lib.readVanilla(relative), data), gates: 0});
 // The building layer's files no other build writes (scripts/lib/blitzkrieg-vehicles.js): the mod source
 // lacks them or holds the stock bytes or this build's earlier output (the Tank Depot). Each the stock file

@@ -1,0 +1,255 @@
+-- Case: Blitzkrieg's orders, packages and always-on mechanics on the stock infantry (docs/blitzkrieg-remaining.md, group 2; plan
+-- docs/plans/2026-12-22-infantry-orders.md), for the army of the part.
+--   python scripts/run-runtime-test.py infantry_orders --race allies --enemy-race axis --part allies   (and the other three armies;
+--   --part axis-sniper: only the squads whose name holds it)
+-- Per stock squad, alone and invulnerable, enemy infantry 25 m and an enemy tank 30 m off, neither shooting:
+-- 1. standing it sees farther than walking (Blitzkrieg's 20 m), where Blitzkrieg gives it that, measured before the enemy comes (a man who
+--    fights on the move keeps it: probe_standing_sight); two squads in one spot in the open are hit
+--    harder (the always-on order runs);
+-- 2. each order it gained, and each stock order that moved on its card, is carried out: paid, or the squad doing it; the ones of the second
+--    page after the page button, and refused before it; the packages bought by the squad itself;
+-- 3. a squad that holds its position retreats all the same.
+-- Cmd_Ability gives an order a squad has not on its card too, so that whose card shows it is ui_infantry_cards' (the captures).
+-- Not here: what needs a rank (the mortars' creeping barrage, Determination), a trench (thrown mines) or a battery (the Nebelwerfer calls).
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 2400
+
+local US, CW, WM, PE = "sbps/races/allies/soldiers/", "sbps/races/allies_commonwealth/soldiers/", "sbps/races/axis/soldiers/", "sbps/races/axis_panzer_elite/soldiers/"
+local IA, IC, IW, IP = "upgrade/allies/items/", "upgrade/allies_cw/items/", "upgrade/axis/items/", "upgrade/axis_pe/items/"
+local WALK, SPRINT = {"infmoving_penalties", "infantry_antispam"}, "hedgefire_bk_panzer_elite_sprint_ability"
+-- {order, price or nil (done when doing), at = "men" | "tank" | "ground" | "far" (beyond the rifle grenades' 15 m) | nil, needs = player upgrades, buys = a package, page = 2, toggles = given
+-- again afterwards}; a table with buys alone only buys.
+local SQUADS = {
+	allies = {
+		{squad = US .. "rifleman_squad", always = WALK, page = "squad_submenue", orders = {
+			{"ally_sprint_ability"}, {"hold_ground", toggles = true},
+			{"ally_throw_grenade", 25, at = "men", needs = {"upgrade/allies/armory_throw_grenade"}},
+			{"ally_throw_sticky_bombs", 35, at = "tank", needs = {"upgrade/allies/armory_use_stickybomb"}},
+			{"allies_rifle_he_grenade_ability", 20, at = "men", page = 2, buys = IA .. "allies_squad_item_m1903_rifle_grenade"},
+			{"allies_rifle_smoke_grenade_ability", 10, at = "far", page = 2}, {"allies_rifle_heat_grenade_ability", 25, at = "tank", page = 2},
+			{"hedgefire_bk_ally_suppression_ability_rifle_squad_infantry", 20, at = "men", page = 2, buys = IA .. "hedgefire_bk_allies_rifle_squad_suppression_package"}}},
+		{squad = US .. "rifleman_squad", always = {}, orders = {{buys = IA .. "allies_rifleman_m3_grease_gun_package"}}},
+		{squad = US .. "engineer_infantry", always = WALK, orders = {{"ally_sprint_ability"}, {"hold_ground", toggles = true}}},
+		{squad = US .. "airborne_infantry", always = WALK, page = "squad_submenue", orders = {
+			{"ally_sprint_ability"}, {"ally_throw_sticky_bombs_airborne", 25, at = "tank"},
+			{"hedgefire_card_ally_throw_satchel_charge_11_p2", 50, at = "ground", page = 2}, {"ally_fireup_ability", page = 2},
+			{"ally_suppression_ability_airborne", 20, at = "men", buys = IA .. "allies_airborne_m1941_lmg_package"}, {buys = IA .. "allies_airborne_garand_package"}}},
+		{squad = US .. "ranger_team_build", always = WALK, page = "squad_submenue_rangers", orders = {
+			{"ally_throw_sticky_bombs_rifles", 25, at = "tank"}, {"ally_throw_stun_grenade", 25, at = "men", page = 2, needs = {"upgrade/allied_infantry", "upgrade/allied_infantry_23"}}}},
+		{squad = US .. "sniper_squad", always = {"infmoving_penalties", "sniper_sight_bonus"}, orders = {
+			{"ally_sprint_ability"}, {"sniper_hold_fire", toggles = true}, {"axis_g43_scoped_rapidfire", 25}, {"medical_kit_sniper", 35, hurt = true}}},
+		{squad = US .. "heavy_machine_gun_section", always = {"infmoving_penalties"}, orders = {{"hmg_mode_switch", toggles = true}}},
+		{squad = US .. "mortar_section", always = {"infmoving_penalties"}, orders = {{"mortar_hold_fire", toggles = true}}},
+	},
+	allies_commonwealth = {
+		{squad = CW .. "tommy_squad", always = {"infmoving_penalties"}, page = "hedgefire_card_squad_submenue_tommy_9_section", orders = {
+			{"commonwealth_sprint_ability"}, {"hold_ground", toggles = true}, {"commonwealth_throw_grenade_tommy", 15, at = "men"},
+			{"commonwealth_rifle_he_grenade_ability", 20, at = "men", page = 2, buys = IC .. "commonwealth_sgt_rifle_grenade"},
+			{"commonwealth_smoke_rifle_grenade_ability", 35, at = "ground", page = 2}}},
+		{squad = CW .. "tommy_squad", always = {}, page = "hedgefire_card_squad_submenue_tommy_9_section", orders = {
+			{"commonwealth_recon_marksmen_shot", 25, at = "men", page = 2, buys = IC .. "commonwealth_sgt_recon_team"}}},
+		{squad = CW .. "tommy_squad", always = {}, orders = {{"button_enemy_vehicle", 25, at = "tank", buys = IC .. "commonwealth_sgt_bren_package"}}},
+		{squad = CW .. "sapper_squad", always = {"infmoving_penalties"}, page = "hedgefire_card_squad_submenue_7", orders = {
+			{"commonwealth_sprint_ability"}, {"hold_ground", toggles = true}, {buys = IC .. "commonwealth_m2_flamethrower", page = 2}}},
+		{squad = CW .. "lieutenant", always = {"infmoving_penalties"}, orders = {{"commonwealth_sprint_ability"}, {"aufklaerung_commonwealth_lt", toggles = true}}},
+		{squad = CW .. "captain", always = {"infmoving_penalties"}, orders = {{"commonwealth_sprint_ability"}, {"aufklaerung_commonwealth", toggles = true}}},
+	},
+	axis = {
+		{squad = WM .. "grenadier_squad", always = WALK, page = "hedgefire_card_squad_submenue_7", orders = {
+			{SPRINT}, {"hold_ground", toggles = true}, {"axis_throw_grenade", 25, at = "men", needs = {"upgrade/axis/research/phase_2"}},
+			{"axis_suppression_ability_grenadiers_squad", 20, at = "men", page = 2, needs = {"upgrade/axis/research/phase_3"}, buys = IW .. "axis_squad_item_mg42"},
+			{"hedgefire_card_medical_kit_8_p2", 30, page = 2}}},
+		{squad = WM .. "grenadier_squad", always = {}, orders = {
+			{"axis_throw_incendiary_grenade", 30, at = "men", needs = {"upgrade/axis_propaganda", "upgrade/axis_propaganda_21"}}, {buys = IW .. "axis_squad_item_mp44_grenadiers"}}},
+		{squad = WM .. "volksgrenadier_squad", always = {"infmoving_penalties", "infantry_antispam", "stormtrooper_zeal_weaker"}, page = "hedgefire_card_squad_submenue_7", orders = {
+			{SPRINT}, {"axis_throw_grenade39", 15, at = "men"}, {"axis_throw_brandflasche", 20, at = "tank"}, {"axis_fire_panzerfaust", 35, at = "tank"},
+			{"axis_suppression_ability_volksgrenadier_squad", 20, at = "men", page = 2, buys = IW .. "axis_squad_item_mg34"}}},
+		{squad = WM .. "pioneer_squad", always = WALK, page = "hedgefire_card_squad_submenue_10", orders = {{"panzer_elite_sprint_ability_wh"}, {"hold_ground", toggles = true}, {"hedgefire_card_medical_kit_8_p2", 30, page = 2}}},
+		{squad = WM .. "knights_cross_holder", always = {"infmoving_penalties", "infantry_antispam", "axis_leadership_kch"}, page = "hedgefire_card_squad_submenue_7", orders = {
+			{SPRINT}, {"axis_throw_grenade", 25, at = "men", needs = {"upgrade/axis/research/phase_2"}}, {"axis_fire_panzerfaust_kch", 35, at = "tank", needs = {"upgrade/axis/veteran_infantry_1"}},
+			{"axis_stg44_scoped_shot", 25, at = "men", page = 2, buys = IW .. "axis_squad_item_mp44_scope"}}},
+		{squad = WM .. "sniper", always = {"infmoving_penalties", "sniper_sight_bonus"}, orders = {
+			{SPRINT}, {"sniper_hold_fire", toggles = true}, {"axis_g43_scoped_rapidfire", 25}, {"medical_kit_sniper", 35, hurt = true}}},
+		{squad = WM .. "heavy_machine_gun_section", always = {"infmoving_penalties"}, orders = {{"axis_hmg_armor_piercing_round", 35}, {"hmg_mode_switch", toggles = true}}},
+		{squad = WM .. "stormtrooper_squad_barracks", always = {}, orders = {{SPRINT}}},
+		-- The Defensive Doctrine's, whose upgrade shuts the Propaganda's: last.
+		{squad = WM .. "grenadier_squad", always = {}, orders = {
+			{"axis_plant_hhl3", 50, at = "tank", needs = {"upgrade/axis_defense"}}, {"axis_throw_grenade_splitter", 30, at = "men"}, {buys = IW .. "axis_squad_g43_package_grenadiers"}}},
+	},
+	axis_panzer_elite = {
+		{squad = PE .. "panzer_grenadier_squad", always = WALK, page = "hedgefire_card_squad_submenue_pe_se_9_panzergrenadier", orders = {
+			{"hold_ground", toggles = true}, {"panzer_elite_throw_grenade_grenadiers", 25, at = "men"},
+			{"panzer_elite_warning_shot", 20, at = "men", page = 2, buys = IP .. "panzer_elite_squad_g43_package"}}},
+		{squad = PE .. "tankbuster_anti_infantry_squad", always = WALK, orders = {
+			{"hold_ground", toggles = true}, {"panzer_elite_throw_grenade", 25, at = "men"}}},
+		{squad = PE .. "tankbuster_anti_tank_squad", always = {}, page = "squad_submenue", orders = {
+			{"hedgefire_card_at_squad_hold_fire_7_p2", page = 2, toggles = true},
+			{"panzer_elite_fire_panzerfaust_100_at", 40, at = "tank", page = 2, needs = {"upgrade/pe_tank_destroyer", "upgrade/pe_tank_destroyer_32"}},
+			{"panzer_elite_plant_hhl3", 50, at = "tank", page = 2, needs = {"upgrade/pe_tank_destroyer_33"}}}},
+	},
+}
+-- The building the rifle grenades and the Johnson gun wait for.
+local BUILDING = {allies = "ebps/races/allies/buildings/support_weapons.lua"}
+local PREY = {men = {allies = WM .. "volksgrenadier_squad", allies_commonwealth = WM .. "volksgrenadier_squad", axis = US .. "rifleman_squad", axis_panzer_elite = US .. "rifleman_squad"},
+	tank = {allies = "sbps/races/axis/vehicles/panzer_iv_squad", allies_commonwealth = "sbps/races/axis/vehicles/panzer_iv_squad",
+		axis = "sbps/races/allies/vehicles/m4_sherman_squad", axis_panzer_elite = "sbps/races/allies/vehicles/m4_sherman_squad"}}
+
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local part, only = tostring(TZ_PART), nil
+local cut = string.find(part, "-", 1, true)
+if cut then part, only = string.sub(part, 1, cut - 1), string.sub(part, cut + 1) end
+local groups = 0
+local function spawn(player, squad, at)
+	groups = groups + 1
+	local sg = SGroup_Create("tz_io_" .. groups)
+	Util_CreateSquads(player, sg, BP_GetSquadBlueprint(squad .. ".lua"), at)
+	return sg
+end
+local function first(sg) return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+local function short(path) return (string.gsub(string.gsub(path, "^.*/", ""), ".lua", "")) end
+local function ability(name) return BP_GetAbilityBlueprint("abilities/" .. name .. ".lua") end
+local PAGE = BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua")
+local function sight(sg) return Entity_GetSightOuterRadius(Squad_EntityAt(first(sg), 0)) end
+
+local steps = {{name = "ready", run = function()
+	TZ_Check("the part names an army with infantry", SQUADS[part] ~= nil and Player_GetRaceName(me) == part, part .. ", " .. Player_GetRaceName(me))
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 30000) end
+	Player_SetMaxPopulation(me, CT_Personnel, 300)
+	AI_Enable(enemy, false)
+	FOW_RevealAll()
+	if BUILDING[part] then Util_CreateEntities(me, EGroup_Create("tz_io_building"), BP_GetEntityBlueprint(BUILDING[part]), TZ_NearStart(20, 35), 1) end
+	pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+end}}
+for _, entry in ipairs(SQUADS[part] or {}) do if only == nil or string.find(entry.squad, only, 1, true) then
+	local name = short(entry.squad)
+	local sg, prey, seen = nil, {}, {}
+	local function here(dx) local at = Squad_GetPosition(first(sg)) return World_Pos(at.x + dx, at.y, at.z) end
+	TZ_Append(steps, {{name = name .. ": stands", wait = 3, run = function()
+		sg = spawn(me, entry.squad, TZ_NearStart(30, 0))
+		SGroup_SetInvulnerable(sg, true)
+	end}})
+	local enemies = {{name = name .. ": enemies", wait = 2, run = function()
+		prey.men, prey.tank = spawn(enemy, PREY.men[part], TZ_NearStart(52, -6)), spawn(enemy, PREY.tank[part], TZ_NearStart(52, 10))
+		for _, group in pairs(prey) do
+			SGroup_SetInvulnerable(group, true)
+			pcall(Squad_SetRetaliationPlan, first(group), "empty-plan")
+			pcall(Squad_SetReactionPlan, first(group), "empty-plan")
+			Cmd_Stop(group)
+		end
+	end}}
+	if table.getn(entry.always) > 0 then TZ_Append(steps, {
+		{name = name .. ": always on", wait = 1, run = function()
+			for _, order in ipairs(entry.always) do TZ_Check(name .. " has " .. order, Squad_IsDoingAbility(first(sg), ability(order)), "") end
+			seen.standing = sight(sg)
+			Cmd_Move(sg, TZ_NearStart(62, 34))
+		end},
+		{name = name .. ": sees less far walking", poll = function()
+			seen.walking = sight(sg)
+			return seen.standing >= seen.walking + 15
+		end, timeout = 14},
+		{name = name .. ": sight", run = function()
+			TZ_Log("info", name .. string.format(": %.0f m standing, %.0f m walking", seen.standing, seen.walking))
+			Cmd_Move(sg, TZ_NearStart(30, 0))
+		end},
+		{name = name .. ": back", poll = function() return World_DistancePointToPoint(Squad_GetPosition(first(sg)), TZ_NearStart(30, 0)) < 5 end, timeout = 25},
+	}) end
+	TZ_Append(steps, enemies)
+	for _, order in ipairs(entry.orders) do
+		local label, state = name .. ": " .. (order[1] or short(order.buys)), {}
+		local function buys() return order.buys and BP_GetUpgradeBlueprint(order.buys .. ".lua") end
+		-- The page the order stands on, by the squad's own button.
+		local function turn(page)
+			if entry.page and Squad_HasUpgrade(first(sg), PAGE) ~= (page == 2) then Cmd_Ability(sg, ability(entry.page)) end
+		end
+		local function give()
+			state.given = World_GetGameTime()
+			state.munition = Player_GetResource(me, RT_Munition)
+			state.lowest = state.munition
+			state.did = false
+			local at = order.at
+			if at == "men" then Cmd_Ability(sg, ability(order[1]), prey.men) elseif at == "tank" then Cmd_Ability(sg, ability(order[1]), prey.tank)
+			elseif at == "ground" then Cmd_Ability(sg, ability(order[1]), TZ_NearStart(45, 0)) elseif at == "far" then Cmd_Ability(sg, ability(order[1]), TZ_NearStart(62, 2)) else Cmd_Ability(sg, ability(order[1])) end
+		end
+		local function done()
+			state.lowest = math.min(state.lowest, Player_GetResource(me, RT_Munition))
+			if Squad_IsDoingAbility(first(sg), ability(order[1])) then state.did = true end
+			if order[2] then return state.munition - state.lowest >= order[2] * 0.9 end
+			return state.did
+		end
+		TZ_Append(steps, {{name = label .. ": what it waits for", wait = 1, run = function()
+			for _, upgrade in ipairs(order.needs or {}) do Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint(upgrade .. ".lua")) end
+			Cmd_Stop(sg)
+			if order.buys then turn(order.page) end
+			-- The sniper's kit is for a wounded man.
+			if order.hurt then
+				SGroup_SetInvulnerable(sg, false)
+				Squad_SetHealth(first(sg), 0.4)
+				SGroup_SetInvulnerable(sg, true)
+			end
+		end}})
+		if order.buys then TZ_Append(steps, {
+			{name = label .. ": package bought", poll = function()
+				if Squad_HasUpgrade(first(sg), buys()) then return true end
+				local munition = Player_GetResource(me, RT_Munition)
+				if state.held and munition < state.held then state.paid = true end
+				-- A package sold again and again (the stock MG42) leaves no mark on the squad: paid, and its queue empty again.
+				if state.paid and World_GetGameTime() - state.asked > 5 and Squad_GetProductionQueueSize(first(sg)) == 0 then return true end
+				if state.asked == nil or (World_GetGameTime() - state.asked > 6 and not state.paid) then
+					state.asked, state.held = World_GetGameTime(), munition
+					Cmd_Upgrade(sg, buys(), 1, false)
+				end
+				return false
+			end, timeout = 50},
+		}) end
+		if order[1] and order.page == 2 then TZ_Append(steps, {
+			{name = label .. ": on the first page", wait = 1, run = function() turn(1) end},
+			{name = label .. ": given there", wait = 3, run = function() give() end},
+			{name = label .. ": refused there", run = function()
+				TZ_Check(label .. " waits for the second page", not done(), string.format("%.0f munitions paid%s", state.munition - state.lowest, state.did and ", doing it" or ""))
+				Cmd_Stop(sg)
+			end},
+		}) end
+		if order[1] then TZ_Append(steps, {
+			{name = label .. ": page", wait = 1, run = function() turn(order.page) end},
+			{name = label .. ": given", wait = 1, run = function() give() end},
+			-- Given again while nothing came of it, as a player clicks again: the rifle grenades share one timer.
+			{name = label .. ": carried out", poll = function()
+				if done() then return true end
+				if World_GetGameTime() - state.given > 16 then give() end
+				return false
+			end, timeout = 45},
+			{name = label .. ": over", wait = 1, run = function()
+				if order.toggles then Cmd_Ability(sg, ability(order[1])) end
+				Cmd_Stop(sg)
+			end},
+		}) end
+	end
+	-- Holding its position a squad cannot move: its retreat has to end the order.
+	for _, order in ipairs(entry.orders) do if order[1] == "hold_ground" then
+		local asked, from = nil, nil
+		TZ_Append(steps, {
+			{name = name .. ": holds its position", poll = function()
+				if Squad_IsDoingAbility(first(sg), ability("hold_ground")) then return true end
+				if asked == nil or World_GetGameTime() - asked > 3 then
+					asked = World_GetGameTime()
+					Cmd_Ability(sg, ability("hold_ground"))
+				end
+				return false
+			end, timeout = 30},
+			{name = name .. ": retreat called", wait = 1, run = function()
+				from = Squad_GetPosition(first(sg))
+				Cmd_Retreat(sg)
+			end},
+			{name = name .. ": retreats out of Hold Position", poll = function()
+				return World_DistancePointToPoint(Squad_GetPosition(first(sg)), from) > 8 and not Squad_IsDoingAbility(first(sg), ability("hold_ground"))
+			end, timeout = 15},
+		})
+	end end
+	TZ_Append(steps, {{name = name .. ": gone", run = function()
+		SGroup_DestroyAllSquads(sg)
+		for _, group in pairs(prey) do SGroup_DestroyAllSquads(group) end
+	end}})
+end end
+TZ_Run(steps)

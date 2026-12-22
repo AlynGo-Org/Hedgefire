@@ -291,7 +291,7 @@
     },
     {
       "file": "ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd",
-      "sha256": "09cb0621ffbd46175d98c0ee45406e7f50532b7897c7b4bad56353fc0df1e537"
+      "sha256": "80987ed55845a130789ab7635352d8caf03d26cf97fd69dfc01fd9b704f150e1"
     },
     {
       "file": "ebps/gameplay/props/granatewerfer_34_81mm_pe_mortar.rgd",
@@ -307,11 +307,11 @@
     },
     {
       "file": "ebps/props/granatewerfer_34_81mm_mortar.rgd",
-      "sha256": "129a476d3c1ddb35ae2aeaafb498e7d4ad014c12e824e9f6a900535c299a70c4"
+      "sha256": "c0b7637cd321af1aab3d19371c92fe4b353db7f23a0cc00baf5870d65877008b"
     },
     {
       "file": "ebps/props/m2_60mm_mortar.rgd",
-      "sha256": "610e83515fbf392e66b437363bf855eab6daaca228a978cf264ad094a398e5a5"
+      "sha256": "a475354b7068db105aa28595d391efa09d48d51a0d72673b1cadb2f577e649d5"
     },
     {
       "file": "ebps/races/allies/vehicles/la_fiere_m1_57mm_towed_at_gun.rgd",

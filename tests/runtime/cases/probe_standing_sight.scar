@@ -1,0 +1,49 @@
+-- Probe: Blitzkrieg's always-on infmoving_penalties (a man standing still sees 20 m farther; docs/blitzkrieg-remaining.md, group 2): how long
+-- after a squad starts to walk the sight falls, and after it stops comes back, for eight squads at once, four with an enemy in view.
+--   python scripts/run-runtime-test.py probe_standing_sight --race allies_commonwealth --enemy-race axis
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local TYPES = {"sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", "sbps/races/allies/soldiers/rifleman_squad.lua"}
+local all, started, stopped = {}, nil, nil
+local function first(sg) return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function sights(sg)
+	local text = ""
+	for i = 0, Squad_Count(first(sg)) - 1 do text = text .. string.format("%.0f ", Entity_GetSightOuterRadius(Squad_EntityAt(first(sg), i))) end
+	return text
+end
+local steps = {
+	{name = "squads", wait = 5, run = function()
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		for i = 1, 8 do
+			local sg = SGroup_Create("tz_pss_" .. i)
+			Util_CreateSquads(me, sg, BP_GetSquadBlueprint(TYPES[math.mod(i, 2) + 1]), TZ_NearStart(20 + 7 * math.mod(i, 4), i <= 4 and -10 or 25))
+			SGroup_SetInvulnerable(sg, true)
+			all[i] = {sg = sg}
+		end
+		local prey = SGroup_Create("tz_pss_prey")
+		Util_CreateSquads(enemy, prey, BP_GetSquadBlueprint("sbps/races/axis/soldiers/volksgrenadier_squad.lua"), TZ_NearStart(55, -20))
+		SGroup_SetInvulnerable(prey, true)
+	end},
+	{name = "standing", run = function()
+		for i, one in ipairs(all) do TZ_Log("info", i .. " standing: " .. sights(one.sg)) Cmd_Move(one.sg, TZ_NearStart(45 + 5 * math.mod(i, 4), i <= 4 and 15 or 60)) end
+		started = World_GetGameTime()
+	end},
+	{name = "walking", poll = function()
+		for i, one in ipairs(all) do
+			if not one.fell and string.find(sights(one.sg), "35", 1, true) then one.fell = World_GetGameTime() - started TZ_Log("info", string.format("%d fell after %.1f s: %s", i, one.fell, sights(one.sg))) end
+		end
+		return World_GetGameTime() - started > 9
+	end, timeout = 12},
+	{name = "walked", run = function()
+		for i, one in ipairs(all) do TZ_Log("info", string.format("%d at %.0f s: %s%s", i, World_GetGameTime() - started, sights(one.sg), one.fell and "" or "never fell")) Cmd_Stop(one.sg) end
+	end},
+	{name = "stood", wait = 6, run = function() end},
+	{name = "end", run = function()
+		for i, one in ipairs(all) do TZ_Log("info", i .. " stopped 6 s: " .. sights(one.sg)) end
+		TZ_Check("measured", true, "")
+	end},
+}
+TZ_Run(steps)

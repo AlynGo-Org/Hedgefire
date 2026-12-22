@@ -15945,6 +15945,11 @@
    "bytes": 16995
   },
   {
+   "file": "art/ui/ingame/abilities/ability_allied_fire_springfield_rifle_grenade_heat.rgt",
+   "sha256": "ab9e5fff8f62aa2f120e5d177657d18a04068091357fc799162db8cc4cfd2f0a",
+   "bytes": 16995
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_allied_fire_springfield_rifle_grenade_smoke.rgt",
    "sha256": "021ba78899888daf3587092353a9de7e7f078044129dea2c04bd6f3983923f89",
    "bytes": 16995
@@ -16270,6 +16275,11 @@
    "bytes": 16995
   },
   {
+   "file": "art/ui/ingame/abilities/ability_axis_nebelwerfer_battery.rgt",
+   "sha256": "e9d95635c64d0651ae530b54e665e213e91270f456e152c393f55f8226344ed2",
+   "bytes": 16996
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_axis_panzerschreck_ambush_disabled.rgt",
    "sha256": "c7b9f3277005deacc43019485633e68847de1f8e1eea99af8a5faf7d4b267a3c",
    "bytes": 3248
@@ -16283,6 +16293,11 @@
    "file": "art/ui/ingame/abilities/ability_axis_smoke_barrage.rgt",
    "sha256": "303d00e188cc1fadce220d5f708d30f44081dad2f8f850638d59026d38aada03",
    "bytes": 3923
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_axis_sprint.rgt",
+   "sha256": "597a196f4d3b26767787cb309894fcc12637b8bc31b3cbab92b89e549b6af0b9",
+   "bytes": 3472
   },
   {
    "file": "art/ui/ingame/abilities/ability_axis_sprint_suppression_break.rgt",
@@ -16323,6 +16338,11 @@
    "file": "art/ui/ingame/abilities/ability_axis_throw_grenade_39.rgt",
    "sha256": "0ccf62fc8ca310f595d50172d033984bd9a7334bbe172d01dbf1f9b63fedb0d0",
    "bytes": 16995
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_axis_throw_grenade_splitter.rgt",
+   "sha256": "2bcba50b69144cd2e9b45005eaf0fe0e044e5e4c004e4145bbbc79ac92228cfb",
+   "bytes": 16996
   },
   {
    "file": "art/ui/ingame/abilities/ability_axis_tiger_longrange.rgt",
@@ -16450,6 +16470,11 @@
    "bytes": 3360
   },
   {
+   "file": "art/ui/ingame/abilities/ability_double.rgt",
+   "sha256": "f3c541c4ac5a1b3d58e2d3d7fd6fb460ed05537d3dcca67efd68a8a3799f6d35",
+   "bytes": 16996
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_elefant_camouflage.rgt",
    "sha256": "1dcfe3c92c3d421f263c9ddc3cb5fd8f1447f6135cd5030fa1d4298cdb78db6c",
    "bytes": 16999
@@ -16503,6 +16528,11 @@
    "file": "art/ui/ingame/abilities/ability_pnze_bombing.rgt",
    "sha256": "cc4e37b615bcfcd7cb3ee8186751bbd4c5c209bcb526f1ba70d9d4fc1deb5469",
    "bytes": 16995
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_pnze_break_suppression.rgt",
+   "sha256": "1b789770955f6889f53e992556287b20d6665a0cebe7d2d9681a31498e90728f",
+   "bytes": 3360
   },
   {
    "file": "art/ui/ingame/abilities/ability_pnze_drop_fallschirmjaeger.rgt",
@@ -16608,6 +16638,11 @@
    "file": "art/ui/ingame/abilities/ability_sturmtiger_fire_380mm.rgt",
    "sha256": "88832fbe5dbee9e8cc5741912dffbe96dbd2332b040c6d60d9398739eec18530",
    "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_suppress_enemy_vehicle.rgt",
+   "sha256": "215ce1dfce3ccff1989b7d3d98c72bb9c157b6ec019830c96689ebef89ba471a",
+   "bytes": 16998
   },
   {
    "file": "art/ui/ingame/abilities/ability_tank_smoke.rgt",
@@ -18880,6 +18915,11 @@
    "bytes": 16994
   },
   {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_allied_rifle_grenades_springfield.rgt",
+   "sha256": "6804dd39882aba9658411ddaf5735b72d2fc2bca7ba6765e23a007ab696ae480",
+   "bytes": 16995
+  },
+  {
    "file": "art/ui/ingame/upgrades/icon_upgrade_allies_105mm_incendiary.rgt",
    "sha256": "c725a54e877eb88456ebab2f4c001304157efd13d2ddcf180ec712e4e7a8318b",
    "bytes": 16996
@@ -19018,6 +19058,11 @@
    "file": "art/ui/ingame/upgrades/icon_upgrade_axis_research_jp4_l48.rgt",
    "sha256": "3de8e70037372cc7de9d4f6cd03d495cb4a15b3da58a19299c7d2a41ad2b68ff",
    "bytes": 16994
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_axis_splittermantel.rgt",
+   "sha256": "ab35df61cb9ef4b8c2a35785bea24b20f0e1c9253baa61003ba31d5fe5b8e898",
+   "bytes": 16996
   },
   {
    "file": "art/ui/ingame/upgrades/icon_upgrade_axis_stg44_scope.rgt",
@@ -20150,7 +20195,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 541586865,
+ "bytes": 541712669,
  "missing": [
   {
    "texture": "art/models/environment/art_ambient/objects/defenses/pantherturm_new/model/tex_pantherturm_ocl.rgt",

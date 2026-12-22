@@ -166,6 +166,20 @@ could not cast a targeted Repair with those flags on its own structure (revision
 
 ## Measured in game
 
+- **Names the engine knows only by a file** (2026-12-22, `infantry_auras`; `WW2Mod.dll` 0x10250590 loads the folders, 0x10250280 looks a name up
+  and answers -1 for one without a file). `type_unit_class` (unit types), `shared_timers`, `type_construction`, `type_holdable`,
+  `type_veterancy`, `type_target_weapon` and a dozen more hold an empty file per name. A unit type without one is in no order's reach
+  (`action/ability_action/target.lua` finds nobody), while `Entity_IsOfType`, which compares the text, says yes; a timer without one is
+  shared by no two orders. No reference names such a file, so that following references does not find it:
+  `scripts/check-blitzkrieg-references.js` checks the names, `config/blitzkrieg-copies.json` `registered_names` lists the copied ones.
+- **An order Blitzkrieg holds on the soldier stays on the soldier** (2026-12-22, `infantry_orders`): on the squad's list the engine asks none of
+  its conditions (the grenades, the Panzerfaust 100, the HHL3 fired without their research).
+- **An order that marks each man** (`upgrade_add` with `apply_to_entities_in_squad`, `validate_actions`) is refused, without a word, for soldiers
+  without an `upgrade_ext` (the Tank Busters' ambush, `infantry_camouflage`); camouflage needs a `camouflage_ext` on each man, and without it
+  the order runs and hides nobody.
+- **A squad in Hold Position does not retreat** unless its `squad_retreat_ext.actions` end the order (`stop_ability_action`), as Blitzkrieg's do.
+  The action names the order, so that a renamed copy of it is not ended.
+
 A precedent shows that the engine accepts a combination; how it behaves is measured with the
 [runtime harness](runtime-testing.md). Probes and cases are in `tests/runtime/cases/`; all
 measured from 2026-11-09 to 2026-12-06, with US units unless a row names another army.

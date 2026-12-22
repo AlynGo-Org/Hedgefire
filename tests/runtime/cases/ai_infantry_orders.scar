@@ -1,0 +1,78 @@
+-- Case: the AI fires the orders its infantry's packages bring (docs/ai-usage.md; Blitzkrieg's orders of docs/blitzkrieg-remaining.md, group 2),
+-- the ones on the second page of the card among them.
+--   python scripts/run-runtime-test.py ai_infantry_orders --race allies --enemy-race axis --win-condition zannihilate
+--   (and the other armies as --enemy-race; the rule that turns the pages runs only in a game with a win condition)
+-- The opponent is an AI player that thinks for itself, with a full purse. Each squad below stands in front of the tester's invulnerable infantry
+-- (or tank), on a lane of its own, holding its package; one that the AI leads away is put back. Checked: within WATCH seconds the squad is seen
+-- carrying out its order.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1500
+
+local me, ai = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then ai = World_GetPlayerAt(i) end end
+local race = Player_GetRaceName(ai)
+local WATCH, AGAIN = 420, 45  -- seconds
+local US, CW, WM, PE = "allies/soldiers/", "allies_commonwealth/soldiers/", "axis/soldiers/", "axis_panzer_elite/soldiers/"
+-- {squad, package (or nil), order, at = "tank" for one aimed at a vehicle}
+local WANTED = {
+	allies = {
+		{US .. "rifleman_squad", "allies/items/hedgefire_bk_allies_rifle_squad_suppression_package", "hedgefire_bk_ally_suppression_ability_rifle_squad_infantry"},
+		{US .. "rifleman_squad", "allies/items/allies_squad_item_m1903_rifle_grenade", "allies_rifle_he_grenade_ability"},
+		{US .. "airborne_infantry", "allies/items/allies_airborne_m1941_lmg_package", "ally_suppression_ability_airborne"}},
+	allies_commonwealth = {{CW .. "tommy_squad", "allies_cw/items/commonwealth_sgt_rifle_grenade", "commonwealth_rifle_he_grenade_ability"}},
+	axis = {
+		{WM .. "knights_cross_holder", "axis/items/axis_squad_item_mp44_scope", "axis_stg44_scoped_shot"},
+		{WM .. "volksgrenadier_squad", "axis/items/axis_squad_item_mg34", "axis_suppression_ability_volksgrenadier_squad"},
+		{WM .. "grenadier_squad", "axis/items/axis_squad_item_mg42", "axis_suppression_ability_grenadiers_squad"}},
+	axis_panzer_elite = {{PE .. "tankbuster_anti_tank_squad", nil, "panzer_elite_fire_panzerfaust_100_at", at = "tank"}},
+}
+local UPGRADES = {axis = {"axis/research/phase_2", "axis/research/phase_3"}, axis_panzer_elite = {"pe_tank_destroyer", "pe_tank_destroyer_32"}}
+local ALLIED = string.find(race, "allies", 1, true) ~= nil
+local PREY = {men = ALLIED and "axis/soldiers/volksgrenadier_squad" or US .. "rifleman_squad", tank = ALLIED and "axis/vehicles/panzer_iv_squad" or "allies/vehicles/m4_sherman_squad"}
+local lanes = {}
+local function blueprint(squad) return BP_GetSquadBlueprint("sbps/races/" .. squad .. ".lua") end
+local function put(lane)
+	SGroup_DestroyAllSquads(lane.sg)
+	Util_CreateSquads(ai, lane.sg, blueprint(lane.squad), TZ_NearStart(72, lane.z))
+	SGroup_SetInvulnerable(lane.sg, true)
+	if lane.package then Cmd_InstantUpgrade(lane.sg, BP_GetUpgradeBlueprint("upgrade/" .. lane.package .. ".lua")) end
+	lane.since = World_GetGameTime()
+end
+local started = 0
+
+TZ_Run({
+	{name = "ready", wait = 2, run = function()
+		TZ_Check("the rule runs", Hedgefire_AIOrders ~= nil and Rule_Exists(Hedgefire_AIOrders_Tick), "")
+		FOW_RevealAll()
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(ai, resource, 30000) end
+		Player_SetMaxPopulation(ai, CT_Personnel, 300)
+		pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+		for _, upgrade in ipairs(UPGRADES[race] or {}) do Player_CompleteUpgrade(ai, BP_GetUpgradeBlueprint("upgrade/" .. upgrade .. ".lua")) end
+		for i, wanted in ipairs(WANTED[race]) do
+			local lane = {squad = wanted[1], package = wanted[2], order = wanted[3], z = 35 * (i - 2), sg = SGroup_Create("tz_aii_" .. i), prey = SGroup_Create("tz_aii_prey_" .. i)}
+			Util_CreateSquads(me, lane.prey, blueprint(PREY[wanted.at or "men"]), TZ_NearStart(46, lane.z))
+			SGroup_SetInvulnerable(lane.prey, true)
+			put(lane)
+			table.insert(lanes, lane)
+		end
+		started = World_GetGameTime()
+	end},
+	{name = "every order seen", poll = function()
+		local now, open = World_GetGameTime(), 0
+		for _, lane in ipairs(lanes) do if not lane.seen then
+			local squad = SGroup_CountSpawned(lane.sg) > 0 and SGroup_GetSpawnedSquadAt(lane.sg, 1) or nil
+			if squad ~= nil and Squad_IsDoingAbility(squad, BP_GetAbilityBlueprint("abilities/" .. lane.order .. ".lua")) then
+				lane.seen = now - started
+			else
+				open = open + 1
+				local away = squad == nil or World_DistancePointToPoint(Squad_GetPosition(squad), TZ_NearStart(46, lane.z)) > 45
+				if away and now - lane.since > 5 or now - lane.since > 3 * AGAIN then put(lane) end
+			end
+		end end
+		return open == 0 or now - started > WATCH
+	end, timeout = WATCH + 30},
+	{name = "orders", run = function()
+		for _, lane in ipairs(lanes) do TZ_Check(lane.order .. " by the AI", lane.seen ~= nil, lane.seen and string.format("after %.0f s", lane.seen) or "not in " .. WATCH .. " s") end
+	end},
+})

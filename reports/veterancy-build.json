@@ -266,35 +266,35 @@
  "files": [
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry.rgd",
-   "sha256": "6b94b3acb6fa88fe0071150b529dea0f6065758d4c349deff63a6a56af8dd037"
+   "sha256": "ef5db201e612d9cb357d85cbff1e4271ab76e83571fe56b4642723c1c280c34d"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_at_crew.rgd",
-   "sha256": "4dbff3b6e7a2580429ba0e69ec3e6568fe1f77f2b6d8369076313c1f5e6d8f63"
+   "sha256": "d4bd8bec86e1a797aea408dcce63bfdba5eb44083f7c63c64aee795106df01d7"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp.rgd",
-   "sha256": "46011113781b56c8ac8c0502049ce0862d45db5934c2313c68376591c072a178"
+   "sha256": "ae793c6f8efe408a1e636f6bfe7a701baa4b62d8b9b40f2ce93e61322af1aa8e"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_reinforcement_sp_noupgrade.rgd",
-   "sha256": "6ab0125468af868cdb0cd77187ad51ec743d689a364fa8190f5f3c8af56dc203"
+   "sha256": "03c286bf644624c14ddbe3dd7a4415f98c567442a1760218b403f71e9480e063"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_sp_m07.rgd",
-   "sha256": "50bdf7142027d1b2cd66e15121a813a7c2b0317fe2481f85f6e466ee5d36567c"
+   "sha256": "cf2d7888f5aebcc2e4b086003e28608730ebe43be1d51b5e07e8676d8a716539"
   },
   {
    "file": "sbps/races/allies/soldiers/battle_sim_airborne_infantry_recoilless.rgd",
-   "sha256": "9f3aae97dab6b180fa3b10e01162db01b77f2d33323ca4c06d8390fbaa0b5121"
+   "sha256": "f99689d192a06c18948fead756bdfc39601151eeb7cba9e438374b01ce0d66b3"
   },
   {
    "file": "sbps/races/allies/soldiers/battle_sim_ranger_team_bazooka.rgd",
-   "sha256": "a2bbc263b4fd0aa9561e523deb57dbce7bb121a342892f6ca0c11243f4490dcd"
+   "sha256": "69a0a5713062aab70774edb0b24032476dc4e142c422ef9aa9fb90b707a84f8a"
   },
   {
    "file": "sbps/races/allies/soldiers/battle_sim_rifleman_squad_bar.rgd",
-   "sha256": "d5b42ca542610ac69a0b92bcb788348fb604baf531f60705ca92d5e1190f09b2"
+   "sha256": "b958f050ea9dea32ded16c8be8a0a3e6c0f6be61c5f69c4cf142e206b0bb8f67"
   },
   {
    "file": "sbps/races/allies/soldiers/command_platoon.rgd",
@@ -306,11 +306,11 @@
   },
   {
    "file": "sbps/races/allies/soldiers/flamethrower_test.rgd",
-   "sha256": "68645025bfd35ba3e7f88f2bba8b96711d2b338b1cbe6136f185c3927ca32dbd"
+   "sha256": "1a55ba1ca0b4069fe1c860a4eeae99d393cf5279f18002bd007321be7a44547f"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
-   "sha256": "152820fadb57da4d479839f5171790a4f1d9182d78b4f8c010f2c238f78a9924"
+   "sha256": "fa849e8ff3bd99e02d1c96ffdc2b09638dbe2bd59bd3a0ae82a4d407dac0f35d"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_airborne_sp.rgd",
@@ -366,7 +366,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar.rgd",
-   "sha256": "cbfa40018333cf36f4db33d27852006c910cf9bb9db802ef63484ce8899998b8"
+   "sha256": "406caaaf00f5ca18804f4db87cf5e2df7aaeed318dd286feaa2664c417b4ee58"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer.rgd",
@@ -386,47 +386,47 @@
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section.rgd",
-   "sha256": "e285c0c09058e8b642999a08e532dd398b8449e2953319fd3d1526917f6386d7"
+   "sha256": "7da632e9375dda6b9d0d2c6748373d71a06867313d4d9441abf9ab5132f7d1a5"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_airborne.rgd",
-   "sha256": "f1581bcbdd68018db839022c59a299e06e50f2df88002dab2913cfc12ab914e1"
+   "sha256": "57b7968a4f38dac15f411d60d4495d7cb614b84383f2837f382a7305a60a0d67"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_airborne_sp.rgd",
-   "sha256": "fa4d934c4317aa617debcf376a08b5b2b612795468b162a9e13997b4b37b9b8a"
+   "sha256": "6877a15904bc772dd2ac80a0d17ef46e0b76ba8838aa13a8258049b403124ef2"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_reinforcement.rgd",
-   "sha256": "6a6107cf8117f991759ebb54eaebfef2b761866becbe82b0e963afe7829efd0a"
+   "sha256": "c77d9480377498b0c4ac67fffe6f58c0f8add053bb54f6c0971d9a2e07cb8639"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_sp_m07.rgd",
-   "sha256": "3c6922ce49ec3e74c81daec23ece83361b1d6973b1880f3bac343d2839149b55"
+   "sha256": "64309bbd4f68a6486cd377eeae79c881ee16e40fa131add63c75d4286fd760d3"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_sp_reinforcement.rgd",
-   "sha256": "dcc9dc0c589f13469e5f093b8be2f272e089dc35af880c5fd1ec13c2cb7efbc5"
+   "sha256": "d81b0f29f859f3d96b0926948c4bc1b2d217a3203e33021e4a675f482b7281eb"
   },
   {
    "file": "sbps/races/allies/soldiers/ranger_team.rgd",
-   "sha256": "0065cc96f5955444f06506cdf5c6d3cdebd411c53d9aa2db6761d8fb9ee2b958"
+   "sha256": "8722b9306a0b9c78d912d405d71d940da0afb58489dac0c16ce55e10ff51653b"
   },
   {
    "file": "sbps/races/allies/soldiers/ranger_team_sp_bazooka.rgd",
-   "sha256": "4c7821fa3e7162b7db4582659604092849ad73145f2316505d851b14d9bc2088"
+   "sha256": "772e8cd25b10cf2b2858a1b6a00bbbb6abc3f420e155e4c4d37c1fdf30e0078f"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad.rgd",
-   "sha256": "2d4ecca297c4f1862aae84343d239dd7a40bb2ba4addfa19505579d6b44981e1"
+   "sha256": "96057f815c0d7c13dec6e2db2176cd011686c1d1d1323190f8fb2a4a302262b7"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_deadforever_sp.rgd",
-   "sha256": "a19c8777513c303107e3069c6f9a19e09325c5dfbbe793c64171f616972d5b66"
+   "sha256": "0c1a3c7cbd57eef2e01dfdcaad2f7b741917b12d70390d0724013c9aad6bacef"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_reinforcement.rgd",
-   "sha256": "2d4ecca297c4f1862aae84343d239dd7a40bb2ba4addfa19505579d6b44981e1"
+   "sha256": "e0dc0471b01c9f416c40f3d96298ea28d95065856ed6ee78c5314b5476e8bf05"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_sp_m01.rgd",
@@ -434,15 +434,15 @@
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_sp_medic.rgd",
-   "sha256": "d32be42c4ee58a250a12fb48febdc85157a447cdda5ed9465e39d179a93b8d65"
+   "sha256": "e9af2a7055e0184a00097d1e66c5422dffce08fe15da18d27739e6c1c697abfc"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_sp_tutorial.rgd",
-   "sha256": "ed2bfc6793b52bba4946751c47ddad92596c9d0cf356bf397bfaf2dfa0019ee5"
+   "sha256": "b60eda04aabf8513c2434a818b2f30b20eec3a7e8f703b4cda46896159b54f44"
   },
   {
    "file": "sbps/races/allies/soldiers/sniper_squad.rgd",
-   "sha256": "cb223928fed69079a2cf54cc8bd3f8a50a183828ecad16319191f9dc7468a695"
+   "sha256": "ceecd7bf34e0c7267d34b592126ee0ab0e469e72e18613b84cb9e7e42a556b38"
   },
   {
    "file": "sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
@@ -454,7 +454,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
-   "sha256": "132b5a87743677dd9d93124812ec4ebcb3e54d8feded6b128750bfd2d49ee42e"
+   "sha256": "ffe58a4d597149aeac1b2670a8f55177acf88e55d91068e4b4503bf6a0b172b9"
   },
   {
    "file": "sbps/races/allies/vehicles/battle_sim_m3_halftrack_squad_quad.rgd",
@@ -574,11 +574,11 @@
   },
   {
    "file": "sbps/races/allies_commonwealth/soldiers/captain.rgd",
-   "sha256": "b9d62102e1e08b67c63add7e6e6ade3bc37968d4b8f9e60472b6d8f621233e5c"
+   "sha256": "b5b11a0dbb75929d854155f999c48ad2ea060b4a6f9d3ff889d3925d12050a71"
   },
   {
    "file": "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
-   "sha256": "c9999e30148e751ce114dc3d42f79df9a299b23a7d77fe46115aedef56fce933"
+   "sha256": "e3fc3638093f7a8e01aa09a514b899ff09cee383415d3a7584d6189d02029fef"
   },
   {
    "file": "sbps/races/axis/soldiers/battle_sim_grenadier_mg42.rgd",
@@ -594,7 +594,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/grenadier_squad.rgd",
-   "sha256": "e4481ff0adfd80c16b296c61e57c76971415734a7c33c9fabdeec1750ca354fc"
+   "sha256": "70f634e14b790aa67b189e4a31d28e44a983d14bd9785c7a8ccf34ce3f64f4bb"
   },
   {
    "file": "sbps/races/axis/soldiers/grenadier_squad_2_mg42_sp.rgd",
@@ -602,7 +602,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd",
-   "sha256": "71323fd99411c77f50895724d0ea424e273ad229103fe441a6e5c1b1d271418a"
+   "sha256": "abe0385e9256e9eef580f51953f4f78e0961016376ec2f6aba1fe73b7c72e7a9"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01.rgd",
@@ -662,7 +662,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
-   "sha256": "ddd85fa89d1bc79f7be214560f71a083509b9204287fb46c05b2748fb2918bba"
+   "sha256": "6d85323c3605ac577e50ff2bb7c1df52078108afc4c60ddb1a1c2858d2bd71cb"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
@@ -674,7 +674,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/knights_cross_holder.rgd",
-   "sha256": "916937a5838f26dcdbfdc90d881e2c856b5aa41b715af2fe66afaf2fe6dae066"
+   "sha256": "b70b0ba837928922feb7dc4f47778ae017b115fa2edc41f3b640afb034ebd0c3"
   },
   {
    "file": "sbps/races/axis/soldiers/knights_cross_holder_single.rgd",
@@ -690,7 +690,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/mortar_section.rgd",
-   "sha256": "50ffd52a0d80251e666519a474b8f75c0be65da017ca500c228481e64aa61afe"
+   "sha256": "2cdb6f488c136f9a1c0d340b2f0ea1eac4fb802dfc71405781946c5eb7fd0db4"
   },
   {
    "file": "sbps/races/axis/soldiers/officer_squad.rgd",
@@ -698,7 +698,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/sniper.rgd",
-   "sha256": "6e435401188fe41572777a4cf56b3aed0ed76d248926fe1c69f719d82194fb2f"
+   "sha256": "100bb7b4d86f8521f9cdd068e6f22f24e8607347fb2fe7254e61d88c11b6db21"
   },
   {
    "file": "sbps/races/axis/soldiers/sniper_sp_m06.rgd",
@@ -710,7 +710,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
-   "sha256": "b2f444de719dd930cd6311c3fa260e39a44727f0054dd4556da967d11488f09e"
+   "sha256": "46a975685daf65e3f1f7b986657303b2439cbcf8fb0322a77c751036c85d349f"
   },
   {
    "file": "sbps/races/axis/soldiers/sp/sp_gen_heavy_machine_gun_section_no_suppression.rgd",
@@ -726,7 +726,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/sp_mortar_section.rgd",
-   "sha256": "2694d64b708d6e68daa2f0143552605bec6eb990969d290eb0e9220d5bbf268a"
+   "sha256": "92617bcef37dc423aa868be97de61d696573dba2da60e3dba6031daad4a019dd"
   },
   {
    "file": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
@@ -762,7 +762,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
-   "sha256": "cfc87cabfdcbecff9e77d109cbd2e13f991057e92bc81af64bb308089be7b646"
+   "sha256": "93447b38da8c465fca14348b9ad9f20bab11f9dc9522f219de630dd8023a7a9c"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_2_panzerfausts_sp.rgd",
@@ -1058,7 +1058,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
-   "sha256": "6d7a91127e1873bcad56844d9ba066fdabe78842d45e7a357da32b2092f102c0"
+   "sha256": "d040ed9590d8fe7c91acaa337d3c405476f55dc7e6cf7a28c684b8c39a6d5424"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.rgd",
@@ -1070,7 +1070,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
-   "sha256": "64848535dc4b7256fef34f2b3ed5976c108487f5f4ed812e4947486ce896def0"
+   "sha256": "333d2dca7b6e8c1d79caed2d5532b43ae9ed31d898cd20993e6fa61cecd1be48"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/luftwaffe_trun_v0_squad.rgd",
@@ -1082,7 +1082,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
-   "sha256": "8c191b45b039a49f9f0eac4c5389a6f1808ed9358101fe70611bbe1ff2feb6bd"
+   "sha256": "44a6ad6e8de160e4d8e244fccebb15d788da07dae63646ac0402b761c096bc0f"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/officer_squad.rgd",
@@ -1090,15 +1090,15 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
-   "sha256": "0ed0164e26a079749c90de47646009f803778bf7b3b76b17bb58c4a45400871a"
+   "sha256": "929a663bac840fabcf3fe2efa78b416a5bc022d383f15da4b450bc391bbc7bc0"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
-   "sha256": "cc268b4488da25d47b1fb0646d18f47bd003423aa9ea7f8397ebfedc2fe6266f"
+   "sha256": "2c08d099d0b43c7cb60a226fff6a5e723b8ecb7b58c77fbc0e1e9bde26867678"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
-   "sha256": "edfaf8fa1e4048feb654f1a316e7bc88602f5a5b458e2dfa9a93b43b307d3710"
+   "sha256": "26a7910f78aa445ac2fb0907f2102e440b1213a5f7c0e1fed2eb65f7c75253d0"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd",
@@ -2678,9 +2678,11 @@
     "ability_max_range_modifier +37.5 @ally_mortar_smoke_barrage (range 75 -> 112.5 ally_mortar_smoke_barrage)",
     "ability_max_range_modifier +37.5 @ally_sync_mortar_barrage (range 75 -> 112.5 ally_sync_mortar_barrage)",
     "ability_max_range_modifier +42.5 @axis_mortar_smoke_barrage (range 85 -> 127.5 axis_mortar_smoke_barrage)",
+    "ability_max_range_modifier +42.5 @creeping_barrage_81mm_mortar (range 85 -> 127.5 creeping_barrage_81mm_mortar)",
     "ability_recharge_time_modifier x0.7 @ally_mortar_smoke_barrage (recharge x0.7 ally_mortar_smoke_barrage)",
     "ability_recharge_time_modifier x0.7 @ally_sync_mortar_barrage (recharge x0.7 ally_sync_mortar_barrage)",
-    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)"
+    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)",
+    "ability_recharge_time_modifier x0.7 @creeping_barrage_81mm_mortar (recharge x0.7 creeping_barrage_81mm_mortar)"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -2810,9 +2812,11 @@
     "ability_max_range_modifier +37.5 @ally_mortar_smoke_barrage (range 75 -> 112.5 ally_mortar_smoke_barrage)",
     "ability_max_range_modifier +37.5 @ally_sync_mortar_barrage (range 75 -> 112.5 ally_sync_mortar_barrage)",
     "ability_max_range_modifier +42.5 @axis_mortar_smoke_barrage (range 85 -> 127.5 axis_mortar_smoke_barrage)",
+    "ability_max_range_modifier +42.5 @creeping_barrage_81mm_mortar (range 85 -> 127.5 creeping_barrage_81mm_mortar)",
     "ability_recharge_time_modifier x0.7 @ally_mortar_smoke_barrage (recharge x0.7 ally_mortar_smoke_barrage)",
     "ability_recharge_time_modifier x0.7 @ally_sync_mortar_barrage (recharge x0.7 ally_sync_mortar_barrage)",
-    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)"
+    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)",
+    "ability_recharge_time_modifier x0.7 @creeping_barrage_81mm_mortar (recharge x0.7 creeping_barrage_81mm_mortar)"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -2840,9 +2844,11 @@
     "ability_max_range_modifier +37.5 @ally_mortar_smoke_barrage (range 75 -> 112.5 ally_mortar_smoke_barrage)",
     "ability_max_range_modifier +37.5 @ally_sync_mortar_barrage (range 75 -> 112.5 ally_sync_mortar_barrage)",
     "ability_max_range_modifier +42.5 @axis_mortar_smoke_barrage (range 85 -> 127.5 axis_mortar_smoke_barrage)",
+    "ability_max_range_modifier +42.5 @creeping_barrage_81mm_mortar (range 85 -> 127.5 creeping_barrage_81mm_mortar)",
     "ability_recharge_time_modifier x0.7 @ally_mortar_smoke_barrage (recharge x0.7 ally_mortar_smoke_barrage)",
     "ability_recharge_time_modifier x0.7 @ally_sync_mortar_barrage (recharge x0.7 ally_sync_mortar_barrage)",
-    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)"
+    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)",
+    "ability_recharge_time_modifier x0.7 @creeping_barrage_81mm_mortar (recharge x0.7 creeping_barrage_81mm_mortar)"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -2870,9 +2876,11 @@
     "ability_max_range_modifier +37.5 @ally_mortar_smoke_barrage (range 75 -> 112.5 ally_mortar_smoke_barrage)",
     "ability_max_range_modifier +37.5 @ally_sync_mortar_barrage (range 75 -> 112.5 ally_sync_mortar_barrage)",
     "ability_max_range_modifier +42.5 @axis_mortar_smoke_barrage (range 85 -> 127.5 axis_mortar_smoke_barrage)",
+    "ability_max_range_modifier +42.5 @creeping_barrage_81mm_mortar (range 85 -> 127.5 creeping_barrage_81mm_mortar)",
     "ability_recharge_time_modifier x0.7 @ally_mortar_smoke_barrage (recharge x0.7 ally_mortar_smoke_barrage)",
     "ability_recharge_time_modifier x0.7 @ally_sync_mortar_barrage (recharge x0.7 ally_sync_mortar_barrage)",
-    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)"
+    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)",
+    "ability_recharge_time_modifier x0.7 @creeping_barrage_81mm_mortar (recharge x0.7 creeping_barrage_81mm_mortar)"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -2900,9 +2908,11 @@
     "ability_max_range_modifier +37.5 @ally_mortar_smoke_barrage (range 75 -> 112.5 ally_mortar_smoke_barrage)",
     "ability_max_range_modifier +37.5 @ally_sync_mortar_barrage (range 75 -> 112.5 ally_sync_mortar_barrage)",
     "ability_max_range_modifier +42.5 @axis_mortar_smoke_barrage (range 85 -> 127.5 axis_mortar_smoke_barrage)",
+    "ability_max_range_modifier +42.5 @creeping_barrage_81mm_mortar (range 85 -> 127.5 creeping_barrage_81mm_mortar)",
     "ability_recharge_time_modifier x0.7 @ally_mortar_smoke_barrage (recharge x0.7 ally_mortar_smoke_barrage)",
     "ability_recharge_time_modifier x0.7 @ally_sync_mortar_barrage (recharge x0.7 ally_sync_mortar_barrage)",
-    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)"
+    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)",
+    "ability_recharge_time_modifier x0.7 @creeping_barrage_81mm_mortar (recharge x0.7 creeping_barrage_81mm_mortar)"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -2930,9 +2940,11 @@
     "ability_max_range_modifier +37.5 @ally_mortar_smoke_barrage (range 75 -> 112.5 ally_mortar_smoke_barrage)",
     "ability_max_range_modifier +37.5 @ally_sync_mortar_barrage (range 75 -> 112.5 ally_sync_mortar_barrage)",
     "ability_max_range_modifier +42.5 @axis_mortar_smoke_barrage (range 85 -> 127.5 axis_mortar_smoke_barrage)",
+    "ability_max_range_modifier +42.5 @creeping_barrage_81mm_mortar (range 85 -> 127.5 creeping_barrage_81mm_mortar)",
     "ability_recharge_time_modifier x0.7 @ally_mortar_smoke_barrage (recharge x0.7 ally_mortar_smoke_barrage)",
     "ability_recharge_time_modifier x0.7 @ally_sync_mortar_barrage (recharge x0.7 ally_sync_mortar_barrage)",
-    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)"
+    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)",
+    "ability_recharge_time_modifier x0.7 @creeping_barrage_81mm_mortar (recharge x0.7 creeping_barrage_81mm_mortar)"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -2960,9 +2972,11 @@
     "ability_max_range_modifier +37.5 @ally_mortar_smoke_barrage (range 75 -> 112.5 ally_mortar_smoke_barrage)",
     "ability_max_range_modifier +37.5 @ally_sync_mortar_barrage (range 75 -> 112.5 ally_sync_mortar_barrage)",
     "ability_max_range_modifier +42.5 @axis_mortar_smoke_barrage (range 85 -> 127.5 axis_mortar_smoke_barrage)",
+    "ability_max_range_modifier +42.5 @creeping_barrage_81mm_mortar (range 85 -> 127.5 creeping_barrage_81mm_mortar)",
     "ability_recharge_time_modifier x0.7 @ally_mortar_smoke_barrage (recharge x0.7 ally_mortar_smoke_barrage)",
     "ability_recharge_time_modifier x0.7 @ally_sync_mortar_barrage (recharge x0.7 ally_sync_mortar_barrage)",
-    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)"
+    "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)",
+    "ability_recharge_time_modifier x0.7 @creeping_barrage_81mm_mortar (recharge x0.7 creeping_barrage_81mm_mortar)"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -4532,9 +4546,11 @@
     "ability_max_range_modifier +37.5 @ally_mortar_smoke_barrage (range 75 -> 112.5 ally_mortar_smoke_barrage)",
     "ability_max_range_modifier +42.5 @axis_mortar_smoke_barrage (range 85 -> 127.5 axis_mortar_smoke_barrage)",
     "ability_max_range_modifier +42.5 @axis_sync_mortar_barrage (range 85 -> 127.5 axis_sync_mortar_barrage)",
+    "ability_max_range_modifier +42.5 @creeping_barrage_81mm_mortar (range 85 -> 127.5 creeping_barrage_81mm_mortar)",
     "ability_recharge_time_modifier x0.7 @ally_mortar_smoke_barrage (recharge x0.7 ally_mortar_smoke_barrage)",
     "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)",
-    "ability_recharge_time_modifier x0.7 @axis_sync_mortar_barrage (recharge x0.7 axis_sync_mortar_barrage)"
+    "ability_recharge_time_modifier x0.7 @axis_sync_mortar_barrage (recharge x0.7 axis_sync_mortar_barrage)",
+    "ability_recharge_time_modifier x0.7 @creeping_barrage_81mm_mortar (recharge x0.7 creeping_barrage_81mm_mortar)"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -4716,9 +4732,11 @@
     "ability_max_range_modifier +37.5 @ally_mortar_smoke_barrage (range 75 -> 112.5 ally_mortar_smoke_barrage)",
     "ability_max_range_modifier +42.5 @axis_mortar_smoke_barrage (range 85 -> 127.5 axis_mortar_smoke_barrage)",
     "ability_max_range_modifier +42.5 @axis_sync_mortar_barrage (range 85 -> 127.5 axis_sync_mortar_barrage)",
+    "ability_max_range_modifier +42.5 @creeping_barrage_81mm_mortar (range 85 -> 127.5 creeping_barrage_81mm_mortar)",
     "ability_recharge_time_modifier x0.7 @ally_mortar_smoke_barrage (recharge x0.7 ally_mortar_smoke_barrage)",
     "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)",
-    "ability_recharge_time_modifier x0.7 @axis_sync_mortar_barrage (recharge x0.7 axis_sync_mortar_barrage)"
+    "ability_recharge_time_modifier x0.7 @axis_sync_mortar_barrage (recharge x0.7 axis_sync_mortar_barrage)",
+    "ability_recharge_time_modifier x0.7 @creeping_barrage_81mm_mortar (recharge x0.7 creeping_barrage_81mm_mortar)"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -7059,7 +7077,8 @@
     "range_weapon_modifier x1.5 @hardpoint_03 (range x1.5 stock (hardpoint_03))",
     "ability_max_range_modifier +37.5 @ally_mortar_smoke_barrage (range 75 -> 112.5 ally_mortar_smoke_barrage)",
     "ability_max_range_modifier +42.5 @axis_mortar_smoke_barrage (range 85 -> 127.5 axis_mortar_smoke_barrage)",
-    "ability_max_range_modifier +42.5 @axis_sync_mortar_barrage (range 85 -> 127.5 axis_sync_mortar_barrage)"
+    "ability_max_range_modifier +42.5 @axis_sync_mortar_barrage (range 85 -> 127.5 axis_sync_mortar_barrage)",
+    "ability_max_range_modifier +42.5 @creeping_barrage_81mm_mortar (range 85 -> 127.5 creeping_barrage_81mm_mortar)"
    ],
    "written_by": "build-veterancy.js"
   },

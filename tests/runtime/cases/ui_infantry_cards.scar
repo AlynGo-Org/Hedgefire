@@ -1,0 +1,60 @@
+-- Case: the command cards of the infantry (docs/blitzkrieg-remaining.md, groups 2 and 3), for the eye: per army one squad at a time (the
+-- one before is destroyed), standing in its own territory, selected and captured; then its second page of orders, where it has one.
+--   python scripts/run-runtime-test.py ui_infantry_cards --race allies   (or axis, allies_commonwealth, axis_panzer_elite)
+--   --part NAME: only the squads whose name holds it
+-- What to look for: Hold Position beside the build menu, no two orders in one cell, Back on the second page.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1500
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local US, CW, WM, PE = "sbps/races/allies/soldiers/", "sbps/races/allies_commonwealth/soldiers/", "sbps/races/axis/soldiers/", "sbps/races/axis_panzer_elite/soldiers/"
+local SQUADS = {
+	allies = {US .. "rifleman_squad", US .. "engineer_infantry", US .. "engineer_infantry_combat", US .. "airborne_infantry", US .. "ranger_team_build",
+		US .. "sniper_squad", US .. "heavy_machine_gun_section", US .. "mortar_section"},
+	allies_commonwealth = {CW .. "tommy_squad", CW .. "sapper_squad", CW .. "lieutenant", CW .. "captain", CW .. "sapper_re_squad_build",
+		CW .. "commando_captain_squad", CW .. "commando_squad_build", CW .. "hedgefire_bk_commando_hmg_squad", CW .. "hedgefire_bk_commando_mortar_squad"},
+	axis = {WM .. "grenadier_squad", WM .. "volksgrenadier_squad", WM .. "pioneer_squad", WM .. "knights_cross_holder", WM .. "officer_squad", WM .. "sniper",
+		WM .. "heavy_machine_gun_section", WM .. "mortar_section", WM .. "stormtrooper_squad_barracks"},
+	axis_panzer_elite = {PE .. "panzer_grenadier_squad", PE .. "tankbuster_anti_tank_squad", PE .. "tankbuster_anti_infantry_squad"},
+}
+-- The order that shows a squad's second page, whichever it has.
+local PAGES = {"squad_submenue", "squad_submenue_rifles", "squad_submenue_tommy", "squad_submenue_pe_se", "squad_submenue_cw_captain"}
+local sg = SGroup_Create("tz_uic_squad")
+local function first() return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+-- The mark a page order sets on the squad while its second page shows; an order the squad has not is ignored.
+local PAGE = BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua")
+local function second() return first() ~= nil and Squad_HasUpgrade(first(), PAGE) end
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	FOW_RevealAll()
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 9000) end
+end}}
+for _, squad in ipairs(SQUADS[race]) do
+	local name = string.gsub(squad, "^.*/", "")
+	if TZ_PART == nil or TZ_PART == "" or string.find(name, tostring(TZ_PART), 1, true) then
+		TZ_Append(steps, {
+			{name = name .. ": stands", wait = 1, run = function()
+				SGroup_DestroyAllSquads(sg)
+				Util_CreateSquads(me, sg, BP_GetSquadBlueprint(squad .. ".lua"), TZ_NearStart(25, 0))
+			end},
+			{name = name .. ": selected", wait = 1, run = function()
+				Camera_FocusOnPosition(Squad_GetPosition(first()), false)
+				Misc_SelectSquad(first(), true)
+			end},
+			{name = name .. ": captured", wait = 1, run = function() TZ_Capture(race .. "-" .. name .. "-1") end},
+			{name = name .. ": second page", wait = 1, run = function()
+				for _, order in ipairs(PAGES) do
+					local ok, ability = pcall(BP_GetAbilityBlueprint, "abilities/" .. order .. ".lua")
+					if ok and ability ~= nil and not second() then pcall(Cmd_Ability, sg, ability) end
+				end
+			end},
+			{name = name .. ": second page captured", wait = 1, run = function()
+				if second() then TZ_Capture(race .. "-" .. name .. "-2") end
+			end},
+		})
+	end
+end
+TZ_Append(steps, {{name = "end", wait = 2, run = function() TZ_Check("captures taken", true, "see the screens") end}})
+TZ_Run(steps)

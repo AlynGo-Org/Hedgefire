@@ -4480,7 +4480,7 @@
     {
       "file": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
       "from": "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
-      "sha256": "76ef63e3847fef24fbcca88471a496db9cf10b0a51573905384313f008afa54f"
+      "sha256": "eb3a63a527c59ce6de6e7f37bef912e0ddf61d3a0057771fdee9d797758a7b8a"
     },
     {
       "file": "abilities/building_camo.rgd",
@@ -4500,22 +4500,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
-      "sha256": "a1a404a9f56f0c26422e1295acddcabba3f1aaea01a641d679eb6ad5eadadfc5"
+      "sha256": "c95611df74b65a61a42645729a66b1abb086d4d91ea9bbd0c6f650d831e1c179"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
-      "sha256": "fb54b2fbdf38e3296f9ee1fa1c7fc1365a80c65f67cd584bb3678884b8b8eb4a"
+      "sha256": "bdd3d3175f646f8e64dfe659bde6d4fe7e7717d9a3544bf29d43a0e5f037c092"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
-      "sha256": "96212c7d7858c2b9d8ac572dad7c93f45100392610976c104b66af9ecafd12b8"
+      "sha256": "07b147d4a2601f1f978e5405485af5bb43dad6fd25370ebfe51b4ae210686a67"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_m1.rgd",
-      "sha256": "409afd79aa09f06eafbbec6ed657690a97162432e63e6021a0591a24e20b3e94"
+      "sha256": "9e9be0e80acaca7e12c852b18fb6be460aa236a368a071831e56dd215bc4fb77"
     },
     {
       "file": "abilities/ally_sync_mortar_barrage_81mm.rgd",
@@ -4805,7 +4805,7 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
-      "sha256": "e13331d296ca7b2c875f40f4c241d18cf5fb2711251246be8bc466bae1152826"
+      "sha256": "2d74ec14229bb4a1f39f9d24d0de7bece521f7184ccfc8528d715ccb5fc489c9"
     },
     {
       "file": "ebps/races/allies_commonwealth/soldiers/mortar_4_2_inch_gunner.rgd",
@@ -4825,22 +4825,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
-      "sha256": "b5fd5887b7acaed08b7d5c8450cbe0e7ab27adeaa8ba9b632d86a69e1cabbfd9"
+      "sha256": "4c77737f1e44d12125a42431f145784ac2436854a4f37b924b0ff949bf5dd7d9"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch.rgd",
-      "sha256": "ce577ce448d2d96fa373b71367ed24ec599c4cfc04d5a9a89fa71b6853113bb7"
+      "sha256": "ba5b36590214d8242921e63cbd3b7048727c378164f6b46dd4402768caf92be8"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
-      "sha256": "397ad32b3381ae1d147f6712c98751d2c18229dc9beae85e5e75f79c4fb50ed2"
+      "sha256": "44f34e0db09d35761409d4c1b27ee948295c1cab1c0fb4dbd840f25259a166a0"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_4_2_inch_axis.rgd",
-      "sha256": "3240387cbbbb050ba69f16fffd2dd42123785a07f19cb0554d2bcc8ff92c7f14"
+      "sha256": "d982483f768d06ee7876903ddcb39cb72820276ce72c188e6a37072ad369a200"
     },
     {
       "file": "abilities/commonwealth_sync_4_2_mortar_supercharge.rgd",
@@ -5135,7 +5135,7 @@
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
-      "sha256": "dd7d3b61068b06250366bbcc9fcebc7bacd59702c5278f5340847679bd2100e0"
+      "sha256": "5757bda971ccfe8f0301b36fbcaa1f97b3fbf44db786f24576bbd6312276b624"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_50mm.rgd",
@@ -5155,22 +5155,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
-      "sha256": "135728cc6f556b99d2248450640560dedc9196550566909d647cc7cd1897cc6e"
+      "sha256": "a1ec22fd09eb46fcfc55f228c0d2246cee533015dd9fcf1fc2992617d197253c"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_50mm.rgd",
-      "sha256": "e8e322e8307810730df9c2d0922cf21282dec41472c983d4d02750db17311dea"
+      "sha256": "8938755948101f887882d0fc79bc0487784a2cdba59218e874110f3c1e4f3790"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
-      "sha256": "1d3f8347680c2a5176937b833ea04e700c05f466da3923d2257bf13ace737728"
+      "sha256": "133832fe7d72085c54c2b530a94ba14002892acd44c3603433e44ee52b747d94"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
-      "sha256": "373b361c13149348e5ed879fbb31173ad1d1d5b55b45ef4a8efeec9b0fb1bf67"
+      "sha256": "86b7211605692e8945d29892d90d04a490e3afbf6dc907fa613049638f405db7"
     },
     {
       "file": "abilities/panzer_elite_50mm_mortar_barrage.rgd",
@@ -5195,7 +5195,7 @@
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
-      "sha256": "a04020b2dddf4470333be186e4f72e953cc7616b75e2aa2494845e477d61a7f8"
+      "sha256": "d0231af77781bcfee5b9f98a3a448e69a0bef9ac95a7c4d52f4a3d566526b76b"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_120mm.rgd",
@@ -5210,22 +5210,22 @@
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
       "from": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
-      "sha256": "15b8de1d0a9a021beae7b5cec2de5f2ae40468597211b5a88163da57521fc2ec"
+      "sha256": "e2111ddfb94442b47b522f4752941829176011d13c77e39e9e0b1e18cf2334c8"
     },
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
-      "sha256": "218b7eb8a77f18da4c065a1fba249dca5b12d06e5bb6fbf1aac119faea155f61"
+      "sha256": "ff56cfab8a00739b71aff15543e03534c748edd0e2b70619b1e2a410dfcf1660"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
-      "sha256": "63673af0db4da48fe81d411a30d8e1889b5071392d8db9ed0a69b71b6b26a651"
+      "sha256": "b1bc97bfe8c8122849ace38b5d061e66e1cb73aa6ac5d5a54559c7070615d44f"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
-      "sha256": "20988c7f9f882c39e408a5a91e2a4e22d494c13348e5a50a6641b6de3ac35ad8"
+      "sha256": "184a872c8a278f283ea04af9fd13d095f6376b7efd979dfcdf7abcf48ddada65"
     },
     {
       "file": "abilities/axis_sync_mortar_barrage_120mm.rgd",

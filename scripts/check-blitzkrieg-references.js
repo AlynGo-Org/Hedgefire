@@ -24,6 +24,8 @@
 // stock game's own missing file, which Blitzkrieg happens to add (the US command platoon's icon), is
 // listed as stock_own and copied like the others. Names that exist nowhere are not references (plan names, engine names, state
 // names) and are only counted.
+// - Registered names: a unit type, a shared timer, a construction or a hold type is known to the engine only by a file of that name
+//   in its registry folder (type_unit_class, shared_timers, ...); a name only Blitzkrieg registers picks no target and shares no timer.
 // - Munition actions: the hit and deflect actions the engine plays where a mod weapon's round lands,
 //   whose names it builds from the weapon's fx_munition_name (see "Munitions" below). Each one Blitzkrieg
 //   holds for such a munition must be in the mod or in the stock archives too.
@@ -183,12 +185,28 @@ const derived = value => {
   return [`symbols\\${family[2]}_symbol`, `portraits\\${family[2]}_portrait`];
 };
 
+const REGISTRIES = [[/^unit_type\d*$/, 'type_unit_class'], [/^shared_timer$/, 'shared_timers'], [/^construction_type$/, 'type_construction'], [/^hold_type$/, 'type_holdable']];
+counts.registered = {mod: 0, stock: 0, blitzkrieg_only: 0, nowhere: 0};
+function registeredNames(from, table) {
+  for (const entry of table.entries ?? []) {
+    if (entry.value?.entries) { registeredNames(from, entry.value); continue; }
+    const folder = typeof entry.value === 'string' && entry.value && !/[\\.]/.test(entry.value) && REGISTRIES.find(([field]) => field.test(entry.name))?.[1];
+    if (!folder) continue;
+    const file = `${folder}/${entry.value.toLowerCase()}.rgd`;
+    if (modAttrib.has(file)) counts.registered.mod++;
+    else if (stockAttrib.has(file)) counts.registered.stock++;
+    else if (blitzkriegAttrib.has(file)) { counts.registered.blitzkrieg_only++; failures.push(`${from}: ${entry.name} ${entry.value} is registered only by Blitzkrieg (${file}): config/blitzkrieg-copies.json registered_names`); }
+    else counts.registered.nowhere++;
+  }
+}
+
 // RGD files: every string value.
 for (const file of modAttrib) {
   const data = lib.parse(fs.readFileSync(path.join(lib.source, file))).gameData;
   const stockNames = new Set();
   if (stockAttrib.has(file)) stringValues(lib.parse(lib.readVanilla(file)).gameData, value => { stockNames.add(value); derived(value).forEach(name => stockNames.add(name)); });
   const from = `attrib/${file}`;
+  registeredNames(from, data);
   stringValues(data, value => {
     if (/\.lua$/i.test(value)) return attribute(from, value, stockNames);
     // An attribute file named by its binary file's extension, which no stock file does (none of the

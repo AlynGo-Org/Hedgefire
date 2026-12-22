@@ -129,8 +129,12 @@ def changed_pixels(first: Path, second: Path, box: tuple[float, float, float, fl
     return count
 
 
-def capture(pid: int, path: Path) -> str:
-    """Save the window of `pid` to `path`; returns the method used, or raises RuntimeError."""
+def capture(pid: int, path: Path, whole: bool = False) -> str:
+    """Save the window of `pid` to `path`; returns the method used, or raises RuntimeError.
+
+    PrintWindow draws the window from its title bar down, so that a picture of the client area's size ends that much above the
+    bottom (on a small screen that cut the command card's last row, 2026-12-22). `whole`: the picture takes the whole window. The
+    lobby check keeps the client size, which its places are fractions of."""
     hwnd = main_window(pid)
     if hwnd is None:
         raise RuntimeError(f'No visible window for process {pid}')
@@ -139,6 +143,9 @@ def capture(pid: int, path: Path) -> str:
     width, height = rect.right, rect.bottom
     if width <= 0 or height <= 0:
         raise RuntimeError('The window has no client area')
+    if whole:
+        user32.GetWindowRect(hwnd, ctypes.byref(rect))
+        width, height = rect.right - rect.left, rect.bottom - rect.top
     window_dc = user32.GetDC(hwnd)
     try:
         pixels = _pixels(window_dc, width, height, lambda dc: user32.PrintWindow(hwnd, dc, PW_RENDERFULLCONTENT))

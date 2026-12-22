@@ -2,16 +2,16 @@
   "ok": true,
   "design": "docs/ai-usage.md",
   "settings": "config/ai-usage.json",
-  "tactics": 59,
-  "squads": 157,
+  "tactics": 71,
+  "squads": 170,
   "unreachable": [
     {
       "squad": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
       "order": "abilities/follow_ability_stormtroopers.rgd"
     },
     {
-      "squad": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_sabotage_squad.rgd",
-      "order": "abilities/booby_trap_ability_sabotagetrupp.rgd"
+      "squad": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
+      "order": "abilities/booby_trap_ability_grenadiers.rgd"
     }
   ],
   "planes": [
@@ -61,15 +61,15 @@
     },
     {
       "file": "abilities/commonwealth_recon_marksmen_shot.rgd",
-      "sha256": "f8bb39f56e5e0192ec7170920b67b1419b67934c7ee5c37565afcd4056d79f70"
+      "sha256": "3520d0e965c290b99b24c146cc930ce540877a3011188e5baa17a80bc4e5a257"
     },
     {
       "file": "abilities/panzer_elite_warning_shot.rgd",
-      "sha256": "c3d4a8b689bdab6cfd437e98459db85bb742234d997209d16aba7880582e3df6"
+      "sha256": "d30a5edb70e578ad4ef507e58f6c3f15da140a41c31bd06298c4fbc0328fb241"
     },
     {
       "file": "abilities/commonwealth_smoke_rifle_grenade_ability.rgd",
-      "sha256": "64fabb82d2463696b62c62b9aa9fbd888b9d9e667da308e584e8421f14b6f602"
+      "sha256": "12f6d97b980baedd8aadcb5ed8455ef75f8ec1bc2a3bdf4a05a9289b105f3f8b"
     },
     {
       "file": "abilities/fire_smoke_canister.rgd",
@@ -77,7 +77,7 @@
     },
     {
       "file": "abilities/commonwealth_suppression_break.rgd",
-      "sha256": "37759631cbc347406bef50be750972b960ed96d54753937a0ca3120b6a6aefde"
+      "sha256": "3f34e2104dcfd6710a1e30b38965a144517a18ccec476bb6987bfe974ad4f278"
     },
     {
       "file": "abilities/commonwealth_flank_speed_bonus.rgd",
@@ -91,7 +91,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_ai_orders.scar",
-      "sha256": "042f271168d19c4ba69fd11e2127a8e4c0f3d18adf0dc79c6bb4808078c3b85e"
+      "sha256": "3215e63fb6d80166986a979502e25d869b5c6c04ad2c95a0d3de219d961149c2"
     },
     {
       "file": "Data/scar/scarutil.scar",

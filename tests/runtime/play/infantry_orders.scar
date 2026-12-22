@@ -1,0 +1,60 @@
+-- Manual test scene for Blitzkrieg's orders and packages on the stock infantry (docs/blitzkrieg-remaining.md, group 2), for the player to
+-- play with each army:
+--   python scripts/run-runtime-test.py --play infantry_orders --race allies --enemy-race axis   (or --race allies_commonwealth;
+--   --race axis --enemy-race allies; --race axis_panzer_elite --enemy-race allies)
+-- A few seconds after the mission starts: plenty of resources, the map revealed, the opponent's AI off, the army's infantry in a row in its own
+-- territory (where its packages are bought), the research its orders wait for, the building the US rifle grenades ask for, and enemy infantry
+-- and a tank 45 m out that do not shoot back. No doctrine is taken: the orders of a doctrine show once the player takes it (30 points given).
+-- Select a squad: its orders are on its card, more behind "Special Abilities"; its packages in the box beside the card.
+-- Nothing quits: the player closes the game, and the runner then removes its temporary files.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local US, CW, WM, PE = "sbps/races/allies/soldiers/", "sbps/races/allies_commonwealth/soldiers/", "sbps/races/axis/soldiers/", "sbps/races/axis_panzer_elite/soldiers/"
+local ARMIES = {
+	allies = {squads = {US .. "rifleman_squad", US .. "engineer_infantry", US .. "engineer_infantry_combat", US .. "airborne_infantry", US .. "ranger_team_build", US .. "sniper_squad",
+			US .. "heavy_machine_gun_section", US .. "mortar_section"},
+		building = "ebps/races/allies/buildings/support_weapons.lua", upgrades = {"upgrade/allies/armory_throw_grenade", "upgrade/allies/armory_use_stickybomb"}},
+	allies_commonwealth = {squads = {CW .. "tommy_squad", CW .. "tommy_squad", CW .. "sapper_squad", CW .. "lieutenant", CW .. "captain"}},
+	axis = {squads = {WM .. "grenadier_squad", WM .. "volksgrenadier_squad", WM .. "pioneer_squad", WM .. "knights_cross_holder", WM .. "sniper", WM .. "heavy_machine_gun_section",
+			WM .. "mortar_section", WM .. "stormtrooper_squad_barracks"},
+		upgrades = {"upgrade/axis/research/phase_2", "upgrade/axis/research/phase_3"}},
+	axis_panzer_elite = {squads = {PE .. "panzer_grenadier_squad", PE .. "tankbuster_anti_tank_squad", PE .. "tankbuster_anti_infantry_squad"},
+		upgrades = {"upgrade/axis_pe/upgrade_at_grenade"}},
+}
+local army = ARMIES[Player_GetRaceName(me)]
+local stage = 0
+function TZ_PlayInfantryOrders()
+	stage = stage + 1
+	if stage == 1 then
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 9000)
+		Player_SetResource(me, RT_Munition, 9000)
+		Player_SetResource(me, RT_Fuel, 4000)
+		Player_SetResource(me, RT_Command, 30)
+		Player_SetMaxPopulation(me, CT_Personnel, 200)
+		for _, upgrade in ipairs(army.upgrades or {}) do Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint(upgrade .. ".lua")) end
+	elseif stage == 2 then
+		if army.building then Util_CreateEntities(me, EGroup_Create("tz_play_io_building"), BP_GetEntityBlueprint(army.building), TZ_NearStart(15, 40), 1) end
+		for i, squad in ipairs(army.squads) do
+			Util_CreateSquads(me, SGroup_Create("tz_play_io_squad_" .. i), BP_GetSquadBlueprint(squad .. ".lua"), TZ_NearStart(28 + 8 * math.mod(i, 2), 9 * i - 30))
+		end
+		local axis = Player_GetRaceName(enemy) == "axis"
+		for i, squad in ipairs(axis and {WM .. "volksgrenadier_squad", "sbps/races/axis/vehicles/panzer_iv_squad"} or {US .. "rifleman_squad", "sbps/races/allies/vehicles/m4_sherman_squad"}) do
+			local group = SGroup_Create("tz_play_io_target_" .. i)
+			Util_CreateSquads(enemy, group, BP_GetSquadBlueprint(squad .. ".lua"), TZ_NearStart(78, 16 * i - 20))
+			pcall(Squad_SetRetaliationPlan, SGroup_GetSpawnedSquadAt(group, 1), "empty-plan")
+			pcall(Squad_SetReactionPlan, SGroup_GetSpawnedSquadAt(group, 1), "empty-plan")
+			-- A tenth of their reach: they stand 45 m off and do not shoot (the tank's mounts differ, so that a mount it lacks is passed over).
+			for _, mount in ipairs({"hardpoint_01", "hardpoint_02", "hardpoint_03", "hardpoint_04"}) do pcall(Modify_WeaponRange, group, mount, 0.1) end
+		end
+		Camera_FocusOnPosition(TZ_NearStart(32, 5), false)
+		TZ_Log("info", "play scene ready")
+		Rule_RemoveMe()
+	end
+end
+Rule_AddInterval(TZ_PlayInfantryOrders, 2)

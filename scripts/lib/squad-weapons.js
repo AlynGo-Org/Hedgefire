@@ -17,6 +17,7 @@ const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
 const veterancy = require('./veterancy');
 const companyCommanders = require('./company-commanders');
+const commandCards = require('./command-cards');
 
 const config = lib.readConfig('squad-weapons.json');
 const toRef = relative => relative.replace(/\.rgd$/, '.lua').replaceAll('/', '\\');
@@ -133,6 +134,7 @@ function takenCells(data) {
   for (const entry of [...(optional(optional(data, 'squad_ability_ext'), 'abilities')?.entries ?? []), ...entityAbilities]) {
     if (typeof entry.value !== 'string' || !entry.value.endsWith('.lua') || DROP.test(entry.value)) continue;
     const bag = optional(fileData(toRelative(entry.value)), 'ability_bag');
+    if (bag && commandCards.onSecondPage(bag)) continue;  // the Drop buttons stand on the first page
     const position = optional(bag, 'ui_group_position');
     if (!(position > 0) || optional(bag, 'activation') === 'always_on') continue;
     const gated = tables(optional(bag, 'requirements')).some(e => !/required_none/.test(e.value.reference ?? '') && DISPLAY.test(String(optional(e.value, 'reason'))));
@@ -146,6 +148,9 @@ function takenCells(data) {
 // uses, else the first that only a conditional ability uses; null for a role with neither (a squad
 // whose buttons always fill the card gets no Drop button of that role).
 function cellsFor(relative, data) {
+  // A squad whose card leaves no free pair says where they stand (config/command-cards.json); in one cell the second shows once the first is dropped.
+  const chosen = commandCards.config.drop_cells[relative];
+  if (chosen) return {anti_tank: chosen[0], machine_gun: chosen[1]};
   const {hard, soft} = takenCells(data);
   const pick = (list, other) => list.find(cell => !hard.has(cell) && !soft.has(cell) && cell !== other)
     ?? list.find(cell => !hard.has(cell) && cell !== other) ?? null;

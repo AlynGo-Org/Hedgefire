@@ -427,7 +427,8 @@ button, no requirement, usable inside a hold) whose six start actions are `fire_
 `upgrade_action/slot_item_remove` of that item: each run removes up to six, at once (measured).
 
 **Cells.** Each squad gets one anti-tank cell and one machine-gun cell among the cells its other
-buttons leave free. The fixed squad controls take cells 1 to 6, and 10 on squads that can plant
+buttons leave free; since 2026-12-22 the infantry whose card Blitzkrieg's orders fill has its cells set by hand
+(`drop_cells` in `config/command-cards.json`, mostly 12 for both), on the first page of the card. The fixed squad controls take cells 1 to 6, and 10 on squads that can plant
 demolitions (stock `Data/game/taskbar.lua`); the card also shows the abilities of the squad's
 soldiers (the riflemen's grenade at 9 and sticky bomb at 10, seen in game). An ability without a
 display requirement always shows (greyed while it cannot be used), so its cell is taken; one with a

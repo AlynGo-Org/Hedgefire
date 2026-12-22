@@ -29,6 +29,7 @@ const localization = require('./lib/localization');
 const scarutil = require('./lib/scarutil');
 const veterancy = require('./lib/veterancy');
 const layer = require('./lib/squad-weapons');
+const commandCards = require('./lib/command-cards');
 const weaponProduction = require('./lib/weapon-production');
 const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const infantryBehaviour = require('./lib/infantry-behaviour');
@@ -140,6 +141,7 @@ for (const relative of packagePaths) {
     putRequirement(lib.field(bag, 'requirements').value, squadUpgrade(relative, true), relative);
     companionFiles.push({relative: layer.companionRelative(relative), candidate: lib.rebuild(lib.readVanilla(relative), companion)});
   }
+  commandCards.edit(relative, stock);  // the page its squad shows it on (config/command-cards.json)
   packageFiles.push({relative, candidate: lib.rebuild(lib.readVanilla(relative), stock)});
 }
 
@@ -270,6 +272,7 @@ config.types.forEach((type, index) => {
     lib.setField(ui, 'help_text', stringId(index, 1));
     lib.setField(ui, 'extra_text', stringId(index, 2));
     lib.replaceNode(lib.field(bag, 'requirements').value, 'required_1', anyOf(type.items));
+    commandCards.setCard(bag, {page: 1}, type.id);  // off the second page of a card, whose orders take the cell
     const add = lib.replaceNode(lib.fieldAt(bag, ['action_list', 'start_self_actions']).value, 'action_01', lib.instance(UPGRADE_ADD));
     lib.setField(add, 'upgrade', toRef(layer.markRelative(type.id)));
     abilityFiles.push({relative: layer.abilityRelative(type.id, cell), candidate: lib.rebuild(lib.readVanilla(config.ability_template), data)});

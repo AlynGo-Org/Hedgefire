@@ -18,6 +18,7 @@ const lib = require('./lib/rgd-edit');
 const scarutil = require('./lib/scarutil');
 const aiTactics = require('./lib/ai-tactics');
 const companyCommanders = require('./lib/company-commanders');
+const commandCards = require('./lib/command-cards');
 const {RACES, read, at, inventory, isMark} = require('./lib/ai-content');
 
 const args = process.argv.slice(2);
@@ -60,24 +61,33 @@ const list = (names, entry) => names.forEach(name => {
 orders.stands.forEach((stand, index) => list(stand.abilities, {kind: 'stands', when: stand.when, index}));
 for (const kind of ['pages', 'follows', 'traps', 'bursts']) list(orders[kind], {kind});
 for (const group of config.left_off) list(group.abilities, {kind: 'left_off'});
+// An order one unit shows at a cell of its own (config/command-cards.json) is told as the order it stands for.
+const cardVariants = commandCards.variants();
 const boarders = new Set(orders.boarders);
 
 const squads = new Map();  // squad file -> {stands, pages, follows, traps, bursts}
 const used = new Set();
 const unknown = new Map();
+const blind = new Map();
 for (const race of Object.keys(RACES)) {
   const found = inventory(race);
   for (const [squad, abilities] of Object.entries(found.abilities)) {
     for (const relative of abilities) {
-      const entry = listed.get(relative);
-      if (entry) used.add(relative);
+      const known = cardVariants.get(relative) ?? relative;
+      const entry = listed.get(known);
+      if (entry) used.add(known);
       if (entry && entry.kind !== 'left_off') {
         const own = squads.get(squad) ?? {};
-        (own[entry.kind] ??= []).push({relative, ...entry});
+        // A squad two armies' inventories reach (a call-in of the other army of its side) is told once.
+        if (!own[entry.kind]?.some(held => held.relative === relative)) (own[entry.kind] ??= []).push({relative, ...entry});
         squads.set(squad, own);
       }
       const told = (at(read(relative), 'ability_bag.ai_tactic.priority') ?? -1) >= 0;
-      if (!entry && !told && !isMark(relative) && !aiTactics.groups.has(relative)) unknown.set(relative, [...(unknown.get(relative) ?? []), squad]);
+      if (!entry && !told && !isMark(relative) && !aiTactics.groups.has(known)) unknown.set(relative, [...(unknown.get(relative) ?? []), squad]);
+      // An order with a target that no filter of its tactic finds is never given (Blitzkrieg's pinning bursts, 2026-12-22).
+      const aimed = at(read(relative), 'ability_bag.activation') === 'targeted' && !aiTactics.groups.has(known)
+        && !['squad', 'position', 'entity'].some(kind => at(read(relative), `ability_bag.ai_tactic.${kind}_target_filter`));
+      if (told && !entry && aimed) blind.set(relative, squad);
     }
   }
 }
@@ -101,6 +111,7 @@ for (const boarder of boarders) {
   squads.set(boarder, {...(squads.get(boarder) ?? {}), board: true});
 }
 for (const [relative, who] of unknown) failures.push(`${relative}: the AI is not told to use it (${who.slice(0, 3).join(', ')}); give it a tactic, an order or a reason in config/ai-usage.json`);
+for (const [relative, squad] of blind) failures.push(`${relative}: the AI is told to use it, and no filter of its tactic finds a target (${squad}): config/ai-usage.json tactics`);
 for (const [relative, entry] of listed) if (!used.has(relative)) failures.push(`config/ai-usage.json: no squad of the four armies has ${relative} (${entry.kind})`);
 
 // Every aircraft of the mod and the stock game.

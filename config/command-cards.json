@@ -1,0 +1,452 @@
+{
+  "design": "docs/blitzkrieg-remaining.md#2-abilities-and-packages-of-the-infantry",
+  "note": "Cells 5 to 12 hold orders: 5 Hold Position, 6 (and 7) the build menu since scripts/build-command-card.py, 8 Sprint, 10 on squads that plant demolitions the charge. page: 1 the card as it opens, 2 behind the Special Abilities button (upgrade/ability_lock_out_submenue marks the squad while it shows), 0 or none both. cells: stock orders and packages that move wherever they are used. copies: Blitzkrieg's, by its own path. variants: an order one unit shows at a cell of its own, where others keep it as it is. shown_with: the page button shows only with one of these. hidden_with: the order gives way to another of the same cell. held: the order asks for a weapon in hand, not for the package. removed: what a unit loses. drop_cells: where the squad's Drop buttons stand, where the rule of scripts/lib/squad-weapons.js finds no free pair. The Commando machine gun team's ambush goes, for Blitzkrieg misspells its reference, so that no player ever saw it there, and its fire mode has the cell. An order a squad's retreat switches off by name (squad_retreat_ext) moves in place (cells) and gets no variant.",
+  "marks": {
+    "template": "upgrade/ability_lock_out.rgd",
+    "files": [
+      "upgrade/hedgefire_card_tankbuster.rgd"
+    ],
+    "note": "Marks a squad holds from the start (config/stock-infantry-orders.json applied_upgrades), by which an order of the soldier two squads share shows on the one alone: the Tank Busters' and the Assault Grenadiers' panzer_grenadier_elite. An order Blitzkrieg holds on the soldier must stay on the soldier: on the squad's list its conditions are not asked (seen 2026-12-22 with the grenades, the Panzerfaust 100, the HHL3 and the MG42's burst)."
+  },
+  "cells": {
+    "abilities/repair_ability.rgd": {
+      "cell": 9
+    },
+    "abilities/repair_ability_pioneer_vet_3.rgd": {
+      "cell": 9
+    },
+    "abilities/cut_wires.rgd": {
+      "cell": 11
+    },
+    "abilities/mortar_hold_fire.rgd": {
+      "cell": 7
+    },
+    "abilities/ally_throw_grenade.rgd": {
+      "cell": 10,
+      "page": 1
+    },
+    "abilities/ally_throw_sticky_bombs.rgd": {
+      "cell": 11,
+      "page": 1
+    },
+    "abilities/ally_fireup_ability.rgd": {
+      "cell": 10,
+      "page": 2
+    },
+    "abilities/ally_suppression_ability_rifle_squad_infantry.rgd": {
+      "cell": 7,
+      "page": 2,
+      "hidden_with": "upgrade/allies/items/hedgefire_bk_allies_rifle_squad_suppression_package.rgd"
+    },
+    "upgrade/allies/items/allies_paratrooper_anti_tank_package.rgd": {
+      "cell": 1,
+      "page": 2
+    },
+    "abilities/button_enemy_vehicle.rgd": {
+      "cell": 7
+    },
+    "abilities/commonwealth_recon_marksmen_shot.rgd": {
+      "cell": 8,
+      "page": 2
+    },
+    "abilities/commonwealth_smoke_rifle_grenade_ability.rgd": {
+      "cell": 11,
+      "page": 2
+    },
+    "abilities/retreat_to_captain_ability.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/commonwealth_suppression_break.rgd": {
+      "cell": 11,
+      "page": 1
+    },
+    "upgrade/allies_cw/items/commonwealth_sgt_demolitions.rgd": {
+      "cell": 2,
+      "page": 1
+    },
+    "abilities/camouflage_commando.rgd": {
+      "cell": 10
+    },
+    "abilities/axis_throw_grenade.rgd": {
+      "cell": 9,
+      "page": 1
+    },
+    "abilities/axis_fire_panzerfaust.rgd": {
+      "cell": 10,
+      "page": 1
+    },
+    "abilities/axis_fire_panzerfaust_kch.rgd": {
+      "cell": 11,
+      "page": 1
+    },
+    "abilities/cut_wires_axis.rgd": {
+      "cell": 11,
+      "page": 2
+    },
+    "abilities/salvage_wreck_ability.rgd": {
+      "cell": 11,
+      "page": 1
+    },
+    "abilities/repair_ability_pe.rgd": {
+      "cell": 7,
+      "page": 1
+    },
+    "abilities/panzer_elite_sprint_ability.rgd": {
+      "cell": 8,
+      "page": 1
+    },
+    "abilities/panzer_elite_warning_shot.rgd": {
+      "cell": 8,
+      "page": 2
+    },
+    "abilities/panzer_elite_throw_incendiary_grenade.rgd": {
+      "cell": 10,
+      "page": 2
+    },
+    "abilities/panzer_elite_fire_panzerfaust.rgd": {
+      "cell": 11,
+      "page": 1
+    },
+    "abilities/panzer_elite_fire_panzerfaust_improved.rgd": {
+      "cell": 11,
+      "page": 1
+    },
+    "abilities/panzer_elite_fire_panzerfaust_fallschirmjager.rgd": {
+      "cell": 11
+    }
+  },
+  "copies": {
+    "abilities/ally_throw_mine.rgd": {
+      "cell": 12
+    },
+    "abilities/commonwealth_throw_sticky_bombs_re_sappers.rgd": {
+      "cell": 8,
+      "page": 2
+    },
+    "abilities/ally_suppression_ability_rifle_squad_infantry.rgd": {
+      "cell": 7,
+      "page": 2
+    },
+    "upgrade/allies_cw/items/commonwealth_m2_flamethrower.rgd": {
+      "cell": 2,
+      "page": 2
+    },
+    "abilities/axis_suppression_ability_grenadiers_squad.rgd": {
+      "cell": 9,
+      "page": 2,
+      "held": {
+        "package": "upgrade/axis/items/axis_squad_item_mg42.rgd",
+        "item": "slot_item/axis_mg42.rgd"
+      }
+    },
+    "abilities/axis_suppression_ability_volksgrenadier_squad.rgd": {
+      "cell": 9,
+      "page": 2
+    },
+    "abilities/axis_suppression_break_ability_grens.rgd": {
+      "cell": 9,
+      "page": 2
+    },
+    "abilities/axis_throw_grenade39.rgd": {
+      "cell": 9,
+      "page": 1
+    },
+    "abilities/axis_throw_brandflasche.rgd": {
+      "cell": 11,
+      "page": 1
+    },
+    "abilities/axis_plant_hhl3.rgd": {
+      "cell": 11,
+      "page": 1
+    },
+    "abilities/axis_stg44_scoped_shot.rgd": {
+      "cell": 11,
+      "page": 2
+    },
+    "abilities/panzer_elite_sprint_ability_wh.rgd": {
+      "cell": 8,
+      "page": 1
+    },
+    "abilities/mark_target_pzgr.rgd": {
+      "cell": 10,
+      "page": 2
+    },
+    "abilities/booby_trap_ability_grenadiers.rgd": {
+      "cell": 11,
+      "page": 2
+    },
+    "abilities/panzer_elite_throw_mine.rgd": {
+      "cell": 12,
+      "page": 2
+    },
+    "abilities/panzer_elite_fire_panzerfaust_improved_elite.rgd": {
+      "cell": 11,
+      "page": 1
+    },
+    "abilities/panzer_elite_plant_hhl3.rgd": {
+      "cell": 12,
+      "page": 2,
+      "shown_with": [
+        {
+          "squad": "upgrade/hedgefire_card_tankbuster.rgd"
+        }
+      ]
+    },
+    "abilities/panzer_elite_fire_panzerfaust_100_at.rgd": {
+      "cell": 11,
+      "page": 2,
+      "shown_with": [
+        {
+          "squad": "upgrade/hedgefire_card_tankbuster.rgd"
+        }
+      ]
+    },
+    "abilities/ambush_camo_timed_pe_panzerabwehr.rgd": {
+      "cell": 8,
+      "page": 2
+    }
+  },
+  "variants": {
+    "ebps/races/allies/soldiers/airborne_infantry.rgd": {
+      "abilities/ally_throw_satchel_charge.rgd": {
+        "cell": 11,
+        "page": 2
+      }
+    },
+    "ebps/races/allies_commonwealth/soldiers/sapper.rgd": {
+      "abilities/cut_wires.rgd": {
+        "cell": 11,
+        "page": 2
+      },
+      "abilities/ally_throw_mine.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd": {
+      "abilities/squad_submenue.rgd": {
+        "cell": 7
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd": {
+      "abilities/squad_submenue_tommy.rgd": {
+        "cell": 9,
+        "as": "section",
+        "shown_with": [
+          {
+            "squad": "upgrade/allies_cw/items/commonwealth_sgt_rifle_grenade.rgd"
+          },
+          {
+            "squad": "upgrade/allies_cw/items/commonwealth_sgt_recon_team.rgd"
+          }
+        ],
+        "replaces": "requirements/required_binary_expr.lua"
+      }
+    },
+    "sbps/races/axis/soldiers/grenadier_squad.rgd": {
+      "abilities/medical_kit.rgd": {
+        "cell": 8,
+        "page": 2
+      },
+      "abilities/medical_kit_field.rgd": {
+        "cell": 8,
+        "page": 2
+      },
+      "abilities/squad_submenue.rgd": {
+        "cell": 7
+      }
+    },
+    "sbps/races/axis/soldiers/volksgrenadier_squad.rgd": {
+      "abilities/medical_kit.rgd": {
+        "cell": 8,
+        "page": 2
+      },
+      "abilities/medical_kit_field.rgd": {
+        "cell": 8,
+        "page": 2
+      },
+      "abilities/squad_submenue.rgd": {
+        "cell": 7
+      },
+      "abilities/axis_assault_ability.rgd": {
+        "cell": 10,
+        "page": 2
+      }
+    },
+    "sbps/races/axis/soldiers/pioneer_squad.rgd": {
+      "abilities/medical_kit.rgd": {
+        "cell": 8,
+        "page": 2
+      },
+      "abilities/medical_kit_field.rgd": {
+        "cell": 8,
+        "page": 2
+      },
+      "abilities/squad_submenue.rgd": {
+        "cell": 10
+      }
+    },
+    "sbps/races/axis/soldiers/knights_cross_holder.rgd": {
+      "abilities/medical_kit.rgd": {
+        "cell": 8,
+        "page": 2
+      },
+      "abilities/medical_kit_field.rgd": {
+        "cell": 8,
+        "page": 2
+      },
+      "abilities/squad_submenue.rgd": {
+        "cell": 7
+      }
+    },
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd": {
+      "abilities/disable_capture_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/squad_submenue_pe_se.rgd": {
+        "cell": 9,
+        "as": "panzergrenadier",
+        "shown_with": [
+          {
+            "player": "upgrade/pe_tank_destroyer.rgd"
+          },
+          {
+            "player": "upgrade/pe_scorched_earth.rgd"
+          },
+          {
+            "squad": "upgrade/axis_pe/items/panzer_elite_squad_g43_package.rgd"
+          }
+        ],
+        "replaces": "requirements/required_binary_expr.lua"
+      }
+    },
+    "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd": {
+      "abilities/disable_capture_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/at_squad_hold_fire.rgd": {
+        "cell": 7,
+        "page": 2
+      }
+    },
+    "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd": {
+      "abilities/disable_capture_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier.rgd": {
+      "abilities/panzer_elite_building_booby_trap.rgd": {
+        "cell": 11,
+        "page": 2
+      }
+    },
+    "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_leader.rgd": {
+      "abilities/panzer_elite_building_booby_trap.rgd": {
+        "cell": 11,
+        "page": 2
+      }
+    },
+    "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_elite.rgd": {
+      "abilities/panzer_elite_building_booby_trap.rgd": {
+        "cell": 11,
+        "page": 2
+      }
+    }
+  },
+  "removed": {
+    "sbps/races/allies/soldiers/sniper_squad.rgd": [
+      "abilities/camouflage_toggled_sniper_allied.rgd"
+    ],
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_hmg_squad.rgd": [
+      "abilities/ambush_camo_timed_commandos.rgd"
+    ],
+    "sbps/races/axis/soldiers/sniper.rgd": [
+      "abilities/camouflage_toggled_sniper.rgd",
+      "abilities/medical_kit.rgd",
+      "abilities/medical_kit_field.rgd"
+    ],
+    "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier.rgd": [
+      "abilities/booby_trap_ability.rgd"
+    ],
+    "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_leader.rgd": [
+      "abilities/booby_trap_ability.rgd"
+    ],
+    "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_elite.rgd": [
+      "abilities/booby_trap_ability.rgd"
+    ]
+  },
+  "drop_cells": {
+    "sbps/races/allies/soldiers/rifleman_squad.rgd": [
+      7,
+      12
+    ],
+    "sbps/races/allies/soldiers/airborne_infantry.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies/soldiers/engineer_infantry.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd": [
+      11,
+      11
+    ],
+    "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd": [
+      11,
+      11
+    ],
+    "sbps/races/axis/soldiers/grenadier_squad.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/axis/soldiers/volksgrenadier_squad.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/axis/soldiers/pioneer_squad.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/axis/soldiers/knights_cross_holder.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_hmg_squad.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_mortar_squad.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_piat_squad.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies/soldiers/airborne_infantry_82nd.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd": [
+      12,
+      12
+    ]
+  }
+}

@@ -51,7 +51,7 @@
   "spot": {
     "ability": "abilities/hedgefire_spotter_spot.rgd",
     "template": "abilities/sp/sp_m02_flare.rgd",
-    "ui_group_position": 9,
+    "ui_group_position": 6,
     "icon": "abilities\\ability_axis_observational_status",
     "icon_note": "The stock binoculars with the reveal eye (the Wehrmacht's Observational Status): what Spot does, in the stock family. Never on screen with the Spotter button: the button shows while no spotter is in the squad, Spot only while one is.",
     "usage_text": 90202,
@@ -73,7 +73,7 @@
     },
     "subject_box": [1, 2, 63, 63]
   },
-  "panel_note": "A squad's command card holds fixed controls at 1 to 6 (config/squad-weapons.json, cells.fixed); the US sniper squad's camouflage is at 7 and the spotter's Spot at 9. The Spotter is bought in the purchase box beside the card, as a squad's weapon packages are (its first upgrade place).",
+  "panel_note": "A squad's command card holds fixed controls at 1 to 6 (config/squad-weapons.json, cells.fixed); the US sniper squad's own orders take 5 and 7 to 12 (config/command-cards.json) and the spotter's Spot the free 6, where other squads have their build menu. The Spotter is bought in the purchase box beside the card, as a squad's weapon packages are (its first upgrade place).",
   "strings": [
     "Spotter",
     "The sniper's spotter: binoculars and a carbine. While he lives his sniper sees and shoots farther and hits more often.",

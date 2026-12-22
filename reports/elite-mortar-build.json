@@ -63,8 +63,8 @@
       "file": "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
       "template": "sbps/races/allies/soldiers/mortar_section.rgd",
       "template_sha256": "5a25c85a57d604152211b2e6f12913baf9e757d50e14ed1bbd2c6eed50b485f8",
-      "sha256": "40ca4bb5d306eeb9941df20076d672263551cd402bf43aa115578324b0334895",
-      "bytes": 49050
+      "sha256": "3991488f205278ff18f1d512e08d8ab7495c1556a2a0963d8d0cae3c087be67c",
+      "bytes": 49058
     },
     {
       "file": "ebps/races/allies/soldiers/hedgefire_mortar_ranger.rgd",
