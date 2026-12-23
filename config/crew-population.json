@@ -5,6 +5,7 @@
     "ebps/races/allies/soldiers/airborne_sniper.rgd",
     "ebps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_sniper.rgd",
     "ebps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper.rgd",
+    "ebps/races/allies/soldiers/machine_gun_crew_30cal.rgd",
     "ebps/races/allies/soldiers/machine_gun_crew_50cal.rgd",
     "ebps/races/allies/soldiers/machine_gun_crew_82nd.rgd",
     "ebps/races/allies/soldiers/mortar_gunner_m1_81mm.rgd",
@@ -20,12 +21,16 @@
     "ebps/races/allies/buildings/anti_tank_gun_nest.rgd",
     "ebps/races/allies/buildings/howitzer_gun_nest.rgd",
     "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd",
+    "ebps/races/allies/buildings/machine_gun_nest_airborne.rgd",
+    "ebps/races/allies/buildings/quad_trailer_gun_nest_airborne.rgd",
     "ebps/races/allies/buildings/mortar_gun_nest.rgd",
     "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
     "ebps/races/axis/buildings/88_gun_nest.rgd",
+    "ebps/races/axis/buildings/flak38_gun_nest.rgd",
     "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd",
     "ebps/races/axis/buildings/howitzer_gun_nest.rgd",
-    "ebps/races/axis_panzer_elite/buildings/88_gun_nest.rgd"
+    "ebps/races/axis_panzer_elite/buildings/88_gun_nest.rgd",
+    "ebps/races/axis_panzer_elite/buildings/flakvierling_gun_nest.rgd"
   ],
   "free_crews_note": "The anti-aircraft guns an Axis HQ starts with cost no population, men and gun, as in the stock game. The Panzer Elite's share their crewman with the guns a player makes, so they take a copy of him that stays free.",
   "free_crews": {

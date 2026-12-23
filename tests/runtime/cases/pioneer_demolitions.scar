@@ -1,0 +1,68 @@
+-- Case: the Pioneers' demolitions, which a research of the Quarters gives them (docs/blitzkrieg-remaining.md, group 6), ordered as a player does.
+--   python scripts/run-runtime-test.py pioneer_demolitions --race axis --enemy-race allies
+-- A script's own order (SCMD_PlaceCharge) plants nothing, neither for them nor for the stock US Engineers (probe runs 20261223T183548Z, 193917Z), so the
+-- case clicks: the page button (cell 11), the charge (cell 10), a place on the ground. One charge lies there for 50 munitions; set off beside an enemy
+-- squad it hurts them. The captures show the second page, the aiming and the charge.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+
+local PAGE_BUTTON, CHARGE_BUTTON, PRICE = 11, 10, 50
+local me = Game_GetLocalPlayer()
+local wanted = BP_GetID(BP_GetEntityBlueprint("ebps/props/demo_charge_axis.lua"))
+local enemy, squad, victims, purse, charge
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local function charges()
+	local found = {}
+	for i = 0, World_GetNumEntities() - 1 do
+		local ok, entity = pcall(World_GetEntity, i)
+		if ok and entity ~= nil and BP_GetID(Entity_GetBlueprint(entity)) == wanted then table.insert(found, entity) end
+	end
+	return found
+end
+local function health() return SGroup_CountSpawned(victims) > 0 and SGroup_GetAvgHealth(victims) or 0 end
+
+TZ_Run({
+	{name = "field", wait = 2, run = function()
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Munition, 1000)
+		Modify_PlayerResourceRate(me, RT_Munition, 0)
+		Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/axis/sprengladungen.lua"))
+		squad = SGroup_Create("tz_demolitions")
+		Util_CreateSquads(me, squad, BP_GetSquadBlueprint("sbps/races/axis/soldiers/pioneer_squad.lua"), TZ_NearStart(45, 15))
+	end},
+	{name = "selected", wait = 3, run = function()
+		Camera_FocusOnPosition(SGroup_GetPosition(squad), false)
+		Misc_SelectSquad(SGroup_GetSpawnedSquadAt(squad, 1), true)
+		purse = Player_GetResource(me, RT_Munition)
+	end},
+	{name = "second page", wait = 2, run = function() TZ_Click(PAGE_BUTTON) end},
+	{name = "second page seen", wait = 2, run = function() TZ_Capture("second-page") end},
+	{name = "charge", wait = 2, run = function() TZ_Click(CHARGE_BUTTON) end},
+	{name = "aiming seen", wait = 2, run = function() TZ_Capture("aiming") end},
+	{name = "place", wait = 2, run = function() TZ_Log("click", "0.56,0.42") end},
+	{name = "a charge lies there", poll = function() return table.getn(charges()) > 0 end, timeout = 40, required = true},
+	{name = "price", wait = 1, run = function()
+		charge = charges()[1]
+		local paid = purse - Player_GetResource(me, RT_Munition)
+		TZ_Check("one charge for its price", table.getn(charges()) == 1 and math.abs(paid - PRICE) < 1, string.format("%d charges, %.0f munitions", table.getn(charges()), paid))
+		TZ_Capture("planted")
+	end},
+	{name = "enemies beside it", wait = 6, run = function()
+		SGroup_WarpToPos(squad, TZ_NearStart(15, 15))
+		victims = SGroup_Create("tz_demolitions_enemy")
+		Util_CreateSquads(enemy, victims, BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), Entity_GetPosition(charge))
+	end},
+	{name = "set off", wait = 2, run = function()
+		TZ_Log("info", string.format("health beside the charge %.2f", health()))
+		local group = EGroup_Create("tz_demolitions_charge")
+		EGroup_Add(group, charge)
+		-- The click on the charge's sign sends the player's order; a constant the scripts lacked would stop them all.
+		local ok, problem = false, "no such order in the scripts"
+		if PCMD_DetonateCharges ~= nil and Command_PlayerEntity ~= nil then ok, problem = pcall(Command_PlayerEntity, me, me, PCMD_DetonateCharges, group) end
+		if not ok then TZ_Log("info", "the order: " .. tostring(problem)) end
+	end},
+	{name = "it goes off", poll = function() return health() < 0.6 end, timeout = 15},
+	{name = "seen", run = function() TZ_Log("info", string.format("health %.2f, %d charges left", health(), table.getn(charges()))) end},
+})

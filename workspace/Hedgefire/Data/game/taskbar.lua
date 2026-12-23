@@ -1240,7 +1240,7 @@ squad_commands =
 			-- build menu
 			{ 
 				bind = "build_menu_repeat",
-				uilist = { command_buttons[6], command_buttons[7], command_buttons[7] },
+				uilist = { command_buttons[6], command_buttons[7], command_buttons[10] },
 				content = 
 				{
 					{ bind = "build_menu_button", submenu = "build_menu_modal", tt = tt_help_box },

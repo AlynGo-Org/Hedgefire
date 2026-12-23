@@ -9,8 +9,17 @@
 local function building(army, name)
 	return BP_GetEntityBlueprint("ebps/races/" .. army .. "/buildings/" .. name .. ".lua")
 end
+-- An open gun or a mine, by its path.
+local function thing(path)
+	return BP_GetEntityBlueprint("ebps/races/" .. path .. ".lua")
+end
 
--- A gun against vehicles only once an enemy has some, and a nest for guns or mortars only with infantry to hold the ground.
+-- Infantry to hold the ground: more than three squads, as Blitzkrieg's list asks (the stock list's own HasInfantry wants more than five).
+local function has_infantry()
+	return cache.infantry_count ~= nil and cache.infantry_count > 3
+end
+
+-- A gun against vehicles only once an enemy has some.
 local function against_vehicles()
 	return hedgefire_weapon_purchase ~= nil and hedgefire_weapon_purchase.enemy_vehicles()
 end
@@ -25,11 +34,15 @@ local function add(list, entries)
 end
 
 add(s_defend_structures_allied, {
-	{pbg = building("allies", "machine_gun_nest_50cal"), demand_pref = 5, limit = 2, condition_func = HasInfantry},
+	{pbg = building("allies", "machine_gun_nest_50cal"), demand_pref = 5, limit = 2, condition_func = has_infantry},
 	{pbg = building("allies", "anti_tank_gun_nest"), demand_pref = 7, limit = 2, condition_func = against_vehicles},
-	{pbg = building("allies", "mortar_gun_nest"), demand_pref = 6, limit = 1, condition_func = HasInfantry},
+	{pbg = building("allies", "mortar_gun_nest"), demand_pref = 6, limit = 1, condition_func = has_infantry},
 	{pbg = building("allies", "howitzer_gun_nest"), demand_pref = 7, limit = 1},
-	{pbg = building("allies", "allies_slit_trench"), demand_pref = 1, limit = 2, condition_func = HasInfantry},
+	{pbg = building("allies", "allies_slit_trench"), demand_pref = 1, limit = 2, condition_func = has_infantry},
+	{pbg = building("allies", "machine_gun_nest_airborne"), demand_pref = 3, limit = 2, condition_func = has_infantry},
+	{pbg = building("allies", "quad_trailer_gun_nest_airborne"), demand_pref = 5, limit = 2, condition_func = has_infantry},
+	{pbg = thing("allies/vehicles/m55_maxson"), demand_pref = 4, limit = 1, condition_func = has_infantry},
+	{pbg = thing("allies/mines/heavy_mine"), buildstyle = BS_Mines, limit = 4, condition_func = against_vehicles},
 })
 add(s_securing_structures_allied, {
 	{pbg = building("allies", "secure_structure_nest"), buildstyle = BS_Secure},
@@ -37,6 +50,39 @@ add(s_securing_structures_allied, {
 
 add(s_defend_structures_allied_cw, {
 	{pbg = building("allies_commonwealth", "bofors_gun_nest"), demand_pref = 3, limit = 2},
-	{pbg = building("allies_commonwealth", "slit_trench"), demand_pref = 1, limit = 2, condition_func = HasInfantry},
-	{pbg = building("allies_commonwealth", "casualty_clearing_station"), buildstyle = BS_NearBase, demand_pref = 2, limit = 1, condition_func = HasInfantry},
+	{pbg = thing("allies_commonwealth/vehicles/bofors_aa_gun_single"), demand_pref = 3, limit = 2},
+	{pbg = thing("allies_commonwealth/vehicles/25_pounder_artillery_single"), demand_pref = 7, limit = 1},
+	{pbg = building("allies_commonwealth", "slit_trench"), demand_pref = 1, limit = 2, condition_func = has_infantry},
+	{pbg = building("allies_commonwealth", "casualty_clearing_station"), buildstyle = BS_NearBase, demand_pref = 2, limit = 1, condition_func = has_infantry},
+})
+
+-- The Wehrmacht's and the Panzer Elite's: those of the commander trees too, which no list held until 2026-12-23.
+add(s_defend_structures_axis, {
+	{pbg = building("axis", "mg42_nest"), demand_pref = 3, limit = 3, condition_func = has_infantry},
+	{pbg = building("axis", "flak38_gun_nest"), demand_pref = 5, limit = 2, condition_func = has_infantry},
+	{pbg = thing("axis/vehicles/flak38_2cm_single"), demand_pref = 4, limit = 1, condition_func = has_infantry},
+	{pbg = building("axis", "88_gun_nest"), demand_pref = 8, limit = 2, condition_func = against_vehicles},
+	{pbg = building("axis", "hedgefire_bk_axis_howitzer_gun_nest"), demand_pref = 7, limit = 1},
+	{pbg = thing("axis/vehicles/howitzer_single"), demand_pref = 7, limit = 1},
+	{pbg = building("axis", "pantherturm"), demand_pref = 7, limit = 1, condition_func = against_vehicles},
+	{pbg = building("axis", "axis_slit_trench"), demand_pref = 1, limit = 2, condition_func = has_infantry},
+	{pbg = building("axis", "triage_center"), buildstyle = BS_NearBase, demand_pref = 2, limit = 1, condition_func = has_infantry},
+	{pbg = building("axis", "axis_bunker_medic"), buildstyle = BS_NearBase, demand_pref = 2, limit = 1, condition_func = has_infantry},
+	{pbg = building("axis", "axis_bunker_repairs_def"), buildstyle = BS_NearBase, demand_pref = 1, limit = 1},
+	{pbg = building("axis", "pak38_gun_nest"), demand_pref = 5, limit = 1, condition_func = against_vehicles},
+	{pbg = building("axis", "pak40_gun_nest"), demand_pref = 6, limit = 1, condition_func = against_vehicles},
+	{pbg = building("axis", "pak43_gun_nest"), demand_pref = 7, limit = 1, condition_func = against_vehicles},
+	{pbg = building("axis", "leig18_gun_nest"), demand_pref = 5, limit = 1, condition_func = has_infantry},
+	{pbg = thing("axis/axis_stockmine"), buildstyle = BS_Mines, limit = 4, condition_func = has_infantry},
+	{pbg = thing("axis/axis_s-mine"), buildstyle = BS_Mines, limit = 4, condition_func = has_infantry},
+	{pbg = thing("axis/hedgefire_bk_axis_mine"), buildstyle = BS_Mines, limit = 4, condition_func = against_vehicles},
+})
+add(s_defend_structures_axis_pe, {
+	{pbg = building("axis_panzer_elite", "mg42_nest"), demand_pref = 3, limit = 3, condition_func = has_infantry},
+	{pbg = building("axis_panzer_elite", "flakvierling_gun_nest"), demand_pref = 5, limit = 2, condition_func = has_infantry},
+	{pbg = building("axis_panzer_elite", "88_gun_nest"), demand_pref = 8, limit = 2, condition_func = against_vehicles},
+	{pbg = building("axis_panzer_elite", "defense_bunker"), demand_pref = 7, limit = 1},
+	{pbg = building("axis_panzer_elite", "axis_penzer_elite_slit_trench"), demand_pref = 1, limit = 2, condition_func = has_infantry},
+	{pbg = thing("axis_panzer_elite/mines/pe_stockmine"), buildstyle = BS_Mines, limit = 4, condition_func = has_infantry},
+	{pbg = thing("axis_panzer_elite/mines/pe_luftwaffe_mine"), buildstyle = BS_Mines, limit = 4, condition_func = against_vehicles},
 })

@@ -1,0 +1,585 @@
+{
+  "design": "docs/blitzkrieg-remaining.md#5-defensive-buildings",
+  "note": "Blitzkrieg's defences and building research (groups 5 and 6, owner 2026-12-23) beside the stock ones, joined to config/company-commanders.json's armies by scripts/lib/company-commanders.js: `entities` the structures (and squads) copied, `references` the stock thing whose numbers set each one's scale (a number: that value; an emplacement never costs less than its open gun: the Flakvierling's keeps Blitzkrieg's 360 manpower beside the stock gun's 300), `added_orders`, `added_weapons`, `added_upgrades`, `added_extensions`, `order_changes`, `names` as there. menus: scripts/lib/build-menus.js.",
+  "menus": {
+    "note": "A build menu holds eleven things (cell 9 is Back), what comes twelfth is not there (ui_build_menus, 2026-12-23). types: Hedgefire's own menus. texts: the string of each index. builders: per builder the menus he carries, by slot: a new one {type, priority, title, help, icon}, or the type his slot takes. structures: per thing that can be built its place in each menu, null where it leaves one.",
+    "types": [
+      "tp_construction_hedgefire_combat_engineers",
+      "tp_construction_hedgefire_axis_emplacements"
+    ],
+    "texts": [
+      "Construct Heavy Fortifications",
+      "The anti-tank, anti-aircraft and howitzer emplacements.",
+      "Construct Guns and Emplacements",
+      "Machine gun, anti-aircraft and howitzer positions."
+    ],
+    "builders": {
+      "ebps/races/allies/soldiers/engineer_combat.rgd": {
+        "1": {
+          "type": "tp_construction_hedgefire_combat_engineers"
+        }
+      },
+      "ebps/races/allies_commonwealth/soldiers/sapper.rgd": {
+        "2": {
+          "type": "tp_construction_commonwealth_sapper_heavy",
+          "priority": 90,
+          "title": 0,
+          "help": 1,
+          "icon": "commands\\icon_command_build_advanced"
+        }
+      },
+      "ebps/races/allies_commonwealth/soldiers/sapper_re_bren.rgd": {
+        "2": {
+          "type": "tp_construction_commonwealth_sapper_heavy",
+          "priority": 90,
+          "title": 0,
+          "help": 1,
+          "icon": "commands\\icon_command_build_advanced"
+        }
+      },
+      "ebps/races/axis/soldiers/pioneer.rgd": {
+        "3": {
+          "type": "tp_construction_hedgefire_axis_emplacements",
+          "priority": 0,
+          "title": 2,
+          "help": 3,
+          "icon": "buildings\\building_axis_mg_nest"
+        }
+      }
+    },
+    "structures": {
+      "ebps/races/allies/buildings/secure_structure.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 100,
+        "tp_construction_airborne_pioneers": 100
+      },
+      "ebps/races/allies/buildings/barbed_wire.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 99,
+        "tp_construction_airborne_pioneers": 90
+      },
+      "ebps/races/allies/buildings/sand_bag.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 90,
+        "tp_construction_airborne_pioneers": 80
+      },
+      "ebps/races/allies/buildings/tank_traps.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 80
+      },
+      "ebps/races/allies/mines/allies_mine.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 70,
+        "tp_construction_airborne_pioneers": 30
+      },
+      "ebps/races/allies/buildings/allies_slit_trench.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 60
+      },
+      "ebps/races/allies/buildings/machine_gun_nest.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 50
+      },
+      "ebps/races/allies/mines/allies_mine_m2.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 40
+      },
+      "ebps/races/allies/mines/heavy_mine.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 30
+      },
+      "ebps/races/allies/buildings/secure_structure_nest.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 20
+      },
+      "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd": {
+        "tp_construction_hedgefire_combat_engineers": 10
+      },
+      "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd": {
+        "tp_construction_engineer_basic": 5,
+        "tp_construction_allied_hq": 19,
+        "tp_construction_hedgefire_combat_engineers": 15
+      },
+      "ebps/races/allies/buildings/triage_center.rgd": {
+        "tp_construction_airborne_pioneers_heavy": 0
+      },
+      "ebps/races/allies_commonwealth/buildings/anti_tank_gun_nest.rgd": {
+        "tp_construction_commonwealth_sapper": null,
+        "tp_construction_commonwealth_sapper_heavy": 30
+      },
+      "ebps/races/allies_commonwealth/buildings/bofors_gun_nest.rgd": {
+        "tp_construction_commonwealth_sapper": null,
+        "tp_construction_commonwealth_sapper_heavy": 40
+      },
+      "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd": {
+        "tp_construction_commonwealth_sapper": null,
+        "tp_construction_commonwealth_sapper_heavy": 20
+      },
+      "ebps/races/allies_commonwealth/buildings/casualty_clearing_station.rgd": {
+        "tp_construction_commonwealth_sapper": 65
+      },
+      "ebps/races/allies_commonwealth/buildings/machine_gun_nest.rgd": {
+        "tp_construction_commonwealth_sapper": 60
+      },
+      "ebps/races/allies_commonwealth/buildings/mortar_gun_nest.rgd": {
+        "tp_construction_commonwealth_sapper": 50
+      },
+      "ebps/races/allies_commonwealth/buildings/slit_trench.rgd": {
+        "tp_construction_commonwealth_sas": 100,
+        "tp_construction_commonwealth_marines": 0
+      },
+      "ebps/races/allies_commonwealth/buildings/commonwealth_mine.rgd": {
+        "tp_construction_commonwealth_sas": 70
+      },
+      "ebps/races/allies_commonwealth/buildings/detector_radio.rgd": {
+        "tp_construction_commonwealth_sas": 0
+      },
+      "ebps/races/axis/vehicles/howitzer_single.rgd": {
+        "tp_construction_axis_engineer_basic": null,
+        "tp_construction_hedgefire_axis_emplacements": 60
+      },
+      "ebps/races/axis/vehicles/88mm_flak_36_at.rgd": {
+        "tp_construction_axis_engineer_basic": null,
+        "tp_construction_hedgefire_axis_emplacements": 50
+      },
+      "ebps/races/axis/vehicles/flak38_2cm_single.rgd": {
+        "tp_construction_axis_engineer_basic": null,
+        "tp_construction_hedgefire_axis_emplacements": 70
+      },
+      "ebps/races/axis/buildings/mg42_nest.rgd": {
+        "tp_construction_axis_engineer_basic": null,
+        "tp_construction_hedgefire_axis_emplacements": 100
+      },
+      "ebps/races/axis/buildings/flak38_gun_nest.rgd": {
+        "tp_construction_axis_hq": null,
+        "tp_construction_hedgefire_axis_emplacements": 40
+      },
+      "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd": {
+        "tp_construction_axis_hq": null,
+        "tp_construction_hedgefire_axis_emplacements": 30
+      },
+      "ebps/races/axis/buildings/88_gun_nest.rgd": {
+        "tp_construction_axis_hq": null,
+        "tp_construction_hedgefire_axis_emplacements": 20
+      },
+      "ebps/races/axis/buildings/axis_slit_trench.rgd": {
+        "tp_construction_axis_infanrty_basic": null,
+        "tp_construction_panzer_elite_luftwaffe": null
+      },
+      "ebps/races/axis_panzer_elite/mines/pe_stockmine.rgd": {
+        "tp_construction_panzer_elite_luftwaffe": null
+      },
+      "ebps/races/axis_panzer_elite/buildings/axis_penzer_elite_slit_trench.rgd": {
+        "tp_construction_panzer_elite_luftwaffe": 100
+      },
+      "ebps/races/axis_panzer_elite/buildings/sand_bag.rgd": {
+        "tp_construction_panzer_elite_basic": 40,
+        "tp_construction_axis_sturmpioniere": 90
+      },
+      "ebps/races/axis_panzer_elite/buildings/barbed_wire.rgd": {
+        "tp_construction_axis_sturmpioniere": 100
+      },
+      "ebps/races/axis_panzer_elite/buildings/tank_traps.rgd": {
+        "tp_construction_axis_sturmpioniere": 70,
+        "tp_construction_panzer_elite_sabotage": 21
+      },
+      "ebps/races/axis_panzer_elite/mines/pe_teller_mine.rgd": {
+        "tp_construction_axis_sturmpioniere": 50
+      }
+    }
+  },
+  "armies": {
+    "allies": {
+      "from_blitzkrieg": [
+        "upgrade/allies/allies_resource_upgrade_more_advanced.rgd"
+      ],
+      "research_note": "What a research needs beside its button (config/blitzkrieg-vehicles.json research_more, button_cells, research_cells, submenu_research): the order the HQ heals with, the station that sends out the repair engineers.",
+      "entities": [
+        "ebps/races/allies/mines/heavy_mine.rgd",
+        "ebps/races/allies/buildings/machine_gun_nest_airborne.rgd",
+        "ebps/races/allies/buildings/allies_slit_trench_airborne.rgd",
+        "ebps/races/allies/vehicles/m55_maxson.rgd",
+        "ebps/races/allies/buildings/quad_trailer_gun_nest_airborne.rgd",
+        "ebps/races/allies/soldiers/engineer_repair_motorpool.rgd"
+      ],
+      "added_extensions": {
+        "ebps/races/allies/buildings/2nd_motorpool.rgd": [
+          "repair_station_ext"
+        ]
+      },
+      "names": {
+        "ebps/races/allies/vehicles/m55_maxson.rgd": "Quad .50 cal. M55 HMG Trailer",
+        "ebps/races/allies/buildings/quad_trailer_gun_nest_airborne.rgd": "Quad .50 cal. M55 HMG Emplacement",
+        "upgrade/allies/armory_mines_m1a1.rgd": "Teller Mines",
+        "upgrade/allies/allies_repair_facility_upg1.rgd": "Repair Engineers",
+        "upgrade/allies/armory_sherman_sandbags.rgd": "Sandbags",
+        "upgrade/allies/armory_sherman_sandbags_side.rgd": "Side Sandbags"
+      },
+      "helps": {
+        "upgrade/allies/armory_mines_m1a1.rgd": "Engineers can lay Teller Mines, whose heavy charge only the weight of a vehicle or a tank sets off.",
+        "upgrade/allies/allies_repair_facility_upg1.rgd": "Four Repair Engineers stay at this building and repair damaged vehicles near it by themselves."
+      },
+      "node_changes": {
+        "upgrade/allies/armory_m9_m6a3c.rgd": {
+          "without": [
+            "sbps/races/allies/soldiers/ranger_team_build_inf_doc.rgd"
+          ]
+        },
+        "upgrade/allies/armory_infantry_weapon_price.rgd": {
+          "without": [
+            "upgrade/allies/items/allies_at_squad_anti_tank_refill.rgd"
+          ],
+          "scaled_costs": true
+        },
+        "upgrade/allies/armory_airborne_weapon_price.rgd": {
+          "without": [
+            "upgrade/allies/items/allies_82nd_rangers_anti_infantry_package.rgd",
+            "upgrade/allies/items/allies_airborne_bar_package.rgd"
+          ],
+          "scaled_costs": true
+        }
+      },
+      "references": {
+        "ebps/races/allies/mines/heavy_mine.rgd": {
+          "reference": "ebps/races/allies/mines/allies_mine.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null,
+            "cost_ext.time_cost.cost.munition": null
+          }
+        },
+        "ebps/races/allies/buildings/machine_gun_nest_airborne.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
+        "ebps/races/allies/buildings/allies_slit_trench_airborne.rgd": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
+        "ebps/races/allies/buildings/quad_trailer_gun_nest_airborne.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
+        "ebps/races/allies/vehicles/m55_maxson.rgd": {
+          "reference": "ebps/races/allies/buildings/machine_gun_nest.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null
+          }
+        },
+        "ebps/races/allies/vehicles/m55_maxson_nest.rgd": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
+        "sbps/races/allies/soldiers/heavy_machine_gun_section_30cal.rgd": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
+        "sbps/races/allies/vehicles/m55_maxson_squad.rgd": null,
+        "sbps/races/allies/vehicles/m55_maxson_squad_nest.rgd": null
+      },
+      "added_orders": {
+        "ebps/races/allies/buildings/hq.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/allies/buildings/hq_2.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/allies/buildings/hq_3.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/allies/buildings/hq_4.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/allies/buildings/hq_5.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/allies/buildings/hq_6.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/allies/buildings/hq_7.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/allies/buildings/hq_8.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd": [
+          "abilities/allies_howitzer_fire_he_at_2.rgd",
+          "abilities/ally_howitzer_barrage_ability_nebel.rgd",
+          "abilities/ally_105_howitzer_vt_cost.rgd",
+          "abilities/victor_targeter_us.rgd"
+        ]
+      },
+      "added_weapons": {
+        "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd": {
+          "hardpoint_02": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_nebel.rgd",
+          "hardpoint_05": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_victor_target.rgd"
+        }
+      }
+    },
+    "allies_commonwealth": {
+      "from_blitzkrieg": [
+        "ebps/races/allies_commonwealth/buildings/tank_traps.rgd"
+      ],
+      "entities": [
+        "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun_single.rgd",
+        "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_single.rgd",
+        "ebps/races/allies_commonwealth/buildings/tank_traps.rgd"
+      ],
+      "references": {
+        "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun_single.rgd": "ebps/races/allies_commonwealth/buildings/bofors_gun_nest.rgd",
+        "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_single.rgd": {
+          "reference": "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null
+          }
+        },
+        "sbps/races/allies_commonwealth/vehicles/bofors_aa_gun_squad_single.rgd": null,
+        "sbps/races/allies_commonwealth/vehicles/25_pounder_artillery_squad_single.rgd": null,
+        "ebps/races/allies_commonwealth/buildings/hedgefire_bk_tank_traps.rgd": {
+          "reference": "ebps/races/axis_panzer_elite/buildings/tank_traps.rgd",
+          "numbers": {
+            "cost_ext.time_cost.cost.manpower": 0
+          }
+        }
+      },
+      "added_orders": {
+        "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun.rgd": [
+          "abilities/commonwealth_bofors_aa_fire.rgd",
+          "abilities/defensive_smokecloud_emplacement.rgd"
+        ],
+        "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun.rgd": [
+          "abilities/defensive_smokecloud_emplacement.rgd"
+        ],
+        "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery.rgd": [
+          "abilities/commonwealth_25pounder_barrage_ability_targeted.rgd",
+          "abilities/commonwealth_fire_25pdr_groundtarget.rgd",
+          "abilities/commonwealth_25pounder_vt_cost.rgd"
+        ],
+        "ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd": [
+          "abilities/commonwealth_3inch_vt_cost.rgd"
+        ]
+      },
+      "added_weapons": {
+        "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun.rgd": {
+          "hardpoint_01.weapon_02": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_40mm_bofors_aa_gun_aa.rgd"
+        }
+      },
+      "order_changes": {
+        "abilities/commonwealth_25pounder_barrage_ability_targeted.rgd": {
+          "ui_group_position": 6
+        }
+      }
+    },
+    "axis": {
+      "entities": [
+        "ebps/races/axis/buildings/axis_slit_trench.rgd",
+        "ebps/races/axis/buildings/mg42_nest.rgd",
+        "ebps/races/axis/axis_stockmine.rgd",
+        "ebps/races/axis/buildings/triage_center.rgd",
+        "ebps/races/axis/vehicles/flak38_2cm_single.rgd",
+        "ebps/races/axis/buildings/flak38_gun_nest.rgd",
+        "ebps/races/axis/buildings/pak38_gun_nest.rgd",
+        "ebps/races/axis/buildings/pak40_gun_nest.rgd",
+        "ebps/races/axis/buildings/pak43_gun_nest.rgd",
+        "ebps/races/axis/buildings/leig18_gun_nest.rgd",
+        "ebps/props/demo_charge_axis.rgd"
+      ],
+      "references": {
+        "ebps/races/axis/buildings/axis_slit_trench.rgd": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
+        "ebps/races/axis/buildings/mg42_nest.rgd": "ebps/races/allies_commonwealth/buildings/machine_gun_nest.rgd",
+        "ebps/races/axis/axis_stockmine.rgd": {
+          "reference": "ebps/races/axis/axis_mine.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null,
+            "cost_ext.time_cost.cost.munition": null
+          }
+        },
+        "ebps/races/axis/buildings/triage_center.rgd": "ebps/races/allies_commonwealth/buildings/casualty_clearing_station.rgd",
+        "ebps/races/axis/vehicles/flak38_2cm_single.rgd": {
+          "reference": "ebps/races/allies_commonwealth/buildings/bofors_gun_nest.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null
+          }
+        },
+        "ebps/races/axis/vehicles/flak38_2cm.rgd": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
+        "sbps/races/axis/vehicles/flak38_squad.rgd": null,
+        "sbps/races/axis/vehicles/flak38_squad_single.rgd": null,
+        "sbps/races/axis/soldiers/heavy_machine_gun_section_nest.rgd": null,
+        "sbps/races/axis/vehicles/50mm_pak38_stellung.rgd": "sbps/races/axis/vehicles/50mm_pak38.rgd",
+        "sbps/races/axis/vehicles/75mm_pak40_stellung.rgd": "sbps/races/axis/vehicles/50mm_pak38.rgd",
+        "sbps/races/axis/vehicles/88mm_pak43_stellung.rgd": "sbps/races/axis/vehicles/50mm_pak38.rgd",
+        "sbps/races/axis/vehicles/75mm_leig18_stellung.rgd": "sbps/races/axis/vehicles/50mm_pak38.rgd",
+        "ebps/races/axis/buildings/flak38_gun_nest.rgd": "ebps/races/allies_commonwealth/buildings/bofors_gun_nest.rgd",
+        "ebps/races/axis/buildings/pak38_gun_nest.rgd": "ebps/races/allies_commonwealth/buildings/anti_tank_gun_nest.rgd",
+        "ebps/races/axis/buildings/pak40_gun_nest.rgd": "ebps/races/allies_commonwealth/buildings/anti_tank_gun_nest.rgd",
+        "ebps/races/axis/buildings/pak43_gun_nest.rgd": "ebps/races/allies_commonwealth/buildings/anti_tank_gun_nest.rgd",
+        "ebps/races/axis/buildings/leig18_gun_nest.rgd": "ebps/races/allies_commonwealth/buildings/anti_tank_gun_nest.rgd"
+      },
+      "added_extensions": {
+        "ebps/races/axis/buildings/company_support_building.rgd": [
+          "repair_station_ext"
+        ],
+        "ebps/races/axis/buildings/battalion_support_building.rgd": [
+          "repair_station_ext"
+        ],
+        "sbps/races/axis/soldiers/pioneer_squad.rgd": [
+          "squad_plant_demolition_ext"
+        ]
+      },
+      "added_orders": {
+        "ebps/races/axis/buildings/hq.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/axis/buildings/hq_2.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/axis/buildings/hq_3.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/axis/buildings/hq_4.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/axis/buildings/hq_5.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/axis/buildings/hq_6.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/axis/buildings/hq_7.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/axis/buildings/hq_8.rgd": [
+          "abilities/hq_sector_healing.rgd"
+        ],
+        "ebps/races/axis/vehicles/88mm_flak_36_at.rgd": [
+          "abilities/axis_wolfram_shell_88.rgd",
+          "abilities/axis_fire_high_explosive_88.rgd",
+          "abilities/axis_88er_ammo_he.rgd",
+          "abilities/axis_88er_ammo_pzgr.rgd",
+          "abilities/axis_direct_fire_88.rgd"
+        ]
+      },
+      "added_weapons": {
+        "ebps/races/axis/vehicles/88mm_flak_36_at.rgd": {
+          "hardpoint_01.weapon_02": "weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg_he.rgd",
+          "hardpoint_01.weapon_03": "weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg_he_feuerleit.rgd"
+        }
+      },
+      "names": {
+        "sbps/races/axis/vehicles/75mm_pak40_stellung.rgd": "75mm PaK 40 L/46 Anti-Tank Gun",
+        "sbps/races/axis/vehicles/88mm_pak43_stellung.rgd": "88mm PaK 43 L/71 Anti-Tank Gun",
+        "upgrade/axis/axis_repair_facility_upg1.rgd": "Repair Engineers",
+        "upgrade/axis/axis_repair_facility_panzerfabrik.rgd": "Repair Engineers"
+      },
+      "helps": {
+        "upgrade/axis/axis_repair_facility_upg1.rgd": "Two Repair Engineers stay at this building and repair damaged vehicles near it by themselves.",
+        "upgrade/axis/axis_repair_facility_panzerfabrik.rgd": "Two Repair Engineers stay at this building and repair damaged vehicles near it by themselves.",
+        "upgrade/axis/sprengladungen.rgd": "Pioneers can plant demolition charges on buildings and bridges."
+      }
+    },
+    "axis_panzer_elite": {
+      "from_blitzkrieg": [
+        "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad.rgd",
+        "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd"
+      ],
+      "from_blitzkrieg_note": "The gun and crew of the Flakvierling's emplacement, as the 88 mm one's (config/company-commanders.json): the stock squad has no hold type and the stock gun is one the Luftwaffe pioneers build, so that it stood beside the empty emplacement (defences, 2026-12-23).",
+      "entities": [
+        "ebps/races/axis_panzer_elite/buildings/axis_penzer_elite_slit_trench.rgd",
+        "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_slit_trench_fsj.rgd",
+        "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_slit_trench_bergetiger.rgd",
+        "ebps/races/axis_panzer_elite/buildings/mg42_nest.rgd",
+        "ebps/races/axis_panzer_elite/buildings/flakvierling_gun_nest.rgd",
+        "ebps/races/axis_panzer_elite/buildings/tank_traps_bergetiger.rgd",
+        "ebps/races/axis_panzer_elite/mines/pe_stockmine.rgd",
+        "ebps/races/axis_panzer_elite/mines/pe_s-mine.rgd",
+        "ebps/races/axis_panzer_elite/mines/pe_stockmine_bergetiger.rgd",
+        "ebps/races/axis_panzer_elite/mines/pe_teller_mine_bergetiger.rgd",
+        "ebps/races/axis_panzer_elite/mines/pe_incendiary_trap_bergetiger.rgd"
+      ],
+      "references": {
+        "ebps/races/axis_panzer_elite/buildings/axis_penzer_elite_slit_trench.rgd": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
+        "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_slit_trench_fsj.rgd": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
+        "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_slit_trench_bergetiger.rgd": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
+        "ebps/races/axis_panzer_elite/buildings/mg42_nest.rgd": "ebps/races/allies_commonwealth/buildings/machine_gun_nest.rgd",
+        "ebps/races/axis_panzer_elite/buildings/flakvierling_gun_nest.rgd": {
+          "reference": "ebps/races/allies_commonwealth/buildings/bofors_gun_nest.rgd",
+          "numbers": {
+            "cost_ext.time_cost.cost.manpower": null,
+            "cost_ext.time_cost.time_seconds": null,
+            "cost_ext.time_cost.cost.fuel": 35
+          }
+        },
+        "ebps/races/axis_panzer_elite/buildings/tank_traps_bergetiger.rgd": {
+          "reference": "ebps/races/axis_panzer_elite/buildings/tank_traps.rgd",
+          "numbers": {
+            "cost_ext.time_cost.cost.manpower": 0
+          }
+        },
+        "ebps/races/axis_panzer_elite/mines/pe_stockmine.rgd": {
+          "reference": "ebps/races/axis/axis_mine.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null,
+            "cost_ext.time_cost.cost.munition": null
+          }
+        },
+        "ebps/races/axis_panzer_elite/mines/pe_s-mine.rgd": {
+          "reference": "ebps/races/axis/axis_mine.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null,
+            "cost_ext.time_cost.cost.munition": null
+          }
+        },
+        "ebps/races/axis_panzer_elite/mines/pe_stockmine_bergetiger.rgd": {
+          "reference": "ebps/races/axis/axis_mine.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null,
+            "cost_ext.time_cost.cost.munition": null
+          }
+        },
+        "ebps/races/axis_panzer_elite/mines/pe_teller_mine_bergetiger.rgd": {
+          "reference": "ebps/races/axis/axis_mine.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null,
+            "cost_ext.time_cost.cost.munition": null
+          }
+        },
+        "ebps/races/axis_panzer_elite/mines/pe_incendiary_trap_bergetiger.rgd": null,
+        "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_flak38_quad20mm_aagun_squad.rgd": null,
+        "ebps/races/axis_panzer_elite/vehicles/hedgefire_bk_flakvierling38_quad20mm_aagun.rgd": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd"
+      },
+      "names": {
+        "ebps/races/axis_panzer_elite/buildings/flakvierling_gun_nest.rgd": "Flakvierling 38 20mm AA Emplacement",
+        "upgrade/axis/pe_repair_facility_upg1.rgd": "Repair Engineers"
+      },
+      "helps": {
+        "ebps/races/axis_panzer_elite/buildings/flakvierling_gun_nest.rgd": "The four barrels of the Flakvierling 38 excel at fighting infantry, light vehicles and aircraft. The emplacement protects the gun and its crew.",
+        "upgrade/axis/pe_repair_facility_upg1.rgd": "Two Repair Engineers stay at this building and repair damaged vehicles near it by themselves."
+      },
+      "added_extensions": {
+        "ebps/races/axis_panzer_elite/vehicles/bergetiger.rgd": [
+          "engineer_ext"
+        ],
+        "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd": [
+          "repair_station_ext"
+        ],
+        "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd": [
+          "repair_station_ext"
+        ]
+      },
+      "node_changes": {
+        "upgrade/axis_pe/upgrade_airstrike_cost.rgd": {
+          "without": [
+            "abilities/panzer_elite_air_strike_ability_bombing.rgd"
+          ]
+        }
+      },
+      "added_orders": {
+        "ebps/races/axis_panzer_elite/vehicles/bergetiger.rgd": [
+          "abilities/bergetiger_smoke_barrage.rgd",
+          "abilities/axis_tiger_smoke_barrage.rgd",
+          "abilities/tankmoving_penalties.rgd",
+          "abilities/vehicle_cover_ability_infantry.rgd"
+        ],
+        "sbps/races/axis_panzer_elite/vehicles/bergetiger_squad.rgd": [
+          "abilities/follow_ability_bergetiger.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd": [
+          "abilities/axis_wolfram_shell_88.rgd",
+          "abilities/axis_88er_ammo_he.rgd",
+          "abilities/axis_88er_ammo_pzgr.rgd",
+          "abilities/axis_direct_fire_88.rgd",
+          "abilities/panzer_elite_feuerleiteinheit.rgd"
+        ],
+        "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd": [
+          "abilities/panzer_elite_quad20mm_aa_fire.rgd"
+        ]
+      },
+      "added_weapons": {
+        "ebps/races/axis_panzer_elite/vehicles/bergetiger.rgd": {
+          "hardpoint_04": "weapon/axis/ballistic_weapon/tank_gun/villers_bocage_smoke_launcher_weapon.rgd"
+        },
+        "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd": {
+          "hardpoint_01.weapon_02": "weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg_he.rgd",
+          "hardpoint_01.weapon_03": "weapon/axis/ballistic_weapon/anti_tank_gun/flak36_88mm_atg_he_feuerleit.rgd"
+        },
+        "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd": {
+          "hardpoint_01.weapon_02": "weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe_aa.rgd"
+        }
+      }
+    }
+  }
+}

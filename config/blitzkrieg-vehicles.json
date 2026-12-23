@@ -6205,9 +6205,46 @@
     {
       "pattern": "/grenade/bundled_stielgranate_incendiary\\.rgd$",
       "reference": "weapon/axis_pe/ballistic_weapon/grenade/incendiary_grenade.rgd"
+    },
+    {
+      "pattern": "/howitzer/cw_25_pounder_howitzer_(targeted|groundtarget)\\.rgd$",
+      "reference": "weapon/allies_cw/ballistic_weapon/howitzer/cw_25_pounder_howitzer.rgd",
+      "ranges": null
+    },
+    {
+      "pattern": "/tank_gun/cw_40mm_bofors_aa_gun_aa\\.rgd$",
+      "reference": "weapon/allies_cw/ballistic_weapon/tank_gun/cw_40mm_bofors_aa_gun.rgd"
+    },
+    {
+      "pattern": "/rifle/m1_carbine_weapon_crew\\.rgd$",
+      "reference": "weapon/allies/small_arms/single_fire/rifle/m1_carbine.rgd"
+    },
+    {
+      "pattern": "/grenade/booby_trap_weapon_stockmine\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/grenade/booby_trap_weapon.rgd"
+    },
+    {
+      "pattern": "/tank_gun/pe_flak38_20mm_luftwaffe_aa\\.rgd$",
+      "reference": "weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe.rgd"
+    },
+    {
+      "pattern": "/tank_gun/flak38_20mm_gun(_aa)?\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/tank_gun/flak38_20mm_light_gun.rgd"
+    },
+    {
+      "pattern": "/anti_tank_gun/(75mm_pak_40|88mm_pak_43)_gunnest\\.rgd$",
+      "reference": "weapon/axis/ballistic_weapon/anti_tank_gun/50mm_pak_38.rgd"
+    },
+    {
+      "pattern": "/anti_tank_gun/leig18_75mm_infantry_gun_gunnest\\.rgd$",
+      "reference": null
+    },
+    {
+      "pattern": "/heavy_machine_gun/mg42_hmg_nest\\.rgd$",
+      "reference": "weapon/axis/small_arms/machine_gun/heavy_machine_gun/mg42_hmg.rgd"
     }
   ],
-  "weapon_references_note": "Per weapon this build copies, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot item an ammunition or long-range ability gives, a barrage, a wreck's cook-off), the first entry whose pattern its Blitzkrieg path matches gives the stock weapon it is scaled against, one Blitzkrieg holds too, so that the ratio is Blitzkrieg's own balance (the agent's calls by role, 2026-12-09): the 75 mm and 76 mm tank guns, their HE, HEAT, HVAP and stun rounds, the Autocar's and the M8 Scott's 75 mm the M4 Sherman's 75 mm gun (Blitzkrieg holds no version of the stock upgunned 76 mm, so it cannot set a ratio); the 90 mm guns the Pershing's; the 37 mm guns the Greyhound's, but the Stuart's 37 mm HE the 75 mm gun and the Jumbo's 76 mm HEAT shot the Greyhound's 37 mm gun, each a gun that hits as it does (an area round, a direct hit: config/blitzkrieg-copies.json scale.area_radius), or its damage would stay on Blitzkrieg's scale; the Sherman 105's howitzer and the Priest's the stock 105 mm howitzer, the Sherman 105 at the Sherman's ranges, the Priest at Blitzkrieg's (its barrage reaches as its ability does); the T48's 57 mm the stock 57 mm gun; the Autocar's HE shot (Blitzkrieg's 251/22 Pak 40) the stock Geschuetzwagen's Pak 40; the jeep's recoilless rifle the stock one; the M21's 81 mm mortar the stock 60 mm mortar, as the US 81 mm team follows it (config/blitzkrieg-weapons.json); the Calliope jeep's rockets the Calliope's; the .50 cal mounts their stock mounts. `ranges`: the stock weapon whose ranges it takes, null to keep Blitzkrieg's, absent the reference's. `range_factor` multiplies them after, for a long-range mode: Blitzkrieg's own range over its reference gun's (the M8 Scott's long range 90 m and the Sherman 105's indirect fire 95 m over the 75 mm gun's 60 m, the Autocar's high-angle fire 200 m over 60 m). A null reference keeps Blitzkrieg's numbers: a destroyed vehicle's ammunition cooking off and its fuel burning, which no stock weapon does (Blitzkrieg's infantry has the stock hit points, 65 to 80). British (2026-12-10): the 17-pounder the Firefly's, the 2-pounders the Tetrarch's, the Churchill's QF 75 mm (a direct hit) the Churchill's 6-pounder; the Comet's 77 mm, whose rounds hit by an area, and every high-explosive round the Cromwell's 75 mm; the Crusader's 20 mm (an area round) the Bofors, Blitzkrieg's own area round, where the stock 20 mm guns hit directly; the Dingo's Bren the Bren carrier's; the Wasp's flamethrower the British infantry flamethrower's, reaching half as far again as it, as Blitzkrieg's does (30 m against 20; the Crocodile's flame projector hits by an area); its burning ground the incendiary mortar's (Blitzkrieg's holds the same numbers); the Stuka bomb that Blitzkrieg's Royal Engineers sappers detonate when held with hold ground on (a self-destruction) the stock 500-pound bomb. The Churchill 95 mm's howitzer the Tetrarch CS's (the stock British close-support tank howitzer), its indirect mode reaching 2.33 times as far as its direct one, as Blitzkrieg's does (140 m against 60); the Sherman V's 75 mm and its high-explosive round the M4's 75 mm (the same gun) and its hull machine gun the stock hull M1919A4. The Tulip's RP-3 rockets, fired from a tank as the Calliope's are, the Calliope's, reaching four fifths as far as it, as Blitzkrieg's do (200 m against 250). Wehrmacht (2026-12-10, plan ruling 8 and the Run record): each weapon on a stock weapon of its role that hits as it does: the half-tracks' 37 mm and the PzB 41 on the Panzer Elite's 37 mm half-track gun; every 75 mm short gun and high explosive round (and the 37 mm and 50 mm ones) on the stock short 75 mm; the long 75 mm guns on the Panzer IV's, the Jagdpanzer IV/48's Pak 39 on the Hetzer's, the IV/70's L/70 (a direct hit, where Blitzkrieg's Panther gun hits by an area) and the StuG's direct-fire gun on the StuG's; the Panther guns on the Panther's, the 88 mm guns on the Tiger's, the Koenigstiger's and the Nashorn's on the King Tiger's and the Jagdpanther's; the StuH 42's indirect 105 mm on the US 105 mm, the 150 mm guns (the Grille's, the StuPa's, the Sturmtiger's rocket) on the Hummel's; the Panzerwerfer on the Nebelwerfer reaching 0.71 times as far, as in Blitzkrieg; the long-range modes keep Blitzkrieg's reach over their guns; the 88 mm fire direction and the Wgr 40 barrage keep Blitzkrieg's ranges. Panzer Elite (2026-12-10): the Wespe's 105 mm on the US 105 mm, its airburst keeping Blitzkrieg's ranges; the King Tiger's and the Jagdtiger's high explosive rounds and the King Tiger's modes on the King Tiger's gun, the Jagdtiger's 128 mm, the Elefant's 88 mm and the Jagdpanther's dead shot on the Jagdpanther's, the long-range modes keeping Blitzkrieg's reach over their guns; the Hetzer Flamm's projector on the Crocodile's; the 234/4's Pak 40 (an area round in Blitzkrieg) on the Panzer IV's gun; the Flak Opel Blitz's 20 mm on the Flak 38; the 250 mortar half-track's airburst round (its WGr 39 upgrade, which Blitzkrieg names with a leading space: config name_fixes) on the stock 81 mm mortar, the same gun at the same ranges. The US commander trees (2026-12-17): the Super Pershing's and the Pershing Ace's guns on the stock Pershing's; the 76 mm emplacement on the 57 mm gun with the factor the owner gave the towed M5 (1.5); the 107 mm emplacement's rounds on the 60 mm mortar's with their own reach, the weapon of a fixed place; the howitzer emplacement's direct high explosive round and its Victor Target salvo on the stock 105 mm howitzer with their own reach, its smoke shell, which hurts nobody, as it is; the Long Tom barrage on the stock howitzer barrage, the 250 lb bomb on the 500 lb one with Blitzkrieg's ranges (its plane throws it from 75 m; with the stock bomb's 20 m it fell short of every target: company_commanders, 2026-12-17); the .50 cal's dummy weapon, which fires nothing, as it is. The Panzer Elite trees (2026-12-18): the Beutepanzer Firefly's direct-fire round on the stock Firefly's gun, its high explosive (an area round) on the Cromwell's 75 mm as the British ones; the sabotage squad's house charge on the demolitions; the assault grenadiers' Kar 98k on the Panzer Elite's; the Fallschirmjaeger sniper's rifle on the Panzer Elite sniper's; the Hummel's heavy-ammunition round on the Hummel's gun; the heavy mortar bunker's barrages on the stock bunker mortar's with their own reach, the weapon of a fixed place; the Me 109's 20 mm cannon on the P-47's .50 cal with Blitzkrieg's ranges (a plane fires from its own height, as the Stuka's bomb showed), its MG 17, which hits by an area as no stock plane gun does, with Blitzkrieg's numbers. The stock tanks' rounds (group 1, 2026-12-18): the Sherman's and the Hellcat's high explosive on the Sherman's 75 mm, the Hellcat's smoke-stun round on the stock Staghound's stun round, the M10's HEAT on its own 3-inch gun, its smoke launcher, which hurts nobody, as it is. The British stock tanks (group 1): the Cromwell's counter-fire round on its own 75 mm, the Firefly's long-range shot on its own 17-pounder with Blitzkrieg's reach, as the long-range modes before. The German stock tanks (group 1): the Ostwind's high explosive on the short 75 mm, as the other 37 mm flak's, its anti-aircraft mode on its own gun; the Wirbelwind's anti-aircraft mode on its own gun and its high explosive (an area round) on the short 75 mm; the Hetzer's HEAT (an area round) on the short 75 mm too. The infantry's (2026-12-22): the US rifle grenades the British rifle grenade, the fragmentation Stielgranate the stock one, the Panzerfaust 100 the improved Panzerfaust; the HHL3 has the stock sticky bomb's own numbers (100 to 150, penetration 1.5) and the smoke grenade no damage, so that neither is scaled. The infantry squads' (2026-12-22): the GrB 39's high explosive grenade the British rifle grenade, as the weapon itself, its smoke Blitzkrieg's numbers; the Assault Pioneers' incendiary bundle the Panzer Elite's stock incendiary grenade.",
+  "weapon_references_note": "Per weapon this build copies, wherever a copy names it (a hardpoint, an upgrade's add_weapon, the slot item an ammunition or long-range ability gives, a barrage, a wreck's cook-off), the first entry whose pattern its Blitzkrieg path matches gives the stock weapon it is scaled against, one Blitzkrieg holds too, so that the ratio is Blitzkrieg's own balance (the agent's calls by role, 2026-12-09): the 75 mm and 76 mm tank guns, their HE, HEAT, HVAP and stun rounds, the Autocar's and the M8 Scott's 75 mm the M4 Sherman's 75 mm gun (Blitzkrieg holds no version of the stock upgunned 76 mm, so it cannot set a ratio); the 90 mm guns the Pershing's; the 37 mm guns the Greyhound's, but the Stuart's 37 mm HE the 75 mm gun and the Jumbo's 76 mm HEAT shot the Greyhound's 37 mm gun, each a gun that hits as it does (an area round, a direct hit: config/blitzkrieg-copies.json scale.area_radius), or its damage would stay on Blitzkrieg's scale; the Sherman 105's howitzer and the Priest's the stock 105 mm howitzer, the Sherman 105 at the Sherman's ranges, the Priest at Blitzkrieg's (its barrage reaches as its ability does); the T48's 57 mm the stock 57 mm gun; the Autocar's HE shot (Blitzkrieg's 251/22 Pak 40) the stock Geschuetzwagen's Pak 40; the jeep's recoilless rifle the stock one; the M21's 81 mm mortar the stock 60 mm mortar, as the US 81 mm team follows it (config/blitzkrieg-weapons.json); the Calliope jeep's rockets the Calliope's; the .50 cal mounts their stock mounts. `ranges`: the stock weapon whose ranges it takes, null to keep Blitzkrieg's, absent the reference's. `range_factor` multiplies them after, for a long-range mode: Blitzkrieg's own range over its reference gun's (the M8 Scott's long range 90 m and the Sherman 105's indirect fire 95 m over the 75 mm gun's 60 m, the Autocar's high-angle fire 200 m over 60 m). A null reference keeps Blitzkrieg's numbers: a destroyed vehicle's ammunition cooking off and its fuel burning, which no stock weapon does (Blitzkrieg's infantry has the stock hit points, 65 to 80). British (2026-12-10): the 17-pounder the Firefly's, the 2-pounders the Tetrarch's, the Churchill's QF 75 mm (a direct hit) the Churchill's 6-pounder; the Comet's 77 mm, whose rounds hit by an area, and every high-explosive round the Cromwell's 75 mm; the Crusader's 20 mm (an area round) the Bofors, Blitzkrieg's own area round, where the stock 20 mm guns hit directly; the Dingo's Bren the Bren carrier's; the Wasp's flamethrower the British infantry flamethrower's, reaching half as far again as it, as Blitzkrieg's does (30 m against 20; the Crocodile's flame projector hits by an area); its burning ground the incendiary mortar's (Blitzkrieg's holds the same numbers); the Stuka bomb that Blitzkrieg's Royal Engineers sappers detonate when held with hold ground on (a self-destruction) the stock 500-pound bomb. The Churchill 95 mm's howitzer the Tetrarch CS's (the stock British close-support tank howitzer), its indirect mode reaching 2.33 times as far as its direct one, as Blitzkrieg's does (140 m against 60); the Sherman V's 75 mm and its high-explosive round the M4's 75 mm (the same gun) and its hull machine gun the stock hull M1919A4. The Tulip's RP-3 rockets, fired from a tank as the Calliope's are, the Calliope's, reaching four fifths as far as it, as Blitzkrieg's do (200 m against 250). Wehrmacht (2026-12-10, plan ruling 8 and the Run record): each weapon on a stock weapon of its role that hits as it does: the half-tracks' 37 mm and the PzB 41 on the Panzer Elite's 37 mm half-track gun; every 75 mm short gun and high explosive round (and the 37 mm and 50 mm ones) on the stock short 75 mm; the long 75 mm guns on the Panzer IV's, the Jagdpanzer IV/48's Pak 39 on the Hetzer's, the IV/70's L/70 (a direct hit, where Blitzkrieg's Panther gun hits by an area) and the StuG's direct-fire gun on the StuG's; the Panther guns on the Panther's, the 88 mm guns on the Tiger's, the Koenigstiger's and the Nashorn's on the King Tiger's and the Jagdpanther's; the StuH 42's indirect 105 mm on the US 105 mm, the 150 mm guns (the Grille's, the StuPa's, the Sturmtiger's rocket) on the Hummel's; the Panzerwerfer on the Nebelwerfer reaching 0.71 times as far, as in Blitzkrieg; the long-range modes keep Blitzkrieg's reach over their guns; the 88 mm fire direction and the Wgr 40 barrage keep Blitzkrieg's ranges. Panzer Elite (2026-12-10): the Wespe's 105 mm on the US 105 mm, its airburst keeping Blitzkrieg's ranges; the King Tiger's and the Jagdtiger's high explosive rounds and the King Tiger's modes on the King Tiger's gun, the Jagdtiger's 128 mm, the Elefant's 88 mm and the Jagdpanther's dead shot on the Jagdpanther's, the long-range modes keeping Blitzkrieg's reach over their guns; the Hetzer Flamm's projector on the Crocodile's; the 234/4's Pak 40 (an area round in Blitzkrieg) on the Panzer IV's gun; the Flak Opel Blitz's 20 mm on the Flak 38; the 250 mortar half-track's airburst round (its WGr 39 upgrade, which Blitzkrieg names with a leading space: config name_fixes) on the stock 81 mm mortar, the same gun at the same ranges. The US commander trees (2026-12-17): the Super Pershing's and the Pershing Ace's guns on the stock Pershing's; the 76 mm emplacement on the 57 mm gun with the factor the owner gave the towed M5 (1.5); the 107 mm emplacement's rounds on the 60 mm mortar's with their own reach, the weapon of a fixed place; the howitzer emplacement's direct high explosive round and its Victor Target salvo on the stock 105 mm howitzer with their own reach, its smoke shell, which hurts nobody, as it is; the Long Tom barrage on the stock howitzer barrage, the 250 lb bomb on the 500 lb one with Blitzkrieg's ranges (its plane throws it from 75 m; with the stock bomb's 20 m it fell short of every target: company_commanders, 2026-12-17); the .50 cal's dummy weapon, which fires nothing, as it is. The Panzer Elite trees (2026-12-18): the Beutepanzer Firefly's direct-fire round on the stock Firefly's gun, its high explosive (an area round) on the Cromwell's 75 mm as the British ones; the sabotage squad's house charge on the demolitions; the assault grenadiers' Kar 98k on the Panzer Elite's; the Fallschirmjaeger sniper's rifle on the Panzer Elite sniper's; the Hummel's heavy-ammunition round on the Hummel's gun; the heavy mortar bunker's barrages on the stock bunker mortar's with their own reach, the weapon of a fixed place; the Me 109's 20 mm cannon on the P-47's .50 cal with Blitzkrieg's ranges (a plane fires from its own height, as the Stuka's bomb showed), its MG 17, which hits by an area as no stock plane gun does, with Blitzkrieg's numbers. The stock tanks' rounds (group 1, 2026-12-18): the Sherman's and the Hellcat's high explosive on the Sherman's 75 mm, the Hellcat's smoke-stun round on the stock Staghound's stun round, the M10's HEAT on its own 3-inch gun, its smoke launcher, which hurts nobody, as it is. The British stock tanks (group 1): the Cromwell's counter-fire round on its own 75 mm, the Firefly's long-range shot on its own 17-pounder with Blitzkrieg's reach, as the long-range modes before. The German stock tanks (group 1): the Ostwind's high explosive on the short 75 mm, as the other 37 mm flak's, its anti-aircraft mode on its own gun; the Wirbelwind's anti-aircraft mode on its own gun and its high explosive (an area round) on the short 75 mm; the Hetzer's HEAT (an area round) on the short 75 mm too. The infantry's (2026-12-22): the US rifle grenades the British rifle grenade, the fragmentation Stielgranate the stock one, the Panzerfaust 100 the improved Panzerfaust; the HHL3 has the stock sticky bomb's own numbers (100 to 150, penetration 1.5) and the smoke grenade no damage, so that neither is scaled. The infantry squads' (2026-12-22): the GrB 39's high explosive grenade the British rifle grenade, as the weapon itself, its smoke Blitzkrieg's numbers; the Assault Pioneers' incendiary bundle the Panzer Elite's stock incendiary grenade. The defences (2026-12-23): a gun's second mode (the 25-pounder's aimed and direct fire with Blitzkrieg's own reach, the Bofors' and the Flakvierling's anti-aircraft fire) on its own gun; the 20 mm Flak 38 on the stock light flak, as the half-track's; the emplaced Pak 40 and Pak 43 on the Pak 38, as the towed ones (config/blitzkrieg-weapons.json); the emplaced le.IG 18 with Blitzkrieg's numbers, which the towed one has too; the MG42 of the emplacement on the MG42; the Stock Mine 43 on the booby trap, as the S-mine.",
   "name_fixes": {
     "ebps\\races\\axis\\soldiers\\officer_leutnant_propaganda.lua": "ebps\\races\\axis\\soldiers\\officer_leutnant.lua",
     "sbps\\races\\axis\\soldiers\\volkssturm_squad_hq.lua": "sbps\\races\\axis\\soldiers\\volksstrum_squad_hq.lua",
@@ -6276,16 +6313,95 @@
     ],
     "upgrade/allies_cw/commonwealth_glider_squad_enfield.rgd": [
       "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd"
+    ],
+    "upgrade/ability_hq_sector_healing.rgd": [
+      "ebps/races/allies/buildings/support_weapons.rgd",
+      "ebps/races/axis/buildings/basic_support.rgd"
+    ],
+    "upgrade/allies/armory_infantry_weapon_price.rgd": [
+      "ebps/races/allies/buildings/support_weapons.rgd"
+    ],
+    "upgrade/allies/armory_airborne_weapon_price.rgd": [
+      "ebps/races/allies/buildings/support_weapons.rgd"
+    ],
+    "upgrade/allies/armory_sherman_sandbags.rgd": [
+      "ebps/races/allies/buildings/support_weapons.rgd"
+    ],
+    "upgrade/allies/armory_sherman_sandbags_side.rgd": [
+      "ebps/races/allies/buildings/support_weapons.rgd"
+    ],
+    "upgrade/allies/armory_m9_m6a3c.rgd": [
+      "ebps/races/allies/buildings/quarter_master.rgd"
+    ],
+    "upgrade/allies/armory_mines_m1a1.rgd": [
+      "ebps/races/allies/buildings/quarter_master.rgd"
+    ],
+    "upgrade/allies/hedgefire_bk_allies_resource_upgrade_more_advanced.rgd": [
+      "ebps/races/allies/buildings/quarter_master.rgd"
+    ],
+    "upgrade/allies/allies_resource_upgrade_fuel.rgd": [
+      "ebps/races/allies/buildings/quarter_master.rgd"
+    ],
+    "upgrade/allies/allies_resource_upgrade_fuel_advanced.rgd": [
+      "ebps/races/allies/buildings/quarter_master.rgd"
+    ],
+    "upgrade/allies/allies_repair_facility_upg1.rgd": [
+      "ebps/races/allies/buildings/2nd_motorpool.rgd"
+    ],
+    "upgrade/allies_cw/commonwealth_munition_upkeep_upgrade_basic.rgd": [
+      "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd"
+    ],
+    "upgrade/allies_cw/commonwealth_munition_upkeep_upgrade_advanced.rgd": [
+      "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd"
+    ],
+    "upgrade/allies_cw/commonwealth_global_tetrarch_littlejohn.rgd": [
+      "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd"
+    ],
+    "upgrade/axis/sprengladungen.rgd": [
+      "ebps/races/axis/buildings/basic_support.rgd"
+    ],
+    "upgrade/axis/axis_upgrade_volksturm_squad_size_1.rgd": [
+      "ebps/races/axis/buildings/quarter_master.rgd"
+    ],
+    "upgrade/axis/axis_upgrade_volksturm_squad_size_2.rgd": [
+      "ebps/races/axis/buildings/quarter_master.rgd"
+    ],
+    "upgrade/axis/research/fortify_perimeter.rgd": [
+      "ebps/races/axis/buildings/quarter_master.rgd"
+    ],
+    "upgrade/axis/axis_repair_facility_upg1.rgd": [
+      "ebps/races/axis/buildings/company_support_building.rgd"
+    ],
+    "upgrade/axis/axis_repair_facility_panzerfabrik.rgd": [
+      "ebps/races/axis/buildings/battalion_support_building.rgd"
+    ],
+    "upgrade/axis/pe_repair_facility_upg1.rgd": [
+      "ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd",
+      "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd"
+    ],
+    "upgrade/axis_pe/upgrade_airstrike_cost.rgd": [
+      "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd"
     ]
   },
-  "research_more_note": "Research a gate of the copies' abilities names (not a squad's gate, which the inventory reads), with the building Blitzkrieg sells it in: the US tanks' advanced self repair at the Weapon Support Center (read from reference/blitzkrieg, 2026-12-09).",
+  "research_more_note": "Research a gate of the copies' abilities names (not a squad's gate, which the inventory reads), with the building Blitzkrieg sells it in: the US tanks' advanced self repair at the Weapon Support Center (read from reference/blitzkrieg, 2026-12-09). The building research of Blitzkrieg's that Hedgefire's buildings lacked (group 6, 2026-12-23): in the building Blitzkrieg sells it in where a cell is free, else in another: the HQs, the British command truck and the Panzer Elite HQ are full, so that the medical supplies and the Wehrmacht's demolitions stand in the Weapons Support Center and the Quarters, the Volkssturm's and the perimeter's in the Kampfkraft Centre, the munition supply in the Field Support Truck, the Littlejohn adaptors in the Armor Command Truck, the plane refueling in the Kampfgruppe Kompanie; the Rangers' bazooka and the mines in the Supply Yard, which the first asks for anyway.",
   "panel_cells": {
     "abilities/building_submenue.rgd": 11,
     "abilities/building_submenue_cw.rgd": 11,
     "abilities/building_submenue_cw_armoured_truck.rgd": 11,
     "abilities/building_submenue_hq_test.rgd": 8,
+    "upgrade/ability_hq_sector_healing.rgd": 10,
+    "upgrade/allies/allies_repair_facility_upg1.rgd": 10,
+    "upgrade/allies/allies_resource_upgrade_fuel.rgd": 5,
+    "upgrade/allies/allies_resource_upgrade_fuel_advanced.rgd": 6,
     "upgrade/allies/armory_advanced_self_repair.rgd": 8,
+    "upgrade/allies/armory_airborne_weapon_price.rgd": 11,
     "upgrade/allies/armory_hvss.rgd": 5,
+    "upgrade/allies/armory_infantry_weapon_price.rgd": 11,
+    "upgrade/allies/armory_m9_m6a3c.rgd": 4,
+    "upgrade/allies/armory_mines_m1a1.rgd": 4,
+    "upgrade/allies/armory_sherman_sandbags.rgd": 11,
+    "upgrade/allies/armory_sherman_sandbags_side.rgd": 11,
+    "upgrade/allies/hedgefire_bk_allies_resource_upgrade_more_advanced.rgd": 3,
     "upgrade/allies/research/motorpool_upgrade.rgd": 9,
     "upgrade/allies/research/tank_depot_upgrade.rgd": 9,
     "upgrade/allies/research/tank_depot_upgrade_2.rgd": 9,
@@ -6293,8 +6409,19 @@
     "upgrade/allies_cw/commonwealth_glider_squad_off.rgd": 6,
     "upgrade/allies_cw/commonwealth_glider_squad_on.rgd": 6,
     "upgrade/allies_cw/commonwealth_glider_squad_sten.rgd": 7,
+    "upgrade/allies_cw/commonwealth_global_tetrarch_littlejohn.rgd": 10,
+    "upgrade/allies_cw/commonwealth_munition_upkeep_upgrade_advanced.rgd": 7,
+    "upgrade/allies_cw/commonwealth_munition_upkeep_upgrade_basic.rgd": 7,
+    "upgrade/axis/axis_repair_facility_panzerfabrik.rgd": 10,
+    "upgrade/axis/axis_repair_facility_upg1.rgd": 9,
+    "upgrade/axis/axis_upgrade_volksturm_squad_size_1.rgd": 7,
+    "upgrade/axis/axis_upgrade_volksturm_squad_size_2.rgd": 7,
+    "upgrade/axis/pe_repair_facility_upg1.rgd": 9,
+    "upgrade/axis/research/fortify_perimeter.rgd": 7,
     "upgrade/axis/research/gebaude_panzerfabrik_heavytank.rgd": 9,
-    "upgrade/axis_pe/research/upg_logistikkompanie.rgd": 9
+    "upgrade/axis/sprengladungen.rgd": 8,
+    "upgrade/axis_pe/research/upg_logistikkompanie.rgd": 9,
+    "upgrade/axis_pe/upgrade_airstrike_cost.rgd": 8
   },
   "squad_cells": {
     "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_build.rgd": 10,
@@ -6323,9 +6450,24 @@
   },
   "squad_pages_note": "Per squad of Blitzkrieg's list, the page (main, sub) it takes instead of Blitzkrieg's: the British trucks' main pages hold the stock squads, the weapon stand's buttons and the weapon teams, so that the infantry of 2026-12-22 stands on the submenus; the Panzer Elite Kampfgruppe Kompanie's new squads have the submenu to themselves and its Tank Commander stays on the main page.",
   "button_cells": {
-    "abilities/building_submenue_hq_test.rgd": 8
+    "abilities/building_submenue_hq_test.rgd": 8,
+    "upgrade/ability_hq_sector_healing.rgd": 10,
+    "upgrade/allies/armory_infantry_weapon_price.rgd": 11,
+    "upgrade/allies/armory_airborne_weapon_price.rgd": 11,
+    "upgrade/allies/armory_sherman_sandbags.rgd": 11,
+    "upgrade/allies/armory_sherman_sandbags_side.rgd": 11,
+    "upgrade/allies/armory_m9_m6a3c.rgd": 4,
+    "upgrade/allies/armory_mines_m1a1.rgd": 4,
+    "upgrade/allies_cw/commonwealth_munition_upkeep_upgrade_basic.rgd": 7,
+    "upgrade/allies_cw/commonwealth_munition_upkeep_upgrade_advanced.rgd": 7,
+    "upgrade/allies_cw/commonwealth_global_tetrarch_littlejohn.rgd": 10,
+    "upgrade/axis/sprengladungen.rgd": 8,
+    "upgrade/axis/axis_upgrade_volksturm_squad_size_1.rgd": 7,
+    "upgrade/axis/axis_upgrade_volksturm_squad_size_2.rgd": 7,
+    "upgrade/axis/research/fortify_perimeter.rgd": 7,
+    "upgrade/allies/hedgefire_bk_allies_resource_upgrade_more_advanced.rgd": 3
   },
-  "button_cells_note": "A submenu toggle's cell where Blitzkrieg's (11) is a stock button's: the Kampfgruppe Kompanie's Advanced Repair.",
+  "button_cells_note": "A submenu toggle's cell where Blitzkrieg's (11) is a stock button's: the Kampfgruppe Kompanie's Advanced Repair. Research of different companies shares a cell, as in Blitzkrieg; the British munition supply takes the glider switches' (Royal Commandos') on the submenu.",
   "squad_buildings": {
     "sbps/races/allies_commonwealth/vehicles/cw_towed_at_gun_squad.rgd": [
       "ebps/races/allies_commonwealth/vehicles/hq.rgd",
@@ -6340,10 +6482,25 @@
     "upgrade/allies_cw/commonwealth_glider_squad_on.rgd",
     "upgrade/allies_cw/commonwealth_glider_squad_off.rgd",
     "upgrade/allies_cw/commonwealth_glider_squad_sten.rgd",
-    "upgrade/allies_cw/commonwealth_glider_squad_enfield.rgd"
+    "upgrade/allies_cw/commonwealth_glider_squad_enfield.rgd",
+    "upgrade/allies/allies_repair_facility_upg1.rgd",
+    "upgrade/allies_cw/commonwealth_munition_upkeep_upgrade_basic.rgd",
+    "upgrade/allies_cw/commonwealth_munition_upkeep_upgrade_advanced.rgd",
+    "upgrade/axis/pe_repair_facility_upg1.rgd",
+    "upgrade/axis_pe/upgrade_airstrike_cost.rgd"
   ],
   "submenu_research_note": "Upgrades a building sells on its submenu alone: the Field Support Truck's two switches of the Commando glider (with a squad or without, Sten or Lee-Enfield), as its main page is full.",
   "new_squads_page": {
     "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd": "its submenu holds Blitzkrieg's squads and its own keep the main page"
-  }
+  },
+  "research_cells": {
+    "upgrade/allies/allies_repair_facility_upg1.rgd": 8,
+    "upgrade/axis/pe_repair_facility_upg1.rgd": 8,
+    "upgrade/axis_pe/upgrade_airstrike_cost.rgd": 4
+  },
+  "research_cells_note": "Per research on a submenu alone (submenu_research) the cell it takes there; without one, the first free.",
+  "research_companies": {
+    "upgrade/allies/armory_mines_m1a1.rgd": "upgrade/allied_armor.rgd"
+  },
+  "research_companies_note": "Per research the company it shows to, where what it opens in Hedgefire is that company's alone: Blitzkrieg's M1A1 mine is Hedgefire's stock mine, which needs no research, so that the mine research opens the Armor Company's Teller mine."
 }

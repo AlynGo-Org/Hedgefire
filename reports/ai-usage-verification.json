@@ -2,8 +2,8 @@
   "ok": true,
   "design": "docs/ai-usage.md",
   "settings": "config/ai-usage.json",
-  "tactics": 72,
-  "squads": 185,
+  "tactics": 73,
+  "squads": 190,
   "unreachable": [
     {
       "squad": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
@@ -45,7 +45,7 @@
     },
     {
       "file": "abilities/victor_target_ability.rgd",
-      "sha256": "a05bbae318c11c9aaead1b4246e18d44ba967fe74152d652c294cc066fbb8354"
+      "sha256": "cf46869c1786abfe38ecee087ca80621f3df21bb9ed9d0c3bf4162dfe133bf24"
     },
     {
       "file": "abilities/mark_target_schwimmwagen.rgd",
@@ -91,7 +91,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_ai_orders.scar",
-      "sha256": "02037cb8dc1ef307a3beab9a26acbbba78e44b1587dcfdf8e88c44bb31011fc4"
+      "sha256": "53a206c194b52b43252e81a07309329ced87bc9011b34edf92dfa140853abf59"
     },
     {
       "file": "Data/scar/scarutil.scar",

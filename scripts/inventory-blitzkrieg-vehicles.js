@@ -259,7 +259,8 @@ for (const upgrade of gated) if (!sellers[upgrade] && !rewards[upgrade]) problem
 const panelCells = {};
 const placed = [...inventory.flatMap(entry => [...entry.research, ...entry.submenu]), ...Object.keys(sellers), ...Object.keys(config.research_more ?? {})];
 for (const relative of [...new Set(placed)].sort()) {
-  const data = bkData(relative);
+  // A copy under the stock prefix is read where Blitzkrieg has it.
+  const data = bkData(relative) ?? bkData(relative.replace(COPIES.stock_prefix, ''));
   assert(data, `${relative}: not in Blitzkrieg's layers`);
   const bag = get(data, relative.startsWith('abilities/') ? 'ability_bag' : 'upgrade_bag');
   panelCells[relative] = config.button_cells?.[relative] ?? get(bag, 'ui_group_position');

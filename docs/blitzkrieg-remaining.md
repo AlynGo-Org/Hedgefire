@@ -8,7 +8,8 @@ Blitzkrieg's weapons ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)), its crewe
 
 Status: **all seven groups chosen by the owner on 2026-12-16** ([decisions](#decisions-owner-2026-12-16)); the commander
 trees of all four armies are built ([company-commanders.md](company-commanders.md)); groups 1 to 3, the stock tanks, the stock infantry and
-the new squads, are built and accepted ([1](#as-built-2026-12-18), [2](#as-built-2026-12-22), [3](#as-built-2026-12-23)); 5 and 6 come next, 4 last ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
+the new squads, are built and accepted ([1](#as-built-2026-12-18), [2](#as-built-2026-12-22), [3](#as-built-2026-12-23)); 5 and 6 are built
+([5](#as-built-2026-12-23-1), [6](#as-built-2026-12-23-2)); 4 comes last ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
 
 ## Decisions (owner, 2026-12-16)
 
@@ -192,7 +193,7 @@ size and its conditions.
 Blitzkrieg's officers strengthen the squads around them; they, some half-tracks and the airborne HQ are points a squad
 can retreat to, and an officer can set a retreat point anywhere. It meets Hedgefire's smart retreat
 ([smart-retreat.md](smart-retreat.md)), which already sends a squad to the nearest place that reinforces it, so it
-would have to be designed together with it.
+would have to be designed together with it. Proposed on 2026-12-23, with the forward headquarters: [officers-and-retreat-points.md](officers-and-retreat-points.md).
 
 ## 5. Defensive buildings
 
@@ -200,10 +201,101 @@ US: the .50 cal nest, the 76 mm anti-tank and 105 mm howitzer emplacements, the 
 forms of the gun, howitzer, Bofors, mortar and Vickers emplacements. Wehrmacht: the heavy medic and repair bunkers, a stronger
 observation post.
 
+The commander trees brought the first and the last of these (2026-12-17 and 18). An inventory of what every builder can build in both games
+(2026-12-23) found the rest, below.
+
+**Decided (owner, 2026-12-23), after that inventory:** Blitzkrieg's structures come beside the stock ones, whose prices and strength stay and which
+nobody loses; the stock guns (88, 25-pounder, 17-pounder, Bofors, 105 mm, Flakvierling) take Blitzkrieg's orders, as the stock tanks did; the Panzer
+Elite's Infantry Support Center, whose researches Hedgefire's buildings sell but for one, does not come: the one, Plane Refueling, does; groups 5
+and 6 are built and played together.
+
+### As built (2026-12-23)
+
+Settings: [config/defences-and-research.json](../config/defences-and-research.json), joined to the commander trees' as the tanks' and the infantry's are.
+
+| Army | New structure | Price (manpower, munitions, fuel) | Builder, condition |
+| --- | --- | --- | --- |
+| US | Machine Gun Emplacement with its team | 200, 15, 0 | 101st Airborne Engineers |
+| US | Quad .50 cal. M55, open; in an emplacement | 207, 0, 15; 237, 0, 20 | 101st Airborne Engineers, Airborne Company |
+| US | Slit Trench | free | 101st Airborne Engineers, 82nd |
+| US | Teller Mines | 0, 45, 0 | Engineers, Combat Engineers: Armor Company, after their research |
+| British | Bofors 40 mm, open | 221, 0, 15 | Sappers, with a Field Support Truck |
+| British | 25-pounder, open | 375, 0, 43 | Sappers: Royal Canadian Artillery, with an Armor Command Truck |
+| British | Road Blocks | free | Sappers: Royal Engineers, their node 32 |
+| Wehrmacht | MG42 Emplacement | 308, 0, 0 | Pioneers |
+| Wehrmacht | Slit Trench; Triage Center; Stock Mine 43 | free; 180, 0, 0; 0, 15, 0 | Pioneers (the mine not with the Defensive Doctrine, which has the S-mine) |
+| Wehrmacht | 20 mm Flak 38, open; in an emplacement | 210, 0, 10; 258, 0, 20 | Pioneers: Defensive Doctrine (the emplacement with the second phase) |
+| Wehrmacht | Emplaced Pak 38, Pak 40, Pak 43, le.IG 18 | 210, 0, 15; 233, 0, 20; 311, 0, 50; 272, 0, 15 | the 251 half-track with the PzB 41: a Krieg Barracks; the third phase; that and the Defensive node 31; the second phase |
+| Panzer Elite | Slit Trench | free | Panzer Grenadiers, Luftwaffe pioneers, paratroopers, mountain troops, saboteurs |
+| Panzer Elite | MG42 Emplacement | 308, 0, 0 | Assault Pioneers |
+| Panzer Elite | Stock Mine 43; S-mine | 0, 15, 0 | Assault Pioneers; saboteurs: Scorched Earth |
+| Panzer Elite | Flakvierling 38 Emplacement | 360, 0, 35 | Luftwaffe pioneers |
+| Panzer Elite | Mines, incendiary trap, road blocks, trench | 0, 15 to 45, 0; free | Bergetiger: Scorched Earth |
+
+- **The stock things have new builders**, as in Blitzkrieg: the 101st's engineers the observation post, wire, sandbags, mine and Triage Center; the Sappers
+  the Vickers and mortar emplacements and the Casualty Clearing Station, which the infantry keeps; the SAS the trench, mine and detector; the Assault
+  Pioneers wire, sandbags, road blocks and Teller mine; the Panzer Grenadiers sandbags.
+- **The menus.** A build menu shows eleven things, and a twelfth is not there
+  ([measured](blitzkrieg-architecture.md#measured-in-game)). So the US open howitzer stands in the headquarters menu too, the Combat Engineers have a menu of
+  their own (all but the Medic Station), the Sappers a second menu with the 17-pounder, Bofors and 25-pounder emplacements, as in Blitzkrieg, and the Pioneers
+  a third, in cell 10, with the machine gun, the guns and their emplacements. Both squads' page button stands in cell 11, for the layout puts the demolitions'
+  button in cell 10 whatever a squad's files say, over what stands there; their Drop buttons and the thrown mine went to the second page, over the build menus the
+  first page has.
+- **Every squad's card is checked now** (`scripts/check-card-cells.js`): no order in a cell the card does not show, over a build menu of the first page, or in the cell of the page
+  button, the demolitions or another order that always shows. It found the anti-tank Drop buttons of four builders with two menus over the second (the 101st's
+  engineers, both Royal Engineer Sappers, the Luftwaffe pioneers: now cell 12), and ten vehicles, most of them as in Blitzkrieg, with two orders in one cell, so that one was never
+  seen: the Marder III's and the Hummel's lockdown, the rapid fire of two Panzer IVs, the smoke of the Tiger aces, the Jagdtiger, the Chaffee and the M20, the Chaffee's
+  field repairs (each now has a cell of its own; the Sherman keeps the stock smoke alone, of two).
+- **Two defects of the commander trees went with it:** the Infantry Company's .50 cal nest was the twelfth of its menu and could not be built; the 101st's engineers
+  had a second menu with nothing in it, and only the M2 mine in the first.
+- **The stock guns' orders.** The 88 (Wehrmacht and Panzer Elite): PzGr. 40, high explosive rounds, direct fire, and the Wehrmacht's an artillery salvo; the US
+  105 mm: a HEAT round and smoke; the 25-pounder: an aimed salvo at a marked target and direct fire at the ground (Royal Canadian Artillery); the Bofors
+  and the Flakvierling: anti-aircraft cover; smoke over the Bofors and the 17-pounder; and the cheaper barrages of the artillery nodes on the howitzers and mortars.
+  The Bergetiger builds, lays smoke, throws a smoke screen and follows.
+- **An emplacement holds the squad it comes with** only if the squad's hold type is one it takes, and the stock crews have none: beside the 88 mm's and the 105 mm's, the
+  Flakvierling's emplacement therefore takes Blitzkrieg's squad and gun (copies, with the stock gun's numbers). Until then its gun stood beside it, manned and firing, so that only
+  a picture showed it; the vehicles build refuses such an emplacement now.
+- **The AI** puts up each of these, and those of the commander trees, by its own choice (`ai_defences`, all four armies); in a game few of them, as of the stock ones
+  ([ai-usage.md](ai-usage.md#design)).
+- **Hard to see, as in Blitzkrieg:** the Stock Mine 43 and the Panzer Elite's S-mine lie under a few pebbles, for their owner too.
+- **Rulings.** Not twice: Blitzkrieg's M1A1 and Hawkins mines are, on the stock scale, the stock mine; its open 105 mm, 88 mm and Flakvierling the stock guns; its heavy
+  MG42 bunker the stock bunker with its MG42. Not reachable in Blitzkrieg either (misspelt menus): the Pioneers' 120 mm mortar bunker, the Volksgrenadiers'
+  trench. An emplacement never costs less than its open gun: the 105 mm ones of the trees went from 333 manpower and 35 fuel to the stock 25-pounder emplacement's
+  450 and 75, the open German one from 20 fuel to 43. The emplaced le.IG 18 waits for the second phase, which Blitzkrieg asks for in a slot the game does not read.
+  The forward Airborne HQ and the HQ glider wait for group 4.
+- **Cases:** `defences` (each structure built by its builder, refused before its condition, its crew in it, firing; each order; `--part looks` a picture of each), `ai_defences`, `ui_build_menus`
+  ([plan](plans/2026-12-23-defences-and-research.md#run-record)); manual scene `--play defences --race <army>`, for both groups.
+
 ## 6. Building research
 
 Bigger Wehrmacht squads, healing in the HQ's sector, repair engineers that leave the tank buildings, fuel supply of the
 US Supply Yard, sandbags and the turret .50 cal for the Shermans, stronger mines and demolitions.
+
+### As built (2026-12-23)
+
+At Blitzkrieg's prices, in the building Blitzkrieg sells it in where a cell is free, else in another (the HQs and the British command truck are full); no button moved.
+Settings: `research_more`, `button_cells`, `submenu_research` and `research_cells` of [config/blitzkrieg-vehicles.json](../config/blitzkrieg-vehicles.json).
+
+| Army | Research | Building, cell | Price (manpower, munitions, fuel) | What it does |
+| --- | --- | --- | --- | --- |
+| US, Wehrmacht | Medical Supplies for the HQ Sector | Weapons Support Center, Quarters: 10 | 150, 30, 0 | soldiers near the HQ heal |
+| US | Weapon Mass Production (Infantry), 101st Weapon Supply (Airborne) | Weapons Support Center: 11 | 100, 80, 0 | cheaper weapon packages, by Blitzkrieg's share of the price |
+| US | Sandbags, then Side Sandbags (Armor) | Weapons Support Center: 11 | 300, 0, 20 each | Shermans 10 % stronger; the M4A3s better against shells and slower |
+| US | M6A3C Bazooka (Infantry), Teller Mines (Armor) | Supply Yard: 4 | 100, 40, 0; 100, 30, 0 | the Rangers' and anti-tank squads' better bazookas; the mine |
+| US | Fuel Supply, Improved Fuel Supply (Armor), Level 3 Production | Supply Yard: 5, 6, 3 | 75, 0, 25; 150, 0, 35; 150, 0, 50 | 5 fuel a minute more each; a third less fuel upkeep |
+| US | Repair Engineers | Tank Depot, second page: 8 | 0, 75, 0 | four engineers repair damaged vehicles near it |
+| British | Artillery Munition Supply I, II (Royal Canadian Artillery) | Field Support Truck, second page: 10 | 100, 0, 30; 120, 0, 50 | a quarter less munition upkeep each |
+| British | Littlejohn Adaptors (Commandos) | Armor Command Truck: 10 | 100, 0, 30 | every 2-pounder Tetrarch has the adaptor |
+| Wehrmacht | Demolitions | Quarters: 8 | 100, 30, 0 | Pioneers plant charges on buildings and bridges |
+| Wehrmacht | Increased Squad Size I, II (Terror), Fortify the Perimeter (Defensive) | Kampfkraft Centre: 7 | 160, 0, 0 each; 150, 0, 10 | bigger Volkssturm squads; machine guns on the base buildings |
+| Wehrmacht | Repair Engineers | Sturm Armory: 9; Panzer Command: 10 | 0, 75, 0 | two engineers, as the US |
+| Panzer Elite | Repair Engineers | both tank Kommands, second page: 8 | 0, 75, 0 | the same |
+| Panzer Elite | Plane Refueling (Luftwaffe) | Kampfgruppe Kompanie, second page: 4 | 230, 40, 0 | an air strike costs 30 to 40 munitions less and 15 to 20 fuel more, the reconnaissance flight 10 less and 5 more |
+
+- **Rulings.** The turret .50 cal research does not come: it would only lock what Hedgefire's tanks sell freely. The US mine research opens the Armor Company's Teller mine
+  and shows to it alone. Level 3 Production is Blitzkrieg's own: the stock game has a file of that name, which nothing sells.
+- **Cases:** `building_research` (refused to another company, bought at its price, its effect before and after), `pioneer_demolitions` (the Pioneers' charge, ordered by posted
+  clicks as a player does: planted, paid, set off), `ui_building_research` (the panels).
 
 ## 7. The commander trees
 

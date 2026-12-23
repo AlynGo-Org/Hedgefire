@@ -29,7 +29,9 @@ const abilityRelative = (type, cell) => `abilities/hedgefire_drop_${type}_${cell
 const removalRelative = item => `abilities/hedgefire_drop_remove_${path.basename(item, '.rgd')}.rgd`;
 const markRelative = type => `upgrade/hedgefire_drop_order_${type}.rgd`;
 const companionRelative = pkg => pkg.replace(/([^/]+)\.rgd$/, 'hedgefire_$1_more.rgd');
-const DROP = /^abilities\\hedgefire_drop_[a-z0-9_]+_\d+\.lua$/;
+const DROP = /^abilities\\hedgefire_drop_[a-z0-9_]+_\d+(?:_p2)?\.lua$/;
+// A Drop button's cell and page: a number on the first page, "7_p2" on the second.
+const placeOf = cell => ({cell: parseInt(cell, 10), page: /_p2$/.test(cell) ? 2 : 1});
 const COMPANION = /\\hedgefire_[a-z0-9_]+_more\.lua$/;
 const GROUPED = new Set(config.one_of.flat().map(toRef));
 
@@ -130,6 +132,8 @@ function takenCells(data) {
   if (optional(data, 'squad_plant_demolition_ext')) hard.add(config.cells.demolitions);
   const soldiers = tables(optional(optional(data, 'squad_loadout_ext'), 'unit_list'))
     .map(entry => optional(optional(entry.value, 'type'), 'type')).filter(ebp => typeof ebp === 'string' && ebp.endsWith('.lua'));
+  // A builder's menus, which hid the Drop buttons of the squads with two (scripts/check-card-cells.js, 2026-12-23).
+  for (const cell of commandCards.MENU_CELLS.slice(0, commandCards.menusOf(soldiers.map(ebp => fileData(toRelative(ebp)))))) hard.add(cell);
   const entityAbilities = [...new Set(soldiers)].flatMap(ebp => optional(optional(fileData(toRelative(ebp)), 'ability_ext'), 'abilities')?.entries ?? []);
   for (const entry of [...(optional(optional(data, 'squad_ability_ext'), 'abilities')?.entries ?? []), ...entityAbilities]) {
     if (typeof entry.value !== 'string' || !entry.value.endsWith('.lua') || DROP.test(entry.value)) continue;
@@ -216,4 +220,4 @@ function strip(data) {
   return copy;
 }
 
-module.exports = {config, toRef, toRelative, fileData, inScope, slotsFor, soldierRows, cellsFor, apply, strip, abilityRelative, removalRelative, markRelative, companionRelative};
+module.exports = {config, placeOf, toRef, toRelative, fileData, inScope, slotsFor, soldierRows, cellsFor, apply, strip, abilityRelative, removalRelative, markRelative, companionRelative};

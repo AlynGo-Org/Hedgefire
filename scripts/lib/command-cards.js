@@ -20,6 +20,14 @@ const lib = require('./rgd-edit');
 
 const config = lib.readConfig('command-cards.json');
 const MARK = 'upgrade\\ability_lock_out_submenue.lua';
+// Where the card shows a squad's build menus, the first to the third (scripts/build-command-card.py), on both pages; and how many it shows of a
+// squad of these men, each with its menus' count: those every one of them has. A machine gun team's gun and the Commando Captain build
+// nothing, and their squads have no menu (ui_build_menus, 2026-12-23).
+const MENU_CELLS = [6, 7, 10];
+const menusOf = men => {
+  const counts = men.map(man => (get(get(man, 'engineer_ext'), 'construction_menus')?.entries ?? []).filter(entry => get(entry.value, 'construction_type')).length);
+  return counts.length ? Math.min(...counts) : 0;
+};
 const NONE = 'requirements\\required_none.lua';
 const get = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
 const toRef = relative => relative.replace(/\.rgd$/, '.lua').replaceAll('/', '\\');
@@ -138,5 +146,5 @@ const holdsVariant = (relative, order, table) => { const card = config.variants[
 // Variant file -> the order it stands for.
 const variants = () => new Map(Object.values(config.variants).flatMap(orders => Object.entries(orders).map(([order, card]) => [variantName(order, card), order])));
 
-module.exports = {config, holdsVariant, variants, onSecondPage, MARK, setCard, edit, applyUnit, variantFiles, variantName, namesMark, get, bagOf,
+module.exports = {config, MENU_CELLS, menusOf, holdsVariant, variants, onSecondPage, MARK, setCard, edit, applyUnit, variantFiles, variantName, namesMark, get, bagOf,
   files: () => [...new Set([...Object.keys(config.cells), ...units])].filter(relative => fs.existsSync(path.join(lib.vanilla, relative))).sort()};

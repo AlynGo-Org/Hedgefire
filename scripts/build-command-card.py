@@ -1,9 +1,11 @@
 """Hedgefire's command card layout: workspace/Hedgefire/Data/game/taskbar.lua, the stock file with one change of Blitzkrieg's.
 
-The stock card shows a squad's build menu in cell 5 (a second menu in 6). Blitzkrieg moved it to 6 (and 7) and gave cell 5 to
+The stock card shows a squad's build menu in cell 5 (a second and a third menu in 6). Blitzkrieg moved it to 6 (and 7) and gave cell 5 to
 Hold Position, which every one of its infantry squads has; on the stock card that order covered the menu, so that Blitzkrieg's
 copied squads could build nothing (seen 2026-12-22: the Combat Engineers, the Royal Engineer Sappers' first menu). The squad's own
-hold fire toggle, whose cell the menu takes, moves from 6 to 7, as there. A building's card (entity_commands) stays.
+hold fire toggle, whose cell the menu takes, moves from 6 to 7, as there. A third menu, which only Hedgefire's Pioneers have
+(their guns and emplacements, 2026-12-23), stands in cell 10: their demolitions, which the layout holds there, cover it on the card's
+second page alone. Cell 3 is Attack Ground's once a squad has a flamethrower. A building's card (entity_commands) stays.
 docs/blitzkrieg-remaining.md, group 2; the orders' cells: config/command-cards.json.
 
   python scripts/build-command-card.py --write | --check
@@ -21,7 +23,7 @@ ARCHIVE = KIT.parent / 'WW2/Archives/WW2Data.sga'
 SQUAD_COMMANDS = b'squad_commands = '
 CHANGES = (
     (b'uilist = { command_buttons[5], command_buttons[6], command_buttons[6] },',
-     b'uilist = { command_buttons[6], command_buttons[7], command_buttons[7] },'),
+     b'uilist = { command_buttons[6], command_buttons[7], command_buttons[10] },'),
     (b'{ bind = "command_toggle_camouflage", ui = command_buttons[6],',
      b'{ bind = "command_toggle_camouflage", ui = command_buttons[7],'),
 )

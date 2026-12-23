@@ -24,7 +24,7 @@ local TANKS = {
 	allies = {
 		{squad = AV .. "m4_sherman_squad", always = {"tankmoving_penalties", "vehicle_cover_ability_infantry"}, orders = {
 			{"ally_direct_fire"},
-			{"defensive_smokecloud_sherman_m4", 15, at = "self", needs = {AR .. "armory_upgrade_smoke_screen"}},
+			{"defensive_smokecloud", 50, at = "self", needs = {AR .. "armory_upgrade_smoke_screen"}},
 			{"allies_sherman_m4_ammo_he", buys = {AU .. "allies_squad_item_75mm_he_mode_slot2"}},
 			{"ally_sherman_suppression_ability", 40, buys = {AU .. "allies_50cal_sherman_turret_mount"}}}},
 		{squad = AV .. "m10_tank_destroyer", always = {"tankmoving_penalties", "vehicle_cover_ability_infantry"}, orders = {

@@ -1,6 +1,6 @@
 {
   "design": "docs/blitzkrieg-remaining.md#2-abilities-and-packages-of-the-infantry",
-  "note": "Cells 5 to 12 hold orders: 5 Hold Position, 6 (and 7) the build menu since scripts/build-command-card.py, 8 Sprint, 10 on squads that plant demolitions the charge. page: 1 the card as it opens, 2 behind the Special Abilities button (upgrade/ability_lock_out_submenue marks the squad while it shows), 0 or none both. cells: stock orders and packages that move wherever they are used. copies: Blitzkrieg's, by its own path. variants: an order one unit shows at a cell of its own, where others keep it as it is. shown_with: the page button shows only with one of these. hidden_with: the order gives way to another of the same cell. held: the order asks for a weapon in hand, not for the package. removed: what a unit loses. drop_cells: where the squad's Drop buttons stand, where the rule of scripts/lib/squad-weapons.js finds no free pair. The Commando machine gun team's ambush goes, for Blitzkrieg misspells its reference, so that no player ever saw it there, and its fire mode has the cell. The Assault Squad's page button goes, for nothing stands on its second page, and its grenade has the cell; the Tank Hunters' Panzer Grenadiers lose Blitzkrieg's second warning shot, the twin of the stock one that stands there. An order a squad's retreat switches off by name (squad_retreat_ext) moves in place (cells) and gets no variant.",
+  "note": "Cells 5 to 12 hold orders: 5 Hold Position, 6 (7, 10) the build menus since scripts/build-command-card.py, 8 Sprint, 10 on squads that plant demolitions the charge, wherever their files put it (the layout holds the cell). An order shows in no cell below 5 (the taskbar's screen has no such button), and 3 is Attack Ground's on a squad with a flamethrower. An order lies over a build menu of its cell, which is allowed on the second page alone, the first page having the menu; nothing may share the page button's cell or the charge's: scripts/check-card-cells.js (2026-12-23: the Pioneers' and the Sappers' page button lay under the charge). page: 1 the card as it opens, 2 behind the Special Abilities button (upgrade/ability_lock_out_submenue marks the squad while it shows), 0 or none both. cells: stock orders and packages that move wherever they are used. copies: Blitzkrieg's, by its own path. variants: an order one unit shows at a cell of its own, where others keep it as it is. shown_with: the page button shows only with one of these. hidden_with: the order gives way to another of the same cell. held: the order asks for a weapon in hand, not for the package. removed: what a unit loses. drop_cells: where the squad's Drop buttons stand (\"7_p2\": cell 7 of the second page), where the rule of scripts/lib/squad-weapons.js finds no free pair. The Commando machine gun team's ambush goes, for Blitzkrieg misspells its reference, so that no player ever saw it there, and its fire mode has the cell. The Assault Squad's page button goes, for nothing stands on its second page, and its grenade has the cell; the Tank Hunters' Panzer Grenadiers lose Blitzkrieg's second warning shot, the twin of the stock one that stands there. An order a squad's retreat switches off by name (squad_retreat_ext) moves in place (cells) and gets no variant.",
   "marks": {
     "template": "upgrade/ability_lock_out.rgd",
     "files": [
@@ -17,6 +17,9 @@
     },
     "abilities/cut_wires.rgd": {
       "cell": 11
+    },
+    "abilities/repair_ability_bergtiger.rgd": {
+      "cell": 7
     },
     "abilities/mortar_hold_fire.rgd": {
       "cell": 7
@@ -81,11 +84,11 @@
       "page": 1
     },
     "abilities/cut_wires_axis.rgd": {
-      "cell": 11,
+      "cell": 12,
       "page": 2
     },
     "abilities/salvage_wreck_ability.rgd": {
-      "cell": 11,
+      "cell": 12,
       "page": 1
     },
     "abilities/repair_ability_pe.rgd": {
@@ -220,17 +223,17 @@
     },
     "ebps/races/allies_commonwealth/soldiers/sapper.rgd": {
       "abilities/cut_wires.rgd": {
-        "cell": 11,
+        "cell": 8,
         "page": 2
       },
       "abilities/ally_throw_mine.rgd": {
-        "cell": 12,
+        "cell": 6,
         "page": 2
       }
     },
     "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd": {
       "abilities/squad_submenue.rgd": {
-        "cell": 7
+        "cell": 11
       }
     },
     "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd": {
@@ -288,7 +291,7 @@
         "page": 2
       },
       "abilities/squad_submenue.rgd": {
-        "cell": 10
+        "cell": 11
       }
     },
     "sbps/races/axis/soldiers/knights_cross_holder.rgd": {
@@ -367,6 +370,65 @@
         "cell": 11,
         "page": 2
       }
+    },
+    "ebps/races/axis/soldiers/pioneer.rgd": {
+      "abilities/ally_throw_mine.rgd": {
+        "cell": 6,
+        "page": 2
+      }
+    },
+    "ebps/races/allies/vehicles/m24_chaffee.rgd": {
+      "abilities/allied_armor_self_heal.rgd": {
+        "cell": 7
+      },
+      "abilities/defensive_smokecloud.rgd": {
+        "cell": 11
+      }
+    },
+    "ebps/races/allies/vehicles/m20_command_vehicle.rgd": {
+      "abilities/axis_command_piv_smoke_barrage.rgd": {
+        "cell": 10
+      }
+    },
+    "ebps/races/axis_panzer_elite/vehicles/hummel.rgd": {
+      "abilities/pe_lockdown_hummel_rapidfire.rgd": {
+        "cell": 11
+      }
+    },
+    "ebps/races/axis_panzer_elite/vehicles/marderiii.rgd": {
+      "abilities/pe_lockdown_marder_iii_at.rgd": {
+        "cell": 11
+      }
+    },
+    "ebps/races/axis/vehicles/panzer_iv_ausf_e.rgd": {
+      "abilities/pe_lockdown_panzeriv_rapid_fire.rgd": {
+        "cell": 10
+      }
+    },
+    "ebps/races/axis_panzer_elite/vehicles/panzer_iv_stubby_th.rgd": {
+      "abilities/pe_lockdown_panzeriv_rapid_fire.rgd": {
+        "cell": 10
+      }
+    },
+    "ebps/races/axis/vehicles/tiger_ace_reward.rgd": {
+      "abilities/king_tiger_tank_smoke_barrage.rgd": {
+        "cell": 11
+      }
+    },
+    "ebps/races/axis_panzer_elite/vehicles/jagdtiger.rgd": {
+      "abilities/king_tiger_tank_smoke_barrage.rgd": {
+        "cell": 11
+      }
+    },
+    "ebps/races/axis_panzer_elite/vehicles/tiger_ace.rgd": {
+      "abilities/king_tiger_tank_smoke_barrage.rgd": {
+        "cell": 11
+      }
+    },
+    "ebps/races/axis_panzer_elite/vehicles/tiger_ace_henschel.rgd": {
+      "abilities/king_tiger_tank_smoke_barrage.rgd": {
+        "cell": 11
+      }
     }
   },
   "removed": {
@@ -419,8 +481,8 @@
       11
     ],
     "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd": [
-      11,
-      11
+      "7_p2",
+      "7_p2"
     ],
     "sbps/races/axis/soldiers/grenadier_squad.rgd": [
       12,
@@ -431,8 +493,8 @@
       12
     ],
     "sbps/races/axis/soldiers/pioneer_squad.rgd": [
-      12,
-      12
+      "7_p2",
+      "7_p2"
     ],
     "sbps/races/axis/soldiers/knights_cross_holder.rgd": [
       12,
@@ -465,6 +527,41 @@
     "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd": [
       12,
       12
+    ],
+    "sbps/races/allies/soldiers/airborne_engineer_reinforcement.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_build.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_glider.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.rgd": [
+      12,
+      12
     ]
-  }
+  },
+  "same_cell": [
+    [
+      "abilities/repair_ability_pe.rgd",
+      "abilities/repair_ability_pe_improved.rgd"
+    ],
+    [
+      "abilities/commonwealth_apds_comet.rgd",
+      "abilities/commonwealth_comet_apds.rgd"
+    ],
+    [
+      "abilities/commonwealth_suppression_break.rgd",
+      "abilities/hmg_mode_switch.rgd"
+    ],
+    [
+      "abilities/ally_fireup_ability_airborne.rgd",
+      "abilities/ally_sprint_ability.rgd"
+    ]
+  ],
+  "same_cell_note": "Orders two of which may stand in one cell of one page though both always show, which scripts/check-card-cells.js refuses otherwise: the Panzer Elite's repair, which a research swaps for the better one; the Comet's two forms of one APDS shot, as in Blitzkrieg; and two squads no player gets (the stock Commando machine gun team, the airborne drop's helper)."
 }

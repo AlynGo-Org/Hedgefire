@@ -1,0 +1,250 @@
+-- Case: Blitzkrieg's building research (docs/blitzkrieg-remaining.md, group 6; plan docs/plans/2026-12-23-defences-and-research.md), for the
+-- army that plays.
+--   python scripts/run-runtime-test.py building_research --race allies --enemy-race axis
+--   (and --race allies_commonwealth --enemy-race axis; --race axis --enemy-race allies; --race axis_panzer_elite --enemy-race allies)
+-- Each research is refused to the wrong company, bought in its building at its price, and does what it says: what it changes is read before and
+-- after (the Pioneers' charges, which only a click plants: pioneer_demolitions). That each has a cell of its own, beside the buttons that were
+-- there, is for the eye: ui_building_research.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 3600
+
+local US, UV, UB, CW, CV = "allies/soldiers/", "allies/vehicles/", "allies/buildings/", "allies_commonwealth/soldiers/", "allies_commonwealth/vehicles/"
+local WM, WV, WB, PE, PV, PB = "axis/soldiers/", "axis/vehicles/", "axis/buildings/", "axis_panzer_elite/soldiers/", "axis_panzer_elite/vehicles/", "axis_panzer_elite/buildings/"
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local race = Player_GetRaceName(me)
+local part = tostring(TZ_PART or "")
+local groups = 0
+local function sbp(name) return BP_GetSquadBlueprint("sbps/races/" .. name .. ".lua") end
+local function ebp(name) return BP_GetEntityBlueprint("ebps/races/" .. name .. ".lua") end
+local function ubp(name) return BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua") end
+local function short(path) return (string.gsub(path, "^.*/", "")) end
+local function spawn(player, squad, at)
+	groups = groups + 1
+	local sg = SGroup_Create("tz_res_" .. groups)
+	Util_CreateSquads(player, sg, sbp(squad), at)
+	return sg
+end
+local function first(sg) return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+-- A building sells only where its player has supply: spots there, apart from each other and from what stands.
+local SPOTS, places, buildings = {}, 0, {}
+local function findSpots()
+	local standing = {}
+	EGroup_ForEach(Player_GetEntities(me), function(gid, idx, entity) table.insert(standing, Entity_GetPosition(entity)) end)
+	for dx = -30, 110, 10 do
+		for dz = -100, 100, 10 do
+			local at = TZ_NearStart(dx, dz)
+			local clear = World_IsInSupply(me, at) and World_DistancePointToPoint(at, TZ_NearStart(45, 0)) > 22 and World_DistancePointToPoint(at, TZ_NearStart(9, 9)) > 14
+			for _, other in ipairs(standing) do if World_DistancePointToPoint(at, other) < 20 then clear = false end end
+			for _, other in ipairs(SPOTS) do if World_DistancePointToPoint(at, other) < 24 then clear = false end end
+			if clear then table.insert(SPOTS, at) end
+		end
+	end
+	TZ_Log("info", table.getn(SPOTS) .. " spots in supply")
+end
+local function building(name)
+	if buildings[name] == nil then
+		places = places + 1
+		groups = groups + 1
+		buildings[name] = EGroup_Create("tz_res_" .. groups)
+		if SPOTS[places] == nil then TZ_Log("info", "no spot in supply for " .. name) end
+		Util_CreateEntities(me, buildings[name], ebp(name), SPOTS[places] or TZ_NearStart(20, 28 * places - 70), 1)
+		EGroup_SetInvulnerable(buildings[name], true)
+	end
+	return buildings[name]
+end
+
+-- What a research changes, read before and after it: read() gives a number (or nil while it cannot), changed(before, after) judges.
+local more = function(before, after) return after > before end
+local less = function(before, after) return after < before end
+-- Something of a fresh squad, 4 s after it comes (what a research gives a squad takes a moment).
+local function of(squad, look)
+	local state = {}
+	return {prepare = function() state.sg = spawn(me, squad, TZ_NearStart(45, 0)) end, settle = 4, read = function()
+		local ok, value = pcall(look, first(state.sg))
+		SGroup_DestroyAllSquads(state.sg)
+		if not ok then error(value) end
+		return value
+	end}
+end
+local function healthOf(squad) return of(squad, function(one) return Entity_GetHealthMax(Squad_EntityAt(one, 0)) end) end
+local function rate(resource) return {read = function() return Player_GetResourceRate(me, resource) end, wait = 6} end
+local function price(upgrade, resource) return {read = function() return Player_GetUpgradeCost(me, ubp(upgrade), resource) end} end
+local function sizeOf(squad) return of(squad, Squad_GetMax) end
+-- A hurt squad or vehicle beside a place gets better by itself: how much in `seconds`.
+local function mends(squad, at, share, seconds)
+	local state = {}
+	return {prepare = function()
+		state.sg = spawn(me, squad, at())
+		SGroup_SetAvgHealth(state.sg, share)
+	end, settle = seconds, read = function()
+		local health = SGroup_CountSpawned(state.sg) > 0 and SGroup_GetAvgHealth(state.sg) or 0
+		SGroup_DestroyAllSquads(state.sg)
+		return health
+	end, changed = function(before, after) return after > before + 0.05 end}
+end
+-- What the player earns while units that cost upkeep stand on the field (step "ready" gives him an income: a net one stops at 0).
+local function earnsWith(squad, count, resource)
+	local state = {}
+	return {prepare = function()
+		state.sg = spawn(me, squad, TZ_NearStart(45, 0))
+		for i = 2, count do Util_CreateSquads(me, state.sg, sbp(squad), TZ_NearStart(45, 10 * i - 40)) end
+	end, settle = 8, read = function()
+		local rate = Player_GetResourceRate(me, resource)
+		SGroup_DestroyAllSquads(state.sg)
+		return rate
+	end}
+end
+-- The munitions a call over the battlefield takes. The second waits until the first has recharged: refused, it takes none, which is not
+-- cheaper (run 20261223T182931Z passed so).
+local function callTakes(ability, recharge)
+	local state = {}
+	return {rested = function() return state.called == nil or World_GetGameTime() - state.called > recharge end,
+		prepare = function() state.held = Player_GetResource(me, RT_Munition) end, order = function()
+		state.called = World_GetGameTime()
+		Cmd_Ability(me, BP_GetAbilityBlueprint("abilities/" .. ability .. ".lua"), TZ_NearStart(60, 0), TZ_NearStart(80, 0), false)
+	end, settle = 2, read = function() return state.held - Player_GetResource(me, RT_Munition) end,
+		changed = function(before, after) return after > 0 and after < before end}
+end
+local function near(name, dx, dz) return function()
+	local at = EGroup_GetPosition(building(name))
+	return World_Pos(at.x + dx, at.y, at.z + dz)
+end end
+
+-- {upgrade, building, cost {manpower, munitions, fuel}, company, needs = upgrades held first, held = "building" where the building itself holds it, effect, note}
+local HOME = function() return TZ_NearStart(9, 9) end
+local RESEARCH = {
+	allies = {
+		{"ability_hq_sector_healing", UB .. "support_weapons", {150, 30, 0}, effect = mends(US .. "rifleman_squad", HOME, 0.4, 12)},
+		{"allies/allies_resource_upgrade_fuel", UB .. "quarter_master", {75, 0, 25}, effect = rate(RT_Fuel)},
+		{"allies/allies_resource_upgrade_fuel_advanced", UB .. "quarter_master", {150, 0, 35}, company = "allied_armor", needs = {"allies/allies_resource_upgrade_fuel"}, effect = rate(RT_Fuel)},
+		{"allies/hedgefire_bk_allies_resource_upgrade_more_advanced", UB .. "quarter_master", {150, 0, 50}, needs = {"allies/allies_resource_upgrade", "allies/allies_resource_upgrade_advanced"}, effect = earnsWith(UV .. "m36_jackson_tank_destroyer", 6, RT_Fuel)},
+		{"allies/armory_sherman_sandbags", UB .. "support_weapons", {300, 0, 20}, company = "allied_armor", stands = {UB .. "motorpool"}, needs = {"allies/research/tank_depot_upgrade"}, effect = healthOf(UV .. "m4_sherman_squad")},
+		{"allies/armory_sherman_sandbags_side", UB .. "support_weapons", {300, 0, 20}, company = "allied_armor", stands = {UB .. "motorpool"}, needs = {"allies/armory_sherman_sandbags"}},
+		{"allies/armory_mines_m1a1", UB .. "quarter_master", {100, 30, 0}, company = "allied_armor"},
+		{"allies/allies_repair_facility_upg1", UB .. "2nd_motorpool", {0, 75, 0}, held = "building", effect = mends(UV .. "m4_sherman_squad", near(UB .. "2nd_motorpool", 18, 6), 0.4, 45)},
+		{"allies/armory_infantry_weapon_price", UB .. "support_weapons", {100, 80, 0}, company = "allied_infantry", stands = {UB .. "quarter_master"}, effect = price("allies/items/hedgefire_bk_allies_rifle_squad_suppression_package", RT_Munition), changed = less},
+		{"allies/armory_m9_m6a3c", UB .. "quarter_master", {100, 40, 0}, company = "allied_infantry", effect = of(US .. "ranger_team_at", function(one) return Squad_GetNumSlotItem(one, BP_GetSlotItemBlueprint("slot_item/allies_m9bazooka_m6a3c.lua")) end)},
+		{"allies/armory_airborne_weapon_price", UB .. "support_weapons", {100, 80, 0}, company = "allied_airborne", stands = {UB .. "quarter_master"}, effect = price("allies/items/allies_paratrooper_anti_tank_package", RT_Munition), changed = less},
+	},
+	allies_commonwealth = {
+		{"allies_cw/commonwealth_munition_upkeep_upgrade_basic", CV .. "soldiers_hq", {100, 0, 30}, company = "royal_canadian_artillery", effect = earnsWith(CV .. "25_pounder_artillery_squad_single", 6, RT_Munition)},
+		{"allies_cw/commonwealth_munition_upkeep_upgrade_advanced", CV .. "soldiers_hq", {120, 0, 50}, company = "royal_canadian_artillery", stands = {CV .. "armoured_hq"}, effect = earnsWith(CV .. "25_pounder_artillery_squad_single", 6, RT_Munition)},
+		{"allies_cw/commonwealth_global_tetrarch_littlejohn", CV .. "armoured_hq", {100, 0, 30}, company = "royal_commandos", stands = {CV .. "soldiers_hq"}, effect = of(CV .. "tetrarch_squad_build", function(one) return Squad_HasUpgrade(one, ubp("allies_cw/items/commonwealth_tetrarch_littlejohn_adapter")) and 1 or 0 end)},
+	},
+	axis = {
+		{"ability_hq_sector_healing", WB .. "basic_support", {150, 30, 0}, effect = mends(WM .. "volksgrenadier_squad", HOME, 0.4, 12)},
+		{"axis/sprengladungen", WB .. "basic_support", {100, 30, 0}},  -- the charge itself: pioneer_demolitions
+		{"axis/axis_repair_facility_upg1", WB .. "company_support_building", {0, 75, 0}, held = "building", effect = mends(WV .. "panzer_iv_squad", near(WB .. "company_support_building", 18, 6), 0.4, 45)},
+		{"axis/axis_repair_facility_panzerfabrik", WB .. "battalion_support_building", {0, 75, 0}, held = "building", effect = mends(WV .. "panzer_iv_squad", near(WB .. "battalion_support_building", 18, 6), 0.4, 45)},
+		{"axis/axis_upgrade_volksturm_squad_size_1", WB .. "quarter_master", {160, 0, 0}, company = "axis_propaganda", needs = {"axis/research/phase_2"}, effect = sizeOf(WM .. "volksstrum_squad")},
+		{"axis/axis_upgrade_volksturm_squad_size_2", WB .. "quarter_master", {160, 0, 0}, company = "axis_propaganda", needs = {"axis/research/phase_4"}, effect = sizeOf(WM .. "volksstrum_squad")},
+		{"axis/research/fortify_perimeter", WB .. "quarter_master", {150, 0, 10}, company = "axis_defense", effect = {prepare = function()
+			local at = EGroup_GetPosition(building(WB .. "basic_support"))
+			FORT = spawn(enemy, US .. "rifleman_squad", World_Pos(at.x + 18, at.y, at.z))
+			pcall(Squad_SetRetaliationPlan, first(FORT), "empty-plan")
+			pcall(Squad_SetReactionPlan, first(FORT), "empty-plan")
+		end, settle = 15, read = function()
+			local health = SGroup_CountSpawned(FORT) > 0 and SGroup_GetAvgHealth(FORT) or 0
+			SGroup_DestroyAllSquads(FORT)
+			return health
+		end}, changed = less},
+	},
+	axis_panzer_elite = {
+		{"axis/pe_repair_facility_upg1", PB .. "panzerjager_kommand", {0, 75, 0}, held = "building", effect = mends(PV .. "marderiii_squad", near(PB .. "panzerjager_kommand", 18, 6), 0.4, 45)},
+		{"axis/pe_repair_facility_upg1", PB .. "panzer_artillerie_kommand", {0, 75, 0}, held = "building", effect = mends(PV .. "marderiii_squad", near(PB .. "panzer_artillerie_kommand", 18, 6), 0.4, 45)},
+		{"axis_pe/upgrade_airstrike_cost", PB .. "kampfgruppe_kompanie", {230, 40, 0}, company = "pe_luftwaffe_support", needs = {"hedgefire_bk_pe_luftwaffe_support_00", "hedgefire_bk_pe_luftwaffe_support_02"},
+			effect = callTakes("panzer_elite_air_recon_ability", 65)},
+	},
+}
+local COMPANIES = {allies = {"allied_infantry", "allied_airborne", "allied_armor"}, allies_commonwealth = {"royal_commandos", "royal_engineers", "royal_canadian_artillery"},
+	axis = {"axis_blitzkrieg", "axis_defense", "axis_propaganda"}, axis_panzer_elite = {"pe_luftwaffe_support", "pe_tank_destroyer", "pe_scorched_earth"}}
+local function join(company)
+	for _, other in ipairs(COMPANIES[race]) do if other ~= company and Player_HasUpgrade(me, ubp(other)) then pcall(Player_RemoveUpgrade, me, ubp(other)) end end
+	if company and not Player_HasUpgrade(me, ubp(company)) then Cmd_InstantUpgrade(me, ubp(company)) end
+end
+local function other(company) for _, one in ipairs(COMPANIES[race]) do if one ~= company then return one end end end
+
+local steps = {{name = "ready", run = function()
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 20000) end
+	Player_SetMaxPopulation(me, CT_Personnel, 300)
+	Player_SetMaxPopulation(me, CT_Vehicle, 300)
+	AI_Enable(enemy, false)
+	FOW_RevealAll()
+	for _, resource in ipairs({RT_Munition, RT_Fuel}) do Modify_PlayerResourceRate(me, resource, 0.2, MUT_Addition) end
+	findSpots()
+	for _, item in ipairs(RESEARCH[race]) do
+		building(item[2])
+		for _, name in ipairs(item.stands or {}) do building(name) end
+	end
+	if race == "axis" then building(WB .. "platoon_support_building") end
+	pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+end}}
+for _, item in ipairs(RESEARCH[race]) do
+	local name = short(item[1]) .. " in " .. short(item[2])
+	if part == "" or string.find(name, part, 1, true) then
+		local state = {}
+		local function held()
+			if item.held == "building" then return Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(building(item[2]), 1), ubp(item[1])) end
+			return Player_HasUpgrade(me, ubp(item[1]))
+		end
+		local function look(which)
+			local effect = item.effect
+			if effect == nil then return end
+			if effect.rested then TZ_Append(steps, {{name = name .. ": " .. which .. ", recharged", poll = effect.rested, timeout = 120}}) end
+			if effect.prepare then TZ_Append(steps, {{name = name .. ": " .. which .. ", set", wait = 1, run = effect.prepare}}) end
+			if effect.order then TZ_Append(steps, {{name = name .. ": " .. which .. ", ordered", wait = 2, run = effect.order}}) end
+			TZ_Append(steps, {{name = name .. ": " .. which .. ", read", wait = effect.settle or effect.wait or 1, run = function()
+				local ok, value = pcall(effect.read)
+				state[which] = ok and value or nil
+				if not ok then TZ_Log("info", name .. ": " .. which .. ": " .. tostring(value)) end
+			end}})
+		end
+		TZ_Append(steps, {{name = name .. ": its company", wait = 2, run = function() join(item.company) for _, needed in ipairs(item.needs or {}) do Player_CompleteUpgrade(me, ubp(needed)) end end}})
+		if item.company then TZ_Append(steps, {
+			{name = name .. ": another company", wait = 1, run = function() join(other(item.company)) end},
+			{name = name .. ": asked by another", wait = 1, run = function()
+				state.purse = Player_GetResource(me, RT_Manpower)
+				Cmd_Upgrade(building(item[2]), ubp(item[1]), 1, false)
+			end},
+			{name = name .. ": refused", wait = 2, run = function()
+				TZ_Check(name .. ": refused to another company", not held() and state.purse - Player_GetResource(me, RT_Manpower) < item[3][1] / 2, "")
+				join(item.company)
+			end},
+		}) end
+		look("before")
+		TZ_Append(steps, {
+			{name = name .. ": bought", wait = 2, run = function()
+				state.purse = {Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition), Player_GetResource(me, RT_Fuel)}
+				state.paid = {0, 0, 0}
+				Cmd_Upgrade(building(item[2]), ubp(item[1]), 1, false)
+			end},
+			{name = name .. ": researched", poll = function()
+				for i, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do
+					local paid = state.purse[i] - Player_GetResource(me, resource)
+					if paid > state.paid[i] + 3 then TZ_Log("info", string.format("%s: resource %d: %.0f gone at %.1f", name, i, paid, World_GetGameTime())) end
+					state.paid[i] = math.max(state.paid[i], paid)
+				end
+				return held()
+			end, timeout = 160},
+			{name = name .. ": judged", run = function()
+				local right = held()
+				-- Income goes on while the price is paid: a few points less.
+				for i = 1, 3 do if math.abs(state.paid[i] - item[3][i]) > math.max(6, item[3][i] * 0.08) then right = false end end
+				TZ_Check(name .. ": bought at its price", right, string.format("held %s, paid %.0f manpower, %.0f munitions, %.0f fuel", tostring(held()), state.paid[1], state.paid[2], state.paid[3]))
+			end},
+		})
+		look("after")
+		if item.effect then TZ_Append(steps, {{name = name .. ": its effect", run = function()
+			local judge = item.changed or item.effect.changed or more
+			TZ_Check(name .. ": does what it says", state.before ~= nil and state.after ~= nil and judge(state.before, state.after), string.format("%s before, %s after", tostring(state.before), tostring(state.after)))
+		end}}) end
+		-- Its repair engineers would reach the tank beside the next building (run 20261223T175520Z: 0.96 before the second had any).
+		if item.held == "building" then TZ_Append(steps, {{name = name .. ": taken down", run = function()
+			EGroup_DestroyAllEntities(building(item[2]))
+			buildings[item[2]] = nil
+		end}}) end
+	end
+end
+TZ_Run(steps)

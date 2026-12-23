@@ -232,6 +232,14 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
+      "file": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_single.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun_single.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun_move.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
@@ -240,7 +248,15 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
+      "file": "ebps/races/axis/vehicles/50mm_pak38_stellung.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/75mm_leig18_stellung.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
@@ -248,7 +264,15 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
+      "file": "ebps/races/axis/vehicles/75mm_pak40_stellung.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
+      "file": "ebps/races/axis/vehicles/88mm_pak43_stellung.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
@@ -276,9 +300,9 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     }
   ],
-  "squads": 147,
+  "squads": 161,
   "capture_squads": 8,
-  "without_retreat": 107,
+  "without_retreat": 121,
   "scar": {
     "module": "Data/scar/hedgefire_crew_flight.scar",
     "import": "import(\"hedgefire_crew_flight.scar\")",
@@ -291,7 +315,7 @@
     },
     {
       "file": "ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd",
-      "sha256": "80987ed55845a130789ab7635352d8caf03d26cf97fd69dfc01fd9b704f150e1"
+      "sha256": "373ac9295d93ad817b6a18b28440cae24236ec81c0a713327f0294401710f940"
     },
     {
       "file": "ebps/gameplay/props/granatewerfer_34_81mm_pe_mortar.rgd",
@@ -323,15 +347,15 @@
     },
     {
       "file": "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
-      "sha256": "e8270230f2b1d9e9108b6c42bc0d927a6248b71becaf7bb8de11a2069dc9dcb3"
+      "sha256": "557dae39a31a3db052187867e57ea21117c3a6cc2b364b036fd8383e7aad0045"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery.rgd",
-      "sha256": "051ca2995b700639f225cdda6d4a382e755b5500a0838149cc25e25f3264a8d7"
+      "sha256": "c2038568dc8bb3d9a9ba2f2e94c9242fe72c8f1008d33dc825136f9f13467bda"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun.rgd",
-      "sha256": "78aad6d87d581d60da00ea75630be096315536b027e6768c49ba3b2222273d89"
+      "sha256": "2033bebb382fefeb51fb3e2c27b00cc693207642746d2f8c0f7495b4bc6e78aa"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/cw_6pounder_at_gun.rgd",
@@ -339,7 +363,7 @@
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun.rgd",
-      "sha256": "37a6e1a77df2849b0c09b6a070c3faea3e7a3169fc5ebe0b1d7857cca1f981d9"
+      "sha256": "f14a295bdd4afad0e528e043a873c3fa14c90ade15f6da9eb45ead2e081b0c9b"
     },
     {
       "file": "ebps/races/axis/vehicles/150mm_nebelwerfer.rgd",
@@ -355,7 +379,7 @@
     },
     {
       "file": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
-      "sha256": "bfeeffff7199143b18630cc651908ed8a93f3f6e3da37037c6a377a7843e62c0"
+      "sha256": "1a87d8b18f210196b0bff290483849495d4915d26ceb1db386fd5932316a4ee9"
     },
     {
       "file": "ebps/races/axis/vehicles/88mm_flak_36_at_sp_caen.rgd",
@@ -371,13 +395,13 @@
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
-      "sha256": "7526285318928ef3d93264c68775c74638840616bece9fbe4403b4aa45a25c87"
+      "sha256": "4bf6ef017fdc7474603098fd2f49ecec81df18dea0a45d4ef713cc78f2762613"
     }
   ],
   "data_files": [
     {
       "file": "Data/scar/hedgefire_crew_flight.scar",
-      "sha256": "9ad460b75deed9e99241928fdb585d504fddd06a5df9aa4752607cdc720fd2dd"
+      "sha256": "0f850fc2c6323612cfb88a888f5b3cc5c6497fdc7ff7f1a49e4e23ac436b90c1"
     },
     {
       "file": "Data/scar/scarutil.scar",

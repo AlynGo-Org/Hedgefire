@@ -1,0 +1,27 @@
+-- Probe: a way for an AI player's own script state to answer a case (docs/runtime-testing.md, "Asking the AI a question").
+--   python scripts/run-runtime-test.py probe_ai_answer --race allies --enemy-race axis
+-- Tried: a value AI_DoString returns; the text of an error raised in the AI's state, caught by pcall; whether that state goes on afterwards.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+local me, ai = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then ai = World_GetPlayerAt(i) end end
+local function try(name, code)
+	local result = {pcall(AI_DoString, ai, code)}
+	local parts = {}
+	for i = 1, table.getn(result) do table.insert(parts, type(result[i]) .. ":" .. tostring(result[i])) end
+	TZ_Log("info", name .. " -> " .. table.concat(parts, " | "))
+end
+TZ_Run({
+	{name = "returned", wait = 3, run = function()
+		try("return 5", "return 5")
+		try("return a string", "return 'defences ' .. table.getn(s_defend_structures)")
+		try("libraries", "return tostring(io) .. ' ' .. tostring(os) .. ' ' .. tostring(debug)")
+		try("a file", "if io then local f = io.open('hedgefire_ai_answer.txt', 'w') if f then f:write('here') f:close() end end")
+	end},
+	{name = "raised", wait = 2, run = function() try("error", "error('TZ-ANSWER defences ' .. table.getn(s_defend_structures))") end},
+	{name = "after it", wait = 2, run = function()
+		try("again", "error('TZ-AGAIN ' .. tostring(ai_assert) .. ' ' .. tostring(military_attackPercentage))")
+		try("wrong name", "return no_such_function()")
+	end},
+	{name = "over", wait = 5, run = function() TZ_Check("asked", true, "") end},
+})

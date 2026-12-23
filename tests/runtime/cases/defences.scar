@@ -1,0 +1,381 @@
+-- Case: Blitzkrieg's defences beside the stock ones (docs/blitzkrieg-remaining.md, group 5; plan docs/plans/2026-12-23-defences-and-research.md),
+-- for the army that plays.
+--   python scripts/run-runtime-test.py defences --race allies --enemy-race axis
+--   (and --race allies_commonwealth --enemy-race axis; --race axis --enemy-race allies; --race axis_panzer_elite --enemy-race allies)
+--   --part builds: only the building, --part guns: only the guns' orders, --part looks[-NAME]: only a picture of each thing once it stands (NAME alone)
+-- 1. Builds: phase by phase (a company, its nodes, the buildings and research a thing waits for), each builder puts up what is new in his menus, on
+--    a spot in supply; what must wait is refused before. The crew comes and stands in its emplacement, and the gun or machine gun hurts an enemy in
+--    front of it.
+-- 2. Guns: each order the stock guns and the new ones gained is carried out: paid, or the gun doing it.
+-- That everything has a cell in its menu is for the eye: ui_build_menus.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 3600
+
+local US, UV, UB = "allies/soldiers/", "allies/vehicles/", "allies/buildings/"
+local CW, CV, CB = "allies_commonwealth/soldiers/", "allies_commonwealth/vehicles/", "allies_commonwealth/buildings/"
+local WM, WV, WB = "axis/soldiers/", "axis/vehicles/", "axis/buildings/"
+local PE, PV, PB = "axis_panzer_elite/soldiers/", "axis_panzer_elite/vehicles/", "axis_panzer_elite/buildings/"
+-- phases: {name, company, hold = upgrades given, stands = buildings the player gets, refused = {{builder, thing}}, builds = {{builder, thing, crew, fires at}}}
+-- guns: {squad, nest = the emplacement it stands in, needs = upgrades, orders = {{ability, munitions or nil (the gun doing it), at = "tank" | "men" | "marked" | "ground" | "far" | "self" | nil}}}
+local ARMIES = {
+	allies = {
+		phases = {
+			{name = "Airborne Company", company = "allied_airborne", builds = {
+				{US .. "airborne_engineer_reinforcement", UB .. "machine_gun_nest_airborne", US .. "heavy_machine_gun_section_30cal", "men"},
+				{US .. "airborne_engineer_reinforcement", UV .. "m55_maxson", UV .. "m55_maxson_squad", "men"},
+				{US .. "airborne_engineer_reinforcement", UB .. "quad_trailer_gun_nest_airborne", UV .. "m55_maxson_squad_nest", "men"},
+				{US .. "airborne_engineer_reinforcement", UB .. "allies_slit_trench_airborne"},
+				{US .. "airborne_engineer_reinforcement", UB .. "triage_center"},
+				{US .. "airborne_infantry_82nd", UB .. "allies_slit_trench_airborne"}}},
+			{name = "Armor Company", company = "allied_armor", refused = {{US .. "engineer_infantry", "allies/mines/heavy_mine"}, {US .. "airborne_engineer_reinforcement", UV .. "m55_maxson"}}, builds = {}},
+			{name = "Armor Company, its mines", company = "allied_armor", hold = {"allies/armory_mines_m1a1"}, builds = {
+				{US .. "engineer_infantry", "allies/mines/heavy_mine"}, {US .. "engineer_infantry_combat", "allies/mines/heavy_mine"}}},
+			{name = "Infantry Company", company = "allied_infantry", hold = {"allied_infantry_31"}, stands = {UB .. "2nd_motorpool"}, builds = {
+				{US .. "engineer_infantry", UV .. "m2a1_105mm_howitzer", UV .. "m2a1_105mm_howitzer_squad"},
+				{US .. "engineer_infantry_combat", UB .. "machine_gun_nest_50cal", US .. "heavy_machine_gun_section_m2hb", "men"}}},
+		},
+		guns = {
+			{UV .. "m2a1_105mm_howitzer_squad", orders = {{"allies_howitzer_fire_he_at_2", 50, at = "tank"}, {"ally_howitzer_barrage_ability_nebel", at = "far"}}},
+			{UV .. "m55_maxson_squad", orders = {{"ally_quad_50cal_aa_fire"}}},
+		}},
+	allies_commonwealth = {
+		phases = {
+			{name = "the first truck", refused = {{CW .. "sapper_squad", CV .. "bofors_aa_gun_single"}}, builds = {
+				{CW .. "sapper_squad", CB .. "machine_gun_nest", CW .. "heavy_machine_gun_section", "men"},
+				{CW .. "sapper_squad", CB .. "mortar_gun_nest", CW .. "mortar_section"},
+				{CW .. "sapper_squad", CB .. "casualty_clearing_station"}}},
+			{name = "a Field Support truck", stands = {CV .. "soldiers_hq"}, refused = {{CW .. "sapper_squad", CV .. "25_pounder_artillery_single"}, {CW .. "sapper_squad", CB .. "hedgefire_bk_tank_traps"}}, builds = {
+				{CW .. "sapper_squad", CV .. "bofors_aa_gun_single", CV .. "bofors_aa_gun_squad_single", "men"},
+				{CW .. "sapper_squad", CB .. "bofors_gun_nest", CV .. "bofors_aa_gun_squad", "men"}}},
+			{name = "Royal Canadian Artillery", company = "royal_canadian_artillery", stands = {CV .. "armoured_hq"}, builds = {
+				{CW .. "sapper_squad", CV .. "25_pounder_artillery_single", CV .. "25_pounder_artillery_squad_single"}}},
+			{name = "Royal Engineers", company = "royal_engineers", hold = {"royal_engineers_32"}, builds = {
+				{CW .. "sapper_squad", CB .. "hedgefire_bk_tank_traps"}, {CW .. "sapper_re_squad_build", CB .. "howitzer_gun_nest", CV .. "25_pounder_artillery_squad"}}},
+			{name = "Royal Commandos", company = "royal_commandos", builds = {
+				{CW .. "hedgefire_bk_commando_paratrooper_squad_sp", CB .. "slit_trench"}, {CW .. "hedgefire_bk_commando_paratrooper_squad_sp", CB .. "commonwealth_mine"}}},
+		},
+		guns = {
+			{CV .. "bofors_aa_gun_squad", orders = {{"commonwealth_bofors_aa_fire"}, {"defensive_smokecloud_emplacement", 50}}},
+			{CV .. "cw_towed_at_squad", nest = CB .. "anti_tank_gun_nest", orders = {{"commonwealth_apds_armour_piercing", 50}, {"defensive_smokecloud_emplacement", 50}}},
+			{CV .. "25_pounder_artillery_squad", needs = {"royal_canadian_artillery"}, orders = {{"commonwealth_25pounder_barrage_ability_targeted", 35, at = "marked"}}},
+			-- Another gun: the two orders share a timer.
+			{CV .. "25_pounder_artillery_squad", needs = {"royal_canadian_artillery"}, orders = {{"commonwealth_fire_25pdr_groundtarget", 15, at = "ground"}}},
+		}},
+	axis = {
+		phases = {
+			{name = "no doctrine", refused = {{WM .. "pioneer_squad", WV .. "flak38_2cm_single"}, {WM .. "pioneer_squad", WB .. "flak38_gun_nest"}, {WV .. "halftrack_squad_pzb41", WB .. "pak40_gun_nest"}, {WV .. "halftrack_squad_pzb41", WB .. "leig18_gun_nest"}}, builds = {
+				{WM .. "pioneer_squad", WB .. "axis_slit_trench"}, {WM .. "pioneer_squad", WB .. "mg42_nest", WM .. "heavy_machine_gun_section_nest", "men"},
+				{WM .. "pioneer_squad", "axis/axis_stockmine"}, {WM .. "pioneer_squad", WB .. "triage_center"}}},
+			{name = "Defensive Doctrine", company = "axis_defense", hold = {"axis/research/phase_2", "axis/research/phase_3", "axis_defense_31"}, stands = {WB .. "platoon_support_building"}, builds = {
+				{WM .. "pioneer_squad", WV .. "flak38_2cm_single", WV .. "flak38_squad_single", "men"}, {WM .. "pioneer_squad", WB .. "flak38_gun_nest", WV .. "flak38_squad", "men"},
+				{WV .. "halftrack_squad_pzb41", WB .. "pak38_gun_nest", WV .. "50mm_pak38_stellung", "tank"}, {WV .. "halftrack_squad_pzb41", WB .. "pak40_gun_nest", WV .. "75mm_pak40_stellung", "tank"},
+				{WV .. "halftrack_squad_pzb41", WB .. "pak43_gun_nest", WV .. "88mm_pak43_stellung", "tank"}, {WV .. "halftrack_squad_pzb41", WB .. "leig18_gun_nest", WV .. "75mm_leig18_stellung", "men"}}},
+		},
+		guns = {
+			{WV .. "88_flak_squad", orders = {{"axis_wolfram_shell_88", 50}, {"axis_fire_high_explosive_88", 35, at = "far"}, {"axis_direct_fire_88"}, {"axis_88er_ammo_he", 75}}},
+			{WV .. "flak38_squad_single", orders = {{"axis_flak20mm_aa"}}},
+		}},
+	axis_panzer_elite = {
+		phases = {
+			{name = "no doctrine", refused = {{PE .. "sturmpionier_squad", PB .. "tank_traps"}, {PE .. "sturmpionier_squad", "axis_panzer_elite/mines/pe_stockmine"}}, builds = {
+				{PE .. "panzer_grenadier_squad", PB .. "axis_penzer_elite_slit_trench"}, {PE .. "panzer_grenadier_squad", PB .. "sand_bag"},
+				{PE .. "sturmpionier_squad", PB .. "mg42_nest", WM .. "heavy_machine_gun_section_nest", "men"}}},
+			{name = "Scorched Earth", company = "pe_scorched_earth", hold = {"pe_scorched_earth_01", "pe_scorched_earth_31"}, builds = {
+				{PE .. "sturmpionier_squad", "axis_panzer_elite/mines/pe_stockmine"}, {PE .. "sturmpionier_squad", PB .. "tank_traps"}, {PE .. "panzer_grenadier_sabotage_squad", "axis_panzer_elite/mines/pe_s-mine"},
+				{PV .. "bergetiger_squad", "axis_panzer_elite/mines/pe_stockmine_bergetiger"}, {PV .. "bergetiger_squad", "axis_panzer_elite/mines/pe_teller_mine_bergetiger"},
+				{PV .. "bergetiger_squad", "axis_panzer_elite/mines/pe_incendiary_trap_bergetiger"}, {PV .. "bergetiger_squad", PB .. "tank_traps_bergetiger"},
+				{PV .. "bergetiger_squad", PB .. "axis_panzer_elite_slit_trench_bergetiger"}}},
+			{name = "Luftwaffe", company = "pe_luftwaffe_support", builds = {
+				{PE .. "hedgefire_bk_luftwaffe_squad", PB .. "flakvierling_gun_nest", PV .. "hedgefire_bk_flak38_quad20mm_aagun_squad", "men"}, {PE .. "hedgefire_bk_luftwaffe_squad", PB .. "axis_penzer_elite_slit_trench"},
+				{PE .. "panzer_falschirmjager_absprung", PB .. "axis_panzer_elite_slit_trench_fsj"}, {PE .. "panzer_gebirgsjaeger_absprung", PB .. "axis_panzer_elite_slit_trench_fsj"}}},
+		},
+		guns = {
+			{PV .. "88_flak_squad", orders = {{"axis_wolfram_shell_88", 50}, {"axis_direct_fire_88"}, {"axis_88er_ammo_he", 75}}},
+			{PV .. "flak38_quad20mm_aagun_squad", orders = {{"panzer_elite_quad20mm_aa_fire"}}},
+			{PV .. "hedgefire_bk_flak38_quad20mm_aagun_squad", nest = PB .. "flakvierling_gun_nest", orders = {{"panzer_elite_quad20mm_aa_fire"}}},
+			{PV .. "bergetiger_squad", orders = {{"bergetiger_smoke_barrage", 50, at = "ground"}, {"axis_tiger_smoke_barrage", 35, at = "ground"}}},
+		}},
+}
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local race = Player_GetRaceName(me)
+local army = ARMIES[race]
+local part = tostring(TZ_PART or "")
+local only = nil
+if string.find(part, "looks", 1, true) == 1 then TZ_LOOKS, only, part = true, string.sub(part, 7), "builds" end
+local ALLIED = string.find(race, "allies", 1, true) ~= nil
+local PREY = {men = ALLIED and WM .. "volksgrenadier_squad" or US .. "rifleman_squad", tank = ALLIED and WV .. "panzer_iv_squad" or UV .. "m4_sherman_squad"}
+local LOOK_FROM = 22  -- metres from the camera to what it looks at
+local groups = 0
+local function sbp(name) return BP_GetSquadBlueprint("sbps/races/" .. name .. ".lua") end
+local function ebp(name) return BP_GetEntityBlueprint("ebps/races/" .. name .. ".lua") end
+local function spawn(player, squad, at)
+	groups = groups + 1
+	local sg = SGroup_Create("tz_def_" .. groups)
+	Util_CreateSquads(player, sg, sbp(squad), at)
+	return sg
+end
+local function first(sg) return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+local function short(path) return (string.gsub(path, "^.*/", "")) end
+local function squadsOf(player, name)
+	local wanted, found = BP_GetID(sbp(name)), {}
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, one) if BP_GetID(Squad_GetBlueprint(one)) == wanted then table.insert(found, one) end end)
+	return found
+end
+local function structureAt(name, at)
+	local wanted = BP_GetID(ebp(name))
+	for i = 0, World_GetNumEntities() - 1 do
+		local ok, entity = pcall(World_GetEntity, i)
+		if ok and entity ~= nil and BP_GetID(Entity_GetBlueprint(entity)) == wanted and World_DistancePointToPoint(Entity_GetPosition(entity), at) < 12 then return entity end
+	end
+	return nil
+end
+-- Upgrades by their own name, or by the copy's where the stock game has one of that name.
+local function upgrade(name)
+	local copied = string.gsub(name, "([^/]+)$", "hedgefire_bk_%1")
+	local ok, found = pcall(BP_GetUpgradeBlueprint, "upgrade/" .. copied .. ".lua")
+	if ok and found ~= nil then return found end
+	return BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua")
+end
+local COMPANIES = {allies = {"allied_infantry", "allied_airborne", "allied_armor"}, allies_commonwealth = {"royal_commandos", "royal_engineers", "royal_canadian_artillery"},
+	axis = {"axis_blitzkrieg", "axis_defense", "axis_propaganda"}, axis_panzer_elite = {"pe_luftwaffe_support", "pe_tank_destroyer", "pe_scorched_earth"}}
+local AHEAD = TZ_NearStart(1, 0).x > TZ_NearStart(0, 0).x and 1 or -1
+-- Spots in the player's supply territory, apart from each other and from his buildings, each in turn; a manned thing goes where one has
+-- fired before, once there is such a spot (from some a hedge or a wreck hides every target).
+local SPOTS, nextSpot, proven = {}, 0, nil
+local function findSpots()
+	local buildings = {}
+	EGroup_ForEach(Player_GetEntities(me), function(gid, idx, entity) table.insert(buildings, Entity_GetPosition(entity)) end)
+	for dx = 30, 110, 10 do
+		for dz = -100, 100, 10 do
+			local at = TZ_NearStart(dx, dz)
+			local clear = World_IsInSupply(me, at)
+			for _, other in ipairs(buildings) do if World_DistancePointToPoint(at, other) < 16 then clear = false end end
+			for _, other in ipairs(SPOTS) do if World_DistancePointToPoint(at, other) < 14 then clear = false end end
+			if clear then table.insert(SPOTS, at) end
+		end
+	end
+	TZ_Log("info", table.getn(SPOTS) .. " free spots in supply")
+end
+local function takeSpot(manned, tries)
+	if manned and proven ~= nil and tries < 3 then return proven end
+	nextSpot = nextSpot + 1
+	if nextSpot > table.getn(SPOTS) then nextSpot = 1 end
+	return SPOTS[nextSpot]
+end
+local builders = {}
+local function builderOf(name)
+	if builders[name] == nil or SGroup_CountSpawned(builders[name]) == 0 then
+		builders[name] = spawn(me, name, TZ_NearStart(28, 0))
+		if not string.find(name, "vehicles", 1, true) then Util_CreateSquads(me, builders[name], sbp(name), TZ_NearStart(28, 4)) end
+		SGroup_SetInvulnerable(builders[name], true)
+	end
+	return builders[name]
+end
+local function order(build, at)
+	local builder = builderOf(build[1])
+	SGroup_WarpToPos(builder, World_Pos(at.x - AHEAD * 6, at.y, at.z + 2))
+	return pcall(Command_PlayerSquadConstructBuilding, me, builder, ebp(build[2]), at, World_Pos(at.x + AHEAD * 10, at.y, at.z), false)
+end
+
+local steps = {{name = "ready", run = function()
+	TZ_Check("the army has defences to test", army ~= nil, race)
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 30000) end
+	Player_SetMaxPopulation(me, CT_Personnel, 300)
+	Player_SetMaxPopulation(me, CT_Vehicle, 300)
+	AI_Enable(enemy, false)
+	FOW_RevealAll()
+	findSpots()
+	pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+end}}
+
+local function refuse(phase, build)
+	local at = nil
+	local name = phase.name .. ": " .. short(build[2]) .. " by " .. short(build[1])
+	TZ_Append(steps, {
+		{name = name .. ", asked", wait = 2, run = function() at = takeSpot() order(build, at) end},
+		{name = name .. ", refused", wait = 14, run = function()
+			local stands = structureAt(build[2], at)
+			TZ_Check(name .. ": refused before its condition", stands == nil, "")
+			if stands ~= nil then Entity_Destroy(stands) end
+		end},
+	})
+end
+local function raise(phase, build)
+	local state = {tries = 0}
+	local name = phase.name .. ": " .. short(build[2]) .. " by " .. short(build[1])
+	local function crew() return build[3] and table.getn(squadsOf(me, build[3])) or 0 end
+	TZ_Append(steps, {
+		{name = name .. ", ordered", wait = 1, poll = function()
+			local now = World_GetGameTime()
+			if state.at == nil or (state.entity == nil and now - state.asked > 20) then
+				if state.tries >= 8 then return true end
+				state.tries, state.at, state.asked, state.before = state.tries + 1, takeSpot(build[4] ~= nil, state.tries), now, crew()
+				state.ok, state.problem = order(build, state.at)
+			end
+			-- An open gun is a building only while it is built: then its squad stands there.
+			state.entity = state.entity or structureAt(build[2], state.at)
+			if state.entity == nil then return false end
+			local valid, progress = pcall(Entity_GetBuildingProgress, state.entity)
+			state.built = not valid or progress >= 1
+			return state.built and crew() > (build[3] and state.before or -1)
+		end, timeout = 260},
+		{name = name, wait = 1, run = function()
+			TZ_Check(name .. ": built" .. (build[3] and ", its crew in it" or ""), state.entity ~= nil and state.built == true and crew() > (build[3] and state.before or -1),
+				string.format("%d spots, crew %s%s", state.tries, build[3] and tostring(crew()) or "none", state.ok == false and "; " .. tostring(state.problem) or ""))
+			if TZ_LOOKS and state.at then
+				Camera_FocusOnPosition(state.at, false)
+				pcall(Camera_SetOrbit, 0)
+				pcall(Camera_SetZoomDist, LOOK_FROM)
+				pcall(Camera_SetDeclination, 0.7)
+			elseif build[4] and state.at then
+				state.prey = spawn(enemy, PREY[build[4]], World_Pos(state.at.x + AHEAD * 24, state.at.y, state.at.z))
+				pcall(Squad_SetRetaliationPlan, first(state.prey), "empty-plan")
+				pcall(Squad_SetReactionPlan, first(state.prey), "empty-plan")
+				-- The builders would shoot too.
+				SGroup_WarpToPos(builderOf(build[1]), TZ_NearStart(-10, 0))
+			end
+		end},
+	})
+	-- The Flakvierling's gun came, fired and stood beside the empty emplacement, for its squad could not be held (picture of run 20261223T205455Z,
+	-- this check red in 213706Z).
+	if build[3] and string.find(build[2], "/buildings/", 1, true) then TZ_Append(steps, {{name = name .. ": its crew stands in it", poll = function()
+		local inside = 0
+		for _, one in ipairs(squadsOf(me, build[3])) do if Squad_IsInHoldEntity(one) then inside = inside + 1 end end
+		return inside > 0
+	end, timeout = 10}}) end
+	if TZ_LOOKS then TZ_Append(steps, {
+		{name = name .. ", looked at", wait = 3, run = function() TZ_Capture(short(build[2])) end},
+		{name = name .. ", seen", wait = 2, run = function() end},
+	}) elseif build[4] then TZ_Append(steps, {
+		{name = name .. ", its fire", poll = function()
+			if state.prey == nil then return true end
+			-- A hedge or a wreck may stand between: after 15 s without a shot the enemy stands elsewhere in front of it.
+			local now = World_GetGameTime()
+			state.moved, state.place = state.moved or now, state.place or 1
+			if not state.shot and now - state.moved > 15 then
+				state.moved, state.place = now, state.place + 1
+				local place = ({{24, 0}, {17, 17}, {17, -17}, {12, 0}, {20, 8}})[math.mod(state.place - 1, 5) + 1]
+				SGroup_WarpToPos(state.prey, World_Pos(state.at.x + AHEAD * place[1], state.at.y, state.at.z + place[2]))
+			end
+			state.health = SGroup_CountSpawned(state.prey) > 0 and SGroup_GetAvgHealth(state.prey) or 0
+			for _, one in ipairs(squadsOf(me, build[3])) do if Squad_IsAttacking(one, 5) then state.shot = true end end
+			return state.shot and state.health < 0.95
+		end, timeout = 100},
+		{name = name .. ", its fire judged", run = function()
+			if state.shot == true and proven == nil then proven = state.at end
+			TZ_Check(name .. ": hurts an enemy", state.shot == true and (state.health or 1) < 0.95, string.format("the enemy's health %.2f, attacking %s", state.health or 1, tostring(state.shot)))
+		end},
+	}) end
+	TZ_Append(steps, {{name = name .. ", taken down", run = function()
+		if state.prey then SGroup_DestroyAllSquads(state.prey) end
+		if build[3] then for _, one in ipairs(squadsOf(me, build[3])) do Squad_Destroy(one) end end
+	end},
+	-- An open gun goes with its squad: asked again in the same moment, the engine deletes it twice and stops (run 20261223T095513Z).
+	{name = name .. ", the ground cleared", wait = 1, run = function()
+		local left = state.at and structureAt(build[2], state.at)
+		if left then Entity_Destroy(left) end
+	end}})
+end
+
+if army ~= nil and part ~= "guns" then
+	for _, phase in ipairs(army.phases) do
+		TZ_Append(steps, {{name = phase.name, wait = 2, run = function()
+			for _, company in ipairs(COMPANIES[race]) do
+				local mark = BP_GetUpgradeBlueprint("upgrade/" .. company .. ".lua")
+				if company ~= phase.company and Player_HasUpgrade(me, mark) then pcall(Player_RemoveUpgrade, me, mark) end
+			end
+			if phase.company then Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. phase.company .. ".lua")) end
+			for _, name in ipairs(phase.hold or {}) do Player_CompleteUpgrade(me, upgrade(name)) end
+			for i, building in ipairs(phase.stands or {}) do
+				local eg = EGroup_CreateIfNotFound("tz_def_" .. string.gsub(building, "[/]", "_"))
+				if EGroup_CountSpawned(eg) == 0 then Util_CreateEntities(me, eg, ebp(building), TZ_NearStart(-15, 30 * i), 1) end
+				EGroup_SetInvulnerable(eg, true)
+			end
+		end}})
+		for _, build in ipairs(phase.refused or {}) do if not TZ_LOOKS then refuse(phase, build) end end
+		for _, build in ipairs(phase.builds) do
+			if not TZ_LOOKS or string.find(build[2], only, 1, true) then raise(phase, build) end
+		end
+	end
+end
+
+if army ~= nil and part ~= "builds" then
+	for _, gun in ipairs(army.guns) do
+		local name, sg, prey, nest = short(gun[1]), nil, {}, nil
+		TZ_Append(steps, {{name = name .. ": stands", wait = 2, run = function()
+			for _, needed in ipairs(gun.needs or {}) do Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. needed .. ".lua")) end
+			if gun.nest then
+				nest = EGroup_CreateIfNotFound("tz_def_nest")
+				Util_CreateEntities(me, nest, ebp(gun.nest), TZ_NearStart(35, 0), 1)
+				sg = SGroup_CreateIfNotFound("tz_def_nest_crew")
+				SGroup_Clear(sg)
+				for _, one in ipairs(squadsOf(me, gun[1])) do SGroup_Add(sg, one) end
+				if SGroup_CountSpawned(sg) == 0 then
+					TZ_Log("info", name .. ": the emplacement comes without its crew")
+					sg = spawn(me, gun[1], TZ_NearStart(30, 0))
+					Cmd_Garrison(sg, nest)
+				end
+			else
+				sg = spawn(me, gun[1], TZ_NearStart(35, 0))
+			end
+			SGroup_SetInvulnerable(sg, true)
+			for kind, squad in pairs(PREY) do
+				prey[kind] = spawn(enemy, squad, TZ_NearStart(75, kind == "men" and 8 or -4))
+				SGroup_SetInvulnerable(prey[kind], 0.9)
+				pcall(Squad_SetRetaliationPlan, first(prey[kind]), "empty-plan")
+				pcall(Squad_SetReactionPlan, first(prey[kind]), "empty-plan")
+			end
+		end}})
+		for _, one in ipairs(gun.orders) do
+			local label, state = name .. ": " .. one[1], {}
+			local ability = nil
+			local function give()
+				local here = Squad_GetPosition(first(sg))
+				state.asked = World_GetGameTime()
+				if one.at == "tank" or one.at == "men" then Cmd_Ability(sg, ability, prey[one.at])
+				elseif one.at == "marked" then Cmd_Ability(sg, ability, prey.men)
+				elseif one.at == "self" then Cmd_Ability(sg, ability, World_Pos(here.x + 3, here.y, here.z))
+				elseif one.at == "ground" then Cmd_Ability(sg, ability, TZ_NearStart(70, 10))
+				elseif one.at == "far" then Cmd_Ability(sg, ability, TZ_NearStart(115, 15))
+				else Cmd_Ability(sg, ability) end
+			end
+			TZ_Append(steps, {
+				{name = label .. ": ordered", wait = 9, run = function()
+					ability = BP_GetAbilityBlueprint("abilities/" .. one[1] .. ".lua")
+					if one.at == "marked" then
+						-- The salvo takes a target only a spotter has marked.
+						SGroup_WarpToPos(prey.men, TZ_NearStart(125, 8))
+						state.spotter = spawn(me, CW .. "artillery_spotter_squad", TZ_NearStart(95, 8))
+						SGroup_SetInvulnerable(state.spotter, true)
+						Cmd_Ability(state.spotter, BP_GetAbilityBlueprint("abilities/mark_target_artillery_spotter.lua"), prey.men)
+					end
+					state.munition = Player_GetResource(me, RT_Munition)
+				end},
+				{name = label .. ": carried out", wait = one.at == "marked" and 4 or 0, poll = function()
+					if state.asked == nil or World_GetGameTime() - state.asked > 12 then
+						if one.at == "marked" and state.asked == nil then state.munition = Player_GetResource(me, RT_Munition) end
+						give()
+					end
+					state.lowest = math.min(state.lowest or state.munition, Player_GetResource(me, RT_Munition))
+					if Squad_IsDoingAbility(first(sg), ability) then state.did = true end
+					if one[2] then return state.did == true or state.munition - state.lowest >= one[2] / 2 end
+					return state.did == true
+				end, timeout = 60},
+				{name = label .. ": judged", run = function()
+					local paid = (state.munition or 0) - (state.lowest or 0)
+					TZ_Check(label .. ": carried out", state.did == true or (one[2] ~= nil and paid >= one[2] / 2), string.format("doing it %s, %.0f munitions%s", tostring(state.did), paid,
+						state.spotter and first(state.spotter) and ", the spotter marking " .. tostring(Squad_IsDoingAbility(first(state.spotter), BP_GetAbilityBlueprint("abilities/mark_target_artillery_spotter.lua"))) or ""))
+					if not one[2] then Cmd_Ability(sg, ability) end
+				end},
+			})
+		end
+		TZ_Append(steps, {{name = name .. ": gone", wait = 1, run = function()
+			SGroup_DestroyAllSquads(sg)
+			if nest then EGroup_DestroyAllEntities(nest) end
+			for _, one in pairs(prey) do SGroup_DestroyAllSquads(one) end
+		end}})
+	end
+end
+TZ_Run(steps)

@@ -277,7 +277,10 @@ function layout(building, data = null) {
     });
   }
   for (const item of submenuOnly) {
-    const cell = CELLS.find(c => free(c, 'sub'));
+    // Research one cell of two buildings holds (config research_cells: the repair engineers of both Panzer Elite Kommands).
+    const wanted = item.members.map(member => config.research_cells?.[member]).find(Boolean);
+    assert(!wanted || free(wanted, 'sub'), `${building}: ${item.members.join(', ')}: cell ${wanted} is taken by ${holders(wanted, 'sub').join(', ')}`);
+    const cell = wanted ?? CELLS.find(c => free(c, 'sub'));
     assert(cell, `${building}: no cell free on both pages or on the submenu for ${item.members.join(', ')}`);
     for (const member of item.members) {
       take(cell, 'sub', member);
@@ -449,6 +452,12 @@ function putInPlace(relative, data, place) {
     const marks = get(bag, 'requirements');
     if (marks) stripMarks(marks);
     if (place.page === 'sub') putMark(production.requirementsOf(relative, data), markNode(true), relative);
+    // Research in a weapon shop's building (the US Supply Yard, the Kampfkraft Centre) hides while a page of weapons is open.
+    if (production.shopOf(place.building) && config.research_more?.[relative]) {
+      const requirements = production.requirementsOf(relative, data);
+      stripMarks(requirements, isOpenMarkNode);
+      putMark(requirements, production.entityUpgrade(production.OPEN_MARK, false, 'display'), relative);
+    }
   }
   return {relative, kind: place.kind, building: place.building, cell: place.cell, ...(place.page ? {page: place.page} : {})};
 }

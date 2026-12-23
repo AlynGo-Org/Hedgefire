@@ -62,7 +62,7 @@ Mod team's weapons, crews, models, sounds and icons, which Hedgefire carries its
 `scripts/copy-blitzkrieg-art.py`, checked by `scripts/check-blitzkrieg-references.js`):
 `docs/blitzkrieg-weapons.md` (its vehicles: `docs/blitzkrieg-vehicles.md`; the Tank Commander who boards them and the stock tanks:
 `docs/tank-commander.md`; what else Blitzkrieg has, and its orders on the stock tanks and infantry with the infantry's two-page command card
-(`scripts/build-command-card.py`, `config/command-cards.json`): `docs/blitzkrieg-remaining.md`,
+(`scripts/build-command-card.py`, `config/command-cards.json`, checked by `scripts/check-card-cells.js`): `docs/blitzkrieg-remaining.md`,
 its Company Commander trees first: `docs/company-commanders.md`). Every weapon they sell shows in the hands of every soldier who holds
 it, and a soldier holding a heavy machine gun is animated as a team's gunner (carried on the march,
 set up on its tripod to fire) through Hedgefire's copy of the gunners' motion tree:

@@ -10,6 +10,15 @@
       "population": 3
     },
     {
+      "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_30cal.rgd",
+      "weapon": "ebps/gameplay/props/m1917_30cal_hmg_emplacement.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/allies/buildings/machine_gun_nest_airborne.rgd"
+      ]
+    },
+    {
       "squad": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
       "weapon": "ebps/gameplay/props/m1919a4_30cal_hmg.rgd",
       "men": 3,
@@ -91,6 +100,12 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_leig18_gunnest.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_leig18_stellung.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
       "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
       "men": 0,
@@ -109,6 +124,12 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40_gunnest.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38_stellung.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
       "weapon": "ebps/races/axis/vehicles/88mm_pak43.rgd",
       "men": 0,
@@ -123,6 +144,12 @@
     {
       "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_bofors.rgd",
       "weapon": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_flak_38_allies.rgd",
+      "weapon": "ebps/races/axis/vehicles/flak38_2cm.rgd",
       "men": 0,
       "population": 0
     },
@@ -195,6 +222,12 @@
     {
       "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
       "weapon": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_quad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m55_maxson.rgd",
       "men": 0,
       "population": 0
     },
@@ -343,6 +376,21 @@
       "population": 3
     },
     {
+      "squad": "sbps/races/allies/vehicles/m55_maxson_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m55_maxson.rgd",
+      "men": 1,
+      "population": 1
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/m55_maxson_squad_nest.rgd",
+      "weapon": "ebps/races/allies/vehicles/m55_maxson_nest.rgd",
+      "men": 1,
+      "population": 1,
+      "emplacements": [
+        "ebps/races/allies/buildings/quad_trailer_gun_nest_airborne.rgd"
+      ]
+    },
+    {
       "squad": "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
       "weapon": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
       "men": 5,
@@ -415,6 +463,12 @@
       "population": 3
     },
     {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_25_pounder.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_single.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
       "weapon": "ebps/races/axis/vehicles/howitzer_single.rgd",
       "men": 0,
@@ -469,8 +523,20 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40_gunnest.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38_stellung.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak43.rgd",
       "weapon": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_flak_38_allies.rgd",
+      "weapon": "ebps/races/axis/vehicles/flak38_2cm.rgd",
       "men": 0,
       "population": 0
     },
@@ -547,6 +613,12 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_quad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m55_maxson.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_hmg_squad.rgd",
       "weapon": "ebps/gameplay/props/cw_vickers_303_mg_commando.rgd",
       "men": 3,
@@ -619,6 +691,12 @@
       ]
     },
     {
+      "squad": "sbps/races/allies_commonwealth/vehicles/25_pounder_artillery_squad_single.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_single.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
       "squad": "sbps/races/allies_commonwealth/vehicles/bofors_aa_gun_squad.rgd",
       "weapon": "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun.rgd",
       "men": 3,
@@ -626,6 +704,12 @@
       "emplacements": [
         "ebps/races/allies_commonwealth/buildings/bofors_gun_nest.rgd"
       ]
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/bofors_aa_gun_squad_single.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun_single.rgd",
+      "men": 3,
+      "population": 3
     },
     {
       "squad": "sbps/races/allies_commonwealth/vehicles/commando_nebelwerfer_sp.rgd",
@@ -683,6 +767,16 @@
       "weapon": "ebps/props/mg42_hmg.rgd",
       "men": 3,
       "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_machine_gun_section_nest.rgd",
+      "weapon": "ebps/props/mg42_hmg_nest.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/axis/buildings/mg42_nest.rgd",
+        "ebps/races/axis_panzer_elite/buildings/mg42_nest.rgd"
+      ]
     },
     {
       "squad": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01.rgd",
@@ -781,6 +875,12 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_pak40_gunnest.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38_stellung.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_axis.rgd",
       "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
       "men": 0,
@@ -799,8 +899,20 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_flak_38_axis.rgd",
+      "weapon": "ebps/races/axis/vehicles/flak38_2cm.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
       "weapon": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis_gunnest.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_leig18_stellung.rgd",
       "men": 0,
       "population": 0
     },
@@ -877,6 +989,12 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_quad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m55_maxson.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_quad_20mm_axis.rgd",
       "weapon": "ebps/props/flakvierling38_quad20mm_aagun.rgd",
       "men": 0,
@@ -931,16 +1049,43 @@
       "population": 3
     },
     {
+      "squad": "sbps/races/axis/vehicles/50mm_pak38_stellung.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38_stellung.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/axis/buildings/pak38_gun_nest.rgd"
+      ]
+    },
+    {
       "squad": "sbps/races/axis/vehicles/75mm_leig18.rgd",
       "weapon": "ebps/races/axis/vehicles/75mm_leig18.rgd",
       "men": 3,
       "population": 3
     },
     {
+      "squad": "sbps/races/axis/vehicles/75mm_leig18_stellung.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_leig18_stellung.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/axis/buildings/leig18_gun_nest.rgd"
+      ]
+    },
+    {
       "squad": "sbps/races/axis/vehicles/75mm_pak40.rgd",
       "weapon": "ebps/races/axis/vehicles/75mm_pak40.rgd",
       "men": 5,
       "population": 5
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/75mm_pak40_stellung.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_pak40_stellung.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/axis/buildings/pak40_gun_nest.rgd"
+      ]
     },
     {
       "squad": "sbps/races/axis/vehicles/88_flak_squad.rgd",
@@ -979,6 +1124,15 @@
       "population": 6
     },
     {
+      "squad": "sbps/races/axis/vehicles/88mm_pak43_stellung.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_pak43_stellung.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/axis/buildings/pak43_gun_nest.rgd"
+      ]
+    },
+    {
       "squad": "sbps/races/axis/vehicles/flak38_quad20mm_aagun_squad.rgd",
       "weapon": "ebps/props/flakvierling38_quad20mm_aagun.rgd",
       "men": 3,
@@ -995,6 +1149,21 @@
       "weapon": "ebps/props/flakvierling38_quad20mm_aagun.rgd",
       "men": 3,
       "population": 0
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/flak38_squad.rgd",
+      "weapon": "ebps/races/axis/vehicles/flak38_2cm.rgd",
+      "men": 1,
+      "population": 1,
+      "emplacements": [
+        "ebps/races/axis/buildings/flak38_gun_nest.rgd"
+      ]
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/flak38_squad_single.rgd",
+      "weapon": "ebps/races/axis/vehicles/flak38_2cm_single.rgd",
+      "men": 1,
+      "population": 1
     },
     {
       "squad": "sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.rgd",
@@ -1096,6 +1265,12 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40_gunnest.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38_stellung.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
       "weapon": "ebps/races/axis/vehicles/88mm_pak43.rgd",
       "men": 0,
@@ -1120,8 +1295,20 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_flak_38_axis.rgd",
+      "weapon": "ebps/races/axis/vehicles/flak38_2cm.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
       "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis.rgd",
       "weapon": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis_gunnest.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_leig18_stellung.rgd",
       "men": 0,
       "population": 0
     },
@@ -1188,6 +1375,12 @@
     {
       "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
       "weapon": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "men": 0,
+      "population": 0
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_quad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m55_maxson.rgd",
       "men": 0,
       "population": 0
     },
@@ -1273,6 +1466,15 @@
       ]
     },
     {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_flak38_quad20mm_aagun_squad.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/hedgefire_bk_flakvierling38_quad20mm_aagun.rgd",
+      "men": 3,
+      "population": 3,
+      "emplacements": [
+        "ebps/races/axis_panzer_elite/buildings/flakvierling_gun_nest.rgd"
+      ]
+    },
+    {
       "squad": "sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.rgd",
       "weapon": "ebps/races/axis_panzer_elite/vehicles/villers_bocage_flakvierling_build_anywhere.rgd",
       "men": 3,
@@ -1284,7 +1486,7 @@
       "file": "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
       "from": 7,
       "to": 0,
-      "sha256": "5ca1d490b11d49317039ccde89d685c9817e01cb204c6bd553d32d7a5b90d253"
+      "sha256": "14a4ec659ac79bac3c426e949d83f490186d69c760eb9a550db6686394ca22ea"
     },
     {
       "file": "ebps/races/axis/buildings/howitzer_gun_nest.rgd",
@@ -1320,7 +1522,7 @@
       "file": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
       "from": 3,
       "to": 0,
-      "sha256": "e45dc8e8c0eba7ce733aef8697346b084e2c4b0d626c5acc3b305767d54b4d40"
+      "sha256": "12d5540149ae58c768fd397b450bc333f85ec3a2d08575521704dc0cc956abc2"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_caen_sp.rgd",

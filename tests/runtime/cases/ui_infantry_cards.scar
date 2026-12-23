@@ -1,7 +1,7 @@
 -- Case: the command cards of the infantry (docs/blitzkrieg-remaining.md, groups 2 and 3), for the eye: per army one squad at a time (the
 -- one before is destroyed), standing in its own territory, selected and captured; then its second page of orders, where it has one.
 --   python scripts/run-runtime-test.py ui_infantry_cards --race allies   (or axis, allies_commonwealth, axis_panzer_elite)
---   --part NAME: only the squads whose name holds it
+--   --part NAME: only the squads whose name holds it; new: those of group 3; tanks: the tanks with a crowded card
 -- What to look for: Hold Position beside the build menu, no two orders in one cell, Back on the second page.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -28,8 +28,17 @@ local NEW = {
 	axis_panzer_elite = {PE .. "heavy_machine_gun_pe_section", PE .. "sturmpionier_squad", PE .. "panzer_grenadier_ts_squad", PE .. "sniper_pe_squad"},
 }
 if TZ_PART == "new" then SQUADS, TZ_PART = NEW, nil end
+-- The tanks two of whose orders stood in one cell until 2026-12-23 (scripts/check-card-cells.js): --part tanks.
+local USV, WMV, PEV = "sbps/races/allies/vehicles/", "sbps/races/axis/vehicles/", "sbps/races/axis_panzer_elite/vehicles/"
+local TANKS = {
+	allies = {USV .. "m24_chaffee_squad", USV .. "m4_sherman_squad", USV .. "m20_command_vehicle_squad"},
+	allies_commonwealth = {},
+	axis = {WMV .. "panzer_iv_ausf_e_squad", WMV .. "tiger_ace_reward"},
+	axis_panzer_elite = {PEV .. "hummel_squad", PEV .. "marderiii_squad", PEV .. "jagdtiger_squad", PEV .. "tiger_ace_squad", PEV .. "panzer_iv_squad_stubby_th"},
+}
+if TZ_PART == "tanks" then SQUADS, TZ_PART = TANKS, nil end
 -- The order that shows a squad's second page, whichever it has.
-local PAGES = {"squad_submenue", "squad_submenue_rifles", "squad_submenue_tommy", "squad_submenue_pe_se", "squad_submenue_cw_captain"}
+local PAGES = {"squad_submenue", "hedgefire_card_squad_submenue_11", "hedgefire_card_squad_submenue_7", "hedgefire_card_squad_submenue_pe_se_9_panzergrenadier", "hedgefire_card_squad_submenue_tommy_9_section", "squad_submenue_rifles", "squad_submenue_tommy", "squad_submenue_pe_se", "squad_submenue_cw_captain"}
 local sg = SGroup_Create("tz_uic_squad")
 local function first() return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
 -- The mark a page order sets on the squad while its second page shows; an order the squad has not is ignored.

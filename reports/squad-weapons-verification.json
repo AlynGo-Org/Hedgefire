@@ -375,7 +375,7 @@
         6
       ],
       "cells": {
-        "anti_tank": 7,
+        "anti_tank": 12,
         "machine_gun": 12
       },
       "companions": [],
@@ -705,8 +705,8 @@
         3
       ],
       "cells": {
-        "anti_tank": 7,
-        "machine_gun": 12
+        "anti_tank": 12,
+        "machine_gun": null
       },
       "companions": [
         "upgrade/allies/items/allies_m2_flamethrower.rgd"
@@ -725,7 +725,7 @@
         3
       ],
       "cells": {
-        "anti_tank": 7,
+        "anti_tank": 9,
         "machine_gun": 12
       },
       "companions": [
@@ -763,7 +763,7 @@
         3
       ],
       "cells": {
-        "anti_tank": 7,
+        "anti_tank": 9,
         "machine_gun": 12
       },
       "companions": [
@@ -774,6 +774,24 @@
     },
     {
       "relative": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_machine_gun_section_30cal.rgd",
       "can_pick_up": [
         true,
         true
@@ -1061,6 +1079,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_at_gun_leig18_gunnest.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun.rgd",
       "can_pick_up": [
         true,
@@ -1105,6 +1141,24 @@
       "num_slots": [
         5,
         5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40_gunnest.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 7,
@@ -2382,7 +2436,7 @@
         4
       ],
       "cells": {
-        "anti_tank": 7,
+        "anti_tank": 9,
         "machine_gun": 12
       },
       "companions": [
@@ -2402,8 +2456,8 @@
         4
       ],
       "cells": {
-        "anti_tank": 7,
-        "machine_gun": 11
+        "anti_tank": 11,
+        "machine_gun": 12
       },
       "companions": [
         "upgrade/allies_cw/items/commonwealth_sgt_piat_package.rgd"
@@ -2536,6 +2590,24 @@
       "companions": [],
       "upgrade_count_unlimited": false,
       "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_25_pounder.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        4,
+        4
+      ],
+      "cells": {
+        "anti_tank": 12,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
       "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
@@ -2690,6 +2762,24 @@
       "num_slots": [
         5,
         5
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_axis_at_gun_pak40_gunnest.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 7,
@@ -3218,7 +3308,7 @@
         6
       ],
       "cells": {
-        "anti_tank": 7,
+        "anti_tank": 12,
         "machine_gun": 12
       },
       "companions": [],
@@ -3236,7 +3326,7 @@
         6
       ],
       "cells": {
-        "anti_tank": 7,
+        "anti_tank": 12,
         "machine_gun": 12
       },
       "companions": [],
@@ -3254,8 +3344,8 @@
         4
       ],
       "cells": {
-        "anti_tank": 11,
-        "machine_gun": 11
+        "anti_tank": "7_p2",
+        "machine_gun": "7_p2"
       },
       "companions": [
         "upgrade/allies_cw/items/commonwealth_sgt_piat_package.rgd"
@@ -3514,12 +3604,30 @@
         3
       ],
       "cells": {
-        "anti_tank": 7,
+        "anti_tank": 9,
         "machine_gun": 12
       },
       "companions": [],
       "upgrade_count_unlimited": false,
       "written_by": "build-squad-weapons.js"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/vehicles/25_pounder_artillery_squad_single.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 12,
+        "machine_gun": 7
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
       "relative": "sbps/races/allies_commonwealth/vehicles/commando_nebelwerfer_sp.rgd",
@@ -3825,6 +3933,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/soldiers/heavy_machine_gun_section_nest.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01.rgd",
       "can_pick_up": [
         true,
@@ -4113,6 +4239,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_at_gun_pak40_gunnest.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_axis_at_gun_axis.rgd",
       "can_pick_up": [
         true,
@@ -4160,6 +4304,24 @@
       ],
       "cells": {
         "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_lig18_axis_gunnest.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
         "machine_gun": 12
       },
       "companions": [],
@@ -4555,8 +4717,8 @@
         2
       ],
       "cells": {
-        "anti_tank": 12,
-        "machine_gun": 12
+        "anti_tank": "7_p2",
+        "machine_gun": "7_p2"
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4591,7 +4753,7 @@
         2
       ],
       "cells": {
-        "anti_tank": 7,
+        "anti_tank": 11,
         "machine_gun": 12
       },
       "companions": [],
@@ -5175,6 +5337,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/vehicles/50mm_pak38_stellung.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/vehicles/75mm_leig18.rgd",
       "can_pick_up": [
         true,
@@ -5186,6 +5366,24 @@
       ],
       "cells": {
         "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/75mm_leig18_stellung.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
         "machine_gun": 12
       },
       "companions": [],
@@ -5211,6 +5409,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis/vehicles/75mm_pak40_stellung.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis/vehicles/88mm_pak43.rgd",
       "can_pick_up": [
         true,
@@ -5219,6 +5435,24 @@
       "num_slots": [
         6,
         6
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/vehicles/88mm_pak43_stellung.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
       ],
       "cells": {
         "anti_tank": 7,
@@ -5517,6 +5751,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak40_gunnest.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_pak43.rgd",
       "can_pick_up": [
         true,
@@ -5582,6 +5834,24 @@
       ],
       "cells": {
         "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_lig18_axis_gunnest.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 9,
         "machine_gun": 12
       },
       "companions": [],
@@ -5797,7 +6067,7 @@
         6
       ],
       "cells": {
-        "anti_tank": 7,
+        "anti_tank": 12,
         "machine_gun": 12
       },
       "companions": [],
@@ -6238,6 +6508,7 @@
     }
   ],
   "squads_without_a_drop_cell": [
+    "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
     "sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
     "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_artillery_lfh18.rgd",
     "sbps/races/axis/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
@@ -6250,66 +6521,82 @@
   ],
   "abilities": [
     "abilities/hedgefire_drop_bazooka_7.rgd",
+    "abilities/hedgefire_drop_bazooka_7_p2.rgd",
     "abilities/hedgefire_drop_bazooka_9.rgd",
     "abilities/hedgefire_drop_bazooka_11.rgd",
     "abilities/hedgefire_drop_bazooka_12.rgd",
     "abilities/hedgefire_drop_recoilless_rifle_7.rgd",
+    "abilities/hedgefire_drop_recoilless_rifle_7_p2.rgd",
     "abilities/hedgefire_drop_recoilless_rifle_9.rgd",
     "abilities/hedgefire_drop_recoilless_rifle_11.rgd",
     "abilities/hedgefire_drop_recoilless_rifle_12.rgd",
     "abilities/hedgefire_drop_panzerschreck_7.rgd",
+    "abilities/hedgefire_drop_panzerschreck_7_p2.rgd",
     "abilities/hedgefire_drop_panzerschreck_9.rgd",
     "abilities/hedgefire_drop_panzerschreck_11.rgd",
     "abilities/hedgefire_drop_panzerschreck_12.rgd",
     "abilities/hedgefire_drop_piat_7.rgd",
+    "abilities/hedgefire_drop_piat_7_p2.rgd",
     "abilities/hedgefire_drop_piat_9.rgd",
     "abilities/hedgefire_drop_piat_11.rgd",
     "abilities/hedgefire_drop_piat_12.rgd",
     "abilities/hedgefire_drop_boys_rifle_7.rgd",
+    "abilities/hedgefire_drop_boys_rifle_7_p2.rgd",
     "abilities/hedgefire_drop_boys_rifle_9.rgd",
     "abilities/hedgefire_drop_boys_rifle_11.rgd",
     "abilities/hedgefire_drop_boys_rifle_12.rgd",
     "abilities/hedgefire_drop_bar_7.rgd",
+    "abilities/hedgefire_drop_bar_7_p2.rgd",
     "abilities/hedgefire_drop_bar_10.rgd",
     "abilities/hedgefire_drop_bar_11.rgd",
     "abilities/hedgefire_drop_bar_12.rgd",
     "abilities/hedgefire_drop_m1919_7.rgd",
+    "abilities/hedgefire_drop_m1919_7_p2.rgd",
     "abilities/hedgefire_drop_m1919_10.rgd",
     "abilities/hedgefire_drop_m1919_11.rgd",
     "abilities/hedgefire_drop_m1919_12.rgd",
     "abilities/hedgefire_drop_cal50_7.rgd",
+    "abilities/hedgefire_drop_cal50_7_p2.rgd",
     "abilities/hedgefire_drop_cal50_10.rgd",
     "abilities/hedgefire_drop_cal50_11.rgd",
     "abilities/hedgefire_drop_cal50_12.rgd",
     "abilities/hedgefire_drop_mg42_7.rgd",
+    "abilities/hedgefire_drop_mg42_7_p2.rgd",
     "abilities/hedgefire_drop_mg42_10.rgd",
     "abilities/hedgefire_drop_mg42_11.rgd",
     "abilities/hedgefire_drop_mg42_12.rgd",
     "abilities/hedgefire_drop_bren_7.rgd",
+    "abilities/hedgefire_drop_bren_7_p2.rgd",
     "abilities/hedgefire_drop_bren_10.rgd",
     "abilities/hedgefire_drop_bren_11.rgd",
     "abilities/hedgefire_drop_bren_12.rgd",
     "abilities/hedgefire_drop_m6a3c_bazooka_7.rgd",
+    "abilities/hedgefire_drop_m6a3c_bazooka_7_p2.rgd",
     "abilities/hedgefire_drop_m6a3c_bazooka_9.rgd",
     "abilities/hedgefire_drop_m6a3c_bazooka_11.rgd",
     "abilities/hedgefire_drop_m6a3c_bazooka_12.rgd",
     "abilities/hedgefire_drop_grb39_7.rgd",
+    "abilities/hedgefire_drop_grb39_7_p2.rgd",
     "abilities/hedgefire_drop_grb39_9.rgd",
     "abilities/hedgefire_drop_grb39_11.rgd",
     "abilities/hedgefire_drop_grb39_12.rgd",
     "abilities/hedgefire_drop_pzb39_7.rgd",
+    "abilities/hedgefire_drop_pzb39_7_p2.rgd",
     "abilities/hedgefire_drop_pzb39_9.rgd",
     "abilities/hedgefire_drop_pzb39_11.rgd",
     "abilities/hedgefire_drop_pzb39_12.rgd",
     "abilities/hedgefire_drop_m1919a6_7.rgd",
+    "abilities/hedgefire_drop_m1919a6_7_p2.rgd",
     "abilities/hedgefire_drop_m1919a6_10.rgd",
     "abilities/hedgefire_drop_m1919a6_11.rgd",
     "abilities/hedgefire_drop_m1919a6_12.rgd",
     "abilities/hedgefire_drop_m1941_7.rgd",
+    "abilities/hedgefire_drop_m1941_7_p2.rgd",
     "abilities/hedgefire_drop_m1941_10.rgd",
     "abilities/hedgefire_drop_m1941_11.rgd",
     "abilities/hedgefire_drop_m1941_12.rgd",
     "abilities/hedgefire_drop_mg34_7.rgd",
+    "abilities/hedgefire_drop_mg34_7_p2.rgd",
     "abilities/hedgefire_drop_mg34_10.rgd",
     "abilities/hedgefire_drop_mg34_11.rgd",
     "abilities/hedgefire_drop_mg34_12.rgd",
@@ -6573,6 +6860,10 @@
       "sha256": "be7118b28848fa35cae31d6d61354e8030f8fe713a076b11d3fbd7d86f70730b"
     },
     {
+      "file": "abilities/hedgefire_drop_bazooka_7_p2.rgd",
+      "sha256": "bf9587bc5a8fc766d3d6d81bfa153ad840d5ae028b769fcffe7c7be7b647746f"
+    },
+    {
       "file": "abilities/hedgefire_drop_bazooka_9.rgd",
       "sha256": "f818c4fe4fffea8d7d51510becda9d98ec03e9141ab19daf8f45d18e1eaceec1"
     },
@@ -6587,6 +6878,10 @@
     {
       "file": "abilities/hedgefire_drop_recoilless_rifle_7.rgd",
       "sha256": "109b9c63838cf606fe8747e544a1a647bbcce9a71af0ac91c35efe3febfcb978"
+    },
+    {
+      "file": "abilities/hedgefire_drop_recoilless_rifle_7_p2.rgd",
+      "sha256": "6d23ad086db131a65f054ca4f09e0f7679b60940f2eda3d2e489f96897af9cf3"
     },
     {
       "file": "abilities/hedgefire_drop_recoilless_rifle_9.rgd",
@@ -6605,6 +6900,10 @@
       "sha256": "f575e04389918c5c9297c4791dee98bdabd1d479f53e751a2484353f9bb0e63b"
     },
     {
+      "file": "abilities/hedgefire_drop_panzerschreck_7_p2.rgd",
+      "sha256": "264e79ba645303579c2f35e3ad676f8e33afc95ec16566f468414a59c9cfed83"
+    },
+    {
       "file": "abilities/hedgefire_drop_panzerschreck_9.rgd",
       "sha256": "c97e892ab0a59ef990c14adf7ff89373ed3e89104dfa46cb092a5c940c1ffa4c"
     },
@@ -6619,6 +6918,10 @@
     {
       "file": "abilities/hedgefire_drop_piat_7.rgd",
       "sha256": "f01a7da8dcca0d80f935a2dd4d54a7e15e4599a635b19e9dd12920d9b902b161"
+    },
+    {
+      "file": "abilities/hedgefire_drop_piat_7_p2.rgd",
+      "sha256": "93852ec58e4c368983439524652fb88a6c8814919c33ed9b72f2a6d23f7c5275"
     },
     {
       "file": "abilities/hedgefire_drop_piat_9.rgd",
@@ -6637,6 +6940,10 @@
       "sha256": "6f4547867b0646e8394d728908865c0b5f9e72e75455aa8a8b90817fd594c2a1"
     },
     {
+      "file": "abilities/hedgefire_drop_boys_rifle_7_p2.rgd",
+      "sha256": "4f8c7b74fb642ce36c2eb7e7f60990b0d0c7c7353b8af7d30a9dcb97e2c8c32f"
+    },
+    {
       "file": "abilities/hedgefire_drop_boys_rifle_9.rgd",
       "sha256": "fbc0547051da7c98bec49d0f21ba39be1cfe8ca609503b43302bc0d90339edc2"
     },
@@ -6651,6 +6958,10 @@
     {
       "file": "abilities/hedgefire_drop_bar_7.rgd",
       "sha256": "0ded1f830ec11a8d3d12d4bbefe445e5e56067651a62187df162db145b6380d8"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bar_7_p2.rgd",
+      "sha256": "d7925d3a4a1b140e719e3de200d5d0b2333eaf16ff640ea518ac3f909a2477c9"
     },
     {
       "file": "abilities/hedgefire_drop_bar_10.rgd",
@@ -6669,6 +6980,10 @@
       "sha256": "73a1cf3eefb3fc558531a1fbeb34de451d05d0ac849416f37a14bf953fc7f482"
     },
     {
+      "file": "abilities/hedgefire_drop_m1919_7_p2.rgd",
+      "sha256": "a4843c002f198780cbfd8ae27f0e2d2bc8197a38465f1f066940dc4a2e01c18b"
+    },
+    {
       "file": "abilities/hedgefire_drop_m1919_10.rgd",
       "sha256": "a3c9bd757697d29d8851a36b60460a82e5b39417154abb3905808c2b973a7b85"
     },
@@ -6683,6 +6998,10 @@
     {
       "file": "abilities/hedgefire_drop_cal50_7.rgd",
       "sha256": "14caaa963e2058e0020cbf3a375a450854dae0df5bafc4cbef99009c75015321"
+    },
+    {
+      "file": "abilities/hedgefire_drop_cal50_7_p2.rgd",
+      "sha256": "59785c5d87d1b97305dfb25cb12fd12eb88930dbc26d474bc7c83a6fb34fa52b"
     },
     {
       "file": "abilities/hedgefire_drop_cal50_10.rgd",
@@ -6701,6 +7020,10 @@
       "sha256": "48946e6830856749194b95829c669c948476732a9bb454561e27490df83e16ed"
     },
     {
+      "file": "abilities/hedgefire_drop_mg42_7_p2.rgd",
+      "sha256": "658bfc7bdef1cb042382a000a50244aa98aab18cc25a00a8aba02ea79f1f53b8"
+    },
+    {
       "file": "abilities/hedgefire_drop_mg42_10.rgd",
       "sha256": "6ba326668fbb7bd5fbe2ae7245297e78046335020bfdf19e9691684f6a252895"
     },
@@ -6715,6 +7038,10 @@
     {
       "file": "abilities/hedgefire_drop_bren_7.rgd",
       "sha256": "efe1184ec4790f59e3320e4170ebdf5a670a11d10eaf8c9764034cfe5da4ca28"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bren_7_p2.rgd",
+      "sha256": "1dea514543421b09ba7bda10942b94335c22535dfdd5b56797854c05c5f87cfa"
     },
     {
       "file": "abilities/hedgefire_drop_bren_10.rgd",
@@ -6733,6 +7060,10 @@
       "sha256": "efe76d8519b107d94960d353e162149067081c7f370cb3536c661cdc6a872d69"
     },
     {
+      "file": "abilities/hedgefire_drop_m6a3c_bazooka_7_p2.rgd",
+      "sha256": "db8346720535e0bc1ba9793d6ed9757b73eced4acc402ad507e6a7369982f814"
+    },
+    {
       "file": "abilities/hedgefire_drop_m6a3c_bazooka_9.rgd",
       "sha256": "6589d87c06679334c6bbd29a20bc9f8bf8070e0ae5b7fd341f9aa77f90e69834"
     },
@@ -6747,6 +7078,10 @@
     {
       "file": "abilities/hedgefire_drop_grb39_7.rgd",
       "sha256": "b267ef01dc380b6b336f6c7e2493f9d0eb9bc974bfc411087f108bd90bfce4f6"
+    },
+    {
+      "file": "abilities/hedgefire_drop_grb39_7_p2.rgd",
+      "sha256": "a9296c30c7cff369010d5f39c0a521a5e1dce4ab8b8ef800de723c8de044c86c"
     },
     {
       "file": "abilities/hedgefire_drop_grb39_9.rgd",
@@ -6765,6 +7100,10 @@
       "sha256": "730687bed78db72d3fd72a68bad5b95fd7dea59acaecc9e0c36d6e827e9fb563"
     },
     {
+      "file": "abilities/hedgefire_drop_pzb39_7_p2.rgd",
+      "sha256": "43d0d2ac24036aa9cf4569559ae42da9676cdd0e2054a6c8bc31dc0b88c3c294"
+    },
+    {
       "file": "abilities/hedgefire_drop_pzb39_9.rgd",
       "sha256": "af64711ecdeefd161af250513a4ea4e27743010ff7d39a726edd8b2609abe5be"
     },
@@ -6779,6 +7118,10 @@
     {
       "file": "abilities/hedgefire_drop_m1919a6_7.rgd",
       "sha256": "3e497140fae852de6a845e55659e2e064b9077a949e293e58f9c9abdf7db967e"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919a6_7_p2.rgd",
+      "sha256": "bd89c1e06e03d1fb48a70d2ee6bd9b4ee6aae51af157f46961889f10b8bfc9c1"
     },
     {
       "file": "abilities/hedgefire_drop_m1919a6_10.rgd",
@@ -6797,6 +7140,10 @@
       "sha256": "4005eada5f860e0c35a90c1d27c63b1a67705eabb656ed059b376bc73acc115a"
     },
     {
+      "file": "abilities/hedgefire_drop_m1941_7_p2.rgd",
+      "sha256": "ec3271e12343aaec87483d8fdbc2acc293c13b8f0e7e101e4af8978b94a8195c"
+    },
+    {
       "file": "abilities/hedgefire_drop_m1941_10.rgd",
       "sha256": "d39dafca191c9d181062847c105ebcaf9640da31853ac25af4f9d8049384cceb"
     },
@@ -6811,6 +7158,10 @@
     {
       "file": "abilities/hedgefire_drop_mg34_7.rgd",
       "sha256": "db3882f2958dd74cb76f4599f3ec26560705347b97c891def4d7a0fd1a638888"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg34_7_p2.rgd",
+      "sha256": "81d862a48778cea565b811d52e69b045f2f1651142fcbec456bcd894765dc78c"
     },
     {
       "file": "abilities/hedgefire_drop_mg34_10.rgd",
@@ -6958,7 +7309,7 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/flamethrower_test.rgd",
-      "sha256": "1fd3c5ae92078f11474d42b088529621510303b827e7a50b9db277b67361801c"
+      "sha256": "8f372b20a465cb82240691822228dd483bf3ace2a4f50974c7bcf089c086e4ed"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd",
@@ -7062,7 +7413,7 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/25_pounder_artillery_squad.rgd",
-      "sha256": "cab7d8e5948cbb751cf305628509656b874f2d7eadab4ad1115dfeff273c041e"
+      "sha256": "550d9ef32daa9ae2bb32c8724cb226d40d7eda75685fce273f06fd5426ef7106"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/commando_nebelwerfer_sp.rgd",
@@ -7084,7 +7435,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_squad_weapons.scar",
-      "sha256": "1d031d52fd2bf0f15f477d42c39bf8bdd7200d4d38ed4b58521585953cb1ef1a"
+      "sha256": "d20d436bc6858472505d7ddd29c9f370831d93898f6f5543d8183b70a48bd162"
     },
     {
       "file": "Data/scar/scarutil.scar",

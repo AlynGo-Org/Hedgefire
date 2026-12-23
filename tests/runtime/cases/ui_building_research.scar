@@ -1,0 +1,83 @@
+-- Case: the panels of the buildings that sell Blitzkrieg's research (docs/blitzkrieg-remaining.md, group 6), for the eye: each page of each,
+-- with each company of the army; and the second page of a squad a research gives an order.
+--   python scripts/run-runtime-test.py ui_building_research --race allies   (or allies_commonwealth, axis, axis_panzer_elite)
+-- What to look for: the new research in a cell of its own, one company's in the place of another's, no button that was there moved or covered.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1200
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local UB, CV, WB, PB = "allies/buildings/", "allies_commonwealth/vehicles/", "axis/buildings/", "axis_panzer_elite/buildings/"
+-- {name, building or truck, page button, truck = true}
+local PANELS = {
+	allies = {{"weapons-support", UB .. "support_weapons"}, {"supply-yard", UB .. "quarter_master"}, {"tank-depot", UB .. "2nd_motorpool", page = "building_submenue"}},
+	allies_commonwealth = {{"field-support", CV .. "soldiers_hq", truck = true, page = "building_submenue"}, {"armour", CV .. "armoured_hq", truck = true, page = "building_submenue_cw_armoured_truck"}},
+	axis = {{"quarters", WB .. "basic_support"}, {"kampfkraft", WB .. "quarter_master"}, {"sturm-armory", WB .. "company_support_building", page = "building_submenue"}, {"panzer-command", WB .. "battalion_support_building"}},
+	axis_panzer_elite = {{"kampfgruppe", PB .. "kampfgruppe_kompanie", page = "building_submenue_hq_test"}, {"panzerjaeger", PB .. "panzerjager_kommand", page = "building_submenue"},
+		{"panzer-support", PB .. "panzer_artillerie_kommand", page = "building_submenue"}},
+}
+-- (The Commandos last: the switches of their glider stay when the case takes their company away.)
+local COMPANIES = {allies = {"allied_infantry", "allied_airborne", "allied_armor"}, allies_commonwealth = {"royal_canadian_artillery", "royal_commandos"},
+	axis = {"axis_defense", "axis_propaganda"}, axis_panzer_elite = {"pe_luftwaffe_support", "pe_scorched_earth"}}
+-- Squads whose second page a research gives a button: the Pioneers' charges.
+local SQUADS = {axis = {{"pioneers", "axis/soldiers/pioneer_squad", research = "axis/sprengladungen"}}}
+local HOLD = {allies = {}, axis = {}, axis_panzer_elite = {"hedgefire_bk_pe_luftwaffe_support_02"}, allies_commonwealth = {}}
+local function ubp(name) return BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua") end
+local steps, held, trucks = {}, {}, {}
+TZ_Append(steps, {{name = "field", wait = 2, run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	FOW_RevealAll()
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 9000) end
+	Player_SetMaxPopulation(me, CT_Personnel, 200)
+	for i, panel in ipairs(PANELS[race]) do
+		held[i] = EGroup_Create("tz_ubr_" .. i)
+		if panel.truck then
+			local truck = SGroup_Create("tz_ubr_truck_" .. i)
+			Util_CreateSquads(me, truck, BP_GetSquadBlueprint("sbps/races/" .. panel[2] .. "_squad.lua"), TZ_NearStart(30, 30 * i - 10))
+			table.insert(trucks, truck)
+			EGroup_Add(held[i], Squad_EntityAt(SGroup_GetSpawnedSquadAt(truck, 1), 0))
+		else Util_CreateEntities(me, held[i], BP_GetEntityBlueprint("ebps/races/" .. panel[2] .. ".lua"), TZ_NearStart(20, 30 * i - 50), 1) end
+	end
+end},
+-- By their upgrades alone: where a truck may set itself up depends on the ground, which is not looked at here.
+{name = "trucks set up", wait = 3, run = function() for _, truck in ipairs(trucks) do TZ_SetUpTruck(truck) end end}})
+for _, company in ipairs(COMPANIES[race]) do
+	TZ_Append(steps, {{name = company, wait = 2, run = function()
+		for _, other in ipairs(COMPANIES[race]) do if other ~= company and Player_HasUpgrade(me, ubp(other)) then pcall(Player_RemoveUpgrade, me, ubp(other)) end end
+		Cmd_InstantUpgrade(me, ubp(company))
+		for _, name in ipairs(HOLD[race]) do Player_CompleteUpgrade(me, ubp(name)) end
+	end}})
+	for i, panel in ipairs(PANELS[race]) do
+		local label = panel[1] .. "-" .. company
+		TZ_Append(steps, {
+			{name = label .. ": selected", wait = 1, run = function()
+				Camera_FocusOnPosition(EGroup_GetPosition(held[i]), false)
+				Misc_SelectEntity(EGroup_GetSpawnedEntityAt(held[i], 1))
+			end},
+			{name = label .. ": captured", wait = 1, run = function() TZ_Capture(label .. "-1") end},
+		})
+		if panel.page then TZ_Append(steps, {
+			{name = label .. ": second page", wait = 1, run = function() Cmd_Ability(held[i], BP_GetAbilityBlueprint("abilities/" .. panel.page .. ".lua")) end},
+			{name = label .. ": second page captured", wait = 1, run = function() TZ_Capture(label .. "-2") end},
+			{name = label .. ": first page", wait = 2, run = function() Cmd_Ability(held[i], BP_GetAbilityBlueprint("abilities/" .. panel.page .. ".lua")) end},
+		}) end
+	end
+end
+for _, one in ipairs(SQUADS[race] or {}) do
+	local group = SGroup_Create("tz_ubr_" .. one[1])
+	TZ_Append(steps, {
+		{name = one[1] .. ": stands", wait = 2, run = function()
+			Player_CompleteUpgrade(me, ubp(one.research))
+			Util_CreateSquads(me, group, BP_GetSquadBlueprint("sbps/races/" .. one[2] .. ".lua"), TZ_NearStart(30, 0))
+		end},
+		{name = one[1] .. ": second page", wait = 1, run = function() Cmd_InstantUpgrade(group, ubp("ability_lock_out_submenue")) end},
+		{name = one[1] .. ": selected", wait = 1, run = function()
+			Camera_FocusOnPosition(SGroup_GetPosition(group), false)
+			Misc_SelectSquad(SGroup_GetSpawnedSquadAt(group, 1), true)
+		end},
+		{name = one[1] .. ": captured", wait = 2, run = function() TZ_Capture(one[1] .. "-2") end},
+	})
+end
+TZ_Append(steps, {{name = "end", wait = 1, run = function() TZ_Check("captures taken", true, "see the screens") end}})
+TZ_Run(steps)

@@ -26,7 +26,8 @@ player. Of the orders the four armies' squads have in Hedgefire, 265 are on for 
 1. **A watch first.** `ai_usage` lets three AI players play and lists, per army, every unit, defence, research, package
    and order that came and that never came; `scripts/list-ai-content.js` writes what there is to watch. It measures before and after.
 2. **Defences**: `Data/ai/hedgefire_defences.ai` adds what Hedgefire's armies can build to the stock lists, with Blitzkrieg's
-   limits and conditions (a gun emplacement only against vehicles).
+   limits and conditions (a gun emplacement only against vehicles, a trench or machine gun with more than three squads of infantry); the Wehrmacht's and the Panzer Elite's since 2026-12-23, those of their
+   commander trees too, which no list held before.
 3. **Orders the engine's tactics can give**: the ability's `ai_tactic`, set by one layer (`scripts/lib/ai-tactics.js`) on copies and
    stock files alike, with the stock game's functions and priorities of the same kind of order (a barrage as the British mortar's, a
    mark as the British "Button Enemy Vehicle").
@@ -36,6 +37,11 @@ player. Of the orders the four armies' squads have in Hedgefire, 265 are on for 
 5. **Units** the AI never makes because the stock rating is 0 (ambulances, ammunition trucks, the Tank Commander) get a demand
    of one at a time, with a condition; a unit not had yet in the game is wanted half as much again; a second production building is
    built once the purse is full (`hedgefire_unit_demand.ai`, `hedgefire_tech_demand.ai`).
+
+**How many defences come.** An AI asks for one of its list every 13 seconds, and few are put up: its builders capture and fight first, and with four of them
+standing nothing more came in thirteen minutes, though a full purse asked for one each time (trace of 2026-12-23, the Wehrmacht). In the watched games an AI
+put up one to seven in 25 minutes, in the stock game's list and Hedgefire's alike. So `ai_defences` takes each thing down once it is finished: then the AI put up every
+one of its list by its own choice, at a place of its own ([plan](plans/2026-12-23-defences-and-research.md#run-record), item 16).
 
 ## The orders that were off
 
@@ -96,7 +102,7 @@ hands and in the situation that asks for it.
 | `scripts/templates/ai-orders.scar` | the rule |
 | `scripts/lib/ai-content.js`, `scripts/list-ai-content.js` | what there is to make, build, buy and order; the lists of the watch |
 | `Data/ai/hedgefire_*.ai` | tactics, defences, unit and building demand, the companies' calls; imported by the mod's `default.ai` (`config/ai-scripts.json`) |
-| `tests/runtime/cases/ai_usage.scar`, `ai_orders.scar` | the watch; the orders one by one |
+| `tests/runtime/cases/ai_usage.scar`, `ai_orders.scar`, `ai_defences.scar` | the watch; the orders one by one; the defences phase by phase |
 
 ## Known limits
 

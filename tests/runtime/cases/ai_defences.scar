@@ -1,0 +1,187 @@
+-- Case: the AI puts up the defences Hedgefire added to its army's list (Data/ai/hedgefire_defences.ai; docs/ai-usage.md), for the opponent's army.
+--   python scripts/run-runtime-test.py ai_defences --race allies --enemy-race axis
+--   (and --race allies --enemy-race axis_panzer_elite; --race axis --enemy-race allies; --race axis --enemy-race allies_commonwealth; --part N: the
+--   Nth phase alone)
+-- In a watched game (ai_usage) an AI puts up one to seven things in 25 minutes, so that a thing that never came says nothing. Here, phase by phase
+-- (a company with all its nodes), it holds the ground, the builders, the infantry and the enemies its list's conditions ask for, a full purse and
+-- nothing else to do: its purchases of units, research and packages and its attacks are off, and the points are its own (an AI's builders capture and
+-- fight first, and its wishes wait for them: trace of 2026-12-23). It wants one of each (limits of one, three at a time). The choice, the place and the building are its own.
+-- Checks: each thing of the phase is finished within PHASE_SECONDS.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 4000
+
+local PHASE_SECONDS, INFANTRY = 1500, 8
+local US, UV, UB = "allies/soldiers/", "allies/vehicles/", "allies/buildings/"
+local CW, CV, CB = "allies_commonwealth/soldiers/", "allies_commonwealth/vehicles/", "allies_commonwealth/buildings/"
+local WM, WV, WB = "axis/soldiers/", "axis/vehicles/", "axis/buildings/"
+local PE, PV, PB = "axis_panzer_elite/soldiers/", "axis_panzer_elite/vehicles/", "axis_panzer_elite/buildings/"
+-- {company, given = research it holds, stands = its buildings, builders = {squad, count}, line = its infantry, things}
+local ARMIES = {
+	allies = {line = US .. "rifleman_squad", enemy = WV .. "panzer_iv_squad", phases = {
+		{company = "allied_infantry", stands = {UB .. "2nd_motorpool"}, builders = {{US .. "engineer_infantry", 3}, {US .. "engineer_infantry_combat", 2}},
+			things = {UB .. "machine_gun_nest_50cal", UB .. "anti_tank_gun_nest", UB .. "mortar_gun_nest", UB .. "howitzer_gun_nest", UB .. "allies_slit_trench", UB .. "secure_structure_nest"}},
+		{company = "allied_airborne", builders = {{US .. "airborne_engineer_reinforcement", 4}},
+			things = {UB .. "machine_gun_nest_airborne", UB .. "quad_trailer_gun_nest_airborne", UV .. "m55_maxson"}},
+		{company = "allied_armor", given = {"allies/armory_mines_m1a1"}, builders = {{US .. "engineer_infantry", 4}}, things = {"allies/mines/heavy_mine"}},
+	}},
+	allies_commonwealth = {line = CW .. "tommy_squad", enemy = WV .. "panzer_iv_squad", phases = {
+		{company = "royal_canadian_artillery", stands = {CV .. "soldiers_hq", CV .. "armoured_hq"}, builders = {{CW .. "sapper_squad", 5}},
+			things = {CB .. "bofors_gun_nest", CV .. "bofors_aa_gun_single", CV .. "25_pounder_artillery_single", CB .. "slit_trench", CB .. "casualty_clearing_station"}},
+	}},
+	axis = {line = WM .. "volksgrenadier_squad", enemy = UV .. "m4_sherman_squad", phases = {
+		{company = "axis_defense", given = {"axis/research/phase_2", "axis/research/phase_3"}, stands = {WB .. "platoon_support_building", WB .. "company_support_building"},
+			builders = {{WM .. "pioneer_squad", 5}, {WV .. "halftrack_squad_pzb41", 2}},
+			things = {WB .. "mg42_nest", WB .. "flak38_gun_nest", WV .. "flak38_2cm_single", WB .. "88_gun_nest", WB .. "hedgefire_bk_axis_howitzer_gun_nest", WV .. "howitzer_single", WB .. "pantherturm",
+				WB .. "axis_slit_trench", WB .. "triage_center", WB .. "axis_bunker_medic", WB .. "axis_bunker_repairs_def", WB .. "pak38_gun_nest", WB .. "pak40_gun_nest", WB .. "pak43_gun_nest", WB .. "leig18_gun_nest",
+				"axis/axis_s-mine", "axis/hedgefire_bk_axis_mine"}},
+		{company = "axis_blitzkrieg", builders = {{WM .. "pioneer_squad", 4}}, things = {"axis/axis_stockmine"}},
+	}},
+	axis_panzer_elite = {line = PE .. "panzer_grenadier_squad", enemy = UV .. "m4_sherman_squad", phases = {
+		{company = "pe_luftwaffe_support", builders = {{PE .. "hedgefire_bk_luftwaffe_squad", 4}, {PE .. "sturmpionier_squad", 2}},
+			things = {PB .. "mg42_nest", PB .. "flakvierling_gun_nest", PB .. "88_gun_nest", PB .. "axis_penzer_elite_slit_trench", "axis_panzer_elite/mines/pe_luftwaffe_mine"}},
+		{company = "pe_scorched_earth", builders = {{PE .. "sturmpionier_squad", 4}}, things = {PB .. "defense_bunker", "axis_panzer_elite/mines/pe_stockmine"}},
+	}},
+}
+local COMPANIES = {"allied_infantry", "allied_airborne", "allied_armor", "royal_commandos", "royal_engineers", "royal_canadian_artillery", "axis_blitzkrieg", "axis_defense", "axis_propaganda",
+	"pe_luftwaffe_support", "pe_tank_destroyer", "pe_scorched_earth"}
+
+local me, ai = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then ai = World_GetPlayerAt(i) end end
+local army = ARMIES[Player_GetRaceName(ai)]
+local only = tonumber(TZ_PART or "")
+local groups = 0
+local function short(path) return (string.gsub(path, "^.*/", "")) end
+local function upgrade(path)
+	local ok, found = pcall(BP_GetUpgradeBlueprint, "upgrade/" .. path .. ".lua")
+	return ok and found or nil
+end
+local function spawn(player, squad, at)
+	groups = groups + 1
+	local sg = SGroup_Create("tz_aid_" .. groups)
+	Util_CreateSquads(player, sg, BP_GetSquadBlueprint("sbps/races/" .. squad .. ".lua"), at)
+	SGroup_SetInvulnerable(sg, true)
+	return sg
+end
+-- `forward` metres from the AI's start towards the tester's, `aside` metres beside that line.
+local function beside(forward, aside)
+	local here, there = Player_GetStartingPosition(ai), Player_GetStartingPosition(me)
+	local away = World_DistancePointToPoint(here, there)
+	local x, z = (there.x - here.x) / away, (there.z - here.z) / away
+	return World_Pos(here.x + x * forward - z * aside, here.y, here.z + z * forward + x * aside)
+end
+-- What stood when the case began, or is the case's own; the rest a phase clears away at its end, for the AI finds only so many places (the 101st's
+-- emplacements never came behind another company's: run 20261223T220032Z).
+local kept = {}
+local function keep(things) for _, one in ipairs(things) do kept[one[1]] = true end end
+local function squadsOf(player)
+	local list = {}
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, squad) table.insert(list, {"s" .. Squad_GetGameID(squad), squad}) end)
+	return list
+end
+-- An army's own structures: not the points it owns nor the houses its squads stand in.
+local function structuresOf(player)
+	local list = {}
+	EGroup_ForEach(Player_GetEntities(player), function(gid, idx, entity)
+		if string.find(BP_GetName(Entity_GetBlueprint(entity)), "races", 1, true) and not Entity_IsStrategicPoint(entity) then table.insert(list, {"e" .. Entity_GetGameID(entity), entity}) end
+	end)
+	return list
+end
+local function purse() for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(ai, resource, 20000) end end
+
+local steps = {{name = "field", wait = 2, run = function()
+	TZ_Check("the opponent is an AI", army ~= nil and AI_IsAIPlayer(ai) and AI_IsEnabled(ai), Player_GetRaceName(ai))
+	FOW_RevealAll()
+	for _, player in ipairs({me, ai}) do
+		Player_SetMaxPopulation(player, CT_Personnel, 300)
+		Player_SetMaxPopulation(player, CT_Vehicle, 300)
+		pcall(EGroup_SetInvulnerable, Player_GetEntities(player), true)
+	end
+	purse()
+	-- Nothing but its defences to buy, its squads free, and never the all-out attack that ends its defences (strategy_defence_purchase.ai).
+	pcall(AI_DoString, ai, "EnableComponent(false, COMPONENT_Attacking)")
+	pcall(AI_DoString, ai, "EnableComponent(false, COMPONENT_BuildUnits); s_commandtree_enabled = false; s_buildorder_phase = false; Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_CommandTree)")
+	pcall(AI_DoString, ai, "ai_budget:remove('BUDGET_Units'); ai_budget:remove('BUDGET_Tech'); ai_budget:remove('BUDGET_AddOn'); "
+		.. "for _, group in ipairs({TGROUP_BuildUnits, TGROUP_Tech, TGROUP_AddOns, TGROUP_BuildOrder}) do Task_KillInactiveTasksInGroup(s_selfplayer, group) end")
+	pcall(AI_DoString, ai, "s_personality.max_attack_percentage = 0.7; defend_maxDefendRequests = 3; for i = 1, table.getn(s_defend_structures) do s_defend_structures[i].limit = 1 end")
+	local points = {}
+	for i = 0, World_GetNumEntities() - 1 do
+		local ok, entity = pcall(World_GetEntity, i)
+		if ok and entity ~= nil and Entity_IsStrategicPoint(entity) then table.insert(points, {entity, World_DistancePointToPoint(Entity_GetPosition(entity), Player_GetStartingPosition(ai))}) end
+	end
+	table.sort(points, function(a, b) return a[2] < b[2] end)
+	-- All but the two at the tester's: nothing is left for its builders to capture.
+	for i = 1, table.getn(points) - 2 do Entity_InstantCaptureStrategicPoint(points[i][1], ai) end
+	for i = 1, INFANTRY do spawn(ai, army.line, beside(20 + 6 * math.mod(i, 3), 6 * i - 27)) end
+	for i = 1, 2 do spawn(me, army.enemy, TZ_NearStart(20, 16 * i - 24)) end
+	keep(squadsOf(ai))
+	keep(structuresOf(ai))
+end}}
+for number, phase in ipairs(army and army.phases or {}) do
+	if only == nil or only == number then
+		local wanted, begun, came, others, began, looked = {}, {}, {}, {}, 0, 0
+		TZ_Append(steps, {
+			{name = phase.company, wait = 2, run = function()
+				for _, company in ipairs(COMPANIES) do
+					local mark = upgrade(company)
+					if mark and company ~= phase.company and Player_HasUpgrade(ai, mark) then pcall(Player_RemoveUpgrade, ai, mark) end
+				end
+				Player_CompleteUpgrade(ai, upgrade(phase.company))
+				-- Its nodes, by the copy's name where the stock game has one of that name.
+				for column = 0, 3 do for row = 0, 3 do
+					local node = phase.company .. "_" .. column .. row
+					Player_CompleteUpgrade(ai, upgrade("hedgefire_bk_" .. node) or upgrade(node))
+				end end
+				for _, research in ipairs(phase.given or {}) do Player_CompleteUpgrade(ai, upgrade(research)) end
+				for i, name in ipairs(phase.stands or {}) do
+					local eg = EGroup_CreateIfNotFound("tz_aid_" .. short(name))
+					Util_CreateEntities(ai, eg, BP_GetEntityBlueprint("ebps/races/" .. name .. ".lua"), beside(15, i == 1 and 45 or -45), 1)
+					EGroup_SetInvulnerable(eg, true)
+				end
+				keep(structuresOf(ai))
+				for i, one in ipairs(phase.builders) do for n = 1, one[2] do spawn(ai, one[1], beside(34 + 5 * i, 7 * n - 20)) end end
+				for _, name in ipairs(phase.things) do wanted[BP_GetID(BP_GetEntityBlueprint("ebps/races/" .. name .. ".lua"))] = name end
+				began = World_GetGameTime()
+			end},
+			{name = phase.company .. ": built", poll = function()
+				local now = World_GetGameTime() - began
+				if now - looked < 2 then return false end
+				looked = now
+				if math.mod(math.floor(now / 2), 15) == 0 then purse() end
+				for i = 0, World_GetNumEntities() - 1 do
+					local ok, entity = pcall(World_GetEntity, i)
+					local name = ok and entity ~= nil and wanted[BP_GetID(Entity_GetBlueprint(entity))]
+					if name and begun[name] == nil then
+						begun[name] = now
+						TZ_Log("info", string.format("%s: %s begun at %.0f s", phase.company, short(name), now))
+					end
+					-- Finished (an open gun is a building only until then), it is wanted no more, and an emplacement goes, for the AI finds only so many places.
+					local valid, progress = nil, nil
+					if name then valid, progress = pcall(Entity_GetBuildingProgress, entity) end
+					if name and came[name] == nil and (not valid or progress >= 1) then
+						came[name] = now
+						TZ_Log("info", string.format("%s: %s at %.0f s", phase.company, short(name), now))
+						pcall(AI_DoString, ai, 'local name = BP_GetName(BP_GetEntityBlueprint("ebps/races/' .. name .. '.lua")) for i = 1, table.getn(s_defend_structures) do '
+							.. 'if BP_GetName(s_defend_structures[i].pbg) == name then s_defend_structures[i].limit = 0 end end')
+						if valid and string.find(name, "/buildings/", 1, true) then Entity_Kill(entity) end
+					end
+				end
+				for _, name in ipairs(phase.things) do if came[name] == nil then return now > PHASE_SECONDS end end
+				return true
+			end, timeout = PHASE_SECONDS + 60},
+			{name = phase.company .. ": judged", run = function()
+				for _, name in ipairs(phase.things) do TZ_Check(phase.company .. ": the AI puts up " .. short(name), came[name] ~= nil, came[name] and string.format("%.0f s", came[name]) or begun[name] and string.format("begun at %.0f s, never finished", begun[name]) or "never") end
+				EGroup_ForEach(Player_GetEntities(ai), function(gid, idx, entity) others[short(string.gsub(BP_GetName(Entity_GetBlueprint(entity)), "[\\]", "/"))] = true end)
+				local names = ""
+				for name in pairs(others) do names = names .. " " .. name end
+				TZ_Log("info", phase.company .. ": it holds" .. names)
+				for _, one in ipairs(structuresOf(ai)) do if not kept[one[1]] then Entity_Kill(one[2]) end end
+			end},
+			-- The builders and the crews, a moment after their structures: together the engine stops (defences, run 20261223T095513Z).
+			{name = phase.company .. ": cleared", wait = 4, run = function()
+				for _, one in ipairs(squadsOf(ai)) do if not kept[one[1]] then Squad_Destroy(one[2]) end end
+			end},
+		})
+	end
+end
+TZ_Run(steps)

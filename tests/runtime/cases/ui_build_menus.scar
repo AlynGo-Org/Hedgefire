@@ -1,0 +1,71 @@
+-- Case: the build menus of the builders (docs/blitzkrieg-remaining.md, group 5), for the eye: per army one builder squad at a time, selected in
+-- its own territory, its build menus opened by clicks posted into the game window and captured (cells 6, 7 and 10 hold a squad's menus, 9 is Back).
+--   python scripts/run-runtime-test.py ui_build_menus --race axis --part axis_defense
+--   --part COMPANY[-NAME]: the company the player holds (none without it), and only the builders whose name holds NAME
+-- What to look for: a menu has eleven cells and shows no more, so that whatever comes after them cannot be built; no thing twice. Then the squad's
+-- second page, with what it can buy and research in hand: its page button (Special Abilities) uncovered, the demolitions beside it.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 900
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local US, CW, CV, WM, WV, PE, PV = "allies/soldiers/", "allies_commonwealth/soldiers/", "allies_commonwealth/vehicles/", "axis/soldiers/", "axis/vehicles/", "axis_panzer_elite/soldiers/", "axis_panzer_elite/vehicles/"
+-- {squad, how many menus, what it holds (packages), what its player has (research), the cell of its page button, clicked there and back}
+local BUILDERS = {
+	allies = {{US .. "engineer_infantry", 2, has = {"allies/armory_satchel_charge"}}, {US .. "engineer_infantry_combat", 1}, {US .. "rifleman_squad", 1}, {US .. "airborne_infantry", 1},
+		{US .. "airborne_engineer_reinforcement", 2}},
+	allies_commonwealth = {{CW .. "sapper_squad", 2, page = 11, holds = {"allies_cw/items/commonwealth_sgt_demolitions", "allies_cw/items/commonwealth_m2_flamethrower"}}, {CW .. "sapper_re_squad_build", 2}, {CW .. "tommy_squad", 1}, {CW .. "commando_squad_build", 1},
+		{CW .. "hedgefire_bk_commando_hmg_squad", 1}, {CW .. "hedgefire_bk_commando_mortar_squad", 1}, {CW .. "commando_captain_squad", 1}},
+	axis = {{WM .. "pioneer_squad", 3, page = 11, holds = {"axis/items/axis_flammenwerfer42_flamethrower"}, has = {"axis/sprengladungen"}}, {WM .. "volksgrenadier_squad", 1}, {WV .. "halftrack_squad_pzb41", 1}},
+	axis_panzer_elite = {{PE .. "panzer_grenadier_squad", 1}, {PE .. "sturmpionier_squad", 1}, {PE .. "hedgefire_bk_luftwaffe_squad", 2}, {PV .. "bergetiger_squad", 1}},
+}
+local CELL = {6, 7, 10}
+local company, only = tostring(TZ_PART or ""), nil
+local dash = string.find(company, "-", 1, true)
+if dash then company, only = string.sub(company, 1, dash - 1), string.sub(company, dash + 1) end
+local sg = SGroup_Create("tz_ubm_squad")
+local steps = {{name = "setup", run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	FOW_RevealAll()
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 9000) end
+	if company ~= "" then Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. company .. ".lua")) end
+end}}
+for _, builder in ipairs(BUILDERS[race]) do
+	local name = string.gsub(builder[1], "^.*/", "")
+	if only == nil or string.find(name, only, 1, true) then
+		TZ_Append(steps, {
+			{name = name .. ": stands", wait = 1, run = function()
+				SGroup_DestroyAllSquads(sg)
+				Util_CreateSquads(me, sg, BP_GetSquadBlueprint("sbps/races/" .. builder[1] .. ".lua"), TZ_NearStart(25, 0))
+				for _, research in ipairs(builder.has or {}) do Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. research .. ".lua")) end
+				for _, package in ipairs(builder.holds or {}) do Cmd_InstantUpgrade(sg, BP_GetUpgradeBlueprint("upgrade/" .. package .. ".lua")) end
+			end},
+			{name = name .. ": selected", wait = 1, run = function()
+				Camera_FocusOnPosition(Squad_GetPosition(SGroup_GetSpawnedSquadAt(sg, 1)), false)
+				Misc_SelectSquad(SGroup_GetSpawnedSquadAt(sg, 1), true)
+			end},
+			{name = name .. ": card captured", wait = 1, run = function() TZ_Capture(race .. "-" .. company .. "-" .. name .. "-card") end},
+		})
+		for menu = 1, builder[2] do
+			TZ_Append(steps, {
+				{name = name .. ": menu " .. menu, wait = 1.5, run = function() TZ_Click(CELL[menu]) end},
+				{name = name .. ": menu " .. menu .. " captured", wait = 2, run = function() TZ_Capture(race .. "-" .. company .. "-" .. name .. "-" .. menu) end},
+				{name = name .. ": menu " .. menu .. " closed", wait = 2, run = function() TZ_Click(9) end},
+			})
+		end
+		TZ_Append(steps, {
+			{name = name .. ": second page", wait = 2, run = function()
+				if builder.page then TZ_Click(builder.page) else Cmd_InstantUpgrade(sg, BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua")) end
+			end},
+			{name = name .. ": second page captured", wait = 2, run = function() TZ_Capture(race .. "-" .. company .. "-" .. name .. "-page2") end},
+		})
+		if builder.page then TZ_Append(steps, {
+			{name = name .. ": back on the first page", wait = 2, run = function() TZ_Click(builder.page) end},
+			{name = name .. ": first page captured", wait = 2, run = function() TZ_Capture(race .. "-" .. company .. "-" .. name .. "-back") end},
+		}) end
+	end
+end
+TZ_Append(steps, {{name = "end", wait = 2, run = function() TZ_Check("captures taken", true, "see the screens") end}})
+TZ_Run(steps)

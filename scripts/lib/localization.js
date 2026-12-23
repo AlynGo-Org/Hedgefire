@@ -25,6 +25,8 @@ const RANGES = {
   'blitzkrieg-weapons': [19020800, 19021199],
   'blitzkrieg-team': [19021200, 19021999],
   'blitzkrieg-vehicles': [19022000, 19023999],
+  'defences': [19024000, 19024099],
+  'commander-texts': [19024100, 19024199],
 };
 
 function readEntries() {

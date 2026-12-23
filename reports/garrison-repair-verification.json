@@ -571,11 +571,11 @@
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
-      "sha256": "f5a59385c4ec5a219105f42acc3f46d2609a1197a930ca141a281dd5e417beb5"
+      "sha256": "ef41b806708ee1fdd70a6d6348a01a1c6497e5d3e8e553e99c112adc6a43ff59"
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
-      "sha256": "b365e4fa83bc3be5cc8b2fdb1a3c40acb3f4b669408d6078a668fe2068cd0aea"
+      "sha256": "1a71fab2aeeb7df2294fe31606d5e92aacc291ce07aeadd8e0b3ac832730ef72"
     },
     {
       "file": "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
@@ -583,7 +583,7 @@
     },
     {
       "file": "sbps/races/axis/soldiers/pioneer_squad.rgd",
-      "sha256": "402a31792e17096a355bf01d2fb736a2089f9273a04bddc1b14af91d331b14d1"
+      "sha256": "23edc9be488a14cac56a008ca710a455bea302014c2f54a6f824ba4d3f03c549"
     },
     {
       "file": "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
@@ -607,43 +607,43 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
-      "sha256": "58903f835ec7de2f3efe4543ff2212a94ea2bd803cc5d91d7777479d0edc8e9c"
+      "sha256": "65bc0b6af5c883550bceec4ed816220b4a27807642dfe5aad909a1337d460d53"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd",
-      "sha256": "98e4770a9a5de2623b108430872bd02dc9813a3e9f76d773ddffecd7ac35c334"
+      "sha256": "976cc5d2c7d3787647c2e7fde4f33fcc61210fdbbd6e775ec8f2b6725ba3e859"
     },
     {
       "file": "ebps/races/allies/buildings/hq.rgd",
-      "sha256": "d38d98803fba400c849f85e3600671709b42a1b6d45807f5de2216770620286e"
+      "sha256": "30f69cc8128cabdb85c3200f87f724457edd3772c3ef003bd53279161697c2c7"
     },
     {
       "file": "ebps/races/allies/buildings/hq_2.rgd",
-      "sha256": "34b4e3b15f08bf8b0c4372d4be7546b02355edf4bf9877dbdd5d2998730ce0a2"
+      "sha256": "9800e52132a87796709efb0b7f6e64f8652fea2dda0a78a70ca1ed1178948f9d"
     },
     {
       "file": "ebps/races/allies/buildings/hq_3.rgd",
-      "sha256": "132a2bc7173e6c55505091ddc5c8b0afdc773b1d6baab1a11b61e3f9432a5a12"
+      "sha256": "9d4912b18bceddd2337ccf9c3f6229df7af5de3e8ba22d8a423f41d9acb7b955"
     },
     {
       "file": "ebps/races/allies/buildings/hq_4.rgd",
-      "sha256": "4e2d57aeee6df8f5aa13c2a65c1436926020d24b3bb54e039a6f152c4d444a93"
+      "sha256": "1c11cb9740f08f770a3310f3c59ce70d17dced2494a065ae79d3670bbe9dd03e"
     },
     {
       "file": "ebps/races/allies/buildings/hq_5.rgd",
-      "sha256": "d245818c5f9664d29be7fe4ac38ca08084faea0a33545555cab842a05ed747a5"
+      "sha256": "f1e21988306c224c033dd93ea25bf2f2795f64182ead49d83b535b482a0fb920"
     },
     {
       "file": "ebps/races/allies/buildings/hq_6.rgd",
-      "sha256": "d978432862ede771713c2671d467833430e548fbeeacaa37219d7783fc55f9f7"
+      "sha256": "d8c1e65cfb2a7307c02fead6b4a936bf5f17b4dd5633a01e898ff4cd304f0223"
     },
     {
       "file": "ebps/races/allies/buildings/hq_7.rgd",
-      "sha256": "e0619ae033ef4b97aa8ee7eaa2862ae390d4d8df7777bdbad69b189dbc7af7e1"
+      "sha256": "37b58024e0f5add5e4a3c515a7261ca49398cec5cace3f36fff61bc4e00d97e8"
     },
     {
       "file": "ebps/races/allies/buildings/hq_8.rgd",
-      "sha256": "16d159194d10636f9b84a0258365d94dad814ba28439b373204121f6c50881a3"
+      "sha256": "68affb79de97d80f9ad7c697965bb14beb52593f4bd009a47cc55f8322949b49"
     },
     {
       "file": "ebps/races/allies/buildings/hq_sp_m06.rgd",
@@ -655,7 +655,7 @@
     },
     {
       "file": "ebps/races/allies/buildings/machine_gun_nest.rgd",
-      "sha256": "06d293a62c10320552c899735960f4bcd8eafb3ebdd185fd0d04aea366f18ecb"
+      "sha256": "fa90a5e0e4a5c91ddf3c0fe90517a4a2a75163ca10b7abf48a76d7b85023883f"
     },
     {
       "file": "ebps/races/allies/buildings/machine_gun_nest_longrange_sp.rgd",
@@ -671,35 +671,35 @@
     },
     {
       "file": "ebps/races/axis/buildings/hq.rgd",
-      "sha256": "bac67b78f84b1e5fc724d70a73dba0414e72631363f91352d60d8cb4a6418eca"
+      "sha256": "85b09e5e3a1902cf91c5261ccf8256609ddb6118f194a3215ddfa92489c21545"
     },
     {
       "file": "ebps/races/axis/buildings/hq_2.rgd",
-      "sha256": "1fde17e89d3394dc7494cc9b7ecd8d05e9da7887cdc5accefdcf2ad0b1312410"
+      "sha256": "dd093ecf72c31b67ae52e186096a8547253749fc24adb65af87a42def63871f9"
     },
     {
       "file": "ebps/races/axis/buildings/hq_3.rgd",
-      "sha256": "78d2f998419c36eb89bf660a3febe84b0b58ca0a3e365e5273ef65119bed7193"
+      "sha256": "b06bc516d07ccc6edd80b61b166c88b9272696cbbcf1641388f373c31a886b29"
     },
     {
       "file": "ebps/races/axis/buildings/hq_4.rgd",
-      "sha256": "23ad13bdf6cc4e92f59c2fc177a5c28843359f49e23f9dd168c4a9b5d36d8237"
+      "sha256": "4961042501f5f2a943175d06b3978a4ad394d01493c540561035bd9646900fef"
     },
     {
       "file": "ebps/races/axis/buildings/hq_5.rgd",
-      "sha256": "c53ab41995e1705da20883bcd88526655845fc90ffb2babbd2d9629b720d5f17"
+      "sha256": "14e00c1e47eb63e9c97f884de81964288739e70984573de1e14431287e0933ce"
     },
     {
       "file": "ebps/races/axis/buildings/hq_6.rgd",
-      "sha256": "8a23206f3c750965bfe7fc7ff2e797fdc6df57c0d6869d5adcf3eba464be2ab7"
+      "sha256": "be3d343635dc1c73f2fa81947c2f0fca94a498ac518ed434de1f011d7adfda5e"
     },
     {
       "file": "ebps/races/axis/buildings/hq_7.rgd",
-      "sha256": "3de4efbb8075af0532a7970398a4cb4c7161b6891f2fda11061ddb2abfa3e2d8"
+      "sha256": "f8f22c2f20f4306c485930a63d712482563c85b89542a1466c468d8772f1e5b0"
     },
     {
       "file": "ebps/races/axis/buildings/hq_8.rgd",
-      "sha256": "58de25d3b6a51ec362a96a9907e818201325bf15d3c97f877b288d1bacf3492e"
+      "sha256": "badd5ba09ae88dcf37fe8ca282d7a2098a7adcc7a97f58bed2b1afd0035d0b76"
     },
     {
       "file": "ebps/races/axis/buildings/hq_sp_m05.rgd",

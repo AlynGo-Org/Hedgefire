@@ -7,6 +7,11 @@
     "table": "command_point_system.command_point_cost_table"
   },
   "tuning_note": "The experience each command point costs: Blitzkrieg's table, for every army, as the game has one (the owner, 2026-12-17: Blitzkrieg's pace). Its 31st and 32nd points cost 9999, so that the experience of a kill still counts, and shows, once the 30 points of a whole tree are earned.",
+  "stock_texts": {
+    "15000355": "Demolition charges are very effective against buildings, defenses (including: tank traps, roadblocks etc.), bridges and emplacements.",
+    "18010323": "Activation in Commander Tree."
+  },
+  "stock_texts_note": "Blitzkrieg's texts on what stock files take from its versions (a node's requirement, an added extension), by its number: each gets one of Hedgefire's (scripts/lib/localization.js, commander-texts), for the stock game has none and the panel would show the bare number.",
   "command_limit": 30,
   "armies": {
     "allies": {
@@ -105,7 +110,7 @@
         "ebps/races/allies/buildings/allies_slit_trench.rgd": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
         "ebps/races/allies/buildings/allies_slit_trench_rifleman.rgd": "ebps/races/allies_commonwealth/buildings/slit_trench.rgd",
         "ebps/races/allies/buildings/anti_tank_gun_nest.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
-        "ebps/races/allies/buildings/howitzer_gun_nest.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
+        "ebps/races/allies/buildings/howitzer_gun_nest.rgd": "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
         "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
         "ebps/races/allies/buildings/mortar_gun_nest.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
         "ebps/races/allies/buildings/secure_structure_nest.rgd": "ebps/races/allies/buildings/secure_structure.rgd",
@@ -665,8 +670,8 @@
         "ebps/races/axis/buildings/88_gun_nest.rgd": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
         "sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.rgd": null,
         "ebps/races/axis/vehicles/hedgefire_bk_88mm_flak_36_at.rgd": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
-        "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd": "ebps/races/allies/buildings/machine_gun_nest.rgd",
-        "ebps/races/axis/vehicles/howitzer_single.rgd": "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
+        "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd": "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
+        "ebps/races/axis/vehicles/howitzer_single.rgd": {"reference": "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd", "numbers": {"health_ext.hitpoints": null}},
         "ebps/races/axis/buildings/pantherturm.rgd": {
           "reference": "ebps/races/axis/buildings/axis_bunker.rgd",
           "numbers": {
@@ -703,7 +708,7 @@
           }
         }
       },
-      "references_note": "As the US; {reference, numbers} takes single numbers from another unit, or with null keeps Blitzkrieg's: a Stormtrooper of the new squads counts one of the population, as a Grenadier; the Pantherturm has a bunker's health and an emplacement's price; the mines keep their own price and take the stock mine's time. null for a squad: its soldiers already cost what a stock Stormtrooper does (the machine gun and demolition squads the Stormtrooper half-track has put down since 2026-12-10), or it only serves a building or a gun.",
+      "references_note": "As the US; {reference, numbers} takes single numbers from another unit, or with null keeps Blitzkrieg's: a Stormtrooper of the new squads counts one of the population, as a Grenadier; the Pantherturm has a bunker's health and an emplacement's price; the mines keep their own price and take the stock mine's time. The 105 mm howitzers follow the stock 25-pounder emplacement, so that no emplacement costs less than its open gun (2026-12-23). null for a squad: its soldiers already cost what a stock Stormtrooper does (the machine gun and demolition squads the Stormtrooper half-track has put down since 2026-12-10), or it only serves a building or a gun.",
       "node_squads": [
         "sbps/races/axis/vehicles/stug_iv_squad.rgd",
         "sbps/races/axis/vehicles/panther_squad.rgd"

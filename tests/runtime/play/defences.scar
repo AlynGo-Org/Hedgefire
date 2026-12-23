@@ -1,0 +1,73 @@
+-- Manual test scene for Blitzkrieg's defences and building research (docs/blitzkrieg-remaining.md, groups 5 and 6), for the player to play with
+-- each army:
+--   python scripts/run-runtime-test.py --play defences --race allies --enemy-race axis   (or --race allies_commonwealth;
+--   --race axis --enemy-race allies; --race axis_panzer_elite --enemy-race allies)
+-- A few seconds after the mission starts: plenty of resources, the map revealed, the opponent's AI off, the army's builders in its own territory,
+-- the buildings that sell the new research and those a defence waits for, a hurt squad beside the HQ and a hurt tank beside a tank building (for
+-- the medical supplies and the repair engineers), and enemy infantry and a tank 60 m out that do not shoot back. No doctrine is taken (30 points
+-- given): most guns wait for one: US quad .50 for the Airborne Company, Teller mines and sandbags for the Armor Company, the howitzer and the
+-- bazookas for the Infantry Company; British open 25-pounder and munition supply for the Royal Canadian Artillery, road blocks for the Royal
+-- Engineers, the Littlejohn adaptors for the Commandos; Wehrmacht flak and Pak 43 for the Defensive Doctrine, the Volkssturm's size for Terror;
+-- Panzer Elite mines and the Bergetiger's menu for Scorched Earth, the fortified Flakvierling and the plane refueling for the Luftwaffe.
+-- Nothing quits: the player closes the game, and the runner then removes its temporary files.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local enemy = nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local US, UV, UB, CW, CV = "allies/soldiers/", "allies/vehicles/", "allies/buildings/", "allies_commonwealth/soldiers/", "allies_commonwealth/vehicles/"
+local WM, WV, WB, PE, PV, PB = "axis/soldiers/", "axis/vehicles/", "axis/buildings/", "axis_panzer_elite/soldiers/", "axis_panzer_elite/vehicles/", "axis_panzer_elite/buildings/"
+-- hurt: a squad beside the HQ, a tank beside the last building of the list.
+local ARMIES = {
+	allies = {squads = {US .. "engineer_infantry", US .. "engineer_infantry_combat", US .. "airborne_engineer_reinforcement", US .. "airborne_infantry_82nd"},
+		buildings = {UB .. "barracks", UB .. "support_weapons", UB .. "quarter_master", UB .. "motorpool", UB .. "2nd_motorpool"}, hurt = {US .. "rifleman_squad", UV .. "m4_sherman_squad"}},
+	allies_commonwealth = {squads = {CW .. "sapper_squad", CW .. "sapper_re_squad_build", CW .. "tommy_squad", CW .. "hedgefire_bk_commando_paratrooper_squad_sp", CV .. "soldiers_hq_squad", CV .. "armoured_hq_squad"},
+		buildings = {}},
+	axis = {squads = {WM .. "pioneer_squad", WM .. "pioneer_squad", WV .. "halftrack_squad_pzb41"},
+		buildings = {WB .. "basic_support", WB .. "platoon_support_building", WB .. "quarter_master", WB .. "battalion_support_building", WB .. "company_support_building"}, hurt = {WM .. "volksgrenadier_squad", WV .. "panzer_iv_squad"}},
+	axis_panzer_elite = {squads = {PE .. "panzer_grenadier_squad", PE .. "sturmpionier_squad", PE .. "hedgefire_bk_luftwaffe_squad", PV .. "bergetiger_squad", PE .. "panzer_falschirmjager_absprung"},
+		buildings = {PB .. "kampfgruppe_kompanie", PB .. "logistik_kompanie", PB .. "panzer_artillerie_kommand", PB .. "panzerjager_kommand"}, hurt = {nil, PV .. "marderiii_squad"}},
+}
+local army = ARMIES[Player_GetRaceName(me)]
+local stage = 0
+local function squad(player, name, at, id)
+	local group = SGroup_Create("tz_play_def_" .. id)
+	Util_CreateSquads(player, group, BP_GetSquadBlueprint("sbps/races/" .. name .. ".lua"), at)
+	return group
+end
+function TZ_PlayDefences()
+	stage = stage + 1
+	if stage == 1 then
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		Player_SetResource(me, RT_Manpower, 9000)
+		Player_SetResource(me, RT_Munition, 9000)
+		Player_SetResource(me, RT_Fuel, 4000)
+		Player_SetResource(me, RT_Command, 30)
+		Player_SetMaxPopulation(me, CT_Personnel, 200)
+		Player_SetMaxPopulation(me, CT_Vehicle, 200)
+	elseif stage == 2 then
+		local last = nil
+		for i, building in ipairs(army.buildings) do
+			last = TZ_NearStart(12 - 26 * math.mod(i, 2), 28 * i - 84)
+			Util_CreateEntities(me, EGroup_Create("tz_play_def_building_" .. i), BP_GetEntityBlueprint("ebps/races/" .. building .. ".lua"), last, 1)
+		end
+		for i, name in ipairs(army.squads) do squad(me, name, TZ_NearStart(32 + 8 * math.mod(i, 2), 10 * i - 30), "squad_" .. i) end
+		if army.hurt then
+			if army.hurt[1] then SGroup_SetAvgHealth(squad(me, army.hurt[1], TZ_NearStart(9, 9), "hurt_men"), 0.4) end
+			SGroup_SetAvgHealth(squad(me, army.hurt[2], World_Pos(last.x + 18, last.y, last.z + 6), "hurt_tank"), 0.4)
+		end
+		local axis = string.find(Player_GetRaceName(enemy), "axis", 1, true) ~= nil
+		for i, name in ipairs(axis and {WM .. "volksgrenadier_squad", WV .. "panzer_iv_squad"} or {US .. "rifleman_squad", UV .. "m4_sherman_squad"}) do
+			local group = squad(enemy, name, TZ_NearStart(92, 16 * i - 30), "target_" .. i)
+			pcall(Squad_SetRetaliationPlan, SGroup_GetSpawnedSquadAt(group, 1), "empty-plan")
+			pcall(Squad_SetReactionPlan, SGroup_GetSpawnedSquadAt(group, 1), "empty-plan")
+			for _, mount in ipairs({"hardpoint_01", "hardpoint_02", "hardpoint_03", "hardpoint_04"}) do pcall(Modify_WeaponRange, group, mount, 0.1) end
+		end
+		Camera_FocusOnPosition(TZ_NearStart(32, 0), false)
+		TZ_Log("info", "play scene ready")
+		Rule_RemoveMe()
+	end
+end
+Rule_AddInterval(TZ_PlayDefences, 2)

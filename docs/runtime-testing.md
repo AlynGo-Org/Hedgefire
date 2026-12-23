@@ -372,7 +372,11 @@ Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; th
 - **Asking the AI a question.** `AI_DoString(player, code)` runs Lua in an AI player's script state.
   The code can answer through something SCAR sees: `probe_ai_state` makes the AI ask its shop for a
   different weapon stand-in per question when the question's condition holds, and records which
-  weapons the shop makes. Copy that pattern to look into the AI's state when a case fails.
+  weapons the shop makes. Shorter, for a look by hand: the AI's state has Lua's `io`, so that it writes a file in the game's folder itself
+  (`probe_ai_answer`, run `20261223T210954Z`; `AI_DoString` brings no value and no error back). Its scripts explain their choices through `trace`
+  functions; one put to a file told why no more defences came:
+  `AI_DoString(ai, "strategy_defence_purchase.trace = function(msg) local f = io.open('ai.txt', 'a') f:write(msg .. '\\n') f:close() end")`.
+  Remove the file afterwards.
 - **Difficulty.** `AI_SetDifficulty(player, AD_Standard)` reaches the AI's own `s_diffLevel` within
   3 s (`AD_Easy` 0 to `AD_Hardest` 3).
 - **Steering a chance.** A stock AI rule that rolls dice once a game can be pinned through
@@ -412,6 +416,8 @@ Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; th
   the AI's tech and add-on budgets and ends its build order
   (`ai_budget:remove('BUDGET_Tech'); ai_budget:remove('BUDGET_AddOn'); s_buildorder_phase = false`, with their
   task groups' inactive tasks killed).
+- **Whether a truck sets itself up depends on the spot**, and what makes a spot good is not established: of two trucks at a tester's start one stayed packed
+  (`ui_building_research`, runs `20261223T181644Z`, `204444Z`), and both beside points captured by script (`221543Z`). For a panel alone `TZ_SetUpTruck` does.
 - **A British AI's producers are trucks.** Its HQ truck stands set up at its start; a case spawns its Field
   Support and Armoured Command trucks on a spot in its territory (`World_IsInSupply`; the eastern start's
   40 m towards the centre and 30 m aside lies outside it) and sets them up (`TZ_TruckSetupSteps`), and spawns

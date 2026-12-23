@@ -26,6 +26,8 @@
 // names) and are only counted.
 // - Registered names: a unit type, a shared timer, a construction or a hold type is known to the engine only by a file of that name
 //   in its registry folder (type_unit_class, shared_timers, ...); a name only Blitzkrieg registers picks no target and shares no timer.
+// - Texts: a string's number that neither the stock game's files nor Hedgefire's hold, but Blitzkrieg's do, shows as the bare number ("$18010323 No
+//   Range" on the M10's lock and seven others, until 2026-12-23).
 // - Munition actions: the hit and deflect actions the engine plays where a mod weapon's round lands,
 //   whose names it builds from the weapon's fx_munition_name (see "Munitions" below). Each one Blitzkrieg
 //   holds for such a munition must be in the mod or in the stock archives too.
@@ -36,6 +38,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const lib = require('./lib/rgd-edit');
+const {readUcs} = require('./lib/blitzkrieg-copy');
 
 const GAME = path.resolve(lib.kit, '..');
 const MOD_DATA = path.join(lib.kit, 'workspace/Hedgefire/Data');
@@ -200,6 +203,21 @@ function registeredNames(from, table) {
   }
 }
 
+const textsOf = folder => new Map((fs.existsSync(folder) ? fs.readdirSync(folder) : []).filter(name => /\.ucs$/i.test(name)).flatMap(name => [...readUcs(path.join(folder, name))]));
+const TEXTS = {mod: textsOf(path.join(lib.kit, 'workspace/Hedgefire/Locale/English')), stock: textsOf(path.join(GAME, 'CoH/Engine/Locale/English')), blitzkrieg: textsOf(path.join(GAME, 'Blitzkrieg/Locale/English'))};
+const TEXT_FIELD = /(screen_name|ui_name|_txt|_text)$/;
+counts.texts = {mod: 0, stock: 0, blitzkrieg_only: 0, nowhere: 0};
+function textNumbers(from, table) {
+  for (const {name, value} of table.entries ?? []) {
+    if (value?.entries) { textNumbers(from, value); continue; }
+    if (typeof value !== 'number' || value <= 0 || !TEXT_FIELD.test(name)) continue;
+    if (TEXTS.mod.has(value)) counts.texts.mod++;
+    else if (TEXTS.stock.has(value)) counts.texts.stock++;
+    else if (TEXTS.blitzkrieg.has(value)) { counts.texts.blitzkrieg_only++; failures.push(`${from}: ${name} ${value} is a text of Blitzkrieg's alone ("${TEXTS.blitzkrieg.get(value)}"): config/company-commanders.json stock_texts`); }
+    else counts.texts.nowhere++;
+  }
+}
+
 // RGD files: every string value.
 for (const file of modAttrib) {
   const data = lib.parse(fs.readFileSync(path.join(lib.source, file))).gameData;
@@ -207,6 +225,7 @@ for (const file of modAttrib) {
   if (stockAttrib.has(file)) stringValues(lib.parse(lib.readVanilla(file)).gameData, value => { stockNames.add(value); derived(value).forEach(name => stockNames.add(name)); });
   const from = `attrib/${file}`;
   registeredNames(from, data);
+  textNumbers(from, data);
   stringValues(data, value => {
     if (/\.lua$/i.test(value)) return attribute(from, value, stockNames);
     // An attribute file named by its binary file's extension, which no stock file does (none of the

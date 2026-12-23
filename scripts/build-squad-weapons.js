@@ -261,9 +261,10 @@ for (const entry of squadEntries) for (const type of config.types) if (entry.cel
 const withoutDrop = squadEntries.filter(entry => entry.cells && (entry.cells.anti_tank === null || entry.cells.machine_gun === null)).map(entry => entry.relative);
 const abilityFiles = [];
 config.types.forEach((type, index) => {
-  for (const cell of [...cellsUsed.get(type.id)].sort((a, b) => a - b)) {
+  for (const cell of [...cellsUsed.get(type.id)].sort((a, b) => parseInt(a, 10) - parseInt(b, 10))) {
     const {data, bag} = abilityBase();
-    lib.setField(bag, 'ui_group_position', cell);
+    const place = layer.placeOf(cell);
+    lib.setField(bag, 'ui_group_position', place.cell);
     lib.setField(bag, 'enable_in_hold', false);
     const ui = lib.field(bag, 'ui_info').value;
     lib.setField(ui, 'icon_name', `abilities\\hedgefire_drop_${type.id}`);
@@ -272,7 +273,7 @@ config.types.forEach((type, index) => {
     lib.setField(ui, 'help_text', stringId(index, 1));
     lib.setField(ui, 'extra_text', stringId(index, 2));
     lib.replaceNode(lib.field(bag, 'requirements').value, 'required_1', anyOf(type.items));
-    commandCards.setCard(bag, {page: 1}, type.id);  // off the second page of a card, whose orders take the cell
+    commandCards.setCard(bag, {page: place.page}, type.id);  // off the other page of a card, whose orders take the cell
     const add = lib.replaceNode(lib.fieldAt(bag, ['action_list', 'start_self_actions']).value, 'action_01', lib.instance(UPGRADE_ADD));
     lib.setField(add, 'upgrade', toRef(layer.markRelative(type.id)));
     abilityFiles.push({relative: layer.abilityRelative(type.id, cell), candidate: lib.rebuild(lib.readVanilla(config.ability_template), data)});
