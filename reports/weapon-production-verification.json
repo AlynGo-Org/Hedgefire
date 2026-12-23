@@ -1833,7 +1833,7 @@
     },
     {
       "file": "abilities/commonwealth_truck_hq_setup.rgd",
-      "sha256": "fda8428ab8bd0a6465aca592ee4c5bdc0ce6ad531eedd1eed62ea3fddf089930"
+      "sha256": "40b5efbaffbc3695eb0cdbf9d7f14bc2c45ff8b666cdeeba2b47a898ba51bd84"
     },
     {
       "file": "ebps/races/allies/buildings/motorpool.rgd",
@@ -1845,7 +1845,7 @@
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd",
-      "sha256": "49b12fa78e2fda70d0c15b03719a33efa5481430aa11507a3b2a3962645a8c50"
+      "sha256": "95507493047e1a169c281d1b74209ad9a9c6e66148762cbb6b347e916f55fede"
     },
     {
       "file": "ebps/races/axis/buildings/platoon_support_building.rgd",
@@ -1853,7 +1853,7 @@
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd",
-      "sha256": "e01920bf4348033a1144a062c39caaf56e3a81bbc77df069bd04131a726b2094"
+      "sha256": "2c56afb10471b9c4c5a1e57406cb700a299c3804f12f3f96d8eb73ffdb11a88a"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd",
@@ -1893,11 +1893,11 @@
     },
     {
       "file": "upgrade/allies_cw/commonwealth_building_enable_mobile.rgd",
-      "sha256": "f5ceee9e545a9a725e8e1536172571d4de8086c7462dfee13d2a8d0f988c004a"
+      "sha256": "9bb3c05ef8850716f3c57a9fba7f08b8252d5e28531f21da3bcbc848b4ea5f8a"
     },
     {
       "file": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
-      "sha256": "c847510a5034776a8539c54abcbca720318cf89cbdb9645f27e25fe88d09df96"
+      "sha256": "81ef9746d9fe966e3f5cec33db36d8ed66c9f4ba6edaa4418731f42c29301bbd"
     },
     {
       "file": "upgrade/axis/veteran_infantry_1.rgd",

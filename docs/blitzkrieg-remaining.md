@@ -103,6 +103,8 @@ and the HQ glider wait for group 4.
 
 ### As built (2026-12-22)
 
+Accepted by the owner on 2026-12-22, who played the scene with each of the four armies.
+
 Per stock squad and soldier, what it takes is listed in [config/stock-infantry-orders.json](../config/stock-infantry-orders.json), joined to the
 commander trees' additions as the tanks' is; where each order stands on its squad's card in
 [config/command-cards.json](../config/command-cards.json) (`scripts/lib/command-cards.js`).
@@ -144,7 +146,44 @@ commander trees' additions as the tanks' is; where each order stands on its squa
 | Wehrmacht (Quarters, HQ) | Volkssturm, Aufklärer (reconnaissance), Panzerjäger, light anti-tank squad, Stormtroopers, Urban Assault Squad, a propaganda officer |
 | Panzer Elite (Kampfgruppe Kompanie) | Assault Pioneers, two snipers, the MG42 team, Hauptsturmführer (officer), Panzer Grenadiers of the Tank Hunters |
 
-Some of the British and Panzer Elite team weapons exist in Hedgefire in another form: checked one by one if chosen.
+Of these the commander trees (2026-12-17 and 18) brought the Rangers, Combat Engineers, Airborne sniper, Royal Engineer Sappers, Commandos,
+Volkssturm, Stormtroopers and Urban Assault Squad, the crewed team weapons (2026-12-07) the 2-inch mortar; the officers wait for group 4.
+
+### As built (2026-12-23)
+
+The other sixteen, on the stock scale: each number of a man (price, build time, hit points) is Blitzkrieg's times a stock squad's over
+Blitzkrieg's version of it (`references` of [config/blitzkrieg-vehicles.json](../config/blitzkrieg-vehicles.json)); the squads keep Blitzkrieg's
+size and its conditions.
+
+| Army | Squad | Men | Manpower, seconds | Made in | Waits for |
+| --- | --- | --- | --- | --- | --- |
+| US | Recon Troop (unarmed) | 1 | 164, 40 | Barracks | |
+| US | Anti-Tank Squad (two bazookas) | 4 | 317, 32 | Barracks | a Motor Pool; at most 2 |
+| US | Repair Engineer Team (unarmed) | 3 | 187, 21 | Barracks | a Motor Pool, the Armor Company; at most 2 |
+| British | .55 cal. Boys AT Rifle Team | 3 | 313, 23 | HQ truck, second page | at most 2 |
+| British | Assault Squad | 5 | 450, 38 | HQ truck, second page | a Lieutenant |
+| British | Heavy Machine Gun Team (a Vickers that moves) | 3 | 240, 18 | HQ truck, second page | |
+| British | 6-pounder | 3 | 300, 48 | HQ truck, second page | |
+| British | 17-pounder | 5 | 483, 75 | HQ truck, second page | a Captain |
+| British | Anti-Tank Squad (PIATs) | 4 | 400, 30 | Field Support truck, second page | a Lieutenant; at most 2 |
+| Wehrmacht | Aufklärer (unarmed) | 1 | 164, 40 | Quarters | |
+| Wehrmacht | Panzerjäger (two Panzerschrecks) | 4 | 405, 34 | Quarters | a Krieg Barracks; at most 2 |
+| Wehrmacht | Light Anti-Tank Squad (PzB 39, GrB 39) | 4 | 255, 26 | Quarters | the Blitzkrieg Doctrine; at most 2 |
+| Panzer Elite | MG42 team | 3 | 250, 36 | Kampfgruppe Kompanie, second page | |
+| Panzer Elite | Assault Pioneers | 6 | 515, 44 | Kampfgruppe Kompanie, second page | Scorched Earth or Luftwaffe; at most 2 |
+| Panzer Elite | Panzer Grenadiers of the Tank Hunters | 6 | 510, 51 | Kampfgruppe Kompanie, second page | Tank Destroyers |
+| Panzer Elite | Sniper | 1 | 340, 50 | Kampfgruppe Kompanie, second page | Tank Destroyers or Scorched Earth; at most 1 |
+
+- **Panels.** No button of an accepted panel moved: the new squads take the cells left free (`squad_cells`, `squad_pages`). The British trucks'
+  own buttons (set up, move, the Replacement Depot) show on their first page only, which frees two cells of the second; the 17-pounder stands on the HQ
+  truck beside the 6-pounder, for the Field Support truck is full; the Kampfgruppe Kompanie got a second page of its own for the four.
+- **The 6-pounder** is Blitzkrieg's squad, for the stock one is the Villers-Bocage mission's, with its gunners.
+- **Fixed on the way:** three squads of the commander trees (the airborne medics and scouts, the Wehrmacht field medics) could not retreat out of Hold
+  Position, in Blitzkrieg too; the walking Vickers and the Panzer Elite's MG42 got Blitzkrieg's armour-piercing rounds, facing and fire modes.
+- **The AI** wants each of the sixteen by its own rating and makes it (`infantry_squads` asks it); in two watched games six came by themselves, with
+  the Assault Squad's grenades and smoke, the Boys rifle's firing position and the Panzerjäger's ambush.
+- **Cases:** `infantry_squads` (made and refused by doctrine, men, fire, reinforcement), `infantry_orders --part <army>-new`,
+  `ui_infantry_cards --part new`, the buildings' panels `ui_infantry_panels` ([plan](plans/2026-12-22-infantry-squads.md#run-record)); manual scene `--play infantry_squads --race <army>`.
 
 ## 4. Officers and retreat points
 

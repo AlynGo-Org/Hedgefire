@@ -13,7 +13,7 @@
 
 Hedgefire_CrewFlight = {
 	interval = 0.5,
-	-- The squads that serve a listed weapon (145) and the squads that crew one captured (8).
+	-- The squads that serve a listed weapon (147) and the squads that crew one captured (8).
 	squads = {
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_88.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.lua",
@@ -91,7 +91,9 @@ Hedgefire_CrewFlight = {
 		"sbps/races/allies_commonwealth/vehicles/commando_pak38_sp.lua",
 		"sbps/races/allies_commonwealth/vehicles/cw_6_pounder.lua",
 		"sbps/races/allies_commonwealth/vehicles/cw_6_pounder_glider.lua",
+		"sbps/races/allies_commonwealth/vehicles/cw_towed_at_gun_squad.lua",
 		"sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.lua",
+		"sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder.lua",
 		"sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_25_pounder_axis.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_88_axis.lua",
@@ -169,7 +171,7 @@ Hedgefire_CrewFlight = {
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.lua",
 	},
-	-- Of those, the squads that cannot retreat (no squad_retreat_ext: the crews of towed guns) (105).
+	-- Of those, the squads that cannot retreat (no squad_retreat_ext: the crews of towed guns) (107).
 	walkers = {
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_88.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery.lua",
@@ -222,7 +224,9 @@ Hedgefire_CrewFlight = {
 		"sbps/races/allies_commonwealth/vehicles/commando_pak38_sp.lua",
 		"sbps/races/allies_commonwealth/vehicles/cw_6_pounder.lua",
 		"sbps/races/allies_commonwealth/vehicles/cw_6_pounder_glider.lua",
+		"sbps/races/allies_commonwealth/vehicles/cw_towed_at_gun_squad.lua",
 		"sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.lua",
+		"sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder.lua",
 		"sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_25_pounder_axis.lua",
 		"sbps/races/axis/soldiers/heavy_weapon_capture_squad_88_axis.lua",

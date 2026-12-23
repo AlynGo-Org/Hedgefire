@@ -10,7 +10,7 @@
     "upgrades": 2
   },
   "vehicles_left_out": 22,
-  "engineers": 16,
+  "engineers": 17,
   "scar": {
     "module": "Data/scar/hedgefire_smart_retreat.scar",
     "import": "import(\"hedgefire_smart_retreat.scar\")",

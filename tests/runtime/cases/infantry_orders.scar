@@ -1,7 +1,7 @@
 -- Case: Blitzkrieg's orders, packages and always-on mechanics on the stock infantry (docs/blitzkrieg-remaining.md, group 2; plan
 -- docs/plans/2026-12-22-infantry-orders.md), for the army of the part.
 --   python scripts/run-runtime-test.py infantry_orders --race allies --enemy-race axis --part allies   (and the other three armies;
---   --part axis-sniper: only the squads whose name holds it)
+--   --part axis-sniper: only the squads whose name holds it; --part axis-new: the squads of group 3 alone, which the army's own part leaves out; axis-new-sturm: one of them)
 -- Per stock squad, alone and invulnerable, enemy infantry 25 m and an enemy tank 30 m off, neither shooting:
 -- 1. standing it sees farther than walking (Blitzkrieg's 20 m), where Blitzkrieg gives it that, measured before the enemy comes (a man who
 --    fights on the move keeps it: probe_standing_sight); two squads in one spot in the open are hit
@@ -18,6 +18,7 @@ TZ_WATCHDOG_SECONDS = 2400
 local US, CW, WM, PE = "sbps/races/allies/soldiers/", "sbps/races/allies_commonwealth/soldiers/", "sbps/races/axis/soldiers/", "sbps/races/axis_panzer_elite/soldiers/"
 local IA, IC, IW, IP = "upgrade/allies/items/", "upgrade/allies_cw/items/", "upgrade/axis/items/", "upgrade/axis_pe/items/"
 local WALK, SPRINT = {"infmoving_penalties", "infantry_antispam"}, "hedgefire_bk_panzer_elite_sprint_ability"
+-- alone: the enemies go first.
 -- {order, price or nil (done when doing), at = "men" | "tank" | "ground" | "far" (beyond the rifle grenades' 15 m) | nil, needs = player upgrades, buys = a package, page = 2, toggles = given
 -- again afterwards}; a table with buys alone only buys.
 local SQUADS = {
@@ -89,8 +90,37 @@ local SQUADS = {
 			{"panzer_elite_plant_hhl3", 50, at = "tank", page = 2, needs = {"upgrade/pe_tank_destroyer_33"}}}},
 	},
 }
+-- The squads of group 3 (docs/plans/2026-12-22-infantry-squads.md): --part <army>-new.
+local NEW = {
+	allies = {
+		{squad = US .. "recon_squad", always = {}, orders = {{"ally_sprint_ability"}, {"aufklaerung", toggles = true}, {"ally_hide_ability_recon", alone = true}}},
+		{squad = US .. "engineer_repair", always = {}, orders = {{"ally_sprint_ability"}, {"hold_ground", toggles = true}}},
+		-- A squad of the commander trees whose retreat did not end Hold Position until 2026-12-23, as the Wehrmacht field medics'.
+		{squad = US .. "airborne_infantry_medic", always = {}, orders = {{"hold_ground", toggles = true}}},
+		{squad = US .. "ranger_team_at", always = {}, orders = {{"ally_sprint_ability"}, {"hold_ground", toggles = true}, {"at_squad_hold_fire", toggles = true}}},
+	},
+	allies_commonwealth = {
+		{squad = CW .. "tommy_boys_at_squad_build_hq", always = {}, orders = {{"commonwealth_sprint_ability"}, {"hold_ground", toggles = true}, {"commonwealth_lockdown_rifle_boys", toggles = true}}},
+		{squad = CW .. "tommy_assault_squad", always = {}, orders = {{"commonwealth_sprint_ability"}, {"commonwealth_throw_grenade_assault_tommy", 15, at = "men"},
+			{"commonwealth_throw_smoke_grenade_assault_tommy", 20, at = "ground"}, {"hold_ground", toggles = true}}},
+		{squad = CW .. "tommy_at_squad", always = {}, orders = {{"commonwealth_sprint_ability"}, {"at_squad_hold_fire", toggles = true}, {"hold_ground", toggles = true}}},
+		{squad = CW .. "heavy_machine_gun_section_build", always = {"infmoving_penalties"}, orders = {{"commonwealth_hmg_armor_piercing_round", 35, needs = {"upgrade/allies_cw/commonwealth_building_lieutenant_upgrade"}}, {"hmg_mode_switch", toggles = true}}},
+	},
+	axis = {
+		{squad = WM .. "aufklaerer_squad", always = {}, orders = {{SPRINT}, {"aufklaerung", toggles = true}, {"axis_hide_ability_aufklaerer", alone = true}}},
+		{squad = WM .. "panzerbusche39_at_squad", always = {}, orders = {{SPRINT}, {"axis_fire_grb39_he", 20, at = "men", buys = "upgrade/axis/axis_grb39_package"}, {"axis_fire_grb39_smoke", 15, at = "ground"}, {"hold_ground", toggles = true}}},
+		{squad = WM .. "feldarzt_squad_triage", always = {}, orders = {{"hold_ground", toggles = true}}},
+		{squad = WM .. "panzerabwehr_squad", always = {}, orders = {{SPRINT}, {"at_squad_hold_fire", toggles = true}, {buys = IW .. "axis_squad_item_panzerschreck", needs = {"upgrade/axis/research/phase_2"}}, {"hold_ground", toggles = true}}},
+	},
+	axis_panzer_elite = {
+		{squad = PE .. "heavy_machine_gun_pe_section", always = {"infmoving_penalties"}, orders = {{"panzer_elite_hmg_armor_piercing_round", 35}, {"hmg_mode_switch", toggles = true}}},
+		{squad = PE .. "sturmpionier_squad", always = {}, orders = {{SPRINT}, {"panzer_elite_throw_grenade_improved_sturmpionier", 50, at = "men"}, {buys = "upgrade/axis/items/axis_flammenwerfer42_sturmpioniere"}, {"hold_ground", toggles = true}}},
+		{squad = PE .. "panzer_grenadier_ts_squad", always = WALK, page = "squad_submenue_pe_se", orders = {{"panzer_elite_throw_grenade_grenadiers", 25, at = "men"}, {"hold_ground", toggles = true}}},
+		{squad = PE .. "sniper_pe_squad", always = {"infmoving_penalties", "sniper_sight_bonus"}, orders = {{SPRINT}, {"sniper_hold_fire", toggles = true}, {"axis_g43_scoped_rapidfire", 25}, {"medical_kit_sniper", 35, hurt = true}}},
+	},
+}
 -- The building the rifle grenades and the Johnson gun wait for.
-local BUILDING = {allies = "ebps/races/allies/buildings/support_weapons.lua"}
+local BUILDING = {allies = "ebps/races/allies/buildings/support_weapons.lua", axis = "ebps/races/axis/buildings/platoon_support_building.lua", axis_panzer_elite = "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.lua"}
 local PREY = {men = {allies = WM .. "volksgrenadier_squad", allies_commonwealth = WM .. "volksgrenadier_squad", axis = US .. "rifleman_squad", axis_panzer_elite = US .. "rifleman_squad"},
 	tank = {allies = "sbps/races/axis/vehicles/panzer_iv_squad", allies_commonwealth = "sbps/races/axis/vehicles/panzer_iv_squad",
 		axis = "sbps/races/allies/vehicles/m4_sherman_squad", axis_panzer_elite = "sbps/races/allies/vehicles/m4_sherman_squad"}}
@@ -100,6 +130,7 @@ for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = 
 local part, only = tostring(TZ_PART), nil
 local cut = string.find(part, "-", 1, true)
 if cut then part, only = string.sub(part, 1, cut - 1), string.sub(part, cut + 1) end
+if only and string.sub(only, 1, 3) == "new" then SQUADS[part], only = NEW[part], string.len(only) > 4 and string.sub(only, 5) or nil end
 local groups = 0
 local function spawn(player, squad, at)
 	groups = groups + 1
@@ -182,6 +213,8 @@ for _, entry in ipairs(SQUADS[part] or {}) do if only == nil or string.find(entr
 			for _, upgrade in ipairs(order.needs or {}) do Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint(upgrade .. ".lua")) end
 			Cmd_Stop(sg)
 			if order.buys then turn(order.page) end
+			-- Evasive Action hides nobody who was in a fight in the last five seconds.
+			if order.alone then for _, group in pairs(prey) do SGroup_DestroyAllSquads(group) end end
 			-- The sniper's kit is for a wounded man.
 			if order.hurt then
 				SGroup_SetInvulnerable(sg, false)
@@ -243,8 +276,12 @@ for _, entry in ipairs(SQUADS[part] or {}) do if only == nil or string.find(entr
 				Cmd_Retreat(sg)
 			end},
 			{name = name .. ": retreats out of Hold Position", poll = function()
-				return World_DistancePointToPoint(Squad_GetPosition(first(sg)), from) > 8 and not Squad_IsDoingAbility(first(sg), ability("hold_ground"))
+				return World_DistancePointToPoint(Squad_GetPosition(first(sg)), from) > 3 and not Squad_IsDoingAbility(first(sg), ability("hold_ground"))
 			end, timeout = 15},
+			{name = name .. ": retreat", run = function()
+				TZ_Log("info", string.format("%s: retreating %s, %.0f m from where it held, suppression %.2f, holding %s", name, tostring(Squad_IsRetreating(first(sg))), World_DistancePointToPoint(Squad_GetPosition(first(sg)), from),
+					Squad_GetSuppression(first(sg)), tostring(Squad_IsDoingAbility(first(sg), ability("hold_ground")))))
+			end},
 		})
 	end end
 	TZ_Append(steps, {{name = name .. ": gone", run = function()

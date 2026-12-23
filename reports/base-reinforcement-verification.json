@@ -252,15 +252,15 @@
     },
     {
       "file": "upgrade/allies_cw/hedgefire_replacement_depot.rgd",
-      "sha256": "214c019e4ba7182b08e5768946778137da874e7ee58fd7261b36d450f6afae39"
+      "sha256": "2d76ed54541a13e9a9308ab399595b5b773db23dab0a764f51ad6cb91b4c3832"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/hq.rgd",
-      "sha256": "e8268c412e402c6b7f9b062afa67f65dfd6e8a28470c624d78a23abaa33f5309"
+      "sha256": "556ee634360594c1b0c38d8f79b28debe5271f2c53cc35a2c83dd7af6bb0f69e"
     },
     {
       "file": "ebps/races/allies_commonwealth/vehicles/hq_reinforcement.rgd",
-      "sha256": "b1cabcf182f6956a6068fbf9a980a680a068c99e8556012dc097ab8c1736578c"
+      "sha256": "f7e0c18ac3829eda955bbbc4922b7536193d00fdce4195c383457fe5d02e4ba8"
     },
     {
       "file": "ebps/races/axis_panzer_elite/buildings/hq_sp_hells_highway.rgd",

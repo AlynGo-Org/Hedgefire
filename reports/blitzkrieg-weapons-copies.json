@@ -5135,7 +5135,7 @@
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
-      "sha256": "5757bda971ccfe8f0301b36fbcaa1f97b3fbf44db786f24576bbd6312276b624"
+      "sha256": "6ff648ed24de71ee7e63b2d0b1066d5b53b42880c262f1ceab60db2640a23eac"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_50mm.rgd",
@@ -5195,7 +5195,7 @@
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
-      "sha256": "d0231af77781bcfee5b9f98a3a448e69a0bef9ac95a7c4d52f4a3d566526b76b"
+      "sha256": "2502dfb2ee2c04142e8e524cb80d71b4433849548ea841a331f1b4680eb8fac3"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_120mm.rgd",

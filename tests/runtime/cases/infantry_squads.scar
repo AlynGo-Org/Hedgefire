@@ -1,0 +1,180 @@
+-- Case: Blitzkrieg's sixteen infantry squads of group 3 (docs/blitzkrieg-remaining.md; plan docs/plans/2026-12-22-infantry-squads.md), for the
+-- army of the run. The opponent is the AI of the same army: only an AI makes a building produce on a script's word (as in blitzkrieg_vehicles).
+--   python scripts/run-runtime-test.py infantry_squads --race allies --enemy-race allies --timeout 1800 --game-option SLOC=1
+--   (and allies_commonwealth, axis, axis_panzer_elite twice each; --part use: only 2)
+-- 1. By doctrine, each squad the doctrine allows is wanted by the AI's own rating and made in its building, each it refuses is not made.
+-- 2. Each squad, the tester's: as many men as Blitzkrieg gives it, its weapons hurt an enemy (a tank for the anti-tank squads and the guns), a
+--    squad that lost a man is reinforced beside the HQ.
+-- Its orders: infantry_orders --part <army>-new. Its card: ui_infantry_cards.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 3000
+
+local US, CW, CV, WM, PE = "allies/soldiers/", "allies_commonwealth/soldiers/", "allies_commonwealth/vehicles/", "axis/soldiers/", "axis_panzer_elite/soldiers/"
+-- squads: {file, men (the gun of a crew counted), at = "tank", unarmed (the scouts and the repair team, in Blitzkrieg too)}; phases: {doctrine upgrades, made, refused}
+local ARMIES = {
+	allies = {
+		squads = {{US .. "recon_squad", 1, unarmed = true}, {US .. "engineer_repair", 3, unarmed = true}, {US .. "ranger_team_at", 4, at = "tank"}},
+		buildings = {"allies/buildings/barracks", "allies/buildings/motorpool"},
+		doctrines = {"allied_armor", "allied_infantry", "allied_airborne"},
+		phases = {{name = "no doctrine", hold = {}, made = {1, 3}, refused = {2}}, {name = "Armor Company", hold = {"allied_armor"}, made = {2}, refused = {}}}},
+	allies_commonwealth = {
+		squads = {{CW .. "tommy_boys_at_squad_build_hq", 3, at = "tank"}, {CW .. "tommy_assault_squad", 5}, {CW .. "tommy_at_squad", 4, at = "tank"},
+			{CW .. "heavy_machine_gun_section_build", 4, crew = true}, {CV .. "hedgefire_bk_cw_6_pounder", 4, crew = true, at = "tank"}, {CV .. "cw_towed_at_gun_squad", 6, crew = true, at = "tank"}},
+		buildings = {}, truck = "allies_commonwealth/vehicles/soldiers_hq_squad", officers = {CW .. "lieutenant", CW .. "captain"},
+		doctrines = {},
+		phases = {{name = "with its officers", hold = {}, made = {1, 2, 3, 4, 5, 6}, refused = {}}}},
+	axis = {
+		squads = {{WM .. "aufklaerer_squad", 1, unarmed = true}, {WM .. "panzerbusche39_at_squad", 4}, {WM .. "panzerabwehr_squad", 4, at = "tank"}},
+		buildings = {"axis/buildings/basic_support", "axis/buildings/platoon_support_building"},
+		doctrines = {"axis_blitzkrieg", "axis_defense", "axis_propaganda"},
+		phases = {{name = "no doctrine", hold = {}, made = {1, 3}, refused = {2}}, {name = "Blitzkrieg", hold = {"axis_blitzkrieg"}, made = {2}, refused = {}}}},
+	axis_panzer_elite = {
+		squads = {{PE .. "heavy_machine_gun_pe_section", 4, crew = true}, {PE .. "sturmpionier_squad", 6}, {PE .. "panzer_grenadier_ts_squad", 6}, {PE .. "sniper_pe_squad", 1}},
+		buildings = {"axis_panzer_elite/buildings/kampfgruppe_kompanie"},
+		doctrines = {"pe_scorched_earth", "pe_tank_destroyer", "pe_luftwaffe_support"},
+		phases = {{name = "no doctrine", hold = {}, made = {1}, refused = {2, 3, 4}}, {name = "Scorched Earth", hold = {"pe_scorched_earth"}, made = {2, 4}, refused = {3}},
+			{name = "Tank Destroyer", hold = {"pe_tank_destroyer"}, made = {3, 4}, refused = {2}}, {name = "Luftwaffe", hold = {"pe_luftwaffe_support"}, made = {2}, refused = {3, 4}}}},
+}
+local REFUSED_SECONDS, MADE_SECONDS = 100, 400
+
+local me, ai = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then ai = World_GetPlayerAt(i) end end
+local race = Player_GetRaceName(me)
+local army = ARMIES[race]
+local ALLIED = string.find(race, "allies", 1, true) ~= nil
+local PREY = {men = ALLIED and "axis/soldiers/volksgrenadier_squad" or "allies/soldiers/rifleman_squad", tank = ALLIED and "axis/vehicles/halftrack_squad" or "allies/vehicles/m3_halftrack_squad"}
+local function path(squad) return "sbps/races/" .. squad .. ".lua" end
+local function upgrade(name) return BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua") end
+local function short(squad) return (string.gsub(squad, "^.*/", "")) end
+local function beside(player, d, across)
+	local start = Player_GetStartingPosition(player)
+	return World_Pos(start.x + (start.x > 0 and -d or d), start.y, start.z + across)
+end
+local function owned(player, squad)
+	local wanted, group = BP_GetID(BP_GetSquadBlueprint(path(squad))), SGroup_CreateIfNotFound("tz_is_owned")
+	SGroup_Clear(group)
+	SGroup_ForEach(Player_GetSquads(player), function(gid, idx, one) if BP_GetID(Squad_GetBlueprint(one)) == wanted then SGroup_Add(group, one) end end)
+	return group
+end
+
+local missing, truck = {}, SGroup_CreateIfNotFound("tz_is_truck")
+local steps = {
+	{name = "blueprints", run = function()
+		for _, one in ipairs(army.squads) do if not pcall(BP_GetSquadBlueprint, path(one[1])) then table.insert(missing, short(one[1])) end end
+		TZ_Check("every squad's blueprint exists", table.getn(missing) == 0, table.concat(missing, ", "))
+	end},
+	{name = "the blueprints are there", poll = function() return table.getn(missing) == 0 end, timeout = 1, required = true},
+	{name = "field", wait = 2, run = function()
+		TZ_Check("the opponent is the same army's AI", Player_GetRaceName(ai) == race and AI_IsAIPlayer(ai), "")
+		FOW_RevealAll()
+		for _, player in ipairs({me, ai}) do
+			Player_SetMaxPopulation(player, CT_Personnel, 300)
+			for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(player, resource, 30000) end
+			pcall(EGroup_SetInvulnerable, Player_GetEntities(player), true)
+		end
+		-- Its own wishes off, as blitzkrieg_vehicles turns them off, so that its buildings make what is asked.
+		pcall(AI_DoString, ai, "EnableComponent(false, COMPONENT_BuildUnits)")
+		pcall(AI_DoString, ai, "s_commandtree_enabled = false; Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_CommandTree)")
+		pcall(AI_DoString, ai, "ai_budget:remove('BUDGET_Tech'); ai_budget:remove('BUDGET_AddOn'); s_buildorder_phase = false; Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_Tech); "
+			.. "Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_AddOns); Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_BuildOrder)")
+		if TZ_PART == "use" then return end
+		for i, building in ipairs(army.buildings) do Util_CreateEntities(ai, EGroup_CreateIfNotFound("tz_is_b" .. i), BP_GetEntityBlueprint("ebps/races/" .. building .. ".lua"), beside(ai, 35, 40 * i - 60), 1) end
+		if army.truck then Util_CreateSquads(ai, truck, BP_GetSquadBlueprint(path(army.truck)), beside(ai, 35, -25)) SGroup_SetInvulnerable(truck, true) end
+		for i, officer in ipairs(army.officers or {}) do
+			local group = SGroup_CreateIfNotFound("tz_is_officer" .. i)
+			Util_CreateSquads(ai, group, BP_GetSquadBlueprint(path(officer)), beside(ai, 20, 6 * i))
+			SGroup_SetInvulnerable(group, true)
+		end
+	end},
+}
+if TZ_PART ~= "use" then
+	if army.truck then TZ_Append(steps, TZ_TruckSetupSteps("the AI's truck", function() return truck end, function() return beside(ai, 35, -25) end, 240)) end
+	for _, phase in ipairs(army.phases) do
+		local asked, before, came = 0, {}, {}
+		local function ask(list) for _, i in ipairs(list) do
+			local squad = army.squads[i][1]
+			before[i] = SGroup_CountSpawned(owned(ai, squad))
+			-- Asked for only if the AI's own rating wants it (ai/strategy_unit_purchase.ai: a squad with no demand is never bought).
+			pcall(AI_DoString, ai, 'local squad = BP_GetSquadBlueprint("' .. path(squad) .. '") local demand = CalcSquadDemand(squad) '
+				.. 'if s_unit_demand_offset_func then demand = demand + s_unit_demand_offset_func(squad, demand) end '
+				.. 'if demand > 0 then Request_Production(s_selfplayer, ' .. TZ_AI_REQUEST_GROUP .. ', 95, PITEM_Spawn, squad, 0) end')
+		end end
+		TZ_Append(steps, {
+			{name = phase.name .. ": doctrine", wait = 2, run = function()
+				local keep = {}
+				for _, name in ipairs(phase.hold) do keep[name] = true end
+				for _, name in ipairs(army.doctrines) do
+					if keep[name] then Cmd_InstantUpgrade(ai, upgrade(name)) elseif Player_HasUpgrade(ai, upgrade(name)) then pcall(Player_RemoveUpgrade, ai, upgrade(name)) end
+				end
+			end},
+			{name = phase.name .. ": asked", run = function() asked = World_GetGameTime() ask(phase.made) ask(phase.refused) end},
+			{name = phase.name .. ": made", poll = function()
+				local open = 0
+				for _, i in ipairs(phase.made) do
+					if came[i] == nil and SGroup_CountSpawned(owned(ai, army.squads[i][1])) > before[i] then came[i] = World_GetGameTime() - asked end
+					if came[i] == nil then open = open + 1 end
+				end
+				return open == 0 and (table.getn(phase.refused) == 0 or World_GetGameTime() - asked > REFUSED_SECONDS) or World_GetGameTime() - asked > MADE_SECONDS
+			end, timeout = MADE_SECONDS + 20},
+			{name = phase.name .. ": checked", run = function()
+				for _, name in ipairs(army.doctrines) do if Player_HasUpgrade(ai, upgrade(name)) then TZ_Log("info", phase.name .. ": the AI holds " .. name) end end
+				for _, i in ipairs(phase.made) do TZ_Check(phase.name .. ": " .. short(army.squads[i][1]) .. " is made", came[i] ~= nil, came[i] and string.format("%.0f s", came[i]) or "") end
+				for _, i in ipairs(phase.refused) do TZ_Check(phase.name .. ": " .. short(army.squads[i][1]) .. " is refused", SGroup_CountSpawned(owned(ai, army.squads[i][1])) == before[i], "") end
+				for _, one in ipairs(army.squads) do SGroup_DestroyAllSquads(owned(ai, one[1])) end
+				pcall(AI_DoString, ai, "Task_KillInactiveTasksInGroup(s_selfplayer, " .. TZ_AI_REQUEST_GROUP .. ")")
+			end},
+		})
+	end
+end
+TZ_Append(steps, {{name = "the AI stands still", run = function() AI_Enable(ai, false) SGroup_DestroyAllSquads(Player_GetSquads(ai)) end}})
+for i, one in ipairs(army.squads) do
+	local name, sg, prey, count = short(one[1]), SGroup_Create("tz_is_s" .. i), SGroup_Create("tz_is_p" .. i), 0
+	local fired = false
+	local function squad() return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+	TZ_Append(steps, {
+		{name = name .. ": put", wait = 3, run = function()
+			Util_CreateSquads(me, sg, BP_GetSquadBlueprint(path(one[1])), TZ_NearStart(24, 0), TZ_NearStart(48, 0))
+			SGroup_SetInvulnerable(sg, true)
+		end},
+		{name = name .. ": its men", run = function()
+			TZ_Check(name .. " has " .. one[2] .. " men", squad() ~= nil and Squad_Count(squad()) == one[2], squad() and tostring(Squad_Count(squad())) or "no squad")
+			Util_CreateSquads(ai, prey, BP_GetSquadBlueprint(path(PREY[one.at or "men"])), TZ_NearStart(47, 0))
+		end},
+		{name = name .. ": attack", run = function() Cmd_Attack(sg, prey) end},
+		{name = name .. ": hurts its enemy", poll = function()
+			-- The HQ's guns fire at it too: the squad itself has to be shooting.
+			fired = fired or Squad_IsAttacking(squad(), 2)
+			if one.unarmed then return true end
+			return fired and (SGroup_CountSpawned(prey) == 0 or SGroup_GetAvgHealth(prey) < 0.98)
+		end, timeout = 60},
+		{name = name .. ": captured", wait = 1, run = function()
+			Camera_FocusOnPosition(Squad_GetPosition(squad()), false)
+			Misc_SelectSquad(squad(), true)
+		end},
+		{name = name .. ": capture", wait = 1, run = function() TZ_Capture(name) end},
+		{name = name .. ": loses a man", wait = 2, run = function()
+			SGroup_DestroyAllSquads(prey)
+			Cmd_Stop(sg)
+			SGroup_SetInvulnerable(sg, false)
+			count = Squad_Count(squad())
+			-- A man, not the crew's gun, whose loss ends the squad.
+			for n = count - 1, 1, -1 do
+				if Entity_IsOfType(Squad_EntityAt(squad(), n), "infantry") then Entity_Kill(Squad_EntityAt(squad(), n)) return end
+			end
+		end},
+	})
+	if one[2] > 1 then TZ_Append(steps, {
+		{name = name .. ": reinforcement asked", run = function()
+			TZ_Check(name .. " lost a man", Squad_Count(squad()) == count - 1, Squad_Count(squad()) .. " of " .. count)
+			Cmd_Move(sg, TZ_NearStart(12, 0))
+		end},
+		{name = name .. ": is reinforced", poll = function()
+			if Squad_Count(squad()) == count then return true end
+			if not Squad_IsMoving(squad()) then pcall(Cmd_ReinforceUnit, sg, 1) end
+			return false
+		end, timeout = 60},
+	}) end
+	TZ_Append(steps, {{name = name .. ": gone", run = function() SGroup_DestroyAllSquads(sg) end}})
+end
+TZ_Run(steps)

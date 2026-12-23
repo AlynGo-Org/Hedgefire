@@ -670,6 +670,75 @@
    ]
   },
   {
+   "animator": "races\\allies\\soldiers\\engineer_repair",
+   "blueprint": "art/models/races/allies/soldiers/engineer_repair.abp",
+   "squads": [
+    "sbps/races/allies/soldiers/engineer_repair.rgd"
+   ],
+   "added": [
+    {
+     "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
+     "variables": [
+      "fg42_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+     "variables": [
+      "g43_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+     "variables": [
+      "hf_cal50_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+     "variables": [
+      "hf_m1919_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+     "variables": [
+      "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+     "variables": [
+      "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
+    }
+   ]
+  },
+  {
    "animator": "races\\allies\\soldiers\\medic",
    "blueprint": "art/models/races/allies/soldiers/medic.abp",
    "squads": [
@@ -1762,6 +1831,81 @@
    ]
   },
   {
+   "animator": "races\\allies\\soldiers\\ranger_at",
+   "blueprint": "art/models/races/allies/soldiers/ranger_at.abp",
+   "squads": [
+    "sbps/races/allies/soldiers/ranger_team_at.rgd"
+   ],
+   "added": [
+    {
+     "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
+     "variables": [
+      "fg42_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Flamethrower",
+     "variables": [
+      "flamethrower_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+     "variables": [
+      "g43_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+     "variables": [
+      "hf_cal50_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+     "variables": [
+      "hf_m1919_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+     "variables": [
+      "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+     "variables": [
+      "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
+    }
+   ]
+  },
+  {
    "animator": "races\\allies\\soldiers\\ranger_leader",
    "blueprint": "art/models/races/allies/soldiers/ranger_leader.abp",
    "squads": [
@@ -2087,6 +2231,81 @@
    ]
   },
   {
+   "animator": "races\\allies\\soldiers\\scout",
+   "blueprint": "art/models/races/allies/soldiers/scout.abp",
+   "squads": [
+    "sbps/races/allies/soldiers/recon_squad.rgd"
+   ],
+   "added": [
+    {
+     "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
+     "variables": [
+      "fg42_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Flamethrower",
+     "variables": [
+      "flamethrower_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+     "variables": [
+      "g43_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+     "variables": [
+      "hf_cal50_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+     "variables": [
+      "hf_m1919_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+     "variables": [
+      "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+     "variables": [
+      "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
+    }
+   ]
+  },
+  {
    "animator": "races\\allies\\soldiers\\tankcrew",
    "blueprint": "art/models/races/allies/soldiers/tankcrew.abp",
    "squads": [
@@ -2145,6 +2364,87 @@
      "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
      "variables": [
       "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
+    }
+   ]
+  },
+  {
+   "animator": "races\\axis\\soldiers\\aufklaerer",
+   "blueprint": "art/models/races/axis/soldiers/aufklaerer.abp",
+   "squads": [
+    "sbps/races/axis/soldiers/aufklaerer_squad.rgd"
+   ],
+   "added": [
+    {
+     "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
+     "variables": [
+      "fg42_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Flamethrower",
+     "variables": [
+      "flamethrower_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+     "variables": [
+      "hf_cal50_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+     "variables": [
+      "hf_m1919_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+     "variables": [
+      "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+     "variables": [
+      "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
      ]
     },
     {
@@ -3293,6 +3593,7 @@
    "animator": "races\\axis\\soldiers\\pe_panzergrenadier_tarn",
    "blueprint": "art/models/races/axis/soldiers/pe_panzergrenadier_tarn.abp",
    "squads": [
+    "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd",
     "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
     "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
     "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_sabotage_squad.rgd"
@@ -3302,6 +3603,87 @@
      "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
      "variables": [
       "fg42_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+     "variables": [
+      "hf_cal50_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+     "variables": [
+      "hf_m1919_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+     "variables": [
+      "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+     "variables": [
+      "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
+    }
+   ]
+  },
+  {
+   "animator": "races\\axis\\soldiers\\pionier_ss",
+   "blueprint": "art/models/races/axis/soldiers/pionier_ss.abp",
+   "squads": [
+    "sbps/races/axis_panzer_elite/soldiers/sturmpionier_squad.rgd"
+   ],
+   "added": [
+    {
+     "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
+     "variables": [
+      "fg42_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+     "variables": [
+      "g43_visible"
      ]
     },
     {
@@ -4860,9 +5242,11 @@
    "blueprint": "art/models/races/commonwealth/soldiers/tommy.abp",
    "squads": [
     "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd",
+    "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_build.rgd",
     "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_passenger.rgd",
     "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_reinforcement.rgd",
     "sbps/races/allies_commonwealth/soldiers/rifleman_squad_reinforcement.rgd",
+    "sbps/races/allies_commonwealth/soldiers/tommy_assault_squad.rgd",
     "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad.rgd",
     "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
     "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
@@ -4874,7 +5258,9 @@
     "sbps/races/allies_commonwealth/vehicles/25_pounder_artillery_squad.rgd",
     "sbps/races/allies_commonwealth/vehicles/cw_6_pounder.rgd",
     "sbps/races/allies_commonwealth/vehicles/cw_6_pounder_glider.rgd",
+    "sbps/races/allies_commonwealth/vehicles/cw_towed_at_gun_squad.rgd",
     "sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.rgd",
+    "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder.rgd",
     "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd"
    ],
    "added": [
@@ -4924,6 +5310,168 @@
      "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
      "variables": [
       "m1garand_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
+    }
+   ]
+  },
+  {
+   "animator": "races\\commonwealth\\soldiers\\tommy_at",
+   "blueprint": "art/models/races/commonwealth/soldiers/tommy_at.abp",
+   "squads": [
+    "sbps/races/allies_commonwealth/soldiers/tommy_at_squad.rgd"
+   ],
+   "added": [
+    {
+     "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
+     "variables": [
+      "fg42_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Flamethrower",
+     "variables": [
+      "flamethrower_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+     "variables": [
+      "g43_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+     "variables": [
+      "hf_cal50_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+     "variables": [
+      "hf_m1919_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+     "variables": [
+      "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
+    }
+   ]
+  },
+  {
+   "animator": "races\\commonwealth\\soldiers\\tommy_boys",
+   "blueprint": "art/models/races/commonwealth/soldiers/tommy_boys.abp",
+   "squads": [
+    "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad_build_hq.rgd"
+   ],
+   "added": [
+    {
+     "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
+     "variables": [
+      "fg42_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Flamethrower",
+     "variables": [
+      "flamethrower_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+     "variables": [
+      "g43_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+     "variables": [
+      "hf_cal50_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+     "variables": [
+      "hf_m1919_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+     "variables": [
+      "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
      ]
     },
     {
@@ -5661,11 +6209,186 @@
    ]
   },
   {
+   "animator": "races\\panzerelite\\soldiers\\panzerbusche39_at",
+   "blueprint": "art/models/races/panzerelite/soldiers/panzerbusche39_at.abp",
+   "squads": [
+    "sbps/races/axis/soldiers/panzerbusche39_at_squad.rgd"
+   ],
+   "added": [
+    {
+     "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
+     "variables": [
+      "fg42_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Flamethrower",
+     "variables": [
+      "flamethrower_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+     "variables": [
+      "g43_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+     "variables": [
+      "hf_cal50_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+     "variables": [
+      "hf_m1919_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+     "variables": [
+      "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+     "variables": [
+      "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
+    }
+   ]
+  },
+  {
+   "animator": "races\\panzerelite\\soldiers\\panzerbusche39_at_loader",
+   "blueprint": "art/models/races/panzerelite/soldiers/panzerbusche39_at_loader.abp",
+   "squads": [
+    "sbps/races/axis/soldiers/panzerbusche39_at_squad.rgd"
+   ],
+   "added": [
+    {
+     "model": "PanzerElite\\Soldiers\\Weapons\\FG42",
+     "variables": [
+      "fg42_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Flamethrower",
+     "variables": [
+      "flamethrower_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\G43 Sniper Rifle",
+     "variables": [
+      "g43_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_Cal50_Held",
+     "variables": [
+      "hf_cal50_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\Hedgefire_M1919_Held",
+     "variables": [
+      "hf_m1919_visible"
+     ]
+    },
+    {
+     "model": "Axis\\Soldiers\\Weapons\\Hedgefire_MG42_HMG_Held",
+     "variables": [
+      "hf_mg42_hmg_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Lee_Enfield_Mk1",
+     "variables": [
+      "leeenfield_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1919A6_lmg\\m1919A6_lmg",
+     "variables": [
+      "m1919a6_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\American\\Small_Arms\\m1941_lmg\\m1941_lmg",
+     "variables": [
+      "m1941_lmg_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M1_Rifle",
+     "variables": [
+      "m1garand_visible"
+     ]
+    },
+    {
+     "model": "Allies\\Soldiers\\Weapons\\M3_GreaseGun",
+     "variables": [
+      "m3_greasegun_visible"
+     ]
+    },
+    {
+     "model": "..\\Weapons\\German\\Small_Arms\\mg_34_lmg\\mg_34_lmg",
+     "variables": [
+      "mg34_visible"
+     ]
+    },
+    {
+     "model": "Commonwealth\\Soldiers\\Weapons\\Sten_Sub_MG",
+     "variables": [
+      "sten_submg_visible"
+     ]
+    }
+   ]
+  },
+  {
    "animator": "races\\panzerelite\\soldiers\\pgrenadier",
    "blueprint": "art/models/races/panzerelite/soldiers/pgrenadier.abp",
    "squads": [
     "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
-    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd"
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_ts_squad.rgd"
    ],
    "added": [
     {
@@ -5944,6 +6667,10 @@
    "sha256": "bf9271fd459bd1532c4cbad0c52afd8b0f54fe210b6026c8a67e8b8d12118322"
   },
   {
+   "file": "art/models/races/allies/soldiers/engineer_repair.abp",
+   "sha256": "32ea371805066fafa55c546eca723b4ce92ddca35abcb5397151cc7134f9333b"
+  },
+  {
    "file": "art/models/races/allies/soldiers/medic.abp",
    "sha256": "3139d198ac1828df502d15e616eb5996c443d7de6ab026194558ea95b652eeef"
   },
@@ -5988,6 +6715,10 @@
    "sha256": "d978b73d601ce0c66cb696505243eeeefbd33781b8f4afa2ae21574c943ef9cf"
   },
   {
+   "file": "art/models/races/allies/soldiers/ranger_at.abp",
+   "sha256": "720378b81164e358c6a993d3219a7d4e957f3e4f202cb0a271b145d38ec31254"
+  },
+  {
    "file": "art/models/races/allies/soldiers/ranger_leader.abp",
    "sha256": "bec2d077e961f6db0ca50b090cbfcbcb685688db84aa4bfcc0f5862cc494f835"
   },
@@ -6002,6 +6733,10 @@
   {
    "file": "art/models/races/allies/soldiers/rifleman_leader.abp",
    "sha256": "d11659b85bcec4d35ee337ca6d8cbd7b3c2d01a32a5a38aba43ca32aa31431d7"
+  },
+  {
+   "file": "art/models/races/allies/soldiers/scout.abp",
+   "sha256": "0bdfedd3ad505a4fe770d4f40a40967721b4cb70fc154c3eec1f1f42be0b0269"
   },
   {
    "file": "art/models/races/allies/soldiers/tankcrew.abp",
@@ -6022,6 +6757,10 @@
   {
    "file": "art/models/races/allies/soldiers/weapons/hedgefire_m1919_held.rgo",
    "sha256": "4b21adcd89bc4ddafe4a6531ffdb0655be4e4eaa5f260945436502579cf337d1"
+  },
+  {
+   "file": "art/models/races/axis/soldiers/aufklaerer.abp",
+   "sha256": "126306832b5ad1db365b5af7b910b0046f8f0df554a4e925a2f1584d251d3df3"
   },
   {
    "file": "art/models/races/axis/soldiers/engineer.abp",
@@ -6070,6 +6809,10 @@
   {
    "file": "art/models/races/axis/soldiers/pe_panzergrenadier_tarn.abp",
    "sha256": "39e52ef22272457faf4ad063af603e8dcb28fc9e8553e4b5d9a8ef915124aa4a"
+  },
+  {
+   "file": "art/models/races/axis/soldiers/pionier_ss.abp",
+   "sha256": "f9be9a4f1831423846dcdc320633be68c382f3104510e3fdf6d8947c25032f27"
   },
   {
    "file": "art/models/races/axis/soldiers/ss_gebirgsjaeger.abp",
@@ -6184,6 +6927,14 @@
    "sha256": "06bcaae376575cdee1412830c815d246e9ca5c70f6a6a75e00494c9bc72dcc16"
   },
   {
+   "file": "art/models/races/commonwealth/soldiers/tommy_at.abp",
+   "sha256": "b1257a8ccfa40b23eff31487bec265f7f5c4c4165c2de87f4330635355bb9b51"
+  },
+  {
+   "file": "art/models/races/commonwealth/soldiers/tommy_boys.abp",
+   "sha256": "da8fee96ec2486bd4198aea84a6d9ed2fee5c855076156d351dbee22f6775d55"
+  },
+  {
    "file": "art/models/races/commonwealth/soldiers/tommy_leader.abp",
    "sha256": "3b71b0d3a97319d74c1eaf1135dc9c270e168fe79e82bece8cb5066386ee4979"
   },
@@ -6218,6 +6969,14 @@
   {
    "file": "art/models/races/panzerelite/soldiers/luftwaffe.abp",
    "sha256": "2bb53c6a2bfac10409b84b9a6ae0b0d8718311aecca26a072af6cb01e06e47a2"
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/panzerbusche39_at.abp",
+   "sha256": "6b39d3340a4fe9baed98cf848ca2c567428ab552d189a5f30ab0ee52c4c5ad6c"
+  },
+  {
+   "file": "art/models/races/panzerelite/soldiers/panzerbusche39_at_loader.abp",
+   "sha256": "547fec60d01b965cb51d5beb58a54cd232b02034a2636c2399d0abdb680729f6"
   },
   {
    "file": "art/models/races/panzerelite/soldiers/pgrenadier.abp",

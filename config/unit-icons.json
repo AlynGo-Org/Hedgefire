@@ -51,6 +51,8 @@
     "allies_commonwealth vehicle_cmnw_bren_repair": ["bren_carrier_re_repair_glider_squad", "bren_carrier_re_repair_squad"],
     "allies_commonwealth unit_cmnw_commando": ["commando_squad", "commando_squad_build", "hedgefire_bk_commando_squad"],
     "allies_commonwealth unit_cmnw_commando_mg": ["commando_hmg_squad", "hedgefire_bk_commando_hmg_squad"],
+    "allies_commonwealth vehicle_allied_57mm_towed_gun": ["cw_6_pounder_glider", "hedgefire_bk_cw_6_pounder"],
+    "axis_panzer_elite unit_pnze_panzer_grenadier": ["panzer_grenadier_squad", "panzer_grenadier_ts_squad"],
     "allies_commonwealth unit_cmnw_commando_mortar": ["commando_mortar_squad", "hedgefire_bk_commando_mortar_squad"],
     "allies_commonwealth unit_cmnw_commando_piat": ["commando_piat_squad", "hedgefire_bk_commando_piat_squad"],
     "allies_commonwealth unit_cmnw_sapper_re": ["sapper_re_squad_build", "sapper_re_squad_glider"],

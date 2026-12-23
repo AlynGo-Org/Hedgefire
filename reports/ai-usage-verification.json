@@ -2,8 +2,8 @@
   "ok": true,
   "design": "docs/ai-usage.md",
   "settings": "config/ai-usage.json",
-  "tactics": 71,
-  "squads": 170,
+  "tactics": 72,
+  "squads": 185,
   "unreachable": [
     {
       "squad": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
@@ -91,7 +91,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_ai_orders.scar",
-      "sha256": "3215e63fb6d80166986a979502e25d869b5c6c04ad2c95a0d3de219d961149c2"
+      "sha256": "02037cb8dc1ef307a3beab9a26acbbba78e44b1587dcfdf8e88c44bb31011fc4"
     },
     {
       "file": "Data/scar/scarutil.scar",

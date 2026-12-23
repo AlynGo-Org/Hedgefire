@@ -54,3 +54,4 @@ a plan of its own. Everything else is a ruling, recorded in the configs' `ruling
 9. The AI: the first two games (`142748Z`, `144101Z`) were played without a win condition, so that Hedgefire's rule never ran; with one (`145108Z`,
    `150338Z`) 19 of the new orders and nine packages came. The pinning bursts and the StG44's shot never did (`ai_infantry_orders`, `151742Z`): their
    tactic had no filter for a target. With one: Wehrmacht `152550Z`, US `152831Z`, British `153048Z`, Panzer Elite `153251Z`, all green.
+10. The owner played the scene with the four armies on 2026-12-22 and accepted it; group 3 follows.

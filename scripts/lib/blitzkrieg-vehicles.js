@@ -228,7 +228,8 @@ function layout(building, data = null) {
   const own = strings(get(get(source, 'spawner_ext'), 'squad_table')).filter(s => !teamSquads.has(s) && !standins.has(s)
     && (!OWN.squads.has(s) || (stockMakes(building, s) && !spec.squads.some(squad => squad.file === s))));
   const ownCell = squad => production.ownerOf(squad)?.menu_cells?.[squad] ?? get(get(vanilla(squad) ?? current(squad), 'squad_ui_ext'), 'ui_group_position');
-  const ownPage = config.added_submenus?.[building] ? 'sub' : 'main';
+  // (The Panzer Elite Kampfgruppe Kompanie, whose added submenu holds the new squads, keeps its own on the main page: config new_squads_page.)
+  const ownPage = config.added_submenus?.[building] && !config.new_squads_page?.[building] ? 'sub' : 'main';
   assert(ownPage === 'main' || hasSubmenu, `${building}: config added_submenus names it, and the inventory gave it no submenu toggle`);
   for (const [cell, group] of byCell(own, ownCell)) {
     if (freeOfLayer(cell, ownPage)) {

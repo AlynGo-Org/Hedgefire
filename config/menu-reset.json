@@ -9,7 +9,8 @@
     {"id": "weapon_pages", "mark": "upgrade/hedgefire_weapons_open.rgd", "close": "abilities/hedgefire_weapons_back.rgd"},
     {"id": "vehicles", "mark": "upgrade/ability_lock_out_submenue.rgd", "close": "abilities/building_submenue.rgd"},
     {"id": "vehicles_british", "mark": "upgrade/ability_lock_out_submenue.rgd", "close": "abilities/building_submenue_cw.rgd"},
-    {"id": "vehicles_british_armoured", "mark": "upgrade/ability_lock_out_submenue.rgd", "close": "abilities/building_submenue_cw_armoured_truck.rgd"}
+    {"id": "vehicles_british_armoured", "mark": "upgrade/ability_lock_out_submenue.rgd", "close": "abilities/building_submenue_cw_armoured_truck.rgd"},
+    {"id": "infantry_panzer_elite", "mark": "upgrade/ability_lock_out_submenue.rgd", "close": "abilities/building_submenue_hq_test.rgd"}
   ],
   "menus_note": "Weapon pages: docs/weapon-production.md, section 1; Back closes whichever page is open. Vehicles: Blitzkrieg's submenu toggles, docs/blitzkrieg-vehicles.md; a toggle closes what it opened."
 }

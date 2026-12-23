@@ -25,7 +25,9 @@
 // makes at another cell than Blitzkrieg's here, as one file holds one cell (the Wehrmacht motorcycle).
 // A building of config added_submenus gets that submenu toggle though Blitzkrieg's has none, and its
 // Blitzkrieg squads the main page (the building layer puts its own squads on the submenu). Loadouts are read
-// through config name_fixes, as the copier reads every name.
+// through config name_fixes, as the copier reads every name. A squad of config squad_buildings stands in the buildings it names
+// instead of Blitzkrieg's; a stock squad of config blitzkrieg_squads (a campaign's) is copied from Blitzkrieg; config squad_cells and squad_pages give a squad a cell and a page other than Blitzkrieg's, button_cells a
+// submenu toggle.
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -168,7 +170,10 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
     // shown on its only page, keep the main page.
     const added = config.added_submenus?.[building.file] ?? null;
     const squads = [];
-    for (const relative of listed(theirs)) {
+    // A squad another building makes in Hedgefire than in Blitzkrieg (config squad_buildings), for want of a cell in its own.
+    const moved = config.squad_buildings ?? {};
+    const makes = [...listed(theirs).filter(relative => !moved[relative]), ...Object.keys(moved).filter(relative => moved[relative].includes(building.file))];
+    for (const relative of makes) {
       if (have.has(relative)) continue;
       const squad = anyData(relative);
       assert(squad, `${building.file}: ${relative} is nowhere`);
@@ -178,9 +183,9 @@ for (const [army, buildings] of Object.entries(config.buildings)) {
       const gates = gatesOf(squad);
       const stock = stockHas(relative);
       const cell = config.squad_cells?.[relative] ?? cellOf(squad);
-      const copied = stock && (!requirementsAlike(relative) || elsewhereAtAnotherCell(relative, building.file, cell));
+      const copied = stock && (config.blitzkrieg_squads?.[relative] || !requirementsAlike(relative) || elsewhereAtAnotherCell(relative, building.file, cell));
       const placed = copied ? {file: copyPath(relative), from: relative, stock: false} : {file: relative, stock};
-      const page = pageOf(gates);
+      const page = config.squad_pages?.[relative] ?? pageOf(gates);
       squads.push({...placed, ...(crew ? {crew} : {}), cell, page: added && page === 'both' ? 'main' : page,
         gates: gates.filter(gate => !(SUBMENU.test(gate.upgrade ?? '') && gate.kind === 'required_entity_upgrade'))});
     }
@@ -257,7 +262,7 @@ for (const relative of [...new Set(placed)].sort()) {
   const data = bkData(relative);
   assert(data, `${relative}: not in Blitzkrieg's layers`);
   const bag = get(data, relative.startsWith('abilities/') ? 'ability_bag' : 'upgrade_bag');
-  panelCells[relative] = get(bag, 'ui_group_position');
+  panelCells[relative] = config.button_cells?.[relative] ?? get(bag, 'ui_group_position');
 }
 
 const text = JSON.stringify(inventory, null, 1);

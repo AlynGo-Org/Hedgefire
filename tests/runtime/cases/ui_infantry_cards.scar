@@ -19,6 +19,15 @@ local SQUADS = {
 		WM .. "heavy_machine_gun_section", WM .. "mortar_section", WM .. "stormtrooper_squad_barracks"},
 	axis_panzer_elite = {PE .. "panzer_grenadier_squad", PE .. "tankbuster_anti_tank_squad", PE .. "tankbuster_anti_infantry_squad"},
 }
+-- The squads of group 3: --part new.
+local NEW = {
+	allies = {US .. "recon_squad", US .. "engineer_repair", US .. "ranger_team_at"},
+	allies_commonwealth = {CW .. "tommy_boys_at_squad_build_hq", CW .. "tommy_assault_squad", CW .. "tommy_at_squad", CW .. "heavy_machine_gun_section_build",
+		"sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder", "sbps/races/allies_commonwealth/vehicles/cw_towed_at_gun_squad"},
+	axis = {WM .. "aufklaerer_squad", WM .. "panzerbusche39_at_squad", WM .. "panzerabwehr_squad"},
+	axis_panzer_elite = {PE .. "heavy_machine_gun_pe_section", PE .. "sturmpionier_squad", PE .. "panzer_grenadier_ts_squad", PE .. "sniper_pe_squad"},
+}
+if TZ_PART == "new" then SQUADS, TZ_PART = NEW, nil end
 -- The order that shows a squad's second page, whichever it has.
 local PAGES = {"squad_submenue", "squad_submenue_rifles", "squad_submenue_tommy", "squad_submenue_pe_se", "squad_submenue_cw_captain"}
 local sg = SGroup_Create("tz_uic_squad")

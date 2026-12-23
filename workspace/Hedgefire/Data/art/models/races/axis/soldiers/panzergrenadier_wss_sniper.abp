@@ -1,0 +1,13 @@
+model =
+{
+	"..\\..\\Common\\CompleteMotionTree.abp",
+	"..\\..\\Common\\CommonMeshes.abp",
+
+	"Weapons\\Stielgranate",
+	"Weapons\\kar98k_sniper",
+	"Weapons\\g43 sniper rifle",
+
+	"Panzergrenadier\\Panzergrenadier_wss",
+	"..\\..\\Common\\Soldiers\\helmet_leaf\\natural_addon",
+}
+

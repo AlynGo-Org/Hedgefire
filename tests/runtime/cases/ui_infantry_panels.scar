@@ -1,0 +1,61 @@
+-- Case: the panels of the buildings that make Blitzkrieg's infantry squads (docs/blitzkrieg-remaining.md, group 3), for the eye: each page of
+-- each, first without a doctrine, then with the one its squads wait for.
+--   python scripts/run-runtime-test.py ui_infantry_panels --race allies   (or allies_commonwealth, axis, axis_panzer_elite)
+-- What to look for: every new squad in a cell of its own, no button of the stock panel moved, the page button showing Back on the second page.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local CW = "sbps/races/allies_commonwealth/"
+-- {building or truck (nil: the starting HQ truck), page button}
+local PANELS = {
+	allies = {{name = "barracks", building = "allies/buildings/barracks"}},
+	allies_commonwealth = {{name = "hq", start = "ebps/races/allies_commonwealth/vehicles/hq.lua", page = "building_submenue_cw"}, {name = "field", truck = CW .. "vehicles/soldiers_hq_squad.lua", page = "building_submenue"}},
+	axis = {{name = "quarters", building = "axis/buildings/basic_support"}},
+	axis_panzer_elite = {{name = "kampfgruppe", building = "axis_panzer_elite/buildings/kampfgruppe_kompanie", page = "building_submenue_hq_test"}},
+}
+local MORE = {allies = {"allies/buildings/motorpool"}, axis = {"axis/buildings/platoon_support_building"}, axis_panzer_elite = {"axis_panzer_elite/buildings/logistik_kompanie"}}
+local DOCTRINE = {allies = "allied_armor", axis = "axis_blitzkrieg", axis_panzer_elite = "pe_tank_destroyer"}
+local steps, held, truck = {}, {}, SGroup_Create("tz_uip_truck")
+TZ_Append(steps, {{name = "field", wait = 2, run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	FOW_RevealAll()
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 9000) end
+	Player_SetMaxPopulation(me, CT_Personnel, 200)
+	for i, building in ipairs(MORE[race] or {}) do Util_CreateEntities(me, EGroup_Create("tz_uip_more_" .. i), BP_GetEntityBlueprint("ebps/races/" .. building .. ".lua"), TZ_NearStart(20, -40), 1) end
+	for i, panel in ipairs(PANELS[race]) do
+		held[i] = EGroup_Create("tz_uip_" .. i)
+		if panel.building then Util_CreateEntities(me, held[i], BP_GetEntityBlueprint("ebps/races/" .. panel.building .. ".lua"), TZ_NearStart(25, 20), 1)
+		elseif panel.start then EGroup_Add(held[i], TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, {BP_GetEntityBlueprint(panel.start)}))
+		else
+			Util_CreateSquads(me, truck, BP_GetSquadBlueprint(panel.truck), TZ_NearStart(30, 25))
+			EGroup_Add(held[i], Squad_EntityAt(SGroup_GetSpawnedSquadAt(truck, 1), 0))
+			for n, officer in ipairs({"lieutenant", "captain"}) do Util_CreateSquads(me, SGroup_Create("tz_uip_officer_" .. n), BP_GetSquadBlueprint(CW .. "soldiers/" .. officer .. ".lua"), TZ_NearStart(20, 5 * n)) end
+		end
+	end
+end}})
+if race == "allies_commonwealth" then TZ_Append(steps, TZ_TruckSetupSteps("the Field Support truck", function() return truck end, function() return TZ_NearStart(30, 25) end)) end
+for _, doctrine in ipairs({"none", DOCTRINE[race]}) do
+	TZ_Append(steps, {{name = doctrine .. ": doctrine", wait = 2, run = function() if doctrine ~= "none" then Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. doctrine .. ".lua")) end end}})
+	for i, panel in ipairs(PANELS[race]) do
+		local label = panel.name .. "-" .. doctrine
+		TZ_Append(steps, {
+			{name = label .. ": selected", wait = 1, run = function()
+				Camera_FocusOnPosition(EGroup_GetPosition(held[i]), false)
+				Misc_SelectEntity(EGroup_GetSpawnedEntityAt(held[i], 1))
+			end},
+			{name = label .. ": captured", wait = 1, run = function() TZ_Capture(label .. "-1") end},
+		})
+		if panel.page then TZ_Append(steps, {
+			{name = label .. ": second page", wait = 1, run = function() Cmd_Ability(held[i], BP_GetAbilityBlueprint("abilities/" .. panel.page .. ".lua")) end},
+			{name = label .. ": second page captured", wait = 1, run = function()
+				TZ_Check(label .. ": the page opened", Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(held[i], 1), BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua")), "")
+				TZ_Capture(label .. "-2")
+			end},
+			{name = label .. ": first page", wait = 2, run = function() Cmd_Ability(held[i], BP_GetAbilityBlueprint("abilities/" .. panel.page .. ".lua")) end},
+		}) end
+	end
+end
+TZ_Append(steps, {{name = "end", wait = 1, run = function() TZ_Check("captures taken", true, "see the screens") end}})
+TZ_Run(steps)

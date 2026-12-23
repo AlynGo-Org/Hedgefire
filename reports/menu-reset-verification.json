@@ -65,6 +65,12 @@
       ]
     },
     {
+      "building": "ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd",
+      "menus": [
+        5
+      ]
+    },
+    {
       "building": "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.rgd",
       "menus": [
         1,
@@ -87,7 +93,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_menu_reset.scar",
-      "sha256": "a1fae89fdbc4f38f72882eac79b8c131d84fda69fc16006a0b3c3e3ad05f17ff"
+      "sha256": "05d617b5150a260419cf7fe2783d26b7a4b643476f9018b97969014fe2db5c5e"
     },
     {
       "file": "Data/scar/scarutil.scar",

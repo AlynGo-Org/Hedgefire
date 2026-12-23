@@ -351,6 +351,22 @@ const cardVariants = commandCards.variantFiles(order => {
 });
 // The copied squads and soldiers whose card the settings change (the stock ones': scripts/lib/company-commanders.js).
 for (const file of files.values()) if (!stockHas(file.relative)) commandCards.applyUnit(file.relative, file.data);
+// A squad that holds its position never retreats unless its retreat ends the order, which Blitzkrieg forgot on three of its squads that
+// have it (the airborne medics and scouts, the Wehrmacht field medics; found 2026-12-23).
+for (const file of files.values()) {
+  if (!file.relative.startsWith('sbps/') || stockHas(file.relative)) continue;
+  const holds = (get(get(file.data, 'squad_ability_ext'), 'abilities')?.entries ?? []).filter(entry => typeof entry.value === 'string')
+    .map(entry => toRelative(entry.value)).filter(order => /^abilities\/hold_ground/.test(order));
+  const retreat = get(get(file.data, 'squad_retreat_ext'), 'actions');
+  for (const order of retreat ? holds : []) {
+    if (tables(retreat).some(entry => toRelative(get(entry.value, 'ability_to_stop') ?? '') === order)) continue;
+    const free = tables(retreat).find(entry => /no_action\.lua$/.test(entry.value.reference ?? ''));
+    assert(free, `${file.relative}: no free action to end ${order} as it retreats`);
+    const stop = lib.instance('action\\ability_action\\stop_ability_action.lua');
+    lib.setField(stop, 'ability_to_stop', toRef(order));
+    free.value = stop;
+  }
+}
 
 // A limit on how many a player owns names the squad itself: a copy under the stock prefix names its stock twin, which nobody
 // makes there, so that the limit never held (found 2026-12-17: the AVRE, the Staghound, the Tiger aces).

@@ -397,6 +397,12 @@
       ]
     },
     {
+      "squad": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_build.rgd",
+      "weapon": "ebps/gameplay/props/cw_vickers_303_mg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
       "squad": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_passenger.rgd",
       "weapon": "ebps/gameplay/props/cw_vickers_303_mg_emplacement.rgd",
       "men": 1,
@@ -646,6 +652,12 @@
       "population": 3
     },
     {
+      "squad": "sbps/races/allies_commonwealth/vehicles/cw_towed_at_gun_squad.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun_move.rgd",
+      "men": 5,
+      "population": 5
+    },
+    {
       "squad": "sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.rgd",
       "weapon": "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun.rgd",
       "men": 3,
@@ -653,6 +665,12 @@
       "emplacements": [
         "ebps/races/allies_commonwealth/buildings/anti_tank_gun_nest.rgd"
       ]
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/cw_6pounder_at_gun.rgd",
+      "men": 3,
+      "population": 3
     },
     {
       "squad": "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd",
@@ -1014,6 +1032,12 @@
     {
       "squad": "sbps/races/axis/vehicles/trun_50mm_pak38.rgd",
       "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd",
+      "weapon": "ebps/props/mg42_hmg.rgd",
       "men": 3,
       "population": 3
     },

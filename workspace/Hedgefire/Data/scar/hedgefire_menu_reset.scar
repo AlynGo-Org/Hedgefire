@@ -30,6 +30,7 @@ Hedgefire_MenuReset = {
 		{mark = BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua"), close = BP_GetAbilityBlueprint("abilities/building_submenue.lua")},  -- vehicles
 		{mark = BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua"), close = BP_GetAbilityBlueprint("abilities/building_submenue_cw.lua")},  -- vehicles_british
 		{mark = BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua"), close = BP_GetAbilityBlueprint("abilities/building_submenue_cw_armoured_truck.lua")},  -- vehicles_british_armoured
+		{mark = BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua"), close = BP_GetAbilityBlueprint("abilities/building_submenue_hq_test.lua")},  -- infantry_panzer_elite
 	},
 	buildings = {
 		{building = BP_GetEntityBlueprint("ebps/races/allies/buildings/2nd_motorpool.lua"), menus = {2}},
@@ -42,6 +43,7 @@ Hedgefire_MenuReset = {
 		{building = BP_GetEntityBlueprint("ebps/races/axis/buildings/company_support_building.lua"), menus = {2}},
 		{building = BP_GetEntityBlueprint("ebps/races/axis/buildings/platoon_support_building.lua"), menus = {2}},
 		{building = BP_GetEntityBlueprint("ebps/races/axis/buildings/quarter_master.lua"), menus = {1}},
+		{building = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.lua"), menus = {5}},
 		{building = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/logistik_kompanie.lua"), menus = {1, 2}},
 		{building = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.lua"), menus = {2}},
 		{building = BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.lua"), menus = {2}},

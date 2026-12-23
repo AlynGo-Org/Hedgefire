@@ -1,6 +1,6 @@
 {
   "design": "docs/blitzkrieg-remaining.md#2-abilities-and-packages-of-the-infantry",
-  "note": "Cells 5 to 12 hold orders: 5 Hold Position, 6 (and 7) the build menu since scripts/build-command-card.py, 8 Sprint, 10 on squads that plant demolitions the charge. page: 1 the card as it opens, 2 behind the Special Abilities button (upgrade/ability_lock_out_submenue marks the squad while it shows), 0 or none both. cells: stock orders and packages that move wherever they are used. copies: Blitzkrieg's, by its own path. variants: an order one unit shows at a cell of its own, where others keep it as it is. shown_with: the page button shows only with one of these. hidden_with: the order gives way to another of the same cell. held: the order asks for a weapon in hand, not for the package. removed: what a unit loses. drop_cells: where the squad's Drop buttons stand, where the rule of scripts/lib/squad-weapons.js finds no free pair. The Commando machine gun team's ambush goes, for Blitzkrieg misspells its reference, so that no player ever saw it there, and its fire mode has the cell. An order a squad's retreat switches off by name (squad_retreat_ext) moves in place (cells) and gets no variant.",
+  "note": "Cells 5 to 12 hold orders: 5 Hold Position, 6 (and 7) the build menu since scripts/build-command-card.py, 8 Sprint, 10 on squads that plant demolitions the charge. page: 1 the card as it opens, 2 behind the Special Abilities button (upgrade/ability_lock_out_submenue marks the squad while it shows), 0 or none both. cells: stock orders and packages that move wherever they are used. copies: Blitzkrieg's, by its own path. variants: an order one unit shows at a cell of its own, where others keep it as it is. shown_with: the page button shows only with one of these. hidden_with: the order gives way to another of the same cell. held: the order asks for a weapon in hand, not for the package. removed: what a unit loses. drop_cells: where the squad's Drop buttons stand, where the rule of scripts/lib/squad-weapons.js finds no free pair. The Commando machine gun team's ambush goes, for Blitzkrieg misspells its reference, so that no player ever saw it there, and its fire mode has the cell. The Assault Squad's page button goes, for nothing stands on its second page, and its grenade has the cell; the Tank Hunters' Panzer Grenadiers lose Blitzkrieg's second warning shot, the twin of the stock one that stands there. An order a squad's retreat switches off by name (squad_retreat_ext) moves in place (cells) and gets no variant.",
   "marks": {
     "template": "upgrade/ability_lock_out.rgd",
     "files": [
@@ -89,6 +89,10 @@
       "page": 1
     },
     "abilities/repair_ability_pe.rgd": {
+      "cell": 7,
+      "page": 1
+    },
+    "abilities/repair_ability_pe_improved.rgd": {
       "cell": 7,
       "page": 1
     },
@@ -342,11 +346,19 @@
       "abilities/panzer_elite_building_booby_trap.rgd": {
         "cell": 11,
         "page": 2
+      },
+      "abilities/panzer_elite_throw_incendiary_grenade.rgd": {
+        "cell": 7,
+        "page": 2
       }
     },
     "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_leader.rgd": {
       "abilities/panzer_elite_building_booby_trap.rgd": {
         "cell": 11,
+        "page": 2
+      },
+      "abilities/panzer_elite_throw_incendiary_grenade.rgd": {
+        "cell": 7,
         "page": 2
       }
     },
@@ -363,6 +375,12 @@
     ],
     "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_hmg_squad.rgd": [
       "abilities/ambush_camo_timed_commandos.rgd"
+    ],
+    "sbps/races/allies_commonwealth/soldiers/tommy_assault_squad.rgd": [
+      "abilities/squad_submenue_tommy.rgd"
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_ts_squad.rgd": [
+      "abilities/panzer_elite_warning_shot_pe_se_submenue.rgd"
     ],
     "sbps/races/axis/soldiers/sniper.rgd": [
       "abilities/camouflage_toggled_sniper.rgd",

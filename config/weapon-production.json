@@ -278,7 +278,7 @@
     "cw_field_support_truck": {"army": "allies_commonwealth", "entities": ["ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd"],
                                "requirement": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd", "page_mark": "upgrade/ability_lock_out_submenue.rgd"},
     "wh_krieg_barracks": {"army": "axis", "entities": ["ebps/races/axis/buildings/platoon_support_building.rgd"], "page_mark": "upgrade/ability_lock_out_submenue.rgd"},
-    "pe_kampfgruppe_kompanie": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd"]},
+    "pe_kampfgruppe_kompanie": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.rgd"], "page_mark": "upgrade/ability_lock_out_submenue.rgd"},
     "pe_panzerjager_kommand": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.rgd"], "page_mark": "upgrade/ability_lock_out_submenue.rgd"},
     "pe_panzer_artillerie_kommand": {"army": "axis_panzer_elite", "entities": ["ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.rgd"], "page_mark": "upgrade/ability_lock_out_submenue.rgd"}
   },

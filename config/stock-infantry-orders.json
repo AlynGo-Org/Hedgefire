@@ -224,6 +224,14 @@
           "abilities/commonwealth_hmg_armor_piercing_round.rgd",
           "abilities/hmg_mode_switch.rgd"
         ],
+        "ebps/gameplay/props/cw_vickers_303_mg.rgd": [
+          "abilities/commonwealth_hmg_armor_piercing_round.rgd",
+          "abilities/facing_ability_mg.rgd",
+          "abilities/hmg_mode_switch.rgd"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/machine_gun_crew_mobile.rgd": [
+          "abilities/infmoving_penalties.rgd"
+        ],
         "ebps/gameplay/props/cw_3inch_mortar_emplacement.rgd": [
           "abilities/defensive_smokecloud_emplacement.rgd"
         ],
@@ -244,6 +252,12 @@
       },
       "added_extensions": {
         "ebps/races/allies_commonwealth/soldiers/tommy.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/gameplay/props/cw_vickers_303_mg.rgd": [
+          "camouflage_ext"
+        ],
+        "ebps/races/allies_commonwealth/soldiers/machine_gun_crew_mobile.rgd": [
           "camouflage_ext"
         ],
         "ebps/races/allies_commonwealth/soldiers/mortar_gunner.rgd": [
@@ -366,6 +380,7 @@
         ],
         "ebps/props/mg42_hmg.rgd": [
           "abilities/axis_hmg_armor_piercing_round.rgd",
+          "abilities/panzer_elite_hmg_armor_piercing_round.rgd",
           "abilities/facing_ability_mg.rgd",
           "abilities/hmg_mode_switch.rgd"
         ],
