@@ -7,8 +7,8 @@ Blitzkrieg's weapons ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)), its crewe
 ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md)) and its Tank Commander ([tank-commander.md](tank-commander.md)).
 
 Status: **all seven groups chosen by the owner on 2026-12-16** ([decisions](#decisions-owner-2026-12-16)); the commander
-trees of all four armies are built ([company-commanders.md](company-commanders.md)), and the stock tanks' orders and
-rounds ([group 1](#as-built-2026-12-18)); the other groups come next ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
+trees of all four armies are built ([company-commanders.md](company-commanders.md)); groups 1 to 3, the stock tanks, the stock infantry and
+the new squads, are built and accepted ([1](#as-built-2026-12-18), [2](#as-built-2026-12-22), [3](#as-built-2026-12-23)); 5 and 6 come next, 4 last ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
 
 ## Decisions (owner, 2026-12-16)
 
@@ -150,6 +150,8 @@ Of these the commander trees (2026-12-17 and 18) brought the Rangers, Combat Eng
 Volkssturm, Stormtroopers and Urban Assault Squad, the crewed team weapons (2026-12-07) the 2-inch mortar; the officers wait for group 4.
 
 ### As built (2026-12-23)
+
+Accepted by the owner on 2026-12-23, who played the scene with each of the four armies.
 
 The other sixteen, on the stock scale: each number of a man (price, build time, hit points) is Blitzkrieg's times a stock squad's over
 Blitzkrieg's version of it (`references` of [config/blitzkrieg-vehicles.json](../config/blitzkrieg-vehicles.json)); the squads keep Blitzkrieg's

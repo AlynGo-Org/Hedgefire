@@ -70,3 +70,4 @@ Each number of a man (price, build time, hit points, speed) is Blitzkrieg's time
    that the case now asks its rating itself: all sixteen are wanted and made (Panzer Elite `002324Z`, US `002655Z`, Wehrmacht `002920Z`, British `003142Z`).
 7. The last commit's files put into the game: the squads' blueprints are not there, in all four armies (`001736Z`, `001836Z`, `001933Z`, `002032Z`).
    The medics out of Hold Position: `003650Z`, `003835Z`.
+8. The owner played the scene with each of the four armies on 2026-12-23 and accepted all four.
