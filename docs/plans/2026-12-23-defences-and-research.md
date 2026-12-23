@@ -101,7 +101,7 @@ The forward Airborne HQ and the HQ glider wait for group 4.
    50 munitions to 40; the first measure, `182931Z`, had passed falsely: the second call came before the first had recharged and took nothing). Failures of the case itself, corrected in it: the price of the stock BAR package instead of the copy the
    Riflemen buy; the second tank building's vehicle mended by the first one's engineers; the upkeep of a player without income, which stops at 0.
    Upkeep in fuel and munitions is something only Blitzkrieg's copies have (74 vehicles and guns, 1 to 13 a minute; no stock unit): Level 3 Production and the
-   Artillery Munition Supply act on them alone. Put to the owner.
+   Artillery Munition Supply act on them alone. The owner kept it as in Blitzkrieg (2026-12-24).
 9. **Found by the panels' captures** (`ui_building_research`, every army): the Pioneers' page button lay under their demolitions on the second page, so that nothing led back to the first; the
    Sappers' the same once they buy demolitions. The layout holds the demolitions in cell 10 whatever a squad's file says. Cell 3, tried first, shows no order
    (`190100Z`); both page buttons went to cell 11, the Pioneers' third menu to 10, their Drop buttons and thrown mine to the second page. `scripts/check-card-cells.js` now looks at
@@ -129,3 +129,4 @@ The forward Airborne HQ and the HQ glider wait for group 4.
    engineers of both tank buildings and both sizes of the Volkssturm.
 17. **Red**, the last commit's files in the game: the first research and the first new structure are not there (`building_research` `225311Z`, `defences` `225445Z`).
 18. **Not run**, as agreed between releases: the other features' cases, `--boots 20`, LAN, the campaign.
+19. The owner took the tests for the scenes (2026-12-24): no manual round of the four armies.

@@ -9,7 +9,8 @@ Blitzkrieg's weapons ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)), its crewe
 Status: **all seven groups chosen by the owner on 2026-12-16** ([decisions](#decisions-owner-2026-12-16)); the commander
 trees of all four armies are built ([company-commanders.md](company-commanders.md)); groups 1 to 3, the stock tanks, the stock infantry and
 the new squads, are built and accepted ([1](#as-built-2026-12-18), [2](#as-built-2026-12-22), [3](#as-built-2026-12-23)); 5 and 6 are built
-([5](#as-built-2026-12-23-1), [6](#as-built-2026-12-23-2)); 4 comes last ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
+([5](#as-built-2026-12-23-1), [6](#as-built-2026-12-23-2)) and accepted on their tests, without the scenes (owner, 2026-12-24); 4, the last, is approved and not built
+([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
 
 ## Decisions (owner, 2026-12-16)
 
@@ -193,7 +194,7 @@ size and its conditions.
 Blitzkrieg's officers strengthen the squads around them; they, some half-tracks and the airborne HQ are points a squad
 can retreat to, and an officer can set a retreat point anywhere. It meets Hedgefire's smart retreat
 ([smart-retreat.md](smart-retreat.md)), which already sends a squad to the nearest place that reinforces it, so it
-would have to be designed together with it. Proposed on 2026-12-23, with the forward headquarters: [officers-and-retreat-points.md](officers-and-retreat-points.md).
+would have to be designed together with it. Proposed on 2026-12-23, with the forward headquarters, and approved on 2026-12-24: [officers-and-retreat-points.md](officers-and-retreat-points.md).
 
 ## 5. Defensive buildings
 
@@ -292,6 +293,8 @@ Settings: `research_more`, `button_cells`, `submenu_research` and `research_cell
 | Panzer Elite | Repair Engineers | both tank Kommands, second page: 8 | 0, 75, 0 | the same |
 | Panzer Elite | Plane Refueling (Luftwaffe) | Kampfgruppe Kompanie, second page: 4 | 230, 40, 0 | an air strike costs 30 to 40 munitions less and 15 to 20 fuel more, the reconnaissance flight 10 less and 5 more |
 
+- **Running cost (owner, 2026-12-24).** The 74 copied vehicles and guns keep Blitzkrieg's upkeep in fuel or munitions (1 to 13 a minute), which no stock unit has, beside a price on the
+  stock scale; so Level 3 Production and the Artillery Munition Supply stay too.
 - **Rulings.** The turret .50 cal research does not come: it would only lock what Hedgefire's tanks sell freely. The US mine research opens the Armor Company's Teller mine
   and shows to it alone. Level 3 Production is Blitzkrieg's own: the stock game has a file of that name, which nothing sells.
 - **Cases:** `building_research` (refused to another company, bought at its price, its effect before and after), `pioneer_demolitions` (the Pioneers' charge, ordered by posted

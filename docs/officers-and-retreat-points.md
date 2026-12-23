@@ -3,7 +3,7 @@
 Group 4 of [what Blitzkrieg has and Hedgefire does not](blitzkrieg-remaining.md#4-officers-and-retreat-points), with the forward Airborne HQ and the HQ
 glider that groups 3 and 5 left for it, designed together with [smart retreat](smart-retreat.md).
 
-Status: **proposed on 2026-12-23; waits for the owner's approval.** Nothing of it is built.
+Status: **proposed on 2026-12-23, approved by the owner on 2026-12-24** with all three recommendations below. Nothing of it is built yet.
 
 ## What Blitzkrieg has
 
@@ -78,9 +78,11 @@ The stock game has one such order already, the British squads' "Withdraw to Capt
 Cases before anything is reported: each officer's aura read on a squad inside and outside 40 m; each order; a squad's retreat to the officer, to the point once one stands, and by the Retreat button to the
 nearest reinforcing place all the same; the forward headquarters as smart retreat's target.
 
-## To decide (owner)
+## Decided (owner, 2026-12-24)
 
-| Question | Options | Recommended |
+The recommended answer to each question.
+
+| Question | Options | Decided |
 | --- | --- | --- |
 | What the Retreat button does when an officer or a retreat point is nearer than a place that reinforces | unchanged; or the retreat point too counts as a target | unchanged: a squad that retreats wants men, and the order beside it is for gathering |
 | The stock officers | gain Blitzkrieg's orders and auras, own numbers stay; or stay stock | gain them, as the stock tanks and infantry did |
