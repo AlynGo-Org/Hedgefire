@@ -95,7 +95,7 @@ A scene (`--play`) never takes the whole screen or the mouse (owner, 2026-12-16)
 | Piece | Location | Role |
 | --- | --- | --- |
 | Runner | `scripts/run-runtime-test.py` | Checks preconditions, writes the per-run files, starts the game, takes requested screenshots, collects the logs, writes the verdict |
-| Screenshots | `scripts/window_capture.py` | Captures the game window's client area to PNG (`PrintWindow`, so other windows may cover it; no input, no focus change) |
+| Screenshots | `scripts/window_capture.py` | Captures the game window's client area to PNG (`PrintWindow`, so other windows may cover it; no input, no focus change), in the screen's own pixels on a scaled display too (at 125 % captures lacked the command card until 2026-12-23) |
 | A scene's window | `scripts/play_window.py` | The size and place of the window of `--play`, and the player's own size back afterwards ([below](#the-window-of-a-scene)) |
 | Launcher | `tests/runtime/launcher.lua` | Scripted front end (`-init`): opens a skirmish on the map with the tester and one AI opponent, and quits the application when the game ends |
 | Start-up front end | `tests/runtime/boot.lua` | Quits before any game (`--boots`) |
@@ -502,6 +502,13 @@ A case runs faster than real time: `--speed 8` by default. Measured on 2026-12-0
   `20261202T143617Z`, `144047Z`, `144416Z`). Going on would need the runner to press that dialog
   with posted input, and whether `SCRIPT_After` returning true then starts another game is unknown.
   The owner chose to stop there and keep one case per game at speed 8 (2026-12-02).
+
+### A click from the case itself
+
+`TZ_Click(cell)` presses a cell of the command panel (1 to 12) of what is selected: the case logs the request and the runner posts the
+click into the test game's window within 0.5 s, as it takes a capture; the physical mouse does not move. For what only the interface can
+do and nothing in the case depends on the moment, such as opening a squad's build menu (`ui_build_menus`). The case runs at real time
+(`TZ_MAX_SPEED = 1`).
 
 ### Interactive cases: buttons pressed by posted clicks
 

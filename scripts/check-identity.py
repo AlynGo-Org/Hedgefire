@@ -11,12 +11,15 @@ from __future__ import annotations
 import argparse
 from collections.abc import Iterable
 from dataclasses import dataclass
+import hashlib
+import json
 from pathlib import Path
 import subprocess
 import sys
 
 KIT = Path(__file__).resolve().parents[1]
 TERMS = KIT / '.secrets' / 'identity-terms.txt'
+CLEARED = KIT / '.secrets' / 'identity-cleared.json'  # beside the terms, whose hash it holds: never tracked
 
 
 @dataclass(frozen=True)
@@ -51,12 +54,41 @@ def scan_bytes(data: bytes, pats: list[tuple[int, bytes]]) -> set[int]:
     return {index for index, pattern in pats if pattern in lowered}
 
 
-def scan_files(root: Path, files: Iterable[Path], pats: list[tuple[int, bytes]]) -> list[Finding]:
+class Cleared:
+    """The contents (by SHA-256) an earlier check found clean with these very terms, so that a file is searched again
+    only when it or a term changed: the search of the mod's sixteen thousand files took most of manage.py check."""
+
+    def __init__(self, path: Path, pats: list[tuple[int, bytes]]):
+        self.path = path
+        self.terms = hashlib.sha256(repr(pats).encode('utf-8')).hexdigest()
+        stored = json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+        self.known = set(stored['clean']) if stored.get('terms') == self.terms else set()
+        self.met = set()
+
+    def save(self) -> None:
+        """What this check met; contents no file has any more are dropped."""
+        self.path.write_text(json.dumps({'terms': self.terms, 'clean': sorted(self.met)}), encoding='utf-8')
+
+
+def scan_files(root: Path, files: Iterable[Path], pats: list[tuple[int, bytes]], cleared: Cleared | None = None,
+               digests: dict[Path, str] | None = None) -> list[Finding]:
+    """The terms in each file's path and content. With `cleared` a content found clean before is not searched again;
+    `digests` holds the hashes the caller already has."""
     findings = []
     for file in files:
         relative = file.relative_to(root).as_posix()
         findings += [Finding('path', relative, term) for term in sorted(scan_bytes(relative.encode('utf-8'), pats))]
-        findings += [Finding('content', relative, term) for term in sorted(scan_bytes(file.read_bytes(), pats))]
+        digest = (digests or {}).get(file)
+        if cleared and digest in cleared.known:
+            cleared.met.add(digest)
+            continue
+        data = file.read_bytes()
+        found = sorted(scan_bytes(data, pats))
+        findings += [Finding('content', relative, term) for term in found]
+        if cleared and not found:
+            digest = hashlib.sha256(data).hexdigest()
+            cleared.met.add(digest)
+            cleared.known.add(digest)
     return findings
 
 

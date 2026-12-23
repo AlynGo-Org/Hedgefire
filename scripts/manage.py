@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
 import configparser
 from datetime import datetime, timezone
 import hashlib
@@ -32,6 +34,14 @@ FOLDERS = ["Data", "DataAttrib/attrib", "Locale/English", "Archives"]
 def sha256(path: Path) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def hashes(paths: Iterable[Path]) -> dict[Path, str]:
+    """The SHA-256 of each file that exists, four at a time: most of the time goes to opening the mod's
+    thousands of small files, so each is read once."""
+    present = [path for path in paths if path.is_file()]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return dict(zip(present, pool.map(sha256, present)))
 
 
 def save_json(path: Path, value) -> None:
@@ -132,8 +142,10 @@ def deploy() -> None:
         copy.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(target, copy)
         remove_emptied_folders(target.parent, allowed)
-    for source, target in pairs:
-        if target.exists() and sha256(source) != sha256(target):
+    found = hashes(path for pair in pairs for path in pair)
+    changed = [(source, target) for source, target in pairs if found.get(target) != found[source]]
+    for _, target in changed:
+        if target.exists():
             copy = backup / target.relative_to(GAME)
             copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(target, copy)
@@ -147,12 +159,12 @@ def deploy() -> None:
             title_localization.install(target, data)
     for folder in FOLDERS:
         (GAME / NAME / folder).mkdir(parents=True, exist_ok=True)
-    manifest = []
-    for source, target in pairs:
+    for source, target in changed:
         target.parent.mkdir(parents=True, exist_ok=True)
-        if not target.exists() or sha256(source) != sha256(target):
-            shutil.copy2(source, target)
-        manifest.append({"path": target.relative_to(GAME).as_posix(), "sha256": sha256(target)})
+        shutil.copy2(source, target)
+    # What was copied is read back; the rest was just read.
+    found |= hashes(target for _, target in changed)
+    manifest = [{"path": target.relative_to(GAME).as_posix(), "sha256": found[target]} for _, target in pairs]
     save_json(previous_manifest, {"deployed_at_utc": stamp, "files": manifest,
                                   "retired": [target.relative_to(GAME).as_posix() for target in retired],
                                   "note": "A file deployed earlier and removed from source is moved to the backup on the next deployment."})
@@ -188,9 +200,10 @@ def retired_files(manifest_path: Path, current: set[Path], allowed: Path) -> lis
     return retired
 
 
-def identity_problems(terms: Path | None = None) -> list[str]:
+def identity_problems(terms: Path | None = None, digests: dict[Path, str] | None = None) -> list[str]:
     """Forbidden personal or machine identifiers in tracked files or the deployed mod
-    (scripts/check-identity.py; the terms live in the git-ignored .secrets/identity-terms.txt)."""
+    (scripts/check-identity.py; the terms live in the git-ignored .secrets/identity-terms.txt).
+    `digests`: the hashes the caller already has, by path."""
     import importlib.util
     import sys
     spec = importlib.util.spec_from_file_location('check_identity', Path(__file__).with_name('check-identity.py'))
@@ -201,9 +214,16 @@ def identity_problems(terms: Path | None = None) -> list[str]:
         patterns = identity.patterns(identity.load_terms(terms or identity.TERMS))
     except (OSError, ValueError) as error:
         return [f"Identity check not possible: {error}"]
-    findings = identity.scan_files(KIT, identity.tracked_files(KIT), patterns)
-    root, files = identity.deployed_files()
-    findings += identity.scan_files(root, files, patterns)
+    tracked = identity.tracked_files(KIT)
+    root, deployed = identity.deployed_files()
+    known = digests or {}
+    known = known | hashes(path for path in [*tracked, *deployed] if path not in known)
+    # The project's own terms only: a test's terms say nothing about what is clean.
+    cleared = identity.Cleared(identity.CLEARED, patterns) if terms is None else None
+    findings = identity.scan_files(KIT, tracked, patterns, cleared, known)
+    findings += identity.scan_files(root, deployed, patterns, cleared, known)
+    if cleared:
+        cleared.save()
     return [f"Forbidden identifier ({finding.where}) in {finding.path}: term#{finding.term}" for finding in findings]
 
 
@@ -257,7 +277,9 @@ def executable_problems(copy: Path, report: Path) -> list[str]:
 
 
 def check() -> None:
-    problems = identity_problems()
+    pairs = list(deployment_files())
+    found = hashes(path for pair in pairs for path in pair)
+    problems = identity_problems(digests=found)
     problems += executable_problems(SOURCE / EXECUTABLE, KIT / "reports" / "executable.json")
     pending_update = (KIT / 'reports' / 'branding-update-pending.json').exists()
     baseline = json.loads((KIT / "reports" / "original-baseline.json").read_text(encoding="utf-8"))
@@ -290,8 +312,8 @@ def check() -> None:
             if not target.is_file() or sha256(target) != item['sha256']:
                 problems.append(f"Current deployed file changed: {item['path']}")
     else:
-        for source, target in deployment_files():
-            if not target.is_file() or sha256(source) != sha256(target):
+        for source, target in pairs:
+            if target not in found or found.get(source) != found[target]:
                 problems.append(f"Deployment mismatch: {target.relative_to(GAME)}")
     if (GAME / NAME / 'Branding' / 'catalog.json').exists():
         from branding import verify_active

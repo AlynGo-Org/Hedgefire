@@ -143,6 +143,19 @@ class DeployRetirementTests(unittest.TestCase):
         self.assertTrue(self.foreign.exists())
         self.assertTrue((self.game / manage.NAME / 'DataAttrib/attrib/kept.rgd').exists())
 
+    def test_a_changed_file_is_backed_up_and_replaced_and_an_unchanged_one_is_not_written(self):
+        old, new = self.game / manage.NAME / 'Data/changed.rgd', self.source / manage.NAME / 'Data/changed.rgd'
+        kept = self.game / manage.NAME / 'DataAttrib/attrib/kept.rgd'
+        self.write(old, 'old')
+        self.write(new, 'new')
+        written = kept.stat().st_mtime_ns
+        manage.deploy()
+        self.assertEqual(old.read_text(encoding='utf-8'), 'new')
+        self.assertEqual([path.read_text(encoding='utf-8') for path in (self.kit / 'backups').glob(f'before-deploy-*/{manage.NAME}/Data/changed.rgd')], ['old'])
+        self.assertEqual(kept.stat().st_mtime_ns, written)
+        recorded = {item['path']: item['sha256'] for item in json.loads((self.kit / 'reports/deployment.json').read_text(encoding='utf-8'))['files']}
+        self.assertEqual(recorded, {target.relative_to(self.game).as_posix(): manage.sha256(target) for _, target in manage.deployment_files()})
+
     def test_a_changed_retired_file_is_refused(self):
         self.write(self.retired, 'edited in the deployed folder after deployment')
         with self.assertRaisesRegex(RuntimeError, 'changed since it was deployed'):

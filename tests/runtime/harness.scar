@@ -501,6 +501,13 @@ function TZ_CellXY(n)
 	return xs[math.mod(n - 1, 4) + 1], ys[math.floor((n - 1) / 4) + 1]
 end
 
+-- Ask the runner to press command panel cell `n` with a click posted into the game window (never the physical mouse): what only the
+-- interface can do, such as opening a build menu. Within 0.5 s, as a capture; the case runs at real time (TZ_MAX_SPEED = 1).
+function TZ_Click(n)
+	local x, y = TZ_CellXY(n)
+	TZ_Log("click", (x / 2560) .. "," .. (y / 1421))
+end
+
 TZ_Log("info", "harness loaded")
 
 -- An order of an ability given twice, before and after what it waits for (the commander trees' cases): TZ_OrderRefused

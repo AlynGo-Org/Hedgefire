@@ -63,6 +63,27 @@ class IdentityCheckTests(unittest.TestCase):
         file = self.write('abilities/zorblax_repair.rgd', b'\x00\x01')
         self.assertEqual(self.scan(file), [check_identity.Finding('path', 'abilities/zorblax_repair.rgd', 1)])
 
+    def test_a_cleared_content_is_searched_again_once_it_or_a_term_changes(self):
+        store = self.root / 'cleared.json'
+        file = self.write('readme.md', b'Hedgefire by AlynGame.')
+
+        def check(terms):
+            patterns = check_identity.patterns(terms)
+            cleared = check_identity.Cleared(store, patterns)
+            digests = {file: check_identity.hashlib.sha256(file.read_bytes()).hexdigest()}
+            with patch.object(check_identity, 'scan_bytes', wraps=check_identity.scan_bytes) as searched:
+                found = check_identity.scan_files(self.root, [file], patterns, cleared, digests)
+            cleared.save()
+            return found, any(call.args[0] == file.read_bytes() for call in searched.call_args_list)
+
+        self.assertEqual(check(TERMS), ([], True))
+        self.assertEqual(check(TERMS), ([], False))
+        self.assertEqual(check([*TERMS, 'alyngame']), ([check_identity.Finding('content', 'readme.md', 3)], True))
+        self.assertEqual(check([*TERMS, 'alyngame'])[1], True)  # what holds a term is never cleared
+        self.assertEqual(check(TERMS)[1], True)
+        file.write_bytes(b'Hedgefire by Zorblax.')
+        self.assertEqual(check(TERMS), ([check_identity.Finding('content', 'readme.md', 1)], True))
+
     def test_clean_file_has_no_findings(self):
         file = self.write('readme.md', b'Hedgefire by AlynGame.')
         self.assertEqual(self.scan(file), [])

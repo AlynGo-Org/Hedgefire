@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import ctypes
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -132,6 +133,14 @@ def profile() -> Path:
 def configuration() -> Path:
     """The player's graphics and sound settings, which the game writes again on exit."""
     return profile() / 'configuration.lua'
+
+
+def session_logs(prefix: str, since: datetime) -> list[Path]:
+    """The game's logs of that prefix last written since then, the newest last. The folder holds twenty thousand files: their
+    times are taken from the listing itself, not asked of each file (which the wait for a game's log did twice a second)."""
+    with os.scandir(profile() / 'LogFiles') as entries:
+        found = [(entry.stat().st_mtime, entry.path) for entry in entries if entry.name.startswith(prefix) and entry.name.endswith('.txt')]
+    return [Path(path) for written, path in sorted(found) if datetime.fromtimestamp(written, timezone.utc) >= since]
 
 
 def deployment_ok() -> None:
@@ -304,7 +313,8 @@ class LogTail:
 
 class SessionWatcher:
     """Follows the session's logs while the game runs. In the scarlog it captures the game window for
-    every Hedgefire-TEST|<token>|capture|<name> line, and notes the wall-clock second (after the game's
+    every Hedgefire-TEST|<token>|capture|<name> line, posts a click into it for every click|<fx>,<fy> line
+    (fractions of its client area; never the physical mouse), and notes the wall-clock second (after the game's
     start, at the 0.5 s poll interval) at which each of the run's lines was first seen, which is how
     game time is compared with real time (the scarlog has no clock). In the scarlog and the AI log it
     notes the first fatal error (FATAL_ERRORS), on which launch closes the game."""
@@ -324,14 +334,13 @@ class SessionWatcher:
 
     def poll(self, pid: int) -> None:
         if not self.tails:
-            logs = [path for path in (profile() / 'LogFiles').glob('scarlog.*.txt')
-                    if datetime.fromtimestamp(path.stat().st_mtime, timezone.utc) >= self.started]
+            logs = session_logs('scarlog.', self.started)
             if not logs:
                 return
-            scarlog = max(logs, key=lambda path: path.stat().st_mtime)
+            scarlog = logs[-1]
             # Every log of a session is named after the session's start (scarlog.2026-12-10.00-40-54.txt,
             # ailog.2026-12-10.00-40-54.txt), and the AI log appears with its first line: it is looked for by
-            # that name, because a search of the log folder (14,000 files) takes 60 ms.
+            # that name, not searched for.
             stamp = scarlog.name[len('scarlog'):]
             self.tails = {kind: LogTail(scarlog.with_name(kind + stamp)) for kind in FATAL_ERRORS}
         seen = round(time.monotonic() - self.clock, 1)
@@ -347,6 +356,13 @@ class SessionWatcher:
         if not match:
             return
         self.timeline.append([seen, match[1]])
+        if match[1].startswith('click|'):
+            fx, fy = (float(part) for part in match[1].split('|')[1].split(','))
+            try:
+                post_click(pid, fx, fy)
+            except (OSError, RuntimeError) as error:
+                self.timeline.append([seen, f'info|click not posted: {error}'])
+            return
         if not match[1].startswith('capture|'):
             return
         name = match[1].split('|')[1]
@@ -483,11 +499,10 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     seconds = round((datetime.now(timezone.utc) - started).total_seconds(), 1)
 
     collected = []
-    for path in sorted((profile() / 'LogFiles').glob('*.txt')):
-        if datetime.fromtimestamp(path.stat().st_mtime, timezone.utc) >= started:
-            target = run_dir / 'logs' / path.name
-            shutil.copy2(path, target)
-            collected.append(target)
+    for path in sorted(session_logs('', started)):
+        target = run_dir / 'logs' / path.name
+        shutil.copy2(path, target)
+        collected.append(target)
     lines = parse(token, collected)
     lines += forbidden(lines, collected)
     lines += fatal_errors(collected)

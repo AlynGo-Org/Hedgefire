@@ -392,6 +392,14 @@ class FatalErrorWatchTests(unittest.TestCase):
         self.watcher.poll(4242)
         self.assertEqual(self.watcher.fatal, {'log': 'ailog.2026-12-10.00-40-54.txt', 'second': 30.0, 'line': AI_ERROR})
 
+    def test_a_click_a_case_asks_for_is_posted_once_into_the_test_games_window(self):
+        with patch.object(runner, 'post_click') as click:
+            self.write('scarlog.2026-12-10.00-40-54.txt', 'Hedgefire-TEST|T120000|click|0.5,0.25\nHedgefire-TEST|T110000|click|0.1,0.1\n')
+            self.watcher.poll(4242)
+            self.watcher.poll(4242)
+        click.assert_called_once_with(4242, 0.5, 0.25)
+        self.assertEqual(self.watcher.screens, [])
+
     def test_the_text_inside_a_case_line_is_no_error(self):
         self.write('scarlog.2026-12-10.00-40-54.txt', 'Hedgefire-TEST|T120000|info|FATAL SCAR ERROR quoted by a case\n')
         self.watcher.poll(4242)

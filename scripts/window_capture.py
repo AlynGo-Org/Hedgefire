@@ -15,6 +15,12 @@ from pathlib import Path
 
 user32 = ctypes.WinDLL('user32', use_last_error=True)
 gdi32 = ctypes.WinDLL('gdi32', use_last_error=True)
+# On a scaled display the game draws its window in the screen's own pixels, while Windows tells a program that does not say it knows of
+# scaling the window's size in scaled units: at 125 % a capture lacked the window's right and lower fifth, the command card with it, and a
+# posted click would land a fifth too near the corner (2026-12-23). So whoever imports this module sees real pixels.
+PER_MONITOR_AWARE_V2 = ctypes.c_void_p(-4)
+user32.SetProcessDpiAwarenessContext.argtypes = [ctypes.c_void_p]
+user32.SetProcessDpiAwarenessContext(PER_MONITOR_AWARE_V2)
 PW_RENDERFULLCONTENT = 2
 SRCCOPY = 0x00CC0020
 DIB_RGB_COLORS = 0
