@@ -21,9 +21,10 @@ plan =
 	------------------------------------------------------------------------------
 	-- Hedgefire (docs/infantry-behaviour.md): Squads whose weapons hit only near (submachine guns)
 	-- close to the middle of their range, their weapons' medium distance (Sten 17 of 35 m, the
-	-- Engineers' and Pioneers' 10 of 20 m), into cover within 2.5 m. They then keep the target within
-	-- 55 % of their range, which also finishes an approach a pin cut short (Engineers held at the
-	-- keeping distance, 15.4 m, when it was 75 %: run 20261205T185918Z).
+	-- Engineers' and Pioneers' 10 of 20 m), into cover within 2.5 m, also when the target is within
+	-- their range already (always_move): without it the engine moves such a squad only into cover, and
+	-- Engineers whose plan began within 20 m stayed where they were (probe_close_approach, run
+	-- 20261224T214904Z). They then follow a target that leaves their range to 55 % of it.
 	{
 		type = DATA_PHASE,
 		name = "HEDGEFIRE: close to where the submachine guns hit, into cover",
@@ -31,16 +32,16 @@ plan =
 			apply_to = ET_All,
 			actions = 
 			{
-				ACTION_MOVE_POSTURE_EXT( DT_MIN_ELEM_RANGE, 0.5, 2.5, 180.0, "squad_formations/squad_ai.lua", PACE_VERYFAST, PACE_FAST, POSTURE_CROUCH, POSTURE_PRONE, 0.5, true, false, false ),
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_ELEM_RANGE, 0.5, 2.5, 180.0, "squad_formations/squad_ai.lua", PACE_VERYFAST, PACE_FAST, POSTURE_CROUCH, POSTURE_PRONE, 0.5, true, false, true ),
 			}
 		},
 	},
 	------------------------------------------------------------------------------
 	-- After its move an attack plan holds and fires for 2 to 4 s (the stock return-fire wait), then
 	-- keeps the target in range, for as long as the attack lasts: a plan that ends lets an attack
-	-- order carry the squad on to about 70 % of its range (run 20261205T180851Z). The keeping move
-	-- goes to the move's keep_percentage of the range, without a cover search and without stepping
-	-- back, so it moves only when the target has gone beyond that; repeating the move with its cover
+	-- order carry the squad on to about 70 % of its range (run 20261205T180851Z). The keeping move has
+	-- no cover search and does not step back, so the engine makes it only when the target has left the
+	-- weapons' whole range, and then to keep_percentage of it; repeating the move with its cover
 	-- search crept 3 to 6 m closer each time (run 20261205T181142Z).
 	{
 		type = DATA_PHASE,

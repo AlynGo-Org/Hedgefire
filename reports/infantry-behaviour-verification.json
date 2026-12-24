@@ -6,22 +6,22 @@
     {
       "file": "Data/squadai/infantry-plan.squadai",
       "move": "attack",
-      "sha256": "641f42dfdd93ba5bb52f36140c18085b5be493eefeb8ff3f9501f61af29d6d5f"
+      "sha256": "6ec03fb1592ec5e0b5ec82bcfe549a927b4197363539049c97c5dcbdc7c8f951"
     },
     {
       "file": "Data/squadai/cw-infantry-plan.squadai",
       "move": "attack",
-      "sha256": "5c7d753e92742e5d4345351d45d4d2e866eeb9a51e188e91a564e6036ab29c53"
+      "sha256": "841bd321e8c158f8378583ae84b6d4bfc605bbb6ad87b73a6fb10fb19dff5fea"
     },
     {
       "file": "Data/squadai/pe-infantry-plan.squadai",
       "move": "attack",
-      "sha256": "641f42dfdd93ba5bb52f36140c18085b5be493eefeb8ff3f9501f61af29d6d5f"
+      "sha256": "6ec03fb1592ec5e0b5ec82bcfe549a927b4197363539049c97c5dcbdc7c8f951"
     },
     {
       "file": "Data/squadai/engineer-attack-plan.squadai",
       "move": "close",
-      "sha256": "e3f3b24291a9d6cfcd06e39d372e35099555d0cdbb9eb6ca1b25a1a042e67430"
+      "sha256": "5a420b5da554d44a7966788f18ac067bd7b0720cf5b4f7667f0de3c64086740a"
     },
     {
       "file": "Data/squadai/infantry-idle-plan.squadai",
@@ -123,19 +123,19 @@
   "data_files": [
     {
       "file": "Data/squadai/infantry-plan.squadai",
-      "sha256": "641f42dfdd93ba5bb52f36140c18085b5be493eefeb8ff3f9501f61af29d6d5f"
+      "sha256": "6ec03fb1592ec5e0b5ec82bcfe549a927b4197363539049c97c5dcbdc7c8f951"
     },
     {
       "file": "Data/squadai/cw-infantry-plan.squadai",
-      "sha256": "5c7d753e92742e5d4345351d45d4d2e866eeb9a51e188e91a564e6036ab29c53"
+      "sha256": "841bd321e8c158f8378583ae84b6d4bfc605bbb6ad87b73a6fb10fb19dff5fea"
     },
     {
       "file": "Data/squadai/pe-infantry-plan.squadai",
-      "sha256": "641f42dfdd93ba5bb52f36140c18085b5be493eefeb8ff3f9501f61af29d6d5f"
+      "sha256": "6ec03fb1592ec5e0b5ec82bcfe549a927b4197363539049c97c5dcbdc7c8f951"
     },
     {
       "file": "Data/squadai/engineer-attack-plan.squadai",
-      "sha256": "e3f3b24291a9d6cfcd06e39d372e35099555d0cdbb9eb6ca1b25a1a042e67430"
+      "sha256": "5a420b5da554d44a7966788f18ac067bd7b0720cf5b4f7667f0de3c64086740a"
     },
     {
       "file": "Data/squadai/infantry-idle-plan.squadai",

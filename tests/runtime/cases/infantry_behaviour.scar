@@ -25,10 +25,12 @@
 --    and ends no more than 2 m nearer the gun.
 -- D. The army's close-range squad (submachine guns accurate only near: US Engineers, Pioneers,
 --    Commandos; the Panzer Elite has none) attack-moves: it closes to at most 55 % of its weapon's
---    range plus 3 m (the close plan keeps the target within 55 % and the gap is the squad's centre;
---    the weapons' medium distance is half the range), more than half its men firing. Sometimes the
---    US Engineers stop where the engine's own approach ends, 15.2 to 16.0 m away, and the stage
---    fails (docs/infantry-behaviour.md, Limits).
+--    range plus 3 m (the close plan moves to 50 % into cover within 2.5 m and the gap is the squad's centre;
+--    the weapons' medium distance is half the range), more than half its men firing.
+-- D2. The same from within its weapons' range (85 % of it), three times: it closes to at most 55 % of it
+--    plus 1 m. Until 2026-12-24 a squad whose plan began there seldom closed (the US Engineers stayed at
+--    13.1 to 17.5 m in 7 of 8 trials, probe_close_approach runs 20261224T214904Z and 215212Z), which also
+--    stopped stage D at 15.2 to 16.0 m at times (docs/infantry-behaviour.md, "When a plan's move runs").
 -- E. Damage: three times, the rifle squad attack-moves through a target 50 m away for 30 s. The
 --    target is healed every second and its loss counted, so no man dies and the count is not capped
 --    by its health (a killed target capped the stock runs). The total is checked against the stock
@@ -174,11 +176,11 @@ local function order(kind, group, target)
 	if kind == "move" then Cmd_AttackMove(group, lane(120)) else Cmd_Attack(group, target) end
 end
 
--- An attack stage: the squad `pick()` names (nil: the stage is skipped) placed 50 m from the
+-- An attack stage: the squad `pick()` names (nil: the stage is skipped) placed `gap()` m (50) from the
 -- opponent's rifle squad, both invulnerable unless `metered` (the target then healed and its losses
 -- counted), the target held; given the order `kind`; its gap sampled every 5 s for 30 s;
 -- `check(final, spread, crew)` judges it, the crew counted within `rangeOf()` m of the target.
-local function attackStage(label, kind, pick, prepare, rangeOf, check, metered)
+local function attackStage(label, kind, pick, prepare, rangeOf, check, metered, gap)
 	local function live(action) return function() if not stage.skip then action() end end end
 	return {
 		{name = label .. ": placed", run = function()
@@ -189,7 +191,7 @@ local function attackStage(label, kind, pick, prepare, rangeOf, check, metered)
 				TZ_Log("info", label .. ": the " .. Player_GetRaceName(me) .. " have no such squad; skipped")
 				return
 			end
-			spawn("attacker", me, blueprint, 30)
+			spawn("attacker", me, blueprint, 80 - (gap and gap() or 50))
 			spawn("target", enemy, theirs.rifle, 80)
 			holdAt.target = at(groups.target)
 			SGroup_SetInvulnerable(groups.attacker, true)
@@ -297,17 +299,25 @@ TZ_Append(steps, {
 		TZ_Check("C: and never walks at the shooter", gap >= stage.gap - 2, "gap " .. f(stage.gap) .. " -> " .. f(gap) .. " m")
 	end},
 })
-TZ_Append(steps, attackStage("D", "move", function() return mine.close end, nil, function() return mine.close_range end,
-	function(final, spread, crew)
-		-- The close plan moves to 50 % of the range into cover within 2.5 m and keeps the target within 55 %,
-		-- with the same cover search (docs/infantry-behaviour.md, "The close-range plan"): at most 55 % and
-		-- 2.5 m, and 0.5 m for the squad's centre against its men's, 14 m for the US Engineers. Where the
-		-- plan has not run, the engine's approach stops at 15.2 to 16.0 m and the stock plan at 16 to 18 m.
-		-- The bound was 60 % until run 20261206T221725Z ended at 12.2 m with the approach run.
-		TZ_Check("D: a close-range squad closes to its weapons' range", final <= mine.close_range * 0.55 + 3,
-			"final gap " .. f(final) .. " m, range " .. mine.close_range .. " m, bound " .. f(mine.close_range * 0.55 + 3) .. " m")
-		TZ_Check("D: more than half the men fire", crew.firing * 2 > crew.count, crew.firing .. " of " .. crew.count)
-	end))
+local function close() return mine.close end
+local function closeRange() return mine.close_range end
+-- The close plan moves to 50 % of the range into cover within 2.5 m (docs/infantry-behaviour.md, "The
+-- close-range plan"), and the gap is the squad's centre: at most 55 % and 3 m, 14 m for the US Engineers.
+-- Where the plan has not run, the engine's approach stops at 15.2 to 16.0 m and the stock plan at 16 to
+-- 18 m. The bound was 60 % until run 20261206T221725Z ended at 12.2 m with the approach run.
+TZ_Append(steps, attackStage("D", "move", close, nil, closeRange, function(final, spread, crew)
+	TZ_Check("D: a close-range squad closes to its weapons' range", final <= mine.close_range * 0.55 + 3,
+		"final gap " .. f(final) .. " m, range " .. mine.close_range .. " m, bound " .. f(mine.close_range * 0.55 + 3) .. " m")
+	TZ_Check("D: more than half the men fire", crew.firing * 2 > crew.count, crew.firing .. " of " .. crew.count)
+end))
+for trial = 1, 3 do
+	local label = "D2." .. trial
+	TZ_Append(steps, attackStage(label, "move", close, nil, closeRange, function(final, spread, crew)
+		TZ_Check(label .. ": from within its weapons' range it closes too", final <= mine.close_range * 0.55 + 1,
+			"final gap " .. f(final) .. " m, range " .. mine.close_range .. " m, bound " .. f(mine.close_range * 0.55 + 1) .. " m")
+		TZ_Check(label .. ": more than half the men fire", crew.firing * 2 > crew.count, crew.firing .. " of " .. crew.count)
+	end, nil, function() return mine.close_range * 0.85 end))
+end
 for trial = 1, 3 do
 	TZ_Append(steps, attackStage("E" .. trial, "move", rifles, nil, rifleRange, damageTrial("E" .. trial), true))
 end

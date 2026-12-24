@@ -10,7 +10,7 @@
     {"path": "Data/squadai/infantry-idle-plan.squadai", "stock_path": "Data\\squadai\\infantry-idle-plan.squadai", "move": "idle", "formation": "squad_formations/squad_ai.lua"}
   ],
   "hold": {
-    "why": "After its move an attack plan holds and fires for 2 to 4 s (the stock return-fire wait), then keeps the target in range, for as long as the attack lasts: a plan that ends lets an attack order carry the squad on to about 70 % of its range (run 20261205T180851Z). The keeping move goes to the move's keep_percentage of the range, without a cover search and without stepping back, so it moves only when the target has gone beyond that; repeating the move with its cover search crept 3 to 6 m closer each time (run 20261205T181142Z).",
+    "why": "After its move an attack plan holds and fires for 2 to 4 s (the stock return-fire wait), then keeps the target in range, for as long as the attack lasts: a plan that ends lets an attack order carry the squad on to about 70 % of its range (run 20261205T180851Z). The keeping move has no cover search and does not step back, so the engine makes it only when the target has left the weapons' whole range, and then to keep_percentage of it; repeating the move with its cover search crept 3 to 6 m closer each time (run 20261205T181142Z).",
     "phase": "HEDGEFIRE: hold and fire",
     "keep": "HEDGEFIRE: keep the target in range",
     "again": "HEDGEFIRE: hold again",
@@ -18,18 +18,18 @@
   },
   "moves": {
     "attack": {
-      "why": "One move to the range most of the squad's men fire from (each element by its own shortest weapon), into the best cover within 3.5 m on any side, so that cover behind still lies within range, and only when the target is not in range already; no further bounds and no line-of-sight moves. It then keeps the target within its whole range.",
+      "why": "One move to the range most of the squad's men fire from (each element by its own shortest weapon), into the best cover within 3.5 m on any side, so that cover behind still lies within range; without cover there the squad stays once its target is in range; no further bounds and no line-of-sight moves. It then keeps the target within its whole range.",
       "phase": "HEDGEFIRE: to where most men fire, into cover", "hold": true, "keep_percentage": 1.0,
       "distance": "DT_MIN_ELEM_RANGE", "percentage": 0.9, "cover_radius": 3.5, "cover_angle": 180.0,
       "pace": "PACE_VERYFAST", "min_pace": "PACE_VERYFAST", "posture": "POSTURE_CROUCH", "min_posture": "POSTURE_PRONE",
       "delay": 0.5, "allow_backwards": true, "allow_leave_los": false, "always_move": false
     },
     "close": {
-      "why": "Squads whose weapons hit only near (submachine guns) close to the middle of their range, their weapons' medium distance (Sten 17 of 35 m, the Engineers' and Pioneers' 10 of 20 m), into cover within 2.5 m. They then keep the target within 55 % of their range, which also finishes an approach a pin cut short (Engineers held at the keeping distance, 15.4 m, when it was 75 %: run 20261205T185918Z).",
+      "why": "Squads whose weapons hit only near (submachine guns) close to the middle of their range, their weapons' medium distance (Sten 17 of 35 m, the Engineers' and Pioneers' 10 of 20 m), into cover within 2.5 m, also when the target is within their range already (always_move): without it the engine moves such a squad only into cover, and Engineers whose plan began within 20 m stayed where they were (probe_close_approach, run 20261224T214904Z). They then follow a target that leaves their range to 55 % of it.",
       "phase": "HEDGEFIRE: close to where the submachine guns hit, into cover", "hold": true, "keep_percentage": 0.55,
       "distance": "DT_MIN_ELEM_RANGE", "percentage": 0.5, "cover_radius": 2.5, "cover_angle": 180.0,
       "pace": "PACE_VERYFAST", "min_pace": "PACE_FAST", "posture": "POSTURE_CROUCH", "min_posture": "POSTURE_PRONE",
-      "delay": 0.5, "allow_backwards": true, "allow_leave_los": false, "always_move": false
+      "delay": 0.5, "allow_backwards": true, "allow_leave_los": false, "always_move": true
     },
     "idle": {
       "why": "An idle squad that is shot at stays where it stands and fires back from there: this plan makes no move, as the British squads, whose idle plan no archive holds, make none (a Tommy squad under machine-gun fire from beyond its range came no closer, run 20261205T184125Z). A squad that is suppressed still dives for cover by its stock reaction plan. The stock plan walked toward the shooter; a cover move away from it carried two idle squads that met near the edge of their range out of each other's range, and neither fired again (probe_idle_contact, run 20261206T115142Z).",

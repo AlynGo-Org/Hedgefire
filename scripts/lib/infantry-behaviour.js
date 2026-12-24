@@ -60,7 +60,8 @@ const dataPhase = (name, action) => [
   '\t},',
 ];
 // The plan table: the move; for a move that holds (config.hold), then a wait, the keeping move (to the
-// move's keep_percentage, without a cover search and without stepping back) and a return to the wait;
+// move's keep_percentage, without a cover search and without stepping back, and only for a target out of
+// range) and a return to the wait;
 // for a move with a stay, then one long wait. An entry with `"none": true` makes no move: its table
 // holds only its reason, as the stock empty-plan's holds nothing.
 function planTable(plan) {
@@ -81,7 +82,7 @@ function planTable(plan) {
   lines.push(...dataPhase(m.phase, moveAction(m, plan.formation)));
   if (m.hold) {
     assert(typeof m.keep_percentage === 'number', `The move "${plan.move}" holds, so it needs a keep_percentage`);
-    const keep = {...m, percentage: m.keep_percentage, cover_radius: 0, cover_angle: 0, allow_backwards: false};
+    const keep = {...m, percentage: m.keep_percentage, cover_radius: 0, cover_angle: 0, allow_backwards: false, always_move: false};
     lines.push('\t------------------------------------------------------------------------------',
       ...commentLines('\t-- ', hold.why),
       ...dataPhase(hold.phase, `ACTION_WAIT_RANDOM( ${number(hold.min_seconds)}, ${number(hold.max_seconds)} )`),

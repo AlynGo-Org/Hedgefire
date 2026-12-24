@@ -6,11 +6,12 @@ while idle stays where it stands and fires back (a suppressed one still dives fo
 stock game). Request 5 of the owner's batch of 2026-12-05
 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **built on 2026-12-05 and verified** for every army with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)), but for the
-US close approach that stalls at times ([Limits](#limits)) (designed and approved by the owner on
-2026-12-05); the idle plan makes no move since 2026-12-06 (ruling 125); the owner's manual test is
-pending; not released (releases are on hold). The plan:
-[plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md), Task 2.
+Status: **built on 2026-12-05 and verified** for every army with the batch's whole set of cases on
+2026-12-07 ([roadmap.md](roadmap.md#verified-together)) (designed and approved by the owner on
+2026-12-05); the idle plan makes no move since 2026-12-06 (ruling 125); the US Engineers, who at
+times stayed at 15 to 16 m, close every time since 2026-12-24 ([When a plan's move
+runs](#when-a-plans-move-runs)); tested by the owner on 2026-12-07; not released (releases are on
+hold). The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md), Task 2.
 
 ## Decisions (owner, 2026-12-05)
 
@@ -71,18 +72,18 @@ as Blitzkrieg does. `scripts/build-infantry-behaviour.js` writes them from each 
 - **Attack plans** (`infantry-plan`, `cw-infantry-plan`, `pe-infantry-plan`): one move to 90 % of
   each element's shortest weapon range (`DT_MIN_ELEM_RANGE`: the riflemen's, not a held machine
   gun's), into the best cover within 3.5 m on any side, so that cover behind still lies in range
-  (`allow_backwards`), and only when the target is not already in range (`always_move` false). Then,
-  for as long as the attack lasts: 2 to 4 s holding fire, and a keeping move to 100 % of that range
-  without a cover search and without stepping back, repeated (`PHASE_GOTO`). It moves only when the
-  target has gone out of range, so the squad follows a target that pulls back. Without the loop, an
-  attack order carried the squad on to 70 % of its range once the plan ended (run
-  `20261205T180851Z`); repeating the cover move instead crept 3 to 6 m closer each time (run
-  `20261205T181142Z`).
-- **The close-range plan** (`engineer-attack-plan`, the stock plan of the US Engineers'
-  submachine guns): one move to 50 % of the range, the weapons' medium distance (Sten 17 of 35 m,
-  the Engineers' and Pioneers' 10 of 20 m), into cover within 2.5 m; then the same loop, keeping the
-  target within 55 %, which also finishes an approach a pin cut short (at 75 % the Engineers stayed
-  at 15.4 m, run `20261205T185918Z`).
+  (`allow_backwards`); without cover there the squad stays once its target is in range
+  (`always_move` false, [below](#when-a-plans-move-runs)). Then, for as long as the attack lasts: 2
+  to 4 s holding fire, and a keeping move to 100 % of that range without a cover search and without
+  stepping back, repeated (`PHASE_GOTO`). It moves only when the target has gone out of range, so
+  the squad follows a target that pulls back. Without the loop, an attack order carried the squad on
+  to 70 % of its range once the plan ended (run `20261205T180851Z`); repeating the cover move
+  instead crept 3 to 6 m closer each time (run `20261205T181142Z`).
+- **The close-range plan** (`engineer-attack-plan`, the stock plan of the US Engineers' submachine
+  guns): one move to 50 % of the range, the weapons' medium distance (Sten 17 of 35 m, the
+  Engineers' and Pioneers' 10 of 20 m), into cover within 2.5 m, also when the target is in range
+  already (`always_move` since 2026-12-24, [below](#when-a-plans-move-runs)); then the same loop,
+  which follows a target that leaves the range to 55 % of it.
 - **The squad layer** (`scripts/lib/infantry-behaviour.js`): a squad that names a rifle plan and
   whose men mostly carry a weapon hitting at most 0.3 at its medium distance gets the close-range
   plan (`Engineer-attack-plan`): the Commandos (seven squad files, campaign ones included) and the
@@ -112,6 +113,30 @@ as Blitzkrieg does. `scripts/build-infantry-behaviour.js` writes them from each 
   adding the file would start one); weapon teams, snipers, officers, vehicles, the reaction and
   pinned plans.
 
+### When a plan's move runs
+
+Read in the engine (`WW2Mod.dll`: the move's start 0x102146C0, its decision 0x10214450, its point
+0x10213CD0, its cover search 0x10214140 and 0x1039A860) and measured with `probe_close_approach` on
+2026-12-24. An element of a squad works its point out once, as the move begins: the target's place
+less the range times the percentage. Then:
+
+| The move | The cover search | Made |
+| --- | --- | --- |
+| with a search radius | finds cover near the point | always, into that cover |
+| with a search radius | finds none, and the place the element has would do (any place 5 m or more from the target) | only with `always_move`, to the point itself |
+| with a search radius | finds none, and its place will not do | only while the target is beyond the weapons' **whole** range, to the point |
+| without one (0) | is not made | only while the target is beyond the weapons' whole range, to the point; `always_move` is not asked |
+
+So the percentage says where a squad goes, never when. In the open the move into cover is not made
+at all, and a squad goes on only by the keeping move, if its target is still beyond the whole range
+2 to 4 s later. That is what the rifle plans want: in range and no nearer. It also stopped the close
+plan where the engine's own approach had brought the squad within 20 m by then: the stall of stage D
+that rulings 126 and 159 left open, in about one run of five. Placed 17 m from its target the US
+Engineers stayed at 13.1 to 17.5 m in 7 of 8 trials; with `always_move` on the approach they went on
+to 9.4 to 10.3 m in 8 of 8, and from 50 m to 9.6 to 12.6 m in 8 of 8 (runs `20261224T214904Z`,
+`215212Z`), and a squad 7 to 9 m away is not sent back. The trial of `always_move` on 2026-12-06 set
+it on the keeping move, where it does nothing.
+
 ### Limits
 
 - A squad's plan is fixed in its squad file, so a rifle squad re-armed with submachine guns (picked
@@ -120,22 +145,6 @@ as Blitzkrieg does. `scripts/build-infantry-behaviour.js` writes them from each 
   would take a SCAR rule, which the design did not choose.
 - The attack order's own approach (24 to 32 m) is the engine's: the plan does not pull a squad back
   that the order brought closer.
-- The close plan's approach does not always run: in `infantry_behaviour`'s stage D the US Engineers'
-  attack-move sometimes stops 15.2 to 16.0 m from the target, where the engine's own approach stops,
-  and stays. It did in runs of the design (`20261205T175121Z`, `182226Z`, `183246Z`, `185918Z`), in
-  `20261206T115811Z`, `120544Z` and `121106Z`, and in 3 of the 14 US runs of Task 15's regression set
-  (`20261206T211838Z` 15.5 m, `20261207T002414Z` 16.0 m, `012840Z` 15.8 m; the others ended 9.7 to
-  13.3 m away), and in the one US run of the set of 2026-12-10 (`20261210T174259Z`, 15.7 m;
-  [roadmap.md](roadmap.md#verified-together-2026-12-10)). The states the case logs every 5 s show the stalled squad attack-moving, under fire,
-  all three men firing, neither pinned nor suppressed, its target not moved: it stops 10 s after the
-  start, where a closing squad goes on to 13.2 m within the next 5 s (`20261207T013027Z`). The
-  plan's move does not run, and SCAR does not show why. In the same scene repeated on its own the
-  approach ended 9.6 to 13.7 m away in 16 trials with either idle plan (`probe_close_approach`, runs
-  `20261206T125114Z` and `125333Z`), so the stall depends on what came before in the game; the
-  Wehrmacht's Pioneers (10.3 m) and the Commandos (19.8 of 35 m) closed in the set's runs. A keeping
-  move that also moves while the target stands within the weapons' range (`always_move`) made it
-  worse: 4 of 8 trials stood 15.5 to 18.1 m away (run `20261206T124101Z`). Open; the case fails when
-  it happens (plan Run record, rulings 126 and 159).
 
 ## Approaches considered
 
@@ -157,7 +166,7 @@ as Blitzkrieg does. `scripts/build-infantry-behaviour.js` writes them from each 
   every army (runs `20261205T184645Z` to `185058Z`, 5 or 6 failures each).
 - With the idle plan that makes no move (2026-12-06): `20261206T115937Z` (British, 15 checks),
   `120102Z` (Wehrmacht, 15) and `120228Z` (Panzer Elite, 13) passing; the US runs `115811Z`,
-  `120544Z`, `121106Z` and `121233Z` passing all but stage D (see Limits). Stage C in all of them:
+  `120544Z`, `121106Z` and `121233Z` passing all but stage D (the stall above). Stage C in all of them:
   the idle squad under machine-gun fire moved 1.6 to 3.2 m, from 1.5 m nearer to 2.4 m farther from
   the gun (the suppressed squad's stock dive for cover). Stage E: 212 to 315 (US), 720, 340 and 336.
   `probe_idle_contact`: two idle squads near the edge of their range fired in every 4 s reading at
@@ -175,11 +184,16 @@ as Blitzkrieg does. `scripts/build-infantry-behaviour.js` writes them from each 
   `ai_weapon_production` (`192029Z`, 6), `garrison_repair_armies --race axis` (`192309Z`, 52; the
   Pioneers' file changed). Start-up check: 20 of 20 starts clean (`20261205T192432Z-boots`).
 - Stage D's bound since Task 15 (2026-12-07): at most 55 % of the weapons' range plus 3 m (14 m for
-  the US Engineers), not 60 %: the close plan moves to 50 % into cover within 2.5 m and keeps the
-  target within 55 %, and the case measures the squad's centre, not its men; approaches that ran
-  ended 12.2 and 12.7 m away and failed the old bound (`20261206T221725Z`, `221904Z`).
+  the US Engineers), not 60 %: the close plan moves to 50 % into cover within 2.5 m, and the case
+  measures the squad's centre, not its men; approaches that ran ended 12.2 and 12.7 m away and failed
+  the old bound (`20261206T221725Z`, `221904Z`).
+- The close approach from within the range (stage D2, three times, 2026-12-24). Before: the US
+  Engineers stopped at 15.6 m from afar (`20261224T220031Z`) and at 13.7 m from near (`221041Z`), a
+  check failing in each run. After, 21 checks each: US 9.8 m from afar, 10.3, 10.3 and 9.8 m from
+  near (`222126Z`); Pioneers 9.3 m, then 10.2, 10.5 and 10.2 m (`222527Z`); Commandos 18.3 of 35 m,
+  then 18.7, 17.7 and 17.7 m (`222936Z`). The Panzer Elite has no close-range squad.
 - Regression set (Task 15, 2026-12-07): the four armies' runs passed with every other case on the
-  final deployment, but for the US stall above; the runs are listed once, in
+  final deployment, but for the US stall; the runs are listed once, in
   [roadmap.md](roadmap.md#verified-together).
 - The owner's manual test (2026-12-07, US, 45 minutes): the riflemen, the Engineers and the idle
   squad under fire all as designed.
