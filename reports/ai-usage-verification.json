@@ -2,7 +2,7 @@
   "ok": true,
   "design": "docs/ai-usage.md",
   "settings": "config/ai-usage.json",
-  "tactics": 85,
+  "tactics": 86,
   "squads": 216,
   "unreachable": [
     {

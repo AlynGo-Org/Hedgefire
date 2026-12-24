@@ -29,6 +29,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
 const {createCopier, readUcs, eachString, eachNumber, REQUIRED_NONE, get, tables, isTable} = require('./blitzkrieg-copy');
+const mortarFuze = require('./mortar-fuze');
 
 function planTeams(context) {
   const {copies, inventory, crewed, kit, bkFile, readBk, stockHas, modHas, copyPath, toRef, toRelative,
@@ -172,6 +173,8 @@ function planTeams(context) {
       abilityRanges.push({ability, range: [range, limit.range], teams: limit.by});
     }
   }
+
+  mortarFuze.split(files, team.fuzes);  // a mortar whose player switches between two shells
 
   // The squad and team weapon layers, read against the copies, then the bytes.
   const layers = [];

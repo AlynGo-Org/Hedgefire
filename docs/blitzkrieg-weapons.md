@@ -585,6 +585,33 @@ The owner's scene of 2026-12-07 showed two defects ([above](#decisions-owner-202
   names no animation the motion lacks). The owner is asked in the manual scene which soldier it was
   and what he was doing.
 
+## The 120 mm mortar's fuze
+
+The Panzer Elite's Granatwerfer 42 team has a switch between its plain shells and shells that burst in the air (50 munitions, on
+until the team packs up). Until 2026-12-24 a team that was firing when the player pressed it obeyed no order any more, a retreat
+neither, until it was dead.
+
+**Cause** (`probe_heavy_mortar_move`, run `20261224T205221Z` on five lanes: a move one second after the switch 0 to 1 m, a team never
+switched 26 to 30 m). Blitzkrieg's switch swaps two weapons at once: the gun's own (its first mount) and the barrage's, which stands
+in the second. The barrage's new weapon takes the target the gun is fighting and fires at it without a pause, although no barrage was
+ordered, and a team whose gun fires does not pack up. Swapping the second mount alone does it, swapping the first alone does not;
+the switch's price, recharge, duration and condition play no part. Outside a fight there is no target to take, and the team moves.
+
+**Repair** (`scripts/lib/mortar-fuze.js`; `config/blitzkrieg-copies.json` `team.fuzes`). The barrage with the bursting shells has a
+mount of its own on the gun from the start (the fourth), and an order of its own
+(`hedgefire_axis_sync_mortar_barrage_120mm_airburst`). The switch swaps the gun's own weapon alone and marks the gun; of the two
+barrage orders, which share one cell of the card, the one that fits the mark shows. For the player nothing else changes: one
+switch, one barrage button, the same prices (50 and 35 munitions) and shells, and the ranks' longer range for both.
+
+The AI uses the fuze since then: before its barrage at an enemy group, once it holds 120 munitions, enough for both
+([ai-usage.md](ai-usage.md)).
+
+**Verified** by `mortar_fuze`. The player's mortar (`20261224T225730Z`, 13 checks): switched in a fight and sent away a second later, four
+teams went 27 to 30 m and one retreated 103 m; without the fuze the plain barrage alone was taken, with it the other alone, each at its
+price, and both hurt the enemy. The AI's (`225521Z`, 4 checks): with a full purse it took the fuze and fired the bursting barrage as soon as it
+played; with 100 munitions it fired the plain one and left the fuze (before its condition was a filter it took it: `224739Z`, that check
+failing). `blitzkrieg_effects` hears and sees the bursting shells land from the new order (`223444Z`, 11).
+
 ## Approaches considered
 
 | Approach | Verdict |

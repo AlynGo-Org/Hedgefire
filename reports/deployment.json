@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261224T190329547600Z",
+  "deployed_at_utc": "20261224T225434796098Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -451,7 +451,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/ally_paradrop_ability_airborne_mg.rgd",
-      "sha256": "cb76ea7cf72b24a0962444b5445c780aa2e33b5ffd4584d1d718dbd0bc5d8317"
+      "sha256": "c0ddc47a371f5f697ffd0ad6fbd1787aa0431f7f08583bcd34af2c5c40fac7f4"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/ally_paradrop_ability_fhq_airborne_engineer.rgd",
@@ -479,19 +479,19 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/ally_paradrop_actual_57mm_at.rgd",
-      "sha256": "253804a8ec401ee88fca4924562938047cc51bdf97f33cd4388bff4f90225a37"
+      "sha256": "9604c510c24c3a6707de3e47cf25b2df28721bf27d697fa2d439662579714d05"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/ally_paradrop_hq_airborne_engineers.rgd",
-      "sha256": "993f807ef2125d42626f58022d653bd05acbe1e9c67ff2dd9ea8b4cb5fc24863"
+      "sha256": "72c86f7825b87d002ae536d70ef78f02d1f45a139356a353ea9be626bccd1f87"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/ally_paradrop_hq_airborne_sniper.rgd",
-      "sha256": "42646598a3c58008c439c58eaedea39b577f01c8c1705607e722b13fbb8f8a8d"
+      "sha256": "1d029c655a02f7cba0b39d14b2d3bee11e9c4f3598b50570914c9de2298c1d89"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/ally_paradrop_m1a1_howitzer.rgd",
-      "sha256": "040f9e7aaa417acf65c0ff882234bd850f3f62e3ebf58c83b2032d92dff3ca7e"
+      "sha256": "06471b0df0dc2602fefc26119a4cd519e3d24e1f8356e3b4bae1993de64b1d05"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/ally_quad_50cal_aa_fire.rgd",
@@ -503,7 +503,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/ally_reinforcement_ability_riflemen.rgd",
-      "sha256": "17fd45bd091ca49609822810bd1e487300e2318b400fcbabb4644a2c13551cee"
+      "sha256": "0e660d306463bed011aace8ca94658f1d1e156a306d3d646aed8c2656e1a3208"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/ally_scott_longrange.rgd",
@@ -1387,7 +1387,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/axis_sync_mortar_barrage_120mm.rgd",
-      "sha256": "5b2875208f03afa12823e135fe463e4968f258af696c6e41589ad83c1cf79a88"
+      "sha256": "b1de940ff52c78facffbed2c2fdd2a5d8ee17e9e2c58a34317ee6a9a601209ce"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/axis_sync_mortar_barrage_wgr40.rgd",
@@ -1723,7 +1723,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/commonwealth_churchill_reinf_tommys.rgd",
-      "sha256": "c6e371f2d2912b8fa510f0e3a5cc81969e92925445de35109ab6a9eedc18a87e"
+      "sha256": "3aeebc8ac333dc2358e6e7df682a7583b6ad40552fbd8d736c1e36219536f3dd"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/commonwealth_comet_apds.rgd",
@@ -1907,7 +1907,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/commonwealth_securement_team_ability.rgd",
-      "sha256": "15f8f719363c807cc2ac2dfad0e9101b4bcd1f33c69693a8fd17e77dc1d200e4"
+      "sha256": "30f120083d845fc1cc3b57e27c51872ab1a11ceb6454ab6604270e2493422a57"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/commonwealth_sherman_v_ammo_he.rgd",
@@ -2242,6 +2242,10 @@
       "sha256": "4197dcb1b6d4e45f03db176c341738de337afb59a1dc8a9f960061ead093cefa"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_axis_sync_mortar_barrage_120mm_airburst.rgd",
+      "sha256": "29ec390f8617926b52f74911dfee8da4a319c19a35b5689ba1e16996b2d00995"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_bk_ally_air_recon_ability.rgd",
       "sha256": "eec619384788da7e1515a57e79a5502ea85f04a4363dd655a3bf665b039e58d6"
     },
@@ -2263,7 +2267,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_bk_ally_paradrop_57mm_at.rgd",
-      "sha256": "da8e760f2438af0c3222053e3866a9e24fb7c1986b7c4eb9c75d7f8c38228cb3"
+      "sha256": "b030f6b8140ef9dcfbcdc88da6a9a4b407a9e999c049a0ed2c80bc9c4f268c76"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_bk_ally_paradrop_ability.rgd",
@@ -2271,11 +2275,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_bk_ally_paradrop_ability_airborne_mortar.rgd",
-      "sha256": "df34ff2c3c5eba5b1231e7c8ee2f796904abec0aceb1b56ed8f1a65ee74338aa"
+      "sha256": "54153528909cf737251829444667aeb79f566c0b97325ec102ae1fc874e62897"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_bk_ally_paradrop_ability_supplies.rgd",
-      "sha256": "4b046b5d1c185f573e1a1bbb554a2fa8babe21f54d32de52ec7330bbad56a6a5"
+      "sha256": "809946dc6cc6bd7917273e5225cf39f56db8e51ed051c4e7eca7f62a7dfb5cc3"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/hedgefire_bk_ally_suppression_ability_rifle_squad_infantry.rgd",
@@ -3779,15 +3783,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/panzer_elite_paradrop_heavy_weapons.rgd",
-      "sha256": "a05d818648c8e58cbb65f3a9a86cb2e38c78c70f0b5a4fe686d167d4c8344bc2"
+      "sha256": "b604f96cf3abb5c2deb0502fe1acfb2ca78ba62306fb479ecc275522879b1ab2"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/panzer_elite_paradrop_leig18.rgd",
-      "sha256": "e4a812e75fcb647b4bad9c4cfe4c7416acfcd7f8a679bc67024be2dcdce5f96b"
+      "sha256": "1448fe2912bb16ee2947539f04dc6f6c83b790eedcd00dbb0e8703e471fd08b5"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/panzer_elite_paradrop_luftwaffe_sniper.rgd",
-      "sha256": "2f0fd4b9ac671194d859856ec5ea2bbec20a7651bab9f0e4c6ffc33782ffcc20"
+      "sha256": "fb7bb32cde7fb2482dda078b1d41b03e8286e1a2d99cce07b7f178187d8a01ae"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/panzer_elite_paradrop_smoke.rgd",
@@ -3843,7 +3847,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/panzer_elite_stormtrooper_ability.rgd",
-      "sha256": "96131ca664882ad9ccd15a87e44155bcd32b38fa476a71c81ca0af822dcce991"
+      "sha256": "191c9cec79f3d8f913588c6012e0ab9324cabc1ad3973768ad309b3b46867c77"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/panzer_elite_stuka_zu_fuss_rocket_incendiary.rgd",
@@ -3895,7 +3899,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/panzer_elite_toggled_120mm_mortar_airburst.rgd",
-      "sha256": "acd6210bfe11e8801c7bc3db7db8b3298466b15b7f70bc29c8ec4983ab0ab46e"
+      "sha256": "d1c75d252f4d3ff895c3e2ff0dd0819a3faacb592f1cee32765b11efceef77c5"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/panzer_elite_warning_shot.rgd",
@@ -5600,6 +5604,10 @@
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/emplacement_smoke_upgrade.rgd",
       "sha256": "6d795a2c3980a786cee61da747d7f5b7871c33776a20e07f04e4a9e1ae4b9285"
+    },
+    {
+      "path": "Hedgefire/DataAttrib/attrib/upgrade/hedgefire_airburst_fuze.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/upgrade/hedgefire_bk_allied_airborne_00.rgd",
@@ -8611,7 +8619,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
-      "sha256": "184a872c8a278f283ea04af9fd13d095f6376b7efd979dfcdf7abcf48ddada65"
+      "sha256": "f825024e2e1c8f8bfcc2914089cd05855f304acda70c6b70a0fc842cae2f6379"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
@@ -8663,7 +8671,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
-      "sha256": "8371ff0bae39629888013665d3ce08b6728d2522a9a8f2f439618c1b43dee443"
+      "sha256": "ecd9dfc5a38d1475d0166b2135908e0c2fabf9a7c7fed04b8a4bb6277b5908e9"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
@@ -9255,7 +9263,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
-      "sha256": "b1bc97bfe8c8122849ace38b5d061e66e1cb73aa6ac5d5a54559c7070615d44f"
+      "sha256": "d17b3208dcca50fc6067f61e6674c656afc76ecc19f422880a3f81c784db8b8d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_50mm.rgd",
@@ -10855,7 +10863,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
-      "sha256": "ff56cfab8a00739b71aff15543e03534c748edd0e2b70619b1e2a410dfcf1660"
+      "sha256": "99197d388e3f0f7328d4b6d10d33b8cb8db5c5b2a69a1708376063b28f9517d4"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
@@ -11723,7 +11731,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/props/granatewerfer_42_120mm_mortar.rgd",
-      "sha256": "7212c4363112fb9815645fede975c96ae569858325ed381273f9235fea68afaf"
+      "sha256": "b7358556a5a272d32c925286dbfc76e18be4f69e4afb40fcefd9556f23dd6b50"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/ebps/props/hedgefire_heavy_mortar.rgd",
@@ -15307,7 +15315,7 @@
     },
     {
       "path": "Hedgefire/Data/ai/hedgefire_tactics.ai",
-      "sha256": "4cd5822bd6f6ff347daa1dfd42eaafbbfaecc7ca539f6837152f59c3ea3fb331"
+      "sha256": "f83c6649a96c38e3ccf8b501877d578db9bc8ac8edeb6e6b6df6f8870af5424a"
     },
     {
       "path": "Hedgefire/Data/ai/hedgefire_tech_demand.ai",
@@ -15379,11 +15387,11 @@
     },
     {
       "path": "Hedgefire/Data/squadai/cw-infantry-plan.squadai",
-      "sha256": "5c7d753e92742e5d4345351d45d4d2e866eeb9a51e188e91a564e6036ab29c53"
+      "sha256": "841bd321e8c158f8378583ae84b6d4bfc605bbb6ad87b73a6fb10fb19dff5fea"
     },
     {
       "path": "Hedgefire/Data/squadai/engineer-attack-plan.squadai",
-      "sha256": "e3f3b24291a9d6cfcd06e39d372e35099555d0cdbb9eb6ca1b25a1a042e67430"
+      "sha256": "5a420b5da554d44a7966788f18ac067bd7b0720cf5b4f7667f0de3c64086740a"
     },
     {
       "path": "Hedgefire/Data/squadai/infantry-idle-plan.squadai",
@@ -15391,11 +15399,11 @@
     },
     {
       "path": "Hedgefire/Data/squadai/infantry-plan.squadai",
-      "sha256": "641f42dfdd93ba5bb52f36140c18085b5be493eefeb8ff3f9501f61af29d6d5f"
+      "sha256": "6ec03fb1592ec5e0b5ec82bcfe549a927b4197363539049c97c5dcbdc7c8f951"
     },
     {
       "path": "Hedgefire/Data/squadai/pe-infantry-plan.squadai",
-      "sha256": "641f42dfdd93ba5bb52f36140c18085b5be493eefeb8ff3f9501f61af29d6d5f"
+      "sha256": "6ec03fb1592ec5e0b5ec82bcfe549a927b4197363539049c97c5dcbdc7c8f951"
     },
     {
       "path": "Hedgefire/Data/sound/intromovies/alyngame.bsc",

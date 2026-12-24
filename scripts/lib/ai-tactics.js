@@ -11,6 +11,8 @@ const lib = require('./rgd-edit');
 const config = lib.readConfig('ai-usage.json');
 const groups = new Map();
 for (const group of config.tactics) {
+  // A demand only orders a squad's tactics: a condition of Hedgefire's own stands in the filter (docs/ai-usage.md, "A condition is a filter").
+  assert(!/^TacticDemand_Hedgefire/.test(group.set.tactic_demand ?? '') || /^TacticFilter_Hedgefire/.test(group.set.tactic_filter ?? ''), `config/ai-usage.json: ${group.set.tactic_demand} without a filter of its own refuses nothing`);
   for (const name of group.abilities) {
     const relative = `abilities/${name}.rgd`;
     assert(!groups.has(relative), `config/ai-usage.json: ${name} stands in two tactics`);

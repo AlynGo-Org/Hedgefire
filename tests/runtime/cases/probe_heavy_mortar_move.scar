@@ -1,50 +1,71 @@
--- Probe (docs/ai-usage.md): does the Panzer Elite's 120 mm mortar team move, with its fuze toggled, untoggled and never
--- toggled, with an enemy truck 30 m away to fire at, and when the order comes in the second of the toggle? Run: python scripts/run-runtime-test.py probe_heavy_mortar_move --race axis_panzer_elite
+-- Probe (docs/ai-usage.md, docs/roadmap.md): does a move ordered around the switch of the Panzer Elite 120 mm mortar's airburst fuze pin the team? The same places are used in every
+-- round, the first round without the switch: a place a team never leaves tells nothing about the fuze. Times in seconds after the team was put down; its gun sets itself up in the first ones.
+--   python scripts/run-runtime-test.py probe_heavy_mortar_move --race axis_panzer_elite --enemy-race allies
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
 local me = Game_GetLocalPlayer()
-local FUZE = BP_GetAbilityBlueprint("abilities/panzer_elite_toggled_120mm_mortar_airburst.lua")
-local ways = {{name = "never toggled", presses = 0}, {name = "toggled", presses = 1}, {name = "toggled and back", presses = 2},
-	{name = "never toggled, an enemy near", presses = 0, enemy = true}, {name = "toggled, an enemy near", presses = 1, enemy = true},
-	{name = "sent in the second of the toggle", presses = 1, wait = 1}, {name = "sent in the second of the toggle, an enemy near", presses = 1, enemy = true, wait = 1}}
 local enemy = nil
 for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
--- The mortar's owner: the Panzer Elite player, who may be the AI (its own thinking off).
-local owner, other = me, enemy
-if Player_GetRaceName(me) ~= "axis_panzer_elite" then owner, other = enemy, me end
-local steps = {{name = "ready", run = function() Player_SetResource(owner, RT_Munition, 5000) TZ_Log("info", "owner " .. Player_GetRaceName(owner) .. ", an AI player " .. tostring(AI_IsAIPlayer(owner))) AI_Enable(enemy, false) end}}
-for i, way in ipairs(ways) do
-	local sg, from = nil, nil
-	table.insert(steps, {name = way.name .. ": put", run = function()
-		sg = SGroup_Create("tz_phm_" .. i)
-		Util_CreateSquads(owner, sg, BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.lua"), TZ_NearStart(95, 25 * i - 75))
-		SGroup_SetInvulnerable(sg, true)
-		if way.enemy then
-			local prey = SGroup_Create("tz_phm_prey_" .. i)
-			Util_CreateSquads(other, prey, BP_GetSquadBlueprint("sbps/races/allies/vehicles/jeep_squad.lua"), TZ_NearStart(125, 25 * i - 75))
-			SGroup_SetInvulnerable(prey, true)
-			pcall(Squad_SetRetaliationPlan, SGroup_GetSpawnedSquadAt(prey, 1), "empty-plan")
-			Cmd_Attack(sg, prey)
+local FUZE = BP_GetAbilityBlueprint("abilities/panzer_elite_toggled_120mm_mortar_airburst.lua")
+local SQUAD = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.lua")
+local LANES = {-50, 0, 50, 75, 100}
+local ROUNDS = {
+	{name = "enemy, never switched", enemy = true, move = 13, look = 30},
+	{name = "enemy, move 1 s after, again at 30", enemy = true, fuze = 12, move = 13, again = 30, look = 48},
+	{name = "enemy, move 1 s after, stop at 30 and move", enemy = true, fuze = 12, move = 13, stop = 30, third = 31, look = 48},
+	{name = "enemy, move 5 s after", enemy = true, fuze = 12, move = 17, look = 34},
+	{name = "enemy, move 12 s after", enemy = true, fuze = 12, move = 24, look = 41},
+	{name = "enemy, stop and move 1 s after", enemy = true, fuze = 12, halt = 13, move = 13.5, look = 34},
+}
+local steps, teams, began = {}, {}, 0
+local function squad(team) return SGroup_CountSpawned(team.sg) > 0 and SGroup_GetSpawnedSquadAt(team.sg, 1) or nil end
+function ProbeMortar_Tick()
+	local now = World_GetGameTime() - began
+	for _, team in ipairs(teams) do
+		local one = squad(team)
+		if one ~= nil then
+			if team.round.fuze ~= nil and now >= team.round.fuze and not team.fuzed then team.fuzed = true Cmd_Ability(team.sg, FUZE) end
+			if team.round.halt ~= nil and now >= team.round.halt and not team.halted then team.halted = true Cmd_Stop(team.sg) end
+			if now >= team.round.move and team.from == nil then team.from = Squad_GetPosition(one) Cmd_Move(team.sg, team.goal) end
+			if team.round.again ~= nil and now >= team.round.again and not team.sent then team.sent = true Cmd_Move(team.sg, team.goal) end
+			if team.round.stop ~= nil and now >= team.round.stop and not team.stopped then team.stopped = true Cmd_Stop(team.sg) end
+			if team.round.third ~= nil and now >= team.round.third and not team.moved then team.moved = true Cmd_Move(team.sg, team.goal) end
+			if team.round.again ~= nil or team.round.third ~= nil then if now >= 29.5 and team.early == nil then team.early = World_DistancePointToPoint(team.from, Squad_GetPosition(one)) end end
 		end
-	end})
-	for n = 1, way.presses do
-		table.insert(steps, {name = way.name .. ": pressed " .. n, wait = 12, run = function()
-			Cmd_Ability(sg, FUZE)
-		end})
 	end
+end
+for r, round in ipairs(ROUNDS) do
 	TZ_Append(steps, {
-		{name = way.name .. ": sent", wait = way.wait or 12, run = function()
-			local squad = SGroup_GetSpawnedSquadAt(sg, 1)
-			from = Squad_GetPosition(squad)
-			TZ_Log("info", way.name .. ": doing it " .. tostring(Squad_IsDoingAbility(squad, FUZE)))
-			Cmd_Move(sg, TZ_NearStart(65, 25 * i - 75))
+		{name = round.name .. ": put", wait = 1, run = function()
+			if r == 1 then
+				AI_Enable(enemy, false)
+				Rule_AddInterval(ProbeMortar_Tick, 0.25)
+			end
+			Player_SetResource(me, RT_Munition, 5000)
+			for _, team in ipairs(teams) do SGroup_DestroyAllSquads(team.sg) SGroup_DestroyAllSquads(team.prey) end
+			teams, began = {}, World_GetGameTime()
+			for i, lane in ipairs(LANES) do
+				local team = {round = round, lane = lane, sg = SGroup_Create("tz_phm_" .. r .. "_" .. i), prey = SGroup_Create("tz_phm_prey_" .. r .. "_" .. i), goal = TZ_NearStart(65, lane)}
+				Util_CreateSquads(me, team.sg, SQUAD, TZ_NearStart(95, lane))
+				SGroup_SetInvulnerable(team.sg, true)
+				if round.enemy then
+					Util_CreateSquads(enemy, team.prey, BP_GetSquadBlueprint("sbps/races/allies/vehicles/jeep_squad.lua"), TZ_NearStart(125, lane))
+					SGroup_SetInvulnerable(team.prey, true)
+					pcall(Squad_SetRetaliationPlan, SGroup_GetSpawnedSquadAt(team.prey, 1), "empty-plan")
+					Cmd_Attack(team.sg, team.prey)
+				end
+				table.insert(teams, team)
+			end
 		end},
-		{name = way.name .. ": after 10 s", wait = 10, run = function()
-			TZ_Log("info", string.format("%s: %.0f m in 10 s", way.name, World_DistancePointToPoint(from, Squad_GetPosition(SGroup_GetSpawnedSquadAt(sg, 1)))))
-		end},
-		{name = way.name .. ": after 30 s", wait = 20, run = function()
-			TZ_Log("info", string.format("%s: moving %s, attacking %s, command %s, %.0f m in 30 s", way.name, tostring(Squad_IsMoving(SGroup_GetSpawnedSquadAt(sg, 1))), tostring(Squad_IsAttacking(SGroup_GetSpawnedSquadAt(sg, 1), 5)),
-				tostring(Squad_HasActiveCommand(SGroup_GetSpawnedSquadAt(sg, 1)) and Squad_GetActiveCommand(SGroup_GetSpawnedSquadAt(sg, 1))), World_DistancePointToPoint(from, Squad_GetPosition(SGroup_GetSpawnedSquadAt(sg, 1)))))
+		{name = round.name .. ": seen", wait = round.look, run = function()
+			local parts = {}
+			for _, team in ipairs(teams) do
+				local one = squad(team)
+				table.insert(parts, one and team.from and string.format("lane %d: %s%.0f m%s%s", team.lane, team.early and string.format("%.0f then ", team.early) or "", World_DistancePointToPoint(team.from, Squad_GetPosition(one)), Squad_IsDoingAbility(one, FUZE) and ", fuze on" or "", Squad_IsMoving(one) and ", moving" or "") or "lane " .. team.lane .. ": gone")
+			end
+			TZ_Log("info", round.name .. ": " .. table.concat(parts, "; "))
 		end},
 	})
 end

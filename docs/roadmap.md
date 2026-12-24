@@ -18,9 +18,9 @@ builder's review of the designs; the engine behaviours the designs rest on were 
 | 1 | Some squads die when one man is left: a three-man mortar team's third man is killed automatically when the other two die. This is unnatural. Find every squad in the game whose last man is killed automatically and change it: when that man is left alone, he flees out of the game, running at his full natural speed to the side of the map, leaving it, and disappearing. | [crew-flight.md](crew-flight.md) | Built and verified: built 2026-12-05, every army, [verified together](#verified-together); manual test pending |
 | 2 | Blitzkrieg has several game modes that can be chosen when the game is set up and the map selected. Research them, report, and decide together which ones Hedgefire gets. | [game-options.md](game-options.md) | Built and verified: built 2026-12-06 as five lobby options and three more victory point values, [verified together](#verified-together); LAN with two machines and the manual test pending |
 | 3 | Blitzkrieg designs many weapons and gives them to the armies in different forms. Add those weapons to Hedgefire, with a proposal of how they enter the game and its gameplay. | [blitzkrieg-weapons.md](blitzkrieg-weapons.md) | Built and verified: built 2026-12-06, eleven hand-held weapons and the heavy pages' team weapons, every army, [verified together](#verified-together). After the manual scene (2026-12-07) the owner decided the shops make no people: the teams move to the production buildings of their kind; defects to fix in every army: missing effects and sounds, a weapon not held, machine gun teams without a gun ([decisions](blitzkrieg-weapons.md#decisions-owner-2026-12-07-after-playing-the-manual-scene-with-the-us)) |
-| 4 | When a US sniper reaches his fifth star, he can add a partner. The second man of the two-man team is a spotter: a simple weapon, but binoculars as his main tool, to extend the sniper's sight, as real snipers have an assistant for sight and guidance. The spotter's presence gives the sniper abilities such as more accuracy, sight and range. | [sniper-spotter.md](sniper-spotter.md) | Built and verified: built 2026-12-06, the US and the AI's sniper, [verified together](#verified-together). Revision 2 approved 2026-12-07 after the manual scene: the Spotter as a squad upgrade bought near a reinforcement point, the spotter walking out of it, 200 manpower, Spot fixed, binoculars raised when still ([design](sniper-spotter.md#revision-2-approved-2026-12-07)); to be built |
-| 5 | In combat, infantry keep moving toward the enemy and expose themselves. Remove the pointless forward moves; keep the troops' natural behaviour, but keep the distance to the enemy and pick the best positions. | [infantry-behaviour.md](infantry-behaviour.md) | Built and verified: built 2026-12-05, every army, [verified together](#verified-together), but for the US close approach that stalls at times ([Limits](infantry-behaviour.md#limits)); manual test pending |
-| 6 | Retreat should be smart: not always to the base, but to the nearest place where the squad can be reinforced, which may be the nearest building that reinforces, even a teammate's. Exception: engineers always return to the base or main HQ. | [smart-retreat.md](smart-retreat.md) | Built and verified: built 2026-12-05 (with one change in Hedgefire's engine module), every army, [verified together](#verified-together). Revision 2 approved 2026-12-07 after the manual scene: the engine chooses the point, so the path preview and the first step are right from the first moment ([design](smart-retreat.md#revision-2-the-engine-chooses-the-point)); to be built |
+| 4 | When a US sniper reaches his fifth star, he can add a partner. The second man of the two-man team is a spotter: a simple weapon, but binoculars as his main tool, to extend the sniper's sight, as real snipers have an assistant for sight and guidance. The spotter's presence gives the sniper abilities such as more accuracy, sight and range. | [sniper-spotter.md](sniper-spotter.md) | Built and verified: built 2026-12-06, the US and the AI's sniper, [verified together](#verified-together). Revision 2 approved 2026-12-07 after the manual scene: the Spotter as a squad upgrade bought near a reinforcement point, the spotter walking out of it, 200 manpower, Spot fixed, binoculars raised when still ([design](sniper-spotter.md#revision-2-approved-2026-12-07)); built 2026-12-09 (row 3 of [the next batch](#requests-of-2026-12-07)) |
+| 5 | In combat, infantry keep moving toward the enemy and expose themselves. Remove the pointless forward moves; keep the troops' natural behaviour, but keep the distance to the enemy and pick the best positions. | [infantry-behaviour.md](infantry-behaviour.md) | Built and verified: built 2026-12-05, every army, [verified together](#verified-together); tested by the owner on 2026-12-07; the US close approach that stalled at times mended on 2026-12-24 ([why](infantry-behaviour.md#when-a-plans-move-runs)) |
+| 6 | Retreat should be smart: not always to the base, but to the nearest place where the squad can be reinforced, which may be the nearest building that reinforces, even a teammate's. Exception: engineers always return to the base or main HQ. | [smart-retreat.md](smart-retreat.md) | Built and verified: built 2026-12-05 (with one change in Hedgefire's engine module), every army, [verified together](#verified-together). Revision 2 approved 2026-12-07 after the manual scene: the engine chooses the point, so the path preview and the first step are right from the first moment ([design](smart-retreat.md#revision-2-the-engine-chooses-the-point)); built the same day (row 1 of [the next batch](#requests-of-2026-12-07)) |
 | 7 | An option in which no army can use the Company Commander (the support doctrines). | [game-options.md](game-options.md) | Built and verified: built 2026-12-06 as the Company Commanders off option, [verified together](#verified-together); manual test pending |
 
 ### How the designs meet
@@ -89,7 +89,7 @@ and 2026-12-07. Each failure met on the way and each call made is in the plan's 
 | `garrison_repair_armies` | Wehrmacht `20261206T222438Z` (52; it failed once in three runs, ruling 161), British `203849Z` (18), Panzer Elite `203708Z` (54) |
 | `garrison_repair_house` | `20261206T203437Z` (30) |
 | `held_heavy_machine_guns` | US `20261206T212202Z`, Wehrmacht `212426Z`, British `212703Z`, Panzer Elite `212932Z` (10 each) |
-| `infantry_behaviour` | US `20261207T013356Z` (15; stage D stalled in 3 of its 14 runs, ruling 159 and [Limits](infantry-behaviour.md#limits)), Wehrmacht `014120Z` (15), British `014310Z` (15), Panzer Elite `014454Z` (13) |
+| `infantry_behaviour` | US `20261207T013356Z` (15; stage D stalled in 3 of its 14 runs, ruling 159, [explained and mended](infantry-behaviour.md#when-a-plans-move-runs) on 2026-12-24), Wehrmacht `014120Z` (15), British `014310Z` (15), Panzer Elite `014454Z` (13) |
 | `options_replay` | with the options `20261206T213657Z` (1), without `213813Z` (1) |
 | `smart_retreat` | US `20261206T211150Z` (43), Wehrmacht `211335Z` (43), British `211520Z` (43), Panzer Elite `211705Z` (40) |
 | `smoke` | US `20261206T201307Z` (3), Wehrmacht `201433Z` (3) |
@@ -109,8 +109,8 @@ and 2026-12-07. Each failure met on the way and each call made is in the plan's 
 | `weapon_production_queue_wait` | `20261206T233622Z` (5) |
 | `weapon_production_ui` | US `20261207T005341Z`, Panzer Elite `005535Z` (7 each) |
 
-Left open: `infantry_behaviour`'s stage D stall (ruling 159) and the one failure of
-`garrison_repair_armies` for the Wehrmacht (ruling 161), neither explained.
+Left open then: `infantry_behaviour`'s stage D stall (ruling 159), explained and mended on 2026-12-24, and the one failure of
+`garrison_repair_armies` for the Wehrmacht (ruling 161), not seen again in the four Wehrmacht runs since.
 
 ## Requests of 2026-12-07
 
@@ -192,8 +192,8 @@ Failed, none of them from row 5:
   squad stopped 21.6 m from the Barracks, 1.6 m beyond its reinforce radius; the three US runs after it
   passed. Since 2026-12-11 the point's position is the target and squads stop 8 to 16 m from it
   ([smart-retreat.md](smart-retreat.md#verification), "Where a retreat ends").
-- `infantry_behaviour` US, stage D (`20261210T174259Z`): the Engineers' approach stalled at 15.7 m, the
-  known limit ([infantry-behaviour.md](infantry-behaviour.md#limits)).
+- `infantry_behaviour` US, stage D (`20261210T174259Z`): the Engineers' approach stalled at 15.7 m, as
+  in ruling 159; explained and mended on 2026-12-24 ([infantry-behaviour.md](infantry-behaviour.md#when-a-plans-move-runs)).
 - `ai_weapon_production` with the Panzer Elite AI failed two runs of three earlier that day (`142447Z`,
   `150957Z`), every weapon laid by the shop while the AI's squads were full, as once on 2026-12-06: the AI's
   own MP44 and anti-tank packages fill its Panzer Grenadiers, which the owner left as it is on 2026-12-11
@@ -247,6 +247,5 @@ Raised by the owner in the US `company_commanders` scene, with all 30 command po
 | 2 | A weapon served by infantry takes as much of the population as it has men on the screen; find every one and fix it | [crew-population.md](crew-population.md) | Built and verified 2026-12-17, every army |
 | 3 | The AI uses every added ability, vehicle and squad, as a normal player would | [ai-usage.md](ai-usage.md) | Built and verified 2026-12-17 for what the mod has; part of every later group's definition of done |
 
-**Found while testing, open:** the Panzer Elite's 120 mm mortar. A move ordered in the same second as its airburst fuze is switched
-pins the team where it stands for good (`probe_heavy_mortar_move`: 0 m in 30 s; 12 s after the switch it moves). Blitzkrieg's own data;
-the AI does not use the fuze until it is fixed.
+**Found while testing, fixed on 2026-12-24:** the Panzer Elite's 120 mm mortar. A team whose airburst fuze was switched while it fired
+obeyed no order any more, by Blitzkrieg's own data ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#the-120-mm-mortars-fuze)); the AI uses the fuze since.

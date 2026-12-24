@@ -62,6 +62,16 @@ shot into orders with a target and left their tactic without one, so that its AI
 420 s without one, 2026-12-22). They take the grenade's filter, and `build-ai-usage.js --check` refuses an aimed order the AI is told to give with
 no filter at all. On a squad with two pages the rule turns the page every 40 s, so that the second page's orders come too.
 
+**A condition is a filter.** A tactic names a demand and a filter. The engine adds the demand to the priority and sorts a squad's tactics by
+the sum, whatever its sign, and starts the first whose filter accepts and whose order can be given (`WW2Mod.dll`, 0x103267C0 and 0x103261A0).
+So a demand below zero refuses nothing: an AI took the 120 mm mortar's fuze in all five rounds with 160 munitions or more although its demand had
+been told to ask for a million; the same condition as a filter kept it from the fuze in every round (`probe_ai_barrage_purse`, runs
+`20261224T223749Z` and `225916Z`). Hedgefire's other conditions (room and manpower to spare for the calls, few munitions
+for the supply drop, nobody fighting the squad) were demands too until 2026-12-25. Each is a filter now, and its demand asks the filter, as the stock
+functions do. The officers' calls still come (`ai_officer_calls`: US `20261224T230407Z`, Panzer Elite `230607Z`, British `230804Z`). The 101st's
+Observation Squad has a mortar and supplies dropped while its player can spare them and nothing in 240 s when he cannot (`ai_drops`, `231738Z`);
+with the filters taken out it called three things in that time (`231425Z`).
+
 A building's supply order (`orders.supplies`): the Wehrmacht HQ's Manpower Blitz and Fuel Supplies, which Blitzkrieg moved from the army's
 bar to the HQ, where the stock AI never looks. The rule gives one while the AI has less of what it gives than `below` and more munitions
 than `keep`, every `supply_again` seconds at most (`ai_orders`, 2026-12-18: two orders, manpower 50 to 954 and fuel 10 to 85).
@@ -112,9 +122,8 @@ hands and in the situation that asks for it.
 | `scripts/lib/ai-content.js`, `scripts/list-ai-content.js` | what there is to make, build, buy and order; the lists of the watch |
 | `Data/ai/hedgefire_*.ai` | tactics, defences, unit and building demand, the companies' calls; imported by the mod's `default.ai` (`config/ai-scripts.json`) |
 | `tests/runtime/cases/ai_usage.scar`, `ai_orders.scar`, `ai_defences.scar` | the watch; the orders one by one; the defences phase by phase |
+| `tests/runtime/cases/ai_infantry_orders.scar`, `ai_officer_calls.scar`, `ai_drops.scar`, `mortar_fuze.scar` | what the AI gives by the engine's own tactics: the packages' orders, the officers' calls, the paratroopers' drops, the mortar's fuze |
 
 ## Known limits
 
-- The 120 mm mortar's airburst fuze stays the player's: a move ordered in the same second as the toggle pins the team for good, a defect
-  a player can meet too ([blitzkrieg-weapons.md](blitzkrieg-weapons.md), [roadmap.md](roadmap.md)).
 - The campaign's AI squads get no orders from the rule: they follow their mission.

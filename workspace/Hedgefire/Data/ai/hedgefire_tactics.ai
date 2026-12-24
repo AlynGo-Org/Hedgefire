@@ -16,33 +16,50 @@ function TacticFilter_TrivialReject(squad)
 	return false
 end
 
+-- Of a tactic's two functions the demand only says which of a squad's tactics comes first; whether one may be used at all, its
+-- filter says (docs/ai-usage.md, "A condition is a filter"). So each condition below is a filter, and its demand asks the filter,
+-- as the stock functions do.
+
 -- When a squad calls men or a gun in (docs/ai-usage.md): while nobody fights it, the player has room for the men and keeps `spare`
 -- manpower above the price of any of the calls. drop: the 101st's Observation Squad and HQ squad; squad: the officers' squads and the
 -- Churchill's Tommies.
 hedgefire_call_in = {drop = {price = 350, room = 6}, squad = {price = 500, room = 7}, spare = 150}
-local function call_in(squad, data)
+local function may_call(squad, data)
 	local manpower = AIResource_GetCurrentResources(s_selfplayer).manpower
 	local room = AIResource_GetMaxPopulation(s_selfplayer, CT_Personnel) - AIResource_GetCurrentPopulation(s_selfplayer, CT_Personnel)
-	if manpower < data.price + hedgefire_call_in.spare or room < data.room or TacticFilter_InCombat(squad) then
-		return -s_demand_increment
-	end
-	return s_demand_increment
+	return manpower >= data.price + hedgefire_call_in.spare and room >= data.room and not TacticFilter_InCombat(squad)
+end
+function TacticFilter_HedgefireCallIn(squad)
+	return may_call(squad, hedgefire_call_in.drop)
 end
 function TacticDemand_HedgefireCallIn(squad, near_entities, near_squads)
-	return call_in(squad, hedgefire_call_in.drop)
+	return TacticDemand_Boolean(squad, TacticFilter_HedgefireCallIn)
+end
+function TacticFilter_HedgefireCallInSquad(squad)
+	return may_call(squad, hedgefire_call_in.squad)
 end
 function TacticDemand_HedgefireCallInSquad(squad, near_entities, near_squads)
-	return call_in(squad, hedgefire_call_in.squad)
+	return TacticDemand_Boolean(squad, TacticFilter_HedgefireCallInSquad)
 end
 
 -- When the 101st's Observation Squad turns fuel into munitions (its supply drop, 75 fuel): while the player has few munitions and fuel to spare.
 hedgefire_supply_drop = {fuel = 150, munition = 100}
-function TacticDemand_HedgefireSupplyDrop(squad, near_entities, near_squads)
+function TacticFilter_HedgefireSupplyDrop(squad)
 	local has = AIResource_GetCurrentResources(s_selfplayer)
-	if has.fuel < hedgefire_supply_drop.fuel or has.munition > hedgefire_supply_drop.munition or TacticFilter_InCombat(squad) then
-		return -s_demand_increment
-	end
-	return s_demand_increment
+	return has.fuel >= hedgefire_supply_drop.fuel and has.munition <= hedgefire_supply_drop.munition and not TacticFilter_InCombat(squad)
+end
+function TacticDemand_HedgefireSupplyDrop(squad, near_entities, near_squads)
+	return TacticDemand_Boolean(squad, TacticFilter_HedgefireSupplyDrop)
+end
+
+-- When the Panzer Elite's 120 mm mortar takes its airburst fuze (50 munitions, until the team packs up): where it would fire its
+-- barrage (35), while the player has munitions for both and some to spare.
+hedgefire_fuze = {munition = 120}
+function TacticFilter_HedgefireFuze(squad)
+	return AIResource_GetCurrentResources(s_selfplayer).munition >= hedgefire_fuze.munition and have_clumps_near(squad)
+end
+function TacticDemand_HedgefireFuze(squad, near_entities, near_squads)
+	return TacticDemand_Boolean(squad, TacticFilter_HedgefireFuze)
 end
 
 -- When and where a company's recon plane flies (docs/ai-usage.md; the stock game and Blitzkrieg keep theirs from the AI): while

@@ -1,0 +1,58 @@
+-- Case: the AI's Observation Squad (101st Airborne) has guns, men and supplies dropped by the engine's own tactics, and only while its player can spare them
+-- (docs/ai-usage.md, "A condition is a filter"; Data/ai/hedgefire_tactics.ai).
+--   python scripts/run-runtime-test.py ai_drops --race axis --enemy-race allies --win-condition zannihilate
+--   (--part unguarded: the two filters replaced by one that accepts everything, as they were until 2026-12-25; the second half must then fail)
+-- The opponent thinks for itself; its purse is held where the case wants it.
+-- 1. Much manpower and fuel, few munitions: a gun or a crew comes, and the supplies.
+-- 2. Manpower above any price (320) and below what Hedgefire keeps back (500), munitions enough: nothing more is called, for longer than any of the orders
+--    recharges (180 s).
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1500
+
+local me, ai = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then ai = World_GetPlayerAt(i) end end
+local SQUAD = BP_GetSquadBlueprint("sbps/races/allies/soldiers/airborne_infantry_scout_team.lua")
+local SUPPLIES = "hedgefire_bk_ally_paradrop_ability_supplies"
+local DROPS = {"ally_paradrop_ability_airborne_mg", "ally_paradrop_actual_57mm_at", "ally_paradrop_m1a1_howitzer", "hedgefire_bk_ally_paradrop_57mm_at", "hedgefire_bk_ally_paradrop_ability_airborne_mortar"}
+local NODES = {"allied_airborne", "allied_airborne_03", "hedgefire_bk_allied_airborne_12", "allied_airborne_13"}
+local PATIENCE, QUIET = 420, 240
+local PLENTY, TIGHT = {[RT_Manpower] = 2000, [RT_Munition] = 50, [RT_Fuel] = 1000}, {[RT_Manpower] = 450, [RT_Munition] = 500, [RT_Fuel] = 1000}
+local sg, purse, seen, since = SGroup_Create("tz_ad_squad"), PLENTY, {}, 0
+local home = Player_GetStartingPosition(ai)
+local place = World_Pos(home.x + (home.x > 0 and -1 or 1) * 40, home.y, home.z)
+local function blueprint(name) return BP_GetAbilityBlueprint("abilities/" .. name .. ".lua") end
+local function called() local names = {} for name, at in pairs(seen) do table.insert(names, string.format("%s after %.0f s", name, at)) end return table.getn(names) > 0 and table.concat(names, ", ") or "nothing" end
+local function dropped() for _, name in ipairs(DROPS) do if seen[name] then return true end end return false end
+function AIDrops_Watch()
+	for resource, amount in pairs(purse) do Player_SetResource(ai, resource, amount) end
+	local squad = SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil
+	if squad == nil then return end
+	for _, name in ipairs({SUPPLIES, unpack(DROPS)}) do
+		if seen[name] == nil and Squad_IsDoingAbility(squad, blueprint(name)) then seen[name] = World_GetGameTime() - since end
+	end
+end
+TZ_Run({
+	{name = "field", run = function()
+		TZ_Check("the opponent is an AI of the US", ai ~= nil and AI_IsAIPlayer(ai) and Player_GetRaceName(ai) == "allies", "")
+		pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+		pcall(EGroup_SetInvulnerable, Player_GetEntities(ai), true)
+		Player_SetMaxPopulation(ai, CT_Personnel, 300)
+		for _, node in ipairs(NODES) do Player_CompleteUpgrade(ai, BP_GetUpgradeBlueprint("upgrade/" .. node .. ".lua")) end
+		if TZ_PART == "unguarded" then AI_DoString(ai, "TacticFilter_HedgefireCallIn = TacticFilter_TrivialAccept; TacticFilter_HedgefireSupplyDrop = TacticFilter_TrivialAccept") end
+		Util_CreateSquads(ai, sg, SQUAD, place)
+		SGroup_SetInvulnerable(sg, true)
+		since = World_GetGameTime()
+		Rule_AddInterval(AIDrops_Watch, 0.25)
+	end},
+	{name = "with plenty", poll = function() return (dropped() and seen[SUPPLIES] ~= nil) or World_GetGameTime() - since > PATIENCE end, timeout = PATIENCE + 30},
+	{name = "counted", wait = 1, run = function()
+		TZ_Check("with manpower to spare the AI has a gun or a crew dropped", dropped(), called())
+		TZ_Check("short of munitions, with fuel to spare, it has supplies dropped", seen[SUPPLIES] ~= nil, called())
+		purse = TIGHT
+	end},
+	{name = "the last call done", wait = 15, run = function() seen, since = {}, World_GetGameTime() end},
+	{name = "with little to spare", wait = QUIET, run = function()
+		TZ_Check("with little to spare it calls nothing", next(seen) == nil, called() .. " in " .. QUIET .. " s")
+	end},
+})

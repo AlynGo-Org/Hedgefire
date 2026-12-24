@@ -57,7 +57,7 @@ local SCENES = {
 			forbid = {"splash_damage\\shockwave]"}},
 		{id = "Granatwerfer 42 airburst barrage", squad = "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.lua", target = "infantry", distance = 45,
 			toggle = "abilities/panzer_elite_toggled_120mm_mortar_airburst.lua", toggle_cost = 50,
-			toggle_on = "ebps/props/granatewerfer_42_120mm_mortar.lua", ability = "abilities/axis_sync_mortar_barrage_120mm.lua",
+			toggle_on = "ebps/props/granatewerfer_42_120mm_mortar.lua", ability = "abilities/hedgefire_axis_sync_mortar_barrage_120mm_airburst.lua",
 			forbid = {"airburst_small_"}},
 	},
 }

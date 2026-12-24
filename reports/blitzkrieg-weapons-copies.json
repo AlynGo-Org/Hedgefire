@@ -3848,6 +3848,12 @@
       ]
     },
     {
+      "file": "abilities/panzer_elite_toggled_120mm_mortar_airburst.rgd",
+      "layers": [
+        "AI tactics"
+      ]
+    },
+    {
       "file": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
       "layers": [
         "veterancy",
@@ -5201,7 +5207,7 @@
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
-      "sha256": "8371ff0bae39629888013665d3ce08b6728d2522a9a8f2f439618c1b43dee443"
+      "sha256": "ecd9dfc5a38d1475d0166b2135908e0c2fabf9a7c7fed04b8a4bb6277b5908e9"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/weapon_crew_120mm.rgd",
@@ -5211,7 +5217,7 @@
     {
       "file": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
       "from": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
-      "sha256": "7212c4363112fb9815645fede975c96ae569858325ed381273f9235fea68afaf"
+      "sha256": "b7358556a5a272d32c925286dbfc76e18be4f69e4afb40fcefd9556f23dd6b50"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
@@ -5221,27 +5227,27 @@
     {
       "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
       "from": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_120mm.rgd",
-      "sha256": "ff56cfab8a00739b71aff15543e03534c748edd0e2b70619b1e2a410dfcf1660"
+      "sha256": "99197d388e3f0f7328d4b6d10d33b8cb8db5c5b2a69a1708376063b28f9517d4"
     },
     {
       "file": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
       "from": "sbps/races/axis/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
-      "sha256": "b1bc97bfe8c8122849ace38b5d061e66e1cb73aa6ac5d5a54559c7070615d44f"
+      "sha256": "d17b3208dcca50fc6067f61e6674c656afc76ecc19f422880a3f81c784db8b8d"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis_120mm.rgd",
-      "sha256": "184a872c8a278f283ea04af9fd13d095f6376b7efd979dfcdf7abcf48ddada65"
+      "sha256": "f825024e2e1c8f8bfcc2914089cd05855f304acda70c6b70a0fc842cae2f6379"
     },
     {
       "file": "abilities/axis_sync_mortar_barrage_120mm.rgd",
       "from": "abilities/axis_sync_mortar_barrage_120mm.rgd",
-      "sha256": "5b2875208f03afa12823e135fe463e4968f258af696c6e41589ad83c1cf79a88"
+      "sha256": "b1de940ff52c78facffbed2c2fdd2a5d8ee17e9e2c58a34317ee6a9a601209ce"
     },
     {
       "file": "abilities/panzer_elite_toggled_120mm_mortar_airburst.rgd",
       "from": "abilities/panzer_elite_toggled_120mm_mortar_airburst.rgd",
-      "sha256": "acd6210bfe11e8801c7bc3db7db8b3298466b15b7f70bc29c8ec4983ab0ab46e"
+      "sha256": "d1c75d252f4d3ff895c3e2ff0dd0819a3faacb592f1cee32765b11efceef77c5"
     },
     {
       "file": "weapon/axis/ballistic_weapon/mortar/grw42_120mm_mortar_airburst.rgd",
@@ -5372,6 +5378,16 @@
       "file": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage_incendiary.rgd",
       "from": "weapon/axis/ballistic_weapon/rockets/300mm_nebelwerfer_barrage_incendiary.rgd",
       "sha256": "ad8e517d6e309fd34d3d1c555b9a34f0fd22a69a2204737210cf4e54c62280a2"
+    },
+    {
+      "file": "upgrade/hedgefire_airburst_fuze.rgd",
+      "from": "upgrade/ability_lock_out.rgd",
+      "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
+    },
+    {
+      "file": "abilities/hedgefire_axis_sync_mortar_barrage_120mm_airburst.rgd",
+      "from": "abilities/axis_sync_mortar_barrage_120mm.rgd",
+      "sha256": "29ec390f8617926b52f74911dfee8da4a319c19a35b5689ba1e16996b2d00995"
     }
   ],
   "strings": [

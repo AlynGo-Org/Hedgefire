@@ -30662,7 +30662,7 @@
       "file": "abilities/commonwealth_churchill_reinf_tommys.rgd",
       "from": "abilities/commonwealth_churchill_reinf_tommys.rgd",
       "gates": 0,
-      "sha256": "c6e371f2d2912b8fa510f0e3a5cc81969e92925445de35109ab6a9eedc18a87e"
+      "sha256": "3aeebc8ac333dc2358e6e7df682a7583b6ad40552fbd8d736c1e36219536f3dd"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd",
@@ -35156,7 +35156,7 @@
       "file": "abilities/ally_reinforcement_ability_riflemen.rgd",
       "from": "abilities/ally_reinforcement_ability_riflemen.rgd",
       "gates": 0,
-      "sha256": "17fd45bd091ca49609822810bd1e487300e2318b400fcbabb4644a2c13551cee"
+      "sha256": "0e660d306463bed011aace8ca94658f1d1e156a306d3d646aed8c2656e1a3208"
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_bk_rifleman_squad_reinforcement.rgd",
@@ -36554,7 +36554,7 @@
       "file": "abilities/panzer_elite_stormtrooper_ability.rgd",
       "from": "abilities/panzer_elite_stormtrooper_ability.rgd",
       "gates": 0,
-      "sha256": "96131ca664882ad9ccd15a87e44155bcd32b38fa476a71c81ca0af822dcce991"
+      "sha256": "191c9cec79f3d8f913588c6012e0ab9324cabc1ad3973768ad309b3b46867c77"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_swss_squad.rgd",
@@ -36866,7 +36866,7 @@
       "file": "abilities/ally_paradrop_hq_airborne_sniper.rgd",
       "from": "abilities/ally_paradrop_hq_airborne_sniper.rgd",
       "gates": 0,
-      "sha256": "42646598a3c58008c439c58eaedea39b577f01c8c1705607e722b13fbb8f8a8d"
+      "sha256": "1d029c655a02f7cba0b39d14b2d3bee11e9c4f3598b50570914c9de2298c1d89"
     },
     {
       "file": "sbps/races/allies/soldiers/airborne_sniper_squad.rgd",
@@ -36884,7 +36884,7 @@
       "file": "abilities/ally_paradrop_hq_airborne_engineers.rgd",
       "from": "abilities/ally_paradrop_hq_airborne_engineers.rgd",
       "gates": 0,
-      "sha256": "993f807ef2125d42626f58022d653bd05acbe1e9c67ff2dd9ea8b4cb5fc24863"
+      "sha256": "72c86f7825b87d002ae536d70ef78f02d1f45a139356a353ea9be626bccd1f87"
     },
     {
       "file": "sbps/races/allies/soldiers/airborne_engineer_reinforcement.rgd",
@@ -37004,7 +37004,7 @@
       "file": "abilities/ally_paradrop_actual_57mm_at.rgd",
       "from": "abilities/ally_paradrop_actual_57mm_at.rgd",
       "gates": 0,
-      "sha256": "253804a8ec401ee88fca4924562938047cc51bdf97f33cd4388bff4f90225a37"
+      "sha256": "9604c510c24c3a6707de3e47cf25b2df28721bf27d697fa2d439662579714d05"
     },
     {
       "file": "upgrade/hedgefire_bk_allied_airborne_02.rgd",
@@ -37016,7 +37016,7 @@
       "file": "abilities/hedgefire_bk_ally_paradrop_ability_supplies.rgd",
       "from": "abilities/ally_paradrop_ability_supplies.rgd",
       "gates": 0,
-      "sha256": "4b046b5d1c185f573e1a1bbb554a2fa8babe21f54d32de52ec7330bbad56a6a5"
+      "sha256": "809946dc6cc6bd7917273e5225cf39f56db8e51ed051c4e7eca7f62a7dfb5cc3"
     },
     {
       "file": "ebps/props/supply_drop_ammunition_resource_2.rgd",
@@ -37028,7 +37028,7 @@
       "file": "abilities/ally_paradrop_m1a1_howitzer.rgd",
       "from": "abilities/ally_paradrop_m1a1_howitzer.rgd",
       "gates": 0,
-      "sha256": "040f9e7aaa417acf65c0ff882234bd850f3f62e3ebf58c83b2032d92dff3ca7e"
+      "sha256": "06471b0df0dc2602fefc26119a4cd519e3d24e1f8356e3b4bae1993de64b1d05"
     },
     {
       "file": "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad_paradrop.rgd",
@@ -37052,13 +37052,13 @@
       "file": "abilities/hedgefire_bk_ally_paradrop_57mm_at.rgd",
       "from": "abilities/ally_paradrop_57mm_at.rgd",
       "gates": 0,
-      "sha256": "da8e760f2438af0c3222053e3866a9e24fb7c1986b7c4eb9c75d7f8c38228cb3"
+      "sha256": "b030f6b8140ef9dcfbcdc88da6a9a4b407a9e999c049a0ed2c80bc9c4f268c76"
     },
     {
       "file": "abilities/hedgefire_bk_ally_paradrop_ability_airborne_mortar.rgd",
       "from": "abilities/ally_paradrop_ability_airborne_mortar.rgd",
       "gates": 0,
-      "sha256": "df34ff2c3c5eba5b1231e7c8ee2f796904abec0aceb1b56ed8f1a65ee74338aa"
+      "sha256": "54153528909cf737251829444667aeb79f566c0b97325ec102ae1fc874e62897"
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
@@ -37082,7 +37082,7 @@
       "file": "abilities/ally_paradrop_ability_airborne_mg.rgd",
       "from": "abilities/ally_paradrop_ability_airborne_mg.rgd",
       "gates": 0,
-      "sha256": "cb76ea7cf72b24a0962444b5445c780aa2e33b5ffd4584d1d718dbd0bc5d8317"
+      "sha256": "c0ddc47a371f5f697ffd0ad6fbd1787aa0431f7f08583bcd34af2c5c40fac7f4"
     },
     {
       "file": "ebps/races/allies/soldiers/airborne_engineer.rgd",
@@ -38828,7 +38828,7 @@
       "file": "abilities/commonwealth_securement_team_ability.rgd",
       "from": "abilities/commonwealth_securement_team_ability.rgd",
       "gates": 0,
-      "sha256": "15f8f719363c807cc2ac2dfad0e9101b4bcd1f33c69693a8fd17e77dc1d200e4"
+      "sha256": "30f120083d845fc1cc3b57e27c51872ab1a11ceb6454ab6604270e2493422a57"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_securement_team.rgd",
@@ -40040,7 +40040,7 @@
       "file": "abilities/panzer_elite_paradrop_heavy_weapons.rgd",
       "from": "abilities/panzer_elite_paradrop_heavy_weapons.rgd",
       "gates": 0,
-      "sha256": "a05d818648c8e58cbb65f3a9a86cb2e38c78c70f0b5a4fe686d167d4c8344bc2"
+      "sha256": "b604f96cf3abb5c2deb0502fe1acfb2ca78ba62306fb479ecc275522879b1ab2"
     },
     {
       "file": "ebps/props/supply_drop_pe_mortar.rgd",
@@ -40154,7 +40154,7 @@
       "file": "abilities/panzer_elite_paradrop_leig18.rgd",
       "from": "abilities/panzer_elite_paradrop_leig18.rgd",
       "gates": 0,
-      "sha256": "e4a812e75fcb647b4bad9c4cfe4c7416acfcd7f8a679bc67024be2dcdce5f96b"
+      "sha256": "1448fe2912bb16ee2947539f04dc6f6c83b790eedcd00dbb0e8703e471fd08b5"
     },
     {
       "file": "ebps/props/supply_drop_pe_leig18.rgd",
@@ -40190,7 +40190,7 @@
       "file": "abilities/panzer_elite_paradrop_luftwaffe_sniper.rgd",
       "from": "abilities/panzer_elite_paradrop_luftwaffe_sniper.rgd",
       "gates": 0,
-      "sha256": "2f0fd4b9ac671194d859856ec5ea2bbec20a7651bab9f0e4c6ffc33782ffcc20"
+      "sha256": "fb7bb32cde7fb2482dda078b1d41b03e8286e1a2d99cce07b7f178187d8a01ae"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd",

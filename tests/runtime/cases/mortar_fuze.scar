@@ -1,0 +1,158 @@
+-- Case: the airburst fuze of the Panzer Elite's 120 mm mortar (docs/blitzkrieg-weapons.md, "The 120 mm mortar's fuze"; docs/ai-usage.md).
+--   python scripts/run-runtime-test.py mortar_fuze --race axis_panzer_elite --enemy-race allies
+--   python scripts/run-runtime-test.py mortar_fuze --race allies --enemy-race axis_panzer_elite --win-condition zannihilate
+-- The player's mortar (the first line):
+-- 1. In a fight the fuze is switched and one second later the team is sent away: it goes, and on one lane it retreats. With Blitzkrieg's own switch
+--    it stayed on all five lanes (0 to 1 m, probe run 20261224T205221Z), where a team never switched went 26 to 30 m.
+-- 2. The switch costs its 50 munitions and changes which barrage can be fired: without the fuze the plain one and not the airburst, with it the
+--    other way round, at 35 munitions each; and the shells of both reach the enemy.
+-- The AI's mortar (the second line), the opponent thinking for itself:
+-- 3. With a full purse it takes the fuze and fires the airburst barrage (90 to 205 s after its team was put there: at first an AI has other work for it);
+-- 4. a new team, with munitions for a barrage and few beside, fires the plain one and leaves the fuze. While the condition stood in the tactic's demand
+--    alone the AI took it with 60 munitions, 36 s after its barrage (probe_ai_barrage_purse, run 20261224T223749Z).
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1500
+
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local function ability(name) return BP_GetAbilityBlueprint("abilities/" .. name .. ".lua") end
+local FUZE, PLAIN, AIRBURST = ability("panzer_elite_toggled_120mm_mortar_airburst"), ability("axis_sync_mortar_barrage_120mm"), ability("hedgefire_axis_sync_mortar_barrage_120mm_airburst")
+local TEAM = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.lua")
+local RIFLES, JEEP = BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), BP_GetSquadBlueprint("sbps/races/allies/vehicles/jeep_squad.lua")
+local FUZE_PRICE, BARRAGE_PRICE = 50, 35
+local function first(sg) return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+local function away(a, b) return World_DistancePointToPoint(a, b) end
+local function still(sg) for _, set in ipairs({Squad_SetRetaliationPlan, Squad_SetReactionPlan}) do pcall(set, first(sg), "empty-plan") end end
+local steps = {}
+
+-- 1 and 2.
+local LANES = {{z = -50}, {z = 0}, {z = 50}, {z = 75}, {z = 100, retreat = true}}
+local SHOTS = {
+	{name = "without the fuze", z = -32, refused = AIRBURST, fired = PLAIN},
+	{name = "with the fuze", z = 40, fuze = true, refused = PLAIN, fired = AIRBURST},
+}
+local function put(one, name, prey, team_at, prey_at)
+	one.sg, one.prey = SGroup_Create("tz_mf_" .. name), SGroup_Create("tz_mf_prey_" .. name)
+	Util_CreateSquads(me, one.sg, TEAM, TZ_NearStart(team_at, one.z))
+	Util_CreateSquads(enemy, one.prey, prey, TZ_NearStart(prey_at, one.z))
+	SGroup_SetInvulnerable(one.sg, true)
+	still(one.prey)
+end
+-- The enemy under a barrage: healed whenever a shell hurt him, and counted.
+function MortarFuze_Hits()
+	for _, shot in ipairs(SHOTS) do
+		local prey = shot.prey and first(shot.prey)
+		if prey and Squad_GetHealthPercentage(prey) < 0.995 then
+			shot.hits = (shot.hits or 0) + 1
+			SGroup_SetAvgHealth(shot.prey, 1.0)
+		end
+	end
+end
+local function purse() return Player_GetResource(me, RT_Munition) end
+if Player_GetRaceName(me) == "axis_panzer_elite" then
+	TZ_Append(steps, {
+		{name = "a fight on every lane", run = function()
+			AI_Enable(enemy, false)
+			FOW_RevealAll()
+			Player_SetResource(me, RT_Munition, 5000)
+			Modify_PlayerResourceRate(me, RT_Munition, 0)
+			for _, lane in ipairs(LANES) do
+				put(lane, "lane_" .. lane.z, JEEP, 95, 125)
+				SGroup_SetInvulnerable(lane.prey, true)
+				Cmd_Attack(lane.sg, lane.prey)
+			end
+		end},
+		{name = "the fuze", wait = 16, run = function()
+			for _, lane in ipairs(LANES) do Cmd_Ability(lane.sg, FUZE) end
+		end},
+		{name = "sent away a second later", wait = 1, run = function()
+			for _, lane in ipairs(LANES) do
+				local squad = first(lane.sg)
+				lane.from, lane.on, lane.fights = Squad_GetPosition(squad), Squad_IsDoingAbility(squad, FUZE), Squad_IsAttacking(squad, 16)
+				if lane.retreat then Cmd_Retreat(lane.sg) else Cmd_Move(lane.sg, TZ_NearStart(65, lane.z)) end
+			end
+		end},
+		{name = "gone", wait = 20, run = function()
+			for _, lane in ipairs(LANES) do
+				local went = away(lane.from, Squad_GetPosition(first(lane.sg)))
+				TZ_Check("lane " .. lane.z .. ": the team " .. (lane.retreat and "retreats" or "moves") .. " after its fuze is switched in a fight", lane.on and lane.fights and went > 15,
+					string.format("%.0f m; fuze %s, firing %s", went, tostring(lane.on), tostring(lane.fights)))
+				SGroup_DestroyAllSquads(lane.sg)
+				SGroup_DestroyAllSquads(lane.prey)
+			end
+		end},
+		{name = "two teams set up", wait = 1, run = function()
+			for i, shot in ipairs(SHOTS) do
+				put(shot, "shot_" .. i, RIFLES, 75, 120)
+				SGroup_SetInvulnerable(shot.prey, 0.2)
+			end
+			Rule_AddInterval(MortarFuze_Hits, 0.25)
+		end},
+	})
+	for _, shot in ipairs(SHOTS) do
+		local before = 0
+		local function order(what) before = purse() Cmd_Ability(shot.sg, what, TZ_NearStart(120, shot.z)) end
+		TZ_Append(steps, {
+			{name = shot.name .. ": ready", wait = 12, run = function() before = purse() if shot.fuze then Cmd_Ability(shot.sg, FUZE) end end},
+			{name = shot.name .. ": the other barrage asked", wait = 3, run = function()
+				if shot.fuze then TZ_Check("the fuze costs its price", math.abs(before - purse() - FUZE_PRICE) < 0.5, string.format("%.0f munitions", before - purse())) end
+				order(shot.refused)
+			end},
+			{name = shot.name .. ": its own barrage asked", wait = 3, run = function()
+				TZ_Check(shot.name .. ": the other barrage is refused", purse() == before and not Squad_IsDoingAbility(first(shot.sg), shot.refused), string.format("%.0f munitions", before - purse()))
+				shot.hits = 0
+				order(shot.fired)
+			end},
+			{name = shot.name .. ": fires", wait = 3, run = function()
+				TZ_Check(shot.name .. ": its own barrage is taken at its price", math.abs(before - purse() - BARRAGE_PRICE) < 0.5 and Squad_IsDoingAbility(first(shot.sg), shot.fired), string.format("%.0f munitions", before - purse()))
+			end},
+			{name = shot.name .. ": lands", wait = 25, run = function() TZ_Check(shot.name .. ": the barrage reaches the enemy", shot.hits > 0, shot.hits .. " times hurt") end},
+		})
+	end
+end
+
+-- 3 and 4.
+if Player_GetRaceName(enemy) == "axis_panzer_elite" then
+	local ai, sg, preys, munitions, seen, since = enemy, SGroup_Create("tz_mf_ai"), {}, nil, {}, 0
+	local WATCH, LEAVES, POOR, RICH = 300, 75, 100, 1500
+	function MortarFuze_Watch()
+		if munitions ~= nil then Player_SetResource(ai, RT_Munition, munitions) end
+		local squad = first(sg)
+		if squad == nil or away(Squad_GetPosition(squad), TZ_NearStart(95, 0)) > 40 then
+			SGroup_DestroyAllSquads(sg)
+			Util_CreateSquads(ai, sg, TEAM, TZ_NearStart(95, 0))
+			SGroup_SetInvulnerable(sg, true)
+			return
+		end
+		for name, what in pairs({fuze = FUZE, plain = PLAIN, airburst = AIRBURST}) do
+			if seen[name] == nil and Squad_IsDoingAbility(squad, what) then seen[name] = World_GetGameTime() - since end
+		end
+	end
+	local function after(name) return seen[name] and string.format("%s after %.0f s", name, seen[name]) or name .. " never" end
+	TZ_Append(steps, {
+		{name = "the AI's mortar before an enemy group", run = function()
+			FOW_RevealAll()
+			pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+			for i = 1, 3 do
+				preys[i] = SGroup_Create("tz_mf_group_" .. i)
+				Util_CreateSquads(me, preys[i], RIFLES, TZ_NearStart(55, 8 * i - 16))
+				SGroup_SetInvulnerable(preys[i], true)
+				still(preys[i])
+			end
+			munitions, since = RICH, World_GetGameTime()
+			Rule_AddInterval(MortarFuze_Watch, 0.5)
+		end},
+		{name = "the fuze and its barrage", poll = function() return seen.airburst ~= nil or World_GetGameTime() - since > WATCH end, timeout = WATCH + 30},
+		{name = "munitions for one barrage", wait = 1, run = function()
+			TZ_Check("an AI with munitions for both takes the fuze and fires the airburst barrage", seen.fuze ~= nil and seen.airburst ~= nil, after("fuze") .. ", " .. after("airburst") .. ", " .. after("plain"))
+			SGroup_DestroyAllSquads(sg)
+			seen, munitions, since = {}, POOR, World_GetGameTime()
+		end},
+		{name = "the plain barrage alone", wait = LEAVES, run = function()
+			TZ_Check("an AI with few munitions fires the plain barrage and leaves the fuze", seen.plain ~= nil and seen.fuze == nil, after("plain") .. ", " .. after("fuze"))
+		end},
+	})
+end
+TZ_Check("a Panzer Elite player is in the game", table.getn(steps) > 0, "")
+TZ_Run(steps)

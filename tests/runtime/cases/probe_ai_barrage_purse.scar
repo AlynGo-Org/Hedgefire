@@ -1,0 +1,55 @@
+-- Probe (docs/ai-usage.md): how many munitions an AI must hold before its mortar fires a barrage of 35, and before the Panzer Elite's takes its fuze (50).
+--   python scripts/run-runtime-test.py probe_ai_barrage_purse --race allies --enemy-race axis_panzer_elite --win-condition zannihilate
+-- A 120 mm mortar of an AI that thinks for itself stands before a group of the tester's; its purse is held at each amount for PATIENCE seconds, first with
+-- the fuze out of its reach (Hedgefire's condition told to ask for more than it ever has), then with it.
+-- Runs: 20261224T223749Z, the condition in the tactic's demand: the fuze taken after 33 to 36 s in every round of the first half from 160 munitions on (at
+-- 60 and 110, the first two and a half minutes, the team did nothing at all), so that a demand refuses nothing. 225916Z, the condition in its filter: never in the first
+-- half, after 10 to 36 s in four rounds of the second. The plain barrage came within 2 s from 60 munitions on.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 2400
+local me, ai = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then ai = World_GetPlayerAt(i) end end
+local function ability(name) return BP_GetAbilityBlueprint("abilities/" .. name .. ".lua") end
+local WHAT = {fuze = ability("panzer_elite_toggled_120mm_mortar_airburst"), plain = ability("axis_sync_mortar_barrage_120mm"), airburst = ability("hedgefire_axis_sync_mortar_barrage_120mm_airburst")}
+local TEAM, RIFLES = BP_GetSquadBlueprint("sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.lua"), BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua")
+local PURSES, PATIENCE = {60, 110, 160, 220, 300, 500, 1000}, 75
+local sg, munitions, seen, since = SGroup_Create("tz_pbp_team"), nil, {}, 0
+local function first() return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+function ProbePurse_Tick()
+	if munitions == nil then return end
+	Player_SetResource(ai, RT_Munition, munitions)
+	local squad = first()
+	if squad == nil or World_DistancePointToPoint(Squad_GetPosition(squad), TZ_NearStart(95, 0)) > 40 then
+		SGroup_DestroyAllSquads(sg)
+		Util_CreateSquads(ai, sg, TEAM, TZ_NearStart(95, 0))
+		SGroup_SetInvulnerable(sg, true)
+		return
+	end
+	for name, what in pairs(WHAT) do if seen[name] == nil and Squad_IsDoingAbility(squad, what) then seen[name] = World_GetGameTime() - since end end
+end
+local steps = {{name = "field", run = function()
+	FOW_RevealAll()
+	pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+	for i = 1, 3 do
+		local prey = SGroup_Create("tz_pbp_prey_" .. i)
+		Util_CreateSquads(me, prey, RIFLES, TZ_NearStart(55, 8 * i - 16))
+		SGroup_SetInvulnerable(prey, true)
+		for _, set in ipairs({Squad_SetRetaliationPlan, Squad_SetReactionPlan}) do pcall(set, SGroup_GetSpawnedSquadAt(prey, 1), "empty-plan") end
+	end
+	Rule_AddInterval(ProbePurse_Tick, 0.5)
+end}}
+for _, fuze in ipairs({false, true}) do
+	table.insert(steps, {name = fuze and "with the fuze" or "without the fuze", run = function() AI_DoString(ai, "hedgefire_fuze.munition = " .. (fuze and 0 or 1000000)) end})
+	for _, purse in ipairs(PURSES) do
+		TZ_Append(steps, {
+			{name = purse .. ": held", wait = 1, run = function() SGroup_DestroyAllSquads(sg) munitions, seen, since = purse, {}, World_GetGameTime() end},
+			{name = purse .. ": seen", wait = PATIENCE, run = function()
+				local parts = {}
+				for _, name in ipairs({"plain", "fuze", "airburst"}) do table.insert(parts, name .. " " .. (seen[name] and string.format("after %.0f s", seen[name]) or "never")) end
+				TZ_Log("info", (fuze and "fuze open, " or "no fuze, ") .. purse .. " munitions: " .. table.concat(parts, ", "))
+			end},
+		})
+	end
+end
+TZ_Run(steps)
