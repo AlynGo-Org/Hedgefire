@@ -1,0 +1,110 @@
+-- Case: what the AI's officers call by the engine's own tactics (docs/ai-usage.md, docs/officers-and-retreat-points.md), for the army of the opponent.
+--   python scripts/run-runtime-test.py ai_officer_calls --race axis --enemy-race allies_commonwealth --win-condition zannihilate
+--   (and --enemy-race allies, axis_panzer_elite)
+-- The opponent thinks for itself, with a full purse, the points of its half of the map and its officers on that ground.
+-- 1. Each call comes: the HQ glider and the Captain's Heavy Weapon Squad, the Ranger Captain's Riflemen, the Hauptsturmfuehrer's Brandenburgers.
+-- 2. The glider lands on the AI's own ground away from its base, and one at a time: none comes while it stands; gone, another comes.
+-- An AI function an order names and no script defines stops the AI ("Fatal AI Error"), and the runner ends the run: the glider's demand was one
+-- (20261224T163318Z, before the first second was over).
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 1800
+
+local me, ai = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then ai = World_GetPlayerAt(i) end end
+local race = Player_GetRaceName(ai)
+-- officers and what they wait for (upgrades, structures); calls: name, the squad it brings, or structure.
+local ARMIES = {
+	allies_commonwealth = {officers = {"lieutenant", "captain"}, upgrades = {"allies_cw/commonwealth_building_captain_upgrade"}, calls = {
+		{"the HQ glider", structure = "allies_commonwealth/buildings/glider_fhq"}, {"the Heavy Weapon Squad", squad = "allies_commonwealth/soldiers/tommy_securement_team"}}},
+	allies = {officers = {"hedgefire_bk_command_platoon"}, upgrades = {"allied_infantry"}, stands = {"support_weapons"}, calls = {
+		{"the Captain's Riflemen", squad = "allies/soldiers/hedgefire_bk_rifleman_squad_reinforcement"}}},
+	axis_panzer_elite = {officers = {"hauptsturmfuehrer_squad"}, upgrades = {"pe_tank_destroyer"}, calls = {
+		{"the Brandenburgers", squad = "axis_panzer_elite/soldiers/panzer_grenadier_swss_squad"}}},
+}
+local army = ARMIES[race]
+local WATCH, PATIENCE = 170, 360
+local home = Player_GetStartingPosition(ai)
+local side = home.x > 0 and -1 or 1
+local steps, most, asked, wanted = {}, 0, 0, nil
+local function owned(what)
+	local found, id = {}, BP_GetID(what)
+	EGroup_ForEach(Player_GetEntities(ai), function(gid, idx, one) if BP_GetID(Entity_GetBlueprint(one)) == id then table.insert(found, one) end end)
+	return found
+end
+local function squads(what)
+	local count, id = 0, BP_GetID(what)
+	SGroup_ForEach(Player_GetSquads(ai), function(gid, idx, one) if BP_GetID(Squad_GetBlueprint(one)) == id then count = count + 1 end end)
+	return count
+end
+-- The farthest place of the AI's own ground on its way to the middle of the map.
+local function place(aside)
+	for _, away in ipairs({90, 80, 70, 60, 50, 40}) do
+		local at = World_Pos(home.x + side * away, home.y, home.z + aside)
+		if World_IsInSupply(ai, at) then return at, away end
+	end
+	return World_Pos(home.x + side * 30, home.y, home.z + aside), 30
+end
+function AIOfficerCalls_Purse()
+	for _, resource in ipairs({RT_Manpower, RT_Munition}) do if Player_GetResource(ai, resource) < 1500 then Player_SetResource(ai, resource, 1500) end end
+	if wanted ~= nil then most = math.max(most, table.getn(owned(wanted))) end
+end
+table.insert(steps, {name = "field", run = function()
+	TZ_Check("the opponent is an AI whose officers call", ai ~= nil and AI_IsAIPlayer(ai) and army ~= nil, race)
+	pcall(EGroup_SetInvulnerable, Player_GetEntities(me), true)
+	pcall(EGroup_SetInvulnerable, Player_GetEntities(ai), true)
+	Player_SetMaxPopulation(ai, CT_Personnel, 300)
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(ai, resource, 1500) end
+	for _, upgrade in ipairs(army.upgrades) do Player_CompleteUpgrade(ai, BP_GetUpgradeBlueprint("upgrade/" .. upgrade .. ".lua")) end
+	for i, structure in ipairs(army.stands or {}) do
+		local eg = EGroup_Create("tz_aioc_stand_" .. i)
+		Util_CreateEntities(ai, eg, BP_GetEntityBlueprint("ebps/races/" .. race .. "/buildings/" .. structure .. ".lua"), World_Pos(home.x + side * 25, home.y, home.z - 45), 1)
+		EGroup_SetInvulnerable(eg, true)
+	end
+	local mine = Player_GetStartingPosition(me)
+	for i = 0, World_GetNumEntities() - 1 do
+		local one = World_GetEntity(i)
+		if Entity_IsStrategicPoint(one) and World_DistancePointToPoint(Entity_GetPosition(one), home) < World_DistancePointToPoint(Entity_GetPosition(one), mine) then Entity_InstantCaptureStrategicPoint(one, ai) end
+	end
+end})
+table.insert(steps, {name = "officers", wait = 3, run = function()
+	for i, name in ipairs(army.officers) do
+		local sg, at, away = SGroup_Create("tz_aioc_officer_" .. i), place(12 * i - 18)
+		Util_CreateSquads(ai, sg, BP_GetSquadBlueprint("sbps/races/" .. race .. "/soldiers/" .. name .. ".lua"), at)
+		SGroup_SetInvulnerable(sg, true)
+		TZ_Log("info", name .. " stands " .. away .. " m from the AI's base")
+	end
+	asked = World_GetGameTime()
+	Rule_AddInterval(AIOfficerCalls_Purse, 2)
+end})
+local function lands(label, glider)
+	TZ_Append(steps, {
+		{name = label .. ": lands", poll = function() return table.getn(owned(glider)) > 0 end, timeout = PATIENCE},
+		{name = label .. ": looked at", wait = 3, run = function()
+			local one = owned(glider)[1]
+			local from = one and World_DistancePointToPoint(Entity_GetPosition(one), home) or 0
+			TZ_Check(label .. ": the AI's officer calls it", one ~= nil, string.format("after %.0f s, %.0f m from the base", World_GetGameTime() - asked, from))
+			TZ_Check(label .. ": on the AI's own ground, away from the base", one ~= nil and from >= 40 and World_IsInSupply(ai, Entity_GetPosition(one)), "")
+			wanted, most = glider, table.getn(owned(glider))
+		end},
+	})
+end
+for _, call in ipairs(army and army.calls or {}) do
+	if call.structure then
+		local glider = BP_GetEntityBlueprint("ebps/races/" .. call.structure .. ".lua")
+		lands(call[1], glider)
+		TZ_Append(steps, {{name = call[1] .. ": one at a time", wait = WATCH, run = function()
+			TZ_Check(call[1] .. ": none comes while it stands", most == 1, most .. " at most in " .. WATCH .. " s")
+			for _, one in ipairs(owned(glider)) do Entity_Destroy(one) end
+			asked = World_GetGameTime()
+		end}})
+		lands(call[1] .. ", the next", glider)
+	else
+		local squad = BP_GetSquadBlueprint("sbps/races/" .. call.squad .. ".lua")
+		TZ_Append(steps, {
+			{name = call[1] .. ": come", poll = function() return squads(squad) > 0 end, timeout = PATIENCE},
+			{name = call[1] .. ": counted", wait = 1, run = function() TZ_Check(call[1] .. ": the AI's officer calls them", squads(squad) > 0, squads(squad) .. " squads by second " .. string.format("%.0f", World_GetGameTime())) end},
+		})
+	end
+end
+TZ_Run(steps)

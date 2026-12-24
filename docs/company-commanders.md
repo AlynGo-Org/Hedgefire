@@ -114,7 +114,8 @@ On the decisions above. The calls marked *ruling* are the agent's; the owner may
 
 - **One officer for three doctrines.** Blitzkrieg has a Terror officer of its own; here the stock officer takes the orders a node gives
   (`added_orders`): the Defensive Doctrine's Feuerleit Barrage and the Terror Doctrine's binoculars, shout and experience aura, each shown
-  once its node is bought.
+  once its node is bought. Since 2026-12-24 Blitzkrieg's own Terror officer is here,
+  in his place, with these orders ([officers-and-retreat-points.md](officers-and-retreat-points.md#as-built-2026-12-24)).
 - **The HQ's orders.** Blitzkrieg moved the Manpower Blitz and the Fuel Supplies from the army's bar to the HQ (cells 8 and 10 here, beside
   the phases and the repair); the AI gives them by the orders rule (`supplies`, [ai-usage.md](ai-usage.md)), as the stock AI reads only the bar.
 - **What the stock game gave freely and Blitzkrieg puts behind a node waits for it**: the StuG IV and the Panther, made for the Blitzkrieg
@@ -174,6 +175,8 @@ nodes). The owner's scene: `--play company_commanders --race allies --enemy-race
 
 Plan and run record: [2026-12-17-company-commanders-british.md](plans/2026-12-17-company-commanders-british.md). What it adds to the US's way:
 
+- **One Commando glider and one Tetrarch glider of a player's stand at a time**, as in Blitzkrieg: the condition was lost in the copies until 2026-12-24. The Wehrmacht's fire direction counts the emplaced
+  howitzer too since then.
 - **What choosing a company gives** (`doctrine_grants`): the Royal Commandos start with both glider switches set, as in Blitzkrieg.
 - **Orders on stock units** (`added_orders`, `added_weapons`, `order_changes`): the 25-pounder's and the Priest's airburst, the Captain's Victor Target
   for the mortars. An order names the weapon mount it fires from: the mount must hold its weapon, or the engine refuses it in silence.

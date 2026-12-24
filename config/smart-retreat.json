@@ -1,5 +1,5 @@
 {
-  "note": "Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the vehicles left out but the British trucks (they move and are often at the front: the half-tracks, Blitzkrieg's WC54 ambulance), the engineer squads (marked in their squad data, scripts/lib/smart-retreat.js, so that the engine module's retreat choice leaves them the stock retreat to their HQ), and the upgrades that tell a truck's and a house's state. The SCAR module publishes the active points to the engine module, which chooses a retreat's nearest one; the Replacement Depot refills at the same points.",
+  "note": "Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade; a glider while it stands in its player's territory, or supplied territory), the vehicles left out but the British trucks (they move and are often at the front: the half-tracks, Blitzkrieg's WC54 ambulance), the engineer squads (marked in their squad data, scripts/lib/smart-retreat.js, so that the engine module's retreat choice leaves them the stock retreat to their HQ), and the upgrades that tell a truck's and a house's state. The SCAR module publishes the active points to the engine module, which chooses a retreat's nearest one; the Replacement Depot refills at the same points.",
   "settings": {
     "interval_seconds": 0.25
   },
@@ -10,7 +10,8 @@
   "conversions": [
     "upgrade/convert_ambient_building.rgd",
     "upgrade/convert_ambient_building_panzer_elite.rgd",
-    "upgrade/convert_ambient_building_sp_church.rgd"
+    "upgrade/convert_ambient_building_sp_church.rgd",
+    "upgrade/convert_ambient_building_airborne.rgd"
   ],
   "points": [
     {
@@ -1339,6 +1340,11 @@
       "kind": "always"
     },
     {
+      "blueprint": "ebps/races/allies/buildings/barracks_airborne.rgd",
+      "radius": 20,
+      "kind": "always"
+    },
+    {
       "blueprint": "ebps/races/allies/buildings/hq.rgd",
       "radius": 25,
       "kind": "always"
@@ -1414,6 +1420,16 @@
       "kind": "always"
     },
     {
+      "blueprint": "ebps/races/allies_commonwealth/buildings/glider.rgd",
+      "radius": 25,
+      "kind": "supply"
+    },
+    {
+      "blueprint": "ebps/races/allies_commonwealth/buildings/glider_fhq.rgd",
+      "radius": 25,
+      "kind": "territory"
+    },
+    {
       "blueprint": "ebps/races/allies_commonwealth/buildings/glider_grounded.rgd",
       "radius": 25,
       "kind": "always"
@@ -1429,9 +1445,19 @@
       "kind": "always"
     },
     {
+      "blueprint": "ebps/races/allies_commonwealth/buildings/glider_tetrarch.rgd",
+      "radius": 25,
+      "kind": "supply"
+    },
+    {
       "blueprint": "ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider.rgd",
       "radius": 20,
       "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider_tetrarch.rgd",
+      "radius": 25,
+      "kind": "territory"
     },
     {
       "blueprint": "ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd",

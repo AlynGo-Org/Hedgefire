@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import hashlib
 import json
 import os
 import re
@@ -46,6 +47,8 @@ PLAY_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-nomovies', '-forceactive'
 RUNS = KIT / 'reports' / 'runtime'
 # The player's own window size while a scene runs in its window (play_window.py).
 DISPLAY_RECORD = RUNS / 'display-settings.json'
+# The signature of the files manage.py check last found right (deployment_ok).
+CHECKED = RUNS / 'deployment-checked.json'
 BOOTSTRAP = GAME / 'localexec.lua'
 BOOTSTRAP_HEADER = '-- Hedgefire runtime test bootstrap.'
 # The scripted front end for one run, also in the game folder: the command line stays short.
@@ -143,13 +146,46 @@ def session_logs(prefix: str, since: datetime) -> list[Path]:
     return [Path(path) for written, path in sorted(found) if datetime.fromtimestamp(written, timezone.utc) >= since]
 
 
+def checked_files() -> tuple[list[Path], list[Path]]:
+    """The folders and the single files manage.py check reads."""
+    baseline = json.loads((KIT / 'reports' / 'original-baseline.json').read_text(encoding='utf-8'))
+    return ([KIT / 'workspace', GAME / 'Hedgefire'],
+            [*sorted(GAME.glob('Hedgefire*.module')), EXECUTABLE, STOCK_EXECUTABLE, KIT / 'reports' / 'executable.json',
+             *(GAME / item['path'] for item in baseline)])
+
+
+def deployment_signature() -> str:
+    """The name, size and time of every one of those files. The times of a folder's files come with its listing, so that the
+    mod's thousands are not opened."""
+    folders, files = checked_files()
+    digest = hashlib.sha256()
+    while folders:
+        with os.scandir(folders.pop()) as entries:
+            for entry in sorted(entries, key=lambda one: one.name):
+                if entry.is_dir():
+                    folders.append(Path(entry.path))
+                else:
+                    digest.update(f'{entry.path}|{entry.stat().st_size}|{entry.stat().st_mtime_ns}\n'.encode())
+    for path in files:
+        seen = path.stat() if path.is_file() else None
+        digest.update(f'{path}|{seen and seen.st_size}|{seen and seen.st_mtime_ns}\n'.encode())
+    return digest.hexdigest()
+
+
 def deployment_ok() -> None:
-    """The deployed mod must match the source, or the test would run stale data."""
+    """The deployed mod must match the source, or the test would run stale data. The comparison reads every file twice over
+    (nine minutes on a busy computer), so it is made once and again only when one of the files changed."""
+    signature = deployment_signature()
+    if CHECKED.is_file() and json.loads(CHECKED.read_text(encoding='utf-8'))['signature'] == signature:
+        return
     result = subprocess.run([sys.executable, str(KIT / 'scripts' / 'manage.py'), 'check'],
                             capture_output=True, text=True, check=False)
     report = json.loads(result.stdout[result.stdout.index('{'):]) if '{' in result.stdout else {}
     if not report.get('ok'):
         raise RuntimeError(f'manage.py check failed; deploy first: {report.get("problems") or result.stderr.strip()}')
+    CHECKED.parent.mkdir(parents=True, exist_ok=True)
+    CHECKED.write_text(json.dumps({'signature': signature, 'checked': datetime.now(timezone.utc).isoformat(timespec='seconds')}) + '\n',
+                       encoding='utf-8')
 
 
 def game_relative(path: Path) -> str:

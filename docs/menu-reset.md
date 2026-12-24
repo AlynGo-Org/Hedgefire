@@ -13,10 +13,10 @@ Every building with a page of its own, in every army:
 
 | Army | Weapon pages ([weapon-production.md](weapon-production.md#1-pages)) | Blitzkrieg's vehicle submenu ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md)) |
 | --- | --- | --- |
-| US | Supply Yard | Motor Pool, Tank Depot |
+| US | Supply Yard | Motor Pool, Tank Depot; a converted house (its second page of guns and jeeps) |
 | British | HQ truck | HQ truck, Field Support truck, Armoured Command truck |
-| Wehrmacht | Kampfkraft Centre | Krieg Barracks, Sturm Armory |
-| Panzer Elite | Logistik Kompanie | Logistik Kompanie, Panzer Artillerie Kommand, Panzerjäger Kommand |
+| Wehrmacht | Kampfkraft Centre | Krieg Barracks, Sturm Armory; a converted house |
+| Panzer Elite | Logistik Kompanie | Logistik Kompanie, Panzer Artillerie Kommand, Panzerjäger Kommand; a converted house |
 
 Not squads with a submenu of their own (two of Blitzkrieg's, called in by abilities). What the pages queued goes on
 being made: only the page closes.

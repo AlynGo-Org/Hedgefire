@@ -2,8 +2,8 @@
   "ok": true,
   "design": "docs/ai-usage.md",
   "settings": "config/ai-usage.json",
-  "tactics": 73,
-  "squads": 190,
+  "tactics": 85,
+  "squads": 216,
   "unreachable": [
     {
       "squad": "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd",
@@ -16,6 +16,7 @@
   ],
   "planes": [
     "ebps/races/allies/vehicles/p47_thunderbolt.rgd",
+    "ebps/races/allies/vehicles/p47_thunderbolt_ap.rgd",
     "ebps/races/allies/vehicles/p47_thunderbolt_bombs.rgd",
     "ebps/races/allies/vehicles/p47_thunderbolt_recon.rgd",
     "ebps/races/allies/vehicles/p47_thunderbolt_recon_direct_drive_test.rgd",
@@ -86,12 +87,24 @@
     {
       "file": "abilities/pe_overdrive.rgd",
       "sha256": "c4f55c2dacb287759cd08097bf4295c2807c6e472d1f1db6390cbe4cc1f94673"
+    },
+    {
+      "file": "abilities/hedgefire_ai_glider_fhq.rgd",
+      "sha256": "1189d3ff3e7af89c3315c3f91951d18d0f2cd466ef3bb97e28e73b88c6e11512"
+    },
+    {
+      "file": "abilities/hedgefire_ai_commonwealth_air_strike_ability_at_commandos.rgd",
+      "sha256": "8bb0428fe986f143ac2ce4936bf32fb4a7e5a5211eb38d92358ebf851e2bb445"
+    },
+    {
+      "file": "abilities/hedgefire_ai_panzer_elite_air_strike_ability_bombing_stuka_cmd.rgd",
+      "sha256": "4197dcb1b6d4e45f03db176c341738de337afb59a1dc8a9f960061ead093cefa"
     }
   ],
   "data_files": [
     {
       "file": "Data/scar/hedgefire_ai_orders.scar",
-      "sha256": "53a206c194b52b43252e81a07309329ced87bc9011b34edf92dfa140853abf59"
+      "sha256": "c3bd1e320e0d17aaaabbee363a56a538b2b57617666c783ca544f7ae566bc3be"
     },
     {
       "file": "Data/scar/scarutil.scar",

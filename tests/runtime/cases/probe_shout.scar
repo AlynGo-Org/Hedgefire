@@ -1,0 +1,71 @@
+-- Probe: how the Volkssturm's suppression falls with the Terror Officer near them, with and without his shout and its node, and what a package leaves on
+-- the squad that bought it (docs/officers-and-retreat-points.md). Wehrmacht.
+--   python scripts/run-runtime-test.py probe_shout --race axis --enemy-race allies
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+
+local me = Game_GetLocalPlayer()
+local S = "sbps/races/axis/soldiers/"
+local SHOUT, MP40 = BP_GetAbilityBlueprint("abilities/axis_suppression_cancel.lua"), BP_GetUpgradeBlueprint("upgrade/axis/items/axis_squad_item_mp40_volkssturm.lua")
+local ITEM = BP_GetSlotItemBlueprint("slot_item/axis_mp40_smg.lua")
+local volks, officer = SGroup_Create("tz_ps_volks"), SGroup_Create("tz_ps_officer")
+local function men() return SGroup_GetSpawnedSquadAt(volks, 1) end
+local steps, seen, since = {}, nil, 0
+function ProbeShout_Look()
+	if seen ~= nil then table.insert(seen, string.format("%.1f:%.2f", World_GetGameTime() - since, Squad_GetSuppression(men()))) end
+end
+local function sample(name, act)
+	TZ_Append(steps, {
+		{name = name, wait = 6, run = function()
+			SGroup_SetSuppression(volks, 1)
+			seen, since = {}, World_GetGameTime()
+			if act then act() end
+		end},
+		{name = name .. ": seen", wait = 6, run = function()
+			TZ_Log("info", name .. ": " .. table.concat(seen, " ") .. "; doing it: " .. tostring(SGroup_CountSpawned(officer) > 0 and Squad_IsDoingAbility(SGroup_GetSpawnedSquadAt(officer, 1), SHOUT)))
+			seen = nil
+			SGroup_SetSuppression(volks, 0)
+		end},
+	})
+end
+local function shout() Cmd_Ability(officer, SHOUT) end
+local function buy(name)
+	local munition = 0
+	TZ_Append(steps, {
+		{name = name, wait = 1, run = function()
+			munition = Player_GetResource(me, RT_Munition)
+			Cmd_Upgrade(volks, MP40, 1, false)
+		end},
+		{name = name .. ": seen", wait = 25, run = function()
+			TZ_Log("info", string.format("%s: paid %.0f, items %d, mark %s", name, munition - Player_GetResource(me, RT_Munition), Squad_GetNumSlotItem(men(), ITEM), tostring(Squad_HasUpgrade(men(), MP40))))
+		end},
+	})
+end
+TZ_Append(steps, {{name = "field", wait = 2, run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 5000) end
+	Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/axis_propaganda.lua"))
+	Util_CreateSquads(me, volks, BP_GetSquadBlueprint(S .. "volksstrum_squad.lua"), TZ_NearStart(30, 20))
+	Rule_AddInterval(ProbeShout_Look, 0.5)
+end}})
+sample("no officer")
+buy("MP40s before the node")
+TZ_Append(steps, {{name = "the officer", wait = 4, run = function() Util_CreateSquads(me, officer, BP_GetSquadBlueprint(S .. "officer_squad_propaganda.lua"), TZ_NearStart(30, 36)) end}})
+sample("the officer near")
+sample("the shout before its node", shout)
+TZ_Append(steps, {{name = "the nodes", wait = 3, run = function()
+	for _, node in ipairs({"axis_propaganda_23", "axis_propaganda_13"}) do
+		for _, name in ipairs({node, "hedgefire_bk_" .. node}) do
+			local ok, found = pcall(BP_GetUpgradeBlueprint, "upgrade/" .. name .. ".lua")
+			if ok and found ~= nil then
+				Player_CompleteUpgrade(me, found)
+				TZ_Log("info", "node " .. name .. ": " .. tostring(Player_HasUpgrade(me, found)))
+			end
+		end
+	end
+end}})
+sample("the officer near, with the node")
+sample("the shout with its node", shout)
+buy("MP40s with the node")
+TZ_Run(steps)

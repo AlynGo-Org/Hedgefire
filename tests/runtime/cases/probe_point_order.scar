@@ -1,0 +1,59 @@
+-- Probe: why the AI's officer never set his retreat point (ai_orders --part officers, run 20261224T090504Z: three orders given, nothing paid), while the player's
+-- does (officers). US: the Ranger Captain, the tester's own and no AI at work, gets the order in four ways; the points on the field, what was paid and the active
+-- command are logged every half second for 7 s:
+--   1 at his own position (as scripts/templates/ai-orders.scar gives it), 2 at a place 3 m off, 3 at 3 m while he follows a squad, 4 at 3 m with the order to
+--   follow in the same moment after it.
+-- Measured (run 20261224T090959Z): 1, 2 and 3 set the point (50 munitions, 3.5 s); 4 sets none and costs nothing: the order to follow, given before the point
+-- stands, takes it back. The rule leaves the officer alone for 6 s now.
+-- Run: python scripts/run-runtime-test.py probe_point_order --race allies --enemy-race axis --game-option SLOC=1 --win-condition zannihilate
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local function sbp(name) return BP_GetSquadBlueprint("sbps/races/allies/soldiers/" .. name .. ".lua") end
+local POINT, SET = BP_GetEntityBlueprint("ebps/races/allies/buildings/allies_retreat_point.lua"), BP_GetAbilityBlueprint("abilities/ally_captain_place_retreat_point.lua")
+local captain, friend = SGroup_Create("tz_ppo_captain"), SGroup_Create("tz_ppo_friend")
+local function him() return SGroup_GetSpawnedSquadAt(captain, 1) end
+local function points()
+	local found = {}
+	EGroup_ForEach(Player_GetEntities(me), function(gid, idx, one) if BP_GetID(Entity_GetBlueprint(one)) == BP_GetID(POINT) then table.insert(found, one) end end)
+	return found
+end
+local follow = nil
+for _, entry in ipairs(Hedgefire_AIOrders and Hedgefire_AIOrders.orders or {}) do
+	if entry.follow and BP_GetID(entry.squad) == BP_GetID(sbp("hedgefire_bk_command_platoon")) then follow = entry.follow.ability end
+end
+local steps = {{name = "field", wait = 2, run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	FOW_RevealAll()
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 9000) Modify_PlayerResourceRate(me, resource, 0) end
+	TZ_Check("he has an order to follow", follow ~= nil, "")
+end}}
+local WAYS = {"at his own position", "3 m off", "3 m off, following", "3 m off, then told to follow"}
+for way, name in ipairs(WAYS) do
+	local paid, trail, began, last = 0, {}, 0, 0
+	TZ_Append(steps, {
+		{name = name .. ": men", wait = 3, run = function()
+			for _, one in ipairs(points()) do Entity_Kill(one) end
+			SGroup_DestroyAllSquads(captain)
+			SGroup_DestroyAllSquads(friend)
+			Util_CreateSquads(me, captain, sbp("hedgefire_bk_command_platoon"), TZ_NearStart(66, 0))
+			Util_CreateSquads(me, friend, sbp("rifleman_squad"), TZ_NearStart(74, 6))
+		end},
+		{name = name .. ": before", wait = way == 3 and 6 or 11, run = function() if way == 3 then Cmd_Ability(captain, follow, friend) end end},
+		{name = name .. ": ordered", run = function()
+			local here = Squad_GetPosition(him())
+			paid, trail, began, last = Player_GetResource(me, RT_Munition), {}, World_GetGameTime(), 0
+			Cmd_Ability(captain, SET, way == 1 and here or World_Pos(here.x, here.y, here.z + 3))
+			if way == 4 then Cmd_Ability(captain, follow, friend) end
+		end},
+		{name = name .. ": looked at", poll = function()
+			local now = World_GetGameTime()
+			if now - last >= 0.5 then last = now table.insert(trail, tostring(Squad_GetActiveCommand(him()))) end
+			return now - began > 7
+		end, timeout = 12},
+		{name = name, run = function() TZ_Log("info", string.format("%s: %d points, %.0f munitions paid; commands %s", name, table.getn(points()), paid - Player_GetResource(me, RT_Munition), table.concat(trail, " "))) end},
+	})
+end
+TZ_Append(steps, {{name = "end", run = function() TZ_Check("probe ran", true, "") end}})
+TZ_Run(steps)

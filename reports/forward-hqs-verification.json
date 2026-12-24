@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "design": "docs/officers-and-retreat-points.md#forward-headquarters",
+  "settings": "config/forward-hqs.json",
+  "files": [
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_fhq_jeep_50cal_armored_squad.rgd",
+      "copy_of": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+      "sha256": "347b8dce4492e7e6ecd305c87c890a8b646891cea10bf6248dd443ff3f2eb902"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_fhq_tommy_squad.rgd",
+      "copy_of": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+      "sha256": "7f055e1d6cc18b096c1c27330c98eb784c758174c6fd55c4cadd63bd87ba5b73"
+    }
+  ],
+  "runtime_test": "python scripts/run-runtime-test.py forward_hqs --race <race> (tests/runtime/cases/forward_hqs.scar)"
+}

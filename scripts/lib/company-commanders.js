@@ -13,7 +13,7 @@
 // seeds(): per army, what the build copies: its trees (and with them their nodes), abilities, the orders its nodes open on
 //   stock units, and entities.
 // stockFiles(resolvePath): the stock files this feature alone writes, changed: each army's race blueprint (its trees, the
-//   army-wide abilities, the limit of command points), the doctrine upgrades that grant something (config
+//   army-wide abilities, the limit of command points, what its converted houses make), the doctrine upgrades that grant something (config
 //   doctrine_grants) and the tuning table of the points' prices.
 // regate(relative, data): a stock file around the trees, null for another file. Of config regates: a requirement on a stock
 //   node names Blitzkrieg's node that opens the same, or its company where Blitzkrieg asks for the doctrine alone; with null, where
@@ -21,7 +21,8 @@
 //   freely and Blitzkrieg behind a node takes that requirement (shown once it holds). Of config added_orders: a unit takes the orders a
 //   node opens on it (a soldier, a building or a squad), of added_weapons the weapon one fires, of added_upgrades the upgrades a node opens, and of
 //   added_actions what such an upgrade does where the unit itself holds it, of added_types and added_extensions (the stock tanks and infantry) the
-//   unit types and extensions of Blitzkrieg's version it lacks, of stopped_orders the orders Blitzkrieg ends where the unit retreats or boards; a stock squad a node lets take points gets Blitzkrieg's extension
+//   unit types and extensions of Blitzkrieg's version it lacks, of stopped_orders the orders Blitzkrieg ends where the unit retreats or boards, of takes what a
+//   stock file takes from Blitzkrieg's version of it, by table and slot (the retreat to the Captain), of hold_items the item a structure gives the squad inside; a stock squad a node lets take points gets Blitzkrieg's extension
 //   for it. The build menus (scripts/lib/build-menus.js). Applied twice it changes nothing more. scripts/lib/blitzkrieg-vehicles.js calls it in its apply;
 //   build-crew-flight.js (the guns) and build-ai-usage.js (the stock orders it writes) call it themselves.
 // gateSquad(relative, data): a stock squad of config node_squads, which its building makes freely in the stock game and
@@ -35,22 +36,24 @@ const lib = require('./rgd-edit');
 const commandCards = require('./command-cards');
 const buildMenus = require('./build-menus');
 const localization = require('./localization');
+const forwardHqs = require('./forward-hqs');
 
 const config = lib.readConfig('company-commanders.json');
 // Blitzkrieg's orders on the stock tanks (docs/blitzkrieg-remaining.md, group 1; config/stock-tank-orders.json): additions to stock units as
 // a node's are, kept in a file of their own and joined to their army's here, so that the same build writes and checks them. The infantry's
-// (group 2; config/stock-infantry-orders.json) the same way; its orders keep the page of the card Blitzkrieg shows them on (config/command-cards.json).
-// The defences and the building research (groups 5 and 6; config/defences-and-research.json) too, with structures of their own and their references.
+// (group 2; config/stock-infantry-orders.json) the same way; its orders and the officers' keep the page of the card Blitzkrieg shows them on (config/command-cards.json).
+// The defences and the building research (groups 5 and 6; config/defences-and-research.json) too, with structures of their own and their references, and the
+// officers with the squads' orders to gather at them (group 4; config/officers.json).
 const TANK_KINDS = ['added_orders', 'added_upgrades', 'added_weapons', 'applied_upgrades', 'added_actions', 'added_types', 'added_extensions', 'stopped_orders'];
 const infantryOrders = new Set();
 const byStockPath = new Set();  // additions that are the stock file itself, though Blitzkrieg changed it
-for (const name of ['stock-tank-orders.json', 'stock-infantry-orders.json', 'defences-and-research.json']) for (const [army, spec] of Object.entries(lib.readConfig(name).armies)) {
+for (const name of ['stock-tank-orders.json', 'stock-infantry-orders.json', 'defences-and-research.json', 'officers.json']) for (const [army, spec] of Object.entries(lib.readConfig(name).armies)) {
   const into = config.armies[army];
   assert(into, `config/${name}: no army ${army} in config/company-commanders.json`);
-  if (name === 'stock-infantry-orders.json') for (const order of Object.values(spec.added_orders ?? {}).flat()) infantryOrders.add(order);
+  if (['stock-infantry-orders.json', 'officers.json'].includes(name)) for (const order of Object.values(spec.added_orders ?? {}).flat()) infantryOrders.add(order);
   into.from_blitzkrieg.push(...(spec.from_blitzkrieg ?? []));
   into.entities.push(...(spec.entities ?? []));
-  for (const kind of ['references', 'order_changes', 'names', 'helps', 'regates', 'node_changes']) {
+  for (const kind of ['references', 'order_changes', 'names', 'helps', 'regates', 'node_changes', 'takes', 'hold_items']) {
     for (const [file, value] of Object.entries(spec[kind] ?? {})) {
       into[kind] ??= {};
       assert(!(file in into[kind]), `config/${name} ${kind}: ${file} is in config/company-commanders.json`);
@@ -157,6 +160,7 @@ function stockFiles() {
       free.value = toRef(copyPath(ability));
     }
     lib.setField(lib.field(bag, 'resource_max_cap').value, 'command', config.command_limit);
+    forwardHqs.applyRace(spec.race, data);
     files.push({relative: spec.race, data});
     // What choosing a company gives in Blitzkrieg (the Royal Commandos' glider lands with a Sten squad until the player says otherwise).
     for (const [doctrine, upgrades] of Object.entries(spec.doctrine_grants ?? {})) {
@@ -193,8 +197,11 @@ const addedExtensions = new Map(armies.flatMap(([, spec]) => Object.entries(spec
 // The orders Blitzkrieg's version of a unit ends as it retreats (a squad's squad_retreat_ext) or as a squad boards it (a carrier's
 // hold_ext): without it a squad that holds its position never retreats (seen 2026-12-22).
 const stoppedOrders = new Map(armies.flatMap(([, spec]) => Object.entries(spec.stopped_orders ?? {})));
-const added = relative => addedOrders.has(relative) || addedUpgrades.has(relative) || addedActions.has(relative) || capturers.has(relative) || appliedUpgrades.has(relative)
-  || addedTypes.has(relative) || addedExtensions.has(relative) || stoppedOrders.has(relative);
+const takes = new Map(armies.flatMap(([, spec]) => Object.entries(spec.takes ?? {})));
+// The item a structure gives a squad while it is inside (config hold_items: the slit trenches', which opens the thrown mine).
+const holdItems = new Map(armies.flatMap(([, spec]) => Object.entries(spec.hold_items ?? {})));
+const added = relative => takes.has(relative) || addedOrders.has(relative) || addedUpgrades.has(relative) || addedActions.has(relative) || capturers.has(relative) || appliedUpgrades.has(relative)
+  || addedTypes.has(relative) || addedExtensions.has(relative) || stoppedOrders.has(relative) || holdItems.has(relative);
 const addedWeapons = new Map(armies.flatMap(([, spec]) => Object.entries(spec.added_weapons ?? {})));
 // An upgrade a squad holds from the start in Blitzkrieg (squad_upgrade_apply_ext: the M10's HVAP rounds).
 const appliedUpgrades = new Map(armies.flatMap(([, spec]) => Object.entries(spec.applied_upgrades ?? {})));
@@ -239,6 +246,7 @@ function regate(relative, data) {
     assert(free, `${relative}: no free action for the capture switch`);
     free.value = structuredClone(capturers.get(relative).off);
   }
+  if (takes.has(relative)) takeParts(relative, data);
   if (addedOrders.has(relative)) addOrders(relative, data);
   if (addedUpgrades.has(relative)) addUpgrades(relative, data);
   if (appliedUpgrades.has(relative)) applyUpgrades(relative, data);
@@ -246,6 +254,7 @@ function regate(relative, data) {
   if (addedTypes.has(relative)) addTypes(relative, data);
   if (addedExtensions.has(relative)) addExtensions(relative, data);
   if (stoppedOrders.has(relative)) stopOrders(relative, data);
+  if (holdItems.has(relative)) holdItem(relative, data);
   const carded = [commandCards.edit(relative, data), commandCards.applyUnit(relative, data), buildMenus.apply(relative, data)].some(Boolean);
   if (nodeAbilities.has(relative)) gateAbility(relative, data);
   const map = regates.get(relative);
@@ -385,6 +394,35 @@ function addExtensions(relative, data) {
     data.entries.push(copy);
   }
 }
+// What a stock file takes from Blitzkrieg's version of it, each in a free slot of the same table.
+function takeParts(relative, data) {
+  for (const [route, slots] of Object.entries(takes.get(relative))) for (const slot of slots) {
+    const table = lib.fieldAt(data, route.split('.')).value;
+    const theirs = structuredClone(get(route.split('.').reduce(get, blitzkrieg(relative)), slot));
+    assert(theirs, `${relative}: Blitzkrieg's version has no ${route} ${slot}`);
+    toCopies(theirs);
+    const wanted = JSON.stringify(lib.canonical(theirs));
+    if (table.entries.some(entry => entry.value?.entries && JSON.stringify(lib.canonical(entry.value)) === wanted)) continue;
+    const free = table.entries.find(entry => /(required_none|no_action)\.lua$/.test(entry.value?.reference ?? ''));
+    assert(free, `${relative}: no free slot in ${route} for Blitzkrieg's ${slot}`);
+    free.value = theirs;
+  }
+}
+// The item goes with being inside, as Blitzkrieg's own trucks give theirs (aboard 1, on foot 0: probe_shared_cell, 2026-12-24). Its trenches give it to a
+// soldier within 1 m of their middle, which reached nobody inside, and an item given so stays with a squad that walks on.
+function holdItem(relative, data) {
+  const item = toRef(holdItems.get(relative));
+  for (const entry of get(get(get(data, 'action_apply_ext'), 'actions'), 'ability_actions')?.entries ?? []) {
+    if (/\\target\.lua$/.test(entry.value?.reference ?? '') && JSON.stringify(entry.value).includes(JSON.stringify(item).slice(1, -1))) entry.value = lib.instance('action\\ability_action\\no_action.lua');
+  }
+  const table = lib.fieldAt(data, ['hold_ext', 'on_loaded_squad_actions', 'critical_actions']).value;
+  const slots = table.entries.filter(entry => /^action_\d+$/.test(entry.name)).sort((a, b) => (a.name < b.name ? -1 : 1));
+  if (slots.some(entry => get(entry.value, 'slot_item') === item)) return;
+  const free = slots.find(entry => /no_action\.lua$/.test(entry.value?.reference ?? ''));
+  assert(free, `${relative}: no free action for the item its men hold`);
+  free.value = lib.instance('action\\critical_action\\slot_item_apply.lua');
+  lib.setField(free.value, 'slot_item', item);
+}
 // The end of an order, in a free action of the table where Blitzkrieg's version has it.
 function stopOrders(relative, data) {
   const STOP = 'action\\ability_action\\stop_ability_action.lua';
@@ -465,4 +503,4 @@ const paged = order => infantryOrders.has(order) || commandCards.config.copies[o
 // A variant's own source: the stock order with what this library changes in it.
 const stockOrder = relative => { const data = stockData(relative); regate(relative, data); return data; };
 
-module.exports = {texts, paged, stockOrder, gateSquad, changeNode, replacedNode, nodeSquadFiles: () => [...nodeSquads].sort(), config, nodeArmy, nodesOf, treeOf, seeds, fromBlitzkrieg, stockFiles, regate, regateFiles: () => [...new Set([...regates.keys(), ...nodeAbilities, ...addedOrders.keys(), ...addedUpgrades.keys(), ...addedActions.keys(), ...capturers.keys(), ...appliedUpgrades.keys(), ...addedTypes.keys(), ...addedExtensions.keys(), ...stoppedOrders.keys(), ...commandCards.files(), ...buildMenus.files()])].sort(), copyPath};
+module.exports = {texts, paged, stockOrder, gateSquad, changeNode, replacedNode, nodeSquadFiles: () => [...nodeSquads].sort(), config, nodeArmy, nodesOf, treeOf, seeds, fromBlitzkrieg, stockFiles, regate, regateFiles: () => [...new Set([...takes.keys(), ...regates.keys(), ...nodeAbilities, ...addedOrders.keys(), ...addedUpgrades.keys(), ...addedActions.keys(), ...capturers.keys(), ...appliedUpgrades.keys(), ...addedTypes.keys(), ...addedExtensions.keys(), ...stoppedOrders.keys(), ...holdItems.keys(), ...commandCards.files(), ...buildMenus.files()])].sort(), copyPath};

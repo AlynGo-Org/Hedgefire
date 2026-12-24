@@ -50,6 +50,7 @@
     "ebps/races/axis/vehicles/howitzer.rgd",
     "ebps/races/axis/vehicles/howitzer_single.rgd",
     "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+    "ebps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
     "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
     "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
     "ebps/races/axis_panzer_elite/vehicles/hedgefire_bk_88mm_flak_36_at.rgd"
@@ -213,6 +214,7 @@
     "sbps/races/axis_panzer_elite/soldiers/mortar_section.rgd",
     "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
     "sbps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
+    "sbps/races/axis_panzer_elite/vehicles/50mm_pak38_fhq.rgd",
     "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
     "sbps/races/axis_panzer_elite/vehicles/88_flak_squad.rgd",
     "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_88_flak_squad.rgd"
@@ -346,6 +348,7 @@
     "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
     "sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.rgd",
     "sbps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
+    "sbps/races/axis_panzer_elite/vehicles/50mm_pak38_fhq.rgd",
     "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
     "sbps/races/axis_panzer_elite/vehicles/88_flak_squad.rgd",
     "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_88_flak_squad.rgd"

@@ -10,6 +10,9 @@
 -- 2. The rest, where the army has it: a second page shown and hidden, a support vehicle that follows, a trap on a point, a
 --    Tank Commander aboard, a Goliath that goes off.
 -- 3. A building's supply order (the Wehrmacht HQ); 4. a building's order aimed at the enemy (the Panzer Elite HQ's butterfly bombs).
+-- 5. An officer sets his retreat point behind a fight; a squad shot at, hurt but whole, gathers there (--part officers: 5 and 6 alone).
+-- 5a. An officer's plane, called by his player: the Commando Captain's Typhoon, the Luftwaffe command squad's Stuka (--part strikes: 5a alone).
+-- 6. The forward Airborne HQ's strafing run, smoke and inspiration against an enemy near it, and the squads it drops.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 3000
@@ -40,7 +43,7 @@ local TRUCK = ALLIED and "sbps/races/axis/vehicles/motorcycle_squad.lua" or "sbp
 
 local stands = {}
 for _, entry in ipairs(rule and rule.orders or {}) do
-	if entry.stands and army(entry.squad) and (TZ_PART == nil or string.find(short(entry.squad), TZ_PART, 1, true)) then table.insert(stands, entry) end
+	if entry.stands and army(entry.squad) and (TZ_PART == nil or string.find(short(entry.squad), TZ_PART, 1, true)) and TZ_PART ~= "officers" then table.insert(stands, entry) end
 end
 local steps = {
 	{name = "ready", run = function()
@@ -179,6 +182,8 @@ local function free_page()
 end
 local paged, follower, trapper, boarder, burster = free_page(), plain("follow"), plain("trap"), entry_with("board"), entry_with("burst")
 local function given(kind) return rule.given[kind] or 0 end
+local ALONE = TZ_PART == "officers" or TZ_PART == "strikes"
+if ALONE then paged, follower, trapper, boarder, burster = nil, nil, nil, nil, nil end
 if paged then
 	local sg, before = nil, 0
 	TZ_Append(steps, {
@@ -268,7 +273,7 @@ table.insert(steps, {name = "counted", run = function()
 	TZ_Check("the rule still runs", Rule_Exists(Hedgefire_AIOrders_Tick), "")
 end})
 -- 3. A building's supply order (the Wehrmacht HQ's Manpower Blitz and Fuel Supplies): given while the AI lacks what it gives.
-if rule and table.getn(rule.supplies or {}) > 0 and race == "axis" then
+if rule and table.getn(rule.supplies or {}) > 0 and race == "axis" and not ALONE then
 	local before, gained = 0, {}
 	TZ_Append(steps, {
 		{name = "supplies: short", run = function()
@@ -291,7 +296,7 @@ if rule and table.getn(rule.supplies or {}) > 0 and race == "axis" then
 	})
 end
 -- 4. A building's order aimed at the enemy (the Panzer Elite HQ's butterfly bombs): given at an enemy squad the AI sees near its HQ.
-if rule and race == "axis_panzer_elite" then
+if rule and race == "axis_panzer_elite" and not ALONE then
 	local before, munition, spent = 0, 0, 0
 	TZ_Append(steps, {
 		{name = "strikes: an enemy near", run = function()
@@ -311,6 +316,137 @@ if rule and race == "axis_panzer_elite" then
 		{name = "strikes: checked", run = function()
 			TZ_Check("the AI's HQ drops its butterfly bombs on an enemy it sees", given("strike") > before and spent >= 50,
 				string.format("%d orders; %.0f munitions spent", given("strike") - before, spent))
+		end},
+	})
+end
+-- 5. A retreat point and the squads that gather at it.
+local function owned_structure(blueprint)
+	local found = nil
+	EGroup_ForEach(Player_GetEntities(ai), function(gid, idx, one) if BP_GetID(Entity_GetBlueprint(one)) == BP_GetID(blueprint) then found = one end end)
+	return found
+end
+-- The army's line infantry where it can (a machine gun section hides from its attacker or pins him, and is never shot at: ai_orders British, run 20261224T151734Z).
+local LINE = {rifleman_squad = true, tommy_squad = true, grenadier_squad = true, panzer_grenadier_squad = true}
+local function gatherer(what)
+	local found = nil
+	for _, entry in ipairs(rule and rule.orders or {}) do
+		if entry.gathers and entry.point == nil and army(entry.squad) then
+			for _, gather in ipairs(entry.gathers) do for _, place in ipairs(gather.to) do
+				if BP_GetID(place) == BP_GetID(what) and (found == nil or LINE[short(entry.squad)]) then found = entry end
+			end end
+		end
+	end
+	return found
+end
+local pointer = entry_with("point")
+if pointer and (TZ_PART == nil or TZ_PART == "officers") then
+	local officer, friend, prey, before, munition, ran = nil, nil, nil, 0, 0, false
+	TZ_Append(steps, {
+		{name = "a point: put", run = function()
+			before = given("point")
+			Player_SetResource(ai, RT_Munition, 2000)
+			munition = 2000
+			officer = spawn(ai, pointer.squad, at(66, 0), "tz_aio_officer")
+			friend = spawn(ai, BP_GetSquadBlueprint(FRIEND), at(74, 6), "tz_aio_friend")
+			prey = spawn(me, BP_GetSquadBlueprint(PREY), at(104, 6), "tz_aio_enemy")
+			for _, sg in ipairs({officer, friend, prey}) do SGroup_SetInvulnerable(sg, true) end
+			Cmd_Attack(friend, prey)
+			Cmd_Attack(prey, friend)
+		end},
+		{name = "a point: set", poll = function() return owned_structure(pointer.point.what) ~= nil end, timeout = 90},
+		{name = "a point: checked", wait = 1, run = function()
+			TZ_Check("the AI's officer sets a retreat point behind the fight", owned_structure(pointer.point.what) ~= nil and given("point") > before,
+				string.format("%s; %d orders; %.0f munitions", short(pointer.squad), given("point") - before, munition - Player_GetResource(ai, RT_Munition)))
+			SGroup_DestroyAllSquads(friend)
+			SGroup_DestroyAllSquads(prey)
+		end},
+	})
+	local entry, sg = gatherer(pointer.point.what), nil
+	if entry then TZ_Append(steps, {
+		{name = "gathering: put", wait = 3, run = function()
+			before = given("gather")
+			sg = spawn(ai, entry.squad, at(125, 0), "tz_aio_gather")
+			prey = spawn(me, BP_GetSquadBlueprint(PREY), at(150, 0), "tz_aio_enemy")
+			SGroup_SetInvulnerable(prey, true)
+			SGroup_SetInvulnerable(sg, true)
+			Cmd_Attack(prey, sg)
+		end},
+		{name = "gathering: whole and hurt", wait = 4, run = function()
+			local squad = first(sg)
+			TZ_Log("info", short(entry.squad) .. ": " .. Squad_Count(squad) .. " of " .. Squad_GetMax(squad) .. " men, unhurt; gathered " .. (given("gather") - before) .. " times")
+			TZ_Check("a squad that is unhurt stays", given("gather") == before, "")
+			for i = 0, Squad_Count(squad) - 1 do Entity_SetHealth(Squad_EntityAt(squad, i), 0.4) end
+		end},
+		{name = "gathering: runs", poll = function()
+			local squad = first(sg)
+			if squad == nil then return true end
+			if Squad_IsRetreating(squad) then ran = true end
+			return ran and not Squad_IsRetreating(squad)
+		end, timeout = 90},
+		{name = "gathering: checked", wait = 1, run = function()
+			local point, squad = owned_structure(pointer.point.what), first(sg)
+			local away = point and squad and World_DistancePointToPoint(Squad_GetPosition(squad), Entity_GetPosition(point)) or 999
+			TZ_Check("the AI's hurt squad gathers at the point", ran and given("gather") > before and away < 20, string.format("%s; %d orders; %.0f m from it", short(entry.squad), given("gather") - before, away))
+			for _, one in ipairs({sg, prey, officer}) do SGroup_DestroyAllSquads(one) end
+			if point then Entity_Destroy(point) end
+		end},
+	}) end
+end
+-- 5a. An officer's plane.
+local striker = entry_with("pass")
+if striker and (TZ_PART == nil or TZ_PART == "officers" or TZ_PART == "strikes") then
+	local officer, prey, before, lowest = nil, nil, 0, 2000
+	TZ_Append(steps, {
+		{name = "a plane: put", run = function()
+			before = given("pass")
+			Player_CompleteUpgrade(ai, striker.pass.needs)
+			officer = spawn(ai, striker.squad, at(66, 0), "tz_aio_striker")
+			prey = spawn(me, BP_GetSquadBlueprint(PREY), at(100, 0), "tz_aio_enemy")
+			for _, sg in ipairs({officer, prey}) do SGroup_SetInvulnerable(sg, true) end
+		end},
+		{name = "a plane: no veteran yet", wait = 12, run = function()
+			TZ_Check("an officer below the rank calls no plane", Squad_GetVeterancyRank(first(officer)) < striker.pass.rank and given("pass") == before, "")
+			local tries = 0
+			while Squad_GetVeterancyRank(first(officer)) < striker.pass.rank and tries < 400 do Squad_IncreaseVeterancyExperience(first(officer), 50, false, true) tries = tries + 1 end
+			Player_SetResource(ai, RT_Munition, 2000)
+		end},
+		{name = "a plane: called", poll = function()
+			lowest = math.min(lowest, Player_GetResource(ai, RT_Munition))
+			return given("pass") > before and lowest < 1900
+		end, timeout = 60},
+		{name = "a plane: checked", wait = 1, run = function()
+			TZ_Check("the AI's veteran officer calls his plane", given("pass") > before and lowest < 1900, string.format("%s, rank %d; %d orders; %.0f munitions", short(striker.squad), Squad_GetVeterancyRank(first(officer)), given("pass") - before, 2000 - lowest))
+			for _, one in ipairs({officer, prey}) do SGroup_DestroyAllSquads(one) end
+		end},
+	})
+end
+-- 6. The forward Airborne HQ.
+if rule and race == "allies" and (TZ_PART == nil or TZ_PART == "officers") then
+	local hq, prey, strikes, drops, spent, came = EGroup_CreateIfNotFound("tz_aio_hq"), nil, 0, 0, 0, {}
+	TZ_Append(steps, {
+		{name = "Airborne HQ: put", run = function()
+			strikes, drops = given("strike"), given("drop")
+			Player_CompleteUpgrade(ai, BP_GetUpgradeBlueprint("upgrade/allied_airborne.lua"))
+			for _, resource in ipairs({RT_Manpower, RT_Munition}) do Player_SetResource(ai, resource, 3000) end
+			Util_CreateEntities(ai, hq, BP_GetEntityBlueprint("ebps/races/allies/buildings/barracks_airborne.lua"), at(60, 0), 1)
+			EGroup_SetInvulnerable(hq, true)
+			prey = spawn(me, BP_GetSquadBlueprint(PREY), at(82, 0), "tz_aio_enemy")
+			SGroup_SetInvulnerable(prey, true)
+		end},
+		{name = "Airborne HQ: at work", poll = function()
+			spent = math.max(spent, 3000 - Player_GetResource(ai, RT_Munition))
+			for _, drop in ipairs(rule.drops) do SGroup_ForEach(Player_GetSquads(ai), function(gid, idx, one) if BP_GetID(Squad_GetBlueprint(one)) == BP_GetID(drop.brings) then came[short(drop.brings)] = true end end) end
+			local all = true
+			for _, drop in ipairs(rule.drops) do if not came[short(drop.brings)] then all = false end end
+			return all and spent >= 280
+		end, timeout = 240},
+		{name = "Airborne HQ: checked", run = function()
+			local names = {}
+			for name in pairs(came) do table.insert(names, name) end
+			TZ_Check("the AI's Airborne HQ strafes, smokes and inspires", spent >= 280, string.format("%d orders, %.0f munitions", given("strike") - strikes, spent))
+			TZ_Check("the AI's Airborne HQ drops its three squads", table.getn(names) == table.getn(rule.drops), string.format("%d orders: %s", given("drop") - drops, table.concat(names, ", ")))
+			SGroup_DestroyAllSquads(prey)
+			EGroup_DestroyAllEntities(hq)
 		end},
 	})
 end

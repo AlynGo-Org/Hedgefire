@@ -3,7 +3,8 @@
 Group 4 of [what Blitzkrieg has and Hedgefire does not](blitzkrieg-remaining.md#4-officers-and-retreat-points), with the forward Airborne HQ and the HQ
 glider that groups 3 and 5 left for it, designed together with [smart retreat](smart-retreat.md).
 
-Status: **proposed on 2026-12-23, approved by the owner on 2026-12-24** with all three recommendations below. Nothing of it is built yet.
+Status: **proposed on 2026-12-23, approved by the owner on 2026-12-24** with all three recommendations below, and **[built](#as-built-2026-12-24) the same day**
+([plan and runs](plans/2026-12-24-officers-and-forward-hqs.md)).
 
 ## What Blitzkrieg has
 
@@ -18,8 +19,8 @@ One of each at a time.
 | US | Ranger Captain with two Rangers | Barracks, after the Weapons Support Center; a forward HQ of the Infantry Company | 250, 0 | nothing (the Airborne Company's HQ squad came with its tree) |
 | British | Lieutenant with two guards | HQ truck | 150, 15 | the stock Lieutenant alone (250, 15), up to three |
 | British | Captain | Field Support Truck | 200, 20 | the stock Captain (300, 35) |
-| Wehrmacht | Officer | Quarters: Defensive and Blitzkrieg Doctrines | 260, 0 | the stock Officer (260, 0) in the Sturm Armory |
-| Wehrmacht | Officer with two guards | Quarters: Terror Doctrine, in his place | 260, 0 | nothing |
+| Wehrmacht | Officer | Quarters, after the Krieg Barracks: Defensive and Blitzkrieg Doctrines | 260, 0 | the stock Officer (260, 0) in the Sturm Armory |
+| Wehrmacht | Officer with two guards | Quarters, after the Krieg Barracks: Terror Doctrine, in his place | 260, 0 | nothing |
 | Panzer Elite | Hauptsturmführer with two Stormtroopers | Kampfgruppe Kompanie, after the Logistik Kompanie's upgrade | 400, 0 | nothing (the Luftwaffe's command squad came with its tree) |
 
 What they do, beside Hold Position, Sprint, binoculars and following a squad at a distance:
@@ -87,3 +88,81 @@ The recommended answer to each question.
 | What the Retreat button does when an officer or a retreat point is nearer than a place that reinforces | unchanged; or the retreat point too counts as a target | unchanged: a squad that retreats wants men, and the order beside it is for gathering |
 | The stock officers | gain Blitzkrieg's orders and auras, own numbers stay; or stay stock | gain them, as the stock tanks and infantry did |
 | Converted houses | Blitzkrieg's longer lists; or the stock ones | Blitzkrieg's |
+
+## As built (2026-12-24)
+
+Settings: [config/officers.json](../config/officers.json), joined to the commander trees' as the last groups' are (`scripts/lib/company-commanders.js`), for the officers,
+their orders, the points and the squads' orders to gather; [config/forward-hqs.json](../config/forward-hqs.json) with `scripts/lib/forward-hqs.js` for the houses, the Airborne
+HQ and the glider; the cells in [config/command-cards.json](../config/command-cards.json). Only what differs from Blitzkrieg's description above is told here.
+
+### Officers
+
+| Army | Officer | Men | Manpower, seconds | Made in | Waits for |
+| --- | --- | --- | --- | --- | --- |
+| US | Ranger Captain | 3 | 250, 19 | Barracks (7); a converted house of the Infantry Company | the Weapons Support Center; one |
+| Wehrmacht | Officer of the Terror Doctrine | 3 | 260, 25 | Quarters (9), in the stock Officer's place, whose button hides with that doctrine | the Krieg Barracks; one |
+| Panzer Elite | Hauptsturmführer | 3 | 400, 38 | Kampfgruppe Kompanie, second page (3) | the Logistik Kompanie's upgrade; one |
+
+- **Numbers.** Prices are Blitzkrieg's, times on the stock scale (the stock Officer's over Blitzkrieg's); an officer has the stock Officer's 140 hit points, his guards those of their kind.
+- **The stock Officer** gains the auras (the Defensive Doctrine's for his sector), Hold Position, Sprint, following and a retreat point, with a second page for what his first has no
+  room for. The orders the Terror tree gave him on 2026-12-17 (binoculars, "Get up and fight", more experience) went to the man they belong to. The stock **Captain** and
+  **Lieutenant** gain the HQ glider, the Captain his Heavy Weapon Squad and a retreat point too.
+- **Ranks.** The new officers earn theirs by fighting; the stock Officer's come with the Kampfkraft Centre's purchases, as every Wehrmacht squad's.
+- **Called squads** pay and count as the stock ones: the Captain's seven Riflemen are stock Riflemen (45 manpower a man, where the stock file of Blitzkrieg's name asks 1), the
+  seven Brandenburgers have 95 hit points, the Heavy Weapon Squad its Vickers.
+
+### Gathering
+
+- **One cell for all of a squad's orders to gather**, for only one shows: the point's while a point stands, else the officer's (glider's, half-track's) while he does. Blitzkrieg greys what
+  has no target; here it hides. Cell 12: on the second page where the squad has one, else on its only page. Where 12 of the second page is taken: 6 there, over the build menu the first
+  page has. The Drop buttons of some sixty squads went to other cells for it; the builders with a full card (US and Combat Engineers, Luftwaffe and Assault Pioneers) have both in one cell, where the
+  order to gather shows once the squad holds nothing it could drop.
+- **On the way** the squad runs in the retreat state, out of Hold Position too, and stops 2 to 16 m from its officer (measured); the Retreat button beside it leads to the nearest place that reinforces, as before.
+- **The British "Withdraw to Captain's Position"** stays the stock order (60 seconds' recharge), hides while a point stands and ends Hold Position.
+- **Left out:** Blitzkrieg's `retreat` item and `suppression_break_ability_retreat`, which do what the stock retreat does.
+
+### Forward headquarters
+
+- **A converted house** has two pages, turned by the button at cell 8 (it closes when the house is left: [menu-reset.md](menu-reset.md)). It makes, in this order, what the player's company allows:
+
+| Army | First page | Second page |
+| --- | --- | --- |
+| US | Engineers, Riflemen, machine gun, both mortars | Rangers, Combat and Repair Engineers, 57 mm, 76 mm, pack howitzer, .50 cal jeep, Ranger Captain |
+| Wehrmacht | Pioneers, Volksgrenadiers, Grenadiers, Knight's Cross Holders, MG42 | mortar, Stormtroopers, Volkssturm, Pak 38, Pak 40, le.IG 18 |
+| Panzer Elite | Panzer Grenadiers, both Tank Busters, MG42, Assault Pioneers | Luftwaffe pioneers, Pak 40, Pak 38 |
+
+  At most five stand on the first page (cells 1, 2, 3, 4, 6) and six on the second (7 too), for a squad inside a house shows its own orders there, its page button and grenades in cells 9 to 11 and Unload in 5; garrison repair's
+  button stands in 7 of the first page alone. `scripts/check-building-panels.js` counts them for every company.
+
+  The Panzer Elite convert a house to it beside their own medical house, whose button moved to cell 2; a house has one conversion. With the Infantry Company's first node it produces half as fast again.
+- **The Airborne Company** converts a house to a headquarters of its own too (400 manpower, 45 s) and builds the **forward Airborne HQ** (the 82nd: 160 manpower, 15 fuel, one). Both make the 57 mm, the 76 mm and the armoured
+  jeep and carry the same orders: engineers, a sniper and medics by parachute (cells 9 to 11), inspiration (6), a strafing run (7, garrison repair's while engineers who can repair are inside a house), smoke (8). While a squad with a page button or grenades is inside the house, its orders share
+  cells 9 to 11 with the three drops: call them with the house empty.
+- **The HQ glider** is called by the Lieutenant or the Captain (250 manpower, every 75 s) onto the player's own or neutral ground, and makes Sappers, Infantry Sections, the 2-inch mortar, the 6- and the 17-pounder and the walking
+  Vickers. It reinforces, and draws a retreat, only while it stands on its player's ground.
+
+### Mended with it
+
+- **Guns were missing from the converted houses** since 2026-12-09 (the US 57 mm, the Wehrmacht's mortar and Pak 38; [measured](blitzkrieg-architecture.md#measured-in-game)).
+- **A copied squad's other men were not on the stock scale**, only the first kind: prices and health of five squads changed ([group 3](blitzkrieg-remaining.md#as-built-2026-12-23)).
+- **The P-47s' armour-piercing research** (US Supply Yard, 100 munitions, Airborne Company) and the strafing run it opens were forgotten in group 6.
+- **Buttons under others**, found by a new check of every building's panel (`scripts/check-building-panels.js`): the Panzer Elite HQ's butterfly bombs hid the Panther Battlegroup (now cell 6), the 234/4 and the 253
+  observation half-track shared a cell of the Logistik Kompanie (the 253 now 9 of the second page). For the Captain the Barracks' Repair Engineers went from 7 to 6.
+- **The thrown mine** showed to nobody: a slit trench gave its men the item it asks for only within 1 m of the trench's middle, in Blitzkrieg too. It comes with being inside now, in the British trench as well.
+- **Blitzkrieg's own errors:** its Airborne house left a mark on every squad that passed within 40 m, which hid the squad's grenades for as long as the house stood; the Luftwaffe command squad could set
+  one retreat point after another, for its order asked about the other company's; a retreat point was called Exit Point and told of tank traps (the British one of radio detectors), its button told the player to throw a grenade, the Heavy Weapon Squad's counted Waffen-SS Stormtroopers, and the
+  Airborne HQ's strafing run was called Air Recon.
+- **Squads of one or two men stopped half way** on a retreat to a reinforcement point, at a gap in a fence, since 2026-12-11: found here by a hurt Panzer Elite squad 27 m from its house
+  ([smart-retreat.md](smart-retreat.md#verification)).
+
+### The AI
+
+One officer at a time, once there is infantry to lead, who follows a fighting squad; he sets a point behind a fight, 60 m or more from the base, while none stands; a squad that is shot at, hurt and has every man goes there, or to him
+([ai-usage.md](ai-usage.md)). The calls and the fire directions come by the engine's own tactics (the calls since these name the classes Blitzkrieg left out). The HQ glider comes by the rule, one at a time, beside an officer who stands on his player's ground 60 m or more from the base,
+while the player has more than 500 manpower. The Airborne HQ stands in the list of what the AI builds, and its orders are given by rule. Houses the stock AI converts by itself.
+
+### Cases
+
+`officers` (each army: auras, learning, calls, orders, gathering, points), `forward_hqs` (`--part panel`: every button of every place pressed; `--part convert`: the houses' own buttons; `--part call`: the glider by its button and two clicks, for
+no script's order to a squad carries a direction; `--part serves`: reinforcement, retreat, the Airborne orders),
+`trench_mine`, `ai_officer_calls` (each army's officers call their squads, the British the glider, one at a time), `ai_orders --part officers`, `ai_defences --part 3` (US), `infantry_squads --part officers`, `probe_shared_cell`.

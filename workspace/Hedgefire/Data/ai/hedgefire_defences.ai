@@ -43,6 +43,8 @@ add(s_defend_structures_allied, {
 	{pbg = building("allies", "quad_trailer_gun_nest_airborne"), demand_pref = 5, limit = 2, condition_func = has_infantry},
 	{pbg = thing("allies/vehicles/m55_maxson"), demand_pref = 4, limit = 1, condition_func = has_infantry},
 	{pbg = thing("allies/mines/heavy_mine"), buildstyle = BS_Mines, limit = 4, condition_func = against_vehicles},
+	-- The forward Airborne HQ (docs/officers-and-retreat-points.md), which the 82nd builds: one, before anything else the list holds.
+	{pbg = building("allies", "barracks_airborne"), demand_pref = 9, limit = 1, condition_func = has_infantry},
 })
 add(s_securing_structures_allied, {
 	{pbg = building("allies", "secure_structure_nest"), buildstyle = BS_Secure},

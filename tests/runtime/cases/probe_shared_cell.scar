@@ -1,0 +1,66 @@
+-- Probe: two orders of one cell that show at once, and how long a slot item lasts that a place gives (docs/officers-and-retreat-points.md). US.
+--   python scripts/run-runtime-test.py probe_shared_cell --race allies --enemy-race axis
+-- 1. The Engineers' cell 12: the order to gather at the Ranger Captain alone, with a BAR in hand (its Drop button has the same cell), the order to the
+--    retreat point in the Captain's place, and the Drop button alone (both gone). The captures tell which shows, each state twice: with the squad selected all
+--    the while, and selected anew. Then the same with the BAR in hand first and the Captain coming after it.
+-- 2. The item a slit trench gives the men inside (it opens their thrown mine): counted inside and after they left.
+-- 3. The item a truck gives the squad aboard: counted aboard and after they got off.
+-- Measured: with both orders shown the order to gather was seen over the Drop button (20261224T092920Z), from a slot before it as well (103815Z), and with other files
+-- the Drop button over it (080708Z): no file tells which. Since the order to gather hides while the squad holds a weapon it can drop, the Drop button shows with the BAR
+-- in hand and the order to gather without it, in every state (134948Z). 2: 1 inside, 0 outside. 3: 1 aboard, 0 on foot.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local BAR, TRENCH_ITEM, ABOARD = BP_GetSlotItemBlueprint("slot_item/allies_m1918_bar.lua"), BP_GetSlotItemBlueprint("slot_item/slit_trench.lua"), BP_GetSlotItemBlueprint("slot_item/transporter_item.lua")
+local function sbp(name) return BP_GetSquadBlueprint("sbps/races/allies/" .. name .. ".lua") end
+local sg, captain, truck, trench = SGroup_Create("tz_sc_men"), SGroup_Create("tz_sc_captain"), SGroup_Create("tz_sc_truck"), EGroup_Create("tz_sc_trench")
+local point = EGroup_Create("tz_sc_point")
+local function men() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local steps = {}
+local function step(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function select() Camera_FocusOnPosition(Squad_GetPosition(men()), false) Misc_SelectSquad(men(), true) end
+local function capture(name)
+	step(name, 2, function() TZ_Capture(name) end)
+	step(name .. ": left", 1, function() Misc_SelectSquad(men(), false) end)
+	step(name .. ": anew", 1, select)
+	step(name .. ": captured anew", 2, function() TZ_Capture(name .. "-anew") end)
+end
+local function count(label, item) return {name = label, wait = 3, run = function() TZ_Log("info", label .. ": " .. Squad_GetNumSlotItem(men(), item)) end} end
+step("field", 0, function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	FOW_RevealAll()
+	Util_CreateSquads(me, sg, sbp("soldiers/engineer_infantry"), TZ_NearStart(35, 0))
+	Util_CreateSquads(me, captain, sbp("soldiers/hedgefire_bk_command_platoon"), TZ_NearStart(20, 12))
+end)
+step("selected", 2, select)
+capture("captain")
+step("a BAR", 0, function() Squad_GiveSlotItem(men(), BAR) end)
+capture("captain-then-bar")
+step("a point", 0, function() Util_CreateEntities(me, point, BP_GetEntityBlueprint("ebps/races/allies/buildings/allies_retreat_point.lua"), TZ_NearStart(20, -12), 1) end)
+capture("bar-then-point")
+step("the Captain and the point go", 0, function() SGroup_DestroyAllSquads(captain) EGroup_DestroyAllEntities(point) end)
+capture("bar")
+step("the Captain comes", 0, function() Util_CreateSquads(me, captain, sbp("soldiers/hedgefire_bk_command_platoon"), TZ_NearStart(20, 12)) end)
+capture("bar-then-captain")
+TZ_Append(steps, {
+	{name = "a trench", run = function() Util_CreateEntities(me, trench, BP_GetEntityBlueprint("ebps/races/allies/buildings/allies_slit_trench.lua"), TZ_NearStart(45, 0), 1) end},
+	count("trench item before", TRENCH_ITEM),
+	{name = "in", run = function() Cmd_Garrison(sg, trench, false, false, true) end},
+	{name = "inside", poll = function() return Squad_IsInHoldEntity(men()) end, timeout = 25},
+	count("trench item inside", TRENCH_ITEM),
+	{name = "out", run = function() Cmd_UngarrisonSquad(sg, TZ_NearStart(20, 0)) end},
+	{name = "outside", poll = function() return not Squad_IsInHoldEntity(men()) and World_DistancePointToPoint(Squad_GetPosition(men()), EGroup_GetPosition(trench)) > 18 end, timeout = 30},
+	count("trench item outside", TRENCH_ITEM),
+	{name = "trench away", run = function() EGroup_DestroyAllEntities(trench) end},
+	count("trench item without the trench", TRENCH_ITEM),
+	{name = "a truck", run = function() Util_CreateSquads(me, truck, sbp("vehicles/deuce_and_a_half_cckw_rangers_squad"), TZ_NearStart(25, 6)) end},
+	{name = "aboard", wait = 2, run = function() Cmd_Garrison(sg, truck, false, false, true) end},
+	{name = "on it", poll = function() return Squad_IsInHoldSquad(men()) end, timeout = 25},
+	count("truck item aboard", ABOARD),
+	{name = "off", run = function() Cmd_UngarrisonSquad(sg, TZ_NearStart(10, 0)) end},
+	{name = "off it", poll = function() return not Squad_IsInHoldSquad(men()) end, timeout = 25},
+	count("truck item on foot", ABOARD),
+	{name = "end", run = function() TZ_Check("probe ran", true, "") end},
+})
+TZ_Run(steps)

@@ -8,7 +8,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const lib = require('./rgd-edit');
 
-const AI_NAME = /^(TacticDemand|TacticFilter|EntityTargetFilter|SquadTargetFilter|PositionTargetFilter|AbilityFilter)_[A-Za-z0-9_]+$/;
+// AITacticDemand_: the demand of a player's own ability; Blitzkrieg names one on a soldier's order too (the HQ glider's, which stopped the British AI on 2026-12-24).
+const AI_NAME = /^((?:AI)?TacticDemand|TacticFilter|EntityTargetFilter|SquadTargetFilter|PositionTargetFilter|AbilityFilter)_[A-Za-z0-9_]+$/;
 const GAME = path.resolve(lib.kit, '..');
 const STOCK_ARCHIVE = 'WW2/Archives/WW2Data.sga';
 const OWN_AI = path.join(lib.kit, 'workspace/Hedgefire/Data/ai');

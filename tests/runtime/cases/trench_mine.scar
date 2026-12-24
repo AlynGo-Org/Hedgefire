@@ -1,0 +1,61 @@
+-- Case: a builder squad inside a slit trench can throw a mine out of it, and only there (docs/blitzkrieg-remaining.md, groups 2 and 5; hold_items of
+-- config/defences-and-research.json), for the army that plays.
+--   python scripts/run-runtime-test.py trench_mine --race allies --enemy-race axis --game-option SLOC=1
+--   (and --race allies_commonwealth, axis, axis_panzer_elite)
+-- (The Panzer Elite throw it with the Tank Hunter Doctrine's node alone.) The trench's item, which opens the order, is counted before, inside and after; inside, the mine is thrown at an enemy bunker 11 m off: paid, and the bunker
+-- is damaged. Until 2026-12-24 the trench gave the item to nobody inside it, as in Blitzkrieg, so that the button never showed.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local ARMIES = {
+	allies = {squad = "allies/soldiers/engineer_infantry", trench = "allies/buildings/allies_slit_trench", order = "ally_throw_mine", target = "axis/buildings/axis_bunker"},
+	allies_commonwealth = {squad = "allies_commonwealth/soldiers/sapper_squad", trench = "allies_commonwealth/buildings/slit_trench", order = "hedgefire_card_ally_throw_mine_6_p2", page = "squad_submenue", target = "axis/buildings/axis_bunker"},
+	axis = {squad = "axis/soldiers/pioneer_squad", trench = "axis/buildings/axis_slit_trench", order = "hedgefire_card_ally_throw_mine_6_p2", page = "squad_submenue", target = "allies/buildings/machine_gun_nest"},
+	axis_panzer_elite = {squad = "axis_panzer_elite/soldiers/panzer_grenadier_squad", trench = "axis_panzer_elite/buildings/axis_penzer_elite_slit_trench", order = "panzer_elite_throw_mine", page = "hedgefire_card_squad_submenue_pe_se_9_panzergrenadier",
+		hold = {"pe_tank_destroyer", "hedgefire_bk_pe_tank_destroyer_02"}, target = "allies/buildings/machine_gun_nest"},
+}
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local army = ARMIES[Player_GetRaceName(me)]
+local ITEM, PAGE_MARK = BP_GetSlotItemBlueprint("slot_item/slit_trench.lua"), BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua")
+local sg, trench, target, paid = SGroup_Create("tz_tm_men"), EGroup_Create("tz_tm_trench"), EGroup_Create("tz_tm_target"), 0
+local function men() return SGroup_GetSpawnedSquadAt(sg, 1) end
+local function items() return Squad_GetNumSlotItem(men(), ITEM) end
+local function health() return EGroup_CountSpawned(target) > 0 and EGroup_GetAvgHealth(target) or 0 end
+TZ_Run({
+	{name = "field", wait = 2, run = function()
+		AI_Enable(enemy, false)
+		FOW_RevealAll()
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 5000) Modify_PlayerResourceRate(me, resource, 0) end
+		for _, name in ipairs(army.hold or {}) do Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua")) end
+		Util_CreateSquads(me, sg, BP_GetSquadBlueprint("sbps/races/" .. army.squad .. ".lua"), TZ_NearStart(30, 0))
+		Util_CreateEntities(me, trench, BP_GetEntityBlueprint("ebps/races/" .. army.trench .. ".lua"), TZ_NearStart(45, 0), 1)
+		Util_CreateEntities(enemy, target, BP_GetEntityBlueprint("ebps/races/" .. army.target .. ".lua"), TZ_NearStart(56, 0), 1)
+		SGroup_SetInvulnerable(sg, true)
+	end},
+	{name = "outside", wait = 2, run = function()
+		TZ_Check("no thrown mine on open ground", items() == 0, items() .. " items")
+		Cmd_Garrison(sg, trench, false, false, true)
+	end},
+	{name = "goes in", poll = function() return Squad_IsInHoldEntity(men()) end, timeout = 30, required = true},
+	{name = "inside", wait = 3, run = function()
+		TZ_Check("the trench opens the thrown mine to the squad inside", items() == 1, items() .. " items")
+		if army.page and Squad_HasUpgrade(men(), PAGE_MARK) ~= true then Cmd_Ability(sg, BP_GetAbilityBlueprint("abilities/" .. army.page .. ".lua")) end
+		Camera_FocusOnPosition(Squad_GetPosition(men()), false)
+		Misc_SelectSquad(men(), true)
+	end},
+	{name = "captured", wait = 2, run = function() TZ_Capture(Player_GetRaceName(me) .. "-in-the-trench") end},
+	{name = "thrown", wait = 1, run = function()
+		paid = Player_GetResource(me, RT_Munition)
+		Cmd_Ability(sg, BP_GetAbilityBlueprint("abilities/" .. army.order .. ".lua"), target)
+	end},
+	-- (The squad's own rifles scratch the bunker.)
+	{name = "lands", poll = function() return paid - Player_GetResource(me, RT_Munition) > 0 and health() < 0.85 end, timeout = 40},
+	{name = "checked", run = function()
+		TZ_Check("the mine is paid and hurts the bunker", health() < 0.85 and math.abs(paid - Player_GetResource(me, RT_Munition) - 50) < 1,
+			string.format("%.0f munitions; the bunker at %.0f %%", paid - Player_GetResource(me, RT_Munition), 100 * health()))
+	end},
+	{name = "out", wait = 1, run = function() Cmd_UngarrisonSquad(sg, TZ_NearStart(20, 0)) end},
+	{name = "goes out", poll = function() return not Squad_IsInHoldEntity(men()) and World_DistancePointToPoint(Squad_GetPosition(men()), EGroup_GetPosition(trench)) > 15 end, timeout = 40},
+	{name = "outside again", wait = 1, run = function() TZ_Check("the thrown mine stays with the trench", items() == 0, items() .. " items") end},
+})

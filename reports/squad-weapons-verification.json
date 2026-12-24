@@ -211,7 +211,7 @@
         "slot_item/commonwealth_rifle_grenade.rgd",
         "slot_item/commonwealth_rifle_grenade.rgd"
       ],
-      "squads": 4,
+      "squads": 5,
       "written": true,
       "companion": null
     },
@@ -221,7 +221,7 @@
       "gives": [
         "slot_item/commonwealth_sharpshooter_rifle.rgd"
       ],
-      "squads": 4,
+      "squads": 5,
       "written": true,
       "companion": "upgrade/allies_cw/items/hedgefire_commonwealth_sgt_recon_team_more.rgd"
     },
@@ -232,7 +232,7 @@
         "slot_item/commonwealth_bren_mark_2.rgd",
         "slot_item/commonwealth_bren_mark_2.rgd"
       ],
-      "squads": 4,
+      "squads": 5,
       "written": true,
       "companion": null
     },
@@ -466,7 +466,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -665,7 +665,7 @@
         6
       ],
       "cells": {
-        "anti_tank": 9,
+        "anti_tank": 12,
         "machine_gun": 12
       },
       "companions": [
@@ -685,8 +685,8 @@
         3
       ],
       "cells": {
-        "anti_tank": 12,
-        "machine_gun": 12
+        "anti_tank": 5,
+        "machine_gun": 5
       },
       "companions": [
         "upgrade/allies/items/allies_m2_flamethrower.rgd"
@@ -746,7 +746,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -784,7 +784,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -802,7 +802,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 10
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -820,7 +820,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -856,7 +856,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1403,6 +1403,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/allies/soldiers/hedgefire_bk_command_platoon.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 12,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
       "can_pick_up": [
         true,
@@ -1414,7 +1432,25 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 8
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies/soldiers/hedgefire_bk_rifleman_squad_reinforcement.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 9,
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1432,7 +1468,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1486,7 +1522,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1540,7 +1576,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1612,7 +1648,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1630,7 +1666,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1648,7 +1684,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1666,7 +1702,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1737,8 +1773,8 @@
         1
       ],
       "cells": {
-        "anti_tank": 12,
-        "machine_gun": 7
+        "anti_tank": 6,
+        "machine_gun": 6
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1756,7 +1792,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -1900,7 +1936,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -2152,7 +2188,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -2169,7 +2205,7 @@
         1
       ],
       "cells": {
-        "anti_tank": 9,
+        "anti_tank": 12,
         "machine_gun": 12
       },
       "companions": [],
@@ -2188,7 +2224,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 10
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -2477,7 +2513,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 10
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -2495,7 +2531,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3052,8 +3088,8 @@
         3
       ],
       "cells": {
-        "anti_tank": 12,
-        "machine_gun": 12
+        "anti_tank": 7,
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3070,8 +3106,8 @@
         3
       ],
       "cells": {
-        "anti_tank": 12,
-        "machine_gun": 12
+        "anti_tank": 5,
+        "machine_gun": 5
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3143,10 +3179,30 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/hedgefire_fhq_tommy_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        5,
+        5
+      ],
+      "cells": {
+        "anti_tank": 11,
+        "machine_gun": 11
+      },
+      "companions": [
+        "upgrade/allies_cw/items/commonwealth_sgt_recon_team.rgd"
+      ],
+      "upgrade_count_unlimited": true,
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
@@ -3180,8 +3236,8 @@
         1
       ],
       "cells": {
-        "anti_tank": 11,
-        "machine_gun": 12
+        "anti_tank": 9,
+        "machine_gun": 9
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3217,7 +3273,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 10
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3235,7 +3291,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3365,7 +3421,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3383,7 +3439,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3401,7 +3457,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3437,7 +3493,25 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/allies_commonwealth/soldiers/tommy_securement_team.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3495,7 +3569,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3802,7 +3876,7 @@
         1
       ],
       "cells": {
-        "anti_tank": 12,
+        "anti_tank": 7,
         "machine_gun": 7
       },
       "companions": [],
@@ -3857,7 +3931,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3926,7 +4000,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 6
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -3944,7 +4018,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 10
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4538,7 +4612,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4610,7 +4684,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4627,8 +4701,26 @@
         1
       ],
       "cells": {
-        "anti_tank": 7,
-        "machine_gun": 12
+        "anti_tank": "10_p2",
+        "machine_gun": "12_p2"
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis/soldiers/officer_squad_propaganda.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": "8_p2",
+        "machine_gun": "12_p2"
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4646,7 +4738,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 10
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4664,7 +4756,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 10
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4682,7 +4774,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4700,7 +4792,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4844,7 +4936,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4880,7 +4972,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4898,7 +4990,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4916,7 +5008,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4934,7 +5026,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -4952,7 +5044,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 7
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -5240,7 +5332,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -5258,7 +5350,7 @@
       ],
       "cells": {
         "anti_tank": 7,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -5535,7 +5627,7 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
-      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd",
+      "relative": "sbps/races/axis_panzer_elite/soldiers/hauptsturmfuehrer_squad.rgd",
       "can_pick_up": [
         true,
         true
@@ -5547,6 +5639,24 @@
       "cells": {
         "anti_tank": 7,
         "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -6086,7 +6196,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -6140,7 +6250,7 @@
       ],
       "cells": {
         "anti_tank": 11,
-        "machine_gun": 12
+        "machine_gun": 8
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -6175,7 +6285,7 @@
         1
       ],
       "cells": {
-        "anti_tank": 12,
+        "anti_tank": 9,
         "machine_gun": 7
       },
       "companions": [],
@@ -6302,7 +6412,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 9
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -6327,6 +6437,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_swss_squad.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        7,
+        7
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 6
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_ts_squad.rgd",
       "can_pick_up": [
         true,
@@ -6338,7 +6466,7 @@
       ],
       "cells": {
         "anti_tank": 12,
-        "machine_gun": 7
+        "machine_gun": 12
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -6356,7 +6484,7 @@
       ],
       "cells": {
         "anti_tank": 9,
-        "machine_gun": 12
+        "machine_gun": 11
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -6374,7 +6502,7 @@
       ],
       "cells": {
         "anti_tank": 12,
-        "machine_gun": 7
+        "machine_gun": 12
       },
       "companions": [],
       "upgrade_count_unlimited": false,
@@ -6489,6 +6617,24 @@
       "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
     },
     {
+      "relative": "sbps/races/axis_panzer_elite/vehicles/50mm_pak38_fhq.rgd",
+      "can_pick_up": [
+        true,
+        true
+      ],
+      "num_slots": [
+        3,
+        3
+      ],
+      "cells": {
+        "anti_tank": 7,
+        "machine_gun": 12
+      },
+      "companions": [],
+      "upgrade_count_unlimited": false,
+      "written_by": "another build (it applies scripts/lib/squad-weapons.js)"
+    },
+    {
       "relative": "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
       "can_pick_up": [
         true,
@@ -6520,86 +6666,158 @@
     "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd"
   ],
   "abilities": [
+    "abilities/hedgefire_drop_bazooka_5.rgd",
+    "abilities/hedgefire_drop_bazooka_6.rgd",
     "abilities/hedgefire_drop_bazooka_7.rgd",
     "abilities/hedgefire_drop_bazooka_7_p2.rgd",
+    "abilities/hedgefire_drop_bazooka_8_p2.rgd",
     "abilities/hedgefire_drop_bazooka_9.rgd",
+    "abilities/hedgefire_drop_bazooka_10_p2.rgd",
     "abilities/hedgefire_drop_bazooka_11.rgd",
     "abilities/hedgefire_drop_bazooka_12.rgd",
+    "abilities/hedgefire_drop_recoilless_rifle_5.rgd",
+    "abilities/hedgefire_drop_recoilless_rifle_6.rgd",
     "abilities/hedgefire_drop_recoilless_rifle_7.rgd",
     "abilities/hedgefire_drop_recoilless_rifle_7_p2.rgd",
+    "abilities/hedgefire_drop_recoilless_rifle_8_p2.rgd",
     "abilities/hedgefire_drop_recoilless_rifle_9.rgd",
+    "abilities/hedgefire_drop_recoilless_rifle_10_p2.rgd",
     "abilities/hedgefire_drop_recoilless_rifle_11.rgd",
     "abilities/hedgefire_drop_recoilless_rifle_12.rgd",
+    "abilities/hedgefire_drop_panzerschreck_5.rgd",
+    "abilities/hedgefire_drop_panzerschreck_6.rgd",
     "abilities/hedgefire_drop_panzerschreck_7.rgd",
     "abilities/hedgefire_drop_panzerschreck_7_p2.rgd",
+    "abilities/hedgefire_drop_panzerschreck_8_p2.rgd",
     "abilities/hedgefire_drop_panzerschreck_9.rgd",
+    "abilities/hedgefire_drop_panzerschreck_10_p2.rgd",
     "abilities/hedgefire_drop_panzerschreck_11.rgd",
     "abilities/hedgefire_drop_panzerschreck_12.rgd",
+    "abilities/hedgefire_drop_piat_5.rgd",
+    "abilities/hedgefire_drop_piat_6.rgd",
     "abilities/hedgefire_drop_piat_7.rgd",
     "abilities/hedgefire_drop_piat_7_p2.rgd",
+    "abilities/hedgefire_drop_piat_8_p2.rgd",
     "abilities/hedgefire_drop_piat_9.rgd",
+    "abilities/hedgefire_drop_piat_10_p2.rgd",
     "abilities/hedgefire_drop_piat_11.rgd",
     "abilities/hedgefire_drop_piat_12.rgd",
+    "abilities/hedgefire_drop_boys_rifle_5.rgd",
+    "abilities/hedgefire_drop_boys_rifle_6.rgd",
     "abilities/hedgefire_drop_boys_rifle_7.rgd",
     "abilities/hedgefire_drop_boys_rifle_7_p2.rgd",
+    "abilities/hedgefire_drop_boys_rifle_8_p2.rgd",
     "abilities/hedgefire_drop_boys_rifle_9.rgd",
+    "abilities/hedgefire_drop_boys_rifle_10_p2.rgd",
     "abilities/hedgefire_drop_boys_rifle_11.rgd",
     "abilities/hedgefire_drop_boys_rifle_12.rgd",
+    "abilities/hedgefire_drop_bar_5.rgd",
+    "abilities/hedgefire_drop_bar_6.rgd",
     "abilities/hedgefire_drop_bar_7.rgd",
     "abilities/hedgefire_drop_bar_7_p2.rgd",
+    "abilities/hedgefire_drop_bar_8.rgd",
+    "abilities/hedgefire_drop_bar_9.rgd",
     "abilities/hedgefire_drop_bar_10.rgd",
     "abilities/hedgefire_drop_bar_11.rgd",
     "abilities/hedgefire_drop_bar_12.rgd",
+    "abilities/hedgefire_drop_bar_12_p2.rgd",
+    "abilities/hedgefire_drop_m1919_5.rgd",
+    "abilities/hedgefire_drop_m1919_6.rgd",
     "abilities/hedgefire_drop_m1919_7.rgd",
     "abilities/hedgefire_drop_m1919_7_p2.rgd",
+    "abilities/hedgefire_drop_m1919_8.rgd",
+    "abilities/hedgefire_drop_m1919_9.rgd",
     "abilities/hedgefire_drop_m1919_10.rgd",
     "abilities/hedgefire_drop_m1919_11.rgd",
     "abilities/hedgefire_drop_m1919_12.rgd",
+    "abilities/hedgefire_drop_m1919_12_p2.rgd",
+    "abilities/hedgefire_drop_cal50_5.rgd",
+    "abilities/hedgefire_drop_cal50_6.rgd",
     "abilities/hedgefire_drop_cal50_7.rgd",
     "abilities/hedgefire_drop_cal50_7_p2.rgd",
+    "abilities/hedgefire_drop_cal50_8.rgd",
+    "abilities/hedgefire_drop_cal50_9.rgd",
     "abilities/hedgefire_drop_cal50_10.rgd",
     "abilities/hedgefire_drop_cal50_11.rgd",
     "abilities/hedgefire_drop_cal50_12.rgd",
+    "abilities/hedgefire_drop_cal50_12_p2.rgd",
+    "abilities/hedgefire_drop_mg42_5.rgd",
+    "abilities/hedgefire_drop_mg42_6.rgd",
     "abilities/hedgefire_drop_mg42_7.rgd",
     "abilities/hedgefire_drop_mg42_7_p2.rgd",
+    "abilities/hedgefire_drop_mg42_8.rgd",
+    "abilities/hedgefire_drop_mg42_9.rgd",
     "abilities/hedgefire_drop_mg42_10.rgd",
     "abilities/hedgefire_drop_mg42_11.rgd",
     "abilities/hedgefire_drop_mg42_12.rgd",
+    "abilities/hedgefire_drop_mg42_12_p2.rgd",
+    "abilities/hedgefire_drop_bren_5.rgd",
+    "abilities/hedgefire_drop_bren_6.rgd",
     "abilities/hedgefire_drop_bren_7.rgd",
     "abilities/hedgefire_drop_bren_7_p2.rgd",
+    "abilities/hedgefire_drop_bren_8.rgd",
+    "abilities/hedgefire_drop_bren_9.rgd",
     "abilities/hedgefire_drop_bren_10.rgd",
     "abilities/hedgefire_drop_bren_11.rgd",
     "abilities/hedgefire_drop_bren_12.rgd",
+    "abilities/hedgefire_drop_bren_12_p2.rgd",
+    "abilities/hedgefire_drop_m6a3c_bazooka_5.rgd",
+    "abilities/hedgefire_drop_m6a3c_bazooka_6.rgd",
     "abilities/hedgefire_drop_m6a3c_bazooka_7.rgd",
     "abilities/hedgefire_drop_m6a3c_bazooka_7_p2.rgd",
+    "abilities/hedgefire_drop_m6a3c_bazooka_8_p2.rgd",
     "abilities/hedgefire_drop_m6a3c_bazooka_9.rgd",
+    "abilities/hedgefire_drop_m6a3c_bazooka_10_p2.rgd",
     "abilities/hedgefire_drop_m6a3c_bazooka_11.rgd",
     "abilities/hedgefire_drop_m6a3c_bazooka_12.rgd",
+    "abilities/hedgefire_drop_grb39_5.rgd",
+    "abilities/hedgefire_drop_grb39_6.rgd",
     "abilities/hedgefire_drop_grb39_7.rgd",
     "abilities/hedgefire_drop_grb39_7_p2.rgd",
+    "abilities/hedgefire_drop_grb39_8_p2.rgd",
     "abilities/hedgefire_drop_grb39_9.rgd",
+    "abilities/hedgefire_drop_grb39_10_p2.rgd",
     "abilities/hedgefire_drop_grb39_11.rgd",
     "abilities/hedgefire_drop_grb39_12.rgd",
+    "abilities/hedgefire_drop_pzb39_5.rgd",
+    "abilities/hedgefire_drop_pzb39_6.rgd",
     "abilities/hedgefire_drop_pzb39_7.rgd",
     "abilities/hedgefire_drop_pzb39_7_p2.rgd",
+    "abilities/hedgefire_drop_pzb39_8_p2.rgd",
     "abilities/hedgefire_drop_pzb39_9.rgd",
+    "abilities/hedgefire_drop_pzb39_10_p2.rgd",
     "abilities/hedgefire_drop_pzb39_11.rgd",
     "abilities/hedgefire_drop_pzb39_12.rgd",
+    "abilities/hedgefire_drop_m1919a6_5.rgd",
+    "abilities/hedgefire_drop_m1919a6_6.rgd",
     "abilities/hedgefire_drop_m1919a6_7.rgd",
     "abilities/hedgefire_drop_m1919a6_7_p2.rgd",
+    "abilities/hedgefire_drop_m1919a6_8.rgd",
+    "abilities/hedgefire_drop_m1919a6_9.rgd",
     "abilities/hedgefire_drop_m1919a6_10.rgd",
     "abilities/hedgefire_drop_m1919a6_11.rgd",
     "abilities/hedgefire_drop_m1919a6_12.rgd",
+    "abilities/hedgefire_drop_m1919a6_12_p2.rgd",
+    "abilities/hedgefire_drop_m1941_5.rgd",
+    "abilities/hedgefire_drop_m1941_6.rgd",
     "abilities/hedgefire_drop_m1941_7.rgd",
     "abilities/hedgefire_drop_m1941_7_p2.rgd",
+    "abilities/hedgefire_drop_m1941_8.rgd",
+    "abilities/hedgefire_drop_m1941_9.rgd",
     "abilities/hedgefire_drop_m1941_10.rgd",
     "abilities/hedgefire_drop_m1941_11.rgd",
     "abilities/hedgefire_drop_m1941_12.rgd",
+    "abilities/hedgefire_drop_m1941_12_p2.rgd",
+    "abilities/hedgefire_drop_mg34_5.rgd",
+    "abilities/hedgefire_drop_mg34_6.rgd",
     "abilities/hedgefire_drop_mg34_7.rgd",
     "abilities/hedgefire_drop_mg34_7_p2.rgd",
+    "abilities/hedgefire_drop_mg34_8.rgd",
+    "abilities/hedgefire_drop_mg34_9.rgd",
     "abilities/hedgefire_drop_mg34_10.rgd",
     "abilities/hedgefire_drop_mg34_11.rgd",
     "abilities/hedgefire_drop_mg34_12.rgd",
+    "abilities/hedgefire_drop_mg34_12_p2.rgd",
     "abilities/hedgefire_drop_remove_allies_50cal_hmg_squad_item.rgd",
     "abilities/hedgefire_drop_remove_allies_m18_recoilless_rifle.rgd",
     "abilities/hedgefire_drop_remove_allies_m1918_bar.rgd",
@@ -6856,6 +7074,14 @@
       "sha256": "3be1543018fce4243e430084a032a3ec26846ccbe92639458742735759381317"
     },
     {
+      "file": "abilities/hedgefire_drop_bazooka_5.rgd",
+      "sha256": "9776e027ec6fc2ce81f2c80c0934c26be213c1393ec1e8bda76562021d443eac"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bazooka_6.rgd",
+      "sha256": "dfbf2df1fe71dfd0d48d6d85baf13f97f1dcdb8faf06d926b191c8684e814b6a"
+    },
+    {
       "file": "abilities/hedgefire_drop_bazooka_7.rgd",
       "sha256": "be7118b28848fa35cae31d6d61354e8030f8fe713a076b11d3fbd7d86f70730b"
     },
@@ -6864,8 +7090,16 @@
       "sha256": "bf9587bc5a8fc766d3d6d81bfa153ad840d5ae028b769fcffe7c7be7b647746f"
     },
     {
+      "file": "abilities/hedgefire_drop_bazooka_8_p2.rgd",
+      "sha256": "918365c252b1dae9192e05e1284863bb74b3ea993829b43404bf31713be830bc"
+    },
+    {
       "file": "abilities/hedgefire_drop_bazooka_9.rgd",
       "sha256": "f818c4fe4fffea8d7d51510becda9d98ec03e9141ab19daf8f45d18e1eaceec1"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bazooka_10_p2.rgd",
+      "sha256": "45f1611f5eba6da10d163eeb9ff3f25fb43b786b938e6faa03f1db11adbd84c6"
     },
     {
       "file": "abilities/hedgefire_drop_bazooka_11.rgd",
@@ -6876,6 +7110,14 @@
       "sha256": "5d5e5ef6455a14b8a0fab09d1694412e5cd71176a363aa6df4f557d03f53fce0"
     },
     {
+      "file": "abilities/hedgefire_drop_recoilless_rifle_5.rgd",
+      "sha256": "e5a14a7a89a2b26bd6339fef5acb77399889beb41d30d4b1a10850230f029f84"
+    },
+    {
+      "file": "abilities/hedgefire_drop_recoilless_rifle_6.rgd",
+      "sha256": "bf14a54eb2732823015c36992754443bc7837aa4b5bc3dc65da0bdb1106430f2"
+    },
+    {
       "file": "abilities/hedgefire_drop_recoilless_rifle_7.rgd",
       "sha256": "109b9c63838cf606fe8747e544a1a647bbcce9a71af0ac91c35efe3febfcb978"
     },
@@ -6884,8 +7126,16 @@
       "sha256": "6d23ad086db131a65f054ca4f09e0f7679b60940f2eda3d2e489f96897af9cf3"
     },
     {
+      "file": "abilities/hedgefire_drop_recoilless_rifle_8_p2.rgd",
+      "sha256": "f332eb4cd253e46fa750335e5c2366938d42e1330045bac03bf9f2b52ae291a5"
+    },
+    {
       "file": "abilities/hedgefire_drop_recoilless_rifle_9.rgd",
       "sha256": "a5e0e9d17a5d83f0cccb5e3f37dda80c7e7059cb38e1b3f005c67102251524d5"
+    },
+    {
+      "file": "abilities/hedgefire_drop_recoilless_rifle_10_p2.rgd",
+      "sha256": "059cd67ec9082569b6aea4139dc0c15d93ca68e35320649be5d22ce13aae2f4c"
     },
     {
       "file": "abilities/hedgefire_drop_recoilless_rifle_11.rgd",
@@ -6896,6 +7146,14 @@
       "sha256": "edc1b9c796aebbf6cce57ef1be1f6b4287b8eabfaaaac328224c4757507b18bf"
     },
     {
+      "file": "abilities/hedgefire_drop_panzerschreck_5.rgd",
+      "sha256": "b69c73cd197f4ae27ab7c3a1ef6682830ee28d54ae74a8514b6598d2cd0a9467"
+    },
+    {
+      "file": "abilities/hedgefire_drop_panzerschreck_6.rgd",
+      "sha256": "9f6d9f650bbdd8fef30d3cba2dbef7c866d222f368c7fb958a68550bc437128b"
+    },
+    {
       "file": "abilities/hedgefire_drop_panzerschreck_7.rgd",
       "sha256": "f575e04389918c5c9297c4791dee98bdabd1d479f53e751a2484353f9bb0e63b"
     },
@@ -6904,8 +7162,16 @@
       "sha256": "264e79ba645303579c2f35e3ad676f8e33afc95ec16566f468414a59c9cfed83"
     },
     {
+      "file": "abilities/hedgefire_drop_panzerschreck_8_p2.rgd",
+      "sha256": "716a85a80a21c312f66e0fa8aa16c35d0fa389b9e3fbd9a86b5ffcca59e3d96e"
+    },
+    {
       "file": "abilities/hedgefire_drop_panzerschreck_9.rgd",
       "sha256": "c97e892ab0a59ef990c14adf7ff89373ed3e89104dfa46cb092a5c940c1ffa4c"
+    },
+    {
+      "file": "abilities/hedgefire_drop_panzerschreck_10_p2.rgd",
+      "sha256": "502351471de7e835c18d831efa2da4a970d66f2ee378fdeb93905cc75d77c601"
     },
     {
       "file": "abilities/hedgefire_drop_panzerschreck_11.rgd",
@@ -6916,6 +7182,14 @@
       "sha256": "c780d0a950b670b228d33a44423ec78a2ad892a9b271d4af2aac795cac95aae9"
     },
     {
+      "file": "abilities/hedgefire_drop_piat_5.rgd",
+      "sha256": "554ebd10def8f9ded20ed3a1aaa41cfac4e0ea96e833596ef8d17fbaa0d61aaf"
+    },
+    {
+      "file": "abilities/hedgefire_drop_piat_6.rgd",
+      "sha256": "4474b84c8ee47afdb14d633ec3294051e375fbeff150ee6a19cf7d0f831778fd"
+    },
+    {
       "file": "abilities/hedgefire_drop_piat_7.rgd",
       "sha256": "f01a7da8dcca0d80f935a2dd4d54a7e15e4599a635b19e9dd12920d9b902b161"
     },
@@ -6924,8 +7198,16 @@
       "sha256": "93852ec58e4c368983439524652fb88a6c8814919c33ed9b72f2a6d23f7c5275"
     },
     {
+      "file": "abilities/hedgefire_drop_piat_8_p2.rgd",
+      "sha256": "ccfa647b291351cd026c9b823fa4e35b9717ce77cda29f9c3b09941b3e3b3b6e"
+    },
+    {
       "file": "abilities/hedgefire_drop_piat_9.rgd",
       "sha256": "f82064ad40fc3515414f39039357210aa79e982e3280ddc3921f02466c88c1ea"
+    },
+    {
+      "file": "abilities/hedgefire_drop_piat_10_p2.rgd",
+      "sha256": "56372324f35737539463bae2c153d6b517d68ca4ff529cdb699b412858593874"
     },
     {
       "file": "abilities/hedgefire_drop_piat_11.rgd",
@@ -6936,6 +7218,14 @@
       "sha256": "ee5c9980ce354ee35ef0014dc9926023719105b0c7884b4a19c6a2a802e73b42"
     },
     {
+      "file": "abilities/hedgefire_drop_boys_rifle_5.rgd",
+      "sha256": "a50c1e91db4b1ee9baa8549b4cb4cd6ea50d65392f40cf3411b5b97ae26045df"
+    },
+    {
+      "file": "abilities/hedgefire_drop_boys_rifle_6.rgd",
+      "sha256": "1fbba6f4300d4c3544f31aded416a269a3ac71abb2ab23357cee7f5184cabfa1"
+    },
+    {
       "file": "abilities/hedgefire_drop_boys_rifle_7.rgd",
       "sha256": "6f4547867b0646e8394d728908865c0b5f9e72e75455aa8a8b90817fd594c2a1"
     },
@@ -6944,8 +7234,16 @@
       "sha256": "4f8c7b74fb642ce36c2eb7e7f60990b0d0c7c7353b8af7d30a9dcb97e2c8c32f"
     },
     {
+      "file": "abilities/hedgefire_drop_boys_rifle_8_p2.rgd",
+      "sha256": "388d419fa22811e4666beea556ea8fa1ca33c9531b4b6d9ebf72a7a1c825e501"
+    },
+    {
       "file": "abilities/hedgefire_drop_boys_rifle_9.rgd",
       "sha256": "fbc0547051da7c98bec49d0f21ba39be1cfe8ca609503b43302bc0d90339edc2"
+    },
+    {
+      "file": "abilities/hedgefire_drop_boys_rifle_10_p2.rgd",
+      "sha256": "dc6369e15638caceb24cf0e477d48269c3689f1d37479259ac40ecdc919b5f9c"
     },
     {
       "file": "abilities/hedgefire_drop_boys_rifle_11.rgd",
@@ -6956,12 +7254,28 @@
       "sha256": "2231ddc0855299a4271e4ad266a35b0f78ae1d9a5237b907ca6e8f1ec4ad9f29"
     },
     {
+      "file": "abilities/hedgefire_drop_bar_5.rgd",
+      "sha256": "61f37143dabd503cc9ea707d4a32d8f22d20ec0deab25f8cb456a59cc047a68d"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bar_6.rgd",
+      "sha256": "866be42b7952a522970138b56cbfd7d4e0263fda8ca064c7d4821f184af374e1"
+    },
+    {
       "file": "abilities/hedgefire_drop_bar_7.rgd",
       "sha256": "0ded1f830ec11a8d3d12d4bbefe445e5e56067651a62187df162db145b6380d8"
     },
     {
       "file": "abilities/hedgefire_drop_bar_7_p2.rgd",
       "sha256": "d7925d3a4a1b140e719e3de200d5d0b2333eaf16ff640ea518ac3f909a2477c9"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bar_8.rgd",
+      "sha256": "aa285ef6148e3456aec13fa88c6da271a59e25c89a427e094888722f75a36536"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bar_9.rgd",
+      "sha256": "f2032e66e1f80c7fae349dd0c489a99c16a2a8fe0bbc20ac63448a5ec0a7f5ea"
     },
     {
       "file": "abilities/hedgefire_drop_bar_10.rgd",
@@ -6976,12 +7290,32 @@
       "sha256": "e79a1ee95fbecc98d1051fa43aedc5a4767e42ff5ed6b42d195197b0306e4f94"
     },
     {
+      "file": "abilities/hedgefire_drop_bar_12_p2.rgd",
+      "sha256": "9f6656148c9f1f98df6cc5c1ee2300dac169157143a853b910ba9e8cd877c020"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919_5.rgd",
+      "sha256": "daa10beaa1b620c4b036d71c172c5f1592c0a1eec65859de5787823fa4c76503"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919_6.rgd",
+      "sha256": "5d1a1938c5569be8583a9751e4f544fb7ac5f483503d9894a80c852135fddf1a"
+    },
+    {
       "file": "abilities/hedgefire_drop_m1919_7.rgd",
       "sha256": "73a1cf3eefb3fc558531a1fbeb34de451d05d0ac849416f37a14bf953fc7f482"
     },
     {
       "file": "abilities/hedgefire_drop_m1919_7_p2.rgd",
       "sha256": "a4843c002f198780cbfd8ae27f0e2d2bc8197a38465f1f066940dc4a2e01c18b"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919_8.rgd",
+      "sha256": "13f7b236d2fbc396509ca970fcbad1a3be5d15865a282930fcd60882fc91e9b4"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919_9.rgd",
+      "sha256": "46c0db23a8377b9f1a26afff36153d86a8f2feb87d4cb4efdae3570203e613ba"
     },
     {
       "file": "abilities/hedgefire_drop_m1919_10.rgd",
@@ -6996,12 +7330,32 @@
       "sha256": "008cd60ffdfd75bbb8556c244550857e03861f8909dad7e644db50f3d8e46fc2"
     },
     {
+      "file": "abilities/hedgefire_drop_m1919_12_p2.rgd",
+      "sha256": "a193ae2bd36d4052f171c328213c15678c6075c7bf272a614932840b1cb726a0"
+    },
+    {
+      "file": "abilities/hedgefire_drop_cal50_5.rgd",
+      "sha256": "164180c1cc121a1864fb3517e35f10702c2a7c6f988a4b9be72ebc68e81bdacc"
+    },
+    {
+      "file": "abilities/hedgefire_drop_cal50_6.rgd",
+      "sha256": "ae2852028cdf4d8fc81f01a2043ba9bb0e36d22c0f9aecf7b3c0c8624480e3f4"
+    },
+    {
       "file": "abilities/hedgefire_drop_cal50_7.rgd",
       "sha256": "14caaa963e2058e0020cbf3a375a450854dae0df5bafc4cbef99009c75015321"
     },
     {
       "file": "abilities/hedgefire_drop_cal50_7_p2.rgd",
       "sha256": "59785c5d87d1b97305dfb25cb12fd12eb88930dbc26d474bc7c83a6fb34fa52b"
+    },
+    {
+      "file": "abilities/hedgefire_drop_cal50_8.rgd",
+      "sha256": "12a732ec16113a598ec6142c40a2b3c8797a5adcefb245c260230b968c17e1c6"
+    },
+    {
+      "file": "abilities/hedgefire_drop_cal50_9.rgd",
+      "sha256": "75ac1e60006eaa82c59693c9c121d50c4f3bf7c03e4ad3f9df7da4c0c809f93a"
     },
     {
       "file": "abilities/hedgefire_drop_cal50_10.rgd",
@@ -7016,12 +7370,32 @@
       "sha256": "4e8233912cb86437ffa1a123b4e1e337ce0e9e704e982695ac1389455ad1b9f3"
     },
     {
+      "file": "abilities/hedgefire_drop_cal50_12_p2.rgd",
+      "sha256": "8a4275b80efae85e4540fab990f016aaa533fbfc9954352149c85c8ae8b6948d"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg42_5.rgd",
+      "sha256": "711927f58eb00a4a76bd62fac634345d28d576d09ff00658dd82a6668e056cf1"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg42_6.rgd",
+      "sha256": "42e38245c23906c5ca3fa5615a4c87711ca4b3511ad0754023781867492fc012"
+    },
+    {
       "file": "abilities/hedgefire_drop_mg42_7.rgd",
       "sha256": "48946e6830856749194b95829c669c948476732a9bb454561e27490df83e16ed"
     },
     {
       "file": "abilities/hedgefire_drop_mg42_7_p2.rgd",
       "sha256": "658bfc7bdef1cb042382a000a50244aa98aab18cc25a00a8aba02ea79f1f53b8"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg42_8.rgd",
+      "sha256": "0827acbd683657137aa4d6c5db7d953380f697beb70193824f56ff7006a13644"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg42_9.rgd",
+      "sha256": "d8b28a98b0d61372a10ca4ddf7eade5966aa0d9d1a3267af33fe29b5da2bb967"
     },
     {
       "file": "abilities/hedgefire_drop_mg42_10.rgd",
@@ -7036,12 +7410,32 @@
       "sha256": "69424f62a5233e017ad4ccbc6767d806bd20e55f6d7470cf108f795efb195806"
     },
     {
+      "file": "abilities/hedgefire_drop_mg42_12_p2.rgd",
+      "sha256": "8c77b8e9a323762591aee002eb35ebdd67f21c2ad9e0c6203192030988014d58"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bren_5.rgd",
+      "sha256": "e5690dfd8007f0662f20366e6cddf8626a1cf1a6272a08b9e6fcfa03e040e1e3"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bren_6.rgd",
+      "sha256": "67614df9e3618512efd93beb2c951e0556a92dabd737a19d55c1e8838f610d76"
+    },
+    {
       "file": "abilities/hedgefire_drop_bren_7.rgd",
       "sha256": "efe1184ec4790f59e3320e4170ebdf5a670a11d10eaf8c9764034cfe5da4ca28"
     },
     {
       "file": "abilities/hedgefire_drop_bren_7_p2.rgd",
       "sha256": "1dea514543421b09ba7bda10942b94335c22535dfdd5b56797854c05c5f87cfa"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bren_8.rgd",
+      "sha256": "34d22b3462a66c607a6bcce70ffcff2545a1724d131933c6a84e2ed919aa7897"
+    },
+    {
+      "file": "abilities/hedgefire_drop_bren_9.rgd",
+      "sha256": "6250b85e35607f06ef60e5097ba86b87edbf4e326b9753d11f6a87228f65825c"
     },
     {
       "file": "abilities/hedgefire_drop_bren_10.rgd",
@@ -7056,6 +7450,18 @@
       "sha256": "60c7a53a92a6377caebfbd46ce31d338da4f6e5970fd652768b2b2bce6473c10"
     },
     {
+      "file": "abilities/hedgefire_drop_bren_12_p2.rgd",
+      "sha256": "7d7b7eacabd46235982228a9da59333031f5a800b6f3d857946f46ef06148074"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m6a3c_bazooka_5.rgd",
+      "sha256": "9ea38a88533f66555ae5716e895e5abb9e831f6cfab42adc5ae0bbe211578ee6"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m6a3c_bazooka_6.rgd",
+      "sha256": "ed56ef249b48a26d8d4a758767610d07c1b00dc1052e2bdc225f3c25dade2e09"
+    },
+    {
       "file": "abilities/hedgefire_drop_m6a3c_bazooka_7.rgd",
       "sha256": "efe76d8519b107d94960d353e162149067081c7f370cb3536c661cdc6a872d69"
     },
@@ -7064,8 +7470,16 @@
       "sha256": "db8346720535e0bc1ba9793d6ed9757b73eced4acc402ad507e6a7369982f814"
     },
     {
+      "file": "abilities/hedgefire_drop_m6a3c_bazooka_8_p2.rgd",
+      "sha256": "cd59190d99f6cf6f38ed5c30217a84981dc706594ef07d6097a6c4cb684f6d95"
+    },
+    {
       "file": "abilities/hedgefire_drop_m6a3c_bazooka_9.rgd",
       "sha256": "6589d87c06679334c6bbd29a20bc9f8bf8070e0ae5b7fd341f9aa77f90e69834"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m6a3c_bazooka_10_p2.rgd",
+      "sha256": "751f456c4be47c235b33743813db72669dfac1a73db96d0a708b0230542c4e46"
     },
     {
       "file": "abilities/hedgefire_drop_m6a3c_bazooka_11.rgd",
@@ -7076,6 +7490,14 @@
       "sha256": "cde79182e82131b000928195b364dc7e070108f51e6253139680a861820facfa"
     },
     {
+      "file": "abilities/hedgefire_drop_grb39_5.rgd",
+      "sha256": "0cc0528dd70270cb0940a282c35f16c417db4a1147ba6c02df59a4392ba64219"
+    },
+    {
+      "file": "abilities/hedgefire_drop_grb39_6.rgd",
+      "sha256": "042cc36b61cee37023852e7cab7a7ba2e2d1bc74f9308bd66dc87766eec0d699"
+    },
+    {
       "file": "abilities/hedgefire_drop_grb39_7.rgd",
       "sha256": "b267ef01dc380b6b336f6c7e2493f9d0eb9bc974bfc411087f108bd90bfce4f6"
     },
@@ -7084,8 +7506,16 @@
       "sha256": "a9296c30c7cff369010d5f39c0a521a5e1dce4ab8b8ef800de723c8de044c86c"
     },
     {
+      "file": "abilities/hedgefire_drop_grb39_8_p2.rgd",
+      "sha256": "1146f174bc1e28621cd105d438734b28f265b07f58d6c74f4a42eaa668fd77e7"
+    },
+    {
       "file": "abilities/hedgefire_drop_grb39_9.rgd",
       "sha256": "440ec5e006742162d763af449503d18d4e24f5e8d8c2539b6d04e653005a49cc"
+    },
+    {
+      "file": "abilities/hedgefire_drop_grb39_10_p2.rgd",
+      "sha256": "9e2d90d3c469595f70fd7c3f8b4c659c10146c017dd417f88e0c51abb63f992c"
     },
     {
       "file": "abilities/hedgefire_drop_grb39_11.rgd",
@@ -7096,6 +7526,14 @@
       "sha256": "6e7be76245cd8a2df87c9d09045412a1ddb7d7e281a74934bcad5cabafcef9e0"
     },
     {
+      "file": "abilities/hedgefire_drop_pzb39_5.rgd",
+      "sha256": "a8ad6bb1836a82073b625c671a639637bba19ea13ec9f6112c8b6a9fbd607cd9"
+    },
+    {
+      "file": "abilities/hedgefire_drop_pzb39_6.rgd",
+      "sha256": "cb962f460def05aa2d1319448852fb1098a2dd679aba7d055f538f947930c57f"
+    },
+    {
       "file": "abilities/hedgefire_drop_pzb39_7.rgd",
       "sha256": "730687bed78db72d3fd72a68bad5b95fd7dea59acaecc9e0c36d6e827e9fb563"
     },
@@ -7104,8 +7542,16 @@
       "sha256": "43d0d2ac24036aa9cf4569559ae42da9676cdd0e2054a6c8bc31dc0b88c3c294"
     },
     {
+      "file": "abilities/hedgefire_drop_pzb39_8_p2.rgd",
+      "sha256": "1469234df050e99b6866c48c9ed84e86b87587ff524bdd21d22f7a16f268474c"
+    },
+    {
       "file": "abilities/hedgefire_drop_pzb39_9.rgd",
       "sha256": "af64711ecdeefd161af250513a4ea4e27743010ff7d39a726edd8b2609abe5be"
+    },
+    {
+      "file": "abilities/hedgefire_drop_pzb39_10_p2.rgd",
+      "sha256": "d51e259e6d35ca0445a30ca264348f70fbb564720ac2c3b2747edc1001ea17a8"
     },
     {
       "file": "abilities/hedgefire_drop_pzb39_11.rgd",
@@ -7116,12 +7562,28 @@
       "sha256": "80466e23d4b085cae5695dc26ee2f6059b8d7a215602ff000b18abdd16c044b8"
     },
     {
+      "file": "abilities/hedgefire_drop_m1919a6_5.rgd",
+      "sha256": "7c3e4fd627718ed7075fa785804978e0ef47afa3fc19401e83caaa3eddab6450"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919a6_6.rgd",
+      "sha256": "2873b49bcbefca75292fd316cc98ce3a67bd6cd58c515dc0ed70df171d77903b"
+    },
+    {
       "file": "abilities/hedgefire_drop_m1919a6_7.rgd",
       "sha256": "3e497140fae852de6a845e55659e2e064b9077a949e293e58f9c9abdf7db967e"
     },
     {
       "file": "abilities/hedgefire_drop_m1919a6_7_p2.rgd",
       "sha256": "bd89c1e06e03d1fb48a70d2ee6bd9b4ee6aae51af157f46961889f10b8bfc9c1"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919a6_8.rgd",
+      "sha256": "3d43fd173488659c29f6f93daf09bb0cfbd3c9eb2f79c9e511e445a607631207"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1919a6_9.rgd",
+      "sha256": "5774622b0cf221ab66a2927607d5bb5545dacda6b2c40be60d7f505f4f1eeadd"
     },
     {
       "file": "abilities/hedgefire_drop_m1919a6_10.rgd",
@@ -7136,12 +7598,32 @@
       "sha256": "e9fd50791d6b22751b38e8ba937e689311d62a3978e48957e0ba598761bbb8a1"
     },
     {
+      "file": "abilities/hedgefire_drop_m1919a6_12_p2.rgd",
+      "sha256": "be19fc2f87eec17fd097da981682523ba918e6508ac41d5814fa85db96c1326a"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1941_5.rgd",
+      "sha256": "736a954245146601fe55d13493e65bd28dc7e27c5c12ff04cc919114c29ebb4d"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1941_6.rgd",
+      "sha256": "1bd1e9254159037e7c31c79967b80f08cfca4d5c5f11fef0eb9bcc867bb42dec"
+    },
+    {
       "file": "abilities/hedgefire_drop_m1941_7.rgd",
       "sha256": "4005eada5f860e0c35a90c1d27c63b1a67705eabb656ed059b376bc73acc115a"
     },
     {
       "file": "abilities/hedgefire_drop_m1941_7_p2.rgd",
       "sha256": "ec3271e12343aaec87483d8fdbc2acc293c13b8f0e7e101e4af8978b94a8195c"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1941_8.rgd",
+      "sha256": "81737576ef16be4e804649aac97236629e90c4750905d3e737992f5e34d6b961"
+    },
+    {
+      "file": "abilities/hedgefire_drop_m1941_9.rgd",
+      "sha256": "c3ee647d15a7effca3f8014de6ade475e7dea892b53ce65347b4db957af86a0b"
     },
     {
       "file": "abilities/hedgefire_drop_m1941_10.rgd",
@@ -7156,12 +7638,32 @@
       "sha256": "529b7528ddc5ce278dc6017c789cfd6a90b5974ab62ff8b9eabaf9917600c73a"
     },
     {
+      "file": "abilities/hedgefire_drop_m1941_12_p2.rgd",
+      "sha256": "67e8d644f67d211127e280807bf4c8c1839c616e757c2c18da02ede6ed5244c5"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg34_5.rgd",
+      "sha256": "868c59bc4e3e38e7f0c1440c02f14bcdc28e4e60d792303122f537caaadcfdf1"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg34_6.rgd",
+      "sha256": "bc0d495a5c04cd6608fb3df3e68d8c0c1ff44aa1859172d24153629c1a7a71ca"
+    },
+    {
       "file": "abilities/hedgefire_drop_mg34_7.rgd",
       "sha256": "db3882f2958dd74cb76f4599f3ec26560705347b97c891def4d7a0fd1a638888"
     },
     {
       "file": "abilities/hedgefire_drop_mg34_7_p2.rgd",
       "sha256": "81d862a48778cea565b811d52e69b045f2f1651142fcbec456bcd894765dc78c"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg34_8.rgd",
+      "sha256": "fb47adb872d0979770b214ac23e9eebc4e2041235181549f1c3758d0d3374562"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg34_9.rgd",
+      "sha256": "fc36dc0c4fe6630ead5cfad926f600e68c948a0fdefdd0d1420a53a74b502cb5"
     },
     {
       "file": "abilities/hedgefire_drop_mg34_10.rgd",
@@ -7174,6 +7676,10 @@
     {
       "file": "abilities/hedgefire_drop_mg34_12.rgd",
       "sha256": "da6b00719dcc95b1fc702e7a62bee5fc485feb4878f7878f79905667a0b58ea3"
+    },
+    {
+      "file": "abilities/hedgefire_drop_mg34_12_p2.rgd",
+      "sha256": "3f74028367f5740364dac92400679d98d7ca1df21792f18d01f0836773f01f84"
     },
     {
       "file": "abilities/hedgefire_drop_remove_allies_50cal_hmg_squad_item.rgd",
@@ -7273,11 +7779,11 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_hmg_squad.rgd",
-      "sha256": "2bdf792bcc6d37d38711ae3fbbaa3dc93ad4b5d73f36dbfc369768fc28196d82"
+      "sha256": "5efc5f3bf30ba1c8ab6faf95b8309a5cb90759bd03a83afd89a9f93dcd4b7703"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd",
-      "sha256": "9b257e90e2b2dff2d236bf03af8b953fdcde639a94e27dd963a7fa46537c3a1b"
+      "sha256": "3bbbf6fab125aa4f992bb686943b2d5ee922e760688581feddb92551f86c18d4"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_paratrooper_squad_sp.rgd",
@@ -7285,11 +7791,11 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd",
-      "sha256": "2933f54907146cdbcc0eb5ebb4c7edc4c2514aaf22fdd191945388259ba699a9"
+      "sha256": "6b19ea24d22262e28c8f456fba0e3afefde22e80e9d0d5b28e917889978bb4d7"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd",
-      "sha256": "2a6e945fffb1877d3afc8f1e72e1b88548ef3cd5f726eb31352f5d59d6ad7c10"
+      "sha256": "bff634846ed78a77cd0d6569f790a150bf67f0a9cde09ac8158fd9de5b2c0373"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/commando_squad_57mm_sp.rgd",
@@ -7313,7 +7819,7 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd",
-      "sha256": "0c4d2952b4d86e29d53b3afed5905e0115e606af74578d3a470ccc1022289554"
+      "sha256": "84f01089db2882e1a8c48f78d0369546a3ceda782416c8e5cf8283400dc0486b"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_passenger.rgd",
@@ -7389,11 +7895,11 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
-      "sha256": "66cd090cb6e03badeda3dd8961a960ee89be9a9b994bb4fa8347bb64e5d0fcc9"
+      "sha256": "1835058c8846799695e8eec79e12a703c9031563970533aa085c9e29059af849"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_canadian.rgd",
-      "sha256": "4ba288ca51d02afa86a808bd683061b39922a4091e1fbeb61ea7d0adb9b5a09f"
+      "sha256": "5dee644e2affd5ec540fd65d9a685653c08b2c326edc0119df9c4ba632381100"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_squad_starting.rgd",
@@ -7435,7 +7941,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_squad_weapons.scar",
-      "sha256": "d20d436bc6858472505d7ddd29c9f370831d93898f6f5543d8183b70a48bd162"
+      "sha256": "730438c759ed85284a614dc4e5427e6ebb0a40812133309b8ea743a6b82d0dc4"
     },
     {
       "file": "Data/scar/scarutil.scar",

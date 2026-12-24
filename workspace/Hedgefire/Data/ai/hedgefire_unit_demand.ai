@@ -4,7 +4,8 @@
 -- - a unit the player has not had yet in this game is wanted more (`new_unit` times its demand), so that a game
 --   shows more of an army than its best-rated few;
 -- - a unit whose worth is not in its guns, which the stock rating puts at nothing, is wanted one at a time once there
---   is somebody to help (`support`: the ambulances, the ammunition carriers, the repair carrier, the Tank Commander).
+--   is somebody to help (`support`: the ambulances, the ammunition carriers, the repair carrier, the Tank Commander, and the officers
+--   of docs/officers-and-retreat-points.md, one of each at a time as for a player; the British ones keep the stock rule).
 -- - a company's call that brings no squad of its own to rate (a glider, a drop) is wanted as the stock game wants its own
 --   gliders, until as many of its men stand as `calls` says.
 -- Written by hand; imported by the mod's copy of default.ai (config/ai-scripts.json) after the stock unit rules.
@@ -39,7 +40,13 @@ hedgefire_unit_demand.supports = {
 	[squad("axis/soldiers/panzerkommandant_squad_def")] = with_tanks,
 	[squad("axis_panzer_elite/vehicles/251_sanni_halftrack_squad")] = with_infantry,
 	[squad("axis_panzer_elite/soldiers/panzerkommandant_squad")] = with_tanks,
+	[squad("allies/soldiers/hedgefire_bk_command_platoon")] = with_infantry,
+	[squad("axis/soldiers/officer_squad")] = with_infantry,
+	[squad("axis/soldiers/officer_squad_propaganda")] = with_infantry,
+	[squad("axis_panzer_elite/soldiers/hauptsturmfuehrer_squad")] = with_infantry,
 }
+-- The stock rules give the Wehrmacht no Officer at all (ai/rules_unit_purchase.ai).
+axis_purchase_limits[squad("axis/soldiers/officer_squad")] = 1
 
 -- What is added to a unit's demand, the stock rule's answer given.
 function hedgefire_unit_demand.offset(pbg, demand, offset)

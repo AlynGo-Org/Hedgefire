@@ -23,6 +23,7 @@ local ARMIES = {
 			things = {UB .. "machine_gun_nest_50cal", UB .. "anti_tank_gun_nest", UB .. "mortar_gun_nest", UB .. "howitzer_gun_nest", UB .. "allies_slit_trench", UB .. "secure_structure_nest"}},
 		{company = "allied_airborne", builders = {{US .. "airborne_engineer_reinforcement", 4}},
 			things = {UB .. "machine_gun_nest_airborne", UB .. "quad_trailer_gun_nest_airborne", UV .. "m55_maxson"}},
+		{company = "allied_airborne", builders = {{US .. "airborne_infantry_82nd", 4}}, things = {UB .. "barracks_airborne"}},
 		{company = "allied_armor", given = {"allies/armory_mines_m1a1"}, builders = {{US .. "engineer_infantry", 4}}, things = {"allies/mines/heavy_mine"}},
 	}},
 	allies_commonwealth = {line = CW .. "tommy_squad", enemy = WV .. "panzer_iv_squad", phases = {

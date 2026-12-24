@@ -115,6 +115,7 @@ Hedgefire_SquadWeapons = {
 		BP_GetEntityBlueprint("ebps/races/axis/vehicles/howitzer.lua"),
 		BP_GetEntityBlueprint("ebps/races/axis/vehicles/howitzer_single.lua"),
 		BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.lua"),
+		BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/vehicles/50mm_pak38.lua"),
 		BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/vehicles/75mm_pak40.lua"),
 	},
 	picked = {

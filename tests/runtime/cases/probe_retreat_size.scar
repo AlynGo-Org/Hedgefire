@@ -1,0 +1,96 @@
+-- Probe: how the number of men decides where a retreat ends (docs/smart-retreat.md, "Where a retreat ends"). A Panzer Elite squad of three stopped 12 m from its
+-- converted house, the same squad with two men always 27 m from it, outside the 25 m in which it gets men (forward_hqs --part serves, run 20261224T085334Z).
+-- US, every AI off: riflemen cut down to 1 to 6 men, 55 m beyond a place 50 m from the start, one squad after another; then a man of one's own kind (the sniper).
+-- --part barracks (radius 20 m), house (25), hq (no place forward: 55 m beyond the HQ itself) or named (the house, its position in the order); lanes: two men
+-- from seven places around the house; move: 6, 2 and 1 men walk the same way by an order to move, with no place there; far: the same way back to the HQ, with
+-- no place forward, riflemen (Hedgefire's choice, a position) and engineers (the stock choice, the HQ itself); there: the same with
+-- what stands within 14 m of the place where they stopped, their state there, and other squads of two.
+-- Logged: metres from the place at the end, where that is from the start (along, across), and once a second on the way.
+-- Measured, the point's position the target (engine patch version 8): one or two men stop at a gap in a fence, 78 m along and 9 across from the start, on the way to every
+-- place, named or not; three and more go on, engineers (the stock choice) too; from six other directions two men arrive (11 to 13 m); an order to move takes them through. Without
+-- --win-condition (the stock choice for all) two men arrive. The point itself the target (version 9): all arrive, 5 to 11 m from the place (docs/smart-retreat.md, Verification).
+-- Run: python scripts/run-runtime-test.py probe_retreat_size --race allies --enemy-race axis --game-option SLOC=1 --win-condition zannihilate --part house
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local PLACE = TZ_PART or "house"
+local AT = PLACE == "hq" and 0 or 50
+local BLUEPRINT = PLACE == "barracks" and "ebps/races/allies/buildings/barracks.lua" or "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua"
+local RIFLEMEN, SNIPER = "sbps/races/allies/soldiers/rifleman_squad.lua", "sbps/races/allies/soldiers/sniper_squad.lua"
+local place, group = EGroup_Create("tz_prs_place"), SGroup_Create("tz_prs_squad")
+local function squad() return SGroup_GetSpawnedSquadAt(group, 1) end
+local function there() return (PLACE == "hq" or PLACE == "far" or PLACE == "there") and Player_GetStartingPosition(me) or PLACE == "move" and TZ_NearStart(AT, 0) or Entity_GetPosition(EGroup_GetSpawnedEntityAt(place, 1)) end
+local function off() return World_DistancePointToPoint(Squad_GetPosition(squad()), there()) end
+
+local steps = {
+	{name = "setup", wait = 2, run = function()
+		for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+		FOW_RevealAll()
+		Player_SetMaxPopulation(me, CT_Personnel, 100)
+		SGroup_DestroyAllSquads(Player_GetSquads(me))
+		if PLACE ~= "hq" and PLACE ~= "far" and PLACE ~= "there" and PLACE ~= "move" then Util_CreateEntities(me, place, BP_GetEntityBlueprint(BLUEPRINT), TZ_NearStart(AT, 0), 1) end
+	end},
+	{name = "converted", wait = 2, run = function() if PLACE ~= "hq" and PLACE ~= "far" and PLACE ~= "there" and PLACE ~= "move" and PLACE ~= "barracks" then Cmd_InstantUpgrade(place, BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")) end end},
+}
+local results = {}
+-- {men (0: the sniper), metres across the line}
+local ROWS = {{6, 0}, {5, 0}, {4, 0}, {3, 0}, {2, 0}, {1, 0}, {2, 0}, {3, 0}, {0, 0}}
+if PLACE == "lanes" then ROWS = {{2, -45}, {2, -30}, {2, -15}, {2, 0}, {2, 15}, {2, 30}, {2, 45}, {6, -30}, {6, 30}} end
+if PLACE == "move" then ROWS = {{6, 0}, {2, 0}, {1, 0}, {2, 0}} end
+if PLACE == "there" then ROWS = {{2, 0}, {2, 0, "sbps/races/allies/soldiers/ranger_team_build.lua"}, {2, 0, "sbps/races/allies/soldiers/engineer_infantry_combat.lua"}, {2, 0, "sbps/races/allies/soldiers/airborne_infantry.lua"},
+	{2, 0, "sbps/races/allies/soldiers/tank_commander.lua"}, {2, 0, "sbps/races/allies/soldiers/engineer_repair.lua"}} end
+if PLACE == "far" then ROWS = {{6, 0}, {2, 0}, {1, 0}, {3, 0, "engineers"}, {2, 0, "engineers"}, {1, 0, "engineers"}, {2, 0, "engineers"}} end
+local origin = Player_GetStartingPosition(me)
+local toward = TZ_NearStart(1, 1)
+local function spot() local p = Squad_GetPosition(squad()) return string.format("at %.0f, %.0f", (p.x - origin.x) * (toward.x > origin.x and 1 or -1), (p.z - origin.z) * (toward.z > origin.z and 1 or -1)) end
+for _, row in ipairs(ROWS) do
+	local men, across = row[1], row[2]
+	local trail, last, seen, ended = {}, 0, false, nil
+	local engineers = row[3] ~= nil
+	local kind = engineers and row[3] ~= "engineers" and row[3] or nil
+	local label = (men == 0 and "sniper" or men .. (kind and " of " .. string.gsub(string.gsub(kind, "^.*/", ""), ".lua", "") or engineers and " engineers" or " men")) .. (across ~= 0 and " from " .. across or "")
+	TZ_Append(steps, {
+		{name = label .. ": squad", wait = 1, run = function()
+			if SGroup_CountSpawned(group) > 0 then SGroup_DestroyAllSquads(group) end
+			SGroup_Clear(group)
+			Util_CreateSquads(me, group, BP_GetSquadBlueprint(kind or men == 0 and SNIPER or engineers and "sbps/races/allies/soldiers/engineer_infantry.lua" or RIFLEMEN), TZ_NearStart(AT + 55, across))
+		end},
+		{name = label .. ": ready", wait = 2, run = function()
+			for i = Squad_Count(squad()) - 1, math.max(men, 1), -1 do Entity_Kill(Squad_EntityAt(squad(), i)) end
+			SGroup_SetInvulnerable(group, true)
+		end},
+		{name = label .. ": ordered", wait = 0.25, run = function() if PLACE == "move" then Cmd_Move(group, there()) elseif PLACE == "named" then Cmd_Retreat(group, there()) else Cmd_Retreat(group) end end},
+		{name = label .. ": runs", poll = function()
+			local now, running = World_GetGameTime(), PLACE == "move" and Squad_IsMoving(squad()) or Squad_IsRetreating(squad())
+			if running then seen = true end
+			if now - last >= 1 and ended == nil then last = now table.insert(trail, string.format("%.0f", off())) end
+			if seen and not running and ended == nil then ended = now end
+			return ended ~= nil and now - ended >= 2
+		end, timeout = 60},
+		{name = label .. ": where", run = function()
+			table.insert(results, string.format("%s %.1f", label, off()))
+			if PLACE == "there" then
+				local near = {}
+				for i = 0, World_GetNumEntities() - 1 do
+					local ok, one = pcall(World_GetEntity, i)
+					if ok and one ~= nil and World_DistancePointToPoint(Entity_GetPosition(one), Squad_GetPosition(squad())) < 14 then
+						table.insert(near, string.format("%s %.0f", string.gsub(BP_GetName(Entity_GetBlueprint(one)), "^.*[/\\]", ""), World_DistancePointToPoint(Entity_GetPosition(one), Squad_GetPosition(squad()))))
+					end
+				end
+				TZ_Log("info", "near: " .. string.sub(table.concat(near, ", "), 1, 900))
+				local states = {}
+				for _, name in ipairs({"Squad_IsCapturing", "Squad_IsInCover", "Squad_IsMoving", "Squad_IsPinned", "Squad_IsSuppressed", "Squad_IsUnderAttack", "Squad_IsInHoldEntity", "Squad_HasDestination", "Squad_GetActiveCommand"}) do
+					local call = _G[name]
+					local ok, value
+					if call ~= nil then if name == "Squad_IsUnderAttack" then ok, value = pcall(call, squad(), 5) else ok, value = pcall(call, squad()) end end
+					table.insert(states, name .. "=" .. tostring(ok and value))
+				end
+				TZ_Log("info", "state: " .. table.concat(states, " ") .. "; own ground " .. tostring(World_IsPointInPlayerTerritory(me, Squad_GetPosition(squad()))) .. "; sector " .. tostring(World_GetTerritorySectorID(Squad_GetPosition(squad()))))
+			end
+			TZ_Log("info", string.format("%s (%d): %.1f m from the %s, %s; on the way %s", label, Squad_Count(squad()), off(), PLACE, spot(), table.concat(trail, " ")))
+		end},
+	})
+end
+TZ_Append(steps, {{name = "end", run = function() TZ_Check("probe ran", true, PLACE .. ": " .. table.concat(results, ", ")) end}})
+TZ_Run(steps)

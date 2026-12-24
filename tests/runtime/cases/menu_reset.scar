@@ -14,10 +14,12 @@ local OPEN = "upgrade/hedgefire_weapons_open.lua"
 local SUBMENU = "upgrade/ability_lock_out_submenue.lua"
 local PAGE = "page"  -- the army's anti-tank page button (Hedgefire_WeaponProduction)
 local TOGGLE = "abilities/building_submenue.lua"
+local HOUSE = "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua"  -- converted, it has two pages (docs/officers-and-retreat-points.md)
 local ARMIES = {
 	allies = {squad = "sbps/races/allies/soldiers/rifleman_squad.lua", buildings = {
 		{name = "supply_yard", entity = "ebps/races/allies/buildings/quarter_master.lua", at = {45, 15}, menus = {{PAGE, OPEN}}},
 		{name = "motor_pool", entity = "ebps/races/allies/buildings/motorpool.lua", at = {20, 45}, menus = {{TOGGLE, SUBMENU}}},
+		{name = "house", entity = HOUSE, converted = true, at = {60, -15}, menus = {{"abilities/building_submenue_fhq.lua", "upgrade/ability_lock_out_submenue_fhq.lua"}}},
 	}},
 	allies_commonwealth = {squad = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua", buildings = {
 		{name = "hq_truck", start = "ebps/races/allies_commonwealth/vehicles/hq.lua", menus = {{PAGE, OPEN}, {"abilities/building_submenue_cw.lua", SUBMENU}}},
@@ -26,9 +28,11 @@ local ARMIES = {
 	axis = {squad = "sbps/races/axis/soldiers/grenadier_squad.lua", buildings = {
 		{name = "kampfkraft", entity = "ebps/races/axis/buildings/quarter_master.lua", at = {45, 15}, menus = {{PAGE, OPEN}}},
 		{name = "krieg_barracks", entity = "ebps/races/axis/buildings/platoon_support_building.lua", at = {20, 45}, menus = {{TOGGLE, SUBMENU}}},
+		{name = "house", entity = HOUSE, converted = true, at = {60, -15}, menus = {{"abilities/building_submenue_fhq.lua", "upgrade/ability_lock_out_submenue_fhq.lua"}}},
 	}},
 	axis_panzer_elite = {squad = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua", buildings = {
 		{name = "logistik", entity = "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.lua", at = {45, 15}, menus = {{PAGE, OPEN}, {TOGGLE, SUBMENU}}},
+		{name = "house", entity = HOUSE, converted = true, at = {60, -15}, menus = {{"abilities/building_submenue_fhq.lua", "upgrade/ability_lock_out_submenue_fhq.lua"}}},
 	}},
 }
 local me = Game_GetLocalPlayer()
@@ -69,6 +73,7 @@ local steps = {
 			groups[b.name] = EGroup_Create("tz_mr_" .. b.name)
 			if b.entity ~= nil then
 				Util_CreateEntities(me, groups[b.name], BP_GetEntityBlueprint(b.entity), TZ_NearStart(b.at[1], b.at[2]), 1)
+				if b.converted then Cmd_InstantUpgrade(groups[b.name], BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua")) end
 			elseif b.start ~= nil then
 				EGroup_Add(groups[b.name], TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, {BP_GetEntityBlueprint(b.start)}))
 			else

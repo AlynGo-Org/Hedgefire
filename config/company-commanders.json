@@ -32,6 +32,7 @@
         "abilities/ally_paradrop_ability_recon_unit.rgd",
         "abilities/ally_air_recon_ability.rgd",
         "abilities/ally_air_strike_ability_strafe.rgd",
+        "abilities/ally_air_strike_ability_strafe_ap.rgd",
         "abilities/ally_air_strike_ability_bombs.rgd",
         "abilities/ally_air_strike_ability_rockets.rgd",
         "abilities/calliope_reinforce.rgd",
@@ -348,7 +349,6 @@
           "ui_group_position": 8
         },
         "abilities/victor_target_ability_mortar.rgd": {
-          "ui_group_position": 11,
           "shared_timer": "vt"
         },
         "abilities/mark_target_artillery_spotter.rgd": {
@@ -504,12 +504,7 @@
         ],
         "ebps/races/axis/soldiers/officer_leutnant.rgd": [
           "abilities/axis_feuerleit_ability.rgd",
-          "abilities/axis_leadership_propaganda_officer_xp_boost.rgd",
-          "abilities/axis_suppression_cancel.rgd",
           "abilities/axis_cover_enhancement.rgd"
-        ],
-        "sbps/races/axis/soldiers/officer_squad.rgd": [
-          "abilities/aufklaerung_officer_prop.rgd"
         ],
         "ebps/races/axis/soldiers/grenadier.rgd": [
           "abilities/axis_cover_enhancement.rgd"
@@ -625,13 +620,7 @@
           "ui_group_position": 10
         },
         "abilities/axis_feuerleit_ability.rgd": {
-          "ui_group_position": 7
-        },
-        "abilities/axis_suppression_cancel.rgd": {
-          "ui_group_position": 7
-        },
-        "abilities/aufklaerung_officer_prop.rgd": {
-          "ui_group_position": 12
+          "ui_group_position": 6
         }
       },
       "order_changes_note": "Cells free beside the stock orders: the HQ's phases and repair, the officer's Supervision, Force Retreat and Observed Fire.",
@@ -671,7 +660,12 @@
         "sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.rgd": null,
         "ebps/races/axis/vehicles/hedgefire_bk_88mm_flak_36_at.rgd": "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
         "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd": "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
-        "ebps/races/axis/vehicles/howitzer_single.rgd": {"reference": "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd", "numbers": {"health_ext.hitpoints": null}},
+        "ebps/races/axis/vehicles/howitzer_single.rgd": {
+          "reference": "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
+          "numbers": {
+            "health_ext.hitpoints": null
+          }
+        },
         "ebps/races/axis/buildings/pantherturm.rgd": {
           "reference": "ebps/races/axis/buildings/axis_bunker.rgd",
           "numbers": {
@@ -897,6 +891,12 @@
         ]
       },
       "added_upgrades_note": "What a node lets a stock unit buy: the Panzergrenadiers' flamethrower.",
+      "order_changes": {
+        "abilities/axis_pe_air_dropped_mines_hq.rgd": {
+          "ui_group_position": 6
+        }
+      },
+      "order_changes_note": "The HQ's butterfly bombs: Blitzkrieg's cell 11 is the stock Panther Battlegroup's, whose button they hid once their node was bought (scripts/check-building-panels.js, 2026-12-24).",
       "node_changes": {
         "upgrade/pe_luftwaffe_support_31.rgd": {
           "scaled_costs": true
@@ -910,11 +910,6 @@
         "upgrade/pe_tank_destroyer_03.rgd": {
           "scaled_costs": true
         },
-        "upgrade/pe_tank_destroyer_22.rgd": {
-          "without": [
-            "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_ts_squad.rgd"
-          ]
-        },
         "upgrade/pe_tank_destroyer_32.rgd": {
           "scaled_costs": true
         },
@@ -924,7 +919,7 @@
           ]
         }
       },
-      "node_changes_note": "Units a node changes that no building or call fields in Hedgefire: Blitzkrieg's Kampfgruppe and forward HQ squads (the assault Panzergrenadiers, the AT grenadiers of the forward HQ), which come with the infantry squads (docs/blitzkrieg-remaining.md). scaled_costs: the nodes whose discounts keep Blitzkrieg's share of the price, as the Wehrmacht's: cheaper tanks and vehicles (Panzer Reserves, the Logistik supply), Panzergrenadiers (Infantry mobilization) and the weapons of the Fallschirmjaeger and the incendiary grenade bundle.",
+      "node_changes_note": "A unit a node changes that no building or call fields in Hedgefire: Blitzkrieg's copy of the AT grenadiers for its forward HQ, where Hedgefire's makes the main squad (config/forward-hqs.json), which the node changes too. scaled_costs: the nodes whose discounts keep Blitzkrieg's share of the price, as the Wehrmacht's: cheaper tanks and vehicles (Panzer Reserves, the Logistik supply), Panzergrenadiers (Infantry mobilization) and the weapons of the Fallschirmjaeger and the incendiary grenade bundle.",
       "references": {
         "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_retreat_point_luft.rgd": null,
         "sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd": "sbps/races/axis/soldiers/sniper.rgd",

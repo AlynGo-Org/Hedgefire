@@ -103,15 +103,16 @@ def option_data(image: bytes, base: int, data_va: int, spec: dict, options: dict
 
 def retreat_data(at: int, spec: dict) -> tuple[bytes, dict]:
     """The smart retreat's table (config retreat), from virtual address `at`: the two SCAR names, then
-    the count, the owner of the next additions and `capacity` entries {Player *owner, entity id}, all
-    zero at the start. Returns its bytes and its symbols (name: virtual address)."""
+    the count, the owner of the next additions, `capacity` entries {Player *owner, entity id} and whether
+    the last choice took one of them, all zero at the start. Returns its bytes and its symbols (name:
+    virtual address)."""
     data = bytearray(align(at, 4) - at)
     symbols = {}
     for symbol, name in (('name_clear_retreat_points', spec['clear']), ('name_add_retreat_point', spec['add'])):
         symbols[symbol] = at + len(data)
         data += name.encode('ascii') + b'\0'
         data += bytes(align(at + len(data), 4) - (at + len(data)))
-    for symbol, size in (('retreat_count', 4), ('retreat_owner', 4), ('retreat_points', 8 * spec['capacity'])):
+    for symbol, size in (('retreat_count', 4), ('retreat_owner', 4), ('retreat_points', 8 * spec['capacity']), ('retreat_chosen', 4)):
         symbols[symbol] = at + len(data)
         data += bytes(size)
     return bytes(data), symbols

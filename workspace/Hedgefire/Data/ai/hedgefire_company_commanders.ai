@@ -25,6 +25,7 @@ s_player_ability_defs_coh[TRACE_ALLIES][BP_GetID(UPG.COMMANDER_TREE.ALLIES.AIRBO
 	munition_abilities = {
 		ability("hedgefire_bk_ally_air_recon_ability"),
 		ability("hedgefire_bk_ally_air_strike_ability_strafe"),
+		ability("ally_air_strike_ability_strafe_ap"),
 		ability("ally_air_strike_ability_bombs"),
 		ability("hedgefire_bk_ally_air_strike_ability_rockets"),
 	},

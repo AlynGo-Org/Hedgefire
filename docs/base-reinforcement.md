@@ -131,7 +131,8 @@ changes: for smart retreat, the retreat state's command filter lets a new retrea
 ([smart-retreat.md](smart-retreat.md#the-engine-change); a vtable slot pointed at
 `scripts/templates/retreat-command.asm`), and a retreat's target is the nearest published
 reinforcement point (`scripts/templates/retreat-target.asm`, the site `0x10377E90`;
-[smart-retreat.md](smart-retreat.md#revision-2-the-engine-chooses-the-point)); Hedgefire's lobby options, with the option table moved
+[smart-retreat.md](smart-retreat.md#revision-2-the-engine-chooses-the-point)), near which the retreat ends
+(`scripts/templates/retreat-approach.asm`, the site `0x102B23E2`); Hedgefire's lobby options, with the option table moved
 into a data section and the base relocation table rewritten into a section of its own
 ([game-options.md](game-options.md#the-engine-module); `scripts/templates/game-options.asm`); a script
 function that presses one of the local player's ability buttons ([menu-reset.md](menu-reset.md);

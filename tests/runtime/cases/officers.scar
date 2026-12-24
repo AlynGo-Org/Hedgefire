@@ -1,0 +1,330 @@
+-- Case: Blitzkrieg's officers, their auras, calls and retreat points, and the squads' orders to gather at them (docs/officers-and-retreat-points.md;
+-- plan docs/plans/2026-12-24-officers-and-forward-hqs.md), for the army that plays. The new officers are made in their buildings by infantry_squads --part officers.
+--   python scripts/run-runtime-test.py officers --race allies --enemy-race axis --game-option SLOC=1 --win-condition zannihilate
+--   (and --race allies_commonwealth, axis, axis_panzer_elite; --part WORD: the stages whose name holds it, in its own capitals: the game's string.lower changes nothing)
+-- Stage by stage (an officer and his company):
+-- 1. The aura: a squad 12 m from the officer sees farther than one 70 m from him, and once he has rank 2 learns faster; the Defensive Doctrine's makes the
+--    structures of his sector stronger; the experience of the Terror Officer's Volkssturm.
+-- 2. His calls: the squad comes, with its men, for its price. His other orders are paid.
+-- 3. Gathering: a squad 55 m beyond him, ordered to him, runs in the retreat state and ends beside him, held position or not; its Retreat button takes it to
+--    the HQ all the same (smart retreat: he reinforces nobody).
+-- 4. His point: 50 munitions, a second is refused while it stands; the squads' order to him is refused then, the one to the point leads there, his own too; once it is
+--    destroyed they gather at him again.
+-- 5. The other places squads gather at: the Airborne captain and HQ, the Commando glider, the Stormtroopers' half-track, the paratroopers' command squad.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 3600
+
+local US, CW, WM, PE = "allies/soldiers/", "allies_commonwealth/soldiers/", "axis/soldiers/", "axis_panzer_elite/soldiers/"
+local UB, CB, WB, PB = "allies/buildings/", "allies_commonwealth/buildings/", "axis/buildings/", "axis_panzer_elite/buildings/"
+local CARD = "hedgefire_card_retreat_to_"
+-- A stage: name, hold (upgrades), stands (structures the tester gets), officer, men, [sight], [learns] (what a squad beside him learns by at rank 2), [ranked] (how he gets
+-- it: his own experience, or the army's purchases), beside (the squad beside him), [taught] {squad, factor} (at any rank), [walls] a structure and its factor,
+-- calls {ability, manpower, squad, men}, orders {ability, munitions, metres off}, gathers {squad, page button, to him, to the point, wait}, point {ability, page button, structure, his own order}.
+local RANKS = {"axis/veteran_infantry_1", "axis/veteran_infantry_2"}
+local ARMIES = {
+	allies = {
+		{name = "Ranger Captain", hold = {"allied_infantry"}, stands = {UB .. "support_weapons", UB .. "mortar_gun_nest"}, officer = US .. "hedgefire_bk_command_platoon", men = 3,
+			sight = 1.25, learns = 1.25, beside = US .. "rifleman_squad",
+			calls = {{"ally_reinforcement_ability_riflemen", 300, US .. "hedgefire_bk_rifleman_squad_reinforcement", 7}},
+			orders = {{"ally_captain_ability_smoke_drop", 30, 30}, {"victor_target_ability_mortar_us", 50, 60}},
+			gathers = {{US .. "rifleman_squad", "squad_submenue", CARD .. "us_captain_ability_6_p2", CARD .. "retreat_point_allies_6_p2"},
+				{US .. "heavy_machine_gun_section", nil, "retreat_to_us_captain_ability", "retreat_to_retreat_point_allies"},
+				{US .. "engineer_infantry", nil, CARD .. "us_captain_ability_12_p1_outside", CARD .. "retreat_point_allies_12_p1_outside"}},
+			point = {"ally_captain_place_retreat_point", nil, UB .. "allies_retreat_point", CARD .. "retreat_point_allies_6_p1"}},
+		{name = "Airborne", hold = {"allied_airborne"}, places = {
+			{squad = US .. "airborne_infantry_hq_team", who = US .. "airborne_infantry", page = "squad_submenue", order = CARD .. "us_airborne_captain_ability_12_p2"},
+			{squad = US .. "airborne_infantry_hq_team", who = US .. "heavy_machine_gun_section_82nd", order = "retreat_to_us_airborne_captain_ability"},
+			{structure = UB .. "barracks_airborne", who = US .. "airborne_infantry_82nd", page = "squad_submenue", order = CARD .. "us_airborne_barracks_ability_12_p2"}}},
+	},
+	allies_commonwealth = {
+		{name = "Captain", hold = {"royal_canadian_artillery"}, officer = CW .. "captain", men = 1, beside = CW .. "tommy_squad",
+			calls = {{"commonwealth_securement_team_ability", 475, CW .. "tommy_securement_team", 8}},
+			orders = {},
+			-- The stock order recharges from the squad's arrival (60 s).
+			gathers = {{CW .. "tommy_squad", nil, "retreat_to_captain_ability", "retreat_to_retreat_point_commonwealth", 64},
+				{CW .. "tommy_at_squad", nil, "retreat_to_captain_ability", "retreat_to_retreat_point_commonwealth", 64}},
+			point = {"commonwealth_captain_place_retreat_point", "squad_submenue_cw_captain", CB .. "cw_retreat_point", CARD .. "retreat_point_commonwealth_8_p2"}},
+		{name = "Commandos", hold = {"royal_commandos"}, places = {
+			{structure = CB .. "hedgefire_bk_glider", who = CW .. "commando_squad_build", page = "squad_submenue", order = CARD .. "glider_ability_12_p2"}}},
+	},
+	axis = {
+		{name = "Officer", hold = {"axis_blitzkrieg"}, officer = WM .. "officer_squad", men = 1, sight = 1.25, learns = 1.25, ranked = RANKS, beside = WM .. "grenadier_squad", calls = {}, orders = {},
+			gathers = {{WM .. "grenadier_squad", "hedgefire_card_squad_submenue_7", CARD .. "leutnant_ability_12_p2", CARD .. "retreat_point_axis_12_p2"},
+				{WM .. "pioneer_squad", "hedgefire_card_squad_submenue_11", CARD .. "leutnant_ability_6_p2_outside", CARD .. "retreat_point_axis_6_p2_outside"},
+				{WM .. "mortar_section", nil, "retreat_to_leutnant_ability", "retreat_to_retreat_point_axis"}},
+			point = {"axis_leutnant_place_retreat_point", "squad_submenue", WB .. "axis_retreat_point", "retreat_to_retreat_point_axis_officer"}},
+		{name = "Defensive Doctrine", hold = {"axis_defense"}, officer = WM .. "officer_squad", men = 1, beside = WM .. "grenadier_squad", walls = {WB .. "axis_bunker", 1.25}, calls = {}, orders = {}, gathers = {}},
+		{name = "Terror Officer", hold = {"axis_propaganda", "axis_propaganda_23", "axis/research/phase_2", "axis/research/phase_3", "axis/research/phase_4"}, officer = WM .. "officer_squad_propaganda", men = 3,
+			learns = 1.1, beside = WM .. "grenadier_squad", taught = {WM .. "volksstrum_squad", 1.25}, calls = {}, orders = {{"axis_150mm_rocket_barrage_officer", 100, 40}},
+			gathers = {{WM .. "volksstrum_squad", nil, "retreat_to_leutnant_propaganda_ability", "retreat_to_retreat_point_axis"},
+				{WM .. "volksgrenadier_squad", "hedgefire_card_squad_submenue_7", CARD .. "leutnant_ability_12_p2", CARD .. "retreat_point_axis_12_p2"}},
+			point = {"axis_leutnant_place_retreat_point", "squad_submenue", WB .. "axis_retreat_point", "retreat_to_retreat_point_axis_propaganda_officer"}},
+		{name = "Stormtroopers", hold = {"axis_blitzkrieg"}, places = {
+			{squad = "axis/vehicles/halftrack_blitz_squad", who = WM .. "stormtrooper_squad_barracks", order = "retreat_to_feldwebel_ability"}}},
+	},
+	axis_panzer_elite = {
+		{name = "Hauptsturmfuehrer", hold = {"pe_scorched_earth"}, stands = {"axis_panzer_elite/vehicles/hummel"}, officer = PE .. "hauptsturmfuehrer_squad", men = 3, sight = 1.25, learns = 1.25, beside = PE .. "panzer_grenadier_squad",
+			calls = {{"panzer_elite_stormtrooper_ability", 450, PE .. "panzer_grenadier_swss_squad", 7, page = "squad_submenue"}},
+			orders = {},
+			gathers = {{PE .. "panzer_grenadier_squad", "hedgefire_card_squad_submenue_pe_se_9_panzergrenadier", CARD .. "hsf_ability_6_p2", CARD .. "retreat_point_panzer_elite_6_p2"},
+				{PE .. "heavy_machine_gun_pe_section", nil, "retreat_to_hsf_ability"}},
+			point = {"panzer_elite_hsf_place_retreat_point", "squad_submenue", PB .. "axis_panzer_elite_retreat_point", "retreat_to_retreat_point_panzer_elite_hsf"}},
+		{name = "Luftwaffe", hold = {"pe_luftwaffe_support"}, places = {
+			{squad = PE .. "panzer_falschirmjager_cmd_team", who = PE .. "panzer_falschirmjager_absprung", page = "squad_submenue", order = CARD .. "luft_ability_6_p2"}},
+			page_left = {officer = PE .. "hauptsturmfuehrer_squad", squad = PE .. "panzer_grenadier_squad", button = "hedgefire_card_squad_submenue_pe_se_9_panzergrenadier"}},
+	},
+}
+local OFFICER_AT, BEYOND, BESIDE = 60, 115, 18   -- metres from the start; how near a squad must end
+local PAGE_MARK = BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua")
+
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local groups = 0
+local function sbp(name) return BP_GetSquadBlueprint("sbps/races/" .. name .. ".lua") end
+local function ebp(name) return BP_GetEntityBlueprint("ebps/races/" .. name .. ".lua") end
+local function ability(name) return BP_GetAbilityBlueprint("abilities/" .. name .. ".lua") end
+local function short(path) return (string.gsub(path, "^.*/", "")) end
+local function upgrade(name)
+	local copied = string.gsub(name, "([^/]+)$", "hedgefire_bk_%1")
+	local ok, found = pcall(BP_GetUpgradeBlueprint, "upgrade/" .. copied .. ".lua")
+	if ok and found ~= nil then return found end
+	return BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua")
+end
+local function spawn(squad, at)
+	groups = groups + 1
+	local sg = SGroup_Create("tz_of_" .. groups)
+	Util_CreateSquads(me, sg, sbp(squad), at)
+	return sg
+end
+local function first(sg) return sg ~= nil and SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+local function gone(sg) if sg ~= nil and SGroup_CountSpawned(sg) > 0 then SGroup_DestroyAllSquads(sg) end end
+local function sight(sg) return Entity_GetSightOuterRadius(Squad_EntityAt(first(sg), 0)) end
+local function away(sg, at) return first(sg) and World_DistancePointToPoint(Squad_GetPosition(first(sg)), at) or 999 end
+local function mine(name)
+	local wanted, found = BP_GetID(sbp(name)), {}
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, one) if BP_GetID(Squad_GetBlueprint(one)) == wanted and Squad_Count(one) > 0 then table.insert(found, one) end end)
+	return found
+end
+local function structures(name)
+	local wanted, found = BP_GetID(ebp(name)), {}
+	EGroup_ForEach(Player_GetEntities(me), function(gid, idx, one) if BP_GetID(Entity_GetBlueprint(one)) == wanted then table.insert(found, one) end end)
+	return found
+end
+local function hq()
+	local start = Player_GetStartingPosition(me)
+	return start
+end
+local function page(sg, button, open)
+	local on = Squad_HasUpgrade(first(sg), PAGE_MARK) == true
+	if button ~= nil and on ~= open then Cmd_Ability(sg, ability(button)) end
+end
+
+local steps = {
+	{name = "field", wait = 1, run = function()
+		for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+		FOW_RevealAll()
+		Player_SetMaxPopulation(me, CT_Personnel, 300)
+		Player_SetMaxPopulation(me, CT_Vehicle, 100)
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 20000) Modify_PlayerResourceRate(me, resource, 0) end
+	end},
+}
+local function add(...) TZ_Append(steps, arg) end
+
+-- A squad `who` 55 m beyond a place, ordered there (`order`, on its second page when `button` opens it): it runs in the retreat state and ends beside the place.
+local function gathers(label, who, button, order, place, wait, hold, refused)
+	local sg, started, retreated, stopped = nil, nil, false, 0
+	add({name = label .. ": the squad", wait = 1, run = function()
+		sg = spawn(who, TZ_NearStart(BEYOND, 0))
+		SGroup_SetInvulnerable(sg, true)
+	end},
+	{name = label .. ": ready", wait = wait or 3, run = function()
+		if hold then Cmd_Ability(sg, ability("hold_ground")) end
+		if button then page(sg, button, true) end
+	end},
+	{name = label .. ": ordered", wait = 2, run = function()
+		started = World_GetGameTime()
+		Cmd_Ability(sg, ability(order))
+	end},
+	{name = label .. ": runs", poll = function()
+		local squad = first(sg)
+		if squad == nil then return true end
+		if Squad_IsRetreating(squad) then retreated, stopped = true, 0 elseif retreated or refused then stopped = stopped + 0.25 end
+		return stopped >= (refused and 6 or 2)
+	end, timeout = 45},
+	{name = label .. ": there", run = function()
+		local at = place()
+		local off, home = away(sg, at), away(sg, hq())
+		if refused then
+			TZ_Check(label .. ": refused", not retreated and home > OFFICER_AT + 20, string.format("%.0f m from the place, %.0f m from the HQ", off, home))
+		else
+			TZ_Check(label, retreated and off <= BESIDE, string.format("%s, %.1f m from the place, %.0f m from the HQ, %.0f s", retreated and "retreated" or "never retreated", off, home, World_GetGameTime() - (started or 0)))
+		end
+		gone(sg)
+	end})
+end
+
+local function stage(s)
+	local officer, far, near, before = nil, nil, nil, {}
+	add({name = s.name .. ": company", wait = 1, run = function()
+		for _, other in ipairs(ARMIES[race]) do for _, name in ipairs(other.hold) do if Player_HasUpgrade(me, upgrade(name)) then Player_RemoveUpgrade(me, upgrade(name)) end end end
+		for _, name in ipairs(s.hold) do Cmd_InstantUpgrade(me, upgrade(name)) end
+		for i, name in ipairs(s.stands or {}) do
+			if string.find(name, "/vehicles/", 1, true) then spawn(name .. "_squad", TZ_NearStart(10, 40)) else Util_CreateEntities(me, EGroup_CreateIfNotFound("tz_of_stands"), ebp(name), TZ_NearStart(15, 25 * i + 15), 1) end
+		end
+	end})
+	if s.places then
+		for _, place in ipairs(s.places) do
+			local group, structure = nil, nil
+			local label = short(place.who) .. " to " .. short(place.squad or place.structure)
+			add({name = label .. ": the place", wait = 2, run = function()
+				if place.squad then
+					group = spawn(place.squad, TZ_NearStart(OFFICER_AT, 0))
+					SGroup_SetInvulnerable(group, true)
+				else
+					structure = EGroup_CreateIfNotFound("tz_of_place_" .. short(place.structure))
+					Util_CreateEntities(me, structure, ebp(place.structure), TZ_NearStart(OFFICER_AT, 0), 1)
+				end
+			end})
+			gathers(label, place.who, place.page, place.order, function() return group and Squad_GetPosition(first(group)) or Entity_GetPosition(EGroup_GetSpawnedEntityAt(structure, 1)) end)
+			add({name = label .. ": cleared", run = function() gone(group) if structure then EGroup_DestroyAllEntities(structure) end end})
+		end
+	end
+	-- A page opened for the officer's order can still be closed when he has fallen, whose button showed for him alone (the Panzer Elite's squads).
+	if s.page_left then
+		local left, sg = s.page_left, nil
+		add({name = "the page: opened", wait = 2, run = function() officer = spawn(left.officer, TZ_NearStart(OFFICER_AT, 0)) sg = spawn(left.squad, TZ_NearStart(OFFICER_AT, 12)) end},
+		{name = "the page: button", wait = 3, run = function() page(sg, left.button, true) end},
+		{name = "the page: open", wait = 2, run = function()
+			TZ_Check("the page opens while the officer stands", Squad_HasUpgrade(first(sg), PAGE_MARK) == true, "")
+			gone(officer)
+		end},
+		{name = "the page: without him", wait = 3, run = function()
+			Camera_FocusOnPosition(Squad_GetPosition(first(sg)), false)
+			Misc_SelectSquad(first(sg), true)
+		end},
+		{name = "the page: its button", wait = 2, run = function() TZ_Capture(race .. "-page-without-him") end},
+		{name = "the page: pressed", wait = 1, run = function() Cmd_Ability(sg, ability(left.button)) end},
+		{name = "the page: closed again", wait = 3, run = function()
+			TZ_Check("the page closes by its button when he has fallen", Squad_HasUpgrade(first(sg), PAGE_MARK) ~= true, "")
+			gone(sg)
+		end})
+	end
+	if not s.officer then return end
+	local function there() return Squad_GetPosition(first(officer)) end
+	add({name = s.name .. ": arrives", wait = 1, run = function()
+		if s.walls then
+			before.walls = EGroup_CreateIfNotFound("tz_of_walls")
+			Util_CreateEntities(me, before.walls, ebp(s.walls[1]), TZ_NearStart(18, -25), 1)
+		end
+	end},
+	{name = s.name .. ": before him", wait = 2, run = function()
+		if s.walls then before.strength = Entity_GetHealthMax(EGroup_GetSpawnedEntityAt(before.walls, 1)) end
+		officer = spawn(s.officer, TZ_NearStart(s.walls and 22 or OFFICER_AT, s.walls and -15 or 0))
+		SGroup_SetInvulnerable(officer, true)
+		near, far = spawn(s.beside, TZ_NearStart(s.walls and 22 or OFFICER_AT, s.walls and 0 or 12)), spawn(s.beside, TZ_NearStart(5, -60))
+	end},
+	{name = s.name .. ": his aura", wait = 5, run = function()
+		TZ_Check(s.name .. ": his men", Squad_Count(first(officer)) == s.men, Squad_Count(first(officer)) .. " men")
+		if s.sight then TZ_Check(s.name .. ": the squad beside him sees farther", math.abs(sight(near) / sight(far) - s.sight) < 0.02, string.format("%.1f m beside him, %.1f m far off", sight(near), sight(far))) end
+		if s.walls then
+			local now = Entity_GetHealthMax(EGroup_GetSpawnedEntityAt(before.walls, 1))
+			TZ_Check(s.name .. ": the structures of his sector are stronger", math.abs(now / before.strength - s.walls[2]) < 0.02, string.format("%.0f to %.0f", before.strength, now))
+		end
+	end})
+	-- What a squad learns: the same experience given beside him and far off, before his second rank and after.
+	local function learns(label, squad, factor)
+		local pupil, other, before = nil, nil, {}
+		add({name = label .. ": pupils", wait = 1, run = function() pupil, other = spawn(squad, TZ_NearStart(OFFICER_AT, -12)), spawn(squad, TZ_NearStart(5, -75)) end},
+		{name = label .. ": taught", wait = 4, run = function()
+			for i, sg in ipairs({pupil, other}) do
+				before[i] = Squad_GetVeterancyExperience(first(sg))   -- the Wehrmacht's squads come with what their purchased ranks stand for
+				Squad_IncreaseVeterancyExperience(first(sg), 4, false, true)
+			end
+		end},
+		{name = label, wait = 1, run = function()
+			local one, two = Squad_GetVeterancyExperience(first(pupil)) - before[1], Squad_GetVeterancyExperience(first(other)) - before[2]
+			TZ_Check(label, two > 0 and math.abs(one / two - factor) < 0.03, string.format("%.2f beside him, %.2f far off", one, two))
+			gone(pupil)
+			gone(other)
+		end})
+	end
+	if s.taught then learns(s.name .. ": the Volkssturm beside him learn faster", s.taught[1], s.taught[2]) end
+	if s.learns then
+		learns(s.name .. ": without a rank he teaches nothing", s.beside, 1)
+		add({name = s.name .. ": two ranks", wait = 1, run = function()
+			if s.ranked then for _, name in ipairs(s.ranked) do Cmd_InstantUpgrade(me, BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua")) end
+			else Squad_IncreaseVeterancyExperience(first(officer), 20, false, true) end
+		end},
+		{name = s.name .. ": ranked", wait = 3, run = function() TZ_Check(s.name .. ": rank 2", Squad_GetVeterancyRank(first(officer)) >= 2, "rank " .. Squad_GetVeterancyRank(first(officer))) end})
+		learns(s.name .. ": at rank 2 the squad beside him learns faster", s.beside, s.learns)
+	end
+	for _, call in ipairs(s.calls) do
+		local label, had, paid = s.name .. ": calls " .. short(call[3]), 0, 0
+		add({name = label, wait = 2, run = function()
+			if call.page then page(officer, call.page, true) end
+			had = table.getn(mine(call[3]))
+		end},
+		{name = label .. ": ordered", wait = 2, run = function()
+			paid = Player_GetResource(me, RT_Manpower)
+			Cmd_Ability(officer, ability(call[1]), TZ_NearStart(OFFICER_AT - 15, 10))
+		end},
+		{name = label .. ": comes", poll = function() return table.getn(mine(call[3])) > had end, timeout = 90},
+		{name = label .. ": checked", wait = 1, run = function()
+			local came = mine(call[3])[had + 1]
+			local cost = paid - Player_GetResource(me, RT_Manpower)
+			TZ_Check(label, came ~= nil and Squad_Count(came) == call[4] and math.abs(cost - call[2]) < 1, string.format("%d men of %d, %.0f manpower of %d", came and Squad_Count(came) or 0, call[4], cost, call[2]))
+			if call.page then page(officer, call.page, false) end
+		end})
+	end
+	for _, order in ipairs(s.orders) do
+		local label, paid = s.name .. ": " .. order[1], 0
+		add({name = label, wait = 2, run = function()
+			paid = Player_GetResource(me, RT_Munition)
+			Cmd_Ability(officer, ability(order[1]), TZ_NearStart(OFFICER_AT + order[3], 0))
+		end},
+		{name = label .. ": paid", poll = function() return paid - Player_GetResource(me, RT_Munition) >= order[2] - 1 end, timeout = 25},
+		{name = label .. ": over", wait = 12, run = function() end})
+	end
+	for i, g in ipairs(s.gathers) do gathers(s.name .. ": " .. short(g[1]) .. " to him", g[1], g[2], g[3], there, g[5]) end
+	if s.gathers[1] then
+		gathers(s.name .. ": " .. short(s.gathers[1][1]) .. " to him, out of Hold Position", s.gathers[1][1], s.gathers[1][2], s.gathers[1][3], there, s.gathers[1][5], true)
+		-- The Retreat button beside it leads home as before.
+		local sg, seen = nil, false
+		add({name = s.name .. ": the Retreat button", wait = 1, run = function() sg = spawn(s.gathers[1][1], TZ_NearStart(BEYOND, 0)) SGroup_SetInvulnerable(sg, true) end},
+		{name = s.name .. ": pressed", wait = 3, run = function() Cmd_Retreat(sg) end},
+		{name = s.name .. ": home", poll = function() if Squad_IsRetreating(first(sg)) then seen = true end return seen and not Squad_IsRetreating(first(sg)) end, timeout = 60},
+		{name = s.name .. ": retreated", run = function()
+			TZ_Check(s.name .. ": the Retreat button leads to the HQ", away(sg, there()) > 25, string.format("%.0f m from him, %.0f m from the HQ", away(sg, there()), away(sg, hq())))
+			gone(sg)
+		end})
+	end
+	if s.point then
+		local order, button, structure, own = s.point[1], s.point[2], s.point[3], s.point[4]
+		local paid = 0
+		local function pointAt() local one = structures(structure)[1] return one and Entity_GetPosition(one) or hq() end
+		local function set(label, check)
+			add({name = label .. ": page", wait = 1, run = function() if button then page(officer, button, true) end end},
+			{name = label .. ": ordered", wait = 2, run = function() paid = Player_GetResource(me, RT_Munition) Cmd_Ability(officer, ability(order), TZ_NearStart(OFFICER_AT, 3)) end},
+			{name = label .. ": checked", wait = 14, run = function() check(paid - Player_GetResource(me, RT_Munition), table.getn(structures(structure))) end})
+		end
+		set(s.name .. ": sets a point", function(cost, count) TZ_Check(s.name .. ": sets a point for 50 munitions", count == 1 and math.abs(cost - 50) < 1, count .. " points, " .. cost .. " munitions") end)
+		add({name = s.name .. ": his point, pictured", wait = 1, run = function() Camera_FocusOnPosition(pointAt(), false) TZ_Capture(race .. "-" .. string.gsub(s.name, " ", "-") .. "-point") end})
+		set(s.name .. ": a second point", function(cost, count) TZ_Check(s.name .. ": no second point while it stands", count == 1 and cost < 1, count .. " points, " .. cost .. " munitions") end)
+		add({name = s.name .. ": he goes off", wait = 1, run = function() Cmd_Move(officer, TZ_NearStart(OFFICER_AT - 5, 50)) end},
+		{name = s.name .. ": he is off", poll = function() return away(officer, pointAt()) > 38 end, timeout = 60})
+		for i, g in ipairs(s.gathers) do if g[4] then gathers(s.name .. ": " .. short(g[1]) .. " to the point", g[1], g[2], g[4], pointAt) end end
+		gathers(s.name .. ": " .. short(s.gathers[1][1]) .. " to him while the point stands", s.gathers[1][1], s.gathers[1][2], s.gathers[1][3], there, s.gathers[1][5], false, true)
+		local seen = false
+		add({name = s.name .. ": himself to the point", wait = 2, run = function() if button then page(officer, button, true) end end},
+		{name = s.name .. ": he is ordered", wait = 2, run = function() Cmd_Ability(officer, ability(own)) end},
+		{name = s.name .. ": he comes", poll = function() if Squad_IsRetreating(first(officer)) then seen = true end return seen and not Squad_IsRetreating(first(officer)) end, timeout = 45},
+		{name = s.name .. ": he came", run = function() TZ_Check(s.name .. ": goes to his point himself", seen and away(officer, pointAt()) <= BESIDE, string.format("%.1f m from it", away(officer, pointAt()))) end},
+		{name = s.name .. ": the point falls", run = function() for _, one in ipairs(structures(structure)) do Entity_Kill(one) end end},
+		{name = s.name .. ": the point fell", poll = function() return table.getn(structures(structure)) == 0 end, timeout = 10})
+		gathers(s.name .. ": " .. short(s.gathers[1][1]) .. " to him again", s.gathers[1][1], s.gathers[1][2], s.gathers[1][3], there, s.gathers[1][5])
+	end
+	add({name = s.name .. ": over", wait = 1, run = function() gone(officer) gone(near) gone(far) if before.walls then EGroup_DestroyAllEntities(before.walls) end end})
+end
+for _, s in ipairs(ARMIES[race]) do if TZ_PART == nil or string.find(s.name, TZ_PART, 1, true) then stage(s) end end
+TZ_Run(steps)

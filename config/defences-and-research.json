@@ -1,6 +1,6 @@
 {
   "design": "docs/blitzkrieg-remaining.md#5-defensive-buildings",
-  "note": "Blitzkrieg's defences and building research (groups 5 and 6, owner 2026-12-23) beside the stock ones, joined to config/company-commanders.json's armies by scripts/lib/company-commanders.js: `entities` the structures (and squads) copied, `references` the stock thing whose numbers set each one's scale (a number: that value; an emplacement never costs less than its open gun: the Flakvierling's keeps Blitzkrieg's 360 manpower beside the stock gun's 300), `added_orders`, `added_weapons`, `added_upgrades`, `added_extensions`, `order_changes`, `names` as there. menus: scripts/lib/build-menus.js.",
+  "note": "Blitzkrieg's defences and building research (groups 5 and 6, owner 2026-12-23) beside the stock ones, joined to config/company-commanders.json's armies by scripts/lib/company-commanders.js: `entities` the structures (and squads) copied, `references` the stock thing whose numbers set each one's scale (a number: that value; an emplacement never costs less than its open gun: the Flakvierling's keeps Blitzkrieg's 360 manpower beside the stock gun's 300), `added_orders`, `added_weapons`, `added_upgrades`, `added_extensions`, `order_changes`, `names` as there. menus: scripts/lib/build-menus.js. hold_items: the item a squad has while it is inside a structure (the slit trenches, which open the builders' thrown mine; the stock British one has none).",
   "menus": {
     "note": "A build menu holds eleven things (cell 9 is Back), what comes twelfth is not there (ui_build_menus, 2026-12-23). types: Hedgefire's own menus. texts: the string of each index. builders: per builder the menus he carries, by slot: a new one {type, priority, title, help, icon}, or the type his slot takes. structures: per thing that can be built its place in each menu, null where it leaves one.",
     "types": [
@@ -288,6 +288,11 @@
           "hardpoint_02": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_nebel.rgd",
           "hardpoint_05": "weapon/allies/ballistic_weapon/howitzer/m2a1_105mm_gun_victor_target.rgd"
         }
+      },
+      "hold_items": {
+        "ebps/races/allies/buildings/allies_slit_trench.rgd": "slot_item/slit_trench.rgd",
+        "ebps/races/allies/buildings/allies_slit_trench_airborne.rgd": "slot_item/slit_trench.rgd",
+        "ebps/races/allies/buildings/allies_slit_trench_rifleman.rgd": "slot_item/slit_trench.rgd"
       }
     },
     "allies_commonwealth": {
@@ -342,6 +347,9 @@
         "abilities/commonwealth_25pounder_barrage_ability_targeted.rgd": {
           "ui_group_position": 6
         }
+      },
+      "hold_items": {
+        "ebps/races/allies_commonwealth/buildings/slit_trench.rgd": "slot_item/slit_trench.rgd"
       }
     },
     "axis": {
@@ -449,6 +457,9 @@
         "upgrade/axis/axis_repair_facility_upg1.rgd": "Two Repair Engineers stay at this building and repair damaged vehicles near it by themselves.",
         "upgrade/axis/axis_repair_facility_panzerfabrik.rgd": "Two Repair Engineers stay at this building and repair damaged vehicles near it by themselves.",
         "upgrade/axis/sprengladungen.rgd": "Pioneers can plant demolition charges on buildings and bridges."
+      },
+      "hold_items": {
+        "ebps/races/axis/buildings/axis_slit_trench.rgd": "slot_item/slit_trench.rgd"
       }
     },
     "axis_panzer_elite": {
@@ -579,6 +590,11 @@
         "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd": {
           "hardpoint_01.weapon_02": "weapon/axis_pe/ballistic_weapon/tank_gun/pe_flak38_20mm_luftwaffe_aa.rgd"
         }
+      },
+      "hold_items": {
+        "ebps/races/axis_panzer_elite/buildings/axis_penzer_elite_slit_trench.rgd": "slot_item/slit_trench.rgd",
+        "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_slit_trench_fsj.rgd": "slot_item/slit_trench.rgd",
+        "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_slit_trench_bergetiger.rgd": "slot_item/slit_trench.rgd"
       }
     }
   }

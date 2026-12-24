@@ -32,6 +32,7 @@ const squadWeapons = require('./lib/squad-weapons');
 const veterancy = require('./lib/veterancy');
 const layer = require('./lib/weapon-production');
 const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
+const forwardHqs = require('./lib/forward-hqs');
 const garrisonOccupants = require('./lib/garrison-occupants');
 const aiScripts = require('./lib/ai-scripts');
 
@@ -619,7 +620,8 @@ for (const shop of config.shops) for (const weapon of layer.weaponsOf(shop)) {
 for (const team of teams) {
   const filename = path.join(lib.source, team.squad);
   if (!fs.existsSync(filename)) { failures.push(`${team.squad}: not in the mod source; run scripts/build-blitzkrieg-weapons.js --write`); continue; }
-  const squadData = lib.parse(fs.readFileSync(filename)).gameData;
+  // (What a forward headquarters asks beside them is scripts/lib/forward-hqs.js's.)
+  const squadData = forwardHqs.without(team.squad, lib.parse(fs.readFileSync(filename)).gameData);
   const ui = get(squadData, 'squad_ui_ext');
   verify(get(ui, 'ui_group_position') === team.cell && get(ui, 'use_production_build_menu') === false, `${team.squad}: its button is not in cell ${team.cell}`);
   const table = lib.fieldAt(squadData, ['squad_requirement_ext', 'requirement_table']).value;

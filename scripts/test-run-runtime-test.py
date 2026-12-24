@@ -2,8 +2,11 @@
 import contextlib
 import importlib.util
 import io
+import json
+import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -119,6 +122,63 @@ class FakeGame:
 
     def wait(self, timeout=None):
         return -9
+
+
+class DeploymentCheckTests(unittest.TestCase):
+    """The source and the deployment are compared byte by byte once, and again only when a file of either changed."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='runtime-runner-test-')
+        root = Path(self.temporary.name)
+        self.folders = [root / 'workspace', root / 'Hedgefire']
+        for folder in self.folders:
+            (folder / 'Data').mkdir(parents=True)
+            (folder / 'Data' / 'one.rgd').write_bytes(b'1234')
+        self.single = root / 'Hedgefire.module'
+        self.single.write_text('module')
+        self.report = {'ok': True, 'problems': []}
+        self.checks = []
+
+        def run(command, **options):
+            self.checks.append(command)
+            return SimpleNamespace(stdout=json.dumps(self.report), stderr='')
+
+        self.patches = [patch.object(runner, 'CHECKED', root / 'runs' / 'deployment-checked.json'),
+                        patch.object(runner, 'checked_files', side_effect=lambda: (list(self.folders), [self.single])),
+                        patch.object(runner.subprocess, 'run', side_effect=run)]
+        for item in self.patches:
+            item.start()
+
+    def tearDown(self):
+        for item in self.patches:
+            item.stop()
+        self.temporary.cleanup()
+
+    def test_an_unchanged_deployment_is_compared_once(self):
+        runner.deployment_ok()
+        runner.deployment_ok()
+        self.assertEqual(len(self.checks), 1)
+
+    def test_any_changed_file_is_compared_again(self):
+        one = self.folders[1] / 'Data' / 'one.rgd'
+        changes = [lambda: (one.write_bytes(b'4321'), os.utime(one, ns=(1, 1))),
+                   lambda: (self.folders[0] / 'Data' / 'two.rgd').write_bytes(b'1'),
+                   one.unlink,
+                   lambda: (self.single.write_text('other!'), os.utime(self.single, ns=(1, 1))),
+                   self.single.unlink]
+        runner.deployment_ok()
+        for number, change in enumerate(changes, 2):
+            change()
+            runner.deployment_ok()
+            self.assertEqual(len(self.checks), number)
+
+    def test_a_failed_comparison_is_not_remembered(self):
+        self.report = {'ok': False, 'problems': ['Deployment mismatch: one.rgd']}
+        with self.assertRaises(RuntimeError):
+            runner.deployment_ok()
+        self.report = {'ok': True, 'problems': []}
+        runner.deployment_ok()
+        self.assertEqual(len(self.checks), 2)
 
 
 class FrontendScreensTests(unittest.TestCase):

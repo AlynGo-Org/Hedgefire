@@ -1,0 +1,371 @@
+-- Case: the forward headquarters (docs/officers-and-retreat-points.md, config/forward-hqs.json): a converted house, the Airborne Company's house and
+-- forward HQ, the British HQ glider, for the army that plays.
+--   python scripts/run-runtime-test.py forward_hqs --race allies --enemy-race axis --game-option SLOC=1 --win-condition zannihilate --part panel --timeout 900
+--   (and --race axis, axis_panzer_elite, allies_commonwealth; --part serves; --part convert but for the British, who convert no house, and --part call for them)
+-- panel (real time): each place selected and every button of its squads pressed by a click posted into the game window (never the mouse): what the click
+--   puts into its production queue is the squad that belongs in that cell, on the house's second page too, opened by its button (cell 8). The pages are
+--   captured. A house fills its cells in the order of the army's list, leaving out what the player cannot have; a building has each squad at its own cell.
+-- inside (real time): with a squad inside, whose own orders show in cells 9 to 11 (its page button, its grenades), the last buttons of each page of a house are pressed as in
+--   panel, the Airborne house's inspiration and strafing run too, and Unload lets the squad out. Until the evening of 2026-12-24 a house's sixth squad stood at cell 9, and the
+--   Airborne house's smoke over Unload.
+-- serves: beside each place a squad that lost a man gets him back; a squad beyond it retreats to it, not to the HQ, with one man lost and with two men left (at a
+--   gap in a fence on that way squads of one or two men stopped 27 m from the place until 2026-12-24: probe_retreat_size). A glider on
+--   ground that is not its player's serves nobody and draws nobody. The Airborne HQ's orders are paid and bring what they say.
+-- call (real time): the Lieutenant's button and two clicks on open ground, the place and the direction, which no script's order to a squad carries (Cmd_Ability
+--   drops it, and the glider never came: runs 20261224T083350Z to 113014Z): 250 manpower, and the glider lands.
+-- convert (real time): the player's own way to a house: a squad inside one on its ground, the house selected, each conversion's button pressed: paid, and the
+--   house has it after its time. The panel is captured before.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 2400
+local PANEL, CONVERT, CALL, INSIDE = TZ_PART == "panel", TZ_PART == "convert", TZ_PART == "call", TZ_PART == "inside"
+if PANEL or CONVERT or CALL or INSIDE then TZ_MAX_SPEED = 1 end
+
+local US, UV, UB = "allies/soldiers/", "allies/vehicles/", "allies/buildings/"
+local CW, CV, CB = "allies_commonwealth/soldiers/", "allies_commonwealth/vehicles/", "allies_commonwealth/buildings/"
+local WM, WV, WB = "axis/soldiers/", "axis/vehicles/", "axis/buildings/"
+local PE, PV, PB = "axis_panzer_elite/soldiers/", "axis_panzer_elite/vehicles/", "axis_panzer_elite/buildings/"
+local HOUSE, AIRBORNE, MEDICAL = "convert_ambient_building", "convert_ambient_building_airborne", "convert_ambient_building_panzer_elite"
+-- A place: name, convert (a house's conversion) or structure, hold (upgrades), stands (structures the player has), pages (a house's squads in their order,
+-- by page) or cells (a building's, by cell). conversions: the buttons of an unconverted house: upgrade, cell, manpower.
+local SUPPLIES = {"allies/allies_resource_upgrade", "allies/allies_resource_upgrade_advanced"}
+local US_FIRST = {US .. "engineer_infantry", US .. "rifleman_squad", US .. "heavy_machine_gun_section", US .. "mortar_section", US .. "mortar_section_m1_81mm"}
+local WM_FIRST = {WM .. "pioneer_squad", WM .. "volksgrenadier_squad", WM .. "grenadier_squad", WM .. "knights_cross_holder", WM .. "heavy_machine_gun_section"}
+local ARMIES = {
+	allies = {rifle = US .. "rifleman_squad", stands = {UB .. "support_weapons", UB .. "motorpool"}, research = SUPPLIES, company = "allied_airborne", conversions = {{HOUSE, 1, 260}, {AIRBORNE, 2, 400}}, places = {
+		{name = "Infantry house", convert = HOUSE, hold = {"allied_infantry", "allied_infantry_21"}, pages = {
+			US_FIRST, {US .. "ranger_team_build", UV .. "m1_57mm_at_squad", UV .. "m5_76mm_at_squad", UV .. "m1a1_75mm_howitzer_squad", UV .. "jeep_50cal_squad", US .. "hedgefire_bk_command_platoon"}}},
+		{name = "Armor house", convert = HOUSE, hold = {"allied_armor"}, pages = {
+			US_FIRST, {US .. "engineer_infantry_combat", US .. "engineer_repair", UV .. "m1_57mm_at_squad", UV .. "m5_76mm_at_squad", UV .. "m1a1_75mm_howitzer_squad"}}},
+		{name = "Airborne Company's common house", convert = HOUSE, hold = {"allied_airborne"}, pages = {
+			US_FIRST, {UV .. "m1_57mm_at_squad", UV .. "m5_76mm_at_squad", UV .. "m1a1_75mm_howitzer_squad"}}},
+		{name = "Airborne house", convert = AIRBORNE, hold = {"allied_airborne"}, serves = true, inside = {{6, 50, "the inspiration"}, {7, 200, "the strafing run"}}, pages = {{UV .. "m1_57mm_at_squad", UV .. "m5_76mm_at_squad", UV .. "jeep_50cal_armored_squad"}},
+			orders = {{"ally_paradrop_ability_fhq_airborne_medic", manpower = 150, brings = US .. "airborne_infantry_medic"}}},
+		{name = "Airborne HQ", structure = UB .. "barracks_airborne", hold = {"allied_airborne"}, serves = true,
+			cells = {[2] = UV .. "hedgefire_fhq_jeep_50cal_armored_squad", [3] = UV .. "m1_57mm_at_squad", [5] = UV .. "m5_76mm_at_squad"},
+			orders = {{"ally_paradrop_ability_fhq_airborne_engineer", manpower = 200, brings = US .. "airborne_engineer_reinforcement"},
+				{"ally_paradrop_ability_fhq_airborne_medic", manpower = 150, brings = US .. "airborne_infantry_medic"},
+				{"ally_paradrop_ability_fhq_airborne_sniper", manpower = 300, brings = US .. "airborne_sniper_squad"},
+				{"ally_paradrop_ability_fhq_smoke", munitions = 30}, {"ally_airborne_aura", munitions = 50, untargeted = true},
+				{"ally_off_map_defensive_bombardment_airborne_fhq_built", munitions = 200, untargeted = true}}},
+	}},
+	axis = {rifle = WM .. "grenadier_squad", inside = WM .. "volksgrenadier_squad", conversions = {{HOUSE, 1, 260}}, stands = {WB .. "basic_support", WB .. "platoon_support_building", WB .. "company_support_building", WB .. "battalion_support_building"}, places = {
+		{name = "Blitzkrieg house", convert = HOUSE, hold = {"axis_blitzkrieg", "axis_blitzkrieg_01"}, serves = true, pages = {
+			WM_FIRST, {WM .. "mortar_section", WM .. "stormtrooper_squad_barracks", WV .. "50mm_pak38", WV .. "75mm_pak40", WV .. "75mm_leig18"}}},
+		{name = "Terror house", convert = HOUSE, hold = {"axis_propaganda"}, pages = {
+			WM_FIRST, {WM .. "mortar_section", WM .. "volksstrum_squad"}}},
+	}},
+	axis_panzer_elite = {rifle = PE .. "panzer_grenadier_squad", officer = PE .. "hauptsturmfuehrer_squad", conversions = {{HOUSE, 1, 260}, {MEDICAL, 2, 260}}, stands = {PB .. "logistik_kompanie", PB .. "panzerjager_kommand"}, research = {"axis_pe/struktur_armaments_upgrade"}, places = {
+		{name = "Luftwaffe house", convert = HOUSE, hold = {"pe_luftwaffe_support", "pe_luftwaffe_support_33"}, serves = true, pages = {
+			{PE .. "panzer_grenadier_squad", PE .. "tankbuster_anti_infantry_squad", PE .. "heavy_machine_gun_pe_section", PE .. "tankbuster_anti_tank_squad", PE .. "sturmpionier_squad"},
+			{PE .. "hedgefire_bk_luftwaffe_squad", PV .. "75mm_pak40", PV .. "50mm_pak38_fhq"}}},
+	}},
+	allies_commonwealth = {rifle = CW .. "tommy_squad", trucks = {CV .. "soldiers_hq_squad", CV .. "armoured_hq_squad"}, research = {"allies_cw/commonwealth_building_captain_upgrade"}, places = {
+		{name = "HQ glider", structure = CB .. "glider_fhq", hold = {}, serves = true, called = {CW .. "lieutenant", cell = 11, manpower = 250},
+			cells = {[1] = CW .. "sapper_squad", [2] = CW .. "hedgefire_fhq_tommy_squad", [4] = CW .. "mortar_section_2inch_fhq", [6] = CV .. "hedgefire_bk_cw_6_pounder",
+				[9] = CW .. "heavy_machine_gun_section_build", [10] = CV .. "cw_towed_at_gun_squad"}},
+	}},
+}
+local ORDER = {1, 2, 3, 4, 6, 7}   -- the cells a converted house fills: five on the first page, six on the second
+local PAGE_CELL, PAGE_MARK = 8, BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue_fhq.lua")
+local HOUSE_BP = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local AT, BEYOND = 50, 105
+local AHEAD = TZ_NearStart(1, 0).x > TZ_NearStart(0, 0).x and 1 or -1
+
+local me = Game_GetLocalPlayer()
+local army = ARMIES[Player_GetRaceName(me)]
+local function sbp(name) return BP_GetSquadBlueprint("sbps/races/" .. name .. ".lua") end
+local function ebp(name) return BP_GetEntityBlueprint("ebps/races/" .. name .. ".lua") end
+local function short(path) return (string.gsub(path, "^.*/", "")) end
+local function upgrade(name)
+	local copied = string.gsub(name, "([^/]+)$", "hedgefire_bk_%1")
+	local ok, found = pcall(BP_GetUpgradeBlueprint, "upgrade/" .. copied .. ".lua")
+	if ok and found ~= nil then return found end
+	return BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua")
+end
+local groups = 0
+local function spawn(squad, at)
+	groups = groups + 1
+	local sg = SGroup_Create("tz_fh_" .. groups)
+	Util_CreateSquads(me, sg, sbp(squad), at)
+	return sg
+end
+local function first(sg) return sg ~= nil and SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+local function gone(sg) if sg ~= nil and SGroup_CountSpawned(sg) > 0 then SGroup_DestroyAllSquads(sg) end end
+local function mine(name)
+	local wanted, count = BP_GetID(sbp(name)), 0
+	SGroup_ForEach(Player_GetSquads(me), function(gid, idx, one) if BP_GetID(Squad_GetBlueprint(one)) == wanted and Squad_Count(one) > 0 then count = count + 1 end end)
+	return count
+end
+local function structures(name)
+	local wanted, found = BP_GetID(ebp(name)), {}
+	EGroup_ForEach(Player_GetEntities(me), function(gid, idx, one) if BP_GetID(Entity_GetBlueprint(one)) == wanted then table.insert(found, one) end end)
+	return found
+end
+
+local steps = {
+	{name = "field", wait = 1, run = function()
+		for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+		FOW_RevealAll()
+		Player_SetMaxPopulation(me, CT_Personnel, 400)
+		Player_SetMaxPopulation(me, CT_Vehicle, 100)
+		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 30000) Modify_PlayerResourceRate(me, resource, 0) end
+		for i, name in ipairs(army.stands or {}) do Util_CreateEntities(me, EGroup_CreateIfNotFound("tz_fh_stands"), ebp(name), TZ_NearStart(14, 32 * i - 90), 1) end
+		for i, name in ipairs(army.trucks or {}) do SGroup_SetInvulnerable(spawn(name, TZ_NearStart(14, 24 * i - 60)), true) end
+		for _, name in ipairs(army.research or {}) do Player_CompleteUpgrade(me, upgrade(name)) end
+	end},
+}
+local function add(...) TZ_Append(steps, arg) end
+
+local function company(place)
+	add({name = place.name .. ": company", wait = 1, run = function()
+		for _, other in ipairs(army.places) do for _, name in ipairs(other.hold) do if Player_HasUpgrade(me, upgrade(name)) then Player_RemoveUpgrade(me, upgrade(name)) end end end
+		for _, name in ipairs(place.hold) do Cmd_InstantUpgrade(me, upgrade(name)) end
+	end})
+end
+-- The place on the field: a house converted, or a building; `entity()` is it.
+local function put(place, group)
+	add({name = place.name .. ": put", wait = 1, run = function()
+		if EGroup_CountSpawned(group) > 0 then EGroup_DestroyAllEntities(group) end
+		Util_CreateEntities(me, group, place.convert and HOUSE_BP or ebp(place.structure), TZ_NearStart(AT, 0), 1)
+	end})
+	if place.convert then add({name = place.name .. ": converted", wait = 1, run = function() Cmd_InstantUpgrade(group, BP_GetUpgradeBlueprint("upgrade/" .. place.convert .. ".lua")) end},
+		{name = place.name .. ": is converted", poll = function() return Entity_HasUpgrade(EGroup_GetSpawnedEntityAt(group, 1), BP_GetUpgradeBlueprint("upgrade/" .. place.convert .. ".lua")) end, timeout = 10}) end
+	return function() return EGroup_GetSpawnedEntityAt(group, 1) end
+end
+
+-- The panel. A button of the house at `cell` puts `squad` into its queue (a click takes seconds to arrive on a busy machine).
+local function makes(name, cell, squad, entity)
+	local paid, pressed = 0, 0
+	local function queue()
+		local found, list = false, {}
+		for _, one in ipairs(TZ_ProductionQueue(entity())) do
+			if BP_GetID(one) == BP_GetID(sbp(squad)) then found = true end
+			table.insert(list, short(string.gsub(BP_GetName(one), "\\", "/")))
+		end
+		return found, table.concat(list, ", ")
+	end
+	add({name = name .. ": pressed", wait = 1, run = function() paid, pressed = Player_GetResource(me, RT_Manpower), World_GetGameTime() TZ_Click(cell) end},
+	{name = name .. ": seen", poll = function() return queue() or World_GetGameTime() - pressed > 6 end, timeout = 10},
+	{name = name, run = function()
+		local found, list = queue()
+		TZ_Check(name, found, string.format("%.0f manpower; in the queue: %s", paid - Player_GetResource(me, RT_Manpower), list))
+	end})
+end
+local function presses(place)
+	local group = EGroup_CreateIfNotFound("tz_fh_place")
+	company(place)
+	local pages = place.pages or {place.cells}
+	for page = 1, table.getn(pages) do
+		local buttons = {}
+		for i = 1, 12 do
+			local squad = pages[page][i]
+			if squad then table.insert(buttons, {cell = place.pages and ORDER[i] or i, squad = squad}) end
+		end
+		-- A fresh one for every five buttons: a production queue takes six.
+		for from = 1, table.getn(buttons), 5 do
+		local entity = put(place, group)
+		local label = place.name .. ", page " .. page
+		add({name = label .. ": selected", wait = 2, run = function()
+			Camera_FocusOnPosition(Entity_GetPosition(entity()), false)
+			Misc_SelectEntity(entity())
+		end})
+		if page == 2 then
+			add({name = label .. ": turned", wait = 1.5, run = function() TZ_Click(PAGE_CELL) end},
+			{name = label .. ": shown", wait = 1.5, run = function() TZ_Check(label .. ": its button opens it", Entity_HasUpgrade(entity(), PAGE_MARK), "") end})
+		end
+		if from == 1 then add({name = label .. ": captured", wait = 1, run = function() TZ_Capture(Player_GetRaceName(me) .. "-" .. string.gsub(label, "[ ,]+", "-")) end}) end
+		for i = from, math.min(from + 4, table.getn(buttons)) do
+			makes(label .. ": cell " .. buttons[i].cell .. " makes " .. short(buttons[i].squad), buttons[i].cell, buttons[i].squad, entity)
+		end
+		end
+	end
+	add({name = place.name .. ": away", wait = 1, run = function() if EGroup_CountSpawned(group) > 0 then EGroup_DestroyAllEntities(group) end end})
+end
+
+-- Every strategic point that fits becomes the player's, or nobody's.
+local function points(fits, take)
+	for i = 0, World_GetNumEntities() - 1 do
+		local ok, one = pcall(World_GetEntity, i)
+		if ok and one ~= nil and Entity_IsStrategicPoint(one) and fits(Entity_GetPosition(one)) then
+			if take then Entity_InstantCaptureStrategicPoint(one, me) else Entity_SetStrategicPointNeutral(one) end
+		end
+	end
+end
+local function of_sector(at) return function(place) return World_GetTerritorySectorID(place) == World_GetTerritorySectorID(at) end end
+local function own_ground(at) points(of_sector(at), true) end
+
+-- The conversion's own button.
+local function converts(conversion)
+	local group, sg, paid = EGroup_CreateIfNotFound("tz_fh_place"), nil, 0
+	local name, cell, price = conversion[1], conversion[2], conversion[3]
+	local bp = BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua")
+	local function entity() return EGroup_GetSpawnedEntityAt(group, 1) end
+	add({name = name .. ": a house", wait = 2, run = function()
+		if EGroup_CountSpawned(group) > 0 then EGroup_DestroyAllEntities(group) end
+		if army.company then Cmd_InstantUpgrade(me, upgrade(army.company)) end
+		own_ground(TZ_NearStart(AT, 0))
+		Util_CreateEntities(nil, group, HOUSE_BP, TZ_NearStart(AT, 0), 1)
+		sg = spawn(army.rifle, TZ_NearStart(AT - 14, 0))
+	end},
+	{name = name .. ": enters", wait = 1, run = function() Cmd_Garrison(sg, group, false, false, true) end},
+	{name = name .. ": inside", poll = function() return Squad_IsInHoldEntity(first(sg)) end, timeout = 30, required = true},
+	{name = name .. ": selected", wait = 2, run = function()
+		Camera_FocusOnPosition(Entity_GetPosition(entity()), false)
+		Misc_SelectEntity(entity())
+	end},
+	{name = name .. ": captured", wait = 1, run = function() TZ_Capture(Player_GetRaceName(me) .. "-" .. name) end},
+	{name = name .. ": pressed", wait = 1.5, run = function() paid = Player_GetResource(me, RT_Manpower) TZ_Click(cell) end},
+	{name = name .. ": taken", poll = function() return Player_GetResource(me, RT_Manpower) < paid end, timeout = 12},
+	{name = name .. ": paid", run = function() TZ_Check(name .. ": its button at cell " .. cell .. " costs " .. price, math.abs(paid - Player_GetResource(me, RT_Manpower) - price) < 1, string.format("%.0f manpower", paid - Player_GetResource(me, RT_Manpower))) end},
+	{name = name .. ": converted", poll = function() return Entity_HasUpgrade(entity(), bp) end, timeout = 75},
+	{name = name .. ": captured converted", wait = 2, run = function() TZ_Capture(Player_GetRaceName(me) .. "-" .. name .. "-done") end},
+	{name = name .. ": away", wait = 2, run = function() gone(sg) EGroup_DestroyAllEntities(group) end})
+end
+
+-- With a squad inside: the buttons its own orders could lie over.
+local function holds(place)
+	if not place.pages then return end
+	local group, sg = EGroup_CreateIfNotFound("tz_fh_place"), nil
+	company(place)
+	local entity, label = put(place, group), place.name .. ", a squad inside"
+	local function capture(name) return {name = label .. name .. " captured", wait = 1.5, run = function() TZ_Capture(Player_GetRaceName(me) .. "-" .. string.gsub(string.gsub(label, "'", "") .. name, "[ ,]+", "-")) end} end
+	add({name = label .. ": enters", wait = 1, run = function()
+		if army.officer then spawn(army.officer, TZ_NearStart(20, 30)) end
+		sg = spawn(army.inside or army.rifle, TZ_NearStart(AT - 14, 0))
+		Cmd_Garrison(sg, group, false, false, true)
+	end},
+	{name = label .. ": is inside", poll = function() return Squad_IsInHoldEntity(first(sg)) end, timeout = 30, required = true},
+	{name = label .. ": selected", wait = 2, run = function()
+		Camera_FocusOnPosition(Entity_GetPosition(entity()), false)
+		Misc_SelectEntity(entity())
+	end}, capture(""))
+	local function last(page) for i = 5, table.getn(place.pages[page] or {}) do makes(label .. ", page " .. page .. ": cell " .. ORDER[i] .. " makes " .. short(place.pages[page][i]), ORDER[i], place.pages[page][i], entity) end end
+	last(1)
+	for _, order in ipairs(place.inside or {}) do
+		local had = 0
+		add({name = label .. ": " .. order[3] .. " pressed", wait = 1, run = function() had = Player_GetResource(me, RT_Munition) TZ_Click(order[1]) end},
+		{name = label .. ": " .. order[3] .. " at cell " .. order[1], poll = function() return math.abs(had - Player_GetResource(me, RT_Munition) - order[2]) < 1 end, timeout = 8})
+	end
+	if place.pages[2] then
+		add({name = label .. ": turned", wait = 1.5, run = function() TZ_Click(PAGE_CELL) end},
+		{name = label .. ": shown", poll = function() return Entity_HasUpgrade(entity(), PAGE_MARK) end, timeout = 8}, capture(" page 2"))
+		last(2)
+	end
+	add({name = label .. ": unload pressed", wait = 1, run = function() TZ_Click(5) end},
+	{name = label .. ": Unload lets it out", poll = function() return not Squad_IsInHoldEntity(first(sg)) end, timeout = 15},
+	{name = label .. ": away", wait = 1, run = function() gone(sg) EGroup_DestroyAllEntities(group) end})
+end
+
+-- Open ground, which a glider asks for: the field the Commandos' glider lands on in company_commanders_british. Its officer must stand on his player's ground, in supply:
+-- every sector within 170 m of the start is the player's.
+local FIELD = TZ_NearStart(70, 100)
+local function wide_ground() points(function(at) return World_DistancePointToPoint(at, Player_GetStartingPosition(me)) < 170 end, true) end
+local function calls(place)
+	local officer, paid = nil, 0
+	add({name = place.name .. ": his officer", wait = 3, run = function()
+		wide_ground()
+		officer = spawn(place.called[1], TZ_NearStart(55, 90))
+		SGroup_SetInvulnerable(officer, true)
+	end},
+	{name = place.name .. ": selected", wait = 2, run = function()
+		TZ_Check(place.name .. ": the field and the officer on supplied ground", World_IsInSupply(me, FIELD) and World_IsInSupply(me, Squad_GetPosition(first(officer))), "")
+		Camera_FocusOnPosition(FIELD, false)
+		Misc_SelectSquad(first(officer), true)
+	end},
+	{name = place.name .. ": his button", wait = 1.5, run = function() paid = Player_GetResource(me, RT_Manpower) TZ_Click(place.called.cell) end},
+	{name = place.name .. ": aimed", wait = 1, run = function() TZ_Capture(place.name .. "-aimed") end},
+	{name = place.name .. ": the place", wait = 1.5, run = function() TZ_Log("click", "0.50,0.42") end},
+	{name = place.name .. ": the direction", wait = 1.5, run = function() TZ_Log("click", "0.58,0.42") end},
+	{name = place.name .. ": lands", poll = function() return table.getn(structures(place.structure)) > 0 end, timeout = 60, required = true},
+	{name = place.name .. ": landed", wait = 6, run = function()
+		local cost = paid - Player_GetResource(me, RT_Manpower)
+		TZ_Check(place.name .. ": called for " .. place.called.manpower .. " manpower", math.abs(cost - place.called.manpower) < 1, string.format("%.0f manpower", cost))
+		Camera_FocusOnPosition(Entity_GetPosition(structures(place.structure)[1]), false)
+	end},
+	{name = place.name .. ": pictured", wait = 1, run = function() TZ_Capture(place.name .. "-landed") end})
+end
+
+-- What it does for squads.
+local function serves(place)
+	local group, entity = EGroup_CreateIfNotFound("tz_fh_place"), nil
+	company(place)
+	if place.called then
+		add({name = place.name .. ": its ground", wait = 2, run = wide_ground},
+		{name = place.name .. ": put", wait = 3, run = function() Util_CreateEntities(me, group, ebp(place.structure), FIELD, 1) end})
+		entity = function() return EGroup_GetSpawnedEntityAt(group, 1) end
+	else entity = put(place, group) end
+	local function here() return Entity_GetPosition(entity()) end
+	local function away(sg, at) return first(sg) and World_DistancePointToPoint(Squad_GetPosition(first(sg)), at) or 999 end
+	local sg, men = nil, 0
+	add({name = place.name .. ": a squad beside it", wait = 1, run = function() sg = spawn(army.rifle, World_Pos(here().x, here().y, here().z + 14)) men = Squad_Count(first(sg)) end},
+	{name = place.name .. ": loses a man", wait = 2, run = function() Entity_Kill(Squad_EntityAt(first(sg), men - 1)) end},
+	{name = place.name .. ": gets him back", poll = function()
+		if Squad_Count(first(sg)) == men then return true end
+		if not Squad_IsMoving(first(sg)) then pcall(Cmd_ReinforceUnit, sg, 1) end
+		return false
+	end, timeout = 45},
+	{name = place.name .. ": reinforced", run = function() TZ_Check(place.name .. ": reinforces a squad beside it", Squad_Count(first(sg)) == men, Squad_Count(first(sg)) .. " of " .. men) gone(sg) end})
+	local function retreats(label, wanted, from, left)
+		local seen, trail, last = false, {}, 0
+		add({name = label .. ": the squad", wait = 1, run = function() sg = spawn(army.rifle, from and from() or TZ_NearStart(BEYOND, 0)) seen, trail, last = false, {}, 0 end},
+		{name = label .. ": hurt", wait = 2, run = function()
+			for i = Squad_Count(first(sg)) - 1, left or Squad_Count(first(sg)) - 1, -1 do Entity_Kill(Squad_EntityAt(first(sg), i)) end
+			SGroup_SetInvulnerable(sg, true)
+		end},
+		{name = label .. ": retreats", wait = 1, run = function() Cmd_Retreat(sg) end},
+		{name = label .. ": runs", poll = function()
+			if Squad_IsRetreating(first(sg)) then seen = true end
+			if World_GetGameTime() - last >= 1 then last = World_GetGameTime() table.insert(trail, string.format("%.0f", away(sg, here()))) end
+			return seen and not Squad_IsRetreating(first(sg))
+		end, timeout = 60},
+		{name = label .. ": ended", wait = 3, run = function() table.insert(trail, string.format("ended %.0f", away(sg, here()))) end},
+		{name = label, run = function()
+			local off, home = away(sg, here()), away(sg, Player_GetStartingPosition(me))
+			TZ_Check(label, seen and (off < 25) == wanted, string.format("%.0f m from it, %.0f m from the start; %d men; metres on the way: %s", off, home, Squad_Count(first(sg)), table.concat(trail, " ")))
+			gone(sg)
+		end})
+	end
+	local beyond = place.called and function() return World_Pos(here().x + 45 * AHEAD, here().y, here().z) end
+	retreats(place.name .. ": a hurt squad retreats to it", true, beyond)
+	retreats(place.name .. ": two men left retreat to it", true, beyond, 2)
+	for _, order in ipairs(place.orders or {}) do
+		local label, before, had = place.name .. ": " .. order[1], {}, 0
+		add({name = label, wait = 3, run = function()
+			before = {Player_GetResource(me, RT_Manpower), Player_GetResource(me, RT_Munition)}
+			had = order.brings and mine(order.brings) or 0
+			local own = EGroup_CreateIfNotFound("tz_fh_caster")
+			EGroup_Clear(own)
+			EGroup_Add(own, entity())
+			local at = World_Pos(here().x, here().y, here().z + 12)
+			if order.untargeted then Cmd_Ability(own, BP_GetAbilityBlueprint("abilities/" .. order[1] .. ".lua")) else Cmd_Ability(own, BP_GetAbilityBlueprint("abilities/" .. order[1] .. ".lua"), at) end
+		end},
+		{name = label .. ": done", poll = function()
+			return before[1] - Player_GetResource(me, RT_Manpower) >= (order.manpower or 0) - 1 and before[2] - Player_GetResource(me, RT_Munition) >= (order.munitions or 0) - 1
+				and (order.brings == nil or mine(order.brings) > had)
+		end, timeout = 60},
+		{name = label .. ": checked", wait = 1, run = function()
+			TZ_Check(label, math.abs(before[1] - Player_GetResource(me, RT_Manpower) - (order.manpower or 0)) < 1 and math.abs(before[2] - Player_GetResource(me, RT_Munition) - (order.munitions or 0)) < 1
+				and (order.brings == nil or mine(order.brings) > had), string.format("%.0f manpower, %.0f munitions%s", before[1] - Player_GetResource(me, RT_Manpower), before[2] - Player_GetResource(me, RT_Munition),
+				order.brings and ", " .. (mine(order.brings) - had) .. " squad" or ""))
+		end})
+	end
+	if place.called then
+		-- On ground that is not its player's it is nobody's place.
+		add({name = place.name .. ": on foreign ground", wait = 3, run = function()
+			EGroup_DestroyAllEntities(group)
+			points(of_sector(TZ_NearStart(130, 0)), false)
+			Util_CreateEntities(me, group, ebp(place.structure), TZ_NearStart(130, 0), 1)
+		end},
+		{name = place.name .. ": whose ground", wait = 3, run = function() TZ_Check(place.name .. ": that ground is not its player's", not World_IsPointInPlayerTerritory(me, here()), "") end})
+		retreats(place.name .. ": on foreign ground it draws nobody", false, function() return TZ_NearStart(160, 0) end)
+	end
+	add({name = place.name .. ": away", wait = 1, run = function()
+		if EGroup_CountSpawned(group) > 0 then EGroup_DestroyAllEntities(group) end
+	end})
+end
+for _, place in ipairs(army.places) do
+	if PANEL then presses(place) elseif INSIDE then holds(place) elseif CALL then if place.called then calls(place) end elseif place.serves and not CONVERT then serves(place) end
+end
+for _, conversion in ipairs(CONVERT and army.conversions or {}) do converts(conversion) end
+TZ_Run(steps)

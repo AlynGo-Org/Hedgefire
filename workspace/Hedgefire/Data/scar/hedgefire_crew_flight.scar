@@ -13,7 +13,7 @@
 
 Hedgefire_CrewFlight = {
 	interval = 0.5,
-	-- The squads that serve a listed weapon (161) and the squads that crew one captured (8).
+	-- The squads that serve a listed weapon (162) and the squads that crew one captured (8).
 	squads = {
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_88.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery_lfh18.lua",
@@ -173,6 +173,7 @@ Hedgefire_CrewFlight = {
 		"sbps/races/axis_panzer_elite/soldiers/mortar_section.lua",
 		"sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.lua",
 		"sbps/races/axis_panzer_elite/vehicles/50mm_pak38.lua",
+		"sbps/races/axis_panzer_elite/vehicles/50mm_pak38_fhq.lua",
 		"sbps/races/axis_panzer_elite/vehicles/75mm_pak40.lua",
 		"sbps/races/axis_panzer_elite/vehicles/88_flak_squad.lua",
 		"sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_88_flak_squad.lua",
@@ -185,7 +186,7 @@ Hedgefire_CrewFlight = {
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis.lua",
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis.lua",
 	},
-	-- Of those, the squads that cannot retreat (no squad_retreat_ext: the crews of towed guns) (121).
+	-- Of those, the squads that cannot retreat (no squad_retreat_ext: the crews of towed guns) (122).
 	walkers = {
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_88.lua",
 		"sbps/races/allies/soldiers/heavy_weapon_capture_squad_artillery.lua",
@@ -305,11 +306,12 @@ Hedgefire_CrewFlight = {
 		"sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.lua",
 		"sbps/races/axis_panzer_elite/vehicles/210mm_nebelwerfer.lua",
 		"sbps/races/axis_panzer_elite/vehicles/50mm_pak38.lua",
+		"sbps/races/axis_panzer_elite/vehicles/50mm_pak38_fhq.lua",
 		"sbps/races/axis_panzer_elite/vehicles/75mm_pak40.lua",
 		"sbps/races/axis_panzer_elite/vehicles/88_flak_squad.lua",
 		"sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_88_flak_squad.lua",
 	},
-	-- The team weapons that keep their last man (52).
+	-- The team weapons that keep their last man (53).
 	weapons = {
 		"ebps/gameplay/props/cw_3inch_mortar.lua",
 		"ebps/gameplay/props/cw_3inch_mortar_commando.lua",
@@ -360,6 +362,7 @@ Hedgefire_CrewFlight = {
 		"ebps/races/axis/vehicles/howitzer.lua",
 		"ebps/races/axis/vehicles/howitzer_single.lua",
 		"ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.lua",
+		"ebps/races/axis_panzer_elite/vehicles/50mm_pak38.lua",
 		"ebps/races/axis_panzer_elite/vehicles/75mm_pak40.lua",
 		"ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.lua",
 		"ebps/races/axis_panzer_elite/vehicles/hedgefire_bk_88mm_flak_36_at.lua",

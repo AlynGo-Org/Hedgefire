@@ -16,14 +16,30 @@ function TacticFilter_TrivialReject(squad)
 	return false
 end
 
--- When a squad calls men or a gun in (docs/ai-usage.md; the 101st's Observation Squad and HQ squad): while nobody
--- fights it, the player has room for the men and keeps `spare` manpower above the price of any of the calls.
-hedgefire_call_in = {price = 350, spare = 150, room = 6}
-function TacticDemand_HedgefireCallIn(squad, near_entities, near_squads)
-	local data = hedgefire_call_in
+-- When a squad calls men or a gun in (docs/ai-usage.md): while nobody fights it, the player has room for the men and keeps `spare`
+-- manpower above the price of any of the calls. drop: the 101st's Observation Squad and HQ squad; squad: the officers' squads and the
+-- Churchill's Tommies.
+hedgefire_call_in = {drop = {price = 350, room = 6}, squad = {price = 500, room = 7}, spare = 150}
+local function call_in(squad, data)
 	local manpower = AIResource_GetCurrentResources(s_selfplayer).manpower
 	local room = AIResource_GetMaxPopulation(s_selfplayer, CT_Personnel) - AIResource_GetCurrentPopulation(s_selfplayer, CT_Personnel)
-	if manpower < data.price + data.spare or room < data.room or TacticFilter_InCombat(squad) then
+	if manpower < data.price + hedgefire_call_in.spare or room < data.room or TacticFilter_InCombat(squad) then
+		return -s_demand_increment
+	end
+	return s_demand_increment
+end
+function TacticDemand_HedgefireCallIn(squad, near_entities, near_squads)
+	return call_in(squad, hedgefire_call_in.drop)
+end
+function TacticDemand_HedgefireCallInSquad(squad, near_entities, near_squads)
+	return call_in(squad, hedgefire_call_in.squad)
+end
+
+-- When the 101st's Observation Squad turns fuel into munitions (its supply drop, 75 fuel): while the player has few munitions and fuel to spare.
+hedgefire_supply_drop = {fuel = 150, munition = 100}
+function TacticDemand_HedgefireSupplyDrop(squad, near_entities, near_squads)
+	local has = AIResource_GetCurrentResources(s_selfplayer)
+	if has.fuel < hedgefire_supply_drop.fuel or has.munition > hedgefire_supply_drop.munition or TacticFilter_InCombat(squad) then
 		return -s_demand_increment
 	end
 	return s_demand_increment

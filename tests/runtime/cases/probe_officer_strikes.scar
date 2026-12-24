@@ -1,0 +1,71 @@
+-- Probe: whether the air strikes two veteran officers call (the Commando Captain's Typhoon, the Luftwaffe command squad's Stuka) come by an order to the squad, which carries no
+-- direction (docs/ai-usage.md), first under its conditions, then without them: the munitions paid, the aircraft that appear, what the target loses. Both squads are the tester's.
+--   python scripts/run-runtime-test.py probe_officer_strikes --race allies_commonwealth --enemy-race axis
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end end
+local MARK = BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua")
+local CALLS = {
+	{"the Commando Captain's Typhoon", "allies_commonwealth/soldiers/commando_captain_squad", "commonwealth_air_strike_ability_at_commandos", {"royal_commandos", "royal_commandos_32"}},
+	{"the command squad's Stuka", "axis_panzer_elite/soldiers/panzer_falschirmjager_cmd_team", "panzer_elite_air_strike_ability_bombing_stuka_cmd", {"pe_luftwaffe_support", "hedgefire_bk_pe_luftwaffe_support_01"}},
+}
+local planes, prey, watching = {}, SGroup_Create("tz_pos_prey"), nil
+function ProbeStrikes_Look()
+	if watching == nil then return end
+	for i = 0, World_GetNumEntities() - 1 do
+		local ok, one = pcall(World_GetEntity, i)
+		if ok and one ~= nil then
+			local name = BP_GetName(Entity_GetBlueprint(one))
+			if string.find(name, "typhoon", 1, true) or string.find(name, "stuka", 1, true) or string.find(name, "ju87", 1, true) then planes[string.gsub(name, "^.*[/\\]", "")] = true end
+		end
+	end
+end
+local steps = {{name = "field", run = function()
+	AI_Enable(enemy, false)
+	FOW_RevealAll()
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 5000) end
+	Rule_AddInterval(ProbeStrikes_Look, 0.5)
+end}}
+for i, call in ipairs(CALLS) do
+	local sg, before = SGroup_Create("tz_pos_caller_" .. i), nil
+	TZ_Append(steps, {
+		{name = call[1] .. ": the caller", wait = 1, run = function()
+			for _, node in ipairs(call[4]) do
+				local ok, found = pcall(BP_GetUpgradeBlueprint, "upgrade/" .. node .. ".lua")
+				if ok and found ~= nil then Player_CompleteUpgrade(me, found) end
+			end
+			Util_CreateSquads(me, sg, BP_GetSquadBlueprint("sbps/races/" .. call[2] .. ".lua"), TZ_NearStart(40, 30 * i - 45))
+			if SGroup_CountSpawned(prey) > 0 then SGroup_DestroyAllSquads(prey) end
+			SGroup_Clear(prey)
+			Util_CreateSquads(enemy, prey, BP_GetSquadBlueprint("sbps/races/axis/soldiers/volksgrenadier_squad.lua"), TZ_NearStart(75, 30 * i - 45))
+			pcall(Squad_SetRetaliationPlan, SGroup_GetSpawnedSquadAt(prey, 1), "empty-plan")
+		end},
+		{name = call[1] .. ": a veteran", wait = 2, run = function()
+			local squad = SGroup_GetSpawnedSquadAt(sg, 1)
+			local tries = 0
+			while Squad_GetVeterancyRank(squad) < 3 and tries < 400 do Squad_IncreaseVeterancyExperience(squad, 50, false, true) tries = tries + 1 end
+			Cmd_Ability(sg, BP_GetAbilityBlueprint("abilities/squad_submenue.lua"))
+		end},
+		{name = call[1] .. ": asked under its conditions", wait = 2, run = function()
+			local squad, munition = SGroup_GetSpawnedSquadAt(sg, 1), Player_GetResource(me, RT_Munition)
+			TZ_Log("info", call[1] .. ": its second page " .. tostring(Squad_HasUpgrade(squad, MARK)) .. ", munitions " .. string.format("%.0f", munition))
+			Cmd_Ability(sg, BP_GetAbilityBlueprint("abilities/" .. call[3] .. ".lua"), SGroup_GetPosition(prey))
+		end},
+		{name = call[1] .. ": asked", wait = 6, run = function() TZ_Log("info", call[1] .. ": munitions " .. string.format("%.0f", Player_GetResource(me, RT_Munition)) .. ", doing it " .. tostring(Squad_IsDoingAbility(SGroup_GetSpawnedSquadAt(sg, 1), BP_GetAbilityBlueprint("abilities/" .. call[3] .. ".lua")))) end},
+		{name = call[1] .. ": called", wait = 2, run = function()
+			planes, watching = {}, true
+			before = {Player_GetResource(me, RT_Munition), SGroup_TotalMembersCount(prey), Squad_GetVeterancyRank(SGroup_GetSpawnedSquadAt(sg, 1))}
+			Cmd_Ability(sg, BP_GetAbilityBlueprint("abilities/" .. call[3] .. ".lua"), SGroup_GetPosition(prey), nil, true)
+		end},
+		{name = call[1] .. ": seen", wait = 45, run = function()
+			local names = {}
+			for name in pairs(planes) do table.insert(names, name) end
+			TZ_Log("info", string.format("%s: rank %d, paid %.0f munitions, aircraft: %s, the target %d to %d men", call[1], before[3], before[1] - Player_GetResource(me, RT_Munition), table.concat(names, " "), before[2], SGroup_TotalMembersCount(prey)))
+			watching = nil
+		end},
+	})
+end
+TZ_Run(steps)

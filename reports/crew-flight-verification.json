@@ -292,6 +292,10 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
     {
+      "file": "ebps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
+      "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
+    },
+    {
       "file": "ebps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     },
@@ -300,9 +304,9 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     }
   ],
-  "squads": 161,
+  "squads": 162,
   "capture_squads": 8,
-  "without_retreat": 121,
+  "without_retreat": 122,
   "scar": {
     "module": "Data/scar/hedgefire_crew_flight.scar",
     "import": "import(\"hedgefire_crew_flight.scar\")",
@@ -401,7 +405,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_crew_flight.scar",
-      "sha256": "0f850fc2c6323612cfb88a888f5b3cc5c6497fdc7ff7f1a49e4e23ac436b90c1"
+      "sha256": "c0171858895baf206aef30b84d7205ca2486e5f88346e2cc3c204b8d52aae8bc"
     },
     {
       "file": "Data/scar/scarutil.scar",

@@ -272,16 +272,34 @@ class EngineBuildTests(unittest.TestCase):
         return [i for i in range(len(code) - 5)
                 if code[i] == 0xFF and code[i + 1] & 0xF8 == 0x90 and anchor + struct.unpack_from('<i', code, i + 2)[0] == slot]
 
-    def test_retreat_target_is_the_points_position(self):
-        # The chosen point becomes the target as a position (ConstTarget::Reset(const Vector3f &)), so the
-        # retreat ends at it, well inside its radius, as the rule's ordered retreats of Revision 1 did; with
-        # the entity as the target (Reset(const Entity *, unsigned)) squads stopped up to 21.6 m from a point
-        # of 20 m (owner's choice of 2026-12-11; docs/smart-retreat.md, "Where a retreat ends").
+    def test_retreat_target_is_the_point_itself(self):
+        # The chosen point becomes the target as the stock choice sets its own (ConstTarget::Reset(const Entity *,
+        # unsigned)): with its position, inside the building, squads of one or two men stopped half way at a gap in
+        # a fence (probe_retreat_size, 2026-12-24; docs/smart-retreat.md, "Where a retreat ends").
         imports = CONFIG['imports']
-        self.assertEqual(len(self.import_calls('retreat_target', int(imports['target_reset_position'], 16))), 1)
-        self.assertEqual(self.import_calls('retreat_target', int(imports['target_reset_entity'], 16)), [])
-        self.assertEqual(len(self.import_calls('retreat_target', int(imports['entity_position'], 16))), 2,
-                         "the entity's position: once for the distance, once for the target")
+        self.assertEqual(len(self.import_calls('retreat_target', int(imports['target_reset_entity'], 16))), 1)
+        self.assertEqual(len(self.import_calls('retreat_target', int(imports['entity_position'], 16))), 1,
+                         "the entity's position, for the distance alone")
+
+    def test_retreat_to_a_point_ends_near_it(self):
+        # The retreat state's entry calls the choice at 0x102B23E2; its move then ends 13 to 18 m short of the target,
+        # or 3 to 8 m with the state's flag at +0xAC, which the stock sets for a position an order names (0x102B26EA).
+        # The routine in the call's place sets that flag for a target the smart retreat's table gave.
+        site = next(site for site in CONFIG['sites'] if site['to'] == 'retreat_enter')
+        self.assertEqual((site['va'], site['stock'], site['branch']), ('0x102B23E2', 'E8A95A0C00', 'jmp'))
+        code = self.routine_bytes('retreat_enter')
+        start = int(self.routines['retreat_enter']['va'], 16)
+        self.assertEqual(self.calls_to('retreat_enter', 0x10377E90), [0], 'the choice first, on the arguments the state pushed')
+        self.assertEqual(code[-5], 0xE9)
+        self.assertEqual(start + len(code) + struct.unpack_from('<i', code, len(code) - 4)[0], 0x102B23E7, 'then on with the state')
+        self.assertEqual(code.count(bytes.fromhex('C687AC00000001')), 1, 'mov byte ptr [edi + 0xAC], 1')
+        chosen = self.symbols['retreat_chosen']
+        routine = self.routines['retreat_target']
+        anchor = int(routine['va'], 16) + routine['anchor']
+        target = self.routine_bytes('retreat_target')
+        writes = [struct.unpack_from('<I', target, i + 6)[0] for i in range(len(target) - 9)
+                  if target[i:i + 2] == bytes.fromhex('C785') and anchor + struct.unpack_from('<i', target, i + 2)[0] == chosen]
+        self.assertEqual(writes, [0, 1], 'no point chosen at the start, one at the end')
 
     def test_retreat_point_functions_are_registered_with_their_names(self):
         image = self.pe.get_memory_mapped_image()

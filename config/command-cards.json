@@ -1,6 +1,6 @@
 {
   "design": "docs/blitzkrieg-remaining.md#2-abilities-and-packages-of-the-infantry",
-  "note": "Cells 5 to 12 hold orders: 5 Hold Position, 6 (7, 10) the build menus since scripts/build-command-card.py, 8 Sprint, 10 on squads that plant demolitions the charge, wherever their files put it (the layout holds the cell). An order shows in no cell below 5 (the taskbar's screen has no such button), and 3 is Attack Ground's on a squad with a flamethrower. An order lies over a build menu of its cell, which is allowed on the second page alone, the first page having the menu; nothing may share the page button's cell or the charge's: scripts/check-card-cells.js (2026-12-23: the Pioneers' and the Sappers' page button lay under the charge). page: 1 the card as it opens, 2 behind the Special Abilities button (upgrade/ability_lock_out_submenue marks the squad while it shows), 0 or none both. cells: stock orders and packages that move wherever they are used. copies: Blitzkrieg's, by its own path. variants: an order one unit shows at a cell of its own, where others keep it as it is. shown_with: the page button shows only with one of these. hidden_with: the order gives way to another of the same cell. held: the order asks for a weapon in hand, not for the package. removed: what a unit loses. drop_cells: where the squad's Drop buttons stand (\"7_p2\": cell 7 of the second page), where the rule of scripts/lib/squad-weapons.js finds no free pair. The Commando machine gun team's ambush goes, for Blitzkrieg misspells its reference, so that no player ever saw it there, and its fire mode has the cell. The Assault Squad's page button goes, for nothing stands on its second page, and its grenade has the cell; the Tank Hunters' Panzer Grenadiers lose Blitzkrieg's second warning shot, the twin of the stock one that stands there. An order a squad's retreat switches off by name (squad_retreat_ext) moves in place (cells) and gets no variant.",
+  "note": "Cells 5 to 12 hold orders: 5 Hold Position, 6 (7, 10) the build menus since scripts/build-command-card.py, 8 Sprint, 10 on squads that plant demolitions the charge, wherever their files put it (the layout holds the cell). An order shows in no cell below 5 (the taskbar's screen has no such button), and 3 is Attack Ground's on a squad with a flamethrower. An order lies over a build menu of its cell, which is allowed on the second page alone, the first page having the menu; nothing may share the page button's cell or the charge's: scripts/check-card-cells.js (2026-12-23: the Pioneers' and the Sappers' page button lay under the charge). page: 1 the card as it opens, 2 behind the Special Abilities button (upgrade/ability_lock_out_submenue marks the squad while it shows), 0 or none both. cells: stock orders and packages that move wherever they are used. copies: Blitzkrieg's, by its own path. variants: an order one unit shows at a cell of its own, where others keep it as it is. shown_with: the page button shows only with one of these (an upgrade of the player or the squad, or a thing on the field: the Panzer Elite's officer or point, whose order stands on that page). hidden_with: the order gives way to another of the same cell. held: the order asks for a weapon in hand, not for the package. removed: what a unit loses. drop_cells: where the squad's Drop buttons stand (\"7_p2\": cell 7 of the second page), where the rule of scripts/lib/squad-weapons.js finds no free pair. The Commando machine gun team's ambush goes, for Blitzkrieg misspells its reference, so that no player ever saw it there, and its fire mode has the cell. The Assault Squad's page button goes, for nothing stands on its second page, and its grenade has the cell; the Tank Hunters' Panzer Grenadiers lose Blitzkrieg's second warning shot, the twin of the stock one that stands there. An order a squad's retreat switches off by name (squad_retreat_ext) moves in place (cells) and gets no variant. The orders to gather at an officer or a point (docs/officers-and-retreat-points.md) stand in cell 12: of the second page where a squad always has one, else of the first, whose two Drop buttons then share or change cells; where 12 of the second page is taken, over the build menu there (6). On four builders' full cards (US and Combat Engineers, Luftwaffe and Assault Pioneers) and the stock Commandos' they share 12 with the Drop button and show once the squad holds nothing it could drop (hidden_with weapons). An officer's own order to go to the point takes the cell of his order to set one. The builders who throw a mine out of a slit trench (US and Combat Engineers, Pioneers) have it in the cell of their order to gather, which therefore shows outside a trench alone.",
   "marks": {
     "template": "upgrade/ability_lock_out.rgd",
     "files": [
@@ -121,6 +121,18 @@
     },
     "abilities/panzer_elite_fire_panzerfaust_fallschirmjager.rgd": {
       "cell": 11
+    },
+    "abilities/axis_150mm_rocket_barrage.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/supervise_ability.rgd": {
+      "cell": 10,
+      "page": 1
+    },
+    "abilities/rout_officer_ability.rgd": {
+      "cell": 11,
+      "page": 1
     }
   },
   "copies": {
@@ -212,6 +224,110 @@
     "abilities/ambush_camo_timed_pe_panzerabwehr.rgd": {
       "cell": 8,
       "page": 2
+    },
+    "abilities/retreat_to_us_captain_ability.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_us_airborne_captain_ability.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_us_airborne_barracks_ability.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_retreat_point_allies.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_us_airborne_barracks_ability_hq.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_us_captain_ability_airborne.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_glider_ability.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_captain_ability_arty_commandos.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_retreat_point_commonwealth.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_leutnant_ability.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_retreat_point_axis.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_feldwebel_ability.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_leutnant_propaganda_ability.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_retreat_point_panzer_elite.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_hsf_ability.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_hsf_ability_submenue.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_retreat_point_panzer_elite_luft.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_luft_ability.rgd": {
+      "cell": 12,
+      "page": 1
+    },
+    "abilities/retreat_to_retreat_point_axis_officer.rgd": {
+      "cell": 11,
+      "page": 2
+    },
+    "abilities/retreat_to_retreat_point_axis_propaganda_officer.rgd": {
+      "cell": 11,
+      "page": 2
+    },
+    "abilities/retreat_to_retreat_point_panzer_elite_hsf.rgd": {
+      "cell": 8,
+      "page": 2
+    },
+    "abilities/retreat_to_retreat_point_panzer_elite_luft_cmd.rgd": {
+      "cell": 12,
+      "page": 2
+    },
+    "abilities/victor_target_ability_mortar.rgd": {
+      "cell": 10,
+      "page": 2
+    },
+    "abilities/ally_off_map_defensive_bombardment_airborne_fhq_ap.rgd": {
+      "cell": 7,
+      "hidden_with": {
+        "structure": "upgrade/hedgefire_repair_crew.rgd"
+      }
+    },
+    "abilities/ally_off_map_defensive_bombardment_airborne_fhq_built.rgd": {
+      "cell": 7,
+      "hidden_with": {
+        "structure": "upgrade/hedgefire_repair_crew.rgd"
+      }
     }
   },
   "variants": {
@@ -262,6 +378,14 @@
       },
       "abilities/squad_submenue.rgd": {
         "cell": 7
+      },
+      "abilities/retreat_to_leutnant_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_retreat_point_axis.rgd": {
+        "cell": 12,
+        "page": 2
       }
     },
     "sbps/races/axis/soldiers/volksgrenadier_squad.rgd": {
@@ -279,6 +403,14 @@
       "abilities/axis_assault_ability.rgd": {
         "cell": 10,
         "page": 2
+      },
+      "abilities/retreat_to_leutnant_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_retreat_point_axis.rgd": {
+        "cell": 12,
+        "page": 2
       }
     },
     "sbps/races/axis/soldiers/pioneer_squad.rgd": {
@@ -292,6 +424,22 @@
       },
       "abilities/squad_submenue.rgd": {
         "cell": 11
+      },
+      "abilities/retreat_to_leutnant_ability.rgd": {
+        "cell": 6,
+        "page": 2,
+        "hidden_with": {
+          "item": "slot_item/slit_trench.rgd"
+        },
+        "as": "outside"
+      },
+      "abilities/retreat_to_retreat_point_axis.rgd": {
+        "cell": 6,
+        "page": 2,
+        "hidden_with": {
+          "item": "slot_item/slit_trench.rgd"
+        },
+        "as": "outside"
       }
     },
     "sbps/races/axis/soldiers/knights_cross_holder.rgd": {
@@ -305,6 +453,14 @@
       },
       "abilities/squad_submenue.rgd": {
         "cell": 7
+      },
+      "abilities/retreat_to_leutnant_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_retreat_point_axis.rgd": {
+        "cell": 12,
+        "page": 2
       }
     },
     "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd": {
@@ -324,9 +480,23 @@
           },
           {
             "squad": "upgrade/axis_pe/items/panzer_elite_squad_g43_package.rgd"
+          },
+          {
+            "entity": "ebps/races/axis_panzer_elite/soldiers/hauptsturmfuehrer.rgd"
+          },
+          {
+            "entity": "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_retreat_point.rgd"
           }
         ],
         "replaces": "requirements/required_binary_expr.lua"
+      },
+      "abilities/retreat_to_retreat_point_panzer_elite.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_hsf_ability.rgd": {
+        "cell": 6,
+        "page": 2
       }
     },
     "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd": {
@@ -337,12 +507,47 @@
       "abilities/at_squad_hold_fire.rgd": {
         "cell": 7,
         "page": 2
+      },
+      "abilities/retreat_to_retreat_point_panzer_elite.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_hsf_ability.rgd": {
+        "cell": 6,
+        "page": 2
       }
     },
     "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd": {
       "abilities/disable_capture_ability.rgd": {
         "cell": 12,
         "page": 2
+      },
+      "abilities/retreat_to_retreat_point_panzer_elite.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_hsf_ability.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/squad_submenue_pe_se.rgd": {
+        "cell": 9,
+        "as": "assault",
+        "shown_with": [
+          {
+            "player": "upgrade/pe_tank_destroyer.rgd"
+          },
+          {
+            "player": "upgrade/pe_scorched_earth.rgd"
+          },
+          {
+            "entity": "ebps/races/axis_panzer_elite/soldiers/hauptsturmfuehrer.rgd"
+          },
+          {
+            "entity": "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_retreat_point.rgd"
+          }
+        ],
+        "replaces": "requirements/required_binary_expr.lua"
       }
     },
     "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier.rgd": {
@@ -429,6 +634,352 @@
       "abilities/king_tiger_tank_smoke_barrage.rgd": {
         "cell": 11
       }
+    },
+    "sbps/races/allies/soldiers/airborne_engineer_reinforcement.rgd": {
+      "abilities/retreat_to_us_airborne_captain_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_us_airborne_barracks_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies/soldiers/airborne_infantry.rgd": {
+      "abilities/retreat_to_retreat_point_allies.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_us_airborne_captain_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_us_airborne_barracks_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies/soldiers/airborne_infantry_82nd.rgd": {
+      "abilities/retreat_to_retreat_point_allies.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_us_airborne_captain_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_us_airborne_barracks_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies/soldiers/airborne_infantry_hq_team.rgd": {
+      "abilities/retreat_to_us_airborne_barracks_ability_hq.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies/soldiers/airborne_infantry_scout_team.rgd": {
+      "abilities/retreat_to_retreat_point_allies.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_us_airborne_barracks_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_us_airborne_captain_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies/soldiers/ranger_team_build.rgd": {
+      "abilities/retreat_to_retreat_point_allies.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_us_captain_ability.rgd": {
+        "cell": 6,
+        "page": 2
+      }
+    },
+    "sbps/races/allies/soldiers/ranger_team_build_fhq.rgd": {
+      "abilities/retreat_to_retreat_point_allies.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_us_captain_ability.rgd": {
+        "cell": 6,
+        "page": 2
+      }
+    },
+    "sbps/races/allies/soldiers/rifleman_squad.rgd": {
+      "abilities/retreat_to_us_captain_ability.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_retreat_point_allies.rgd": {
+        "cell": 6,
+        "page": 2
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/commando_captain_squad.rgd": {
+      "abilities/retreat_to_glider_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/commando_lee_enfield_squad.rgd": {
+      "abilities/retreat_to_glider_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/commando_squad_build.rgd": {
+      "abilities/retreat_to_glider_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_captain_ability_arty_commandos.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/commando_squad_build_fhq.rgd": {
+      "abilities/retreat_to_glider_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_piat_squad.rgd": {
+      "abilities/retreat_to_glider_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_squad.rgd": {
+      "abilities/retreat_to_glider_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_build.rgd": {
+      "abilities/retreat_to_captain_ability.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_retreat_point_commonwealth.rgd": {
+        "cell": 6,
+        "page": 2
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_glider.rgd": {
+      "abilities/retreat_to_captain_ability.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_retreat_point_commonwealth.rgd": {
+        "cell": 6,
+        "page": 2
+      }
+    },
+    "sbps/races/axis/soldiers/stormtrooper_command_squad.rgd": {
+      "abilities/retreat_to_retreat_point_axis.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_feldwebel_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_absprung.rgd": {
+      "abilities/retreat_to_retreat_point_panzer_elite_luft.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_luft_ability.rgd": {
+        "cell": 6,
+        "page": 2
+      }
+    },
+    "sbps/races/axis_panzer_elite/soldiers/panzer_gebirgsjaeger_absprung.rgd": {
+      "abilities/retreat_to_hsf_ability.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_retreat_point_panzer_elite.rgd": {
+        "cell": 6,
+        "page": 2
+      }
+    },
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_sabotage_squad.rgd": {
+      "abilities/retreat_to_retreat_point_panzer_elite.rgd": {
+        "cell": 12,
+        "page": 2
+      },
+      "abilities/retreat_to_hsf_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_ts_squad.rgd": {
+      "abilities/retreat_to_retreat_point_panzer_elite.rgd": {
+        "cell": 6,
+        "page": 2
+      },
+      "abilities/retreat_to_hsf_ability.rgd": {
+        "cell": 6,
+        "page": 2
+      }
+    },
+    "sbps/races/allies/soldiers/hedgefire_bk_command_platoon.rgd": {
+      "abilities/retreat_to_retreat_point_allies.rgd": {
+        "cell": 6,
+        "page": 1
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/captain.rgd": {
+      "abilities/retreat_to_retreat_point_commonwealth.rgd": {
+        "cell": 8,
+        "page": 2
+      }
+    },
+    "ebps/races/allies_commonwealth/soldiers/officer_captain.rgd": {
+      "abilities/commonwealth_foo_artillery.rgd": {
+        "cell": 11,
+        "page": 2
+      },
+      "abilities/victor_target_ability.rgd": {
+        "cell": 12,
+        "page": 2
+      }
+    },
+    "sbps/races/axis/soldiers/officer_squad.rgd": {
+      "abilities/medical_kit.rgd": {
+        "cell": 8,
+        "page": 2
+      },
+      "abilities/medical_kit_field.rgd": {
+        "cell": 8,
+        "page": 2
+      }
+    },
+    "sbps/races/allies/soldiers/engineer_infantry.rgd": {
+      "abilities/retreat_to_us_captain_ability.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "item": "slot_item/slit_trench.rgd",
+          "weapons": true
+        },
+        "as": "outside"
+      },
+      "abilities/retreat_to_retreat_point_allies.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "item": "slot_item/slit_trench.rgd",
+          "weapons": true
+        },
+        "as": "outside"
+      }
+    },
+    "sbps/races/allies/soldiers/engineer_infantry_combat.rgd": {
+      "abilities/retreat_to_us_captain_ability.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "item": "slot_item/slit_trench.rgd",
+          "weapons": true
+        },
+        "as": "outside"
+      },
+      "abilities/retreat_to_retreat_point_allies.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "item": "slot_item/slit_trench.rgd",
+          "weapons": true
+        },
+        "as": "outside"
+      }
+    },
+    "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.rgd": {
+      "abilities/retreat_to_hsf_ability_submenue.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "weapons": true
+        },
+        "as": "unarmed"
+      },
+      "abilities/retreat_to_retreat_point_panzer_elite.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "weapons": true
+        },
+        "as": "unarmed"
+      }
+    },
+    "sbps/races/axis_panzer_elite/soldiers/sturmpionier_squad.rgd": {
+      "abilities/retreat_to_hsf_ability.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "weapons": true
+        },
+        "as": "unarmed"
+      },
+      "abilities/retreat_to_retreat_point_panzer_elite.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "weapons": true
+        },
+        "as": "unarmed"
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/commando_squad.rgd": {
+      "abilities/retreat_to_captain_ability.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "weapons": true
+        },
+        "as": "unarmed"
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/commando_hmg_squad.rgd": {
+      "abilities/retreat_to_captain_ability.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "weapons": true
+        },
+        "as": "unarmed"
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/commando_mortar_squad.rgd": {
+      "abilities/retreat_to_captain_ability.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "weapons": true
+        },
+        "as": "unarmed"
+      }
+    },
+    "sbps/races/allies_commonwealth/soldiers/commando_piat_squad.rgd": {
+      "abilities/retreat_to_captain_ability.rgd": {
+        "cell": 12,
+        "page": 1,
+        "hidden_with": {
+          "weapons": true
+        },
+        "as": "unarmed"
+      }
     }
   },
   "removed": {
@@ -473,10 +1024,14 @@
       12
     ],
     "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd": [
-      12,
-      12
+      5,
+      5
     ],
     "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd": [
+      11,
+      11
+    ],
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_fhq_tommy_squad.rgd": [
       11,
       11
     ],
@@ -501,12 +1056,12 @@
       12
     ],
     "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_hmg_squad.rgd": [
-      12,
-      12
+      7,
+      7
     ],
     "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_mortar_squad.rgd": [
-      12,
-      12
+      5,
+      5
     ],
     "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_piat_squad.rgd": [
       12,
@@ -543,6 +1098,258 @@
     "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.rgd": [
       12,
       12
+    ],
+    "sbps/races/allies/soldiers/airborne_infantry_medic.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/allies/soldiers/engineer_repair.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd": [
+      7,
+      8
+    ],
+    "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd": [
+      7,
+      8
+    ],
+    "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd": [
+      7,
+      8
+    ],
+    "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd": [
+      11,
+      8
+    ],
+    "sbps/races/allies/soldiers/mortar_section.rgd": [
+      11,
+      8
+    ],
+    "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd": [
+      11,
+      8
+    ],
+    "sbps/races/allies/soldiers/ranger_infiltration_team.rgd": [
+      7,
+      7
+    ],
+    "sbps/races/allies/soldiers/ranger_team.rgd": [
+      9,
+      7
+    ],
+    "sbps/races/allies/soldiers/ranger_team_30cal.rgd": [
+      7,
+      7
+    ],
+    "sbps/races/allies/soldiers/ranger_team_at.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/allies/soldiers/recon_squad.rgd": [
+      6,
+      6
+    ],
+    "sbps/races/allies/soldiers/rifleman_devils_squad.rgd": [
+      7,
+      7
+    ],
+    "sbps/races/allies/soldiers/tank_commander.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd": [
+      11,
+      8
+    ],
+    "sbps/races/allies/soldiers/heavy_machine_gun_section_30cal.rgd": [
+      7,
+      10
+    ],
+    "sbps/races/allies/soldiers/hedgefire_bk_rifleman_squad_reinforcement.rgd": [
+      9,
+      7
+    ],
+    "sbps/races/allies_commonwealth/soldiers/artillery_spotter_squad.rgd": [
+      11,
+      11
+    ],
+    "sbps/races/allies_commonwealth/soldiers/commando_at_rifle_squad.rgd": [
+      9,
+      10
+    ],
+    "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section.rgd": [
+      7,
+      10
+    ],
+    "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_build.rgd": [
+      7,
+      8
+    ],
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_tommy_squad_canadian.rgd": [
+      11,
+      11
+    ],
+    "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd": [
+      11,
+      10
+    ],
+    "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd": [
+      11,
+      8
+    ],
+    "sbps/races/allies_commonwealth/soldiers/tank_commander.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/allies_commonwealth/soldiers/tommy_assault_squad.rgd": [
+      7,
+      11
+    ],
+    "sbps/races/allies_commonwealth/soldiers/tommy_at_squad.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad_build_hq.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/allies_commonwealth/soldiers/tommy_securement_team.rgd": [
+      7,
+      8
+    ],
+    "sbps/races/axis/soldiers/aufklaerer_squad.rgd": [
+      7,
+      7
+    ],
+    "sbps/races/axis/soldiers/feldarzt_squad_triage.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd": [
+      7,
+      6
+    ],
+    "sbps/races/axis/soldiers/heavy_machine_gun_section_nest.rgd": [
+      7,
+      10
+    ],
+    "sbps/races/axis/soldiers/hedgefire_bk_stormtrooper_squad.rgd": [
+      7,
+      7
+    ],
+    "sbps/races/axis/soldiers/mortar_section.rgd": [
+      11,
+      11
+    ],
+    "sbps/races/axis/soldiers/panzerabwehr_squad.rgd": [
+      11,
+      10
+    ],
+    "sbps/races/axis/soldiers/panzerbusche39_at_squad.rgd": [
+      7,
+      10
+    ],
+    "sbps/races/axis/soldiers/panzerkommandant_squad.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/axis/soldiers/panzerkommandant_squad_def.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/axis/soldiers/stormtrooper_backup_squad.rgd": [
+      7,
+      11
+    ],
+    "sbps/races/axis/soldiers/stormtrooper_demolition_squad.rgd": [
+      7,
+      7
+    ],
+    "sbps/races/axis/soldiers/stormtrooper_reinforcement_blitz_squad.rgd": [
+      7,
+      7
+    ],
+    "sbps/races/axis/soldiers/stormtrooper_squad.rgd": [
+      7,
+      11
+    ],
+    "sbps/races/axis/soldiers/stormtrooper_squad_barracks.rgd": [
+      7,
+      7
+    ],
+    "sbps/races/axis/soldiers/stormtrooper_urban_squad.rgd": [
+      7,
+      7
+    ],
+    "sbps/races/axis/soldiers/volksstrum_squad.rgd": [
+      7,
+      11
+    ],
+    "sbps/races/axis/soldiers/volksstrum_squad_hq.rgd": [
+      7,
+      11
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd": [
+      7,
+      8
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd": [
+      11,
+      8
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd": [
+      11,
+      8
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd": [
+      9,
+      9
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.rgd": [
+      9,
+      11
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_swss_squad.rgd": [
+      7,
+      6
+    ],
+    "sbps/races/axis/soldiers/officer_squad.rgd": [
+      "10_p2",
+      "12_p2"
+    ],
+    "sbps/races/axis/soldiers/officer_squad_propaganda.rgd": [
+      "8_p2",
+      "12_p2"
+    ],
+    "sbps/races/allies/soldiers/hedgefire_bk_command_platoon.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies_commonwealth/soldiers/captain.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd": [
+      9,
+      9
+    ],
+    "sbps/races/allies/soldiers/engineer_infantry_combat.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_ts_squad.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/axis_panzer_elite/soldiers/sturmpionier_squad.rgd": [
+      12,
+      12
+    ],
+    "sbps/races/allies_commonwealth/soldiers/tommy_squad_churchill_reinforcement.rgd": [
+      11,
+      11
     ]
   },
   "same_cell": [

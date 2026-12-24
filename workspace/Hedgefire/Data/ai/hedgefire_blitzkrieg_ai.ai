@@ -16,6 +16,11 @@ s_NearClumpDistanceCap_M21_Mortar_HE = 70 -- data/ai/tactics/tactics-positiontar
 s_NearClumpDistanceCap_Priest = 180 -- data/ai/tactics/tactics-positiontargetfilters.ai
 
 -- From data/ai/tactics/player-tactics.ai
+function AITacticDemand_HighDemand( abilityPBG )
+	return 1000
+end
+
+-- From data/ai/tactics/player-tactics.ai
 function PositionTargetFilter_Glider(caster) 
 	local rangex = 65
 	local rangez = 65

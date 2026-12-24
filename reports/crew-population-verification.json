@@ -664,6 +664,12 @@
       "population": 3
     },
     {
+      "squad": "sbps/races/allies_commonwealth/soldiers/tommy_securement_team.rgd",
+      "weapon": "ebps/gameplay/props/cw_vickers_303_mg_mobile_securement.rgd",
+      "men": 7,
+      "population": 7
+    },
+    {
       "squad": "sbps/races/allies_commonwealth/soldiers/vickers_mmg_section_mobile.rgd",
       "weapon": "ebps/gameplay/props/cw_vickers_303_mg_mobile_sp.rgd",
       "men": 3,
@@ -1423,6 +1429,12 @@
     {
       "squad": "sbps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
       "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/50mm_pak38_fhq.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/50mm_pak38.rgd",
       "men": 3,
       "population": 3
     },

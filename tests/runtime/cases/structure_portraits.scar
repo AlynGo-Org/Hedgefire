@@ -1,0 +1,39 @@
+-- Case: every structure copied from Blitzkrieg with a picture of its own shows its portrait in the panel once it is selected, not "BAD UI" (docs/unit-icons.md), for
+-- the army that plays. The runner's own check decides ("no model or picture missing": what the engine drew its default for); the captures are for the eye.
+--   python scripts/run-runtime-test.py structure_portraits --race allies --enemy-race axis --game-option SLOC=1
+--   (and --race axis, axis_panzer_elite, allies_commonwealth)
+-- Until 2026-12-24 none of them had one: the game derives a building's portrait from its icon as it does a unit's, and only the units' were copied.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local STRUCTURES = {
+	allies = {"buildings/allies_retreat_point", "buildings/anti_tank_gun_nest", "buildings/barracks_airborne", "buildings/howitzer_gun_nest", "buildings/machine_gun_nest_50cal", "buildings/mortar_gun_nest",
+		"buildings/quad_trailer_gun_nest_airborne", "buildings/secure_structure_nest", "mines/allies_mine_m2"},
+	allies_commonwealth = {"mines/heavy_mine"},
+	axis = {"axis_s-mine", "axis_stockmine", "buildings/88_gun_nest", "buildings/axis_bunker_medic", "buildings/axis_bunker_repairs_def", "buildings/axis_retreat_point", "buildings/flak38_gun_nest",
+		"buildings/mg42_nest", "buildings/pantherturm", "buildings/triage_center"},
+	axis_panzer_elite = {"buildings/88_gun_nest", "buildings/axis_panzer_elite_retreat_point", "buildings/axis_panzer_elite_retreat_point_luft", "buildings/defense_bunker", "buildings/flakvierling_gun_nest",
+		"buildings/mg42_nest", "mines/pe_gebirgs_mine", "mines/pe_s-mine", "mines/pe_stockmine"},
+}
+local me = Game_GetLocalPlayer()
+local race = Player_GetRaceName(me)
+local group, seen = EGroup_Create("tz_sp_one"), 0
+local steps = {{name = "field", wait = 1, run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	FOW_RevealAll()
+end}}
+for _, name in ipairs(STRUCTURES[race]) do
+	TZ_Append(steps, {
+		{name = name .. ": put", wait = 1, run = function() Util_CreateEntities(me, group, BP_GetEntityBlueprint("ebps/races/" .. race .. "/" .. name .. ".lua"), TZ_NearStart(45, 0), 1) end},
+		{name = name .. ": selected", wait = 1, run = function()
+			local entity = EGroup_GetSpawnedEntityAt(group, 1)
+			Camera_FocusOnPosition(Entity_GetPosition(entity), false)
+			Misc_SelectEntity(entity)
+			seen = seen + 1
+		end},
+		{name = name .. ": captured", wait = 1, run = function() TZ_Capture((string.gsub(name, "^.*/", ""))) end},
+		{name = name .. ": away", wait = 0.5, run = function() EGroup_DestroyAllEntities(group) end},
+	})
+end
+TZ_Append(steps, {{name = "end", run = function() TZ_Check("every structure was selected", seen == table.getn(STRUCTURES[race]), seen .. " of " .. table.getn(STRUCTURES[race])) end}})
+TZ_Run(steps)

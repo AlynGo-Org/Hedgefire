@@ -6,7 +6,8 @@
 ; (register_getters, game-options.asm): Hedgefire_ClearRetreatPoints(player) and
 ; Hedgefire_AddRetreatPoint(entity). They fill a table in the data section (.hfdata, written by
 ; scripts/build-engine-dll.py from config/engine-patch.json, `retreat`): a count, the owner of the next
-; additions, and up to {retreat_capacity} entries {Player *owner, entity id}. The engine's own choice of
+; additions, up to {retreat_capacity} entries {Player *owner, entity id}, and whether the last choice took one of
+; them (retreat_chosen, read by scripts/templates/retreat-approach.asm). The engine's own choice of
 ; a retreat's target (0x10377E90) branches to retreat_target, which picks the nearest of them, so the
 ; path preview and the squad's first step lead there.
 ;
@@ -93,11 +94,9 @@ add_retreat_point_done:
 ; test, 0x10379700, as 0x10377F76 calls it), stand alive (bits 4 and 3 of +0x50) and are not under
 ; construction (their extension 1 with +0x14 zero, or none), as the stock test at 0x10377D00 asks,
 ; are the candidates; the one nearest the squad on the ground (x and z)
-; becomes the target as its position (ConstTarget::Reset, then Reset(const Vector3f &)), so that the
-; retreat ends at the point, well inside its reinforce radius, as the rule's ordered retreats of
-; Revision 1 did (with the entity as the target, Reset(entity, 0x18) as the stock sets its own, squads
-; stopped up to 21.6 m from a point of 20 m: owner's choice of 2026-12-11; the callers read only the
-; target's position: docs/smart-retreat.md, "Where a retreat ends"), and the routine returns 1. The stock choice stands for an empty table (a campaign mission, a
+; becomes the target, as the stock sets its own (ConstTarget::Reset, then Reset(entity, 0x18)), and the
+; routine returns 1; retreat_enter lets such a retreat end near the point, well inside its reinforce
+; radius (docs/smart-retreat.md, "Where a retreat ends"). The stock choice stands for an empty table (a campaign mission, a
 ; game before the SCAR module published), a squad without an owner or retreat data, an engineer (its
 ; retreat_building_types hold one unit type twice, the mark scripts/build-smart-retreat.js gives the
 ; engineer squads), and when no candidate stands; the six replaced bytes run first. Players by index,
@@ -116,6 +115,7 @@ add_retreat_point_done:
 retreat_target_pc:
     pop ebp
     sub esp, 40
+    mov dword ptr [ebp {retreat_chosen_d}], 0
     cmp dword ptr [ebp {retreat_count_d}], 0
     je retreat_target_stock
     mov ebx, dword ptr [esp + 60]               ; the squad
@@ -256,11 +256,11 @@ retreat_target_chosen:
     je retreat_target_stock
     mov ecx, dword ptr [esp + 64]               ; the target
     call dword ptr [ebp {target_reset_d}]
-    mov ecx, edi
-    call dword ptr [ebp {entity_position_d}]    ; eax the chosen point's position
-    push eax
-    mov ecx, dword ptr [esp + 68]               ; the target (+4 for the push)
-    call dword ptr [ebp {target_reset_position_d}]  ; Reset(const Vector3f &), thiscall, ret 4
+    push 0x18
+    push edi
+    mov ecx, dword ptr [esp + 72]               ; the target (+8 for the pushes)
+    call dword ptr [ebp {target_reset_entity_d}]  ; Reset(const Entity *, unsigned), thiscall, ret 8
+    mov dword ptr [ebp {retreat_chosen_d}], 1
     add esp, 40
     pop ebp
     pop edi

@@ -55,6 +55,7 @@ const infantryBehaviour = require('./lib/infantry-behaviour');
 const sniperSpotter = require('./lib/sniper-spotter');
 const smartRetreat = require('./lib/smart-retreat');
 const garrisonOccupants = require('./lib/garrison-occupants');
+const forwardHqs = require('./lib/forward-hqs');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -116,7 +117,11 @@ const crewMarker = toRef(config.markers.crew);
 const orderRef = toRef(config.order.file);
 const toggleRef = toRef(toggleSpec.file);
 const houseToggleRef = toRef(houseSpec.file);
-const conversionRefs = houseSpec.conversions.map(toRef);
+// The conversions this build writes, and those another does (the Airborne Company's, which scripts/build-blitzkrieg-vehicles.js copies with the button).
+const allConversions = [...houseSpec.conversions, ...houseSpec.copied_conversions];
+const conversionRefs = allConversions.map(toRef);
+// The mark of a converted house's second page, where a squad's button may stand in the toggle's cell (config/forward-hqs.json).
+const housePageRef = toRef(forwardHqs.config.page_mark);
 
 // --- Target expressions ----------------------------------------------------------
 // Evaluate a type_ability_target_type expression for a described target.
@@ -316,8 +321,8 @@ function buildRepair({vanilla, file, unlock, while: phase}) {
 }
 
 // --- Repair toggles (structure side) ------------------------------------------------------
-// The structure toggle shows with the crew mark; the house toggle also needs a conversion and
-// repeats the "Repairing" kicker above the house while it is on.
+// The structure toggle shows with the crew mark; the house toggle also needs a conversion, stands on the
+// first page of the house's panel and repeats the "Repairing" kicker above the house while it is on.
 const kickerFields = () => {
   const k = houseSpec.kicker;
   const [r, g, b, a] = k.colour_rgba;
@@ -355,7 +360,8 @@ function buildToggle(file, requirements, help, kicker = false) {
   return {relative: file, candidate: lib.rebuild(original, data)};
 }
 const buildStructureToggle = () => buildToggle(toggleSpec.file, [entityUpgrade(crewMarker, 'usage_and_display')], STRING.toggleHelp);
-const buildHouseToggle = () => buildToggle(houseSpec.file, [entityUpgrade(crewMarker, 'usage_and_display'), anyConversion()], STRING.houseToggleHelp, true);
+const buildHouseToggle = () => buildToggle(houseSpec.file, [entityUpgrade(crewMarker, 'usage_and_display'), anyConversion(),
+  expression(REQUIRED_ENTITY_UPGRADE, {upgrade_name: housePageRef, is_present: false, reason: 'display'})], STRING.houseToggleHelp, true);
 
 function buildCrewMarker() {
   const original = lib.readVanilla(config.markers.template);
@@ -595,8 +601,9 @@ const houseFiles = structurePlan.houses.map(relative => {
   assert.equal(get(lib.field(data, 'health_ext').value, 'can_repair'), false, `${relative}: already repairable in vanilla`);
   const panels = panelHouse(data);
   houseEdits(data);
-  // Its occupants' targets, and twice its soldiers (scripts/lib/garrison-occupants.js).
+  // Its occupants' targets, and twice its soldiers (scripts/lib/garrison-occupants.js); what a forward headquarters has (scripts/lib/forward-hqs.js).
   garrisonOccupants.apply(relative, data);
+  forwardHqs.applyHouse(relative, data);
   return {relative, kind: 'house', panels, candidate: lib.rebuild(original, data)};
 });
 // Converting a house adds the house toggle to it: an ability add (replace_ability_action that
@@ -610,6 +617,7 @@ const conversionFiles = houseSpec.conversions.map(relative => upgradeFrom(relati
   lib.setField(node, 'ability_to_add', houseToggleRef);
   lib.setField(node, 'apply_to_entities_in_squad', false);
   lib.setField(node, 'requires_removal', false);
+  forwardHqs.applyConversion(relative, bag);
 }));
 
 // --- SCAR rule -------------------------------------------------------------------------
@@ -631,7 +639,7 @@ const scarData = [
   `\tstructure_toggle = BP_GetAbilityBlueprint("${luaPath(toggleSpec.file)}"),`,
   `\thouse_toggle = BP_GetAbilityBlueprint("${luaPath(houseSpec.file)}"),`,
   '\t-- A house that carries one of these is converted and owns the house toggle.',
-  `\tconversions = ${bpList('BP_GetUpgradeBlueprint', houseSpec.conversions)},`,
+  `\tconversions = ${bpList('BP_GetUpgradeBlueprint', allConversions)},`,
   '\t-- The player structures that own the structure toggle.',
   `\tstructures = ${bpList('BP_GetEntityBlueprint', structureFiles.map(s => s.relative))},`,
 ].join('\n') + '\n';
@@ -852,9 +860,9 @@ const toggleChecks = [[toggleSpec.file, toggle, STRING.toggleHelp, false], [hous
     assert(name, `${file}: ${state} icon is empty`);
     assert(archiveIcons.has(iconKey(name)), `${file}: ${state} icon ${name} is not in ${toggleSpec.icon_archive}`);
   }
-  // Shown exactly when the structure carries the crew mark (and, for houses, a conversion).
-  for (const owned of subsetsOf([crewMarker, ...conversionRefs]).map(set => new Set(set))) {
-    const expected = owned.has(crewMarker) && (bag === toggle || conversionRefs.some(ref => owned.has(ref)));
+  // Shown exactly when the structure carries the crew mark (and, for houses, a conversion, on the first page).
+  for (const owned of subsetsOf([crewMarker, housePageRef, ...conversionRefs]).map(set => new Set(set))) {
+    const expected = owned.has(crewMarker) && (bag === toggle || (!owned.has(housePageRef) && conversionRefs.some(ref => owned.has(ref))));
     assert.equal(shows(bag, owned), expected, `${file}: shown with [${[...owned].map(short).join(', ')}]`);
   }
   return {file, icons, help_text: firstId + help, ...(kicker ? {kicker: kickerFields()} : {})};
@@ -887,7 +895,7 @@ const structureChecks = structureFiles.map(({relative, kind}) => {
 });
 for (const kind of ['hq', 'bunker_or_nest']) assert(structureChecks.includes(kind), `No ${kind} gets a toggle`);
 // Each house has the HQ health settings and differs from vanilla in nothing else: no ability
-// (its conversion adds the toggle), no other field.
+// (its conversion adds the toggle), no other field, the layers of other features aside.
 const houseChecks = houseFiles.map(({relative, panels}) => {
   const builtData = lib.parse(lib.readSource(relative)).gameData;
   const vanillaData = lib.parse(lib.readVanilla(relative)).gameData;
@@ -897,17 +905,18 @@ const houseChecks = houseFiles.map(({relative, panels}) => {
   const hitpoints = get(get(vanillaData, 'health_ext'), 'hitpoints');
   lib.setField(lib.field(expected, 'health_ext').value, 'hitpoints', panels ? Math.fround(hitpoints * houseHealth.hitpoints_multiplier) : hitpoints);
   // Beside the garrison occupants layer, which build-garrison-occupants.js --check verifies.
-  assert.deepEqual(lib.canonical(garrisonOccupants.strip(relative, structuredClone(builtData))), lib.canonical(expected), `${relative}: only the HQ health settings change`);
+  assert.deepEqual(lib.canonical(forwardHqs.stripHouse(garrisonOccupants.strip(relative, structuredClone(builtData)))), lib.canonical(expected), `${relative}: only the HQ health settings change`);
   assert.equal(get(get(builtData, 'building_destruction_ext'), 'use_panel_health_system'), false, `${relative}: no panel health system`);
   assert.equal(get(get(builtData, 'health_ext'), 'can_repair'), true, `${relative}: repairable`);
   assert(relative.startsWith('ebps/environment/') && upgradesOffered(builtData).some(ref => conversionRefs.includes(ref)), `${relative}: a convertible house`);
   return get(get(builtData, 'health_ext'), 'hitpoints');
 });
 assert.equal(houseChecks.length, structurePlan.houses.length, 'Every convertible house has the HQ health settings');
-// Each conversion adds the house toggle and changes nothing else.
+// Each conversion adds the house toggle and changes nothing else, but for the forward headquarters' part (scripts/lib/forward-hqs.js).
 const conversionChecks = houseSpec.conversions.map(relative => {
   const built = upgradeBag(relative);
   const vanillaBag = lib.field(lib.parse(lib.readVanilla(relative)).gameData, 'upgrade_bag').value;
+  forwardHqs.applyConversion(relative, vanillaBag);
   const builtActions = liveActions(lib.field(built, 'actions').value);
   const vanillaActions = liveActions(lib.field(vanillaBag, 'actions').value);
   const added = builtActions.filter(node => node.reference === REPLACE);
@@ -1049,7 +1058,7 @@ const report = {
   marks: markChecks,
   repairs: repairChecks,
   toggle: {file: toggleSpec.file, house_toggle: houseSpec.file, ui_group_position: toggleSpec.ui_group_position, icons, shown_by: config.markers.crew,
-    house_toggle_also_needs_one_of: houseSpec.conversions, house_kicker: houseSpec.kicker, order: config.order.file,
+    house_toggle_also_needs_one_of: allConversions, house_kicker: houseSpec.kicker, order: config.order.file,
     in_hold_squad_positions: Object.fromEntries([...inHoldPositions].sort((a, b) => a[0] - b[0]))},
   structures: {count: structureFiles.length, by_kind: count(structureChecks), scope: spec.scope_note,
     conversions: conversionChecks, skipped: structurePlan.skipped},

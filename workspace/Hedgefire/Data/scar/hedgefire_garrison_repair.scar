@@ -26,6 +26,7 @@ Hedgefire_GarrisonRepair = {
 		BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua"),
 		BP_GetUpgradeBlueprint("upgrade/convert_ambient_building_panzer_elite.lua"),
 		BP_GetUpgradeBlueprint("upgrade/convert_ambient_building_sp_church.lua"),
+		BP_GetUpgradeBlueprint("upgrade/convert_ambient_building_airborne.lua"),
 	},
 	-- The player structures that own the structure toggle.
 	structures = {

@@ -19,9 +19,10 @@
 -- module's functions the stock retreat stands, and the SCAR log says so once.
 --
 -- A point is a blueprint with a reinforce radius (less the half-tracks), or one a player upgrade gives
--- a radius (a Wehrmacht bunker, after the Defensive doctrine's first unlock); it is active always,
--- except a British truck (only while set up), a house (only once converted) and an upgrade's point
--- (only while its player owns the upgrade).
+-- a radius (a Wehrmacht bunker, after the Defensive doctrine's first unlock), or a glider that gives
+-- itself one on its player's ground (the HQ glider); it is active always, except a British truck (only
+-- while set up), a house (only once converted), an upgrade's point (only while its player owns the
+-- upgrade) and such a glider (only while it stands in its player's territory, or supplied territory).
 -- Hedgefire_SmartRetreat_Points is also the Replacement Depot's list of points
 -- (hedgefire_base_reinforcement.scar).
 --
@@ -33,7 +34,7 @@
 
 Hedgefire_SmartRetreat = {
 	interval = 0.25,
-	-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: 326, of them 4 British trucks, 261 houses and 2 made by an upgrade.
+	-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: 331, of them 4 British trucks, 261 houses, 2 made by an upgrade and 4 by the ground they stand on.
 	points = {
 		{"ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x2_01/alms_brick_2x2_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.lua", 25, "house"},
@@ -300,6 +301,7 @@ Hedgefire_SmartRetreat = {
 		{"ebps/races/allies/buildings/2nd_motorpool.lua", 20, "always"},
 		{"ebps/races/allies/buildings/2nd_motorpool_sp_m06.lua", 20, "always"},
 		{"ebps/races/allies/buildings/barracks.lua", 20, "always"},
+		{"ebps/races/allies/buildings/barracks_airborne.lua", 20, "always"},
 		{"ebps/races/allies/buildings/hq.lua", 25, "always"},
 		{"ebps/races/allies/buildings/hq_2.lua", 25, "always"},
 		{"ebps/races/allies/buildings/hq_3.lua", 25, "always"},
@@ -315,10 +317,14 @@ Hedgefire_SmartRetreat = {
 		{"ebps/races/allies/buildings/secure_structure_nest.lua", 20, "always"},
 		{"ebps/races/allies/buildings/secure_structure_nest_riflemen.lua", 20, "always"},
 		{"ebps/races/allies/buildings/support_weapons.lua", 30, "always"},
+		{"ebps/races/allies_commonwealth/buildings/glider.lua", 25, "supply"},
+		{"ebps/races/allies_commonwealth/buildings/glider_fhq.lua", 25, "territory"},
 		{"ebps/races/allies_commonwealth/buildings/glider_grounded.lua", 25, "always"},
 		{"ebps/races/allies_commonwealth/buildings/glider_hq.lua", 25, "always"},
 		{"ebps/races/allies_commonwealth/buildings/glider_re.lua", 20, "always"},
+		{"ebps/races/allies_commonwealth/buildings/glider_tetrarch.lua", 25, "supply"},
 		{"ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider.lua", 20, "always"},
+		{"ebps/races/allies_commonwealth/buildings/hedgefire_bk_glider_tetrarch.lua", 25, "territory"},
 		{"ebps/races/allies_commonwealth/vehicles/armoured_hq.lua", 30, "truck"},
 		{"ebps/races/allies_commonwealth/vehicles/hq.lua", 25, "truck"},
 		{"ebps/races/allies_commonwealth/vehicles/hq_reinforcement.lua", 25, "truck"},
@@ -370,6 +376,7 @@ Hedgefire_SmartRetreat = {
 		"upgrade/convert_ambient_building.lua",
 		"upgrade/convert_ambient_building_panzer_elite.lua",
 		"upgrade/convert_ambient_building_sp_church.lua",
+		"upgrade/convert_ambient_building_airborne.lua",
 	},
 }
 Hedgefire_SmartRetreat.point_bps = {}     -- [BP_GetID] = {radius = r, kind = k[, upgrade]}, filled at init
@@ -380,8 +387,9 @@ Hedgefire_SmartRetreat.unpublished = false  -- the engine module's functions are
 -- 210104Z): a British truck while set up (its setup ability adds enable_spawning and removes
 -- enable_mobile; packing up does the reverse, and a truck with both reinforced nobody), a house once
 -- converted (it keeps its conversion upgrade), an upgrade's point while its player owns the upgrade
--- (a bunker before the Defensive doctrine's first unlock reinforces nobody: base_reinforcement_bunker),
--- every other point always. `player` owns the entity.
+-- (a bunker before the Defensive doctrine's first unlock reinforces nobody: base_reinforcement_bunker), a
+-- glider while the ground it stands on is its player's ("supply": supplied too), every other point always.
+-- `player` owns the entity.
 function Hedgefire_SmartRetreat_Active(entity, spec, player)
 	local data = Hedgefire_SmartRetreat
 	if spec.kind == "truck" then
@@ -389,6 +397,12 @@ function Hedgefire_SmartRetreat_Active(entity, spec, player)
 	end
 	if spec.kind == "upgrade" then
 		return Player_HasUpgrade(player, spec.upgrade)
+	end
+	if spec.kind == "territory" then
+		return World_IsPointInPlayerTerritory(player, Entity_GetPosition(entity))
+	end
+	if spec.kind == "supply" then
+		return World_IsInSupply(player, Entity_GetPosition(entity))
 	end
 	if spec.kind == "house" then
 		for i = 1, table.getn(data.conversion_bps) do

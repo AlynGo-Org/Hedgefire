@@ -21,7 +21,9 @@ game. The runtime harness closes that gap for everything the simulation can obse
    player's own copy runs (the runner refuses), never close the player's game, and close only the
    crash reporters that this harness's own crashes opened (the runner does both).
 3. **A verdict needs the deployed source.** The runner refuses to start unless `manage.py check`
-   passes. `--no-deployment-check` exists only for bisection experiments that change the deployed
+   passes. It runs that comparison once and takes it as read while no file of the source, the deployment or the
+   game's originals changed since (name, size and time, 0.6 s instead of up to nine minutes on a busy computer; since
+   2026-12-24). `--no-deployment-check` exists only for bisection experiments that change the deployed
    mod on purpose; such a run is never a verdict.
 4. **A start-up crash fails the run.** Before a release the mod also passes the start-up check
    (`--boots 20`, no crash): one case run sees a start-up crash only when it happens to hit it.
@@ -249,7 +251,13 @@ TZ_Run({
   the map (`FOW_RevealAll()`) when objects must be visible.
 - Blueprints: `BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")` and the
   matching `BP_Get*Blueprint` functions take the `.lua` path of the attribute file.
-- SCAR is Lua 5.0: `table.getn`, `math.mod`, no `#` operator. Rules are keyed by their function,
+- `Cmd_Ability(who, ability, target, direction, skip)`: with `skip` true neither the price nor the conditions are asked, so that a
+  second glider landed beside the first (`company_commanders_british`, run `20261224T152946Z`). What a player may do is measured with false.
+  Then a call at a place wants it in sight, revealed a step earlier, and a glider open ground as well: refused at one place it lands at another (`probe_glider_conditions`), so that the case
+  tries several in turn.
+- A package is bought on its player's own ground alone: a squad an earlier step sent after a target stands elsewhere, and the order is refused without a word
+  (`probe_package_done`, run `20261224T161322Z`).
+- SCAR is Lua 5.0: `table.getn`, `math.mod`, no `#` operator. Its `string.lower` returns the text unchanged (run `20261224T074345Z`): compare names as they are written. Rules are keyed by their function,
   so the harness drives every step from one interval rule; never re-add a rule from inside itself.
 - Check each link of the chain separately (garrison repair: inside, marked, ordered, repairing at
   the vanilla rate, stopping, unmarked), so that a failure names the broken link.

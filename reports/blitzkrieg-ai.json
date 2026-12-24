@@ -2,8 +2,18 @@
   "ok": true,
   "design": "docs/blitzkrieg-architecture.md (Copying from Blitzkrieg, rule 12)",
   "module": "workspace/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai",
-  "module_sha256": "6e049c8d5d70415dfbf48aa1bd5e30a0bd0764e48d9e0fb711df7c46b219c56d",
+  "module_sha256": "20b39c83569cdfc1a1258a6f4dbd2c119f95fd2a6b249d4fb58a20d4f2693fbe",
   "copied": [
+    {
+      "name": "AITacticDemand_HighDemand",
+      "from": "data/ai/tactics/player-tactics.ai",
+      "named_by": [
+        "abilities/ally_infiltration_devils_brigade_ability.rgd",
+        "abilities/glider_sapper_re.rgd",
+        "abilities/hedgefire_bk_glider_tetrarch.rgd",
+        "abilities/hedgefire_bk_glider_troops.rgd"
+      ]
+    },
     {
       "name": "PositionTargetFilter_AirStrikeSquad",
       "from": "data/ai/tactics/tactics-positiontargetfilters.ai",
@@ -146,6 +156,8 @@
         "abilities/commonwealth_flank_speed_bonus.rgd",
         "abilities/defensive_smokecloud_sherman.rgd",
         "abilities/defensive_smokecloud_sherman_m4.rgd",
+        "abilities/hedgefire_card_allied_armor_self_heal_7.rgd",
+        "abilities/medical_kit_sniper.rgd",
         "abilities/pe_overdrive.rgd"
       ]
     },

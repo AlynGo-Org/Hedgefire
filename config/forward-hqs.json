@@ -1,0 +1,147 @@
+{
+  "design": "docs/officers-and-retreat-points.md#forward-headquarters",
+  "note": "The forward headquarters (group 4, owner 2026-12-24): a converted house, the Airborne Company's own conversion and its forward HQ, the British HQ glider. They make the squads their buildings make, by the same files (Blitzkrieg has a copy of each, _fhq): scripts/lib/forward-hqs.js writes into such a squad what it needs beside its own building's page. squads: house, the page of a converted house it stands on: at most five on the first (cells 1, 2, 3, 4 and 6) and six on the second (7 too, where garrison repair's button hides), for a squad inside the house shows its own orders in cells 9 to 11 (scripts/check-building-panels.js); airborne, the Airborne Company's house and HQ make it too; glider, the HQ glider does; company, the company that alone has it in a house; needs, what a squad no building makes asks. houses: the lists, in the order their buttons fill the panel (scripts/build-command-card.py), by race blueprint and style; the rest of a style is the stock game's.",
+  "page_toggle": "abilities/building_submenue_fhq.rgd",
+  "page_mark": "upgrade/ability_lock_out_submenue_fhq.rgd",
+  "conversions": {
+    "house": "upgrade/convert_ambient_building.rgd",
+    "airborne": "upgrade/convert_ambient_building_airborne.rgd",
+    "medical": "upgrade/convert_ambient_building_panzer_elite.rgd"
+  },
+  "conversions_note": "house: every army's but the British; the Panzer Elite take it as in Blitzkrieg, beside their own medical house, whose button moves to cell 2. A house has one of them. house also takes Blitzkrieg's faster production with the Infantry Company's first node, for a house converted after the node.",
+  "medical_cell": 2,
+  "speed_node": "upgrade/hedgefire_bk_allied_infantry_00.rgd",
+  "airborne_orders": [
+    "abilities/ally_airborne_aura.rgd",
+    "abilities/ally_off_map_defensive_bombardment_airborne_fhq_built.rgd",
+    "abilities/ally_off_map_defensive_bombardment_airborne_fhq_ap.rgd",
+    "abilities/ally_paradrop_ability_fhq_airborne_engineer.rgd",
+    "abilities/ally_paradrop_ability_fhq_airborne_sniper.rgd",
+    "abilities/ally_paradrop_ability_fhq_airborne_medic.rgd",
+    "abilities/ally_paradrop_ability_fhq_smoke.rgd"
+  ],
+  "airborne_orders_note": "The forward Airborne HQ's orders, which Blitzkrieg gives its house too. Cells, at both: 6 the inspiration, 7 the strafing run (while no repair crew is inside a house, whose button then has the cell: config/command-cards.json), 8 the smoke, 9 to 11 the drops; 5 stays Unload's, 12 the rally point's.",
+  "glider": {
+    "structure": "ebps/races/allies_commonwealth/buildings/glider_fhq.rgd",
+    "mark": "upgrade/hedgefire_forward_glider.rgd",
+    "mark_template": "upgrade/ability_lock_out_submenue_fhq.rgd",
+    "set_up": "upgrade/allies_cw/commonwealth_building_enable_spawning.rgd",
+    "squads": [
+      "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
+      "sbps/races/allies_commonwealth/soldiers/hedgefire_fhq_tommy_squad.rgd",
+      "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd",
+      "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder.rgd",
+      "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_build.rgd",
+      "sbps/races/allies_commonwealth/vehicles/cw_towed_at_gun_squad.rgd"
+    ],
+    "note": "The British squads ask that their truck is set up (set_up), which switches a truck's territory and supply on: the glider, which is no truck, carries a mark of its own that counts as well."
+  },
+  "airborne_hq": {
+    "structure": "ebps/races/allies/buildings/barracks_airborne.rgd",
+    "squads": [
+      "sbps/races/allies/vehicles/hedgefire_fhq_jeep_50cal_armored_squad.rgd",
+      "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
+      "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd"
+    ]
+  },
+  "twins": {
+    "sbps/races/allies/vehicles/hedgefire_fhq_jeep_50cal_armored_squad.rgd": {
+      "of": "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+      "cell": 2,
+      "why": "The forward Airborne HQ: the jeep's cell at the HQ (3) is the 57 mm's at the Motor Pool."
+    },
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_fhq_tommy_squad.rgd": {
+      "of": "sbps/races/allies_commonwealth/soldiers/tommy_squad.rgd",
+      "cell": 2,
+      "why": "On a building's own panel a squad stands at its file's cell, and the Infantry Section's (1) is the Sappers' too, whom the glider also makes."
+    }
+  },
+  "squads": {
+    "sbps/races/allies/soldiers/engineer_infantry.rgd": {"house": 1},
+    "sbps/races/allies/soldiers/rifleman_squad.rgd": {"house": 1},
+    "sbps/races/allies/soldiers/engineer_infantry_combat.rgd": {"house": 2},
+    "sbps/races/allies/soldiers/engineer_repair.rgd": {"house": 2},
+    "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd": {"house": 1},
+    "sbps/races/allies/soldiers/mortar_section.rgd": {"house": 1},
+    "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd": {"house": 1},
+    "sbps/races/allies/soldiers/ranger_team_build.rgd": {"house": 2, "company": "upgrade/allied_infantry.rgd"},
+    "sbps/races/allies/soldiers/hedgefire_bk_command_platoon.rgd": {"house": 2, "company": "upgrade/allied_infantry.rgd"},
+    "sbps/races/allies/vehicles/jeep_50cal_squad.rgd": {"house": 2},
+    "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd": {"airborne": true},
+    "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd": {"house": 2, "airborne": true},
+    "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd": {"house": 2, "airborne": true},
+    "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd": {"house": 2},
+    "sbps/races/axis/soldiers/pioneer_squad.rgd": {"house": 1},
+    "sbps/races/axis/soldiers/volksgrenadier_squad.rgd": {"house": 1},
+    "sbps/races/axis/soldiers/grenadier_squad.rgd": {"house": 1},
+    "sbps/races/axis/soldiers/knights_cross_holder.rgd": {"house": 1},
+    "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd": {"house": 1},
+    "sbps/races/axis/soldiers/mortar_section.rgd": {"house": 2},
+    "sbps/races/axis/soldiers/stormtrooper_squad_barracks.rgd": {"house": 2},
+    "sbps/races/axis/soldiers/volksstrum_squad.rgd": {"house": 2},
+    "sbps/races/axis/vehicles/50mm_pak38.rgd": {"house": 2},
+    "sbps/races/axis/vehicles/75mm_pak40.rgd": {"house": 2},
+    "sbps/races/axis/vehicles/75mm_leig18.rgd": {"house": 2},
+    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd": {"house": 1},
+    "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd": {"house": 1},
+    "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd": {"house": 1},
+    "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd": {"house": 1},
+    "sbps/races/axis_panzer_elite/soldiers/sturmpionier_squad.rgd": {"house": 1},
+    "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.rgd": {"house": 2, "needs": {"company": "upgrade/pe_luftwaffe_support.rgd", "node": "upgrade/pe_luftwaffe_support_33.rgd"}},
+    "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd": {"house": 2},
+    "sbps/races/axis_panzer_elite/vehicles/50mm_pak38_fhq.rgd": {"house": 2},
+    "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd": {"glider": true},
+    "sbps/races/allies_commonwealth/soldiers/mortar_section_2inch_fhq.rgd": {"glider": true},
+    "sbps/races/allies_commonwealth/soldiers/heavy_machine_gun_section_build.rgd": {"glider": true},
+    "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder.rgd": {"glider": true},
+    "sbps/races/allies_commonwealth/vehicles/cw_towed_at_gun_squad.rgd": {"glider": true}
+  },
+  "houses": {
+    "racebps/allied_rifle_company.rgd": {
+      "style_01": [
+        "sbps/races/allies/soldiers/engineer_infantry.rgd",
+        "sbps/races/allies/soldiers/rifleman_squad.rgd",
+        "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
+        "sbps/races/allies/soldiers/mortar_section.rgd",
+        "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
+        "sbps/races/allies/soldiers/ranger_team_build.rgd",
+        "sbps/races/allies/soldiers/engineer_infantry_combat.rgd",
+        "sbps/races/allies/soldiers/engineer_repair.rgd",
+        "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
+        "sbps/races/allies/vehicles/m5_76mm_at_squad.rgd",
+        "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
+        "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
+        "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
+        "sbps/races/allies/soldiers/hedgefire_bk_command_platoon.rgd"
+      ]
+    },
+    "racebps/axis_infantry_company.rgd": {
+      "style_01": [
+        "sbps/races/axis/soldiers/pioneer_squad.rgd",
+        "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
+        "sbps/races/axis/soldiers/grenadier_squad.rgd",
+        "sbps/races/axis/soldiers/knights_cross_holder.rgd",
+        "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd",
+        "sbps/races/axis/soldiers/mortar_section.rgd",
+        "sbps/races/axis/soldiers/stormtrooper_squad_barracks.rgd",
+        "sbps/races/axis/soldiers/volksstrum_squad.rgd",
+        "sbps/races/axis/vehicles/50mm_pak38.rgd",
+        "sbps/races/axis/vehicles/75mm_pak40.rgd",
+        "sbps/races/axis/vehicles/75mm_leig18.rgd"
+      ]
+    },
+    "racebps/axis_panzer_elite.rgd": {
+      "style_01": [
+        "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/sturmpionier_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.rgd",
+        "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
+        "sbps/races/axis_panzer_elite/vehicles/50mm_pak38_fhq.rgd"
+      ]
+    }
+  }
+}

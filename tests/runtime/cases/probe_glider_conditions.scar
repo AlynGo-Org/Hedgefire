@@ -1,0 +1,55 @@
+-- Probe: which condition keeps a script's call of the British company gliders from being carried out (docs/company-commanders.md): each glider called with its price and conditions
+-- asked, what the player holds at that moment, what it cost and what landed.
+--   python scripts/run-runtime-test.py probe_glider_conditions --race allies_commonwealth --enemy-race axis
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+
+local me = Game_GetLocalPlayer()
+local function up(name) return BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua") end
+local CAPTAIN = "allies_cw/commonwealth_building_captain_upgrade"
+local function gliders()
+	local names = {}
+	EGroup_ForEach(Player_GetEntities(me), function(gid, idx, one)
+		local name = string.gsub(BP_GetName(Entity_GetBlueprint(one)), "^.*[/\\]", "")
+		if string.find(name, "glider", 1, true) then table.insert(names, name) end
+	end)
+	return table.concat(names, " ")
+end
+local function state()
+	local grants = {}
+	EGroup_ForEach(Player_GetEntities(me), function(gid, idx, one)
+		local ok, is = pcall(Entity_IsOfType, one, "grant_abilities")
+		if ok and is then table.insert(grants, string.gsub(BP_GetName(Entity_GetBlueprint(one)), "^.*[/\\]", "")) end
+	end)
+	return string.format("commandos %s, engineers %s, captain's upgrade %s, men %.0f of %.0f, manpower %.0f, grants: %s", tostring(Player_HasUpgrade(me, up("royal_commandos"))), tostring(Player_HasUpgrade(me, up("royal_engineers"))),
+		tostring(Player_HasUpgrade(me, up(CAPTAIN))), Player_GetCurrentPopulation(me, CT_Personnel), Player_GetMaxPopulation(me, CT_Personnel), Player_GetResource(me, RT_Manpower), table.concat(grants, " "))
+end
+local steps = {{name = "field", run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	FOW_RevealAll()
+	Player_SetResource(me, RT_Manpower, 5000)
+	Modify_PlayerResourceRate(me, RT_Manpower, 0)
+	Player_SetMaxPopulation(me, CT_Personnel, 100)
+	Player_SetMaxPopulation(me, CT_Vehicle, 20)
+	Player_CompleteUpgrade(me, up("royal_commandos"))
+	Player_CompleteUpgrade(me, up("royal_engineers"))
+	Util_CreateSquads(me, SGroup_Create("tz_pgc_captain"), BP_GetSquadBlueprint("sbps/races/allies_commonwealth/soldiers/captain.lua"), TZ_NearStart(20, 0))
+end}}
+for i, call in ipairs({{"hedgefire_bk_glider_tetrarch", 40, -10}, {"hedgefire_bk_glider_tetrarch", 60, 40}, {"hedgefire_bk_glider_tetrarch", 70, 100}, {"glider_sapper_re", 40, -35}, {"hedgefire_bk_glider_troops", 40, 15}, {"hedgefire_ai_glider_fhq", 40, 40}}) do
+	local name = call[1]
+	local manpower, before = 0, ""
+	TZ_Append(steps, {
+		{name = name .. ": called", wait = 3, run = function()
+			manpower, before = Player_GetResource(me, RT_Manpower), gliders()
+			TZ_Log("info", name .. ": " .. state())
+			local at = TZ_NearStart(call[2], call[3])
+			if name == "hedgefire_ai_glider_fhq" then Player_AddAbility(me, BP_GetAbilityBlueprint("abilities/" .. name .. ".lua")) end
+			Cmd_Ability(me, BP_GetAbilityBlueprint("abilities/" .. name .. ".lua"), at, World_Pos(at.x + 20, at.y, at.z), false)
+		end},
+		{name = name .. ": seen", wait = 14, run = function()
+			TZ_Log("info", string.format("%s: paid %.0f; gliders before: %s; now: %s", name, manpower - Player_GetResource(me, RT_Manpower), before, gliders()))
+		end},
+	})
+end
+TZ_Run(steps)

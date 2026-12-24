@@ -20,6 +20,12 @@ Status: **built 2026-12-16**, every army; the buttons [looked at in game](#verif
 
 A missing one shows magenta or nothing.
 
+A structure's `ui_ext.icon_name` gives its portrait the same way: `buildings/<icon>` gives `portraits/<icon>_portrait`,
+`tmp/buildings/<icon>` `tmp/portraits/<icon>_portrait`. The structures copied from Blitzkrieg (the emplacements, nests, mines and
+retreat points: 24 icons) came without theirs and showed BAD UI once selected, from 2026-12-17 to 24.
+`scripts/copy-blitzkrieg-art.py` brings a portrait with every building's icon now and stops where there is none; the case
+`structure_portraits` selects each of them.
+
 ## Units that had another's icon
 
 Found by reading every squad a building or an ability of the four armies makes in skirmish (286 icons).

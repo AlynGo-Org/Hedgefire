@@ -45,13 +45,13 @@ one of its list by its own choice, at a place of its own ([plan](plans/2026-12-2
 
 ## The orders that were off
 
-Settings and reasons: `config/ai-usage.json`.
+Settings and reasons: `config/ai-usage.json`. The numbers are those of 2026-12-17; the later groups added to each.
 
 | Now | Orders |
 | --- | --- |
 | The engine gives it, by a tactic (`tactics`) | 39: mortar, gun and rocket barrages, fire on one target together, marks, aimed fire, shots at a vehicle or a squad, smoke, sprints out of fire, the paratroopers' drops |
 | The rule gives it (`orders`) | 74 buttons: 31 ambushes, 9 firing positions, 7 anti-aircraft positions, 7 of cover (hull down, hold position), 3 of watching (binoculars, the Hummel's rapid fire), the aid station, the infantry's speed beside a vehicle, the Goliath, 3 pages of orders, 8 "follow", 4 traps; a Tank Commander boards a tank |
-| Left to the player (`left_off`) | 32, with the reason of each: what only holds a player's own plan (hold fire, hold facing, the machine gun's fire mode, the turret's direct fire, the bulldozer), the retreat points, the counter-battery fire at guns heard, the sabotage of a point both sides use |
+| Left to the player (`left_off`) | 32, with the reason of each: what only holds a player's own plan (hold fire, hold facing, the machine gun's fire mode, the turret's direct fire, the bulldozer), the counter-battery fire at guns heard, the sabotage of a point both sides use |
 | Nobody can give it | 1: the Stormtrooper backup squad's "follow", on a second page the squad has no button for, in Blitzkrieg too (`unreachable` in the build's report) |
 
 `scripts/build-ai-usage.js --check` refuses an order that is off and in none of the three lists, so that nothing added later is
@@ -69,6 +69,15 @@ than `keep`, every `supply_again` seconds at most (`ai_orders`, 2026-12-18: two 
 A building's order aimed at the enemy (`orders.strikes`): the Panzer Elite HQ's butterfly bombs, which Blitzkrieg's Luftwaffe tree puts
 on the HQ. The rule gives it at the enemy squad the AI sees nearest to the building within `range` metres, while it has more munitions
 than `keep`, every `strike_again` seconds at most. The same bombs of the Luftlande Pioneers and the command squad are given by a tactic.
+
+**Officers, retreat points and the forward Airborne HQ** (2026-12-24, [officers-and-retreat-points.md](officers-and-retreat-points.md)). `orders.points`: an officer sets a point where he stands while none does, when a squad of
+his player within 60 m is in a fight, nobody shoots at him and he is 60 m from the base. `orders.gathers`, every order of those names: a squad that is shot at, has every man and less than 60 % of its health goes to
+its officer or point, 25 to 120 m off, once a minute at most; one that lost men is the stock AI's to retreat. `orders.strikes` takes a building by an upgrade it holds too, and an order without a target
+or at the building itself (the Airborne HQ's strafing run, inspiration and smoke); `orders.drops`: a squad the building calls by parachute, one of each. An order on a squad's second page is given after the
+page is turned. `orders.landings`: the British officers' HQ glider. A glider comes only with a direction, and no order to a squad carries one, a script's or the AI's own, so that the AI's officers never called it:
+the AI's player gives it himself, by a copy of the order that only AI players get (`abilities/hedgefire_ai_glider_fhq.rgd`). `orders.passes`, the same way: the air strikes the Commando Captain and the Luftwaffe command squad call at their third rank, at the enemy
+squad seen nearest to them within 60 m. The squads an officer calls (Riflemen, Heavy Weapon Squad, Brandenburgers), the Churchill's Tommies and the Observation Squad's supply drop come by tactics like the paratroopers' drops: Blitzkrieg's name no class,
+and the engine gives no order by such a tactic, so that the build counts it as switched off now, as it does an order drawn in a direction. The Wehrmacht's Officer, whom the stock AI never makes (a limit of 0), and the three new ones are wanted one at a time once more than three squads of infantry stand (`hedgefire_unit_demand.ai`).
 
 The rule's times (seconds and metres) are in `orders.times`: a squad takes a position after standing 5 s, leaves it as soon as the AI
 sends it away, and holds one that hears no order to move (hold position, a firing position) 25 s at most.

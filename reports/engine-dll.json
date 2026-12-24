@@ -1,9 +1,9 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "b24774544d11e34d6f99a1cadeb3c98c0b526f481b4fca077f84dccc8d0875a4",
+  "output_sha256": "eac0f3eed4c21d1572774c3293adc6ac984638119868c6cd1e950e017c70bfac",
   "output_bytes": 7119872,
-  "version": 8,
+  "version": 9,
   "section_va": "0x10665000",
   "data_section_va": "0x10666000",
   "relocations": 227076,
@@ -15,12 +15,13 @@
     "name_hfio": "0x10666250",
     "name_hfpc": "0x10666218",
     "name_hfrs": "0x10666270",
-    "name_press_ability": "0x106666F0",
+    "name_press_ability": "0x106666F4",
     "options": "0x10666000",
+    "retreat_chosen": "0x106666F0",
     "retreat_count": "0x106662E8",
     "retreat_owner": "0x106662EC",
     "retreat_points": "0x106662F0",
-    "sender": "0x10666708",
+    "sender": "0x1066670C",
     "tickers": "0x10666200",
     "value_hfcm": "0x106661FC",
     "value_hfin": "0x106661F0",
@@ -222,7 +223,7 @@
     {
       "name": "retreat_target",
       "va": "0x10665800",
-      "bytes": 497,
+      "bytes": 511,
       "anchor": 9,
       "register": "ebp"
     },
@@ -274,6 +275,13 @@
       "bytes": 52,
       "anchor": 6,
       "register": "edx"
+    },
+    {
+      "name": "retreat_enter",
+      "va": "0x10665D00",
+      "bytes": 32,
+      "anchor": 10,
+      "register": "ecx"
     }
   ],
   "sites": [
@@ -342,6 +350,12 @@
       "branch": "jmp",
       "to": "retreat_target",
       "purpose": "a retreat's target choice (stdcall Squad *, ConstTarget *; ret 8): the nearest of the reinforcement points the smart retreat publishes, its owner's and its teammates', from the first moment (docs/smart-retreat.md, 'Revision 2'); engineers and a game without published points keep the stock choice"
+    },
+    {
+      "va": "0x102B23E2",
+      "branch": "jmp",
+      "to": "retreat_enter",
+      "purpose": "the retreat state's call of that choice as a retreat begins (0x102B22F0): for a point of the smart retreat the state's flag at +0xAC is set, with which the move ends 3 to 8 m from the target instead of 13 to 18 (docs/smart-retreat.md, 'Where a retreat ends')"
     },
     {
       "va": "0x101AAC7E",

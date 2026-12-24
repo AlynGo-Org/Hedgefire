@@ -6940,6 +6940,46 @@
    "bytes": 865082
   },
   {
+   "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_maxamillion_gls.rgt",
+   "sha256": "0d9ed59daf277258d119e3f35c15f4af733d3e20d7260769c2cb28b03a3eb355",
+   "bytes": 46180
+  },
+  {
+   "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_maxamillion_nrm.rgt",
+   "sha256": "290a811116eacde814b435506356b03a303da51b7979d71890d02d39eec09233",
+   "bytes": 251354
+  },
+  {
+   "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_maxamillion_ocl.rgt",
+   "sha256": "f1cb7f8b8fe9f6e03f7185bff9974a63324c136b65915ac71f30ef18763dcc1b",
+   "bytes": 85141
+  },
+  {
+   "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_maxamillion_spc.rgt",
+   "sha256": "db5ce03832a937b581d87817c3083d5f4c24bb58f383d4825cdfa325857cfbcb",
+   "bytes": 35106
+  },
+  {
+   "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_maxamillionbody1_nrm.rgt",
+   "sha256": "d1d2027baf9187a689c4e5e968759bb7b32804d9a258ac5bf9b0709a97066b7c",
+   "bytes": 947890
+  },
+  {
+   "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_maxamillionbody1_spc.rgt",
+   "sha256": "5695b5e86bb661755164deceb46126b3b9dcd4e3aa8e3e5c6b83ffb1bc7a2fa1",
+   "bytes": 246994
+  },
+  {
+   "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_maxamillionbody_gls.rgt",
+   "sha256": "8bb144efaaaf83671809e6329eb56f08e51932af7186c044c7329bc89e6adf0f",
+   "bytes": 228712
+  },
+  {
+   "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_maxamillionbody_occ.rgt",
+   "sha256": "2dff733a89df36d621d5fbcba9fec736e59bbf66538229b5c4fc204faab9f768",
+   "bytes": 273525
+  },
+  {
    "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_officer_glossiness_pzace.rgt",
    "sha256": "2940b3ee5c49f11b2f9474659a5bda86f18f6399bca4cadf5d65f18c928e07c8",
    "bytes": 190131
@@ -7063,6 +7103,16 @@
    "file": "art/models/races/axis/soldiers/shared_textures/tex_ax_wehrmacht_wss_tarn.rgt",
    "sha256": "f01febbfbeb802ebeec9955c4c4f134e90814fc2ef856d8754b54e8689d6f4c7",
    "bytes": 516102
+  },
+  {
+   "file": "art/models/races/axis/soldiers/shared_textures/volkssturm_head_dif.rgt",
+   "sha256": "60b08fb3f77e080f19081f2030247a0ff334fc54d583e2863fa706c30fb9a1f4",
+   "bytes": 103220
+  },
+  {
+   "file": "art/models/races/axis/soldiers/shared_textures/volkssturm_leader_dif.rgt",
+   "sha256": "762df5a84a3a2ae999049535b4aaff2876a8ba2c2f5c26c4039462d9866826fd",
+   "bytes": 499948
   },
   {
    "file": "art/models/races/axis/soldiers/tiger_crew/textures/tex_ax_tiger_glossiness.rgt",
@@ -7213,6 +7263,26 @@
    "file": "art/models/races/axis/soldiers/volkssturm/volkssturm.sua",
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "bytes": 0
+  },
+  {
+   "file": "art/models/races/axis/soldiers/volkssturm_leader/volkssturm_leader.muax",
+   "sha256": "3328aca328de635e27bbdac653d1879b9ff677313e3d3ee02bb4a612dce5d759",
+   "bytes": 1000
+  },
+  {
+   "file": "art/models/races/axis/soldiers/volkssturm_leader/volkssturm_leader.rgm",
+   "sha256": "c193b046c495f77e0688985c49eb8f22326eb93a0a9c0bded03bde1d2c6eb222",
+   "bytes": 184399
+  },
+  {
+   "file": "art/models/races/axis/soldiers/volkssturm_leader/volkssturm_leader.rgo",
+   "sha256": "6c8776e74ec927a33600691edc5cb1ef765d5a8860426e9494ad88941dba76d9",
+   "bytes": 1805
+  },
+  {
+   "file": "art/models/races/axis/soldiers/volkssturm_leader/volkssturm_leader.sua",
+   "sha256": "2836fde480a95015feed9cfdb3d4dd0c4ab5d7dff5799ba7882ef61bef4b1365",
+   "bytes": 159
   },
   {
    "file": "art/models/races/axis/soldiers/weapons/g43_rifle.rgm",
@@ -16340,6 +16410,21 @@
    "bytes": 4948
   },
   {
+   "file": "art/ui/ingame/abilities/ability_allied_airborne_forward_hq_aura.rgt",
+   "sha256": "e727be4391395e51dc37cd8b54db76522a3313ec512e95de8ea4f6c775637155",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_allied_airborne_forward_hq_strafing_run.rgt",
+   "sha256": "adb0960ebc5e6c7ba30b3961151ad0033915161284e9a9b942894b9c75e403dc",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_allied_airborne_rout.rgt",
+   "sha256": "3f0e8c029e6011ed8235e24f21ca31a1cb94106f4a760085166f67c823c91147",
+   "bytes": 16998
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_allied_ambush_camo_activate.rgt",
    "sha256": "96ff9e5a8a83336cab007d37a821f7423d2e4e4a54795dfd56ba05996517caec",
    "bytes": 2608
@@ -16455,6 +16540,11 @@
    "bytes": 16995
   },
   {
+   "file": "art/ui/ingame/abilities/ability_allied_infantry_off_map_reinforcements.rgt",
+   "sha256": "0a414f8bc58ccd12c56bf0f4b81fa3860fa870c14ec7957e392d5b3b5dee5657",
+   "bytes": 3469
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_allied_infiltration_devils_brigade.rgt",
    "sha256": "fcfb3c40d4e18cc5a0f0e353cec9eb1d952debc91275d46e324f16dfe51acd96",
    "bytes": 16998
@@ -16517,6 +16607,11 @@
   {
    "file": "art/ui/ingame/abilities/ability_allied_paradrop_airborne_engineers.rgt",
    "sha256": "5b1dfffb2fd1745540a46ae1434c95e163f8e84ff22cb3f1510da5df22e130f1",
+   "bytes": 16996
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_allied_paradrop_airborne_medic.rgt",
+   "sha256": "6a00dda6195f01722e109f17c950b0cd6e4a9be9efb1997620df9b87438ef11f",
    "bytes": 16996
   },
   {
@@ -16688,6 +16783,11 @@
    "file": "art/ui/ingame/abilities/ability_axis_fire_panzerwerfer_42.rgt",
    "sha256": "2f02fd56726b2eb6972c7e6a7975658405be1ce57fc6f4177b958170daf8018b",
    "bytes": 16998
+  },
+  {
+   "file": "art/ui/ingame/abilities/ability_axis_fire_stielgranate_42.rgt",
+   "sha256": "f6417acbbdc0bdbd920b3d3100a7ca21912e25bac58eeeb7fb2f7a9a6e0192a9",
+   "bytes": 2984
   },
   {
    "file": "art/ui/ingame/abilities/ability_axis_geschuetzwagen_lockdown_off.rgt",
@@ -17160,6 +17260,11 @@
    "bytes": 16999
   },
   {
+   "file": "art/ui/ingame/abilities/ability_pnze_victor_target.rgt",
+   "sha256": "5602ca83469e8813b92dbf779938166838df1f5949e633cbb3bc2965b808bf92",
+   "bytes": 16999
+  },
+  {
    "file": "art/ui/ingame/abilities/ability_sturmtiger_fire_380mm.rgt",
    "sha256": "88832fbe5dbee9e8cc5741912dffbe96dbd2332b040c6d60d9398739eec18530",
    "bytes": 16996
@@ -17228,6 +17333,11 @@
    "file": "art/ui/ingame/abilities/cmdr_axis_terror_propaganda_lv3.rgt",
    "sha256": "420e53a30684bf2a1db6e97d96cf1c56d43bd8de0741384276d1e85f50229633",
    "bytes": 16999
+  },
+  {
+   "file": "art/ui/ingame/abilities/commonwealth_securement_team_ability.rgt",
+   "sha256": "b00d5fc6a13fe52ea597707dea8ac8122f0d7ce1ba02605ef3982e57f7e6f190",
+   "bytes": 3036
   },
   {
    "file": "art/ui/ingame/abilities/crawl_ability_activated.rgt",
@@ -17375,6 +17485,11 @@
    "bytes": 3446
   },
   {
+   "file": "art/ui/ingame/buildings/building_allied_barracks_airborne.rgt",
+   "sha256": "90b486becb134c05b0daf5867af7eedf3417604bdbac6a922c1491e277d1be8b",
+   "bytes": 16996
+  },
+  {
    "file": "art/ui/ingame/buildings/building_allied_mg_nest_50cal.rgt",
    "sha256": "305e1baf63eb6eaf9e9c4bde54105a7e547a0118da3930a5aa27fef7cd0d0a45",
    "bytes": 16995
@@ -17388,6 +17503,11 @@
    "file": "art/ui/ingame/buildings/building_allied_quad_trailer.rgt",
    "sha256": "deeea491e26c8d83f13330f75cf37622134a69843b19e66c9c81cc3a90043136",
    "bytes": 16995
+  },
+  {
+   "file": "art/ui/ingame/buildings/building_allied_retreat_point.rgt",
+   "sha256": "d19a11667f9881aff33591b38c55523b2dff92eccab6b9a137c08a1c58eece69",
+   "bytes": 16996
   },
   {
    "file": "art/ui/ingame/buildings/building_allied_secure_nest.rgt",
@@ -17483,6 +17603,11 @@
    "file": "art/ui/ingame/commander/cmdr_allied_sherman_bounty.rgt",
    "sha256": "834270427a6edf0f98fff1a18d8ec69bd5b19af0273273239a1516d83d553a67",
    "bytes": 3858
+  },
+  {
+   "file": "art/ui/ingame/commander/cmdr_allied_strafing_run_ap.rgt",
+   "sha256": "d247cb0356ee8517e9406e31b0d2b3125a235ebc21bec92f2bf88776ad00fc48",
+   "bytes": 16994
   },
   {
    "file": "art/ui/ingame/commander/cmdr_axis_blitzkieg_demolition.rgt",
@@ -18145,6 +18270,106 @@
    "bytes": 949
   },
   {
+   "file": "art/ui/ingame/portraits/building_allied_107mm_mortar_portrait.rgt",
+   "sha256": "38857d6264c4d21f16fe21625fa64818b291300a467c5ee3e0c54083ddf9e44d",
+   "bytes": 9368
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_allied_barracks_airborne_portrait.rgt",
+   "sha256": "a9450e5961ca846a87fb5cc8166d7f314f344f9775377db39437086290a43c54",
+   "bytes": 58212
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_allied_mg_nest_50cal_portrait.rgt",
+   "sha256": "bdfafc1e0baeab0480cbbc4d13c7d77f3bf0dfbb51cf3b2318b3647c42688d21",
+   "bytes": 58211
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_allied_mine_m2_portrait.rgt",
+   "sha256": "03135b932a4ac5fd732aa586a4d1ed6dcc34b5d215f0d35c67fc13944cd1c2c8",
+   "bytes": 58211
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_allied_quad_trailer_portrait.rgt",
+   "sha256": "d28a47c4ce8875df6ee23f12c67b96ae8a5ac38b620ddd140accdf46c74fb884",
+   "bytes": 58211
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_allied_retreat_point_portrait.rgt",
+   "sha256": "c25b5d3d0e46577966d928e64fdc515503f893162bb54a297ab4238a60de6fac",
+   "bytes": 58212
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_allied_secure_nest_portrait.rgt",
+   "sha256": "a28f8108cc061ab085b51b5ba86ce05f5708914b3fc7aab3d2af56486e286cf3",
+   "bytes": 58212
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_allies_at_nest_portrait.rgt",
+   "sha256": "f0ffb1acfac032bef85dc63b85522f8344465e20fe2adbb5cb7a85867347097c",
+   "bytes": 9410
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_axis_88_flak_stellung_portrait.rgt",
+   "sha256": "40258cd2a72da710cb9511f6eabd516f7a876e1a61b7ce928233049712f35c7f",
+   "bytes": 58211
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_axis_flak38_stellung_portrait.rgt",
+   "sha256": "b0f9af9e0697475ab4df5d3fdc747db8348a96ee06f6028d8bf5267d3f560f60",
+   "bytes": 58213
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_axis_mg_nest_portrait.rgt",
+   "sha256": "aa4527bbe952969a74cb9f43005b650915e58462393025941357d493f1a704ef",
+   "bytes": 7714
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_axis_mines_ap_portrait.rgt",
+   "sha256": "6d9ae4f80eaa76deb8aff383e46c3692c58add42306d4968d20757865b5197cf",
+   "bytes": 58211
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_axis_retreat_point_portrait.rgt",
+   "sha256": "6bdd59cb6d4924cf609ab6397c28bec1d518c0988382e8df9c5417e946e6fd85",
+   "bytes": 58212
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_axis_stockmines_portrait.rgt",
+   "sha256": "850eaa823375970f30a0c8e1873675e49d93b4e51d0cf183ba18326d3a84053f",
+   "bytes": 58211
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_axis_triage_portrait.rgt",
+   "sha256": "c1be2e67bdc6c5a23972a54e24dc7287c62ddb686dfcd22c2d3823abc3321b2f",
+   "bytes": 58210
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_bunker_repair_icon_portrait.rgt",
+   "sha256": "8e0630635ecad0c70d94c2648e4e08bb41b54630fa33e9f821be621aa314374c",
+   "bytes": 7697
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_cmnw_heavy_mines_portrait.rgt",
+   "sha256": "7065f2653bb4ef5e69a2ac5d67586d946d4b7dc56277631c6a8546333b76a95f",
+   "bytes": 58211
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_pnze_88_flak_stellung_portrait.rgt",
+   "sha256": "40258cd2a72da710cb9511f6eabd516f7a876e1a61b7ce928233049712f35c7f",
+   "bytes": 58211
+  },
+  {
+   "file": "art/ui/ingame/portraits/building_pnze_flakvierling_stellung_portrait.rgt",
+   "sha256": "246bb194754f60a0527235df1d97610ea2ef52d2d317311c51c9639b0773bf02",
+   "bytes": 58213
+  },
+  {
+   "file": "art/ui/ingame/portraits/buildings_allies_howitzer_nest_portrait.rgt",
+   "sha256": "405670c68b4a58dd6420ab99d5e1a470068a2cc54cf7dbf40392a46a5a6cc10b",
+   "bytes": 58213
+  },
+  {
    "file": "art/ui/ingame/portraits/tommy_assault_squad_portrait.rgt",
    "sha256": "dc3419a6b85d0fc853d8fcc86db36b7f4bc61871352398b3c07c9470a785e769",
    "bytes": 5481
@@ -18235,6 +18460,11 @@
    "bytes": 4065
   },
   {
+   "file": "art/ui/ingame/portraits/unit_axis_leutenant2_portrait.rgt",
+   "sha256": "066c45cc1c19f772f7c1ee6788e23508fd97f4de3fef0e2d7f0e7af3c13283ce",
+   "bytes": 3976
+  },
+  {
    "file": "art/ui/ingame/portraits/unit_axis_mortar_120mm_portrait.rgt",
    "sha256": "2dedb12ef8553e818523fb66534b4a3bdf19199e9343b4f90dbc1d462783e76c",
    "bytes": 4033
@@ -18263,6 +18493,11 @@
    "file": "art/ui/ingame/portraits/unit_axis_stormtrooper_short_range_portrait.rgt",
    "sha256": "673626d2e0af97e9e2fe33306e9025d45f74e7af6ee8c899c47f7bb8576f215f",
    "bytes": 4125
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_axis_stosstruppen_terror_portrait.rgt",
+   "sha256": "59b65415879e3c261860fbb2299503a1d516cab06763c1a85c4f0e466c42267a",
+   "bytes": 4172
   },
   {
    "file": "art/ui/ingame/portraits/unit_cmnw_4_2_mortar_portrait.rgt",
@@ -18325,6 +18560,11 @@
    "bytes": 4041
   },
   {
+   "file": "art/ui/ingame/portraits/unit_cmnw_sicherungstrupp_portrait.rgt",
+   "sha256": "1bd2c67e3d4e42959eacf97322e029373e2557c1259798e85327ff3cd4e4551e",
+   "bytes": 3847
+  },
+  {
    "file": "art/ui/ingame/portraits/unit_cmnw_tank_commander_portrait.rgt",
    "sha256": "0b74421c837a135ec01898e2d2b228d29de0d6befb963346c98b2e1c2aaa2beb",
    "bytes": 5364
@@ -18368,6 +18608,11 @@
    "file": "art/ui/ingame/portraits/unit_pnze_gebirgsjaeger_absprung_portrait.rgt",
    "sha256": "ec8100a1bb9547bb97f58204f0a6d6195ff452714e85b25e169816a697332c03",
    "bytes": 30564
+  },
+  {
+   "file": "art/ui/ingame/portraits/unit_pnze_obergrpfhr_portrait.rgt",
+   "sha256": "0b60154ef3b9e96b2e65236f6656abe0d2fe6ba17dcaea316a526b42f1e90e14",
+   "bytes": 3985
   },
   {
    "file": "art/ui/ingame/portraits/unit_pnze_sabotagetrupp_portrait.rgt",
@@ -18530,6 +18775,11 @@
    "bytes": 1063
   },
   {
+   "file": "art/ui/ingame/symbols/unit_axis_leutenant2_symbol.rgt",
+   "sha256": "f5e22b913647f457efdcb33ad7007de27ec381a668d9b86a08422b44de10711e",
+   "bytes": 1120
+  },
+  {
    "file": "art/ui/ingame/symbols/unit_axis_medic_symbol.rgt",
    "sha256": "1d65d195511d6d02a51aab234d9a554b5efed7eda41d06a01b4a1fddd49477f1",
    "bytes": 1314
@@ -18563,6 +18813,11 @@
    "file": "art/ui/ingame/symbols/unit_axis_stormtrooper_short_range_symbol.rgt",
    "sha256": "011c72d348f0a28fd42db198905cd1695cb7b1885a97f7a6bff057fbaceecd1f",
    "bytes": 1112
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_axis_stosstruppen_terror_symbol.rgt",
+   "sha256": "f2a0ec7fedff892be0d0eb260cc59e577835371314ce90d2026804fb9821ca3f",
+   "bytes": 4706
   },
   {
    "file": "art/ui/ingame/symbols/unit_cmnw_4_2_mortar_symbol.rgt",
@@ -18625,6 +18880,11 @@
    "bytes": 1753
   },
   {
+   "file": "art/ui/ingame/symbols/unit_cmnw_sicherungstrupp_symbol.rgt",
+   "sha256": "ab37a56b246f772d5e2c785363f546db488299efe0611607e6e9678cc03724dc",
+   "bytes": 1319
+  },
+  {
    "file": "art/ui/ingame/symbols/unit_cmnw_tank_commander_symbol.rgt",
    "sha256": "9f42855c7eb19411d8aa72502254268c287438b4cef7860e5f309909260c6a6b",
    "bytes": 5799
@@ -18668,6 +18928,11 @@
    "file": "art/ui/ingame/symbols/unit_pnze_gebirgsjaeger_absprung_symbol.rgt",
    "sha256": "aaee7305db642d70195a36f276833be992ea16540950fbf76ae3a5ade60d6a92",
    "bytes": 5796
+  },
+  {
+   "file": "art/ui/ingame/symbols/unit_pnze_obergrpfhr_symbol.rgt",
+   "sha256": "be390448ec6e43af85bd2a8bdd84b2b169abb0b53a3852513713b510ab71d2d8",
+   "bytes": 1419
   },
   {
    "file": "art/ui/ingame/symbols/unit_pnze_sabotagetrupp_symbol.rgt",
@@ -19320,6 +19585,11 @@
    "bytes": 936
   },
   {
+   "file": "art/ui/ingame/tmp/portraits/building_traps_portrait.rgt",
+   "sha256": "2df5614486dc4cb27df80b89c7b82dfdc91059f40d8f94c8f2a7285fbb9f6c70",
+   "bytes": 7056
+  },
+  {
    "file": "art/ui/ingame/units/tommy_assault_squad.rgt",
    "sha256": "ca00c3a8f6652f1b814039e62c9a0ef367473faff02b8c35b04f14e8331de3d1",
    "bytes": 2813
@@ -19395,6 +19665,11 @@
    "bytes": 2794
   },
   {
+   "file": "art/ui/ingame/units/unit_axis_leutenant2.rgt",
+   "sha256": "4cc5e402def6443d84217ba390f6e3efef14eb2564faf4a7409aa4b4cbb1cbeb",
+   "bytes": 2950
+  },
+  {
    "file": "art/ui/ingame/units/unit_axis_medic.rgt",
    "sha256": "97ce1d9fa9866c92fa1509290b82fdfcdb33a77ead27abcca46dba5f57bce118",
    "bytes": 3145
@@ -19428,6 +19703,11 @@
    "file": "art/ui/ingame/units/unit_axis_stormtrooper_short_range.rgt",
    "sha256": "2a665c63e5806ba26908d89d40628a8dfc0234380440ffdbf98b587ddd686e68",
    "bytes": 16995
+  },
+  {
+   "file": "art/ui/ingame/units/unit_axis_stosstruppen_terror.rgt",
+   "sha256": "d7641c1a69e0225c6f99ba8df22c5e6d79bd70d0ccde43f11f171afd5b3a9e9e",
+   "bytes": 2955
   },
   {
    "file": "art/ui/ingame/units/unit_cmnw_4_2_mortar.rgt",
@@ -19485,6 +19765,11 @@
    "bytes": 2940
   },
   {
+   "file": "art/ui/ingame/units/unit_cmnw_sicherungstrupp.rgt",
+   "sha256": "e69276d9a85477ac8f2748cccccf23cd664390c98cf20e25b575428313892b15",
+   "bytes": 3085
+  },
+  {
    "file": "art/ui/ingame/units/unit_cmnw_tank_commander.rgt",
    "sha256": "07e5200e31e5faea62565991091de45f86cbcfd60c5093190e2aff4992f4af0e",
    "bytes": 16999
@@ -19523,6 +19808,11 @@
    "file": "art/ui/ingame/units/unit_pnze_gebirgsjaeger_absprung.rgt",
    "sha256": "2e1e0e52e9b900ee8bf29f02ef291738a6efb2a1f9ecc261040c019e9e2f92ae",
    "bytes": 4529
+  },
+  {
+   "file": "art/ui/ingame/units/unit_pnze_obergrpfhr.rgt",
+   "sha256": "20f3cbfe839aa8ba7c7bd4055c7fcfa92e422131ef41e31997780ab0ca703147",
+   "bytes": 4268
   },
   {
    "file": "art/ui/ingame/units/unit_pnze_sabotagetrupp.rgt",
@@ -19803,6 +20093,11 @@
    "file": "art/ui/ingame/upgrades/icon_upgrade_allies_sherman_sandbags_side.rgt",
    "sha256": "b8f85105f4e41b762146dbe213e10e956fe75036e601a23a1d220fb6c1b78cc5",
    "bytes": 16998
+  },
+  {
+   "file": "art/ui/ingame/upgrades/icon_upgrade_allies_strafing_run_inc_penetration.rgt",
+   "sha256": "c3427f7a8975e1509d895e422cf7050bc8527c386f8cd570cb7528314b96578b",
+   "bytes": 16994
   },
   {
    "file": "art/ui/ingame/upgrades/icon_upgrade_allies_tankcrews_vet2.rgt",
@@ -21095,7 +21390,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 568836118,
+ "bytes": 572914437,
  "missing": [
   {
    "texture": "art/models/environment/art_ambient/objects/defenses/pantherturm_new/model/tex_pantherturm_ocl.rgt",

@@ -36,7 +36,8 @@ it in the [manual scene](#manual-scene) the same day and asked for the headquart
   production button there: on the US HQ the CCKW truck, on the Panzer Elite HQ the Flak Opel Blitz, both placed at
   5 by Blitzkrieg's vehicles ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md); `ui_garrison_repair`
   `20261210T164535Z`). A converted house of every army shows Unload at 5 and the garrison repair toggle at 7, both
-  free (`probe_converted_house_panel`, runs `20261211T090001Z` to `090424Z`).
+  free (`probe_converted_house_panel`, runs `20261211T090001Z` to `090424Z`). The longer lists of 2026-12-24 keep both free on the first page: the house
+  fills 1, 2, 3, 4 and 6, on the second page 7 too, and turns its page at 8 ([officers-and-retreat-points.md](officers-and-retreat-points.md#as-built-2026-12-24)).
 
 ## As built (2026-12-16)
 

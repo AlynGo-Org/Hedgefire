@@ -15,7 +15,7 @@ Settings: config/blitzkrieg-copies.json (`art`). From Blitzkrieg's archives, at 
   too (its own misspelt name, absent there as well) gets its stand-in (below) or is listed under `missing`;
 - each texture (under art/ui/ingame), as it is; a unit or vehicle icon with the world symbol and the
   portrait the game derives from it (symbols/<name>_symbol, portraits/<name>_portrait), where Blitzkrieg
-  has them;
+  has them; a building's icon with its portrait, which must be found;
 - for each munition name (a weapon's fx_munition_name, whose hits the game plays from
   art/actions/weapons/<event>_<munition>_<surface>.action) that no stock archive has actions for: every
   such action of Blitzkrieg's, with the effects and sounds it names and the actions it calls that no stock
@@ -383,6 +383,10 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         if family:
             for derived in (f'art/ui/ingame/symbols/{family.group(2)}_symbol.rgt', f'art/ui/ingame/portraits/{family.group(2)}_portrait.rgt'):
                 take(derived, required=False)
+        # A building's icon the portrait in the panel ("BAD UI" for every copied structure until 2026-12-24): one Blitzkrieg lacks needs a stand-in.
+        building = re.match(r'(.*/)?buildings/([^/]+)$', texture.lower().replace('\\', '/'))
+        if building:
+            take(f'art/ui/ingame/{building.group(1) or ""}portraits/{building.group(2)}_portrait.rgt')
     # The surfaces a round lands on are the ones the stock rain hits (art/actions/terrain/weather/
     # hit_rain_<surface>.action), so airburst's actions are not airburst_small's.
     surfaces = sorted({m.group(1) for p in sources.stock if (m := re.match(r'^art/actions/terrain/weather/hit_rain_(.+)\.action$', p))})
@@ -412,6 +416,14 @@ def plan(config: dict, sources: Sources) -> tuple[dict[str, bytes], list[dict]]:
         if path not in out:
             raise SystemExit(f'{path}: config art.event_times names a file no copy brings')
         out[path] = retimed(out[path], repairs, path)
+    # A picture Blitzkrieg holds blank, or another thing's, comes from another file of its art or the game's (config art.replaced).
+    for path, source in config['art'].get('replaced', {}).items():
+        if path not in out:
+            raise SystemExit(f'{path}: config art.replaced names a file no copy brings')
+        data = sources.read(source) or sources.read_stock(source)
+        if data is None:
+            raise SystemExit(f'{path}: {source} is in neither a stock archive nor Blitzkrieg\'s')
+        out[path] = data
     # A copied DXT texture the engine cannot load (a side that is no multiple of four): drawn with the default
     # texture, as in Blitzkrieg, which ships the same bytes.
     for path, data in sorted(out.items()):

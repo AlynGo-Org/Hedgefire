@@ -9,10 +9,10 @@
 // Writes:
 // - config/smart-retreat.json: the reinforcement points (every entity blueprint of the stock data and
 //   the mod's own with spawner_ext.reinforce_radius > 0, less the vehicles; and every blueprint a
-//   player upgrade gives a radius through a reinforce_radius_modifier), each with its radius and kind
-//   (a British truck counts while set up, a house once converted, an upgrade's point while its player
-//   owns the upgrade, every other point always), the vehicles left out, the engineer squads, and
-//   the upgrades that tell a truck's and a house's state (probe_retreat_states);
+//   player upgrade gives a radius through a reinforce_radius_modifier; and the gliders that have one while they stand in
+//   their player's territory), each with its radius and kind (a British truck counts while set up, a house once converted, an
+//   upgrade's point while its player owns the upgrade, a glider's while its ground is its player's, every other point always),
+//   the vehicles left out, the engineer squads, and the upgrades that tell a truck's and a house's state (probe_retreat_states);
 // - Data/scar/hedgefire_smart_retreat.scar from scripts/templates/smart-retreat.scar with those lists,
 //   and the mod's scarutil.scar (scripts/lib/scarutil.js);
 // - the engineer squads that no other build writes, each the stock file with the engineer mark
@@ -69,7 +69,8 @@ const failures = [];
 const verify = (ok, message) => { if (!ok) failures.push(message); };
 
 // --- The points -------------------------------------------------------------------------------
-const conversions = lib.readConfig('garrison-repair.json').converted_toggle.conversions;
+const {conversions: ownConversions, copied_conversions} = lib.readConfig('garrison-repair.json').converted_toggle;
+const conversions = [...ownConversions, ...copied_conversions];
 for (const relative of [SET_UP, PACKED, ...conversions]) assert(exists(relative), `${relative}: no such upgrade`);
 const withRadius = blueprints('ebps').map(relative => ({relative, data: readData(relative)}))
   .map(({relative, data}) => ({relative, data, radius: optional(optional(data, 'spawner_ext'), 'reinforce_radius') ?? 0}))
@@ -108,6 +109,20 @@ for (const upgrade of blueprints('upgrade')) {
     points.push({blueprint, radius: value, kind: 'upgrade', upgrade});
   }
 }
+// Points a blueprint makes itself on its player's ground: the gliders without a radius of their own (the HQ glider, docs/officers-and-retreat-points.md;
+// the stock game's Commando gliders) give themselves one, by an action that asks for the player's territory, or for supplied territory.
+for (const relative of blueprints('ebps')) {
+  if (points.some(point => point.blueprint === relative) || vehicles.includes(relative)) continue;
+  const actions = optional(optional(optional(readData(relative), 'action_apply_ext'), 'actions'), 'ability_actions');
+  for (const {value: action} of actions?.entries ?? []) {
+    const [modifier] = radiusModifiers(action?.entries ? action : null);
+    if (!modifier) continue;
+    const asked = optional(action, 'requirement_table')?.entries.filter(entry => entry.value?.entries && !/required_none/.test(entry.value.reference)) ?? [];
+    verify(optional(modifier, 'application_type') === 'apply_to_entity' && optional(modifier, 'usage_type') === 'addition' && asked.length === 1
+      && /required_in_territory/.test(asked[0].value.reference), `${relative}: a reinforce radius under conditions this build does not know`);
+    points.push({blueprint: relative, radius: optional(modifier, 'value'), kind: asked[0] && optional(asked[0].value, 'in_supply') ? 'supply' : 'territory'});
+  }
+}
 points.sort((a, b) => a.blueprint < b.blueprint ? -1 : a.blueprint > b.blueprint ? 1 : 0);
 const count = kind => points.filter(point => point.kind === kind).length;
 // The design's points must be there (docs/smart-retreat.md, "The stock behaviour").
@@ -118,7 +133,7 @@ for (const [relative, kind] of [
   ['ebps/races/allies_commonwealth/vehicles/hq.rgd', 'truck'], ['ebps/races/allies_commonwealth/vehicles/soldiers_hq.rgd', 'truck'],
   ['ebps/races/allies_commonwealth/vehicles/armoured_hq.rgd', 'truck'], ['ebps/races/allies_commonwealth/buildings/glider_hq.rgd', 'always'],
   ['ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.rgd', 'house'],
-  ['ebps/races/axis/buildings/axis_bunker.rgd', 'upgrade'],
+  ['ebps/races/axis/buildings/axis_bunker.rgd', 'upgrade'], ['ebps/races/allies_commonwealth/buildings/glider_fhq.rgd', 'territory'],
 ]) verify(points.some(point => point.blueprint === relative && point.kind === kind), `${relative}: not a point of kind ${kind}`);
 verify(points.some(point => point.blueprint === 'ebps/races/axis/buildings/axis_bunker.rgd' && point.radius === 25
   && point.upgrade === 'upgrade/axis_defense_32.rgd'), 'The bunker: 25 m after upgrade/axis_defense_32');
@@ -169,7 +184,7 @@ verify(twice.length === 0, `squads that hold a retreat type twice, read as engin
 // --- SCAR -----------------------------------------------------------------------------------------
 const scarData = [
   `\tinterval = ${luaNumber(INTERVAL)},`,
-  `\t-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: ${points.length}, of them ${count('truck')} British trucks, ${count('house')} houses and ${count('upgrade')} made by an upgrade.`,
+  `\t-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: ${points.length}, of them ${count('truck')} British trucks, ${count('house')} houses, ${count('upgrade')} made by an upgrade and ${count('territory') + count('supply')} by the ground they stand on.`,
   '\tpoints = {',
   ...points.map(point => `\t\t{"${luaPath(point.blueprint)}", ${luaNumber(point.radius)}, "${point.kind}"${point.upgrade ? `, "${luaPath(point.upgrade)}"` : ''}},`),
   '\t},',
@@ -189,7 +204,7 @@ const importLine = `import("${path.basename(MODULE)}")`;
 assert(scarutil.imports(importLine), `config/scarutil.json lacks ${importLine}`);
 const dataFiles = [{relative: MODULE, text: template.replace(DATA_MARK, scarData)}, {relative: scarutil.path, text: scarutil.build()}];
 const configText = JSON.stringify({
-  note: 'Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates\'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade), the vehicles left out but the British trucks (they move and are often at the front: the half-tracks, Blitzkrieg\'s WC54 ambulance), the engineer squads (marked in their squad data, scripts/lib/smart-retreat.js, so that the engine module\'s retreat choice leaves them the stock retreat to their HQ), and the upgrades that tell a truck\'s and a house\'s state. The SCAR module publishes the active points to the engine module, which chooses a retreat\'s nearest one; the Replacement Depot refills at the same points.',
+  note: 'Written by scripts/build-smart-retreat.js (docs/smart-retreat.md): the reinforcement points a retreating squad may go to (its own and its teammates\'), each with its reinforce radius and kind (always; a British truck while set up; a house once converted; a blueprint an upgrade gives a radius, while its player owns that upgrade; a glider while it stands in its player\'s territory, or supplied territory), the vehicles left out but the British trucks (they move and are often at the front: the half-tracks, Blitzkrieg\'s WC54 ambulance), the engineer squads (marked in their squad data, scripts/lib/smart-retreat.js, so that the engine module\'s retreat choice leaves them the stock retreat to their HQ), and the upgrades that tell a truck\'s and a house\'s state. The SCAR module publishes the active points to the engine module, which chooses a retreat\'s nearest one; the Replacement Depot refills at the same points.',
   settings: {interval_seconds: INTERVAL},
   truck_upgrades: {set_up: SET_UP, packed: PACKED}, conversions,
   points, vehicles_left_out: vehicles, engineers,
@@ -234,7 +249,7 @@ if (fs.existsSync(dataPath(scarutil.path))) {
 if (write && !failures.length) {
   fs.writeFileSync(reportPath, JSON.stringify({
     ok: true, design: 'docs/smart-retreat.md', settings: CONFIG,
-    points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house'), upgrades: count('upgrade')},
+    points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house'), upgrades: count('upgrade'), ground: count('territory') + count('supply')},
     vehicles_left_out: vehicles.length, engineers: engineers.length,
     scar: {module: MODULE, import: importLine, interval: INTERVAL},
     data_files: dataFiles.map(({relative, text}) => ({file: relative, sha256: lib.sha(Buffer.from(text, 'latin1'))})),
@@ -247,5 +262,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(JSON.stringify({ok: true, mode: write ? 'source written' : 'source verified',
-  points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house'), upgrades: count('upgrade')},
+  points: {total: points.length, always: count('always'), trucks: count('truck'), houses: count('house'), upgrades: count('upgrade'), ground: count('territory') + count('supply')},
   vehicles_left_out: vehicles, engineers: engineers.length}, null, 2));

@@ -1,7 +1,8 @@
 -- Case: Blitzkrieg's sixteen infantry squads of group 3 (docs/blitzkrieg-remaining.md; plan docs/plans/2026-12-22-infantry-squads.md), for the
 -- army of the run. The opponent is the AI of the same army: only an AI makes a building produce on a script's word (as in blitzkrieg_vehicles).
 --   python scripts/run-runtime-test.py infantry_squads --race allies --enemy-race allies --timeout 1800 --game-option SLOC=1
---   (and allies_commonwealth, axis, axis_panzer_elite twice each; --part use: only 2)
+--   (and allies_commonwealth, axis, axis_panzer_elite twice each; --part use: only 2; --part officers: 1 and 2 for the officers of group 4, not British,
+--   docs/officers-and-retreat-points.md)
 -- 1. By doctrine, each squad the doctrine allows is wanted by the AI's own rating and made in its building, each it refuses is not made.
 -- 2. Each squad, the tester's: as many men as Blitzkrieg gives it, its weapons hurt an enemy (a tank for the anti-tank squads and the guns), a
 --    squad that lost a man is reinforced beside the HQ.
@@ -36,12 +37,24 @@ local ARMIES = {
 		phases = {{name = "no doctrine", hold = {}, made = {1}, refused = {2, 3, 4}}, {name = "Scorched Earth", hold = {"pe_scorched_earth"}, made = {2, 4}, refused = {3}},
 			{name = "Tank Destroyer", hold = {"pe_tank_destroyer"}, made = {3, 4}, refused = {2}}, {name = "Luftwaffe", hold = {"pe_luftwaffe_support"}, made = {2}, refused = {3, 4}}}},
 }
+-- The officers. The AI wants one once it has infantry to lead; what a phase builds or researches is there from its start.
+local LOGISTIK = "axis_pe/research/upg_logistikkompanie"
+local OFFICERS = {
+	allies = {squads = {{US .. "hedgefire_bk_command_platoon", 3}}, buildings = {"allies/buildings/barracks"}, doctrines = {}, line = US .. "rifleman_squad",
+		phases = {{name = "without the Weapons Support Center", hold = {}, made = {}, refused = {1}}, {name = "with it", hold = {}, builds = {"allies/buildings/support_weapons"}, made = {1}, refused = {}}}},
+	axis = {squads = {{WM .. "officer_squad_propaganda", 3}, {WM .. "officer_squad", 1}}, buildings = {"axis/buildings/basic_support", "axis/buildings/platoon_support_building", "axis/buildings/company_support_building"},
+		doctrines = {"axis_blitzkrieg", "axis_defense", "axis_propaganda"}, line = WM .. "volksgrenadier_squad",
+		phases = {{name = "no doctrine", hold = {}, made = {2}, refused = {1}}, {name = "Terror", hold = {"axis_propaganda"}, made = {1}, refused = {2}}}},
+	axis_panzer_elite = {squads = {{PE .. "hauptsturmfuehrer_squad", 3}}, buildings = {"axis_panzer_elite/buildings/kampfgruppe_kompanie", "axis_panzer_elite/buildings/logistik_kompanie"}, doctrines = {},
+		line = PE .. "panzer_grenadier_squad",
+		phases = {{name = "without the Logistik Kompanie's upgrade", hold = {}, made = {}, refused = {1}}, {name = "with it", hold = {}, research = {LOGISTIK}, made = {1}, refused = {}}}},
+}
 local REFUSED_SECONDS, MADE_SECONDS = 100, 400
 
 local me, ai = Game_GetLocalPlayer(), nil
 for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then ai = World_GetPlayerAt(i) end end
 local race = Player_GetRaceName(me)
-local army = ARMIES[race]
+local army = (TZ_PART == "officers" and OFFICERS or ARMIES)[race]
 local ALLIED = string.find(race, "allies", 1, true) ~= nil
 local PREY = {men = ALLIED and "axis/soldiers/volksgrenadier_squad" or "allies/soldiers/rifleman_squad", tank = ALLIED and "axis/vehicles/halftrack_squad" or "allies/vehicles/m3_halftrack_squad"}
 local function path(squad) return "sbps/races/" .. squad .. ".lua" end
@@ -79,6 +92,11 @@ local steps = {
 		pcall(AI_DoString, ai, "ai_budget:remove('BUDGET_Tech'); ai_budget:remove('BUDGET_AddOn'); s_buildorder_phase = false; Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_Tech); "
 			.. "Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_AddOns); Task_KillInactiveTasksInGroup(s_selfplayer, TGROUP_BuildOrder)")
 		if TZ_PART == "use" then return end
+		if army.line then for i = 1, 5 do
+			local group = SGroup_CreateIfNotFound("tz_is_line" .. i)
+			Util_CreateSquads(ai, group, BP_GetSquadBlueprint(path(army.line)), beside(ai, 15, 8 * i - 24))
+			SGroup_SetInvulnerable(group, true)
+		end end
 		for i, building in ipairs(army.buildings) do Util_CreateEntities(ai, EGroup_CreateIfNotFound("tz_is_b" .. i), BP_GetEntityBlueprint("ebps/races/" .. building .. ".lua"), beside(ai, 35, 40 * i - 60), 1) end
 		if army.truck then Util_CreateSquads(ai, truck, BP_GetSquadBlueprint(path(army.truck)), beside(ai, 35, -25)) SGroup_SetInvulnerable(truck, true) end
 		for i, officer in ipairs(army.officers or {}) do
@@ -108,7 +126,11 @@ if TZ_PART ~= "use" then
 					if keep[name] then Cmd_InstantUpgrade(ai, upgrade(name)) elseif Player_HasUpgrade(ai, upgrade(name)) then pcall(Player_RemoveUpgrade, ai, upgrade(name)) end
 				end
 			end},
-			{name = phase.name .. ": asked", run = function() asked = World_GetGameTime() ask(phase.made) ask(phase.refused) end},
+			{name = phase.name .. ": begun", wait = 1, run = function()
+				for i, building in ipairs(phase.builds or {}) do Util_CreateEntities(ai, EGroup_CreateIfNotFound("tz_is_later" .. i), BP_GetEntityBlueprint("ebps/races/" .. building .. ".lua"), beside(ai, 45, 30 * i), 1) end
+				for _, research in ipairs(phase.research or {}) do Player_CompleteUpgrade(ai, upgrade(research)) end
+			end},
+			{name = phase.name .. ": asked", wait = 3, run = function() asked = World_GetGameTime() ask(phase.made) ask(phase.refused) end},
 			{name = phase.name .. ": made", poll = function()
 				local open = 0
 				for _, i in ipairs(phase.made) do

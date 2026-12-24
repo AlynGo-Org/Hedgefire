@@ -1,0 +1,58 @@
+-- Probe: a package bought by a squad, watched until it is done: its queue, the item, the mark, the munitions (docs/officers-and-retreat-points.md). Wehrmacht.
+--   python scripts/run-runtime-test.py probe_package_done --race axis --enemy-race allies
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+
+local me = Game_GetLocalPlayer()
+local S = "sbps/races/axis/soldiers/"
+local ITEM = BP_GetSlotItemBlueprint("slot_item/axis_mp40_smg.lua")
+local BUYERS = {
+	{"volksstrum_squad", "axis_squad_item_mp40_volkssturm"}, {"volksstrum_squad_hq", "axis_squad_item_mp40_volkssturm"}, {"pioneer_squad", "axis_squad_item_mp40_pioneers_bk"},
+	{"grenadier_squad", "axis_squad_item_mp40_grenadiers"},
+}
+local steps, watched = {}, {}
+local function man(one) return SGroup_CountSpawned(one.sg) > 0 and SGroup_GetSpawnedSquadAt(one.sg, 1) or nil end
+local function look()
+	for _, one in ipairs(watched) do
+		local squad = man(one)
+		if squad ~= nil then
+			local now = string.format("queue %d items %d mark %s doing %s", Squad_GetProductionQueueSize(squad), Squad_GetNumSlotItem(squad, ITEM), tostring(Squad_HasUpgrade(squad, one.bp)), tostring(Squad_IsMoving(squad)))
+			if now ~= one.last then
+				table.insert(one.seen, string.format("%.0f s: %s, %.0f munitions", World_GetGameTime() - one.at, now, Player_GetResource(me, RT_Munition)))
+				one.last = now
+			end
+		end
+	end
+end
+local told = false
+function ProbePackage_Look()
+	local ok, problem = pcall(look)
+	if not ok and not told then
+		told = true
+		TZ_Log("info", "look: " .. tostring(problem))
+	end
+end
+TZ_Append(steps, {{name = "field", wait = 3, run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 5000) end
+	for _, name in ipairs({"axis_propaganda", "axis_propaganda_13", "hedgefire_bk_axis_propaganda_13"}) do
+		local ok, found = pcall(BP_GetUpgradeBlueprint, "upgrade/" .. name .. ".lua")
+		if ok and found ~= nil then Player_CompleteUpgrade(me, found) end
+	end
+	for i, buyer in ipairs(BUYERS) do
+		local one = {name = buyer[1], sg = SGroup_Create("tz_pp_" .. i), seen = {}, bp = BP_GetUpgradeBlueprint("upgrade/axis/items/" .. buyer[2] .. ".lua")}
+		Util_CreateSquads(me, one.sg, BP_GetSquadBlueprint(S .. buyer[1] .. ".lua"), TZ_NearStart(30, 20 * i - 50))
+		table.insert(watched, one)
+	end
+end}, {name = "ordered", wait = 1, run = function()
+	for _, one in ipairs(watched) do TZ_Log("info", one.name .. ": " .. SGroup_CountSpawned(one.sg) .. " squads, " .. tostring(one.bp)) end
+	Rule_AddInterval(ProbePackage_Look, 0.5)
+	for _, one in ipairs(watched) do
+		one.at = World_GetGameTime()
+		Cmd_Upgrade(one.sg, one.bp, 1, false)
+	end
+end}, {name = "seen", wait = 45, run = function()
+	for _, one in ipairs(watched) do TZ_Log("info", one.name .. ": " .. table.concat(one.seen, "; ")) end
+end}})
+TZ_Run(steps)

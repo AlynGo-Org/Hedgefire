@@ -1,7 +1,8 @@
 -- Case: the command cards of the infantry (docs/blitzkrieg-remaining.md, groups 2 and 3), for the eye: per army one squad at a time (the
 -- one before is destroyed), standing in its own territory, selected and captured; then its second page of orders, where it has one.
 --   python scripts/run-runtime-test.py ui_infantry_cards --race allies   (or axis, allies_commonwealth, axis_panzer_elite)
---   --part NAME: only the squads whose name holds it; new: those of group 3; tanks: the tanks with a crowded card
+--   --part NAME: only the squads whose name holds it; new: those of group 3; tanks: the tanks with a crowded card; officers: those of group 4 and whom
+--   they call, and, with the officer on the field, some squads that can gather at him
 -- What to look for: Hold Position beside the build menu, no two orders in one cell, Back on the second page.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -37,6 +38,15 @@ local TANKS = {
 	axis_panzer_elite = {PEV .. "hummel_squad", PEV .. "marderiii_squad", PEV .. "jagdtiger_squad", PEV .. "tiger_ace_squad", PEV .. "panzer_iv_squad_stubby_th"},
 }
 if TZ_PART == "tanks" then SQUADS, TZ_PART = TANKS, nil end
+local OFFICERS = {
+	allies = {US .. "hedgefire_bk_command_platoon", US .. "hedgefire_bk_rifleman_squad_reinforcement", US .. "rifleman_squad", US .. "engineer_infantry", US .. "engineer_infantry_combat", US .. "ranger_team_build",
+		US .. "heavy_machine_gun_section", US .. "sniper_squad", US .. "tank_commander"},
+	allies_commonwealth = {CW .. "captain", CW .. "lieutenant", CW .. "tommy_securement_team", CW .. "tommy_squad", CW .. "sapper_squad", CW .. "tommy_at_squad"},
+	axis = {WM .. "officer_squad", WM .. "officer_squad_propaganda", WM .. "grenadier_squad", WM .. "pioneer_squad", WM .. "volksgrenadier_squad", WM .. "volksstrum_squad", WM .. "knights_cross_holder"},
+	axis_panzer_elite = {PE .. "hauptsturmfuehrer_squad", PE .. "panzer_grenadier_swss_squad", PE .. "panzer_grenadier_squad", PE .. "tankbuster_anti_tank_squad", PE .. "sturmpionier_squad", PE .. "hedgefire_bk_luftwaffe_squad"},
+}
+local officer = TZ_PART == "officers" and OFFICERS[race][1] or nil
+if officer then SQUADS, TZ_PART = OFFICERS, nil end
 -- The order that shows a squad's second page, whichever it has.
 local PAGES = {"squad_submenue", "hedgefire_card_squad_submenue_11", "hedgefire_card_squad_submenue_7", "hedgefire_card_squad_submenue_pe_se_9_panzergrenadier", "hedgefire_card_squad_submenue_tommy_9_section", "squad_submenue_rifles", "squad_submenue_tommy", "squad_submenue_pe_se", "squad_submenue_cw_captain"}
 local sg = SGroup_Create("tz_uic_squad")
@@ -48,6 +58,7 @@ local steps = {{name = "setup", run = function()
 	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
 	FOW_RevealAll()
 	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 9000) end
+	if officer then Util_CreateSquads(me, SGroup_CreateIfNotFound("tz_uic_officer"), BP_GetSquadBlueprint(officer .. ".lua"), TZ_NearStart(8, 25)) end
 end}}
 for _, squad in ipairs(SQUADS[race]) do
 	local name = string.gsub(squad, "^.*/", "")

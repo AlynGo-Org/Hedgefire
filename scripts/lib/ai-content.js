@@ -1,7 +1,7 @@
 'use strict';
 // What a player of each army can reach in the mod (docs/ai-usage.md), found by walking the race blueprint and the army's
 // buildings through every file they name; the requirements, the rebuilt wrecks and the campaign's files aside.
-// inventory(race) -> {units, builds, research, packages, abilities}: lists of attribute files; abilities per squad, every order it
+// inventory(race) -> {makers, units, builds, research, packages, abilities}: lists of attribute files; makers, what makes squads; abilities per squad, every order it
 // and its soldiers have (always-on effects aside), isMark(ability) telling Hedgefire's own marks and page buttons apart.
 // Used by scripts/list-ai-content.js (the watch's lists) and scripts/build-ai-usage.js (the AI's orders).
 const fs = require('node:fs');
@@ -81,7 +81,8 @@ function inventory(race) {
     if (orders.length) abilities[squad] = [...new Set(orders)].sort();
   }
   const builds = buildingsOf(race).filter(relative => get(read(relative), 'construction_ext') && !(get(get(read(relative), 'spawner_ext'), 'squad_table')?.entries ?? []).some(entry => typeof entry.value === 'string' && entry.value.endsWith('.lua')) && !get(read(relative), 'territory_ext_none'));
-  return {units: [...units].filter(relative => !/hedgefire_weapons\//.test(relative)).sort(), builds, research: [...research].sort(), packages: [...packages].sort(), abilities};
+  const makers = entities.filter(relative => refs(relative).some(([field, target]) => /^\.spawner_ext\.squad_table\./.test(field) && target.startsWith('sbps/')));
+  return {makers, units: [...units].filter(relative => !/hedgefire_weapons\//.test(relative)).sort(), builds, research: [...research].sort(), packages: [...packages].sort(), abilities};
 }
 
 const isMark = relative => MARKS.test(relative);

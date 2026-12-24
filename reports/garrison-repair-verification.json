@@ -82,7 +82,8 @@
     "house_toggle_also_needs_one_of": [
       "upgrade/convert_ambient_building.rgd",
       "upgrade/convert_ambient_building_panzer_elite.rgd",
-      "upgrade/convert_ambient_building_sp_church.rgd"
+      "upgrade/convert_ambient_building_sp_church.rgd",
+      "upgrade/convert_ambient_building_airborne.rgd"
     ],
     "house_kicker": {
       "string": 5,
@@ -535,7 +536,7 @@
     },
     {
       "file": "abilities/hedgefire_structure_repair_converted.rgd",
-      "sha256": "0205b4db61df8508e0ad5a7fcd445f2724f19fe610aa2372de3a6abe41417b0c"
+      "sha256": "b31df91df15b00a7f92546bbfc5b2b85a6c6c840d9e2d1fa3a61c0052bbfe22c"
     },
     {
       "file": "upgrade/hedgefire_repair_crew.rgd",
@@ -551,11 +552,11 @@
     },
     {
       "file": "upgrade/convert_ambient_building.rgd",
-      "sha256": "f62a3f6f35713915862e34e2ba6c315fe173d89f8f1e12d07f0426c9e9ddccee"
+      "sha256": "be0bb37194873efb4aa12c62f02b4ede0c19fafa9b5434d445dc70caca156beb"
     },
     {
       "file": "upgrade/convert_ambient_building_panzer_elite.rgd",
-      "sha256": "01aa9c0f0ad36a36c9918988bd02ceb9ad8cfc8b8d5866df24d53d90957e2a7b"
+      "sha256": "58b4c28c9c5798fe53824c261b7bd9283519497411ca33331d3e57f391670f7b"
     },
     {
       "file": "upgrade/convert_ambient_building_sp_church.rgd",
@@ -563,11 +564,11 @@
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry.rgd",
-      "sha256": "aaba27e5ede375bd085a57e8f178286f73144d3c9a45973cdec76b1cdd6a41e4"
+      "sha256": "a733937f2fd77c90df3c45db8bf10f38c97a205c94cabd17d7596da1e2d49a5b"
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry_reinforcement.rgd",
-      "sha256": "7afbf1a4994b8c0daf883ea64f0d2f74894fd164ad0b6f23d442dc80c2a740bb"
+      "sha256": "70843e26db0bd35836309a4648f5db678db0fd77ce474a7d700b88302472b392"
     },
     {
       "file": "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
@@ -583,7 +584,7 @@
     },
     {
       "file": "sbps/races/axis/soldiers/pioneer_squad.rgd",
-      "sha256": "23edc9be488a14cac56a008ca710a455bea302014c2f54a6f824ba4d3f03c549"
+      "sha256": "b29a13d16471114706c60ca28a93be29e31fbd029484fa7a82c9b6ded9232c75"
     },
     {
       "file": "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",
@@ -595,11 +596,11 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.rgd",
-      "sha256": "b41f9548e80a81465ba70fae952d5849500adecad7dcc1264df385ab45b78b4f"
+      "sha256": "0367d73e1242db422babcfc7b22e1bbb9dafbf30cdfc66462bd7126a6f7c9644"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_elite.rgd",
-      "sha256": "692d7a2fa58c879376fb6d79a0f9a55f46ad69bf45078087633c4c90f4caa2d4"
+      "sha256": "ad71ba29d11aa7cd08948e5077ea714e782a3ddc01c190d49f6884a0a4524c8c"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad_forward_build_sp.rgd",
@@ -607,7 +608,7 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
-      "sha256": "65bc0b6af5c883550bceec4ed816220b4a27807642dfe5aad909a1337d460d53"
+      "sha256": "216375e0aaef7905833b34f8ecf62e926922c0af2740529e57ac2a55940e9a2f"
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd",
@@ -763,945 +764,945 @@
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x2_01/alms_brick_2x2_01.rgd",
-      "sha256": "8aab3eaf9b0df9dd7dd72df82be3c9e709c357bfab9d656993a8f15012d987a0"
+      "sha256": "ae6bfda0d7435c9becfe02601d8ec36ab77fd8d9bd47cbf67c1730c8e0ab9112"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.rgd",
-      "sha256": "524d8257b8b701133c022be679628212caf870c6aceb1ac140f50c6fdd4e6e81"
+      "sha256": "b0aa6e15905584debc3c4ecc4be8c394f6c76bfbfcfa0bb3782a29c7a1c65047"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_02/alms_brick_2x3_02.rgd",
-      "sha256": "a6440d78c12e3e446e7a4f674d946a420f74a6a20a8b89ba0c7d4127af5d3fc9"
+      "sha256": "a53ab107472cdc4aeb0e9f8890e1a85d73ad38786860369f30eb58faa1f3f0f9"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_plaster_2x2_01/alms_plaster_2x2_01.rgd",
-      "sha256": "475eef40e4ee0b85cc8a9211575f1f299d6a53c3ea2016a6056eecf209ff7dfc"
+      "sha256": "f458ba72709bf375f2de856db3b504fd0608ed48760752d87dd3f69ccbf4e3ae"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/alms_plaster_2x3_01/alms_plaster_2x3_01.rgd",
-      "sha256": "00e7d8493a6e9af2456047f004b8f21e6661f907ce4eb4c9fcfdb50316da4b96"
+      "sha256": "45167fc583041f0c70562fda85a98480d38496d649bb9cf06b2269abfc5b2ff3"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_garage_slate_01/brick_2x1_garage_slate_01.rgd",
-      "sha256": "f3437fa7f4162e13ac1c91eea368ff3b1b2f343d2a37d8811d6c3fa7a693b616"
+      "sha256": "3cc0fd4ca02646cffd4c40491d09820e2a36118146205d7353e672881e81d333"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_2x1_shed_slate_01/brick_2x1_shed_slate_01.rgd",
-      "sha256": "03c63750f0708b0d2aaaf4a07b6fb89f9eafea52b9906e5f1e6e973fe2c48313"
+      "sha256": "25f249ec5c866b4315e6d3ba4f0b6ff3e5d69e6adfa68e40729599143a6739b8"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x1_garage_01/brick_3x1_garage_01.rgd",
-      "sha256": "3f5c806fcba934ad78ef6ca0172a8d9d519ef1154e6070c97d4ff0b978a14af9"
+      "sha256": "bba843452f84f5b982adc3e89ad818b74d5e7e80ec053ad26593b21feb1adcef"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x2_slateroof_01/brick_3x2_slateroof_01.rgd",
-      "sha256": "af93f72e607cc0b9fe518181d02784754a8b7195e5193c1d982b83bff10092c8"
+      "sha256": "77e083557240b33f4752f120cd711b7ab7743db2f58be358505e025d1e510969"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x2_steppedroof_01/brick_3x2_steppedroof_01.rgd",
-      "sha256": "5a86b3945cd215b10c53bbfd5a945d6bf5d571af6f6f01c9520e3fb5f5c27873"
+      "sha256": "c3f5422e5d65c5f0d405c17f3d932466118e72f189f97bdd2e9abfcf3ca9836f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_3x5_church_dark_w_slate_01/brick_3x5_church_dark_w_slate_01.rgd",
-      "sha256": "200fdc1e9bf88451b7f8fcbb199c42a48f0f5ddeab973f20b858a723558994d7"
+      "sha256": "1a1421572bfaebcdc745f84328eca645f5458b1649cc9728159b7c88349ec89c"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_5x2_train_station/brick_5x2_train_station.rgd",
-      "sha256": "ea93c594fe4202aed1d7bf6495330a2537cacabe15befb763c35d7580feca7ad"
+      "sha256": "29a1313c47ce227407cb273a74f264c1fb9bf4dde21daeed344f7bfec25985c4"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_6x3_dark_institution_01/brick_6x3_dark_institution_01.rgd",
-      "sha256": "5b0a1ec8c2dd5bde8ec69f9e6d5c344885eff19c052ec736f89c84769ee72b88"
+      "sha256": "9b0d527477f76b23e13a96603ec56ba541c52a961be8710706c2a0e94fe13537"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_cross_church_01/brick_cross_church_01.rgd",
-      "sha256": "66225bbc1c6748cebaa0ea4f0802201c4c4792c5aaa88865f0d128469806e1d1"
+      "sha256": "59c4ff50cc9a323e941e2a38856797890ec2b5353debae97889672648825bdf5"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_factory_6x3_01/brick_factory_6x3_01.rgd",
-      "sha256": "af4136fe4b7e359127ff229a7ed0b523db795dd3eaad2a35a8c3b3c2aeb5f791"
+      "sha256": "df20872f345ffd9f1e61674ba7ca65f68e35713637d8bb2b4fef9e1fcc1f7e9f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/brick_trolley_station_01/brick_trolley_station_01.rgd",
-      "sha256": "33f3b77d5fb32c913bcbd4e6fce88373dd593466db8e50431caacc6b955dead6"
+      "sha256": "229d401cdcd65f9b90e196321a057ccc1d4c507dd44ec93f6cc4c6dc271260df"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/holland_hq_01/holland_hq_01.rgd",
-      "sha256": "3d74fb18376f9a6912b7ea3079ec542312af9b98d8690983619a5579733ae14b"
+      "sha256": "b3b8c32cf33044528944594a522f41efda6782c37130d676202ad1882d5bdc72"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/holland_hq_02/holland_hq_02.rgd",
-      "sha256": "7e6baafc9c4ab1f882f7307b1a8d964d68557cb4eed9d1263e7f542881ae5613"
+      "sha256": "ec29c1bbfcdf041de32752ef3189002e7ce303d161e71221ac698591cea8e30f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/multisub_wdg90_x3_01/multisub_wdg90_x3_01.rgd",
-      "sha256": "ad0a8f3552f6b20cdc9571ba0da69317230351273d5bd630bd43a0e29935e520"
+      "sha256": "eefbf8b46db30c3afa2ab0186c2a3949d9ce0fa1bb7c968f8a8f4db787069322"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.rgd",
-      "sha256": "a746488acc7e05f0467cbd8179e91d43c62e4f384148d6bb0e140d08eb02d79c"
+      "sha256": "70950fc956a7c4ba610c59ae2af5e8a2ba184421933f2a0fe42e00b03b9389b9"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_1x1_shed_01/plaster_1x1_shed_01.rgd",
-      "sha256": "eb08c8a01e9ed350f0d630264cfc23203b8b2555aa6648fae50a7df526270f74"
+      "sha256": "9e78ea1da5ecbb738e13777906dde54c5dfb404217f19341190a7a988f5f3d8f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.rgd",
-      "sha256": "87986ac2a5e80f9584661ee1da916b1ddf239868c688aaad44565c0b59996d87"
+      "sha256": "cce2bb80fadaead2e58089249b05d56fd836b19f657de8a5f9523e8ce2b0a5e4"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_02/plaster_2x1_02.rgd",
-      "sha256": "c85759447d1e67055e644dc38fe57130481e57e8fb99fc6a0b10159507f26751"
+      "sha256": "5b7afb5a2aa1b63eede9536f17ce575715cfbfea8dcdf4088f223a712784c423"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_garage_redroof_01/plaster_2x1_garage_redroof_01.rgd",
-      "sha256": "8609396a68383ee9c2ea032221fe20de332fe5dffc32d9cab3482bfa4e84d5e4"
+      "sha256": "81edb15f7db9cf7e6c9367080097f52ed3f0d40b7240ca426cb005bcd6297b76"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_shed_oldwood_01/plaster_2x1_shed_oldwood_01.rgd",
-      "sha256": "12bead6ca35a96fd5e14869c694afdda1ffe9ee88b3b83086b421cf61c0b8a1a"
+      "sha256": "d976ccd6aa3df58e6677f01854812767d1c7a1b2a331890c137a8661ec8d38e7"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_shed_redroof_01/plaster_2x1_shed_redroof_01.rgd",
-      "sha256": "ac86647f283633e921ac42c232ffebe5c29028456ca3605b02a92b115f83f452"
+      "sha256": "f8560a9b9650272c4c291482ff9856eea7a387dc9ce7742df58848a2d2092ff0"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x2_01/plaster_2x2_01.rgd",
-      "sha256": "978e26936bf5e02da4d47f9dfff388a3ae221969c1990c6e468e7de80bb70073"
+      "sha256": "73ddb5d194f2ff00b0a2b1d3eb71d4011a495e5bd44ecedef3057295fdc72078"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x1_garage_01/plaster_3x1_garage_01.rgd",
-      "sha256": "f1552ab5726cdbe05ac47218077930b1593aaaefd20e92701028b4ac05be5b91"
+      "sha256": "c23fdc295548a0e5b5f5e5c3dddaeb64fa53e1ec4173a5fe3ade53752f9b6787"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x1_rural_01/plaster_3x1_rural_01.rgd",
-      "sha256": "0b235a1d19588c5565554c137e1023f18f6ccfb8a0a7603550dcf25fe4da07fa"
+      "sha256": "b8c732963d51d52d91a21f9f902b03d757acd2a83d8eb0172899a7f9e4351724"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_01/plaster_3x2_01.rgd",
-      "sha256": "543d1d49d7f1f556bce09ec385576cc472ad976525e8897d62720c567487619a"
+      "sha256": "a32b98dd54cd9ba6f22c49f5c49e35cf92695c2cb155701f55bb196b3146a1c5"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_02/plaster_3x2_02.rgd",
-      "sha256": "2e8b8882cdc4c618f6c3630b7e2789a657d7d431791443dae4dfdb79ab1bb091"
+      "sha256": "bc98e63ec44aa50f7ae4b1d9fce8d7f32f059b660f0f369e1d614b9ff5296588"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_03/plaster_3x2_03.rgd",
-      "sha256": "f666124ecfdb41c67cb6cddac667081411b17a523fc9a6de7743ec0973e6b587"
+      "sha256": "2c2e43a92c616e048646817bfe95112b8b5604b660ddb51038b903a15a6d2b00"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_04/plaster_3x2_04.rgd",
-      "sha256": "fcdb30e4515a3cea18a9bcab367ff32088d2d150d938101b7e1c76448d64fec9"
+      "sha256": "6e46bc9965e015f4eba3a7ce90db34ddf7f38116aa80690a28bc7b68fde72fba"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_barn_01/plaster_3x2_barn_01.rgd",
-      "sha256": "10b7709a077794239748759bbdd2a8343659d21f0213526d021b6eb0c905cacb"
+      "sha256": "1424dc3767b206b1d266d87c45be96c2d43b7b524d34e45ed943d3f502a69aec"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_redroof_01/plaster_3x2_redroof_01.rgd",
-      "sha256": "52e565dc47c762083d35789e7e21487aae1e4b85da8358e4ca15bab4e8f3f010"
+      "sha256": "cf0a535ca3a6dac9c4d1ab111b4114691445f8b3002acc3c4de5b884703c1b77"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_steppedroof_01/plaster_3x2_steppedroof_01.rgd",
-      "sha256": "1ce183f38f0ddc621c47ac7a82a4f24729cc2c6dea335965950b20e8be965177"
+      "sha256": "23feb0e9c57a4a57611ae29b05e3b2176076ae7af3a0aed3758894e9c738e3b1"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_tfit_01/plaster_3x2_tfit_01.rgd",
-      "sha256": "9afb882e53630cd1569d62f15a32c95c2c06590a1d16fa22c2599773357158c5"
+      "sha256": "b53f89c11d3fa9b1703c7d5a2d38d05d87f2701b867d69c30e8b2ab27462c606"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_wdg60_01/plaster_3x2_wdg60_01.rgd",
-      "sha256": "c3009e62bb85201c2c2e1c292176838eb2ba76ebbfe087a1be786373ad282f70"
+      "sha256": "f8534772d8a6b03cf9b98a69838355bd5e77e7eeb4cee9db38e55a35cc9d6d07"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_3x2_wdg_01/plaster_3x2_wdg_01.rgd",
-      "sha256": "a10789a0ebee3de4eaa957f255ddb2e662844bc74bf327faaabdff3345bb769d"
+      "sha256": "d930cacab6542fae1770090512f3ff0d6b4583a40c30f995c7e7c6c82e8578e5"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_4x2_01/plaster_4x2_01.rgd",
-      "sha256": "2ed295d3af8cb72dd7abc70449f19a568ff60284694469b5e32d5ce78df9f3fe"
+      "sha256": "d528004458aa309927c731645b75662a6e6e8c41421226b5a68ae24d22abf9a5"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_4x2_02/plaster_4x2_02.rgd",
-      "sha256": "ccaf5ac9fb649c5f1990994de56dc97a174414123d754cb4da1b9c8e3d80c556"
+      "sha256": "73329cb4b380df53cbe272e5fc8563ae9446720bc020bc224bc523ddc45f64a8"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_5x3_manor_01/plaster_5x3_manor_01.rgd",
-      "sha256": "839c3ed24178d463257a60cfe6b2012db4a829d8415a7e9a4986accfd4655a2a"
+      "sha256": "5e27a959a34297a1a210275b9525f3a4789394e0645aa52c129ee6879fa7946f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/plaster_6x3_01/plaster_6x3_01.rgd",
-      "sha256": "4b18ad626ef1222624dc21c4905f248d40ad979074826329416277fa86c42952"
+      "sha256": "fadf5c67087fcbbd6a9f8bb0c97e04d415689a2cf1353efd79ffb61a1c922ceb"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/roughstone_3x1_01/roughstone_3x1_01.rgd",
-      "sha256": "c2476deb1e01c4734fa542f81fb583a7b8ad18eeddca1683c83ce74868f969ff"
+      "sha256": "8511304e42035e6ada29da3c2117f9b896642e609383e9cd1c9f1bfde9495fc1"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/roughstone_3x2_barn_01/roughstone_3x2_barn_01.rgd",
-      "sha256": "ab0a3be56749e300de8785ebea177df4cbb7758b9e767932ef291dd3268d4cf6"
+      "sha256": "2a8c197c2706ace1f3c04576045cfa1c80d98e8abc409179f32a791e432dc2cb"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood01_1x1_shed_01/wood01_1x1_shed_01.rgd",
-      "sha256": "21fc8b4c4a1c406b5ecc61d76b9c9b3eed0f0278967fe15958ef1ccfb40de844"
+      "sha256": "8707081829449dc76cffa4e3a51d89f6e110c199182228255a7f58edab8a7a3c"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_1x1_shed_01/wood_1x1_shed_01.rgd",
-      "sha256": "30501260215a788d3d09caaf749b603e352edbf00e0a532aa9eda5c2e797e400"
+      "sha256": "3bc9ed7178c01dd44cdd2e2519904dbdda632e610b28ee90bbf13bf43c91cf9b"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_garage_green_w_red_01/wood_2x1_garage_green_w_red_01.rgd",
-      "sha256": "ea773268f9af6475af65ce919fa258aaa14378b168282ae2174ffc0b2fceb5fc"
+      "sha256": "b52fd48adc5d4e2b9849981863a1be4cc548fa5ce774c2ea231cf62ef77bc991"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_2x1_shed_green_red_01/wood_2x1_shed_green_red_01.rgd",
-      "sha256": "e308a4fd26a4db766647052c8bef80e1f31e7f5fa7d9ba300dab33312217c286"
+      "sha256": "7c9c98cce5dd3fff2b60ece7b04a5c8cb898e250eb3a5cb0f7d1b2ea04117f6b"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_3x1_garage_01/wood_3x1_garage_01.rgd",
-      "sha256": "33e97776b61d2161e5ca8682937e60a0f9b736dc7045a9687e3a0741ab0add37"
+      "sha256": "532b2aa7e3da5c947ef80f6e03a8b83edfc4edfb1507f1bfe7ffc7cd8fa4d7e6"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_3x2_green_02/wood_3x2_green_02.rgd",
-      "sha256": "61b344fe79e5c16589edb6ecff3037a81ce387abfff2b28042b0f3dc7f58b0d0"
+      "sha256": "6bf2af76d80c2818112a4a0fe2583b0e99ad5ccab890414d63ec11c82c902b3a"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/holland/buildings/wood_3x2_green_w_red_01/wood_3x2_green_w_red_01.rgd",
-      "sha256": "6c55ee854dd57a28fe2f38e07ad5780464085818014f9e8d9ef24d29461ccc0c"
+      "sha256": "35cc73fa958f2399159fa490a51e6535d71859efd4668b44f2c3cc0d8809ba47"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x1_01/brick01_2x1_01.rgd",
-      "sha256": "0036fa58c52e1e54cd6568b62e54519c6fbae0e5e1db53ba22d08021229eb02e"
+      "sha256": "e40103dd57efc12a4539db2fbf316ec8dd431df6ac48ce67b255e5d0bef2c6e6"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x2_notchroof_01/brick01_2x2_notchroof_01.rgd",
-      "sha256": "bb538c51c5cfee4f5f86f549e6cd0ab9ef15a5736170794e8a0ccdf6a08e6eab"
+      "sha256": "e2fcb0b39e87cb589de6ea1603a88df4a97ce42efee3773ca24169dad0264c2a"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x2_slant_01/brick01_2x2_slant_01.rgd",
-      "sha256": "005b1af655a1703e120860571922ef7d4236a29030fde11aef81143e642445cb"
+      "sha256": "5a3fbc40d588125a19f7c0be09497b469beb3afdec47fc959b79aa0b24977b61"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_2x4_notchroof_01/brick01_2x4_notchroof_01.rgd",
-      "sha256": "49ae80399102704e4ab65ac70a473313c84ae49ed1cb928f7d4820bd487016f5"
+      "sha256": "5ae8587ffa114df41045172ec84a35cfca2f642a73455498938626f58b5fe470"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x1_01/brick01_3x1_01.rgd",
-      "sha256": "22f5af394b9bc71569f91519f71acf730bdaad85a315d039dac754f790f5f28b"
+      "sha256": "47872a3d925422fc2547e26cb6c16ad2cd28d6e5ac8463a678c197f9ae1716f0"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x1_02/brick01_3x1_02.rgd",
-      "sha256": "7a2963894003b3c4db7d8e4e91f1a17852aeb3cb2664c2a41671267c8c676386"
+      "sha256": "e12bd69157739b81e645d84131b25ce2fe5462b1447c80315ff6faa0cb1fec00"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_loadock_01/brick01_3x2_loadock_01.rgd",
-      "sha256": "12468827c9d0cf249a6fe95aa6084da28804cc4b181234bf360ce50a72eb9570"
+      "sha256": "8e4f9792a4db6dd7ec94e6595c58b22291467b0d7ac27ac2e3bf1359c79f6d6d"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_train_01/brick01_3x2_train_01.rgd",
-      "sha256": "e83dae31f6a5874cd112b6686199a436ca1c82ad2c7f26eab5f7f209ad4368a6"
+      "sha256": "1d696bc20d3a28e471392227a1023e2d097683dd9718d1b4db4538e8e3b9a51d"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x2_tripleroof_01/brick01_3x2_tripleroof_01.rgd",
-      "sha256": "f74e2010c777a6c897c8f2d59308528bed107a8bfb3f6d742289d48ae92e4685"
+      "sha256": "f4781d15501382d7429ff55a7f64893950345ce9fb9a5f3119d2aecba18ea6dd"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_3x3_module_01/brick01_3x3_module_01.rgd",
-      "sha256": "e878f8332c72c6f6e5fffccd47387c38c8e80a908598d2b150fb3f115143787d"
+      "sha256": "4e14cbf568ccda459d9f634033a92b76bbef3560d3bfc0b73a593dc5003c7f47"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x4_01/brick01_4x4_01.rgd",
-      "sha256": "543f9ac85a4c83d7162888e25a7bbd007ec73f5a9006facb9871ca352182a197"
+      "sha256": "540551966e285331a0ac6f4bc6ef5a7a0dca36bfd8df0e2ce24b19ecb7f6f87d"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x4_stepped_01/brick01_4x4_stepped_01.rgd",
-      "sha256": "de982e1dab9bef4f897e3e5161f0dce1b5447a41ce722f510dcd3e02d50bfa3b"
+      "sha256": "93afea2f93ec30f6a1fa7c2789607ad9bdfa223f5c35005fc63b4120a6133bc0"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_4x5_01/brick01_4x5_01.rgd",
-      "sha256": "d0daab7e8c57a86e7bd09b13541a682d1871b47bbd166f7b78733c5fc0fe4cb8"
+      "sha256": "0799a536a45c1852e07482c4d07d8274b1eff39374da0466334488d9e93070ba"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_5x4_roundroof_01/brick01_5x4_roundroof_01.rgd",
-      "sha256": "e194de69646a420ee5d93692ba3e79db56fc394be63a8bb16a8ed00b396f14cb"
+      "sha256": "2fe56965c027a3bc68152e001e0c056180a4daabf9abbf7a05bbe3b855c26b6a"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick01_6x3_01/brick01_6x3_01.rgd",
-      "sha256": "eb72265ece2ee558a6b3411280f271d216c86d8120261fa4b21e25ad5428cb76"
+      "sha256": "a11688a3b415be9572c7a796e28e367b9745d79208ae9d0ed991dfccf1b624f4"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x1_01/bricktile01_2x1_01.rgd",
-      "sha256": "113e92c0e7d31fbb41944760d9a3bd0d796f1d7add3fce20c1b25680281708ac"
+      "sha256": "efe143ba415db71840b17d74706f856a3323a99c142ebb25c60e90f73048b7af"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x2_01/bricktile01_2x2_01.rgd",
-      "sha256": "796d93d56f9514525182221309dd1463697ccf43d4ffc3a2c082562029209d66"
+      "sha256": "c94275b441bc558f19665c9d853d812f7104dae687bc45ad42f26558480cdfd1"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x2_tower_01/bricktile01_2x2_tower_01.rgd",
-      "sha256": "1a07066df11a74c0a7f623284b6669cbecc423145d178630d854c4b070d0fd63"
+      "sha256": "0d8ff0f446e94c8decffd1d72ad1756c9fc8214eba290d6914217494ceed6673"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x3_01/bricktile01_2x3_01.rgd",
-      "sha256": "97f56c30eb3f9f693a4c12160406ccb864ee9bfe15f7b66531a5ff79d92c472a"
+      "sha256": "5dbb431f7765e2140d260efa3db751479c0dacf0c211e7fa7e985f148900cd33"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_2x3_roundroof_01/bricktile01_2x3_roundroof_01.rgd",
-      "sha256": "f2cc38e03b9de19caae53509f22f441901b096a455b573d5a067d8bf5ce62b33"
+      "sha256": "0a1f99a24803b1417ed899af788b551893beee98982ff819f51e165b374799aa"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x1_01/bricktile01_3x1_01.rgd",
-      "sha256": "27a8ddc118d2a80648026a65aa7833b136c1e6a4891ad44e03304eecb78d54f0"
+      "sha256": "84bf72fbab9011962146a197b9da7a850e1d768337d1aba81d8cf2977ce93b48"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_01/bricktile01_3x3_01.rgd",
-      "sha256": "2284b2dfe361d55dfdc3ac149ad5eb4cedf239e9fa9b3f8c0edc1f6573475d43"
+      "sha256": "0e4070de93f512523d3dcb43fb49410c6dbecf89aa29338786daeea1c5b63b2f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_02/bricktile01_3x3_02.rgd",
-      "sha256": "6004c2c158cf2071467456d971566b1cf6cd342410008594d5ed8ad8d57b7b23"
+      "sha256": "a67632ef2a3ad0b01fe9dbe3d1b7e2d5b759eec0471009856863a08e41f49a57"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_3x3_mine_01/bricktile01_3x3_mine_01.rgd",
-      "sha256": "72fe255e03d2257ba2f2f97e0d4d9f480e6f9aa3f8641e525bdbd930c6fb0b73"
+      "sha256": "b608087c4f188cd5166643fea6b64d93a668e9cf6dc1824632bfc3a21c64cdd9"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_4x1_roundroof_01/bricktile01_4x1_roundroof_01.rgd",
-      "sha256": "1b9f125339b78bc2deb1f661ced2bf73900521baafb2a369f861d45a0adafbac"
+      "sha256": "2a8f7fe99de61694a0c0e9e3ec420dd31eb210f94fec004a509e1e06c6902beb"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/bricktile01_4x3_train_01/bricktile01_4x3_train_01.rgd",
-      "sha256": "212f92ece9813ab61e312590e82be762744b0c9e61b2521e497ceeacda7e5a09"
+      "sha256": "b4f985d147f03d304d90e9478718ec7bcc4ca5dbd97d4657d0ca3a0f8cb512e7"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/brick_01_2x3_control_tower/brick_01_2x3_control_tower.rgd",
-      "sha256": "1bfd55d8bd531944a1fee94dfb9575137991a5d191bf747a5dbf129474882375"
+      "sha256": "f88dfc6a871b0bd884a085a0feb229fecc95d8a2cab4682b8939885f2b19d07a"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_01/concrete_1x2_tower_01.rgd",
-      "sha256": "b21d75b1b7dafb643c0569a89dff15bdf967f6b050f79155dc1e0da97e5d4fb5"
+      "sha256": "fa4c6f08c9a52c9f4f0a53b0bf52d44fb89af7f167299a79461789ffe1409755"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_01/concrete_1x2_tower_01_sp_m07.rgd",
-      "sha256": "d2a0321295ca4e8eea18144f1daa6af435270409b08a774a9c3bea08603f4032"
+      "sha256": "cc987ad142d88e080018c53664513970fbf3b39b418ea891d7310e62af1f40a2"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_02/concrete_1x2_tower_02.rgd",
-      "sha256": "5391f09e1c668cbb813dd53d563c8f3dc9ee70432320e8fd6e64b60b875143ee"
+      "sha256": "baf8bb5989a299812529a1dd8515fa318466205633ea6844ac012dff709521e8"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_1x2_tower_02/concrete_1x2_tower_02_sp_m07.rgd",
-      "sha256": "fa1d2240f7e0833cb98815b09782a6055b977358a7b412f2efe72fc610e3fbeb"
+      "sha256": "6993d0b7f3d2c47df62d1c2218f6098b1450ad287f85278e3aea7044f4107fb3"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_2x1_tower_01/concrete_2x1_tower_01.rgd",
-      "sha256": "7ea4a176da94c2287d949e719da4047edda8255f9c4d0d13b8da5b1baac464a7"
+      "sha256": "957af67d05072af5a106faa9bacc6c4d1aa49297acf6792ad3eb198243c2e5cc"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/concrete_2x2_tower_01/concrete_2x2_tower_01.rgd",
-      "sha256": "901c10277cffbf6025404a9f140b4ae3d0b28be1fea25e874963c0f4aabe0513"
+      "sha256": "c3bfe0774bcd68714da73a40efdd97861e4a69cffbf6f9e6bc3483fdf8e12b09"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/hq_01_industrial/hq_01_industrial.rgd",
-      "sha256": "574e4dcba3676bffdd64d98a8976363445f275ad0ddcdb0fd70638c9d20d56c0"
+      "sha256": "ca202b79a1659aac7826a3a5653d8c317dd181267405d71872fb881f8b39ab22"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/hq_02_industrial/hq_02_industrial.rgd",
-      "sha256": "46e97fcb53cf2502c376136ba8089482cc5524f7cb9c6212c6472c21445fb783"
+      "sha256": "0e208ab936705f02595c19fa4a82e78b41f6fbf3d1511477eb2d7c1c0123d81a"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_2x2_house_01/plasterstone_2x2_house_01.rgd",
-      "sha256": "df0faae4d54af1f93bff0f7327b400604c1f528dc39654401881c098e23763e7"
+      "sha256": "96aa87dc4ad4c509433ddaf77b280868004ab62ce3c702f61535ac18bc0d20a3"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x1_peaks_01/plasterstone_3x1_peaks_01.rgd",
-      "sha256": "0cba297c95b29201b056d9fb800348282ce7bbd74b60bfa8534d48cdf12e18ee"
+      "sha256": "a08809cdbb8cc65b5712ab8c335e8798c9931bf82e4821851b35fef14d27e419"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x1_roundroof_01/plasterstone_3x1_roundroof_01.rgd",
-      "sha256": "7ac9de54eff0ee11d42dd744bd4161c1a2828f91f36bec524f95c77047ed5806"
+      "sha256": "5816b72a4649644ba671b5b1843b4891deb19f77a3f19c1dfa418d3c914d916f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/plasterstone_3x2_corner_01/plasterstone_3x2_corner_01.rgd",
-      "sha256": "7663a500a480c01ce251cb2e328f7130898273343d6edfe843cb1646f150613d"
+      "sha256": "c6659b9144e1122fd9bb969e6e0ac9c61fc32aed38f09a82213ee48b580ad36d"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/wood_3x1_barracks_01/wood_3x1_barracks_01.rgd",
-      "sha256": "67fdfd8d0c02c1cb79e2940113ad7ce181c34ab1a6c9cf37f35b01ace80f29eb"
+      "sha256": "79bba1e2a43e18098185ae4c15c00c16596d5911b047dd8128027b65231297ac"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_industrial/buildings/wood_3x2_barracks_01/wood_3x2_barracks_01.rgd",
-      "sha256": "5e3178b24c7e684971e11e6f4beffe502d671a0507cf34831b0415dae198442f"
+      "sha256": "deb4e731524950df4bdca935a1743244c8603474920aac8ed928409ca5fd78f8"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/hq_rural_01/hq_rural_01.rgd",
-      "sha256": "a1ba8a62cf130d7ac7bbbae58169f3960a421445d06ef10d1dc9bf576889e4bc"
+      "sha256": "65fcd445681015320cd8646fd6d7a0d95dfee055e64afc07756d41484d20cc7b"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/hq_rural_02/hq_rural_02.rgd",
-      "sha256": "f7338123a11b37a71e247218223ab6076a160f8289019c16ffe47df0be14cdf8"
+      "sha256": "e177186e5cb1557026377146ed2d901008e47067fec57932a0e773777b331d7d"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_1x2_tower_01/roughstone2_1x2_tower_01.rgd",
-      "sha256": "2d902909b0ddce2568acf03c703cc64936acddc90de4cc956702db15f6ba1dc6"
+      "sha256": "52b7d62eb883da26c311b1dc2ce8d3de223e7d648da2e0cce18cf3de0307ce6d"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_2x2_beams_01/roughstone2_2x2_beams_01.rgd",
-      "sha256": "da064200957f669752493227ed5677f949e2b9c2a61e414a90011032d1b0fa4a"
+      "sha256": "569f9856ca486fa7c77c9b3ff9b7caabde0c6b005a6dab8b6f039ef1f7e4b66a"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_2x2_house_01/roughstone2_2x2_house_01.rgd",
-      "sha256": "710591f7e3cc9bcb99feb08f8d1f0bfe542e562c8aa1418fd57ad74359d5550f"
+      "sha256": "28c51fa7306ae1e780340545b7f5458f6dccb3b6f724df1108c7461def9133e5"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x1_house_01/roughstone2_3x1_house_01.rgd",
-      "sha256": "5bda53145c75a8b5e7fd191a6186f702d61fd76a9151ee1dadb91de58ba624fa"
+      "sha256": "87dd73d9a885dbbb0728fc16e4c44b74853b54fb0bc71afe5866e9f8c4cb0d3d"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_01/roughstone2_3x2_house_01.rgd",
-      "sha256": "95ff67673470ed003897afa04bc6a39ef3e8b89f8371e88370d5b4fa16e8f31f"
+      "sha256": "658f50468f8a71123234a0e7063dd5a4cc914269620a69e07c6a063a492e4414"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_02/roughstone2_3x2_house_02.rgd",
-      "sha256": "d481c31721a994ab66cd2a07d7fcaf54c55c6ecaeae8225853b44283753cfe3d"
+      "sha256": "d9db5d0fb8420f8eb89c68d244faa090128439698306150029a00838653c8715"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_house_03/roughstone2_3x3_house_03.rgd",
-      "sha256": "2360f2507a43f351046e31e653134bc7dccb63943c0b9046a245a75406378986"
+      "sha256": "cbb14db03fecf1eef7d3fad9790acc2bd2086fe91b9a4a7cc3dc26bbb77e2490"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone2_3x2_timbers_01/roughstone2_3x2_timbers_01.rgd",
-      "sha256": "9fd87d4c971a8290798933a0480fbd41b433f90355178b95f2aa741c047a0556"
+      "sha256": "b7f58b8c315e9e264c80ef4d94428a690f462fdc7d10b4a5c7894984e761c94d"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_1x2_tower_01/roughstone_1x2_tower_01.rgd",
-      "sha256": "a1cd00bb4911c4eff69f2b2f7eef32f3cc3030fc40d979490b3f94285662a088"
+      "sha256": "7bf5637c5ab29ac06de362a9f1ca69db56c207d17de64a60c611d6e8273194c8"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x1_chapel_01/roughstone_2x1_chapel_01.rgd",
-      "sha256": "859d3467677715bd7235111becbeb0a6867ce43f192bd03667f1f05eb4f8597a"
+      "sha256": "7417467e2d8ef1391cbddcdbc71522c76fdea4c015e9428eb00fb4e022e38259"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x1_chapel_02/roughstone_2x1_chapel_02.rgd",
-      "sha256": "0a37d693d5d97176ee392d9b43652f5cb400d261bae9f15893e1c4be705de160"
+      "sha256": "5367321e7f538f512a6f9c367d1e84b17c860d289f0cbbc13ac0e26fc8f9e924"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x2_house_01/roughstone_2x2_house_01.rgd",
-      "sha256": "60be29792fb62d7b8ed3ea7b25adef2b8c73e0c006940f40249be3df416b6154"
+      "sha256": "c4edb61169fa54115ae0b219cbb617115b83b16048c3c1b83f07abe513a4ec99"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x3_tower_01/roughstone_2x3_tower_01.rgd",
-      "sha256": "d0db799e93a2a43c8f26c18ba6f04ef6063e7a2dac96ed0dbb3974ec125466da"
+      "sha256": "23ba91b5a7253dae259c288212b4e46cfd315db5020c21478cbaa533ba7f3909"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_2x4_artillery_01/roughstone_2x4_artillery_01.rgd",
-      "sha256": "123e57302c3fc53731cfc508d5a7d2bafa000232072a44a062c8abb33ac80670"
+      "sha256": "be19b28ca2662782003c5fed07609b76caec88084830eee8aa2cb2ba974f190a"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x1_house_01/roughstone_3x1_house_01.rgd",
-      "sha256": "7d3b75f40f494edea87ca28728912f07a3e806d53b1cee7e67537b1038d86d98"
+      "sha256": "cbe4c0a0efb3e13481662dc0b35edc009bb120fe3e041fb2c8c54dc52cf897ec"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x1_house_02/roughstone_3x1_house_02.rgd",
-      "sha256": "4680306f3f59d305b2bb4d73251656b26153bf21ba48b0052150107214e41872"
+      "sha256": "bfb0665ecc4f43e55260ed2be52905e7dcd67bcb0074008b15e815a26a6775d5"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_01/roughstone_3x2_barn_01.rgd",
-      "sha256": "b5c22e30d9cb65a3fd984d4f8800b072753b468289e40d83b005ecfe2c7baf94"
+      "sha256": "cf8f378fe0706761c5cbae710e833bbb6bbd67b652ad8061c45cb2d2ba9ef3d7"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_02/roughstone_3x2_barn_02.rgd",
-      "sha256": "e8fed3e4dea308156bc875b207353a5de186108dcbd9b42e5d457c734981cf3e"
+      "sha256": "f4c09574ba97b4593be853db3568c9b48744bd8782bf111ed8b82978c708d8dc"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_barn_03/roughstone_3x2_barn_03.rgd",
-      "sha256": "4bb01d425b20dfc86a3ba524f992b1840f1b575cf7d5711e8bc7c4923f302d13"
+      "sha256": "b7926bbc1cf71769d355965824b835c0d42c3282d398fb0c06caf436ea28a901"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x2_house_01/roughstone_3x2_house_01.rgd",
-      "sha256": "7c7110aceebf48522634691debad816f7b86aedda413306a10bac6eea7ee0e50"
+      "sha256": "75197d0917e91ec69d8a3d03d7bceb0dc823831752e73f808581047f0b23dde4"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_church_01/roughstone_3x3_church_01.rgd",
-      "sha256": "722aaa7f4944b992bedb6176071f1034cdd0acf717f4cf3d56bd1768941b9df5"
+      "sha256": "fcd275322688a57d78727f2df1581f0e2af066dc2724abc5a5bacf07eba4ba0f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_church_02/roughstone_3x3_church_02.rgd",
-      "sha256": "3ce468487774108887c40e9cd0680870fdbb2e36f6f5810f14faa468dfaa51a7"
+      "sha256": "7535e403fbaed0fa6cf1f2cdfcae499aab5635b974397ef929d1f7be6764b6d4"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x3_monastery_01/roughstone_3x3_monastery_01.rgd",
-      "sha256": "66db10fb9682e2192b8137df90b030959409f2705079688aba05873729d10493"
+      "sha256": "d1c6db33a73a0ddeb8e0ae6e7bbe7caab83b99a8aafde6dcca0e44dda8d594fd"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_churchold_02/roughstone_3x5_churchold_02.rgd",
-      "sha256": "bcd61b3adb01eb5a51d5ccf1ec48e4d4f20424761c9d33214d0b3d21368a821b"
+      "sha256": "e822334dbf173413b9f59c61f64541a87cc72c4c7d19a28b72f1a50a419b33a7"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_3x5_church_01/roughstone_3x5_church_01.rgd",
-      "sha256": "9f9d4d1e2fa0a97227f9631a9b36bd184a25af32713a4265161b5b5d4a209ff2"
+      "sha256": "62495df6763979b73ddaf118c2efae33f206d84573466b3aab0dbb5a072ca2ba"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x1_garage_01/roughstone_4x1_garage_01.rgd",
-      "sha256": "4b8250a768bd965da763bb60c9949d536f8c6f9a5e286a9d509699699b09d3ed"
+      "sha256": "59f1d660cd56efc42c069571e29c0d6d40eb7dcface512cd48692c55d3365cf5"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_01/roughstone_4x2_01.rgd",
-      "sha256": "464ff128eb687aef9d6cfc2833c2c11ddc4b8f564d588fe9656cd3e229d0be1d"
+      "sha256": "b5074d4d4ea943dc2b3cf572ba1a02935da4d4a3244340521d42794cd09d3c5e"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x2_monastery_01/roughstone_4x2_monastery_01.rgd",
-      "sha256": "ba56517efeda3f54b1f7765f0dbf8586daf4825ccabef086792adeb45e49e20c"
+      "sha256": "56537351168ca4fe9e24157fb6f7adeea1c1b56d97199542efdce34d22c0eb62"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_4x3_church_01/roughstone_4x3_church_01.rgd",
-      "sha256": "97c93bd1f6d32a8246d3e83f695c0c15f0e2efa9129d87a8b4d7e3fbe500ce51"
+      "sha256": "37ff52e305a56f41040a56b6009027612b0eb7be5732e615867b28ff7b1d8ba8"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughstone_6x5_church_01/roughstone_6x5_church_01.rgd",
-      "sha256": "82da4adc442b87c541009c06b7445834ff534c9a499493ef976a0ca41f96aff1"
+      "sha256": "1df2eb75c476176afdbd6fb84260484aa41b51a10669c849a1cc6437bda330f3"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x1_01/roughtimb_2x1_01.rgd",
-      "sha256": "248b3139fc4ae7aa223f8e2a13bb8521b21850eb3dad775108c88108775d1dc7"
+      "sha256": "f8c820d16b009c2436a86945676c83b2c0065ce7ffa113efed86a52e53b713df"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x2_beams_01/roughtimb_2x2_beams_01.rgd",
-      "sha256": "5a71364e6010e846ac501dd59583752f63fca376bb4a34ce95b6ccd8449b16b7"
+      "sha256": "ee5f7da47e01557e0a1b1f8d9e93b9842075fb2b84b8a21d4e5b00a167f285de"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_2x2_beams_02/roughtimb_2x2_beams_02.rgd",
-      "sha256": "2b0fc0291ab22c82de8ce7d6d0b569ff57f7c717a214eff044183ccd0c82c3d7"
+      "sha256": "14f6ae826ac7f61752ba6dfcaf60cbccda0c2676bb90561c34146a022161d688"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_3x1_01/roughtimb_3x1_01.rgd",
-      "sha256": "60119358cf27a134fc53b68d2336dea34a19a9b0b8b707fcb172d78a41b8fff4"
+      "sha256": "b2320d2379ed8b81777aa56c8856769f72c51bbfc4a76793aa6be66afcce40c3"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/roughtimb_3x2_01/roughtimb_3x2_01.rgd",
-      "sha256": "6a57f3ddcf18c21429cea649bc51ee86718d6aeb3b970317e7270d23f02e9cad"
+      "sha256": "7824dc73e5dd9bebc9aa05eab78881f4398128bf8fa8786d5f5b81193f342e16"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x1_garage_01/wood_2x1_garage_01.rgd",
-      "sha256": "b6ab3a4da964deb608a50e67300ab5b0009b7282509a322f73d1fb2fc22de74a"
+      "sha256": "cbe8014ccd69bcad2ee50b811c5df843b63bc9d055f512a4c16f88f728dceda9"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x2_tower_01/wood_2x2_tower_01.rgd",
-      "sha256": "025e1c61cab35989993332fd574206e20fb020686f22741ee37348df2fb9515e"
+      "sha256": "190aa8291b80f0cb456aba8c1c2be26974c19a47d375bbf537821184815b7f65"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_2x2_tower_02/wood_2x2_tower_02.rgd",
-      "sha256": "5842efb6da76ab074ed892f2405dfaa3872de801e1e321b95134c31e15df11db"
+      "sha256": "0f90b999f34fa130c0f2a0a8299b3cb9ee857b895f0ec899ab64afd79e1af50b"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x2_barn_01/wood_3x2_barn_01.rgd",
-      "sha256": "c42dd0b8a34148c74f6e5a6306c049d04bbbab363fd5bc6ddb9bbe14246dd5d1"
+      "sha256": "0dc1de7fd827c888f75e9d9a373f1b4e0657e739951642b8b0a20764e9dfe4cd"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x3_barn_01/wood_3x3_barn_01.rgd",
-      "sha256": "14d458fad974b049e6b470cbc9cf7cbdce228e5f800e12690d74a20512fb4bf4"
+      "sha256": "3198e9e2f6b7c3a013587e23b655d925c5eed2ab7576d420171116d77a770cee"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_rural/buildings/wood_3x4_01/wood_3x4_01.rgd",
-      "sha256": "7f484aca128e59f91be994dd78cf907f9b6794983511bfb09e2c7db8374d55e9"
+      "sha256": "69498b7649b16b39a7bafcb064f42bc370e46ff16b156f876aa5e9d814ddd8e3"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/caen_tower_01/caen_tower_01.rgd",
-      "sha256": "cee6eeb4be532e6cb2d80e5a895c0a505fa23ef236466c60030d398ad227d69d"
+      "sha256": "93ee20b27d3b218549329e15475283b03cefd3c2403f9dc20117190bb7daf2ad"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/hq_urban_01/hq_urban_01.rgd",
-      "sha256": "69fd947c93edc323cdb3dea2900d622b9932b155fe904b4da189d6fab08fbece"
+      "sha256": "6763eb3c2d7c4928b9f52c19b1e59d802975b6bb91fc20825df35d9ac0377228"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/hq_urban_02/hq_urban_02.rgd",
-      "sha256": "387de28b5c55673cdd23e57bb3dfa4cd1dfadf3e5fd6fffdea8791b7b4b84480"
+      "sha256": "3dc9050aad3a014931d5f3ffe93857c96a545ff2ba178db57b24dea57515b7d4"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x2_01/multisub_3x2_01.rgd",
-      "sha256": "96f140318a0858553f36157afedc63dc0a57a88d8863e3c62f13f2361e2d4355"
+      "sha256": "3be5bff61b4d42edf2f43f273901868a7cf9ede9fb0639642e91d00ab12005af"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_01/multisub_3x3_01.rgd",
-      "sha256": "be73fec0bcde00d16f3c2895966825b3f8f2b1c5b0ab22c98dd6cdc106be15db"
+      "sha256": "6968266620dd492eccde7a8ff454eb1eff2ff5291ad8dd437c235960ea6c657c"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_combo_01/multisub_3x3_combo_01.rgd",
-      "sha256": "f816dd944434dcd6d4df4326750956f6b0104001611b2db10fbbe44c3d4779e9"
+      "sha256": "ddd1b19ca6b9c2d9f2639ae8d6ff8a7e89e358398d6942af3b6f1b89707e7002"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_3x3_combo_02/multisub_3x3_combo_02.rgd",
-      "sha256": "2d3660bdfe8c448a1400662d1fe5684218a3347fecdf0a85ae5a48b28b67bc29"
+      "sha256": "9545e725edfc9bfb79a14e28b7df89de93f7a6d0d9a8ecae0ec5951713ac57a1"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_4x2_combo_01/multisub_4x2_combo_01.rgd",
-      "sha256": "90fe4f47793505b3e3b0efef0a3938cb074ef84c630c5773e6498e43296a530f"
+      "sha256": "e02d2a07121fdf08655b44fa7353cfe9b2c71cb88dfcce616ef3fa0c68fd1054"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_4x2_combo_02/multisub_4x2_combo_02.rgd",
-      "sha256": "fe1f5f9ef43de7b000a64a32e7c68ce21cd81a92012bf00e444c1691100665c2"
+      "sha256": "b7a8b17dec6c7fe1d9014c67378b633d4f336dcdacd9b63e39b54c72d6e1f941"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x2_01/multisub_wdg90_x2_01.rgd",
-      "sha256": "6ab03545a6b7aa3dc29ad250f57a9a0ae0b9284b72b564708f3e971052dd0efa"
+      "sha256": "515794726207683673e0721026106c0899b2e1e830ef8701fa09c78b4c3feeb6"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x3_01/multisub_wdg90_x3_01.rgd",
-      "sha256": "374c05d7286602c060a31b9fb172af36b1407469a305cd99ab491c8bdcd4aa67"
+      "sha256": "84d0b69482324e1c0961df9dbc589b544aa299f98d8254a27d277e7b6f1a2560"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/multisub_wdg90_x4_01/multisub_wdg90_x4_01.rgd",
-      "sha256": "44763bffa86c37c8a4fb6d1e2a520924405492d1b114797954463e84a7df6a63"
+      "sha256": "f44be939f5e84a6924e2af952ce34d6db1a85f02fa41b03eda39864204ed9858"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x2_wdg_01/plaster01_1x2_wdg_01.rgd",
-      "sha256": "126ec54ad9d48fd7e3fc2f29f1993ac8963303a954cd673411186dacf4391463"
+      "sha256": "c34058397353df607d6d0a2beb7c2559350a391c9a4aec0cde9c67e901099f7f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x3_01/plaster01_1x3_01.rgd",
-      "sha256": "5734de56bffabe89b883ffe360c414ff8aaaf5db27996fe86f974402d003ce3f"
+      "sha256": "ee69f2ecb2226b88d3baf84162ffce47430b8cf1f6ff3db2292229a1521e3042"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_1x3_wdg_01/plaster01_1x3_wdg_01.rgd",
-      "sha256": "f4c9fe916cde4b61397028e1cb3ab01b56688ac62c241c3c42e99fa07a1d4eaf"
+      "sha256": "32faafb92c56bbf693ab441d2faf1310fe1d8836d88e59b69898e3f5ec43df44"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x1_booth_01/plaster01_2x1_booth_01.rgd",
-      "sha256": "51a6fc48fcbbee6752150053212206ead4087950ea16fbe3d721be2904ebdc61"
+      "sha256": "40542da48936b4a78ac93d9b72cf81724073ac31bbfa79ff536f5f3d894ae188"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x1_m06_01/plaster01_2x1_m06_01.rgd",
-      "sha256": "7b1d2ba29825bc653736c916ac3180f84a5a228324e67562f23bb243844147e9"
+      "sha256": "9f0d8a5a126176bc638c933bfa4501d05a8735e8f48edd349ecb2b7f4ee34ea3"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_01/plaster01_2x2_01.rgd",
-      "sha256": "1f8e8805e0bcab3dbd39a113abac6161d61bfc97e122309ec343eed671a620c4"
+      "sha256": "6ee640f3769d03a7a755c3fdf29617e8f12f07def307564bc3f5358f1963c2b2"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_02/plaster01_2x2_02.rgd",
-      "sha256": "ea07f6c439950ccd7efd786ee225f7fa85f370b2042c71e7f23c9b8418c24306"
+      "sha256": "8df856108f1160769f589ce855a73e333f78b2b7e1d6fafaa7c9e20337ab031b"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_3sided_06/plaster01_2x2_3sided_06.rgd",
-      "sha256": "57117cef14ee096ca7e9f9bd68fad27b36c684a845b74ad479ac2b6015dea304"
+      "sha256": "3d0cd5d12fdc45146c2936a12275224e968af2fef5b74533b6cf0c0305eedf75"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_3sided_07/plaster01_2x2_3sided_07.rgd",
-      "sha256": "117520a8834b7cb9d01772ab8fcabf083f413f8370dc12393212bc19937bb52a"
+      "sha256": "082895d109dedff46e8b8290d00745170da83106516b92e0fb0294512ab25e36"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_corner_01/plaster01_2x2_corner_01.rgd",
-      "sha256": "397fbfa1228d2f38ddfaeb92381d9717946f7079ee3760541d42aea2b9e02f08"
+      "sha256": "dbe353ed2fdd6deda762fe52bc284628cf4b7b2c7eeacfe00575f45338a19662"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x2_wdg_01/plaster01_2x2_wdg_01.rgd",
-      "sha256": "fcc5ad575a9949494962568a04f07adb3ae25b1cc78101d0edb225f04dd0fc3d"
+      "sha256": "403c1b008884c8b9125cd81cddf156f21df40d425f5acd12310693e2ea51f89c"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_01/plaster01_2x3_01.rgd",
-      "sha256": "93014a2c083665985d2e49b4c903a29e99a9db5d45143499e0e7c74df4e41168"
+      "sha256": "612dbafdb4638813d8d6dd6e7dc893ef5eec309cda36023f1d493466891b24b8"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_arch_01/plaster01_2x3_arch_01.rgd",
-      "sha256": "c7258d76302b95b4e82edffd375c7f136cc459de3075c8799e3c284496789aaf"
+      "sha256": "361d4a64c12937541f5c92f7b2e52288680e981658bb40036c2ec96b33cf5eae"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_cafenorm_01/plaster01_2x3_cafenorm_01.rgd",
-      "sha256": "85a45005a47655c15e14a7c0d4ad740a745b508da02a41669611c8d2aa2eaaaa"
+      "sha256": "58021414b9454b9afa4219870e2fac9095a0ae2cd9444e6202241162b8bf9bee"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_combo_01/plaster01_2x3_combo_01.rgd",
-      "sha256": "aab4bb7c09c2c859c4224f1d0b9edfece1daaa37dc2cd2ee4acfbc535b227589"
+      "sha256": "f63a9195d96c0ac12c90b18b5b44639faff0bd7a548a9f948dd40306a3b7ea26"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_corner_01/plaster01_2x3_corner_01.rgd",
-      "sha256": "e6e71567cc3894edad1832d93f5ed64da67b96d3cf5e8bd29ab5f99de22b618a"
+      "sha256": "c8cb09357e5d3b04d7e6e5072e19e5da8783a524a6b9d41677535cfa9dd9d5e2"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_2x3_wdg_01/plaster01_2x3_wdg_01.rgd",
-      "sha256": "0e734b981cad00abb0fb5f0c62fa2247bc1797b90c111ca83bea432a31cbe9da"
+      "sha256": "dc84ed121148ae4af7076c540a0f9900b19c102b51c4fb5a9a121abd538fb976"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x1_01/plaster01_3x1_01.rgd",
-      "sha256": "e79b39dc92a6c74f2d9c5ae2d3c1f1d5feae9f1a3061fa08c4472317ddaaa141"
+      "sha256": "9d219bc7b8c09a74ed65dcdcd45a1718d059f555ad3ceed0ad914ca6f5742d6c"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x1_m06_01/plaster01_3x1_m06_01.rgd",
-      "sha256": "d1c1b2ec72630d9ad85b6ea9de2760d7bb875ad13d5ce808d393cd3f3af50aba"
+      "sha256": "021823e5bbe1d5d13f3b5646f7901822ee8268cce19c32792e2e1ffca362e9a3"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_01/plaster01_3x2_01.rgd",
-      "sha256": "fdd1b28dc9bb721522152cf323845b37407c4f9ca9a9691f48188091493d6115"
+      "sha256": "ac5e21529bc6c81ac0cd8553ce2db2b5776a7c2fab306b51567b9b7c2a50ab89"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_nis_02/plaster01_3x2_nis_02.rgd",
-      "sha256": "c3cfe1357634e56453cb245284de8b52214c58c56301c799650916e0f1932ce4"
+      "sha256": "5efc4d818221e3ea9dfce5f7d89348d89a72a6089721e60a08f468de765a472b"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_shops_01/plaster01_3x2_shops_01.rgd",
-      "sha256": "7e71f3f7862edeb1a8be9be845bb86decab8264e20945ab9e94304ebb239ed41"
+      "sha256": "cfc7a02d7c35fef536911134a091bc0e7a03e691d21d9cbf0eaef66f7a8f7830"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_wdg60_01/plaster01_3x2_wdg60_01.rgd",
-      "sha256": "2f0c7b0e232be2e5470bf203fc2dfb6105cdb72be6acfdc23ffebf0351315723"
+      "sha256": "8d6758af11b782f3092a1d1c4a4342f5f93ac885a9f18e66e97b6a4cde46b783"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x2_wdg_01/plaster01_3x2_wdg_01.rgd",
-      "sha256": "6dfb956843826d396dc76a0402a2062669d76886a2ab31db3ecc86542d6f6dd3"
+      "sha256": "bd2714774e363e5e5c1ba137ba420ca7c7ef35033b25148a7281db7c64213224"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_01/plaster01_3x3_01.rgd",
-      "sha256": "703a80fc70b6dc1c35eb2537e863aaf94b80eb7b62ff02533b2ccc43e83cd638"
+      "sha256": "b07eff4f87ee71e758956a2d7881f4dcfb3b0badc9c9d0903d835460ff4c91b2"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_combo_01/plaster01_3x3_combo_01.rgd",
-      "sha256": "6c5b5570a3403ef91ce3e3b48e276236a96e706ea169f45707267b2667087807"
+      "sha256": "1a95ff74c6e193b814cc2e30d6e2cb9cd929e1d9200562afe728fabe3899f09b"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_3x3_wdg_01/plaster01_3x3_wdg_01.rgd",
-      "sha256": "636095c32a422f09e9684305490f971de19b9f559b7fc9634c480b3a37183072"
+      "sha256": "1f7c5d9a6e7bad1b202e7f8f990be962020144ca7d9cd4f24871270c1986e3c0"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_01/plaster01_4x2_01.rgd",
-      "sha256": "0f58fdf16311989d6ff5f4e73711dbac0a6b377deffb9bb58a19fa8599af95ee"
+      "sha256": "7ccdda8993380b0bd15cd4c4db521db46947b0f0f93693bc8dccc6ec2f2f819e"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_01/plaster01_4x2_joint_01.rgd",
-      "sha256": "724a7a99a9267c66c4156985b01c499839c3a703ad7cd763e59e123fc6b68b3d"
+      "sha256": "ba137ddf91f13364d307a4633f149a6c2192c944b9d32de879bc9060fd0e15e1"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_02/plaster01_4x2_joint_02.rgd",
-      "sha256": "4d4d9d72a4207ecc09321eff121a87b1ec93118f36e5d52b389ce4d77746eee8"
+      "sha256": "3e6abbadabe8fe4d542a0993400363f97556e9c0b0eabf68ae9c564774adecdf"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_4x2_joint_03/plaster01_4x2_joint_03.rgd",
-      "sha256": "e692514679c275fcafa385a4dd4220a1082e6d7b70bfe22e8cc694c25c1a0fcd"
+      "sha256": "59384f47cb5013a877fe01c890f52f0853ea52fbe3827db3da91835f416ffba9"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_5x2_joint_01/plaster01_5x2_joint_01.rgd",
-      "sha256": "6c8aaf7ca6194876aac67d88e50e1075c35cd15232ce191481d34354069bf450"
+      "sha256": "76cd2a8f6d8ffcab2a77d340830fc0b85cabc6ca5ac2743a32b7aa33c8a888e9"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_5x2_joint_02/plaster01_5x2_joint_02.rgd",
-      "sha256": "2ce882d93f4d019538d48fa9b73b5fa8629d87f6181c025adf4a34eb49747c68"
+      "sha256": "abece9b88be751f771b79cee466f0cba4494baef45b92aa7eb4d783e1e66cf7b"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster01_6x3_01/plaster01_6x3_01.rgd",
-      "sha256": "4b5c141ab456a5bd4301fda1706cd156fc5be0a3015b373d956eee0a29f4928d"
+      "sha256": "916dcee4eea5030b5253b92c2961d451e8d8e991b35ce91080e8034f7d646335"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x3_01/plaster02_1x3_01.rgd",
-      "sha256": "3bdae7e6e223fe26f4e52dcea558fb5dc2243cd4a078628f198c76a2d65240c7"
+      "sha256": "ef36f0fa9abccb0254e6dbc006703a932ee351e82196af30609e1b2a3c4eeed8"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x3_wdg_01/plaster02_1x3_wdg_01.rgd",
-      "sha256": "cd2b5b124e60295e4477bed15a854f7fcf91c88b48ba4bfd539f0518690a08b6"
+      "sha256": "9cc01d38409ae2f211b2e81e92d8db07406916fe864ab627422515e1c8d94351"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_1x5_m06tower_01/plaster02_1x5_m06tower_01.rgd",
-      "sha256": "286e7d35e50539279a57593f95149140f2f07b1547717a84d33c4e53bf345454"
+      "sha256": "ed4952e448f41a01f7d76d31ed839545df0294be0202725a284b666e0fd29c51"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x2_01/plaster02_2x2_01.rgd",
-      "sha256": "fd1e7f563d9a38048fefd884b824e0f57524c4fd4990ab35ba1c986ee10a6b9d"
+      "sha256": "ad44f50cd207e5ef961a97655d4f1256aba1272b771cbdf1b4b7409dc7c2d7c0"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x2_3sided_01/plaster02_2x2_3sided_01.rgd",
-      "sha256": "5fcddcdb62f271f1ff11b6e5b0028f4d33cd0bcac3fa2d45d213880d560a314e"
+      "sha256": "3668abc60f95db9b078a2effca6577b7548c7641ad7632b863d897913c5eb717"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_arch_01/plaster02_2x3_arch_01.rgd",
-      "sha256": "f9d7147e81c5b1e1f84bc9d39ae3b7828ea6de93f4066dc112eba6c68b028963"
+      "sha256": "fb9005b11db6bf10e01e45b885febb0ee63f34d6ef3efda7cba1966370e4fcc1"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicleft_01/plaster02_2x3_civicleft_01.rgd",
-      "sha256": "db08114379087280e81182519064144c5a1c84df33f36db91da7ca767ae23e04"
+      "sha256": "ced1531e8cf8b9659cd967e0cadab3a69c9e9becdb5a1b5bf88cf13d127f6d61"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicmid_01/plaster02_2x3_civicmid_01.rgd",
-      "sha256": "d4048422c2d12a3a55c78cb13b19cbc6991a1359b2bdfc44b6e6f0a961a9d768"
+      "sha256": "cf440415b362cc862f2264d5dbdb1ea795f34549f9789902047d4bf1d9916f12"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicright_01/plaster02_2x3_civicright_01.rgd",
-      "sha256": "9d519a12f185a5b67262530b48555b4f5938c0f93c52606c30dfddcd7de9520d"
+      "sha256": "c2f75e9f4364c9f13a89d892eda82541594b77d2de40c207e9394fbe63e17526"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_3x3_01/plaster02_3x3_01.rgd",
-      "sha256": "6a78818239a8a77869cb98b1f35bb9502ab7980b7626e1fb867309d1546cd997"
+      "sha256": "9b81c259a87b2e2a60014b78e5a23efadf594d2f9f8d93675901244c8a76d91d"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_4x2_civic/plaster02_4x2_civic.rgd",
-      "sha256": "fc5449fd586f94361faf6aea3b719c753550af8144d20f88a4c6b461000a8e24"
+      "sha256": "fee2f37a7c21c3683f12fef37260d4e4670100c00324739f367903fea45fb018"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x2_01/plaster02_5x2_01.rgd",
-      "sha256": "c3e9857a5a360ca21ad20a1c0b26dc7f7466e5c4e5e5b1699bde5880dfc3884e"
+      "sha256": "d33b576158b262f4b8e12d8eb77d88f12a3408ac9a9b9189e9f86b8b00ae2566"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x2_m06_01/plaster02_5x2_m06_01.rgd",
-      "sha256": "888a9afb3e769e8030472873ed2d1818c1bb6b5cdc69f68ba8f0e68dd9197a7b"
+      "sha256": "d245d9253c538f6ee54d84332cb4d04839d805656200c2e638c708c1869ad82a"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x3_manor_01/plaster02_5x3_manor_01.rgd",
-      "sha256": "aeae85173127871b2304b4f31185d46f71077063f7092f00b85fedae3ca1cf43"
+      "sha256": "6cb57e247dede28783c3b9f4aaaf1b6363f7ed0899e75eee5c73b6d664602f06"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x3_manor_02/plaster02_5x3_manor_02.rgd",
-      "sha256": "9f1e09b5a92bde49ee419354c27b915a98a218db91e367daf0a4a0859b698bca"
+      "sha256": "f372e5aa66302c1ed3edbd29c04d5457a1d6896b4bebae73f4a4e0d5490b767f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_01/plaster02_6x3_civic_01.rgd",
-      "sha256": "97e897f0f294f161cc1e9b6929026b1d5071ee8b5167466d81f24917a7f96256"
+      "sha256": "8683aa06d400085f54c9927ce0898fb22cfce25a4b9158026196d392cb411c55"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02.rgd",
-      "sha256": "b39ca858c808f530c92b99cc8b57beb8c4dc863baaf2210390df31f57d149729"
+      "sha256": "aa949b42fef2b2f53ff80f8c06b21cb21586624b0e7cea633a5908bb67d6ece2"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_7x3_m06_01/plaster02_7x3_m06_01.rgd",
-      "sha256": "8c555210ee33f5897c372c7a4e3ecfeeba00f575bf04f377367319b7d5d9f4f9"
+      "sha256": "249de89b6cb107396a81880e9891c5da1d23fa9fe05878b35ac88417134bec41"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_1x3_01/plaster03_1x3_01.rgd",
-      "sha256": "4382b63017fefad6a3278c789923c38038d3ce1a51bcca4c1df76f15ace6ff12"
+      "sha256": "b4b246e1757e269477b96be0dba356be510d8fd07bc5423f12203a806e02cfe7"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_1x3_tower_01/plaster03_1x3_tower_01.rgd",
-      "sha256": "7dc6935a32deb87916217f1f0ad2c7ebf8befa3faf13d0925cef4a6fab581b31"
+      "sha256": "9a5f14d72882616c825041f2db694fed1d1db64f4e5b2acaa55d8d3eca5ceacc"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x1_01/plaster03_2x1_01.rgd",
-      "sha256": "0dd28aef2a75ee2f659f0451b2d8797f22dc15e0a498799878139acde7cfb68a"
+      "sha256": "67d07a45b475198e38cd3402051d71fa348c107ef22325ff4af706877c636f43"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x1_02/plaster03_2x1_02.rgd",
-      "sha256": "77da0563bb970b7053525c3ae37e525e8b7e7e8748ef3527c0c8d86a826ff698"
+      "sha256": "cf67633bdf368c9e0a90efa6699782c13b0ea21bbf494835f2a74cc0099a93cd"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_01/plaster03_2x2_01.rgd",
-      "sha256": "1493d85480320f220097a09b3206cf5298844af6799fc7943ec5699ef7ad22bc"
+      "sha256": "35f164a28bd99711b5e10060f5b1d39a23b06abf022c6ca1757e4929674eb298"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_arch_03/plaster03_2x2_arch_03.rgd",
-      "sha256": "2418f85b9c3d8d2c2765f3e90fad5e421fdb84dccb5181728e96a8ff5ac3ca91"
+      "sha256": "ffc79b6d185cbb1b49101e2b5b13ee1cd766bd344591210eb377d12c8a783fbf"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_ruin_01/plaster03_2x2_ruin_01.rgd",
-      "sha256": "b6802ee67a80bfdb8e0873d5d79f4b3d2605f758dc2c53c13f322b8086ed8ae7"
+      "sha256": "4fe7609de49c631ae5838a7409182e7599ce0b44b08e5f900e5d074ebb311572"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.rgd",
-      "sha256": "704776593f9c6649c962c79bb704e66722be704a08a2397c9729cc147eed6a84"
+      "sha256": "a7c73e92d1fe9d67495cc7245edec5faabd9d2b44f629f3a8080fb122bf840eb"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_garage_01/plaster03_3x1_garage_01.rgd",
-      "sha256": "ea568676f19d58063dc1cad934125a52674c8401ea8ebd2a6067719400e6388b"
+      "sha256": "04f5db915ae7c5100982aef635861d6617884102d256dc0066caf0959d5e7b1f"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_hangar_01/plaster03_3x1_hangar_01.rgd",
-      "sha256": "1eae32ed4c4bdf26d2812a75dd898822f0ff9feacecb45d7177e618fc529dd0e"
+      "sha256": "ca1f540906c6c6bf2ae8fae6e567a4daa5e422dd334cfb2cde1b3865739d3fe0"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_rural_01/plaster03_3x1_rural_01.rgd",
-      "sha256": "d32a98576db5bdf1a170c56df5e329d6d2455444523f4a0dfbd57c6e3767cf5d"
+      "sha256": "37f57bd38b961a3047a989ea1a03d1f1963e8cb76ef27a12ff9e4b26cf093d77"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_01/plaster03_3x2_01.rgd",
-      "sha256": "1498d26c466456bf890dfb2ca021cce8ae3b7939635b2b07803e074e4fe9fcb8"
+      "sha256": "764dbf4d60db706db815275e7e57db5b6c7af908378a4311e1e7e756fd0be397"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_02/plaster03_3x2_02.rgd",
-      "sha256": "afdd5dd860a0eabdc00fcf91d5b44c7e11418b51f49483a0b02ccbd688b2bfa3"
+      "sha256": "5a4be1e3411019df247384df30e9af8665be22456b853f9d969529f7f7218c5a"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_barn_01/plaster03_3x2_barn_01.rgd",
-      "sha256": "c609c9e77d3bbe6c06f3d5183b034155605f31c867ac176973c66961d44cc545"
+      "sha256": "c0c3776c9fbe87086326b53e1170dedaebc948b8ae62bb467231d5fe7e995e36"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_01/plaster03_3x3_01.rgd",
-      "sha256": "1c93266d3e3c13fbd710673bce7d45ff4b84e854c266c4caff0268a7a1a12d37"
+      "sha256": "18580dc81de3db92f930ed206cadb60bdd3da99e2459d4d82632e64396175719"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_m10church_01/plaster03_3x3_m10church_01.rgd",
-      "sha256": "da226e0d36bed1700089fd67d864834ef712feaa929b68e08978f073cd4123e9"
+      "sha256": "e5f6da86f45e863ff526d7fe3731b404ae0290616c53fe553fd9b1924af53a00"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_4x2_01/plaster03_4x2_01.rgd",
-      "sha256": "80185798d342dad29a6df9784e81b611740dc17c72c2fe385948c0c31aad1a20"
+      "sha256": "31190f56f57150ee17b7e0bae451c981ffa268092a2962b47443bff9dab9853d"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_4x3_indu_01/plaster03_4x3_indu_01.rgd",
-      "sha256": "57ede8e7e241436e0c93490ff171b7d1c1f41a77e03bae93fae29ce22733dedc"
+      "sha256": "eaa83f70fa400524a9ccd7e299049cc230eb8970dc1b480f00f5ddea05cf0a01"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_1x2_tower_01/plaster04_1x2_tower_01.rgd",
-      "sha256": "6f199e766e24912d1b62a51fdeb173df6001b5bfa9b64550634e4ba80c0b4868"
+      "sha256": "15eadd16d30036969c144495b91c90b790a3aa45de3ab86780c373fc38f7f495"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_1x3_01/plaster04_1x3_01.rgd",
-      "sha256": "90ce27805853e6a92407d0919f3cd94d10ebbca14e268b4279ecdbfabd929f39"
+      "sha256": "5726e2afaee1c97ba8a59ce8ac01e180ad811d81cf269195095dc0380124a975"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x1_garage_01/plaster04_2x1_garage_01.rgd",
-      "sha256": "d7648990a6623534bc3248b2fe4e9a622a3c10dd6d6af196b7a15c45fcd36705"
+      "sha256": "a6bbf352620fd034ffee776243c20b7e36bb62e21155328f355502e1df392948"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_01/plaster04_2x2_01.rgd",
-      "sha256": "dad04f0b5c3cae66f2bb104f67e912541dcad7ee166e72567be450ee26f3cc39"
+      "sha256": "65552086c0133545b3c255e62d062f10452236e19c767b14591f36e4b64dc8ab"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_02/plaster04_2x2_02.rgd",
-      "sha256": "050b3c87cdb9cce84babaccc5a949d5423803da2517d203fd5a25cad02e2cd58"
+      "sha256": "b2c1ce7af76da6ced73b4aba851be5334a0ff04df2fec60e028a663f7f62a2e1"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x2_3sided_01/plaster04_2x2_3sided_01.rgd",
-      "sha256": "697524f50ad81244c9d82fb173e955197604ea6e9fe04ac74251d453b56e892a"
+      "sha256": "a6b2a387b07d7dc30aea71d3464f8bd63e63fb956798749808b2ce08588e5c53"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x3_arch_01/plaster04_2x3_arch_01.rgd",
-      "sha256": "5b1dda3b729d2c2d80b379baab1c5f47c6c614e91d6c61c8f259053475220ba1"
+      "sha256": "c12ef979fe74bde3f9adf501bb93313467f7f67f278fcab0fcb3c712c46468e7"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x3_fire_01/plaster04_2x3_fire_01.rgd",
-      "sha256": "dea8928e8426795d8e3574c353966cf484a02c99bc87af44417e29c4ae754055"
+      "sha256": "69cbd023d94b0d30f9ca5f02d0b2dc4163cd0674ba9a21fd9267e4412eb990fc"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_2x4_arch_01/plaster04_2x4_arch_01.rgd",
-      "sha256": "02a2b65be344b273709a9f446c88d8a6b4b54c699a3177c253d43a9a0433dc91"
+      "sha256": "e9cbf70700ecf169ed20f39c9e8a6426211c14e48e55a55656ba310aafc116b3"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x2_tfit_01/plaster04_3x2_tfit_01.rgd",
-      "sha256": "68f98ac760c77507860a465024c1b6a2ffe17dc7c4baab6253481c6cfd46f032"
+      "sha256": "6725d9e92340346e9a28cbbb54428d41b83ce6d834fe8fed861437f438d86175"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_01/plaster04_3x3_01.rgd",
-      "sha256": "677ffbca473e5d964dc8bb899efd72f202d130def976be38c6c7b537561a51a2"
+      "sha256": "c233365db054fe88f32958b910a78c682f71f0212c015cbcbf9d11cedbeb7960"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_balcony_01/plaster04_3x3_balcony_01.rgd",
-      "sha256": "86e7934d73c6b17fe8f1d22a041c19a71a0adbcb2981e686d64e9992f3af94a8"
+      "sha256": "93d1738a652993148fbef723c94d14564427cc0e98da43392ea018f9bb0ab215"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_3x3_vari_01/plaster04_3x3_vari_01.rgd",
-      "sha256": "e8cbb16b9511920baedf03893281ae638dcece965153625981520579ed242311"
+      "sha256": "8bce17fcd1391e445dab2caef4f86d9088d584212b8e2cab8b40bbdf181ebaa1"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_4x3_tjoint_01/plaster04_4x3_tjoint_01.rgd",
-      "sha256": "06e145a1fb6558467c6b5ff6bde4d9f4d69ee32b1c0ef0e456f86c2438cff71e"
+      "sha256": "989f0e2191dde00bca63daadb3af06578180f4666aceceda37c91bfd8442f5a4"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster04_6x3_train_01/plaster04_6x3_train_01.rgd",
-      "sha256": "2ef90d957cf6fd4981f7838cd2957b98f5d2ac3f4256890eaf0fea9cd668801f"
+      "sha256": "5bacc659957611457043aac4882568765c0072f72d25f222609cc77f75bf4295"
     },
     {
       "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/windmill_prototype_01/windmill_prototype_01.rgd",
-      "sha256": "d1abfa6253bb83332e5b980f4f23923df5eeb3882e2389e6a130522243bf61f3"
+      "sha256": "c816c79dcffdd82cc210e5a0e52da0a7a0c44eccf1c924c0db5a58ebf25723d2"
     }
   ],
   "data_files": [
     {
       "file": "Data/scar/hedgefire_garrison_repair.scar",
-      "sha256": "ebffe22b5abe3132c1d342a9443ffc1f12637ca74706e0abe01a2b6ca3be1dae"
+      "sha256": "02241b233cf07165cdea0f6e03439f791d25fe15a3e0da9f6e6ab2f2b266105c"
     },
     {
       "file": "Data/scar/scarutil.scar",

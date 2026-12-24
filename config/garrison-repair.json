@@ -103,13 +103,21 @@
       "upgrade/convert_ambient_building_panzer_elite.rgd",
       "upgrade/convert_ambient_building_sp_church.rgd"
     ],
-    "note": "The Repair toggle of houses, for a house that a player converted with the stock upgrade convert_ambient_building (or its Panzer Elite and campaign church versions), the house that became an HQ (user decision, 2026-11-11). Each conversion upgrade adds it to the house with a replace_ability_action that removes nothing, as Blitzkrieg's convert_ambient_building adds building_submenue_fhq (reference/blitzkrieg/base, upgrade/convert_ambient_building.rgd). It shows while the house carries the crew mark and a conversion; Blitzkrieg gates on the same entity upgrade inside nested required_binary_expr (sbps/races/axis/vehicles/50mm_pak38.rgd).",
+    "copied_conversions": [
+      "upgrade/convert_ambient_building_airborne.rgd"
+    ],
+    "note": "The Repair toggle of houses, for a house that a player converted with the stock upgrade convert_ambient_building (or its Panzer Elite and campaign church versions), the house that became an HQ (user decision, 2026-11-11). Each conversion upgrade adds it to the house with a replace_ability_action that removes nothing, as Blitzkrieg's convert_ambient_building adds building_submenue_fhq (reference/blitzkrieg/base, upgrade/convert_ambient_building.rgd). It shows while the house carries the crew mark and a conversion; Blitzkrieg gates on the same entity upgrade inside nested required_binary_expr (sbps/races/axis/vehicles/50mm_pak38.rgd). copied_conversions: the Airborne Company's own, which scripts/build-blitzkrieg-vehicles.js copies from Blitzkrieg with this button in place of the page button (scripts/lib/forward-hqs.js).",
     "help_note": "The house toggle's help text says that the broken walls come back once the house is fully repaired.",
     "kicker": {
       "string": 5,
-      "colour_rgba": [255, 220, 120, 255],
-      "duration": 1.0,
-      "loop_interval": 1.0,
+      "colour_rgba": [
+        255,
+        220,
+        120,
+        255
+      ],
+      "duration": 1,
+      "loop_interval": 1,
       "team_only": false,
       "note": "House models have no repair icon (no Blowtorch_State), so while the house toggle is on its start_self_actions repeat a floating 'Repairing' kicker above the house. Stock toggles put kicker_message_action in start_self_actions (67 of them, e.g. commonwealth_building_toggle), and the stock button_enemy_vehicle repeats one with loop_interval. A UI decorator was tried first (revision 9 draft): the structure decorator's only art object, boobytrap, showed nothing above a garrisoned house."
     }

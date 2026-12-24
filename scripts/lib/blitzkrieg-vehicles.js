@@ -56,6 +56,7 @@ const production = require('./weapon-production');
 const garrisonOccupants = require('./garrison-occupants');
 const tankCommander = require('./tank-commander');
 const companyCommanders = require('./company-commanders');
+const forwardHqs = require('./forward-hqs');
 const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
 
 const config = lib.readConfig('blitzkrieg-vehicles.json');
@@ -393,12 +394,14 @@ function upgradeTable(data) {
 
 // The Tank Commander's layer (scripts/lib/tank-commander.js: his seat, the experience shared with him) and the gates of
 // the commander trees on stock squads (scripts/lib/company-commanders.js) come first; a file only they touch returns
-// their entry.
+// their entry. What a forward headquarters asks (scripts/lib/forward-hqs.js) is built on the squad's place in its own building.
 function apply(relative, data) {
+  forwardHqs.strip(relative, data);
   const commander = tankCommander.apply(relative, data) ?? companyCommanders.gateSquad(relative, data);
   if (commander) companyCommanders.gateSquad(relative, data);
   const placed = place(relative, data);
-  return companyCommanders.regate(relative, data) ?? placed ?? commander;
+  const forward = forwardHqs.apply(relative, data);
+  return companyCommanders.regate(relative, data) ?? placed ?? commander ?? forward;
 }
 function place(relative, data) {
   if (buildings.has(relative)) {
@@ -463,6 +466,7 @@ function putInPlace(relative, data, place) {
 }
 
 function strip(data, building = null) {
+  if (building) forwardHqs.strip(building, data);
   for (const [ext, field, own] of [['spawner_ext', 'squad_table', OWN.squads], ['ability_ext', 'abilities', OWN.abilities]]) {
     for (const entry of get(get(data, ext), field)?.entries ?? []) {
       if (typeof entry.value !== 'string' || !own.has(toRelative(entry.value))) continue;
@@ -480,6 +484,6 @@ function strip(data, building = null) {
 // Every file the layer touches: its buildings, the squads, research and toggles they place, and the stock files of
 // the Tank Commander's layer.
 const layerFiles = () => [...new Set([...buildings.keys(), ...places().keys(), ...tankCommander.files(), ...companyCommanders.nodeSquadFiles(),
-  ...companyCommanders.regateFiles()])].sort();
+  ...companyCommanders.regateFiles(), ...forwardHqs.files()])].sort();
 
 module.exports = {config, MARK, buildings, layout, places, apply, strip, layerFiles, markNode, structuresIn};

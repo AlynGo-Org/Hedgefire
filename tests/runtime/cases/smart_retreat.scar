@@ -29,7 +29,8 @@
 -- the smart retreat rule removed, so that only the engine's own choice is read) every destination the
 -- squad has lies within the place's reach (docs/smart-retreat.md, "Revision 2"). Every retreat the engine
 -- module chose ends within 90 % of its point's radius, the engineers' stock retreat aside (the point's
--- position is the target since 2026-12-11).
+-- position was the target from 2026-12-11 to 24; since then the point itself, and the retreat to it
+-- ends 3 to 8 m from its edge instead of the stock 13 to 18).
 -- Run: python scripts/run-runtime-test.py smart_retreat --race allies --enemy-race axis --ally-race allies --game-option SLOC=1 --win-condition zannihilate --timeout 900
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true

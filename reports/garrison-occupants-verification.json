@@ -5,7 +5,7 @@
   "structures": 297,
   "houses": 251,
   "headquarters": 35,
-  "squads": 370,
+  "squads": 377,
   "occupants": {
     "use_building_target_scan_radius": false,
     "note": "The engine module reads this flag in one place (0x1025C850, from the hold's search for its occupants' targets, 0x1025CCF0): on, the stock value of every structure but the British slit trench and two houses, the structure looks for targets only as far as it sees itself (a house 50 m, plus its half extent); off, as far as the farthest weapon inside reaches. A five-star sniper in a house with it on shot at once at 45 m and never at 70 m or beyond; with it off at once at every distance to 110 m (probe_garrison_flag run 20261216T080009Z)."
@@ -2842,7 +2842,15 @@
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
+      "file": "sbps/races/allies/soldiers/hedgefire_bk_command_platoon.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
       "file": "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_bk_rifleman_squad_reinforcement.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
@@ -3054,6 +3062,10 @@
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_fhq_tommy_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
       "file": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
@@ -3087,6 +3099,10 @@
     },
     {
       "file": "sbps/races/allies_commonwealth/soldiers/tommy_boys_at_squad_build_hq.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/tommy_securement_team.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
@@ -3214,6 +3230,10 @@
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
+      "file": "sbps/races/axis/soldiers/officer_squad_propaganda.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
       "file": "sbps/races/axis/soldiers/panzerabwehr_squad.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
@@ -3307,6 +3327,10 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hauptsturmfuehrer_squad.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {
@@ -3427,6 +3451,10 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_sabotage_squad.rgd",
+      "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_swss_squad.rgd",
       "written_by": "another build (it applies scripts/lib/garrison-occupants.js)"
     },
     {

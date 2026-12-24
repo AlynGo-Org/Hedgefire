@@ -3,7 +3,7 @@
  "design": "docs/veterancy.md",
  "revision": 2,
  "summary": {
-  "squads": 506,
+  "squads": 513,
   "written_here": 239,
   "written_by_other_builds": [
    "sbps/races/allies/soldiers/engineer_infantry.rgd",
@@ -49,7 +49,9 @@
    "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar_m1.rgd",
    "sbps/races/allies/soldiers/heavy_weapon_capture_squad_nebelwerfer_300.rgd",
    "sbps/races/allies/soldiers/heavy_weapon_capture_squad_quad.rgd",
+   "sbps/races/allies/soldiers/hedgefire_bk_command_platoon.rgd",
    "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
+   "sbps/races/allies/soldiers/hedgefire_bk_rifleman_squad_reinforcement.rgd",
    "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
    "sbps/races/allies/soldiers/mortar_section_m1_81mm.rgd",
    "sbps/races/allies/soldiers/mortar_section_m2.rgd",
@@ -65,6 +67,7 @@
    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_rangers_squad.rgd",
    "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad_ammo.rgd",
    "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+   "sbps/races/allies/vehicles/hedgefire_fhq_jeep_50cal_armored_squad.rgd",
    "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
    "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
    "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
@@ -124,6 +127,7 @@
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_nebelwerfer_axis_300.rgd",
    "sbps/races/axis/soldiers/heavy_weapon_capture_squad_quad.rgd",
    "sbps/races/axis/soldiers/hedgefire_bk_stormtrooper_squad.rgd",
+   "sbps/races/axis/soldiers/officer_squad_propaganda.rgd",
    "sbps/races/axis/soldiers/panzerabwehr_squad.rgd",
    "sbps/races/axis/soldiers/panzerbusche39_at_squad.rgd",
    "sbps/races/axis/soldiers/panzerkommandant_squad.rgd",
@@ -194,6 +198,7 @@
    "sbps/races/axis/vehicles/tiger_ace_reward.rgd",
    "sbps/races/axis/vehicles/tiger_squad_late.rgd",
    "sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd",
+   "sbps/races/axis_panzer_elite/soldiers/hauptsturmfuehrer_squad.rgd",
    "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd",
    "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_artillery_axis_lfh18.rgd",
    "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_at_gun_37mm.rgd",
@@ -224,6 +229,7 @@
    "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager_cmd_team.rgd",
    "sbps/races/axis_panzer_elite/soldiers/panzer_gebirgsjaeger_absprung.rgd",
    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_sabotage_squad.rgd",
+   "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_swss_squad.rgd",
    "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_ts_squad.rgd",
    "sbps/races/axis_panzer_elite/soldiers/sniper_pe_squad.rgd",
    "sbps/races/axis_panzer_elite/soldiers/sturmpionier_squad.rgd",
@@ -235,6 +241,7 @@
    "sbps/races/axis_panzer_elite/vehicles/251_sanni_halftrack_squad.rgd",
    "sbps/races/axis_panzer_elite/vehicles/253_observation_halftrack_squad.rgd",
    "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
+   "sbps/races/axis_panzer_elite/vehicles/50mm_pak38_fhq.rgd",
    "sbps/races/axis_panzer_elite/vehicles/75mm_pak40.rgd",
    "sbps/races/axis_panzer_elite/vehicles/geschutzwagen_luft_squad.rgd",
    "sbps/races/axis_panzer_elite/vehicles/geschutzwagen_squad.rgd",
@@ -275,18 +282,18 @@
    "sbps/races/axis_panzer_elite/vehicles/wespe_squad.rgd"
   ],
   "kinds": {
-   "line_infantry": 121,
+   "line_infantry": 126,
    "machine_gun": 24,
-   "anti_tank_gun": 66,
+   "anti_tank_gun": 67,
    "artillery": 73,
-   "light_vehicle": 122,
+   "light_vehicle": 123,
    "sniper": 9,
    "tank": 89,
    "officer": 2
   },
   "earning": {
-   "combat": 258,
-   "panzer_elite_paths": 136,
+   "combat": 262,
+   "panzer_elite_paths": 139,
    "purchase": 112
   },
   "purchases": 8,
@@ -297,7 +304,7 @@
  "files": [
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry.rgd",
-   "sha256": "ef5db201e612d9cb357d85cbff1e4271ab76e83571fe56b4642723c1c280c34d"
+   "sha256": "dd98184a2e32668d432a925bc02668717f38f156e6f83e7f071c232da4f66a30"
   },
   {
    "file": "sbps/races/allies/soldiers/airborne_infantry_at_crew.rgd",
@@ -341,7 +348,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
-   "sha256": "fa849e8ff3bd99e02d1c96ffdc2b09638dbe2bd59bd3a0ae82a4d407dac0f35d"
+   "sha256": "de4906a6aa1e92fb4fa12ec778dcf12967443ccacc9c25f5fbef185d41984f9b"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_airborne_sp.rgd",
@@ -417,7 +424,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section.rgd",
-   "sha256": "7da632e9375dda6b9d0d2c6748373d71a06867313d4d9441abf9ab5132f7d1a5"
+   "sha256": "d318adbcd0f398977a459b48279b14b8ca59bc743de5df6082d56d6cf0b2c19d"
   },
   {
    "file": "sbps/races/allies/soldiers/mortar_section_airborne.rgd",
@@ -441,7 +448,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/ranger_team.rgd",
-   "sha256": "8722b9306a0b9c78d912d405d71d940da0afb58489dac0c16ce55e10ff51653b"
+   "sha256": "45ed99efeaa49585ede23fcc1a9e96691942bc761a9ef6b088451670c5daadfb"
   },
   {
    "file": "sbps/races/allies/soldiers/ranger_team_sp_bazooka.rgd",
@@ -449,7 +456,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad.rgd",
-   "sha256": "96057f815c0d7c13dec6e2db2176cd011686c1d1d1323190f8fb2a4a302262b7"
+   "sha256": "340ae9198048832f4578cc07560beea971a1204fd4ac943335dc522f429bbb38"
   },
   {
    "file": "sbps/races/allies/soldiers/rifleman_squad_deadforever_sp.rgd",
@@ -473,7 +480,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/sniper_squad.rgd",
-   "sha256": "ceecd7bf34e0c7267d34b592126ee0ab0e469e72e18613b84cb9e7e42a556b38"
+   "sha256": "f8cbeefc8390053607e7bc1835912b2f0c4e926f6b468b28ef07028b9971345f"
   },
   {
    "file": "sbps/races/allies/soldiers/sniper_squad_sp_m07.rgd",
@@ -525,7 +532,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
-   "sha256": "e47bcaac6ecea56d96d4320b57803b9c12433338822624466ad8befa18a19ba6"
+   "sha256": "bd60f6acec12cf3098f6810b1556e21007291749457a23a0754f4248beabf769"
   },
   {
    "file": "sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.rgd",
@@ -605,11 +612,11 @@
   },
   {
    "file": "sbps/races/allies_commonwealth/soldiers/captain.rgd",
-   "sha256": "b5b11a0dbb75929d854155f999c48ad2ea060b4a6f9d3ff889d3925d12050a71"
+   "sha256": "2517abc974f9fc780a5d7a86c5eb3f1ca8e1a57e0058c225124c397ed87cd1df"
   },
   {
    "file": "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
-   "sha256": "e3fc3638093f7a8e01aa09a514b899ff09cee383415d3a7584d6189d02029fef"
+   "sha256": "7e24af9109c3438c37bb620cd9764b9170afce85d6cbd783a8d0aea4c174038f"
   },
   {
    "file": "sbps/races/axis/soldiers/battle_sim_grenadier_mg42.rgd",
@@ -625,7 +632,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/grenadier_squad.rgd",
-   "sha256": "70f634e14b790aa67b189e4a31d28e44a983d14bd9785c7a8ccf34ce3f64f4bb"
+   "sha256": "cc66f47e2fac91c6d067c39bf29f678c7e5ade562a3f3957dbea66fad9c3e221"
   },
   {
    "file": "sbps/races/axis/soldiers/grenadier_squad_2_mg42_sp.rgd",
@@ -633,7 +640,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_machine_gun_section.rgd",
-   "sha256": "abe0385e9256e9eef580f51953f4f78e0961016376ec2f6aba1fe73b7c72e7a9"
+   "sha256": "f33eed6b2f873e2bf090a8dfdc4abbc81c48be9a51815e9df2cca0b464431404"
   },
   {
    "file": "sbps/races/axis/soldiers/heavy_machine_gun_section_sp_m01.rgd",
@@ -705,7 +712,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/knights_cross_holder.rgd",
-   "sha256": "b70b0ba837928922feb7dc4f47778ae017b115fa2edc41f3b640afb034ebd0c3"
+   "sha256": "ab575a58000f555757f5d34038487f02c6538df12728fa10a193e1bf069bfe7f"
   },
   {
    "file": "sbps/races/axis/soldiers/knights_cross_holder_single.rgd",
@@ -721,15 +728,15 @@
   },
   {
    "file": "sbps/races/axis/soldiers/mortar_section.rgd",
-   "sha256": "2cdb6f488c136f9a1c0d340b2f0ea1eac4fb802dfc71405781946c5eb7fd0db4"
+   "sha256": "bdfda04ed5a41539182c302e49ea103004eb295ada71590da669431ef56a9075"
   },
   {
    "file": "sbps/races/axis/soldiers/officer_squad.rgd",
-   "sha256": "e908e9e7deb2ce86870c1f1102e73019d801efc0656af0a9bbf772edb53560d7"
+   "sha256": "acdb522630c0d665619a3207f4def678fae3f3b96ff3e9a865cfe34f2b601844"
   },
   {
    "file": "sbps/races/axis/soldiers/sniper.rgd",
-   "sha256": "100bb7b4d86f8521f9cdd068e6f22f24e8607347fb2fe7254e61d88c11b6db21"
+   "sha256": "40b5c77ea1d8533cd63aec90eee918bc7cac1a0436d235d2d3857eeb469451d3"
   },
   {
    "file": "sbps/races/axis/soldiers/sniper_sp_m06.rgd",
@@ -761,7 +768,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/stormtrooper_squad.rgd",
-   "sha256": "ee9b3640dec42b756e3356eb624f28f185d973c2df8fcb986643ab137c5e9b23"
+   "sha256": "53bc59205a9f1aeaab313d23f4ed666da3bf5225df82fe7c8b42a59f72b03de9"
   },
   {
    "file": "sbps/races/axis/soldiers/trun_grenadier_squad.rgd",
@@ -793,7 +800,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad.rgd",
-   "sha256": "93447b38da8c465fca14348b9ad9f20bab11f9dc9522f219de630dd8023a7a9c"
+   "sha256": "d00f28dc6aad629f3189ffc8391cbdb1824044ab4233085dbb05d0ecadbfd880"
   },
   {
    "file": "sbps/races/axis/soldiers/volksgrenadier_squad_2_panzerfausts_sp.rgd",
@@ -829,7 +836,7 @@
   },
   {
    "file": "sbps/races/axis/vehicles/50mm_pak38.rgd",
-   "sha256": "e81cb174a5ea9949f2ceb910ca299d3f06ea98bf95753a455271fbff47e98342"
+   "sha256": "784bf2ed66591ba3f0c1ef72e39c0dfb4669c38e31d1726ee0c5cc7006699be6"
   },
   {
    "file": "sbps/races/axis/vehicles/50mm_pak38_sp_nocamo.rgd",
@@ -1117,7 +1124,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/officer_squad.rgd",
-   "sha256": "140a0e5f885b1a57a42d1890494b53dec4597ce5f6fa34cdbf055e4b2b912072"
+   "sha256": "d20275e159e4586edabb337722843140f60923de365275fc92b82b373d1bd467"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/panzer_falschirmjager.rgd",
@@ -1125,11 +1132,11 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad.rgd",
-   "sha256": "2c08d099d0b43c7cb60a226fff6a5e723b8ecb7b58c77fbc0e1e9bde26867678"
+   "sha256": "155d667968129ac987459ca478211a3bcce7cfdbfc314197b8b2c3a8f83a795c"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/tankbuster_anti_tank_squad.rgd",
-   "sha256": "82c0ac5d8b3f680479403d117b0e7bead1ea7898279eb0a2a38745536bc736c1"
+   "sha256": "57e3c0540cbd1bc2d0ead9b1087670132024e880048a3931fceaf8d41e8120dc"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/volksgrenadier_squad.rgd",
@@ -9034,6 +9041,32 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/allies/soldiers/hedgefire_bk_command_platoon.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "health_maximum_modifier x1.25 (health times 1.25)",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)",
+    "note: one more soldier impossible (rows 1+2: no factor raises only the largest row); fallback health times 1.25"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
    "kind": "artillery",
    "earning": "combat",
@@ -9062,6 +9095,31 @@
     "ability_recharge_time_modifier x0.7 @ally_sync_mortar_barrage_81mm (recharge x0.7 ally_sync_mortar_barrage_81mm)",
     "ability_recharge_time_modifier x0.7 @axis_mortar_smoke_barrage (recharge x0.7 axis_mortar_smoke_barrage)",
     "ability_recharge_time_modifier x0.7 @creeping_barrage_81mm_mortar (recharge x0.7 creeping_barrage_81mm_mortar)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/soldiers/hedgefire_bk_rifleman_squad_reinforcement.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "max_squad_size_modifier x1.1905 (one more soldier (6 -> 7, total 7 -> 8))",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -9452,6 +9510,30 @@
     "ability_max_range_modifier +112.5 @ally_howitzer_barrage_ability_nebel (range 225 -> 337.5 ally_howitzer_barrage_ability_nebel)",
     "ability_recharge_time_modifier x0.7 @ally_howitzer_barrage_ability (recharge x0.7 ally_howitzer_barrage_ability)",
     "ability_recharge_time_modifier x0.7 @ally_howitzer_barrage_ability_nebel (recharge x0.7 ally_howitzer_barrage_ability_nebel)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/allies/vehicles/hedgefire_fhq_jeep_50cal_armored_squad.rgd",
+   "kind": "light_vehicle",
+   "earning": "combat",
+   "thresholds": [
+    6,
+    12,
+    18,
+    30,
+    54
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "speed_maximum_modifier x1.15 (speed times 1.15)",
+    "accuracy_weapon_modifier x1.2 @hardpoint_01 (accuracy times 1.2)"
+   ],
+   "rank5": [
+    "sight_radius_modifier x1.5 (sight x1.5 stock (55 m))",
+    "received_damage_modifier x0.85 (received_damage times 0.85)",
+    "cooldown_weapon_modifier x0.8696 @hardpoint_01 (fire_rate times 1.15)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -10933,6 +11015,32 @@
     "max_squad_size_modifier x1.225 (one more soldier (5 -> 6, total 6 -> 7))",
     "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis/soldiers/officer_squad_propaganda.rgd",
+   "kind": "line_infantry",
+   "earning": "combat",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [
+    "accuracy_weapon_modifier x1.15 @hardpoint_01 (accuracy times 1.15)",
+    "received_damage_modifier x0.9 (received_damage times 0.9)",
+    "health_regeneration_modifier +0.022 (health_regeneration plus 0.022)"
+   ],
+   "rank5": [
+    "health_maximum_modifier x1.25 (health times 1.25)",
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)",
+    "note: one more soldier impossible (rows 2+1: no factor raises only the largest row); fallback health times 1.25"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -12662,6 +12770,26 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis_panzer_elite/soldiers/hauptsturmfuehrer_squad.rgd",
+   "kind": "line_infantry",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "health_maximum_modifier x1.25 (health times 1.25)",
+    "note: one more soldier impossible (rows 1+2: no factor raises only the largest row); fallback health times 1.25"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd",
    "kind": "machine_gun",
    "earning": "panzer_elite_paths",
@@ -13295,6 +13423,25 @@
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
   {
+   "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_swss_squad.rgd",
+   "kind": "line_infantry",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    12,
+    24,
+    48,
+    96,
+    192
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "max_squad_size_modifier x1.1905 (one more soldier (6 -> 7, total 7 -> 8))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
    "file": "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_ts_squad.rgd",
    "kind": "line_infantry",
    "earning": "panzer_elite_paths",
@@ -13493,6 +13640,25 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/37mm_pak36.rgd",
+   "kind": "anti_tank_gun",
+   "earning": "panzer_elite_paths",
+   "thresholds": [
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "auto_path": null,
+   "path_upgrades_listed": [],
+   "rank4": [],
+   "rank5": [
+    "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))"
+   ],
+   "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
+  },
+  {
+   "file": "sbps/races/axis_panzer_elite/vehicles/50mm_pak38_fhq.rgd",
    "kind": "anti_tank_gun",
    "earning": "panzer_elite_paths",
    "thresholds": [

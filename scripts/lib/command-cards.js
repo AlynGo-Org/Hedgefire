@@ -4,7 +4,9 @@
 // button marks the squad with upgrade/ability_lock_out_submenue; an order is shown while the mark is there, or while it is not).
 //
 // setCard(bag, card): an ability or upgrade bag at `cell`, on `page` 1 or 2 (0: both), shown only with one of `shown_with` (upgrades of
-//   the squad or the player; the page button of a squad whose second page may be empty), not with `hidden_with`; `held`: with a weapon in hand instead
+//   the squad or the player, or a thing the player has on the field; the page button of a squad whose second page may be empty), not with `hidden_with`
+//   (an upgrade of the squad; {item}: a slot item it holds, as the slit trench gives its men; {weapons: true}: a weapon it can drop, whose Drop button
+//   stands in the same cell; {structure}: an upgrade of the structure that gives the order); `held`: with a weapon in hand instead
 //   of the package Blitzkrieg asks for.
 // edit(relative, data): what the settings change in a file that keeps its name (`cells`), true when they name it. Applied twice it
 //   changes nothing more.
@@ -17,8 +19,10 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const lib = require('./rgd-edit');
+const aiTactics = require('./ai-tactics');
 
 const config = lib.readConfig('command-cards.json');
+const MARK_FILE = 'upgrade/ability_lock_out_submenue.rgd';
 const MARK = 'upgrade\\ability_lock_out_submenue.lua';
 // Where the card shows a squad's build menus, the first to the third (scripts/build-command-card.py), on both pages; and how many it shows of a
 // squad of these men, each with its menus' count: those every one of them has. A machine gun team's gun and the Commando Captain build
@@ -43,6 +47,12 @@ function squadUpgrade(upgrade, present) {
 }
 function shownWith(condition) {
   if (condition.squad) return squadUpgrade(toRef(condition.squad), true);
+  if (condition.entity) {
+    const stands = lib.instance('requirements\\required_entity.lua');
+    lib.setField(stands, 'entity_blueprint_name', toRef(condition.entity));
+    lib.setField(stands, 'reason', 'usage_and_display');
+    return stands;
+  }
   const node = lib.instance('requirements\\required_player_upgrade.lua');
   lib.setField(node, 'upgrade_name', toRef(condition.player));
   lib.setField(node, 'reason', 'usage_and_display');
@@ -57,6 +67,41 @@ function anyOf(nodes) {
   lib.replaceNode(lib.field(either, 'requirement_table_1').value, 'required_1', nodes[0]);
   lib.replaceNode(lib.field(either, 'requirement_table_2').value, 'required_1', anyOf(nodes.slice(1)));
   return either;
+}
+// What a squad holds. WEAPONS: those a Drop button lays down (config/squad-weapons.json).
+const WEAPONS = lib.readConfig('squad-weapons.json').types.flatMap(type => type.items);
+function slotItem(item, least, most) {
+  const node = lib.instance('requirements\\required_slot_item.lua');
+  lib.setField(node, 'slot_item', toRef(item));
+  lib.setField(node, 'min_owned', least);
+  if (most !== undefined) lib.setField(node, 'max_owned', most);
+  lib.setField(node, 'display_requirement', true);
+  lib.setField(node, 'reason', 'usage_and_display');
+  return node;
+}
+function holdsAny(items) {
+  if (items.length === 1) return slotItem(items[0], 1);
+  const either = lib.instance('requirements\\required_binary_expr.lua');
+  lib.setField(either, 'operation', 'or');
+  lib.setField(either, 'reason', 'usage_and_display');
+  const half = Math.ceil(items.length / 2);
+  lib.replaceNode(lib.field(either, 'requirement_table_1').value, 'required_1', holdsAny(items.slice(0, half)));
+  lib.replaceNode(lib.field(either, 'requirement_table_2').value, 'required_1', holdsAny(items.slice(half)));
+  return either;
+}
+function holdsNone(items) {
+  const not = lib.instance('requirements\\required_unary_expr.lua');
+  lib.setField(not, 'operation', 'not');
+  lib.setField(not, 'reason', 'usage_and_display');
+  lib.replaceNode(lib.field(not, 'requirement_table').value, 'required_1', holdsAny(items));
+  return not;
+}
+function structureLacks(upgrade) {
+  const node = lib.instance('requirements\\required_entity_upgrade.lua');
+  lib.setField(node, 'upgrade_name', toRef(upgrade));
+  lib.setField(node, 'is_present', false);
+  lib.setField(node, 'reason', 'usage_and_display');
+  return node;
 }
 const slotsOf = bag => lib.field(bag, 'requirements').value.entries.filter(entry => /^required_\d+$/.test(entry.name)).sort((a, b) => (a.name < b.name ? -1 : 1));
 const namesMark = node => node?.reference === 'requirements\\required_squad_upgrade.lua' && get(node, 'upgrade_name') === MARK;
@@ -85,12 +130,20 @@ function setCard(bag, card, name) {
     lib.setField(node, 'reason', 'usage_and_display');
     held.value = node;
   }
-  if (card.hidden_with) {
+  if (typeof card.hidden_with === 'object') {
+    const {item, weapons, structure} = card.hidden_with;
+    for (const node of [...(item ? [slotItem(item, 0, 0)] : []), ...(weapons ? [holdsNone(WEAPONS)] : []), ...(structure ? [structureLacks(structure)] : [])]) {
+      const text = JSON.stringify(lib.canonical(node));
+      if (!slotsOf(bag).some(entry => JSON.stringify(lib.canonical(entry.value)) === text)) put(node);
+    }
+  } else if (card.hidden_with) {
     const held = slotsOf(bag).find(entry => entry.value.reference === 'requirements\\required_squad_upgrade.lua' && get(entry.value, 'upgrade_name') === toRef(card.hidden_with));
     put(squadUpgrade(toRef(card.hidden_with), false), held);
   }
   if (card.shown_with) {
-    const node = anyOf(card.shown_with.map(shownWith));
+    // A page button stays while its page is open, whatever becomes of what showed it: an officer who fell took the way back with him (officers, 2026-12-24).
+    const open = /squad_submenue/.test(name) ? [{squad: MARK_FILE}] : [];
+    const node = anyOf([...card.shown_with, ...open].map(shownWith));
     const text = JSON.stringify(lib.canonical(node));
     const slots = slotsOf(bag);
     // The order's own condition of that kind (Blitzkrieg's page button names the doctrines whose page it opens) gives place to it.
@@ -131,6 +184,7 @@ function variantFiles(sourceOf) {
     const relative = variantName(order, card);
     const {source, original, data} = sourceOf(order);
     setCard(bagOf(data), card, relative);
+    aiTactics.apply(relative, data);  // a variant config/ai-usage.json names itself
     const text = JSON.stringify(lib.canonical(data));
     assert(!made.has(relative) || made.get(relative).text === text, `${relative}: two variants of one name`);
     made.set(relative, {relative, from: source, original, data, text});

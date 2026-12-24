@@ -30,13 +30,16 @@ first-decision checks; the owner's look at the path preview is pending.
   path preview shown when Retreat is pressed and the squad's first step already lead to the chosen
   point; no correction may follow the first decision. The engine chooses the point
   ([Revision 2](#revision-2-the-engine-chooses-the-point), approved the same day).
-- 2026-12-11, on the finding that a squad could stop beyond the chosen point's radius
-  ([Where a retreat ends](#verification)): the engine module gives the point's position as the
-  retreat's target instead of the point itself, so that the retreat ends nearer it, inside its radius
-  with room to spare (chosen from three: the position, leaving it as a limit, or a short move inside
+- 2026-12-11, on the finding that a squad could stop beyond the chosen point's radius ([Where a
+  retreat ends](#verification)): the engine module gives the point's position as the retreat's
+  target instead of the point itself, so that the retreat ends nearer it, inside its radius with
+  room to spare (chosen from three: the position, leaving it as a limit, or a short move inside
   after the retreat). Built the same day: squads stop 8 to 16 m from a point, not the 3 to 8 m of
-  Revision 1's ordered retreats ([Verification](#verification)); the owner kept that result, declining
-  the engine work that a 5 m stop would need (2026-12-11).
+  Revision 1's ordered retreats ([Verification](#verification)); the owner kept that result,
+  declining the engine work that a 5 m stop would need (2026-12-11). Replaced on 2026-12-24 by the
+  agent's own correction, for the position made small squads stop half way: the point itself is the
+  target again and the retreat ends 3 to 8 m from its edge, so that the owner's aim, a stop inside
+  the radius with room to spare, holds ([Where a retreat ends](#verification)).
 
 ## The stock behaviour
 
@@ -131,7 +134,10 @@ Until 2026-12-07 (Revision 1) the rule turned each retreat after the engine had 
    `commonwealth_building_enable_spawning` and not `_enable_mobile`, a house only while it has one of
    the three stock conversion upgrades, a bunker only while its player owns Upgraded Bunkers (`axis_defense_32`; the stock tree's `axis_defense_01` until 2026-12-17)
    (measured above; the bunkers were added on 2026-12-07 after the owner's manual test,
-   [base-reinforcement.md](base-reinforcement.md#the-owners-manual-test-2026-12-07)).
+   [base-reinforcement.md](base-reinforcement.md#the-owners-manual-test-2026-12-07)). Since 2026-12-24 also the forward Airborne HQ and its
+   conversion of a house, and the gliders that give themselves a radius on their player's ground (the British HQ glider, the stock Commando gliders): these count only while
+   they stand in their player's territory (`territory`; `supply` where they ask for supplied territory)
+   ([officers-and-retreat-points.md](officers-and-retreat-points.md)).
 3. **Engineers.** Squads of the 11 engineer blueprints listed there (US Engineers, Pioneers, Royal
    Engineers and their variants) are not turned: the engine's own retreat already takes them to
    their HQ (its retreat types are the HQ's), its wreck included. Since Revision 2 each of them
@@ -187,9 +193,9 @@ the manual scene and asked that the first decision be the right one.
 - The target choice (`0x10377E90`) branches to `retreat_target`. Of the published entities that
   belong to the squad's owner or a teammate (the stock ally test, `0x10379700`), stand alive and are
   not under construction (as the stock test at `0x10377D00` asks), the one nearest the squad on the
-  ground becomes the target, as its position since 2026-12-11 (engine patch version 5:
-  `ConstTarget::Reset(const Vector3f &)`; before, the entity, set as the stock sets its own, which ended
-  the retreat up to 21.6 m from a point of 20 m); the first found wins a tie, players by
+  ground becomes the target, set as the stock sets its own (from 2026-12-11 to 24, engine patch versions 5 to 8, its
+  position: [Where a retreat ends](#verification)), and the retreat state's entry (`retreat_enter`,
+  `scripts/templates/retreat-approach.asm`, version 9) lets the retreat to it end nearer; the first found wins a tie, players by
   index and each player's entities in the engine's order, so every machine of a network game
   chooses the same. The stock choice stands for an empty table (a campaign mission), a squad without
   an owner or retreat data, an engineer, and when no candidate stands.
@@ -345,4 +351,20 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
   `base_reinforcement_bunker` 18 (`023733Z`), `base_reinforcement_hold` US 35 (`023901Z`),
   `ai_crew_pickup` 3 (`024053Z`), `ai_weapon_production` with the Wehrmacht AI 10 (`024220Z`), 10 of 10
   starts without a crash (`20261211T024631Z-boots`).
+- **Small squads stopped half way (found and mended on 2026-12-24, engine patch version 9).** A
+  Panzer Elite squad of two always stopped 27 m from its converted house (`forward_hqs --part
+  serves`, `20261224T085334Z`; four times of four in a probe, `091233Z`), where no reinforcement
+  reaches. `probe_retreat_size` tells why: with the point's position as the target, squads of one or
+  two men ended their retreat at one gap in a fence, 29 m from a house (`092022Z`) or a Barracks
+  (`092346Z`) and 78 m from the HQ (`094147Z`), while larger ones went through, and from six other
+  directions two men reached the house (`093115Z`). With the game's own choice, the HQ itself as the
+  target, two men pass the gap (no win condition: `094737Z`); probably because a building's position
+  lies inside it, where no path ends. What had kept the retreats of version 4 far from a point is a
+  pair of numbers of the retreat state (the question left open above): its move ends 13 to 18 m from
+  the target, or 3 to 8 m when an order names the place (0x102B26EA). Version 9 makes the point
+  itself the target again and takes the nearer pair for it. Measured after it, one to six men: 5.4
+  to 10.1 m from the house, 6.2 to 10.6 m from the Barracks, 6.9 to 11 m from the HQ
+  (`probe_retreat_size`, `20261224T100537Z`, `100719Z`, `101308Z`). `forward_hqs --part serves`
+  sends two men back in every army now; `smart_retreat`: every retreat the module chose stopped 4.0
+  to 8.9 m from its point (US, 66 checks, `20261224T101838Z`; Panzer Elite, 61, `102434Z`).
 - By hand: the manual scene (the owner's look at the path preview), LAN and campaign.

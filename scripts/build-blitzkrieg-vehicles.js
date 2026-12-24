@@ -42,6 +42,7 @@ const unitIcons = require('./lib/unit-icons');
 const companyCommanders = require('./lib/company-commanders');
 const commandCards = require('./lib/command-cards');
 const buildMenus = require('./lib/build-menus');
+const forwardHqs = require('./lib/forward-hqs');
 const {createCopier, readUcs, eachString, sameUpgrade, tables} = require('./lib/blitzkrieg-copy');
 const {createSource} = require('./lib/blitzkrieg-source');
 const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
@@ -204,7 +205,8 @@ droppedGates.length = 0;
 const namesOnlyBrought = node => {
   const names = [];
   eachString(node, entry => { if (/\.lua$/i.test(entry.value)) names.push(toRelative(entry.value)); });
-  const blitzkriegOnly = names.filter(name => !stockHas(name) && bkFile(name));
+  // (A stock path whose Blitzkrieg version the copies take is one: the Commando Glider the Commandos gather at.)
+  const blitzkriegOnly = names.filter(name => bkFile(name) && (!stockHas(name) || companyCommanders.fromBlitzkrieg.includes(name)));
   return blitzkriegOnly.length > 0 && blitzkriegOnly.every(name => brought.has(copyPath(name)));
 };
 const {copier, squads, rewards, toggles} = copyAll((node, inOr) => namesOnlyBrought(node) ? 'keep' : gate(node, inOr));
@@ -318,12 +320,16 @@ for (const spec of Object.values(companyCommanders.config.armies)) for (const [r
   lib.setField(lib.fieldAt(copied.data, route).value, 'help_text', copier.ownString(text));
 }
 
-// What an order takes to stand beside the orders of its unit in Hedgefire: a cell the unit has free, a timer of its own (config
-// company-commanders.json order_changes).
+// What an order takes to stand beside the orders of its unit in Hedgefire: a cell the unit has free, a timer of its own, a text that tells what it does where
+// Blitzkrieg's is another order's (config company-commanders.json order_changes: a field of the ability's bag by its route, a text by its stock id or in words).
+const TEXT_FIELD = /(^|\.)(screen_name|help_text|extra_text|ui_name|ui_usage_txt)$/;
 for (const spec of Object.values(companyCommanders.config.armies)) for (const [order, changes] of Object.entries(spec.order_changes ?? {})) {
   const file = files.get(companyCommanders.copyPath(order));
   assert(file, `config company-commanders.json order_changes: ${order} is no copy`);
-  for (const [field, value] of Object.entries(changes)) lib.setField(lib.field(file.data, 'ability_bag').value, field, value);
+  for (const [route, value] of Object.entries(changes)) {
+    const names = ['ability_bag', ...route.split('.')];
+    lib.setField(lib.fieldAt(file.data, names.slice(0, -1)).value, names.at(-1), typeof value === 'string' && TEXT_FIELD.test(route) ? copier.ownString(value) : value);
+  }
 }
 // Blitzkrieg shows some of them on a second page of the unit's orders, which the stock unit has no button for (the
 // Captain's Victor Target for the mortars): that condition goes, and they stand on its one page.
@@ -342,6 +348,31 @@ for (const spec of Object.values(companyCommanders.config.armies)) for (const or
   const doctrines = new Set(spec.companies.map(company => `upgrade/${company}.rgd`));
   if (tables(requirements).some(entry => namesUpgrade(entry.value, upgrade => doctrines.has(upgrade)) && /display/.test(get(entry.value, 'reason')))) continue;
   for (const entry of tables(requirements)) if (namesUpgrade(entry.value, upgrade => companyCommanders.nodeArmy(upgrade) !== null)) lib.setField(entry.value, 'reason', 'usage_and_display');
+}
+
+// An order to gather shows while the officer, the glider or the point it leads to stands, and an officer's order to set a point while none does, so that
+// the two take turns in one cell (Blitzkrieg greys them): the condition on the thing is one on the button too. The point an officer may not set twice is
+// the one his order sets: Blitzkrieg's Luftwaffe command squad names the other company's, and could set one after another. Its line of use is the stock one for
+// a place: Blitzkrieg's tells the player to throw a grenade.
+const STANDS = /^abilities\/(retreat_to_|\w+_place_retreat_point)/;
+const USE_AT_A_PLACE = 90150;
+for (const file of files.values()) {
+  if (!STANDS.test(file.from)) continue;
+  const asked = tables(lib.fieldAt(file.data, ['ability_bag', 'requirements']).value).filter(entry => /required_(entity|binary_expr|unary_expr)\.lua$/.test(entry.value.reference ?? ''));
+  assert(asked.length, `${file.from}: asks for nothing that stands`);
+  for (const entry of asked) lib.setField(entry.value, 'reason', 'usage_and_display');
+  if (!/_place_retreat_point/.test(file.from)) continue;
+  lib.setField(lib.field(file.data, 'ability_bag').value, 'ui_usage_txt', USE_AT_A_PLACE);
+  const sets = new Set();
+  (function walk(table) {
+    for (const entry of tables(table)) {
+      if (/spawn_entity\.lua$/.test(entry.value.reference ?? '')) sets.add(get(entry.value, 'entity_blueprint'));
+      walk(entry.value);
+    }
+  })(lib.fieldAt(file.data, ['ability_bag', 'action_list']).value);
+  const barred = asked.filter(entry => /unary/.test(entry.value.reference)).flatMap(entry => tables(get(entry.value, 'requirement_table'))).filter(entry => /required_entity\.lua$/.test(entry.value.reference ?? ''));
+  assert(sets.size === 1 && barred.length === 1, `${file.from}: sets ${sets.size} things and asks that ${barred.length} do not stand`);
+  lib.setField(barred[0].value, 'entity_blueprint_name', [...sets][0]);
 }
 
 // An upgrade a node opens asks for no more men than its stock squad has (the Pioneers' MP40s: Blitzkrieg's four, the stock two).
@@ -366,8 +397,12 @@ const cardVariants = commandCards.variantFiles(order => {
   if (!stockHas(order)) return {source: order, original: lib.readSource(order), data: structuredClone(lib.parse(lib.readSource(order)).gameData)};
   return {source: null, original: lib.readVanilla(order), data: companyCommanders.stockOrder(order)};
 });
-// The copied squads and soldiers whose card the settings change (the stock ones': scripts/lib/company-commanders.js).
-for (const file of files.values()) if (!stockHas(file.relative)) commandCards.applyUnit(file.relative, file.data);
+// The copied squads and soldiers whose card the settings change (the stock ones': scripts/lib/company-commanders.js), those with added orders (config officers.json)
+// with these first.
+for (const file of files.values()) if (!stockHas(file.relative)) companyCommanders.regate(file.relative, file.data) ?? commandCards.applyUnit(file.relative, file.data);
+// The converted houses' page button and the Airborne Company's conversion (scripts/lib/forward-hqs.js).
+forwardHqs.applyToggle(files.get(forwardHqs.config.page_toggle).data, config.submenu_icons);
+forwardHqs.applyAirborne(files.get(forwardHqs.config.conversions.airborne).data);
 // And the copied builders' and structures' build menus.
 for (const file of files.values()) if (!stockHas(file.relative)) buildMenus.apply(file.relative, file.data);
 for (const name of buildMenus.names()) assert(stockHas(name) || files.has(name), `config defences-and-research.json menus: ${name} is no file of the mod`);
@@ -475,23 +510,18 @@ const bkData = relative => lib.parse(bkFile(relative) ? readBk(relative) : lib.r
 const noRatio = [];
 const scaledEntities = new Map();  // copy path -> the squad that scaled it
 const NOT_COPIED = 'the entity is no copy of this build';
-for (const squad of squads) {
-  const entity = entityOf(files.get(squad.copy).data);
+// The numbers of one entity of a squad, by the squad's reference; config number_references gives another reference for a number, or null to keep
+// Blitzkrieg's (no stock vehicle has it: none costs munitions), by the squad or, before it, by the man (an officer's guards have the health of their kind).
+function scaleEntity(squad, entity, routes) {
   const file = files.get(entity);
-  const routes = [...config.scale.entity, ...(squad.crew ? config.scale.crew : [])];
-  squad.entity = entity;
-  if (!file) { squad.scale = NOT_COPIED; continue; }
-  if (scaledEntities.has(entity)) { squad.scale = {scaled_by: scaledEntities.get(entity)}; continue; }
   scaledEntities.set(entity, squad.file);
   assert(squad.reference && stockHas(squad.reference), `${squad.file}: config references names no stock squad for it`);
   const changes = {};
   const references = {};
+  const own_references = {...(config.number_references?.[squad.file] ?? {}), ...(config.number_references?.[entity] ?? {})};
   for (const route of routes) {
     const own = leaf(file.data, route);
     if (typeof own !== 'number' || own === 0) continue;
-    // config number_references: another reference for this number, or null to keep Blitzkrieg's (no stock
-    // vehicle has it: none costs munitions).
-    const own_references = config.number_references?.[squad.file] ?? {};
     const reference = route in own_references ? own_references[route] : squad.reference;
     if (reference === null) { references[route] = null; continue; }
     const referenceEntity = entityOf(stockData(reference));
@@ -503,7 +533,18 @@ for (const squad of squads) {
     setLeaf(file.data, route, Math.fround(value));
     if (round(own) !== round(value)) changes[route] = [round(own), round(value)];
   }
-  squad.scale = {reference: squad.reference, ...(Object.keys(references).length ? {number_references: references} : {}), changes};
+  return {reference: squad.reference, ...(Object.keys(references).length ? {number_references: references} : {}), changes};
+}
+for (const squad of squads) {
+  const {data} = files.get(squad.copy);
+  const routes = [...config.scale.entity, ...(squad.crew ? config.scale.crew : [])];
+  squad.entity = entityOf(data);
+  squad.scale = !files.has(squad.entity) ? NOT_COPIED : scaledEntities.has(squad.entity) ? {scaled_by: scaledEntities.get(squad.entity)} : scaleEntity(squad, squad.entity, routes);
+  // The squad's other men too (a leader, a loader, an officer's guards): until 2026-12-24 only the first kind was scaled, so that the anti-tank squad's
+  // loaders had Blitzkrieg's 80 hit points beside their gunners' 61.
+  const others = [...new Set(tables(get(get(data, 'squad_loadout_ext'), 'unit_list')).map(row => get(get(row.value, 'type'), 'type')).filter(Boolean).map(toRelative))]
+    .filter(entity => /\/soldiers\//.test(entity) && entity !== squad.entity && files.has(entity) && !scaledEntities.has(entity));
+  if (others.length) squad.others = Object.fromEntries(others.map(entity => [entity, scaleEntity(squad, entity, routes).changes]));
 }
 // What the commander trees brought, on the same scale (config company-commanders.json armies[].references): a squad's
 // entity against its stock reference squad's, the pricing of a soldier by his squad's; an emplacement's against a stock
@@ -785,6 +826,7 @@ for (const {squad, entity} of stockEntities) {
 // The stock files around the commander trees (scripts/lib/company-commanders.js): the race blueprints and the points'
 // prices, this build's alone. The stock files that ask for a stock node come with the building layer's below.
 for (const relative of commandCards.config.marks.files) planned.push({relative, from: null, candidate: lib.readVanilla(commandCards.config.marks.template), gates: 0});
+for (const {relative, template} of forwardHqs.marks()) planned.push({relative, from: null, candidate: fs.existsSync(path.join(lib.vanilla, template)) ? lib.readVanilla(template) : readBk(template), gates: 0});
 for (const {relative, from, original, data} of cardVariants) planned.push({relative, from, candidate: lib.rebuild(original, data), gates: 0});
 for (const {relative, data} of companyCommanders.stockFiles()) planned.push({relative, from: null, candidate: lib.rebuild(lib.readVanilla(relative), data), gates: 0});
 // The building layer's files no other build writes (scripts/lib/blitzkrieg-vehicles.js): the mod source
@@ -840,7 +882,9 @@ for (const relative of placedFiles) {
   const filename = path.join(lib.source, relative);
   if (!fs.existsSync(filename)) { layerFailures.push(`${relative}: not in the mod source`); continue; }
   const current = lib.parse(fs.readFileSync(filename)).gameData;
-  const again = blitzkriegVehicles.strip(structuredClone(current), relative);
+  // A squad this layer places nowhere (a weapon team, which its own build keeps on the main page) keeps its page mark.
+  const placedHere = !relative.startsWith('sbps/') || blitzkriegVehicles.places().has(relative);
+  const again = placedHere ? blitzkriegVehicles.strip(structuredClone(current), relative) : forwardHqs.strip(relative, structuredClone(current));
   blitzkriegVehicles.apply(relative, again);
   if (JSON.stringify(lib.canonical(again)) !== JSON.stringify(lib.canonical(current))) layerFailures.push(`${relative} lacks the Blitzkrieg vehicles layer: rebuild the feature that writes it`);
 }
@@ -869,7 +913,7 @@ const layouts = [...blitzkriegVehicles.buildings.keys()].map(building => {
 const report = {
   ok: !failures.length && !layerFailures.length, design: 'docs/blitzkrieg-vehicles.md', settings: 'config/blitzkrieg-vehicles.json',
   layouts, toggles, stock_prices: priced,
-  squads: squads.map(({file, army, building, cell, page, copy: copied, entity, scale: scaled}) => ({file, army, building, cell, page, copy: copied, entity, scale: scaled})),
+  squads: squads.map(({file, army, building, cell, page, copy: copied, entity, scale: scaled, others}) => ({file, army, building, cell, page, copy: copied, entity, scale: scaled, ...(others ? {others} : {})})),
   tree_scales: treeScales, scaled_costs: scaledCosts, budgets, emptied_modifiers: emptiedModifiers, twin_targets: twinTargets,
   weapons, rewards, dropped_gates: droppedGates, tree_nodes: treeNodes, stock_nodes: stockNodes, display_gates: displayGates, veterancy_icons: veterancyIcons, layers,
   files: planned.map(file => ({file: file.relative, from: file.from, gates: file.gates, sha256: lib.sha(file.candidate)})),

@@ -9,8 +9,8 @@ Blitzkrieg's weapons ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)), its crewe
 Status: **all seven groups chosen by the owner on 2026-12-16** ([decisions](#decisions-owner-2026-12-16)); the commander
 trees of all four armies are built ([company-commanders.md](company-commanders.md)); groups 1 to 3, the stock tanks, the stock infantry and
 the new squads, are built and accepted ([1](#as-built-2026-12-18), [2](#as-built-2026-12-22), [3](#as-built-2026-12-23)); 5 and 6 are built
-([5](#as-built-2026-12-23-1), [6](#as-built-2026-12-23-2)) and accepted on their tests, without the scenes (owner, 2026-12-24); 4, the last, is approved and not built
-([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
+([5](#as-built-2026-12-23-1), [6](#as-built-2026-12-23-2)) and accepted on their tests, without the scenes (owner, 2026-12-24); 4, the last, is built since 2026-12-24
+([officers-and-retreat-points.md](officers-and-retreat-points.md#as-built-2026-12-24)). Nothing of the survey is left ([roadmap](roadmap.md#requests-of-2026-12-16), row 13).
 
 ## Decisions (owner, 2026-12-16)
 
@@ -149,7 +149,7 @@ commander trees' additions as the tanks' is; where each order stands on its squa
 | Panzer Elite (Kampfgruppe Kompanie) | Assault Pioneers, two snipers, the MG42 team, Hauptsturmführer (officer), Panzer Grenadiers of the Tank Hunters |
 
 Of these the commander trees (2026-12-17 and 18) brought the Rangers, Combat Engineers, Airborne sniper, Royal Engineer Sappers, Commandos,
-Volkssturm, Stormtroopers and Urban Assault Squad, the crewed team weapons (2026-12-07) the 2-inch mortar; the officers wait for group 4.
+Volkssturm, Stormtroopers and Urban Assault Squad, the crewed team weapons (2026-12-07) the 2-inch mortar; the officers came with group 4.
 
 ### As built (2026-12-23)
 
@@ -162,7 +162,7 @@ size and its conditions.
 | Army | Squad | Men | Manpower, seconds | Made in | Waits for |
 | --- | --- | --- | --- | --- | --- |
 | US | Recon Troop (unarmed) | 1 | 164, 40 | Barracks | |
-| US | Anti-Tank Squad (two bazookas) | 4 | 317, 32 | Barracks | a Motor Pool; at most 2 |
+| US | Anti-Tank Squad (two bazookas) | 4 | 305, 32 | Barracks | a Motor Pool; at most 2 |
 | US | Repair Engineer Team (unarmed) | 3 | 187, 21 | Barracks | a Motor Pool, the Armor Company; at most 2 |
 | British | .55 cal. Boys AT Rifle Team | 3 | 313, 23 | HQ truck, second page | at most 2 |
 | British | Assault Squad | 5 | 450, 38 | HQ truck, second page | a Lieutenant |
@@ -171,12 +171,16 @@ size and its conditions.
 | British | 17-pounder | 5 | 483, 75 | HQ truck, second page | a Captain |
 | British | Anti-Tank Squad (PIATs) | 4 | 400, 30 | Field Support truck, second page | a Lieutenant; at most 2 |
 | Wehrmacht | Aufklärer (unarmed) | 1 | 164, 40 | Quarters | |
-| Wehrmacht | Panzerjäger (two Panzerschrecks) | 4 | 405, 34 | Quarters | a Krieg Barracks; at most 2 |
-| Wehrmacht | Light Anti-Tank Squad (PzB 39, GrB 39) | 4 | 255, 26 | Quarters | the Blitzkrieg Doctrine; at most 2 |
+| Wehrmacht | Panzerjäger (two Panzerschrecks) | 4 | 450, 34 | Quarters | a Krieg Barracks; at most 2 |
+| Wehrmacht | Light Anti-Tank Squad (PzB 39, GrB 39) | 4 | 300, 26 | Quarters | the Blitzkrieg Doctrine; at most 2 |
 | Panzer Elite | MG42 team | 3 | 250, 36 | Kampfgruppe Kompanie, second page | |
-| Panzer Elite | Assault Pioneers | 6 | 515, 44 | Kampfgruppe Kompanie, second page | Scorched Earth or Luftwaffe; at most 2 |
+| Panzer Elite | Assault Pioneers | 6 | 546, 45 | Kampfgruppe Kompanie, second page | Scorched Earth or Luftwaffe; at most 2 |
 | Panzer Elite | Panzer Grenadiers of the Tank Hunters | 6 | 510, 51 | Kampfgruppe Kompanie, second page | Tank Destroyers |
 | Panzer Elite | Sniper | 1 | 340, 50 | Kampfgruppe Kompanie, second page | Tank Destroyers or Scorched Earth; at most 1 |
+
+**Corrected on 2026-12-24:** until then only the first kind of man of a squad was on the stock scale, not its leader, loaders or second gunners. Five squads changed: the US Anti-Tank
+Squad (317 to 305 manpower, its loaders from 80 to 61 hit points), the Panzerjäger (405 to 450), the Light Anti-Tank Squad (255 to 300), the Assault Pioneers (515 to 546, their leader from 75
+to 63 hit points) and, of the commander trees, the Volkssturm (251 to 266).
 
 - **Panels.** No button of an accepted panel moved: the new squads take the cells left free (`squad_cells`, `squad_pages`). The British trucks'
   own buttons (set up, move, the Replacement Depot) show on their first page only, which frees two cells of the second; the 17-pounder stands on the HQ
@@ -194,7 +198,7 @@ size and its conditions.
 Blitzkrieg's officers strengthen the squads around them; they, some half-tracks and the airborne HQ are points a squad
 can retreat to, and an officer can set a retreat point anywhere. It meets Hedgefire's smart retreat
 ([smart-retreat.md](smart-retreat.md)), which already sends a squad to the nearest place that reinforces it, so it
-would have to be designed together with it. Proposed on 2026-12-23, with the forward headquarters, and approved on 2026-12-24: [officers-and-retreat-points.md](officers-and-retreat-points.md).
+would have to be designed together with it. Proposed on 2026-12-23, with the forward headquarters, approved and built on 2026-12-24: [officers-and-retreat-points.md](officers-and-retreat-points.md#as-built-2026-12-24).
 
 ## 5. Defensive buildings
 
@@ -263,7 +267,7 @@ Settings: [config/defences-and-research.json](../config/defences-and-research.js
   MG42 bunker the stock bunker with its MG42. Not reachable in Blitzkrieg either (misspelt menus): the Pioneers' 120 mm mortar bunker, the Volksgrenadiers'
   trench. An emplacement never costs less than its open gun: the 105 mm ones of the trees went from 333 manpower and 35 fuel to the stock 25-pounder emplacement's
   450 and 75, the open German one from 20 fuel to 43. The emplaced le.IG 18 waits for the second phase, which Blitzkrieg asks for in a slot the game does not read.
-  The forward Airborne HQ and the HQ glider wait for group 4.
+  The forward Airborne HQ and the HQ glider came with group 4.
 - **Cases:** `defences` (each structure built by its builder, refused before its condition, its crew in it, firing; each order; `--part looks` a picture of each), `ai_defences`, `ui_build_menus`
   ([plan](plans/2026-12-23-defences-and-research.md#run-record)); manual scene `--play defences --race <army>`, for both groups.
 
@@ -282,7 +286,7 @@ Settings: `research_more`, `button_cells`, `submenu_research` and `research_cell
 | US, Wehrmacht | Medical Supplies for the HQ Sector | Weapons Support Center, Quarters: 10 | 150, 30, 0 | soldiers near the HQ heal |
 | US | Weapon Mass Production (Infantry), 101st Weapon Supply (Airborne) | Weapons Support Center: 11 | 100, 80, 0 | cheaper weapon packages, by Blitzkrieg's share of the price |
 | US | Sandbags, then Side Sandbags (Armor) | Weapons Support Center: 11 | 300, 0, 20 each | Shermans 10 % stronger; the M4A3s better against shells and slower |
-| US | M6A3C Bazooka (Infantry), Teller Mines (Armor) | Supply Yard: 4 | 100, 40, 0; 100, 30, 0 | the Rangers' and anti-tank squads' better bazookas; the mine |
+| US | M6A3C Bazooka (Infantry), Teller Mines (Armor), P-47 Armour-Piercing Ammunition (Airborne; forgotten until 2026-12-24) | Supply Yard: 4 | 100, 40, 0; 100, 30, 0; 0, 100, 0 | the Rangers' and anti-tank squads' better bazookas; the mine; a strafing run that pierces armour |
 | US | Fuel Supply, Improved Fuel Supply (Armor), Level 3 Production | Supply Yard: 5, 6, 3 | 75, 0, 25; 150, 0, 35; 150, 0, 50 | 5 fuel a minute more each; a third less fuel upkeep |
 | US | Repair Engineers | Tank Depot, second page: 8 | 0, 75, 0 | four engineers repair damaged vehicles near it |
 | British | Artillery Munition Supply I, II (Royal Canadian Artillery) | Field Support Truck, second page: 10 | 100, 0, 30; 120, 0, 50 | a quarter less munition upkeep each |
