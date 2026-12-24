@@ -6,8 +6,8 @@
 --   puts into its production queue is the squad that belongs in that cell, on the house's second page too, opened by its button (cell 8). The pages are
 --   captured. A house fills its cells in the order of the army's list, leaving out what the player cannot have; a building has each squad at its own cell.
 -- inside (real time): with a squad inside, whose own orders show in cells 9 to 11 (its page button, its grenades), the last buttons of each page of a house are pressed as in
---   panel, the Airborne house's inspiration and strafing run too, and Unload lets the squad out. Until the evening of 2026-12-24 a house's sixth squad stood at cell 9, and the
---   Airborne house's smoke over Unload.
+--   panel, the Airborne house's inspiration, strafing run and three drops too, with a squad inside that has orders in all their cells, and Unload lets the squad out. Until the evening of
+--   2026-12-24 a house's sixth squad stood at cell 9, and the Airborne house's smoke over Unload.
 -- serves: beside each place a squad that lost a man gets him back; a squad beyond it retreats to it, not to the HQ, with one man lost and with two men left (at a
 --   gap in a fence on that way squads of one or two men stopped 27 m from the place until 2026-12-24: probe_retreat_size). A glider on
 --   ground that is not its player's serves nobody and draws nobody. The Airborne HQ's orders are paid and bring what they say.
@@ -39,7 +39,8 @@ local ARMIES = {
 			US_FIRST, {US .. "engineer_infantry_combat", US .. "engineer_repair", UV .. "m1_57mm_at_squad", UV .. "m5_76mm_at_squad", UV .. "m1a1_75mm_howitzer_squad"}}},
 		{name = "Airborne Company's common house", convert = HOUSE, hold = {"allied_airborne"}, pages = {
 			US_FIRST, {UV .. "m1_57mm_at_squad", UV .. "m5_76mm_at_squad", UV .. "m1a1_75mm_howitzer_squad"}}},
-		{name = "Airborne house", convert = AIRBORNE, hold = {"allied_airborne"}, serves = true, inside = {{6, 50, "the inspiration"}, {7, 200, "the strafing run"}}, pages = {{UV .. "m1_57mm_at_squad", UV .. "m5_76mm_at_squad", UV .. "jeep_50cal_armored_squad"}},
+		{name = "Airborne house", convert = AIRBORNE, hold = {"allied_airborne"}, serves = true, guest = US .. "airborne_infantry_82nd", inside = {{6, 50, "the inspiration"}, {7, 200, "the strafing run"},
+			{9, 200, "the engineers' drop", drop = true}, {10, 300, "the sniper's drop", drop = true}, {11, 150, "the medics' drop", drop = true}}, pages = {{UV .. "m1_57mm_at_squad", UV .. "m5_76mm_at_squad", UV .. "jeep_50cal_armored_squad"}},
 			orders = {{"ally_paradrop_ability_fhq_airborne_medic", manpower = 150, brings = US .. "airborne_infantry_medic"}}},
 		{name = "Airborne HQ", structure = UB .. "barracks_airborne", hold = {"allied_airborne"}, serves = true,
 			cells = {[2] = UV .. "hedgefire_fhq_jeep_50cal_armored_squad", [3] = UV .. "m1_57mm_at_squad", [5] = UV .. "m5_76mm_at_squad"},
@@ -232,7 +233,7 @@ local function holds(place)
 	local function capture(name) return {name = label .. name .. " captured", wait = 1.5, run = function() TZ_Capture(Player_GetRaceName(me) .. "-" .. string.gsub(string.gsub(label, "'", "") .. name, "[ ,]+", "-")) end} end
 	add({name = label .. ": enters", wait = 1, run = function()
 		if army.officer then spawn(army.officer, TZ_NearStart(20, 30)) end
-		sg = spawn(army.inside or army.rifle, TZ_NearStart(AT - 14, 0))
+		sg = spawn(place.guest or army.inside or army.rifle, TZ_NearStart(AT - 14, 0))
 		Cmd_Garrison(sg, group, false, false, true)
 	end},
 	{name = label .. ": is inside", poll = function() return Squad_IsInHoldEntity(first(sg)) end, timeout = 30, required = true},
@@ -243,9 +244,10 @@ local function holds(place)
 	local function last(page) for i = 5, table.getn(place.pages[page] or {}) do makes(label .. ", page " .. page .. ": cell " .. ORDER[i] .. " makes " .. short(place.pages[page][i]), ORDER[i], place.pages[page][i], entity) end end
 	last(1)
 	for _, order in ipairs(place.inside or {}) do
-		local had = 0
-		add({name = label .. ": " .. order[3] .. " pressed", wait = 1, run = function() had = Player_GetResource(me, RT_Munition) TZ_Click(order[1]) end},
-		{name = label .. ": " .. order[3] .. " at cell " .. order[1], poll = function() return math.abs(had - Player_GetResource(me, RT_Munition) - order[2]) < 1 end, timeout = 8})
+		local had, purse = 0, order.drop and RT_Manpower or RT_Munition
+		add({name = label .. ": " .. order[3] .. " pressed", wait = 1, run = function() had = Player_GetResource(me, purse) TZ_Click(order[1]) end})
+		if order.drop then add({name = label .. ": " .. order[3] .. ", its place", wait = 1.5, run = function() TZ_Log("click", "0.30,0.45") end}) end
+		add({name = label .. ": " .. order[3] .. " at cell " .. order[1], poll = function() return math.abs(had - Player_GetResource(me, purse) - order[2]) < 1 end, timeout = 8})
 	end
 	if place.pages[2] then
 		add({name = label .. ": turned", wait = 1.5, run = function() TZ_Click(PAGE_CELL) end},

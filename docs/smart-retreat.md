@@ -175,7 +175,7 @@ later).
 
 ### Revision 2: the engine chooses the point
 
-Approved by the owner on 2026-12-07, to be built after the batch's manual scenes. The design above
+Approved by the owner on 2026-12-07 and built the same day ([verified](#verification)). The design above
 turns a retreat after the engine has begun it: the order goes out to the engine's own target (the
 HQ), the path preview shows the way there and the squad takes its first steps on it, and up to a
 quarter of a second later the rule sends it to the nearest point. The owner saw that correction in

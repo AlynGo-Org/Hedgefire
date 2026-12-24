@@ -136,8 +136,8 @@ HQ and the glider; the cells in [config/command-cards.json](../config/command-ca
 
   The Panzer Elite convert a house to it beside their own medical house, whose button moved to cell 2; a house has one conversion. With the Infantry Company's first node it produces half as fast again.
 - **The Airborne Company** converts a house to a headquarters of its own too (400 manpower, 45 s) and builds the **forward Airborne HQ** (the 82nd: 160 manpower, 15 fuel, one). Both make the 57 mm, the 76 mm and the armoured
-  jeep and carry the same orders: engineers, a sniper and medics by parachute (cells 9 to 11), inspiration (6), a strafing run (7, garrison repair's while engineers who can repair are inside a house), smoke (8). While a squad with a page button or grenades is inside the house, its orders share
-  cells 9 to 11 with the three drops: call them with the house empty.
+  jeep and carry the same orders: engineers, a sniper and medics by parachute (cells 9 to 11), inspiration (6), a strafing run (7, garrison repair's while engineers who can repair are inside a house), smoke (8). With a squad inside
+  whose own orders have the same cells (its page button, its grenades), the house's are the ones that show and are pressed, for every kind of US squad; the squad's stay on its own panel, a click on its badge away.
 - **The HQ glider** is called by the Lieutenant or the Captain (250 manpower, every 75 s) onto the player's own or neutral ground, and makes Sappers, Infantry Sections, the 2-inch mortar, the 6- and the 17-pounder and the walking
   Vickers. It reinforces, and draws a retreat, only while it stands on its player's ground.
 

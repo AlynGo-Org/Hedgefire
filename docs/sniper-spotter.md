@@ -43,7 +43,7 @@ Recorded for the spotter's next revision, whose design is still to be written an
 - As in Blitzkrieg, a spotter who stands still raises his binoculars to his face, unless he is in a
   fight.
 - Approved the same day: the design of [Revision 2](#revision-2-approved-2026-12-07), approach A
-  (a squad upgrade in the purchase box), to be built after smart retreat's revision 2.
+  (a squad upgrade in the purchase box); built on 2026-12-09.
 - Decided on 2026-12-09, after the probe found that Spot walks only to a point beyond its range
   ([As built (Revision 2)](#as-built-revision-2)): Spot reaches **150 m** (it was 110 m), so the walk
   becomes rarer; the spotter then reveals beyond the sniper's 120 m reach, which the owner accepted.
@@ -361,9 +361,9 @@ its header lists the stages A to K) passed on 2026-12-06 on the committed data, 
   D failed at 127 m and F at 1.8 s (run `20261205T235225Z`). An earlier F, measured with the snipers'
   fire held, passed that mutation at 10.3 s (run `20261205T235002Z`): with nothing to do the spotter
   kept the ability running. F now runs with fire free.
-- **Open:** in one run a revealed squad stayed in view 20.8 s (run `20261205T234015Z`). F's log
-  showed the control sniper, 99.6 m from it with a 100 m reach, engaging it in a later run; that is
-  the suspected cause, not a measured one.
+- **Once:** in one run a revealed squad stayed in view 20.8 s (run `20261205T234015Z`), and in none of
+  the nine passing runs since. F's log showed the control sniper, 99.6 m from it with a 100 m reach,
+  engaging it in a later run; that is the suspected cause, not a measured one.
 - **Screenshots** (run `20261206T000807Z`, `screens/`): `01-rank5-button` (the new icon at cell 8),
   `02-two-man-squad` (Spot's icon at cell 9), `03-spotter-close-up` (his model, binoculars on the
   chest, the carbine in his hands), `04` to `06-spotter-firing` (both prone and firing, the carbine

@@ -4,13 +4,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
-const {crc32} = require('node:zlib');
 const kit = path.resolve(__dirname, '..');
 const suite = path.join(kit, 'tools/rgd-suite');
 const dist = path.join(suite, 'bundled/rgd-tools/dist');
 const {createAndLoadDictionaries} = require(path.join(dist, 'dictionary'));
 const {parseRgd} = require(path.join(dist, 'reader'));
-const {buildRgd} = require(path.join(dist, 'writer'));
 const localization = require('./lib/localization');
 const lib = require('./lib/rgd-edit');
 const veterancy = require('./lib/veterancy');
@@ -60,32 +58,7 @@ class Asset {
     return this;
   }
   copy(route, donor, donorRoute = route) { return this.set(route, donor.get(donorRoute)); }
-  encode() {
-    // TODO(quality): duplicates lib/rgd-edit.js rebuild() — switch to the shared helper after a rebuild regression run.
-    // Rebuild only the attribute payload; retain the native chunk/header metadata.
-    const generated = parseRgd(buildRgd(this.data, dict, this.parsed.header.version), dict);
-    const payload = generated.chunks.find(chunk => chunk.type === 'DATAAEGD').data;
-    const originalChunk = this.parsed.chunks.find(chunk => chunk.type === 'DATAAEGD');
-    assert.equal(crc32(originalChunk.data), originalChunk.crc);
-    const offset = originalChunk.data.byteOffset - this.original.byteOffset;
-    const chunkStart = this.parsed.header.version === 3 ? 36 : 24;
-    // These vanilla templates have exactly one DATAAEGD chunk.
-    assert.equal(this.parsed.chunks.length, 1);
-    const prefix = Buffer.from(this.original.subarray(0, offset));
-    prefix.writeUInt32LE(prefix.readUInt32LE(chunkStart + 12) + payload.length - originalChunk.data.length, chunkStart + 12);
-    prefix.writeUInt32LE(crc32(payload), offset - 8);
-    prefix.writeUInt32LE(payload.length, offset - 4);
-    const encoded = Buffer.concat([prefix, payload, this.original.subarray(offset + originalChunk.data.length)]);
-    const decoded = parseRgd(encoded, dict);
-    assert.deepEqual(decoded.header, this.parsed.header);
-    assert.deepEqual(canonical(decoded.gameData), canonical(this.data), `Semantic roundtrip failed: ${this.file}`);
-    assert.equal(crc32(decoded.chunks[0].data), decoded.chunks[0].crc);
-    return encoded;
-  }
-}
-function canonical(table) {
-  return table.entries.map(item => [item.hash, item.type,
-    [100, 101].includes(item.type) ? canonical(item.value) : item.value]).sort((a, b) => a[0] - b[0]);
+  encode() { return lib.rebuild(this.original, this.data); }
 }
 const files = {
   squad: 'sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd',

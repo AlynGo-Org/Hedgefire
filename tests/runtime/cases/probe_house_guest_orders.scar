@@ -1,0 +1,46 @@
+-- Probe (docs/officers-and-retreat-points.md, "Forward headquarters"): the panel of an Airborne house, which has orders of its own in cells 6 to 11, with a
+-- squad inside whose orders show there too, at the same cells. Every kind of US squad with such orders in turn, on each page of its card; captured.
+--   python scripts/run-runtime-test.py probe_house_guest_orders --race allies --enemy-race axis --game-option SLOC=1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+
+local me = Game_GetLocalPlayer()
+local HOUSE = BP_GetEntityBlueprint("ebps/environment/art_ambient/buildings/holland/buildings/plaster_2x1_01/plaster_2x1_01.lua")
+local AIRBORNE, PAGE = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building_airborne.lua"), BP_GetUpgradeBlueprint("upgrade/ability_lock_out_submenue.lua")
+local GUESTS = {"rifleman_squad", "airborne_infantry", "airborne_infantry_82nd", "airborne_infantry_hq_team", "airborne_infantry_scout_team", "engineer_infantry_combat", "ranger_team_build",
+	"rifleman_devils_squad", "sniper_squad", "heavy_machine_gun_section"}
+local group, sg = EGroup_Create("tz_hgo_house"), SGroup_Create("tz_hgo_guest")
+local at = TZ_NearStart(50, 0)
+local function house() return EGroup_GetSpawnedEntityAt(group, 1) end
+local function first() return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
+local steps = {{name = "a house of the Airborne Company", wait = 2, run = function()
+	for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then AI_Enable(World_GetPlayerAt(i), false) end end
+	for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(me, resource, 5000) end
+	Player_SetMaxPopulation(me, CT_Personnel, 200)
+	for _, name in ipairs({"allied_airborne", "hedgefire_bk_allied_airborne_01", "allied_airborne_03", "hedgefire_bk_allied_airborne_11", "allies/armory_use_stickybomb", "allies/weapon_package_bar"}) do
+		pcall(Player_CompleteUpgrade, me, BP_GetUpgradeBlueprint("upgrade/" .. name .. ".lua"))
+	end
+	for i = 0, World_GetNumEntities() - 1 do
+		local one = World_GetEntity(i)
+		if one ~= nil and Entity_IsStrategicPoint(one) and World_GetTerritorySectorID(Entity_GetPosition(one)) == World_GetTerritorySectorID(at) then Entity_InstantCaptureStrategicPoint(one, me) end
+	end
+	Util_CreateEntities(me, group, HOUSE, at, 1)
+	Cmd_InstantUpgrade(group, AIRBORNE)
+	Camera_FocusOnPosition(at, false)
+end}, {name = "converted", wait = 2, run = function() TZ_Check("the house is the Airborne Company's", Entity_HasUpgrade(house(), AIRBORNE), "") Misc_SelectEntity(house()) end},
+	{name = "empty", wait = 2, run = function() TZ_Capture("empty") end}}
+for _, guest in ipairs(GUESTS) do
+	TZ_Append(steps, {
+		{name = guest .. ": goes in", wait = 1, run = function()
+			SGroup_DestroyAllSquads(sg)
+			Util_CreateSquads(me, sg, BP_GetSquadBlueprint("sbps/races/allies/soldiers/" .. guest .. ".lua"), TZ_NearStart(36, 0))
+			Cmd_Garrison(sg, group, false, false, true)
+		end},
+		{name = guest .. ": inside", poll = function() return first() ~= nil and Squad_IsInHoldEntity(first()) end, timeout = 15},
+		{name = guest .. ": selected", wait = 1, run = function() Misc_SelectEntity(house()) end},
+		{name = guest .. ": first page", wait = 2, run = function() TZ_Capture(guest .. "-1") Cmd_InstantUpgrade(sg, PAGE) end},
+		{name = guest .. ": second page", wait = 2, run = function() TZ_Capture(guest .. "-2") end},
+	})
+end
+TZ_Run(steps)
