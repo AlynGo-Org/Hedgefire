@@ -67,9 +67,9 @@ def tearDownModule() -> None:
 class Game:
     """One stand-in game: its ports, what it was told and what it printed."""
 
-    def __init__(self, folder: Path, udp: int, listen: int, dial: int):
+    def __init__(self, folder: Path, udp: int, listen: int, dial: int, pc: int = 0):
         self.udp, self.listen, self.dial = udp, listen, dial
-        settings = {'HF_LAN_UDP': str(udp), 'HF_LAN_LISTEN': str(listen), 'HF_LAN_DIAL': str(dial)}
+        settings = {'HF_LAN_UDP': str(udp), 'HF_LAN_LISTEN': str(listen), 'HF_LAN_DIAL': str(dial), 'HF_LAN_PC': str(pc)}
         self.began = time.monotonic()
         self.printed: list[tuple[float, str]] = []
         self.news = threading.Condition()
@@ -211,9 +211,11 @@ class LinkLayerTests(unittest.TestCase):
         self.first = FIRST_PORT + PORTS_EACH * next(self.numbers)
         self.folder = Programs.path()
 
-    def game(self, index: int, folder: Path | None = None, listen: int | None = None) -> Game:
-        """The case's game number `index`: UDP and TCP ports of its own; the host's (0) dials ports 10 to 16 of the case."""
-        game = Game(folder or self.folder, self.first + index, listen or self.first + 5 + index, self.first + 10 if index == 0 else 9)
+    def game(self, index: int, folder: Path | None = None, listen: int | None = None, network: bool = False) -> Game:
+        """The case's game number `index`: UDP and TCP ports of its own; the host's (0) dials ports 10 to 16 of the case.
+        With `network` it runs on a PC of its own on one network, 127.0.0.2 the host's and 127.0.0.3 the friend's."""
+        game = Game(folder or self.folder, self.first + (0 if network else index), listen or self.first + 5 + index,
+                    self.first + 10 if index == 0 else 9, index + 1 if network else 0)
         self.addCleanup(game.stop)
         game.expect('^ready', 30)
         return game
@@ -312,6 +314,28 @@ class LinkLayerTests(unittest.TestCase):
         host.expect('^log Hedgefire link - down', 5)
         time.sleep(8)
         self.assertEqual(len(tunnel.attempts), 1, 'a game back in the menus dialled again')
+
+    def test_a_network_without_a_tunnel_stays_as_it_was(self):
+        host, friend = self.game(0, network=True), self.game(1, network=True)
+        host.say('reply')
+        friend.expect(r'^from 127\.0\.0\.2:6112 seek_reply', 5)
+        friend.say('flow 127.0.0.2 4')
+        self.assertFlow(friend.expect('^flow ', 12)[1])
+        self.assertEqual(host.lines('link - up') + friend.lines('link - up'), [])
+
+    def test_a_tunnel_and_a_network_at_once(self):
+        # As when the friend is on the same network, or on Tailscale: the game is heard both ways, and both ways play.
+        self.tunnel()
+        host, friend = self.game(0, network=True), self.game(1, network=True)
+        host.say('reply')
+        for game in (host, friend):
+            game.expect('^log Hedgefire link - up', 10)
+        friend.say('seek')  # as its list of games does every five seconds
+        for friends_address in (r'127\.0\.0\.3', r'127\.77\.1\.1'):
+            host.expect(rf'^from {friends_address}:6112 seek$', 5)
+        for way in ('127.0.0.2', '127.77.2.1'):
+            friend.say(f'flow {way} 4')
+            self.assertFlow(friend.expect('^flow ', 12, since=time.monotonic())[1])
 
     def test_a_reply_in_parts_is_hosting_too(self):
         # With many options in the lobby the game's reply is longer than a datagram and goes out in parts.

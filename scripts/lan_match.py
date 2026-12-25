@@ -2,7 +2,7 @@
 
     tunnel   the copies cannot hear each other but through Hedgefire's link layer and a stand-in for RustDesk's tunnel
              (tunnel_standin.py); after a minute the line is cut for a while (docs/rustdesk-play.md, "Verification")
-    plain    no tunnel: they meet over this PC's own network, as games on a LAN always did
+    plain    no tunnel: they hear each other as two PCs on one network do, and the link layer only stands by
 
 Each copy has ports and a documents folder of its own from a test-only library (tests/net/shim.c), which stands first in
 the imports of a copy of the deployed executable; Hedgefire's own files are the deployed ones. The lobby is driven by
@@ -36,6 +36,9 @@ RUNTIME = KIT / 'tests' / 'runtime'
 # Ports of the tests alone: the player's own RustDesk may hold 6112 and 6121 to 6127 with a real tunnel to a friend.
 HOST = {'HF_LAN_UDP': '20901', 'HF_LAN_LISTEN': '20902', 'HF_LAN_DIAL': '20910'}
 GUEST = {'HF_LAN_UDP': '20903', 'HF_LAN_LISTEN': '20904', 'HF_LAN_DIAL': '20920'}
+# The plain match is a network of two inside this PC, each copy on an address of its own. By itself the game does not let two
+# copies on one address meet: the second cannot open the port for broadcasts and then sends none.
+ON_A_NETWORK = [HOST | {'HF_LAN_PC': '1'}, GUEST | {'HF_LAN_PC': '2', 'HF_LAN_UDP': HOST['HF_LAN_UDP']}]
 ONE_WAY, JITTER = 0.071, 0.01  # RustDesk's tunnel through the owner's server, measured on 2026-12-25: 142 ms there and back
 
 ARGUMENTS = ['-mod', 'Hedgefire', '-dev', '-window', '-nomovies', '-forceactive', '-nosound', '-multiple_instances', '-hedgefire_speed', '1']
@@ -129,11 +132,11 @@ class MatchFiles:
 class Copy:
     """One of the two games: its process, its own logs, its window."""
 
-    def __init__(self, name: str, files: MatchFiles, run_dir: Path, ports: dict[str, str], token: str):
+    def __init__(self, name: str, files: MatchFiles, run_dir: Path, settings: dict[str, str], token: str):
         self.name, self.run_dir = name, run_dir
         documents = files.documents(name)
         self.logs = documents / 'My Games' / 'Company of Heroes' / 'LogFiles'
-        environment = dict(os.environ, **ports, HF_LAN_DOCS=str(documents), HF_LAN_DATAGRAMS=str(run_dir / f'{name}-broadcasts.txt'))
+        environment = dict(os.environ, **settings, HF_LAN_DOCS=str(documents), HF_LAN_DATAGRAMS=str(run_dir / f'{name}-broadcasts.txt'))
         self.clock: list[tuple[float, float]] = []  # (wall second, game second), as the lines appeared
         self.clock_line = re.compile(rf'Hedgefire-TEST\|{token}\|clock\|([\d.]+)')
         self.process = subprocess.Popen([GAME / LAN_TEST_EXECUTABLE, *ARGUMENTS, '-hedgefire_test', token], cwd=GAME, env=environment)
@@ -287,16 +290,15 @@ class Match:
 
 def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: re.Pattern[str]) -> dict:
     """One match in the given mode; what happened, and whether it passed."""
-    ports = [HOST, GUEST]
-    line: contextlib.AbstractContextManager = Tunnel(int(HOST['HF_LAN_DIAL']), int(GUEST['HF_LAN_LISTEN']), ONE_WAY, JITTER)
-    if mode == 'plain':  # the game's own UDP port for both; the links have ports nobody listens on
-        ports = [{key: value for key, value in one.items() if key != 'HF_LAN_UDP'} for one in ports]
-        line = contextlib.nullcontext()
+    if mode == 'plain':
+        settings, line = ON_A_NETWORK, contextlib.nullcontext()
+    else:
+        settings, line = [HOST, GUEST], Tunnel(int(HOST['HF_LAN_DIAL']), int(GUEST['HF_LAN_LISTEN']), ONE_WAY, JITTER)
     failure = None
     copies: list[Copy] = []
     with line as tunnel:
         try:
-            for name, own in zip(('host', 'guest'), ports, strict=True):
+            for name, own in zip(('host', 'guest'), settings, strict=True):
                 copies.append(Copy(name, files, run_dir, own, token))
                 time.sleep(4)
             match = Match(copies)

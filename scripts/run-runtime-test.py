@@ -770,8 +770,7 @@ def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
 
 
 def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
-    """A LAN match between two copies of the game on this PC, through a stand-in tunnel or over the network
-    (lan_match.py)."""
+    """A LAN match between two copies of the game on this PC, through a stand-in tunnel or without one (lan_match.py)."""
     if game_running():
         raise RuntimeError('Company of Heroes is running. Runtime tests never start beside it; close it first.')
     if check_deployment:
@@ -869,7 +868,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument('--lobby', action='store_true',
                         help='instead of a case: drive the real front end to the skirmish lobby by posted clicks and capture it with every dropdown open')
     parser.add_argument('--lan', choices=['tunnel', 'plain'],
-                        help='instead of a case: a LAN match between two copies on this PC, through a stand-in for a RustDesk tunnel, or over the network')
+                        help='instead of a case: a LAN match between two copies on this PC, through a stand-in for a RustDesk tunnel, or without one, as on a network')
     parser.add_argument('--map', default=None,
                         help=f'multiplayer scenario name (default: {DEFAULT_MAP}, or {TEAM_MAP} with --ally-race)')
     parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')

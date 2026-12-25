@@ -5,6 +5,10 @@
 
    Settings, from the environment; without one the call goes to Windows as it is:
      HF_LAN_UDP=20001        the UDP port used wherever the program says 6112
+     HF_LAN_PC=1             with it: this program runs on the first, or second (2), of two PCs on one network, which are
+                             127.0.0.2 and 127.0.0.3; a broadcast reaches both, and nothing leaves this PC. The game
+                             itself has no way for two of its copies to meet on one address: the second one cannot
+                             open the port for broadcasts and then sends none
      HF_LAN_LISTEN=20002     the TCP port used wherever the link layer says 6112
      HF_LAN_DIAL=20010       the first of the seven TCP ports used for 6121 to 6127
      HF_LAN_DOCS=C:\...      the documents folder the game sees (Platform.dll asks for it before anything is logged)
@@ -17,6 +21,7 @@
 #include <string.h>
 
 enum { GAME_PORT = 6112, DIAL_FIRST = 6121, DIAL_LAST = 6127, HEAD_BYTES = 24 };
+enum { PCS = 2, BEFORE_FIRST_PC = 127 << 24 | 1 };
 enum { BY_NAME = 0, BIND = 2, RECVFROM = 17, SENDTO = 20 }; /* Winsock's numbers, by which the program asks for these */
 
 typedef int(WSAAPI *BindFunction)(SOCKET, const struct sockaddr *, int);
@@ -31,7 +36,7 @@ static RecvFromFunction real_recvfrom;
 static BindFunction real_connect;  /* connect takes what bind takes */
 static LoadLibraryFunction real_load;
 static FolderFunction real_folder;
-static int udp_port, listen_port, dial_port;
+static int udp_port, listen_port, dial_port, pc;
 static WCHAR documents[MAX_PATH];
 static FILE *datagrams;
 
@@ -73,21 +78,31 @@ static const struct sockaddr *moved(const struct sockaddr *name, int length, str
 }
 
 static int port_of(const struct sockaddr *name) { return ntohs(((const struct sockaddr_in *)name)->sin_port); }
+static void place_on(struct sockaddr_storage *name, int number) { ((struct sockaddr_in *)name)->sin_addr.s_addr = htonl(BEFORE_FIRST_PC + number); }
 
 static int WSAAPI program_bind(SOCKET s, const struct sockaddr *name, int length) {
     struct sockaddr_storage copy;
-    return real_bind(s, port_of(name) == GAME_PORT ? moved(name, length, &copy, udp_port) : name, length);
+    if (port_of(name) == GAME_PORT) name = moved(name, length, &copy, udp_port);
+    if (pc && name == (struct sockaddr *)&copy) place_on(&copy, pc);
+    return real_bind(s, name, length);
 }
 
 static int WSAAPI program_sendto(SOCKET s, const char *data, int size, int flags, const struct sockaddr *to, int length) {
     struct sockaddr_storage copy;
-    if (datagrams && ((const struct sockaddr_in *)to)->sin_addr.s_addr == INADDR_BROADCAST) {
+    BOOL broadcast = ((const struct sockaddr_in *)to)->sin_addr.s_addr == INADDR_BROADCAST;
+    if (datagrams && broadcast) {
         fprintf(datagrams, "%d:", size);
         for (int i = 0; i < size && i < HEAD_BYTES; i++) fprintf(datagrams, " %02x", (unsigned char)data[i]);
         fputc('\n', datagrams);
         fflush(datagrams);
     }
-    return real_sendto(s, data, size, flags, port_of(to) == GAME_PORT ? moved(to, length, &copy, udp_port) : to, length);
+    if (port_of(to) == GAME_PORT) to = moved(to, length, &copy, udp_port);
+    if (!broadcast || !pc) return real_sendto(s, data, size, flags, to, length);
+    for (int each = 1; each <= PCS; each++) {
+        place_on(&copy, each);
+        real_sendto(s, data, size, flags, to, length);
+    }
+    return size;
 }
 
 static int WSAAPI program_recvfrom(SOCKET s, char *data, int size, int flags, struct sockaddr *from, int *length) {
@@ -143,6 +158,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved) {
     DisableThreadLibraryCalls(instance);
     HMODULE program = GetModuleHandleW(NULL);
     udp_port = number("HF_LAN_UDP");
+    pc = udp_port ? number("HF_LAN_PC") : 0;
     listen_port = number("HF_LAN_LISTEN");
     dial_port = number("HF_LAN_DIAL");
     if (GetEnvironmentVariableA("HF_LAN_DATAGRAMS", path, sizeof path)) datagrams = fopen(path, "w");

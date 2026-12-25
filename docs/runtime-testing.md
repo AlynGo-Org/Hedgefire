@@ -51,7 +51,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--frontend-screens SECONDS` | | Instead of a case, the front-end check: start the game's own front end (no scripted launcher), capture its window at these seconds after the start (for example `22,30`), then close the game the check started. The window is not capturable for roughly the first 20 s; the start-up loading screen shows until about 35 s; after that the installed game opens its disc prompt and the Relic Online login over the main menu, which only input dismisses (the lobby check's first posted click, `--lobby`) |
 | `--movies` | off | With `--frontend-screens`: let the intro movies play (no `-nomovies`), for intro checks |
 | `--mod NAME` | `Hedgefire` | With `--frontend-screens`: another installed mod, or `stock` for the original game; everything starts from the executable Hedgefire patches. `result.json` lists what the link layer logged (`links`) |
-| `--lan tunnel`, `--lan plain` | | Instead of a case, a LAN match between two copies of the game on this PC: through the link layer and a stand-in for a RustDesk tunnel, or over the network without one ([below](#the-lan-match)) |
+| `--lan tunnel`, `--lan plain` | | Instead of a case, a LAN match between two copies of the game on this PC: through the link layer and a stand-in for a RustDesk tunnel, or without one, as on a network ([below](#the-lan-match)) |
 | `--lobby` | | Instead of a case, the lobby check: start the real front end and drive it by clicks posted into the test game's window (`scripts/window_input.py`; the disc prompt's Continue 75 s after the start, then Skirmish), capture the lobby, open every option row's dropdown with a capture of the open list, choose one of its items that is not the row's default (the win condition's list is only closed: another one hides the ticker's row), then close the game. It fails unless every chosen row's value changed: at least 50 pixels of the value's box, from the lobby's first capture to the capture after the choice, moved by more than 80 in a colour value (`changed_pixels`; stock rows 126 to 784, an unchanged row 0 to 5). The dropdowns' arrows come from the lobby screen's build (`reports/lobby-screens.json`, [game-options.md](game-options.md#the-lobby-layouts)); `result.json` lists each row under `choices`, and the captures are looked at too |
 | `--map` | `2p_argentan_crossroads`, or `4p_bedum` with `--ally-race` | Multiplayer scenario name |
 | `--race`, `--enemy-race` | `allies`, `axis` | `allies`, `axis`, `allies_commonwealth`, `axis_panzer_elite` |
@@ -110,8 +110,11 @@ copies keep 7.5 of 8 simulation frames a second and neither log holds a sync err
   Each gets the player's settings, name and `Cache` folder (without it the game locks Multiplayer) and nothing else.
   Their path must stay short: a data path longer than 260 characters overflows a buffer of the stock engine.
 - **Ports from 20901.** The player's own RustDesk may hold 6112 and 6121 to 6127 with a real tunnel to a friend, so the
-  tests never use those. In `tunnel` the copies cannot hear each other over the network, only through the stand-in
+  tests never use those. In `tunnel` the copies hear each other only through the stand-in
   (`scripts/tunnel_standin.py`: 71 ms each way, as measured through the owner's server).
+- **`plain` is a network of two inside this PC.** The game does not let two copies on one address meet: the second cannot
+  open the port for broadcasts and then sends none. So the shim gives the copies the addresses `127.0.0.2` and `127.0.0.3`
+  and hands every broadcast to both. Nothing goes out to the real network, whose adapters this test does not cover.
 - **Input.** Clicks and characters are posted into the two windows, never by mouse or keyboard (standing permission of
   the owner for this test, 2026-12-25). A step waits for the game's own line in the log and is repeated until it comes.
 - **The pace** comes from `tests/runtime/lan/pace.scar`, which prints the game's time once a second in each copy.

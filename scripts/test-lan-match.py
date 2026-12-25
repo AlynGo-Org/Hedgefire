@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import lan_match
 
@@ -89,6 +89,19 @@ class PortTests(unittest.TestCase):
         used |= {int(ports['HF_LAN_DIAL']) + number for ports in (lan_match.HOST, lan_match.GUEST) for number in range(7)}
         self.assertEqual(used & {6112, *range(6121, 6128)}, set())
         self.assertEqual(len(used), 2 * 2 + 2 * 7, 'no port has two uses')
+
+    def test_the_plain_match_has_two_pcs_on_one_network_and_no_tunnel(self):
+        copies = [Mock(name='host'), Mock(name='guest')]
+        with patch.object(lan_match, 'Copy', side_effect=copies) as started, patch.object(lan_match, 'Tunnel') as tunnel, \
+             patch.object(lan_match.time, 'sleep'), patch.object(lan_match.Match, 'meet', side_effect=lan_match.Failed('far enough')):
+            for copy in copies:
+                copy.log.return_value, copy.logs = '', Path('no logs')
+            result = lan_match.play('plain', None, Path('.'), 'L1', re.compile('sync error'))
+        settings = [call.args[3] for call in started.call_args_list]
+        self.assertEqual([one['HF_LAN_PC'] for one in settings], ['1', '2'])
+        self.assertEqual(len({one['HF_LAN_UDP'] for one in settings}), 1, 'both games use one port, as on a real network')
+        tunnel.assert_not_called()
+        self.assertEqual((result['failure'], result['passed']), ('far enough', False))
 
 
 class PaceTests(unittest.TestCase):
