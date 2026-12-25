@@ -1,4 +1,5 @@
 using Hedgefire.Launcher.Core.Flow;
+using Hedgefire.Launcher.Core.Friends;
 using Hedgefire.Launcher.Core.Game;
 using Hedgefire.Launcher.Core.Payload;
 using Hedgefire.Launcher.Core.Updates;
@@ -335,5 +336,20 @@ public sealed class LauncherFlowTests : IDisposable
 
         Assert.Equal("1.1.0", withOffer.State.NotesVersion);
         Assert.Equal(["Two new skirmish maps"], withOffer.State.NotesLines);
+    }
+
+    [Fact]
+    public async Task Play_KeepsTheFriendsAddedMeanwhile()
+    {
+        var flow = _fixture.Create();
+        await flow.StartAsync();
+        var friend = new GameFriend("One", "111111111", FriendBook.FirstPort, true);
+        _fixture.Settings.Update(settings => settings with { Friends = [friend] });
+
+        await flow.PlayAsync();
+
+        var saved = _fixture.Settings.Load();
+        Assert.Equal([friend], saved.Friends);
+        Assert.NotNull(saved.LastArtwork);
     }
 }

@@ -444,8 +444,7 @@ public sealed class LauncherFlow : ILauncherActions
         try
         {
             var selection = _ports.Artwork.Rotate(modRoot, _settings.LastArtwork);
-            _settings = _settings with { LastArtwork = selection };
-            _settingsStore.Save(_settings);
+            _settings = _settingsStore.Update(settings => settings with { LastArtwork = selection });
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException)
         {
@@ -459,7 +458,7 @@ public sealed class LauncherFlow : ILauncherActions
         _settings = _settings with { GameRoot = root };
         try
         {
-            _settingsStore.Save(_settings);
+            _settings = _settingsStore.Update(settings => settings with { GameRoot = root });
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {

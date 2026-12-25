@@ -1,11 +1,16 @@
 using System.Text.Json;
 using Hedgefire.Launcher.Core.Artwork;
+using Hedgefire.Launcher.Core.Friends;
 
 namespace Hedgefire.Launcher.Core.Settings;
 
 /// <param name="GameRoot">The game folder the player chose or the launcher found.</param>
 /// <param name="LastArtwork">The artwork shown last, so the next launch shows different art.</param>
-public sealed record LauncherSettings(string? GameRoot, ArtworkSelection? LastArtwork);
+public sealed record LauncherSettings(string? GameRoot, ArtworkSelection? LastArtwork)
+{
+    /// <summary>The friends whose RustDesk tunnels the launcher opens, each with a port of its own.</summary>
+    public IReadOnlyList<GameFriend> Friends { get; init; } = [];
+}
 
 /// <summary>
 /// The launcher's settings, in %AppData%\AlynGame\Hedgefire\settings.json (outside the Velopack
@@ -17,6 +22,7 @@ public sealed class SettingsStore
     private static readonly JsonSerializerOptions Options = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower, WriteIndented = true };
     private static readonly LauncherSettings Defaults = new(null, null);
     private readonly string _directory;
+    private readonly Lock _gate = new();
 
     public SettingsStore(string directory)
     {
@@ -41,13 +47,29 @@ public sealed class SettingsStore
 
         try
         {
-            return JsonSerializer.Deserialize<LauncherSettings>(File.ReadAllText(FilePath), Options) ?? Defaults;
+            var settings = JsonSerializer.Deserialize<LauncherSettings>(File.ReadAllText(FilePath), Options) ?? Defaults;
+            return settings with { Friends = FriendBook.Repair(settings.Friends) };
         }
         catch (JsonException error)
         {
             File.Move(FilePath, FilePath + ".corrupt", overwrite: true);
             LastLoadProblem = $"The settings file was damaged and was kept as {Path.GetFileName(FilePath)}.corrupt: {error.Message}";
             return Defaults;
+        }
+    }
+
+    /// <summary>
+    /// Reads the file, changes a part and writes it: the window's parts each keep their own, and none writes back what
+    /// another has changed since. Returns what the file holds now.
+    /// </summary>
+    public LauncherSettings Update(Func<LauncherSettings, LauncherSettings> change)
+    {
+        ArgumentNullException.ThrowIfNull(change);
+        lock (_gate)
+        {
+            var settings = change(Load());
+            Save(settings);
+            return settings;
         }
     }
 
