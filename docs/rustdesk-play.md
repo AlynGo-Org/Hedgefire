@@ -182,6 +182,7 @@ the library puts its two functions into the executable's import table.
 | The friend's PC or RustDesk is off | RustDesk's own message; the game keeps trying while it hosts |
 | The friend's game is not running yet | One message from RustDesk; the friend appears within ten seconds of starting the game |
 | No saved password for the friend | RustDesk asks for it, in a window behind the game: the first row of the panel's help says to save it once |
+| Tunnels are switched off in the friend's RustDesk (its security settings) | RustDesk's own message, "No permission of IP tunneling" |
 | The friend closes RustDesk's connection window | The game asks for a new tunnel and goes on |
 | The internet is lost during a match | The game waits and counts down from three minutes, as it does now |
 | Two versions of the link layer | The log names both versions; the link stays down |
@@ -284,7 +285,8 @@ point to be polished: it reads its settings from the environment and carries its
    over by hand do not last where the launcher is installed: at Play it removes files it does not know from
    `Hedgefire\`. An evening before the release therefore means starting the game without the launcher.
 3. The releases are public. If the owner wants this for the friends only, the library is left out of the
-   payload and handed over separately, and the Friends button stays hidden until the file is there.
+   payload and handed over separately, the launcher's sync learns to leave that one file in place (today it
+   would remove it at Play), and the Friends button stays hidden until the file is there.
 4. Verification step 5. Until it has passed, nothing of the Tailscale setup is removed.
 
 ## Left to the builder
