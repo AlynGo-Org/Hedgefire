@@ -1,21 +1,25 @@
-"""Post mouse clicks to a process's main window (Windows, no extra packages).
+"""Post mouse clicks and characters to a process's main window (Windows, no extra packages).
 
-Used by run-runtime-test.py to drive the real front end in the lobby check (--lobby). The messages go
-to the test game's own window: the physical mouse does not move and no window takes the focus. The
-owner allows such posted clicks into the test game's window for the lobby, the disc prompt and the
-Relic Online login (docs/runtime-testing.md).
+Used by run-runtime-test.py to drive the real front end in the lobby check (--lobby) and by
+lan_match.py in the LAN match (--lan). The messages go to the test game's own window: the physical
+mouse and keyboard are not used and no window takes the focus. The owner allows such posted input
+into the test game's window for the lobby, the disc prompt and the Relic Online login, and for the
+LAN match's two games (docs/runtime-testing.md).
 """
 from __future__ import annotations
 
 import ctypes
+import time
 from ctypes import wintypes
 
 from window_capture import main_window, user32
 
+WM_CHAR = 0x0102
 WM_MOUSEMOVE = 0x0200
 WM_LBUTTONDOWN = 0x0201
 WM_LBUTTONUP = 0x0202
 MK_LBUTTON = 0x0001
+CHARACTER_GAP = 0.05  # seconds between two posted characters; the front end reads one a frame
 user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
 user32.PostMessageW.restype = wintypes.BOOL
 
@@ -41,3 +45,14 @@ def post_click(pid: int, fx: float, fy: float) -> tuple[int, int]:
         if not user32.PostMessageW(hwnd, message, keys, point):
             raise ctypes.WinError(ctypes.get_last_error())
     return x, y
+
+
+def post_text(pid: int, text: str) -> None:
+    """Post the characters of `text` to the window of `pid`, for the field that has the caret there."""
+    hwnd = main_window(pid)
+    if hwnd is None:
+        raise RuntimeError(f'No visible window for process {pid}')
+    for character in text:
+        if not user32.PostMessageW(hwnd, WM_CHAR, ord(character), 1):
+            raise ctypes.WinError(ctypes.get_last_error())
+        time.sleep(CHARACTER_GAP)

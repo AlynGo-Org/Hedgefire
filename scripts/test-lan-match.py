@@ -1,0 +1,148 @@
+"""Checks of the harness's LAN match (lan_match.py) that need no game: `python -m unittest test-lan-match` from scripts."""
+from pathlib import Path
+import re
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import lan_match
+
+CONFIGURATION = b'{setting = "width", value = 2560}\n{setting = "height", value = 1440}\n'
+
+
+class MatchFilesTests(unittest.TestCase):
+    """What the match needs stands beside the game for the run only, and the player's own files are copied, not used."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        self.game, self.profile = root / 'game', root / 'profile'
+        self.game.mkdir()
+        (self.game / 'RelicCOH.exe').write_bytes(b'the game')
+        for part, content in {'configuration.lua': CONFIGURATION, 'playercfg.lua': b'player', 'Cache/login_cache.bin': b'activation',
+                              'LogFiles/warnings.txt': b'log', 'Savegames/one.sav': b'save', 'playback/temp.rec': b'recording'}.items():
+            path = self.profile / part
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        self.root = root / 'temp' / 'hf-lan'
+        for change in (patch.object(lan_match, 'GAME', self.game),
+                       patch.object(lan_match, 'compile_c', side_effect=lambda _sources, output: output.write_bytes(b'shim')),
+                       patch.object(lan_match.subprocess, 'run', side_effect=self.make_executable),
+                       patch.object(lan_match.tempfile, 'gettempdir', return_value=str(self.root.parent))):
+            change.start()
+            self.addCleanup(change.stop)
+        self.temporary = [self.game / name for name in ('localexec.lua', lan_match.LAN_TEST_EXECUTABLE, lan_match.SHIM)]
+
+    @staticmethod
+    def make_executable(command, check):
+        Path(command[3]).write_bytes(b'copy of ' + Path(command[2]).read_bytes())
+
+    def files(self):
+        return lan_match.MatchFiles(self.profile, self.game / 'RelicCOH.exe')
+
+    def test_files_exist_only_during_the_run(self):
+        with self.files() as files:
+            self.assertTrue(all(path.is_file() for path in self.temporary))
+            self.assertEqual(self.temporary[1].read_bytes(), b'copy of the game')
+            self.assertTrue(files.documents('host').is_dir() and files.documents('guest').is_dir())
+        self.assertEqual([path.name for path in self.game.iterdir()], ['RelicCOH.exe'])
+        self.assertFalse(self.root.exists())
+
+    def test_files_are_removed_when_the_run_fails(self):
+        with self.assertRaises(ZeroDivisionError), self.files():
+            1 / 0
+        self.assertEqual([path.name for path in self.game.iterdir()], ['RelicCOH.exe'])
+        self.assertFalse(self.root.exists())
+
+    def test_a_half_made_set_is_removed(self):
+        with patch.object(lan_match, 'compile_c', side_effect=RuntimeError('did not compile')), self.assertRaises(RuntimeError):
+            self.files().__enter__()
+        self.assertEqual([path.name for path in self.game.iterdir()], ['RelicCOH.exe'])
+
+    def test_a_foreign_bootstrap_is_refused_and_kept(self):
+        self.temporary[0].write_text("-- the player's own", encoding='utf-8')
+        with self.assertRaisesRegex(RuntimeError, 'belongs to someone else'):
+            self.files().__enter__()
+        self.assertEqual(self.temporary[0].read_text(encoding='utf-8'), "-- the player's own")
+
+    def test_each_copy_has_the_settings_and_the_activation_and_nothing_else(self):
+        with self.files() as files:
+            for name in ('host', 'guest'):
+                own = files.documents(name) / 'My Games' / 'Company of Heroes'
+                found = {path.relative_to(own).as_posix() for path in own.rglob('*') if path.is_file()}
+                self.assertEqual(found, {'configuration.lua', 'playercfg.lua', 'Cache/login_cache.bin',
+                                         'Hedgefire/Data/scar/hedgefire_runtime/harness.scar', 'Hedgefire/Data/scar/hedgefire_runtime/case.scar'})
+                self.assertIn(b'"width", value = 1280', (own / 'configuration.lua').read_bytes())
+        self.assertEqual((self.profile / 'configuration.lua').read_bytes(), CONFIGURATION)
+
+    def test_the_documents_path_leaves_room_for_the_engine(self):
+        # A data path longer than 260 characters overflows a buffer of the stock engine; the longest path below the
+        # documents folder met so far has about 180.
+        with patch.object(lan_match.tempfile, 'gettempdir', return_value=r'C:\Users\AVeryLongUserName\AppData\Local\Temp'):
+            self.assertLess(len(str(self.files().documents('guest'))), 70)
+
+
+class PortTests(unittest.TestCase):
+    def test_no_port_a_players_tunnel_may_hold(self):
+        used = {int(port) for ports in (lan_match.HOST, lan_match.GUEST) for port in ports.values()}
+        used |= {int(ports['HF_LAN_DIAL']) + number for ports in (lan_match.HOST, lan_match.GUEST) for number in range(7)}
+        self.assertEqual(used & {6112, *range(6121, 6128)}, set())
+        self.assertEqual(len(used), 2 * 2 + 2 * 7, 'no port has two uses')
+
+
+class PaceTests(unittest.TestCase):
+    def test_frames_a_second_from_the_clock_lines(self):
+        clock = [(100 + second, 50 + second * 0.75) for second in range(60)]
+        self.assertAlmostEqual(lan_match.pace(clock, 100), 6)
+        self.assertAlmostEqual(lan_match.pace(clock, 130), 6)
+
+    def test_a_match_that_stands_still_has_none(self):
+        self.assertEqual(lan_match.pace([(100, 50)], 0), 0)
+        self.assertEqual(lan_match.pace([], 0), 0)
+
+
+class FakeCopy:
+    name = 'host'
+
+    def __init__(self, logs):
+        self.logs = iter(logs)
+        self.latest = ''
+
+    def log(self, _kind='warnings'):
+        self.latest = next(self.logs, self.latest)
+        return self.latest
+
+    def alive(self):
+        pass
+
+    def read_clock(self):
+        pass
+
+
+class StepTests(unittest.TestCase):
+    def match(self, logs):
+        copy = FakeCopy(logs)
+        match = lan_match.Match([copy, copy])
+        match.pause = lambda _seconds: None
+        return match, copy
+
+    def test_a_step_is_repeated_until_the_games_own_line_comes(self):
+        match, copy = self.match(['', '', '', '12:00:01 starting LAN hosting'])
+        acted = []
+        found = match.until(copy, lan_match.HOSTING, 5, lambda: acted.append(1), every=0)
+        self.assertEqual(found[0], 'starting LAN hosting')
+        self.assertEqual(len(acted), 3)
+
+    def test_a_step_that_never_comes_says_which(self):
+        match, copy = self.match([''])
+        with self.assertRaisesRegex(lan_match.Failed, "the host's log never said 'starting LAN hosting'"):
+            match.until(copy, lan_match.HOSTING, 0.05)
+
+    def test_the_guests_way_is_read_from_the_engines_line(self):
+        line = 'Client accepted Peer 1 name=Trader routes = WINaddr:127.77.2.1:6112;'
+        self.assertEqual(re.search(lan_match.JOINED, line)[1], '127.77.2.1')
+
+
+if __name__ == '__main__':
+    unittest.main()

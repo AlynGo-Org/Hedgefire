@@ -50,6 +50,8 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--play SCENE` | | Instead of a case, a prepared skirmish for a person to test by hand (`tests/runtime/play/SCENE.scar`, for example `garrison_repair_us`): the player's own settings, but [in a window, never full screen](#the-window-of-a-scene); nothing quits on its own, and the temporary files go when the game closes |
 | `--frontend-screens SECONDS` | | Instead of a case, the front-end check: start the game's own front end (no scripted launcher), capture its window at these seconds after the start (for example `22,30`), then close the game the check started. The window is not capturable for roughly the first 20 s; the start-up loading screen shows until about 35 s; after that the installed game opens its disc prompt and the Relic Online login over the main menu, which only input dismisses (the lobby check's first posted click, `--lobby`) |
 | `--movies` | off | With `--frontend-screens`: let the intro movies play (no `-nomovies`), for intro checks |
+| `--mod NAME` | `Hedgefire` | With `--frontend-screens`: another installed mod, or `stock` for the original game; everything starts from the executable Hedgefire patches. `result.json` lists what the link layer logged (`links`) |
+| `--lan tunnel`, `--lan plain` | | Instead of a case, a LAN match between two copies of the game on this PC: through the link layer and a stand-in for a RustDesk tunnel, or over the network without one ([below](#the-lan-match)) |
 | `--lobby` | | Instead of a case, the lobby check: start the real front end and drive it by clicks posted into the test game's window (`scripts/window_input.py`; the disc prompt's Continue 75 s after the start, then Skirmish), capture the lobby, open every option row's dropdown with a capture of the open list, choose one of its items that is not the row's default (the win condition's list is only closed: another one hides the ticker's row), then close the game. It fails unless every chosen row's value changed: at least 50 pixels of the value's box, from the lobby's first capture to the capture after the choice, moved by more than 80 in a colour value (`changed_pixels`; stock rows 126 to 784, an unchanged row 0 to 5). The dropdowns' arrows come from the lobby screen's build (`reports/lobby-screens.json`, [game-options.md](game-options.md#the-lobby-layouts)); `result.json` lists each row under `choices`, and the captures are looked at too |
 | `--map` | `2p_argentan_crossroads`, or `4p_bedum` with `--ally-race` | Multiplayer scenario name |
 | `--race`, `--enemy-race` | `allies`, `axis` | `allies`, `axis`, `allies_commonwealth`, `axis_panzer_elite` |
@@ -91,6 +93,34 @@ A scene (`--play`) never takes the whole screen or the mouse (owner, 2026-12-16)
   option (`Platform.dll`). Measured in the scene: the mouse's range is the whole desktop.
 - `-forceactive`: without it the engine draws nothing in a window that does not have the focus, and a scene
   opened behind another window is black.
+
+### The LAN match
+
+`--lan` starts the deployed game twice, drives both copies through the LAN lobby and plays a match between them
+(`scripts/lan_match.py`; four to six minutes). It passes when the guest came the way it should, both
+copies keep 7.5 of 8 simulation frames a second and neither log holds a sync error; `tunnel` also cuts the line for
+20 seconds after a minute and plays on.
+
+- **Two copies on one PC.** The game's own `-multiple_instances` lets the second start. Each copy has ports and a
+  documents folder of its own from a test-only library, `HedgefireLanShim.dll` (`tests/net/shim.c`), which stands first
+  in the imports of a copy of the deployed executable, `HedgefireLanTest.exe` (`scripts/lan_test_executable.py`).
+  Everything of Hedgefire's own is the deployed file, the link layer too. Both files and the harness's `localexec.lua`
+  stand in the game folder for the run only; while they run, nothing else deploys, starts or changes artwork.
+- **The documents folders** lie under the user's temporary folder, `hf-lan\host` and `hf-lan\guest`, and go with the run.
+  Each gets the player's settings, name and `Cache` folder (without it the game locks Multiplayer) and nothing else.
+  Their path must stay short: a data path longer than 260 characters overflows a buffer of the stock engine.
+- **Ports from 20901.** The player's own RustDesk may hold 6112 and 6121 to 6127 with a real tunnel to a friend, so the
+  tests never use those. In `tunnel` the copies cannot hear each other over the network, only through the stand-in
+  (`scripts/tunnel_standin.py`: 71 ms each way, as measured through the owner's server).
+- **Input.** Clicks and characters are posted into the two windows, never by mouse or keyboard (standing permission of
+  the owner for this test, 2026-12-25). A step waits for the game's own line in the log and is repeated until it comes.
+- **The pace** comes from `tests/runtime/lan/pace.scar`, which prints the game's time once a second in each copy.
+- `result.json` holds the steps with their seconds, the checks, the pings and the link layer's lines; `logs/` both
+  copies' logs, `screens/` pictures of the list, the lobby and the match, and `*-broadcasts.txt` the first bytes of every
+  broadcast each copy sent.
+
+Its checks without the game: `python -m unittest test-lan-match test-net-dll` from `scripts`, and
+`..\tools\engine-venv\Scripts\python -m unittest test-lan-test-executable`.
 
 ## How it works
 
@@ -673,15 +703,15 @@ git-ignored Python environment in the script's header).
   of captures half a second apart (`probe_house_kicker.scar`) before concluding that it is absent.
   The Panzer Elite "choose a path" indicator is lit for about 0.3 s in every 2.5 s
   (`squad_upgrade_flash<n>` in `art/ui/animations/decorators.lua`).
-- **Skirmish only**, on one map. Campaign missions and LAN are not covered; they keep their manual
-  tests (`README.md`).
+- **Skirmish only**, on one map, but for the [LAN match](#the-lan-match), which tests the way into a match and its
+  pace, not the features in it. Campaign missions are not covered; they keep their manual tests (`README.md`).
 - **The squads a case spawns.** `garrison_repair` uses US Engineers; `garrison_repair_armies` runs
   the Wehrmacht's Pioneers, the Panzer Elite's Panzer Grenadiers and the British Royal Engineers
   (`--race axis`, `axis_panzer_elite`, `allies_commonwealth`). Other variants (veteran and campaign
   squads) are covered by data checks and the simulation in the build, not in game.
 - **AI players only beside the tester.** The launcher sets up one human tester against one AI, or
-  with `--ally-race` an AI teammate and two AI opponents on a four-start map; a second person's side
-  (LAN) is not covered.
+  with `--ally-race` an AI teammate and two AI opponents on a four-start map; a case has no second
+  person.
 - Rates are measured in game seconds over a few seconds, so checks use tolerances (15 % for the
   repair rate).
 

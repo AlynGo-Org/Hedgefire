@@ -187,7 +187,7 @@ class FrontendScreensTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix='runtime-runner-test-')
         self.now = [0.0]
-        self.commands, self.captures = [], []
+        self.commands, self.captures, self.logs = [], [], []
         self.game = FakeGame(self.now)
 
         def popen(command, cwd):
@@ -202,6 +202,7 @@ class FrontendScreensTests(unittest.TestCase):
                         patch.object(runner, 'game_running', return_value=False),
                         patch.object(runner, 'deployment_ok'),
                         patch.object(runner.subprocess, 'Popen', side_effect=popen),
+                        patch.object(runner, 'session_logs', side_effect=lambda _prefix, _since: self.logs),
                         patch.object(runner, 'capture', side_effect=capture),
                         patch.object(runner.time, 'monotonic', side_effect=lambda: self.now[0]),
                         patch.object(runner.time, 'sleep', side_effect=lambda s: self.now.__setitem__(0, self.now[0] + s))]
@@ -223,6 +224,32 @@ class FrontendScreensTests(unittest.TestCase):
         self.assertTrue(self.game.killed, 'the game the check started is closed')
         self.assertTrue(result['passed'])
         self.assertEqual([screen['second'] for screen in result['screens']], [2, 5])
+
+    def start(self, **arguments):
+        """One start in a folder of its own: two of a test fall into the same second, which names the run."""
+        with patch.object(runner, 'RUNS', Path(self.temporary.name) / str(len(self.commands))):
+            return runner.frontend([1], movies=False, **arguments)
+
+    def test_another_mod_or_the_stock_game_starts_from_the_same_executable(self):
+        self.start(mod='Blitzkrieg')
+        self.start(mod='stock')
+        self.assertEqual(self.commands[0][1:3], ['-mod', 'Blitzkrieg'])
+        self.assertNotIn('-mod', self.commands[1])
+        self.assertEqual({command[0] for command in self.commands}, {str(runner.EXECUTABLE)})
+
+    def test_the_link_layers_lines_are_in_the_result(self):
+        log = Path(self.temporary.name) / 'warnings.2026-12-25.19-30-00.txt'
+        log.write_text('19:30:09.10   WinTransport - started\n19:30:09.12   Hedgefire link - waiting for a tunnel on port 6112\n', encoding='utf-8')
+        self.assertEqual(self.start()['links'], [])
+        self.logs.append(log)
+        self.assertEqual(self.start()['links'], ['19:30:09.12   Hedgefire link - waiting for a tunnel on port 6112'])
+
+    def test_a_mod_is_one_that_is_installed(self):
+        self.assertEqual(runner.parse_args(['--frontend-screens', '40', '--mod', 'stock']).mod, 'stock')
+        self.assertEqual(runner.parse_args(['--frontend-screens', '40']).mod, 'Hedgefire')
+        for wrong in (['--frontend-screens', '40', '--mod', 'NoSuchMod'], ['--frontend-screens', '40', '--mod', '../x'], ['smoke', '--mod', 'stock']):
+            with self.subTest(wrong), patch('sys.stderr'), self.assertRaises(SystemExit):
+                runner.parse_args(wrong)
 
     def test_movies_keep_the_intro_movies(self):
         runner.frontend([1], movies=True)
@@ -340,6 +367,22 @@ class LobbyTests(unittest.TestCase):
         self.assertEqual(window_input.client_point(2560, 1421, 1.0, 1.0), (2559, 1420))
         with self.assertRaises(ValueError):
             window_input.client_point(2560, 1421, 1.2, 0.5)
+
+
+class LanTests(unittest.TestCase):
+    """The LAN match is a mode of its own and never starts beside a running game."""
+
+    def test_lan_is_a_mode_of_its_own(self):
+        self.assertEqual(runner.parse_args(['--lan', 'plain']).lan, 'plain')
+        for wrong in (['--lan', 'tunnel', 'smoke'], ['--lan'], ['--lan', 'wifi']):
+            with self.subTest(wrong), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                runner.parse_args(wrong)
+
+    def test_a_game_already_running_is_never_touched(self):
+        with patch.object(runner, 'game_running', return_value=True), patch.object(runner.lan_match, 'MatchFiles') as files, \
+             self.assertRaises(RuntimeError):
+            runner.lan('tunnel')
+        files.assert_not_called()
 
 
 class SpeedTests(unittest.TestCase):

@@ -127,8 +127,10 @@ def verify_active(mod_root=MOD, state_file=STATE):
 
 
 # The game, its untouched original started for comparisons, and the separate copy an older Hedgefire
-# installed beside it (before the patch moved into RelicCOH.exe, 2026-12-07).
-GAME_EXECUTABLES = ('RelicCOH.exe', 'RelicCOH.exe.original', 'HedgefireCOH.exe')
+# installed beside it (before the patch moved into RelicCOH.exe, 2026-12-07); and the copy the harness's LAN match
+# (scripts/lan_match.py) starts twice, so that nothing else starts, deploys or changes artwork meanwhile.
+LAN_TEST_EXECUTABLE = 'HedgefireLanTest.exe'
+GAME_EXECUTABLES = ('RelicCOH.exe', 'RelicCOH.exe.original', 'HedgefireCOH.exe', LAN_TEST_EXECUTABLE)
 
 
 class ProcessEntry(ctypes.Structure):

@@ -14,6 +14,7 @@ without ending the game, closes the game at once and fails the run.
     python scripts/run-runtime-test.py --play garrison_repair_us   a prepared skirmish for a person to play
     python scripts/run-runtime-test.py --frontend-screens 4,12,30 [--movies]   screenshots of the real front end
     python scripts/run-runtime-test.py --lobby        the skirmish lobby, every dropdown opened by posted clicks
+    python scripts/run-runtime-test.py --lan tunnel   a LAN match between two copies on this PC (lan_match.py)
 
 Documentation: docs/runtime-testing.md. Artifacts: reports/runtime/<run id>/ (not tracked).
 """
@@ -32,6 +33,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import lan_match
 from branding import GAME, KIT, game_running
 from play_window import PlayWindow, centre, restore_size
 from window_capture import capture, changed_pixels
@@ -61,6 +63,8 @@ GAME_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-nomovies', '-forceactive'
 # The front-end check runs the game's own front end (no scripted launcher); -nomovies is added
 # unless the check is about the intro movies.
 FRONTEND_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-forceactive', '-nosound']
+# With --mod: the original game, which starts from the same executable without -mod.
+STOCK_GAME = 'stock'
 RACES = ['allies', 'axis', 'allies_commonwealth', 'axis_panzer_elite']
 # The executable every run starts: Hedgefire's own copy (docs/game-options.md, "The executable").
 # --stock-executable starts the stock one instead, for comparisons.
@@ -611,9 +615,10 @@ def boot_check(count: int, timeout: int, check_deployment: bool = True, executab
     return result
 
 
-def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
+def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, executable: Path = EXECUTABLE, mod: str = 'Hedgefire') -> dict:
     """Start the game's real front end, capture its window at the given seconds after the start, then
-    close the game this check started. With movies the intro movies play (no -nomovies)."""
+    close the game this check started. With movies the intro movies play (no -nomovies). `mod` is another
+    installed mod, or the original game: everything starts from the executable Hedgefire patches."""
     if game_running():
         raise RuntimeError('Company of Heroes is running. Runtime tests never start a second copy; close it first.')
     if check_deployment:
@@ -621,8 +626,9 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, 
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-frontend'
     run_dir = RUNS / run_id
     (run_dir / 'screens').mkdir(parents=True)
-    command = [str(executable), *FRONTEND_ARGS, *([] if movies else ['-nomovies'])]
-    started = time.monotonic()
+    arguments = FRONTEND_ARGS[2:] if mod == STOCK_GAME else ['-mod', mod, *FRONTEND_ARGS[2:]]
+    command = [str(executable), *arguments, *([] if movies else ['-nomovies'])]
+    since, started = datetime.now(timezone.utc), time.monotonic()
     process = subprocess.Popen(command, cwd=GAME)
     screens = []
     try:
@@ -642,8 +648,11 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, 
             process.kill()
             process.wait(timeout=60)
     passed = exit_code is None and len(screens) == len(seconds) and all('file' in screen for screen in screens)
-    result = {'run_id': run_id, 'movies': movies, 'deployment_checked': check_deployment, 'passed': passed,
-              'exit_code_before_close': exit_code, 'screens': screens, 'command': [executable.name, *command[1:]]}
+    # What the link layer said (docs/rustdesk-play.md): nothing when the executable could not load it.
+    links = [line for log in session_logs('warnings.', since) for line in log.read_text(encoding='utf-8', errors='replace').splitlines()
+             if 'Hedgefire link - ' in line]
+    result = {'run_id': run_id, 'mod': mod, 'movies': movies, 'deployment_checked': check_deployment, 'passed': passed,
+              'exit_code_before_close': exit_code, 'screens': screens, 'links': links, 'command': [executable.name, *command[1:]]}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
 
@@ -760,6 +769,26 @@ def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
     return result
 
 
+def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
+    """A LAN match between two copies of the game on this PC, through a stand-in tunnel or over the network
+    (lan_match.py)."""
+    if game_running():
+        raise RuntimeError('Company of Heroes is running. Runtime tests never start beside it; close it first.')
+    if check_deployment:
+        deployment_ok()
+    now = datetime.now(timezone.utc)
+    run_id = now.strftime('%Y%m%dT%H%M%SZ') + f'-lan-{mode}'
+    run_dir = RUNS / run_id
+    for folder in ('logs', 'screens'):
+        (run_dir / folder).mkdir(parents=True)
+    with lan_match.MatchFiles(profile(), executable) as files:
+        result = lan_match.play(mode, files, run_dir, 'L' + now.strftime('%H%M%S'), SYNC_ERRORS)
+    result = {'run_id': run_id, 'deployment_checked': check_deployment, 'executable': executable.name,
+              'crash_reporters_closed': close_crash_reporters(now), **result}
+    (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    return result
+
+
 def speed_value(text: str) -> int:
     if not text.isdigit() or not 1 <= int(text) <= MAX_SPEED:
         raise argparse.ArgumentTypeError(f'give a whole number from 1 (real time) to {MAX_SPEED}')
@@ -779,6 +808,13 @@ def game_option(text: str) -> tuple[str, int]:
     if not match:
         raise argparse.ArgumentTypeError('give ID=VALUE, a four-letter option id and a whole number, for example SLOC=1')
     return match[1], int(match[2])
+
+
+def installed_mod(text: str) -> str:
+    """A mod whose descriptor stands in the game folder, or the original game."""
+    if text != STOCK_GAME and not (re.fullmatch(r'\w+', text) and (GAME / f'{text}.module').is_file()):
+        raise argparse.ArgumentTypeError(f'no {text}.module in the game folder; "{STOCK_GAME}" is the original game')
+    return text
 
 
 def recording_name(text: str) -> str:
@@ -828,8 +864,12 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument('--frontend-screens', type=seconds_list, metavar='SECONDS',
                         help='instead of a case: start the real front end and capture it at these seconds (comma-separated)')
     parser.add_argument('--movies', action='store_true', help='with --frontend-screens: let the intro movies play')
+    parser.add_argument('--mod', type=installed_mod, default=None, metavar='NAME',
+                        help=f'with --frontend-screens: start another installed mod, or "{STOCK_GAME}" for the original game (default: Hedgefire)')
     parser.add_argument('--lobby', action='store_true',
                         help='instead of a case: drive the real front end to the skirmish lobby by posted clicks and capture it with every dropdown open')
+    parser.add_argument('--lan', choices=['tunnel', 'plain'],
+                        help='instead of a case: a LAN match between two copies on this PC, through a stand-in for a RustDesk tunnel, or over the network')
     parser.add_argument('--map', default=None,
                         help=f'multiplayer scenario name (default: {DEFAULT_MAP}, or {TEAM_MAP} with --ally-race)')
     parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')
@@ -862,12 +902,13 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         parser.error('--playback goes with a case only: the recording carries its options and win condition')
     if args.record is not None and args.case is None:
         parser.error('--record goes with a case')
-    if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens, args.lobby or None)) != 1:
-        parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS, --lobby')
+    if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens, args.lobby or None, args.lan)) != 1:
+        parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS, --lobby, --lan MODE')
     if args.boots is not None and args.boots < 1:
         parser.error('--boots needs at least one start')
-    if args.movies and args.frontend_screens is None:
-        parser.error('--movies only goes with --frontend-screens')
+    if (args.movies or args.mod) and args.frontend_screens is None:
+        parser.error('--movies and --mod only go with --frontend-screens')
+    args.mod = args.mod or 'Hedgefire'
     return args
 
 
@@ -886,9 +927,11 @@ def main() -> int:
         if not game_running():
             restore_size(configuration(), DISPLAY_RECORD)  # left by a scene whose runner was killed
         if args.frontend_screens is not None:
-            result = frontend(args.frontend_screens, args.movies, not args.no_deployment_check, executable=executable)
+            result = frontend(args.frontend_screens, args.movies, not args.no_deployment_check, executable=executable, mod=args.mod)
         elif args.lobby:
             result = lobby(not args.no_deployment_check, executable=executable)
+        elif args.lan is not None:
+            result = lan(args.lan, not args.no_deployment_check, executable=executable)
         elif args.play is not None:
             result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race,
                           args.game_option, args.win_condition, executable=executable)

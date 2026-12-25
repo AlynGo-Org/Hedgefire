@@ -1,0 +1,9 @@
+-- The clock of the harness's LAN match (scripts/lan_match.py): each copy prints the game's time once a game second, and
+-- the runner, which sees when a line appears, has the pace. It changes nothing, so the copies stay in step.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+function TZ_LanClock()
+	TZ_Log("clock", tostring(World_GetGameTime()))
+end
+Rule_AddInterval(TZ_LanClock, 1)
