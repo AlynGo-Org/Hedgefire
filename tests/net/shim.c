@@ -17,6 +17,7 @@
 #include <string.h>
 
 enum { GAME_PORT = 6112, DIAL_FIRST = 6121, DIAL_LAST = 6127, HEAD_BYTES = 24 };
+enum { BY_NAME = 0, BIND = 2, RECVFROM = 17, SENDTO = 20 }; /* Winsock's numbers, by which the program asks for these */
 
 typedef int(WSAAPI *BindFunction)(SOCKET, const struct sockaddr *, int);
 typedef int(WSAAPI *SendToFunction)(SOCKET, const char *, int, int, const struct sockaddr *, int);
@@ -34,8 +35,8 @@ static int udp_port, listen_port, dial_port;
 static WCHAR documents[MAX_PATH];
 static FILE *datagrams;
 
-/* The import slot of `name` from `dll` in a loaded module, or NULL. */
-static void **import_slot(HMODULE module, const char *dll, const char *name) {
+/* The slot of an import from `dll` in a loaded module, which asks for it by number (`ordinal`) or by name; or NULL. */
+static void **import_slot(HMODULE module, const char *dll, const char *name, WORD ordinal) {
     unsigned char *base = (unsigned char *)module;
     IMAGE_NT_HEADERS32 *headers = (IMAGE_NT_HEADERS32 *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
     IMAGE_IMPORT_DESCRIPTOR *entry =
@@ -45,16 +46,16 @@ static void **import_slot(HMODULE module, const char *dll, const char *name) {
         IMAGE_THUNK_DATA32 *asked = (IMAGE_THUNK_DATA32 *)(base + entry->OriginalFirstThunk);
         void **slot = (void **)(base + entry->FirstThunk);
         for (; asked->u1.AddressOfData; asked++, slot++)
-            if (!IMAGE_SNAP_BY_ORDINAL32(asked->u1.Ordinal) &&
-                !strcmp((char *)((IMAGE_IMPORT_BY_NAME *)(base + asked->u1.AddressOfData))->Name, name))
+            if (IMAGE_SNAP_BY_ORDINAL32(asked->u1.Ordinal) ? IMAGE_ORDINAL32(asked->u1.Ordinal) == ordinal
+                                                           : !strcmp((char *)((IMAGE_IMPORT_BY_NAME *)(base + asked->u1.AddressOfData))->Name, name))
                 return slot;
     }
     return NULL;
 }
 
 /* Point the slot at `with`; returns what it held, or NULL when the module does not import the name. */
-static void *redirect(HMODULE module, const char *dll, const char *name, void *with) {
-    void **slot = module ? import_slot(module, dll, name) : NULL;
+static void *redirect(HMODULE module, const char *dll, const char *name, WORD ordinal, void *with) {
+    void **slot = module ? import_slot(module, dll, name, ordinal) : NULL;
     DWORD before;
     if (!slot || !VirtualProtect(slot, sizeof *slot, PAGE_READWRITE, &before)) return NULL;
     void *held = *slot;
@@ -115,9 +116,9 @@ static int WSAAPI layer_connect(SOCKET s, const struct sockaddr *name, int lengt
 static HMODULE WINAPI program_load(LPCSTR name) {
     HMODULE module = real_load(name);
     if (module && name && strstr(name, "HedgefireNet.dll")) {
-        void *held = redirect(module, "ws2_32.dll", "connect", (void *)layer_connect);
+        void *held = redirect(module, "ws2_32.dll", "connect", BY_NAME, (void *)layer_connect);
         if (held && held != (void *)layer_connect) real_connect = (BindFunction)held;
-        redirect(module, "ws2_32.dll", "bind", (void *)layer_bind);
+        redirect(module, "ws2_32.dll", "bind", BY_NAME, (void *)layer_bind);
     }
     return module;
 }
@@ -145,11 +146,11 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved) {
     listen_port = number("HF_LAN_LISTEN");
     dial_port = number("HF_LAN_DIAL");
     if (GetEnvironmentVariableA("HF_LAN_DATAGRAMS", path, sizeof path)) datagrams = fopen(path, "w");
-    real_bind = (BindFunction)redirect(program, "ws2_32.dll", "bind", (void *)program_bind);
-    real_sendto = (SendToFunction)redirect(program, "ws2_32.dll", "sendto", (void *)program_sendto);
-    real_recvfrom = (RecvFromFunction)redirect(program, "ws2_32.dll", "recvfrom", (void *)program_recvfrom);
-    real_load = (LoadLibraryFunction)redirect(program, "kernel32.dll", "LoadLibraryA", (void *)program_load);
+    real_bind = (BindFunction)redirect(program, "ws2_32.dll", "bind", BIND, (void *)program_bind);
+    real_sendto = (SendToFunction)redirect(program, "ws2_32.dll", "sendto", SENDTO, (void *)program_sendto);
+    real_recvfrom = (RecvFromFunction)redirect(program, "ws2_32.dll", "recvfrom", RECVFROM, (void *)program_recvfrom);
+    real_load = (LoadLibraryFunction)redirect(program, "kernel32.dll", "LoadLibraryA", BY_NAME, (void *)program_load);
     if (GetEnvironmentVariableW(L"HF_LAN_DOCS", documents, MAX_PATH))
-        real_folder = (FolderFunction)redirect(GetModuleHandleA("Platform.dll"), "shell32.dll", "SHGetFolderPathW", (void *)program_folder);
+        real_folder = (FolderFunction)redirect(GetModuleHandleA("Platform.dll"), "shell32.dll", "SHGetFolderPathW", BY_NAME, (void *)program_folder);
     return real_bind && real_sendto && real_recvfrom && real_load;
 }

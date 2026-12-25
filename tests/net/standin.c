@@ -7,6 +7,7 @@
    Lines it reads:                                     Lines it prints:
      seek             broadcast as the menus do          library 0|1       whether the link layer loaded
      reply            broadcast as a hosting game does   from IP:PORT KIND  the first datagram of a kind from an address
+     parts            the same, too long for a datagram
      flow IP SECONDS  40 numbered datagrams a second     flow sent= answered= twice= median= worst= loop=
      flood IP COUNT   as many large ones at once         flood took=MS
      outside IP       one datagram from other code       outside RESULT
@@ -19,7 +20,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { GAME_PORT = 6112, BUFFER = 1444, HEADER = 11, SEEK = 1, SEEK_REPLY = 4, DATA = 9 };
+enum { GAME_PORT = 6112, BUFFER = 1444, HEADER = 11, SEEK = 1, SEEK_REPLY = 4, DATA = 9, FRAG = 16 };
 enum { FLOW_GAP_MS = 25, FLOW_SMALL = 60, FLOW_LARGE = 1439, FLOW_LARGE_EVERY = 40, FLOW_WAIT_MS = 4000, FLOW_MOST = 8000 };
 
 typedef int(WSAAPI *SendToFunction)(SOCKET, const char *, int, int, const struct sockaddr *, int);
@@ -78,6 +79,24 @@ static void broadcast(int kind, int size) {
     transport_sendto(game, out, message(out, kind, size), 0, (struct sockaddr *)&all, sizeof all);
 }
 
+/* A long message goes out in parts: its number (u32), the part's index, their count, the part's length (u16), its bytes.
+   These are as long as the game's own (2026-12-25). The second one's first byte would mean `seek` if it were a type. */
+static void broadcast_parts(void) {
+    enum { PART = 757, BEFORE = 9 };
+    const uint16_t length = PART;
+    struct sockaddr_in all = address(INADDR_BROADCAST);
+    for (char index = 0; index < 2; index++) {
+        char out[BUFFER];
+        int size = message(out, FRAG, 10 + BEFORE + PART);
+        out[11] = 1;
+        out[15] = index;
+        out[16] = 2;
+        memcpy(out + 17, &length, 2);
+        out[10 + BEFORE] = index ? SEEK : SEEK_REPLY;
+        transport_sendto(game, out, size, 0, (struct sockaddr *)&all, sizeof all);
+    }
+}
+
 static void note(const struct sockaddr_in *from, int kind) {
     for (int i = 0; i < seen_count; i++)
         if (seen[i].ip == from->sin_addr.s_addr && seen[i].port == from->sin_port && seen[i].kind == kind) return;
@@ -132,6 +151,7 @@ static int command(char *line, uint32_t now) {
     if (!strcmp(line, "quit")) return 0;
     if (!strcmp(line, "seek")) broadcast(SEEK, 19);
     else if (!strcmp(line, "reply")) broadcast(SEEK_REPLY, 900);
+    else if (!strcmp(line, "parts")) broadcast_parts();
     else if (sscanf(line, "flow %63s %lf", ip, &seconds) == 2) {
         memset(&flow, 0, sizeof flow);
         flow.on = 1;

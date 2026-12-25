@@ -27,7 +27,7 @@ import unittest
 from pathlib import Path
 
 from tunnel_standin import Tunnel
-from zig_build import KIT, compile_c
+from zig_build import KIT, compile_c, import_library
 
 LIBRARY_SOURCES = sorted((KIT / 'net').glob('*.c'))
 TEST_SOURCES = KIT / 'tests' / 'net'
@@ -51,7 +51,8 @@ class Programs:
                 (folder / 'Hedgefire').mkdir()
                 compile_c([TEST_SOURCES / 'debug.c'], folder / 'Debug.dll', libraries=())
                 compile_c([TEST_SOURCES / 'shim.c'], folder / 'HedgefireLanShim.dll')
-                compile_c([TEST_SOURCES / 'standin.c'], folder / 'standin.exe', shared=False, libraries=('ws2_32', 'winmm'))
+                import_library(TEST_SOURCES / 'game-winsock.def', folder / 'game-winsock.a')
+                compile_c([TEST_SOURCES / 'standin.c', folder / 'game-winsock.a'], folder / 'standin.exe', shared=False, libraries=('ws2_32', 'winmm'))
                 if LIBRARY_SOURCES:
                     compile_c(LIBRARY_SOURCES, folder / 'Hedgefire' / 'HedgefireNet.dll')
                 cls.folder = folder
@@ -311,6 +312,13 @@ class LinkLayerTests(unittest.TestCase):
         host.expect('^log Hedgefire link - down', 5)
         time.sleep(8)
         self.assertEqual(len(tunnel.attempts), 1, 'a game back in the menus dialled again')
+
+    def test_a_reply_in_parts_is_hosting_too(self):
+        # With many options in the lobby the game's reply is longer than a datagram and goes out in parts.
+        self.tunnel()
+        host, friend = self.game(0), self.game(1)
+        host.say('parts')
+        friend.expect('^log Hedgefire link - up', 5)
 
     def test_a_friend_who_starts_later_appears_within_ten_seconds(self):
         tunnel = self.tunnel()

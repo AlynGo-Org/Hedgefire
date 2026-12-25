@@ -15,6 +15,9 @@
    Relic's old online service, keeps Winsock's own. */
 enum { TRANSPORT_FROM = 0xE0000, TRANSPORT_TO = 0xE4000 };
 
+/* The executable asks Winsock for the two by these numbers, which have been theirs since Winsock 1.1, and not by name. */
+enum { RECVFROM = 17, SENDTO = 20 };
+
 typedef int(WSAAPI *SendTo)(SOCKET, const char *, int, int, const struct sockaddr *, int);
 typedef int(WSAAPI *RecvFrom)(SOCKET, char *, int, int, struct sockaddr *, int *);
 
@@ -74,8 +77,8 @@ static int WSAAPI link_recvfrom(SOCKET s, char *data, int room, int flags, struc
     return next_recvfrom(s, data, room, flags, from, length);
 }
 
-/* Where the executable keeps the address of a Winsock function it calls, or NULL when it calls none of that name. */
-static void **import_slot(const char *name) {
+/* Where the executable keeps the address of the Winsock function with this number, or NULL when it asks for none. */
+static void **import_slot(WORD number) {
     unsigned char *base = (unsigned char *)image;
     IMAGE_NT_HEADERS32 *headers = (IMAGE_NT_HEADERS32 *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
     IMAGE_IMPORT_DESCRIPTOR *entry =
@@ -85,9 +88,7 @@ static void **import_slot(const char *name) {
         IMAGE_THUNK_DATA32 *asked = (IMAGE_THUNK_DATA32 *)(base + entry->OriginalFirstThunk);
         void **slot = (void **)(base + entry->FirstThunk);
         for (; asked->u1.AddressOfData; asked++, slot++)
-            if (!IMAGE_SNAP_BY_ORDINAL32(asked->u1.Ordinal) &&
-                !strcmp((char *)((IMAGE_IMPORT_BY_NAME *)(base + asked->u1.AddressOfData))->Name, name))
-                return slot;
+            if (asked->u1.Ordinal == (IMAGE_ORDINAL_FLAG32 | number)) return slot;
     }
     return NULL;
 }
@@ -125,7 +126,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved) {
     if (reason != DLL_PROCESS_ATTACH) return TRUE;
     DisableThreadLibraryCalls(instance);
     image = (uintptr_t)GetModuleHandleW(NULL);
-    void **sendto_slot = import_slot("sendto"), **recvfrom_slot = import_slot("recvfrom");
+    void **sendto_slot = import_slot(SENDTO), **recvfrom_slot = import_slot(RECVFROM);
     if (!sendto_slot || !recvfrom_slot) return FALSE; /* not the executable this was made for */
     HfGreeting own = {HF_PROTOCOL, game_version(), random_number()};
     InitializeCriticalSection(&one_at_a_time);

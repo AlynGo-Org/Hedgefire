@@ -1,0 +1,7 @@
+; The game's executable asks Winsock for these by number, not by name. The stand-in does the same: whoever looks into its
+; import table (tests/net/shim.c, net/library.c) meets there what stands in the game's.
+LIBRARY WS2_32.dll
+EXPORTS
+    bind@12 @2 NONAME
+    recvfrom@24 @17 NONAME
+    sendto@24 @20 NONAME
