@@ -40,7 +40,7 @@ typedef struct { uint32_t ip; int length; uint8_t bytes[HF_DATAGRAM_MAX]; } Data
 static HfGreeting self;
 static Slot slots[SLOTS];                 /* the dialled ones first */
 static SOCKET listeners[2] = {INVALID_SOCKET, INVALID_SOCKET};
-static struct { uint64_t number, seen; } callers[ACCEPTED]; /* whose address 127.77.2.(index + 1) is */
+static struct { uint64_t number, seen; } callers[ACCEPTED]; /* whose 127.77.2.(index + 1) is, and when it was last in use */
 static Datagram waiting[WAITING];
 static int first, count;
 static bool started, hosting;
@@ -118,34 +118,46 @@ static void down(Slot *slot, HfState before, HfEnd why, uint64_t now) {
     if (before == HF_UP) lost(slot, why);
     else refused(slot, why);
     slot->told = before == HF_UP ? HF_FINE : why;
-    if (slot >= slots + DIALLED) slot->ip = 0;
-    else if (slot->was_up) {
+    if (slot >= slots + DIALLED) {
+        if (before == HF_UP) callers[(slot->ip & 255) - 1].seen = now;
+        slot->ip = 0;
+    } else if (slot->was_up) {
         unsigned last = sizeof AFTER_LOSS_MS / sizeof *AFTER_LOSS_MS - 1;
         slot->dial = now + AFTER_LOSS_MS[slot->losses < last ? slot->losses : last];
         slot->losses++;
     }
 }
 
-/* The same friend on a new tunnel keeps the address the game knows; a new friend gets the one unused the longest. */
+static uint32_t caller_ip(int index) { return ACCEPTED_NET | (uint32_t)(index + 1); }
+
+/* The other accepted slot that has this address now, or NULL. */
+static Slot *holder(uint32_t ip, const Slot *besides) {
+    for (Slot *slot = slots + DIALLED; slot < slots + SLOTS; slot++)
+        if (slot != besides && slot->ip == ip) return slot;
+    return NULL;
+}
+
+/* The same game on a new tunnel keeps the address this one knows it by. A new game gets the address that is free the
+   longest: there are as many as slots, so that one is always free, a link in use never loses its own, and one that was
+   lost a moment ago is the last to lose it. */
 static uint32_t address_of_caller(Slot *slot, uint64_t now) {
     uint64_t number = slot->link.peer.number;
-    int mine = 0;
+    int mine = -1;
     for (int i = 0; i < ACCEPTED; i++) {
         if (callers[i].number == number) {
             mine = i;
             break;
         }
-        if (callers[i].seen < callers[mine].seen) mine = i;
+        if (!holder(caller_ip(i), slot) && (mine < 0 || callers[i].seen < callers[mine].seen)) mine = i;
     }
-    uint32_t ip = ACCEPTED_NET | (uint32_t)(mine + 1);
-    for (Slot *other = slots + DIALLED; other < slots + SLOTS; other++)
-        if (other != slot && other->ip == ip) {
-            hf_link_close(&other->link); /* its tunnel died without a word */
-            other->ip = 0;
-        }
+    Slot *before = holder(caller_ip(mine), slot);
+    if (before) { /* the same game: its old tunnel died without a word */
+        hf_link_close(&before->link);
+        before->ip = 0;
+    }
     callers[mine].number = number;
     callers[mine].seen = now;
-    return ip;
+    return caller_ip(mine);
 }
 
 static void up(Slot *slot, uint64_t now) {

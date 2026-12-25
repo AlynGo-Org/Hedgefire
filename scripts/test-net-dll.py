@@ -435,6 +435,39 @@ class LinkLayerTests(unittest.TestCase):
         self.assertFalse(old.read(3), 'the first tunnel of the same game stayed')
         self.assertTrue(new.read(1.5) and other.read(1.5))
 
+    def test_a_live_link_keeps_its_address_whoever_calls(self):
+        friend = self.game(1)
+        playing = self.caller(friend.listen).greet(300)
+        friend.expect(r'^log Hedgefire link - up: 127\.77\.2\.1', 5)
+        for number in range(301, 312):  # another game that is started again and again
+            began = time.monotonic()
+            passing = self.caller(friend.listen).greet(number)
+            friend.expect('^log Hedgefire link - up', 5, began)
+            passing.socket.close()
+            friend.expect('^log Hedgefire link - down', 5, began)
+        self.assertEqual(len(friend.lines(r'^log Hedgefire link - up: 127\.77\.2\.1,')), 1, friend.text())
+        self.assertTrue(playing.read(1.5), 'the live link was closed for a new caller')
+
+    def test_a_link_lost_a_moment_ago_keeps_its_address_too(self):
+        friend = self.game(1)
+        playing = self.caller(friend.listen).greet(400)
+        friend.expect(r'^log Hedgefire link - up: 127\.77\.2\.1', 5)
+        for number in range(401, 408):  # the other seven addresses have all been used since
+            began = time.monotonic()
+            passing = self.caller(friend.listen).greet(number)
+            friend.expect('^log Hedgefire link - up', 5, began)
+            passing.socket.close()
+            friend.expect('^log Hedgefire link - down', 5, began)
+        began = time.monotonic()
+        playing.socket.close()
+        friend.expect(r'^log Hedgefire link - down: 127\.77\.2\.1,', 5, began)
+        self.caller(friend.listen).greet(500)
+        taken = friend.expect(r'^log Hedgefire link - up: ([\d.]+)', 5, began)[1][1]
+        self.assertNotEqual(taken, '127.77.2.1', 'a new game took the address of a match that waits for its player')
+        began = time.monotonic()
+        self.caller(friend.listen).greet(400)
+        friend.expect(r'^log Hedgefire link - up: 127\.77\.2\.1,', 5, began)
+
     def test_the_ninth_caller_is_turned_away(self):
         friend = self.game(1)
         callers = [self.caller(friend.listen).greet(100 + number) for number in range(8)]
