@@ -249,3 +249,9 @@ Raised by the owner in the US `company_commanders` scene, with all 30 command po
 
 **Found while testing, fixed on 2026-12-24:** the Panzer Elite's 120 mm mortar. A team whose airburst fuze was switched while it fired
 obeyed no order any more, by Blitzkrieg's own data ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#the-120-mm-mortars-fuze)); the AI uses the fuze since.
+
+## Requests of 2026-12-25
+
+| # | Request | Design | Status |
+| --- | --- | --- | --- |
+| 1 | Playing with friends over the internet without Tailscale, with RustDesk as the only tool, by changing the game's own network layer | [rustdesk-play.md](rustdesk-play.md) | Approved 2026-12-25 after a trial on two PCs; being built ([plan](plans/2026-12-25-rustdesk-play.md)) |

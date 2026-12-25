@@ -53,9 +53,10 @@ Goals:
    menu, icons, intro, mod name.
 5. One command in `_Modding` builds a release; publishing it needs the owner's go-ahead.
 
-Non-goals: Steam builds; distributing the base game or any original game file; matchmaking or LAN
-tunnelling; other operating systems; code signing (friends accept the SmartScreen prompt once);
-a Persian UI for now.
+Non-goals: Steam builds; distributing the base game or any original game file; matchmaking; other
+operating systems; code signing (friends accept the SmartScreen prompt once); a Persian UI for now.
+LAN tunnelling was one until 2026-12-25, when the owner approved playing over RustDesk
+([rustdesk-play.md](rustdesk-play.md)).
 
 Anti-goals (failure even if everything else works):
 

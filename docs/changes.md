@@ -128,6 +128,7 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Decided | Details |
 | --- | --- | --- |
+| Friends play over the internet with RustDesk alone: the game speaks to RustDesk's tunnel itself, and the launcher opens the tunnels | 2026-12-25 | [rustdesk-play.md](rustdesk-play.md) |
 | Special capabilities offered in the commander trees, as Blitzkrieg does; options added on request | 2026-11-26 | to be designed |
 | A river multiplayer map | 2026-11-09 | [river-map-design.md](river-map-design.md) |
 
