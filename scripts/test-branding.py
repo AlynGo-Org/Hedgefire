@@ -7,7 +7,9 @@ import random
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -171,21 +173,22 @@ class BrandingTests(unittest.TestCase):
 class GameRunningTests(unittest.TestCase):
     """Hedgefire's own executable counts as the game, as RelicCOH.exe does (docs/game-options.md)."""
 
-    @staticmethod
-    def tasklist(rows):
-        return subprocess.CompletedProcess(args=[], returncode=0, stdout=rows, stderr='')
-
-    def test_the_stock_executable_is_the_game(self):
-        with patch.object(branding.subprocess, 'run', return_value=self.tasklist('"RelicCOH.exe","4242","Console","1","900,000 K"\n')):
-            self.assertTrue(branding.game_running())
-
-    def test_hedgefire_executable_is_the_game(self):
-        with patch.object(branding.subprocess, 'run', return_value=self.tasklist('"HedgefireCOH.exe","4243","Console","1","900,000 K"\n')):
-            self.assertTrue(branding.game_running())
+    def test_the_games_executables_are_the_game(self):
+        for name in ('RelicCOH.exe', 'reliccoh.EXE', 'RelicCOH.exe.original', 'HedgefireCOH.exe'):
+            with self.subTest(name=name), patch.object(branding, 'running_programs', return_value={'explorer.exe', name.lower()}):
+                self.assertTrue(branding.game_running())
 
     def test_nothing_running(self):
-        with patch.object(branding.subprocess, 'run', return_value=self.tasklist('INFO: No tasks are running which match the specified criteria.\n')):
+        with patch.object(branding, 'running_programs', return_value={'explorer.exe', 'reliccoh.exe.config'}):
             self.assertFalse(branding.game_running())
+
+    def test_windows_is_asked_directly_and_answers_at_once(self):
+        # tasklist.exe hung for minutes with a thousand processes on a busy computer (2026-12-25), and Play with it.
+        began = time.monotonic()
+        with patch.object(subprocess, 'Popen', side_effect=AssertionError('no other program is started')):
+            programs = branding.running_programs()
+        self.assertIn(Path(sys.executable).name.lower(), programs)
+        self.assertLess(time.monotonic() - began, 5)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,8 @@
 """Select and install the approved cosmetic variants before launching CoH."""
 from __future__ import annotations
 from contextlib import contextmanager
+import ctypes
+from ctypes import wintypes
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -8,7 +10,6 @@ import os
 from pathlib import Path
 import random
 import shutil
-import subprocess
 import tempfile
 
 KIT = Path(__file__).resolve().parents[1]
@@ -130,11 +131,38 @@ def verify_active(mod_root=MOD, state_file=STATE):
 GAME_EXECUTABLES = ('RelicCOH.exe', 'RelicCOH.exe.original', 'HedgefireCOH.exe')
 
 
+class ProcessEntry(ctypes.Structure):
+    """PROCESSENTRY32W, one program of a snapshot."""
+    _fields_ = [('dwSize', wintypes.DWORD), ('cntUsage', wintypes.DWORD), ('th32ProcessID', wintypes.DWORD),
+                ('th32DefaultHeapID', ctypes.c_size_t), ('th32ModuleID', wintypes.DWORD), ('cntThreads', wintypes.DWORD),
+                ('th32ParentProcessID', wintypes.DWORD), ('pcPriClassBase', wintypes.LONG), ('dwFlags', wintypes.DWORD),
+                ('szExeFile', wintypes.WCHAR * 260)]
+
+
+def running_programs() -> set[str]:
+    """The file names, in lower case, of every running program, from Windows' own snapshot. tasklist.exe, asked until
+    2026-12-25, hung for minutes with a thousand processes on a busy computer."""
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+    kernel.Process32FirstW.argtypes = kernel.Process32NextW.argtypes = [wintypes.HANDLE, ctypes.POINTER(ProcessEntry)]
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    snapshot = kernel.CreateToolhelp32Snapshot(2, 0)  # TH32CS_SNAPPROCESS
+    if snapshot == wintypes.HANDLE(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        names, entry = set(), ProcessEntry(dwSize=ctypes.sizeof(ProcessEntry))
+        more = kernel.Process32FirstW(snapshot, ctypes.byref(entry))
+        while more:
+            names.add(entry.szExeFile.lower())
+            more = kernel.Process32NextW(snapshot, ctypes.byref(entry))
+        return names
+    finally:
+        kernel.CloseHandle(snapshot)
+
+
 def game_running():
-    result = subprocess.run(['tasklist.exe', '/FO', 'CSV', '/NH'],
-                            capture_output=True, text=True, check=True, creationflags=subprocess.CREATE_NO_WINDOW)
-    listed = result.stdout.lower()
-    return any(f'"{name.lower()}"' in listed for name in GAME_EXECUTABLES)
+    running = running_programs()
+    return any(name.lower() in running for name in GAME_EXECUTABLES)
 
 
 @contextmanager
