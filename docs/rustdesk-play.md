@@ -1,7 +1,8 @@
 # Playing over RustDesk
 
-Status: **approved by the owner on 2026-12-25**, being built ([plan](plans/2026-12-25-rustdesk-play.md)). A
-throwaway trial showed the same day that it works ([what the trial showed](#what-the-trial-showed)).
+Status: **built on 2026-12-25** ([plan](plans/2026-12-25-rustdesk-play.md)), on the design the owner approved that day
+after a throwaway trial ([what the trial showed](#what-the-trial-showed)). Two copies on one PC play over a stand-in for
+RustDesk's tunnel ([verification](#verification)); real RustDesk between two PCs is the next check, and no release carries it yet.
 
 ## Intent
 
@@ -63,24 +64,14 @@ Once per friend:
 1. Both PCs run RustDesk 1.5.5 or newer. The friend's RustDesk has a permanent password, and the owner's
    remembers it (the *Remember password* tick at the first sign-in). Without that somebody at the friend's PC
    has to accept every new tunnel, and one lost during a match does not come back by itself.
-2. In the launcher the owner opens **Friends**, adds the friend's name and RustDesk ID, and presses
-   **Open tunnels**. RustDesk opens its *TCP tunneling* window for that friend.
+2. In the launcher the owner opens **Friends** (the button beside the gear), adds the friend's name and RustDesk ID,
+   and presses **Open tunnels**. RustDesk opens its *TCP tunneling* window for that friend.
 3. The launcher shows the two numbers to type there: local port `6121`, remote port `6112`; the host between
    them stays empty, for RustDesk fills in `localhost`. The second friend gets `6122`, and so on up to `6127`.
    RustDesk remembers the row.
 
 Every evening after that: the owner ticks who plays, presses **Open tunnels**, everybody starts Hedgefire,
 the owner hosts a LAN game and the friends join it from the list. The order does not matter.
-
-```text
- Friends                                                     x
- ------------------------------------------------------------
- [x] Friend one        123 456 789     port 6121   Tunnel open
- [ ] Friend two        234 567 891     port 6122   Closed
-     In RustDesk's window: local port 6122, remote port 6112, Add
-
- [ Add friend ]                              [ Open tunnels ]
-```
 
 ## Architecture
 
@@ -104,14 +95,17 @@ changes nothing above them:
   would hand it back to the game's own socket. Everything else goes to Winsock.
 - **Receiving.** Datagrams that came over a link are handed over first, then Winsock's.
 - Only calls from the game's own transport are served (`WinTransport`, `0x4E0000` to `0x4E4000`). Relic
-  Online's sockets keep the plain functions.
+  Online's sockets keep the plain functions. The game asks Winsock for the two calls by number (20 and 17), not by
+  name, and that is how the library finds them in the executable's import table.
 - All work runs on the game's network thread, which polls every 10 ms. Every socket is non-blocking, and
   there is no thread of its own.
 
 **Addresses.** The game knows a player by the address the packets come from. A friend on a tunnel the owner
 opened appears as `127.77.1.n:6112`, n being the local port minus 6120. The owner appears to a friend as
 `127.77.2.1:6112`. The address belongs to the port, or to the other game's random number, so it is the same
-again after the link was lost and made anew. The match then goes on without a new join.
+again after the link was lost and made anew. The match then goes on without a new join. When the owner starts the
+game again while the friend's keeps running, that is a new game with a new number: the friend sees it at
+`127.77.2.2`, and so on to `127.77.2.8`, always the address out of use the longest.
 
 **On the wire.** A greeting (the letters `HFNET`, a protocol number, the game version, a random number per
 start), then each datagram with its length in two bytes in front. A length of zero every second shows that
@@ -127,28 +121,37 @@ over 1444 bytes, which is the game's own receive buffer.
 
 **When it dials.** Only while this PC hosts, and only a port where a tunnel is open.
 
-- *Hosting* is read from the game's own broadcasts: it begins with a `seek_reply` (about 900 bytes) and ends
-  when the game sends a `seek` (19 bytes) again, which it does every five seconds in the menus and never
-  while it hosts or plays. A skirmish looks the same, so a solo game may dial too, if tunnels were left open.
-  The kind is read from the message itself, never from its size, for a `ping` has 19 bytes too: a datagram is
-  the letters `ThQT`, a four-byte nonce, then messages, each with its length in two bytes and its type in the
-  next one (1 `seek`, 4 `seek_reply`, 15 `ping`; the names' table is at `0x4BB7A0`, and 1 and 15 were read in
-  the game's own datagrams on 2026-12-25).
+- *Hosting* is read from the game's own broadcasts. It begins with a `seek_reply`, which the game sends as soon as
+  its lobby opens, asked or not, and ends when the game sends a `seek` again, which it does every five seconds in
+  the menus and never while it hosts or plays.
+- *A skirmish started from the menu is a hosted game too:* the engine opens the same lobby and announces it the same way,
+  with a match type (14) that a LAN game against computers has as well. So a solo game dials whatever tunnels were left
+  open, and a friend whose PC is on sees RustDesk's connection window. Closing the tunnels after the evening avoids it.
+- *The kind is read from the message itself*, never from its size, for a `ping` is as long as a `seek` (19 bytes). A
+  datagram is the letters `ThQT`, a four-byte nonce, then messages, each with its length in two bytes and its type in
+  the next one: 1 `seek`, 4 `seek_reply`, 15 `ping`, 16 `frag` (the names' table is at `0x4BB7A0`). A message too long
+  for one datagram goes out in parts, each a `frag` with its number, index, count and length in front of it. The
+  host's reply has 435 bytes at first and up to 2,500 once the lobby holds its options and players, so the type at the head
+  of a first part counts too (all of it read in the game's own broadcasts, 2026-12-25).
 - An open tunnel whose friend does not answer is tried every eight seconds. RustDesk repeats a message only
   after ten quiet seconds, so the owner sees it once. (Between two RustDesks of 1.5.5 or newer the attempts
   share one sign-in. An older one at the friend's end signs in each time and shows a message each time.)
 - A link that was up is dialled again after one second, then three, then every five seconds.
+- Two tunnels may lead to one friend, when a row was typed in another friend's window or an old one was left there. The
+  friend's game stays with the port that had it first, also while that link is lost, for as long as the engine waits for
+  the player; the other port's calls are turned away. When the first tunnel is closed, the other one takes over.
 - A port without a tunnel is refused by Windows itself and never reaches RustDesk.
 
 **When it waits.** Every copy tries to listen on port 6112 (TCP) of both local addresses, `127.0.0.1` and
 `::1`. RustDesk connects to `localhost`, for which Windows tries `::1` first: with only `127.0.0.1` waiting,
-each connection took 2.05 s, near RustDesk's limit of three; with both, 2.5 ms (measured 2026-12-25). If the
-port is taken on `127.0.0.1`, RustDesk holds it because someone gave a tunnel the same local number; the layer
-then dials it like the others. The owner did exactly that in the trial.
+each connection took 2.05 s, near RustDesk's limit of three; with both, 2.5 ms (measured 2026-12-25). The port is taken
+for this game alone, so that RustDesk cannot open the same one beside it. If it is taken on `127.0.0.1`, RustDesk holds
+it because someone gave a tunnel the same local number: the layer then dials it like the others and asks for it again
+every five seconds. The owner did exactly that in the trial.
 
 **Log.** Its lines go into the game's own log through the engine's `dbTimeStampedTracefAux`, starting with
-`Hedgefire link -`: waiting, link up with the friend's address, link lost and why, another version at the
-other end, and counts once a minute.
+`Hedgefire link -`: waiting, link up with the friend's address, link lost, why and what it had carried, another
+version at the other end, and counts once a minute.
 
 ### Loading it
 
@@ -170,7 +173,9 @@ the library puts its two functions into the executable's import table.
 - A button beside the settings gear opens it. It is for the PC that opens the tunnels; a friend never needs it.
 - One row per friend: a tick for who plays, name, RustDesk ID, the local port the launcher assigned, and
   *Tunnel open* or *Closed*. The state is read from Windows' list of listening ports, so looking never touches
-  a tunnel. A row whose tunnel is closed shows the two numbers to type.
+  a tunnel. A ticked row whose tunnel is closed shows the two numbers to type; when every ticked friend's tunnel
+  is open, a line says what comes next.
+- A nine-digit ID is taken however it was pasted, with spaces or in Persian digits. Seven friends fit, one per port.
 - **Open tunnels** opens `rustdesk://port-forward/<ID>` for every ticked friend whose port is not listening,
   one after another. That address and RustDesk's habit of restoring saved rows were read in RustDesk's 1.5.5
   source; they are tried with the owner at the PC, in the check with the second one
@@ -187,11 +192,12 @@ the library puts its two functions into the executable's import table.
 | RustDesk is not installed (nothing answers `rustdesk://`) | The panel says so |
 | The friend's PC or RustDesk is off | RustDesk's own message; the game keeps trying while it hosts |
 | The friend's game is not running yet | One message from RustDesk; the friend appears within ten seconds of starting the game |
-| No saved password for the friend | RustDesk asks for it, in a window behind the game: the first row of the panel's help says to save it once |
+| No saved password for the friend | RustDesk asks for it, in a window behind the game: while a tunnel is still closed, the panel says to connect once and let RustDesk remember it |
 | Tunnels are switched off in the friend's RustDesk (its security settings) | RustDesk's own message, "No permission of IP tunneling" |
 | The friend closes RustDesk's connection window | The game asks for a new tunnel and goes on |
 | The internet is lost during a match | The game waits and counts down from three minutes, as it does now |
 | Two versions of the link layer | The log names both versions; the link stays down |
+| Two tunnels lead to the same friend | The match goes through the first one; the log names both ports |
 | `HedgefireNet.dll` is missing or blocked | The game plays over LAN and Tailscale as today; the log has no `Hedgefire link` line |
 
 ## Safety
@@ -220,24 +226,19 @@ the library puts its two functions into the executable's import table.
   harness starts its own copy of the executable with the shim first in the import list; both files stand in
   the game's folder for the run only, and deploy and release never see them. The second copy on one PC uses
   the game's own `-multiple_instances` (`0x8CF93A`: with it the check for another copy is skipped).
+- The programs that stand in for the game in the quick tests ask Winsock by number as the game does
+  (`tests/net/game-winsock.def`, which `scripts/test-build-executable.py` compares with the executable). The first ones asked
+  by name, and so did the library: every case passed, and the library refused to load in the real game.
 
 ## Verification
 
-1. **Without the game, under a minute:** two small stand-ins that use a socket as the game does, joined by a
-   stand-in tunnel. Cases: calm line; 280 ms with jitter and stalls; a line cut for 12 s; two friends at
-   once; the friend starting later; hosting begins and ends; port 6112 taken; a wrong greeting, a wrong
-   length, half a frame, random bytes; a ninth caller. Each is seen to fail first.
-2. **Two copies on this PC:** a new `--lan` mode of `run-runtime-test.py`, driving the LAN lobby with posted
-   clicks and characters. It passes when the guest joins over the link, 60 seconds run at 7.5 or more of 8 simulation frames
-   a second, a 20 second cut is survived, and neither log has a sync error.
-3. **Two PCs over real RustDesk, before any friend is asked:** a 20 minute match; the second PC's internet
-   switched off for 45 seconds, so that RustDesk's own connection breaks; the friend's game started late,
-   counting RustDesk's messages; the relay script of today running at the same time. The owner opens the
-   tunnels; nothing drives RustDesk's windows.
-4. **What must stay the same:** starts of Hedgefire, the stock game and Blitzkrieg with and without the
-   file; a LAN game with no tunnel; the start-up check (`--boots 20`) before the release.
-5. **With the friends, before Tailscale goes:** RustDesk's delay to each regular friend measured, then one
-   match of three or more players over RustDesk played to its end.
+| | What | Result |
+| --- | --- | --- |
+| 1 | **Without the game, half a minute** (`scripts/test-net-dll.py`): two small stand-ins that use a socket as the game does, joined by a stand-in tunnel. Calm line; 280 ms with jitter and stalls; a line cut for 12 s; two friends at once; a friend starting later; hosting begins and ends; port 6112 taken; a wrong greeting, a wrong length, half a frame, random bytes; a ninth caller; two tunnels to one friend; a network without a tunnel and beside one | 27 cases pass; 31 rules broken once each in a copy, each caught by its case |
+| 2 | **Two copies on this PC** ([`--lan`](runtime-testing.md#the-lan-match)): the guest joins over the link, 60 seconds of play, a 20 second cut, 30 more | Without the library the guest never sees the game. With it, in four runs on 2026-12-25, the guest joined `127.77.2.1` 8 to 9 s after the host made the game, both ran 7.9 to 8.0 of 8 frames a second, the match went on 7 to 8 s after the line was back at 8.0 to 8.1, and there was no sync error |
+| 3 | **Two PCs over real RustDesk, before any friend is asked:** a 20 minute match; the second PC's internet switched off for 45 seconds, so that RustDesk's own connection breaks; the friend's game started late, counting RustDesk's messages; the relay script of today running at the same time. The owner opens the tunnels; nothing drives RustDesk's windows | Open |
+| 4 | **What must stay the same:** a match without a tunnel (`--lan plain`); starts of Hedgefire, the stock game and Blitzkrieg with and without the file; the start-up check (`--boots 20`) before the release | The guest joined `127.0.0.2`, no link came up, 8.0 of 8 frames a second on both, no sync error. All three games reach their menus with the library and without it, Hedgefire also with half of it (2026-12-25). `--boots 20` waits for the release |
+| 5 | **With the friends, before Tailscale goes:** RustDesk's delay to each regular friend measured, then one match of three or more players over RustDesk played to its end | Open |
 
 ## What the trial showed
 
@@ -287,16 +288,10 @@ point to be polished: it reads its settings from the environment and carries its
 
 ## Rollout
 
-1. Build, and verify steps 1 to 4.
+1. Build, and verify steps 1 to 4 (done but for step 3, which needs the owner and the second PC).
 2. The friends get it with the next release, which the release hold of 2026-11-22 still stops. Files handed
    over by hand do not last where the launcher is installed: at Play it removes files it does not know from
    `Hedgefire\`. An evening before the release therefore means starting the game without the launcher.
 3. The releases are public and carry it for everyone (owner, 2026-12-25). Nothing changes for a player who
    has no tunnel.
 4. Verification step 5. Until it has passed, nothing of the Tailscale setup is removed.
-
-## Left to the builder
-
-The library's file layout, how the greeting is laid out byte by byte, the look of the Friends panel within
-the launcher's present style, the wording of the messages, and how the harness finds its way through the LAN
-lobby.

@@ -33,8 +33,8 @@ A push and a release stay gated, as always. Everything else is a ruling, recorde
 - Log lines begin with `Hedgefire link -`, through `dbTimeStampedTracefAux` of `Debug.dll`.
 - The executable stays 2.604; `config/executable-patch.json` goes to version 4.
 - Friends' names and RustDesk IDs live in the launcher's settings only: not in a log, a report or the repository. No password is asked for.
-- **Tests never touch TCP 6112 or 6121 to 6127, nor UDP 6112 except in `--lan plain`:** the owner's own RustDesk may hold those ports with a real tunnel to a
-  friend. Test ports start at 20000.
+- **Tests never touch TCP 6112 or 6121 to 6127, nor UDP 6112:** the owner's own RustDesk may hold those ports with a real tunnel to a
+  friend. Test ports start at 20000, and every test program stands on a local address of its own.
 - The Tailscale setup, `RelicCOH.exe.original`, `WW2Mod.dll` and the other mods stay as they are.
 
 ## Measured before (2026-12-25)
@@ -96,23 +96,23 @@ What the spec implies and no obvious test covers, most likely first; each has it
   bytes of each broadcast).
 - `links.h`: `void hf_links_poll(uint64_t now)`, `bool hf_links_send(uint32_t ip, const void *data, int length)`, `int hf_links_take(void *out, int size, uint32_t *ip)`.
 
-- [ ] Pin the compiler: the ZIP of the trial, checked against ziglang.org's index (`b03f477a…562e`), unpacked to `tools/zig/`; provenance report as the other tools have.
-- [ ] Write the rig (shim, stand-in, log function, tunnel) and these cases in `test-net-dll.py`; every case has its own ports from 20000 and all run side by side:
+- [x] Pin the compiler: the ZIP of the trial, checked against ziglang.org's index (`b03f477a…562e`), unpacked to `tools/zig/`; provenance report as the other tools have.
+- [x] Write the rig (shim, stand-in, log function, tunnel) and these cases in `test-net-dll.py`; every case has its own ports from 20000 and all run side by side:
   - `test_the_two_games_hear_nothing_without_the_library` — the control: with no library, `reply` on one side brings no `from` line on the other in 3 s.
   - `test_a_datagram_and_its_answer_cross_the_tunnel` — 70 ms each way: the guest prints `from 127.77.2.1:6112 seek_reply`; `flow 127.77.2.1 6` answers every datagram, none twice.
   - `test_another_caller_keeps_the_plain_functions` — `outside 127.77.2.1` never reaches the other side.
   - `test_a_library_cut_short_is_refused_without_a_dialog` — half the file: the stand-in prints `library 0` within 5 s and goes on.
-- [ ] Run `python -m unittest test-net-dll` from `scripts`: the first passes, the others fail (no library yet).
-- [ ] Write the library so far as these need it: one dialled and one accepted link, greeting, frames, the import table by name or ordinal, chaining to what
+- [x] Run `python -m unittest test-net-dll` from `scripts`: the first passes, the others fail (no library yet).
+- [x] Write the library so far as these need it: one dialled and one accepted link, greeting, frames, the import table by name or ordinal, chaining to what
   the slot held (so a function of the shim or of another program below stays in place).
-- [ ] All four pass. `build-net-dll.py --write`, then `--check` from a second folder gives the same bytes.
-- [ ] Commit: "Carry the game's datagrams over TCP to a local tunnel".
+- [x] All four pass. `build-net-dll.py --write`, then `--check` from a second folder gives the same bytes.
+- [x] Commit: "Carry the game's datagrams over TCP to a local tunnel".
 
 ### Task 2: The rules of a link
 
 **Files:** modify `net/wire.c`, `net/link.c`, `net/links.c`, `scripts/test-net-dll.py`.
 
-- [ ] Write the cases, each seen to fail:
+- [x] Write the cases, each seen to fail:
   - `test_only_a_host_dials` — no attempt at the tunnel in 4 s of `seek`; the first within 1 s of `reply`; after `seek` a lost link is not dialled in 8 s.
   - `test_a_friend_who_starts_later_appears_within_ten_seconds` — refused attempts begin 7.5 to 9 s apart; the friend's game is linked within 10 s of its start.
   - `test_a_bad_line_plays` — 140 ms each way, 25 ms jitter, a stall every 8 s: 99 % and more answered, none twice.
@@ -127,11 +127,11 @@ What the spec implies and no obvious test covers, most likely first; each has it
     connection, and the game receives nothing.
   - `test_half_a_frame_waits_for_the_rest` — a frame sent byte by byte arrives whole and once.
   - `test_the_ninth_caller_is_turned_away` — eight links stay up.
-- [ ] Implement `HfKind hf_kind(const uint8_t *datagram, int length)` (walks the messages; `HF_SEEK`, `HF_SEEK_REPLY`, `HF_OTHER`), the listeners, the rhythm, the
+- [x] Implement `HfKind hf_kind(const uint8_t *datagram, int length)` (walks the messages; `HF_SEEK`, `HF_SEEK_REPLY`, `HF_OTHER`), the listeners, the rhythm, the
   addresses by port and by the other game's number, the limits, the log lines of the spec, counts once a minute.
-- [ ] All cases pass three times in a row, the whole file in under a minute on an idle PC.
-- [ ] Put each of these back once and see its case fail: dialling without hosting, the 8 s, the frame limit, the address kept per number.
-- [ ] Commit: "Give the links their rhythm, their addresses and their limits".
+- [x] All cases pass three times in a row, the whole file in under a minute on an idle PC.
+- [x] Put each of these back once and see its case fail: dialling without hosting, the 8 s, the frame limit, the address kept per number.
+- [x] Commit: "Give the links their rhythm, their addresses and their limits".
 
 ### Task 3: A LAN match in the harness, red
 
@@ -144,31 +144,31 @@ What the spec implies and no obvious test covers, most likely first; each has it
 - Produces: `lan_match.match(mode: str, run_dir: Path) -> dict`, the run's `result.json`: steps with their second, pace, pings, link lines, sync errors, `passed`.
 - `tools\engine-venv\Scripts\python scripts\lan_test_executable.py SOURCE TARGET DLL SYMBOL`: a copy of the executable whose first import is `DLL`, code untouched.
 
-- [ ] Unit tests: the test executable, the shim and `localexec.lua` stand in the game folder during a run only, also when it fails; a foreign file of those names is refused;
+- [x] Unit tests: the test executable, the shim and `localexec.lua` stand in the game folder during a run only, also when it fails; a foreign file of those names is refused;
   the documents copies hold the owner's settings and activation but no saves, logs or recordings, and are gone afterwards; `--lan` is a mode of its own.
-- [ ] Write the match: two copies in windows of 1280 x 712, each with its own documents folder under the user's temporary folder (a longer path overflows a buffer of the
+- [x] Write the match: two copies in windows of 1280 x 712, each with its own documents folder under the user's temporary folder (a longer path overflows a buffer of the
   engine), driven through the lobby by posted clicks and characters at the places the trial found, each step waiting for the game's own log line and repeated when
   the click came too early.
-- [ ] `tunnel`: 71 ms each way; join over the link; 60 s of play; a 20 s cut; 30 s more. Pace from `pace.scar`, which prints the game's time every second.
-- [ ] Passes when: the guest joined `127.77.2.1`, both loaded, 7.5 frames a second or more before and after the cut, no sync error in either log, both games still up.
-- [ ] Run it on the deployment as it is. Expected: fails at "the guest sees the game", because nothing carries the match yet. Read in the shim's file that a hosting
+- [x] `tunnel`: 71 ms each way; join over the link; 60 s of play; a 20 s cut; 30 s more. Pace from `pace.scar`, which prints the game's time every second.
+- [x] Passes when: the guest joined `127.77.2.1`, both loaded, 7.5 frames a second or more before and after the cut, no sync error in either log, both games still up.
+- [x] Run it on the deployment as it is. Expected: fails at "the guest sees the game", because nothing carries the match yet. Read in the shim's file that a hosting
   game broadcasts kind 4 with nobody asking, and that the menus broadcast kind 1; correct `hf_kind` and its cases if not.
-- [ ] Commit: "Test a LAN match between two copies on one PC".
+- [x] Commit: "Test a LAN match between two copies on one PC".
 
 ### Task 4: The executable loads the library
 
 **Files:** create `scripts/templates/net-loader.asm`; modify `config/executable-patch.json`, `scripts/build-executable.py`, `scripts/test-build-executable.py`,
 `scripts/manage.py`, `scripts/test-manage.py`, `workspace/RelicCOH.exe`, `workspace/Hedgefire/HedgefireNet.dll`, `reports/executable.json`, `reports/net-dll.json`.
 
-- [ ] Config version 4, a `net` block: site `0x004E1538`, stock `6802020000`, to `load_net`; `library` `Hedgefire\HedgefireNet.dll` at section offset `0x220`;
+- [x] Config version 4, a `net` block: site `0x004E1538`, stock `6802020000`, to `load_net`; `library` `Hedgefire\HedgefireNet.dll` at section offset `0x220`;
   import `load_library` `0x0098D458`.
-- [ ] Tests, red first: `test_the_transports_start_loads_the_library` (the site jumps to `load_net`, which pushes the string's address, calls through the slot, pushes `0x202` and
+- [x] Tests, red first: `test_the_transports_start_loads_the_library` (the site jumps to `load_net`, which pushes the string's address, calls through the slot, pushes `0x202` and
   returns to `0x4E153D`); the lists of allowed changes and of relocation-free sites take the new one; `net_library_problems` names a missing library, one that is
   not the build, and sources changed since the build.
-- [ ] The routine at `0x1A0`, anchored as `construct_rows`; `manage.net_library_problems(library: Path, report: Path, sources: Path) -> list[str]`, used by `check`.
-- [ ] `build-executable.py --write`, `--check`; `build-net-dll.py --check`; `manage.py deploy`, `manage.py check`.
-- [ ] `run-runtime-test.py --lan tunnel` passes. Look at the lobby's and the match's captures.
-- [ ] Commit: "Let RelicCOH.exe load Hedgefire's link layer".
+- [x] The routine at `0x1A0`, anchored as `construct_rows`; `manage.net_library_problems(library: Path, report: Path, sources: Path) -> list[str]`, used by `check`.
+- [x] `build-executable.py --write`, `--check`; `build-net-dll.py --check`; `manage.py deploy`, `manage.py check`.
+- [x] `run-runtime-test.py --lan tunnel` passes. Look at the lobby's and the match's captures.
+- [x] Commit: "Let RelicCOH.exe load Hedgefire's link layer".
 
 ### Task 5: Friends in the launcher's core
 
@@ -182,34 +182,34 @@ What the spec implies and no obvious test covers, most likely first; each has it
 - `IRustDesk { bool IsInstalled(); void OpenTunnels(string rustDeskId); }`, `ITunnelPorts { IReadOnlySet<int> Listening(); }`, each with the system's own.
 - `SettingsStore.Update(Func<LauncherSettings, LauncherSettings> change) -> LauncherSettings`: reads, changes and writes under one lock.
 
-- [ ] Tests, red first: an ID with spaces or Persian digits is read as its nine digits, a custom ID (`[A-Za-z][\w-]{5,15}`) is kept, anything else refused, so that nothing
+- [x] Tests, red first: an ID with spaces or Persian digits is read as its nine digits, a custom ID (`[A-Za-z][\w-]{5,15}`) is kept, anything else refused, so that nothing
   else can reach the address; the first free port is given and a removed friend's port is given again; a settings file without friends loads; `Repair` gives a friend with a
   port outside the range or already taken a free one; Play's save after a change of friends keeps them, and the other way round; the address is
   `rustdesk://port-forward/123456789`; no friend's name or ID in the log.
-- [ ] Implement; the flow saves through `Update`.
-- [ ] `dotnet test launcher\Hedgefire.Launcher.slnx`. Commit: "Keep friends and their tunnel ports in the launcher's settings".
+- [x] Implement; the flow saves through `Update`.
+- [x] `dotnet test launcher\Hedgefire.Launcher.slnx`. Commit: "Keep friends and their tunnel ports in the launcher's settings".
 
 ### Task 6: The Friends panel
 
 **Files:** create `ViewModels/FriendsViewModel.cs`, `Views/FriendsView.axaml(.cs)`; modify `MainWindow.axaml`, `MainViewModel.cs`, `App.axaml`, `App.axaml.cs`, `Strings.resx`,
 `Screen.cs`; create `FriendsRenderTests.cs`.
 
-- [ ] Tests, red first, each state also rendered to `launcher/artifacts/ui`: no friends yet; two friends, one tunnel open, the other closed with its two numbers to type;
+- [x] Tests, red first, each state also rendered to `launcher/artifacts/ui`: no friends yet; two friends, one tunnel open, the other closed with its two numbers to type;
   seven friends, *Add friend* off; RustDesk missing, *Open tunnels* off with the reason; a wrong ID with its message; **Open tunnels** opens each ticked and closed
   friend once, also when pressed twice; an unticked friend is left alone; the state follows the listening ports while the panel is open; Escape closes the panel.
-- [ ] Build it in the style of the settings panel, opened by a button beside the gear.
-- [ ] Look at every picture: spacing, wording, the empty state, the longest name and ID, keyboard focus. Fix what a first-time reader would stumble over.
-- [ ] `dotnet test`, then `scripts/create-desktop-shortcut.ps1` publishes the development launcher. Commit: "Add the Friends panel that opens RustDesk's tunnels".
+- [x] Build it in the style of the settings panel, opened by a button beside the gear.
+- [x] Look at every picture: spacing, wording, the empty state, the longest name and ID, keyboard focus. Fix what a first-time reader would stumble over.
+- [x] `dotnet test`, then `scripts/create-desktop-shortcut.ps1` publishes the development launcher. Commit: "Add the Friends panel that opens RustDesk's tunnels".
 
 ### Task 7: What must stay the same, and the documents
 
 **Files:** modify `scripts/run-runtime-test.py` (`--mod NAME` with `--frontend-screens`), `docs/` (`rustdesk-play.md` as built, `runtime-testing.md`, `game-options.md`,
 `hedgefire-design.md`, `release.md`, `changes.md`, `roadmap.md`), `README.md`.
 
-- [ ] `--lan plain`: two copies without a tunnel meet over the PC's own network, as before, with the library loaded.
-- [ ] Hedgefire, the stock game and Blitzkrieg each reach their menu with the library and without it, and Hedgefire with half of it; the log says `waiting` or nothing.
-- [ ] Every suite and `--check` of what was touched; `check-identity.py --tracked`; the diff read once as its reviewer.
-- [ ] Documents; `changes.md` moves the line to the built ones. Commit: "Describe playing over RustDesk".
+- [x] `--lan plain`: two copies without a tunnel meet, as before, with the library loaded.
+- [x] Hedgefire, the stock game and Blitzkrieg each reach their menu with the library and without it, and Hedgefire with half of it; the log says `waiting` or nothing.
+- [x] Every suite and `--check` of what was touched; `check-identity.py --tracked`; the diff read once as its reviewer.
+- [x] Documents; `changes.md` moves the line to the built ones. Commit: "Describe playing over RustDesk".
 
 ### Task 8: With the owner, over real RustDesk (the checkpoint)
 
@@ -229,3 +229,30 @@ What the spec implies and no obvious test covers, most likely first; each has it
 6. **The start-up check (`--boots 20`) and the regression cases wait for the release**, as AGENTS.md says; this run makes its own cases only.
 
 ## Run record
+
+1. **Task 1:** red as planned (the control passed, the three others failed for want of the library), then green. The first compile on this PC took 196 s
+   for the compiler's own cache, every later one under 4.
+2. **Task 2:** the rules came in one go with task 1's code, so each was broken once afterwards in a copy (22 rules): all 22 cases failed as they should, one
+   only after its case was made sharper (the pauses after a loss).
+3. **Found by reading the code again:** a new caller could be given the address of a live link, or of a player lost a moment ago. Two cases, both red, then mended
+   (`c9db1e47`): 21 cases, 22 to 53 s, the PC being busy with another project's tests.
+4. **Task 5 and 6:** 133 core and 35 window tests; eleven rules of the friends' list broken once each, all caught. The panel's own review changed: the controls' accent to
+   the launcher's orange, the help only on rows that play and are closed, the hint to let RustDesk remember the password, what to do once all tunnels are open.
+5. **Waiting (19:35 to 20:48):** the owner played, so nothing was deployed and no test game started.
+6. **The first start of two real games found what no quick case could:** `RelicCOH.exe` asks Winsock for `sendto`, `recvfrom` and `bind` by number, the library and
+   the shim looked for names, and the tests' stand-in asked by name too. The library refused to load in the game, so it would have shipped dead. The
+   stand-in asks by number now (red: every case), then the library was mended (`b2a11969`).
+7. **Red** (`20261225T185603Z-lan-tunnel`): the guest never sees the host's game. Its file shows `seek_reply` with nobody asking, and longer ones in parts (`frag`),
+   for which a case came first, then the rule. **Green** (`20261225T190259Z-lan-tunnel`): 7.9 frames a second before the cut, 8.0 and 8.1 after it.
+8. **`--lan plain` was impossible as planned** (`20261225T191156Z-lan-plain`): the game's second copy on one address gets no port for broadcasts and sends none.
+   The shim makes a network of two out of local addresses instead; green in `20261225T192115Z-lan-plain`, 8.0 frames a second.
+9. **Found by asking what the owner's own PC would do:** the trial's tunnel on port 6112 still leads to the second PC; with the panel's port 6121 beside it,
+   two tunnels lead to one friend and took each other's place every second (two cases, both red). A game now stays with the port that had it first.
+10. **Does a solo game dial?** The harness's scripted skirmish announces nothing (`20261225T193445Z-smoke`), a skirmish from the menu does (`20261225T194218Z-lobby`),
+   as the design says. Telling the two lobbies apart was tried and given up: the match type in the announcement (14, `CLASSIC_COOP_SKIRMISH`) is also that of friends
+   against computers on a LAN (`UpdateMatchType`, `0x8888E0`), and a wrong guess there would lock friends out. It stays as approved; the tip is in the design.
+   For whoever takes it up: an empty slot has 29 bytes in the announcement, its 25th is 0 open, 1 closed, 2 a computer; as a match starts the engine closes
+   the open ones in a last announcement, so "nobody can join any more" could be read there.
+11. **Final build** (`e885046b…`, deployed): `--lan tunnel` in `20261225T200255Z`, 8.0 frames a second before the cut and 8.1 after it. The development launcher is
+   published and starts.
+12. **Seven starts to the menu** (`20261225T192633Z` to `193245Z`): Hedgefire, the stock game and Blitzkrieg with the library and without it, Hedgefire with half of it.

@@ -122,7 +122,8 @@ copies keep 7.5 of 8 simulation frames a second and neither log holds a sync err
 - **The pace** comes from `tests/runtime/lan/pace.scar`, which prints the game's time once a second in each copy.
 - `result.json` holds the steps with their seconds, the checks, the pings and the link layer's lines; `logs/` both
   copies' logs, `screens/` pictures of the list, the lobby and the match, and `*-broadcasts.txt` the first bytes of every
-  broadcast each copy sent.
+  broadcast each copy sent. On a scaled display the game fills only part of these pictures: the compatibility setting
+  that keeps Windows from scaling the game is kept by file name, for `RelicCOH.exe` alone.
 
 Its checks without the game: `python -m unittest test-lan-match test-net-dll` from `scripts`, and
 `..\tools\engine-venv\Scripts\python -m unittest test-lan-test-executable`.
