@@ -34,11 +34,12 @@ ENGINE_PYTHON = KIT / 'tools' / 'engine-venv' / 'Scripts' / 'python.exe'
 RUNTIME = KIT / 'tests' / 'runtime'
 
 # Ports of the tests alone: the player's own RustDesk may hold 6112 and 6121 to 6127 with a real tunnel to a friend.
-HOST = {'HF_LAN_UDP': '20901', 'HF_LAN_LISTEN': '20902', 'HF_LAN_DIAL': '20910'}
-GUEST = {'HF_LAN_UDP': '20903', 'HF_LAN_LISTEN': '20904', 'HF_LAN_DIAL': '20920'}
-# The plain match is a network of two inside this PC, each copy on an address of its own. By itself the game does not let two
-# copies on one address meet: the second cannot open the port for broadcasts and then sends none.
-ON_A_NETWORK = [HOST | {'HF_LAN_PC': '1'}, GUEST | {'HF_LAN_PC': '2', 'HF_LAN_UDP': HOST['HF_LAN_UDP']}]
+# Each copy has a local address of its own (HF_LAN_PC): Windows' firewall never asks about the test's executable, and no
+# broadcast leaves this PC. With one UDP port for both they are two PCs on one network, which the plain match needs. By itself
+# the game does not let two copies on one address meet: the second cannot open the port for broadcasts and then sends none.
+HOST = {'HF_LAN_PC': '1', 'HF_LAN_UDP': '20901', 'HF_LAN_LISTEN': '20902', 'HF_LAN_DIAL': '20910'}
+GUEST = {'HF_LAN_PC': '2', 'HF_LAN_UDP': '20903', 'HF_LAN_LISTEN': '20904', 'HF_LAN_DIAL': '20920'}
+ON_A_NETWORK = [HOST, GUEST | {'HF_LAN_UDP': HOST['HF_LAN_UDP']}]
 ONE_WAY, JITTER = 0.071, 0.01  # RustDesk's tunnel through the owner's server, measured on 2026-12-25: 142 ms there and back
 
 ARGUMENTS = ['-mod', 'Hedgefire', '-dev', '-window', '-nomovies', '-forceactive', '-nosound', '-multiple_instances', '-hedgefire_speed', '1']

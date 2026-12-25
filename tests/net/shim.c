@@ -5,10 +5,11 @@
 
    Settings, from the environment; without one the call goes to Windows as it is:
      HF_LAN_UDP=20001        the UDP port used wherever the program says 6112
-     HF_LAN_PC=1             with it: this program runs on the first, or second (2), of two PCs on one network, which are
-                             127.0.0.2 and 127.0.0.3; a broadcast reaches both, and nothing leaves this PC. The game
-                             itself has no way for two of its copies to meet on one address: the second one cannot
-                             open the port for broadcasts and then sends none
+     HF_LAN_PC=1             with it: the PC this program seems to run on, of two (or more) on one network. The first is
+                             127.0.0.2, the second 127.0.0.3, and a broadcast reaches these two, if they use the same
+                             UDP port. So nothing leaves this PC, and Windows' firewall has nothing to ask about. The
+                             game itself has no way for two of its copies to meet on one address: the second one
+                             cannot open the port for broadcasts and then sends none
      HF_LAN_LISTEN=20002     the TCP port used wherever the link layer says 6112
      HF_LAN_DIAL=20010       the first of the seven TCP ports used for 6121 to 6127
      HF_LAN_DOCS=C:\...      the documents folder the game sees (Platform.dll asks for it before anything is logged)

@@ -20,6 +20,10 @@ enum {
    one message, not one every time. */
 enum { RETRY_MS = 8000, REPORT_MS = 60000, PORT_MS = 5000 };
 static const uint64_t AFTER_LOSS_MS[] = {1000, 3000, 5000};
+enum {
+    GRACE_MS = 180000, /* the engine waits as long for a lost player, at the address it knows */
+    MUTE_MS = 3000     /* three signs of life have not come: the tunnel may be dead */
+};
 
 /* The addresses the game sees. They belong to nobody else: all of 127.0.0.0/8 is this PC, and Windows never sees them. */
 enum { DIALLED_NET = 127 << 24 | 77 << 16 | 1 << 8, ACCEPTED_NET = 127 << 24 | 77 << 16 | 2 << 8, OUR_NET = 127 << 8 | 77 };
@@ -31,7 +35,8 @@ typedef struct {
     uint64_t dial;    /* not before then */
     bool was_up;      /* since this game began to host: a lost link is wanted back sooner than a new one is awaited */
     unsigned losses;
-    HfEnd told;       /* the last reason logged, said once */
+    uint64_t met, lost; /* the number of the game last linked through this port, and when that link was lost */
+    HfEnd told;       /* why the last attempt came to nothing; the same reason is logged once */
     unsigned times_up;
 } Slot;
 
@@ -118,6 +123,7 @@ static void down(Slot *slot, HfState before, HfEnd why, uint64_t now) {
     if (before == HF_UP) lost(slot, why);
     else refused(slot, why);
     slot->told = before == HF_UP ? HF_FINE : why;
+    if (before == HF_UP) slot->lost = now;
     if (slot >= slots + DIALLED) {
         if (before == HF_UP) callers[(slot->ip & 255) - 1].seen = now;
         slot->ip = 0;
@@ -137,7 +143,8 @@ static Slot *holder(uint32_t ip, const Slot *besides) {
     return NULL;
 }
 
-/* The same game on a new tunnel keeps the address this one knows it by. A new game gets the address that is free the
+/* The same game on a new tunnel keeps the address this one knows it by, or gets none (0) while its old tunnel lives: then
+   it has opened two, and the second would only take the first one's place. A new game gets the address that is free the
    longest: there are as many as slots, so that one is always free, a link in use never loses its own, and one that was
    lost a moment ago is the last to lose it. */
 static uint32_t address_of_caller(Slot *slot, uint64_t now) {
@@ -151,8 +158,9 @@ static uint32_t address_of_caller(Slot *slot, uint64_t now) {
         if (!holder(caller_ip(i), slot) && (mine < 0 || callers[i].seen < callers[mine].seen)) mine = i;
     }
     Slot *before = holder(caller_ip(mine), slot);
-    if (before) { /* the same game: its old tunnel died without a word */
-        hf_link_close(&before->link);
+    if (before) { /* the same game */
+        if (now - before->link.heard < MUTE_MS) return 0;
+        hf_link_close(&before->link); /* its old tunnel died without a word */
         before->ip = 0;
     }
     callers[mine].number = number;
@@ -160,8 +168,34 @@ static uint32_t address_of_caller(Slot *slot, uint64_t now) {
     return caller_ip(mine);
 }
 
+/* The other port to which the game behind this one belongs, or NULL. Two tunnels may lead to one friend, when a row was typed
+   in another friend's window. The game stays with the port that had it first, for the engine knows the player by its
+   address; the other gets it when that tunnel was closed, or when the engine has given the player up. */
+static const Slot *first_way(const Slot *slot, uint64_t now) {
+    for (const Slot *other = slots; other < slots + DIALLED; other++) {
+        bool may_return = other->told != HF_NO_TUNNEL && now - other->lost < GRACE_MS;
+        if (other != slot && other->met == slot->link.peer.number && (other->link.state == HF_UP || may_return)) return other;
+    }
+    return NULL;
+}
+
 static void up(Slot *slot, uint64_t now) {
-    if (slot >= slots + DIALLED) slot->ip = address_of_caller(slot, now);
+    if (slot >= slots + DIALLED) {
+        slot->ip = address_of_caller(slot, now);
+        if (!slot->ip) {
+            hf_link_close(&slot->link);
+            return;
+        }
+    } else {
+        const Slot *first = first_way(slot, now);
+        if (first) {
+            hf_link_close(&slot->link);
+            if (slot->told != HF_TWICE) hf_log("port %d leads to the same game as port %d; one tunnel to a friend is enough", slot->port, first->port);
+            slot->told = HF_TWICE;
+            return;
+        }
+        slot->met = slot->link.peer.number;
+    }
     slot->was_up = true;
     slot->losses = 0;
     slot->told = HF_FINE;

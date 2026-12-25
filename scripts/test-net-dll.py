@@ -67,7 +67,7 @@ def tearDownModule() -> None:
 class Game:
     """One stand-in game: its ports, what it was told and what it printed."""
 
-    def __init__(self, folder: Path, udp: int, listen: int, dial: int, pc: int = 0):
+    def __init__(self, folder: Path, udp: int, listen: int, dial: int, pc: int):
         self.udp, self.listen, self.dial = udp, listen, dial
         settings = {'HF_LAN_UDP': str(udp), 'HF_LAN_LISTEN': str(listen), 'HF_LAN_DIAL': str(dial), 'HF_LAN_PC': str(pc)}
         self.began = time.monotonic()
@@ -212,17 +212,18 @@ class LinkLayerTests(unittest.TestCase):
         self.folder = Programs.path()
 
     def game(self, index: int, folder: Path | None = None, listen: int | None = None, network: bool = False) -> Game:
-        """The case's game number `index`: UDP and TCP ports of its own; the host's (0) dials ports 10 to 16 of the case.
-        With `network` it runs on a PC of its own on one network, 127.0.0.2 the host's and 127.0.0.3 the friend's."""
+        """The case's game number `index`, on a local address of its own: 127.0.0.2 the host's (0), 127.0.0.3 the first
+        friend's. Each has TCP ports of its own; the host dials ports 10 to 16 of the case. With one UDP port for both
+        (`network`) the two hear each other, as on a real network."""
         game = Game(folder or self.folder, self.first + (0 if network else index), listen or self.first + 5 + index,
-                    self.first + 10 if index == 0 else 9, index + 1 if network else 0)
+                    self.first + 10 if index == 0 else 9, index + 1)
         self.addCleanup(game.stop)
         game.expect('^ready', 30)
         return game
 
-    def tunnel(self, friend: int = 1, **line) -> Tunnel:
-        """RustDesk's tunnel to friend number 1 to 7, on the local port the owner gave that friend."""
-        tunnel = Tunnel(self.first + 9 + friend, self.first + 5 + friend, **line)
+    def tunnel(self, friend: int = 1, port: int | None = None, **line) -> Tunnel:
+        """RustDesk's tunnel to friend number 1 to 7, on the local port the owner gave that friend, or on another's."""
+        tunnel = Tunnel(self.first + 9 + (port or friend), self.first + 5 + friend, **line)
         tunnel.__enter__()
         self.addCleanup(tunnel.__exit__)
         return tunnel
@@ -444,6 +445,52 @@ class LinkLayerTests(unittest.TestCase):
             self.assertFlow(friend.expect('^flow', 12)[1])
             host.expect(rf'^from 127\.77\.1\.{number}:6112 data', 1)
 
+    def test_two_tunnels_to_one_friend_do_not_fight(self):
+        # A row typed in the wrong friend's window, or an old one left there: two ports lead to one game.
+        self.tunnel(1)
+        self.tunnel(1, port=2)
+        host, friend = self.game(0), self.game(1)
+        host.say('reply')
+        friend.expect('^log Hedgefire link - up', 10)
+        time.sleep(3)
+        settled = time.monotonic()
+        friend.say('flow 127.77.2.1 12')  # long enough for the spare port to be tried again
+        flow = friend.expect('^flow', 18)[1]
+        self.assertEqual(friend.lines('link - down', settled) + host.lines('link - down', settled), [], f'{host.text()}\n\n{friend.text()}')
+        self.assertFlow(flow)
+        self.assertEqual(len(host.lines(r'port 612[12] leads to the same game as port 612[12]')), 1, host.text())
+
+    def test_a_second_tunnel_never_takes_a_player_who_is_only_lost(self):
+        # The engine waits three minutes for the address it knows; the other port would bring the same player as a stranger.
+        tunnels = {'1': self.tunnel(1), '2': self.tunnel(1, port=2)}
+        host, friend = self.game(0), self.game(1)
+        host.say('reply')
+        friend.expect('^log Hedgefire link - up', 10)
+        time.sleep(3)
+        played = host.lines(r'^log Hedgefire link - up: 127\.77\.1\.(\d)')[-1][1][1]
+        began = time.monotonic()
+        tunnels[played].cut(13)
+        host.expect('^log Hedgefire link - down', 5, began)
+        self.assertEqual(host.expect(r'^log Hedgefire link - up: 127\.77\.1\.(\d)', 25, began)[1][1], played, host.text())
+
+    def test_a_tunnel_that_was_closed_gives_its_friend_to_the_other_port(self):
+        # The owner deletes the row that was too many, and it was the one in use.
+        ports = [self.first + 10, self.first + 11]
+        tunnels = [Tunnel(port, self.first + 6) for port in ports]
+        for tunnel in tunnels:
+            tunnel.__enter__()
+        host, friend = self.game(0), self.game(1)
+        try:
+            host.say('reply')
+            friend.expect('^log Hedgefire link - up', 10)
+            time.sleep(3)
+            used = int(host.lines(r'^log Hedgefire link - up: 127\.77\.1\.(\d)')[-1][1][1])
+            began = time.monotonic()
+        finally:
+            tunnels.pop(used - 1).__exit__()
+        self.addCleanup(tunnels[0].__exit__)
+        host.expect(rf'^log Hedgefire link - up: 127\.77\.1\.{3 - used},', 15, began)
+
     def test_a_restarted_friend_keeps_its_address(self):
         _, host, friend = self.linked()
         began = time.monotonic()
@@ -461,6 +508,9 @@ class LinkLayerTests(unittest.TestCase):
         friend.expect(r'^log Hedgefire link - up: 127\.77\.2\.1', 5)
         other = self.caller(friend.listen).greet(78)
         friend.expect(r'^log Hedgefire link - up: 127\.77\.2\.2', 5)
+        self.assertFalse(self.caller(friend.listen).greet(77).read(1), 'a second tunnel took the place of a live one')
+        self.assertTrue(old.read(0.1))
+        time.sleep(3)  # and not a word came from the old one: its tunnel is dead
         began = time.monotonic()
         new = self.caller(friend.listen).greet(77)
         friend.expect(r'^log Hedgefire link - up: 127\.77\.2\.1', 5, began)
@@ -516,8 +566,8 @@ class LinkLayerTests(unittest.TestCase):
 
     def test_both_local_addresses_wait_and_no_other(self):
         friend = self.game(1)
-        for host in ('127.0.0.1', '::1'):
-            self.assertTrue(self.caller(friend.listen, host).greet(9).read(0.5), host)
+        for number, host in enumerate(('127.0.0.1', '::1'), 1):
+            self.assertTrue(self.caller(friend.listen, host).greet(number).read(0.5), host)
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
             probe.connect(('192.0.2.1', 9))  # sends nothing; tells which address this PC has on its network
             own = probe.getsockname()[0]

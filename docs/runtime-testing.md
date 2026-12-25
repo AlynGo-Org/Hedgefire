@@ -109,12 +109,14 @@ copies keep 7.5 of 8 simulation frames a second and neither log holds a sync err
 - **The documents folders** lie under the user's temporary folder, `hf-lan\host` and `hf-lan\guest`, and go with the run.
   Each gets the player's settings, name and `Cache` folder (without it the game locks Multiplayer) and nothing else.
   Their path must stay short: a data path longer than 260 characters overflows a buffer of the stock engine.
-- **Ports from 20901.** The player's own RustDesk may hold 6112 and 6121 to 6127 with a real tunnel to a friend, so the
-  tests never use those. In `tunnel` the copies hear each other only through the stand-in
-  (`scripts/tunnel_standin.py`: 71 ms each way, as measured through the owner's server).
-- **`plain` is a network of two inside this PC.** The game does not let two copies on one address meet: the second cannot
-  open the port for broadcasts and then sends none. So the shim gives the copies the addresses `127.0.0.2` and `127.0.0.3`
-  and hands every broadcast to both. Nothing goes out to the real network, whose adapters this test does not cover.
+- **Ports from 20901, addresses `127.0.0.2` and `127.0.0.3`.** The player's own RustDesk may hold 6112 and 6121 to 6127 with
+  a real tunnel to a friend, so the tests never use those. On local addresses nothing goes out to the real network, and
+  Windows' firewall has nothing to ask about.
+- **`tunnel`:** the copies hear each other only through the stand-in (`scripts/tunnel_standin.py`: 71 ms each way, as
+  measured through the owner's server).
+- **`plain`** is a network of two inside this PC: the copies use one UDP port, and the shim hands every broadcast to both.
+  By itself the game does not let two copies on one address meet: the second cannot open the port for broadcasts and
+  then sends none. The PC's real network adapters are not covered.
 - **Input.** Clicks and characters are posted into the two windows, never by mouse or keyboard (standing permission of
   the owner for this test, 2026-12-25). A step waits for the game's own line in the log and is repeated until it comes.
 - **The pace** comes from `tests/runtime/lan/pace.scar`, which prints the game's time once a second in each copy.

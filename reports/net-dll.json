@@ -1,13 +1,13 @@
 {
   "library": "workspace/Hedgefire/HedgefireNet.dll",
-  "sha256": "4cbe1b04a3edf2fa13a6d223dd051afb28c0a982b6bdb92745e619f75e90e573",
-  "bytes": 92160,
+  "sha256": "e885046b060bbb971477c74c71a5035bcde5774a41d03ce652a6bfbc93ea8a75",
+  "bytes": 93696,
   "compiler": "Zig 0.17.1",
   "sources": {
     "library.c": "79af326ed4c5d5d0bc83f862a742286ae5cccec614407a305ca6f082faf3003d",
-    "link.c": "12b58ced045ef9d85201a61a6c5e4ec18720bad4776288ee025f67e6feae8855",
-    "link.h": "7fcb21ecdfed24a43460199be23abef10bb0fbaded0c2cb6a564c17f1d9c6dea",
-    "links.c": "c347a924dea9f2a2795233e4c0ec01d2a552fcde43c94c659eb9ef866444f7ff",
+    "link.c": "43a9849c8c132c6d94c41e7c6c1c7ba0d8c1f38f4973ddcd5dc736a005570bf3",
+    "link.h": "9579979c5dc8237724bf8da97a6a9190b9ac32b39015af2f32d86d3fec0772f1",
+    "links.c": "1d41d11960df13d5a4595b635ac92e9729b4cb9a5a3b90a518666d2a2178547b",
     "links.h": "8aed8c1ed8b2605021fcb234ca3319a1baff9a0e8dc08aa335a89b4a930f324e",
     "log.c": "69ca3a6261e7b2338c4282080339fb11742feb9ecef2f565d0d8db73aad2af9d",
     "log.h": "9d02a9374256833fb68efdd265fdfcdb82d9dad8c894a696717fcbf085ac1dca",

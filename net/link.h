@@ -21,7 +21,8 @@ typedef enum {
     HF_OWN_GAME,       /* the tunnel leads back to this very game */
     HF_BAD_FRAME,      /* a datagram longer than the game's own buffer */
     HF_NO_ANSWER,      /* no greeting in time */
-    HF_SILENT          /* nothing, not even a sign of life, for too long */
+    HF_SILENT,         /* nothing, not even a sign of life, for too long */
+    HF_TWICE           /* links.c's own: a second tunnel to a game that is linked already */
 } HfEnd;
 
 typedef struct {

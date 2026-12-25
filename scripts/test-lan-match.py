@@ -85,7 +85,7 @@ class MatchFilesTests(unittest.TestCase):
 
 class PortTests(unittest.TestCase):
     def test_no_port_a_players_tunnel_may_hold(self):
-        used = {int(port) for ports in (lan_match.HOST, lan_match.GUEST) for port in ports.values()}
+        used = {int(value) for ports in (lan_match.HOST, lan_match.GUEST) for name, value in ports.items() if name != 'HF_LAN_PC'}
         used |= {int(ports['HF_LAN_DIAL']) + number for ports in (lan_match.HOST, lan_match.GUEST) for number in range(7)}
         self.assertEqual(used & {6112, *range(6121, 6128)}, set())
         self.assertEqual(len(used), 2 * 2 + 2 * 7, 'no port has two uses')

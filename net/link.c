@@ -166,7 +166,10 @@ HfEnd hf_link_poll(HfLink *link, const HfGreeting *own, uint64_t now, HfDeliver 
     if (link->state == HF_GREETED) {
         HfEnd refused = greeting(link, own, now);
         if (refused != HF_FINE) return end(link, refused);
-        if (link->state == HF_UP) return HF_FINE;
+        if (link->state == HF_UP) {
+            flush(link, now); /* our greeting, also when the owner of this link closes it now: it tells the other end who we are */
+            return HF_FINE;
+        }
         if (ended == HF_FINE && now - link->since > GREETING_MS) ended = HF_NO_ANSWER;
     } else {
         HfEnd wrong = frames(link, deliver, context); /* also what came just before the end */
