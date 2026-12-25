@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import hashlib
 import os
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parents[1]
@@ -37,14 +39,16 @@ def zig() -> Path:
 def compile_c(sources: list[Path], output: Path, shared: bool = True, libraries: tuple[str, ...] = ('ws2_32',)) -> None:
     """Compile and link the sources into a library, or into a program with shared=False; import libraries may stand among
     them. A warning is an error."""
-    command = [zig(), 'cc', *FLAGS, *(['-shared'] if shared else []), '-o', output, *sources, *(f'-l{name}' for name in libraries)]
-    # Run beside the sources: started in a folder above its own, such as the game's, the compiler takes its C library for
-    # new files and compiles all of it again, for minutes.
-    result = subprocess.run([str(part) for part in command], capture_output=True, text=True, check=False, env=environment(),
-                            cwd=sources[0].parent)
-    if result.returncode or not output.is_file():
-        raise RuntimeError(f'{output.name} did not compile:\n{result.stderr.strip()}')
-    output.with_suffix('.lib').unlink(missing_ok=True)  # the import library, which nobody links against
+    with tempfile.TemporaryDirectory(prefix='hedgefire-net-') as folder:
+        built = Path(folder) / output.name
+        command = [zig(), 'cc', *FLAGS, *(['-shared'] if shared else []), '-o', built, *sources, *(f'-l{name}' for name in libraries)]
+        # Run beside the sources: started in a folder above its own, such as the game's, the compiler takes its C library
+        # for new files and compiles all of it again, for minutes.
+        result = subprocess.run([str(part) for part in command], capture_output=True, text=True, check=False, env=environment(),
+                                cwd=sources[0].parent)
+        if result.returncode or not built.is_file():
+            raise RuntimeError(f'{output.name} did not compile:\n{result.stderr.strip()}')
+        shutil.copy2(built, output)  # and nothing else: the compiler leaves an import library beside it
 
 
 def import_library(definition: Path, output: Path) -> None:

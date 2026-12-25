@@ -58,10 +58,14 @@ class Programs:
                 cls.folder = folder
             return cls.folder
 
+    @classmethod
+    def remove(cls) -> None:
+        if cls.folder is not None:
+            shutil.rmtree(cls.folder, ignore_errors=True)
+
 
 def tearDownModule() -> None:
-    if Programs.folder is not None:
-        shutil.rmtree(Programs.folder, ignore_errors=True)
+    Programs.remove()
 
 
 class Game:
@@ -197,6 +201,7 @@ class SideBySide(unittest.TestSuite):
                 result.startTest(case)
                 getattr(result, kind)(case, *details)
                 result.stopTest(case)
+        Programs.remove()  # unittest calls tearDownModule only for suites that run one case after another
         return result
 
 
@@ -240,6 +245,12 @@ class LinkLayerTests(unittest.TestCase):
         self.assertGreaterEqual(numbers['answered'], least * numbers['sent'], line.string)
         self.assertEqual(numbers['twice'], 0, line.string)
         return numbers
+
+    def test_the_compiler_leaves_nothing_beside_what_was_asked_for(self):
+        # The harness compiles its shim into the game's own folder.
+        with tempfile.TemporaryDirectory(prefix='hedgefire-net-tidy-') as folder:
+            compile_c([TEST_SOURCES / 'shim.c'], Path(folder) / 'HedgefireLanShim.dll')
+            self.assertEqual([path.name for path in Path(folder).iterdir()], ['HedgefireLanShim.dll'])
 
     # The first datagram ----------------------------------------------------------------------
 
