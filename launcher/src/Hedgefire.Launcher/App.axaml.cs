@@ -5,6 +5,7 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Hedgefire.Launcher.Core;
 using Hedgefire.Launcher.Core.Flow;
+using Hedgefire.Launcher.Core.Friends;
 using Hedgefire.Launcher.Core.Game;
 using Hedgefire.Launcher.Core.Settings;
 using Hedgefire.Launcher.Core.Updates;
@@ -17,6 +18,7 @@ namespace Hedgefire.Launcher;
 public partial class App : Application
 {
     private static readonly TimeSpan GameCheckInterval = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan TunnelCheckInterval = TimeSpan.FromSeconds(1);
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
@@ -25,12 +27,15 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var window = new MainWindow();
-            var flow = CreateFlow(window, desktop);
-            var viewModel = new MainViewModel(flow, new AvaloniaFolderPicker(window)) { State = flow.State };
+            var settings = new SettingsStore(SettingsStore.DefaultDirectory);
+            var flow = CreateFlow(window, desktop, settings);
+            var friends = new FriendsViewModel(new FriendsDesk(settings, new RustDesk(), new TunnelPorts(), Log.Logger));
+            var viewModel = new MainViewModel(flow, new AvaloniaFolderPicker(window), friends) { State = flow.State };
             flow.StateChanged += (_, state) => Dispatcher.UIThread.Post(() => viewModel.State = state);
             window.DataContext = viewModel;
             window.Opened += async (_, _) => await flow.StartAsync().ConfigureAwait(true);
             DispatcherTimer.Run(() => CheckGameRunning(flow), GameCheckInterval);
+            DispatcherTimer.Run(() => CheckTunnels(viewModel), TunnelCheckInterval);
             desktop.MainWindow = window;
         }
 
@@ -38,7 +43,7 @@ public partial class App : Application
     }
 
     /// <summary>The launcher's parts as they run on a player's PC (design section 10).</summary>
-    private static LauncherFlow CreateFlow(MainWindow window, IClassicDesktopStyleApplicationLifetime desktop)
+    private static LauncherFlow CreateFlow(MainWindow window, IClassicDesktopStyleApplicationLifetime desktop, SettingsStore settings)
     {
         var options = new LauncherFlowOptions(
             LauncherPaths.PayloadDirectory,
@@ -54,7 +59,7 @@ public partial class App : Application
             () => Dispatcher.UIThread.Post(() => desktop.Shutdown()));
         return new LauncherFlow(
             options,
-            new SettingsStore(SettingsStore.DefaultDirectory),
+            settings,
             () => new VelopackUpdateService(LauncherConfig.Load(LauncherPaths.AppDirectory)),
             ports,
             Log.Logger);
@@ -71,6 +76,17 @@ public partial class App : Application
         {
             return null;
         }
+    }
+
+    /// <summary>While the Friends panel is open, its rows follow the tunnels RustDesk opens and closes.</summary>
+    private static bool CheckTunnels(MainViewModel viewModel)
+    {
+        if (viewModel.IsFriendsOpen)
+        {
+            viewModel.Friends.Refresh();
+        }
+
+        return true;
     }
 
     private static bool CheckGameRunning(LauncherFlow flow)

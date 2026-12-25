@@ -4,19 +4,22 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Hedgefire.Launcher.Core.Flow;
+using Hedgefire.Launcher.Core.Friends;
+using Hedgefire.Launcher.Core.Settings;
 using Hedgefire.Launcher.ViewModels;
 using Hedgefire.Launcher.Views;
+using Serilog;
 
 namespace Hedgefire.Launcher.UiTests;
 
 /// <summary>The main window shown headless in one state, its frame saved to launcher/artifacts/ui/NAME.png.</summary>
 internal sealed record Screen(MainWindow Window, MainViewModel ViewModel, RecordingActions Actions, FakeFolderPicker Picker, string Png)
 {
-    public static Screen Render(string name, LauncherState state, Action<MainViewModel>? configure = null)
+    public static Screen Render(string name, LauncherState state, Action<MainViewModel>? configure = null, FakeTunnels? tunnels = null)
     {
         var actions = new RecordingActions();
         var picker = new FakeFolderPicker();
-        var viewModel = new MainViewModel(actions, picker) { State = state };
+        var viewModel = new MainViewModel(actions, picker, (tunnels ?? new FakeTunnels()).CreateViewModel()) { State = state };
         configure?.Invoke(viewModel);
         var window = new MainWindow { DataContext = viewModel };
         window.Show();
@@ -89,6 +92,35 @@ internal sealed class RecordingActions : ILauncherActions
     public void OpenGameFolder() => OpenGameFolderCalls++;
 
     public void OpenLogs() => OpenLogsCalls++;
+}
+
+/// <summary>RustDesk and its tunnels as a test wants them, with a settings file of the test's own.</summary>
+internal sealed class FakeTunnels : IRustDesk, ITunnelPorts
+{
+    private readonly string _directory = Path.Combine(Path.GetTempPath(), "hedgefire-tests", Guid.NewGuid().ToString("N"));
+
+    public bool Installed { get; set; } = true;
+
+    public HashSet<int> Open { get; } = [];
+
+    public List<string> Asked { get; } = [];
+
+    public IReadOnlyList<GameFriend> Saved => new SettingsStore(_directory).Load().Friends;
+
+    public FakeTunnels With(params GameFriend[] friends)
+    {
+        new SettingsStore(_directory).Update(settings => settings with { Friends = friends });
+        return this;
+    }
+
+    public FriendsViewModel CreateViewModel() =>
+        new(new FriendsDesk(new SettingsStore(_directory), this, this, new LoggerConfiguration().CreateLogger(), _ => Task.CompletedTask));
+
+    public bool IsInstalled() => Installed;
+
+    public void OpenTunnels(string rustDeskId) => Asked.Add(rustDeskId);
+
+    public IReadOnlySet<int> Listening() => Open;
 }
 
 internal sealed class FakeFolderPicker : IFolderPicker

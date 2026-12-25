@@ -57,6 +57,29 @@
   <data name="ChooseFolderTitle" xml:space="preserve"><value>Choose the Company of Heroes: Tales of Valor folder</value></data>
   <data name="GameDevInstall" xml:space="preserve"><value>Developer install</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Friends" xml:space="preserve"><value>Friends</value></data>
+  <data name="FriendsTitle" xml:space="preserve"><value>FRIENDS</value></data>
+  <data name="FriendsIntro" xml:space="preserve"><value>Play over the internet through RustDesk. Tick who plays, open the tunnels, then host a LAN game: your friends find it in their LAN list. Only the one who hosts needs this page.</value></data>
+  <data name="NewFriendHint" xml:space="preserve"><value>New friend? Connect once in RustDesk and tick Remember password, so that a lost tunnel comes back by itself.</value></data>
+  <data name="TunnelsReady" xml:space="preserve"><value>All tunnels are open. Host a LAN game, and your friends see it in their list.</value></data>
+  <data name="FriendsEmpty" xml:space="preserve"><value>No friends yet. Ask a friend for the ID their RustDesk shows, and add it below.</value></data>
+  <data name="FriendPlaysTip" xml:space="preserve"><value>Plays tonight</value></data>
+  <data name="FriendPortFormat" xml:space="preserve"><value>Port {0}</value></data>
+  <data name="TunnelOpen" xml:space="preserve"><value>Tunnel open</value></data>
+  <data name="TunnelClosed" xml:space="preserve"><value>Closed</value></data>
+  <data name="TunnelHelpFormat" xml:space="preserve"><value>First time only, in RustDesk's window: local port {0}, remote port {1}, then Add.</value></data>
+  <data name="RemoveFriend" xml:space="preserve"><value>Remove</value></data>
+  <data name="FriendNamePlaceholder" xml:space="preserve"><value>Friend's name</value></data>
+  <data name="FriendIdPlaceholder" xml:space="preserve"><value>RustDesk ID</value></data>
+  <data name="AddFriend" xml:space="preserve"><value>Add friend</value></data>
+  <data name="OpenTunnels" xml:space="preserve"><value>OPEN TUNNELS</value></data>
+  <data name="FriendNameMissing" xml:space="preserve"><value>Give the friend a name.</value></data>
+  <data name="FriendIdInvalid" xml:space="preserve"><value>This is not a RustDesk ID. It is the number, usually nine digits, in the friend's RustDesk window.</value></data>
+  <data name="FriendIdTaken" xml:space="preserve"><value>A friend with this ID is on the list already.</value></data>
+  <data name="FriendsFullFormat" xml:space="preserve"><value>The list is full: {0} friends at most.</value></data>
+  <data name="FriendsNotSaved" xml:space="preserve"><value>The list could not be saved. The log folder says why.</value></data>
+  <data name="RustDeskFailed" xml:space="preserve"><value>Windows could not open RustDesk. Start RustDesk and try again.</value></data>
+  <data name="RustDeskMissing" xml:space="preserve"><value>RustDesk is not installed on this PC. Install it, then come back here.</value></data>
   <data name="TakeoverTitle" xml:space="preserve"><value>REPLACE THE MOD FOLDER?</value></data>
   <data name="TakeoverMessageFormat" xml:space="preserve"><value>{0} already exists. It may be a copy made by hand. The launcher will replace its files with this release and remove the files the release does not have.</value></data>
   <data name="TakeoverConfirm" xml:space="preserve"><value>Replace files</value></data>

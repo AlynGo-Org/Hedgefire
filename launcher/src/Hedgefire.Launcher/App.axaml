@@ -24,16 +24,23 @@
       <SolidColorBrush x:Key="DisabledTextBrush" Color="#A39A8C" />
       <SolidColorBrush x:Key="ErrorBrush" Color="#FF8A78" />
       <SolidColorBrush x:Key="FocusBrush" Color="#FFE2B0" />
+      <SolidColorBrush x:Key="OpenBrush" Color="#9CCB7A" />
       <SolidColorBrush x:Key="CloseHoverBrush" Color="#C42B1C" />
 
       <StreamGeometry x:Key="GearGeometry">F0 M 9.94,4.58 L 10.46,1.71 L 13.54,1.71 L 14.06,4.58 L 15.79,5.30 L 18.19,3.64 L 20.36,5.81 L 18.70,8.21 L 19.42,9.94 L 22.29,10.46 L 22.29,13.54 L 19.42,14.06 L 18.70,15.79 L 20.36,18.19 L 18.19,20.36 L 15.79,18.70 L 14.06,19.42 L 13.54,22.29 L 10.46,22.29 L 9.94,19.42 L 8.21,18.70 L 5.81,20.36 L 3.64,18.19 L 5.30,15.79 L 4.58,14.06 L 1.71,13.54 L 1.71,10.46 L 4.58,9.94 L 5.30,8.21 L 3.64,5.81 L 5.81,3.64 L 8.21,5.30 Z M 15.60,12.00 A 3.6,3.6 0 1 0 8.40,12.00 A 3.6,3.6 0 1 0 15.60,12.00 Z</StreamGeometry>
+      <StreamGeometry x:Key="FriendsGeometry">F0 M 9,11.5 A 3.75,3.75 0 1 0 9,4 A 3.75,3.75 0 1 0 9,11.5 Z M 1.75,19.5 C 1.75,15.6 4.9,13.25 9,13.25 C 13.1,13.25 16.25,15.6 16.25,19.5 Z M 15.6,11.3 A 3.3,3.3 0 1 0 14.3,4.9 A 5.4,5.4 0 0 1 13.75,10.75 C 14.3,11.1 14.9,11.3 15.6,11.3 Z M 18,19.5 L 22.25,19.5 C 22.25,16 19.8,13.6 16.2,13.3 C 17.4,14.7 18,16.7 18,19.5 Z</StreamGeometry>
       <StreamGeometry x:Key="CrossGeometry">M 0,0 L 10,10 M 10,0 L 0,10</StreamGeometry>
       <StreamGeometry x:Key="DashGeometry">M 0,0.5 L 10,0.5</StreamGeometry>
     </ResourceDictionary>
   </Application.Resources>
 
   <Application.Styles>
-    <FluentTheme />
+    <FluentTheme>
+      <!-- The controls' own accent (a ticked box, the box one types in) is the launcher's, not Windows'. -->
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#C4561C" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
 
     <!-- Text -->
     <Style Selector="TextBlock.status">
@@ -75,6 +82,45 @@
       <Setter Property="LineHeight" Value="20" />
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- The Friends panel -->
+    <Style Selector="TextBlock.secondary.help">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+    </Style>
+    <Style Selector="TextBlock.secondary.good">
+      <Setter Property="Foreground" Value="{StaticResource OpenBrush}" />
+    </Style>
+    <Style Selector="TextBox">
+      <!-- The theme draws it at half strength. -->
+      <Setter Property="PlaceholderForeground" Value="{StaticResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.secondary.problem">
+      <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
+    </Style>
+    <Style Selector="TextBlock.friend-name">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.friend-name.away">
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+    </Style>
+    <Style Selector="Ellipse.tunnel">
+      <Setter Property="Fill" Value="{StaticResource DisabledFillBrush}" />
+      <Setter Property="Stroke" Value="{StaticResource TextMutedBrush}" />
+      <Setter Property="StrokeThickness" Value="1" />
+    </Style>
+    <Style Selector="Ellipse.tunnel.open">
+      <Setter Property="Fill" Value="{StaticResource OpenBrush}" />
+      <Setter Property="Stroke" Value="{StaticResource OpenBrush}" />
+    </Style>
+    <Style Selector="TextBlock.tunnel.open">
+      <Setter Property="Foreground" Value="{StaticResource OpenBrush}" />
+    </Style>
+    <Style Selector="CheckBox.friend">
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="0" />
     </Style>
 
     <!-- Panels -->

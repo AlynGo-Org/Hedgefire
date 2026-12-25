@@ -10,7 +10,7 @@
         <Grid ColumnDefinitions="*,Auto">
           <TextBlock Classes="title" VerticalAlignment="Center" Text="{x:Static res:Strings.SettingsTitle}" />
           <Button x:Name="CloseSettingsButton" Grid.Column="1" Classes="icon" Width="40" Height="40"
-                  Command="{Binding CloseSettingsCommand}" ToolTip.Tip="{x:Static res:Strings.Close}">
+                  Command="{Binding ClosePanelCommand}" ToolTip.Tip="{x:Static res:Strings.Close}">
             <Path Data="{StaticResource CrossGeometry}" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.4" Width="10" Height="10" />
           </Button>
         </Grid>

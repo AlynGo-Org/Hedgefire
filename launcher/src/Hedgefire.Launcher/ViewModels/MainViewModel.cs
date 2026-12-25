@@ -11,7 +11,7 @@ namespace Hedgefire.Launcher.ViewModels;
 /// The launcher window: every visible text and switch is derived from one <see cref="LauncherState"/>
 /// published by the flow, and every button calls <see cref="ILauncherActions"/>.
 /// </summary>
-public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicker folderPicker) : ObservableObject
+public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicker folderPicker, FriendsViewModel friends) : ObservableObject
 {
     private static readonly string[] DerivedProperties =
     [
@@ -38,7 +38,17 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
     }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsPanelOpen))]
     public partial bool IsSettingsOpen { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsPanelOpen))]
+    public partial bool IsFriendsOpen { get; set; }
+
+    /// <summary>A panel lies over the window, whose own buttons rest meanwhile.</summary>
+    public bool IsPanelOpen => IsSettingsOpen || IsFriendsOpen;
+
+    public FriendsViewModel Friends => friends;
 
     public UpdateStatus UpdateState => State.Update;
 
@@ -190,7 +200,14 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
     private void OpenSettings() => IsSettingsOpen = true;
 
     [RelayCommand]
-    private void CloseSettings() => IsSettingsOpen = false;
+    private void OpenFriends()
+    {
+        friends.Refresh();
+        IsFriendsOpen = true;
+    }
+
+    [RelayCommand]
+    private void ClosePanel() => IsSettingsOpen = IsFriendsOpen = false;
 
     private string WithPercent(string text) =>
         State.Progress is null ? text : Format(Strings.PercentFormat, text, ProgressPercent);

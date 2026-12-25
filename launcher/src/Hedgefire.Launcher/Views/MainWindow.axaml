@@ -13,7 +13,7 @@
         Icon="/Assets/hedgefire.ico"
         Background="{StaticResource InkBrush}">
   <Window.KeyBindings>
-    <KeyBinding Gesture="Escape" Command="{Binding CloseSettingsCommand}" />
+    <KeyBinding Gesture="Escape" Command="{Binding ClosePanelCommand}" />
   </Window.KeyBindings>
 
   <Grid>
@@ -46,8 +46,8 @@
       </Border.Background>
     </Border>
 
-    <!-- Content; disabled while the settings panel is open, so Enter and Tab stay inside it. -->
-    <Grid RowDefinitions="34,*,Auto" IsEnabled="{Binding !IsSettingsOpen}">
+    <!-- Content; disabled while a panel is open over it, so Enter and Tab stay inside the panel. -->
+    <Grid RowDefinitions="34,*,Auto" IsEnabled="{Binding !IsPanelOpen}">
       <!-- The card may grow down to 28 px above the bottom bar (the bottom margin, the same space as above the
            card); its list scrolls only beyond that. -->
       <Grid Grid.Row="1" Margin="48,14,0,28" Width="440" HorizontalAlignment="Left" RowDefinitions="Auto,*">
@@ -77,8 +77,8 @@
         </Border>
       </Grid>
 
-      <!-- Bottom bar: game status and version on the left, settings and the big button on the right. -->
-      <Grid x:Name="BottomBar" Grid.Row="2" Margin="48,0,32,28" ColumnDefinitions="*,Auto,Auto">
+      <!-- Bottom bar: game status and version on the left; friends, settings and the big button on the right. -->
+      <Grid x:Name="BottomBar" Grid.Row="2" Margin="48,0,32,28" ColumnDefinitions="*,Auto,Auto,Auto">
         <StackPanel Grid.Column="0" VerticalAlignment="Bottom" Spacing="6" Margin="0,0,24,2">
           <TextBlock x:Name="StatusText" Classes="status" Classes.error="{Binding IsErrorStatus}"
                      Text="{Binding StatusText}" ToolTip.Tip="{Binding StatusText}" HorizontalAlignment="Left"
@@ -99,16 +99,21 @@
                          IsVisible="{Binding IsProgressVisible}" />
           </StackPanel>
         </StackPanel>
-        <Button x:Name="SettingsButton" Grid.Column="1" Classes="icon" Margin="0,0,14,4" VerticalAlignment="Bottom"
+        <Button x:Name="FriendsButton" Grid.Column="1" Classes="icon" Margin="0,0,4,4" VerticalAlignment="Bottom"
+                Command="{Binding OpenFriendsCommand}" ToolTip.Tip="{x:Static res:Strings.Friends}">
+          <PathIcon Data="{StaticResource FriendsGeometry}" Width="24" Height="24" />
+        </Button>
+        <Button x:Name="SettingsButton" Grid.Column="2" Classes="icon" Margin="0,0,14,4" VerticalAlignment="Bottom"
                 Command="{Binding OpenSettingsCommand}" ToolTip.Tip="{x:Static res:Strings.Settings}">
           <PathIcon Data="{StaticResource GearGeometry}" Width="22" Height="22" />
         </Button>
-        <Button x:Name="PrimaryButton" Grid.Column="2" Classes="primary" VerticalAlignment="Bottom" IsDefault="True"
+        <Button x:Name="PrimaryButton" Grid.Column="3" Classes="primary" VerticalAlignment="Bottom" IsDefault="True"
                 Command="{Binding PrimaryCommand}" Content="{Binding PrimaryLabel}" />
       </Grid>
     </Grid>
 
     <views:SettingsView x:Name="SettingsPanel" IsVisible="{Binding IsSettingsOpen}" />
+    <views:FriendsView x:Name="FriendsPanel" IsVisible="{Binding IsFriendsOpen}" />
 
     <!-- Title bar last, so the window can be moved, minimised and closed even with settings open. -->
     <Grid x:Name="TitleBar" Height="34" VerticalAlignment="Top" Background="Transparent" ColumnDefinitions="*,Auto,Auto">
