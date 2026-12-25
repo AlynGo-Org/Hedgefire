@@ -84,6 +84,9 @@ The Skirmish and LAN lobby offers Hedgefire's options, freely combined: a popula
 double income, infantry only, a limited reserve of infantry soldiers and a game without Company
 Commanders, and three more victory point values; Hedgefire's executable and engine module carry them
 into the game, and a SCAR rule applies them: `docs/game-options.md`.
+Friends play over the internet with RustDesk as the only tool: Hedgefire's link layer,
+`Hedgefire\HedgefireNet.dll` (`net/`), which its executable loads, carries the game's network traffic
+through RustDesk's tunnels, and the launcher's Friends panel opens them: `docs/rustdesk-play.md`.
 Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
 veterancy squad layer, the squad weapons layer, the infantry behaviour layer, the sniper spotter
 layer and the garrison height, which every build that writes a squad file applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the

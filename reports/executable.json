@@ -1,9 +1,9 @@
 {
   "stock_sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
   "output": "RelicCOH.exe",
-  "output_sha256": "742b6f300ec3ca37f0c8219655a7f88fe98d2b75187984d452deb0f3aa45af36",
+  "output_sha256": "d98da08d4a60ca5021bc42b78e4eae199be9a2a7d97061c74ed24f9fdf2d4dbc",
   "output_bytes": 9263616,
-  "version": 3,
+  "version": 4,
   "game_version": "2.604.0.199",
   "section_va": "0x00D6B000",
   "disconnect_seconds": 180,
@@ -27,6 +27,10 @@
       "HFCM"
     ],
     "sites": 41
+  },
+  "net": {
+    "library": "Hedgefire\\HedgefireNet.dll",
+    "library_va": "0x00D6B220"
   },
   "routines": [
     {
@@ -70,6 +74,13 @@
       "bytes": 24,
       "anchor": null,
       "register": null
+    },
+    {
+      "name": "load_net",
+      "va": "0x00D6B1A0",
+      "bytes": 26,
+      "anchor": 5,
+      "register": "eax"
     }
   ],
   "branches": [
@@ -102,6 +113,11 @@
       "va": "0x0088361E",
       "to": "session_loop_end",
       "purpose": "0x883550: the loop's end, as many pairs as session_rows gave the list"
+    },
+    {
+      "va": "0x004E1538",
+      "to": "load_net",
+      "purpose": "WinTransport's start (0x4E13F0): push 202h, the version asked of WSAStartup; the call after it holds a relocated address, which nothing here may write over"
     }
   ]
 }

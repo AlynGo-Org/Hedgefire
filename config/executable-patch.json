@@ -1,7 +1,7 @@
 {
-  "note": "Hedgefire's executable, the game's own RelicCOH.exe since 2026-12-07 (the owner's decision; the untouched original kept beside it as RelicCOH.exe.original): the stock RelicCOH.exe 2.602.0.199 with the disconnect grace of _DisconnectTimeout, the version 2.604, and the lobby's option panel with eight rows (docs/game-options.md, 'The executable'). Built by scripts/build-executable.py. Addresses ('va') are virtual addresses at the preferred base 0x400000; 'offset' is a file offset, as _DisconnectTimeout lists its sites.",
-  "version": 3,
-  "version_note": "Raised with every change to the sites: 1, the disconnect grace, version 2.604 and eight lobby option rows (2026-12-06); 2, the lobby session's own option list holds the eight options, so a choice in a new row is kept (2026-12-07); 3, it holds them only when the loaded engine module has them, so the stock game and other mods still start their skirmishes (2026-12-07).",
+  "note": "Hedgefire's executable, the game's own RelicCOH.exe since 2026-12-07 (the owner's decision; the untouched original kept beside it as RelicCOH.exe.original): the stock RelicCOH.exe 2.602.0.199 with the disconnect grace of _DisconnectTimeout, the version 2.604, the lobby's option panel with eight rows (docs/game-options.md, 'The executable'), and the loader of the link layer (docs/rustdesk-play.md). Built by scripts/build-executable.py. Addresses ('va') are virtual addresses at the preferred base 0x400000; 'offset' is a file offset, as _DisconnectTimeout lists its sites.",
+  "version": 4,
+  "version_note": "Raised with every change to the sites: 1, the disconnect grace, version 2.604 and eight lobby option rows (2026-12-06); 2, the lobby session's own option list holds the eight options, so a choice in a new row is kept (2026-12-07); 3, it holds them only when the loaded engine module has them, so the stock game and other mods still start their skirmishes (2026-12-07); 4, it loads Hedgefire's link layer as the network transport starts (2026-12-25).",
   "stock": {
     "files": ["RelicCOH.exe.original", "RelicCOH.exe"],
     "sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
@@ -10,9 +10,9 @@
   },
   "output": "RelicCOH.exe",
   "section": {"name": ".hfcave", "characteristics": "0x60000020", "virtual_size": "0x1000"},
-  "templates": ["scripts/templates/lobby-rows.asm"],
-  "imports": {"combo_dtor": "0x0098E470"},
-  "imports_note": "The dropdown holder's destructor slot, which OnlineOptionsPanel's constructor loads into a register it gives up (0x835518); the other three slots (0x0098E540 label constructor, 0x0098E53C label destructor, 0x0098E494 dropdown constructor) are still in registers where the routines run.",
+  "templates": ["scripts/templates/lobby-rows.asm", "scripts/templates/net-loader.asm"],
+  "imports": {"combo_dtor": "0x0098E470", "load_library": "0x0098D458"},
+  "imports_note": "load_library is KERNEL32's LoadLibraryA, for load_net. combo_dtor: The dropdown holder's destructor slot, which OnlineOptionsPanel's constructor loads into a register it gives up (0x835518); the other three slots (0x0098E540 label constructor, 0x0098E53C label destructor, 0x0098E494 dropdown constructor) are still in registers where the routines run.",
   "disconnect": {
     "note": "The disconnect grace of _DisconnectTimeout (its README and Set-DisconnectTimeout.ps1): the transport's 12 s connection timeout jumps to a compare against the grace in unused int3 padding, and the lag-grace countdown starts at the grace minus the 12 s the game adds. All jumps are relative.",
     "seconds": 180,
@@ -25,6 +25,12 @@
       {"va": "0x008B4733", "stock": "1E000000", "purpose": "the lag grace base of mov [edi+114h], 1Eh at 0x008B472D"},
       {"va": "0x008B4745", "stock": "0F000000", "purpose": "the lag grace base of mov [edi+114h], 0Fh at 0x008B473F"}
     ]
+  },
+  "net": {
+    "note": "Hedgefire's link layer (net/, docs/rustdesk-play.md) is loaded when the game's network transport starts. The library stands in the mod's folder, its path here is relative to the executable's. Where it is missing or blocked, LoadLibraryA gives nothing and the game goes on as without it.",
+    "library": "Hedgefire\\HedgefireNet.dll",
+    "offset": "0x220",
+    "site": {"va": "0x004E1538", "stock": "6802020000", "to": "load_net", "purpose": "WinTransport's start (0x4E13F0): push 202h, the version asked of WSAStartup; the call after it holds a relocated address, which nothing here may write over"}
   },
   "game_version": {
     "note": "Each place the build carries the 602 of 2.602 (the sites of _DisconnectTimeout, which writes 603): a 'number' is the low byte of 602 (0x25A), a 'digit' the 2 of the text '602'. Both become 604.",

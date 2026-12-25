@@ -256,7 +256,10 @@ original stays beside it as `RelicCOH.exe.original`. `scripts/build-executable.p
 
 - Hedgefire's options in the lobby session's list only when the loaded engine module has them
   (patch version 3, routine `session_rows`; the decisions above), so the stock game and every other
-  mod still start their skirmishes from the same file.
+  mod still start their skirmishes from the same file;
+- the loader of the link layer that lets the game play over a RustDesk tunnel (patch version 4,
+  2026-12-25, routine `load_net`; [rustdesk-play.md](rustdesk-play.md#loading-it)). A missing or
+  blocked `Hedgefire\HedgefireNet.dll` changes nothing else.
 
 Everything starts `RelicCOH.exe`, as Blitzkrieg's launcher does: `Start-Mod.cmd`, the Hedgefire
 launcher (developer build and release), the runtime runner (`--stock-executable` starts

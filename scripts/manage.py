@@ -13,6 +13,7 @@ import re
 import shutil
 
 import title_localization
+from zig_build import source_hashes
 
 KIT = Path(__file__).resolve().parents[1]
 GAME = KIT.parent
@@ -276,11 +277,28 @@ def executable_problems(copy: Path, report: Path) -> list[str]:
     return []
 
 
+def net_library_problems(library: Path, report: Path, sources: Path) -> list[str]:
+    """The mod's link layer must be the one scripts/build-net-dll.py last wrote, from the sources as they are now (its
+    report holds both); building it again needs the compiler, which this check does not."""
+    if not library.is_file():
+        return [f"Missing {library.name} in the workspace"]
+    if not report.is_file():
+        return [f"No build report for {library.name}"]
+    built, now = json.loads(report.read_text(encoding="utf-8")), source_hashes(sources)
+    if sha256(library) != built["sha256"]:
+        return [f"{library.name} is not the build of scripts/build-net-dll.py (run --write)"]
+    changed = sorted(name for name in {*now, *built["sources"]} if now.get(name) != built["sources"].get(name))
+    if changed:
+        return [f"net/ changed since {library.name} was built: {', '.join(changed)} (run scripts/build-net-dll.py --write)"]
+    return []
+
+
 def check() -> None:
     pairs = list(deployment_files())
     found = hashes(path for pair in pairs for path in pair)
     problems = identity_problems(digests=found)
     problems += executable_problems(SOURCE / EXECUTABLE, KIT / "reports" / "executable.json")
+    problems += net_library_problems(SOURCE / NAME / "HedgefireNet.dll", KIT / "reports" / "net-dll.json", KIT / "net")
     pending_update = (KIT / 'reports' / 'branding-update-pending.json').exists()
     baseline = json.loads((KIT / "reports" / "original-baseline.json").read_text(encoding="utf-8"))
     problems += original_file_problems(GAME, baseline)

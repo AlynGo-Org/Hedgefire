@@ -29,7 +29,8 @@ and 11. That repository holds only releases and its README, whose source is
    2. runs the launcher's tests;
    3. publishes the launcher self-contained for win-x64 into `releases/<version>/publish/`;
    4. adds the payload: the files `manage.py deploy` installs, minus `config/release.json`'s
-      `exclude` globs: the mod folder with `Hedgefire\HedgefireMod.dll`, the module descriptors and
+      `exclude` globs: the mod folder with `Hedgefire\HedgefireMod.dll` and `Hedgefire\HedgefireNet.dll`
+      (the link layer, [rustdesk-play.md](rustdesk-play.md)), the module descriptors and
       Hedgefire's build of the game's executable, `RelicCOH.exe`, which the launcher writes in the
       game root after keeping the player's file as `RelicCOH.exe.original`, and starts on Play
       ([game-options.md](game-options.md#the-executable), [hedgefire-design.md](hedgefire-design.md#102-payload-and-sync)).

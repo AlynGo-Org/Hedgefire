@@ -210,6 +210,44 @@ class ExecutableTests(unittest.TestCase):
         self.assertEqual([item['sha256'] for item in baseline if item['path'] == 'RelicCOH.exe'], [stock['sha256']])
 
 
+class NetLibraryTests(unittest.TestCase):
+    """The link layer in the mod is the one scripts/build-net-dll.py made from the sources as they are now
+    (docs/rustdesk-play.md, 'Building it'); the check needs no compiler."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='manage-net-test-')
+        self.addCleanup(temporary.cleanup)
+        self.folder = Path(temporary.name)
+        self.library, self.report, self.sources = self.folder / 'HedgefireNet.dll', self.folder / 'net-dll.json', self.folder / 'net'
+        self.library.write_bytes(b'built')
+        self.sources.mkdir()
+        (self.sources / 'link.c').write_bytes(b'int a;\nint b;\n')
+        self.report.write_text(json.dumps({'sha256': manage.sha256(self.library), 'sources': manage.source_hashes(self.sources)}), encoding='utf-8')
+
+    def problems(self):
+        return manage.net_library_problems(self.library, self.report, self.sources)
+
+    def test_the_built_library_passes_with_either_line_ending(self):
+        self.assertEqual(self.problems(), [])
+        (self.sources / 'link.c').write_bytes(b'int a;\r\nint b;\r\n')
+        self.assertEqual(self.problems(), [])
+
+    def test_a_library_that_is_not_the_build_is_reported(self):
+        self.library.write_bytes(b'another')
+        self.assertEqual(self.problems(), ['HedgefireNet.dll is not the build of scripts/build-net-dll.py (run --write)'])
+
+    def test_sources_changed_since_the_build_are_reported(self):
+        (self.sources / 'link.c').write_bytes(b'int a;\n')
+        (self.sources / 'new.h').write_bytes(b'int c;\n')
+        self.assertEqual(self.problems(), ['net/ changed since HedgefireNet.dll was built: link.c, new.h (run scripts/build-net-dll.py --write)'])
+
+    def test_a_missing_library_or_report_is_reported(self):
+        self.report.unlink()
+        self.assertEqual(self.problems(), ['No build report for HedgefireNet.dll'])
+        self.library.unlink()
+        self.assertEqual(self.problems(), ['Missing HedgefireNet.dll in the workspace'])
+
+
 class FormerRootFileTests(DeployRetirementTests):
     """Hedgefire's separate executable, deployed into the game root before its patch moved into
     RelicCOH.exe, is retired like any other file the source no longer has; other root files are not."""

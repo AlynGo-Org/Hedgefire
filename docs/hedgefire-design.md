@@ -221,6 +221,8 @@ population, elite mortar section, range and sight, garrison repair, camera zoom,
 art set and intro. Since 2026-12-01 the payload also carries Hedgefire's engine module,
 `Hedgefire\HedgefireMod.dll`, which the five descriptors name in `DllName`
 ([`base-reinforcement.md`](base-reinforcement.md)); the stock `WW2Mod.dll` is never shipped or changed.
+Since 2026-12-25 it carries `Hedgefire\HedgefireNet.dll` too, the link layer for playing over RustDesk
+([`rustdesk-play.md`](rustdesk-play.md)).
 
 ## 10. Launcher
 
@@ -336,6 +338,11 @@ One fixed-size, borderless window with its own title bar (drag, minimise, close)
   a note may be: `docs/release.md`, step 2.
 - Settings view: game folder (change, open), check for updates, about (Hedgefire version,
   AlynGame, `© 2026 AlynGo Ltd. · alyngo.com`).
+- Friends view, since 2026-12-25, opened by the button beside the gear: who plays over the internet
+  tonight, whether each one's RustDesk tunnel is open, and the button that opens the closed ones
+  ([rustdesk-play.md](rustdesk-play.md#the-launchers-friends-panel)). The friends live in
+  `settings.json`; the launcher's parts change that file one at a time (`SettingsStore.Update`), so none
+  writes over another's.
 - Fonts are open-licensed and bundled with their licence files. Text keeps its contrast over the
   artwork through a dark scrim. Enter starts Play; keyboard focus is visible.
 

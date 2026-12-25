@@ -1,8 +1,10 @@
 """Hedgefire's executable, the game's own RelicCOH.exe (the untouched original kept as RelicCOH.exe.original):
 the stock RelicCOH.exe 2.602 with the disconnect
-grace of _DisconnectTimeout, the version 2.604, and the lobby's option panel with eight rows instead
-of three (docs/game-options.md, "The executable"). Sites: config/executable-patch.json; routines:
-scripts/templates/lobby-rows.asm; shared helpers: scripts/pe_patch.py.
+grace of _DisconnectTimeout, the version 2.604, the lobby's option panel with eight rows instead
+of three (docs/game-options.md, "The executable"), and the loader of the link layer that carries the
+game's datagrams to RustDesk's tunnels (docs/rustdesk-play.md, "Loading it"). Sites:
+config/executable-patch.json; routines: scripts/templates/lobby-rows.asm, net-loader.asm; shared
+helpers: scripts/pe_patch.py.
 
 The executable has a dynamic base. The disconnect grace and the version are written in place (relative
 jumps and plain numbers). For the lobby the GameSetupForm's allocation grows by eight rows of widget
@@ -10,7 +12,8 @@ holders, which live right after the form; every access to the panel's stock rows
 offsets in place (displacements and immediates of the same size), the loops count eight rows, the
 id list's references point at an eight-entry list in a new code section (.hfcave, keeping their
 relocations), and the routines in that section make and destroy the rows and stand in for two
-instructions too short for the new offsets.
+instructions too short for the new offsets. Where the game's network transport starts, one more
+routine calls LoadLibraryA with the path of Hedgefire's link layer, which follows the id list there.
 
     tools\\engine-venv\\Scripts\\python scripts\\build-executable.py --write   build, write the copy and its report
     tools\\engine-venv\\Scripts\\python scripts\\build-executable.py --check   rebuild and compare with the mod source
@@ -141,14 +144,18 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
 
     cave_rva = pe.OPTIONAL_HEADER.SizeOfImage
     cave_size, list_offset = int(config['section']['virtual_size'], 16), int(lobby['list']['offset'], 16)
+    net, library_offset = config['net'], int(config['net']['offset'], 16)
     cave = base + cave_rva
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])
     imports = {name: int(slot, 16) for name, slot in config['imports'].items()}
     constants = {'rows': lobby['rows'], 'stock_rows': lobby['stock_rows'], 'module_options': lobby['module_options'],
                  **{h['name']: layout[h['name']] for h in lobby['holders']}}
-    code, placed = assemble(routines(template), cave, list_offset, imports, constants)
+    code, placed = assemble(routines(template), cave, list_offset, {**imports, 'net_library': cave + library_offset}, constants)
     id_list = struct.pack(f'<{len(ids)}I', *(fourcc(text) for text in ids))
     body = code + b'\xCC' * (list_offset - len(code)) + id_list
+    if len(body) > library_offset:
+        raise ValueError(f"the id list runs into the library's path at {library_offset:#x}")
+    body += b'\xCC' * (library_offset - len(body)) + net['library'].encode('ascii') + b'\0'
     if len(body) > cave_size:
         raise ValueError(f'the section ({len(body)} bytes) does not fit {cave_size:#x}')
     image.add_sections([(config['section'], cave_rva, cave_size, body)])
@@ -158,7 +165,7 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     new_form = bytearray(form_stock)
     struct.pack_into('<I', new_form, form_site['at'], layout['form'])
     image.put(form_va, form_stock, bytes(new_form))
-    for site in lobby['branches']:
+    for site in [*lobby['branches'], net['site']]:
         va, old = int(site['va'], 16), bytes.fromhex(site['stock'])
         jump = branch('jmp', va, addresses[site['to']])
         if len(jump) > len(old):
@@ -192,8 +199,9 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
         'lobby': {'rows': lobby['rows'], 'form_bytes': f"{stock_form:#x} -> {layout['form']:#x}",
                   'panel_offsets': {h['name']: f"{layout[h['name']]:#x}" for h in lobby['holders']},
                   'list': f'0x{list_va:08X}', 'ids': ids, 'sites': len(lobby['sites'])},
+        'net': {'library': net['library'], 'library_va': f'0x{cave + library_offset:08X}'},
         'routines': placed,
-        'branches': [{'va': s['va'], 'to': s['to'], 'purpose': s['purpose']} for s in lobby['branches']],
+        'branches': [{'va': s['va'], 'to': s['to'], 'purpose': s['purpose']} for s in [*lobby['branches'], net['site']]],
     }
     return output, report
 

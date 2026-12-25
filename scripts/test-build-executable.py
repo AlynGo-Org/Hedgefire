@@ -103,7 +103,8 @@ class ExecutableBuildTests(unittest.TestCase):
 
     def test_every_site_holds_its_stock_bytes_in_the_stock_file(self):
         lobby, disconnect = CONFIG['lobby'], CONFIG['disconnect']
-        sites = lobby['sites'] + lobby['branches'] + [lobby['form_size'], disconnect['timeout'], disconnect['cave']] + disconnect['grace']
+        sites = (lobby['sites'] + lobby['branches'] + [lobby['form_size'], disconnect['timeout'], disconnect['cave'], CONFIG['net']['site']]
+                 + disconnect['grace'])
         for site in sites:
             at = self.stock_pe.get_offset_from_rva(int(site['va'], 16) - BASE)
             stock = bytes.fromhex(site['stock'])
@@ -132,7 +133,7 @@ class ExecutableBuildTests(unittest.TestCase):
         lobby, disconnect = CONFIG['lobby'], CONFIG['disconnect']
         for site in lobby['sites'] + [lobby['form_size']]:
             allow(int(site['va'], 16) + site['at'], len(bytes.fromhex(site['stock'])) - site['at'])
-        for site in lobby['branches'] + [disconnect['timeout'], disconnect['cave']] + disconnect['grace']:
+        for site in lobby['branches'] + [disconnect['timeout'], disconnect['cave'], CONFIG['net']['site']] + disconnect['grace']:
             allow(int(site['va'], 16), len(bytes.fromhex(site['stock'])))
         for site in CONFIG['game_version']['sites']:
             allowed.add(int(site['offset'], 16))
@@ -154,7 +155,8 @@ class ExecutableBuildTests(unittest.TestCase):
         lobby, disconnect = CONFIG['lobby'], CONFIG['disconnect']
         changed = [(int(s['va'], 16), len(bytes.fromhex(s['stock'])))
                    for s in [s for s in lobby['sites'] if s['value'] not in ('list', 'session_list', 'list_end')]
-                   + lobby['branches'] + [lobby['form_size'], disconnect['timeout'], disconnect['cave']] + disconnect['grace']]
+                   + lobby['branches'] + [lobby['form_size'], disconnect['timeout'], disconnect['cave'], CONFIG['net']['site']]
+                   + disconnect['grace']]
         for va in self.relocated:
             for start, size in changed:
                 self.assertFalse(start - 3 <= va < start + size, f'relocation at {va:08X} overlaps {start:08X}')
@@ -353,6 +355,43 @@ class ExecutableBuildTests(unittest.TestCase):
             displacement = b'\x8D\x86' + struct.pack('<I', value)  # lea eax, [esi + new]
             self.assertIn(displacement, self.routine_bytes('construct_rows'), name)
             self.assertIn(displacement, self.routine_bytes('destroy_rows'), name)
+
+    # The link layer's loader -----------------------------------------------------------------
+
+    def test_the_transports_start_loads_the_link_layer(self):
+        # WinTransport's start pushes 202h for WSAStartup at 0x4E1538. There the routine calls LoadLibraryA with the
+        # library's path, pushes the value itself and goes back to the call at 0x4E153D.
+        site, start = 0x4E1538, int(self.routines['load_net']['va'], 16)
+        self.assertEqual(self.image[site - BASE], 0xE9)
+        self.assertEqual(site + 5 + struct.unpack_from('<i', self.image, site - BASE + 1)[0], start)
+        code = self.routine_bytes('load_net')
+        self.assertEqual(code[:6], bytes.fromhex('E80000000058'), 'call the next instruction; pop eax: its own address')
+        self.assertEqual(code[-10:-5], bytes.fromhex('6802020000'), 'push 202h')
+        self.assertEqual(start + len(code) + struct.unpack('<i', code[-4:])[0], 0x4E153D)
+        loading = re.fullmatch(rb'\x8D(?:\x48(.)|\x88(.{4}))\x51\xFF\x90(.{4})', code[6:-10], re.DOTALL)
+        self.assertIsNotNone(loading, 'lea ecx, [eax + path]; push ecx; call dword ptr [eax + slot]')
+        path = start + 5 + int.from_bytes(loading[1] or loading[2], 'little', signed=True)
+        slot = start + 5 + int.from_bytes(loading[3], 'little', signed=True)
+        self.assertEqual(self.image[path - BASE:].split(b'\0', 1)[0], b'Hedgefire\\HedgefireNet.dll')
+        self.stock_pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_IMPORT']])
+        names = {one.address: (entry.dll, one.name) for entry in self.stock_pe.DIRECTORY_ENTRY_IMPORT for one in entry.imports}
+        self.assertEqual(names[slot], (b'KERNEL32.dll', b'LoadLibraryA'))
+
+    def test_the_executable_asks_winsock_by_number(self):
+        # The link layer finds the transport's two calls by their numbers (net/library.c). Its tests run without the game,
+        # so their stand-in must ask as the game does: tests/net/game-winsock.def lists what it asks for.
+        definition = (KIT / 'tests/net/game-winsock.def').read_text(encoding='ascii')
+        asked = {(name, int(number)) for name, number in re.findall(r'^ +(\w+)@\d+ @(\d+) NONAME$', definition, re.MULTILINE)}
+        self.assertEqual({name for name, _ in asked}, {'bind', 'recvfrom', 'sendto'})
+        self.stock_pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_IMPORT']])
+        winsock = next(entry for entry in self.stock_pe.DIRECTORY_ENTRY_IMPORT if entry.dll.lower() == b'ws2_32.dll')
+        self.assertLessEqual(asked, {(one.name.decode(), one.ordinal) for one in winsock.imports if one.import_by_ordinal})
+
+    def test_the_sections_parts_do_not_meet(self):
+        ends = [int(r['va'], 16) + r['bytes'] for r in self.report['routines']]
+        starts = [int(r['va'], 16) for r in self.report['routines']][1:] + [int(self.report['lobby']['list'], 16)]
+        self.assertTrue(all(end <= start for end, start in zip(ends, starts)))
+        self.assertGreaterEqual(int(self.report['net']['library_va'], 16), int(self.report['lobby']['list'], 16) + 4 * 8)
 
     def test_routines_hold_no_absolute_import_address(self):
         cave = self.sections['.hfcave']
