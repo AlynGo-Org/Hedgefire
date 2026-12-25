@@ -53,13 +53,16 @@ public sealed partial class FriendsViewModel : ObservableObject
     /// <summary>Everyone who plays can be reached: the panel says what comes next.</summary>
     public bool IsReady => !HasProblem && !IsRustDeskMissing && !IsAnyoneMissing && Rows.Any(row => row.Plays);
 
-    /// <summary>Whether a ticked friend's tunnel is still closed, which is what the big button is for.</summary>
+    /// <summary>Whether a ticked friend cannot be reached yet.</summary>
     private bool IsAnyoneMissing => Rows.Any(row => row.Plays && !row.IsOpen);
+
+    /// <summary>What the big button is for: a ticked friend's tunnel is closed, and RustDesk was not asked for it just now.</summary>
+    private bool IsAnyoneToOpen => Rows.Any(row => row.Plays && row.Tunnel is not (TunnelState.Open or TunnelState.Opening));
 
     /// <summary>Reads the friends and the tunnels again; the window asks for it while the panel is open.</summary>
     public void Refresh()
     {
-        var open = _desk.OpenPorts();
+        var tunnels = _desk.Tunnels();
         if (!Rows.Select(row => row.Port).SequenceEqual(_desk.Friends.Select(friend => friend.Port)))
         {
             Rows.Clear();
@@ -75,7 +78,7 @@ public sealed partial class FriendsViewModel : ObservableObject
 
         foreach (var row in Rows)
         {
-            row.IsOpen = open.Contains(row.Port);
+            row.Tunnel = tunnels[row.Port];
         }
 
         IsRustDeskMissing = !_desk.IsRustDeskInstalled();
@@ -110,7 +113,7 @@ public sealed partial class FriendsViewModel : ObservableObject
         Refresh();
     }
 
-    private bool CanOpenTunnels() => !IsRustDeskMissing && IsAnyoneMissing;
+    private bool CanOpenTunnels() => !IsRustDeskMissing && IsAnyoneToOpen;
 
     private void SetPlays(FriendRow row, bool plays)
     {
@@ -158,6 +161,7 @@ public sealed partial class FriendRow(GameFriend friend, Action<FriendRow, bool>
         {
             if (SetProperty(ref _plays, value))
             {
+                OnPropertyChanged(nameof(Help));
                 OnPropertyChanged(nameof(NeedsHelp));
                 setPlays(this, value);
             }
@@ -165,15 +169,24 @@ public sealed partial class FriendRow(GameFriend friend, Action<FriendRow, bool>
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(StateText), nameof(NeedsHelp))]
-    public partial bool IsOpen { get; set; }
+    [NotifyPropertyChangedFor(nameof(IsOpen), nameof(IsOpening), nameof(StateText), nameof(Help), nameof(NeedsHelp))]
+    public partial TunnelState Tunnel { get; set; }
 
-    public string StateText => IsOpen ? Strings.TunnelOpen : Strings.TunnelClosed;
+    public bool IsOpen => Tunnel == TunnelState.Open;
 
-    public bool NeedsHelp => Plays && !IsOpen;
+    public bool IsOpening => Tunnel == TunnelState.Opening;
 
-    /// <summary>What to type in RustDesk's window the first time; the host between the two numbers stays empty.</summary>
-    public string Help { get; } = FriendsViewModel.Format(Strings.TunnelHelpFormat, friend.Port, FriendBook.GamePort);
+    public string StateText => IsOpen ? Strings.TunnelOpen : IsOpening ? Strings.TunnelOpening : Strings.TunnelClosed;
+
+    public bool NeedsHelp => Help.Length > 0;
+
+    /// <summary>What the player can do about a ticked friend's tunnel that did not open by itself; empty when it is nothing.</summary>
+    public string Help => Tunnel switch
+    {
+        TunnelState.Stuck when Plays => Strings.TunnelStuck,
+        TunnelState.ToType when Plays => FriendsViewModel.Format(Strings.TunnelToTypeFormat, Port, FriendBook.GamePort),
+        _ => string.Empty,
+    };
 
     private static string Grouped(string id)
     {

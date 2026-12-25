@@ -26,6 +26,7 @@ such a tunnel.
 | 2026-12-25 | Everyone who downloads Hedgefire gets it, not the friends only |
 | 2026-12-25 | The check with real RustDesk uses the second PC of the trial |
 | 2026-12-25 | The network test may always click and type in the windows of its own two games, by posted messages |
+| 2026-12-26 | **Open tunnels** does all of it, after the first real use: nobody types a port in RustDesk's window. So the launcher enters the game's tunnel in RustDesk's own list for the friend, which was a non-goal until then |
 
 LAN tunnelling was a non-goal of [hedgefire-design.md](hedgefire-design.md#3-goals-non-goals-anti-goals) until then.
 
@@ -47,7 +48,7 @@ Not goals:
   messages between friends through the host. In all 23 matches read (2026-10-16 to 2026-12-24) the owner
   was the host.
 - Direct paths between friends, matchmaking, accounts, voice.
-- Changing RustDesk's settings or files, or asking for a RustDesk password.
+- Asking for a RustDesk password, or changing anything of RustDesk's but that one row for each friend.
 
 What must not happen, even if everything else works:
 
@@ -65,10 +66,9 @@ Once per friend:
    remembers it (the *Remember password* tick at the first sign-in). Without that somebody at the friend's PC
    has to accept every new tunnel, and one lost during a match does not come back by itself.
 2. In the launcher the owner opens **Friends** (the button beside the gear), adds the friend's name and RustDesk ID,
-   and presses **Open tunnels**. RustDesk opens its *TCP tunneling* window for that friend.
-3. The launcher shows the two numbers to type there: local port `6121`, remote port `6112`; the host between
-   them stays empty, for RustDesk fills in `localhost`. The second friend gets `6122`, and so on up to `6127`.
-   RustDesk remembers the row.
+   and presses **Open tunnels**. The launcher enters the tunnel in RustDesk's list for that friend (local port `6121`,
+   remote port `6112`; the second friend gets `6122`, and so on up to `6127`), and RustDesk opens it with its
+   *TCP tunneling* window.
 
 Every evening after that: the owner ticks who plays, presses **Open tunnels**, everybody starts Hedgefire,
 the owner hosts a LAN game and the friends join it from the list. The order does not matter.
@@ -172,14 +172,20 @@ the library puts its two functions into the executable's import table.
 
 - A button beside the settings gear opens it. It is for the PC that opens the tunnels; a friend never needs it.
 - One row per friend: a tick for who plays, name, RustDesk ID, the local port the launcher assigned, and
-  *Tunnel open* or *Closed*. The state is read from Windows' list of listening ports, so looking never touches
-  a tunnel. A ticked row whose tunnel is closed shows the two numbers to type; when every ticked friend's tunnel
-  is open, a line says what comes next.
+  *Tunnel open*, *Opening* or *Closed*. The state is read from Windows' list of listening ports, so looking never
+  touches a tunnel. When every ticked friend's tunnel is open, a line says what comes next.
 - A nine-digit ID is taken however it was pasted, with spaces or in Persian digits. Seven friends fit, one per port.
-- **Open tunnels** opens `rustdesk://port-forward/<ID>` for every ticked friend whose port is not listening,
-  one after another. That address and RustDesk's habit of restoring saved rows were read in RustDesk's 1.5.5
-  source; they are tried with the owner at the PC, in the check with the second one
-  ([verification](#verification), step 3).
+- **Open tunnels** does two things for every ticked friend whose port is not listening, one friend after another:
+  1. It puts the row `[6121, 'localhost', 6112]`, with the friend's own local port, into `port_forwards` of RustDesk's
+     file for that friend (`%AppData%\RustDesk\config\peers\<ID>.toml`), if it is not there. The rest of the file, the
+     player's other tunnels included, stays as it is. RustDesk reads the file when a window for the friend opens and
+     before each change of its own; a friend it never met has no file yet and gets one with this row alone (RustDesk's
+     source, 1.5.5: `PeerConfig`, `add_port_forward`).
+  2. It opens `rustdesk://port-forward/<ID>`. The address itself can carry no port.
+- A tunnel that is still closed after 12 seconds was asked for while RustDesk's tunnel window for that friend was open:
+  then RustDesk only brings the window to the front. The row says to close it and to press the button again. If the
+  file does not take the row (no such folder, or not what RustDesk writes), the row shows the two numbers to type.
+- A friend taken off the list takes the row along, for the next friend gets the port.
 - Friends are kept in the launcher's settings file (`%AppData%\AlynGame\Hedgefire\settings.json`), never in
   a log and never in the repository. No password is asked for: RustDesk uses its own saved one.
 - It works in the developer install too, which is what the owner's PC runs.
@@ -190,6 +196,7 @@ the library puts its two functions into the executable's import table.
 | Case | What the player sees |
 | --- | --- |
 | RustDesk is not installed (nothing answers `rustdesk://`) | The panel says so |
+| RustDesk's tunnel window for the friend was open already, without the game's row | The row in the panel says to close that window and press **Open tunnels** again |
 | The friend's PC or RustDesk is off | RustDesk's own message; the game keeps trying while it hosts |
 | The friend's game is not running yet | One message from RustDesk; the friend appears within ten seconds of starting the game |
 | No saved password for the friend | RustDesk asks for it, in a window behind the game: while a tunnel is still closed, the panel says to connect once and let RustDesk remember it |

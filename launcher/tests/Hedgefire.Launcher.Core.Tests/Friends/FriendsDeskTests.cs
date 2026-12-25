@@ -14,6 +14,7 @@ public sealed class FriendsDeskTests : IDisposable
     private readonly FakePorts _ports = new();
     private readonly LogLines _log = new();
     private readonly List<TimeSpan> _pauses = [];
+    private readonly HandClock _clock = new();
 
     public void Dispose() => _temp.Dispose();
 
@@ -24,7 +25,7 @@ public sealed class FriendsDeskTests : IDisposable
         {
             _pauses.Add(time);
             return Task.CompletedTask;
-        }));
+        }), _clock);
 
     [Fact]
     public void Friends_AreThereAgainAtTheNextStart()
@@ -38,7 +39,7 @@ public sealed class FriendsDeskTests : IDisposable
     }
 
     [Fact]
-    public async Task OpenTunnels_OpensEachTickedAndClosedFriendOnce_OneAfterAnother()
+    public async Task OpenTunnels_GivesRustDeskTheTunnel_ThenOpensItsWindow_ForEachTickedAndClosedFriend()
     {
         var desk = Desk();
         desk.Add("Open already", "111111111");
@@ -50,8 +51,62 @@ public sealed class FriendsDeskTests : IDisposable
 
         Assert.Null(await desk.OpenTunnelsAsync());
 
-        Assert.Equal(["222222222", "444444444"], _rustDesk.Opened);
+        Assert.Equal(["keep 222222222 6122", "open 222222222", "keep 444444444 6124", "open 444444444"], _rustDesk.Told);
         Assert.Single(_pauses);
+    }
+
+    [Fact]
+    public async Task ATunnelAskedFor_IsOpening_ThenStuck_UntilItOpens()
+    {
+        var desk = Desk();
+        desk.Add("One", "111111111");
+        desk.Add("Two", "222222222");
+        desk.SetPlays(6122, false);
+        Assert.Equal(TunnelState.Closed, desk.Tunnels()[6121]);
+
+        await desk.OpenTunnelsAsync();
+        Assert.Equal([TunnelState.Opening, TunnelState.Closed], [desk.Tunnels()[6121], desk.Tunnels()[6122]]);
+        _clock.Now += TimeSpan.FromSeconds(11);
+        Assert.Equal(TunnelState.Opening, desk.Tunnels()[6121]);
+        _clock.Now += TimeSpan.FromSeconds(1);
+        Assert.Equal(TunnelState.Stuck, desk.Tunnels()[6121]);
+
+        await desk.OpenTunnelsAsync();
+        Assert.Equal(TunnelState.Opening, desk.Tunnels()[6121]);
+        _ports.Open.Add(6121);
+        Assert.Equal(TunnelState.Open, desk.Tunnels()[6121]);
+
+        _clock.Now += TimeSpan.FromHours(3);
+        _ports.Open.Clear();
+        Assert.Equal(TunnelState.Closed, desk.Tunnels()[6121]);  // RustDesk was closed after the evening: nothing is in the way
+    }
+
+    [Fact]
+    public async Task WhenRustDesksFileDoesNotTakeTheTunnel_ItsWindowOpensAndThePlayerHasToTypeIt()
+    {
+        var desk = Desk();
+        desk.Add("Trader", "123456789");
+        _rustDesk.TakesTunnels = false;
+
+        Assert.Null(await desk.OpenTunnelsAsync());
+
+        Assert.Contains("open 123456789", _rustDesk.Told);
+        Assert.Equal(TunnelState.ToType, desk.Tunnels()[6121]);
+        Assert.Contains(_log.Lines, line => line.Contains("did not take", StringComparison.Ordinal));
+        Assert.DoesNotContain(_log.Lines, line => line.Contains("Trader", StringComparison.Ordinal) || line.Contains("123456789", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Remove_TakesTheTunnelOutOfRustDesksListToo()
+    {
+        var desk = Desk();
+        desk.Add("One", "111111111");
+        desk.Add("Two", "222222222");
+
+        Assert.Null(desk.Remove(6122));
+
+        Assert.Equal(["forget 222222222 6122"], _rustDesk.Told);
+        Assert.Equal([6121], desk.Tunnels().Keys);
     }
 
     [Fact]
@@ -67,7 +122,7 @@ public sealed class FriendsDeskTests : IDisposable
         gate.SetResult();
         await Task.WhenAll(first, second);
 
-        Assert.Equal(["111111111", "222222222"], _rustDesk.Opened);
+        Assert.Equal(["keep 111111111 6121", "open 111111111", "keep 222222222 6122", "open 222222222"], _rustDesk.Told);
     }
 
     [Fact]
@@ -96,14 +151,6 @@ public sealed class FriendsDeskTests : IDisposable
     }
 
     [Fact]
-    public void TheAddress_IsRustDesksOwnForTunnels()
-    {
-        var info = RustDesk.CreateStartInfo("123456789");
-        Assert.Equal("rustdesk://port-forward/123456789", info.FileName);
-        Assert.True(info.UseShellExecute);
-    }
-
-    [Fact]
     public void ListeningPorts_AreReadFromWindows_OnlyThoseOfFriends()
     {
         using var other = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
@@ -119,11 +166,22 @@ public sealed class FriendsDeskTests : IDisposable
 
     private sealed class FakeRustDesk : IRustDesk
     {
-        public List<string> Opened { get; } = [];
+        /// <summary>Everything it was asked to do, in order.</summary>
+        public List<string> Told { get; } = [];
+
+        public bool TakesTunnels { get; set; } = true;
 
         public Exception? Failure { get; set; }
 
         public bool IsInstalled() => true;
+
+        public bool KeepTunnel(string rustDeskId, int localPort)
+        {
+            Told.Add($"keep {rustDeskId} {localPort}");
+            return TakesTunnels;
+        }
+
+        public void ForgetTunnel(string rustDeskId, int localPort) => Told.Add($"forget {rustDeskId} {localPort}");
 
         public void OpenTunnels(string rustDeskId)
         {
@@ -132,7 +190,7 @@ public sealed class FriendsDeskTests : IDisposable
                 throw Failure;
             }
 
-            Opened.Add(rustDeskId);
+            Told.Add($"open {rustDeskId}");
         }
     }
 
@@ -141,6 +199,13 @@ public sealed class FriendsDeskTests : IDisposable
         public HashSet<int> Open { get; } = [];
 
         public IReadOnlySet<int> Listening() => Open;
+    }
+
+    private sealed class HandClock : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = new(2026, 12, 26, 20, 0, 0, TimeSpan.Zero);
+
+        public override DateTimeOffset GetUtcNow() => Now;
     }
 
     private sealed class LogLines : ILogEventSink

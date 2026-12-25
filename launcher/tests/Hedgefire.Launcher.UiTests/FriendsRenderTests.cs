@@ -69,7 +69,7 @@ public sealed class FriendsRenderTests
     }
 
     [AvaloniaFact]
-    public void OneOpenOneClosed_OnlyTheClosedOneTellsWhatToType()
+    public void OneOpenOneClosed_ShowsWhichIsWhich_AndGivesNobodyWork()
     {
         var tunnels = new FakeTunnels { Open = { 6121 } }.With(One, Two, Away);
         var screen = Panel("friends-open-and-closed", tunnels);
@@ -79,10 +79,45 @@ public sealed class FriendsRenderTests
         Assert.Contains("friend-three", texts);
         Assert.Single(texts, "Tunnel open");
         Assert.Equal(2, texts.Count(text => text == "Closed"));
-        Assert.DoesNotContain(texts, text => text!.Contains("local port 6121", StringComparison.Ordinal) || text.Contains("local port 6123", StringComparison.Ordinal));
+        Assert.DoesNotContain(texts, text => text!.Contains("RustDesk", StringComparison.Ordinal));
         Assert.False(screen.Find<TextBlock>("TunnelsReadyText").IsVisible);
-        Assert.Contains("First time only, in RustDesk's window: local port 6122, remote port 6112, then Add.", texts);
         Assert.True(screen.Find<Button>("OpenTunnelsButton").IsEffectivelyEnabled);
+    }
+
+    [AvaloniaFact]
+    public void ATunnelThatDoesNotOpen_SaysWhatIsInTheWay()
+    {
+        var tunnels = new FakeTunnels { Open = { 6121 } }.With(One, Two, Away);
+        var screen = Panel("friends-before-opening", tunnels);
+        var button = screen.Find<Button>("OpenTunnelsButton");
+
+        button.Command!.Execute(null);
+        Save(screen, "friends-one-opening");
+        Assert.Single(Visible(screen), "Opening");
+        Assert.False(button.IsEffectivelyEnabled);
+
+        tunnels.Clock.Now += TimeSpan.FromSeconds(15);
+        screen.ViewModel.Friends.Refresh();
+        Save(screen, "friends-stuck");
+        Assert.Single(Visible(screen), "Still closed? Close RustDesk's tunnel window for this friend, then press Open tunnels again.");
+        Assert.True(button.IsEffectivelyEnabled);
+
+        screen.ViewModel.Friends.Rows[1].Plays = false;
+        Dispatcher.UIThread.RunJobs();
+        Assert.DoesNotContain(Visible(screen), text => text!.StartsWith("Still closed", StringComparison.Ordinal));
+    }
+
+    [AvaloniaFact]
+    public void ATunnelRustDesksFileDoesNotTake_TellsWhatToType()
+    {
+        var tunnels = new FakeTunnels { TakesTunnels = false }.With(One);
+        var screen = Panel("friends-before-typing", tunnels);
+
+        screen.Find<Button>("OpenTunnelsButton").Command!.Execute(null);
+        Save(screen, "friends-to-type");
+
+        Assert.Equal(["123456789"], tunnels.Asked);
+        Assert.Single(Visible(screen), "Add this tunnel in RustDesk's window: local port 6121, remote port 6112. It stays there.");
     }
 
     [AvaloniaFact]

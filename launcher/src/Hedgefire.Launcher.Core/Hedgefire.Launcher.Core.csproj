@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Serilog" />
+    <PackageReference Include="Tomlyn" />
     <PackageReference Include="Velopack" />
   </ItemGroup>
   <ItemGroup>

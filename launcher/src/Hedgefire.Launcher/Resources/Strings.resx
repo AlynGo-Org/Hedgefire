@@ -66,8 +66,10 @@
   <data name="FriendPlaysTip" xml:space="preserve"><value>Plays tonight</value></data>
   <data name="FriendPortFormat" xml:space="preserve"><value>Port {0}</value></data>
   <data name="TunnelOpen" xml:space="preserve"><value>Tunnel open</value></data>
+  <data name="TunnelOpening" xml:space="preserve"><value>Opening</value></data>
   <data name="TunnelClosed" xml:space="preserve"><value>Closed</value></data>
-  <data name="TunnelHelpFormat" xml:space="preserve"><value>First time only, in RustDesk's window: local port {0}, remote port {1}, then Add.</value></data>
+  <data name="TunnelStuck" xml:space="preserve"><value>Still closed? Close RustDesk's tunnel window for this friend, then press Open tunnels again.</value></data>
+  <data name="TunnelToTypeFormat" xml:space="preserve"><value>Add this tunnel in RustDesk's window: local port {0}, remote port {1}. It stays there.</value></data>
   <data name="RemoveFriend" xml:space="preserve"><value>Remove</value></data>
   <data name="FriendNamePlaceholder" xml:space="preserve"><value>Friend's name</value></data>
   <data name="FriendIdPlaceholder" xml:space="preserve"><value>RustDesk ID</value></data>

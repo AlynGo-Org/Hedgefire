@@ -105,6 +105,11 @@ internal sealed class FakeTunnels : IRustDesk, ITunnelPorts
 
     public List<string> Asked { get; } = [];
 
+    /// <summary>Whether RustDesk's file takes the tunnels.</summary>
+    public bool TakesTunnels { get; set; } = true;
+
+    public HandClock Clock { get; } = new();
+
     public IReadOnlyList<GameFriend> Saved => new SettingsStore(_directory).Load().Friends;
 
     public FakeTunnels With(params GameFriend[] friends)
@@ -114,13 +119,27 @@ internal sealed class FakeTunnels : IRustDesk, ITunnelPorts
     }
 
     public FriendsViewModel CreateViewModel() =>
-        new(new FriendsDesk(new SettingsStore(_directory), this, this, new LoggerConfiguration().CreateLogger(), _ => Task.CompletedTask));
+        new(new FriendsDesk(new SettingsStore(_directory), this, this, new LoggerConfiguration().CreateLogger(), _ => Task.CompletedTask, Clock));
 
     public bool IsInstalled() => Installed;
+
+    public bool KeepTunnel(string rustDeskId, int localPort) => TakesTunnels;
+
+    public void ForgetTunnel(string rustDeskId, int localPort)
+    {
+    }
 
     public void OpenTunnels(string rustDeskId) => Asked.Add(rustDeskId);
 
     public IReadOnlySet<int> Listening() => Open;
+}
+
+/// <summary>A clock that a test moves by hand.</summary>
+internal sealed class HandClock : TimeProvider
+{
+    public DateTimeOffset Now { get; set; } = new(2026, 12, 26, 20, 0, 0, TimeSpan.Zero);
+
+    public override DateTimeOffset GetUtcNow() => Now;
 }
 
 internal sealed class FakeFolderPicker : IFolderPicker

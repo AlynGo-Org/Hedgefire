@@ -115,6 +115,9 @@
       <Setter Property="Fill" Value="{StaticResource OpenBrush}" />
       <Setter Property="Stroke" Value="{StaticResource OpenBrush}" />
     </Style>
+    <Style Selector="Ellipse.tunnel.opening">
+      <Setter Property="Stroke" Value="{StaticResource OpenBrush}" />
+    </Style>
     <Style Selector="TextBlock.tunnel.open">
       <Setter Property="Foreground" Value="{StaticResource OpenBrush}" />
     </Style>
