@@ -4,6 +4,13 @@ Requests from the owner that are not built yet or not yet tested by the owner, w
 and their design. Each design holds the request's decisions, what was read and measured, and its
 verification; what is built is listed in [`changes.md`](changes.md).
 
+## Stonewall (asked 2026-12-25)
+
+More and more varied waves, varied incomes, four new maps, and soldiers and vehicles as hard to kill
+as in a normal match. Researched; the owner has decided the maps, the health and that the rest is set
+in the lobby, and brings more ideas before the design is closed: [stonewall.md](stonewall.md). First of
+all, Stonewall does not start under Hedgefire today (a black screen).
+
 ## Batch of 2026-12-05
 
 Received on 2026-12-05 as one batch. The owner's process for it: every request is clarified until it

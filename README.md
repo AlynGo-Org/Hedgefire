@@ -35,7 +35,8 @@ to their stock durability; outside Repair is unchanged. See
 SCAR where it is the game's standard way (rule in the game root's `AGENTS.md`).
 The patterns new features follow, learned from the Blitzkrieg team's mod, are in
 `docs/blitzkrieg-architecture.md`. Multiplayer maps are built with WorldBuilder;
-see `docs/map-making.md`. The first map's agreed design is `docs/river-map-design.md`.
+see `docs/map-making.md`. The first map's agreed design is `docs/river-map-design.md`. The Operations
+mode Stonewall, its state under Hedgefire and the maps chosen for it: `docs/stonewall.md`.
 Squads earn five veterancy ranks instead of three, each army in its own stock way (combat,
 Kampfkraft purchases, Panzer Elite paths, British officers only); ranks 4 and 5 are new and strong.
 See `docs/veterancy.md`.
