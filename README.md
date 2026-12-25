@@ -126,6 +126,10 @@ it: `docs/runtime-testing.md`.
   used by `scripts/build-engine-dll.py` and `scripts/build-executable.py` (shared helpers in
   `scripts/pe_patch.py`) to build Hedgefire's engine module (`docs/base-reinforcement.md`) and
   executable (`docs/game-options.md`).
+- **Zig 0.17.1** (`tools/zig/`, the portable ZIP checked against ziglang.org's index,
+  `reports/zig-provenance.json`), the C compiler of Hedgefire's link layer
+  (`scripts/zig_build.py`, `net/README.md`); it brings its own headers and libraries for 32-bit
+  Windows. Its first build on a PC fills its cache and takes minutes, the next ones seconds.
 - **Python 3.14.3**, **Node.js**, and **Git** were already available on this PC.
 - The game's **WorldBuilder.exe** and **Archive.exe** are already installed.
   WorldBuilder runs after a one-time setup and saves maps into the mod; Archive.exe
@@ -151,7 +155,9 @@ directory. Corsix includes its own license and resources beside its executable.
 | `backups/original-descriptors/` | Copies of the pre-existing module and INI files |
 | `reports/original-baseline.json` | SHA-256 baseline of original descriptors, executables, and attribute archive |
 | `reports/` | Provenance, deployment, verification, and active branding reports |
+| `net/` | The C sources of Hedgefire's link layer, `Hedgefire\HedgefireNet.dll`, which lets the game play over a RustDesk tunnel (`docs/rustdesk-play.md`) |
 | `tests/runtime/` | In-game test harness: launcher, bootstrap, SCAR harness and cases (`docs/runtime-testing.md`) |
+| `tests/net/` | Test-only programs around the link layer: a stand-in for the game and the shim that gives two copies on one PC their own ports |
 | `reports/runtime/` | Artifacts of each in-game test run (not tracked) |
 | `launcher/` | The Hedgefire launcher (C#, Avalonia, Velopack): `src/` app and UI-free core, `tests/`, and `artifacts/ui/` state renders (not tracked); design in `docs/hedgefire-design.md` section 10 |
 | `design/hedgefire/` | Art masters (`design/hedgefire/README.md`) |
