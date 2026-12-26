@@ -18680,6 +18680,16 @@
    "bytes": 1031
   },
   {
+   "file": "art/ui/ingame/symbols/building_jagdtiger_symbol.rgt",
+   "sha256": "a9d8d30e3f287036d6d902550e3da6728f69eb6e713cfbab8e66d021dfc397ee",
+   "bytes": 943
+  },
+  {
+   "file": "art/ui/ingame/symbols/cmdr_pnze_whirbelwind_flakpanzer_symbol.rgt",
+   "sha256": "087a22fb018b6b8dbca883f1ea76bbec9633552afa2d18a6818f44aaa38b9b5c",
+   "bytes": 932
+  },
+  {
    "file": "art/ui/ingame/symbols/overlay_sturmangriff_symbol.rgt",
    "sha256": "e76e556f27d3d8bba73104b846b970ab2bf3dee4ab1ad04e186d8cf82139ab26",
    "bytes": 5799
@@ -21390,7 +21400,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 572914437,
+ "bytes": 572916312,
  "missing": [
   {
    "texture": "art/models/environment/art_ambient/objects/defenses/pantherturm_new/model/tex_pantherturm_ocl.rgt",

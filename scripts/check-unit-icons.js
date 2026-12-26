@@ -1,6 +1,6 @@
 'use strict';
-// Check that no two units a player can make show one icon (docs/unit-icons.md; config/unit-icons.json).
-// Read from the workspace over the stock data: every squad a building or an ability of an army makes in
+// Check that no two units a player can make show one icon, and that each has its sign on the map and in the selection, which the engine finds by the icon's name
+// (docs/unit-icons.md; config/unit-icons.json). Read from the workspace over the stock data: every squad a building or an ability of an army makes in
 // skirmish, grouped by the icon of its button.
 //   node scripts/check-unit-icons.js
 const assert = require('node:assert/strict');
@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const lib = require('./lib/rgd-edit');
 const {config} = require('./lib/unit-icons');
+const {filesUnder: filesIn, stockFiles} = require('./lib/game-files');
 
 const ARMIES = ['allies', 'allies_commonwealth', 'axis', 'axis_panzer_elite'];
 const TEXTURES = path.resolve(__dirname, '../workspace/Hedgefire/Data/art/ui/ingame');
@@ -96,6 +97,14 @@ for (const icon of Object.keys(config.drawn)) {
   for (const file of [`units/${icon}`, `portraits/${icon}_portrait`, `symbols/${icon}_symbol`]) {
     check(fs.existsSync(path.join(TEXTURES, `${file}.rgt`)), `${file}.rgt is missing`);
   }
+}
+// A unit without its sign shows an empty shield in the selection (the Jagdtiger and the Wirbelwind, whose icons are an ability's and an upgrade's, until 2026-12-26).
+// A bought weapon lies on the ground at once and is never selected.
+const mine = new Set(filesIn(TEXTURES)), stock = stockFiles();
+for (const [key, squads] of groups) {
+  const shown = squads.filter(squad => !squad.name.startsWith('hedgefire_weapon_'));
+  const sign = `symbols/${key.slice(key.indexOf(' ') + 1).split('/').at(-1)}_symbol.rgt`;
+  if (shown.length) check(mine.has(sign) || stock.paths.has(`art/ui/ingame/${sign}`), `${key}: no ${sign}, the sign of ${shown.map(squad => squad.name).join(', ')}`);
 }
 assert(groups.size > 100, 'the scan found too few units to mean anything');
 console.log(JSON.stringify({ok: !failures.length, icons: groups.size, shared_by_one_unit: used.size, failures}, null, 1));

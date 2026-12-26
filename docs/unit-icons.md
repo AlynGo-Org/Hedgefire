@@ -53,6 +53,10 @@ report, 2026-12-16). Blitzkrieg holds them, in the stock style; `config/blitzkri
 copies them with the officer's portrait and world symbol. `scripts/check-blitzkrieg-references.js` now fails on
 any name of that kind instead of listing it.
 
+The engine finds a unit's sign in the world and in the selection by its icon's name, whatever folder the icon lies in. The Panzer Elite's Jagdtiger and
+Wirbelwind show an ability's and an upgrade's icon, for which the copying brought no sign: an empty shield in the selection until 2026-12-26 (found by
+`stonewall_voices`, run `20261226T171934Z`, which selects every unit). Both now have Blitzkrieg's.
+
 ## Files
 
 - `config/unit-icons.json`: `drawn` (the three icons Hedgefire draws), `squads` (the icon a squad shows instead of
@@ -71,9 +75,10 @@ export, and the builds that write the squad.
 ## Verification
 
 - `node scripts/check-unit-icons.js`: fails when two squads of one army show one icon and are not listed as one
-  unit, when a listed pair no longer shares one, when a squad of the config shows another icon, or when a drawn
-  texture is missing. With the M2HB team's squad as it was before, it fails naming the .30 cal team and the M2HB
-  team.
+  unit, when a listed pair no longer shares one, when a squad of the config shows another icon, when a drawn
+  texture is missing, or when a unit an army can make has no sign (`symbols/<icon>_symbol`) in the mod or the stock
+  archives. With the M2HB team's squad as it was before, it fails naming the .30 cal team and the M2HB team; before
+  the two signs came it named the Jagdtiger and the Wirbelwind.
 - `tools\art-venv\Scripts\python.exe scripts\export-unit-icons.py --check`: every texture is the export of its
   master, byte for byte, and decodes to the same pixels.
 - In game, 2026-12-16: the Weapons Support Center's six teams show six different buttons (a capture of the
