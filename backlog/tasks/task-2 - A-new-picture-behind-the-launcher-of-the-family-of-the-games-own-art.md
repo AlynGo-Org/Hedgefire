@@ -1,11 +1,11 @@
 ---
 id: TASK-2
 title: A new picture behind the launcher, of the family of the game's own art
-status: Clarifying
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-26T10:19:03Z'
-updated_date: '2026-12-26T18:23:04Z'
+updated_date: '2026-12-26T20:10:41Z'
 labels:
   - launcher
   - art
@@ -26,7 +26,7 @@ The owner asks for a new background of the launcher, made with the Codex image s
 - [x] #1 The picture was made with the Codex image skill and belongs to the family of the menu's and the loading screen's pictures
 - [x] #2 The launcher's texts and buttons are easy to read on it, at 100 % and 150 % scaling
 - [x] #3 No wrong hands, no false writing, no foreign insignia
-- [ ] #4 The owner has seen the launcher with it
+- [x] #4 The owner has seen the launcher with it
 <!-- AC:END -->
 
 ## Definition of Done
@@ -52,4 +52,12 @@ Two pictures with the Codex image skill, with the menu's and the loading screen'
 **In its place** (2026-12-26, 16:21): the development launcher is built with the picture. Its folder could not be exchanged because RustDesk, opened by the launcher this morning, still stood in it; the launcher now starts RustDesk in Windows' own folder (a test first, red then green), and the script exchanges the files where the folder itself is held.
 
 **Left:** the owner's own look at the launcher (criterion 4). The second picture is kept beside the chosen one in case they like it better.
+
+**The owner, 2026-12-26:** they like the picture, and want three more beside it, one drawn at each start: a card of its own.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The launcher has a new picture made with the Codex image skill: an American sergeant and a Sherman with hedge-cutter prongs at a burning hedgerow, of the family of the menu's and the loading screen's pictures.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -26,6 +26,7 @@ far as the engine allows, so the setup must make shipping frequent changes cheap
 | Update policy | Optional: the launcher announces an update and the player chooses; Play stays available with the installed version **(owner)**. |
 | Launcher stack | C# on .NET 10, Avalonia UI, Velopack for install and self-update **(owner)**. |
 | Launcher layout | Artwork fills the window; a bottom bar holds version, status, Update, settings and Play (mockup in section 10.7) **(owner)**. |
+| Launcher pictures | Four, one of them drawn at each start **(owner, 2026-12-26)**: one for each army, never the one of the start before. |
 | Name | Company of Heroes: Hedgefire **(owner)**. The edition and identifier are `Hedgefire`. New data names use the prefix `hedgefire_`. |
 | Visual theme | Cinematic war-film poster realism in daylight: large, realistic soldier portraits (American, British, German) over sunlit Normandy battlefields, natural colours with a warm grade, after the owner's earlier art **(owner)**. A first dusk set was rejected at the art checkpoint as too dark (2026-11-14). |
 | Credits | Developer AlynGame; copyright line `© 2026 AlynGo Ltd. · alyngo.com` **(owner, wording call)**. |
@@ -131,7 +132,7 @@ covers both.
   | --- | --- | --- |
   | Loading screens a, b, c | rotation, as today | 1067×600 and 1024×768 RGT, 2134×1200 TGA |
   | Main-menu backgrounds a, b, c | rotation, as today | 1067×600 and 1024×768 RGT |
-  | Launcher background | full window | at least 2× the window size |
+  | Launcher backgrounds american, british, wehrmacht, panzer-elite | full window, one at each start | at least 2× the window size |
   | Company of Heroes and Hedgefire title | menu title, loading, launcher, intro end card | transparent PNG; menu title textures at the original sizes |
   | Helmet and hedgerow app icon | launcher, `Setup.exe`, shortcuts | ICO 16–256 px |
 

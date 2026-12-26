@@ -5,11 +5,14 @@ using Hedgefire.Launcher.Core.Friends;
 namespace Hedgefire.Launcher.Core.Settings;
 
 /// <param name="GameRoot">The game folder the player chose or the launcher found.</param>
-/// <param name="LastArtwork">The artwork shown last, so the next launch shows different art.</param>
+/// <param name="LastArtwork">The game's artwork shown last, so the next launch shows different art.</param>
 public sealed record LauncherSettings(string? GameRoot, ArtworkSelection? LastArtwork)
 {
     /// <summary>The friends whose RustDesk tunnels the launcher opens, each with a port of its own.</summary>
     public IReadOnlyList<GameFriend> Friends { get; init; } = [];
+
+    /// <summary>The picture the launcher's window showed last, so the next start shows another.</summary>
+    public string? LastWindowArtwork { get; init; }
 }
 
 /// <summary>

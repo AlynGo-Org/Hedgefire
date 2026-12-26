@@ -17,8 +17,8 @@
   </Window.KeyBindings>
 
   <Grid>
-    <!-- Artwork and the scrims that keep text readable over it. -->
-    <Image Source="/Assets/background.jpg" Stretch="UniformToFill" />
+    <!-- The artwork of this start (ShowArtwork) and the scrims that keep text readable over it. -->
+    <Image x:Name="Artwork" Stretch="UniformToFill" />
     <Border>
       <Border.Background>
         <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
@@ -52,7 +52,7 @@
            card); its list scrolls only beyond that. -->
       <Grid Grid.Row="1" Margin="48,14,0,28" Width="440" HorizontalAlignment="Left" RowDefinitions="Auto,*">
         <Image Source="/Assets/wordmark.png" Width="440" Stretch="Uniform" HorizontalAlignment="Left" />
-        <!-- 380 px wide: the card ends before the Sherman's hedge-cutter prongs in the artwork (x 435). The narrower
+        <!-- 380 px wide: the card ends before the figures of the artworks (the Sherman's hedge-cutter prongs, x 435). The narrower
              right padding plus the list's right margin keep the scroll indicator off the text. -->
         <Border x:Name="WhatsNewCard" Grid.Row="1" Classes="card" Width="380" Margin="0,28,0,0"
                 HorizontalAlignment="Left" VerticalAlignment="Top" Padding="22,16,12,10"

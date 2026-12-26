@@ -7,8 +7,10 @@ using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Hedgefire.Launcher.Core.Artwork;
 using Hedgefire.Launcher.Core.Flow;
 using Hedgefire.Launcher.Core.Game;
+using Hedgefire.Launcher.Core.Settings;
 using Hedgefire.Launcher.Views;
 
 namespace Hedgefire.Launcher.UiTests;
@@ -85,6 +87,53 @@ public sealed class StateRenderTests
         Assert.Equal("What's new in 1.0.0", screen.Text("WhatsNewTitle"));
         Assert.Contains("v1.0.0", screen.Text("UpdateText"), StringComparison.Ordinal);
         AssertCardClearsTheBottomBar(screen);
+    }
+
+    public static TheoryData<string> Pictures => [.. WindowArtwork.Names];
+
+    [AvaloniaTheory]
+    [MemberData(nameof(Pictures))]
+    public void EveryPicture_FillsTheWindowAtTwiceItsSize(string name)
+    {
+        var screen = Screen.Render("artwork-" + name, Ready, artwork: name);
+
+        var picture = Assert.IsType<Bitmap>(screen.Find<Image>("Artwork").Source);
+        Assert.Equal(new PixelSize(2200, 1240), picture.PixelSize);
+        Assert.Equal(new Size(1100, 620), screen.Find<Image>("Artwork").Bounds.Size);
+    }
+
+    [AvaloniaFact]
+    public void TwoStarts_ShowTwoPictures()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "hedgefire-tests", Guid.NewGuid().ToString("N"));
+        try
+        {
+            var names = new List<string?>();
+            for (var start = 0; start < 2; start++)
+            {
+                var settings = new SettingsStore(folder);
+                var window = App.CreateWindow(settings, new Random(7));
+
+                Assert.NotNull(window.FindControl<Image>("Artwork")!.Source);
+                names.Add(settings.Load().LastWindowArtwork);
+            }
+
+            Assert.All(names, name => Assert.Contains(name, WindowArtwork.Names));
+            Assert.NotEqual(names[0], names[1]);
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [AvaloniaFact]
+    public void APictureThatIsMissing_LeavesTheWindowOnItsDarkGround()
+    {
+        var screen = Screen.Render("artwork-missing", Ready, artwork: "of an older version");
+
+        Assert.Null(screen.Find<Image>("Artwork").Source);
+        Assert.True(screen.Find<Button>("PrimaryButton").IsEffectivelyEnabled);
     }
 
     [AvaloniaFact]

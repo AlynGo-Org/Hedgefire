@@ -9,7 +9,7 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 | `drafts/` | Draft candidates shown to the owner before finals |
 | `loading/` | Loading-screen masters and generation records [A](loading/loading-a.json), [B](loading/loading-b.json), [C](loading/loading-c.json) |
 | `menu/` | Main-menu masters and generation records [A](menu/menu-a.json), [B](menu/menu-b.json), [C](menu/menu-c.json) |
-| `launcher/` | The launcher's full-window [background](launcher/background.json), of the family of the menu and loading masters (2026-12-26; the bright one of 2026-11-27 is in Git history) |
+| `launcher/` | The launcher's four full-window backgrounds, of the family of the menu and loading masters (2026-12-26), one for each army: [american](launcher/american.json), [british](launcher/british.json), [wehrmacht](launcher/wehrmacht.json), [panzer-elite](launcher/panzer-elite.json). The left 40 % of each is calm and dark for the title and the card, and no uniform or vehicle but the Sherman's star carries a sign |
 | `wordmark/` | The [Company of Heroes line](wordmark/company-of-heroes.json), the [Hedgefire line](wordmark/wordmark.json), and the composed `title-lockup.png` |
 | `emblem/`, `icon/` | The [helmet and hedgerow emblem master](emblem/emblem.json) and the Windows `hedgefire.ico` export |
 | `intro/` | The film specification `intro.json` and, in `hedgerows/`, the six Codex keyframes (`<shot>.png`), the shots the house video server made from them (`<shot>-shot.mp4`) and the score (`score.m4a`), each with its record. See `docs/intro.md`. |
@@ -51,9 +51,10 @@ is a source; game textures, the launcher's assets and the app icon are exported 
   same title composition as the game.
 - The launcher window's art is exported with
   `tools\art-venv\Scripts\python.exe scripts\export-launcher-assets.py` into
-  `launcher/src/Hedgefire.Launcher/Assets/`: the background cover-cropped to 2200×1240 (twice the
-  1100×620 window) as JPEG, the wordmark trimmed to 880 px as PNG, both without metadata. The
-  launcher uses `icon/hedgefire.ico` from here directly.
+  `launcher/src/Hedgefire.Launcher/Assets/`: every `launcher/NAME.png` cover-cropped to 2200×1240 (twice the
+  1100×620 window) as `background-NAME.jpg`, the wordmark trimmed to 880 px as PNG, all without metadata. The
+  launcher uses `icon/hedgefire.ico` from here directly. A new picture needs its name in
+  `launcher/src/Hedgefire.Launcher.Core/Artwork/WindowArtwork.cs` too; the window's tests draw each one.
 - The app icon is built with
   `tools\art-venv\Scripts\python.exe scripts\export-app-icon.py design\hedgefire\emblem\emblem.png design\hedgefire\icon\hedgefire.ico`
   (seven frames from 16 to 256 px). The helmet silhouette carries the icon at the smallest sizes.

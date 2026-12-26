@@ -1,0 +1,23 @@
+{
+  "use": "launcher window background \"panzer-elite\", one of the four drawn at each start (scripts/export-launcher-assets.py)",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "created": "2026-12-26",
+  "prompt": "Use case: historical-scene\nAsset type: full-window background artwork of a game launcher (a 1100 x 620 window, landscape 16:9). The game's title and a text card sit over the left 45 percent; one large button sits at the bottom right.\nInput images: Image 1: the picture of the same set beside which this one will hang: match its treatment exactly (painterly photorealistic key art, an aged campaign map dissolving into smoke on the left, warm sepia and olive grading, dramatic side light, deep recoverable shadows, weathered cloth, fine print grain), the size of its main figure and its dark left side and bottom. Image 2: another picture of the same set, for its depth and scenery.\nPrimary request: motorised German panzergrenadiers break out of an orchard at sunset beside a Panther tank and an armoured half-track.\nSubject: in the right third, seen from the waist up and slightly from below, a young German panzergrenadier, steel helmet with dust goggles pushed up on it and a few leafy twigs, faded camouflage smock powdered with dust, ammunition pouches, a Panzerfaust carried on his right shoulder, one hand on its tube, his face turned to the left, lit from behind and from the side by a low red sun. Behind him, smaller and softer in the dust, a Panther tank with cut branches on its hull comes out between old apple trees, and beside it an open-topped armoured half-track with three men.\nScene/backdrop: a dusty orchard and a field of high grass, a glowing red and amber evening sky with a tall column of black smoke, dust and small sparks in the low light.\nStyle/medium: the same painter and the same set as Image 1: painterly photorealistic key art, muted khaki, olive, umber and grey, thin smoke, subtle worn paper grain over everything.\nComposition/framing: landscape 16:9. Every figure, vehicle and building stays in the right 55 percent of the frame. The left 45 percent is only the calm, dark, aged campaign map: a few faint road and contour lines, small abstract marks, very little contrast, so that white text is easy to read on it; the map dissolves softly into the smoke of the scene. The bottom fifth of the whole frame falls off into darkness with little detail. The main figure's head is about one third of the frame height, the others are much smaller.\nConstraints: a new composition, not a copy of Image 1: another man, another pose, another vehicle, another place; no text, no letters, no numbers, no readable place names, no logos, no watermark; no insignia of any kind on uniforms, helmets, flags or vehicles; normal anatomy, every hand with five fingers, correct period weapons and equipment.\n",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/launcher/american.png"
+    },
+    {
+      "image": 2,
+      "path": "design/hedgefire/menu/menu-a.png"
+    }
+  ],
+  "retouched": "One leaf of the helmet's own twig laid over an apple blossom that did not belong beside ripe apples.",
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "6d92028be08c6cfed7333f612dc78e8e4c4537c74e93d31affc8d55fd9ccae3b"
+}

@@ -1,5 +1,5 @@
 {
-  "use": "launcher window background (scripts/export-launcher-assets.py)",
+  "use": "launcher window background \"american\", one of the four drawn at each start (scripts/export-launcher-assets.py)",
   "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
   "model": "gpt-6.1-sol",
   "created": "2026-12-26",

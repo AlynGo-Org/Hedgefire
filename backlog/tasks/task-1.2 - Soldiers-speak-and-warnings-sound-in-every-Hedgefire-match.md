@@ -5,7 +5,7 @@ status: Blocked
 assignee:
   - '@claude'
 created_date: '2026-12-26T10:19:00Z'
-updated_date: '2026-12-26T18:22:59Z'
+updated_date: '2026-12-26T20:10:41Z'
 labels:
   - stonewall
   - sound
@@ -50,4 +50,6 @@ In the owner's match only the sounds of weapons and explosions were heard: no so
 **Definition of done:** red 20261226T121509Z (codes without a voice, the sound flat). docs/unit-voices.md.
 
 **Blocked, and why:** the answer to an order (criterion 1, and with it 4) is played by the case since the evening, but nobody could record it: Windows' sound service on this PC stopped at 20:00 for every program, probably through my recorder, and starting it anew needs the owner's consent as administrator. Then: stonewall_warnings for both sides once more, with scripts/record-game-sound.cs, seven minutes.
+
+**The owner, 2026-12-26, on the sound service:** leave it for now. The last recording waits until the PC has been started anew.
 <!-- SECTION:NOTES:END -->

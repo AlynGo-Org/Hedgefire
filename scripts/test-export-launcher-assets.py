@@ -52,6 +52,24 @@ class LauncherAssetTests(unittest.TestCase):
             self.assertGreater(blue, 200)
             self.assertLess(red, 60)
 
+    def test_every_master_gives_one_background_and_an_old_one_goes(self):
+        masters, assets = self.root / 'masters', self.root / 'assets'
+        masters.mkdir()
+        assets.mkdir()
+        for name in ('american', 'panzer-elite'):
+            Image.new('RGB', (1672, 941), (90, 120, 160)).save(masters / f'{name}.png')
+        for old in ('background.jpg', 'background-gone.jpg', 'wordmark.png'):
+            (assets / old).write_bytes(b'old')
+
+        sizes = export_launcher_assets.export_backgrounds(masters, assets)
+
+        self.assertEqual(sizes, {'background-american.jpg': (2200, 1240), 'background-panzer-elite.jpg': (2200, 1240)})
+        self.assertEqual(sorted(path.name for path in assets.iterdir()), ['background-american.jpg', 'background-panzer-elite.jpg', 'wordmark.png'])
+
+    def test_no_master_at_all_is_an_error(self):
+        with self.assertRaises(FileNotFoundError):
+            export_launcher_assets.export_backgrounds(self.root, self.root)
+
     def test_wordmark_is_trimmed_to_its_letters_and_scaled(self):
         source = self.root / 'wordmark.png'
         image = Image.new('RGBA', (2736, 1536), (0, 0, 0, 0))

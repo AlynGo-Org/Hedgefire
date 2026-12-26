@@ -1,0 +1,22 @@
+{
+  "use": "launcher window background \"british\", one of the four drawn at each start (scripts/export-launcher-assets.py)",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "model": "gpt-6.1-sol",
+  "created": "2026-12-26",
+  "prompt": "Use case: historical-scene\nAsset type: full-window background artwork of a game launcher (a 1100 x 620 window, landscape 16:9). The game's title and a text card sit over the left 45 percent; one large button sits at the bottom right.\nInput images: Image 1: the picture of the same set beside which this one will hang: match its treatment exactly (painterly photorealistic key art, an aged campaign map dissolving into smoke on the left, warm sepia and olive grading, dramatic side light, deep recoverable shadows, weathered cloth, fine print grain), the size of its main figure and its dark left side and bottom. Image 2: another picture of the same set, for its depth and scenery.\nPrimary request: a British infantry section takes a canal bridge in Normandy at first light.\nSubject: in the right third, seen from the waist up and slightly from below, a British sergeant in his thirties with a short moustache, shallow British steel helmet with net and strips of scrim, worn khaki wool battledress and canvas webbing, a Lee-Enfield No. 4 rifle held low across his body with both hands, his face turned to the left, half lit by the cold dawn and half by a fire. Behind him, smaller and softer in the mist, a Churchill infantry tank rolls over an iron canal bridge, two riflemen walk beside it, and the broken wooden wing of a troop glider rises out of the reeds on the bank.\nScene/backdrop: mist over still water, a pale grey-green dawn sky with a thin warm line at the horizon, poplars, a low burning farm shed far behind that throws one warm light.\nStyle/medium: the same painter and the same set as Image 1: painterly photorealistic key art, muted khaki, olive, umber and grey, thin smoke, subtle worn paper grain over everything.\nComposition/framing: landscape 16:9. Every figure, vehicle and building stays in the right 55 percent of the frame. The left 45 percent is only the calm, dark, aged campaign map: a few faint road and contour lines, small abstract marks, very little contrast, so that white text is easy to read on it; the map dissolves softly into the smoke of the scene. The bottom fifth of the whole frame falls off into darkness with little detail. The main figure's head is about one third of the frame height, the others are much smaller.\nConstraints: a new composition, not a copy of Image 1: another man, another pose, another vehicle, another place; no text, no letters, no numbers, no readable place names, no logos, no watermark; no insignia of any kind on uniforms, helmets, flags or vehicles; normal anatomy, every hand with five fingers, correct period weapons and equipment.\n",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/launcher/american.png"
+    },
+    {
+      "image": 2,
+      "path": "design/hedgefire/menu/menu-a.png"
+    }
+  ],
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "e09c13b72a45b15c3e3e3ddfe413c3138214aff3acc8d4eaf8972b81a1020750"
+}

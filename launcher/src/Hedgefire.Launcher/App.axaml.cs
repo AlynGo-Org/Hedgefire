@@ -4,6 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Hedgefire.Launcher.Core;
+using Hedgefire.Launcher.Core.Artwork;
 using Hedgefire.Launcher.Core.Flow;
 using Hedgefire.Launcher.Core.Friends;
 using Hedgefire.Launcher.Core.Game;
@@ -26,8 +27,8 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            var window = new MainWindow();
             var settings = new SettingsStore(SettingsStore.DefaultDirectory);
+            var window = CreateWindow(settings, new Random());
             var flow = CreateFlow(window, desktop, settings);
             var friends = new FriendsViewModel(new FriendsDesk(settings, new RustDesk(), new TunnelPorts(), Log.Logger));
             var viewModel = new MainViewModel(flow, new AvaloniaFolderPicker(window), friends) { State = flow.State };
@@ -40,6 +41,14 @@ public partial class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>The window with the picture of this start.</summary>
+    internal static MainWindow CreateWindow(SettingsStore settings, Random random)
+    {
+        var window = new MainWindow();
+        window.ShowArtwork(WindowArtwork.Draw(settings, random, Log.Logger));
+        return window;
     }
 
     /// <summary>The launcher's parts as they run on a player's PC (design section 10).</summary>

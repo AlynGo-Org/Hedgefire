@@ -1,7 +1,9 @@
 """Export the launcher window's art from the Hedgefire masters.
 
-- background: design/hedgefire/launcher/background.png, cover-cropped around its centre to the
-  window's 1100x620 aspect at twice that size (sharp on 200 % displays), JPEG without metadata.
+- background-NAME.jpg: every master design/hedgefire/launcher/NAME.png, cover-cropped around its centre to
+  the window's 1100x620 aspect at twice that size (sharp on 200 % displays), JPEG without metadata. The
+  launcher shows one of them at each start (launcher/src/Hedgefire.Launcher.Core/Artwork/WindowArtwork.cs
+  holds the same names). A picture whose master is gone goes too.
 - wordmark: design/hedgefire/wordmark/title-lockup.png trimmed to its letters and scaled to twice the
   440 px it is shown at, PNG without text chunks.
 
@@ -39,6 +41,17 @@ def export_background(source: Path, target: Path) -> tuple[int, int]:
     return cropped.size
 
 
+def export_backgrounds(masters: Path, assets: Path) -> dict[str, tuple[int, int]]:
+    """One background-NAME.jpg for each master NAME.png, and none besides."""
+    sources = {f'background-{master.stem}.jpg': master for master in sorted(masters.glob('*.png'))}
+    if not sources:
+        raise FileNotFoundError(f'No launcher pictures in {masters}.')
+    for old in assets.glob('background*.jpg'):
+        if old.name not in sources:
+            old.unlink()
+    return {name: export_background(master, assets / name) for name, master in sources.items()}
+
+
 def export_wordmark(source: Path, target: Path) -> tuple[int, int]:
     """Trim the transparent margins, scale to SCALE x WORDMARK_WIDTH, save as PNG without text."""
     with Image.open(source) as image:
@@ -58,7 +71,7 @@ def export_wordmark(source: Path, target: Path) -> tuple[int, int]:
 
 def main() -> int:
     outputs = {
-        'background.jpg': export_background(DESIGN / 'launcher' / 'background.png', ASSETS / 'background.jpg'),
+        **export_backgrounds(DESIGN / 'launcher', ASSETS),
         'wordmark.png': export_wordmark(DESIGN / 'wordmark' / 'title-lockup.png', ASSETS / 'wordmark.png'),
     }
     print(json.dumps({name: f'{size[0]}x{size[1]}' for name, size in outputs.items()}))
