@@ -213,10 +213,10 @@ What the spec implies and no obvious test covers, most likely first; each has it
 
 ### Task 8: With the owner, over real RustDesk (the checkpoint)
 
-- [ ] The Friends panel opens RustDesk's tunnel window by its address; the row is typed once; opened again, RustDesk restores it, and the panel shows *Tunnel open*.
+- [x] The Friends panel opens RustDesk's tunnel window by its address; the row is typed once; opened again, RustDesk restores it, and the panel shows *Tunnel open*.
 - [x] A 20 minute match with the second PC; its internet off for 45 s in the middle; its game started late, RustDesk's messages counted; the relay script of
   today running beside it.
-- [ ] Record what came back in the spec's Verification, repair what failed, commit. The friends' delays and the three-player match (verification step 5) wait for the
+- [x] Record what came back in the spec's Verification, repair what failed, commit. The friends' delays and the three-player match (verification step 5) wait for the
   owner's evening; nothing of the Tailscale setup goes before that.
 
 ## Rulings

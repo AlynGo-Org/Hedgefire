@@ -257,15 +257,16 @@ tunnel on port 6121 alone.
 
 | What | Result |
 | --- | --- |
-| The friend's game starts a minute after the owner hosts | Linked 20 s after its start, joined from the LAN list; the log has one "no game answers" line until then |
+| The friend's game starts a minute after the owner hosts | Linked 20 s after its start, joined from the LAN list; RustDesk showed at most one message until then |
 | 20 minutes of play | To the end; 8.0 frames a second before the first outage, 7.9 after it, with all that follows in it; ping 70 ms, 764 at worst; no sync error in either log; 0 datagrams dropped |
 | The second PC's Wi-Fi switched off for 55 s | Its RustDesk closed the link at once, the owner's game after ten silent seconds; linked again 5 s after the Wi-Fi was switched on, at the same addresses; the match went on by itself |
 | The friend's PC signed out of Windows in the middle of a match, by mistake | The match waited the three minutes, then went on without the friend |
 | RustDesk's server, then everything outside that PC, unreachable for 45 s without a word (three times) | The link held; the match stood still for 3 to 5 s at a time, as RustDesk found its way |
+| **Open tunnels**, pressed by the owner after RustDesk was started anew, with no tunnel in its list | The row was there a second later, and the tunnel stood open after three |
 | The relay script of today | Ran beside it on the owner's PC, with no other device on Tailscale to relay to |
 
-What is not shown: friends at a distance (both PCs were on one home network, where RustDesk may take the direct way), more than two
-PCs, and how many messages RustDesk shows while a friend's game is not running.
+What is not shown: friends at a distance (both PCs were on one home network, where RustDesk may take the direct way), and more
+than two PCs.
 
 ## What the trial showed
 
