@@ -46,8 +46,21 @@ if (-not $SkipBuild) {
         if (-not $Wait) { throw "The launcher in $Target is open. Close it and run this again, or run it with -Wait." }
         Start-Sleep -Seconds 1
     }
-    if (Test-Path -LiteralPath $Target) { Remove-Item -LiteralPath $Target -Recurse -Force }
-    Move-Item -LiteralPath $next -Destination $Target
+
+    # Renamed first and deleted last. Windows may hold the folder for a moment after the launcher was closed: then a
+    # rename does nothing, and the old launcher stays whole, where a deletion would leave half of it.
+    $old = "$Target.old"
+    if (Test-Path -LiteralPath $old) { Remove-Item -LiteralPath $old -Recurse -Force }
+    $deadline = (Get-Date).AddSeconds(20)
+    while (Test-Path -LiteralPath $Target) {
+        try { Rename-Item -LiteralPath $Target -NewName (Split-Path $old -Leaf) }
+        catch [System.IO.IOException] {
+            if ((Get-Date) -gt $deadline) { throw "Something holds $Target open; the launcher there is as it was. $($_.Exception.Message)" }
+            Start-Sleep -Milliseconds 500
+        }
+    }
+    Rename-Item -LiteralPath $next -NewName (Split-Path $Target -Leaf)
+    if (Test-Path -LiteralPath $old) { Remove-Item -LiteralPath $old -Recurse -Force }
 }
 foreach ($required in @($exe, $config)) {
     if (-not (Test-Path -LiteralPath $required)) { throw "Missing required file: $required" }
