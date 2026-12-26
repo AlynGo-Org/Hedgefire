@@ -261,4 +261,4 @@ obeyed no order any more, by Blitzkrieg's own data ([blitzkrieg-weapons.md](blit
 
 | # | Request | Design | Status |
 | --- | --- | --- | --- |
-| 1 | Playing with friends over the internet without Tailscale, with RustDesk as the only tool, by changing the game's own network layer | [rustdesk-play.md](rustdesk-play.md) | Built 2026-12-25 ([plan](plans/2026-12-25-rustdesk-play.md)) and verified with two copies on one PC. Open: the match over real RustDesk with a second PC, then the friends' evening, after which the Tailscale setup may go |
+| 1 | Playing with friends over the internet without Tailscale, with RustDesk as the only tool, by changing the game's own network layer | [rustdesk-play.md](rustdesk-play.md) | Built 2026-12-25 ([plan](plans/2026-12-25-rustdesk-play.md)) and played for 20 minutes between two PCs over real RustDesk on 2026-12-26, a loss of the internet included. Open: the friends' evening, after which the Tailscale setup may go |

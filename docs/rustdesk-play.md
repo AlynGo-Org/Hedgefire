@@ -1,8 +1,8 @@
 # Playing over RustDesk
 
 Status: **built on 2026-12-25** ([plan](plans/2026-12-25-rustdesk-play.md)), on the design the owner approved that day
-after a throwaway trial ([what the trial showed](#what-the-trial-showed)). Two copies on one PC play over a stand-in for
-RustDesk's tunnel ([verification](#verification)); real RustDesk between two PCs is the next check, and no release carries it yet.
+after a throwaway trial ([what the trial showed](#what-the-trial-showed)). Two PCs played 20 minutes over real RustDesk with it on
+2026-12-26 ([verification](#verification)). The friends' evening is still to come, and no release carries it yet.
 
 ## Intent
 
@@ -243,9 +243,26 @@ the library puts its two functions into the executable's import table.
 | --- | --- | --- |
 | 1 | **Without the game, half a minute** (`scripts/test-net-dll.py`): two small stand-ins that use a socket as the game does, joined by a stand-in tunnel. Calm line; 280 ms with jitter and stalls; a line cut for 12 s; two friends at once; a friend starting later; hosting begins and ends; port 6112 taken; a wrong greeting, a wrong length, half a frame, random bytes; a ninth caller; two tunnels to one friend; a network without a tunnel and beside one | 28 cases pass; 31 rules broken once each in a copy, each caught by its case |
 | 2 | **Two copies on this PC** ([`--lan`](runtime-testing.md#the-lan-match)): the guest joins over the link, 60 seconds of play, a 20 second cut, 30 more | Without the library the guest never sees the game. With it, in four runs on 2026-12-25, the guest joined `127.77.2.1` 8 to 9 s after the host made the game, both ran 7.9 to 8.0 of 8 frames a second, the match went on 7 to 8 s after the line was back at 8.0 to 8.1, and there was no sync error |
-| 3 | **Two PCs over real RustDesk, before any friend is asked:** a 20 minute match; the second PC's internet switched off for 45 seconds, so that RustDesk's own connection breaks; the friend's game started late, counting RustDesk's messages; the relay script of today running at the same time. The owner opens the tunnels; nothing drives RustDesk's windows | Open |
+| 3 | **Two PCs over real RustDesk, before any friend is asked:** a 20 minute match; the second PC's internet switched off for 45 seconds, so that RustDesk's own connection breaks; the friend's game started late, counting RustDesk's messages; the relay script of today running at the same time. The owner opens the tunnels; nothing drives RustDesk's windows | [Passed on 2026-12-26](#the-check-with-real-rustdesk) |
 | 4 | **What must stay the same:** a match without a tunnel (`--lan plain`); starts of Hedgefire, the stock game and Blitzkrieg with and without the file; the start-up check (`--boots 20`) before the release | The guest joined `127.0.0.2`, no link came up, 8.0 of 8 frames a second on both, no sync error. All three games reach their menus with the library and without it, Hedgefire also with half of it (2026-12-25). `--boots 20` waits for the release |
 | 5 | **With the friends, before Tailscale goes:** RustDesk's delay to each regular friend measured, then one match of three or more players over RustDesk played to its end | Open |
+
+### The check with real RustDesk
+
+2026-12-26, the files as they ship, the owner's PC as host and the second PC (RustDesk 1.4.9 there, 1.5.5 here), joined by the
+tunnel on port 6121 alone.
+
+| What | Result |
+| --- | --- |
+| The friend's game starts a minute after the owner hosts | Linked 20 s after its start, joined from the LAN list; the log has one "no game answers" line until then |
+| 20 minutes of play | To the end; 8.0 frames a second before the first outage, 7.9 after it, with all that follows in it; ping 70 ms, 764 at worst; no sync error in either log; 0 datagrams dropped |
+| The second PC's Wi-Fi switched off for 55 s | Its RustDesk closed the link at once, the owner's game after ten silent seconds; linked again 5 s after the Wi-Fi was switched on, at the same addresses; the match went on by itself |
+| The friend's PC signed out of Windows in the middle of a match, by mistake | The match waited the three minutes, then went on without the friend |
+| RustDesk's server, then everything outside that PC, unreachable for 45 s without a word (three times) | The link held; the match stood still for 3 to 5 s at a time, as RustDesk found its way |
+| The relay script of today | Ran beside it on the owner's PC, with no other device on Tailscale to relay to |
+
+What is not shown: friends at a distance (both PCs were on one home network, where RustDesk may take the direct way), more than two
+PCs, and how many messages RustDesk shows while a friend's game is not running.
 
 ## What the trial showed
 
@@ -295,7 +312,7 @@ point to be polished: it reads its settings from the environment and carries its
 
 ## Rollout
 
-1. Build, and verify steps 1 to 4 (done but for step 3, which needs the owner and the second PC).
+1. Build, and verify steps 1 to 4 (done, 2026-12-26).
 2. The friends get it with the next release, which the release hold of 2026-11-22 still stops. Files handed
    over by hand do not last where the launcher is installed: at Play it removes files it does not know from
    `Hedgefire\`. An evening before the release therefore means starting the game without the launcher.

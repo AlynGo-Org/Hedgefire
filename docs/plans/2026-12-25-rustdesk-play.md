@@ -214,7 +214,7 @@ What the spec implies and no obvious test covers, most likely first; each has it
 ### Task 8: With the owner, over real RustDesk (the checkpoint)
 
 - [ ] The Friends panel opens RustDesk's tunnel window by its address; the row is typed once; opened again, RustDesk restores it, and the panel shows *Tunnel open*.
-- [ ] A 20 minute match with the second PC; its internet off for 45 s in the middle; its game started late, RustDesk's messages counted; the relay script of
+- [x] A 20 minute match with the second PC; its internet off for 45 s in the middle; its game started late, RustDesk's messages counted; the relay script of
   today running beside it.
 - [ ] Record what came back in the spec's Verification, repair what failed, commit. The friends' delays and the three-player match (verification step 5) wait for the
   owner's evening; nothing of the Tailscale setup goes before that.
@@ -255,4 +255,7 @@ What the spec implies and no obvious test covers, most likely first; each has it
    the open ones in a last announcement, so "nobody can join any more" could be read there.
 11. **Final build** (`e885046b…`, deployed): `--lan tunnel` in `20261225T200255Z`, 8.0 frames a second before the cut and 8.1 after it. The development launcher is
    published and starts.
-12. **Seven starts to the menu** (`20261225T192633Z` to `193245Z`): Hedgefire, the stock game and Blitzkrieg with the library and without it, Hedgefire with half of it.
+12. **Task 8, 2026-12-26:** the first use of the panel showed that its button left the typing to the player, which the owner had not expected. The launcher now
+   writes the row into RustDesk's own list for the friend (a non-goal of the design until then), tested on copies of real files. The match itself is in the design's
+   "The check with real RustDesk": 20 minutes, the Wi-Fi off for 55 s, back by itself. The first attempt ended when the second PC was signed out of Windows.
+13. **Seven starts to the menu** (`20261225T192633Z` to `193245Z`): Hedgefire, the stock game and Blitzkrieg with the library and without it, Hedgefire with half of it.
