@@ -229,11 +229,11 @@ from the ninth on, three special buildings by the thirteenth (`T071036Z`; the he
 - A despawned building still answers `required_structure`.
 - `Rule_AddPlayerEvent` refuses `GE_SquadKilled`, `World_GetRand` takes whole numbers only, and no function takes a player's ability back: its
   availability hides it. An engine call with a wrong argument ends the match even inside `pcall`.
-- **A person whose connection has ended** stays a person for the scripts, and his army stands still. The engine makes a computer for him on one of the
-  machines that are left ("station takeover" in the warnings log), as for every computer his machine had led, but leaves it switched off: `Player_IsHuman`
-  still says yes and `AI_IsEnabled` no. After `AI_Enable(player, true)` the new computer tells all machines in one frame ("set to AI Type: Remote Human
-  Takeover"), and `Player_IsHuman` says no (two copies, 2026-12-26: nothing for 25 seconds, the change with the switch). No event tells a script of it:
-  `Rule_AddPlayerEvent` takes only eight kinds, and `GE_PlayerDropped` is none of them.
+- **A person whose connection has ended** stays a person for the scripts of an Operations game, and his army stands still. The engine makes a computer for
+  him on one of the machines that are left ("station takeover" in the warnings log), as for every computer his machine had led. In an ordinary match that
+  computer starts by itself a second later (`20261226T085550Z`); in an Operations game it stays switched off: `Player_IsHuman` still says yes and
+  `AI_IsEnabled` no (`T075916Z`, nothing for 25 seconds). After `AI_Enable(player, true)` it tells all machines in one frame ("set to AI Type: Remote Human
+  Takeover"), and `Player_IsHuman` says no. No event tells a script of it: `Rule_AddPlayerEvent` takes only eight kinds, and `GE_PlayerDropped` is none of them.
 - Only squads with `squad_paradrop_ext` and soldiers with `paradrop_ext` can be dropped (`Util_Paradrop`).
 - Computer players' orders and the smart retreat run only in games with a win condition; the mode switches them on for itself.
 
