@@ -1,9 +1,9 @@
 {
   "stock_sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
   "output": "RelicCOH.exe",
-  "output_sha256": "3e335bcf884c08e919f7cf88919f9a57ae55a650e05fce6a6d39b920261ae0dd",
-  "output_bytes": 9264128,
-  "version": 5,
+  "output_sha256": "06dbf7105207168afc05ddce6ac8bd9b017b83c175f8affdc13755dfaef6ba31",
+  "output_bytes": 9265152,
+  "version": 6,
   "game_version": "2.604.0.199",
   "section_va": "0x00D6B000",
   "disconnect_seconds": 180,
@@ -15,7 +15,7 @@
       "combos": "0x5b50",
       "texts": "0x8250"
     },
-    "list": "0x00D6B400",
+    "list": "0x00D6B900",
     "ids": [
       "SLOC",
       "RSST",
@@ -38,7 +38,7 @@
   },
   "net": {
     "library": "Hedgefire\\HedgefireNet.dll",
-    "library_va": "0x00D6B460"
+    "library_va": "0x00D6B960"
   },
   "routines": [
     {
@@ -117,62 +117,227 @@
       "bytes": 34,
       "anchor": null,
       "register": null
+    },
+    {
+      "name": "swap_levels",
+      "va": "0x00D6B390",
+      "bytes": 27,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "person_beside",
+      "va": "0x00D6B3C0",
+      "bytes": 44,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "player_row",
+      "va": "0x00D6B400",
+      "bytes": 44,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "details_row",
+      "va": "0x00D6B440",
+      "bytes": 49,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "row_menu",
+      "va": "0x00D6B480",
+      "bytes": 41,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "hedgefire_module",
+      "va": "0x00D6B4C0",
+      "bytes": 43,
+      "anchor": 6,
+      "register": "esi"
+    },
+    {
+      "name": "merged_side",
+      "va": "0x00D6B500",
+      "bytes": 32,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "merged_details_computer",
+      "va": "0x00D6B530",
+      "bytes": 4,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "merged_details_person",
+      "va": "0x00D6B540",
+      "bytes": 9,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "merged_loading",
+      "va": "0x00D6B550",
+      "bytes": 6,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "show_label",
+      "va": "0x00D6B560",
+      "bytes": 75,
+      "anchor": 6,
+      "register": "ebp"
+    },
+    {
+      "name": "merged_names",
+      "va": "0x00D6B5D0",
+      "bytes": 148,
+      "anchor": 14,
+      "register": "ebp"
     }
   ],
+  "texts": {
+    "column_label": "0x00D6B980",
+    "column_label_2": "0x00D6B98C"
+  },
   "branches": [
     {
       "va": "0x00836B2F",
       "to": "stonewall_rows",
+      "kind": "jmp",
       "purpose": "0x836AB0, the match categories that hide every row (2, 4, 5): hide them, then show the Stonewall rows for category 2"
     },
     {
       "va": "0x00836D54",
       "to": "hide_second_rows",
+      "kind": "jmp",
       "purpose": "0x836AB0, categories 0 and 1, after the loop that shows the ordinary rows: the Stonewall rows stay hidden"
     },
     {
       "va": "0x008367F2",
       "to": "ticker_choice",
+      "kind": "jmp",
       "purpose": "0x836770, whether the ticker's dropdown shows: never on a Stonewall map"
     },
     {
       "va": "0x0083699F",
       "to": "ticker_text",
+      "kind": "jmp",
       "purpose": "0x8368C0, whether the ticker's text shows: never on a Stonewall map"
     },
     {
       "va": "0x00835553",
       "to": "construct_rows",
+      "kind": "jmp",
       "purpose": "OnlineOptionsPanel's constructor (0x8354C0), after the stock rows' vector constructions: make the eight rows"
     },
     {
       "va": "0x00435E1B",
       "to": "destroy_rows",
+      "kind": "jmp",
       "purpose": "OnlineOptionsPanel's destructor (0x435D50), before the stock rows' vector destructions: destroy the eight rows"
     },
     {
       "va": "0x00835379",
       "to": "fill_labels",
+      "kind": "jmp",
       "purpose": "0x835350, fill each row: add edi, 18h (a 3-byte form) makes the labels' pointer"
     },
     {
       "va": "0x008367D3",
       "to": "select_labels",
+      "kind": "jmp",
       "purpose": "0x836770, select each row value: lea ebp, [esi+18h] (a 3-byte form) makes the labels' pointer"
     },
     {
       "va": "0x008835CF",
       "to": "session_rows",
+      "kind": "jmp",
       "purpose": "0x883550, the lobby session's first option list: its size, eight when the loaded engine module has Hedgefire's options and three otherwise (the stock code reads the ids from a second copy of the stock three, 0x9DAFA8, and each value from the module; a choice in a dropdown changes only an option already in this list, 0x882CD0, so without the new ones every choice in a new row was dropped, lobby check 20261207T162839Z; with them under the stock module a skirmish's start failed validation)"
     },
     {
       "va": "0x0088361E",
       "to": "session_loop_end",
+      "kind": "jmp",
       "purpose": "0x883550: the loop's end, as many pairs as session_rows gave the list"
+    },
+    {
+      "va": "0x00472D89",
+      "to": "swap_levels",
+      "kind": "jmp",
+      "purpose": "0x472BB0, which exchanges two places of the lobby (the button that changes the sides calls it four times): the computers' levels too"
+    },
+    {
+      "va": "0x008330C2",
+      "to": "player_row",
+      "kind": "jmp",
+      "purpose": "0x832D50, a computer's row in the lobby: its level instead of \"Locked Computer Player\" when it stands beside a person"
+    },
+    {
+      "va": "0x0083222B",
+      "to": "details_row",
+      "kind": "jmp",
+      "purpose": "0x831D70, a computer's row in the details of a game to join: the same"
+    },
+    {
+      "va": "0x00833EBD",
+      "to": "row_menu",
+      "kind": "jmp",
+      "purpose": "0x833C60, the menu of a computer's row: the ordinary one when it stands beside a person"
+    },
+    {
+      "va": "0x00833120",
+      "to": "merged_side",
+      "kind": "call",
+      "purpose": "0x832D50, a computer's flag in the lobby: the one of both armies on a Stonewall map too (al)"
+    },
+    {
+      "va": "0x0083337C",
+      "to": "merged_side",
+      "kind": "call",
+      "purpose": "0x832D50, a person's flag in the lobby (dl)"
+    },
+    {
+      "va": "0x0083227A",
+      "to": "merged_details_computer",
+      "kind": "call",
+      "purpose": "0x831D70, a computer's flag in the details of a game to join (dl)"
+    },
+    {
+      "va": "0x00831FE6",
+      "to": "merged_details_person",
+      "kind": "call",
+      "purpose": "0x831D70, a person's flag there (the zero flag)"
+    },
+    {
+      "va": "0x0086686F",
+      "to": "merged_side",
+      "kind": "call",
+      "purpose": "0x8666D0, a flag in the list of games (dl)"
+    },
+    {
+      "va": "0x008B067C",
+      "to": "merged_loading",
+      "kind": "call",
+      "purpose": "0x8B02C0, a player's flag on the loading screen (the zero flag)"
+    },
+    {
+      "va": "0x00833905",
+      "to": "merged_names",
+      "kind": "jmp",
+      "purpose": "0x833750, the lobby's list once the map's settings are read: the sides' names on a Stonewall map, both armies of each"
     },
     {
       "va": "0x004E1538",
       "to": "load_net",
+      "kind": "jmp",
       "purpose": "WinTransport's start (0x4E13F0): push 202h, the version asked of WSAStartup; the call after it holds a relocated address, which nothing here may write over"
     }
   ]

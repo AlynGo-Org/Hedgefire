@@ -115,13 +115,13 @@ def assemble(parts: list[dict], cave: int, size: int, symbols: dict,
 
 
 def branch(kind: str, va: int, target: int) -> bytes:
-    """The bytes of a relative branch at va to target: jmp, jne or ja."""
+    """The bytes of a relative branch at va to target: jmp, call, jne or ja."""
     if kind == 'jne':
         return b'\x0F\x85' + struct.pack('<i', target - (va + 6))
     if kind == 'ja':
         return b'\x0F\x87' + struct.pack('<i', target - (va + 6))
-    if kind == 'jmp':
-        return b'\xE9' + struct.pack('<i', target - (va + 5))
+    if kind in ('jmp', 'call'):
+        return (b'\xE9' if kind == 'jmp' else b'\xE8') + struct.pack('<i', target - (va + 5))
     raise ValueError(f'0x{va:08X}: unknown branch {kind}')
 
 

@@ -5,7 +5,8 @@
     plain    no tunnel: they hear each other as two PCs on one network do, and the link layer only stands by
 
 With --stonewall the two hold the town of Hedgefire's Stonewall with a computer teammate, through the scene tests/runtime/lan/stonewall.scar;
-with --stonewall leave the guest's game is closed in the middle of the match, and the host's goes on without him (stonewall_leave.scar).
+with --stonewall leave the guest's game is closed in the middle of the match, and the host's goes on without him (stonewall_leave.scar);
+with --stonewall lobby they only change sides in the lobby, for pictures of both machines.
 
 Each copy has ports and a documents folder of its own from a test-only library (tests/net/shim.c), which stands first in
 the imports of a copy of the deployed executable; Hedgefire's own files are the deployed ones. The lobby is driven by
@@ -67,6 +68,9 @@ GAME_NAME = 'LANTEST'
 OPERATIONS = (0.748, 0.586)
 GAME_TYPES, STONEWALL_GAME, NAME_FIELD = (0.615, 0.4749), (0.4417, 0.545), (0.503, 0.5535)
 FREE_PLACE, ADD_COMPUTER = (0.35, 0.3754), (0.396, 0.435)
+# The change of sides and back (--stonewall lobby): the third place with an Expert, the button, and the fourth place of the lower side with its menu's Hard.
+THIRD_PLACE, ADD_EXPERT, SIDES = (0.35, 0.3354), (0.396, 0.4352), (0.5283, 0.1654)
+LOWER_FOURTH, MAKE_HARD = (0.35, 0.597), (0.396, 0.700)
 
 MENU_READY = r'OnConnect: connect failure'  # the old online service has given up, and the menu takes clicks
 HOSTING = r'starting LAN hosting'
@@ -77,7 +81,7 @@ LOADED = r'GAME -- Loading completed'
 FULL_PACE, LEAST_PACE = 8, 7.5      # simulation frames a second
 PLAY_SECONDS, CUT_SECONDS, AFTER_SECONDS = 60, 20, 30
 PLAIN_SECONDS = 30
-SCENES = {None: 'pace', 'whole': 'stonewall', 'leave': 'stonewall_leave'}  # what the two play, by the runner's --stonewall
+SCENES = {None: 'pace', 'whole': 'stonewall', 'leave': 'stonewall_leave', 'lobby': 'stonewall'}  # what the two play, by the runner's --stonewall
 SCENE_SECONDS = 1500                # the longest the Stonewall scene may take
 LEAVE_SECONDS = 420                 # and what follows the end of the guest's game: the engine waits 180 s for him (game-options.md)
 VK_RETURN, VK_SNAPSHOT = 0x0D, 0x2C
@@ -166,16 +170,17 @@ class MatchFiles:
 class Copy:
     """One of the two games: its process, its own logs, its window."""
 
-    def __init__(self, name: str, files: MatchFiles, run_dir: Path, settings: dict[str, str], token: str):
+    def __init__(self, name: str, files: MatchFiles, run_dir: Path, settings: dict[str, str], token: str, sound: bool = False):
         self.name, self.run_dir = name, run_dir
         documents = files.documents(name)
+        arguments = [argument for argument in ARGUMENTS if not (sound and argument == '-nosound')]
         self.logs = documents / 'My Games' / 'Company of Heroes' / 'LogFiles'
         environment = dict(os.environ, **settings, HF_LAN_DOCS=str(documents), HF_LAN_DATAGRAMS=str(run_dir / f'{name}-broadcasts.txt'))
         self.clock: list[tuple[float, float]] = []  # (wall second, game second), as the lines appeared
         self.clock_line = re.compile(rf'Hedgefire-TEST\|{token}\|clock\|([\d.]+)')
         self.scene_line = re.compile(rf'Hedgefire-TEST\|{token}\|((?:info|pass|fail|done|click)\|[^\r\n]*)')
         self.clicked = 0  # how many of the scene's clicks this window has had
-        self.process = subprocess.Popen([GAME / LAN_TEST_EXECUTABLE, *ARGUMENTS, '-hedgefire_test', token], cwd=GAME, env=environment)
+        self.process = subprocess.Popen([GAME / LAN_TEST_EXECUTABLE, *arguments, '-hedgefire_test', token], cwd=GAME, env=environment)
 
     def log(self, kind: str = 'warnings') -> str:
         found = sorted(self.logs.glob(f'{kind}.*.txt'))
@@ -396,6 +401,16 @@ class Match:
         self.step("the host's scene ends")
         self.check_scene(self.host)
 
+    def play_lobby(self) -> None:
+        """Two people and two computers change sides, one computer gets another level there, and all change back: pictures of both machines at each state,
+        for the eye (the owner found the computers' menus mixed up after a change, 2026-12-26)."""
+        for name, places in (('two computers', (THIRD_PLACE, ADD_EXPERT)), ('sides changed', (SIDES,)), ('another level', (LOWER_FOURTH, MAKE_HARD)), ('changed back', (SIDES,))):
+            for place in places:
+                self.host.click(place)
+                self.pause(3)
+            self.step(name)
+            self.pictures(name.replace(' ', '-'))
+
     def cut(self, tunnel: Tunnel) -> None:
         """The internet goes for CUT_SECONDS; the match waits and goes on."""
         tunnel.cut(CUT_SECONDS)
@@ -412,8 +427,8 @@ class Match:
         self.pause(3)
 
 
-def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: re.Pattern[str], stonewall: str | None = None) -> dict:
-    """One match in the given mode; what happened, and whether it passed."""
+def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: re.Pattern[str], stonewall: str | None = None, sound: bool = False) -> dict:
+    """One match in the given mode; what happened, and whether it passed. With `sound` both games play theirs, and no unit that speaks may lack its voice."""
     if mode == 'plain':
         settings, line = ON_A_NETWORK, contextlib.nullcontext()
     else:
@@ -424,14 +439,17 @@ def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: r
     with line as tunnel:
         try:
             for name, own in zip(('host', 'guest'), settings, strict=True):
-                copies.append(Copy(name, files, run_dir, own, token))
+                copies.append(Copy(name, files, run_dir, own, token, sound))
                 time.sleep(4)
             match = Match(copies, stonewall is not None)
             address = match.meet()
             through_link = address.startswith('127.77.')
             match.check('the way the guest came', through_link == (mode == 'tunnel'), address)
-            match.begin()
-            if stonewall == 'leave':
+            if stonewall != 'lobby':
+                match.begin()
+            if stonewall == 'lobby':
+                match.play_lobby()
+            elif stonewall == 'leave':
                 match.play_leave()
             elif stonewall:
                 match.play_scene()
@@ -453,6 +471,9 @@ def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: r
     for copy in copies:
         wrong = [text.strip() for text in sync_errors.findall(copy.log())]
         match.check(f"no sync error in the {copy.name}'s log", not wrong, wrong[0] if wrong else 'none')
+        if sound:
+            mute = sorted(set(re.findall(r'Missing character code[^\r\n]*', copy.log())))
+            match.check(f'every unit that spoke in the {copy.name}\'s game has its voice', not mute, mute[0] if mute else 'none lacks one')
         for path in copy.logs.glob('*.txt'):
             shutil.copy2(path, run_dir / 'logs' / f'{copy.name}-{path.name}')
     return {'mode': mode, 'stonewall': stonewall, 'failure': failure, 'passed': failure is None and all(check['ok'] for check in match.checks),

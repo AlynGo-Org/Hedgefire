@@ -1,7 +1,7 @@
 {
   "note": "Hedgefire's executable, the game's own RelicCOH.exe since 2026-12-07 (the owner's decision; the untouched original kept beside it as RelicCOH.exe.original): the stock RelicCOH.exe 2.602.0.199 with the disconnect grace of _DisconnectTimeout, the version 2.604, the lobby's option panel with eight rows (docs/game-options.md, 'The executable'), and the loader of the link layer (docs/rustdesk-play.md). Built by scripts/build-executable.py. Addresses ('va') are virtual addresses at the preferred base 0x400000; 'offset' is a file offset, as _DisconnectTimeout lists its sites.",
-  "version": 5,
-  "version_note": "Raised with every change to the sites: 1, the disconnect grace, version 2.604 and eight lobby option rows (2026-12-06); 2, the lobby session's own option list holds the eight options, so a choice in a new row is kept (2026-12-07); 3, it holds them only when the loaded engine module has them, so the stock game and other mods still start their skirmishes (2026-12-07); 4, it loads Hedgefire's link layer as the network transport starts (2026-12-25); 5, a Stonewall map shows eight option rows of its own (2026-12-26).",
+  "version": 6,
+  "version_note": "Raised with every change to the sites: 1, the disconnect grace, version 2.604 and eight lobby option rows (2026-12-06); 2, the lobby session's own option list holds the eight options, so a choice in a new row is kept (2026-12-07); 3, it holds them only when the loaded engine module has them, so the stock game and other mods still start their skirmishes (2026-12-07); 4, it loads Hedgefire's link layer as the network transport starts (2026-12-25); 5, a Stonewall map shows eight option rows of its own (2026-12-26); 6, computers keep their level when the sides are changed, one beside the people on a Stonewall map shows its level and has the ordinary menu, and a side there carries the flag and the names of both its armies (2026-12-26).",
   "stock": {
     "files": ["RelicCOH.exe.original", "RelicCOH.exe"],
     "sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
@@ -11,9 +11,13 @@
   "output": "RelicCOH.exe",
   "section": {"name": ".hfcave", "characteristics": "0x60000020", "virtual_size": "0x1000"},
   "templates": ["scripts/templates/lobby-rows.asm", "scripts/templates/net-loader.asm",
-    "scripts/templates/stonewall-rows.asm"],
-  "imports": {"combo_dtor": "0x0098E470", "load_library": "0x0098D458"},
-  "imports_note": "load_library is KERNEL32's LoadLibraryA, for load_net. combo_dtor: The dropdown holder's destructor slot, which OnlineOptionsPanel's constructor loads into a register it gives up (0x835518); the other three slots (0x0098E540 label constructor, 0x0098E53C label destructor, 0x0098E494 dropdown constructor) are still in registers where the routines run.",
+    "scripts/templates/stonewall-rows.asm", "scripts/templates/lobby-places.asm"],
+  "imports": {"combo_dtor": "0x0098E470", "load_library": "0x0098D458",
+    "mod_interface": "0x0098DA30", "setup_interface": "0x0098DA24", "get_string": "0x0098D510", "set_text": "0x0098E530",
+    "label_ctor": "0x0098E540", "label_dtor": "0x0098E53C", "bind_widget": "0x0098E538"},
+  "imports_note": "load_library is KERNEL32's LoadLibraryA, for load_net. combo_dtor: The dropdown holder's destructor slot, which OnlineOptionsPanel's constructor loads into a register it gives up (0x835518); the other three slots (0x0098E540 label constructor, 0x0098E53C label destructor, 0x0098E494 dropdown constructor) are still in registers where construct_rows runs. mod_interface and setup_interface: ModInterface::i and SetupGet (ModManager.dll). get_string: Localizer::GetString(number, text). set_text: TextLabel::SetText; label_ctor, label_dtor, bind_widget: the label holder's and WidgetProxy::Bind(screen, name) (UserInterface.dll).",
+  "texts": {"offset": "0x980", "entries": {"column_label": "lbRank/Name", "column_label_2": "lbRank/Name_2"},
+    "note": "Names the routines pass on, one after the other from this offset of the section: the headings of the players' column on the lobby's screen, beside the names of the sides."},
   "disconnect": {
     "note": "The disconnect grace of _DisconnectTimeout (its README and Set-DisconnectTimeout.ps1): the transport's 12 s connection timeout jumps to a compare against the grace in unused int3 padding, and the lag-grace countdown starts at the grace minus the 12 s the game adds. All jumps are relative.",
     "seconds": 180,
@@ -30,7 +34,7 @@
   "net": {
     "note": "Hedgefire's link layer (net/, docs/rustdesk-play.md) is loaded when the game's network transport starts. The library stands in the mod's folder, its path here is relative to the executable's. Where it is missing or blocked, LoadLibraryA gives nothing and the game goes on as without it.",
     "library": "Hedgefire\\HedgefireNet.dll",
-    "offset": "0x460",
+    "offset": "0x960",
     "site": {"va": "0x004E1538", "stock": "6802020000", "to": "load_net", "purpose": "WinTransport's start (0x4E13F0): push 202h, the version asked of WSAStartup; the call after it holds a relocated address, which nothing here may write over"}
   },
   "game_version": {
@@ -72,7 +76,7 @@
       "stock": "0x009DA9E0",
       "stock_ids": ["SLOC", "RSST", "VPTK"],
       "settings": "config/game-options.json",
-      "offset": "0x400",
+      "offset": "0x900",
       "note": "The id list goes into the code section at this offset, read only: the stock three, Hedgefire's five, then the Stonewall lobby's eight, in the order of the settings. 0x00837183 ([eax*8+0x9DA9EC]) reads the table after the stock list and is not a site."
     },
     "session_list": {
@@ -89,7 +93,18 @@
       {"va": "0x00835379", "stock": "83C71889442414", "to": "fill_labels", "purpose": "0x835350, fill each row: add edi, 18h (a 3-byte form) makes the labels' pointer"},
       {"va": "0x008367D3", "stock": "8D6E1889442414", "to": "select_labels", "purpose": "0x836770, select each row value: lea ebp, [esi+18h] (a 3-byte form) makes the labels' pointer"},
       {"va": "0x008835CF", "stock": "BA03000000", "to": "session_rows", "purpose": "0x883550, the lobby session's first option list: its size, eight when the loaded engine module has Hedgefire's options and three otherwise (the stock code reads the ids from a second copy of the stock three, 0x9DAFA8, and each value from the module; a choice in a dropdown changes only an option already in this list, 0x882CD0, so without the new ones every choice in a new row was dropped, lobby check 20261207T162839Z; with them under the stock module a skirmish's start failed validation)"},
-      {"va": "0x0088361E", "stock": "83FE0C89430472CA", "to": "session_loop_end", "purpose": "0x883550: the loop's end, as many pairs as session_rows gave the list"}
+      {"va": "0x0088361E", "stock": "83FE0C89430472CA", "to": "session_loop_end", "purpose": "0x883550: the loop's end, as many pairs as session_rows gave the list"},
+      {"va": "0x00472D89", "stock": "8B3F8B442410", "to": "swap_levels", "purpose": "0x472BB0, which exchanges two places of the lobby (the button that changes the sides calls it four times): the computers' levels too"},
+      {"va": "0x008330C2", "stock": "80BC24D710000000", "to": "player_row", "purpose": "0x832D50, a computer's row in the lobby: its level instead of \"Locked Computer Player\" when it stands beside a person"},
+      {"va": "0x0083222B", "stock": "80BC24970E000000", "to": "details_row", "purpose": "0x831D70, a computer's row in the details of a game to join: the same"},
+      {"va": "0x00833EBD", "stock": "807C241200", "to": "row_menu", "purpose": "0x833C60, the menu of a computer's row: the ordinary one when it stands beside a person"},
+      {"va": "0x00833120", "stock": "83F8030F94C0", "to": "merged_side", "kind": "call", "purpose": "0x832D50, a computer's flag in the lobby: the one of both armies on a Stonewall map too (al)"},
+      {"va": "0x0083337C", "stock": "83F8030F94C2", "to": "merged_side", "kind": "call", "purpose": "0x832D50, a person's flag in the lobby (dl)"},
+      {"va": "0x0083227A", "stock": "83FF030F94C2", "to": "merged_details_computer", "kind": "call", "purpose": "0x831D70, a computer's flag in the details of a game to join (dl)"},
+      {"va": "0x00831FE6", "stock": "83BC248000000003", "to": "merged_details_person", "kind": "call", "purpose": "0x831D70, a person's flag there (the zero flag)"},
+      {"va": "0x0086686F", "stock": "83F8030F94C2", "to": "merged_side", "kind": "call", "purpose": "0x8666D0, a flag in the list of games (dl)"},
+      {"va": "0x008B067C", "stock": "837C247803", "to": "merged_loading", "kind": "call", "purpose": "0x8B02C0, a player's flag on the loading screen (the zero flag)"},
+      {"va": "0x00833905", "stock": "C684243C0E000003", "to": "merged_names", "purpose": "0x833750, the lobby's list once the map's settings are read: the sides' names on a Stonewall map, both armies of each"}
     ],
     "sites": [
       {"va": "0x00834FA7", "stock": "8DAF88020000", "at": 2, "value": "holder", "purpose": "0x834FA0, show or hide every row: the dropdowns"},

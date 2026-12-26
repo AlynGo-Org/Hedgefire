@@ -411,6 +411,24 @@ eight: Waves, Ending, Attacks, Enemies, Preparation, Base income, Extra income, 
   A guest sees the eight values as text (two copies, `20261226T084352Z`), and the ordinary lobby's eight rows still change by clicks
   (`--lobby`, `20261226T085242Z`).
 
+#### The lobby's places
+
+In a Stonewall lobby people and computers play side by side against one enemy, which the stock lobby does not know: it takes every computer on a map
+whose people keep to one side for the enemy. Hedgefire's executable (patch version 6, 2026-12-26; `scripts/templates/lobby-places.asm`) puts four things right, all of
+them only with Hedgefire's engine module where they would change the stock game:
+
+- **A computer keeps its level when the sides change** (`swap_levels`, 0x472D89). `SwapSlots` (0x472BB0) exchanged the places' kinds and left the computers' levels
+  where they were, and an open place's level is 0: three teammates on Expert came out as "CPU - Easy". The owner found it on 2026-12-26 ("their menus got mixed up"); the
+  match log of that game says the same.
+- **A computer beside people has the ordinary row and menu** (`player_row`, `details_row`, `row_menu`, by `person_beside`). The stock code showed it as "Locked Computer
+  Player" with "Move team to this side" as its only entry. The enemy's row stays locked.
+- **Both armies of a side in one flag and one name** (`merged_side`, `merged_names`): "Americans + British" and "Wehrmacht + Panzer Elite" with the stock game's own
+  double flags, for the upper and the lower side. The column headings of rank and name make room for them on a Stonewall map.
+- The strings are the feature's own (`team_names` in `config/game-options.json`).
+
+Seen in the real lobby by posted clicks on 2026-12-26: red before (rows locked, menus with one entry), green after (three teammates on Expert, Easy and Hard kept their levels and
+full menus through two changes of sides, and the match started from there logged "CPU - Expert", "CPU - Easy", "CPU - Hard").
+
 - The LAN host's lobby is the same form and screen; reaching it takes a typed game name (Create
   Game stays disabled without one). The two-copy match (`--lan`, [runtime-testing.md](runtime-testing.md#the-lan-match)) goes that way by
   posted clicks and characters since 2026-12-25.

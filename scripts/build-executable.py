@@ -1,9 +1,10 @@
 """Hedgefire's executable, the game's own RelicCOH.exe (the untouched original kept as RelicCOH.exe.original):
 the stock RelicCOH.exe 2.602 with the disconnect
 grace of _DisconnectTimeout, the version 2.604, the lobby's option panel with sixteen rows, eight shown at a time, instead
-of three (docs/game-options.md, "The executable"), and the loader of the link layer that carries the
+of three (docs/game-options.md, "The executable"), the lobby's places on a Stonewall map (computers beside people, both
+armies of a side; "The lobby's places" there), and the loader of the link layer that carries the
 game's datagrams to RustDesk's tunnels (docs/rustdesk-play.md, "Loading it"). Sites:
-config/executable-patch.json; routines: scripts/templates/lobby-rows.asm, net-loader.asm; shared
+config/executable-patch.json; routines: scripts/templates/lobby-rows.asm, stonewall-rows.asm, lobby-places.asm, net-loader.asm; shared
 helpers: scripts/pe_patch.py.
 
 The executable has a dynamic base. The disconnect grace and the version are written in place (relative
@@ -147,19 +148,28 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     cave_size, list_offset = int(config['section']['virtual_size'], 16), int(lobby['list']['offset'], 16)
     net, library_offset = config['net'], int(config['net']['offset'], 16)
     cave = base + cave_rva
+    # The names the routines pass on, one after the other: their addresses by key and their bytes.
+    texts, text_bytes, text_offset = {}, b'', int(config['texts']['offset'], 16)
+    for key, name in config['texts']['entries'].items():
+        texts[key] = cave + text_offset + len(text_bytes)
+        text_bytes += name.encode('ascii') + b'\0'
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])
     imports = {name: int(slot, 16) for name, slot in config['imports'].items()}
     constants = {'rows': lobby['rows'], 'stock_rows': lobby['stock_rows'], 'module_options': lobby['module_options'],
                  **{h['name']: layout[h['name']] for h in lobby['holders']},
                  # The rows past the ordinary lobby's: how many, and where their labels and dropdowns begin.
+                 **{f'{side}_name': settings['first_string_id'] + index for side, index in settings['team_names'].items()},
                  'second_rows': lobby['rows'] - shown, 'labels_to_texts': layout['texts'] - layout['labels'],
                  **{f"second_{h['name']}": layout[h['name']] + shown * int(h['size'], 16) for h in lobby['holders']}}
-    code, placed = assemble(routines(template), cave, list_offset, {**imports, 'net_library': cave + library_offset}, constants)
+    code, placed = assemble(routines(template), cave, list_offset, {**imports, **texts, 'net_library': cave + library_offset}, constants)
     id_list = struct.pack(f'<{len(ids)}I', *(fourcc(text) for text in ids))
     body = code + b'\xCC' * (list_offset - len(code)) + id_list
     if len(body) > library_offset:
         raise ValueError(f"the id list runs into the library's path at {library_offset:#x}")
     body += b'\xCC' * (library_offset - len(body)) + net['library'].encode('ascii') + b'\0'
+    if len(body) > text_offset:
+        raise ValueError(f"the library's path runs into the texts at {text_offset:#x}")
+    body += b'\xCC' * (text_offset - len(body)) + text_bytes
     if len(body) > cave_size:
         raise ValueError(f'the section ({len(body)} bytes) does not fit {cave_size:#x}')
     image.add_sections([(config['section'], cave_rva, cave_size, body)])
@@ -171,7 +181,7 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     image.put(form_va, form_stock, bytes(new_form))
     for site in [*lobby['branches'], net['site']]:
         va, old = int(site['va'], 16), bytes.fromhex(site['stock'])
-        jump = branch('jmp', va, addresses[site['to']])
+        jump = branch(site.get('kind', 'jmp'), va, addresses[site['to']])
         if len(jump) > len(old):
             raise ValueError(f'0x{va:08X}: the branch is longer than the replaced bytes')
         image.put(va, old, jump + NOP * (len(old) - len(jump)))
@@ -205,7 +215,9 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
                   'list': f'0x{list_va:08X}', 'ids': ids, 'sites': len(lobby['sites'])},
         'net': {'library': net['library'], 'library_va': f'0x{cave + library_offset:08X}'},
         'routines': placed,
-        'branches': [{'va': s['va'], 'to': s['to'], 'purpose': s['purpose']} for s in [*lobby['branches'], net['site']]],
+        'texts': {key: f'0x{va:08X}' for key, va in texts.items()},
+        'branches': [{'va': s['va'], 'to': s['to'], 'kind': s.get('kind', 'jmp'), 'purpose': s['purpose']}
+                     for s in [*lobby['branches'], net['site']]],
     }
     return output, report
 

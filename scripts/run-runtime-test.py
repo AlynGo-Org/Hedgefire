@@ -17,6 +17,7 @@ without ending the game, closes the game at once and fails the run.
     python scripts/run-runtime-test.py --lan tunnel   a LAN match between two copies on this PC (lan_match.py)
     python scripts/run-runtime-test.py --lan plain --stonewall   the same in Stonewall, with a computer teammate
     python scripts/run-runtime-test.py --lan plain --stonewall leave   and the guest's game is closed in the middle of it
+    python scripts/run-runtime-test.py --lan plain --stonewall lobby   only the lobby: the sides changed and changed back, pictures of both machines
 
 Documentation: docs/runtime-testing.md. Artifacts: reports/runtime/<run id>/ (not tracked).
 """
@@ -827,7 +828,7 @@ def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
     return result
 
 
-def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE, stonewall: str | None = None) -> dict:
+def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE, stonewall: str | None = None, sound: bool = False) -> dict:
     """A LAN match between two copies of the game on this PC, through a stand-in tunnel or without one (lan_match.py)."""
     if game_running():
         raise RuntimeError('Company of Heroes is running. Runtime tests never start beside it; close it first.')
@@ -839,7 +840,7 @@ def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE,
     for folder in ('logs', 'screens'):
         (run_dir / folder).mkdir(parents=True)
     with lan_match.MatchFiles(profile(), executable, lan_match.SCENES[stonewall]) as files:
-        result = lan_match.play(mode, files, run_dir, 'L' + now.strftime('%H%M%S'), SYNC_ERRORS, stonewall)
+        result = lan_match.play(mode, files, run_dir, 'L' + now.strftime('%H%M%S'), SYNC_ERRORS, stonewall, sound)
     result = {'run_id': run_id, 'deployment_checked': check_deployment, 'executable': executable.name,
               'crash_reporters_closed': close_crash_reporters(now), **result}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
@@ -929,7 +930,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='instead of a case: a LAN match between two copies on this PC, through a stand-in for a RustDesk tunnel, or without one, as on a network')
     parser.add_argument('--stonewall', nargs='?', const='whole', choices=[name for name in lan_match.SCENES if name],
                         help='with --lan: the two hold the town of Stonewall with a computer teammate: "whole" (default) through every event, boss, reward '
-                             'and mission, "leave" until the guest\'s game is closed, and on without him')
+                             'and mission, "leave" until the guest\'s game is closed, and on without him, "lobby" only the change of sides, for pictures')
     parser.add_argument('--map', default=None,
                         help=f'multiplayer scenario name (default: {DEFAULT_MAP}, or {TEAM_MAP} with --ally-race)')
     parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')
@@ -958,7 +959,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                              'a sync error in the logs fails the run')
     parser.add_argument('--sound', action='store_true',
                         help="with a case: the game's sound on (a case runs silent, -nosound), for a case that forbids a "
-                             "sound the engine could not open (TZ_ForbidLog)")
+                             "sound the engine could not open (TZ_ForbidLog); with --lan: both games' sound on, and no unit without its voice")
     args = parser.parse_args(argv)
     if args.playback is not None and (args.game_option or args.win_condition or args.record or args.case is None):
         parser.error('--playback goes with a case only: the recording carries its options and win condition')
@@ -995,7 +996,7 @@ def main() -> int:
         elif args.lobby:
             result = lobby(not args.no_deployment_check, executable=executable)
         elif args.lan is not None:
-            result = lan(args.lan, not args.no_deployment_check, executable=executable, stonewall=args.stonewall)
+            result = lan(args.lan, not args.no_deployment_check, executable=executable, stonewall=args.stonewall, sound=args.sound)
         elif args.play is not None:
             result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race,
                           args.game_option, args.win_condition, executable=executable)

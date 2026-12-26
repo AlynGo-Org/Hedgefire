@@ -44,7 +44,8 @@
     "What every player earns by himself.", "Low", "Normal", "High", "Extra income",
     "What the special buildings of the town pay, and the crates and bounties of the battle.", "All", "Buildings",
     "Crates and bounties", "None", "Events and missions",
-    "Night attacks, paratroopers, saboteurs, rockets, and missions outside the town between waves.", "On", "Off"
+    "Night attacks, paratroopers, saboteurs, rockets, and missions outside the town between waves.", "On", "Off",
+    "Americans + British", "Wehrmacht + Panzer Elite"
   ],
   "options": [
     {"id": "HFPC", "getter": "Setup_GetHedgefirePopCap", "label": 0, "help": 1, "values": [2, 3, 4, 5, 6, 7], "default": 0,
@@ -70,6 +71,8 @@
     {"id": "SWEV", "getter": "Setup_GetHedgefireStonewallEvents", "label": 70, "help": 71, "values": [72, 73], "default": 0}
   ],
   "stonewall_note": "The eight options of the Stonewall lobby (docs/stonewall.md), after Hedgefire's five: the executable shows them on a map of that match category in the place of the other eight rows. A getter returns the value's index (0 = the first value); the game setup's constructor sets the defaults (scripts/templates/stonewall-options.asm). Data/scar/hedgefire_stonewall.scar gives each value its meaning.",
+  "team_names": {"allies": 74, "axis": 75},
+  "team_names_note": "What the two sides are called in the lobby of a Stonewall map, where each stands for both its armies (string indexes; read by scripts/build-executable.py, shown by its routine merged_names).",
   "reserve_counter": {"title": 30, "description": 32},
   "reserve_counter_note": "The objective that shows the local player's reserve as a counter (its count, then its title). Obj_Create reads a string id as a 32-bit float, which turns an odd id above 2^24 into its even neighbour (the option's label, 17, showed string 16), so the objective's two strings have even ids and string 31 is left unused (null; scripts/lib/localization.js).",
   "ticker": {

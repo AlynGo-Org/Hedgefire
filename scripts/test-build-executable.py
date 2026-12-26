@@ -352,12 +352,14 @@ class ExecutableBuildTests(unittest.TestCase):
         for site in CONFIG['lobby']['branches']:
             va, size = int(site['va'], 16), len(bytes.fromhex(site['stock']))
             at = self.offset(va)
-            self.assertEqual(self.output[at], 0xE9, site['va'])
+            self.assertEqual(self.output[at], {'jmp': 0xE9, 'call': 0xE8}[site.get('kind', 'jmp')], site['va'])
             self.assertEqual(va + 5 + struct.unpack_from('<i', self.output, at + 1)[0], int(self.routines[site['to']]['va'], 16))
             self.assertEqual(self.output[at + 5:at + size], b'\x90' * (size - 5), site['va'])
 
     def test_routines_return_after_their_site_with_the_replaced_work(self):
         for site in CONFIG['lobby']['branches']:
+            if site.get('kind') == 'call':
+                continue  # comes back by its ret
             code = self.routine_bytes(site['to'])
             start = int(self.routines[site['to']]['va'], 16)
             back = int(site['va'], 16) + len(bytes.fromhex(site['stock']))
@@ -381,6 +383,68 @@ class ExecutableBuildTests(unittest.TestCase):
             displacement = b'\x8D\x86' + struct.pack('<I', value)  # lea eax, [esi + new]
             self.assertIn(displacement, self.routine_bytes('construct_rows'), name)
             self.assertIn(displacement, self.routine_bytes('destroy_rows'), name)
+
+    # The lobby's places ----------------------------------------------------------------------
+
+    # What each function keeps of a place's record and of the map's settings, from the disassembly: where its copy of the settings
+    # lies on the stack; humans_locked_to_same_team is at +0xC51 of it, disallow_ai_changes at +0xC5B.
+    PLACES = {'player_row': (0x47C, 'mov eax, ebx', b'\x89\xD8'), 'details_row': (0x23C, 'mov eax, ebp', b'\x89\xE8'),
+              'row_menu': (0x350, 'mov eax, esi', b'\x89\xF0')}
+
+    def test_a_computer_beside_a_person_is_not_the_locked_enemy(self):
+        for name, (settings, place, opcode) in self.PLACES.items():
+            code = self.routine_bytes(name)
+            self.assertTrue(code.startswith(opcode), f'{name}: {place}')
+            self.assertEqual(len(self.calls(name, int(self.routines['person_beside']['va'], 16))), 1, name)
+            forgets = b'\xC6\x84\x24' + struct.pack('<I', settings + 0xC51) + b'\x00'
+            self.assertEqual(code.count(forgets), 1, f"{name}: only the function's own copy of the settings changes")
+            at = code.index(forgets)
+            self.assertEqual(code[at - 2], 0x74, f'{name}: je, past it, where no person sits on that side')
+            self.assertEqual(code[at - 1], len(forgets))
+        for name in ('player_row', 'details_row'):
+            compare = b'\x80\xBC\x24' + struct.pack('<I', self.PLACES[name][0] + 0xC5B) + b'\x00'
+            self.assertEqual(self.routine_bytes(name)[-13:-5], compare, f'{name}: a map that forbids changes keeps its computers locked')
+
+    def test_a_person_beside_is_looked_for_in_the_four_places_of_the_side(self):
+        code = self.routine_bytes('person_beside')
+        self.assertIn(bytes.fromhex('83E004'), code, 'and eax, 4: the first place of the side')
+        self.assertEqual(code.count(b'\x58'), 2, 'the size of a place, to its side and from place to place')
+        self.assertIn(b'\xBE\x04\x00\x00\x00', code, 'mov esi, 4')
+        self.assertIn(bytes.fromhex('83790400'), code, 'cmp dword ptr [ecx + 4], 0: open, or a person\'s')
+        self.assertIn(bytes.fromhex('8B41080B410C'), code, 'the person\'s id, 64 bits')
+
+    def test_levels_change_sides_with_their_computers(self):
+        code = self.routine_bytes('swap_levels')
+        self.assertTrue(code.startswith(bytes.fromhex('8B3F')) and code[:-5].endswith(bytes.fromhex('8B442410')), 'the replaced work')
+        self.assertEqual(code[2:-9], bytes.fromhex('8A443B3B 8A54393B 88543B3B 8844393B'.replace(' ', '')), 'the two bytes at +3Bh, crossed')
+
+    def test_a_side_of_both_armies_only_where_it_is_one(self):
+        code = self.routine_bytes('merged_side')
+        self.assertTrue(code.startswith(bytes.fromhex('83F803')), "the stock game's Panzerkrieg, whatever module is loaded")
+        self.assertIn(bytes.fromhex('83F802'), code)
+        module = int(self.routines['hedgefire_module']['va'], 16)
+        self.assertEqual(len(self.calls('merged_side', module)), 1, "a Stonewall map only with Hedgefire's module")
+        self.assertEqual(len(self.calls('merged_names', module)), 1)
+        self.assertIn(bytes([0x83, 0xF8, CONFIG['lobby']['module_options']]), self.routine_bytes('hedgefire_module'))
+        names = [OPTIONS['first_string_id'] + OPTIONS['team_names'][side] for side in ('allies', 'axis')]
+        pushed = [self.routine_bytes('merged_names').index(b'\x68' + struct.pack('<I', name)) for name in names]
+        self.assertLess(*pushed)
+        self.assertEqual([OPTIONS['strings'][OPTIONS['team_names'][side]] for side in ('allies', 'axis')],
+                         ['Americans + British', 'Wehrmacht + Panzer Elite'])
+
+    def test_the_names_passed_on_stand_in_the_section(self):
+        for key, name in CONFIG['texts']['entries'].items():
+            at = int(self.report['texts'][key], 16) - BASE
+            self.assertEqual(self.image[at:at + len(name) + 1], name.encode('ascii') + b'\0')
+
+    def test_the_imports_are_what_the_routines_call(self):
+        self.stock_pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_IMPORT']])
+        names = {one.address: one.name for entry in self.stock_pe.DIRECTORY_ENTRY_IMPORT for one in entry.imports}
+        expected = {'mod_interface': b'?i@ModInterface@@SGPAV1@XZ', 'setup_interface': b'?SetupGet@ModInterface@@QAEPAVDLLSetupInterface@@XZ',
+                    'get_string': b'?GetString@Localizer@@SG_NHAAVLocString@@@Z', 'set_text': b'?SetText@TextLabel@UI@@QAEXABVLocString@@@Z',
+                    'label_ctor': b'??0TextLabel@UI@@QAE@XZ', 'label_dtor': b'??1TextLabel@UI@@UAE@XZ',
+                    'bind_widget': b'?Bind@WidgetProxy@UI@@QAEXPBD0@Z', 'load_library': b'LoadLibraryA'}
+        self.assertEqual({key: names[int(CONFIG['imports'][key], 16)] for key in expected}, expected)
 
     # The link layer's loader -----------------------------------------------------------------
 
@@ -418,6 +482,8 @@ class ExecutableBuildTests(unittest.TestCase):
         starts = [int(r['va'], 16) for r in self.report['routines']][1:] + [int(self.report['lobby']['list'], 16)]
         self.assertTrue(all(end <= start for end, start in zip(ends, starts)))
         self.assertGreaterEqual(int(self.report['net']['library_va'], 16), int(self.report['lobby']['list'], 16) + 4 * ROWS)
+        self.assertGreater(min(int(va, 16) for va in self.report['texts'].values()),
+                           int(self.report['net']['library_va'], 16) + len(self.report['net']['library']))
 
     def test_routines_hold_no_absolute_import_address(self):
         cave = self.sections['.hfcave']
