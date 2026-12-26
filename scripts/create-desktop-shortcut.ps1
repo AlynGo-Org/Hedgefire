@@ -23,6 +23,11 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
+function Move-Content([string]$From, [string]$To) {
+    if (-not (Test-Path -LiteralPath $To)) { New-Item -ItemType Directory -Path $To | Out-Null }
+    foreach ($entry in Get-ChildItem -LiteralPath $From -Force) { Move-Item -LiteralPath $entry.FullName -Destination $To }
+}
+
 $kit = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $kit 'launcher\src\Hedgefire.Launcher'
 $release = Get-Content -Raw -LiteralPath (Join-Path $kit 'config\release.json') | ConvertFrom-Json
@@ -51,15 +56,26 @@ if (-not $SkipBuild) {
     # rename does nothing, and the old launcher stays whole, where a deletion would leave half of it.
     $old = "$Target.old"
     if (Test-Path -LiteralPath $old) { Remove-Item -LiteralPath $old -Recurse -Force }
-    $deadline = (Get-Date).AddSeconds(20)
-    while (Test-Path -LiteralPath $Target) {
+    $deadline = (Get-Date).AddSeconds(8)
+    $held = $false
+    while ((Test-Path -LiteralPath $Target) -and -not $held) {
         try { Rename-Item -LiteralPath $Target -NewName (Split-Path $old -Leaf) }
         catch [System.IO.IOException] {
-            if ((Get-Date) -gt $deadline) { throw "Something holds $Target open; the launcher there is as it was. $($_.Exception.Message)" }
+            $held = (Get-Date) -gt $deadline
             Start-Sleep -Milliseconds 500
         }
     }
-    Rename-Item -LiteralPath $next -NewName (Split-Path $Target -Leaf)
+    if ($held) {
+        # A program that a launcher of before 2026-12-26 opened stands in the folder (RustDesk): the folder stays, what it holds is exchanged.
+        try { Move-Content -From $Target -To $old }
+        catch {
+            Move-Content -From $old -To $Target
+            throw "Something holds a file of $Target open; the launcher there is as it was. $($_.Exception.Message)"
+        }
+        Move-Content -From $next -To $Target
+        Remove-Item -LiteralPath $next -Recurse -Force
+    }
+    else { Rename-Item -LiteralPath $next -NewName (Split-Path $Target -Leaf) }
     if (Test-Path -LiteralPath $old) { Remove-Item -LiteralPath $old -Recurse -Force }
 }
 foreach ($required in @($exe, $config)) {

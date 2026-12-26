@@ -181,7 +181,8 @@ the library puts its two functions into the executable's import table.
      player's other tunnels included, stays as it is. RustDesk reads the file when a window for the friend opens and
      before each change of its own; a friend it never met has no file yet and gets one with this row alone (RustDesk's
      source, 1.5.5: `PeerConfig`, `add_port_forward`).
-  2. It opens `rustdesk://port-forward/<ID>`. The address itself can carry no port.
+  2. It opens `rustdesk://port-forward/<ID>`. The address itself can carry no port. RustDesk is started in Windows' own folder: it stays open long after
+     the launcher, and started in the launcher's folder it kept Windows from replacing that folder with a new version (2026-12-26).
 - A tunnel that is still closed after 12 seconds was asked for while RustDesk's tunnel window for that friend was open:
   then RustDesk only brings the window to the front. The row says to close it and to press the button again. If the
   file does not take the row (no such folder, or not what RustDesk writes), the row shows the two numbers to type.

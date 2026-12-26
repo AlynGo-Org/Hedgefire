@@ -97,4 +97,11 @@ public sealed class RustDeskTests : IDisposable
         Assert.Equal("rustdesk://port-forward/123456789", info.FileName);
         Assert.True(info.UseShellExecute);
     }
+
+    [Fact]
+    public void RustDesk_DoesNotStandInTheLaunchersFolder()
+    {
+        // It stays open long after the launcher, and Windows cannot replace a folder that a running program stands in.
+        Assert.Equal(Environment.SystemDirectory, RustDesk.CreateStartInfo("123456789").WorkingDirectory);
+    }
 }

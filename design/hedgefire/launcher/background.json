@@ -2,18 +2,25 @@
   "use": "launcher window background (scripts/export-launcher-assets.py)",
   "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
   "model": "gpt-6.1-sol",
-  "session": "01a21c9c-f876-7f50-8b15-1e82116db40a",
-  "created": "2026-11-27",
-  "prompt": "Use case: historical-scene\nAsset type: full-window background artwork of a game launcher (a 1100 x 620 window); the game's title and a text card sit over the left 45 percent behind a dark gradient, and a large button sits at the bottom right\nInput images: Image 1: the same film; keep its Sherman tank with hedge-cutter prongs and the white star, its American infantrymen, their uniforms, helmets with camouflage netting and equipment, and its bright colour grade; it is a reference, not an edit target.\nPrimary request: Photorealistic cinematic key art of the Normandy hedgerow battle, June 1944: an American squad leader and his squad advancing beside a Sherman with hedge-cutter prongs that has just broken through a hedgerow.\nScene/backdrop: bright morning in Normandy bocage country; a long, dense hedgerow on an earth bank runs across the middle distance with a fresh gap torn through it; green fields, poplars and a stone farmhouse in soft haze beyond; pale-blue sky with soft white clouds; thin grey smoke drifts low across the left part of the frame from a burning hedge far away.\nSubject: in the right half of the frame, the Sherman (olive drab, battle-worn, one plain white five-pointed star) rolls out of the gap toward the left with earth and torn hedge on its prongs; in front of it, in the right third, the squad leader, a sergeant in his late twenties in an M1 helmet with camouflage netting and an olive-drab field jacket, seen from the waist up and slightly from below, holds his M1 Garand and looks out to the left with a determined face, sunlit; three more infantrymen advance behind him beside the tank; two P-47 Thunderbolts with invasion stripes cross the sky high above the tank.\nStyle/medium: photorealistic war-film poster realism, shot on 35 mm film with a wide anamorphic lens, natural colours, rich greens, warm sunlit highlights, subtle film grain, real texture.\nComposition/framing: landscape 16:9; every subject stays in the right 55 percent of the frame; the left 45 percent is calm and open (sunlit field, distant hedgerows, drifting smoke and sky) with no figures, no vehicles and little detail, so text can sit on it; the bottom fifth is a soft, slightly darker band of grass with little detail; the sergeant's head sits between one fifth and two fifths of the frame height.\nLighting/mood: bright, clear morning daylight from the upper left; heroic, determined, hopeful.\nConstraints: no text, no letters, no numbers, no logos, no watermarks, no insignia other than the white star on the tank; every person has normal anatomy and hands.\n",
+  "created": "2026-12-26",
+  "prompt": "Use case: historical-scene\nAsset type: full-window background artwork of a game launcher (a 1100 x 620 window, landscape 16:9). The game's title and a text card sit over the left 45 percent; one large button sits at the bottom right.\nInput images: Image 1: the style and the treatment to match exactly: the same set of commissioned artwork (an aged Normandy campaign map that blends into a smoky battlefield, warm sepia and olive grading, chiaroscuro light, weathered cloth, fine print grain). Image 2: another picture of the same set, for its scenery and depth. Image 3: subject reference only, for the Sherman tank with hedge-cutter prongs and the white star; do not take its bright daylight or its clean photographic look.\nPrimary request: the hedgerow battle that gives the game its name: at dusk an American squad leader leads his men past a hedgerow that is on fire, a Sherman tank with hedge-cutter prongs breaking through it behind them.\nSubject: in the right third, seen from the waist up and slightly from below, an American sergeant in his late twenties, M1 helmet with camouflage netting, worn olive drab field jacket and webbing, his M1 Garand held across his chest, his face turned to the left, lit warm from the side by the fire. Behind him, smaller and softer in the smoke, the Sherman with torn hedge on its prongs, and two riflemen in cover beside it. The dense hedgerow burns low along its top; embers and sparks drift to the left over the edge of the map.\nScene/backdrop: a smoky evening sky with a few distant aircraft, the broken church tower of a small Norman town far behind.\nStyle/medium: painterly photorealistic key art of the same set as Image 1: dramatic side light, deep recoverable shadows, warm highlights, muted khaki, olive, umber and grey, thin smoke, subtle worn paper grain over everything.\nComposition/framing: landscape 16:9. Every figure and vehicle stays in the right 55 percent of the frame. The left 45 percent is only the calm, dark, aged campaign map: a few faint road and contour lines, a stretch of coast, small abstract marks, very little contrast, so that white text is easy to read on it; the map dissolves softly into the smoke of the scene. The bottom fifth of the whole frame falls off into darkness with little detail. The heads stay between one eighth and one half of the frame height.\nConstraints: a new composition, not a copy of Image 1; no text, no letters, no numbers, no readable place names, no logos, no watermark; no insignia but the plain white star on the tank; normal anatomy, every hand with five fingers, correct period weapons.\n",
   "references": [
     {
       "image": 1,
-      "path": "design/hedgefire/intro/hedgerows/sherman.png"
+      "path": "design/hedgefire/menu/menu-a.png"
+    },
+    {
+      "image": 2,
+      "path": "design/hedgefire/loading/loading-b.png"
+    },
+    {
+      "image": 3,
+      "path": "design/hedgefire/launcher/background.png of 2026-11-27 (Git history)"
     }
   ],
   "size": [
     1672,
     941
   ],
-  "sha256": "4ff74d18acf15daa978ed55034fbd481816ff9786d1db45a31698bfce504f4f0"
+  "sha256": "6484c80a23220a569188b33789371711a9ae663c2dbe5e7d58d211263a4e4bdb"
 }

@@ -159,7 +159,7 @@ covers both.
 - **Renames.** The mod becomes `Hedgefire`: `Hedgefire.module` and the companions
   `HedgefireDLC1..3.module`, `HedgefireOps.module` (with `Parent = Hedgefire`); `Name`, `UIName`,
   `Description` (`Hedgefire by AlynGame. © 2026 AlynGo Ltd. · alyngo.com`), `ModFolder`,
-  `LocFolder`, `SpeechManagerCache`, the UCS file, `workspace/Hedgefire/`. Every data identifier
+  `LocFolder`, the UCS file, `workspace/Hedgefire/`. Every data identifier
   with the old prefix takes `hedgefire_` (abilities, upgrades, slot items, entities, squads,
   weapons, SCAR files and functions, the texture folder used by the patched menu screen, the river
   map and its files, harness files). Scripts, configs, tests, docs and reports follow. The UCS

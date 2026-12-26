@@ -65,7 +65,10 @@ public sealed class RustDesk(string applicationData) : IRustDesk
         using var started = Process.Start(CreateStartInfo(rustDeskId));
     }
 
-    internal static ProcessStartInfo CreateStartInfo(string rustDeskId) => new($"{Scheme}://port-forward/{rustDeskId}") { UseShellExecute = true };
+    // RustDesk stays open long after the launcher. Started in the launcher's own folder it would stand in it, and Windows could not
+    // replace that folder for an update until RustDesk was closed (seen 2026-12-26).
+    internal static ProcessStartInfo CreateStartInfo(string rustDeskId) =>
+        new($"{Scheme}://port-forward/{rustDeskId}") { UseShellExecute = true, WorkingDirectory = Environment.SystemDirectory };
 
     /// <summary>An ID holds letters, digits, '_' and '-' only (<see cref="FriendBook.TryReadId"/>), so it is a file name as it is.</summary>
     private string PeerFile(string rustDeskId) => Path.Combine(_configuration, "peers", $"{rustDeskId}.toml");
