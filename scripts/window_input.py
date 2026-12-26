@@ -14,6 +14,8 @@ from ctypes import wintypes
 
 from window_capture import main_window, user32
 
+WM_KEYDOWN = 0x0100
+WM_KEYUP = 0x0101
 WM_CHAR = 0x0102
 WM_MOUSEMOVE = 0x0200
 WM_LBUTTONDOWN = 0x0201
@@ -45,6 +47,17 @@ def post_click(pid: int, fx: float, fy: float) -> tuple[int, int]:
         if not user32.PostMessageW(hwnd, message, keys, point):
             raise ctypes.WinError(ctypes.get_last_error())
     return x, y
+
+
+def post_key(pid: int, key: int) -> None:
+    """Post a press and a release of the virtual key `key` to the window of `pid`."""
+    hwnd = main_window(pid)
+    if hwnd is None:
+        raise RuntimeError(f'No visible window for process {pid}')
+    scan = user32.MapVirtualKeyW(key, 0) << 16
+    for message, detail in ((WM_KEYDOWN, 1 | scan), (WM_KEYUP, 0xC0000001 | scan)):
+        if not user32.PostMessageW(hwnd, message, key, detail if detail < 1 << 31 else detail - (1 << 32)):
+            raise ctypes.WinError(ctypes.get_last_error())
 
 
 def post_text(pid: int, text: str) -> None:

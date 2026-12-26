@@ -1,6 +1,7 @@
 """Headless integration checks for all approved artwork selections and guards."""
 import itertools
 import json
+import os
 from pathlib import Path
 import hashlib
 import random
@@ -177,6 +178,12 @@ class GameRunningTests(unittest.TestCase):
         for name in ('RelicCOH.exe', 'reliccoh.EXE', 'RelicCOH.exe.original', 'HedgefireCOH.exe'):
             with self.subTest(name=name), patch.object(branding, 'running_programs', return_value={'explorer.exe', name.lower()}):
                 self.assertTrue(branding.game_running())
+
+    def test_a_program_that_has_ended_is_told_from_one_that_runs(self):
+        ended = subprocess.Popen([sys.executable, '-c', 'pass'])
+        ended.wait()  # its handle keeps the number valid
+        self.assertTrue(branding.has_ended(ended.pid))
+        self.assertFalse(branding.has_ended(os.getpid()))
 
     def test_nothing_running(self):
         with patch.object(branding, 'running_programs', return_value={'explorer.exe', 'reliccoh.exe.config'}):

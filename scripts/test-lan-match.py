@@ -157,5 +157,44 @@ class StepTests(unittest.TestCase):
         self.assertEqual(re.search(lan_match.JOINED, line)[1], '127.77.2.1')
 
 
+
+class StonewallTests(unittest.TestCase):
+    """The scene two machines play in Stonewall: its clicks go into the window of the copy that asked, and both must tell the same."""
+
+    @staticmethod
+    def copy(name, log):
+        copy = object.__new__(lan_match.Copy)
+        copy.name, copy.clicked, copy.clock = name, 0, []
+        copy.scene_line = re.compile(r'Hedgefire-TEST\|L1\|((?:info|pass|fail|done|click)\|[^\r\n]*)')
+        copy.clicks, copy.read_clock, copy.alive, copy.picture = [], lambda: None, lambda: None, lambda _tag: None
+        copy.click = copy.clicks.append
+        copy.log = lambda _kind='warnings': '\n'.join(f'(I) [11:22:33.4] Hedgefire-TEST|L1|{line}' for line in log)
+        return copy
+
+    def played(self, host, guest):
+        copies = [self.copy('host', host), self.copy('guest', guest)]
+        match = lan_match.Match(copies, stonewall=True)
+        with patch.object(lan_match.time, 'sleep'), patch.object(lan_match, 'print', create=True):
+            match.play_scene()
+        return match, copies
+
+    def test_a_click_is_posted_once_into_its_own_window(self):
+        match, (host, guest) = self.played(['info|start', 'click|0.5,0.25', 'done|600'], ['info|start', 'done|600'])
+        for copy in (host, guest):
+            copy.do_clicks()
+            copy.do_clicks()
+        self.assertEqual((host.clicks, guest.clicks), ([(0.5, 0.25)], []))
+        self.assertTrue(all(check['ok'] for check in match.checks), match.checks)
+
+    def test_two_machines_that_tell_different_things_fail(self):
+        match, _ = self.played(['info|start', 'info|enemies 5', 'done|600'], ['info|start', 'info|enemies 6', 'done|600'])
+        self.assertEqual([check['name'] for check in match.checks if not check['ok']], ['both machines tell the same'])
+
+    def test_a_failed_check_of_the_scene_fails_the_match(self):
+        line = 'fail|the town is held|false'
+        match, _ = self.played(['info|start', line, 'done|600'], ['info|start', line, 'done|600'])
+        self.assertEqual([check['detail'] for check in match.checks if not check['ok']], [line, line])
+
+
 if __name__ == '__main__':
     unittest.main()

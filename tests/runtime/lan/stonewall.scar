@@ -1,0 +1,149 @@
+-- Stonewall between two machines (docs/stonewall.md, "Tests"; run-runtime-test.py --lan plain --stonewall): two people and a computer hold the
+-- town. Both copies run this same script, which brings every event, boss, reward and mission and the finale in some eight minutes, by the game's
+-- own clock and the players' seats, never by who sits at this machine: a copy that falls out of step does so by the mode, not by the test. What
+-- one person alone does goes through his own buttons, by clicks posted into his window ("click" lines), as orders travel in a real match.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local plan, at, step = {}, 8, 1
+local function add(name, wait, run)
+	at = at + wait
+	table.insert(plan, {time = at, name = name, run = run})
+end
+local function hold() SW.next_at = SW.time + 100000 end
+local function enemies() return SGroup_CountSpawned(Player_GetSquads(SW.enemy)) end
+local function clear()
+	SW.spawns, SW.shells = {}, {}
+	local squads = Player_GetSquads(SW.enemy)
+	if SGroup_CountSpawned(squads) > 0 then SGroup_DestroyAllSquads(squads) end
+end
+-- The state both machines must share, in one line for the eye; the engine compares the rest itself.
+local function state()
+	local text = "enemies " .. enemies() .. " wave " .. SW.wave.number .. " " .. SW.wave.phase
+	for i = 1, SW.count do
+		local p = SW.players[i]
+		text = text .. string.format("; %d %s %d squads %.1f/%.1f/%.1f", i, tostring(p.role), SGroup_CountSpawned(Player_GetSquads(p.id)),
+			Player_GetResource(p.id, RT_Manpower), Player_GetResource(p.id, RT_Munition), Player_GetResource(p.id, RT_Fuel))
+	end
+	return text
+end
+
+-- A person's own hands: his headquarters selected, a cell of the panel or a button of the ability bar clicked.
+local CELL_X, CELL_Y = {2026 / 2560, 2128 / 2560, 2230 / 2560, 2332 / 2560}, {1197 / 1421, 1298 / 1421, 1395 / 1421}
+local function mine() for i = 1, SW.count do if SW.players[i].id == Game_GetLocalPlayer() then return SW.players[i] end end end
+local function click_cell(n) TZ_Log("click", CELL_X[math.mod(n - 1, 4) + 1] .. "," .. CELL_Y[math.floor((n - 1) / 4) + 1]) end
+local function click_bar(n) TZ_Log("click", (0.2445 + (n - 1) * 0.0333) .. ",0.7585") end
+local function select_home() Camera_FocusOnPosition(SW.At(mine().home), false) Misc_SelectEntity(EGroup_GetSpawnedEntityAt(mine().hq, 1)) end
+
+add("start", 0, function() TZ_Log("info", "start") hold() end)
+add("the players", 1, function()
+	TZ_Log(SW.count >= 2 and SW.players[1].human and SW.players[2].human and "pass" or "fail", "two people hold the town|" .. SW.count .. " defenders")
+	local roles, sg = {"engineer", "gunner", "armor", "medic"}, SGroup_CreateIfNotFound("sg_lan_defence")
+	for i = 1, SW.count do
+		local player = SW.players[i]
+		if player.role == nil then Player_CompleteUpgrade(player.id, SW.Upgrade(player.side.roles[roles[i]].file)) end
+		for _, line in ipairs({"infantry", "support"}) do for n = 1, 2 do Player_CompleteUpgrade(player.id, SW.Upgrade(player.side.lines[line].files[n])) end end
+		EGroup_SetInvulnerable(player.hq, true)
+		for n = 1, 4 do Util_CreateSquads(player.id, sg, SW.Squad(player.side.units[2].squad), SW.At(SW.Near(SW.map.centre, 24)), nil, 1) end
+		Player_SetResource(player.id, RT_Manpower, 900) Player_SetResource(player.id, RT_Munition, 600)
+	end
+	for i = 1, table.getn(SW.town) do
+		local g = SGroup_CreateIfNotFound("sg_lan_house_" .. i)
+		local owner = SW.players[math.mod(i, SW.count) + 1]
+		Util_CreateSquads(owner.id, g, SW.Squad(owner.side.units[2].squad), SW.At(SW.Toward(SW.town[i].place, SW.map.centre, 14)), nil, 1)
+		Cmd_InstantGarrison(g, SW.town[i].group, true)
+	end
+end)
+-- Each person buys two units by his own clicks and presses the reconnaissance flight and his role's tool.
+add("each selects his headquarters", 4, select_home)
+add("the soldiers' page", 2, function() click_cell(1) end)
+add("a squad", 2, function() click_cell(2) end)
+add("another squad", 1, function() click_cell(2) end)
+add("back", 1, function() click_cell(9) end)
+add("the reconnaissance", 2, function() click_bar(1) end)
+add("the tool", 2, function() click_bar(2) end)
+add("bought", 12, function()
+	for i = 1, 2 do
+		local p = SW.players[i]
+		TZ_Log("info", string.format("seat %d has %d squads, %.0f manpower, %.0f munitions", i, SGroup_CountSpawned(Player_GetSquads(p.id)), Player_GetResource(p.id, RT_Manpower), Player_GetResource(p.id, RT_Munition)))
+	end
+end)
+for _, one in ipairs({"night", "paratroopers", "rockets", "saboteurs", "rush"}) do
+	local event = one
+	add("event " .. event, 2, function() SW.wave = {number = 9, phase = "wave", ways = {1}, begun = SW.time + 100000} hold() SW.BeginEvent(event) end)
+	add("seen " .. event, 13, function() TZ_Log("info", event .. ": " .. state()) SW.EndEvent() clear() end)
+end
+for n, one in ipairs({"assault", "ace", "battery", "spearhead", "sappers", "command"}) do
+	local boss, number = one, n
+	add("boss " .. boss, 2, function()
+		SW.boss_order = {boss}
+		SW.set.events = false
+		SW.wave = {number = 11, phase = "pause", ways = {1}, begun = SW.time}
+		SW.plan = SW.PlanWave(12)
+		SW.BeginWave(SW.plan)
+	end)
+	add("fought " .. boss, 38, function() TZ_Log("info", boss .. ": " .. state()) clear() end)
+	-- The wave ends by itself; each person takes a reward of his own by its button.
+	add("reward " .. boss, 5, function()
+		TZ_Log(SW.players[1].offer ~= nil and "pass" or "fail", "a reward after the boss " .. boss .. "|" .. tostring(SW.players[1].offer))
+		hold()
+		click_bar(3 + math.mod(number + mine().seat, 3))
+	end)
+	add("taken " .. boss, 4, function()
+		TZ_Log("info", "rewards left open: " .. tostring(SW.players[1].offer) .. " " .. tostring(SW.players[2].offer))
+		SW.wave.phase = "pause"
+		hold()
+		clear()
+	end)
+end
+for _, one in ipairs({"rescue", "truck", "battery"}) do
+	local kind = one
+	add("mission " .. kind, 2, function()
+		SW.set.events = true
+		SW.wave = {number = 5, phase = "pause", ways = {1}, begun = SW.time}
+		hold()
+		SW.plan = SW.PlanWave(7)
+		local pick, first = SW.Pick, true
+		SW.Pick = function(l) if first and l[1] == "rescue" then first = false return kind end return pick(l) end
+		SW.last_mission = nil
+		SW.StartMission(6)
+		SW.Pick = pick
+	end)
+	add("solve " .. kind, 8, function()
+		if SW.mission == nil then return end
+		clear()
+		if kind == "rescue" then
+			Util_CreateSquads(SW.players[1].id, SGroup_CreateIfNotFound("sg_lan_friend"), SW.Squad(SW.players[1].side.units[2].squad), SW.At(SW.Near(SW.mission.place, 6)), nil, 1)
+		elseif kind == "truck" then
+			Cmd_Move(SW.mission.group, SW.At(SW.map.centre))
+		end
+	end)
+	add("solved " .. kind, kind == "truck" and 40 or 20, function() TZ_Log("info", kind .. ": " .. (SW.mission == nil and "over" or "still on") .. ", " .. state()) if SW.mission ~= nil then SW.EndMission(false) end end)
+end
+add("the finale", 2, function()
+	SW.set.events = false
+	SW.wave = {number = SW.last - 1, phase = "pause", ways = {1}, begun = SW.time}
+	SW.plan = SW.PlanWave(SW.last)
+	SW.BeginWave(SW.plan)
+end)
+add("beaten", 25, function() TZ_Log("info", "finale: " .. state()) clear() end)
+add("won", 45, function()
+	TZ_Log(SW.over and SW.result == true and "pass" or "fail", "the town is held|" .. tostring(SW.result) .. ", " .. state())
+	TZ_Log(SW.errors == 0 and "pass" or "fail", "no part of the scripts failed|" .. SW.errors .. " " .. tostring(SW.last_error))
+end)
+add("done", 2, function() TZ_Log("done", "game second " .. World_GetGameTime()) end)
+
+function TZ_LanClock() TZ_Log("clock", tostring(World_GetGameTime())) end
+function TZ_LanStep()
+	while plan[step] ~= nil and World_GetGameTime() >= plan[step].time do
+		local one = plan[step]
+		step = step + 1
+		local ok, problem = pcall(one.run)
+		if not ok then TZ_Log("fail", one.name .. "|" .. tostring(problem)) end
+	end
+end
+Rule_AddInterval(TZ_LanClock, 1)
+Rule_Add(TZ_LanStep) -- every tick, so that both machines act in the same one

@@ -18,7 +18,7 @@ runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 
 FIELDS = {'MAP': '2p_argentan_crossroads', 'RACE': 'allies', 'ENEMY_RACE': 'axis', 'ALLY_RACE': '', 'GAME_OPTIONS': '',
-          'WIN_CONDITION': '', 'PLAYBACK': '',
+          'WIN_CONDITION': '', 'PLAYBACK': '', 'OPERATION': 'false', 'ALLIES': '0',
           'RUN_ID': 'T120000'}
 
 
@@ -482,6 +482,12 @@ class FatalErrorWatchTests(unittest.TestCase):
         self.assertEqual(self.watcher.fatal, {'log': 'scarlog.2026-12-10.00-40-54.txt', 'second': 71.9, 'line': SCAR_ERROR})
         self.assertEqual(self.watcher.timeline, [[0.0, 'info|harness loaded']], 'the case lines are still followed')
 
+    def test_a_map_that_does_not_load_ends_the_run(self):
+        self.write('scarlog.2026-12-10.00-40-54.txt', 'Starting SCAR...\n')
+        self.write('warnings.2026-12-10.00-40-54.txt', '03:44:20.10   GAME -- Load failed.\n')
+        self.watcher.poll(4242)
+        self.assertEqual(self.watcher.fatal['log'], 'warnings.2026-12-10.00-40-54.txt')
+
     def test_an_ai_error_in_the_sessions_ai_log_is_found_when_the_log_appears(self):
         self.write('ailog.2026-12-09.10-00-00.txt', AI_HEADER + AI_ERROR + '\n')  # another session's
         self.write('scarlog.2026-12-10.00-40-54.txt', 'Hedgefire-TEST|T120000|info|harness loaded\n')
@@ -670,6 +676,50 @@ class TeamsTests(unittest.TestCase):
         self.assertEqual(fields['ALLY_RACE'], 'axis_panzer_elite')
         self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['ALLY_RACE'], '')
         self.assertEqual(runner.launcher_fields('2P_X', 'allies', 'axis', 'T1')['MAP'], '2p_x')
+
+
+class OperationsMapTests(unittest.TestCase):
+    """A Stonewall map: its places are filled as its lobby fills them, and the description it waits on is passed with Enter."""
+
+    def test_only_an_operations_map_gets_the_lobbys_places(self):
+        self.assertEqual(runner.launcher_fields('stonewall_dawnville', 'allies', 'axis', 'T1')['OPERATION'], 'true')
+        self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['OPERATION'], 'false')
+
+    def test_teammates_are_counted_only_with_a_race(self):
+        self.assertEqual(runner.launcher_fields('stonewall_x', 'axis', 'allies', 'T1', ally_race='axis', allies=3)['ALLIES'], '3')
+        self.assertEqual(runner.launcher_fields('stonewall_x', 'axis', 'allies', 'T1', allies=3)['ALLIES'], '0')
+        self.assertEqual(runner.parse_args(['smoke']).allies, 1)
+
+
+class DescriptionTests(unittest.TestCase):
+    """The watcher of an Operations map presses Enter some seconds after the harness has loaded, and again until the case begins."""
+
+    def watch(self, description, seconds):
+        clock, pressed = [0.0], []
+        with tempfile.TemporaryDirectory(prefix='runtime-runner-test-') as folder, \
+                patch.object(runner, 'profile', return_value=Path(folder)), \
+                patch.object(runner.time, 'monotonic', side_effect=lambda: clock[0]), \
+                patch.object(runner, 'post_key', side_effect=lambda pid, key: pressed.append((clock[0], pid, key))):
+            logs = Path(folder) / 'LogFiles'
+            logs.mkdir()
+            log = logs / 'scarlog.2026-12-26.10-00-00.txt'
+            log.write_text('Starting SCAR...\n', encoding='utf-8')
+            watcher = runner.SessionWatcher('T120000', Path(folder) / 'run', description)
+            watcher.start(runner.datetime(2000, 1, 1, tzinfo=runner.timezone.utc))
+            for second, line in seconds:
+                clock[0] = float(second)
+                if line:
+                    with log.open('a', encoding='utf-8') as stream:
+                        stream.write(f'Hedgefire-TEST|T120000|{line}\n')
+                watcher.poll(4242)
+        return pressed
+
+    def test_enter_is_posted_until_the_case_begins(self):
+        seconds = [(1, None), (5, 'info|harness loaded'), (10, None), (13.5, None), (20, None), (26, None), (27, 'info|start'), (60, None)]
+        self.assertEqual(self.watch(True, seconds), [(13.5, 4242, 0x0D), (26.0, 4242, 0x0D)])
+
+    def test_an_ordinary_map_is_left_alone(self):
+        self.assertEqual(self.watch(False, [(5, 'info|harness loaded'), (30, None)]), [])
 
 
 class GameOptionTests(unittest.TestCase):

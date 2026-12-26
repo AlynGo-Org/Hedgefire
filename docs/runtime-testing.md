@@ -51,11 +51,13 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--frontend-screens SECONDS` | | Instead of a case, the front-end check: start the game's own front end (no scripted launcher), capture its window at these seconds after the start (for example `22,30`), then close the game the check started. The window is not capturable for roughly the first 20 s; the start-up loading screen shows until about 35 s; after that the installed game opens its disc prompt and the Relic Online login over the main menu, which only input dismisses (the lobby check's first posted click, `--lobby`) |
 | `--movies` | off | With `--frontend-screens`: let the intro movies play (no `-nomovies`), for intro checks |
 | `--mod NAME` | `Hedgefire` | With `--frontend-screens`: another installed mod, or `stock` for the original game; everything starts from the executable Hedgefire patches. `result.json` lists what the link layer logged (`links`) |
+| `--lan plain --stonewall` | | The LAN match in Hedgefire's Stonewall: the host makes that kind of game and puts a computer on a free place, and both copies run the scene `tests/runtime/lan/stonewall.scar` (every event, boss, reward and mission, and the finale, in ten minutes), which acts by the game's clock and the players' seats; what one person does goes through clicks posted into his window. It passes when no sync error came, the scene's checks passed and both copies told the same |
 | `--lan tunnel`, `--lan plain` | | Instead of a case, a LAN match between two copies of the game on this PC: through the link layer and a stand-in for a RustDesk tunnel, or without one, as on a network ([below](#the-lan-match)) |
 | `--lobby` | | Instead of a case, the lobby check: start the real front end and drive it by clicks posted into the test game's window (`scripts/window_input.py`; the disc prompt's Continue 75 s after the start, then Skirmish), capture the lobby, open every option row's dropdown with a capture of the open list, choose one of its items that is not the row's default (the win condition's list is only closed: another one hides the ticker's row), then close the game. It fails unless every chosen row's value changed: at least 50 pixels of the value's box, from the lobby's first capture to the capture after the choice, moved by more than 80 in a colour value (`changed_pixels`; stock rows 126 to 784, an unchanged row 0 to 5). The dropdowns' arrows come from the lobby screen's build (`reports/lobby-screens.json`, [game-options.md](game-options.md#the-lobby-layouts)); `result.json` lists each row under `choices`, and the captures are looked at too |
 | `--map` | `2p_argentan_crossroads`, or `4p_bedum` with `--ally-race` | Multiplayer scenario name |
 | `--race`, `--enemy-race` | `allies`, `axis` | `allies`, `axis`, `allies_commonwealth`, `axis_panzer_elite` |
 | `--ally-race` | none | An AI teammate of this race on the tester's team, the other players AI opponents (`--enemy-race`) on the other team; the map needs four starts. The launcher logs `teams|<index>:<team>,...` |
+| `--allies N` | 1 | With `--ally-race` on an [Operations map](#operations-maps): one to three AI teammates |
 | `--game-option ID=VALUE` | none | A lobby option, repeatable: the launcher calls `SetGameOption` with the engine module's four-letter id and the value, and logs `option|ID|VALUE|set`. `SLOC=1` fixes the starting locations: the tester then always takes the western start of `2p_argentan_crossroads`. Hedgefire's options are `HFPC`, `HFIN`, `HFIO`, `HFRS` and `HFCM` ([game-options.md](game-options.md#the-engine-module)); its module applies them only in a game with a win condition, so a run that needs one takes `--win-condition` too (without it, `HFIO=1` read as set and nothing was locked: `blitzkrieg_teams`, run `20261206T163937Z`). A value beyond an option's values still logs `set`, then the front end writes "GAMEINFO -- option out of range" to the warnings log and the game does not start |
 | `--part NAME` | none | The part of a case that runs in parts (`TZ_PART`; the case names them): `company_commanders --part allied_armor` buys one commander tree, as a player earns command points once per game |
 | `--win-condition NAME` | none | A win condition, loaded as a lobby loads the one chosen: the launcher calls `AddWinCondition(NAME)` in `SCRIPT_Before` (`zannihilate`, `vptickerwin-annihilate`) and logs `wincondition|NAME|added`. Without it the game loads none, so `g_CheckAnnihilate` is nil and a rule that runs only in a lobby's game (smart retreat) stays off |
@@ -77,6 +79,15 @@ saw it) and, for a case, the launcher it used and the session's log files.
 
 The runner's own checks run without the game: `python -m unittest test-run-runtime-test
 test-play-window` from `scripts`.
+
+### Operations maps
+
+A map whose name starts with `stonewall_` ([stonewall.md](stonewall.md)) is started as its lobby starts it: eight places, the tester and `--allies N` (1 to 3,
+with `--ally-race`) AI teammates in the first four, one enemy in the fifth, the rest empty, and fixed starts. Such a map waits on its description until a key
+is pressed: the watcher posts Enter to the test game's window eight seconds after the harness has loaded, and again every twelve until the case logs
+something, so a case for such a map logs `info|start` in its first step. The lobby's settings go through `--game-option` (`SWWV=0`: 16 waves), and a case keeps the
+match open for its last checks with `HedgefireSW_Override = {stay = true}`. A map the game cannot load ends the run at once ("GAME -- Load failed" in the
+warnings log).
 
 ### The window of a scene
 
@@ -117,13 +128,14 @@ copies keep 7.5 of 8 simulation frames a second and neither log holds a sync err
 - **`plain`** is a network of two inside this PC: the copies use one UDP port, and the shim hands every broadcast to both.
   By itself the game does not let two copies on one address meet: the second cannot open the port for broadcasts and
   then sends none. The PC's real network adapters are not covered.
+- **Pictures** are the games' own, by their Print Screen key: Windows can show such a copy's window black while the game draws and plays
+  (2026-12-26, whatever the executable, the graphics card and the scaling, once its name is not `RelicCOH.exe`).
 - **Input.** Clicks and characters are posted into the two windows, never by mouse or keyboard (standing permission of
   the owner for this test, 2026-12-25). A step waits for the game's own line in the log and is repeated until it comes.
 - **The pace** comes from `tests/runtime/lan/pace.scar`, which prints the game's time once a second in each copy.
 - `result.json` holds the steps with their seconds, the checks, the pings and the link layer's lines; `logs/` both
   copies' logs, `screens/` pictures of the list, the lobby and the match, and `*-broadcasts.txt` the first bytes of every
-  broadcast each copy sent. On a scaled display the game fills only part of these pictures: the compatibility setting
-  that keeps Windows from scaling the game is kept by file name, for `RelicCOH.exe` alone.
+  broadcast each copy sent.
 
 Its checks without the game: `python -m unittest test-lan-match test-net-dll` from `scripts`, and
 `..\tools\engine-venv\Scripts\python -m unittest test-lan-test-executable`.
@@ -177,13 +189,14 @@ are the ground truth the art copier's `missing` list only approximates (the Wehr
 
 ### Fatal errors
 
-Two errors stop the game's scripts while the game itself goes on running, so that before 2026-12-10
-nothing but the timeout ended such a run:
+Three errors stop the game's scripts while the game itself goes on running, so that before 2026-12-10 (the third:
+2026-12-26) nothing but the timeout ended such a run:
 
 | Error | Where the runner reads it | What stops |
 | --- | --- | --- |
 | A SCAR error | the scarlog: a line starting `*FATAL SCAR ERROR` (often followed by `FATAL Scar Error while running rules - Execution has been paused.`) | every SCAR rule, the harness's too: the case logs nothing more. The four runs that met one ended by timeout (`garrison_repair` `20261111T202635Z`, `crew_flight` `20261205T194822Z`, `smart_retreat` `20261205T211923Z`, `base_reinforcement_bunker` `20261207T175413Z`) |
 | An AI error | the AI log (`ailog.<stamp>.txt`, which the game writes only from its first line): a line starting `ERROR`, such as `ERROR - Player 1001 AITactic AIPickUpTactic failed to call filter TacticFilter_TrivialReject` | that AI player, with "Fatal AI Error - Execution Paused" on screen; the case logged nothing after it (`blitzkrieg_vehicles` `20261209T224054Z`: its last line 72 s after the start, the game closed by hand at 759 s) |
+| A map that does not load | the warnings log: `GAME -- Load failed` | the game is back in its front end and no script runs (`20261226T014431Z`) |
 
 The AI log's other lines are notes, not errors (`Player 1000 is not an AI player`, when a case calls
 an AI function for the tester). While the game runs, the runner follows the session's scarlog and AI

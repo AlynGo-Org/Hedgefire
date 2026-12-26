@@ -1,7 +1,8 @@
 """A copy of the game's executable for the harness's LAN match (scripts/lan_match.py): its first import is a library of the
-tests, so that Windows loads that one before the game runs its first line. No byte of the code changes.
+tests, so that Windows loads that one before the game runs its first line. No byte of the code changes. More pairs of a library
+and a symbol are imported after it: NVIDIA's own there makes a notebook give the copy its fast graphics card, as it does the game.
 
-    tools\\engine-venv\\Scripts\\python scripts\\lan_test_executable.py SOURCE TARGET DLL SYMBOL
+    tools\\engine-venv\\Scripts\\python scripts\\lan_test_executable.py SOURCE TARGET DLL SYMBOL [DLL SYMBOL...]
 """
 from __future__ import annotations
 
@@ -53,5 +54,8 @@ def with_first_import(source: bytes, dll: str, symbol: str) -> bytes:
 
 
 if __name__ == '__main__':
-    source_path, target_path, library, function = sys.argv[1:]
-    Path(target_path).write_bytes(with_first_import(Path(source_path).read_bytes(), library, function))
+    source_path, target_path, *names = sys.argv[1:]
+    executable = Path(source_path).read_bytes()
+    for at in range(len(names) - 2, -1, -2):  # the first pair last, so that it stands first
+        executable = with_first_import(executable, names[at], names[at + 1])
+    Path(target_path).write_bytes(executable)

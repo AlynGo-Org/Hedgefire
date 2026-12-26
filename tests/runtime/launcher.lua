@@ -11,6 +11,10 @@ local enemy_race = "%ENEMY_RACE%"
 -- Empty unless the run has an AI teammate (--ally-race): then the first other player is that
 -- teammate on the tester's team, and every other player an AI opponent on the other team.
 local ally_race = "%ALLY_RACE%"
+-- An Operations map (Stonewall): eight places, the players' side in the first four and one enemy in the fifth, as its lobby fills them, with
+-- fixed starts; `allies` places hold AI teammates and the others stay empty.
+local operation = %OPERATION%
+local allies = %ALLIES%
 -- Lobby options of the run (--game-option ID=VALUE): SetGameOption takes the engine module's
 -- four-letter option id and a whole number (RelicCOH.exe 2.602, 0x822e40), for example SLOC 1 for
 -- fixed starting locations.
@@ -71,6 +75,22 @@ SCRIPT_Connect = function()
 	local me = GetPlayerLocalIndex()
 	local teams = {}
 	local allyGiven = false
+	if operation then
+		pcall(SetGameOption, "SLOC", 1)
+		for i = 0, GetPlayerCount() - 1 do
+			local seat = i < GetPlayerCount() / 2 and i or nil
+			if i == me or (seat ~= nil and seat <= allies) or i == GetPlayerCount() / 2 then
+				if i ~= me then SetPlayerToAI(i) end
+				SetPlayerName(i, i == me and "Tester" or (seat ~= nil and "Friend " .. seat or "Enemy"))
+				SetPlayerRace(i, i == me and local_race or (seat ~= nil and ally_race or enemy_race))
+				SetPlayerTeam(i, seat ~= nil and 0 or 1)
+				SetPlayerReady(i)
+				table.insert(teams, tostring(i) .. ":" .. (seat ~= nil and "0" or "1"))
+			end
+		end
+		log("teams|" .. table.concat(teams, ","))
+		return
+	end
 	for i = 0, GetPlayerCount() - 1 do
 		local team = i
 		if i == me then

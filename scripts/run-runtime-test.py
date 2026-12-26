@@ -15,6 +15,7 @@ without ending the game, closes the game at once and fails the run.
     python scripts/run-runtime-test.py --frontend-screens 4,12,30 [--movies]   screenshots of the real front end
     python scripts/run-runtime-test.py --lobby        the skirmish lobby, every dropdown opened by posted clicks
     python scripts/run-runtime-test.py --lan tunnel   a LAN match between two copies on this PC (lan_match.py)
+    python scripts/run-runtime-test.py --lan plain --stonewall   the same in Stonewall, with a computer teammate
 
 Documentation: docs/runtime-testing.md. Artifacts: reports/runtime/<run id>/ (not tracked).
 """
@@ -37,7 +38,7 @@ import lan_match
 from branding import GAME, KIT, game_running
 from play_window import PlayWindow, centre, restore_size
 from window_capture import capture, changed_pixels
-from window_input import post_click
+from window_input import post_click, post_key
 
 RUNTIME = KIT / 'tests' / 'runtime'
 CASES = RUNTIME / 'cases'
@@ -102,7 +103,14 @@ MAX_SPEED = 16
 # stops that AI player, with "Fatal AI Error - Execution Paused" on screen: the AI log's "ERROR - Player
 # 1001 AITactic ... failed to call ..."; the case logged nothing after it (blitzkrieg_vehicles, run
 # 20261209T224054Z). The AI log's other lines ("Player 1000 is not an AI player") are notes.
-FATAL_ERRORS = {'scarlog': re.compile(r'^\*?FATAL SCAR ERROR', re.IGNORECASE), 'ailog': re.compile(r'^ERROR\b')}
+# A map the game cannot load leaves it in the front end, where a case would wait for its time to run out: the warnings log says so.
+FATAL_ERRORS = {'scarlog': re.compile(r'^\*?FATAL SCAR ERROR', re.IGNORECASE), 'ailog': re.compile(r'^ERROR\b'),
+                'warnings': re.compile(r'GAME -- Load failed')}
+# Operations maps, by the start of their names: the front end fills their places as their lobby does, and the game waits on their
+# description until a key is pressed.
+OPERATIONS = ('stonewall_',)
+VK_RETURN = 0x0D
+DESCRIPTION_AFTER, DESCRIPTION_AGAIN = 8, 12  # seconds after the harness has loaded, and between two presses
 # Seconds between a fatal line and closing the game, so that what the game writes with it (a SCAR error's
 # stack trace) reaches the log.
 FATAL_GRACE = 2
@@ -359,9 +367,11 @@ class SessionWatcher:
     game time is compared with real time (the scarlog has no clock). In the scarlog and the AI log it
     notes the first fatal error (FATAL_ERRORS), on which launch closes the game."""
 
-    def __init__(self, token: str, run_dir: Path):
+    def __init__(self, token: str, run_dir: Path, description: bool = False):
+        """`description`: the map waits on its description, and the watcher presses Enter until the case has begun."""
         self.pattern = re.compile(r'Hedgefire-TEST\|' + re.escape(token) + r'\|([^\r\n]+)')
         self.run_dir = run_dir
+        self.description = description
         self.tails: dict[str, LogTail] = {}
         self.screens: list[dict] = []
         self.timeline: list[list] = []
@@ -371,6 +381,23 @@ class SessionWatcher:
         """Called at each start of the game; the timeline and the fatal error describe the latest start."""
         self.started, self.tails, self.fatal = started, {}, None
         self.clock, self.timeline = time.monotonic(), []
+        self.next_press = None
+
+    def pass_description(self, pid: int) -> None:
+        """Post Enter to the game's window while an Operations map shows its description: some seconds after the harness has loaded, and
+        again until the case's first line."""
+        lines = [line for _, line in self.timeline]
+        if not any('harness loaded' in line for line in lines) or any(line.startswith(('info|start', 'pass|', 'fail|')) for line in lines):
+            return
+        now = time.monotonic()
+        if self.next_press is None:
+            self.next_press = now + DESCRIPTION_AFTER
+        elif now >= self.next_press:
+            self.next_press = now + DESCRIPTION_AGAIN
+            try:
+                post_key(pid, VK_RETURN)
+            except (OSError, RuntimeError) as error:
+                self.timeline.append([round(now - self.clock, 1), f'info|Enter not posted: {error}'])
 
     def poll(self, pid: int) -> None:
         if not self.tails:
@@ -390,6 +417,8 @@ class SessionWatcher:
                     self.fatal = {'log': tail.path.name, 'second': seen, 'line': line.strip()}
                 if kind == 'scarlog':
                     self.case_line(line, seen, pid)
+        if self.description:
+            self.pass_description(pid)
 
     def case_line(self, line: str, seen: float, pid: int) -> None:
         match = self.pattern.search(line)
@@ -473,13 +502,15 @@ def case_command(token: str, speed: int, executable: Path = EXECUTABLE, game_opt
 
 def launcher_fields(map_name: str, race: str, enemy_race: str, token: str, ally_race: str | None = None,
                     game_options: list[tuple[str, int]] | None = None, win_condition: str | None = None,
-                    playback: str | None = None) -> dict:
-    """The %...% fields of the scripted front end; ALLY_RACE is empty without a teammate,
+                    playback: str | None = None, allies: int = 1) -> dict:
+    """The %...% fields of the scripted front end; ALLY_RACE is empty without a teammate, OPERATION says whether the
+    map is an Operations map, whose lobby takes `allies` teammates of that race,
     GAME_OPTIONS holds one Lua entry {"ID", value} per lobby option (both checked by game_option),
     WIN_CONDITION is empty unless a win condition is loaded (checked by win_condition_name), and
     PLAYBACK is empty unless the run plays a recording back (checked by recording_name)."""
     return {'MAP': map_name.lower(), 'RACE': race, 'ENEMY_RACE': enemy_race, 'ALLY_RACE': ally_race or '',
             'GAME_OPTIONS': ', '.join(f'{{"{key}", {value}}}' for key, value in game_options or []),
+            'OPERATION': 'true' if map_name.lower().startswith(OPERATIONS) else 'false', 'ALLIES': str(allies if ally_race else 0),
             'WIN_CONDITION': win_condition or '', 'PLAYBACK': playback or '', 'RUN_ID': token}
 
 
@@ -511,7 +542,7 @@ def playback_report(logs: list[Path]) -> tuple[bool, list[str]]:
 def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True,
         speed: int = DEFAULT_SPEED, ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None,
         win_condition: str | None = None, executable: Path = EXECUTABLE, record: str | None = None,
-        playback: str | None = None, sound: bool = False, part: str | None = None) -> dict:
+        playback: str | None = None, sound: bool = False, part: str | None = None, allies: int = 1) -> dict:
     case_file = CASES / f'{case}.scar'
     if not case_file.is_file():
         raise RuntimeError(f'No such case: {case_file.relative_to(KIT)}')
@@ -528,11 +559,11 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     (run_dir / 'logs').mkdir(parents=True)
     if playback is not None and not (profile() / 'playback' / f'{playback}.rec').is_file():
         raise RuntimeError(f'No recording playback/{playback}.rec in the profile; record one with --record {playback}')
-    fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options, win_condition, playback)
+    fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options, win_condition, playback, allies)
     command = case_command(token, speed, executable, game_options, sound, part)
 
     started = datetime.now(timezone.utc)
-    watcher = SessionWatcher(token, run_dir)
+    watcher = SessionWatcher(token, run_dir, map_name.lower().startswith(OPERATIONS))
     with TestFiles(case_file, fields):
         shutil.copy2(LAUNCHER, run_dir / 'launcher.lua')  # kept for troubleshooting
         status, exit_code, attempts = launch(command, timeout, watcher)
@@ -561,7 +592,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
         passed = passed and began and not problems
     result = {
         'run_id': run_id, 'token': token, 'case': case, 'map': map_name, 'race': race, 'enemy_race': enemy_race,
-        'ally_race': ally_race, 'game_options': dict(game_options or []), 'part': part, 'win_condition': win_condition,
+        'ally_race': ally_race, 'allies': allies if ally_race else 0, 'game_options': dict(game_options or []), 'part': part, 'win_condition': win_condition,
         'recording': recording, 'playback': replay,
         'speed': speed, 'deployment_checked': check_deployment, 'status': status, 'exit_code': exit_code, 'seconds': seconds,
         # The first fatal line seen while the game ran (log, wall second after the start, line), which closed it.
@@ -769,19 +800,19 @@ def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
     return result
 
 
-def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
+def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE, stonewall: bool = False) -> dict:
     """A LAN match between two copies of the game on this PC, through a stand-in tunnel or without one (lan_match.py)."""
     if game_running():
         raise RuntimeError('Company of Heroes is running. Runtime tests never start beside it; close it first.')
     if check_deployment:
         deployment_ok()
     now = datetime.now(timezone.utc)
-    run_id = now.strftime('%Y%m%dT%H%M%SZ') + f'-lan-{mode}'
+    run_id = now.strftime('%Y%m%dT%H%M%SZ') + f'-lan-{mode}' + ('-stonewall' if stonewall else '')
     run_dir = RUNS / run_id
     for folder in ('logs', 'screens'):
         (run_dir / folder).mkdir(parents=True)
-    with lan_match.MatchFiles(profile(), executable) as files:
-        result = lan_match.play(mode, files, run_dir, 'L' + now.strftime('%H%M%S'), SYNC_ERRORS)
+    with lan_match.MatchFiles(profile(), executable, 'stonewall' if stonewall else 'pace') as files:
+        result = lan_match.play(mode, files, run_dir, 'L' + now.strftime('%H%M%S'), SYNC_ERRORS, stonewall)
     result = {'run_id': run_id, 'deployment_checked': check_deployment, 'executable': executable.name,
               'crash_reporters_closed': close_crash_reporters(now), **result}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
@@ -869,12 +900,16 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='instead of a case: drive the real front end to the skirmish lobby by posted clicks and capture it with every dropdown open')
     parser.add_argument('--lan', choices=['tunnel', 'plain'],
                         help='instead of a case: a LAN match between two copies on this PC, through a stand-in for a RustDesk tunnel, or without one, as on a network')
+    parser.add_argument('--stonewall', action='store_true',
+                        help='with --lan: the two hold the town of Stonewall with a computer teammate, through every event, boss, reward and mission')
     parser.add_argument('--map', default=None,
                         help=f'multiplayer scenario name (default: {DEFAULT_MAP}, or {TEAM_MAP} with --ally-race)')
     parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')
     parser.add_argument('--enemy-race', choices=RACES, default='axis', help='race of the AI opponents (default: %(default)s)')
     parser.add_argument('--ally-race', choices=RACES, default=None,
                         help='race of an AI teammate on the tester\'s team; the map then needs four starts')
+    parser.add_argument('--allies', type=int, choices=(1, 2, 3), default=1,
+                        help='AI teammates on an Operations map with --ally-race (default: %(default)s)')
     parser.add_argument('--game-option', type=game_option, action='append', default=[], metavar='ID=VALUE',
                         help='set a lobby option by its four-letter id, repeatable (SLOC=1: fixed starting locations)')
     parser.add_argument('--part', type=recording_name, default=None, metavar='NAME',
@@ -903,6 +938,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         parser.error('--record goes with a case')
     if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens, args.lobby or None, args.lan)) != 1:
         parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS, --lobby, --lan MODE')
+    if args.stonewall and args.lan is None:
+        parser.error('--stonewall goes with --lan')
     if args.boots is not None and args.boots < 1:
         parser.error('--boots needs at least one start')
     if (args.movies or args.mod) and args.frontend_screens is None:
@@ -930,7 +967,7 @@ def main() -> int:
         elif args.lobby:
             result = lobby(not args.no_deployment_check, executable=executable)
         elif args.lan is not None:
-            result = lan(args.lan, not args.no_deployment_check, executable=executable)
+            result = lan(args.lan, not args.no_deployment_check, executable=executable, stonewall=args.stonewall)
         elif args.play is not None:
             result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race,
                           args.game_option, args.win_condition, executable=executable)
@@ -940,7 +977,7 @@ def main() -> int:
             result = run(args.case, map_name, args.race, args.enemy_race, args.timeout, not args.no_deployment_check,
                          speed=args.speed, ally_race=args.ally_race, game_options=args.game_option,
                          win_condition=args.win_condition, executable=executable, record=args.record, playback=args.playback,
-                         sound=args.sound, part=args.part)
+                         sound=args.sound, part=args.part, allies=args.allies)
     except (OSError, RuntimeError, ValueError) as error:
         print(f'Runtime test not run: {error}', file=sys.stderr)
         return 2
