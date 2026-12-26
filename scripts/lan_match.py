@@ -8,6 +8,9 @@ With --stonewall the two hold the town of Hedgefire's Stonewall with a computer 
 with --stonewall leave the guest's game is closed in the middle of the match, and the host's goes on without him (stonewall_leave.scar);
 with --stonewall lobby they only change sides in the lobby, for pictures of both machines.
 
+With --options the host sets every option of Hedgefire's in the ordinary lobby, and the two play the case lobby_options_match; the host's recording of it is
+kept, and run-runtime-test.py plays it back.
+
 Each copy has ports and a documents folder of its own from a test-only library (tests/net/shim.c), which stands first in
 the imports of a copy of the deployed executable; Hedgefire's own files are the deployed ones. The lobby is driven by
 clicks and characters posted into the two windows, never by the mouse or the keyboard, and each step waits for the game's
@@ -24,9 +27,11 @@ import subprocess
 import tempfile
 import time
 from collections.abc import Callable
+from itertools import zip_longest
 from pathlib import Path
 
 from branding import GAME, KIT, LAN_TEST_EXECUTABLE
+from lobby_layout import choose_point, read_layout
 from play_window import write_size
 from tunnel_standin import Tunnel
 from window_input import post_click, post_key, post_text
@@ -71,6 +76,9 @@ FREE_PLACE, ADD_COMPUTER = (0.35, 0.3754), (0.396, 0.435)
 # The change of sides and back (--stonewall lobby): the third place with an Expert, the button, and the fourth place of the lower side with its menu's Hard.
 THIRD_PLACE, ADD_EXPERT, SIDES = (0.35, 0.3354), (0.396, 0.4352), (0.5283, 0.1654)
 LOWER_FOURTH, MAKE_HARD = (0.35, 0.597), (0.396, 0.700)
+# --options: the item the host chooses in each dropdown, none the default: 750 points, 150 men, double income, infantry only, 100 soldiers in reserve, no Company
+# Commanders. The case lobby_options_match knows them (CHOSEN).
+CHOICES = {'cboOption2': 3, 'cboOption3': 2, 'cboOption4': 3, 'cboOption5': 2, 'cboOption6': 2, 'cboOption7': 2}
 
 MENU_READY = r'OnConnect: connect failure'  # the old online service has given up, and the menu takes clicks
 HOSTING = r'starting LAN hosting'
@@ -81,9 +89,14 @@ LOADED = r'GAME -- Loading completed'
 FULL_PACE, LEAST_PACE = 8, 7.5      # simulation frames a second
 PLAY_SECONDS, CUT_SECONDS, AFTER_SECONDS = 60, 20, 30
 PLAIN_SECONDS = 30
-SCENES = {None: 'pace', 'whole': 'stonewall', 'leave': 'stonewall_leave', 'lobby': 'stonewall'}  # what the two play, by the runner's --stonewall
+STONEWALL = ('whole', 'leave', 'lobby')  # the runner's --stonewall
+# What the two play, under tests/runtime: nothing but the clock, one of Stonewall's, or that of --options.
+SCENES = {None: 'lan/pace', 'whole': 'lan/stonewall', 'leave': 'lan/stonewall_leave', 'lobby': 'lan/stonewall', 'options': 'cases/lobby_options_match'}
 SCENE_SECONDS = 1500                # the longest the Stonewall scene may take
 LEAVE_SECONDS = 420                 # and what follows the end of the guest's game: the engine waits 180 s for him (game-options.md)
+OPTIONS_SECONDS, CLOSE_SECONDS = 600, 60  # the longest the case of --options may take, and its host's game to close by itself after it
+TOLD, NOT_TOLD = ('info|', 'pass|', 'fail|', 'done|'), ('info|harness', 'info|speed')  # the lines of a scene that every copy must tell alike
+RECORDING = 'host.rec'
 VK_RETURN, VK_SNAPSHOT = 0x0D, 0x2C
 
 
@@ -119,7 +132,7 @@ class MatchFiles:
     executable, the shim and the harness's bootstrap; in the user's temporary folder a documents folder per copy. The paths
     there are short: a data path longer than 260 characters overflows a buffer of the stock engine."""
 
-    def __init__(self, profile: Path, executable: Path, scene: str = 'pace'):
+    def __init__(self, profile: Path, executable: Path, scene: str = SCENES[None]):
         self.profile, self.executable, self.scene = profile, executable, scene
         self.bootstrap = GAME / 'localexec.lua'
         self.own = [GAME / LAN_TEST_EXECUTABLE, GAME / SHIM]
@@ -164,7 +177,12 @@ class MatchFiles:
         scar = target / 'Hedgefire' / 'Data' / 'scar' / 'hedgefire_runtime'
         scar.mkdir(parents=True)
         shutil.copy2(RUNTIME / 'harness.scar', scar / 'harness.scar')
-        shutil.copy2(RUNTIME / 'lan' / f'{self.scene}.scar', scar / 'case.scar')
+        shutil.copy2(RUNTIME / f'{self.scene}.scar', scar / 'case.scar')
+
+
+def scene_line(token: str) -> re.Pattern[str]:
+    """A line of a scene in a copy's log: what it tells, or what it asks this test to do in the copy's window."""
+    return re.compile(rf'Hedgefire-TEST\|{token}\|((?:info|pass|fail|done|click|capture)\|[^\r\n]*)')
 
 
 class Copy:
@@ -178,8 +196,8 @@ class Copy:
         environment = dict(os.environ, **settings, HF_LAN_DOCS=str(documents), HF_LAN_DATAGRAMS=str(run_dir / f'{name}-broadcasts.txt'))
         self.clock: list[tuple[float, float]] = []  # (wall second, game second), as the lines appeared
         self.clock_line = re.compile(rf'Hedgefire-TEST\|{token}\|clock\|([\d.]+)')
-        self.scene_line = re.compile(rf'Hedgefire-TEST\|{token}\|((?:info|pass|fail|done|click)\|[^\r\n]*)')
-        self.clicked = 0  # how many of the scene's clicks this window has had
+        self.scene_line = scene_line(token)
+        self.answered = 0  # how many of the scene's clicks and pictures this window has had
         self.process = subprocess.Popen([GAME / LAN_TEST_EXECUTABLE, *arguments, '-hedgefire_test', token], cwd=GAME, env=environment)
 
     def log(self, kind: str = 'warnings') -> str:
@@ -194,13 +212,19 @@ class Copy:
     def scene_lines(self) -> list[str]:
         return self.scene_line.findall(self.log('scarlog'))
 
-    def do_clicks(self) -> None:
-        """Post the clicks the scene asked for in this copy's log."""
-        asked = [line.split('|')[1] for line in self.scene_lines() if line.startswith('click|')]
-        for place in asked[self.clicked:]:
-            fx, fy = place.split(',')
-            self.click((float(fx), float(fy)))
-        self.clicked = len(asked)
+    def told(self) -> list[str]:
+        return told(self.scene_lines())
+
+    def do_requests(self) -> None:
+        """Post the clicks and take the pictures that the scene asked for in this copy's log."""
+        asked = [line.split('|') for line in self.scene_lines() if line.startswith(('click|', 'capture|'))]
+        for kind, what in asked[self.answered:]:
+            if kind == 'click':
+                fx, fy = what.split(',')
+                self.click((float(fx), float(fy)))
+            else:
+                self.picture(what.replace(' ', '-'))
+        self.answered = len(asked)
 
     def alive(self) -> None:
         if self.process.poll() is not None:
@@ -238,11 +262,21 @@ def pace(clock: list[tuple[float, float]], since: float) -> float:
     return FULL_PACE * (seen[-1][1] - seen[0][1]) / (seen[-1][0] - seen[0][0])
 
 
+def told(lines: list[str]) -> list[str]:
+    """What a scene says of the match itself, which every copy and a playback must say alike."""
+    return [line for line in lines if line.startswith(TOLD) and not line.startswith(NOT_TOLD)]
+
+
+def difference(one: list[str], other: list[str]) -> str:
+    """Where two such lists part, or how many lines they share."""
+    return next((f'{first} / {second}' for first, second in zip_longest(one, other, fillvalue='nothing') if first != second), f'{len(one)} lines')
+
+
 class Match:
     """The steps of one match, their seconds and what was checked."""
 
-    def __init__(self, copies: list[Copy], stonewall: bool = False):
-        self.copies, self.stonewall = copies, stonewall
+    def __init__(self, copies: list[Copy], scene: str | None = None):
+        self.copies, self.scene, self.stonewall = copies, scene, scene in STONEWALL
         self.host, self.guest = copies
         self.began = time.monotonic()
         self.steps: list[list] = []
@@ -262,8 +296,8 @@ class Match:
             for copy in self.copies:
                 copy.alive()
                 copy.read_clock()
-                if self.stonewall:
-                    copy.do_clicks()
+                if self.scene:
+                    copy.do_requests()
             time.sleep(0.25)
 
     def until(self, copy: Copy, pattern: str, seconds: float, act: Callable[[], None] | None = None, every: float = 10) -> re.Match:
@@ -325,7 +359,19 @@ class Match:
                 self.pause(3)
             self.step('a computer has the free place')
         self.pictures('lobby')
+        if self.scene == 'options':
+            self.choose_options()
         return address
+
+    def choose_options(self) -> None:
+        """The host sets every option of Hedgefire's; the pictures show what each of the two sees of them."""
+        arrows = {row['widget']: tuple(row['arrow']) for row in read_layout()['dropdowns']}
+        for widget, item in CHOICES.items():
+            for place in (arrows[widget], choose_point(arrows[widget], item)):
+                self.host.click(place)
+                self.pause(1.5)
+        self.step('the host has set the options')
+        self.pictures('options')
 
     def begin(self) -> None:
         self.guest.click(FORWARD)
@@ -378,8 +424,30 @@ class Match:
         for copy in self.copies:
             self.check_scene(copy)
             self.step(f"the {copy.name}'s pace: {pace(copy.clock, began):.1f} of {FULL_PACE} frames a second")
-        told = [[line for line in copy.scene_lines() if not line.startswith(('click|', 'info|harness', 'info|speed'))] for copy in self.copies]
-        self.check('both machines tell the same', told[0] == told[1], next((f'{one} / {other}' for one, other in zip(*told) if one != other), f'{len(told[0])} lines'))
+        self.compare()
+
+    def compare(self) -> None:
+        one, other = (copy.told() for copy in self.copies)
+        self.check('both machines tell the same', one == other, difference(one, other))
+
+    def play_options(self) -> None:
+        """The case of --options to its end in both copies. The host's game then closes by itself, which writes its recording."""
+        began = time.monotonic()
+        while not all(any(line.startswith('done|') for line in copy.scene_lines()) for copy in self.copies):
+            if time.monotonic() - began > OPTIONS_SECONDS:
+                raise Failed(f'the case did not end within {OPTIONS_SECONDS} s')
+            self.pause(0.5)
+        for copy in self.copies:
+            self.check_scene(copy)
+            self.step(f"the {copy.name}'s pace: {pace(copy.clock, began):.1f} of {FULL_PACE} frames a second")
+        self.compare()
+        ended = time.monotonic()
+        while self.host.process.poll() is None:
+            if time.monotonic() - ended > CLOSE_SECONDS:
+                raise Failed("the host's game did not close by itself")
+            time.sleep(0.5)
+        shutil.copy2(self.host.logs.parent / 'playback' / 'temp.rec', self.host.run_dir / RECORDING)
+        self.step("the host's recording is kept")
 
     def play_leave(self) -> None:
         """The guest's game ends in the middle of the match; the host's goes on with the computer in his place."""
@@ -427,7 +495,7 @@ class Match:
         self.pause(3)
 
 
-def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: re.Pattern[str], stonewall: str | None = None, sound: bool = False) -> dict:
+def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: re.Pattern[str], scene: str | None = None, sound: bool = False) -> dict:
     """One match in the given mode; what happened, and whether it passed. With `sound` both games play theirs, and no unit that speaks may lack its voice."""
     if mode == 'plain':
         settings, line = ON_A_NETWORK, contextlib.nullcontext()
@@ -441,17 +509,19 @@ def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: r
             for name, own in zip(('host', 'guest'), settings, strict=True):
                 copies.append(Copy(name, files, run_dir, own, token, sound))
                 time.sleep(4)
-            match = Match(copies, stonewall is not None)
+            match = Match(copies, scene)
             address = match.meet()
             through_link = address.startswith('127.77.')
             match.check('the way the guest came', through_link == (mode == 'tunnel'), address)
-            if stonewall != 'lobby':
+            if scene != 'lobby':
                 match.begin()
-            if stonewall == 'lobby':
+            if scene == 'lobby':
                 match.play_lobby()
-            elif stonewall == 'leave':
+            elif scene == 'leave':
                 match.play_leave()
-            elif stonewall:
+            elif scene == 'options':
+                match.play_options()
+            elif scene:
                 match.play_scene()
             elif mode == 'tunnel':
                 match.play(PLAY_SECONDS, 'before the cut')
@@ -476,7 +546,7 @@ def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: r
             match.check(f'every unit that spoke in the {copy.name}\'s game has its voice', not mute, mute[0] if mute else 'none lacks one')
         for path in copy.logs.glob('*.txt'):
             shutil.copy2(path, run_dir / 'logs' / f'{copy.name}-{path.name}')
-    return {'mode': mode, 'stonewall': stonewall, 'failure': failure, 'passed': failure is None and all(check['ok'] for check in match.checks),
-            'steps': match.steps, 'checks': match.checks,
+    return {'mode': mode, 'scene': scene, 'failure': failure, 'passed': failure is None and all(check['ok'] for check in match.checks),
+            'steps': match.steps, 'checks': match.checks, 'told': match.host.told() if scene == 'options' else [],
             'links': {copy.name: re.findall(r'.*Hedgefire link - .*', copy.log()) for copy in copies},
             'pings': {copy.name: re.findall(r'127\.77\.[\d.]+:6112; \(ping=(\d+)ms\)', copy.log()) for copy in copies}}

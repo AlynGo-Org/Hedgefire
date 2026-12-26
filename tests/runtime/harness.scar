@@ -114,7 +114,8 @@ function TZ_Capture(name)
 end
 
 -- Log the summary and quit the application; SCRIPT_After of the launcher ends the session. A
--- screenshot still pending is taken first.
+-- screenshot still pending is taken first. With TZ_QUIT_AFTER the game goes on that many seconds after the
+-- summary: in a match of two copies the first to close would else leave the other without its last steps.
 function TZ_Finish()
 	if TZ.finished then return end
 	if TZ.hold_until ~= nil then
@@ -126,7 +127,7 @@ function TZ_Finish()
 		TZ_Log("info", "speed " .. TZ.running_speed .. ": the rate was set " .. (TZ.rate_resets or 0) .. " times")
 	end
 	TZ_Log("done", "checks=" .. TZ.checks .. "|failures=" .. TZ.failures .. "|time=" .. World_GetGameTime())
-	Game_QuitApp()
+	if TZ_QUIT_AFTER == nil then Game_QuitApp() else TZ.quit_at = World_GetGameTime() + TZ_QUIT_AFTER end
 end
 -- For a case that brings the match to its own end: the game's dialog then holds the simulation, and no rule runs any more. The result is told
 -- now, and the runner closes the game `seconds` later, after a picture of what it shows then.
@@ -166,8 +167,9 @@ function TZ_Advance()
 end
 
 function TZ_Tick()
-	if TZ.finished then return end
 	local now = World_GetGameTime()
+	if TZ.quit_at ~= nil and now >= TZ.quit_at then Game_QuitApp() end
+	if TZ.finished then return end
 	TZ_KeepRate(now)
 	if TZ.hold_until ~= nil then
 		if now < TZ.hold_until then return end

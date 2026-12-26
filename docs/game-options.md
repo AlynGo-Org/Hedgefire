@@ -5,7 +5,7 @@ Points: a population cap, low or double income, infantry only, a limited reserve
 game without Company Commanders; the victory point option gains more values. Requests 2 and 7 of the
 owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Built on 2026-12-06: the engine module, the executable, the lobby and the options' effects, each tested in game (below), and every launcher starts the copy; verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)). Left for the owner's hands: LAN with two machines, saving and loading, the campaign menu. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Built on 2026-12-06: the engine module, the executable, the lobby and the options' effects, each tested in game (below), and every launcher starts the copy; verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)). Two copies of the game played a LAN match with every option set on 2026-12-27, and its recording back ([Verification](#verification)). Left for the owner's hands: saving and loading, the campaign menu. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
 
 ## Decisions (owner, 2026-12-05)
 
@@ -580,4 +580,6 @@ entries. The plan stops there once to tell the owner.
   normal speed has the time to spare.
 - Look: captures of both lobbies with every option shown and changed, through posted clicks in the
   test game's window (permitted by the owner on 2026-12-05); the menu shows version 2.604.
-- LAN: by hand, two machines, at the end.
+- LAN (2026-12-27, backlog TASK-5): `run-runtime-test.py --lan plain --options`, two copies of the game on one PC. The host set 750 points, 150 men, double income, infantry only, 100 soldiers and no Company
+  Commanders by clicks; the guest's lobby showed the same; both matches had them, with the cap, the reserve and 9.0 manpower a second for each player, and told the same to the end without a sync error (`20261226T230507Z`).
+  The host's recording, played back, told the same once more (`20261226T231323Z`).

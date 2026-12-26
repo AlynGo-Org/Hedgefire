@@ -846,5 +846,35 @@ class WinConditionTests(unittest.TestCase):
         self.assertEqual(runner.launcher_fields('2p_x', 'allies', 'axis', 'T1')['WIN_CONDITION'], '')
 
 
+class LanPlaybackTests(unittest.TestCase):
+    """The recording of a LAN match goes through the match's own case again, and must tell the same."""
+
+    def played(self, timeline, passed=True):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'profile/playback').mkdir(parents=True)
+            (root / 'run').mkdir()
+            (root / 'run' / runner.lan_match.RECORDING).write_bytes(b'the match')
+            there = []
+            def run(case, *_args, playback, part, **_options):
+                there.append((case, part, (root / 'profile/playback' / f'{playback}.rec').read_bytes()))
+                return {'run_id': 'R1', 'passed': passed, 'failures': [], 'playback': {'sync_errors': [] if passed else ['a sync error']}, 'timeline': [[1.0, line] for line in timeline]}
+            match = {'scene': 'options', 'told': ['info|start', 'pass|closed|', 'done|1']}
+            with patch.object(runner, 'profile', return_value=root / 'profile'), patch.object(runner, 'run', side_effect=run):
+                checks = runner.play_back(match, root / 'run', runner.EXECUTABLE)
+            self.assertEqual(there, [('lobby_options_match', 'playback', b'the match')])
+            self.assertEqual(list((root / 'profile/playback').iterdir()), [], "nothing stays in the player's folder")
+            return [check['ok'] for check in checks]
+
+    def test_the_same_lines_pass(self):
+        self.assertEqual(self.played(['info|harness loaded', 'info|start', 'clock|1', 'pass|closed|', 'done|1']), [True, True])
+
+    def test_another_line_fails(self):
+        self.assertEqual(self.played(['info|start', 'fail|closed|', 'done|1']), [True, False])
+
+    def test_a_sync_error_fails(self):
+        self.assertEqual(self.played(['info|start', 'pass|closed|', 'done|1'], passed=False), [False, True])
+
+
 if __name__ == '__main__':
     unittest.main()

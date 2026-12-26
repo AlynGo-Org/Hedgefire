@@ -1,0 +1,183 @@
+-- An ordinary match between two people with every one of Hedgefire's lobby options set (docs/game-options.md), menus left open (docs/menu-reset.md) and
+-- snipers recruited (docs/sniper-population.md). The same script runs in three ways:
+--
+--   python scripts/run-runtime-test.py --lan plain --options
+--       two copies of the game: the host sets the options by clicks in the lobby, each person does his part by clicks into his own window, and both copies
+--       must tell the same; then the host's recording is played back through this case too (--part playback), which must tell the same once more;
+--   python scripts/run-runtime-test.py lobby_options_match --win-condition vptickerwin-annihilate --game-option VPTK=2 --game-option HFPC=1
+--       --game-option HFIN=2 --game-option HFIO=1 --game-option HFRS=1 --game-option HFCM=1 --speed 1
+--       one person against a computer that does nothing: the first person's part alone.
+--
+-- Everything that changes the game goes by the clock and the players' numbers, never by who sits at this machine. What a person does with his own hands
+-- (`own`) is done on his machine only and by his clicks, as orders travel in a real match. In the playback nobody clicks: the recording does it. There the viewer
+-- looks at buildings whose page is open and leaves them, which must close nothing.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 520
+TZ_QUIT_AFTER = 5
+
+local PLAYBACK = TZ_PART == "playback"
+local OPEN = "upgrade/hedgefire_weapons_open.lua"
+local ARMIES = { -- the weapon shop, the building that makes snipers and its button for them, and a squad to select instead
+	allies = {shop = "ebps/races/allies/buildings/quarter_master.lua", school = "ebps/races/allies/buildings/support_weapons.lua",
+		sniper = "sbps/races/allies/soldiers/sniper_squad.lua", cell = 3, other = "sbps/races/allies/soldiers/rifleman_squad.lua"},
+	axis = {shop = "ebps/races/axis/buildings/quarter_master.lua", school = "ebps/races/axis/buildings/basic_support.lua",
+		sniper = "sbps/races/axis/soldiers/sniper.lua", cell = 4, other = "sbps/races/axis/soldiers/volksgrenadier_squad.lua"},
+}
+local CHOSEN = "popcap 1, income 2, infantry only 1, reserves 1, commanders 1, ticker 750"
+local CAP, RESERVE, SNIPERS = 150, 100, 2
+local MANPOWER = 4.5 -- a second, what every army's headquarters earns in a normal match (game_options, NORMAL_RATES); the chosen income doubles it
+
+local me = Game_HasLocalPlayer() and Game_GetLocalPlayer() or nil
+local people, COUNT = {}, AI_IsAIPlayer(World_GetPlayerAt(2)) and 1 or 2 -- the two sides, and how many of them are people
+for i = 1, 2 do
+	local player = World_GetPlayerAt(i)
+	local race = Player_GetRaceName(player)
+	people[i] = {number = i, id = player, race = race, army = ARMIES[race], shop = EGroup_Create("tz_shop_" .. i), school = EGroup_Create("tz_school_" .. i),
+		other = SGroup_Create("tz_other_" .. i)}
+end
+local function all(test) for i = 1, COUNT do if not test(people[i]) then return false end end return true end
+-- What a person does on his own machine; `run` gets his record.
+local function own(run)
+	if PLAYBACK then return end
+	for i = 1, 2 do if people[i].id == me then run(people[i]) end end
+end
+local function first(group) return EGroup_GetSpawnedEntityAt(group, 1) end
+local function look(group)
+	Camera_FocusOnPosition(EGroup_GetPosition(group), false)
+	Misc_SelectEntity(first(group))
+end
+local function leave(person) -- a building leaves the selection when a squad comes in
+	Misc_SelectSquad(SGroup_GetSpawnedSquadAt(person.other, 1), true)
+end
+local function is_open(person) return Entity_HasUpgrade(first(person.shop), BP_GetUpgradeBlueprint(OPEN)) end
+-- How often the rule of docs/menu-reset.md has pressed a closing button on this machine.
+local function pressed(when) TZ_Log("own", "closing buttons pressed " .. when .. ": " .. tostring(Hedgefire_MenuReset and Hedgefire_MenuReset.closed)) end
+local function pages() return "first " .. (is_open(people[1]) and "open" or "closed") .. (COUNT == 2 and ", second " .. (is_open(people[2]) and "open" or "closed") or "") end
+-- A place some metres from a person's start, towards the middle of the map.
+local function near(person, dx, dz)
+	local start = Player_GetStartingPosition(person.id)
+	local x, z = start.x + (start.x > 0 and -dx or dx), start.z + (start.z > 0 and -dz or dz)
+	return World_Pos(x, World_GetHeightAt(x, z), z)
+end
+-- Two places for buildings on a person's own ground and as high as his headquarters, away from it and from each other: the lobby gives another map and other
+-- starts each time, and a building in the river outside its player's territory makes nothing (run 20261226T224756Z).
+local function building_sites(person)
+	local start, found = Player_GetStartingPosition(person.id), {}
+	for _, away in ipairs({30, 38, 46}) do
+		for turn = 0, 11 do
+			local angle = turn * math.pi / 6
+			local x, z = start.x + away * math.cos(angle), start.z + away * math.sin(angle)
+			local at = World_Pos(x, World_GetHeightAt(x, z), z)
+			local free = table.getn(found) < 2 and World_IsInSupply(person.id, at) and math.abs(at.y - start.y) < 2
+			for _, other in ipairs(found) do free = free and World_DistancePointToPoint(other, at) > 28 end
+			if free then table.insert(found, at) end
+		end
+	end
+	return found
+end
+local function snipers(person)
+	local wanted, count = BP_GetID(BP_GetSquadBlueprint(person.army.sniper)), 0
+	SGroup_ForEach(Player_GetSquads(person.id), function(gid, idx, squad) if BP_GetID(Squad_GetBlueprint(squad)) == wanted then count = count + 1 end end)
+	return count
+end
+local function population(person) return Player_GetCurrentPopulation(person.id, CT_Personnel) end
+local function reserve(person) return Hedgefire_GameOptions_Reserve and Hedgefire_GameOptions_Reserve(person.id) end
+local function state()
+	local parts = {}
+	for i = 1, 2 do
+		local p = people[i]
+		table.insert(parts, string.format("%d %s: manpower %.2f, munition %.2f, fuel %.2f, population %.1f of %.1f, %d squads, reserve %s, experience %.2f, command points %.2f", i, p.race,
+			Player_GetResource(p.id, RT_Manpower), Player_GetResource(p.id, RT_Munition), Player_GetResource(p.id, RT_Fuel), population(p), Player_GetMaxPopulation(p.id, CT_Personnel),
+			SGroup_CountSpawned(Player_GetSquads(p.id)), tostring(reserve(p)), Player_GetResource(p.id, RT_Action), Player_GetResource(p.id, RT_Command)))
+	end
+	return table.concat(parts, "; ")
+end
+
+local steps = {}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+
+add("the options", 2, function()
+	TZ_Log("own", "a local player: " .. tostring(Game_HasLocalPlayer()) .. ", part " .. tostring(TZ_PART))
+	local a = Hedgefire_GameOptions and Hedgefire_GameOptions.applied
+	local found = a and string.format("popcap %d, income %d, infantry only %d, reserves %d, commanders %d, ticker %s", a.popcap, a.income, a.infantry, a.reserves, a.commanders,
+		tostring(Setup_GetVictoryPointTickerOption())) or "not applied"
+	TZ_Check("the match has the options chosen in the lobby", found == CHOSEN, found)
+	for i = 1, 2 do
+		local p = people[i]
+		TZ_Check("person " .. i .. " may have " .. CAP .. " men", Player_GetMaxPopulation(p.id, CT_Personnel) == CAP, tostring(Player_GetMaxPopulation(p.id, CT_Personnel)))
+		TZ_Check("person " .. i .. " has a reserve of " .. RESERVE, reserve(p) == RESERVE, tostring(reserve(p)))
+		local rate = Player_GetResourceRate(p.id, RT_Manpower)
+		TZ_Check("person " .. i .. " earns twice the manpower", math.abs(rate - 2 * MANPOWER) < 0.1, string.format("%.3f, %.3f munitions, %.3f fuel", rate, Player_GetResourceRate(p.id, RT_Munition), Player_GetResourceRate(p.id, RT_Fuel)))
+	end
+end)
+add("their buildings", 1, function()
+	for i = 1, 2 do
+		local p = people[i]
+		if AI_IsAIPlayer(p.id) then AI_Enable(p.id, false) end
+		local sites = building_sites(p)
+		TZ_Check("person " .. i .. " has room for two buildings", table.getn(sites) == 2, table.getn(sites) .. " places")
+		Util_CreateEntities(p.id, p.shop, BP_GetEntityBlueprint(p.army.shop), sites[1], 1)
+		Util_CreateEntities(p.id, p.school, BP_GetEntityBlueprint(p.army.school), sites[2], 1)
+		Util_CreateSquads(p.id, p.other, BP_GetSquadBlueprint(p.army.other), near(p, 25, 10))
+		Player_SetResource(p.id, RT_Manpower, 1500)
+	end
+end)
+
+-- Snipers, bought by clicks ----------------------------------------------------------------------
+add("each looks at the building that makes snipers", 3, function()
+	for i = 1, 2 do people[i].men, people[i].left = population(people[i]), reserve(people[i]) end
+	own(function(p) Misc_SetSelectionInputEnabled(false) look(p.school) end)
+end)
+add("a picture of it", 3, function() TZ_Capture("the snipers building") end)
+for i = 1, SNIPERS do add("sniper " .. i, i == 1 and 8 or 2, function() own(function(p) TZ_Click(p.army.cell) end) end) end
+
+-- Pages of the shops -------------------------------------------------------------------------------
+add("each looks at his shop", 4, function() own(function(p) look(p.shop) end) end)
+add("a page of it", 3, function() own(function(p) TZ_Click(Hedgefire_WeaponProduction.armies[p.race].page_cells.anti_tank) end) end)
+table.insert(steps, {name = "everyone's page is open", poll = function() return all(is_open) end, timeout = 8})
+add("a picture of them", 1, function() TZ_Capture("a page open") end)
+add("the viewer looks at the first shop", 8, function() if PLAYBACK then look(people[1].shop) end end)
+add("the viewer leaves it", 2, function() if PLAYBACK then leave(people[1]) end end)
+add("still open", 4, function()
+	pressed("before the first person leaves")
+	TZ_Check("a page stays open while its owner is there", all(is_open), pages())
+	own(function(p) if p.number == 1 then leave(p) end end)
+end)
+add("the first has left", 4, function()
+	TZ_Check("the page its owner left is closed, another's is not", not is_open(people[1]) and (COUNT == 1 or is_open(people[2])), pages())
+	own(function(p) if p.number == 1 then look(p.shop) end end)
+end)
+add("a picture of the main page", 2, function() TZ_Capture("the main page again") end)
+if COUNT == 2 then -- somebody else at the second shop: the first person, and in the playback its viewer
+	add("another looks at the second shop", 8, function() if PLAYBACK or people[1].id == me then look(people[2].shop) end end)
+	add("and leaves it", 2, function() if PLAYBACK or people[1].id == me then leave(people[1]) end end)
+	add("nothing of it closed", 5, function()
+		TZ_Check("another's look at a shop closes nothing", is_open(people[2]), pages())
+		own(function(p) if p.number == 2 then leave(p) end end)
+	end)
+	add("the second has left", 4, function() TZ_Check("both pages are closed in the end", not is_open(people[1]) and not is_open(people[2]), pages()) end)
+end
+
+-- The snipers have come ------------------------------------------------------------------------------
+add("the presses", 0, function() pressed("in all") end)
+table.insert(steps, {name = "everyone has his snipers", poll = function() return all(function(p) return snipers(p) == SNIPERS end) end, timeout = 260}) -- two take 150 s and more
+add("what they cost", 2, function()
+	for i = 1, COUNT do
+		local p = people[i]
+		TZ_Check("each sniper of person " .. i .. " counts as one man", population(p) - p.men == SNIPERS, string.format("%.1f to %.1f", p.men, population(p)))
+		TZ_Check("and takes one from the reserve", p.left - reserve(p) == SNIPERS, tostring(p.left) .. " to " .. tostring(reserve(p)))
+	end
+	TZ_Capture("the snipers")
+end)
+
+-- A fight, for two simulations that have to stay in step -------------------------------------------
+add("a fight", 8, function()
+	TZ_Log("info", "before the fight: " .. state())
+	for i = 1, 2 do for n = 1, 3 do Util_CreateSquads(people[i].id, SGroup_CreateIfNotFound("tz_fight_" .. i), BP_GetSquadBlueprint(people[i].army.other), near(people[1], 55 + 25 * i, 20 + 8 * n)) end end
+end)
+add("half a minute on", 30, function() TZ_Log("info", "after the fight: " .. state()) end)
+
+function TZ_MatchClock() TZ_Log("clock", tostring(World_GetGameTime())) end
+Rule_AddInterval(TZ_MatchClock, 1)
+TZ_Run(steps)

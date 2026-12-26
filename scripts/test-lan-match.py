@@ -1,4 +1,5 @@
 """Checks of the harness's LAN match (lan_match.py) that need no game: `python -m unittest test-lan-match` from scripts."""
+import json
 from pathlib import Path
 import re
 import tempfile
@@ -158,22 +159,22 @@ class StepTests(unittest.TestCase):
 
 
 
-class StonewallTests(unittest.TestCase):
-    """The scene two machines play in Stonewall: its clicks go into the window of the copy that asked, and both must tell the same."""
+class SceneTests(unittest.TestCase):
+    """A scene two machines play: what it asks for goes into the window of the copy that asked, and both must tell the same."""
 
     @staticmethod
     def copy(name, log):
         copy = object.__new__(lan_match.Copy)
-        copy.name, copy.clicked, copy.clock = name, 0, []
-        copy.scene_line = re.compile(r'Hedgefire-TEST\|L1\|((?:info|pass|fail|done|click)\|[^\r\n]*)')
-        copy.clicks, copy.read_clock, copy.alive, copy.picture = [], lambda: None, lambda: None, lambda _tag: None
-        copy.click = copy.clicks.append
+        copy.name, copy.answered, copy.clock = name, 0, []
+        copy.scene_line = lan_match.scene_line('L1')
+        copy.clicks, copy.pictures, copy.read_clock, copy.alive = [], [], lambda: None, lambda: None
+        copy.click, copy.picture = copy.clicks.append, copy.pictures.append
         copy.log = lambda _kind='warnings': '\n'.join(f'(I) [11:22:33.4] Hedgefire-TEST|L1|{line}' for line in log)
         return copy
 
     def played(self, host, guest):
         copies = [self.copy('host', host), self.copy('guest', guest)]
-        match = lan_match.Match(copies, stonewall=True)
+        match = lan_match.Match(copies, 'whole')
         with patch.object(lan_match.time, 'sleep'), patch.object(lan_match, 'print', create=True):
             match.play_scene()
         return match, copies
@@ -181,8 +182,8 @@ class StonewallTests(unittest.TestCase):
     def test_a_click_is_posted_once_into_its_own_window(self):
         match, (host, guest) = self.played(['info|start', 'click|0.5,0.25', 'done|600'], ['info|start', 'done|600'])
         for copy in (host, guest):
-            copy.do_clicks()
-            copy.do_clicks()
+            copy.do_requests()
+            copy.do_requests()
         self.assertEqual((host.clicks, guest.clicks), ([(0.5, 0.25)], []))
         self.assertTrue(all(check['ok'] for check in match.checks), match.checks)
 
@@ -195,6 +196,17 @@ class StonewallTests(unittest.TestCase):
         match, _ = self.played(['info|start', line, 'done|600'], ['info|start', line, 'done|600'])
         self.assertEqual([check['detail'] for check in match.checks if not check['ok']], [line, line])
 
+    def test_a_picture_is_taken_once_of_its_own_window(self):
+        _, (host, guest) = self.played(['info|start', 'capture|a page open', 'done|600'], ['info|start', 'done|600'])
+        for copy in (host, guest):
+            copy.do_requests()
+            copy.do_requests()
+        self.assertEqual((host.pictures.count('a-page-open'), guest.pictures.count('a-page-open')), (1, 0))
+
+    def test_a_line_too_many_on_one_machine_fails_too(self):
+        match, _ = self.played(['info|start', 'done|600'], ['info|start', 'done|600', 'fail|late|'])
+        self.assertIn('nothing / fail|late|', [check['detail'] for check in match.checks if check['name'] == 'both machines tell the same'])
+
     def left(self, host):
         copies = [self.copy('host', host), self.copy('guest', ['info|ready'])]
         closed = []
@@ -203,7 +215,7 @@ class StonewallTests(unittest.TestCase):
             if closed:
                 raise lan_match.Failed('the closed game was looked at')
         copies[1].alive = gone
-        match = lan_match.Match(copies, stonewall=True)
+        match = lan_match.Match(copies, 'leave')
         with patch.object(lan_match.time, 'sleep'), patch.object(lan_match, 'print', create=True):
             match.play_leave()
         return match, closed
@@ -216,6 +228,65 @@ class StonewallTests(unittest.TestCase):
     def test_a_teammate_nobody_buys_for_fails_the_match(self):
         match, _ = self.left(['info|ready', 'fail|the mode buys for him|0', 'done|600'])
         self.assertEqual([check['ok'] for check in match.checks], [False])
+
+
+class OptionsTests(unittest.TestCase):
+    """The match of --options: the host sets the options by clicks, and his recording is kept once his game has closed by itself."""
+
+    def setUp(self):
+        self.layout = {row['widget']: tuple(row['arrow']) for row in lan_match.read_layout()['dropdowns']}
+        self.options = json.loads((lan_match.KIT / 'config/game-options.json').read_text(encoding='utf-8'))
+
+    def test_every_option_is_set_to_something_else_than_its_default(self):
+        ticker, *others = lan_match.CHOICES.items()
+        self.assertEqual([widget for widget, _ in others], [f'cboOption{3 + i}' for i in range(len(self.options['options']))])
+        for (widget, item), option in zip(others, self.options['options'], strict=True):
+            self.assertIn(widget, self.layout)
+            self.assertNotEqual(item - 1, option['default'], option['id'])
+            self.assertLessEqual(item, len(option['values']), option['id'])
+        self.assertEqual(ticker[0], 'cboOption2')
+        self.assertNotEqual(ticker[1] - 1, self.options['ticker']['default'])
+
+    def test_the_case_waits_for_what_the_lobby_is_told(self):
+        ticker, *others = lan_match.CHOICES.values()
+        names = ('popcap', 'income', 'infantry only', 'reserves', 'commanders')
+        chosen = ', '.join(f'{name} {item - 1}' for name, item in zip(names, others, strict=True)) + f", ticker {self.options['ticker']['points'][ticker - 1]}"
+        case = (lan_match.RUNTIME / f"{lan_match.SCENES['options']}.scar").read_text(encoding='utf-8')
+        self.assertIn(f'local CHOSEN = "{chosen}"\n', case)
+
+    def test_the_host_alone_clicks_a_dropdown_and_its_item(self):
+        host, guest = SceneTests.copy('host', []), SceneTests.copy('guest', [])
+        match = lan_match.Match([host, guest], 'options')
+        with patch.object(lan_match.time, 'sleep'), patch.object(lan_match, 'print', create=True), patch.object(match, 'pause'):
+            match.choose_options()
+        self.assertEqual(guest.clicks, [])
+        self.assertEqual(host.clicks[:2], [self.layout['cboOption2'], lan_match.choose_point(self.layout['cboOption2'], 3)])
+        self.assertEqual(len(host.clicks), 2 * len(lan_match.CHOICES))
+        self.assertEqual((host.pictures, guest.pictures), (['options'], ['options']), 'what each of the two sees of them')
+
+    def played(self, host, guest, ends=True):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            copies = [SceneTests.copy('host', host), SceneTests.copy('guest', guest)]
+            for copy in copies:
+                copy.logs, copy.run_dir = root / copy.name / 'LogFiles', root
+                copy.process = Mock(poll=Mock(return_value=3 if ends else None))
+            (root / 'host/playback').mkdir(parents=True)
+            (root / 'host/playback/temp.rec').write_bytes(b'the match')
+            match = lan_match.Match(copies, 'options')
+            with patch.object(lan_match.time, 'sleep'), patch.object(lan_match, 'print', create=True), patch.object(lan_match, 'CLOSE_SECONDS', 0.05):
+                match.play_options()
+            return match, (root / lan_match.RECORDING).read_bytes()
+
+    def test_the_hosts_recording_is_kept(self):
+        lines = ['info|harness loaded', 'pass|a page stays open|', 'done|checks=1']
+        match, recording = self.played(lines, lines)
+        self.assertEqual(recording, b'the match')
+        self.assertTrue(all(check['ok'] for check in match.checks), match.checks)
+
+    def test_a_host_that_does_not_close_has_no_whole_recording(self):
+        with self.assertRaisesRegex(lan_match.Failed, 'did not close'):
+            self.played(['done|1'], ['done|1'], ends=False)
 
 
 if __name__ == '__main__':

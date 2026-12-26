@@ -64,6 +64,8 @@ button that closes the page is pressed: Back for the weapon pages, the submenu's
 - `scripts/test-build-engine-dll.py`: the function is registered, builds the click's command and sends it through
   the sender's slot; `node scripts/build-menu-reset.js --check`.
 
-Before the release, with the other regressions: a match between two machines (the command is the click's, so it
-should travel as one, but that has not been watched), and a replay in which the viewer selects and leaves a building
-whose page is open (`run-runtime-test.py --record` and `--playback`).
+- Between two copies of the game (2026-12-27, `run-runtime-test.py --lan plain --options`, `20261226T230507Z`): each person opens a page of his
+  weapon shop by a click. The one who leaves his sees it closed, on both machines, and the other's stays open until he leaves it; the first
+  person selecting and leaving the other's shop closes nothing. No sync error.
+- The recording of that match played back (`20261226T231323Z`): the pages open and close as they did, also when the viewer selects and leaves a shop
+  whose page is open. A playback has a local player too, the one who recorded.

@@ -38,6 +38,7 @@ from pathlib import Path
 
 import lan_match
 from branding import GAME, KIT, game_running
+from lobby_layout import choose_point, read_layout
 from play_window import PlayWindow, centre, restore_size
 from window_capture import capture, changed_pixels
 from window_input import post_click, post_key
@@ -80,7 +81,6 @@ STOCK_EXECUTABLE = GAME / 'RelicCOH.exe.original'
 # 40 s after the start, then the main menu's Skirmish. The lobby's dropdowns come from the lobby
 # screen's build (scripts/build-lobby-screens.js).
 FRONTEND_PATH = {'continue': (0.49961, 0.58410), 'skirmish': (0.72656, 0.71288)}
-LOBBY_LAYOUT = KIT / 'reports' / 'lobby-screens.json'
 DEFAULT_MAP = '2p_argentan_crossroads'
 # A case with an AI teammate (--ally-race) needs a map with four starts: the tester and the teammate
 # on one team, two AI opponents on the other.
@@ -700,10 +700,6 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, 
     return result
 
 
-# A dropdown's list opens under it: its first item 30 px below the dropdown's middle and the next ones
-# 24 px apart, the items' text from 205 px left of the arrow, in a client area of 2560 x 1421 (captures
-# of run 20261206T054434Z; the lobby scales with the window).
-LIST_FIRST, LIST_PITCH, LIST_LEFT, LIST_SIZE = 30, 24, 205, (2560, 1421)
 # The item the check chooses, never the row's default: the second, but the ticker's third (its second
 # is its default, 500 points). The win condition is only opened and closed: another one hides the
 # ticker's row and moves every row under it.
@@ -716,12 +712,6 @@ NOT_CHOSEN = {'cboWinCondition'}
 # fewest), 0 to 5 for the rows that did not.
 VALUE_BOX = (-0.115, -0.004, -0.012, 0.030)
 VALUE_CHANGED = 50
-
-
-def choose_point(arrow: tuple[float, float], item: int) -> tuple[float, float]:
-    """Where a dropdown's open list shows its `item` (1 the first), for a click."""
-    x, y = arrow
-    return (round(x - LIST_LEFT / LIST_SIZE[0], 5), round(y + (LIST_FIRST + LIST_PITCH * (item - 1)) / LIST_SIZE[1], 5))
 
 
 def value_box(arrow: tuple[float, float]) -> tuple[float, float, float, float]:
@@ -789,7 +779,7 @@ def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
         raise RuntimeError('Company of Heroes is running. Runtime tests never start a second copy; close it first.')
     if check_deployment:
         deployment_ok()
-    layout = json.loads(LOBBY_LAYOUT.read_text(encoding='utf-8'))
+    layout = read_layout()
     steps = lobby_steps(layout)
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-lobby'
     run_dir = RUNS / run_id
@@ -829,19 +819,37 @@ def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
     return result
 
 
-def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE, stonewall: str | None = None, sound: bool = False) -> dict:
-    """A LAN match between two copies of the game on this PC, through a stand-in tunnel or without one (lan_match.py)."""
+def play_back(match: dict, run_dir: Path, executable: Path) -> list[dict]:
+    """The host's recording of a LAN match played back through the match's own case, which must tell what both copies told. The checks."""
+    recording = profile() / 'playback' / 'hedgefire-lan-match.rec'
+    shutil.copy2(run_dir / lan_match.RECORDING, recording)
+    try:
+        replay = run(Path(lan_match.SCENES[match['scene']]).name, DEFAULT_MAP, 'allies', 'axis', lan_match.OPTIONS_SECONDS, speed=1,
+                     executable=executable, playback=recording.stem, part='playback')
+    finally:
+        recording.unlink()
+    told = lan_match.told([line for _, line in replay['timeline']])
+    return [{'name': 'the playback', 'ok': replay['passed'], 'detail': f"{replay['run_id']}: {replay['failures'] or replay['playback']['sync_errors'] or 'no failure, no sync error'}"},
+            {'name': 'the playback tells the same', 'ok': told == match['told'], 'detail': lan_match.difference(match['told'], told)}]
+
+
+def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE, scene: str | None = None, sound: bool = False) -> dict:
+    """A LAN match between two copies of the game on this PC, through a stand-in tunnel or without one (lan_match.py). That of --options is
+    played back afterwards."""
     if game_running():
         raise RuntimeError('Company of Heroes is running. Runtime tests never start beside it; close it first.')
     if check_deployment:
         deployment_ok()
     now = datetime.now(timezone.utc)
-    run_id = now.strftime('%Y%m%dT%H%M%SZ') + f'-lan-{mode}' + (f'-{lan_match.SCENES[stonewall].replace("_", "-")}' if stonewall else '')
+    run_id = now.strftime('%Y%m%dT%H%M%SZ') + f'-lan-{mode}' + (f'-{Path(lan_match.SCENES[scene]).name.replace("_", "-")}' if scene else '')
     run_dir = RUNS / run_id
     for folder in ('logs', 'screens'):
         (run_dir / folder).mkdir(parents=True)
-    with lan_match.MatchFiles(profile(), executable, lan_match.SCENES[stonewall]) as files:
-        result = lan_match.play(mode, files, run_dir, 'L' + now.strftime('%H%M%S'), SYNC_ERRORS, stonewall, sound)
+    with lan_match.MatchFiles(profile(), executable, lan_match.SCENES[scene]) as files:
+        result = lan_match.play(mode, files, run_dir, 'L' + now.strftime('%H%M%S'), SYNC_ERRORS, scene, sound)
+    if scene == 'options' and result['passed']:
+        result['checks'] += play_back(result, run_dir, executable)
+        result['passed'] = all(check['ok'] for check in result['checks'])
     result = {'run_id': run_id, 'deployment_checked': check_deployment, 'executable': executable.name,
               'crash_reporters_closed': close_crash_reporters(now), **result}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
@@ -929,9 +937,12 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='instead of a case: drive the real front end to the skirmish lobby by posted clicks and capture it with every dropdown open')
     parser.add_argument('--lan', choices=['tunnel', 'plain'],
                         help='instead of a case: a LAN match between two copies on this PC, through a stand-in for a RustDesk tunnel, or without one, as on a network')
-    parser.add_argument('--stonewall', nargs='?', const='whole', choices=[name for name in lan_match.SCENES if name],
+    parser.add_argument('--stonewall', nargs='?', const='whole', choices=lan_match.STONEWALL,
                         help='with --lan: the two hold the town of Stonewall with a computer teammate: "whole" (default) through every event, boss, reward '
                              'and mission, "leave" until the guest\'s game is closed, and on without him, "lobby" only the change of sides, for pictures')
+    parser.add_argument('--options', action='store_true',
+                        help='with --lan: the host sets every option of Hedgefire\'s in the ordinary lobby, the two play the case lobby_options_match, and the '
+                             'match is played back from the host\'s recording')
     parser.add_argument('--map', default=None,
                         help=f'multiplayer scenario name (default: {DEFAULT_MAP}, or {TEAM_MAP} with --ally-race)')
     parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')
@@ -968,8 +979,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         parser.error('--record goes with a case')
     if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens, args.lobby or None, args.lan)) != 1:
         parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS, --lobby, --lan MODE')
-    if args.stonewall and args.lan is None:
-        parser.error('--stonewall goes with --lan')
+    if (args.stonewall or args.options) and args.lan is None:
+        parser.error('--stonewall and --options go with --lan')
+    if args.stonewall and args.options:
+        parser.error('--stonewall and --options are two matches')
     if args.boots is not None and args.boots < 1:
         parser.error('--boots needs at least one start')
     if (args.movies or args.mod) and args.frontend_screens is None:
@@ -997,7 +1010,7 @@ def main() -> int:
         elif args.lobby:
             result = lobby(not args.no_deployment_check, executable=executable)
         elif args.lan is not None:
-            result = lan(args.lan, not args.no_deployment_check, executable=executable, stonewall=args.stonewall, sound=args.sound)
+            result = lan(args.lan, not args.no_deployment_check, executable=executable, scene='options' if args.options else args.stonewall, sound=args.sound)
         elif args.play is not None:
             result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race,
                           args.game_option, args.win_condition, executable=executable)

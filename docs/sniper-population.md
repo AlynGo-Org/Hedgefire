@@ -30,14 +30,10 @@ preserved rather than rewritten for that validator.
 
 ## Runtime acceptance
 
-These are data checks. The following engine tests remain pending:
-
-- Skirmish: recruit one US sniper and one Wehrmacht sniper in separate matches;
-  the used-population counter must increase by 1 for each recruit.
-- Campaign: start fresh relevant US, Wehrmacht and Tales of Valor missions;
+- Skirmish and LAN, 2026-12-27 (`lobby_options_match`, `20261226T230507Z`): two US snipers from the Weapons Support Center and two Wehrmacht snipers from the
+  Quarters, bought by clicks in a match between two copies of the game: each raised the used population by 1, alike on both machines (9 to 11, 7 to 9).
+- Campaign, still pending: start fresh relevant US, Wehrmacht and Tales of Valor missions;
   verify the population change where their counters and sniper units are exposed.
-- LAN: every participant uses the same Hedgefire files; verify lobby/match
-  loading and a sniper's population in a fresh match.
 
 Run `_Modding/Start-Mod.cmd` for the mod. A running match must be restarted to
 load the changed attributes. Existing saves are not acceptance evidence.

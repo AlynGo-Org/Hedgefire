@@ -1,11 +1,11 @@
 ---
 id: TASK-1.13
 title: The sign with a unit's level in Stonewall is a handsome one
-status: Clarifying
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-26T20:23:56Z'
-updated_date: '2026-12-26T22:11:59Z'
+updated_date: '2026-12-26T22:35:17Z'
 labels:
   - stonewall
   - art
@@ -27,7 +27,7 @@ The owner, 2026-12-26: "I do not like the design of the number with the units' l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The level stands in a sign that belongs to the family of the game's own badges and of the units' signs, and the owner likes it
+- [x] #1 The level stands in a sign that belongs to the family of the game's own badges and of the units' signs, and the owner likes it
 - [x] #2 It is easy to read from 1 to 99 at the size it has in a match, on bright and dark ground, for one's own units, a teammate's and in the selection
 - [x] #3 It does not cover the unit's sign, its health bar or the marks beside them
 - [x] #4 Assault, which draws its heroes' level with the same part of the engine, and the ordinary game look as they did
@@ -58,6 +58,8 @@ The owner, 2026-12-26: "I do not like the design of the number with the units' l
 **Without the game:** 41 tests of the engine module, 12 matches of the scripts, the checks of the builds touched.
 
 **Definition of done:** before: the box of 20261226T160535Z, picture 03. The owner chose the design from three and has pictures of the running game; the first criterion waits for their word on them.
+
+**The owner, 2026-12-27**, with the picture of the running game before them: "it is good".
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
