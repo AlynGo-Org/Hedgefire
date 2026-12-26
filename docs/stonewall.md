@@ -172,7 +172,7 @@ every place of a grid and tells which ground the game itself keeps closed.
 ## Tests
 
 - **Without the game:** `python scripts/test-stonewall.py` plays twelve whole matches of the scripts against a stand-in of the engine
-  (`tests/headless/stonewall/`): both sides, one to four players, every style, up to 46 waves, in under a minute. A call with
+  (`tests/headless/stonewall/`): both sides, one to four players, every style, up to 46 waves, in one to two minutes. A call with
   a wrong argument fails it, as it would end the game.
 - **In the game** (`scripts/run-runtime-test.py`, which fills an Operations map's places as its lobby does and passes the description):
   `stonewall_panel` (income, pages, prices), `stonewall_units` (every unit sold, with the soldiers and hit points of the normal game's), `stonewall_events`
@@ -191,7 +191,7 @@ every place of a grid and tells which ground the game itself keeps closed.
 | Every headquarters' place gives its units, and they reach the middle; every road is driven to its end | `stonewall_seats` | Boucamps `T044152Z`, `T034515Z`; Urban Battle `T043604Z`, `T043859Z`; Dawnville `T044801Z`, `T030652Z`; Castle War `T044504Z`, `T033646Z`; Central Island `T045128Z`, `T031558Z` |
 | Events and missions, one by one | `stonewall_events` | `T024504Z`, `T024352Z` |
 | Repair from inside, reinforcement, the retreat, crates | `stonewall_normal_game` | `T034917Z` |
-| **Two machines and a computer**: the lobby, every event, boss, reward and mission and the finale, in step, at 7.9 of 8 frames a second | `--lan plain --stonewall` | `T054423Z` |
+| **Two machines and a computer**: the lobby, every event, boss, reward and mission and the finale, in step, at 7.9 of 8 frames a second | `--lan plain --stonewall` | `T054423Z`, on the final scripts `T090826Z` |
 | **A person's game is closed** in the middle of the match: a computer has his place, his role stays, the mode buys for him, the enemy counts him as a computer | `--lan plain --stonewall leave` | `T081007Z`, red before it `T073930Z` |
 | The match's real end, held and fallen | `stonewall_end` | `T084805Z`, `T084957Z` |
 | Matches with computers | `stonewall_match` | Central Island `T064707Z`, five waves, recorded and played back without a sync error, every number the same (`T065512Z`); The Castle War `T060351Z`, five waves; Urban Battle `T071036Z`, four computers, fifteen waves in 36 minutes of the game without an error, closed by the run's time limit before the sixteenth |
