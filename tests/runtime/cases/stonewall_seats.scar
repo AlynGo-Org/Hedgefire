@@ -18,14 +18,15 @@ local me = Game_GetLocalPlayer()
 local side = DATA.sides[SW.race]
 local steps = {}
 local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
--- The page and the cell of a unit: its place among the units of its page, over the page's cells.
-local PAGES, CELLS = {soldiers = 1, vehicles = 2, elite = 3, support = 4, light = 5, heavy = 6}, {1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12}
+-- The way to a unit: its menu, how often the page is turned, and its cell, its place among the units of its page over the page's cells.
+local CELLS = {1, 2, 3, 4, 5, 6, 7, 8, 10}
+local PAGES = {soldiers = {1, 0}, elite = {1, 1}, teams = {1, 2}, guns = {1, 3}, light = {2, 0}, medium = {2, 1}, tanks = {2, 2}, heavy = {2, 3}}
 local function find(id)
 	local counts = {}
 	for i = 1, table.getn(side.units) do
 		local unit = side.units[i]
 		counts[unit.page] = (counts[unit.page] or 0) + 1
-		if unit.id == id then return {page = PAGES[unit.page], cell = CELLS[counts[unit.page]], unit = unit} end
+		if unit.id == id then return {menu = PAGES[unit.page][1], turns = PAGES[unit.page][2], cell = CELLS[counts[unit.page]], unit = unit} end
 	end
 end
 local INFANTRY = find(side.units[2].id)
@@ -69,7 +70,8 @@ for n = 1, 4 do
 	end)
 	for _, item in ipairs({INFANTRY, TANK}) do
 		local wanted = item
-		add("page of " .. n, 1.5, function() TZ_Click(wanted.page) end)
+		add("menu of " .. n, 1.5, function() TZ_Click(wanted.menu) end)
+		for turn = 1, wanted.turns do add("turn " .. turn .. " of " .. n, 1, function() TZ_Click(12) end) end
 		add("unit of " .. n, 1, function() TZ_Click(wanted.cell) end)
 		add("back of " .. n, 1, function() TZ_Click(9) end)
 	end

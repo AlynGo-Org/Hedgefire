@@ -1,13 +1,14 @@
--- Stonewall: a whole match on any of its maps (docs/stonewall.md). The tester's own seat is led by the same rules as a computer teammate's:
--- he buys, unlocks and holds the gates of the wave. Every wave is logged with what stands on both sides, so that the log tells how the
+-- Stonewall: a whole match on any of its maps (docs/stonewall.md). The tester's own seat is a computer teammate too, but for the game's AI, which a person's
+-- seat has not. Every wave is logged with what stands on both sides, what the teammates' squads do and how far they have grown, so that the log tells how the
 -- match went; the checks ask that every wave, boss, mission and the relief came and that no part of the scripts failed.
 --
 --   python scripts/run-runtime-test.py stonewall_match --map stonewall_dawnville --race allies --enemy-race axis --ally-race allies
 --     --allies 3 --game-option SWWV=0 --game-option SWPR=0 --timeout 1500
 --
 -- --part free: the headquarters can fall as in a player's match, and the match may be lost; without it they cannot, so that it is seen to its end.
--- --part short: the first five waves only, for a recording (--record NAME) that is then played back (--playback NAME): a game whose scripts do
+-- --part 9: the first nine waves only (any number). --part short: five, for a recording (--record NAME) that is then played back (--playback NAME): a game whose scripts do
 -- something else on another machine falls out of step there too.
+-- --part 9t: the same with a track of the battle: where every squad stands, every four seconds, for scripts/draw-stonewall-track.py.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 9000
@@ -17,31 +18,42 @@ HedgefireSW_Override.stay = true -- the match's end does not close the game befo
 
 local SW, DATA = HedgefireSW, HedgefireSW_Data
 local me = Game_GetLocalPlayer()
-local free, short = TZ_PART == "free", TZ_PART == "short"
+local _, _, part_waves, part_track = string.find(TZ_PART or "", "^(%d+)(t?)$")
+local free, first, track = TZ_PART == "free", TZ_PART == "short" and 5 or tonumber(part_waves or ""), part_track == "t"
+local short = first ~= nil
 local seen = {bosses = 0, events = 0, missions = 0, missions_done = 0, enemies = 0}
 
 local function count(player) return SGroup_CountSpawned(Player_GetSquads(player)) end
 
-local function lead(player)
-	-- What a person does here: his squads stand at the gates of the wave.
-	local ways = SW.wave.ways or SW.plan.ways
-	local squads = Player_GetSquads(player.id)
-	for i = 1, SGroup_CountSpawned(squads) do
-		local squad = SGroup_GetSpawnedSquadAt(squads, i)
-		if not Squad_IsRetreating(squad) and not Squad_IsAttacking(squad, 4) and not Squad_IsInHoldEntity(squad) then
-			local points = SW.map.ways[ways[math.mod(i, table.getn(ways)) + 1]].points
-			local gate = points[table.getn(points)]
-			local place = SW.Toward(gate, SW.map.centre, 12 + 4 * math.mod(i, 4))
-			if SW.Distance(SW.Place(Squad_GetPosition(squad)), place) > 16 then Cmd_AttackMove(SW.Group(squad), SW.At(place)) end
+-- What the computers' squads do: at their posts, in houses, called to an alarm, gone back to be mended, on their way.
+local function teams()
+	local at, inside, called, back, away, out = 0, 0, 0, 0, 0, 0
+	for i = 1, table.getn(SW.defence) do
+		local one = SW.defence[i]
+		local record = not one.player.human and SW.PostOf(one.id) or nil
+		if record ~= nil then
+			if record.state ~= nil then back = back + 1 elseif record.alarm ~= nil then called = called + 1 elseif record.strike ~= nil then out = out + 1 elseif one.held then inside = inside + 1
+			elseif record.post ~= nil and SW.Distance(one.place, record.post) < 17 then at = at + 1 else away = away + 1 end
 		end
 	end
+	return string.format("%d at their posts, %d in houses, %d called, %d back, %d on their way, %d out on a strike; %d alarms, %d saved and %d men filled up so far", at, inside, called, back, away, out, SW.alarms or 0, SW.saved or 0, SW.filled or 0)
+end
+-- The levels of the living, the best first.
+local function levels()
+	local list, sum = {}, 0
+	for i = 1, table.getn(SW.defence) do local record = SW.grown[SW.defence[i].id] if record ~= nil then table.insert(list, record.level) sum = sum + record.xp end end
+	table.sort(list, function(one, other) return one > other end)
+	local text = ""
+	for i = 1, math.min(6, table.getn(list)) do text = text .. " " .. list[i] end
+	return "levels" .. text .. ", middle " .. tostring(list[math.floor(table.getn(list) / 2) + 1]) .. " of " .. table.getn(list)
 end
 
 local function tell(tag)
+	for i = table.getn(SW.defence), 1, -1 do if not Squad_IsValid(SW.defence[i].id) then table.remove(SW.defence, i) end end
 	local line = tag .. " at " .. SW.time .. " s: enemies " .. count(SW.enemy) .. " (" .. (SW.killed or 0) .. " fallen)"
 	for i = 1, SW.count do
 		local p = SW.players[i]
-		local steps = p.steps.infantry .. p.steps.support .. p.steps.vehicles .. p.steps.armor
+		local steps = p.steps.infantry .. p.steps.support .. p.steps.vehicles .. p.steps.armor .. "/" .. p.steps.supply .. p.steps.academy .. p.steps.field .. "/" .. p.steps.arsenal
 		line = line .. string.format("; seat %d %s %d squads, %.0f/%.0f/%.0f, steps %s, capacity %d, bought %d, headquarters %.2f", i, tostring(p.role), count(p.id),
 			Player_GetResource(p.id, RT_Manpower), Player_GetResource(p.id, RT_Munition), Player_GetResource(p.id, RT_Fuel), steps, p.capacity, p.units or 0,
 			EGroup_IsEmpty(p.hq) and 0 or EGroup_GetAvgHealth(p.hq))
@@ -52,6 +64,79 @@ local function tell(tag)
 		town = town .. " " .. one.id .. (one.gone and " gone" or (one.owner and string.format(" %.2f", EGroup_GetAvgHealth(one.group)) or " free"))
 	end
 	TZ_Log("info", line .. ";" .. town)
+	local odds, ours, theirs = SW.Odds()
+	TZ_Log("info", tag .. ": " .. teams() .. string.format(", %d strikes; worth %.0f against %.0f; ", SW.struck or 0, ours, theirs) .. levels())
+end
+
+-- What stood near when a building lost health or a squad of the defenders fell: the reasons of a defeat.
+local function near_enemies(place, radius)
+	local squads, kinds, count = Player_GetSquads(SW.enemy), {}, 0
+	for i = 1, SGroup_CountSpawned(squads) do
+		local squad = SGroup_GetSpawnedSquadAt(squads, i)
+		local far = SW.Distance(SW.Place(Squad_GetPosition(squad)), place)
+		if far <= radius then
+			local record = SW.force[Squad_GetGameID(squad)]
+			local _, _, file = string.find(record ~= nil and record.squad or "?", "([%w_]+)%.lua$")
+			count = count + 1
+			if count <= 7 then table.insert(kinds, (file or "?") .. " " .. (record ~= nil and record.role or "?") .. (record ~= nil and record.mark ~= nil and "/" .. record.mark or "") .. " " .. math.floor(far)) end
+		end
+	end
+	return count .. " enemies" .. (count > 0 and ": " .. table.concat(kinds, ", ") or "")
+end
+local function own_near(place, radius)
+	local count = 0
+	for i = 1, table.getn(SW.defence) do if SW.Distance(SW.defence[i].place, place) <= radius then count = count + 1 end end
+	return count
+end
+local health, last = {}, {}
+local STATES = {back = "b"}
+function HedgefireSW_Case_Watch()
+	if SW.over then return end
+	for i = 1, table.getn(SW.town) do
+		local one = SW.town[i]
+		local now = (one.gone or EGroup_IsEmpty(one.group)) and 0 or EGroup_GetAvgHealth(one.group)
+		local before = health[one.id]
+		-- A building's health is told in steps of an eighth, and at once when it falls by more in a second: charges.
+		if before == nil then health[one.id] = now
+		elseif now > before + 0.1 then health[one.id] = now
+		elseif now < before - 0.125 or (now == 0 and before > 0) then
+			health[one.id] = now
+			TZ_Log("info", string.format("hurt|%d|%s|%.2f to %.2f|%d of ours within 40|%s", SW.time, one.id, before, now, own_near(one.place, 40), near_enemies(one.place, 55)))
+		end
+	end
+	local seen_now = {}
+	for i = 1, table.getn(SW.defence) do
+		local one = SW.defence[i]
+		seen_now[one.id] = true
+		local record = not one.player.human and SW.PostOf(one.id) or nil
+		last[one.id] = {place = one.place, post = record ~= nil and record.post or nil, seat = one.player.seat, job = record ~= nil and record.job or "?", state = record == nil and "?" or record.state or (record.alarm ~= nil and "called") or (record.strike ~= nil and "strike") or (one.held and "inside") or
+			(record.post ~= nil and SW.Distance(one.place, record.post) < 17 and "post") or "way"}
+	end
+	for id, one in pairs(last) do
+		if not seen_now[id] then
+			last[id] = nil
+			TZ_Log("info", string.format("lost|%d|seat %d|%s %s|%.0f %.0f|%s", SW.time, one.seat, one.job, one.state, one.place[1], one.place[2], near_enemies(one.place, 45)))
+		end
+	end
+	if track and math.mod(SW.time, 4) == 0 then
+		local parts = {}
+		for i = 1, table.getn(SW.town) do table.insert(parts, string.format("b,%s,%.0f,%.0f,%.2f", SW.town[i].id, SW.town[i].place[1], SW.town[i].place[2], health[SW.town[i].id] or 0)) end
+		for id, one in pairs(last) do
+			-- With the post of who is on the way: to see who goes somewhere else.
+			table.insert(parts, string.format("o,%d,%s,%s,%.0f,%.0f,%d", one.seat, one.job, one.state, one.place[1], one.place[2], id) .. (one.state == "way" and one.post ~= nil and string.format(",%.0f,%.0f", one.post[1], one.post[2]) or ""))
+		end
+		local squads = Player_GetSquads(SW.enemy)
+		for i = 1, SGroup_CountSpawned(squads) do
+			local squad = SGroup_GetSpawnedSquadAt(squads, i)
+			local record, place = SW.force[Squad_GetGameID(squad)], SW.Place(Squad_GetPosition(squad))
+			table.insert(parts, string.format("e,%s,%s,%.0f,%.0f", record ~= nil and record.class or "?", record ~= nil and record.role or "?", place[1], place[2]))
+		end
+		local line = ""
+		for i = 1, table.getn(parts) do
+			line = line .. ";" .. parts[i]
+			if string.len(line) > 700 or i == table.getn(parts) then TZ_Log("info", "track|" .. SW.time .. "|" .. SW.wave.number .. "|" .. line) line = "" end
+		end
+	end
 end
 
 local steps = {}
@@ -62,8 +147,17 @@ table.insert(steps, {name = "set-up", wait = 4, run = function()
 	player.human = false
 	SW.SetUpAlly(player)
 	if not free then for i = 1, SW.count do EGroup_SetInvulnerable(SW.players[i].hq, true) end end
+	Rule_AddInterval(HedgefireSW_Case_Watch, 1)
+	if track then
+		for i = 1, table.getn(SW.map.ways) do
+			local line = "road|" .. i
+			for n = 1, table.getn(SW.map.ways[i].points) do line = line .. string.format("|%.0f,%.0f", SW.map.ways[i].points[n][1], SW.map.ways[i].points[n][2]) end
+			TZ_Log("info", line)
+		end
+		for i = 1, SW.count do TZ_Log("info", string.format("home|%d|%.0f,%.0f", i, SW.players[i].home[1], SW.players[i].home[2])) end
+	end
 	-- What the match brings, counted as it comes.
-	local begin, mission, over, second = SW.BeginWave, SW.StartMission, SW.EndMission, SW.CommandAllies
+	local begin, mission, over = SW.BeginWave, SW.StartMission, SW.EndMission
 	SW.BeginWave = function(plan)
 		if plan.boss ~= nil then seen.bosses = seen.bosses + 1 end
 		if plan.event ~= nil then seen.events = seen.events + 1 end
@@ -72,9 +166,8 @@ table.insert(steps, {name = "set-up", wait = 4, run = function()
 	end
 	SW.StartMission = function(number) mission(number) if SW.mission ~= nil and SW.mission.told == nil then SW.mission.told = true seen.missions = seen.missions + 1 end end
 	SW.EndMission = function(won, text) if won then seen.missions_done = seen.missions_done + 1 end over(won, text) end
-	SW.CommandAllies = function() second() if math.mod(SW.time, 6) == 0 then lead(player) end end
 end})
-for number = 1, short and 5 or SW.set.waves do
+for number = 1, first or SW.set.waves do
 	local wave = number
 	table.insert(steps, {name = "wave " .. wave, wait = 1, timeout = 420, poll = function() return SW.over or SW.wave.number >= wave end})
 	table.insert(steps, {name = "told " .. wave, wait = 1, run = function()

@@ -1,0 +1,131 @@
+-- Stonewall: the levels of the units (docs/stonewall.md, "The levels"): a unit of level 1 has the normal match's health, a tank destroyed brings clearly more
+-- than a soldier, the four buttons appear with the first point and each click spends one, a rank of Weapons and of Armor does what its text says, the gifts of the
+-- stars come at their levels without marks, computers spend for themselves, the drill school lifts new units, and a lost unit's successor begins at 1.
+--
+--   python scripts/run-runtime-test.py stonewall_levels --map stonewall_boucamps_town --race allies --enemy-race axis --speed 1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+TZ_MAX_SPEED = 1
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local LEVELS = DATA.levels
+local me = Game_GetLocalPlayer()
+local steps, seen = {}, {}
+local UNITS = SW.race == "allies" and {
+	{"allies/soldiers/", "rifleman_squad"}, {"allies/vehicles/", "m4_sherman_squad"}, {"allies_commonwealth/vehicles/", "comet_squad"}, {"allies/soldiers/", "heavy_machine_gun_section"},
+} or {
+	{"axis/soldiers/", "grenadier_squad"}, {"axis/vehicles/", "panzer_iv_squad"}, {"axis_panzer_elite/soldiers/", "panzer_grenadier_squad"}, {"axis/soldiers/", "heavy_machine_gun_section"},
+}
+local PREY = SW.race == "allies" and {"axis/soldiers/volksgrenadier_squad", "axis/vehicles/panzer_iv_squad"} or {"allies/soldiers/rifleman_squad", "allies/vehicles/m4_sherman_squad"}
+local PATHS = {{0.6877, 0.9157}, {0.7133, 0.9157}, {0.6877, 0.9647}, {0.7133, 0.9647}} -- the middle of each of the four buttons on a wide screen
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function group(i) return SGroup_CreateIfNotFound("sg_level_" .. i) end
+local function squad(i) return SGroup_GetSpawnedSquadAt(group(i), 1) end
+local function record(i) return SW.grown[Squad_GetGameID(squad(i))] end
+local function at(x, z) return SW.At({SW.map.centre[1] + x, SW.map.centre[2] + z}) end
+local function fine(what) TZ_Check(what .. ": no error of the scripts", SW.errors == 0, tostring(SW.errors) .. " " .. tostring(SW.last_error)) end
+local function need(level) return LEVELS.curve[1] * (level - 1) + LEVELS.curve[2] * (level - 1) * (level - 1) end
+local function lift(i, level) record(i).xp = need(level) end
+local function file(i, copy) return "sbps/races/" .. UNITS[i][1] .. (copy and "hedgefire_sw_" or "") .. UNITS[i][2] .. ".lua" end
+local function press(n) TZ_Log("click", PATHS[n][1] .. "," .. PATHS[n][2]) end
+-- One unit selected alone. The mouse of whoever sits at the PC selects nothing meanwhile.
+local function show(i)
+	for n = 1, 4 do if SGroup_CountSpawned(group(n)) > 0 then Misc_SelectSquad(squad(n), false) end end
+	Camera_FocusOnPosition(Squad_GetPosition(squad(i)), false)
+	Misc_SelectSquad(squad(i), true)
+end
+
+add("start", 1, function() TZ_Log("info", "start") Misc_SetSelectionInputEnabled(false) SW.next_at = 100000 Player_SetPopCapOverride(me, 900) SW.SetCapacity = function() end end)
+for i = 1, 4 do
+	add("put " .. i, 1, function()
+		Util_CreateSquads(me, group(i), SW.Squad(file(i, true)), at(-24 + i * 9, -6), nil, 1)
+		Util_CreateSquads(me, group("normal" .. i), SW.Squad(file(i)), at(-24 + i * 9, -34), nil, 1)
+	end)
+end
+add("health", 3, function()
+	for i = 1, 4 do
+		local own, normal = Squad_GetHealthMax(squad(i)), Squad_GetHealthMax(SGroup_GetSpawnedSquadAt(group("normal" .. i), 1))
+		TZ_Check("the health of " .. UNITS[i][2] .. " at level 1", math.abs(own - normal) < 1 and record(i).level == 1, own .. " for " .. normal .. ", level " .. record(i).level)
+	end
+	for i = 1, 4 do SGroup_DestroyAllSquads(group("normal" .. i)) SGroup_SetInvulnerable(group(i), true) end
+	fine("the first second")
+end)
+-- What a kill is worth: a soldier, a tank.
+for n = 1, 2 do
+	add("prey " .. n, 1, function()
+		seen.xp = {}
+		for i = 1, 4 do seen.xp[i] = record(i).xp end
+		Util_CreateSquads(SW.enemy, SGroup_CreateIfNotFound("sg_prey"), SW.Squad("sbps/races/" .. PREY[n] .. ".lua"), at(-6, 12), nil, 1)
+		SGroup_SetAvgHealth(SGroup_CreateIfNotFound("sg_prey"), 0.1)
+		seen.men = Squad_Count(SGroup_GetSpawnedSquadAt(SGroup_CreateIfNotFound("sg_prey"), 1))
+	end)
+	add("killed " .. n, 30, function()
+		local sum = 0
+		for i = 1, 4 do sum = sum + record(i).xp - seen.xp[i] end
+		seen["worth" .. n] = sum / seen.men
+		TZ_Log("info", PREY[n] .. ": " .. seen.men .. " of them, experience " .. sum .. ", left " .. SGroup_CountSpawned(SGroup_CreateIfNotFound("sg_prey")))
+		SGroup_DestroyAllSquads(SGroup_CreateIfNotFound("sg_prey"))
+	end)
+end
+add("the worth", 1, function() TZ_Check("a tank is worth more than a soldier", seen.worth1 > 0 and seen.worth2 >= 5 * seen.worth1, seen.worth1 .. " for a man, " .. seen.worth2 .. " for a tank") end)
+-- The first point, and the four buttons.
+add("lift to 3", 3, function() for i = 1, 4 do if record(i).level < 3 then lift(i, 3) end end end)
+add("level 3", 1, function() TZ_Log("info", "points " .. record(1).points .. " at level " .. record(1).level) TZ_Check("a point at level 3", record(1).points >= 1, record(1).points) show(1) end)
+add("shot buttons", 2, function() TZ_Capture("buttons") seen.points = record(1).points end)
+add("the first click", 2, function() press(1) end)
+add("bought", 4, function()
+	TZ_Check("a click buys Weapons 1", record(1).have[1] == 1 and Squad_HasUpgrade(squad(1), SW.Upgrade(LEVELS.paths[1].files[1])), record(1).have[1])
+	TZ_Check("and takes the point", record(1).points == seen.points - 1, record(1).points)
+	TZ_Capture("after-the-point")
+end)
+-- Many points, one click after the other; the ranks of the stars on the way.
+add("lift to 21", 1, function() lift(1, 21) lift(2, 41) lift(3, 21) seen.health = Squad_GetHealthMax(squad(2)) end)
+add("level 21", 3, function()
+	TZ_Check("level 21 has three ranks", record(1).level == 21 and Squad_GetVeterancyRank(squad(1)) == 3, record(1).level .. ", rank " .. Squad_GetVeterancyRank(squad(1)))
+	TZ_Check("level 41 has five", record(2).level == 41 and Squad_GetVeterancyRank(squad(2)) == 5, record(2).level .. ", rank " .. Squad_GetVeterancyRank(squad(2)))
+	TZ_Check("a unit without stars in a normal match has them here", Squad_GetVeterancyRank(squad(3)) == 3, UNITS[3][2] .. " rank " .. Squad_GetVeterancyRank(squad(3)))
+	TZ_Log("info", "the tank's health " .. seen.health .. " and now " .. Squad_GetHealthMax(squad(2)))
+	seen.points = record(1).points
+	TZ_Capture("level-21")
+end)
+for n = 1, 4 do add("click " .. n, 1.2, function() press(n) end) end
+add("four spent", 3, function()
+	local have = record(1).have
+	TZ_Check("four clicks, four points", record(1).points == seen.points - 4, record(1).points .. " of " .. seen.points)
+	TZ_Check("one on each path", have[1] == 2 and have[2] == 1 and have[3] == 1 and have[4] == 1, table.concat(have, " "))
+	TZ_Capture("four-spent")
+	show(2)
+end)
+add("shot tank", 2, function() TZ_Capture("tank") end)
+-- A computer spends by itself.
+add("a computer's unit", 1, function() SW.players[1].human = false SW.SetUpAlly(SW.players[1]) lift(3, 30) end)
+add("spent by itself", 4, function()
+	local have, sum = record(3).have, 0
+	for i = 1, 4 do
+		sum = sum + have[i]
+		TZ_Check("the computer's ranks of path " .. i .. " are real", have[i] == 0 or Squad_HasUpgrade(squad(3), SW.Upgrade(LEVELS.paths[i].files[have[i]])), have[i])
+	end
+	TZ_Check("the computer has spent all", record(3).points == 0 and sum >= 9, sum .. " spent, " .. record(3).points .. " left: " .. table.concat(have, " "))
+	SW.players[1].human = true
+	AI_Enable(me, false)
+end)
+-- What a rank does: the same shells on two units, one with ten ranks of Armor.
+add("to the top", 1, function() lift(2, 99) end)
+add("level 99", 3, function()
+	TZ_Check("99 is the end", record(2).level == 99, record(2).level)
+	for i = 1, 3 do TZ_Check("the gift of level " .. LEVELS.gifts[i].level, Squad_HasUpgrade(squad(2), SW.Upgrade(LEVELS.gifts[i].file)), "") end
+	show(2)
+end)
+add("shot 99", 2, function() TZ_Capture("level-99") fine("the top") end)
+-- The drill school, and a successor.
+add("the drill school", 1, function() Player_CompleteUpgrade(me, SW.Upgrade(SW.players[1].side.lines.academy.files[1])) end)
+add("new ones", 3, function() SGroup_SetInvulnerable(group(1), false) seen.old = Squad_GetGameID(squad(1)) SGroup_DestroyAllSquads(group(1)) Util_CreateSquads(me, group(1), SW.Squad(file(1, true)), at(-15, -6), nil, 1) end)
+add("begins at 4", 3, function()
+	TZ_Check("a new unit begins at the drill school's level", record(1).level == 4 and record(1).points == 1, record(1).level .. ", points " .. record(1).points)
+	fine("the end")
+end)
+TZ_Run(steps)

@@ -1,0 +1,37 @@
+{
+  "design": "docs/stonewall.md",
+  "note": "The pictures of the Stonewall headquarters and of the units' levels (owner, 2026-12-26: a button that opens a page, one that buys an upgrade and one that makes a unit must look different and say what they are). scripts/export-stonewall-icons.py writes them from the Codex masters; which steps there are stands in config/stonewall.json. A menu is a steel plate of the stock Back button's family with an arrow to the right, a page the same plate with its number, an upgrade a painted object with the stock upgrade badge and the number of its step, a role a round enamel badge; a unit keeps its portrait.",
+  "masters": "design/hedgefire/stonewall",
+  "folder": "stonewall",
+  "template": "upgrades/icon_upgrade_allied_med_kit",
+  "small": {
+    "note": "Small pictures over a unit: what the garage and the mechanics show over a vehicle they mend, what an officer's smoke shows over his men, and the one the screen itself begins with (decorators.screen). They are files of the game's Operations archive, which Hedgefire's own module does not load, so that a grey box stood there (runs 20261226T163320Z, T163537Z).",
+    "archive": "CoH/OPS/Archives/OPSData.sga",
+    "names": ["mini_icons/mini_health", "mini_icons/mini_ffwd", "mini_icons/mini_shield", "mini_icons/mini_raid"]
+  },
+  "badge": {
+    "source": "upgrades/icon_upgrade_pnze_fg42",
+    "boxes": [[41, 0, 64, 25], [42, 25, 64, 37], [44, 37, 64, 39]]
+  },
+  "font": "launcher/src/Hedgefire.Launcher/Assets/Fonts/BebasNeue-Regular.ttf",
+  "boxes": {
+    "note": "Where the drawn object goes in the 64 x 64 icon: left, top, right, bottom.",
+    "up": [1, 2, 63, 63],
+    "role": [1, 1, 63, 63],
+    "rank": [3, 3, 61, 61]
+  },
+  "step": {"height": 16, "colour": [244, 236, 208]},
+  "page": {"height": 30, "dots": 4},
+  "marks_note": "Units of one page whose normal pictures are the same or nearly so get a mark, as the game marks its .50 cal and its 81 mm mortar: the text, and the corner it stands in.",
+  "marks": {
+    "height": 13,
+    "units": {
+      "allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder": ["6 PDR", "top right"],
+      "allies/vehicles/m4a3_sherman_squad": ["76", "top right"],
+      "allies/vehicles/m4a3e8_sherman_squad": ["E8", "top right"],
+      "axis_panzer_elite/soldiers/heavy_machine_gun_pe_section": ["PE", "bottom left"],
+      "axis_panzer_elite/soldiers/hedgefire_bk_mortar_section": ["5 CM", "bottom left"],
+      "axis_panzer_elite/vehicles/panzer_iv_squad_stubby": ["F1", "top right"]
+    }
+  }
+}

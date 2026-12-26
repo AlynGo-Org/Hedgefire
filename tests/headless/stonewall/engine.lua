@@ -39,6 +39,7 @@ RT_Manpower, RT_Munition, RT_Fuel, RT_Action = 1, 2, 3, 4
 ITEM_REMOVED, ITEM_DEFAULT, ITEM_LOCKED, ITEM_UNLOCKED = 0, 1, 2, 3
 MAT_Player, MAT_EntityType, MUT_Addition, MUT_Multiplication = "player", "entity type", "add", "multiply"
 OT_Primary, OT_Secondary, COUNT_DOWN, ANY, ALL, CT_Personnel, GE_SquadKilled = 1, 2, 1, false, true, 1, "killed"
+COMPONENT_Attacking, COMPONENT_Defending, COMPONENT_ForwardDefending, COMPONENT_Securing, COMPONENT_Resourcing, COMPONENT_BuildUnits, COMPONENT_BuildResearch, COMPONENT_Tactics = 1, 2, 3, 4, 5, 6, 7, 8
 BT_AttackHerePing, BT_DefendHerePing, BT_CombatPing, BT_GeneralPing, BT_ObjectivePrimary, BT_UI_Strong_AbilityBtn = 1, 2, 3, 4, 5, 6
 CUE = {NORMAL = {}}
 
@@ -141,7 +142,7 @@ function Engine.make(owner, file, x, z)
 	local power = strength(file)
 	local population = vehicle(file) and 6 or 4
 	if owner.team == Engine.defending and not string.find(file, "hedgefire_sw") then power = math.max(power, 2) end
-	local squad = {__kind = "squad", id = new_id(), owner = owner, file = file, x = x, z = z, health = 1, power = power, vehicle = vehicle(file), population = population, speed = vehicle(file) and 6 or 3}
+	local squad = {__kind = "squad", id = new_id(), owner = owner, file = file, x = x, z = z, health = 1, power = power, vehicle = vehicle(file), population = population, speed = vehicle(file) and 6 or 3, xp = 0, rank = 0, upgrades = {}}
 	table.insert(Engine.squads, squad)
 	if table.getn(Engine.squads) > (Engine.most or 0) then Engine.most = table.getn(Engine.squads) end
 	return squad
@@ -155,15 +156,59 @@ checked("SGroup_CountSpawned", {"sgroup"}, function(g) return table.getn(living(
 checked("SGroup_GetSpawnedSquadAt", {"sgroup", "number"}, function(g, i) if g.list[i] == nil then Engine.fatal("SGroup_GetSpawnedSquadAt: " .. i .. " of " .. table.getn(g.list)) end return g.list[i] end)
 checked("SGroup_SetSelectable", {"sgroup", "boolean"}, function() end)
 checked("SGroup_SetInvulnerable", {"sgroup", {"boolean", "number"}, {"number", "nil"}}, function(g, on) for i = 1, table.getn(living(g)) do g.list[i].safe = on ~= false end end)
+checked("SGroup_SetAvgHealth", {"sgroup", "number"}, function(g, part) for i = 1, table.getn(living(g)) do g.list[i].health = part end end)
 checked("SGroup_DestroyAllSquads", {"sgroup"}, function(g) for i = 1, table.getn(g.list) do g.list[i].dead = true end end)
 checked("Squad_Destroy", {"squad"}, function(s) s.dead = true end)
-checked("Squad_Count", {"squad"}, function(s) return s.dead and 0 or 4 end)
+checked("Squad_Count", {"squad"}, function(s) return s.dead and 0 or (s.vehicle and 1 or math.max(1, math.ceil(4 * s.health))) end)
 checked("Squad_GetBlueprint", {"squad"}, function(s) return {__kind = "blueprint", name = s.file} end)
 checked("Squad_GetGameID", {"squad"}, function(s) return s.id end)
 checked("Squad_GetPosition", {"squad"}, function(s) return World_Pos(s.x, 10, s.z) end)
 checked("Squad_GetPlayerOwner", {"squad"}, function(s) return s.owner end)
 checked("Squad_GetHealthPercentage", {"squad"}, function(s) return s.health end)
-checked("Squad_IsRetreating", {"squad"}, function() return false end)
+-- The levels: what a squad destroyed, as the engine counts it; a rank given lifts the count to the rank's threshold, which is far away for the mode's copies.
+checked("Squad_GetVeterancyExperience", {"squad"}, function(s) return s.xp end)
+checked("Squad_IncreaseVeterancyRank", {"squad", "number", "boolean"}, function(s, more)
+	if s.dead or s.rank + more > 5 then Engine.fatal("Squad_IncreaseVeterancyRank: rank " .. s.rank + more) end
+	s.rank = s.rank + more
+	s.xp = math.max(s.xp, HedgefireSW_Data.levels.threshold * s.rank)
+end)
+checked("Squad_HasUpgrade", {"squad", "blueprint"}, function(s, u) bp("Squad_HasUpgrade", u, "upgrade") return s.upgrades[u.name] == true end)
+checked("Squad_IsValid", {"number"}, function(id) for i = 1, table.getn(Engine.squads) do if Engine.squads[i].id == id then return not Engine.squads[i].dead end end return false end)
+-- An upgrade given at once. A rank of a path follows the rank before it and takes the point.
+function Engine.buy(s, file)
+	local _, _, path, rank = string.find(file, "hedgefire_sw_rank_(%a+)_(%d+)%.lua$")
+	if path ~= nil then
+		if tonumber(rank) > 1 and not s.upgrades["upgrade/hedgefire_sw_rank_" .. path .. "_" .. (tonumber(rank) - 1) .. ".lua"] then Engine.fatal("a rank without the one before it: " .. file) end
+		if s.upgrades[file] then Engine.fatal("bought twice: " .. file) end
+		s.upgrades[HedgefireSW_Data.levels.point] = nil
+	end
+	s.upgrades[file] = true
+end
+checked("UI_SetSquadSpecialLevel", {"squad", "number"}, function(s, level) if level < 1 or level > 99 or level ~= math.floor(level) then Engine.fatal("UI_SetSquadSpecialLevel: " .. level) end s.level = level end)
+checked("UI_CreateSquadKickerMessage", {"player", "squad", {"number", "text"}}, function() Engine.kickers = (Engine.kickers or 0) + 1 end)
+checked("Squad_IsRetreating", {"squad"}, function(s) return s.retreats == true end)
+checked("Squad_GetMax", {"squad"}, function() return 4 end)
+-- A squad beside its headquarters fills up, man by man. The question itself does not ask for the place, as in the game (docs/blitzkrieg-architecture.md).
+local function home_of(s) for i = 1, SW_count() do local p = HedgefireSW.players[i] if p.id == s.owner and p.home ~= nil then return p.home end end return {0, 0} end
+function SW_count() return HedgefireSW.count or 0 end
+-- Beside any headquarters of the side, with a step's walk since the script looked.
+local function near_home(s)
+	for i = 1, SW_count() do local home = HedgefireSW.players[i].home if home ~= nil and (s.x - home[1]) ^ 2 + (s.z - home[2]) ^ 2 < 1300 then return true end end
+	return false
+end
+checked("Squad_CanInstantReinforceNow", {"squad"}, function(s) return s.health < 1 end)
+SQUADSTATEID_Ability = 5
+checked("Squad_GetActiveCommand", {"squad"}, function(s) return s.works ~= nil and Engine.time < s.works and SQUADSTATEID_Ability or 0 end)
+-- What the mod's other scripts tell the mode: where men can be had, who is left alone, who flees from his gun.
+function Hedgefire_SmartRetreat_Points(players)
+	local points = {}
+	for i = 1, table.getn(players) do
+		for n = 1, SW_count() do local p = HedgefireSW.players[n] if p.id == players[i] and not p.fallen then table.insert(points, {position = World_Pos(p.home[1], 10, p.home[2]), radius = 30}) end end
+	end
+	return points
+end
+function Hedgefire_BaseReinforcement_LeftAlone(s) need("Hedgefire_BaseReinforcement_LeftAlone", 1, s, "squad") return false end
+function Hedgefire_CrewFlight_IsFleeing(s) need("Hedgefire_CrewFlight_IsFleeing", 1, s, "squad") return false end
 checked("Squad_IsAttacking", {"squad", "number"}, function(s) return s.fighting == true end)
 checked("Squad_IsInHoldEntity", {"squad"}, function(s) return s.inside ~= nil end)
 checked("Squad_HasTeamWeapon", {"squad"}, function(s) return string.find(s.file, "machine_gun") ~= nil or string.find(s.file, "mortar") ~= nil end)
@@ -171,6 +216,17 @@ checked("Squad_EntityAt", {"squad", "number"}, function(s, i) if i ~= 0 then Eng
 checked("Entity_IsVehicle", {"entity"}, function(e) return e.squad ~= nil and e.squad.vehicle end)
 checked("Entity_SupportsDemolition", {"entity"}, function(e) return e.town == true end)
 checked("EGroup_DeSpawn", {"egroup"}, function(g) for i = 1, table.getn(g.list) do g.list[i].outside = true end end)
+checked("EGroup_Clear", {"egroup"}, function(g) g.list = {} end)
+checked("EGroup_Add", {"egroup", "entity"}, function(g, e) table.insert(g.list, e) end)
+checked("EGroup_CountSpawned", {"egroup"}, function(g) return table.getn(living(g)) end)
+-- Two houses beside every place asked for, and a hedge.
+checked("World_GetNeutralEntitiesNearPoint", {"egroup", "place", "number"}, function(g, place)
+	for i = 1, 2 do table.insert(g.list, {__kind = "entity", x = place.x + 8 * i, z = place.z - 6, health = 1, house = true}) end
+	table.insert(g.list, {__kind = "entity", x = place.x, z = place.z, health = 1})
+end)
+checked("Entity_IsBuilding", {"entity"}, function(e) return e.house == true end)
+checked("Entity_GetPosition", {"entity"}, function(e) return World_Pos(e.x, 10, e.z) end)
+checked("Entity_CanLoadSquad", {"entity", "squad", "boolean", "boolean"}, function(e, s) return not s.vehicle end)
 checked("EGroup_IsEmpty", {"egroup"}, function(g) return table.getn(living(g)) == 0 end)
 checked("EGroup_GetPosition", {"egroup"}, function(g) return World_Pos(g.list[1].x, 10, g.list[1].z) end)
 checked("EGroup_GetSpawnedEntityAt", {"egroup", "number"}, function(g, i) if g.list[i] == nil then Engine.fatal("EGroup_GetSpawnedEntityAt: " .. i) end return g.list[i] end)
@@ -196,21 +252,55 @@ local function order(name, group, action)
 	need(name, 1, group, "sgroup")
 	local list = living(group)
 	if table.getn(list) == 0 then Engine.empty = (Engine.empty or 0) + 1 end
-	for i = 1, table.getn(list) do list[i].inside = nil list[i].target = nil action(list[i]) end
+	for i = 1, table.getn(list) do if not list[i].retreats then list[i].inside = nil list[i].target = nil action(list[i]) end end
 end
+checked("AI_EnableComponent", {"player", "boolean", "number"}, function(p, on, part) if p.human then Engine.fatal("AI_EnableComponent: a person") end p.parts = p.parts or {} p.parts[part] = on end)
+checked("AI_GetDifficulty", {"player"}, function(p) if p.human then Engine.fatal("AI_GetDifficulty: a person") end return 3 end)
+checked("Cmd_Retreat", {"sgroup", {"place", "nil"}}, function(g) order("Cmd_Retreat", g, function(s) if s.vehicle then Engine.fatal("Cmd_Retreat: a vehicle") end local home = home_of(s) s.goto_ = World_Pos(home[1], 10, home[2]) s.fights = false s.retreats = true end) end)
+-- The ordinary order, which the engine passes over for a computer's squad, and the instant one: free, anywhere, for anybody (probe_stonewall_wounded, 20261226T145548Z).
+checked("Cmd_ReinforceUnit", {"sgroup", "number"}, function(g, count)
+	for i = 1, table.getn(living(g)) do
+		local s = g.list[i]
+		if s.vehicle then Engine.fatal("Cmd_ReinforceUnit: a vehicle") end
+		if not s.owner.human then Engine.fatal("Cmd_ReinforceUnit: does nothing for a computer's squad") end
+		if near_home(s) and s.owner.has[RT_Manpower] >= 10 then s.owner.has[RT_Manpower] = s.owner.has[RT_Manpower] - 10 s.health = math.min(1, s.health + 0.25 * count) end
+	end
+end)
+checked("Cmd_InstantReinforceUnit", {"sgroup", "number"}, function(g, count)
+	for i = 1, table.getn(living(g)) do
+		local s = g.list[i]
+		if s.vehicle then Engine.fatal("Cmd_InstantReinforceUnit: a vehicle") end
+		if not near_home(s) then Engine.fatal("Cmd_InstantReinforceUnit: men out of nowhere, " .. s.x .. " " .. s.z) end
+		s.health = math.min(1, s.health + 0.25 * count)
+		Engine.filled = (Engine.filled or 0) + 1
+	end
+end)
 checked("Cmd_AttackMove", {"sgroup", "place"}, function(g, place) order("Cmd_AttackMove", g, function(s) s.goto_ = place s.fights = true end) end)
-checked("Cmd_Move", {"sgroup", "place", {"boolean", "nil"}, "nil", {"place", "nil"}}, function(g, place) order("Cmd_Move", g, function(s) s.goto_ = place s.fights = false end) end)
+checked("Cmd_Move", {"sgroup", "place", {"boolean", "nil"}, "nil", {"place", "nil"}, "nil", "nil", {"number", "nil"}}, function(g, place) order("Cmd_Move", g, function(s) s.goto_ = place s.fights = false end) end)
 checked("Cmd_Attack", {"sgroup", "egroup"}, function(g, target) if table.getn(living(target)) == 0 then Engine.fatal("Cmd_Attack: nothing there") end order("Cmd_Attack", g, function(s) s.target = target.list[1] end) end)
 checked("Cmd_Garrison", {"sgroup", "egroup"}, function(g, target) order("Cmd_Garrison", g, function(s) s.goto_ = World_Pos(target.list[1].x, 10, target.list[1].z) s.enters = target.list[1] end) end)
-checked("Cmd_InstantUpgrade", {"egroup", "blueprint", "number"}, function(g, u) bp("Cmd_InstantUpgrade", u, "upgrade") Engine.converted = (Engine.converted or 0) + 1 end)
+checked("Cmd_InstantUpgrade", {{"egroup", "sgroup"}, "blueprint", {"number", "nil"}}, function(g, u)
+	if g.__kind == "sgroup" then bp("Cmd_InstantUpgrade", u, "upgrade") for i = 1, table.getn(living(g)) do Engine.buy(g.list[i], u.name) end return end
+	bp("Cmd_InstantUpgrade", u, "upgrade") Engine.converted = (Engine.converted or 0) + 1
+end)
 checked("Cmd_SetDemolitions", {"sgroup", "egroup", "boolean"}, function(g, target) order("Cmd_SetDemolitions", g, function() end) target.list[1].charges = true end)
 checked("Cmd_DetonateDemolitions", {"player", "egroup"}, function(p, target) local e = target.list[1] if e.charges then e.charges = nil e.health = e.health - 0.7 Engine.blown = (Engine.blown or 0) + 1 if e.health <= 0 then e.dead = true end end end)
 checked("Cmd_Ability", {{"player", "sgroup"}, "blueprint", {"place", "sgroup", "egroup"}, {"place", "nil"}, {"boolean", "nil"}}, function(user, ability, target)
 	bp("Cmd_Ability", ability, "ability")
 	Engine.casts[ability.name] = (Engine.casts[ability.name] or 0) + 1
+	if string.find(ability.name, "repair_ability") then
+		local s = living(user)[1]
+		if s ~= nil then s.works = Engine.time + 12 end
+		if kind(target) == "sgroup" and living(target)[1] ~= nil then target.list[1].health = math.min(1, target.list[1].health + 0.2) end
+		if kind(target) == "egroup" and living(target)[1] ~= nil then target.list[1].health = math.min(1, target.list[1].health + 0.1) end
+	end
 	if kind(target) == "place" then
 		local team = kind(user) == "player" and user.team or (living(user)[1] and living(user)[1].owner.team)
 		if string.find(ability.name, "single_") or string.find(ability.name, "barrage") then
+			-- Shells that fall where men of the same side stand (the owner saw the enemy shell his own, 2026-12-26).
+			local near = 0
+			for i = 1, table.getn(Engine.squads) do local s = Engine.squads[i] if not s.dead and not s.safe and s.owner.team == team and (s.x - target.x) ^ 2 + (s.z - target.z) ^ 2 < 144 then near = near + 1 end end
+			if near > 0 then Engine.own_shells = (Engine.own_shells or 0) + 1 Engine.own_shells_of = (Engine.own_shells_of or "") .. " " .. ability.name .. "@" .. Engine.time end
 			for i = 1, table.getn(Engine.squads) do local s = Engine.squads[i] if not s.dead and s.owner.team ~= team and math.abs(s.x - target.x) + math.abs(s.z - target.z) < 10 then Engine.hurt(s, 0.35 / s.power) end end
 		end
 	end
@@ -236,12 +326,14 @@ checked("Objective_StopTimer", {"table"}, function() end)
 -- --- Rules, events, one second --------------------------------------------------------------------------------------------
 checked("Rule_AddOneShot", {"function", "number"}, function(f, delay) table.insert(Engine.rules, {f = f, at = Engine.time + delay, once = true}) end)
 checked("Rule_AddInterval", {"function", "number"}, function(f, every) table.insert(Engine.rules, {f = f, at = Engine.time + every, every = every}) end)
+checked("Rule_RemoveMe", {}, function() if Engine.current == nil then Engine.fatal("Rule_RemoveMe: no rule runs") end Engine.current.done = true end)
 checked("Scar_AddInit", {"function"}, function(f) Engine.init = f end)
-function Engine.hurt(squad, part)
-	if squad.safe and squad.health - part < 0.35 then return end
+function Engine.hurt(squad, part, by)
+	if squad.safe then return end
 	squad.health = squad.health - part
 	if squad.health <= 0 and not squad.dead then
 		squad.dead = true
+		if by ~= nil then by.xp = by.xp + (squad.vehicle and math.min(12, 2 + squad.power) or 4) end
 		local events = squad.owner.events or {}
 		for i = 1, table.getn(events) do events[i](squad) end
 	end
@@ -267,7 +359,10 @@ function Engine.step()
 		local rule = Engine.rules[i]
 		if rule.at <= Engine.time then
 			if rule.once then table.remove(Engine.rules, i) else rule.at = Engine.time + rule.every end
+			Engine.current = rule
 			rule.f()
+			Engine.current = nil
+			if rule.done then for n = table.getn(Engine.rules), 1, -1 do if Engine.rules[n] == rule then table.remove(Engine.rules, n) end end end
 		end
 	end
 	for i = 1, table.getn(Engine.squads) do
@@ -280,15 +375,16 @@ function Engine.step()
 			if foe == nil and math.mod(Engine.time + s.id, 3) == 0 then foe = near(s, reach) end
 			s.foe = foe
 			s.fighting = foe ~= nil
-			if foe ~= nil then Engine.hurt(foe, 0.035 * s.power * (s.inside and 1.4 or 1) * (s.owner.skill or 1) / foe.power) end
+			if foe ~= nil then Engine.hurt(foe, 0.035 * s.power * (s.inside and 1.4 or 1) * (s.owner.skill or 1) / foe.power, s) end
 			if s.target ~= nil and s.target.dead then s.target = nil end
 			local goal = s.target ~= nil and s.target or s.goto_
-			if goal ~= nil and s.inside == nil and not (foe ~= nil and (s.fights or s.owner.human)) then
+			if goal ~= nil and s.inside == nil and not (foe ~= nil and not s.retreats and (s.fights or s.owner.human)) then
 				local x, z = goal.x - s.x, goal.z - s.z
 				local d = math.sqrt(x * x + z * z)
 				local stop = s.target ~= nil and 25 or 1
 				if d > stop then local step = math.min(s.speed, d) s.x, s.z = s.x + x * step / d, s.z + z * step / d
 				elseif s.target ~= nil then s.target.hit = Engine.time s.target.health = s.target.health - 0.0012 * s.power if s.target.health <= 0 then s.target.dead = true end
+				elseif s.retreats then s.retreats = nil s.goto_ = nil
 				elseif s.enters ~= nil then s.inside = s.enters s.enters = nil if s.inside.owner == nil then s.inside.owner = s.owner end end
 			end
 		end

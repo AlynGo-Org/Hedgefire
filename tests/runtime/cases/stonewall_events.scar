@@ -45,6 +45,9 @@ add("set-up", 4, function()
 	end
 	SGroup_SetInvulnerable(sg_case, true)
 end)
+-- The defenders of the case, who stay to its end.
+local guards = {}
+add("the guards", 2, function() local squads = Player_GetSquads(me) for i = 1, SGroup_CountSpawned(squads) do guards[Squad_GetGameID(SGroup_GetSpawnedSquadAt(squads, i))] = true end TZ_Log("info", SGroup_CountSpawned(squads) .. " guards") end)
 for _, event in ipairs(part("events") and {"night", "paratroopers", "rockets", "saboteurs", "rush"} or {}) do
 	-- A wave of nothing, which does not end while its event is looked at.
 	add("event " .. event, 2, function() SW.wave = {number = 9, phase = "wave", ways = {1}, begun = SW.time + 100000} hold() SW.BeginEvent(event) look(SW.map.centre) end)
@@ -59,7 +62,9 @@ for _, boss in ipairs(part("bosses") and {"assault", "ace", "battery", "spearhea
 		SW.plan = SW.PlanWave(12)
 		SW.BeginWave(SW.plan)
 	end)
-	add("in " .. boss, 25, function() list(boss) local n, first = SW.BossSquads() TZ_Check("the boss " .. boss .. " has come", n > 0, n) if first then look(SW.Place(Squad_GetPosition(first))) end end)
+	-- Where defenders wait at the road's beginning it is shelled first, and the boss comes that much later.
+	table.insert(steps, {name = "on the way " .. boss, wait = 23, timeout = 60, poll = function() return SW.BossSquads() > 0 end})
+	add("in " .. boss, 2, function() list(boss) local n, first = SW.BossSquads() TZ_Check("the boss " .. boss .. " has come", n > 0, n) if first then look(SW.Place(Squad_GetPosition(first))) end end)
 	add("shot " .. boss, 2, function() TZ_Capture("boss-" .. boss) end)
 	add("fight " .. boss, 45, function() list(boss .. " later") fine("boss " .. boss) clear() end)
 	add("over " .. boss, 5, function()
@@ -70,7 +75,18 @@ for _, boss in ipairs(part("bosses") and {"assault", "ace", "battery", "spearhea
 	end)
 	add("shot reward " .. boss, 1, function() if boss == "assault" then look(p().home) TZ_Capture("reward") end end)
 	add("reward " .. boss, 3, function() local kind = ({assault = "reward_squads", ace = "reward_battery", battery = "reward_repair"})[boss] or "reward_squads" Cmd_Ability(me, SW.Ability(DATA.buttons[kind][1])) end)
-	add("rewarded " .. boss, 3, function() TZ_Check("the reward is taken", p().offer == nil, tostring(p().offer)) fine("reward " .. boss) clear() if SW.mission then SW.EndMission(false) end end)
+	add("rewarded " .. boss, 3, function()
+		TZ_Check("the reward is taken", p().offer == nil, tostring(p().offer))
+		fine("reward " .. boss)
+		clear()
+		if SW.mission then SW.EndMission(false) end
+		-- The squads of six rewards would stand on the road before the headquarters: the truck of the mission could not pass them (run 20261226T155553Z).
+		local squads = Player_GetSquads(me)
+		for i = SGroup_CountSpawned(squads), 1, -1 do
+			local squad = SGroup_GetSpawnedSquadAt(squads, i)
+			if not guards[Squad_GetGameID(squad)] then Squad_Destroy(squad) end
+		end
+	end)
 end
 for _, kind in ipairs(part("missions") and {"rescue", "truck", "battery"} or {}) do
 	add("mission " .. kind, 2, function()
@@ -93,11 +109,20 @@ for _, kind in ipairs(part("missions") and {"rescue", "truck", "battery"} or {})
 			sg_friend = SGroup_CreateIfNotFound("sg_friend") SGroup_Clear(sg_friend)
 			Util_CreateSquads(me, sg_friend, SW.Squad(DATA.sides[SW.race].units[2].squad), SW.At(SW.Near(SW.mission.place, 6)), nil, 1)
 		elseif kind == "truck" then
-			TZ_Check("the truck waits unhurt", SGroup_CountSpawned(SW.mission.group) == 1 and SGroup_GetAvgHealth(SW.mission.group) >= 0.45, SGroup_GetAvgHealth(SW.mission.group))
+			TZ_Check("the truck waits unhurt", SGroup_CountSpawned(SW.mission.group) == 1 and SGroup_GetAvgHealth(SW.mission.group) >= 0.45, tostring(SGroup_GetAvgHealth(SW.mission.group)) .. " squad " .. tostring(SGroup_CountSpawned(SW.mission.group) > 0 and Squad_GetHealthPercentage(SGroup_GetSpawnedSquadAt(SW.mission.group, 1))) .. " truck " .. tostring(SGroup_CountSpawned(SW.mission.group) > 0 and Entity_GetHealth(Squad_EntityAt(SGroup_GetSpawnedSquadAt(SW.mission.group, 1), 0))))
 			Cmd_Move(SW.mission.group, SW.At(SW.map.centre))
 		end
 	end)
-	table.insert(steps, {name = "the way of " .. kind, wait = 1, timeout = 150, poll = function() return SW.mission == nil end})
+	local told = -100
+	table.insert(steps, {name = "the way of " .. kind, wait = 1, timeout = 150, poll = function()
+		if SW.mission ~= nil and World_GetGameTime() > told + 15 and SGroup_CountSpawned(SW.mission.group) > 0 then
+			told = World_GetGameTime()
+			local squad = SGroup_GetSpawnedSquadAt(SW.mission.group, 1)
+			local here = SW.Place(Squad_GetPosition(squad))
+			TZ_Log("info", string.format("%s: the squad at %.0f,%.0f, %.0f m from the middle, health %.2f, command %s", kind, here[1], here[2], SW.Distance(here, SW.map.centre), Squad_GetHealthPercentage(squad), tostring(Squad_GetActiveCommand(squad))))
+		end
+		return SW.mission == nil
+	end})
 	add("solved " .. kind, 2, function() TZ_Check("the mission " .. kind .. " is done", SW.mission == nil and (SW.missions_done or 0) > 0, tostring(SW.missions_done)) SW.missions_done = 0 fine("mission " .. kind) end)
 end
 if part("finale") then

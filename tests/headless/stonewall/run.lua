@@ -44,7 +44,7 @@ local function habit(seat)
 		local line = names[math.mod(math.floor(SW.time / 60) + seat, 4) + 1]
 		local step = record.steps[line] + 1
 		if population > record.cap - 6 and record.capacity < HedgefireSW_Data.capacity.steps[SW.count] then
-			if pay(HedgefireSW_Data.capacity.prices[record.capacity + 1]) then id.upgrades[HedgefireSW_Data.capacity.files[record.capacity + 1]] = true end
+			if pay(HedgefireSW_Data.capacity.prices[record.capacity + 1]) then id.upgrades[record.side.lines.capacity.files[record.capacity + 1]] = true end
 		elseif step <= 5 and math.mod(SW.time, 60) < 30 and SW.wave.number * 1.2 > step * 2 then
 			if pay(record.side.lines[line].prices[step]) then id.upgrades[record.side.lines[line].files[step]] = true end
 		else
@@ -63,6 +63,20 @@ local function habit(seat)
 	if math.mod(SW.time, 70) == seat then press(id, "recon", seat) end
 	if math.mod(SW.time, 110) == seat then for _, tool in ipairs({"tool_repair", "tool_barrage", "tool_fuel", "tool_squad"}) do press(id, tool, seat) end end
 	if record.offer ~= nil and record.offer - SW.time == 40 then press(id, ({"reward_squads", "reward_battery", "reward_repair"})[math.random(1, 3)], seat) end
+	-- He spends his units' points now and then.
+	if math.mod(SW.time, 12) == seat then
+		local list, levels = Player_GetSquads(id).list, HedgefireSW_Data.levels
+		for i = 1, table.getn(list) do
+			if list[i].upgrades[levels.point] then
+				for n = 1, 4 do
+					local files = levels.paths[math.mod(n + list[i].id, 4) + 1].files
+					local rank = 1
+					while files[rank] ~= nil and list[i].upgrades[files[rank]] do rank = rank + 1 end
+					if files[rank] ~= nil and list[i].upgrades[levels.point] then Engine.buy(list[i], files[rank]) end
+				end
+			end
+		end
+	end
 	-- He goes to the mission.
 	if SW.mission ~= nil and SW.mission.player == record and math.mod(SW.time, 15) == 0 then
 		local list = Player_GetSquads(id).list
@@ -93,7 +107,19 @@ out(string.format("%s x%d (%d people) waves %s style %s enemies %s events %s: %s
 local line, earned = "", ""
 for i = 1, table.getn(waves) do local w = waves[i] line = line .. string.format(" %d:%d%s%s@%d(%d)", w.number, w.squads, w.boss and "B" .. string.sub(w.boss, 1, 2) or "", w.event and "e" .. string.sub(w.event, 1, 2) or "", w.at, w.own) end
 for i = 1, players do local p = Engine.players[i] earned = earned .. string.format(" seat %d: %.0f/%.0f/%.0f, steps %d%d%d%d, cap %d;", i, p.earned[1], p.earned[2], p.earned[3], SW.players[i].steps.infantry, SW.players[i].steps.support, SW.players[i].steps.vehicles, SW.players[i].steps.armor, SW.players[i].cap) end
+-- The levels: of all that fought for the town, the best and the middle one; every record adds up.
+local grown, spent = {}, 0
+for _, record in pairs(SW.grown) do
+	table.insert(grown, record.level)
+	local sum = record.points for path = 1, 4 do sum = sum + record.have[path] end
+	spent = spent + sum - record.points
+	local due = math.floor(record.level / 3) for n = 1, record.rank do if record.unit.gifts[n] == 0 then due = due + 1 end end
+	if sum ~= due then Engine.fatals[table.getn(Engine.fatals) + 1] = "a unit of level " .. record.level .. " has " .. sum .. " points, not " .. due end
+end
+table.sort(grown)
 if a[13] == "long" then
+	out(string.format("  teammates: %s alarms answered, %s squads sent back in time, %s men filled up", tostring(SW.alarms), tostring(SW.saved), tostring(Engine.filled)))
+	out(string.format("  levels at the end: %d units, best %s, middle %s; %d points spent; %d messages", table.getn(grown), tostring(grown[table.getn(grown)]), tostring(grown[math.max(1, math.floor(table.getn(grown) / 2))]), spent, Engine.kickers or 0))
 	out("  waves (squads, boss, event, second, own squads):" .. line)
 	out("  earned:" .. earned)
 	local casts = {} for name, n in pairs(Engine.casts) do table.insert(casts, string.gsub(name, "abilities/", "") .. " " .. n) end table.sort(casts)
@@ -118,4 +144,5 @@ local people = 0
 for i = 1, players do local one = SW.players[i] if not one.fallen then people = people + (one.human and 1 or HedgefireSW_Data.waves.budget.computer) end end
 local miscounted = math.abs(SW.strength - math.max(1, people)) > 0.001
 if miscounted then out(string.format("  THE ENEMY COUNTS %.1f people, %.1f are left", SW.strength, people)) end
-if SW.errors > 0 or table.getn(Engine.fatals) > 0 or left_alone or miscounted then os.exit(1) end
+if Engine.own_shells ~= nil then out("  SHELLS ON THEIR OWN MEN: " .. Engine.own_shells .. string.sub(Engine.own_shells_of, 1, 200)) end
+if SW.errors > 0 or table.getn(Engine.fatals) > 0 or left_alone or miscounted or Engine.own_shells ~= nil then os.exit(1) end

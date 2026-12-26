@@ -9,13 +9,14 @@ is a source; game textures, the launcher's assets and the app icon are exported 
 | `drafts/` | Draft candidates shown to the owner before finals |
 | `loading/` | Loading-screen masters and generation records [A](loading/loading-a.json), [B](loading/loading-b.json), [C](loading/loading-c.json) |
 | `menu/` | Main-menu masters and generation records [A](menu/menu-a.json), [B](menu/menu-b.json), [C](menu/menu-c.json) |
-| `launcher/` | The launcher's full-window background |
+| `launcher/` | The launcher's full-window [background](launcher/background.json), of the family of the menu and loading masters (2026-12-26; the bright one of 2026-11-27 is in Git history) |
 | `wordmark/` | The [Company of Heroes line](wordmark/company-of-heroes.json), the [Hedgefire line](wordmark/wordmark.json), and the composed `title-lockup.png` |
 | `emblem/`, `icon/` | The [helmet and hedgerow emblem master](emblem/emblem.json) and the Windows `hedgefire.ico` export |
 | `intro/` | The film specification `intro.json` and, in `hedgerows/`, the six Codex keyframes (`<shot>.png`), the shots the house video server made from them (`<shot>-shot.mp4`) and the score (`score.m4a`), each with its record. See `docs/intro.md`. |
 | `veterancy/` | Codex masters of the five-star veterancy textures (ranks 4 and 5 on the unit panel and in the rank-up message, levels 4 and 5 of the Kampfkraft and Panzer Elite path buttons), each with its prompt and references. `scripts/export-veterancy-icons.py` turns them into the game textures; see `docs/veterancy.md`. |
 | `base-reinforcement/` | Codex masters of the four Replacement Depot upgrade icons, one per army, each with its prompt, references and review. `scripts/export-upgrade-icons.py` fits the drawn subject into the icon, lays the stock upgrade badge over it and writes the game textures; see `docs/base-reinforcement.md`. |
 | `squad-weapons/` | Codex masters of the ten Drop icons, one per weapon type (`hedgefire_drop_<type>.png`), each with its prompt and review in the `.json` beside it. `scripts/export-drop-icons.py` fits the weapon into the icon, lays the stock drop badge over it and writes the game textures; see `docs/squad-weapons.md`. `hedgefire_weapon_<id>.png` are masters for the weapon shop only, rendered from the mod's weapon models by `scripts/render-weapon-master.py`; see `docs/weapon-production.md`. |
+| `stonewall/` | Codex masters of the Stonewall headquarters' pictures and of the four paths of a unit's levels: steel plates for menus and pages, painted objects for upgrades, enamel badges for roles, each for both sides; the prompts are in [masters.json](stonewall/masters.json). `scripts/export-stonewall-icons.py` adds the stock badge, the numbers and the page dots and writes the game textures; see `docs/stonewall.md`. |
 | `sniper-spotter/` | The Codex master of the sniper's Spotter button (`hedgefire_call_spotter.png`), with its prompt, references and review in the `.json` beside it. `scripts/export-spotter-icon.py` fits the spotter into the icon, lays the stock white plus of the reinforcement abilities over it and writes the game texture; see `docs/sniper-spotter.md`. |
 
 ## Layout

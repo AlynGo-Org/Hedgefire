@@ -4,9 +4,11 @@ Requests from the owner that are not built yet or not yet tested by the owner, w
 and their design. Each design holds the request's decisions, what was read and measured, and its
 verification; what is built is listed in [`changes.md`](changes.md).
 
+Since 2026-12-26 the open tasks are cards on [the board](board.md); this page is the record of the requests before it.
+
 ## Stonewall (asked 2026-12-25)
 
-Built on 2026-12-26 in one run and tested by the agent in the game ([stonewall.md](stonewall.md)); left: the owner's own play, a LAN match with several
+Built on 2026-12-26 in one run and tested by the agent in the game ([stonewall.md](stonewall.md)); changed the same day after the owner's first match (cards of TASK-1 on the board); left: the owner's own play, a LAN match with several
 people, and the balance as people feel it. Its rulings for the owner to review: [the plan](plans/2026-12-26-stonewall.md#rulings).
 
 ## Batch of 2026-12-05

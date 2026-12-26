@@ -2,15 +2,17 @@
 
 The Operations mode of Tales of Valor in which one to four players, people or computers, hold a town against waves of
 enemies. Hedgefire has a Stonewall of its own on five maps: both armies of a side in one headquarters, 66 units a side,
-composed waves with bosses, events and missions, and settings in the lobby. Asked by the owner on 2026-12-25, built on
-2026-12-26 in one run ([the plan and its rulings](plans/2026-12-26-stonewall.md)).
+composed waves with bosses, events and missions, units that grow to level 99, and settings in the lobby. Asked by the owner on
+2026-12-25, built on 2026-12-26 in one run ([the plan and its rulings](plans/2026-12-26-stonewall.md)), and changed the same day after the
+owner's first match (backlog TASK-1).
 
 ## Decisions (owner, 2026-12-26)
 
 - **Maps:** Urban Battle, Dawnville, The Castle War (winter) and Central Island ([the maps](#the-maps)), beside
   Boucamps.
 - **Health and damage exactly as in this game's normal matches**, "not more and not less", and nothing
-  may change them: no factor by the number of players, on either side, and no bonus.
+  may change them: no factor by the number of players, on either side, and no bonus. The one exception, decided later that day: what a
+  unit earns by [its levels](#the-levels).
 - **The headquarters stays what it is:** one building that makes everything, groups of units opened by upgrades.
   No base building by engineers. It only grows: more upgrades, more steps of capacity, at least three times
   as many units.
@@ -26,6 +28,16 @@ composed waves with bosses, events and missions, and settings in the lobby. Aske
 - The Company Commander tree stays closed. Only the four special buildings are headquarters houses; no other
   house can be converted.
 - Everything in one delivery, built fast: whole blocks, checks without the game, few runs with many checks each.
+
+After the first match, the same day:
+
+- **The headquarters' first page sells no unit**, upgrades only; units are bought in submenus with pages to turn. More upgrades there, with ideas
+  from the skirmish game.
+- **Pictures that say what a button does**, made with Codex for both sides: a submenu, an upgrade and a unit look different.
+- **Every unit grows by its own experience, as Assault's heroes do**, but slower and to level 99: by the worth of what it destroys, lost with it; the stars'
+  gifts become milestones of the levels; points are spent by hand, by computers for themselves.
+- **Computer teammates defend with a plan.** They kept their men in the middle of the town.
+- The enemy never shells his own men, the lobby shows both armies of a side, and computers keep their level when the sides change.
 
 ## How a match goes
 
@@ -54,46 +66,94 @@ accuracy. What the normal game researches does as it does there: the Wehrmacht's
 
 ### The headquarters
 
-One building, as in the stock mode: it makes everything, and upgrades open groups of units. Nobody builds a base. Its card has
-six pages of eleven units, four lines of five unlocks (Infantry, Support, Vehicles, Armor), twelve steps of capacity (+10 each)
-and the rally point. The US headquarters sells British units and the Wehrmacht's the Panzer Elite's, without any separation.
-A unit's number in brackets is the unlock that opens it; prices are manpower, or manpower/fuel.
+One building, as in the stock mode: it makes everything, and upgrades open groups of units. Nobody builds a base. The US headquarters sells
+British units and the Wehrmacht's the Panzer Elite's, without any separation. Its card has two levels:
 
-US headquarters:
+- **The first page sells upgrades only.** Cells 1 and 2 open the two menus of units, cells 3 to 11 are nine upgrades with steps, 12 the rally point.
+- **Two menus of units, four pages each**, nine units a page. Cell 9 leads back, 11 to the page before, 12 to the page after. The engine has eleven unit
+  pages a building; pages 9 and 10 are the two menus' own buttons, because the engine draws a page's button with that page's picture and words
+  (`scripts/build-command-card.py`).
 
-| Page | Units |
-| --- | --- |
-| Soldiers | Engineers 105; Riflemen 30; Infantry Section 40; Heavy Machine Gun Team 30 (support 1); Mortar Team 45 (support 1); Sniper 60 (infantry 1); Sappers 65 (infantry 1); Recon Troop 30 (infantry 1); Lieutenant 40 (infantry 2); Repair Engineer Team 60 (vehicles 2); Canadian Infantry 50 (infantry 2) |
-| Vehicles | Jeep 50; M1 57mm Anti Tank Gun 150 (vehicles 2); M8 Armored Car 100/10 (vehicles 1); M3 Halftrack 70 (vehicles 2); M10 Tank Destroyer 175/15 (vehicles 4); M18 Hellcat Tank Destroyer 185/15 (vehicles 4); M4 Sherman 200/25 (vehicles 5); Cromwell 200/25 (vehicles 5); M4A3(76)W Sherman 240/30 (armor 1); Sherman Firefly 250/35 (armor 2); M26 Pershing 350/70 (armor 5) |
-| Elite Infantry | Rangers 75 (infantry 2); Airborne 80 (infantry 3); Anti-Tank Squad 75 (infantry 2); Assault Squad 60 (infantry 3); Combat Engineers 80 (infantry 3); Commando Sten SMG Squad 90 (infantry 4); Commando Lee Enfield Rifle Squad 90 (infantry 4); Royal Engineer Sappers 90 (infantry 4); Commando Anti-Tank Squad 90 (infantry 5); Ranger Captain 90 (infantry 5); Commando Captain 90 (infantry 5) |
-| Support Weapons | 37mm M3 L/57 Anti-Tank Gun 90 (support 1); .30 cal M1919A4 Heavy Machine Gun Team 40 (support 2); .50 cal M2HB Heavy Machine Gun Team 45 (support 2); 81mm M1 Mortar Team 60 (support 2); Commando .303 cal. Vickers HMG Team 45 (support 3); 6 Pounder AT Gun 150 (support 3); 75mm M1A1 L/16 Pack Howitzer 160 (support 3); 4.2-Inch (107mm) Ordnance ML Mortar Team 90 (support 4); 76mm M5 L/50 Anti-Tank Gun 210 (support 4); Elite Mortar Section 120 (support 5); 17 Pounder AT Gun 260 (support 5) |
-| Light Vehicles | Armored Jeep with .50 cal. M2 HMG 70 (vehicles 1); Bren Carrier 80 (vehicles 1); Universal Carrier "Wasp" 90 (vehicles 2); M20 Command Car 80 (vehicles 2); M16 Multiple Gun Motor Carriage 120/10 (vehicles 3); M3-T48 Gun Motor Carriage (57mm AT) 130 (vehicles 3); T17E1 Staghound Mk.I Armored Car 130 (vehicles 3); Stuart Light Tank 130 (vehicles 3); Rocket Launcher Jeep 110/5 (vehicles 4); M24 Chaffee Light Tank 160/10 (vehicles 4); M8 "Scott" Howitzer Motor Carriage 160/15 (vehicles 5) |
-| Heavy Armor and Artillery | Infantry Tank Mk.IV (A22) Churchill Mk.IV 220/25 (armor 1); M21 Mortar Carrier (81mm M1 Mortar) 150/15 (armor 1); M4A3E8(76)W "Easy Eight" Sherman 270/40 (armor 2); M4(105) Sherman 270/40 (armor 2); M4A3E2 "Jumbo" Sherman 290/50 (armor 3); M36 "Jackson" Tank Destroyer 280/45 (armor 3); Churchill AVRE 260/40 (armor 3); Infantry Tank Churchill MK VII 310/55 (armor 4); Cruiser Tank Comet I (A34) 300/55 (armor 4); Sherman Calliope 320/65 (armor 4); Priest Self-Propelled Artillery 330/70 (armor 5) |
+| Upgrade | Steps | A step |
+| --- | --- | --- |
+| Capacity | 12, 8, 6 or 5 with one to four players, 100 to 500 | 10 more places, from a cap of 40, 40, 35 and 35; the manor gives 10 more |
+| Supply Line | 5, 100 to 400 | 12 manpower, 4 munitions and 2 fuel more a minute, times the lobby's Base income |
+| Infantry Training, Weapons Depot, Motor Pool, Armor Command | 5 each, 75 to 450 | opens the units with its number |
+| Arsenal | US 10, Wehrmacht 9, 60 to 175 | one research of the skirmish game's armories: grenades, sticky bombs, the BAR, smoke, rockets, 76 mm guns, ... (`arsenal` in the settings) |
+| Drill School | 5, 100 to 450 | units bought from now on begin three [levels](#the-levels) higher |
+| Field Services | 3, 100 to 225 | medics beside the headquarters, then mechanics, then both reach twice as far |
 
-Wehrmacht headquarters:
-
-| Page | Units |
-| --- | --- |
-| Soldiers | Pioneers 70; Volksgrenadiers 35; Panzer Grenadiers 45; MG42 Heavy Machine Gun 30 (support 1); Gr. 34 8cm Mortar Team 45 (support 1); Sniper 60 (infantry 1); Grenadiers 90 (infantry 1); Volkssturm 25 (infantry 1); Aufklaerer 30 (infantry 1); Officer 50 (infantry 2); Medics 45 (infantry 2) |
-| Vehicles | Motorcycle 50; Sdkfz 251 Halftrack 75 (vehicles 1); Sdkfz 234 Armored Car 130 (vehicles 1); Marder III Tank Hunter 170/15 (vehicles 4); Stug IV 200/20 (vehicles 4); Panzer IV Infantry Support Tank 210/20 (vehicles 4); Panzer IV 250/25 (vehicles 5); Ostwind Flakpanzer 220/20 (vehicles 5); Hetzer 220/25 (vehicles 5); Panther 300/55 (armor 3); Tiger 400/80 (armor 4) |
-| Elite Infantry | Panzerjaegers 95 (infantry 2); Light Anti-Tank Squad 65 (infantry 2); Stormtroopers 110 (infantry 3); Urban Assault Squad 110 (infantry 3); Assault Pioneers 100 (infantry 3); Tank Buster Heavy Infantry 72 (infantry 4); Assault Grenadier Heavy Infantry 72 (infantry 4); Panzer Grenadiers 90 (infantry 4); Knight's Cross Holders 120 (infantry 5); Hauptsturmfuehrer 100 (infantry 5); Fallschirmjager 100 (infantry 5) |
-| Support Weapons | 37mm PaK 36 L/46.5 Anti-Tank Gun 95 (support 1); Pak 38 50mm Anti Tank Gun 150 (support 2); MG42 Heavy Machine Gun 35 (support 2); Grw.36 5cm Mortar Team 40 (support 2); 75mm le.IG 18 L/11.2 Light Infantry Gun 160 (support 3); 150mm Nebelwerfer Rocket Battery 175 (support 3); Sniper 65 (support 3); 120mm s.GrW 42 Heavy Mortar Team 100 (support 4); 75mm PaK 40 L/46 Anti-Tank Gun 220 (support 4); 210mm Nebelwerfer 42 Rocket Launcher 260 (support 5); 88mm Pak 43/41 L/71 320 (support 5) |
-| Light Vehicles | Schwimmwagen Type 166 50 (vehicles 1); Scout Car 60 (vehicles 1); Armored Car 100 (vehicles 2); Infantry Halftrack 80 (vehicles 2); Sd.Kfz. 251/17 Half-track (20mm FlaK) 110 (vehicles 2); Mortar Halftrack 120 (vehicles 3); Sd.Kfz. 251/16 Flamethrower Half-track 130 (vehicles 3); Sd.Kfz. 251/9 Half-track (75mm KwK) 140 (vehicles 3); Hotchkiss Light Tank 140/5 (vehicles 3); Sd.Kfz. 234/2 "Puma" Armored Car (50mm Kwk) 180/10 (vehicles 4); Sd.Kfz. 234/4 Armored Car (75mm PaK) 190/15 (vehicles 5) |
-| Heavy Armor and Artillery | Pz.Kpfw. IV Ausf. H 270/30 (armor 1); Jagdpanzer IV/70(V) 260/35 (armor 1); Sd.Kfz. 251/1-II "Stuka-zu-Fuss" Half-track 240/35 (armor 1); Sturmpanzer IV "Stupa" 290/45 (armor 2); Opel Maultier with Panzerwerfer 42 250/40 (armor 2); Panzerhaubitze II "Wespe" 270/50 (armor 2); Pz.Kpfw. V Ausf. G Panther 330/60 (armor 3); Jagdpanther 370/75 (armor 4); Sturmtiger 400/90 (armor 4); Jagdpanzer VI Jagdtiger 460/100 (armor 5); Pz.Kpfw. VI Ausf. B "Koenigstiger" 480/110 (armor 5) |
-
-- A step of a line costs 75 to 450 manpower, a step of capacity 100 to 500. With one, two, three and four players there are
-  12, 8, 6 and 5 steps, from a cap of 40, 40, 35 and 35; the manor gives 10 more.
-- An unlock also brings what the normal game researches elsewhere: grenades, sticky bombs, BARs, the Wehrmacht's veterancy
-  one to five (each line its own class) and the researches its units ask for (`research` in the settings).
+- **Pictures** (`scripts/export-stonewall-icons.py`, masters in `design/hedgefire/stonewall/`): a button that opens a page is a steel plate like the stock Back
+  button, with an arrow to the right or the page's number and dots; an upgrade is a painted object with the stock blue badge and the number of the step it
+  buys; a role is a round badge; a unit has its portrait.
 - A purchase or an order that asks for a base building (the US rifle grenades for the Weapons Support Center) works: every player
   owns that building outside the world.
-- **A role**, chosen once and free before the unlocks appear: Engineer (engineers, support weapons and guns 25 % less, a repair
+- **A role**, chosen once and free before the upgrades appear: Engineer (engineers, support weapons and guns 25 % less, a repair
   tool), Gunner (mortars, guns, self-propelled artillery 25 % less, an artillery strike), Armor (vehicles 15 % less, a fuel
   delivery), Medic (infantry and its reinforcement 25 % less, a replacement squad). A role changes prices and gives a button,
   never health.
+- The Wehrmacht's veterancy, which a normal match sells at the Kampfkraft Center, is not sold: the levels give what its ranks give.
 - What the normal game gives is here too: garrison repair, reinforcement in the houses and beside the headquarters, the smart
-  retreat, five stars, weapons picked up, crews at their guns, computer players' orders. The Company Commander trees stay closed, so an
+  retreat, weapons picked up, crews at their guns, computer players' orders. The Company Commander trees stay closed, so an
   order or package of a company stays locked, as for a player who chose another company.
+
+A unit's number in brackets is the unlock that opens it (infantry is Infantry Training, support the Weapons Depot, vehicles the Motor Pool, armor the
+Armor Command); prices are manpower, or manpower/fuel. What a unit costs lies on its men and vehicles, by a modifier for this mode's players alone; an entity
+without a cost of its own cannot carry any (the 60 mm mortar, the machine guns: until 2026-12-26 those teams were sold for a half or a third of their price).
+
+US headquarters:
+
+| Menu, page | Units |
+| --- | --- |
+| Infantry and Weapons, 1: Soldiers | Engineers 105; Riflemen 30; Infantry Section 40; Sappers 65 (infantry 1); Recon Troop 30 (infantry 1); Sniper 60 (infantry 1); Lieutenant 40 (infantry 2); Canadian Infantry 50 (infantry 2); Repair Engineer Team 60 (vehicles 2) |
+| Infantry and Weapons, 2: Elite Infantry | Rangers 75 (infantry 2); Anti-Tank Squad 75 (infantry 2); Airborne 80 (infantry 3); Assault Squad 60 (infantry 3); Combat Engineers 80 (infantry 3); Commando Sten SMG Squad 90 (infantry 4); Commando Lee Enfield Rifle Squad 90 (infantry 4); Royal Engineer Sappers 90 (infantry 4); Commando Anti-Tank Squad 90 (infantry 5) |
+| Infantry and Weapons, 3: Machine Guns and Mortars | Heavy Machine Gun Team 30 (support 1); Mortar Team 45 (support 1); .30 cal M1919A4 Heavy Machine Gun Team 40 (support 2); .50 cal M2HB Heavy Machine Gun Team 45 (support 2); 81mm M1 Mortar Team 60 (support 2); Commando .303 cal. Vickers HMG Team 45 (support 3); 4.2-Inch (107mm) Ordnance ML Mortar Team 90 (support 4); Elite Mortar Section 120 (support 5) |
+| Infantry and Weapons, 4: Guns and Commanders | 37mm M3 L/57 Anti-Tank Gun 90 (support 1); M1 57mm Anti Tank Gun 150 (support 2); 6 Pounder AT Gun 150 (support 3); 75mm M1A1 L/16 Pack Howitzer 160 (support 3); 76mm M5 L/50 Anti-Tank Gun 210 (support 4); 17 Pounder AT Gun 260 (support 5); Ranger Captain 90 (infantry 5); Commando Captain 90 (infantry 5) |
+| Vehicles, 1: Cars, Carriers and Half-tracks | Jeep 50; Armored Jeep with .50 cal. M2 HMG 70 (vehicles 1); Bren Carrier 80 (vehicles 1); M8 Armored Car 100/10 (vehicles 1); M20 Command Car 80 (vehicles 2); M3 Halftrack 70 (vehicles 2); Universal Carrier "Wasp" 90 (vehicles 2); M16 Multiple Gun Motor Carriage 120/10 (vehicles 3); T17E1 Staghound Mk.I Armored Car 130 (vehicles 3) |
+| Vehicles, 2: Light Tanks and Tank Destroyers | M3-T48 Gun Motor Carriage (57mm AT) 130 (vehicles 3); Stuart Light Tank 130 (vehicles 3); M24 Chaffee Light Tank 160/10 (vehicles 4); Rocket Launcher Jeep 110/5 (vehicles 4); M10 Tank Destroyer 175/15 (vehicles 4); M18 Hellcat Tank Destroyer 185/15 (vehicles 4); M8 "Scott" Howitzer Motor Carriage 160/15 (vehicles 5); M21 Mortar Carrier (81mm M1 Mortar) 150/15 (armor 1); M36 "Jackson" Tank Destroyer 280/45 (armor 3) |
+| Vehicles, 3: Battle Tanks | M4 Sherman 200/25 (vehicles 5); Cromwell 200/25 (vehicles 5); M4A3(76)W Sherman 240/30 (armor 1); Infantry Tank Mk.IV (A22) Churchill Mk.IV 220/25 (armor 1); Sherman Firefly 250/35 (armor 2); M4A3E8(76)W "Easy Eight" Sherman 270/40 (armor 2); M4A3E2 "Jumbo" Sherman 290/50 (armor 3); Cruiser Tank Comet I (A34) 300/55 (armor 4); Infantry Tank Churchill MK VII 310/55 (armor 4) |
+| Vehicles, 4: Heavy Armor and Artillery | M4(105) Sherman 270/40 (armor 2); Churchill AVRE 260/40 (armor 3); Sherman Calliope 320/65 (armor 4); M26 Pershing 350/70 (armor 5); Priest Self-Propelled Artillery 330/70 (armor 5) |
+
+Wehrmacht headquarters:
+
+| Menu, page | Units |
+| --- | --- |
+| Infantry and Weapons, 1: Soldiers | Pioneers 70; Volksgrenadiers 35; Panzer Grenadiers 45; Volkssturm 25 (infantry 1); Aufklaerer 30 (infantry 1); Grenadiers 90 (infantry 1); Sniper 60 (infantry 1); Medics 45 (infantry 2); Panzerjaegers 95 (infantry 2) |
+| Infantry and Weapons, 2: Elite Infantry | Light Anti-Tank Squad 65 (infantry 2); Stormtroopers 110 (infantry 3); Urban Assault Squad 110 (infantry 3); Assault Pioneers 100 (infantry 3); Tank Buster Heavy Infantry 72 (infantry 4); Assault Grenadier Heavy Infantry 72 (infantry 4); Panzer Grenadiers 90 (infantry 4); Knight's Cross Holders 120 (infantry 5); Fallschirmjager 100 (infantry 5) |
+| Infantry and Weapons, 3: Machine Guns and Mortars | MG42 Heavy Machine Gun 30 (support 1); Gr. 34 8cm Mortar Team 45 (support 1); MG42 Heavy Machine Gun 35 (support 2); Grw.36 5cm Mortar Team 40 (support 2); Sniper 65 (support 3); 120mm s.GrW 42 Heavy Mortar Team 100 (support 4) |
+| Infantry and Weapons, 4: Guns and Commanders | 37mm PaK 36 L/46.5 Anti-Tank Gun 95 (support 1); Pak 38 50mm Anti Tank Gun 150 (support 2); 75mm le.IG 18 L/11.2 Light Infantry Gun 160 (support 3); 150mm Nebelwerfer Rocket Battery 175 (support 3); 75mm PaK 40 L/46 Anti-Tank Gun 220 (support 4); 210mm Nebelwerfer 42 Rocket Launcher 260 (support 5); 88mm Pak 43/41 L/71 320 (support 5); Officer 50 (infantry 2); Hauptsturmfuehrer 100 (infantry 5) |
+| Vehicles, 1: Cars, Carriers and Half-tracks | Motorcycle 50; Schwimmwagen Type 166 50 (vehicles 1); Scout Car 60 (vehicles 1); Sdkfz 251 Halftrack 75 (vehicles 1); Sdkfz 234 Armored Car 130 (vehicles 1); Armored Car 100 (vehicles 2); Infantry Halftrack 80 (vehicles 2); Sd.Kfz. 251/17 Half-track (20mm FlaK) 110 (vehicles 2); Mortar Halftrack 120 (vehicles 3) |
+| Vehicles, 2: Light Tanks and Tank Destroyers | Sd.Kfz. 251/16 Flamethrower Half-track 130 (vehicles 3); Sd.Kfz. 251/9 Half-track (75mm KwK) 140 (vehicles 3); Hotchkiss Light Tank 140/5 (vehicles 3); Marder III Tank Hunter 170/15 (vehicles 4); Sd.Kfz. 234/2 "Puma" Armored Car (50mm Kwk) 180/10 (vehicles 4); Sd.Kfz. 234/4 Armored Car (75mm PaK) 190/15 (vehicles 5); Ostwind Flakpanzer 220/20 (vehicles 5); Hetzer 220/25 (vehicles 5); Sd.Kfz. 251/1-II "Stuka-zu-Fuss" Half-track 240/35 (armor 1) |
+| Vehicles, 3: Battle Tanks | Stug IV 200/20 (vehicles 4); Panzer IV Infantry Support Tank 210/20 (vehicles 4); Panzer IV 250/25 (vehicles 5); Pz.Kpfw. IV Ausf. H 270/30 (armor 1); Jagdpanzer IV/70(V) 260/35 (armor 1); Sturmpanzer IV "Stupa" 290/45 (armor 2); Panther 300/55 (armor 3); Pz.Kpfw. V Ausf. G Panther 330/60 (armor 3); Tiger 400/80 (armor 4) |
+| Vehicles, 4: Heavy Armor and Artillery | Opel Maultier with Panzerwerfer 42 250/40 (armor 2); Panzerhaubitze II "Wespe" 270/50 (armor 2); Jagdpanther 370/75 (armor 4); Sturmtiger 400/90 (armor 4); Jagdpanzer VI Jagdtiger 460/100 (armor 5); Pz.Kpfw. VI Ausf. B "Koenigstiger" 480/110 (armor 5) |
+
+### The levels
+
+Every unit that the headquarters, a special building or a reward gives grows by its own experience, from level 1 to 99, and loses it with its life.
+A number beside its sign shows the level. A unit of level 1 is exactly the normal game's.
+
+- **Experience** is the engine's own count of what the unit destroyed, by its worth: a soldier 1, a light vehicle 3 to 5, a tank 10. Level *n* + 1 asks for
+  3*n* + 0.1*n*² points: 14 for level 5, 35 for 10, 93 for 20, 269 for 40, 525 for 60, 1254 for 99.
+- **Every third level gives a point.** While a unit has one, four buttons stand beside its picture; each click spends a point, on every selected unit of
+  the kind. A path has ten ranks:
+
+  | Path | A rank |
+  | --- | --- |
+  | Weapons | 5 % more damage |
+  | Armor | 4 % less damage taken |
+  | Speed | 3 % faster, 3 % less time to reload |
+  | Skill | 4 % more accuracy, 2 % more sight, 5 % less suppression |
+
+- **What the five stars give in a normal match comes at levels 5, 10, 20, 30 and 40**: the same modifiers, and the abilities that ask for a rank. The message above the unit
+  says what it got ("Level 20: +50 % damage, +20 % accuracy"). No marks show. A rank that gives nothing by itself (rank 4 of thirteen Panzer Elite units) gives a point more. British
+  units and the Aufklaerer have no stars in a normal match; here they take those of a unit of their kind (`models` in the settings).
+- **Past the stars**: at 50 a unit mends by itself, at 75 it is harder to hit and to pin down, at 99 it does 25 % more damage and takes 25 % less.
+- **Computers** spend at once, by the kind of unit: tanks on Weapons and Armor, guns on Weapons and Skill, engineers on Armor.
+
+How it is built: the copies of the units keep the engine's five ranks, with thresholds the engine never reaches (`hide_ingame_veterancy_art` hides the marks), and the script
+raises the rank at its level. A point is an upgrade that a squad has while there is one to spend; the forty ranks ask for it, and each takes it away
+(`action/upgrade_action/upgrade_remove`). The buttons are widgets of their own in the bar (`scripts/build-taskbar-screens.js`), and the ranks stand in the panel
+`hero_panel`, a name the engine module had to learn for upgrades (`scripts/templates/unit-levels.asm`).
 
 ### The town
 
@@ -140,10 +200,31 @@ artillery, many guns and garrisons more engineers and mortars. He comes over one
 
 ### Computer teammates
 
-A computer in a free place of the lobby plays on the players' side. The game's own AI leads his squads and gives Hedgefire's orders (ambush,
-firing positions, ...); the mode buys for him from the same lists, at the same prices, from his own income, opens his lines by his role, puts squads into free
-special buildings, uses his role's tool and brings back those who leave the town. The enemy's numbers count him as 0.6 of a person
-(`budget.computer` in `config/stonewall-waves.json`), so that he is a help and no burden.
+A computer in a free place of the lobby plays on the players' side. The enemy's numbers count him as 0.6 of a person (`budget.computer` in
+`config/stonewall-waves.json`), so that he is a help and no burden. Of the game's own AI only the tactics stay on (throws, shots, setting up, packages) and Hedgefire's own
+orders (ambush, firing positions, ...); `hedgefire_stonewall_defence.scar` leads his squads and `hedgefire_stonewall_ally.scar` spends his income:
+
+- **The front.** The roads of the coming wave are shared out among the computers, by what comes over each and by who stands near, those first that no person watches. The line
+  against a road stands 40 metres before the first building the road comes near. (The maps' roads lead on into the middle of the town. A line at their end had the church and the
+  bank before it, and those fell first.)
+- **The posts.** Behind a line every kind of unit has its places: infantry in cover, machine guns and snipers in a house where one stands, guns facing the road, tanks beside
+  them, mortars and howitzers far behind.
+- **The alarm.** Where a building, a headquarters (a person's too) or a line is attacked harder than it is held, the nearest free squads of all computers go, and return to their
+  posts afterwards. Armor counts apart: against a tank only tanks, tank hunters, guns and infantry with launchers hold a place, and only they are called.
+- **The strike.** Tanks, cars and infantry go out for mortars, launchers and guns that stand off, for what shoots at a building, for a boss who shells the town from his camp, and on
+  a mission where no person plays: together or not at all, half as strong again as what stands there; for what is left of a wave only when they are twice as strong, because a line in
+  cover loses less than one that goes out. They gather out of its reach, attack, and are back before the next wave. At most five strikes at a time and less than half the
+  computers' squads.
+- **The shells.** A squad that is hit and sees no enemy steps 17 metres aside.
+- **The wounded.** A squad at half its men or below 40 % of its health goes back to the nearest headquarters or converted building that no enemy is near, fills up and returns; one
+  that has lost fewer fills up where it stands, if men can be had there. Each man costs what a person pays and takes five seconds. A vehicle below 45 % of its health waits at home,
+  where the engineers mend it; they also mend other vehicles near them, the buildings of the town and the headquarters.
+- **The purse.** Units by what the next wave brings: guns and tank hunters against armor, machine guns and mortars against infantry; something against tanks for everyone, more of it
+  with every wave. The first step of the Armor Command comes with the third wave. Once the defenders outweigh what comes 1.7 times: the lines of his role, the supply line early, the drill school, the field services and the arsenal, and capacity when he runs out of places. A squad that fills up comes
+  before a new one. He uses his role's tool, sooner when munitions pile up.
+- **The level chosen in the lobby** is how often he looks at a squad and how often he buys: every 6 and 8 seconds on Easy, 4 and 5 on Normal, 3 on Hard, 2 on Expert.
+
+A person's squads and orders are never touched.
 
 **A person whose connection ends** becomes such a teammate (`SW.WatchPeople`), with the squads, the role, the unlocks and the resources he has.
 
@@ -152,13 +233,17 @@ special buildings, uses his role's tool and brings back those who leave the town
 | File | Holds |
 | --- | --- |
 | `config/stonewall.json` | what the headquarters sell, unlocks, prices, capacity, roles |
+| `config/stonewall-levels.json` | the levels: the curve, the paths, the ranks' levels, the gifts, the models |
+| `config/stonewall-icons.json` | the pictures of the headquarters and the paths |
 | `config/stonewall-waves.json` | the enemy: squads, costs, bosses, styles, the defenders' gifts |
 | `config/stonewall-texts.json` | every text, the buttons, the special buildings |
 | `config/stonewall-maps.json` | the maps: town, headquarters' places, buildings, roads |
 | `config/game-options.json` (`stonewall`) | the lobby's eight rows |
-| `scripts/build-stonewall.js` | writes the two headquarters, 132 units, the unlocks, roles and buttons, 24 researches' copies for those units, the special buildings, strings, icons, the scripts' tables (`hedgefire_stonewall_data.scar`) and the Operations module's AI files |
+| `scripts/build-stonewall.js` | writes the two headquarters, 132 units, the upgrades, roles and buttons, the levels (`scripts/lib/stonewall-levels.js`), the researches' copies for those units, the special buildings, strings, the scripts' tables (`hedgefire_stonewall_data.scar`) and the Operations module's AI files |
 | `scripts/build-stonewall-maps.py` | writes the maps from their sources, their scripts, settings, lobby pictures and weather |
-| `Data/scar/hedgefire_stonewall.scar` and `_waves`, `_enemy`, `_town`, `_ally` | the mode, by hand: set-up and economy; waves, bosses, events; what an enemy squad does; buildings, rewards, missions; teammates |
+| `scripts/build-command-card.py`, `scripts/build-taskbar-screens.js`, `scripts/export-stonewall-icons.py` | the card's menus and pages; the four buttons of a unit's paths; the pictures |
+| `Data/scar/hedgefire_stonewall.scar` and `_waves`, `_enemy`, `_town`, `_defence`, `_ally`, `_levels` | the mode, by hand: set-up and economy; waves, bosses, events; what an enemy squad does; buildings, rewards, missions; what the teammates' squads do; what teammates buy; levels |
+| `scripts/draw-stonewall-track.py` | draws a match of the test case from above, moment by moment, to see why a line holds or breaks |
 
 After a build that changes a squad the headquarters sell, `build-stonewall.js --write` copies it again; it runs before the builds that
 list the mod's squads (crew flight, smart retreat, game options). `--check` of both builds fails when something is out of date.
@@ -173,16 +258,70 @@ every place of a grid and tells which ground the game itself keeps closed.
 
 - **Without the game:** `python scripts/test-stonewall.py` plays twelve whole matches of the scripts against a stand-in of the engine
   (`tests/headless/stonewall/`): both sides, one to four players, every style, up to 46 waves, in one to two minutes. A call with
-  a wrong argument fails it, as it would end the game.
+  a wrong argument fails it, as it would end the game; so does an order to a squad that is gone, a shell on the enemy's own men, and a unit whose points do not add up to its level.
 - **In the game** (`scripts/run-runtime-test.py`, which fills an Operations map's places as its lobby does and passes the description):
-  `stonewall_panel` (income, pages, prices), `stonewall_units` (every unit sold, with the soldiers and hit points of the normal game's), `stonewall_events`
+  `stonewall_panel` (income, a role, the first step of every upgrade, the menus' pages, prices, by clicks), `stonewall_levels` (experience, points by clicks, ranks, gifts, a computer's
+  choice), `stonewall_voices` and `stonewall_warnings` ([unit-voices.md](unit-voices.md)), `stonewall_units` (every unit sold, with the soldiers and hit points of the normal game's), `stonewall_events`
   (every event, boss, reward, mission, the finale), `stonewall_normal_game`
   (repair from inside, reinforcement, retreat, crates), `stonewall_seats` (every headquarters' place and every road of a map),
   `stonewall_match` (a whole match with teammates), `stonewall_end` (the match's real end, won or lost, which the other cases keep away).
 - **Between two copies of the game** ([runtime-testing.md](runtime-testing.md#the-lan-match)): `--lan plain --stonewall` (everything the mode has) and
-  `--stonewall leave` (the guest's game is closed in the middle of the match).
+  `--stonewall leave` (the guest's game is closed in the middle of the match); `--stonewall lobby` only changes the sides there and back, for pictures of both.
 
 ### Runs of 2026-12-26
+
+After the owner's first match (backlog TASK-1), on the files as they are now:
+
+| What | Case | Runs |
+| --- | --- | --- |
+| The first page without a unit, the nine upgrades and their prices, the menus' eight pages turned by clicks, a locked unit's upgrade in its text, Back, the first page anew | `stonewall_panel` | US `T141016Z`, Wehrmacht `T132537Z` |
+| All 66 units of a side, with the soldiers and hit points of the normal game and every step bought | `stonewall_units` | US `T155303Z`, Wehrmacht `T155429Z` |
+| Experience by the worth of what falls, levels, points by clicks, ranks, gifts, a computer's choice | `stonewall_levels` | Wehrmacht `T135613Z`, US `T160535Z` |
+| Every event, boss, reward and mission and the finale; the enemy's shells never on his own men | `stonewall_events` | Wehrmacht `T160102Z`, US `T163537Z` |
+| A computer teammate: his lines and posts, the wounded filled up in 20 seconds, a tank mended in 70, help where a place is attacked, a person's squads left alone | `stonewall_allies` | `T171444Z`; red before it `T144833Z` |
+| Every headquarters' place and every road | `stonewall_seats` | Dawnville, Wehrmacht `T160825Z` |
+| Leaving a match while soldiers who drop their weapon stand in houses; those who fall in the open still leave it | `stonewall_leave` | Wehrmacht `T154757Z`, `T173037Z`, US `T154945Z`; red before them `T154339Z` |
+| All 66 units of a side answer, none without a voice | `stonewall_voices` | US on Boucamps `T171645Z`, Wehrmacht on Dawnville `T171934Z` ([unit-voices.md](unit-voices.md#proof)) |
+| **A whole match without a hand in it**, headquarters that can fall, four computers on Dawnville: held in wave 16 after 37 minutes, 295 enemies fallen, 42 squads lost before the last wave, 3 of 4 missions, one headquarters lost to the Spearhead, all four special buildings standing | `stonewall_match --part free` | `T164011Z` |
+| Four computers for six waves on the other maps, enemies fallen to squads lost, every building standing: Central Island 94 to 4, Boucamps 93 to 17, The Castle War 95 to 13 (all four buildings taken before the first wave; in the run before, `T170253Z`, a rush by a road nobody watched took the manor, and the church's guard sat in the tower beside it) | `stonewall_match --part 7t` | `T170757Z`, `T171133Z`, `T173151Z` |
+| Two machines and a computer | `--lan plain --stonewall` | whole `T161328Z` (in step, 8.0 of 8 frames a second, points spent by clicks on both), again on the final files with the sound on `T175832Z`, a person leaving `T162623Z`, the sides changed in the lobby `T165449Z` |
+
+`T163537Z` and `T164011Z` each had one fault besides: the game missed a small picture over a unit being helped (`mini_icons`), which the mod brings since; no later run misses any.
+
+**Four computers alone on Urban Battle**, waves meant for 2.4 people, no event but those of chance (`stonewall_match --part 13`):
+
+| At wave 13 | Enemies fallen | Own squads lost | Own squads left | Special buildings standing |
+| --- | --- | --- | --- | --- |
+| The game's AI leads them (`T071036Z`, the version of the owner's first match) | 160 at wave 12 | not counted | 18 | one of four |
+| A plan of their own, lines at the roads' ends (`T140050Z`) | 181 | not counted | 8 | none |
+| Lines before the houses (`T142547Z`) | 202 | 76 | 49 | three |
+| With strikes, before the wounded filled up (`T143943Z`, bosses and events of a harder order) | 205 | 124 | 36 | two |
+| The wounded fill up, tanks are mended, armor counts apart, the way to tanks first, no purchase of the game's AI (`T152845Z`) | 210 | 54 | 45 | all four, none below 85 % |
+
+What a match brings differs by chance, so that one match alone proves little; the last version also did all three missions by itself.
+
+The whole match of `T164011Z`, as each wave began:
+
+| Wave | Boss or event | Minute | Enemies fallen | Squads lost | Squads standing | Worth, own : enemy's and the next wave's | The worst special building | Headquarters |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | - | 1:01 | 0 | 0 | 17 | 32 : 15 | 100 % | 4 |
+| 2 | - | 2:43 | 8 | 0 | 24 | 44 : 20 | 100 % | 4 |
+| 3 | paratroopers | 4:32 | 24 | 0 | 32 | 51 : 34 | 100 % | 4 |
+| 4 | boss: assault | 6:21 | 46 | 2 | 38 | 61 : 23 | 100 % | 4 |
+| 5 | rockets | 8:49 | 59 | 2 | 47 | 83 : 27 | 100 % | 4 |
+| 6 | - | 10:59 | 76 | 8 | 43 | 65 : 30 | 100 % | 4 |
+| 7 | - | 13:27 | 94 | 11 | 44 | 68 : 36 | 100 % | 4 |
+| 8 | boss: command | 15:39 | 116 | 13 | 47 | 75 : 38 | 88 % | 4 |
+| 9 | night | 18:07 | 136 | 17 | 56 | 104 : 42 | 100 % | 4 |
+| 10 | - | 20:15 | 154 | 21 | 54 | 93 : 44 | 100 % | 4 |
+| 11 | - | 22:42 | 171 | 22 | 59 | 98 : 56 | 100 % | 4 |
+| 12 | boss: spearhead | 25:14 | 194 | 31 | 53 | 86 : 60 | 90 % | 4 |
+| 13 | - | 28:18 | 210 | 36 | 61 | 112 : 37 | 100 % | 3 |
+| 14 | rush | 30:24 | 235 | 38 | 61 | 120 : 38 | 99 % | 3 |
+| 15 | saboteurs | 32:19 | 257 | 40 | 60 | 123 : 35 | 99 % | 3 |
+| 16 | boss: ace | 34:38 | 274 | 42 | 59 | 112 : 12 | 98 % | 3 |
+
+Before the owner's first match, on the first version:
 
 | What | Case | Runs |
 | --- | --- | --- |
@@ -199,8 +338,9 @@ every place of a grid and tells which ground the game itself keeps closed.
 | A friend finds and joins the game under Operations and in the usual LAN list | two copies | `T054423Z`, `T084352Z` |
 
 **Not covered:** a match of several people on several PCs, and the balance as people feel it. Two computers alone lost to the waves meant for two people
-(`20261226T035755Z`), which is why a computer counts as 0.6 since. Four computers without any person held Urban Battle well until the eighth wave and lost ground
-from the ninth on, three special buildings by the thirteenth (`T071036Z`; the headquarters cannot fall in that case): they help people, they do not replace them.
+(`20261226T035755Z`), which is why a computer counts as 0.6 since. That number is from before the computers defended by a plan: now four of them hold sixteen waves without any
+person (`T164011Z`), so that a team with computers has it easier than the number says. How hard it should be is the owner's to say after the next match (`budget.computer`; in the lobby
+the Enemies row).
 
 ## Learned from the engine
 
@@ -236,6 +376,17 @@ from the ninth on, three special buildings by the thirteenth (`T071036Z`; the he
   Takeover"), and `Player_IsHuman` says no. No event tells a script of it: `Rule_AddPlayerEvent` takes only eight kinds, and `GE_PlayerDropped` is none of them.
 - Only squads with `squad_paradrop_ext` and soldiers with `paradrop_ext` can be dropped (`Util_Paradrop`).
 - Computer players' orders and the smart retreat run only in games with a win condition; the mode switches them on for itself.
+- **A script's `Cmd_ReinforceUnit` does nothing for a computer's squad**, inside a house, beside a headquarters or elsewhere; the same order fills a person's. `Cmd_InstantReinforceUnit`
+  works for both, anywhere and without a price, so the script has to ask for the place and take the price (`probe_stonewall_wounded`, run `20261226T145548Z`). Until that run the
+  teammates' weak squads waited beside their headquarters and went back as weak as they had come.
+- The game's AI buys a building's upgrades as add-ons (`COMPONENT_BuildAddOns`, which also buys the squads' packages), not as research: with `COMPONENT_BuildResearch` off it still spent
+  the teammates' manpower on random steps of the headquarters (run `20261226T152242Z`). The mode leaves the component on for the packages and takes the headquarters' upgrades from the
+  computers' cards (`ITEM_REMOVED`); `Player_CompleteUpgrade` gives them all the same.
+- **A computer's level is known to every machine, the computer itself to one.** `AI_IsEnabled` and `AI_GetDifficulty` ask the computer, so on the other machines of a network game the
+  first said no and the second ended with an error. The game's setup writes the level into the player on every machine; the engine module's `AI_GetDifficulty` answers with that where
+  the computer is another machine's (`scripts/templates/computer-level.asm`). The mode needs it: how often a teammate looks and buys goes by his level, on all machines at once.
+- With the strategy of the game's AI switched off its engineers mend nothing by themselves; `Cmd_Ability` with the squad's repair order works, on a vehicle and on a headquarters
+  (the same run): one engineer squad brings a Sherman from 30 % to 55 % in half a minute.
 
 ## The Operations module
 

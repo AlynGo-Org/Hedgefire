@@ -1,0 +1,123 @@
+-- Stonewall: a computer teammate's plan of defence (docs/stonewall.md, "Computer teammates"): he covers every road of the coming wave, his squads stand at their
+-- posts or in houses, a squad that has lost its men goes back, fills up and returns, a damaged tank is mended at home and returns, the nearest go where a
+-- building is attacked and come back, and the person's squads and orders are left alone.
+--
+--   python scripts/run-runtime-test.py stonewall_allies --map stonewall_urban_battle --race allies --enemy-race axis --allies 1 --ally-race allies --speed 4
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local me = Game_GetLocalPlayer()
+local steps, seen, mate = {}, {}, nil
+local UNITS = SW.race == "allies" and {line = "rifleman_squad", mg = "heavy_machine_gun_section", gun = "m1_57mm_at_squad", mortar = "mortar_section", engineer = "engineer_infantry", tank = "m4_sherman_squad"}
+	or {line = "volksgrenadier_squad", mg = "heavy_machine_gun_section", gun = "50mm_pak38", mortar = "mortar_section", engineer = "pioneer_squad", tank = "panzer_iv_squad"}
+local FOE = SW.race == "allies" and "sbps/races/axis/soldiers/volksgrenadier_squad.lua" or "sbps/races/allies/soldiers/rifleman_squad.lua"
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function wait_for(name, seconds, poll, run) table.insert(steps, {name = name, wait = 1, timeout = seconds, poll = poll, run = run}) end
+local function group(name) return SGroup_CreateIfNotFound("sg_ally_" .. name) end
+local function first(name) return SGroup_CountSpawned(group(name)) > 0 and SGroup_GetSpawnedSquadAt(group(name), 1) or nil end
+local function file(id) for i = 1, table.getn(DATA.sides[SW.race].units) do local unit = DATA.sides[SW.race].units[i] if unit.id == id then return unit.squad end end end
+local function make(player, name, id, count, place) for n = 1, count do Util_CreateSquads(player, group(name .. n), SW.Squad(file(id)), SW.At(SW.Near(place, 8)), nil, 1) end end
+local function here(squad) return SW.Place(Squad_GetPosition(squad)) end
+local function post_of(squad) return SW.PostOf(Squad_GetGameID(squad)) end
+-- While a step waits, what keeps it is told every fifteen seconds.
+local told = -100
+local function tell(what) if World_GetGameTime() >= told + 15 then told = World_GetGameTime() TZ_Log("info", what()) end end
+local function wounded(name)
+	local squad = first(name)
+	if squad == nil then return name .. " is gone" end
+	local record, place = post_of(squad), here(squad)
+	return string.format("%s at %.0f,%.0f: %d of %d men, health %.2f, state %s, inside %s, %.0f m from home, last filled %s, command %s", name, place[1], place[2], Squad_Count(squad), Squad_GetMax(squad),
+		Squad_GetHealthPercentage(squad), tostring(record ~= nil and record.state), tostring(Squad_IsInHoldEntity(squad)), SW.Distance(place, mate.home), tostring(record ~= nil and record.filled), tostring(Squad_GetActiveCommand(squad)))
+end
+local NAMES = {"line1", "line2", "line3", "line4", "line5", "line6", "mg1", "gun1", "mortar1", "engineer1", "tank1", "tank2"}
+local function at_post(name)
+	local squad = first(name)
+	local record = post_of(squad)
+	if record == nil then return false, "no record" end
+	if Squad_IsInHoldEntity(squad) then return true, "inside" end
+	if record.post == nil then return false, "no post" end
+	local far = SW.Distance(here(squad), record.post)
+	return far < 17, string.format("%.0f m", far)
+end
+local function all_at_posts()
+	local text, good = "", 0
+	for i = 1, table.getn(NAMES) do
+		if SGroup_CountSpawned(group(NAMES[i])) > 0 then
+			local ok, what = at_post(NAMES[i])
+			if ok then good = good + 1 end
+			text = text .. " " .. NAMES[i] .. " " .. what .. ";"
+		end
+	end
+	return good, text
+end
+
+add("start", 1, function() TZ_Log("info", "start") end)
+add("set-up", 2, function()
+	SW.next_at = 100000
+	for i = 1, SW.count do if not SW.players[i].human then mate = SW.players[i] end end
+	TZ_Check("a computer stands beside the person", mate ~= nil and SW.players[1].human, SW.count)
+	mate.pace = {100000, 2} -- he buys nothing here
+	Player_SetPopCapOverride(mate.id, 400) Player_SetPopCapOverride(me, 400)
+	SW.SetCapacity = function() end
+	mate.cap = 400
+	for name, count in pairs({line = 6, mg = 1, gun = 1, mortar = 1, engineer = 1, tank = 2}) do make(mate.id, name, UNITS[name], count, mate.home) end
+	make(me, "mine", UNITS.line, 2, SW.players[1].home)
+	Player_SetResource(mate.id, RT_Manpower, 400)
+end)
+add("mine stand", 12, function() for n = 1, 2 do seen["mine" .. n] = here(first("mine" .. n)) end end)
+wait_for("everyone at his post", 70, function() local good, text = all_at_posts() tell(function() return good .. " of 12:" .. text end) return good >= 11 end, function()
+	local good, text = all_at_posts()
+	TZ_Check("the squads stand at their posts or in houses", good >= 11, good .. " of 12:" .. text)
+	local covered, all = 0, table.getn(SW.plan.ways)
+	for i = 1, all do for n = 1, table.getn(SW.FrontsOf(mate.seat)) do if SW.FrontsOf(mate.seat)[n] == SW.plan.ways[i] then covered = covered + 1 end end end
+	TZ_Check("every road of the coming wave has its line", covered == all, covered .. " of " .. all)
+	Camera_FocusOnPosition(Squad_GetPosition(first("line2")), false)
+end)
+add("shot posts", 2, function() TZ_Capture("posts") end)
+-- The wounded.
+add("men fall", 1, function()
+	local squad = first("line2")
+	seen.full = Squad_Count(squad)
+	for n = 1, seen.full - 2 do Entity_Kill(Squad_EntityAt(squad, 0)) end
+	SGroup_SetAvgHealth(group("tank1"), 0.3)
+end)
+wait_for("they go back", 15, function() return post_of(first("line2")).state == "back" and post_of(first("tank1")).state == "back" end, function() TZ_Check("the weak squad and the damaged tank go back", true, Squad_Count(first("line2")) .. " men left") end)
+wait_for("filled up", 90, function() tell(function() return wounded("line2") end) return Squad_Count(first("line2")) >= seen.full end, function() TZ_Check("the squad fills up", Squad_Count(first("line2")) == seen.full, Squad_Count(first("line2")) .. " of " .. seen.full) end)
+wait_for("mended", 120, function() tell(function() return wounded("tank1") .. "; " .. wounded("engineer1") end) return Squad_GetHealthPercentage(first("tank1")) > 0.8 end, function() TZ_Check("the engineers mend the tank", Squad_GetHealthPercentage(first("tank1")) > 0.8, Squad_GetHealthPercentage(first("tank1"))) end)
+wait_for("both return", 60, function() return at_post("line2") and at_post("tank1") end, function() TZ_Check("both return to their posts", true, "") end)
+-- The alarm: the building farthest from his front is attacked.
+add("an attack", 1, function()
+	local worst, far = nil, 0
+	for i = 1, table.getn(SW.town) do
+		local near = 1000
+		for n = 1, table.getn(NAMES) do if first(NAMES[n]) ~= nil then near = math.min(near, SW.Distance(here(first(NAMES[n])), SW.town[i].place)) end end
+		if not SW.town[i].gone and near > far then worst, far = SW.town[i], near end
+	end
+	seen.attacked = worst
+	seen.alarms = SW.alarms or 0
+	-- More than who stands near can hold: otherwise nobody needs to come.
+	for n = 1, 7 do SW.Enter(FOE, SW.Near(SW.Toward(worst.place, SW.map.centre, -16), 6), worst.place, {role = "stand", class = "infantry", way = 1, step = 99}) end
+	TZ_Log("info", worst.id .. " is attacked, " .. string.format("%.0f", far) .. " m from the nearest of his squads")
+end)
+wait_for("help comes", 40, function()
+	local near = 0
+	for n = 1, table.getn(NAMES) do if first(NAMES[n]) ~= nil and SW.Distance(here(first(NAMES[n])), seen.attacked.place) < 34 then near = near + 1 end end
+	return near >= 2
+end, function() TZ_Check("the nearest squads go where a building is attacked", (SW.alarms or 0) > seen.alarms, (SW.alarms or 0) - seen.alarms .. " called") Camera_FocusOnPosition(SW.At(seen.attacked.place), false) end)
+add("shot alarm", 2, function() TZ_Capture("alarm") end)
+add("the enemy falls", 6, function() local squads = Player_GetSquads(SW.enemy) if SGroup_CountSpawned(squads) > 0 then SGroup_DestroyAllSquads(squads) end end)
+-- One may have fallen; the others are back but one, who may be on his way or mended.
+local function living() local count = 0 for n = 1, table.getn(NAMES) do if first(NAMES[n]) ~= nil then count = count + 1 end end return count end
+wait_for("back at the posts", 100, function() local good, text = all_at_posts() tell(function() return good .. " of " .. living() .. ":" .. text end) return good >= living() - 1 end, function() local good, text = all_at_posts() TZ_Check("and return afterwards", good >= living() - 1 and living() >= 9, good .. " of " .. living() .. ":" .. text) end)
+add("the person", 1, function()
+	local far = 0
+	for n = 1, 2 do far = math.max(far, SW.Distance(here(first("mine" .. n)), seen["mine" .. n])) end
+	TZ_Check("the person's squads were left alone", far < 6, string.format("%.1f m", far))
+	TZ_Check("no part of the scripts failed", SW.errors == 0, SW.errors .. " " .. tostring(SW.last_error))
+end)
+TZ_Run(steps)

@@ -1,0 +1,59 @@
+-- Probe: what the engine counts for a squad that destroys others (docs/stonewall.md, "The levels"): the kills by class and the experience, for a squad of each army,
+-- those of the normal game and the Stonewall mode's copies alike.
+--
+--   python scripts/run-runtime-test.py probe_squad_experience --map stonewall_boucamps_town --race axis --enemy-race allies
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+local SW = HedgefireSW
+local me = Game_GetLocalPlayer()
+local steps, sides = {}, {
+	axis = {"axis/soldiers/grenadier_squad", "axis/soldiers/hedgefire_sw_grenadier_squad", "axis_panzer_elite/soldiers/hedgefire_sw_tankbuster_anti_tank_squad", "axis/vehicles/hedgefire_sw_tiger_squad", "axis_panzer_elite/vehicles/hedgefire_sw_panther_ausfd_ts_squad"},
+	allies = {"allies/soldiers/rifleman_squad", "allies/soldiers/hedgefire_sw_rifleman_squad", "allies_commonwealth/soldiers/hedgefire_sw_hedgefire_bk_commando_squad", "allies/vehicles/hedgefire_sw_m26_pershing_heavy_tank_build", "allies_commonwealth/vehicles/hedgefire_sw_comet_squad"},
+}
+local prey = {
+	axis = {"allies/soldiers/rifleman_squad", "allies/vehicles/m8_greyhound_squad", "allies/vehicles/m4_sherman_squad"},
+	allies = {"axis/soldiers/volksgrenadier_squad", "axis_panzer_elite/vehicles/222_armored_car_squad", "axis/vehicles/panzer_iv_squad"},
+}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function one(i) return SGroup_CreateIfNotFound("sg_xp_" .. i) end
+local function tell(when, i, file)
+	local group = one(i)
+	if SGroup_CountSpawned(group) == 0 then return TZ_Log("info", when .. " " .. file .. ": gone") end
+	local squad = SGroup_GetSpawnedSquadAt(group, 1)
+	TZ_Log("info", string.format("%s %s: kills %d %d %d %d, experience %.2f, rank %d, health %.0f of %.0f", when, file, Squad_GetKillCount(squad, 0), Squad_GetKillCount(squad, 1), Squad_GetKillCount(squad, 2), Squad_GetKillCount(squad, 3),
+		Squad_GetVeterancyExperience(squad), Squad_GetVeterancyRank(squad), Squad_GetHealth(squad), Squad_GetHealthMax(squad)))
+end
+add("start", 1, function() TZ_Log("info", "start") SW.next_at = 100000 Player_SetPopCapOverride(me, 900) end)
+for i, file in ipairs(sides[SW.race]) do
+	add("put " .. i, 2, function()
+		local place = {SW.map.centre[1] - 30 + i * 12, SW.map.centre[2] - 10}
+		Util_CreateSquads(me, one(i), SW.Squad("sbps/races/" .. file .. ".lua"), SW.At(place), nil, 1)
+		SGroup_SetInvulnerable(one(i), true)
+		tell("new", i, file)
+	end)
+end
+for round = 1, 3 do
+	add("prey " .. round, 3, function()
+		for _, file in ipairs(prey[SW.race]) do
+			local group = SGroup_CreateIfNotFound("sg_xp_prey")
+			for n = 1, 3 do Util_CreateSquads(SW.enemy, group, SW.Squad("sbps/races/" .. file .. ".lua"), SW.At({SW.map.centre[1] - 30 + n * 20, SW.map.centre[2] + 14}), nil, 1) end
+			SGroup_SetAvgHealth(group, 0.3)
+		end
+	end)
+	add("fight " .. round, 25, function() for i, file in ipairs(sides[SW.race]) do tell("round " .. round, i, file) end end)
+end
+-- The rank a script gives, and the experience it adds.
+add("ranks", 1, function()
+	for i, file in ipairs(sides[SW.race]) do
+		if SGroup_CountSpawned(one(i)) > 0 then local squad = SGroup_GetSpawnedSquadAt(one(i), 1) Squad_IncreaseVeterancyRank(squad, 1, true) end
+	end
+end)
+add("ranks seen", 2, function() for i, file in ipairs(sides[SW.race]) do tell("a rank more", i, file) end end)
+add("special", 1, function() for i, file in ipairs(sides[SW.race]) do if SGroup_CountSpawned(one(i)) > 0 then UI_SetSquadSpecialLevel(SGroup_GetSpawnedSquadAt(one(i), 1), ({1, 9, 27, 63, 99})[i]) end end Camera_FocusOnPosition(SW.At(SW.map.centre), false) end)
+add("special shot", 2, function() TZ_Capture("levels") Misc_SelectSquad(SGroup_GetSpawnedSquadAt(one(2), 1), true) end)
+add("card shot", 3, function() TZ_Capture("card") end)
+add("end", 3, function() TZ_Check("the scripts ran", SW.errors == 0, tostring(SW.last_error)) end)
+TZ_Run(steps)

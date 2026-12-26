@@ -2,21 +2,50 @@
   "design": "docs/stonewall.md",
   "note": "The Stonewall mode of Hedgefire (owner, 2026-12-26): what the headquarters sells, the unlocks, the capacity steps, the roles, the rewards, the town's buildings and the economy. scripts/build-stonewall.js writes the attribute files, the strings, the icons and the script's tables from it; the maps are in config/stonewall-maps.json.",
   "prices_note": "A unit is [squad, unlock, manpower, fuel]; its place in the list is its place on the page. Manpower follows the stock mode's own prices where that mode sells the unit (Riflemen 30, Sherman 200, Tiger 400) and stands beside them for the others. The price is reached by adding to the price of each soldier and vehicle for the players of this mode alone (Modifier_Create in the script), so that reinforcement follows it. Health, damage and population are the normal game's.",
-  "cells": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12],
-  "pages": [
-    {"id": "soldiers", "cell": 1, "hotkey": "invasion_soldier_menu", "title": "Soldiers", "help": "The infantry that holds the line: riflemen, engineers, machine guns, mortars, a sniper."},
-    {"id": "vehicles", "cell": 2, "hotkey": "invasion_vehicle_menu", "title": "Vehicles", "help": "From the light car to the main battle tank."},
-    {"id": "elite", "cell": 3, "title": "Elite Infantry", "help": "Assault troops, tank hunters and officers."},
-    {"id": "support", "cell": 4, "title": "Support Weapons", "help": "Heavy machine guns, mortars and guns with a crew."},
-    {"id": "light", "cell": 5, "title": "Light Vehicles", "help": "Cars, carriers, half-tracks and light tanks."},
-    {"id": "heavy", "cell": 6, "title": "Heavy Armor and Artillery", "help": "Heavy tanks, assault guns and self-propelled artillery."}
+  "cells": [1, 2, 3, 4, 5, 6, 7, 8, 10],
+  "cells_note": "A page of a menu holds nine units; cell 9 is the way back (the engine's Back button), 11 the page before, 12 the page after (scripts/build-command-card.py).",
+  "menus": [
+    {"id": "infantry", "cell": 1, "hotkey": "invasion_soldier_menu", "title": "Infantry and Weapons", "help": "Soldiers, elite troops, machine guns, mortars and guns.", "pages": ["soldiers", "elite", "teams", "guns"]},
+    {"id": "vehicles", "cell": 2, "hotkey": "invasion_vehicle_menu", "title": "Vehicles", "help": "From the light car to the heaviest tank and the self-propelled guns.", "pages": ["light", "medium", "tanks", "heavy"]}
   ],
-  "line_cells": {"infantry": 7, "support": 8, "vehicles": 9, "armor": 10, "capacity": 11},
+  "menus_note": "The first page of the headquarters' card has no unit: two menus, four pages each. A menu's button opens its first page. The engine draws a page's button with the page's own icon and text, so the menu's button is a page of its own (after the eight) with the units of the first.",
+  "pages": [
+    {"id": "soldiers", "title": "Soldiers", "help": "The men who hold the line: riflemen, engineers, scouts and snipers."},
+    {"id": "elite", "title": "Elite Infantry", "help": "Assault troops and tank hunters."},
+    {"id": "teams", "title": "Machine Guns and Mortars", "help": "Heavy weapons that a team carries."},
+    {"id": "guns", "title": "Guns and Commanders", "help": "Anti-tank guns, howitzers and rocket launchers with their crews, and the officers."},
+    {"id": "light", "title": "Cars, Carriers and Half-tracks", "help": "Fast and light."},
+    {"id": "medium", "title": "Light Tanks and Tank Destroyers", "help": "Guns on wheels and light tracks."},
+    {"id": "tanks", "title": "Battle Tanks", "help": "The tanks that carry the fight."},
+    {"id": "heavy", "title": "Heavy Armor and Artillery", "help": "The heaviest tanks and the self-propelled guns."}
+  ],
+  "line_cells": {
+    "capacity": 3,
+    "supply": 4,
+    "infantry": 5,
+    "support": 6,
+    "vehicles": 7,
+    "armor": 8,
+    "arsenal": 9,
+    "academy": 10,
+    "field": 11
+  },
+  "line_cells_note": "The first page, after the skirmish game's buildings: everything there is an upgrade with steps. Cell 12 is the rally point. Until a role is chosen the four roles stand in the cells of the four unlocks.",
   "lines": {
     "infantry": {"title": "Infantry Training", "prices": [100, 125, 150, 175, 200]},
     "support": {"title": "Weapons Depot", "prices": [75, 100, 125, 150, 200]},
     "vehicles": {"title": "Motor Pool", "prices": [100, 125, 150, 200, 275]},
     "armor": {"title": "Armor Command", "prices": [250, 300, 350, 400, 450]}
+  },
+  "ladders": {
+    "note": "Upgrades with steps that open no unit, for both sides: the supply line (the skirmish game's Supply Yard), the drill school and the field services. The arsenal is each side's own (sides.*.arsenal): what the normal game researches in its armories.",
+    "supply": {"title": "Supply Line", "prices": [100, 150, 225, 300, 400], "income": {"manpower": 12, "munition": 4, "fuel": 2}},
+    "academy": {"title": "Drill School", "prices": [100, 175, 250, 350, 450], "levels": 3},
+    "field": {"title": "Field Services", "prices": [100, 125, 225], "help": [
+      "Medics at the headquarters heal the soldiers near it.",
+      "Mechanics at the headquarters repair the vehicles near it.",
+      "The medics and the mechanics of the headquarters reach twice as far."
+    ]}
   },
   "unlock_seconds": 4,
   "capacity": {
@@ -24,9 +53,50 @@
     "add": 10,
     "prices": [100, 150, 200, 250, 300, 350, 400, 425, 450, 475, 500, 500],
     "steps_by_players": [12, 8, 6, 5],
-    "start_by_players": [40, 40, 35, 35],
-    "icon": "abilities/ability_increase_pop_cap"
+    "start_by_players": [40, 40, 35, 35]
   },
+  "roles": {
+    "note": "Chosen once, free, on the headquarters' panel before its unlocks appear: prices and one tool, never health.",
+    "list": [
+      {
+        "id": "engineer",
+        "cell": 5,
+        "title": "Role: Engineer",
+        "help": "Engineers, support weapons and guns cost 25 % less. Tool: Repair Crews mend the town's buildings and headquarters.",
+        "discount": 0.75,
+        "for": ["engineers", "support"],
+        "tool": "repair"
+      },
+      {
+        "id": "gunner",
+        "cell": 6,
+        "title": "Role: Gunner",
+        "help": "Mortars, guns and self-propelled artillery cost 25 % less. Tool: an artillery battery outside the map.",
+        "discount": 0.75,
+        "for": ["artillery"],
+        "tool": "barrage"
+      },
+      {
+        "id": "armor",
+        "cell": 7,
+        "title": "Role: Armor",
+        "help": "Vehicles and tanks cost 15 % less, in manpower and fuel. Tool: a fuel delivery.",
+        "discount": 0.85,
+        "for": ["vehicles"],
+        "tool": "fuel"
+      },
+      {
+        "id": "medic",
+        "cell": 8,
+        "title": "Role: Medic",
+        "help": "Infantry, and its reinforcement, costs 25 % less. Tool: a replacement squad at once.",
+        "discount": 0.75,
+        "for": ["infantry"],
+        "tool": "squad"
+      }
+    ]
+  },
+  "research_note": "sides.*.research: what each side's players have from the beginning; sides.*.arsenal: the steps of the arsenal. The Wehrmacht's bought veterancy (veteran_infantry_1 to 5 and the others) has no place here: a unit's levels give what its ranks gave (docs/stonewall.md, The levels).",
   "sides": {
     "us": {
       "race": "allies",
@@ -39,107 +109,103 @@
         "title": "Allied Headquarters",
         "help": "Sells the units of the US Army and the British Army, and the unlocks that open them. Lose every headquarters and every special building of the town, and the town is lost."
       },
-      "page_icons": {
-        "soldiers": "buildings/building_allied_barracks",
-        "vehicles": "buildings/building_allied_tank_depot",
-        "elite": "units/unit_allied_ranger",
-        "support": "vehicles/vehicle_allied_57mm_towed_gun",
-        "light": "vehicles/vehicle_allied_m8_greyhound",
-        "heavy": "vehicles/vehicle_allied_pershing"
-      },
       "units": {
         "soldiers": [
           ["allies/soldiers/engineer_infantry", "", 105, 0],
           ["allies/soldiers/rifleman_squad", "", 30, 0],
           ["allies_commonwealth/soldiers/tommy_squad", "", 40, 0],
-          ["allies/soldiers/heavy_machine_gun_section", "support:1", 30, 0],
-          ["allies/soldiers/mortar_section", "support:1", 45, 0],
-          ["allies/soldiers/sniper_squad", "infantry:1", 60, 0],
           ["allies_commonwealth/soldiers/sapper_squad", "infantry:1", 65, 0],
           ["allies/soldiers/recon_squad", "infantry:1", 30, 0],
+          ["allies/soldiers/sniper_squad", "infantry:1", 60, 0],
           ["allies_commonwealth/soldiers/lieutenant", "infantry:2", 40, 0],
-          ["allies/soldiers/engineer_repair", "vehicles:2", 60, 0],
-          ["allies_commonwealth/soldiers/hedgefire_bk_tommy_squad_canadian", "infantry:2", 50, 0]
-        ],
-        "vehicles": [
-          ["allies/vehicles/jeep_squad", "", 50, 0],
-          ["allies/vehicles/m1_57mm_at_squad", "vehicles:2", 150, 0],
-          ["allies/vehicles/m8_greyhound_squad", "vehicles:1", 100, 10],
-          ["allies/vehicles/m3_halftrack_squad", "vehicles:2", 70, 0],
-          ["allies/vehicles/m10_tank_destroyer", "vehicles:4", 175, 15],
-          ["allies/vehicles/m18_hellcat_squad", "vehicles:4", 185, 15],
-          ["allies/vehicles/m4_sherman_squad", "vehicles:5", 200, 25],
-          ["allies_commonwealth/vehicles/cromwell_squad", "vehicles:5", 200, 25],
-          ["allies/vehicles/m4a3_sherman_squad", "armor:1", 240, 30],
-          ["allies_commonwealth/vehicles/sherman_firefly_squad", "armor:2", 250, 35],
-          ["allies/vehicles/m26_pershing_heavy_tank_build", "armor:5", 350, 70]
+          ["allies_commonwealth/soldiers/hedgefire_bk_tommy_squad_canadian", "infantry:2", 50, 0],
+          ["allies/soldiers/engineer_repair", "vehicles:2", 60, 0]
         ],
         "elite": [
           ["allies/soldiers/ranger_team_build", "infantry:2", 75, 0],
-          ["allies/soldiers/airborne_infantry", "infantry:3", 80, 0],
           ["allies/soldiers/ranger_team_at", "infantry:2", 75, 0],
+          ["allies/soldiers/airborne_infantry", "infantry:3", 80, 0],
           ["allies_commonwealth/soldiers/tommy_assault_squad", "infantry:3", 60, 0],
           ["allies/soldiers/engineer_infantry_combat", "infantry:3", 80, 0],
           ["allies_commonwealth/soldiers/hedgefire_bk_commando_squad", "infantry:4", 90, 0],
           ["allies_commonwealth/soldiers/commando_lee_enfield_squad", "infantry:4", 90, 0],
           ["allies_commonwealth/soldiers/sapper_re_squad_build", "infantry:4", 90, 0],
-          ["allies_commonwealth/soldiers/hedgefire_bk_commando_piat_squad", "infantry:5", 90, 0],
-          ["allies/soldiers/hedgefire_bk_command_platoon", "infantry:5", 90, 0],
-          ["allies_commonwealth/soldiers/commando_captain_squad", "infantry:5", 90, 0]
+          ["allies_commonwealth/soldiers/hedgefire_bk_commando_piat_squad", "infantry:5", 90, 0]
         ],
-        "support": [
-          ["allies/vehicles/m3_37mm_at_squad", "support:1", 90, 0],
+        "teams": [
+          ["allies/soldiers/heavy_machine_gun_section", "support:1", 30, 0],
+          ["allies/soldiers/mortar_section", "support:1", 45, 0],
           ["allies/soldiers/heavy_machine_gun_section_82nd", "support:2", 40, 0],
           ["allies/soldiers/heavy_machine_gun_section_m2hb", "support:2", 45, 0],
           ["allies/soldiers/mortar_section_m1_81mm", "support:2", 60, 0],
           ["allies_commonwealth/soldiers/hedgefire_bk_commando_hmg_squad", "support:3", 45, 0],
+          ["allies_commonwealth/soldiers/mortar_4_2_inch", "support:4", 90, 0],
+          ["allies/soldiers/hedgefire_elite_mortar_section", "support:5", 120, 0]
+        ],
+        "guns": [
+          ["allies/vehicles/m3_37mm_at_squad", "support:1", 90, 0],
+          ["allies/vehicles/m1_57mm_at_squad", "support:2", 150, 0],
           ["allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder", "support:3", 150, 0],
           ["allies/vehicles/m1a1_75mm_howitzer_squad", "support:3", 160, 0],
-          ["allies_commonwealth/soldiers/mortar_4_2_inch", "support:4", 90, 0],
           ["allies/vehicles/m5_76mm_at_squad", "support:4", 210, 0],
-          ["allies/soldiers/hedgefire_elite_mortar_section", "support:5", 120, 0],
-          ["allies_commonwealth/vehicles/cw_towed_at_gun_squad", "support:5", 260, 0]
+          ["allies_commonwealth/vehicles/cw_towed_at_gun_squad", "support:5", 260, 0],
+          ["allies/soldiers/hedgefire_bk_command_platoon", "infantry:5", 90, 0],
+          ["allies_commonwealth/soldiers/commando_captain_squad", "infantry:5", 90, 0]
         ],
         "light": [
+          ["allies/vehicles/jeep_squad", "", 50, 0],
           ["allies/vehicles/jeep_50cal_armored_squad", "vehicles:1", 70, 0],
           ["allies_commonwealth/vehicles/bren_carrier_squad", "vehicles:1", 80, 0],
-          ["allies_commonwealth/vehicles/bren_carrier_wasp_squad", "vehicles:2", 90, 0],
+          ["allies/vehicles/m8_greyhound_squad", "vehicles:1", 100, 10],
           ["allies/vehicles/m20_command_vehicle_squad", "vehicles:2", 80, 0],
+          ["allies/vehicles/m3_halftrack_squad", "vehicles:2", 70, 0],
+          ["allies_commonwealth/vehicles/bren_carrier_wasp_squad", "vehicles:2", 90, 0],
           ["allies/vehicles/m16_halftrack_squad", "vehicles:3", 120, 10],
+          ["allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad", "vehicles:3", 130, 0]
+        ],
+        "medium": [
           ["allies/vehicles/m3_halftrack_t48_squad", "vehicles:3", 130, 0],
-          ["allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad", "vehicles:3", 130, 0],
           ["allies/vehicles/stuart_squad", "vehicles:3", 130, 0],
-          ["allies/vehicles/jeep_calliope_squad", "vehicles:4", 110, 5],
           ["allies/vehicles/m24_chaffee_squad", "vehicles:4", 160, 10],
-          ["allies/vehicles/m8_scott_squad", "vehicles:5", 160, 15]
+          ["allies/vehicles/jeep_calliope_squad", "vehicles:4", 110, 5],
+          ["allies/vehicles/m10_tank_destroyer", "vehicles:4", 175, 15],
+          ["allies/vehicles/m18_hellcat_squad", "vehicles:4", 185, 15],
+          ["allies/vehicles/m8_scott_squad", "vehicles:5", 160, 15],
+          ["allies/vehicles/m21_halftrack_squad", "armor:1", 150, 15],
+          ["allies/vehicles/m36_jackson_tank_destroyer", "armor:3", 280, 45]
+        ],
+        "tanks": [
+          ["allies/vehicles/m4_sherman_squad", "vehicles:5", 200, 25],
+          ["allies_commonwealth/vehicles/cromwell_squad", "vehicles:5", 200, 25],
+          ["allies/vehicles/m4a3_sherman_squad", "armor:1", 240, 30],
+          ["allies_commonwealth/vehicles/churchill_build_squad", "armor:1", 220, 25],
+          ["allies_commonwealth/vehicles/sherman_firefly_squad", "armor:2", 250, 35],
+          ["allies/vehicles/m4a3e8_sherman_squad", "armor:2", 270, 40],
+          ["allies/vehicles/m4a3e2_jumbo_sherman_squad", "armor:3", 290, 50],
+          ["allies_commonwealth/vehicles/comet_squad", "armor:4", 300, 55],
+          ["allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad", "armor:4", 310, 55]
         ],
         "heavy": [
-          ["allies_commonwealth/vehicles/churchill_build_squad", "armor:1", 220, 25],
-          ["allies/vehicles/m21_halftrack_squad", "armor:1", 150, 15],
-          ["allies/vehicles/m4a3e8_sherman_squad", "armor:2", 270, 40],
           ["allies/vehicles/m4_sherman105_armor_squad", "armor:2", 270, 40],
-          ["allies/vehicles/m4a3e2_jumbo_sherman_squad", "armor:3", 290, 50],
-          ["allies/vehicles/m36_jackson_tank_destroyer", "armor:3", 280, 45],
           ["allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad", "armor:3", 260, 40],
-          ["allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad", "armor:4", 310, 55],
-          ["allies_commonwealth/vehicles/comet_squad", "armor:4", 300, 55],
           ["allies/vehicles/m4_sherman_squad_calliope", "armor:4", 320, 65],
+          ["allies/vehicles/m26_pershing_heavy_tank_build", "armor:5", 350, 70],
           ["allies/vehicles/priest_infantry_squad", "armor:5", 330, 70]
         ]
       },
-      "research": {
-        "start": [],
-        "infantry": [
-          ["allies/armory_throw_grenade"],
-          ["allies/armory_use_stickybomb", "allies/weapon_package_bar"],
-          ["allies/armory_satchel_charge", "allies/armory_mines_m1a1"],
-          ["allies/armory_m9_m6a3c"],
-          ["allies/hedgefire_replacement_depot"]
-        ],
-        "support": [[], ["allies/armory_infantry_weapon_price"], [], ["allies/armory_airborne_weapon_price"], []],
-        "vehicles": [[], [], ["allies/armory_upgrade_smoke_screen"], ["allies/research/tank_depot_upgrade"], ["allies/armory_advanced_self_repair"]],
-        "armor": [["allies/armory_76mm_upgrade"], ["allies/armory_hvss"], [], [], []]
-      }
+      "research": [],
+      "arsenal": [
+        {"title": "Hand Grenades", "price": 60, "research": ["allies/armory_throw_grenade"], "help": "Riflemen throw fragmentation grenades."},
+        {"title": "Sticky Bombs", "price": 75, "research": ["allies/armory_use_stickybomb"], "help": "Riflemen stop tanks with sticky bombs."},
+        {"title": "Automatic Rifles", "price": 100, "research": ["allies/weapon_package_bar", "allies/armory_infantry_weapon_price"], "help": "Riflemen may buy the BAR, and the infantry's weapons cost less."},
+        {"title": "Demolitions", "price": 100, "research": ["allies/armory_satchel_charge", "allies/armory_mines_m1a1"], "help": "Satchel charges and M1A1 mines."},
+        {"title": "Smoke Launchers", "price": 100, "research": ["allies/armory_upgrade_smoke_screen"], "help": "Tanks hide behind smoke."},
+        {"title": "Rocket Launchers", "price": 125, "research": ["allies/armory_m9_m6a3c", "allies/armory_airborne_weapon_price"], "help": "The later rockets of the Rangers, and cheaper weapons for the paratroopers."},
+        {"title": "76 mm Guns", "price": 175, "research": ["allies/armory_76mm_upgrade"], "help": "Shermans may carry the long 76 mm gun."},
+        {"title": "HVSS Suspension", "price": 175, "research": ["allies/armory_hvss"], "help": "The later suspension of the Shermans."},
+        {"title": "Tank Depot", "price": 150, "research": ["allies/research/tank_depot_upgrade", "allies/armory_advanced_self_repair"], "help": "What the Tank Depot researches, and crews who mend their own tanks."},
+        {"title": "Replacement Depot", "price": 150, "research": ["allies/hedgefire_replacement_depot"], "help": "Squads fill up by themselves beside the headquarters and in the special buildings."}
+      ]
     },
     "axis": {
       "race": "axis",
@@ -151,43 +217,19 @@
         "title": "German Headquarters",
         "help": "Sells the units of the Wehrmacht and the Panzer Elite, and the unlocks that open them. Lose every headquarters and every special building of the town, and the town is lost."
       },
-      "page_icons": {
-        "soldiers": "buildings/building_axis_battalion_support_center",
-        "vehicles": "vehicles/vehicle_axis_puma",
-        "elite": "units/unit_axis_stormtrooper",
-        "support": "vehicles/vehicle_axis_pak38",
-        "light": "vehicles/vehicle_pnze_armoured_car",
-        "heavy": "vehicles/vehicle_axis_tiger"
-      },
       "units": {
         "soldiers": [
           ["axis/soldiers/pioneer_squad", "", 70, 0],
           ["axis/soldiers/volksgrenadier_squad", "", 35, 0],
           ["axis_panzer_elite/soldiers/panzer_grenadier_squad", "", 45, 0],
-          ["axis/soldiers/heavy_machine_gun_section", "support:1", 30, 0],
-          ["axis/soldiers/mortar_section", "support:1", 45, 0],
-          ["axis/soldiers/sniper", "infantry:1", 60, 0],
-          ["axis/soldiers/grenadier_squad", "infantry:1", 90, 0],
           ["axis/soldiers/volksstrum_squad", "infantry:1", 25, 0],
           ["axis/soldiers/aufklaerer_squad", "infantry:1", 30, 0],
-          ["axis/soldiers/officer_squad", "infantry:2", 50, 0],
-          ["axis/soldiers/feldarzt_squad_triage", "infantry:2", 45, 0]
-        ],
-        "vehicles": [
-          ["axis/vehicles/motorcycle_squad", "", 50, 0],
-          ["axis/vehicles/halftrack_squad", "vehicles:1", 75, 0],
-          ["axis/vehicles/sdkfz_234_armoured_car_squad", "vehicles:1", 130, 0],
-          ["axis_panzer_elite/vehicles/marderiii_squad", "vehicles:4", 170, 15],
-          ["axis/vehicles/stug_iv_squad", "vehicles:4", 200, 20],
-          ["axis_panzer_elite/vehicles/panzer_iv_squad_stubby", "vehicles:4", 210, 20],
-          ["axis/vehicles/panzer_iv_squad", "vehicles:5", 250, 25],
-          ["axis/vehicles/ostwind_flak_panzer_squad", "vehicles:5", 220, 20],
-          ["axis_panzer_elite/vehicles/hetzer_squad_build_pe", "vehicles:5", 220, 25],
-          ["axis/vehicles/panther_squad", "armor:3", 300, 55],
-          ["axis/vehicles/tiger_squad", "armor:4", 400, 80]
+          ["axis/soldiers/grenadier_squad", "infantry:1", 90, 0],
+          ["axis/soldiers/sniper", "infantry:1", 60, 0],
+          ["axis/soldiers/feldarzt_squad_triage", "infantry:2", 45, 0],
+          ["axis/soldiers/panzerabwehr_squad", "infantry:2", 95, 0]
         ],
         "elite": [
-          ["axis/soldiers/panzerabwehr_squad", "infantry:2", 95, 0],
           ["axis/soldiers/panzerbusche39_at_squad", "infantry:2", 65, 0],
           ["axis/soldiers/stormtrooper_squad_barracks", "infantry:3", 110, 0],
           ["axis/soldiers/stormtrooper_urban_squad", "infantry:3", 110, 0],
@@ -196,71 +238,81 @@
           ["axis_panzer_elite/soldiers/tankbuster_anti_infantry_squad", "infantry:4", 72, 0],
           ["axis_panzer_elite/soldiers/panzer_grenadier_ts_squad", "infantry:4", 90, 0],
           ["axis/soldiers/knights_cross_holder", "infantry:5", 120, 0],
-          ["axis_panzer_elite/soldiers/hauptsturmfuehrer_squad", "infantry:5", 100, 0],
           ["axis_panzer_elite/soldiers/panzer_falschirmjager", "infantry:5", 100, 0]
         ],
-        "support": [
-          ["axis/vehicles/37mm_pak36", "support:1", 95, 0],
-          ["axis/vehicles/50mm_pak38", "support:2", 150, 0],
+        "teams": [
+          ["axis/soldiers/heavy_machine_gun_section", "support:1", 30, 0],
+          ["axis/soldiers/mortar_section", "support:1", 45, 0],
           ["axis_panzer_elite/soldiers/heavy_machine_gun_pe_section", "support:2", 35, 0],
           ["axis_panzer_elite/soldiers/hedgefire_bk_mortar_section", "support:2", 40, 0],
+          ["axis_panzer_elite/soldiers/sniper_pe_squad", "support:3", 65, 0],
+          ["axis_panzer_elite/soldiers/mortar_120mm_pe_section", "support:4", 100, 0]
+        ],
+        "guns": [
+          ["axis/vehicles/37mm_pak36", "support:1", 95, 0],
+          ["axis/vehicles/50mm_pak38", "support:2", 150, 0],
           ["axis/vehicles/75mm_leig18", "support:3", 160, 0],
           ["axis/vehicles/150mm_nebelwerfer", "support:3", 175, 0],
-          ["axis_panzer_elite/soldiers/sniper_pe_squad", "support:3", 65, 0],
-          ["axis_panzer_elite/soldiers/mortar_120mm_pe_section", "support:4", 100, 0],
           ["axis/vehicles/75mm_pak40", "support:4", 220, 0],
           ["axis_panzer_elite/vehicles/210mm_nebelwerfer", "support:5", 260, 0],
-          ["axis/vehicles/88mm_pak43", "support:5", 320, 0]
+          ["axis/vehicles/88mm_pak43", "support:5", 320, 0],
+          ["axis/soldiers/officer_squad", "infantry:2", 50, 0],
+          ["axis_panzer_elite/soldiers/hauptsturmfuehrer_squad", "infantry:5", 100, 0]
         ],
         "light": [
+          ["axis/vehicles/motorcycle_squad", "", 50, 0],
           ["axis/vehicles/axis_schwimmwagen", "vehicles:1", 50, 0],
           ["axis_panzer_elite/vehicles/221_armoured_car_squad", "vehicles:1", 60, 0],
+          ["axis/vehicles/halftrack_squad", "vehicles:1", 75, 0],
+          ["axis/vehicles/sdkfz_234_armoured_car_squad", "vehicles:1", 130, 0],
           ["axis_panzer_elite/vehicles/222_armored_car_squad", "vehicles:2", 100, 0],
           ["axis_panzer_elite/vehicles/250_light_halftrack_squad", "vehicles:2", 80, 0],
           ["axis/vehicles/halftrack_squad_flak38", "vehicles:2", 110, 0],
-          ["axis_panzer_elite/vehicles/250_mortar_halftrack_squad", "vehicles:3", 120, 0],
+          ["axis_panzer_elite/vehicles/250_mortar_halftrack_squad", "vehicles:3", 120, 0]
+        ],
+        "medium": [
           ["axis/vehicles/hedgefire_bk_halftrack_squad_flammenwerfer", "vehicles:3", 130, 0],
           ["axis/vehicles/halftrack_squad_kwk37", "vehicles:3", 140, 0],
           ["axis_panzer_elite/vehicles/hotchkiss_squad", "vehicles:3", 140, 5],
+          ["axis_panzer_elite/vehicles/marderiii_squad", "vehicles:4", 170, 15],
           ["axis/vehicles/sdkfz_234_puma_squad", "vehicles:4", 180, 10],
-          ["axis_panzer_elite/vehicles/234_4_pak40_squad", "vehicles:5", 190, 15]
+          ["axis_panzer_elite/vehicles/234_4_pak40_squad", "vehicles:5", 190, 15],
+          ["axis/vehicles/ostwind_flak_panzer_squad", "vehicles:5", 220, 20],
+          ["axis_panzer_elite/vehicles/hetzer_squad_build_pe", "vehicles:5", 220, 25],
+          ["axis/vehicles/hedgefire_bk_halftrack_squad_stuka", "armor:1", 240, 35]
         ],
-        "heavy": [
+        "tanks": [
+          ["axis/vehicles/stug_iv_squad", "vehicles:4", 200, 20],
+          ["axis_panzer_elite/vehicles/panzer_iv_squad_stubby", "vehicles:4", 210, 20],
+          ["axis/vehicles/panzer_iv_squad", "vehicles:5", 250, 25],
           ["axis/vehicles/panzer_iv_ausf_h_squad", "armor:1", 270, 30],
           ["axis_panzer_elite/vehicles/jagdpanzer_iv_squad", "armor:1", 260, 35],
-          ["axis/vehicles/hedgefire_bk_halftrack_squad_stuka", "armor:1", 240, 35],
           ["axis/vehicles/stup_iv_blitz", "armor:2", 290, 45],
+          ["axis/vehicles/panther_squad", "armor:3", 300, 55],
+          ["axis_panzer_elite/vehicles/panther_ausfd_ts_squad", "armor:3", 330, 60],
+          ["axis/vehicles/tiger_squad", "armor:4", 400, 80]
+        ],
+        "heavy": [
           ["axis/vehicles/panzerwerfer42_squad", "armor:2", 250, 40],
           ["axis_panzer_elite/vehicles/wespe_squad", "armor:2", 270, 50],
-          ["axis_panzer_elite/vehicles/panther_ausfd_ts_squad", "armor:3", 330, 60],
           ["axis_panzer_elite/vehicles/jagdpanther_squad_build_pe", "armor:4", 370, 75],
           ["axis/vehicles/sturmtiger_squad", "armor:4", 400, 90],
           ["axis_panzer_elite/vehicles/jagdtiger_squad", "armor:5", 460, 100],
           ["axis/vehicles/hedgefire_bk_tiger_ace_squad", "armor:5", 480, 110]
         ]
       },
-      "research": {
-        "start": ["axis/research/phase_2", "axis/research/phase_3", "axis/research/phase_4"],
-        "infantry": [
-          ["axis/veteran_infantry_1", "axis_pe/struktur_armaments_upgrade"],
-          ["axis/veteran_infantry_2", "axis_pe/upgrade_incendiary_grenade", "axis_pe/upgrade_at_grenade"],
-          ["axis/veteran_infantry_3", "axis_pe/pgrenadier_upgrade_b2u1", "axis/sprengladungen"],
-          ["axis/hedgefire_veteran_infantry_4", "axis_pe/upgrade_vet_sgt"],
-          ["axis/hedgefire_veteran_infantry_5", "axis/hedgefire_replacement_depot"]
-        ],
-        "support": [["axis/veteran_support_1"], ["axis/veteran_support_2"], ["axis/veteran_support_3"], ["axis/hedgefire_veteran_support_4"], ["axis/hedgefire_veteran_support_5"]],
-        "vehicles": [["axis/veteran_vehicle_1"], ["axis/veteran_vehicle_2", "axis_pe/upgrade_advanced_repair"], ["axis/veteran_vehicle_3", "axis_pe/gebaude_heavy_arms_upgrade"], ["axis/hedgefire_veteran_vehicle_4"], ["axis/hedgefire_veteran_vehicle_5"]],
-        "armor": [["axis/veteran_tank_1"], ["axis/veteran_tank_2"], ["axis/veteran_tank_3"], ["axis/hedgefire_veteran_tank_4"], ["axis/hedgefire_veteran_tank_5"]]
-      }
+      "research": ["axis/research/phase_2", "axis/research/phase_3", "axis/research/phase_4"],
+      "arsenal": [
+        {"title": "Armaments", "price": 60, "research": ["axis_pe/struktur_armaments_upgrade"], "help": "The Panzer Elite's first weapons."},
+        {"title": "Incendiary Grenades", "price": 75, "research": ["axis_pe/upgrade_incendiary_grenade"], "help": "Panzer Grenadiers burn a position out."},
+        {"title": "Anti-Tank Grenades", "price": 100, "research": ["axis_pe/upgrade_at_grenade"], "help": "Panzer Grenadiers stop tanks with thrown charges."},
+        {"title": "Demolitions", "price": 100, "research": ["axis/sprengladungen"], "help": "Bundled charges."},
+        {"title": "Grenadier Weapons", "price": 125, "research": ["axis_pe/pgrenadier_upgrade_b2u1"], "help": "Heavier weapons for the Panzer Grenadiers."},
+        {"title": "Veteran Sergeants", "price": 150, "research": ["axis_pe/upgrade_vet_sgt"], "help": "An experienced sergeant leads each squad of Panzer Grenadiers."},
+        {"title": "Heavy Arms", "price": 175, "research": ["axis_pe/gebaude_heavy_arms_upgrade"], "help": "What the Panzer Elite's heavy weapons ask for."},
+        {"title": "Advanced Repair", "price": 150, "research": ["axis_pe/upgrade_advanced_repair"], "help": "Crews and engineers mend vehicles better."},
+        {"title": "Replacement Depot", "price": 150, "research": ["axis/hedgefire_replacement_depot"], "help": "Squads fill up by themselves beside the headquarters and in the special buildings."}
+      ]
     }
-  },
-  "roles": {
-    "note": "Chosen once, free, on the headquarters' panel before its unlocks appear: prices and one tool, never health.",
-    "list": [
-      {"id": "engineer", "cell": 7, "title": "Role: Engineer", "help": "Engineers, support weapons and guns cost 25 % less. Tool: Repair Crews mend the town's buildings and headquarters.", "icon": {"us": "units/unit_allied_engineer", "axis": "units/unit_axis_pioneer"}, "discount": 0.75, "for": ["engineers", "support"], "tool": "repair"},
-      {"id": "gunner", "cell": 8, "title": "Role: Gunner", "help": "Mortars, guns and self-propelled artillery cost 25 % less. Tool: an artillery battery outside the map.", "icon": {"us": "abilities/ability_allied_barrage_howitzer", "axis": "vehicles/vehicle_axis_nebelwerfer"}, "discount": 0.75, "for": ["artillery"], "tool": "barrage"},
-      {"id": "armor", "cell": 9, "title": "Role: Armor", "help": "Vehicles and tanks cost 15 % less, in manpower and fuel. Tool: a fuel delivery.", "icon": {"us": "vehicles/vehicle_allied_m4_sherman", "axis": "vehicles/vehicle_axis_panzer_iv"}, "discount": 0.85, "for": ["vehicles"], "tool": "fuel"},
-      {"id": "medic", "cell": 10, "title": "Role: Medic", "help": "Infantry, and its reinforcement, costs 25 % less. Tool: a replacement squad at once.", "icon": {"us": "buildings/building_allied_barracks", "axis": "units/unit_axis_medic"}, "discount": 0.75, "for": ["infantry"], "tool": "squad"}
-    ]
   }
 }

@@ -156,10 +156,12 @@ function SW.TakeReward(player, kind)
 	print("Hedgefire Stonewall: seat " .. player.seat .. " takes " .. kind)
 end
 
--- The reward's battery shells the first places of the wave's roads, where the enemy assembles.
+-- The reward's battery shells the first places of the wave's roads, where the enemy assembles. It says so each time: unannounced, the owner took its
+-- shells for the enemy's own (2026-12-26).
 function SW.FireBattery(ways)
 	if SW.battery == nil then return end
 	SW.battery.waves = SW.battery.waves - 1
+	SW.Tell(TEXT.battery_fires, SW.Text(TEXT.battery_fires_text, SW.Number(SW.battery.waves)), SW.map.ways[ways[1]].points[1], 20)
 	for i = 1, table.getn(ways) do
 		if i <= 3 then
 			local points = SW.map.ways[ways[i]].points
@@ -213,7 +215,12 @@ function SW.Press(button, seat)
 		SW.mending = SW.time + 20
 	elseif button == "tool_barrage" then
 		local place = SW.SeenEnemies(player)
-		if place ~= nil then SW.Shell(place, 8, 8, 2, player.id, SW.own.shells) else SW.Pay(player, 0, 100, 0) end
+		if place ~= nil then
+			SW.Shell(place, 8, 8, 2, player.id, SW.own.shells)
+			SW.Tell(TEXT.barrage_fires, TEXT.barrage_fires_text, place, 10)
+		else
+			SW.Pay(player, 0, 100, 0)
+		end
 	elseif button == "tool_fuel" then
 		SW.Pay(player, 0, 0, 40)
 	elseif button == "tool_squad" then
@@ -273,18 +280,19 @@ function SW.StartMission(number)
 	local mission = {kind = kind, way = way, place = place, player = player, ends = SW.time + MISSION_SECONDS, group = SGroup_CreateIfNotFound("sg_hedgefire_sw_mission")}
 	SGroup_Clear(mission.group)
 	if kind == "rescue" then
-		-- The squad is the player's from the first moment, but waits for him: it cannot be ordered, nor destroyed by its besiegers.
+		-- The squad is the player's from the first moment, but waits for him: it cannot be ordered, nor hurt any more by its besiegers.
 		Util_CreateSquads(player.id, mission.group, SW.Squad(SW.Pick(SW.own.rescued)), SW.At(place), nil, 1)
 		SGroup_SetSelectable(mission.group, false)
-		SGroup_SetInvulnerable(mission.group, 0.35)
+		SGroup_SetAvgHealth(mission.group, 0.6)
+		SGroup_SetInvulnerable(mission.group, true)
 		besiege(way, place, SW.foe.besiegers, 1 + math.ceil(SW.count / 2), "guard")
 	elseif kind == "truck" then
-		-- It waits at the end of the road, behind a roadblock, and cannot be destroyed before it has set off or a friend has come: the men of
-		-- the roadblock shot one in eight seconds (run 20261226T023552Z).
+		-- It waits at the end of the road, behind a roadblock, and cannot be hurt before it has set off or a friend has come: the men of the
+		-- roadblock shot one in eight seconds (run 20261226T023552Z). Half its health as the limit left it alive with none at all (20261226T122042Z).
 		place = SW.map.ways[way].points[1]
 		mission.place = place
 		Util_CreateSquads(player.id, mission.group, SW.Squad(SW.own.truck), SW.At(place), nil, 1, nil, nil, nil, nil, SW.At(SW.map.ways[way].points[2]))
-		SGroup_SetInvulnerable(mission.group, 0.5)
+		SGroup_SetInvulnerable(mission.group, true)
 		mission.kept = true
 		besiege(way, SW.map.ways[way].points[2], SW.foe.besiegers, 1 + math.floor(SW.count / 2), "guard")
 		if not player.human then Cmd_Move(mission.group, SW.At(SW.map.centre)) end
@@ -293,6 +301,7 @@ function SW.StartMission(number)
 		mission.ends = nil
 		mission.again = SW.time + 20
 	end
+	if kind ~= "battery" and SGroup_CountSpawned(mission.group) > 0 then mission.waits = Squad_GetGameID(SGroup_GetSpawnedSquadAt(mission.group, 1)) end
 	SW.mission = mission
 	SW.StartObjective(kind, true)
 	if mission.ends ~= nil then Objective_StartTimer(SW.objective[kind], COUNT_DOWN, MISSION_SECONDS, 20) end
@@ -344,10 +353,10 @@ function SW.WatchMissions()
 	local id, friend = Squad_GetGameID(squad), false
 	for i = 1, table.getn(SW.defence) do
 		local one = SW.defence[i]
-		if Squad_GetGameID(one.squad) ~= id and SW.Distance(one.place, here) < 20 then friend = true end
+		if one.id ~= id and SW.Distance(one.place, here) < 20 then friend = true end
 	end
 	if mission.kept and (friend or SW.Distance(here, mission.place) > 12) then
-		mission.kept = nil
+		mission.kept, mission.waits = nil, nil
 		SGroup_SetInvulnerable(mission.group, false)
 	end
 	if mission.kind == "rescue" then
@@ -358,12 +367,14 @@ function SW.WatchMissions()
 			return SW.EndMission(true, TEXT.rescue_done)
 		end
 	elseif SW.Distance(here, SW.map.centre) < 22 then
+		SW.Forget(mission.group)
 		Squad_Destroy(squad)
 		SW.PayAll(0, 75, 30)
 		return SW.EndMission(true, TEXT.truck_done)
 	end
 	if SW.time >= mission.ends then
 		if mission.kind == "rescue" then SGroup_SetInvulnerable(mission.group, false) end
+		SW.Forget(mission.group)
 		SGroup_DestroyAllSquads(mission.group)
 		return SW.EndMission(false, TEXT[mission.kind .. "_failed"])
 	end

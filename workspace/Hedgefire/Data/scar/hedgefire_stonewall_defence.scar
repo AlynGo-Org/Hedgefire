@@ -1,0 +1,831 @@
+----------------------------------------------------------------------------------------------------
+-- Stonewall: how computer teammates defend (docs/stonewall.md, "Computer teammates"). They go by a plan of their own, because the game's AI looks for points to
+-- capture and bases to attack, and Stonewall has neither: it kept its men in the middle of the town (owner, 2026-12-26). Of that AI only the tactics stay on
+-- (throws, shots, setting up, packages) and Hedgefire's own orders; this module does the rest:
+--   the front     the roads of the coming wave are shared out among the computers, by what comes over each, those first that no person watches
+--   the posts     the line stands where a road first comes near a building, before the houses: infantry in cover, machine guns and snipers in
+--                 houses, guns facing the road, tanks beside them, mortars and howitzers behind
+--   the guard     one squad stays inside each special building
+--   the alarm     where a building or a line is attacked harder than it is defended, the nearest free squads of all computers go
+--   the strike    tanks, cars and infantry go out together for mortars, launchers and guns that stand off, for a boss who shells the town from
+--                 outside, for what is left of a wave, and on a mission
+--   the shells    who is shelled and sees no enemy steps aside
+--   the wounded   a weak squad goes back in time, is brought up to strength and returns; a damaged vehicle goes home, where the engineers stand,
+--                 who also go to a building of the town that needs them
+-- A person's squads and orders are never touched. What a computer buys: hedgefire_stonewall_ally.scar.
+----------------------------------------------------------------------------------------------------
+
+local SW = HedgefireSW
+local DATA = HedgefireSW_Data
+
+-- Each kind's place behind the line: metres toward the building it covers, metres between two of a kind, and how far it looks for cover (0: the very place).
+local PLACES = {
+	line = {0, 11, 9}, sniper = {9, 16, 8}, mg = {6, 13, 0}, officer = {12, 11, 6}, engineer = {0, 0, 0},
+	gun = {13, 13, 0}, hunter = {12, 15, 0}, tank = {5, 15, 0}, light = {17, 15, 0},
+	mortar = {36, 13, 0}, howitzer = {42, 14, 0}, artillery = {46, 15, 0},
+}
+local LINE_AHEAD = 40 -- metres between a line and the first building its road comes near
+local LINE_FROM_START = 52 -- and at least so far down the road, for the enemy shells whoever waits for him where it begins
+local SIDES = {0, 1, -1, 2, -2, 3, -3, 4, -4}
+local INDOORS = {mg = true, sniper = true} -- in a house beside the entrance, if one stands there
+local RESCUERS = {line = true, tank = true, hunter = true, light = true, officer = false}
+-- How far each goes out for what shoots from afar, and for what merely stands about.
+local STRIKERS = {line = 120, tank = 150, hunter = 130, light = 150}
+local NEAR_STRIKERS = {line = 58, tank = 105, hunter = 90, light = 110}
+local ROOTED = {gun = true, howitzer = true} -- their crews know no retreat
+local ASIDE = {{17, 0}, {12, 12}, {0, 17}, {-12, 12}, {-17, 0}, {-12, -12}, {0, -17}, {12, -12}} -- a step out of a barrage
+local HEAVY = {mg = true, gun = true, mortar = true, howitzer = true} -- set up, and stay so while they fight
+
+local men = {} -- a computer's squad: its post and what it does, by its game ID
+local taken = {} -- "way job place" -> the squad that has it
+local fronts, fronts_key = {}, nil
+
+-- What the headquarters sell a squad as; nil for one they do not.
+local units_of = nil
+local function unit_of(squad)
+	if units_of == nil then
+		units_of = {}
+		local units = SW.players[1].side.units
+		for i = 1, table.getn(units) do units_of[BP_GetID(SW.Squad(units[i].squad))] = units[i] units_of[BP_GetID(SW.Squad(units[i].origin))] = units[i] end
+	end
+	return units_of[BP_GetID(Squad_GetBlueprint(squad))]
+end
+
+SW.UnitOf = unit_of
+
+-- --- The fronts -----------------------------------------------------------------------------------------------
+
+-- What must stand: the headquarters and the special buildings that are left, whether somebody has taken them or not. The key changes when one falls.
+local function must_stand()
+	local places, key = {}, ""
+	for i = 1, table.getn(SW.town) do if not SW.town[i].gone then table.insert(places, SW.town[i].place) key = key .. i end end
+	for i = 1, SW.count do if not SW.players[i].fallen then table.insert(places, SW.players[i].home) key = key .. "h" .. i end end
+	return places, key
+end
+-- The place `far` metres down a road.
+local function along(points, far)
+	for i = 1, table.getn(points) - 1 do
+		local length = SW.Distance(points[i], points[i + 1])
+		if far <= length then return SW.Toward(points[i], points[i + 1], math.max(0, far)) end
+		far = far - length
+	end
+	return points[table.getn(points)]
+end
+
+-- The line against a road stands where the road first comes near something that must stand. The roads lead on into the middle of the town: a line at their end had the
+-- church and the bank before it, and those fell first (runs 20261226T134533Z, T140050Z). With it the way the enemy walks there and where he comes from.
+local drawn, drawn_for = {}, nil
+local function front_of(way)
+	local places, key = must_stand()
+	if key ~= drawn_for then drawn, drawn_for = {}, key end
+	if drawn[way] == nil then
+		-- From the road's end he goes on to what stands nearest there (hedgefire_stonewall_enemy.scar, goal_of).
+		local points, total, first = {}, 0, nil
+		for i = 1, table.getn(SW.map.ways[way].points) do points[i] = SW.map.ways[way].points[i] end
+		local gate, best, near = points[table.getn(points)], nil, nil
+		for i = 1, table.getn(places) do
+			local far = SW.Distance(gate, places[i])
+			if near == nil or far < near then best, near = places[i], far end
+		end
+		if near ~= nil and near > LINE_AHEAD then table.insert(points, best) end
+		for i = 1, table.getn(points) - 1 do total = total + SW.Distance(points[i], points[i + 1]) end
+		for far = 0, total, 4 do
+			local place = first == nil and along(points, far) or nil
+			for i = 1, place ~= nil and table.getn(places) or 0 do if SW.Distance(place, places[i]) < LINE_AHEAD then first = far end end
+		end
+		first = math.min(math.max(first or total, LINE_FROM_START), total)
+		local place, before = along(points, first), along(points, first - 34)
+		local far = math.max(1, SW.Distance(before, place))
+		drawn[way] = {place = place, march = {(place[1] - before[1]) / far, (place[2] - before[2]) / far}, face = before, covers = math.floor(place[1]) .. "," .. math.floor(place[2])}
+	end
+	return drawn[way]
+end
+
+local function computers()
+	local list = {}
+	for i = 1, SW.count do if not SW.players[i].human and not SW.players[i].fallen then table.insert(list, SW.players[i]) end end
+	return list
+end
+
+-- The roads that matter: all on which men of the wave still come, those of an event beside the wave's own (a rush of light vehicles takes another road: it had the manor of
+-- the castle map before anybody turned, run 20261226T170253Z), and from forty seconds before it those of the next one, for waves run into each other.
+local AHEAD = 40
+local function roads()
+	local list, has = {}, {}
+	local function add(way) if not has[way] then has[way] = true table.insert(list, way) end end
+	if SW.wave.phase == "wave" then
+		local coming = {}
+		for i = 1, table.getn(SW.spawns) do coming[SW.spawns[i].way] = true end
+		for _, record in pairs(SW.force) do if record.way ~= nil and record.mark ~= "mission" then coming[record.way] = true end end
+		for i = 1, table.getn(SW.map.ways) do if coming[i] then add(i) end end
+	end
+	if SW.plan ~= nil and (SW.wave.phase ~= "wave" or table.getn(list) == 0 or (not SW.wave.final and SW.next_at - SW.time < AHEAD)) then
+		for i = 1, table.getn(SW.plan.ways) do add(SW.plan.ways[i]) end
+	end
+	return list
+end
+
+local enemies, besiegers = {}, {} -- {id, place, cost, vehicle, class, role, way, still}, once a second; those of a mission outside the town apart
+
+-- What comes over a road, on the scale of the enemy's costs: who is on it, who still waits outside, and the next wave's.
+local function cost_of(file) local kind = DATA.waves.kinds[file] return kind ~= nil and kind.cost or 2 end
+local function weight_of(way)
+	local sum = 1
+	for i = 1, table.getn(enemies) do if enemies[i].way == way then sum = sum + enemies[i].cost end end
+	for i = 1, table.getn(SW.spawns) do if SW.spawns[i].way == way then sum = sum + cost_of(SW.spawns[i].squad) end end
+	if SW.plan ~= nil then
+		for i = 1, table.getn(SW.plan.groups) do
+			local group = SW.plan.groups[i]
+			if group.way == way then for n = 1, table.getn(group.squads) do sum = sum + cost_of(group.squads[n].squad) end end
+		end
+	end
+	return sum
+end
+-- The middle of a player's squads.
+local function middle_of(player)
+	local x, z, count = player.home[1], player.home[2], 1
+	for i = 1, table.getn(SW.defence) do
+		if SW.defence[i].player == player then x, z, count = x + SW.defence[i].place[1], z + SW.defence[i].place[2], count + 1 end
+	end
+	return {x / count, z / count}
+end
+
+-- Shared out among the computers: a road keeps those who have it while it matters; a new one goes to the nearest of those who have fewest, first the roads that persons hold
+-- least, then the heaviest; who has none goes where most comes for each who is there. A squad whose road is no more its owner's loses its post.
+local function allot(list)
+	local ways = roads()
+	local key = ""
+	for i = 1, table.getn(list) do key = key .. list[i].seat .. "," end
+	local covers = {}
+	for i = 1, table.getn(ways) do
+		covers[ways[i]] = front_of(ways[i])
+		key = key .. " " .. ways[i] .. "@" .. covers[ways[i]].covers
+	end
+	if key == fronts_key then return end
+	fronts_key = key
+	local matters, owners = {}, {}
+	for i = 1, table.getn(ways) do matters[ways[i]] = true owners[ways[i]] = 0 end
+	local kept = {}
+	for i = 1, table.getn(list) do
+		local mine, before = {}, fronts[list[i].seat] or {}
+		for n = 1, table.getn(before) do if matters[before[n]] then table.insert(mine, before[n]) owners[before[n]] = owners[before[n]] + 1 end end
+		kept[list[i].seat] = mine
+	end
+	fronts = kept
+	local fresh = {}
+	for i = 1, table.getn(ways) do
+		if owners[ways[i]] == 0 then
+			local line, people = covers[ways[i]].place, 0
+			for n = 1, table.getn(SW.defence) do if SW.defence[n].player.human and SW.Distance(SW.defence[n].place, line) < 45 then people = people + 1 end end
+			table.insert(fresh, {way = ways[i], people = people, weight = weight_of(ways[i]), first = i})
+		end
+	end
+	table.sort(fresh, function(one, other)
+		if one.people ~= other.people then return one.people < other.people end
+		if one.weight ~= other.weight then return one.weight > other.weight end
+		return one.first < other.first
+	end)
+	for i = 1, table.getn(fresh) do
+		local best, fewest, near = nil, nil, nil
+		for n = 1, table.getn(list) do
+			local has, far = table.getn(fronts[list[n].seat]), SW.Distance(middle_of(list[n]), covers[fresh[i].way].place)
+			if best == nil or has < fewest or (has == fewest and far < near) then best, fewest, near = list[n].seat, has, far end
+		end
+		table.insert(fronts[best], fresh[i].way)
+		owners[fresh[i].way] = 1
+	end
+	for i = 1, table.getn(list) do
+		local mine = fronts[list[i].seat]
+		if table.getn(mine) == 0 then
+			local best, most = nil, 0
+			for n = 1, table.getn(ways) do
+				local each = weight_of(ways[n]) / (owners[ways[n]] + 0.3)
+				if each > most then best, most = ways[n], each end
+			end
+			if best ~= nil then table.insert(mine, best) owners[best] = owners[best] + 1 end
+		end
+	end
+	for _, record in pairs(men) do
+		local stays, mine = false, fronts[record.player.seat] or {}
+		for i = 1, table.getn(mine) do if mine[i] == record.way and covers[mine[i]] ~= nil and covers[mine[i]].covers == record.covers then stays = true end end
+		if not stays then record.post, record.house, record.way = nil, nil, nil end
+	end
+	for place, id in pairs(taken) do if men[id] == nil or men[id].place ~= place then taken[place] = nil end end
+end
+
+-- The houses beside a line that a squad can hold, nearest first: looked for once for each line. The special buildings have their own guard.
+local houses, lines = {}, 0
+local function houses_of(way, front)
+	local key = way .. "@" .. front.covers
+	if houses[key] ~= nil then return houses[key] end
+	local spot = {front.place[1] + front.march[1] * 6, front.place[2] + front.march[2] * 6}
+	lines = lines + 1
+	local group = EGroup_CreateIfNotFound("eg_hedgefire_sw_houses_" .. lines)
+	EGroup_Clear(group)
+	World_GetNeutralEntitiesNearPoint(group, SW.At(spot), 26)
+	houses[key] = {}
+	for i = 1, EGroup_CountSpawned(group) do
+		local entity = EGroup_GetSpawnedEntityAt(group, i)
+		local own = false
+		for n = 1, table.getn(SW.town) do if SW.Distance(SW.Place(Entity_GetPosition(entity)), SW.town[n].place) < 4 then own = true end end
+		if Entity_IsBuilding(entity) and not own then
+			local one = EGroup_CreateIfNotFound("eg_hedgefire_sw_house_" .. lines .. "_" .. i)
+			EGroup_Clear(one)
+			EGroup_Add(one, entity)
+			table.insert(houses[key], {group = one, far = SW.Distance(SW.Place(Entity_GetPosition(entity)), spot)})
+		end
+	end
+	table.sort(houses[key], function(one, other) return one.far < other.far end)
+	return houses[key]
+end
+
+-- A post for a squad: the first free place of its kind behind one of its owner's entrances, those in turn.
+local function give_post(record, squad)
+	if record.job == "engineer" then
+		-- Beside the headquarters, where the damaged vehicles come.
+		record.post, record.face, record.way, record.cover, record.place = SW.Near(SW.Toward(record.player.home, SW.map.centre, 8), 4), nil, (fronts[record.player.seat] or {})[1], 0, nil
+		record.covers = nil
+		return
+	end
+	local mine = fronts[record.player.seat]
+	if mine == nil or table.getn(mine) == 0 then return end
+	local layout = PLACES[record.job]
+	for index = 1, table.getn(SIDES) do
+		for n = 1, table.getn(mine) do
+			local way = mine[math.mod(record.turn + n, table.getn(mine)) + 1]
+			local key = way .. " " .. record.job .. " " .. index
+			if taken[key] == nil or men[taken[key]] == nil or men[taken[key]].place ~= key or men[taken[key]].post == nil then
+				taken[key] = record.id
+				record.place = key
+				local front = front_of(way)
+				local march, side = front.march, SIDES[index] * layout[2]
+				record.post = {front.place[1] + march[1] * layout[1] - march[2] * side, front.place[2] + march[2] * layout[1] + march[1] * side}
+				record.face, record.way, record.cover, record.covers = front.face, way, layout[3], front.covers
+				record.house = nil
+				if INDOORS[record.job] or (record.job == "line" and index > 3) then
+					local open = houses_of(way, front)
+					for h = 1, table.getn(open) do
+						local house = open[h]
+						if record.house == nil and (house.squad == nil or men[house.squad] == nil or men[house.squad].house ~= house) and not EGroup_IsEmpty(house.group) and Entity_CanLoadSquad(EGroup_GetSpawnedEntityAt(house.group, 1), squad, true, false) then
+							house.squad = record.id
+							record.house = house
+						end
+					end
+				end
+				return
+			end
+		end
+	end
+	-- More of a kind than there are places: beside the middle of the town, for the alarm.
+	record.post, record.face, record.way, record.cover, record.place = SW.Near(SW.map.centre, 14), nil, mine[1], 6, nil
+end
+
+-- --- What the enemy does -----------------------------------------------------------------------------------------
+
+local stood, enemy_of = {}, {} -- where each was first seen of late and since when; the enemies by their game ID
+local function look_at_enemies()
+	enemies, besiegers, enemy_of = {}, {}, {}
+	local squads, now = Player_GetSquads(SW.enemy), {}
+	for i = 1, SGroup_CountSpawned(squads) do
+		local squad = SGroup_GetSpawnedSquadAt(squads, i)
+		local id = Squad_GetGameID(squad)
+		local record = SW.force[id]
+		if Squad_Count(squad) > 0 then
+			local place = SW.Place(Squad_GetPosition(squad))
+			now[id] = stood[id] ~= nil and SW.Distance(stood[id].place, place) < 6 and stood[id] or {place = place, since = SW.time}
+			local one = {id = id, place = place, cost = record ~= nil and cost_of(record.squad) or 2, vehicle = Entity_IsVehicle(Squad_EntityAt(squad, 0)), class = record ~= nil and record.class or "infantry",
+				role = record ~= nil and record.role or "assault", way = record ~= nil and record.way or nil, still = SW.time - now[id].since}
+			table.insert(record ~= nil and record.mark == "mission" and besiegers or enemies, one)
+			enemy_of[id] = one
+		end
+	end
+	stood = now
+end
+local function nearest_enemy(place, radius, list)
+	local best, distance = nil, radius
+	list = list or enemies
+	for i = 1, table.getn(list) do
+		local far = SW.Distance(place, list[i].place)
+		if far <= distance then best, distance = list[i], far end
+	end
+	return best, distance
+end
+local function strength(list, place, radius)
+	local sum = 0
+	for i = 1, table.getn(list) do if SW.Distance(list[i].place, place) <= radius then sum = sum + list[i].cost end end
+	return sum
+end
+
+-- What a squad of the defenders is worth on the scale of the enemy's costs: Riflemen 1.2, a Sherman 4.6, a Tiger 8.6; half as much again in a house.
+local function worth(one)
+	local unit = unit_of(one.squad)
+	return (0.6 + (unit ~= nil and unit.manpower or 60) / 50) * Squad_GetHealthPercentage(one.squad) * (one.held and 1.5 or 1)
+end
+-- How often the defenders outweigh the wave to come: what the purse goes by.
+local function odds()
+	local ours, theirs = 0, 1
+	for i = 1, table.getn(SW.defence) do if not SW.defence[i].waits then ours = ours + worth(SW.defence[i]) end end
+	for i = 1, table.getn(enemies) do theirs = theirs + enemies[i].cost end
+	if SW.plan ~= nil and not SW.wave.final then
+		for i = 1, table.getn(SW.plan.groups) do for n = 1, table.getn(SW.plan.groups[i].squads) do theirs = theirs + cost_of(SW.plan.groups[i].squads[n].squad) end end
+	end
+	return ours / theirs, ours, theirs
+end
+SW.Odds = odds
+
+-- --- The alarm ----------------------------------------------------------------------------------------------------
+
+-- Armor counts apart: a Sherman shot the church down from 46 metres with four squads of Riflemen beside it, who could not hurt it (run 20261226T150355Z). Against a tank only
+-- tanks, tank hunters, guns and infantry with launchers hold a place, and only they are called; it is seen from farther away, for so far it shoots.
+local ARMOR = {medium = true, heavy = true}
+local function sound_alarm()
+	if table.getn(enemies) == 0 then return end
+	local ours, free = {all = {}, armor = {}}, {}
+	local armor = {}
+	for i = 1, table.getn(enemies) do if ARMOR[enemies[i].class] then table.insert(armor, enemies[i]) end end
+	for i = 1, table.getn(SW.defence) do
+		local one = SW.defence[i]
+		local unit, cost = unit_of(one.squad), worth(one)
+		local able = unit ~= nil and unit.at == true
+		table.insert(ours.all, {place = one.place, cost = cost})
+		if able then table.insert(ours.armor, {place = one.place, cost = cost}) end
+		local record = men[one.id]
+		if record ~= nil and RESCUERS[record.job] and record.state == nil and record.alarm == nil and record.strike == nil and (not one.held or able) and nearest_enemy(one.place, 34) == nil then
+			table.insert(free, {record = record, place = one.place, cost = cost, able = able, held = one.held})
+		end
+	end
+	local function call(place, danger, held, armored)
+		for n = 1, table.getn(free) do if free[n].record.alarm ~= nil and SW.Distance(free[n].record.alarm, place) < 5 and (free[n].able or not armored) then held = held + free[n].cost end end
+		local called = 0
+		while danger > 0 and held < danger * 1.25 and called < 6 do
+			local best, near = nil, armored and 160 or 130
+			for n = 1, table.getn(free) do
+				local far = SW.Distance(free[n].place, place)
+				if free[n].record.alarm == nil and far < near and far > (armored and 12 or 30) and (free[n].able or not armored) and (armored or not free[n].held) then best, near = free[n], far end
+			end
+			if best == nil then break end
+			best.record.alarm, best.record.alarm_until, best.record.alarm_armor, best.record.next = place, SW.time + 24, armored, SW.time
+			held = held + best.cost
+			called = called + 1
+			SW.alarms = (SW.alarms or 0) + 1
+		end
+	end
+	-- Everything that must stand, and the lines against the wave.
+	local places, targets = {}, SW.Targets()
+	for i = 1, table.getn(targets) do table.insert(places, targets[i].place) end
+	local ways = roads()
+	for i = 1, table.getn(ways) do table.insert(places, front_of(ways[i]).place) end
+	for i = 1, table.getn(places) do
+		call(places[i], strength(armor, places[i], 56), strength(ours.armor, places[i], 40), true)
+		call(places[i], strength(enemies, places[i], 38), strength(ours.all, places[i], 34), false)
+	end
+end
+
+-- --- The strike -------------------------------------------------------------------------------------------------------
+
+-- A mortar, a launcher or a gun that stands off shoots to pieces a line that cannot answer; the boss's battery shells the whole town from outside (in run 20261226T142547Z it
+-- took the church and twenty squads, and nobody went for it); and what is left of a wave joins the next one. So those who are free go out for them, together or not at all:
+-- half as strong again as what stands there, and more than twice as strong where it only stands about, for a line in cover loses less than one that goes out. They gather out
+-- of its reach first, unless it is weak, and come home when it is gone, when they are beaten, or in time for the next wave. A mission that no person can do, because none
+-- plays, is a strike too.
+local AT_ONCE, PART, STRONGER, MUCH_STRONGER = 5, 0.45, 1.5, 2.2 -- strikes at a time; how much of the computers' force may be out; how strong against what stands there
+local strikes = {}
+
+local function members(strike)
+	local list, sum = {}, 0
+	for i = 1, table.getn(SW.defence) do
+		local record = men[SW.defence[i].id]
+		if record ~= nil and record.strike == strike then table.insert(list, SW.defence[i]) sum = sum + worth(SW.defence[i]) end
+	end
+	return list, sum
+end
+
+local function watch_strikes()
+	for i = table.getn(strikes), 1, -1 do
+		local strike = strikes[i]
+		local list, sum = members(strike)
+		local against = strike.mission ~= nil and besiegers or enemies
+		local target = strike.target ~= nil and enemy_of[strike.target] or nearest_enemy(strike.place, 34, against)
+		strike.target = target ~= nil and target.id or nil
+		if target ~= nil then strike.place = target.place end
+		local over = table.getn(list) == 0 or SW.time > strike.ends or (target == nil and (strike.mission == nil or strike.mission ~= SW.mission))
+		if over or (target ~= nil and sum < strength(against, strike.place, 30) * 0.6) then
+			for n = 1, table.getn(list) do
+				local record = men[list[n].id]
+				record.strike, record.rests, record.next = nil, SW.time + 10, SW.time
+			end
+			table.remove(strikes, i)
+		elseif not strike.gone then
+			local near = 0
+			for n = 1, table.getn(list) do if SW.Distance(list[n].place, strike.gather) < 26 then near = near + 1 end end
+			if near >= table.getn(list) * 0.7 or SW.time > strike.begun + 28 then
+				strike.gone = true
+				for n = 1, table.getn(list) do men[list[n].id].next = SW.time end
+			end
+		end
+	end
+end
+
+-- The nearest of the free, until they are strong enough; false when they are not, and nobody goes.
+local function strike_at(target, place, against, free, most, ends, mission, idle, armored)
+	for i = 1, table.getn(free) do free[i].far = SW.Distance(free[i].one.place, place) end
+	table.sort(free, function(one, other) if one.far ~= other.far then return one.far < other.far end return one.one.id < other.one.id end)
+	local wanted, chosen, sum, middle = against * (idle and MUCH_STRONGER or STRONGER), {}, 0, {0, 0}
+	local reach = idle and NEAR_STRIKERS or STRIKERS
+	for i = 1, table.getn(free) do
+		if sum < wanted and table.getn(chosen) < most and free[i].far <= reach[free[i].record.job] * (mission ~= nil and 1.6 or 1) and not (idle and free[i].one.held) and (free[i].able or not armored) then
+			table.insert(chosen, i)
+			sum = sum + free[i].worth
+			middle = {middle[1] + free[i].one.place[1], middle[2] + free[i].one.place[2]}
+		end
+	end
+	local count = table.getn(chosen)
+	if sum < wanted or count == 0 then return false end
+	middle = {middle[1] / count, middle[2] / count}
+	local strike = {target = target ~= nil and target.id or nil, place = place, gather = SW.Toward(place, middle, math.min(58, SW.Distance(place, middle))), begun = SW.time, gone = against <= 4, ends = ends, mission = mission}
+	table.insert(strikes, strike)
+	for i = count, 1, -1 do
+		local record = free[chosen[i]].record
+		record.strike, record.next = strike, SW.time
+		table.remove(free, chosen[i])
+	end
+	SW.struck = (SW.struck or 0) + 1
+	return true
+end
+
+-- All who camp with a boss outside, also those who are still to come: a strike that counts only who is there already is too weak when it arrives.
+local CAMPS = {siege = true, command = true, guard = true}
+local function camp_strength()
+	local sum = 0
+	for i = 1, table.getn(enemies) do if CAMPS[enemies[i].role] then sum = sum + enemies[i].cost end end
+	for i = 1, table.getn(SW.spawns) do if CAMPS[SW.spawns[i].role] then sum = sum + cost_of(SW.spawns[i].squad) end end
+	return sum
+end
+
+local function plan_strikes(list)
+	watch_strikes()
+	local free, out = {}, 0
+	for i = 1, table.getn(list) do
+		local one, record = list[i], men[list[i].id]
+		if record.strike ~= nil then
+			out = out + 1
+		elseif STRIKERS[record.job] ~= nil and record.state == nil and record.alarm == nil and record.keeps == nil and SW.time >= (record.rests or 0) and Squad_GetHealthPercentage(one.squad) > 0.6
+			and nearest_enemy(one.place, one.held and 45 or 28) == nil then
+			local unit = unit_of(one.squad)
+			table.insert(free, {one = one, record = record, able = unit ~= nil and unit.at == true, worth = worth(one) / (one.held and 1.5 or 1)})
+		end
+	end
+	local most = math.floor(table.getn(list) * PART) - out
+	local mission = SW.mission
+	if mission ~= nil and not mission.player.human and most > 0 then
+		local open = true
+		for i = 1, table.getn(strikes) do if strikes[i].mission == mission then open = false end end
+		local target = nearest_enemy(mission.place, 70, besiegers)
+		local place = target ~= nil and target.place or mission.place
+		if open and strike_at(target, place, math.max(1, strength(besiegers, place, 40)), free, most, mission.ends or SW.time + 150, mission) then return end
+	end
+	local left = SW.wave.final and 1000 or SW.next_at - SW.time
+	local calm = SW.wave.phase == "wave" and table.getn(SW.spawns) == 0 and left > 20
+	local places, open = must_stand(), {}
+	for i = 1, table.getn(enemies) do
+		local one = enemies[i]
+		local far, taken_on = 1000, false
+		for n = 1, table.getn(places) do far = math.min(far, SW.Distance(one.place, places[n])) end
+		for n = 1, table.getn(strikes) do if SW.Distance(strikes[n].place, one.place) < 34 then taken_on = true end end
+		local rank = nil
+		if one.role == "siege" or one.role == "command" then rank = far - 2000 -- a boss at his camp outside
+		elseif one.still >= 7 and (one.role == "battery" or one.class == "artillery") then rank = far - 1000
+		elseif one.still >= 5 and far < 62 and (one.vehicle or one.role == "stand") then rank = far - 500 -- in reach of a building, and shooting at it
+		elseif one.still >= 7 and (calm or one.role == "stand") then rank = far end
+		if rank ~= nil and far < 170 and not taken_on then table.insert(open, {enemy = one, rank = rank}) end
+	end
+	table.sort(open, function(one, other) if one.rank ~= other.rank then return one.rank < other.rank end return one.enemy.id < other.enemy.id end)
+	if table.getn(strikes) >= AT_ONCE or most <= 0 then return end
+	for i = 1, math.min(AT_ONCE, table.getn(open)) do
+		local target, rank = open[i].enemy, open[i].rank
+		local against = strength(enemies, target.place, 30)
+		if rank < -1000 then against = math.max(against, camp_strength()) end
+		local ends = SW.time + (rank < -600 and 110 or math.min(80, math.max(left, 40)))
+		local armored = rank > -1000 and ARMOR[target.class] == true
+		if strike_at(target, target.place, against, free, most, ends, nil, rank >= 0, armored) then return end -- one a look: the next look counts anew who is free
+	end
+end
+
+-- --- The wounded and those who mend -----------------------------------------------------------------------------------
+
+-- Where men can be had: the team's headquarters and converted buildings, each with its radius (hedgefire_smart_retreat.scar), looked up every other second.
+local depots, depots_at = {}, -10
+local function look_at_depots()
+	if SW.time < depots_at + 2 then return end
+	local team = {}
+	for i = 1, SW.count do table.insert(team, SW.players[i].id) end
+	local points = Hedgefire_SmartRetreat_Points(team)
+	depots, depots_at = {}, SW.time
+	for i = 1, table.getn(points) do depots[i] = {place = SW.Place(points[i].position), radius = points[i].radius} end
+end
+local function at_depot(place)
+	for i = 1, table.getn(depots) do if SW.Distance(place, depots[i].place) <= depots[i].radius then return true end end
+	return false
+end
+-- Where the wounded go: the nearest of them that no enemy is near. The engine's own choice is the nearest of all, and that is often the one under attack: half of all who
+-- fell had been on their way back (runs 20261226T142547Z, T143943Z).
+local function refuge(record, here)
+	local best, near = record.player.home, nil
+	for i = 1, table.getn(depots) do
+		local far = SW.Distance(here, depots[i].place)
+		if (near == nil or far < near) and nearest_enemy(depots[i].place, 55) == nil then best, near = depots[i].place, far end
+	end
+	return best
+end
+
+-- One man more, at the price a person pays. The engine passes over a script's ordinary reinforcement order for a computer's squad: a person's filled up, a computer's
+-- never did (probe_stonewall_wounded, run 20261226T145548Z). So he gets the instant one, a man every five seconds, the time a person waits.
+local FILL_EVERY = 5
+local function fill(one, record, now)
+	if one.vehicle or now.count >= now.full or SW.time < (record.filled or 0) or not at_depot(one.place) or not Squad_CanInstantReinforceNow(one.squad) or Hedgefire_BaseReinforcement_LeftAlone(one.squad) then return end
+	local player, price = record.player, math.ceil(unit_of(one.squad).manpower / now.full)
+	if Player_GetResource(player.id, RT_Manpower) < price or Player_GetCurrentPopulation(player.id, CT_Personnel) >= player.cap then return end
+	SW.Pay(player, -price)
+	record.filled = SW.time + FILL_EVERY
+	Cmd_InstantReinforceUnit(SW.Group(one.squad), 1)
+	SW.filled = (SW.filled or 0) + 1
+end
+
+-- What engineers mend, vehicles before buildings: a damaged vehicle near them, anybody's, first one that waits for them; then the building of the town or the headquarters
+-- that is worst off. Nothing with an enemy near. Of the game's own AI nobody does this once its strategy is off (the same probe).
+local MENDS = 65
+local function mend(one, record)
+	local best, near = nil, MENDS
+	for i = 1, table.getn(SW.defence) do
+		local other = SW.defence[i]
+		if other.vehicle and Squad_GetHealthPercentage(other.squad) < 0.92 and nearest_enemy(other.place, 42) == nil then
+			local waiting = men[other.id] ~= nil and men[other.id].state ~= nil
+			local far = SW.Distance(one.place, other.place) - (waiting and 45 or 0)
+			if far < near then best, near = other, far end
+		end
+	end
+	if best ~= nil then
+		SGroup_Clear(SW.sg_target)
+		SGroup_Add(SW.sg_target, best.squad)
+		Cmd_Ability(SW.Group(one.squad), SW.Ability(record.repair), SW.sg_target, nil, true)
+		return true
+	end
+	local targets, worst, health = SW.Targets(), nil, 0.85
+	for i = 1, table.getn(targets) do
+		local now = EGroup_GetAvgHealth(targets[i].group)
+		if now < health and nearest_enemy(targets[i].place, 45) == nil then worst, health = targets[i], now end
+	end
+	if worst == nil then return false end
+	Cmd_Ability(SW.Group(one.squad), SW.Ability(record.repair), worst.group, nil, true)
+	return true
+end
+
+-- --- One squad --------------------------------------------------------------------------------------------------------
+
+local function to_post(record, squad)
+	local group = SW.Group(squad)
+	local here = SW.Place(Squad_GetPosition(squad))
+	if not HEAVY[record.job] and SW.Distance(here, record.post) > 24 and nearest_enemy(here, 48) ~= nil then
+		return Cmd_AttackMove(group, SW.At(record.post)) -- through the enemy, not past him
+	end
+	if record.house ~= nil and not EGroup_IsEmpty(record.house.group) then
+		Cmd_Garrison(group, record.house.group)
+	elseif record.cover > 0 then
+		Cmd_Move(group, SW.At(record.post), false, nil, record.face ~= nil and SW.At(record.face) or nil, nil, nil, record.cover)
+	else
+		Cmd_Move(group, SW.At(record.post), false, nil, record.face ~= nil and SW.At(record.face) or nil)
+	end
+end
+
+-- What a squad does is decided by these rules in turn: the first that gives an order, or finds that the squad has one, says when to look again and ends the look.
+-- `now`: its health, its men and how many it can have.
+
+-- The last man of a gun, on his way off the map (docs/crew-flight.md), takes no orders; nor does who runs already.
+local function runs(one, record)
+	if Hedgefire_CrewFlight_IsFleeing(one.squad) then
+		record.next = SW.time + 10
+		return true
+	end
+	if not Squad_IsRetreating(one.squad) then return false end
+	record.state = record.state or "back"
+	record.since = record.since or SW.time
+	record.next = SW.time + 3
+	return true
+end
+
+local function goes_back(one, record, now)
+	local home, stays = record.player.home, one.vehicle or ROOTED[record.job]
+	if record.state == nil then
+		local weak = one.vehicle and now.health < 0.45 or not one.vehicle and (now.count <= now.full * 0.5 and record.job ~= "sniper" or now.health < 0.4)
+		if SW.time < (record.tired or 0) then weak = false end -- nobody could mend it: it fights on as it is
+		if ROOTED[record.job] and nearest_enemy(one.place, 60) ~= nil then weak = false end
+		if not weak or (one.vehicle and SW.Distance(one.place, home) < 18) then
+			fill(one, record, now) -- where he stands, if men can be had there
+			return false
+		end
+		record.state, record.since, record.alarm, record.strike = "back", SW.time, nil, nil
+		if stays then Cmd_Move(SW.Group(one.squad), SW.At(SW.Near(home, 6))) else Cmd_Retreat(SW.Group(one.squad), SW.At(SW.Near(refuge(record, one.place), 3))) end
+		record.next = SW.time + 4
+		SW.saved = (SW.saved or 0) + 1
+		return true
+	end
+	local whole = one.vehicle and now.health > 0.85 or not one.vehicle and now.count >= now.full and now.health > 0.6
+	if whole or SW.time - record.since > 110 then
+		if not whole then record.tired = SW.time + 90 end
+		record.state, record.since = nil, nil
+		return false
+	end
+	fill(one, record, now)
+	record.next = SW.time + 3
+	return true
+end
+
+-- Shelled, and no enemy in sight: a few steps aside, once in a while.
+local function steps_aside(one, record, now)
+	local whole = now.count + now.health
+	local hit = record.whole ~= nil and whole < record.whole - 0.03
+	record.whole = whole
+	if not hit or one.held or SW.time < (record.dodged or 0) or ROOTED[record.job] or nearest_enemy(one.place, 50) ~= nil then return false end
+	local aside = SW.Pick(ASIDE)
+	record.dodged, record.next = SW.time + 25, SW.time + 9
+	Cmd_Move(SW.Group(one.squad), SW.At({one.place[1] + aside[1], one.place[2] + aside[2]}))
+	return true
+end
+
+local function answers(one, record)
+	if record.alarm == nil then return false end
+	local enemy = nil
+	if record.alarm_armor then
+		local far = 60
+		for i = 1, table.getn(enemies) do
+			local away = SW.Distance(enemies[i].place, record.alarm)
+			if ARMOR[enemies[i].class] and away < far then enemy, far = enemies[i], away end
+		end
+	else
+		enemy = nearest_enemy(record.alarm, 42)
+	end
+	if enemy == nil or SW.time > record.alarm_until then
+		record.alarm = nil
+		return false
+	end
+	local goal = (record.alarm_armor or SW.Distance(one.place, record.alarm) <= 20) and enemy.place or record.alarm
+	if not Squad_IsAttacking(one.squad, 3) then Cmd_AttackMove(SW.Group(one.squad), SW.At(SW.Near(goal, 5))) end
+	record.next = SW.time + 6
+	return true
+end
+
+local function strikes_out(one, record)
+	local strike = record.strike
+	if strike == nil then return false end
+	local goal = strike.gone and strike.place or strike.gather
+	if strike.gone and strike.target == nil and strike.mission ~= nil then goal = strike.mission.place end
+	if not Squad_IsAttacking(one.squad, 3) then Cmd_AttackMove(SW.Group(one.squad), SW.At(SW.Near(goal, strike.gone and 4 or 9))) end
+	record.next = SW.time + 5
+	return true
+end
+
+-- The guard of a special building goes back to it; nobody stays in a house that is about to fall.
+local function keeps_house(one, record)
+	if one.held then
+		local around = record.keeps ~= nil and record.keeps.group or record.house ~= nil and record.house.group or nil
+		if around ~= nil and not EGroup_IsEmpty(around) and EGroup_GetAvgHealth(around) < 0.16 then
+			record.house, record.post, record.rests, record.next = nil, nil, SW.time + 20, SW.time + 8
+			Cmd_Move(SW.Group(one.squad), SW.At(SW.Toward(one.place, SW.map.centre, 16)))
+			return true
+		end
+	end
+	if record.keeps == nil then return false end
+	if record.keeps.gone or record.keeps.keeper ~= record.id then
+		record.keeps = nil
+		return false
+	end
+	-- Inside, but in another house: the order came as he was already on its doorstep (the church of the castle map, whose guard sat in the tower beside it).
+	local there = one.held and SW.Distance(one.place, record.keeps.place) < 11
+	if not there and nearest_enemy(one.place, 20) == nil then Cmd_Garrison(SW.Group(one.squad), record.keeps.group) end
+	record.next = SW.time + 9
+	return true
+end
+
+-- Engineers: at work until it is done, twenty-five seconds at most, then the next.
+local function mends(one, record)
+	if record.repair == nil or (nearest_enemy(one.place, 34) ~= nil and record.works == nil) then return false end
+	if record.works ~= nil and SW.time < record.works and Squad_GetActiveCommand(one.squad) == SQUADSTATEID_Ability then
+		record.next = SW.time + 3
+		return true
+	end
+	record.works = nil
+	if not mend(one, record) then return false end
+	record.works, record.next = SW.time + 25, SW.time + 5
+	return true
+end
+
+local function holds_post(one, record)
+	local squad = one.squad
+	if record.post == nil then give_post(record, squad) end
+	if record.post == nil then return true end
+	local away = SW.Distance(one.place, record.post)
+	if one.held then
+		-- In the house of his post, or in a special building: he stays while he is of use there.
+		record.next = SW.time + 5
+		if record.house == nil and away > 20 and nearest_enemy(one.place, 40) == nil then to_post(record, squad) end
+		return true
+	end
+	local enemy, far = nearest_enemy(one.place, 60)
+	if HEAVY[record.job] and enemy ~= nil and away < 30 then
+		record.next = SW.time + 5
+		return true
+	end
+	if (record.job == "tank" or record.job == "hunter") and enemy ~= nil and far > 34 and away < 34 and not Squad_IsAttacking(squad, 4) then
+		-- A tank goes to meet what stands off, on a short lead.
+		Cmd_AttackMove(SW.Group(squad), SW.At(SW.Toward(one.place, enemy.place, math.min(14, far - 28))))
+		record.next = SW.time + 6
+		return true
+	end
+	if (away > 13 or record.house ~= nil) and (away > 30 or not Squad_IsAttacking(squad, 4)) then
+		to_post(record, squad)
+		record.next = SW.time + 7
+		return true
+	end
+	record.next = SW.time + 3
+	return true
+end
+
+local RULES = {runs, goes_back, steps_aside, answers, strikes_out, keeps_house, mends, holds_post}
+local function lead(one, record)
+	if RULES[1](one, record) then return end
+	local now = {health = Squad_GetHealthPercentage(one.squad), count = Squad_Count(one.squad), full = Squad_GetMax(one.squad)}
+	for i = 2, table.getn(RULES) do if RULES[i](one, record, now) then return end end
+end
+
+-- A guard for each special building: whoever takes a free one stays inside; an owned one gets a new guard once enough others stand outside.
+local function guard_houses(list)
+	if SW.time <= 20 then return end
+	local free = 0
+	for n = 1, table.getn(list) do local record = men[list[n].id] if record ~= nil and record.job == "line" and record.keeps == nil then free = free + 1 end end
+	for i = 1, table.getn(SW.town) do
+		local building = SW.town[i]
+		if not building.gone and (building.keeper == nil or men[building.keeper] == nil) and (building.owner == nil or free > 4) then
+			local people = false -- a person's squad inside is guard enough
+			for n = 1, table.getn(SW.defence) do if SW.defence[n].held and SW.defence[n].player.human and SW.Distance(SW.defence[n].place, building.place) < 8 then people = true end end
+			local best, near = nil, 180
+			if not people then
+				for n = 1, table.getn(list) do
+					local one, record = list[n], men[list[n].id]
+					if record ~= nil and record.job == "line" and record.state == nil and record.alarm == nil and record.strike == nil and record.keeps == nil and not one.held then
+						local far = SW.Distance(one.place, building.place)
+						if far < near then best, near = one, far end
+					end
+				end
+			end
+			if best ~= nil then
+				local record = men[best.id]
+				building.keeper, record.keeps, record.post, record.house, record.next = best.id, building, nil, nil, SW.time
+				free = free - 1
+			end
+		end
+	end
+end
+
+local function command()
+	local list = computers()
+	if table.getn(list) == 0 then return end
+	-- What has gone since the list was made, a moment ago: an order to it would end the match.
+	for i = table.getn(SW.defence), 1, -1 do if not Squad_IsValid(SW.defence[i].id) then table.remove(SW.defence, i) end end
+	look_at_enemies()
+	look_at_depots()
+	allot(list)
+	local mine = {}
+	for i = 1, table.getn(SW.defence) do
+		local one = SW.defence[i]
+		if not one.player.human and not one.waits then
+			local id = one.id
+			local unit = unit_of(one.squad)
+			if unit ~= nil and PLACES[unit.job] ~= nil then
+				if men[id] == nil then
+					one.player.posted = (one.player.posted or 0) + 1
+					men[id] = {id = id, player = one.player, job = unit.job, repair = unit.repair, turn = one.player.posted, next = SW.time}
+				end
+				men[id].at = SW.time
+				men[id].player = one.player
+				table.insert(mine, one)
+			end
+		end
+	end
+	if math.mod(SW.time, 20) == 0 then for id, record in pairs(men) do if record.at < SW.time - 5 then men[id] = nil end end end
+	sound_alarm()
+	if math.mod(SW.time, 2) == 0 then plan_strikes(mine) end
+	if math.mod(SW.time, 4) == 0 then guard_houses(mine) end
+	for i = 1, table.getn(mine) do
+		local record = men[mine[i].id]
+		if SW.time >= record.next then
+			record.next = SW.time + record.player.pace[2]
+			SW.Guard("a squad of a teammate", lead, mine[i], record)
+		end
+	end
+end
+
+SW.CommandDefence = command
+function SW.ShareFrontsAnew() fronts_key = nil end
+-- What a computer's squad is doing, by its game ID; the roads of a computer.
+function SW.PostOf(id) return men[id] end
+function SW.FrontsOf(seat) return fronts[seat] end

@@ -6,14 +6,16 @@
 --   hedgefire_stonewall_waves.scar   the waves, the bosses, the events
 --   hedgefire_stonewall_enemy.scar   what each enemy squad does
 --   hedgefire_stonewall_town.scar    the special buildings, the missions, the rewards, the roles' tools
---   hedgefire_stonewall_ally.scar    what a computer teammate buys and where he stands
+--   hedgefire_stonewall_ally.scar    a computer teammate: his role and what he buys
+--   hedgefire_stonewall_defence.scar where the computers' squads stand and what they do
+--   hedgefire_stonewall_levels.scar  the units' levels: experience, points, gifts
 --
 -- A map's own script imports this one, gives its places in HedgefireSW_MapData() and calls HedgefireSW_Init()
 -- (scripts/build-stonewall-maps.py writes it). Only those maps load the mode.
 --
 -- In step on every machine of a network game: players by seat, squads in the engine's order, tables keyed by
 -- numbers, World_GetRand for chance; the local player is asked only for what he alone sees.
--- Nothing here changes health, damage or accuracy, on either side (owner, 2026-12-26).
+-- Nothing here changes health, damage or accuracy, on either side, but what a unit of the defenders earns by its levels (owner, 2026-12-26).
 ----------------------------------------------------------------------------------------------------
 
 import("hedgefire_stonewall_data.scar")
@@ -29,7 +31,9 @@ HedgefireSW = {
 import("hedgefire_stonewall_waves.scar")
 import("hedgefire_stonewall_enemy.scar")
 import("hedgefire_stonewall_town.scar")
+import("hedgefire_stonewall_defence.scar")
 import("hedgefire_stonewall_ally.scar")
+import("hedgefire_stonewall_levels.scar")
 
 local SW = HedgefireSW
 local DATA = HedgefireSW_Data
@@ -59,6 +63,8 @@ SW.Economy = {
 	clean = {munition = 30}, -- a wave in which a player lost no squad
 }
 SW.CONVERT = "upgrade/convert_ambient_building.lua"
+-- The upgrades of a headquarters that have steps, apart from the capacity: the four that open units, and the others.
+SW.LINES = {"infantry", "support", "vehicles", "armor", "arsenal", "supply", "academy", "field"}
 
 local function resources(player) return {Player_GetResource(player.id, RT_Manpower), Player_GetResource(player.id, RT_Munition), Player_GetResource(player.id, RT_Fuel)} end
 
@@ -179,8 +185,9 @@ function SW.FindPlayers()
 			if DATA.sides[race] ~= nil and seat <= 4 then
 				SW.players[seat] = {
 					id = player, seat = seat, race = race, side = DATA.sides[race], human = Player_IsHuman(player), kills = 0, lost = 0,
-					hq = EGroup_CreateIfNotFound("eg_hedgefire_sw_hq_" .. seat), steps = {infantry = 0, support = 0, vehicles = 0, armor = 0}, capacity = 0,
+					hq = EGroup_CreateIfNotFound("eg_hedgefire_sw_hq_" .. seat), steps = {}, capacity = 0,
 				}
+				for n = 1, table.getn(SW.LINES) do SW.players[seat].steps[SW.LINES[n]] = 0 end
 			end
 		elseif SW.enemy == nil and not Player_IsHuman(player) then
 			SW.enemy = player
@@ -302,7 +309,8 @@ function SW.SetUpPlayer(player)
 	for i = 1, table.getn(BASE_MENUS) do Player_SetConstructionMenuAvailability(id, BASE_MENUS[i], ITEM_REMOVED) end
 	for i = 1, table.getn(BASE_BUILDINGS) do Player_SetEntityProductionAvailability(id, SW.Entity(BASE_BUILDINGS[i]), ITEM_REMOVED) end
 	for i = 1, table.getn(CONVERSIONS) do Player_SetUpgradeAvailability(id, SW.Upgrade(CONVERSIONS[i]), ITEM_REMOVED) end
-	for step = DATA.capacity.steps[SW.count] + 1, table.getn(DATA.capacity.files) do Player_SetUpgradeAvailability(id, SW.Upgrade(DATA.capacity.files[step]), ITEM_REMOVED) end
+	local more = player.side.lines.capacity.files
+	for step = DATA.capacity.steps[SW.count] + 1, table.getn(more) do Player_SetUpgradeAvailability(id, SW.Upgrade(more[step]), ITEM_REMOVED) end
 	SW.SetPrices(player)
 	SW.Complete(player, player.side.research)
 	SW.SetCapacity(player)
@@ -423,6 +431,12 @@ function HedgefireSW_Start()
 	Rule_AddInterval(HedgefireSW_Second, 1)
 end
 
+-- A step of the supply line: so much more a minute, at the rate the lobby gives all incomes.
+function SW.EarnMore(player, minute)
+	local kinds, more = {RT_Manpower, RT_Munition, RT_Fuel}, {minute.manpower, minute.munition, minute.fuel}
+	for i = 1, 3 do Modify_PlayerResourceRate(player.id, kinds[i], more[i] * SW.set.income / 60 / TICKS, MUT_Addition) end
+end
+
 -- What a player bought at his headquarters since the last second: his role, the steps of his lines, his capacity.
 function SW.WatchPurchases(player)
 	if player.role == nil then
@@ -431,17 +445,18 @@ function SW.WatchPurchases(player)
 			if player.role == nil and Player_HasUpgrade(player.id, SW.Upgrade(player.side.roles[order[i]].file)) then SW.SetRole(player, order[i]) end
 		end
 	end
-	local names = {"infantry", "support", "vehicles", "armor"}
-	for i = 1, 4 do
-		local line = player.side.lines[names[i]]
-		local step = player.steps[names[i]]
-		if line.files[step + 1] ~= nil and Player_HasUpgrade(player.id, SW.Upgrade(line.files[step + 1])) then
-			player.steps[names[i]] = step + 1
-			SW.Complete(player, line.research[step + 1])
-			print("Hedgefire Stonewall: seat " .. player.seat .. " has " .. names[i] .. " " .. (step + 1))
+	for i = 1, table.getn(SW.LINES) do
+		local name = SW.LINES[i]
+		local line = player.side.lines[name]
+		local step = player.steps[name] + 1
+		if line.files[step] ~= nil and Player_HasUpgrade(player.id, SW.Upgrade(line.files[step])) then
+			player.steps[name] = step
+			if line.research ~= nil then SW.Complete(player, line.research[step]) end
+			if line.income ~= nil then SW.EarnMore(player, line.income) end
+			print("Hedgefire Stonewall: seat " .. player.seat .. " has " .. name .. " " .. step)
 		end
 	end
-	local file = DATA.capacity.files[player.capacity + 1]
+	local file = player.side.lines.capacity.files[player.capacity + 1]
 	if file ~= nil and Player_HasUpgrade(player.id, SW.Upgrade(file)) then player.capacity = player.capacity + 1 end
 	SW.SetCapacity(player)
 end
@@ -469,10 +484,11 @@ local function find_upkeep()
 	end
 end
 
--- Where the defenders are, once a second: every other part asks this list.
+-- Where the defenders are, once a second: every other part asks this list. The squad of a mission that waits for its friends stands in it marked `waits`:
+-- no shell is aimed at it.
 function SW.LookAround()
 	if own_upkeep == nil then find_upkeep() end
-	local list, count = {}, 0
+	local list, count, waiting = {}, 0, SW.mission ~= nil and SW.mission.waits or nil
 	for i = 1, SW.count do
 		local player = SW.players[i]
 		local squads = Player_GetSquads(player.id)
@@ -482,12 +498,20 @@ function SW.LookAround()
 			if Squad_Count(squad) > 0 then
 				upkeep = upkeep + (own_upkeep[BP_GetID(Squad_GetBlueprint(squad))] or 0)
 				count = count + 1
-				list[count] = {squad = squad, player = player, place = SW.Place(Squad_GetPosition(squad)), vehicle = Entity_IsVehicle(Squad_EntityAt(squad, 0)), held = Squad_IsInHoldEntity(squad)}
+				local id = Squad_GetGameID(squad)
+				list[count] = {id = id, squad = squad, player = player, place = SW.Place(Squad_GetPosition(squad)), vehicle = Entity_IsVehicle(Squad_EntityAt(squad, 0)), held = Squad_IsInHoldEntity(squad), waits = waiting ~= nil and id == waiting}
 			end
 		end
 		give_back(player, upkeep)
 	end
 	SW.defence = list
+end
+-- A squad the script itself takes off the map leaves the list with it: an order to one that is gone ends the match.
+function SW.Forget(group)
+	for i = 1, SGroup_CountSpawned(group) do
+		local id = Squad_GetGameID(SGroup_GetSpawnedSquadAt(group, i))
+		for n = table.getn(SW.defence), 1, -1 do if SW.defence[n].id == id then table.remove(SW.defence, n) end end
+	end
 end
 function SW.NearestDefender(place, radius, kind)
 	local best, distance = nil, radius
@@ -508,6 +532,7 @@ function HedgefireSW_Second()
 	SW.Guard("the look around", SW.LookAround)
 	SW.Guard("the fallen", SW.CountFallen)
 	for i = 1, SW.count do SW.Guard("the purchases", SW.WatchPurchases, SW.players[i]) end
+	SW.Guard("the levels", SW.WatchLevels)
 	SW.Guard("the town", SW.WatchTown)
 	SW.Guard("the missions", SW.WatchMissions)
 	SW.Guard("the waves", SW.WatchWaves)
@@ -521,7 +546,7 @@ end
 function SW.CountFallen()
 	for i = 1, SW.count do
 		local player, now = SW.players[i], {}
-		for n = 1, table.getn(SW.defence) do if SW.defence[n].player == player then now[Squad_GetGameID(SW.defence[n].squad)] = true end end
+		for n = 1, table.getn(SW.defence) do if SW.defence[n].player == player then now[SW.defence[n].id] = true end end
 		for id in pairs(player.roll or {}) do if not now[id] then player.lost = player.lost + 1 end end
 		player.roll = now
 	end

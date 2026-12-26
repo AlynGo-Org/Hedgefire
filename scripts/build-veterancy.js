@@ -139,7 +139,7 @@ for (const relative of [...vanillaSquads, ...modSquads].filter(veterancy.inScope
     crewPopulation.apply(relative, data);
     squads.push({...entry, written_by: 'build-veterancy.js'});
     files.push({relative, candidate: lib.rebuild(original, data)});
-  } else {
+  } else if (lib.originOf(relative) === relative) { // a Stonewall copy keeps its unit's ranks as levels, by a build of its own (scripts/lib/stonewall-levels.js)
     const filename = path.join(lib.source, relative);
     const current = fs.existsSync(filename) ? lib.parse(fs.readFileSync(filename)).gameData : null;
     const entry = current && veterancy.plan(relative, veterancy.strip(current));

@@ -6,6 +6,9 @@ the user on 2026-11-26 and built on 2026-11-26 and 2026-11-27 by
 [`plans/2026-11-26-five-star-veterancy.md`](plans/2026-11-26-five-star-veterancy.md); not released
 yet ([`changes.md`](changes.md)).
 
+In [Stonewall](stonewall.md#the-levels) the ranks have no marks and no thresholds of their own: a unit there grows to level 99, and what its five ranks
+give comes at levels 5, 10, 20, 30 and 40.
+
 ## Decisions (user, 2026-11-26)
 
 - Five veterancy ranks instead of three. Every army keeps its own way of earning them and gains two

@@ -34,7 +34,9 @@ player. Of the orders the four armies' squads have in Hedgefire, 265 are on for 
 4. **Orders that need a state**: one SCAR module, `Data/scar/hedgefire_ai_orders.scar`, for AI players only and only in games with a win
    condition (the campaign's AI squads follow their mission). The order is the player's own (`Cmd_Ability`): checked, paid and recharged
    as a player's click. [Stonewall](stonewall.md) starts it itself for its computer teammates (`Hedgefire_AIOrders_Init(true)`, 2026-12-26) and
-   leaves out its enemy, whose squads that mode's own script leads (`Hedgefire_AIOrders.without`).
+   leaves out its enemy, whose squads that mode's own script leads (`Hedgefire_AIOrders.without`). There the AI keeps its tactics only: `AI_EnableComponent` switches off
+   what would look for points and bases (`COMPONENT_Attacking`, `Defending`, `ForwardDefending`, `Securing`, `Resourcing`) and what would buy (`BuildUnits`,
+   `BuildResearch`), and the mode's script posts and leads the squads.
 5. **Units** the AI never makes because the stock rating is 0 (ambulances, ammunition trucks, the Tank Commander) get a demand
    of one at a time, with a condition; a unit not had yet in the game is wanted half as much again; a second production building is
    built once the purse is full (`hedgefire_unit_demand.ai`, `hedgefire_tech_demand.ai`).

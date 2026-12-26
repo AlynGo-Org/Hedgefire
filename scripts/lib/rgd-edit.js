@@ -19,7 +19,7 @@ const {crc32} = require('node:zlib');
 const kit = path.resolve(__dirname, '..', '..');
 const suite = path.join(kit, 'tools/rgd-suite');
 const dist = path.join(suite, 'bundled/rgd-tools/dist');
-const {createAndLoadDictionaries, addToDictionary} = require(path.join(dist, 'dictionary'));
+const {createAndLoadDictionaries, addToDictionary, nameToHash} = require(path.join(dist, 'dictionary'));
 const {parseRgd} = require(path.join(dist, 'reader'));
 const {buildRgd} = require(path.join(dist, 'writer'));
 const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.TXT')]);
@@ -29,6 +29,8 @@ const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.T
 for (let i = 21; i <= 99; i++) addToDictionary(dict, `squad_${i}`);
 // The eleven unit pages of a building (the Operations mode's headquarters; config/stonewall.json), names WW2Mod.dll holds.
 for (let i = 1; i <= 11; i++) for (const name of ['squad_table_submenu', 'squad_table_submenu_ui']) addToDictionary(dict, `${name}_${String(i).padStart(2, '0')}`);
+// A building's upgrade list past the 43 places of the Operations files: the engine reads upgrade_01, upgrade_02 and so on until a name is missing (WW2Mod.dll 0x101C65C0).
+for (let i = 44; i <= 99; i++) addToDictionary(dict, `upgrade_${i}`);
 const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
 const source = path.join(kit, 'workspace/Hedgefire/DataAttrib/attrib');
 const TABLE_TYPES = [100, 101];
@@ -207,6 +209,12 @@ function replaceNode(table, name, node) {
   return node;
 }
 
+// A new entry, of the type of the entry `like` (a table's own name for one more place, an extension a building lacks).
+function addEntry(table, name, like, value) {
+  assert(!table.entries.some(item => item.name === name), `RGD field exists already: ${name}`);
+  table.entries.push({name, hash: nameToHash(dict, name), type: like.type, value});
+}
+
 // Set a field addressed by name, or by numeric hash for names missing from the dictionary.
 function setField(table, key, value) {
   const entry = typeof key === 'number' ? table.entries.find(item => item.hash === key) : field(table, key);
@@ -226,5 +234,5 @@ module.exports = {
   originOf, withCopies,
   kit, vanilla, source, dict, sha, parse, field, fieldAt, readVanilla, readSource, readConfig,
   patchFloats, rebuild, canonical, plannedFloatEdits, buildFloatFile, writeSource,
-  instance, replaceNode, setField,
+  instance, replaceNode, setField, addEntry,
 };

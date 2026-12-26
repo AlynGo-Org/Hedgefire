@@ -28,7 +28,11 @@ local function state()
 		text = text .. string.format("; %d %s %d squads %.1f/%.1f/%.1f", i, tostring(p.role), SGroup_CountSpawned(Player_GetSquads(p.id)),
 			Player_GetResource(p.id, RT_Manpower), Player_GetResource(p.id, RT_Munition), Player_GetResource(p.id, RT_Fuel))
 	end
-	return text
+	-- How often a computer looks and buys, by the level chosen in the lobby: only one machine has the computer itself, and another pace on the other would part the two games.
+	for i = 1, SW.count do if SW.players[i].pace ~= nil then text = text .. string.format("; computer %d looks every %d s", i, SW.players[i].pace[2]) end end
+	local units, levels, xp, spent = 0, 0, 0, 0
+	for n = 1, table.getn(SW.defence) do local record = SW.grown[SW.defence[n].id] if record ~= nil then units, levels, xp, spent = units + 1, levels + record.level, xp + record.xp, spent + record.spent end end
+	return text .. string.format("; %d units, %d levels, %.2f experience, %d points spent", units, levels, xp, spent)
 end
 
 -- A person's own hands: his headquarters selected, a cell of the panel or a button of the ability bar clicked.
@@ -58,7 +62,23 @@ add("the players", 1, function()
 	end
 end)
 -- Each person buys two units by his own clicks and presses the reconnaissance flight and his role's tool.
-add("each selects his headquarters", 4, select_home)
+-- Each person spends two points of a squad of his by clicks on its four buttons; the computer has spent his by himself.
+local PATHS = {{0.6877, 0.9157}, {0.7133, 0.9157}, {0.6877, 0.9647}, {0.7133, 0.9647}}
+local function click_path(n) TZ_Log("click", PATHS[n][1] .. "," .. PATHS[n][2]) end
+local function first_squad(player) return SGroup_GetSpawnedSquadAt(Player_GetSquads(player.id), 1) end
+add("grown", 3, function() for i = 1, table.getn(SW.defence) do local record = SW.grown[SW.defence[i].id] if record ~= nil then record.xp = 40 end end end)
+add("each selects a squad", 3, function() Misc_SetSelectionInputEnabled(false) Camera_FocusOnPosition(Squad_GetPosition(first_squad(mine())), false) Misc_SelectSquad(first_squad(mine()), true) end)
+add("a point", 3, function() click_path(1) end)
+add("another point", 3, function() click_path(2) end)
+add("spent", 4, function()
+	for i = 1, 2 do
+		local record = SW.grown[Squad_GetGameID(first_squad(SW.players[i]))]
+		TZ_Log(record ~= nil and record.have[1] == 1 and record.have[2] == 1 and "pass" or "fail", "seat " .. i .. " spent two points|" .. (record ~= nil and table.concat(record.have, " ") .. ", " .. record.points .. " left at level " .. record.level or "no record"))
+	end
+	TZ_Log("info", "the points: " .. state())
+	Misc_SelectSquad(first_squad(mine()), false)
+end)
+add("each selects his headquarters", 2, select_home)
 add("the soldiers' page", 2, function() click_cell(1) end)
 add("a squad", 2, function() click_cell(2) end)
 add("another squad", 1, function() click_cell(2) end)

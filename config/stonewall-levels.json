@@ -1,0 +1,42 @@
+{
+  "design": "docs/stonewall.md",
+  "note": "The levels of Stonewall's units (owner, 2026-12-26; backlog decision-1): every unit bought by a person or a computer grows by its own experience to level 99 and loses it with its life. scripts/build-stonewall.js writes the upgrades, the units' ranks and the script's table from this file (scripts/lib/stonewall-levels.js); Data/scar/hedgefire_stonewall_levels.scar counts and gives.",
+  "last": 99,
+  "curve": [3, 0.1],
+  "curve_note": "Level n + 1 is reached at curve[0] * n + curve[1] * n * n points of experience. The engine gives a unit the worth of what it destroys: a soldier 1, a light vehicle 3 to 5, a tank about 10 (runs 20261226T123129Z and T123357Z). Level 5 asks for 14 points, 10 for 35, 20 for 93, 40 for 269, 60 for 525, 99 for 1254.",
+  "point_every": 3,
+  "ranks": [5, 10, 20, 30, 40],
+  "ranks_note": "The levels at which a unit gets what its five stars give in a normal match. The copies' own thresholds are out of the engine's reach, so that the script alone gives a rank, and its marks are hidden.",
+  "threshold": 100000,
+  "paths": [
+    {"id": "weapon", "title": "Weapons", "help": "Its weapons do 5 % more damage.", "weapons": {"damage_weapon_modifier": 1.05}},
+    {"id": "armor", "title": "Armor", "help": "It takes 4 % less damage.", "squad": {"received_damage_modifier": 0.96}},
+    {"id": "speed", "title": "Speed", "help": "It moves 3 % faster and reloads in 3 % less time.", "squad": {"speed_maximum_modifier": 1.03}, "weapons": {"reload_weapon_modifier": 0.97}},
+    {"id": "skill", "title": "Skill", "help": "It hits 4 % more often, sees 2 % further and is suppressed 5 % less.", "squad": {"sight_radius_modifier": 1.02, "received_suppression_squad_modifier": 0.95}, "weapons": {"accuracy_weapon_modifier": 1.04}}
+  ],
+  "path_ranks": 10,
+  "hardpoints": 5,
+  "gifts": [
+    {"level": 50, "name": "recovery", "title": "field recovery: it mends by itself", "add": {"health_regeneration_modifier": 0.05}},
+    {"level": 75, "name": "nerves", "title": "nerves of steel: harder to hit and to pin down", "squad": {"received_accuracy_modifier": 0.85, "received_suppression_squad_modifier": 0.5}},
+    {"level": 99, "name": "legend", "title": "a legend of the town: 25 % more damage, 25 % less taken", "squad": {"received_damage_modifier": 0.75}, "weapons": {"damage_weapon_modifier": 1.25}}
+  ],
+  "gifts_note": "What the levels past the stars bring, one upgrade each, given by the script.",
+  "models_note": "Units that have no stars, or three, in a normal match: they take what the stars of a unit of their kind give, its modifiers alone.",
+  "models": {
+    "allies_commonwealth/soldiers/sapper_squad": "allies/soldiers/engineer_infantry",
+    "allies_commonwealth/soldiers/tommy_squad": "allies/soldiers/rifleman_squad",
+    "allies_commonwealth/vehicles/bren_carrier_squad": "allies/vehicles/m3_halftrack_squad",
+    "allies_commonwealth/vehicles/bren_carrier_wasp_squad": "allies/vehicles/m3_halftrack_squad",
+    "allies_commonwealth/vehicles/churchill_build_squad": "allies/vehicles/m4a3e2_jumbo_sherman_squad",
+    "allies_commonwealth/vehicles/churchill_mk_vii_qf_75mm_squad": "allies/vehicles/m4a3e2_jumbo_sherman_squad",
+    "allies_commonwealth/vehicles/comet_squad": "allies/vehicles/m4a3e8_sherman_squad",
+    "allies_commonwealth/vehicles/cromwell_squad": "allies/vehicles/m4a3_sherman_squad",
+    "allies_commonwealth/vehicles/hedgefire_bk_churchill_avre_squad": "allies/vehicles/m4_sherman105_armor_squad",
+    "allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad": "allies/vehicles/m8_greyhound_squad",
+    "allies_commonwealth/vehicles/sherman_firefly_squad": "allies/vehicles/m36_jackson_tank_destroyer",
+    "allies_commonwealth/vehicles/cw_towed_at_gun_squad": "allies/vehicles/m5_76mm_at_squad",
+    "allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder": "allies/vehicles/m1_57mm_at_squad",
+    "axis/soldiers/aufklaerer_squad": "allies/soldiers/recon_squad"
+  }
+}

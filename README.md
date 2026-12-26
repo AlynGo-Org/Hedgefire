@@ -4,7 +4,7 @@
 (© 2026 AlynGo Ltd. · alyngo.com), shared with friends through its own launcher. Players install it
 from https://github.com/AlynGo-Org/Hedgefire-Releases (public; 1.0.0 published 2026-11-14); this
 kit is the private repository `AlynGo-Org/Hedgefire`. Every change the mod makes, with its date and
-release: `docs/changes.md`; what the owner has asked for and has not yet tested: `docs/roadmap.md`.
+release: `docs/changes.md`; every open task, on the board that `Open-Board.cmd` opens: `docs/board.md`; the requests before the board: `docs/roadmap.md`.
 Identity, launcher and releases: `docs/hedgefire-design.md`; making a
 release: `docs/release.md`; the build plan: `docs/plans/`.
 
@@ -37,7 +37,8 @@ The patterns new features follow, learned from the Blitzkrieg team's mod, are in
 `docs/blitzkrieg-architecture.md`. Multiplayer maps are built with WorldBuilder;
 see `docs/map-making.md`. The first map's agreed design is `docs/river-map-design.md`. The Operations
 mode Stonewall, Hedgefire's own since 2026-12-26 (five maps, settings in the lobby, both armies of a side in one
-headquarters, computer teammates): `docs/stonewall.md`.
+headquarters, units that grow to level 99, computer teammates): `docs/stonewall.md`. Every unit speaks with the voice of its
+own army: `docs/unit-voices.md`.
 Squads earn five veterancy ranks instead of three, each army in its own stock way (combat,
 Kampfkraft purchases, Panzer Elite paths, British officers only); ranks 4 and 5 are new and strong.
 See `docs/veterancy.md`.
@@ -89,7 +90,7 @@ into the game, and a SCAR rule applies them: `docs/game-options.md`.
 Friends play over the internet with RustDesk as the only tool: Hedgefire's link layer,
 `Hedgefire\HedgefireNet.dll` (`net/`), which its executable loads, carries the game's network traffic
 through RustDesk's tunnels, and the launcher's Friends panel opens them: `docs/rustdesk-play.md`.
-Shared helpers are in `scripts/lib/` (RGD editing, the shared English UCS file, the five-star
+Shared helpers are in `scripts/lib/` (RGD editing, the files the game sees (`game-files.js`), the shared English UCS file, the five-star
 veterancy squad layer, the squad weapons layer, the infantry behaviour layer, the sniper spotter
 layer and the garrison height, which every build that writes a squad file applies, the Replacement Depot HQ layer, which every build that writes an HQ file applies, the
 garrison occupants' structure layer, which every build that writes a structure infantry enter applies, the

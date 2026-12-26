@@ -1,0 +1,69 @@
+-- Probe: which orders bring a computer's wounded back to strength in Stonewall (runs of 2026-12-26: his squads that had gone back never filled up, his engineers did not mend the tank
+-- beside them). The teammates' own script is off; the same orders are given to a person's squad and to a computer's.
+--
+--   python scripts/run-runtime-test.py probe_stonewall_wounded --map stonewall_urban_battle --race allies --enemy-race axis --allies 1 --ally-race allies --speed 4
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 400
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local me = Game_GetLocalPlayer()
+local steps, mate = {}, nil
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function group(name) return SGroup_CreateIfNotFound("sg_probe_" .. name) end
+local function first(name) return SGroup_CountSpawned(group(name)) > 0 and SGroup_GetSpawnedSquadAt(group(name), 1) or nil end
+local function file(id) for i = 1, table.getn(DATA.sides[SW.race].units) do local unit = DATA.sides[SW.race].units[i] if unit.id == id then return unit.squad end end end
+local REPAIR = "abilities/repair_ability.lua"
+local LINES = {"his_home", "his_house", "his_house2", "my_home", "my_house"}
+local function tell(tag)
+	local text = tag .. ":"
+	for _, name in ipairs(LINES) do
+		local squad = first(name)
+		text = text .. (squad == nil and " " .. name .. " gone;" or string.format(" %s %d of %d%s%s%s;", name, Squad_Count(squad), Squad_GetMax(squad), Squad_IsInHoldEntity(squad) and " inside" or "", Squad_CanInstantReinforceNow(squad) and " can" or "", Squad_IsReinforcing(squad) and " fills" or ""))
+	end
+	TZ_Log("info", text)
+	text = tag .. ":"
+	for _, name in ipairs({"his_tank", "my_tank"}) do text = text .. string.format(" %s %.2f;", name, SGroup_GetAvgHealth(group(name))) end
+	for _, name in ipairs({"his_helper", "my_helper"}) do text = text .. string.format(" %s command %s;", name, tostring(Squad_GetActiveCommand(first(name)))) end
+	TZ_Log("info", text .. string.format(" his hq %.2f; manpower his %.0f mine %.0f", EGroup_GetAvgHealth(mate.hq), Player_GetResource(mate.id, RT_Manpower), Player_GetResource(me, RT_Manpower)))
+end
+local function make(player, name, id, place) Util_CreateSquads(player, group(name), SW.Squad(file(id)), SW.At(place), nil, 1) end
+local function short(name) local squad = first(name) for n = 1, Squad_Count(squad) - 2 do Entity_Kill(Squad_EntityAt(squad, 0)) end end
+
+add("set-up", 2, function()
+	SW.next_at = 100000
+	SW.CommandAllies = function() end
+	SW.SetCapacity = function() end
+	for i = 1, SW.count do if not SW.players[i].human then mate = SW.players[i] end end
+	Player_SetPopCapOverride(mate.id, 400) Player_SetPopCapOverride(me, 400)
+	make(mate.id, "his_home", "rifleman_squad", mate.home) make(mate.id, "his_house", "rifleman_squad", SW.Near(SW.town[1].place, 14)) make(mate.id, "his_house2", "rifleman_squad", SW.Near(SW.town[3].place, 14))
+	make(me, "my_home", "rifleman_squad", SW.players[1].home) make(me, "my_house", "rifleman_squad", SW.Near(SW.town[2].place, 14))
+	make(mate.id, "his_tank", "m4_sherman_squad", SW.Near(mate.home, 8)) make(mate.id, "his_helper", "engineer_infantry", SW.Near(mate.home, 8))
+	make(me, "my_tank", "m4_sherman_squad", SW.Near(SW.players[1].home, 8)) make(me, "my_helper", "engineer_infantry", SW.Near(SW.players[1].home, 8))
+	Player_SetResource(mate.id, RT_Manpower, 400) Player_SetResource(me, RT_Manpower, 400)
+end)
+add("into the houses", 3, function() Cmd_InstantGarrison(group("his_house"), SW.town[1].group, true) Cmd_InstantGarrison(group("his_house2"), SW.town[3].group, true) Cmd_InstantGarrison(group("my_house"), SW.town[2].group, true) end)
+add("short", 9, function()
+	tell("full")
+	for _, name in ipairs(LINES) do short(name) end
+	SGroup_SetAvgHealth(group("his_tank"), 0.3) SGroup_SetAvgHealth(group("my_tank"), 0.3)
+	EGroup_SetAvgHealth(mate.hq, 0.6)
+end)
+add("nothing ordered", 8, function() tell("8 s without an order") end)
+add("reinforce", 1, function() for _, name in ipairs(LINES) do Cmd_ReinforceUnit(group(name), 1) end end)
+add("after it 2", 2, function() tell("reinforce ordered, 2 s") end)
+add("after it 8", 6, function() tell("reinforce ordered, 8 s") end)
+add("three", 1, function() for _, name in ipairs(LINES) do Cmd_ReinforceUnit(group(name), 3) end end)
+add("after three", 14, function() tell("three ordered, 14 s") end)
+add("instant", 1, function() for _, name in ipairs(LINES) do Cmd_InstantReinforceUnit(group(name), 1) end end)
+add("after instant", 3, function() tell("instant ordered, 3 s") end)
+add("repair a tank", 1, function() Cmd_Ability(group("his_helper"), SW.Ability(REPAIR), group("his_tank"), nil, true) Cmd_Ability(group("my_helper"), SW.Ability(REPAIR), group("my_tank"), nil, true) end)
+add("after repair 10", 10, function() tell("repair ordered, 10 s") end)
+add("after repair 20", 10, function() tell("repair ordered, 20 s") end)
+add("repair the headquarters", 1, function() Cmd_Ability(group("his_helper"), SW.Ability(REPAIR), mate.hq, nil, true) end)
+add("after the headquarters", 14, function() tell("the headquarters ordered, 14 s") end)
+add("end", 1, function() TZ_Check("no part of the scripts failed", SW.errors == 0, SW.errors .. " " .. tostring(SW.last_error)) end)
+TZ_Run(steps)

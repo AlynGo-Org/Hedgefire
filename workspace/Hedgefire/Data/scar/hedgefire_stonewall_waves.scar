@@ -222,14 +222,15 @@ function SW.BeginWave(plan)
 	local wave = {number = plan.number, phase = "wave", boss = plan.boss, event = plan.event, final = plan.final, begun = SW.time, ways = plan.ways, made = 0}
 	SW.wave = wave
 	for i = 1, SW.count do SW.players[i].lost = 0 end
-	local when = SW.time
+	local when, later = SW.time, {}
+	SW.Guard("the opening barrage", function() later = SW.OpeningBarrage(plan.ways) end)
 	for i = 1, table.getn(plan.groups) do
 		local group = plan.groups[i]
 		table.sort(group.squads, function(one, other) return (ORDER[one.role] or 3) < (ORDER[other.role] or 3) end)
 		local start = when + (i - 1) * math.max(8, 20 - 2 * SW.count)
 		for n = 1, table.getn(group.squads) do
 			local one = group.squads[n]
-			table.insert(SW.spawns, {time = start + (n - 1) * 2, squad = one.squad, role = one.role, class = one.class, way = group.way, mark = one.mark, group = i})
+			table.insert(SW.spawns, {time = start + (later[group.way] or 0) + (n - 1) * 2, squad = one.squad, role = one.role, class = one.class, way = group.way, mark = one.mark, group = i})
 		end
 	end
 	wave.squads = table.getn(SW.spawns)
@@ -425,12 +426,55 @@ function SW.WatchBoss()
 	end
 end
 
--- Something of the defenders to shoot at: a building or a squad of theirs.
+-- Something of the defenders to shoot at, a building or a squad of theirs, where none of the enemy's own men is near.
 function SW.SomeTarget()
-	if table.getn(SW.defence) > 0 and SW.Chance(65) then return SW.Pick(SW.defence).place end
-	local targets = SW.Targets()
-	if table.getn(targets) > 0 then return SW.Pick(targets).place end
-	return SW.map.centre
+	local open = {}
+	if SW.Chance(65) then
+		for i = 1, table.getn(SW.defence) do if not SW.defence[i].waits and not SW.OwnMenNear(SW.enemy, SW.defence[i].place) then table.insert(open, SW.defence[i].place) end end
+	end
+	if table.getn(open) == 0 then
+		local targets = SW.Targets()
+		for i = 1, table.getn(targets) do if not SW.OwnMenNear(SW.enemy, targets[i].place) then table.insert(open, targets[i].place) end end
+	end
+	return table.getn(open) > 0 and SW.Pick(open) or SW.map.centre
+end
+
+-- The barrage before a wave, as in the stock mode: whoever waits for the enemy where a road begins is shelled there, and the enemy enters that road once
+-- the last shell has fallen. Returns by how many seconds each road's men come later.
+local WAITING, OPENING = 38, 18
+function SW.OpeningBarrage(ways)
+	local later = {}
+	for i = 1, table.getn(ways) do
+		local gate, open = SW.map.ways[ways[i]].points[1], {}
+		for n = 1, table.getn(SW.defence) do if not SW.defence[n].waits and SW.Distance(SW.defence[n].place, gate) < WAITING then table.insert(open, SW.defence[n].place) end end
+		if table.getn(open) > 0 then
+			later[ways[i]] = OPENING
+			for n = 1, 2 do SW.Shell(SW.Pick(open), 3, 7, 1 + 5 * (n - 1)) end
+		end
+	end
+	return later
+end
+
+-- Where the enemy's squads stand, looked up once a second at most.
+function SW.EnemyPlaces()
+	if SW.enemy_places_at ~= SW.time then
+		local list, squads = {}, Player_GetSquads(SW.enemy)
+		for i = 1, SGroup_CountSpawned(squads) do list[i] = SW.Place(Squad_GetPosition(SGroup_GetSpawnedSquadAt(squads, i))) end
+		SW.enemy_places, SW.enemy_places_at = list, SW.time
+	end
+	return SW.enemy_places
+end
+-- True when men of `owner`'s own side stand within `radius` metres of a place. Nobody shells his own: in the owner's match of 2026-12-26 the enemy's
+-- shells fell on the enemy where the two sides fought at an entrance.
+local OWN_MEN = 20
+function SW.OwnMenNear(owner, place, radius)
+	if owner == SW.enemy then
+		local list = SW.EnemyPlaces()
+		for i = 1, table.getn(list) do if SW.Distance(list[i], place) < (radius or OWN_MEN) then return true end end
+	else
+		for i = 1, table.getn(SW.defence) do if SW.Distance(SW.defence[i].place, place) < (radius or OWN_MEN) then return true end end
+	end
+	return false
 end
 
 -- `count` shells around `place`, one after the other, the first after `delay` seconds; the place is marked for everybody.
@@ -444,7 +488,7 @@ function SW.FireShells()
 		local shell = SW.shells[i]
 		if shell.time <= SW.time then
 			table.remove(SW.shells, i)
-			Cmd_Ability(shell.owner, SW.Ability(shell.ability), SW.At(shell.place), nil, true)
+			if not SW.OwnMenNear(shell.owner, shell.place) then Cmd_Ability(shell.owner, SW.Ability(shell.ability), SW.At(shell.place), nil, true) end
 		end
 	end
 end

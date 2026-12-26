@@ -30,7 +30,7 @@ add("set-up", 3, function()
 end)
 add("unlocked", 7, function() -- the mode takes one step of a line a second
 	 TZ_Check("every line is open", SW.players[1].steps.armor == 5, SW.players[1].steps.armor) Camera_FocusOnPosition(SW.At(SW.map.centre), false) end)
-local pages, wrong, made = {"soldiers", "vehicles", "elite", "support", "light", "heavy"}, {}, 0
+local pages, wrong, made = {"soldiers", "elite", "teams", "guns", "light", "medium", "tanks", "heavy"}, {}, 0
 for _, one in ipairs(pages) do
 	local page, pairs_made = one, {}
 	add("made " .. page, 1, function()

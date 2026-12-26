@@ -1,0 +1,162 @@
+----------------------------------------------------------------------------------------------------
+-- Stonewall: the levels of the units (docs/stonewall.md, "The levels"; config/stonewall-levels.json).
+-- Every unit of the mode's own, a copy that the headquarters, a special building or a reward gives,
+-- grows by the worth of what it destroys, as the engine counts it, to level 99, and loses it with its
+-- life. Every third level brings a point: a person spends it on the unit's own four buttons (Weapons,
+-- Armor, Speed, Skill), a computer by the kind of unit. What the five stars give in a normal match comes
+-- at levels of its own, without their marks, and three gifts after them.
+----------------------------------------------------------------------------------------------------
+
+local SW = HedgefireSW
+local DATA = HedgefireSW_Data
+local LEVELS, TEXT = DATA.levels, DATA.texts
+
+SW.grown = {} -- a squad's id -> its record
+
+-- What a computer spends its points on, one after the other and again from the first: the places of the paths (1 Weapons, 2 Armor, 3 Speed, 4 Skill).
+local TASTE = {
+	vehicles = {1, 2, 1, 2, 3, 4},
+	support = {1, 4, 1, 2, 3},
+	infantry = {1, 2, 4, 1, 2, 3},
+	engineers = {2, 3, 2, 4, 1},
+}
+
+-- The experience a level asks for.
+local need = {0}
+for level = 2, LEVELS.last do need[level] = LEVELS.curve[1] * (level - 1) + LEVELS.curve[2] * (level - 1) * (level - 1) end
+
+local kinds, point = nil, nil
+local spenders = {} -- the persons' units that have a point to spend
+local function find_kinds()
+	kinds, point = {}, SW.Upgrade(LEVELS.point)
+	local units = SW.players[1].side.units
+	for i = 1, table.getn(units) do kinds[BP_GetID(SW.Squad(units[i].squad))] = units[i] end
+end
+
+local function has_class(unit, class)
+	for i = 1, table.getn(unit.classes) do if unit.classes[i] == class then return true end end
+	return false
+end
+
+-- A squad seen for the first time. The drill school gives those bought after its steps a higher level to begin with.
+local function begin(player, squad, unit)
+	local start = 1 + player.side.lines.academy.levels * player.steps.academy
+	local taste = has_class(unit, "engineers") and "engineers" or (has_class(unit, "vehicles") and "vehicles" or (has_class(unit, "support") and "support" or "infantry"))
+	return {unit = unit, xp = need[start], seen = Squad_GetVeterancyExperience(squad), level = 1, rank = 0, points = 0, spent = 0, have = {0, 0, 0, 0}, taste = TASTE[taste]}
+end
+
+-- One level more: a point, a rank, a gift. Returns the words for what the unit got, if there are any.
+local function rise(record, squad)
+	record.level = record.level + 1
+	local level, words = record.level, nil
+	if math.mod(level, LEVELS.every) == 0 then record.points = record.points + 1 end
+	if level == LEVELS.ranks[record.rank + 1] then
+		record.rank = record.rank + 1
+		Squad_IncreaseVeterancyRank(squad, 1, true)
+		if record.unit.gifts[record.rank] ~= 0 then words = record.unit.gifts[record.rank] else record.points = record.points + 1 end -- a rank that gives nothing by itself
+	end
+	for i = 1, table.getn(LEVELS.gifts) do
+		local gift = LEVELS.gifts[i]
+		if gift.level == level then
+			Cmd_InstantUpgrade(SW.Group(squad), SW.Upgrade(gift.file))
+			words = gift.text
+		end
+	end
+	return words
+end
+
+-- A computer's points: at once, by its unit's taste, past the paths that are full.
+local function spend(record, squad)
+	local tries = 0
+	while record.points > 0 and tries < 12 do
+		local path = record.taste[math.mod(record.spent + tries, table.getn(record.taste)) + 1]
+		local file = LEVELS.paths[path].files[record.have[path] + 1]
+		if file ~= nil then
+			Cmd_InstantUpgrade(SW.Group(squad), SW.Upgrade(file))
+			record.have[path] = record.have[path] + 1
+			record.points = record.points - 1
+			record.spent = record.spent + 1
+		else
+			tries = tries + 1
+		end
+	end
+end
+
+-- The four buttons of a person's unit show while it has the upgrade `point`; buying a rank takes it away, and the unit gets it back while it has points.
+local function offer(record, squad)
+	if record.points > 0 and not Squad_HasUpgrade(squad, point) and World_GetGameTime() - (record.offered or -10) > 1 then
+		record.offered = World_GetGameTime()
+		Cmd_InstantUpgrade(SW.Group(squad), point)
+	end
+end
+
+local function grow(one)
+	local squad, player = one.squad, one.player
+	local unit = kinds[BP_GetID(Squad_GetBlueprint(squad))]
+	if unit == nil then return end
+	local id = one.id
+	local record, new = SW.grown[id], false
+	if record == nil then
+		record, new = begin(player, squad, unit), true
+		SW.grown[id] = record
+	end
+	record.at = SW.time
+	local now = Squad_GetVeterancyExperience(squad)
+	local gain = now - record.seen
+	if gain > LEVELS.threshold / 2 then gain = now - LEVELS.threshold * record.rank end -- a rank given lifts the engine's count to the rank's threshold
+	record.seen = now
+	if gain > 0 then record.xp = record.xp + gain end
+	local before, points, words = record.level, record.points, nil
+	while record.level < LEVELS.last and record.xp >= need[record.level + 1] do words = rise(record, squad) or words end
+	if new or record.level > before then
+		UI_SetSquadSpecialLevel(squad, record.level)
+		if player.human and record.level > 1 then
+			local number = SW.Number(record.level)
+			local text = words ~= nil and SW.Text(TEXT.level_gift, number, words) or (record.points > points and SW.Text(TEXT.level_point, number) or SW.Text(TEXT.level_up, number))
+			UI_CreateSquadKickerMessage(player.id, squad, text)
+		end
+	end
+	if record.points > 0 then
+		if player.human then
+			offer(record, squad)
+			table.insert(spenders, {id = id, squad = squad, record = record})
+		else
+			spend(record, squad)
+		end
+	end
+end
+
+function SW.WatchLevels()
+	if kinds == nil then
+		find_kinds()
+		Rule_AddInterval(HedgefireSW_Points, 0.25)
+	end
+	spenders = {}
+	for i = 1, table.getn(SW.defence) do grow(SW.defence[i]) end
+	if math.mod(SW.time, 30) == 0 then
+		for id, record in pairs(SW.grown) do if record.at < SW.time - 20 then SW.grown[id] = nil end end
+	end
+end
+
+-- Four times a second, so that several points can be spent one after the other: which rank a person bought.
+function HedgefireSW_Points()
+	if SW.over then
+		Rule_RemoveMe()
+		return
+	end
+	for i = 1, table.getn(spenders) do
+		local record, squad = spenders[i].record, spenders[i].squad
+		if Squad_IsValid(spenders[i].id) and record.points > 0 and not Squad_HasUpgrade(squad, point) then
+			for path = 1, 4 do
+				local file = LEVELS.paths[path].files[record.have[path] + 1]
+				if file ~= nil and record.points > 0 and Squad_HasUpgrade(squad, SW.Upgrade(file)) then
+					record.have[path] = record.have[path] + 1
+					record.points = record.points - 1
+					record.spent = record.spent + 1
+					record.offered = nil
+				end
+			end
+			offer(record, squad)
+		end
+	end
+end
