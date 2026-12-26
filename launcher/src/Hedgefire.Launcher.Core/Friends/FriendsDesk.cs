@@ -61,7 +61,7 @@ public sealed class FriendsDesk(
 
     /// <summary>Adds the friend, or says why not.</summary>
     public FriendProblem? Add(string? name, string? id) =>
-        FriendBook.Problem(Friends, name, id) ?? Change(friends => FriendBook.Add(friends, name!, id!));
+        FriendBook.Problem(Friends, name, id) ?? Change(friends => FriendBook.Add(friends, name!, id!, ports.Listening()));
 
     /// <summary>Takes the friend off the list, and the tunnel this launcher put into RustDesk's: the port goes to the next friend.</summary>
     public FriendProblem? Remove(int port)

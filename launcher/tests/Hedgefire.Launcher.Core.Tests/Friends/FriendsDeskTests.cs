@@ -110,6 +110,32 @@ public sealed class FriendsDeskTests : IDisposable
     }
 
     [Fact]
+    public void Add_LeavesAPortAlone_WhereAnOldTunnelStillStands()
+    {
+        // RustDesk goes on listening for a friend who was taken off the list, until its window or RustDesk itself is closed.
+        var desk = Desk();
+        desk.Add("One", "111111111");
+        _ports.Open.Add(6121);
+        desk.Remove(6121);
+
+        desk.Add("Two", "222222222");
+
+        Assert.Equal([new GameFriend("Two", "222222222", 6122, true)], desk.Friends);
+        Assert.Equal(TunnelState.Closed, desk.Tunnels()[6122]);
+    }
+
+    [Fact]
+    public void Add_TakesABusyPort_WhenNoOtherIsLeft()
+    {
+        var desk = Desk();
+        _ports.Open.UnionWith(Enumerable.Range(6121, 7));
+
+        Assert.Null(desk.Add("One", "111111111"));
+
+        Assert.Equal([6121], desk.Friends.Select(friend => friend.Port));
+    }
+
+    [Fact]
     public async Task OpenTunnels_PressedTwice_OpensNothingTwice()
     {
         var gate = new TaskCompletionSource();

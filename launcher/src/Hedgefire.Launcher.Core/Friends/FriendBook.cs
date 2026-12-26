@@ -64,15 +64,19 @@ public static partial class FriendBook
         return friends.Any(friend => friend.RustDeskId.Equals(read, StringComparison.OrdinalIgnoreCase)) ? FriendProblem.IdTaken : null;
     }
 
-    /// <summary>The list with a new friend on the first free port, in the order of the ports.</summary>
-    public static IReadOnlyList<GameFriend> Add(IReadOnlyList<GameFriend> friends, string name, string id)
+    /// <summary>
+    /// The list with a new friend on the first free port, in the order of the ports. One that something listens on
+    /// (<paramref name="busy"/>) is taken last: an old tunnel may still stand there, and it leads to somebody else.
+    /// </summary>
+    public static IReadOnlyList<GameFriend> Add(IReadOnlyList<GameFriend> friends, string name, string id, IReadOnlySet<int>? busy = null)
     {
         if (Problem(friends, name, id) is { } problem || !TryReadId(id, out var read))
         {
             throw new ArgumentException($"This friend cannot be added: {Problem(friends, name, id)}.", nameof(id));
         }
 
-        return InOrder([.. friends, new GameFriend(name.Trim(), read, TakeFreePort([.. friends.Select(friend => friend.Port)]), Plays: true)]);
+        var port = Enumerable.Range(FirstPort, MostFriends).Except(friends.Select(friend => friend.Port)).OrderBy(port => busy?.Contains(port) ?? false).First();
+        return InOrder([.. friends, new GameFriend(name.Trim(), read, port, Plays: true)]);
     }
 
     public static IReadOnlyList<GameFriend> Remove(IReadOnlyList<GameFriend> friends, int port) => [.. friends.Where(friend => friend.Port != port)];

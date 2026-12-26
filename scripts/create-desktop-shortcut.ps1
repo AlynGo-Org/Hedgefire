@@ -10,11 +10,15 @@
 # A build that Velopack did not install cannot update itself; run this script again after a launcher
 # change. The launcher-config.json written beside it names the public feed, as a release's does.
 #
-# Usage, from _Modding:  pwsh -File .\scripts\create-desktop-shortcut.ps1 [-SkipBuild]
+# The new launcher is built beside the old one and put in its place when it is whole, so that there is one to
+# open at any time. While the old one is open the script stops, or with -Wait waits until it is closed.
+#
+# Usage, from _Modding:  pwsh -File .\scripts\create-desktop-shortcut.ps1 [-Wait] [-SkipBuild]
 [CmdletBinding()]
 param(
     [string]$Name = 'Company of Heroes - Hedgefire (Dev)',
     [string]$Target = (Join-Path $env:LOCALAPPDATA 'AlynGame\Hedgefire\dev-launcher'),
+    [switch]$Wait,
     [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
@@ -28,16 +32,22 @@ $config = Join-Path $Target 'launcher-config.json'
 if (-not $SkipBuild) {
     # Only a folder this script made is replaced: it holds the launcher and its config and nothing else
     # of the player's (settings and logs live elsewhere).
-    if (Test-Path -LiteralPath $Target) {
-        if (-not ((Test-Path -LiteralPath $exe) -and (Test-Path -LiteralPath $config))) {
-            throw "Refusing to replace $Target`: it is not a development launcher folder."
-        }
-        Remove-Item -LiteralPath $Target -Recurse -Force
+    if ((Test-Path -LiteralPath $Target) -and -not ((Test-Path -LiteralPath $exe) -and (Test-Path -LiteralPath $config))) {
+        throw "Refusing to replace $Target`: it is not a development launcher folder."
     }
-    dotnet publish $project -c Release -r win-x64 --self-contained -o $Target --nologo -v quiet
+    $next = "$Target.next"
+    if (Test-Path -LiteralPath $next) { Remove-Item -LiteralPath $next -Recurse -Force }  # left by a run that was stopped
+    dotnet publish $project -c Release -r win-x64 --self-contained -o $next --nologo -v quiet
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE" }
     $settings = [ordered]@{ feed = $release.feed; skip_movies = $false }
-    $settings | ConvertTo-Json | Set-Content -LiteralPath $config -Encoding utf8NoBOM
+    $settings | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $next (Split-Path $config -Leaf)) -Encoding utf8NoBOM
+
+    while (Get-Process | Where-Object Path -EQ $exe) {
+        if (-not $Wait) { throw "The launcher in $Target is open. Close it and run this again, or run it with -Wait." }
+        Start-Sleep -Seconds 1
+    }
+    if (Test-Path -LiteralPath $Target) { Remove-Item -LiteralPath $Target -Recurse -Force }
+    Move-Item -LiteralPath $next -Destination $Target
 }
 foreach ($required in @($exe, $config)) {
     if (-not (Test-Path -LiteralPath $required)) { throw "Missing required file: $required" }

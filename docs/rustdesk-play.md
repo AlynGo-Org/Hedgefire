@@ -185,7 +185,10 @@ the library puts its two functions into the executable's import table.
 - A tunnel that is still closed after 12 seconds was asked for while RustDesk's tunnel window for that friend was open:
   then RustDesk only brings the window to the front. The row says to close it and to press the button again. If the
   file does not take the row (no such folder, or not what RustDesk writes), the row shows the two numbers to type.
-- A friend taken off the list takes the row along, for the next friend gets the port.
+- A friend taken off the list takes the row along. A new friend gets the first free port on which nothing listens, because
+  RustDesk may go on listening for somebody whose row is gone: when it loses a friend's PC and connects again, it
+  opens each tunnel a second time, and deleting the row closes only one of the two (its log, 1.5.5, 2026-12-26). Such a
+  tunnel still works and *Tunnel open* is true for it; only leaving RustDesk from its tray icon closes it.
 - Friends are kept in the launcher's settings file (`%AppData%\AlynGame\Hedgefire\settings.json`), never in
   a log and never in the repository. No password is asked for: RustDesk uses its own saved one.
 - It works in the developer install too, which is what the owner's PC runs.
