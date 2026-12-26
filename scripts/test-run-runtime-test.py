@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import window_capture
 import window_input
@@ -354,8 +354,20 @@ class LobbyTests(unittest.TestCase):
         self.assertEqual(choices['cboOption7']['changed_pixels'], 150)
         self.assertFalse(choices['cboOption4']['changed'])  # its capture is missing
 
-    def test_the_first_click_waits_for_the_disc_prompt(self):
-        self.assertGreaterEqual(runner.lobby_steps(self.LAYOUT)[0][0], 40)
+    def test_the_first_click_gives_the_menu_a_moment(self):
+        self.assertGreaterEqual(runner.lobby_steps(self.LAYOUT)[0][0], 10)
+
+    def test_the_first_click_waits_for_the_games_own_line(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(runner, 'profile', return_value=Path(folder)), patch.object(runner.time, 'sleep') as slept:
+            logs = Path(folder) / 'LogFiles'
+            logs.mkdir()
+            day = runner.datetime.now().strftime('%Y-%m-%d')
+            (logs / f'warnings.{day}.08-00-00.txt').write_text('OnConnect: connect failure')  # a game before this one
+            earlier = runner.recent_logs()
+            own = logs / f'warnings.{day}.09-00-00.txt'
+            slept.side_effect = lambda _seconds: own.write_text('10:00:01 OnConnect: connect failure') if slept.call_count == 3 else None
+            runner.wait_for_menu(Mock(poll=Mock(return_value=None)), earlier)
+            self.assertEqual(slept.call_count, 3)
 
     def test_lobby_is_a_mode_of_its_own(self):
         self.assertTrue(runner.parse_args(['--lobby']).lobby)

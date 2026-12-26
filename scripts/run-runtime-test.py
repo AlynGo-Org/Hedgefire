@@ -31,7 +31,7 @@ import shutil
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import lan_match
@@ -723,9 +723,9 @@ def lobby_steps(layout: dict) -> list[tuple[float, str, object]]:
     capture of the open list; then a click on one of the list's items, not the default, and a capture
     of the row with its new value (the win condition's list is closed instead); a last capture."""
     # The lobby takes no input for about 20 s after Skirmish (dropdown clicks at 13 to 19 s were lost,
-    # from 22 s every one opened: run 20261206T023618Z). The disc prompt came 45 s after the start in
-    # December's first runs and 59 s on 2026-12-07 (the main menu at 60 s), so the first click waits 75 s.
-    steps = [(75, 'click', FRONTEND_PATH['continue']), (8, 'click', FRONTEND_PATH['skirmish']), (25, 'capture', 'lobby')]
+    # from 22 s every one opened: run 20261206T023618Z). The first click comes 12 s after the menu is ready
+    # (wait_for_menu): at a fixed 75 s it was too early on a busy PC (20261226T070747Z).
+    steps = [(12, 'click', FRONTEND_PATH['continue']), (8, 'click', FRONTEND_PATH['skirmish']), (25, 'capture', 'lobby')]
     for dropdown in layout['dropdowns']:
         arrow, widget = tuple(dropdown['arrow']), dropdown['widget']
         steps += [(1, 'click', arrow), (2, 'capture', f'open-{widget}')]
@@ -754,6 +754,21 @@ def lobby_choices(layout: dict, screens: dict[str, Path]) -> list[dict]:
     return choices
 
 
+def recent_logs() -> set[Path]:
+    """The warnings logs of today and, around midnight, of yesterday; the folder holds many thousand older ones."""
+    folder, now = profile() / 'LogFiles', datetime.now()
+    return {path for day in (now, now - timedelta(days=1)) for path in folder.glob(f'warnings.{day:%Y-%m-%d}*.txt')}
+
+
+def wait_for_menu(process: subprocess.Popen, earlier: set[Path], seconds: float = 300) -> None:
+    """Until the front end takes clicks: the game says so in the log it has begun since (`earlier`: the logs there were)."""
+    end = time.monotonic() + seconds
+    while time.monotonic() < end and process.poll() is None:
+        if any(re.search(lan_match.MENU_READY, path.read_text(encoding='latin-1')) for path in recent_logs() - earlier):
+            return
+        time.sleep(1)
+
+
 def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
     """The lobby check: start the real front end, drive it to the skirmish lobby by clicks posted into
     the test game's window, open and close every option row's dropdown with a capture of each, then
@@ -768,9 +783,11 @@ def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
     run_dir = RUNS / run_id
     (run_dir / 'screens').mkdir(parents=True)
     command = [str(executable), *FRONTEND_ARGS, '-nomovies']
+    earlier = recent_logs()
     process = subprocess.Popen(command, cwd=GAME)
     done = []
     try:
+        wait_for_menu(process, earlier)
         for wait, action, argument in steps:
             deadline = time.monotonic() + wait
             while time.monotonic() < deadline and process.poll() is None:
