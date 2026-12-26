@@ -1,0 +1,32 @@
+---
+id: TASK-4.1
+title: >-
+  The whole regression set, the campaign and twenty starts on the version to be
+  released
+status: Blocked
+assignee: []
+created_date: '2026-12-26T10:19:51Z'
+labels:
+  - release
+  - tooling
+dependencies: []
+documentation:
+  - _Modding/docs/runtime-testing.md
+parent_task_id: TASK-4
+priority: high
+type: chore
+ordinal: 15000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Between releases a change runs only its own case (the owner's decision of 2026-12-16). So the full set has not run since the December features were built: the Company Commander trees of four armies, officers, houses with twice the soldiers, crew population, Stonewall, the link layer. It belongs before a release, once.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Every case that is no probe has run for each army it takes, and each failure is mended or explained
+- [ ] #2 Twenty starts without a crash, a mission of the campaign and an ordinary skirmish are played by the tests
+- [ ] #3 The load of all rules together is measured again (batch_load) and stays playable
+<!-- AC:END -->
