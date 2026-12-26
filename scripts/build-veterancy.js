@@ -39,6 +39,7 @@ const garrisonOccupants = require('./lib/garrison-occupants');
 const unitIcons = require('./lib/unit-icons');
 const crewPopulation = require('./lib/crew-population');
 const pathMarks = require('./lib/path-marks');
+const levelSign = require('./lib/level-sign');
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -284,7 +285,9 @@ for (const kind of ['infantry', 'vehicle']) {
 // --- Path marks above Panzer Elite squads -------------------------------------------------------
 // The decorator screens and animations with the fourth and fifth path marks. This build writes
 // them when the mod source has none, or holds this build's earlier output.
-const uiFiles = pathMarks.files();
+// The screens hold the sign of a level in Stonewall too (scripts/lib/level-sign.js).
+const uiFiles = pathMarks.files().map(file => pathMarks.SCREENS.includes(file.relative)
+  ? {...file, candidate: Buffer.from(levelSign.place(file.candidate.toString('latin1'), file.relative), 'latin1')} : file);
 const previousUi = new Map((previous?.path_marks ?? []).map(item => [item.file, item.sha256]));
 const uiTarget = relative => path.join(pathMarks.TARGET, relative);
 

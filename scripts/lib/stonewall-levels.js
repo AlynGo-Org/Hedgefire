@@ -199,7 +199,8 @@ module.exports = function levels({put, describe, fromMod, nameOf}) {
   return {
     prepare, writeUpgrades, text, FEATURE, strings,
     // The script's table (Data/scar/hedgefire_stonewall_data.scar).
-    script: () => ({last: config.last, curve: config.curve, every: config.point_every, ranks: config.ranks, threshold: config.threshold, point: scar(pointFile),
+    // `sign`: what the script adds to a level it shows, so that the engine module takes the level's picture and not the number of Assault's heroes.
+    script: () => ({last: config.last, sign: lib.readConfig('engine-patch.json').level_sign.added, curve: config.curve, every: config.point_every, ranks: config.ranks, threshold: config.threshold, point: scar(pointFile),
       paths: config.paths.map(path => ({id: path.id, files: Array.from({length: config.path_ranks}, (item, i) => scar(rankFile(path.id, i + 1)))})),
       gifts: config.gifts.map(gift => ({level: gift.level, file: scar(giftFile(gift.name)), text: text(gift.title)}))}),
   };

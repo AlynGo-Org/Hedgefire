@@ -605,9 +605,11 @@ class MissingArtCheckTests(unittest.TestCase):
             self.assertEqual(runner.missing_art([log]), [('runner', 'pass', 'no model or picture missing|none')])
             log.write_text('\n'.join(stock + [
                 'Using default RenderModel (rgm/rgo) for Art\\Models\\races\\allies\\soldiers\\paratrooper_engineer',
-                'Using default texture for art\\ui\\ingame\\symbols\\unit_allied_devils_brigade_symbol']), encoding='utf-8')
+                'Using default texture for art\\ui\\ingame\\symbols\\unit_allied_devils_brigade_symbol',
+                'Using default texture for art\\ui\\stonewall\\level_24']), encoding='utf-8')
             self.assertEqual(runner.missing_art([log]), [('runner', 'fail', 'no model or picture missing|'
-                             'art\\models\\races\\allies\\soldiers\\paratrooper_engineer; art\\ui\\ingame\\symbols\\unit_allied_devils_brigade_symbol')])
+                             'art\\models\\races\\allies\\soldiers\\paratrooper_engineer; art\\ui\\ingame\\symbols\\unit_allied_devils_brigade_symbol; '
+                             'art\\ui\\stonewall\\level_24')])
 
 
 class FatalErrorCheckTests(unittest.TestCase):

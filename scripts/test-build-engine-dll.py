@@ -34,7 +34,8 @@ class EngineBuildTests(unittest.TestCase):
         cls.sections = {s.Name.rstrip(b'\0').decode(): s for s in cls.pe.sections}
         cls.symbols = {name: int(va, 16) for name, va in cls.report['symbols'].items()}
         cls.relocated = {BASE + e.rva for b in cls.pe.DIRECTORY_ENTRY_BASERELOC for e in b.entries if e.type}
-        cls.stock_pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_BASERELOC']])
+        cls.stock_pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY[f'IMAGE_DIRECTORY_ENTRY_{name}'] for name in ('BASERELOC', 'IMPORT')])
+        cls.imported = {one.address: one.name for entry in cls.stock_pe.DIRECTORY_ENTRY_IMPORT for one in entry.imports}
         cls.options = json.loads((KIT / CONFIG['options']['settings']).read_text(encoding='utf-8'))
 
     def offset(self, va):
@@ -379,9 +380,7 @@ class EngineBuildTests(unittest.TestCase):
         find = self.routine_bytes('army_of_letter')
         self.assertIn(bytes.fromhex('39B8FC060000'), find, 'cmp [eax + 6FCh], edi: race_path.speech_code of an army')
         self.assertEqual(find.count(b'\x6A\x06'), 2, 'the blueprints of kind 6, the armies: their number, and one of them')
-        self.stock_pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_IMPORT']])
-        names = {one.address: one.name for entry in self.stock_pe.DIRECTORY_ENTRY_IMPORT for one in entry.imports}
-        self.assertEqual({key: names[int(CONFIG['imports'][key], 16)] for key in ('group_manager', 'group_count', 'group_at', 'squad_pbg')},
+        self.assertEqual({key: self.imported[int(CONFIG['imports'][key], 16)] for key in ('group_manager', 'group_count', 'group_at', 'squad_pbg')},
                          {'group_manager': b'?Instance@PropertyBagGroupManager@@SGAAV1@XZ',
                           'group_count': b'?GetGroupCount@PropertyBagGroupManager@@QBEII@Z',
                           'group_at': b'?GetGroup@PropertyBagGroupManager@@QBEPBVPropertyBagGroup@@II@Z',
@@ -460,6 +459,48 @@ class EngineBuildTests(unittest.TestCase):
         self.assertEqual(self.stock[self.offset(0x10242376):self.offset(0x10242376) + 6], bytes.fromhex('8986E0010000'))
         self.assertEqual(self.stock[self.offset(0x1034C90C):self.offset(0x1034C90C) + 6], bytes.fromhex('8B80E0010000'))
         self.assertEqual(self.stock[self.offset(0x1034C916):self.offset(0x1034C916) + 5], bytes.fromhex('B802000000'))
+
+    def test_a_level_has_a_picture_of_its_own(self):
+        sign, code = CONFIG['level_sign'], self.routine_bytes('level_sign')
+        # The names the engine is handed: the picture's, with room for the two digits, the art object's and the two widgets'.
+        at = {name: self.offset(self.symbols[name]) for name in ('level_picture', 'level_tens', 'level_units', 'level_art', 'level_squad', 'level_vehicle')}
+        self.assertEqual(self.output[at['level_picture']:at['level_art']], sign['picture'].encode() + b'\0')
+        self.assertEqual(self.output[at['level_tens']:at['level_tens'] + 3], b'00\0')
+        self.assertEqual(at['level_units'], at['level_tens'] + 1)
+        for name in ('art', 'squad', 'vehicle'):
+            self.assertEqual(self.output[at[f'level_{name}']:at[f'level_{name}'] + len(sign[name]) + 1], sign[name].encode() + b'\0')
+        # The level is read first, by the replaced instruction with esi for eax, and its number or -1 is in eax at the end.
+        self.assertEqual(code[:8], bytes.fromhex('53E8000000005B56'), 'push ebx | call | pop ebx | push esi')
+        self.assertEqual(self.stock[self.offset(0x1015704B):self.offset(0x1015704B) + 6], bytes.fromhex('8B82D4030000'), 'mov eax, [edx + 0x3D4]')
+        self.assertEqual(code[8:14], bytes.fromhex('8BB2D4030000'), 'mov esi, [edx + 0x3D4]')
+        self.assertEqual(code[-11:], bytes.fromhex('81C4D400000089F05E5BC3'), 'add esp, 0xD4 | mov eax, esi | pop esi | pop ebx | ret')
+        self.assertEqual(self.stock[self.offset(0x10157051):self.offset(0x10157051) + 4], bytes.fromhex('85C00F8C'), 'below 0 the function hides its own number')
+
+    def test_only_a_level_of_stonewall_is_a_picture(self):
+        sign, code = CONFIG['level_sign'], self.routine_bytes('level_sign')
+        # What the script adds is taken off; nothing left: another mode's number or none, and the widget is hidden.
+        self.assertIn(bytes.fromhex('89F083E8') + bytes([sign['added']]), code, 'mov eax, esi | sub eax, added')
+        self.assertIn(bytes.fromhex('83CEFF'), code, 'or esi, -1: the stock number stays away beside the picture')
+        self.assertIn(bytes.fromhex('83F8637605B863000000'), code, 'no level above 99 asks for a picture there is none of')
+        self.assertGreater(sign['added'], 20, "above every level of Assault's heroes and Panzerkrieg's tanks")
+        # The two names of the stock number's group, by whose first letter the routine tells a squad from a vehicle.
+        for va, name in ((0x104F0FA8, b'squad_decorator_operations_level'), (0x104F10EC, b'vehicle_decorator_operations_level')):
+            self.assertEqual(self.stock[self.offset(va):self.offset(va) + len(name) + 1], name + b'\0')
+        self.assertIn(bytes.fromhex('8B4D18803973'), code, "mov ecx, [ebp + 0x18] | cmp byte [ecx], 's'")
+
+    def test_the_picture_is_asked_for_as_the_function_asks(self):
+        # A widget is 0xD0 bytes: the function's own four stand that far apart. Bound under edi, a name and 0; a texture's name, an art object's name or none, 1.
+        self.assertEqual(self.stock[self.offset(0x10156FF2):self.offset(0x10156FF2) + 7], bytes.fromhex('8D8C24D8010000'), 'lea ecx, [esp + 0x1D8]')
+        self.assertEqual(self.stock[self.offset(0x10156F83):self.offset(0x10156F83) + 7], bytes.fromhex('8D8C2408010000'), 'lea ecx, [esp + 0x108]')
+        self.assertEqual(self.stock[self.offset(0x1015702D):self.offset(0x1015702D) + 4], bytes.fromhex('6A005057'), 'push 0 | push eax | push edi')
+        self.assertEqual(self.stock[self.offset(0x10156FD3):self.offset(0x10156FD3) + 5], bytes.fromhex('6A016A0050'), 'push 1 | push 0 | push eax')
+        for name, symbol in (('widget', b'??0WidgetProxy@UI@@QAE@XZ'), ('widget_bind', b'?Bind@WidgetProxy@UI@@QAEXABV12@PBD_N@Z'), ('widget_texture', b'?SetTexture@WidgetProxy@UI@@QAE_NPBD0_N@Z'),
+                             ('widget_show', b'?SetVisible@WidgetProxy@UI@@UAEX_N@Z'), ('widget_end', b'??1WidgetProxy@UI@@UAE@XZ')):
+            self.assertEqual(self.imported[int(CONFIG['imports'][name], 16)], symbol)
+
+    def test_a_picture_without_room_for_the_level_is_refused(self):
+        with self.assertRaises(ValueError):
+            build_engine_dll.sign_data(0x10700000, {'picture': 'ingame\\stonewall\\level', 'art': 'stonewall_level', 'squad': 's', 'vehicle': 'v'})
 
     def test_deterministic(self):
         again, _ = build_engine_dll.build(self.stock, CONFIG)

@@ -5338,7 +5338,7 @@ Screen =
 							0.02932,
 							0.02077,
 						},
-					},
+					}, { type = "ArtLabel", name = "vehicle_stonewall_level", visible = false, style = { "DefaultStyles", "defStyleLabel", }, position = { 0.03479, 0.12493, }, size = { 0.02292, 0.04074, }, HitArea = { }, Presentation = { Art = { { type = "Graphic", nameID = "stonewall_level", shadermode = 0, texture = "art\\ui\\ingame\\stonewall\\level_01", ID = 1662191, states = { "Normal", "Active", "Hover", "Disabled", }, }, }, }, },
 				},
 				style =  
 				{
@@ -7954,7 +7954,7 @@ Screen =
 							0.02932,
 							0.02077,
 						},
-					},
+					}, { type = "ArtLabel", name = "squad_stonewall_level", visible = false, style = { "DefaultStyles", "defStyleLabel", }, position = { 0.03919, 0.19865, }, size = { 0.02292, 0.04074, }, HitArea = { }, Presentation = { Art = { { type = "Graphic", nameID = "stonewall_level", shadermode = 0, texture = "art\\ui\\ingame\\stonewall\\level_01", ID = 1662190, states = { "Normal", "Active", "Hover", "Disabled", }, }, }, }, },
 				},
 				name = "squad_decorator_grp",
 				Presentation =  

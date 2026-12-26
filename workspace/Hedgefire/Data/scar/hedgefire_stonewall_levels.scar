@@ -109,7 +109,7 @@ local function grow(one)
 	local before, points, words = record.level, record.points, nil
 	while record.level < LEVELS.last and record.xp >= need[record.level + 1] do words = rise(record, squad) or words end
 	if new or record.level > before then
-		UI_SetSquadSpecialLevel(squad, record.level)
+		UI_SetSquadSpecialLevel(squad, LEVELS.sign + record.level)
 		if player.human and record.level > 1 then
 			local number = SW.Number(record.level)
 			local text = words ~= nil and SW.Text(TEXT.level_gift, number, words) or (record.points > points and SW.Text(TEXT.level_point, number) or SW.Text(TEXT.level_up, number))

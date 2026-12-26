@@ -217,4 +217,4 @@ function flashes(buffer) {
   }));
 }
 
-module.exports = {files, artObjects, flashes, TARGET, SCREENS, ANIMATIONS, DECORATORS, NEW_LEVELS};
+module.exports = {files, artObjects, flashes, TARGET, SCREENS, ANIMATIONS, DECORATORS, NEW_LEVELS, lua: {parse, field, array, string, value, root, tablesNamed, one}};

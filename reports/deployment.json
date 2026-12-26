@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261226T173011965885Z",
+  "deployed_at_utc": "20261226T214843371190Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -27,7 +27,7 @@
     },
     {
       "path": "Hedgefire/HedgefireMod.dll",
-      "sha256": "b834f6817b04a5c362d104677997fb6926b1020f16309250115effe9627a9565"
+      "sha256": "241ba9642dfbd043444449e81130e1264d7258130b1a70694888d8dd032c4c2a"
     },
     {
       "path": "Hedgefire/HedgefireNet.dll",
@@ -16787,7 +16787,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_stonewall_data.scar",
-      "sha256": "ed004b51287827031e04414d2a99e85245af49d7a84cc9b721d70e39dee8312e"
+      "sha256": "f78dd759fb1d99a1270f35ccff2195db049982fddca42fa4663587b44db03940"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_stonewall_defence.scar",
@@ -16799,7 +16799,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_stonewall_levels.scar",
-      "sha256": "f73e17ea323198b012c2b19076c35c8a0aa32e7b58ff65c626c7bc99bcc1a839"
+      "sha256": "b8a146fa1ec151427519992c9617d82b26d7500b1e37ca660b0ecb9a0347d0eb"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_stonewall_town.scar",
@@ -17359,11 +17359,11 @@
     },
     {
       "path": "Hedgefire/Data/art/ui/screens/decorators.screen",
-      "sha256": "797e933802905ff3bbcfbf9f7452ce8f69a0ae60604791e4a4c774e210ef7084"
+      "sha256": "19c59d5bcc37512ebed6188d833b6807785241a2f6ef36e32233390aca5ece02"
     },
     {
       "path": "Hedgefire/Data/art/ui/screens/decorators_widescreen.screen",
-      "sha256": "17dd36b1a3f2b195f4701d1bfc2d70a83e91314a6af21a8f54e1410fbc6d5e6f"
+      "sha256": "c25aaf739c796943721f0dd6dde80ff785f97604024ad07d1b9fea0554d7ea19"
     },
     {
       "path": "Hedgefire/Data/art/ui/screens/fe_mm_01.screen",
@@ -19532,6 +19532,402 @@
     {
       "path": "Hedgefire/Data/art/ui/ingame/research/icon_research_axis_vehicle_vet_5.rgt",
       "sha256": "3d30c93472b7b91c5d2382a7b3a2ce1c17bca81bdd9e8bdcc272df645b7478cc"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_01.rgt",
+      "sha256": "2db176caf11f7ac47d19e1c6a9b43ad1561bcedc3a86d0ce5c893cc73264b19f"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_02.rgt",
+      "sha256": "aa9ddbaa44bf3390ad94939430aa7cf199c305e1782d372ecaeb3ea784519aba"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_03.rgt",
+      "sha256": "bb6462cf94e96846ef0ad5478e22ad8d3ab3644dcd6bdb8ecdbf102e59947af6"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_04.rgt",
+      "sha256": "ecf0e3087645d9faa66e45c5406ecf33eba1328da7c43affcdb11d33806293b5"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_05.rgt",
+      "sha256": "9affe12946e655ef633d2ef702c413d902f868965b22c715edfb1f9f6a527929"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_06.rgt",
+      "sha256": "32739e50b066c0a5bd6b51ee3d935fca2671782591172a26cdcf3723ad8babe7"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_07.rgt",
+      "sha256": "4a3b3d137c15a40e6e1628f931ae7fb2aaf04e68b9c4ba495ce4170bf543b140"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_08.rgt",
+      "sha256": "b33318d419b4791bec09bf4e4b088f3bfdac7f38bed4adb7fb43b3b0522bf6a3"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_09.rgt",
+      "sha256": "ea256973bbd47bc4dcea906101ce1aad9d64c1f3c6ebf23a07c7d617b0fd026a"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_10.rgt",
+      "sha256": "db08afff82d797e1a27cda76894fd233aa4e6207e1bd94a098207e0a050e413f"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_11.rgt",
+      "sha256": "109dd0384cfbaa0a3e4a591751570f8931052af7a5ac136abce760ddf631d837"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_12.rgt",
+      "sha256": "44a54e40e66f044383e7f4af05abdb2235d114eb755061b03514ab182df2841f"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_13.rgt",
+      "sha256": "f0b4719d44ca570af0c6f7cb63e98921d7081b2dc40ab9b13e27497dad7fb809"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_14.rgt",
+      "sha256": "aaaacd139f1169dc74cb8d6a813f976a95120dc805b2e4420970f3bb1a02a6be"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_15.rgt",
+      "sha256": "99b8f094e06ed7e4581fe978c2ffbd99ba2f89ee7c3a681175a211541a4f3c72"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_16.rgt",
+      "sha256": "8660f2be0d3fad7f44ebc0794e1a04dd977449d7998d0740651467a9d2d7d579"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_17.rgt",
+      "sha256": "2b992165924bb160663d81def2fdcb373bad9d32671d54553dd094fbaff1ad4e"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_18.rgt",
+      "sha256": "1da8d5236eb09f633cf81838552f377e812675f8b228cf62ef506b5ecce5cf7a"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_19.rgt",
+      "sha256": "aee30c7ca44203e8dba8e1b7af78155e86ec3dc75084c141d5b594e14a3fd104"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_20.rgt",
+      "sha256": "8d6ff2a76f5b295968ff36612b96097541d4f3083e03627fb79c6fad755e7335"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_21.rgt",
+      "sha256": "c57734a5462c224f4a0ccd4614892d49abee27f83e69d7caf947047dea08cec6"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_22.rgt",
+      "sha256": "dcd8dca81779cf078d4c4c7e3b9a3dd977c68d4b6f3198cae0048ba3f735bad2"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_23.rgt",
+      "sha256": "631cb19deab544339a71239131f18162311ca9b3f42932ff6af2cb4e116dc862"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_24.rgt",
+      "sha256": "e8210727535f780fb9c0b34a2bf9f38a04f3102133d4df49e9b1b5b9dcd72c91"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_25.rgt",
+      "sha256": "5771bcac771746269ba3371bc82376083de0523c5b40680a75153e83db7b7a33"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_26.rgt",
+      "sha256": "18e1278163e5bf5f8b80c9b71b1dc35096579385c3d8d7a2b15c10d9a2e412e6"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_27.rgt",
+      "sha256": "55da846343b9ad56403a9861c59abb042c0f08400c1e88e42e9ecd14d0da1fd1"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_28.rgt",
+      "sha256": "63357232bd2a30765cc5722f02facb3b844b278419c4172cdbf82eee27554571"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_29.rgt",
+      "sha256": "9111392c3c62ae83ae2b13c587bab3ea56d58490cc0fa9ee84b08dd00d76b04f"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_30.rgt",
+      "sha256": "d7f6be72014cb7e02542bb3b3f04a6d7b728814c98a28f236bb983d017a5d69b"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_31.rgt",
+      "sha256": "0512d1f24e452690d917e9497238b8cebdf5f0ee8c9db8b36f0de334a495ce5b"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_32.rgt",
+      "sha256": "3da56941f3787191e3edd9f88adb9d904b8a2f54398151110b36f770c6a61074"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_33.rgt",
+      "sha256": "e24c4e42fb6f1fc45840b94e20e411ef32a71e230f30c6db82fd385585b9092e"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_34.rgt",
+      "sha256": "3ab0e92d8a45e244ce72c679987c82450300879031781a600ec3d8d3a12dc23f"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_35.rgt",
+      "sha256": "097ba5f79eeb7ff37615a04250501c0cf51a34d8914f3b92b115e534b9f4844c"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_36.rgt",
+      "sha256": "6c064b9c04d6c110010dc5af1f45947b70ff726a8c8ddef8ea7f140559e5bd79"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_37.rgt",
+      "sha256": "6e7f591cfd77b5f399ee0b5999b983da87994250f187f64eeb46e1078810aa16"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_38.rgt",
+      "sha256": "6dffab4ce1747831814a2d2954c234bc7c24541ab641b8ac66461d9e8e48749a"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_39.rgt",
+      "sha256": "4895d026af52bb0a4cecb51791c29a29b4fc9ff2f5c9c3692b2a05cdf2fbb702"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_40.rgt",
+      "sha256": "9062bcd6525851a4af083e245ae29dbb01b112ab5dfc5794f951ea6b99056a89"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_41.rgt",
+      "sha256": "3726ac9d8d05ff45f4a3ddf18124425273bd158d408f3032a122165562e2ff47"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_42.rgt",
+      "sha256": "c65adb385a2cb59eaf17135fefd01b8d6e0a9b5125a7572ffff6a680745c86a2"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_43.rgt",
+      "sha256": "483063e69cf969d32715b3bce692c74d029790f4cae9b8d60918224ae185b942"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_44.rgt",
+      "sha256": "012e238e4272f7b34c585fcb2e4723fbd2ec813f1901b73ad17336147bd6a49a"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_45.rgt",
+      "sha256": "a5a019903c69c6b129baf8e7e697a4d6343f05bfb26dbc51d996a43ddd44c609"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_46.rgt",
+      "sha256": "39ed45d2fc2eaa9a8607ee38242d005f8fe7320689baac662df551b439d9d01b"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_47.rgt",
+      "sha256": "e7847d7d4dafe37270887f5348c72e9b32cdc61b5c9ae28a7f712da7181e1dee"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_48.rgt",
+      "sha256": "0240028d500790b76b724fc846606cb12522cec36490822b88913b8316696292"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_49.rgt",
+      "sha256": "09b5c1f0c2b05226929713189885b7050eaad59ec93ff345e36c02cac00234d5"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_50.rgt",
+      "sha256": "30f6bada3298bafb88e92a9cd59f8840fb19c1e86951552b06523e098819796e"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_51.rgt",
+      "sha256": "047501478c156d3a5c194e88066335ebe2a0ff7b3cf5e757ffab5e1ec7662a48"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_52.rgt",
+      "sha256": "aa4a9ddc84559ad720a64c9422c0832650bc325e74eb4b8c445e67a5359258d9"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_53.rgt",
+      "sha256": "53091fb9b2a14fd5cc58c356ca1056d95c6f6244d205608625eb8cf4d85e836c"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_54.rgt",
+      "sha256": "174dfc8f26c741f393211b1a6204cd16794a11de559ae72c3868fba7e9a4fab1"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_55.rgt",
+      "sha256": "0dee48a772d12ef234027187e55d5aa12282035636ca48c124e5b7ec778238f3"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_56.rgt",
+      "sha256": "b15e53a6bb3bcdbf143002b8e22fae8fe3c2bf74fd5e3195241fc9264ebe05ec"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_57.rgt",
+      "sha256": "e04437a40311f00f55a2bf5c4becb3feb88536f6b9fb5b307765a9ad26d847d1"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_58.rgt",
+      "sha256": "5090ba457614f3de0216402d129ea0a40ae52815d509df3979f3311fdeb86331"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_59.rgt",
+      "sha256": "f0afff8e9b638d38a21ddb5c9b1a55935eef9ec4e900217fd3a90209eff66207"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_60.rgt",
+      "sha256": "fb6b59b316272349c2b6f73929b6d3afb127b1a89fe8c7e892376db6ce47bb1b"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_61.rgt",
+      "sha256": "8576caf8d6226f56f0a7c7baedcd41a545049c58d262d3bb994528652ab5721c"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_62.rgt",
+      "sha256": "489f08172753039d33e0578c5e23c0498f2fd247cbba07ae5be873670982df8b"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_63.rgt",
+      "sha256": "4cde907297c215325f3fc628dd33537bf59b4d8de13f4faee81f73300cd9ff22"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_64.rgt",
+      "sha256": "8f17a111e2c36ff1f35a757c62d0977f011f2849fe82dc1591ea46c3de1fc3b7"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_65.rgt",
+      "sha256": "00f92d1253671013d01f4fc1e65cbfcdee83c7a36ff13c95a9e7d4258c3a473f"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_66.rgt",
+      "sha256": "8f301459204f26314b529d39855d8fc91fd62eb125bfeda99d055d091c03914a"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_67.rgt",
+      "sha256": "995721cfe2750fd38cc1928a3afcb28b62503e061d193a817e0467b107f007f4"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_68.rgt",
+      "sha256": "53b56dbb4bc59469cb5e5069bf4e6db92d47c054c1103afb9b76d67955c8a57b"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_69.rgt",
+      "sha256": "34d8170293e0c3c8d7a4fca6a0624a736989201c8c167075b81125b91b86a91c"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_70.rgt",
+      "sha256": "075084e20fafe88b1e3fec9e6c8cf927fee5022fabec523cc17a3aaf3e6fbd20"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_71.rgt",
+      "sha256": "4c1d15c084048d0f55075d7951dec512574bdf13de2483c75b3dc124c34ed89a"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_72.rgt",
+      "sha256": "7eaf0dfc956bdec7ee81597709a57f01f8a3a83b9c517141535b0258fa2e3173"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_73.rgt",
+      "sha256": "d316792772c5f1bc51db38532a664e41ed1a1dbde52c149e24adaca1a476b22f"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_74.rgt",
+      "sha256": "5618a4bedf0f6dfe485883a7827b584b74667f7cb35de77d4a1661f8b0b364ab"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_75.rgt",
+      "sha256": "bb6fe629480b521e69ee6f7cdbb9338f295f61659b081cae8eb4f054f0ecccb5"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_76.rgt",
+      "sha256": "d36ace5a4a5d9d07076edd37b58402040b2a0143225da59dd6aa23ee5a01ebc6"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_77.rgt",
+      "sha256": "5851bbb43b0f3e1126de1d77ca80d11392c28aca312222dad1fb7faad2409fc2"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_78.rgt",
+      "sha256": "b47d4513a7f7711ce8072e9a62d461f22ba09fbf27af23ab6030b9bf7ee44c6d"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_79.rgt",
+      "sha256": "6b2ddb5fbfeb08c80ff2cc3bf21dac66aba0dc0675dcb67833a96e56e6bc3fe7"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_80.rgt",
+      "sha256": "8a03df2a47cf36e75eba02941dedb7350c99a9e969f54ceebeb418f6a72419ee"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_81.rgt",
+      "sha256": "2fa953357db71f17d1dead48362591466c21e8cda54b13b37ca776ca360cc1af"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_82.rgt",
+      "sha256": "581d93aad9d54d1521fe7004cfe11780baabf8851f91efde520662c78e0271fd"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_83.rgt",
+      "sha256": "0c654a184a7fc2f29f0035dfab6c5c5ac8da15869c7101eea1a98a916ad86192"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_84.rgt",
+      "sha256": "228b9a77edbb53d02d6a3e3958538af36fbe9ba23e8b14531fb273613b9d4acc"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_85.rgt",
+      "sha256": "8bd8c8ce9210d96809984cbabf50ba284f3fb98dab50769fc93f783af5d504fd"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_86.rgt",
+      "sha256": "60356dfdf38084ba9b17a9e25910746cb3851afd2fb428b27fc067405039cc54"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_87.rgt",
+      "sha256": "aadcc7d007430c7782f87435f83420a98ac7ebc80ab17f2f148be384924a15c3"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_88.rgt",
+      "sha256": "b97956731116472a2b32f83710e24301cd328fd753ca8cbaf4206bed312c87ee"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_89.rgt",
+      "sha256": "627c62fddb1f6b34a152ef0188a2077b76f1ce1f5899c4527a45b14b615c1af1"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_90.rgt",
+      "sha256": "d744c2f37f9b0aec4265d0ae44dba8545e123aab22c42546666bc27a724ea8f9"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_91.rgt",
+      "sha256": "53cb0d5861dae080efeb205dbe0319c1ffb5017b35530c4d5d886698238dedd9"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_92.rgt",
+      "sha256": "a660f0c0d003555688a80ea812161b40dc885770ddd53765db2a68b32981af07"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_93.rgt",
+      "sha256": "ae55c09bf04c83317d4b2cb5e1568d1241f08558dcd96b7edaa869cc1dbb7e00"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_94.rgt",
+      "sha256": "d3fa93795bb3f381a5ec02b6fa8794f8b3b2879e74b1a2033affef628d3408a3"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_95.rgt",
+      "sha256": "fab5dd4615b3eaa0f57603c0ed6c4ec256dff87ab3ec58d7c8c6f290df234484"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_96.rgt",
+      "sha256": "04603ff95c1166da4d39fd7261445a9a451f61ac2dcf02319e6b662a79597fbc"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_97.rgt",
+      "sha256": "d7b9ae90b65b53341a469f975be133d36883ed2f8a116321e0ef925652bd2967"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_98.rgt",
+      "sha256": "c1cdb5145d323f5ceb5d9c32d13049bc0d98b6e556009c40e10514171eb8eb06"
+    },
+    {
+      "path": "Hedgefire/Data/art/ui/ingame/stonewall/level_99.rgt",
+      "sha256": "60df7b23b9701048195b57769cf97f68186feeceb42f23ec5071498027789eb9"
     },
     {
       "path": "Hedgefire/Data/art/ui/ingame/stonewall/menu_axis_infantry.rgt",

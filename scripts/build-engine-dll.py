@@ -10,7 +10,8 @@ press one of the local player's ability buttons (docs/menu-reset.md;
 scripts/templates/press-ability.asm); whose crews' picked-up weapons go to their free men
 (docs/squad-weapons.md; scripts/templates/crew-weapons.asm); and whose map shows the experience a kill
 earns also once the commander tree is complete (docs/company-commanders.md); and whose units speak with the voice of their
-own army, whoever's they are (docs/unit-voices.md; scripts/templates/unit-voices.asm). Sites and templates: config/engine-patch.json.
+own army, whoever's they are (docs/unit-voices.md; scripts/templates/unit-voices.asm); and whose units' levels have a picture each in Stonewall
+(docs/stonewall.md; scripts/templates/level-sign.asm). Sites and templates: config/engine-patch.json.
 
 The templates' routines are assembled into a new code section (.hfcave), each at its own offset;
 each code site branches to its routine, and each pointer site (a vtable slot) points at its
@@ -141,6 +142,21 @@ def voice_data(at: int) -> tuple[bytes, dict]:
     return bytes(data), symbols
 
 
+def sign_data(at: int, spec: dict) -> tuple[bytes, dict]:
+    """The names for the picture of a unit's level (config level_sign), from virtual address `at`: the picture's, whose last two
+    characters the routine writes for each level, then those of its art object and of the two widgets. Returns their bytes and
+    their symbols."""
+    picture = spec['picture'].encode('ascii')
+    if not picture.endswith(b'00'):
+        raise ValueError(f"level_sign: {spec['picture']!r} does not end with the two digits of a level")
+    data, tens = picture + b'\0', at + len(picture) - 2
+    symbols = {'level_picture': at, 'level_tens': tens, 'level_units': tens + 1}
+    for name in ('art', 'squad', 'vehicle'):
+        symbols[f'level_{name}'] = at + len(data)
+        data += spec[name].encode('ascii') + b'\0'
+    return data, symbols
+
+
 def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     """The patched module and its report. Raises ValueError on any unexpected input."""
     if sha256(stock) != config['stock']['sha256']:
@@ -170,12 +186,15 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     voices, voice_symbols = voice_data(data_va + len(content))
     content += voices
     symbols.update(voice_symbols)
+    sign, sign_symbols = sign_data(data_va + len(content), config['level_sign'])
+    content += sign
+    symbols.update(sign_symbols)
     if len(content) > data_size:
         raise ValueError(f'the data ({len(content)} bytes) does not fit its section ({data_size:#x})')
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])
     imports = {name: int(slot, 16) for name, slot in config['imports'].items()}
     code, placed = assemble(routines(template), cave, cave_size, {**imports, **symbols},
-                            {'retreat_capacity': config['retreat']['capacity'], **{f"default_{option['id'].lower()}": option['default'] for option in options['stonewall']}})
+                            {'retreat_capacity': config['retreat']['capacity'], 'level_added': config['level_sign']['added'], **{f"default_{option['id'].lower()}": option['default'] for option in options['stonewall']}})
     addresses = {routine['name']: int(routine['va'], 16) for routine in placed}
     relocations, relocation_count = relocation_table(pe, [data_rva + offset for offset in pointers])
 

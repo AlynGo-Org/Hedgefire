@@ -130,7 +130,7 @@ Wehrmacht headquarters:
 ### The levels
 
 Every unit that the headquarters, a special building or a reward gives grows by its own experience, from level 1 to 99, and loses it with its life.
-A number beside its sign shows the level. A unit of level 1 is exactly the normal game's.
+A shield under its sign shows the level ([below](#the-sign-of-a-level)). A unit of level 1 is exactly the normal game's.
 
 - **Experience** is the engine's own count of what the unit destroyed, by its worth: a soldier 1, a light vehicle 3 to 5, a tank 10. Level *n* + 1 asks for
   3*n* + 0.1*n*² points: 14 for level 5, 35 for 10, 93 for 20, 269 for 40, 525 for 60, 1254 for 99.
@@ -145,7 +145,7 @@ A number beside its sign shows the level. A unit of level 1 is exactly the norma
   | Skill | 4 % more accuracy, 2 % more sight, 5 % less suppression |
 
 - **What the five stars give in a normal match comes at levels 5, 10, 20, 30 and 40**: the same modifiers, and the abilities that ask for a rank. The message above the unit
-  says what it got ("Level 20: +50 % damage, +20 % accuracy"). No marks show. A rank that gives nothing by itself (rank 4 of thirteen Panzer Elite units) gives a point more. British
+  says what it got ("Level 20: +50 % damage, +20 % accuracy"), and the shield gains a star. The normal game's marks do not show. A rank that gives nothing by itself (rank 4 of thirteen Panzer Elite units) gives a point more. British
   units and the Aufklaerer have no stars in a normal match; here they take those of a unit of their kind (`models` in the settings).
 - **Past the stars**: at 50 a unit mends by itself, at 75 it is harder to hit and to pin down, at 99 it does 25 % more damage and takes 25 % less.
 - **Computers** spend at once, by the kind of unit: tanks on Weapons and Armor, guns on Weapons and Skill, engineers on Armor.
@@ -154,6 +154,26 @@ How it is built: the copies of the units keep the engine's five ranks, with thre
 raises the rank at its level. A point is an upgrade that a squad has while there is one to spend; the forty ranks ask for it, and each takes it away
 (`action/upgrade_action/upgrade_remove`). The buttons are widgets of their own in the bar (`scripts/build-taskbar-screens.js`), and the ranks stand in the panel
 `hero_panel`, a name the engine module had to learn for upgrades (`scripts/templates/unit-levels.asm`).
+
+#### The sign of a level
+
+The first version showed the engine's own box for Assault's heroes, a black rectangle with a yellow line beside the unit's sign. The owner did not like it
+(2026-12-26) and chose the shield from three designs laid over pictures of a real match, with two wishes: a star for every step that gives an ability, and
+its place in the middle.
+
+- **The number** stands in the shield. **A star** over it for each of the levels 5, 10, 20, 30 and 40, so that a unit of level 40 has five.
+- **The rim** is steel to level 9, bronze to 19, silver to 39, and gold from there. **The ground** changes with the last star and with each gift after it: green from 40, blue from 50,
+  violet from 75, red at 99.
+- It stands in the middle under the unit's sign and its health bar, for a vehicle under the bar, 44 pixels of a screen 1080 high. A click goes through it. Over a house stand the
+  small signs of the squads inside ([garrison-occupants.md](garrison-occupants.md)), which show no level.
+
+How it is built: one picture a level, `Data/art/ui/ingame/stonewall/level_01` to `level_99`, drawn by `scripts/level_signs.py` from `sign` in the settings (uncompressed, because the
+blocks of the stock form smeared the stars). Both screens of decorators have a hidden widget for it, one for squads and one for vehicles (`scripts/lib/level-sign.js`, written by
+`scripts/build-veterancy.js`). The mode's script adds 100 to the level it hands the engine (`UI_SetSquadSpecialLevel`), and by that the engine module knows a level of Stonewall's: it
+shows the widget with the picture of the level and leaves the stock number away (`scripts/templates/level-sign.asm`).
+
+**Assault and Panzerkrieg keep their box.** They read the same screens, so the first form of this, which put the picture into the box itself, gave an Assault hero a
+shield too, with stars that mean nothing there (seen with a hero bought from the bunker, 2026-12-26, before it was committed). The stock box is untouched since then.
 
 ### The town
 
@@ -243,6 +263,7 @@ A person's squads and orders are never touched.
 | `scripts/build-stonewall-maps.py` | writes the maps from their sources, their scripts, settings, lobby pictures and weather |
 | `scripts/build-command-card.py`, `scripts/build-taskbar-screens.js`, `scripts/export-stonewall-icons.py` | the card's menus and pages; the four buttons of a unit's paths; the pictures |
 | `Data/scar/hedgefire_stonewall.scar` and `_waves`, `_enemy`, `_town`, `_defence`, `_ally`, `_levels` | the mode, by hand: set-up and economy; waves, bosses, events; what an enemy squad does; buildings, rewards, missions; what the teammates' squads do; what teammates buy; levels |
+| `scripts/level_signs.py`, `scripts/lib/level-sign.js` | the sign of a level: its 99 pictures, its place in the two screens |
 | `scripts/draw-stonewall-track.py` | draws a match of the test case from above, moment by moment, to see why a line holds or breaks |
 
 After a build that changes a squad the headquarters sell, `build-stonewall.js --write` copies it again; it runs before the builds that
@@ -261,7 +282,7 @@ every place of a grid and tells which ground the game itself keeps closed.
   a wrong argument fails it, as it would end the game; so does an order to a squad that is gone, a shell on the enemy's own men, and a unit whose points do not add up to its level.
 - **In the game** (`scripts/run-runtime-test.py`, which fills an Operations map's places as its lobby does and passes the description):
   `stonewall_panel` (income, a role, the first step of every upgrade, the menus' pages, prices, by clicks), `stonewall_levels` (experience, points by clicks, ranks, gifts, a computer's
-  choice), `stonewall_voices` and `stonewall_warnings` ([unit-voices.md](unit-voices.md)), `stonewall_units` (every unit sold, with the soldiers and hit points of the normal game's), `stonewall_events`
+  choice), `stonewall_signs` (ten levels side by side, for the eye), `stonewall_voices` and `stonewall_warnings` ([unit-voices.md](unit-voices.md)), `stonewall_units` (every unit sold, with the soldiers and hit points of the normal game's), `stonewall_events`
   (every event, boss, reward, mission, the finale), `stonewall_normal_game`
   (repair from inside, reinforcement, retreat, crates), `stonewall_seats` (every headquarters' place and every road of a map),
   `stonewall_match` (a whole match with teammates), `stonewall_end` (the match's real end, won or lost, which the other cases keep away).
@@ -277,6 +298,8 @@ After the owner's first match (backlog TASK-1), on the files as they are now:
 | The first page without a unit, the nine upgrades and their prices, the menus' eight pages turned by clicks, a locked unit's upgrade in its text, Back, the first page anew | `stonewall_panel` | US `T141016Z`, Wehrmacht `T132537Z` |
 | All 66 units of a side, with the soldiers and hit points of the normal game and every step bought | `stonewall_units` | US `T155303Z`, Wehrmacht `T155429Z` |
 | Experience by the worth of what falls, levels, points by clicks, ranks, gifts, a computer's choice | `stonewall_levels` | Wehrmacht `T135613Z`, US `T160535Z` |
+| The sign of a level: ten levels side by side, on brown ground and on snow, as pictures | `stonewall_signs` | Wehrmacht `T214909Z` and US `T221036Z` (also three squads in one house) on Boucamps; with the first form US on Boucamps `T210116Z`, Wehrmacht on The Castle War `T210220Z`; red before them `T205134Z` (the pictures' name was wrong) |
+| Assault's heroes and Panzerkrieg's tanks keep the stock box | the real lobby, a hero bought from the bunker, a Sherman chosen, as pictures | on the final module; red before it: the hero had a shield |
 | Every event, boss, reward and mission and the finale; the enemy's shells never on his own men | `stonewall_events` | Wehrmacht `T160102Z`, US `T163537Z` |
 | A computer teammate: his lines and posts, the wounded filled up in 20 seconds, a tank mended in 70, help where a place is attacked, a person's squads left alone | `stonewall_allies` | `T171444Z`; red before it `T144833Z` |
 | Every headquarters' place and every road | `stonewall_seats` | Dawnville, Wehrmacht `T160825Z` |
@@ -284,7 +307,7 @@ After the owner's first match (backlog TASK-1), on the files as they are now:
 | All 66 units of a side answer, none without a voice | `stonewall_voices` | US on Boucamps `T171645Z`, Wehrmacht on Dawnville `T171934Z` ([unit-voices.md](unit-voices.md#proof)) |
 | **A whole match without a hand in it**, headquarters that can fall, four computers on Dawnville: held in wave 16 after 37 minutes, 295 enemies fallen, 42 squads lost before the last wave, 3 of 4 missions, one headquarters lost to the Spearhead, all four special buildings standing | `stonewall_match --part free` | `T164011Z` |
 | Four computers for six waves on the other maps, enemies fallen to squads lost, every building standing: Central Island 94 to 4, Boucamps 93 to 17, The Castle War 95 to 13 (all four buildings taken before the first wave; in the run before, `T170253Z`, a rush by a road nobody watched took the manor, and the church's guard sat in the tower beside it) | `stonewall_match --part 7t` | `T170757Z`, `T171133Z`, `T173151Z` |
-| Two machines and a computer | `--lan plain --stonewall` | whole `T161328Z` (in step, 8.0 of 8 frames a second, points spent by clicks on both), again on the final files with the sound on `T175832Z`, a person leaving `T162623Z`, the sides changed in the lobby `T165449Z` |
+| Two machines and a computer | `--lan plain --stonewall` | whole `T161328Z` (in step, 8.0 of 8 frames a second, points spent by clicks on both), with the sound on `T175832Z`, with the shields `T215732Z`, a person leaving `T162623Z`, the sides changed in the lobby `T165449Z` |
 
 `T163537Z` and `T164011Z` each had one fault besides: the game missed a small picture over a unit being helped (`mini_icons`), which the mod brings since; no later run misses any.
 

@@ -1,0 +1,66 @@
+-- Stonewall: the sign of a unit's level as it looks in a match (docs/stonewall.md, "The sign of a level"): squads and vehicles of ten levels side by side, none selected, some selected,
+-- and three squads in one house, whose signs stand close together. The checks are that every unit has the level its picture must show; whether it is handsome and easy to read, the pictures tell.
+--
+--   python scripts/run-runtime-test.py stonewall_signs --map stonewall_boucamps_town --race allies --enemy-race axis --speed 2 --timeout 240
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 200
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local LEVELS, me = DATA.levels, Game_GetLocalPlayer()
+local steps, units = {}, SW.players[1].side.units
+local SHOWN = {1, 4, 5, 10, 24, 33, 44, 57, 78, 99}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function need(level) return LEVELS.curve[1] * (level - 1) + LEVELS.curve[2] * (level - 1) * (level - 1) end
+local function group(i) return SGroup_CreateIfNotFound("sg_sign_" .. i) end
+local function first(vehicle) -- a common unit of the side: the second of its soldiers, a battle tank
+	for i = 1, table.getn(units) do
+		if vehicle and (string.find(units[i].origin, "m4_sherman_squad", 1, true) or string.find(units[i].origin, "vehicles/panzer_iv_squad", 1, true)) then return units[i] end
+	end
+	return units[2]
+end
+-- Soldiers in two rows, and a row of tanks behind them, round the middle of the map.
+local function place(i) return SW.At({SW.map.centre[1] + (math.mod(i - 1, 5) - 2) * 11, SW.map.centre[2] + (math.floor((i - 1) / 5) - 1) * 12}) end
+local function level_of(i) return SHOWN[math.mod(i - 1, 10) + 1] end
+local COUNT = 15
+
+add("start", 1, function() SW.next_at = SW.time + 100000 SW.SetCapacity = function() end Player_SetPopCapOverride(me, 900) end)
+add("they come", 1, function()
+	for i = 1, COUNT do Util_CreateSquads(me, group(i), SW.Squad(first(i > 10).squad), place(i), nil, 1) end
+	Camera_FocusOnPosition(place(8), false)
+end)
+add("their levels", 3, function()
+	for i = 1, COUNT do
+		local record = SGroup_CountSpawned(group(i)) > 0 and SW.grown[Squad_GetGameID(SGroup_GetSpawnedSquadAt(group(i), 1))] or nil
+		if record ~= nil then record.xp = need(i > 10 and SHOWN[2 * (i - 10)] or level_of(i)) end
+	end
+end)
+add("they have them", 12, function()
+	for i = 1, COUNT do
+		local wanted, squad = i > 10 and SHOWN[2 * (i - 10)] or level_of(i), SGroup_CountSpawned(group(i)) > 0 and SGroup_GetSpawnedSquadAt(group(i), 1) or nil
+		local record = squad ~= nil and SW.grown[Squad_GetGameID(squad)] or nil
+		TZ_Check("unit " .. i .. " has level " .. wanted, record ~= nil and record.level == wanted, record ~= nil and record.level or "gone")
+	end
+	pcall(Misc_ClearSelection)
+	Camera_FocusOnPosition(place(8), false)
+end)
+add("shot", 2, function() TZ_Capture("signs") end)
+add("some selected", 1, function() for i = 1, COUNT, 3 do Misc_SelectSquad(SGroup_GetSpawnedSquadAt(group(i), 1), true) end end)
+add("shot selected", 1.5, function() TZ_Capture("selected") end)
+local INSIDE = {1, 5, 10}
+add("three into a house", 1, function()
+	pcall(Misc_ClearSelection)
+	for i, number in ipairs(INSIDE) do Cmd_InstantGarrison(group(number), SW.town[1].group, true) end
+	Camera_FocusOnPosition(EGroup_GetPosition(SW.town[1].group), false)
+end)
+add("they are inside", 4, function()
+	local inside = 0
+	for i, number in ipairs(INSIDE) do if SGroup_CountSpawned(group(number)) > 0 and Squad_IsInHoldEntity(SGroup_GetSpawnedSquadAt(group(number), 1)) then inside = inside + 1 end end
+	TZ_Check("three squads in one house", inside == table.getn(INSIDE), inside)
+	TZ_Capture("in a house")
+end)
+add("the end", 1.5, function() TZ_Check("no part of the scripts failed", SW.errors == 0, tostring(SW.errors) .. " " .. tostring(SW.last_error)) end)
+TZ_Run(steps)

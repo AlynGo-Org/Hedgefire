@@ -1,13 +1,19 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "b834f6817b04a5c362d104677997fb6926b1020f16309250115effe9627a9565",
-  "output_bytes": 7122944,
-  "version": 14,
+  "output_sha256": "241ba9642dfbd043444449e81130e1264d7258130b1a70694888d8dd032c4c2a",
+  "output_bytes": 7123968,
+  "version": 15,
   "section_va": "0x10665000",
   "data_section_va": "0x10667000",
   "relocations": 227084,
   "symbols": {
+    "level_art": "0x106679CE",
+    "level_picture": "0x106679B4",
+    "level_squad": "0x106679DE",
+    "level_tens": "0x106679CB",
+    "level_units": "0x106679CC",
+    "level_vehicle": "0x106679F4",
     "name_add_retreat_point": "0x10667558",
     "name_clear_retreat_points": "0x10667538",
     "name_hfcm": "0x106673F0",
@@ -508,6 +514,13 @@
       "bytes": 40,
       "anchor": null,
       "register": null
+    },
+    {
+      "name": "level_sign",
+      "va": "0x10666780",
+      "bytes": 169,
+      "anchor": 6,
+      "register": "ebx"
     }
   ],
   "sites": [
@@ -672,6 +685,12 @@
       "branch": "jmp",
       "to": "computer_level",
       "purpose": "a script's AI_GetDifficulty for a player whose computer is on another machine: the level the game's setup gave him instead of an error"
+    },
+    {
+      "va": "0x1015704B",
+      "branch": "call",
+      "to": "level_sign",
+      "purpose": "the number beside a squad's or a vehicle's sign (0x10156F30), where it reads the level: for one of Stonewall's, the picture of that level is shown in a widget of Hedgefire's screens and the function goes on as without a number; for every other, that widget is hidden and the function goes on as ever"
     }
   ],
   "pointer_sites": [

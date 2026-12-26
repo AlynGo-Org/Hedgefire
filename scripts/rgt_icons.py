@@ -7,6 +7,7 @@ DXT5 blocks are compressed with Pillow's encoder or a direct one, whichever is c
 `fitted()` and `badge_layer()` build an icon from a Codex master and a stock badge (moved from
 export-upgrade-icons.py). `stock_texture()` copies a stock texture out of WW2Art.sga into
 reference/ui-originals the first time an export needs it (moved from export-weapon-icons.py).
+`encode_plain()` writes an uncompressed one of any size.
 """
 from __future__ import annotations
 
@@ -17,6 +18,8 @@ import struct
 import zlib
 
 from PIL import Image
+
+import relic_chunky
 
 KIT = Path(__file__).resolve().parents[1]
 GAME = KIT.parent
@@ -181,6 +184,32 @@ def refine_dxt5(encoded: bytes, image: Image.Image) -> bytes:
             block = (mine[:8] if new_alpha < old_alpha else current[:8]) + (mine[8:] if new_colour < old_colour else current[8:])
             out[start:start + 16] = block
     return bytes(out)
+
+
+def encode_plain(image: Image.Image, name: str) -> bytes:
+    """An uncompressed RGT of `image`, any size: the chunks of a stock one (the Panzer Elite tank trap's portrait) with the image's size and
+    pixels. For small pictures with fine edges, whose colours a DXT block of 4 x 4 would smear. `name`: the picture's path under art\\ui\\ingame."""
+    file = relic_chunky.read(stock_texture('portraits/building_pnze_tank_trap_portrait').read_bytes())
+    pixels = image.convert('RGBA').transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes('raw', 'BGRA')
+    label = f'art\\ui\\ingame\\{name}'.replace('/', '\\').encode('ascii') + b'\0'
+    size, done = struct.pack('<II', *image.size), 0
+    for chunk, parent in relic_chunky.walk(file.chunks):
+        if chunk.id == 'FBIF':  # what made the file, a number, who, when: the stock one names a person
+            chunk.data = b''.join((relic_chunky.pack('generic-image to data-rgt'), struct.pack('<I', 1), relic_chunky.pack('Hedgefire'), relic_chunky.pack('')))
+        elif chunk.id in ('TSET', 'TXTR'):
+            chunk.name = label
+        elif chunk.id == 'INFO':
+            chunk.data = size + chunk.data[8:]
+            done += 1
+        elif chunk.id == 'ATTR':
+            chunk.data = chunk.data[:4] + size
+            done += 1
+        elif chunk.id == 'DATA' and parent is not None and parent.id == 'IMAG':
+            chunk.data = pixels
+            done += 1
+    if done != 3:
+        raise ValueError('the stock picture has another form than the one read here')
+    return relic_chunky.write(file)
 
 
 def encode(image: Image.Image, template_path: Path, changed_box=None) -> tuple[bytes, Image.Image]:

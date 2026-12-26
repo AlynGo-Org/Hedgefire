@@ -121,10 +121,11 @@ FATAL_GRACE = 2
 # the in-game interface ("BAD UI"). The 101st's engineers and the CQB squad's icon showed so on 2026-12-17 with every
 # check of their cases green. A picture's _hover variant is optional; the names below are the stock game's own gaps,
 # logged in every run of the 400 read that day, and the mark the British overwatch sets on the minimap.
-MISSING_ART = re.compile(r'Using default (?:RenderModel \(rgm/rgo\) for (?P<model>.+)|texture for (?P<picture>art\\ui\\ingame\\.+?(?<!_hover)))$', re.IGNORECASE)
+MISSING_ART = re.compile(r'Using default (?:RenderModel \(rgm/rgo\) for (?P<model>.+)|texture for (?P<picture>art\\ui\\.+?(?<!_hover)))$', re.IGNORECASE)
 STOCK_MISSING_ART = {
     r'art\models\environment\fx\coho_smokebox', r'art\models\races\axis\soldiers\borman', r'art\models\races\allies\soldiers\craft',
     r'art\models\races\allies\soldiers\dlc2_paratroop', r'art\models\races\allies\soldiers\dlc2_paratroop_02',
+    r'art\ui\textures\scroll_up', r'art\ui\textures\scroll_down',
     *(rf'art\ui\ingame\{name}' for name in (
         r'units\icon_unit_allied_infantry_commander', r'units\allied_squad_badge_player', r'taskbar\coh_taskbar_01_com_btn_01',
         r'taskbar\coh_command_icon_overlay_normal', r'taskbar\coh_command_icon_overlay_disabled', r'taskbar\coh_command_icon_overlay_active',

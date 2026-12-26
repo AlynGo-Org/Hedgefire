@@ -123,7 +123,7 @@ paths put their mark there.
   Kampfkraft purchases (`upgrade/axis/hedgefire_veteran_<group>_<4|5>`) and their Kampfkraft Center
   buttons, the eight Panzer Elite paths (`upgrade/axis_pe/hedgefire_vet_<kind>_<path>_<4|5>`), the
   strings (localization range `veterancy`), the decorator screens and flashes with the fourth and
-  fifth path marks (`Data/art/ui/screens/decorators*.screen`, `Data/art/ui/animations/decorators.lua`,
+  fifth path marks (`Data/art/ui/screens/decorators*.screen`, which hold [the sign of a Stonewall unit's level](stonewall.md#the-sign-of-a-level) too, `Data/art/ui/animations/decorators.lua`,
   made by `scripts/lib/path-marks.js` from the stock files in `reference/ui-originals/WW2Art`), and
   `reports/veterancy-build.json` (every squad's kind, thresholds and rank contents, for review).
   Check mode also verifies that every squad file in the mod source carries the layer, that ranks 1

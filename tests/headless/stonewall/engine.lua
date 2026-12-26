@@ -184,7 +184,11 @@ function Engine.buy(s, file)
 	end
 	s.upgrades[file] = true
 end
-checked("UI_SetSquadSpecialLevel", {"squad", "number"}, function(s, level) if level < 1 or level > 99 or level ~= math.floor(level) then Engine.fatal("UI_SetSquadSpecialLevel: " .. level) end s.level = level end)
+checked("UI_SetSquadSpecialLevel", {"squad", "number"}, function(s, level)
+	level = level - HedgefireSW_Data.levels.sign -- without it the unit has the number of Assault's heroes and not its shield
+	if level < 1 or level > 99 or level ~= math.floor(level) then Engine.fatal("UI_SetSquadSpecialLevel: " .. level) end
+	s.level = level
+end)
 checked("UI_CreateSquadKickerMessage", {"player", "squad", {"number", "text"}}, function() Engine.kickers = (Engine.kickers or 0) + 1 end)
 checked("Squad_IsRetreating", {"squad"}, function(s) return s.retreats == true end)
 checked("Squad_GetMax", {"squad"}, function() return 4 end)

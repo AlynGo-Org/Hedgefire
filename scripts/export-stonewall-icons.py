@@ -11,6 +11,8 @@ the stock form of a 64 x 64 icon (scripts/rgt_icons.py):
 - unit_<squad>              a unit's normal picture with a mark, where another unit of its page has the same; its sign on the map and in the
                             selection, which the engine finds by the picture's name (symbols/<picture>_symbol), is a copy of the normal one;
 - rank_<path>_<rank>        the four paths a unit's points are spent on (config/stonewall-levels.json), with the number of the rank;
+- level_<level>             the sign of a unit's level, 01 to 99 (scripts/level_signs.py), uncompressed: its number and stars are a few pixels
+                            wide in a match, and the stock form's blocks smeared them;
 - ../mini_icons/<name>      the small pictures over a unit that is mended or helped, files of the game's Operations archive as they are.
 
     tools\\art-venv\\Scripts\\python.exe scripts\\export-stonewall-icons.py            export and verify
@@ -26,7 +28,8 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from rgt_icons import GAME, STOCK, archive_file, badge_layer, encode, fitted, from_master, reader, stock_texture
+from level_signs import sign
+from rgt_icons import GAME, STOCK, archive_file, badge_layer, encode, encode_plain, fitted, from_master, reader, stock_texture
 
 KIT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((KIT / 'config/stonewall-icons.json').read_text(encoding='utf-8'))
@@ -162,15 +165,20 @@ def pictures() -> dict[str, Image.Image]:
     return out
 
 
+def level_signs() -> dict[str, Image.Image]:
+    return {f'level_{level:02d}': sign(level, LEVELS['sign'], LEVELS['ranks'], str(KIT / CONFIG['font'])) for level in range(1, LEVELS['last'] + 1)}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--check', action='store_true', help='verify only')
     args = parser.parse_args(argv)
-    template, failures, wanted = stock_texture(CONFIG['template']), [], pictures()
+    template, failures, wanted, signs = stock_texture(CONFIG['template']), [], pictures(), level_signs()
     TARGET.mkdir(parents=True, exist_ok=True)
+    wanted |= signs
     for name, image in wanted.items():
         target = TARGET / f'{name}.rgt'
-        encoded, expected = encode(image, template)
+        encoded, expected = (encode_plain(image, f'{CONFIG["folder"]}/{name}'), image) if name in signs else encode(image, template)
         if not args.check:
             target.write_bytes(encoded)
         if not target.is_file() or target.read_bytes() != encoded:
